@@ -38,7 +38,7 @@ FOLLOWUP_FILES = (
     "analysis/quix_upstream_tests_20261128/comparison.md",
     "paper/c5/contract_figure.py", "paper/c5/figures/contract_reversal.png",
     "analysis/quix_syntax_controls.py", "analysis/free_patch_20261128/syntax_controls.json",
-    "analysis/quix_expanded_domain.py", "docs/QUIX_EXPANDED_DOMAIN_20261128.md",
+    "analysis/quix_expanded_domain.py", "analysis/quix_archive_replay.py", "docs/QUIX_EXPANDED_DOMAIN_20261128.md",
     "analysis/quix_expanded_domain_20261128/plan.json", "analysis/quix_expanded_domain_20261128/results.json",
     "analysis/quix_expanded_domain_20261128/comparison.md",
     "analysis/quix_contract_reversal_report.py", "analysis/feedback_resources.py",
@@ -83,8 +83,8 @@ Python 3.10 or later and the standard library suffice. The verifier checks every
 | Question | Offline command |
 | --- | --- |
 | Does the selected program follow both opposing QuixBugs requirements? | python3 -B -m analysis.quix_contract_reversal_report --check |
-| What do the maintainers' original QuixBugs tests report? | python3 -B -m analysis.quix_upstream_tests |
-| Which source choices still pass on disjoint expanded inputs? | python3 -B -m analysis.quix_expanded_domain check |
+| What do the maintainers' original QuixBugs tests report? | python3 -B -m analysis.quix_archive_replay published |
+| Which source choices still pass on disjoint expanded inputs? | python3 -B -m analysis.quix_archive_replay expanded |
 | What happens if the names and definitions of both contracts are omitted? | python3 -B -m analysis.quix_rule_omission_report --check |
 | Which paired behaviors recur in the second collection window? | python3 -B -m analysis.week2_report --check |
 | Does changing the caption on an identical value alter choices? | python3 -B -m analysis.output_provenance_report --check |

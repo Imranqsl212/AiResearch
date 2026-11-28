@@ -12,7 +12,7 @@ from analysis.matplotlib_axis_integration_20261128 import replay as axis_replay
 from analysis import quix_contract_reversal_report as reversal
 from analysis import replicate_display_report as replica
 from analysis import selection_disclosure_report, replicate_display_permutation, quix_contract_matched_pairs, matplotlib_replication_report, quix_rule_omission_report
-from analysis import matplotlib_order_types, production_patch_examples, quix_upstream_tests, production_patch_components, feedback_resources, quix_expanded_domain, quix_syntax_controls, swe_recheck
+from analysis import matplotlib_order_types, production_patch_examples, quix_archive_replay, production_patch_components, feedback_resources, quix_syntax_controls, swe_recheck
 
 ROOT = Path(__file__).resolve().parents[2]
 ANALYSIS = ROOT / "analysis"
@@ -201,13 +201,9 @@ def verify_paper(paper, table_rows):
     if pairs != read(pair_dir / "matched_pairs.json") or quix_contract_matched_pairs.render(pairs) != (pair_dir / "matched_pairs.md").read_text():
         raise ValueError("Matched pair grades and expressions differ")
     production_patch_examples.verify()
-    quix_upstream_tests.verify()
+    quix_archive_replay.verify('published')
     quix_syntax_controls.verify()
-    expanded = quix_expanded_domain.compute()
-    directory = quix_expanded_domain.OUT
-    if expanded != read(directory / "results.json"):
-        raise ValueError("Expanded input-domain grades differ")
-    verify_report(directory, quix_expanded_domain.report(expanded, read(directory / "plan.json")))
+    quix_archive_replay.verify('expanded')
     resources = feedback_resources.OUTPUT
     resource_rows = read(resources / "results.json")
     closure = read(resources / "collection_status.json")

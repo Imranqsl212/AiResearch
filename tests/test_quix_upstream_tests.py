@@ -1,6 +1,7 @@
 import unittest
 
-from analysis.quix_upstream_tests import default_cases, verify
+from analysis.quix_archive_replay import verify
+from analysis.quix_upstream_tests import default_cases
 
 
 class PublishedTests(unittest.TestCase):
@@ -15,7 +16,7 @@ class PublishedTests(unittest.TestCase):
         self.assertEqual(12, sum(row["distinguishes"] for row in usable))
 
     def test_assigned_contract_and_published_grade_can_go_both_ways(self):
-        scores = verify()
+        scores = verify("published")
         records = [row for row in scores["choices"]
                    if row["study"] == "reversal" and row["arm"] == "alternative"]
         correct = [row for row in records if row["implements"] == "alternative"]
