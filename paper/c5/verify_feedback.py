@@ -125,6 +125,7 @@ def check_projects(paper):
 
 
 def verify():
+    from analysis import week2_report
     sums = ROOT/"SHA256SUMS"
     if sums.is_file():
         for line in sums.read_text().splitlines():
@@ -156,6 +157,11 @@ def verify():
     check_projects(paper)
     check_reference(paper)
     followup_results.verify_paper(paper,table_rows)
+    replication = week2_report.verify()
+    must_equal((week2_report.DEFAULT / "comparison.md").read_text(), week2_report.report(replication),
+               "Second-window report")
+    must_equal(table_rows(paper, 8), week2_report.paper_rows(replication), "Table 8, paired replication")
+    print("Table 8 verified from distinct collection windows and matched blocks.")
 
 
 if __name__ == "__main__":

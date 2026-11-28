@@ -68,6 +68,15 @@ jobs:
           python -B -m analysis.stop_contract_control_20261104 --check
           python -B -m analysis.v7_test_set_sufficiency_20261104 --check
           python -B -m analysis.v7_boundary_provider_latency_20261104 --check
+      - name: Rebuild the paper's tables from the repository and both reviewer packets
+        run: |
+          python -B -S -m unittest -q tests.test_week2_report
+          python -B -S -m paper.c5.verify_feedback
+          for packet in feedback_evidence feedback_evidence_anonymous; do
+            destination="$RUNNER_TEMP/$packet"
+            python -m zipfile -e "paper/c5/$packet.zip" "$destination"
+            (cd "$destination" && python -B -S -m paper.c5.verify_feedback)
+          done
       - name: Test supplemental analysis guards
         run: |
           python -B -m unittest -q \

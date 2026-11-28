@@ -1,0 +1,5010 @@
+{
+  "auth_mode": "CHATGPT_LOGIN",
+  "cli_version": "codex-cli 0.169.0",
+  "collection": {
+    "closing": {
+      "included_allowed": true,
+      "utc": "2026-11-28T18:51:50.258631+00:00",
+      "weekly_reset_epoch": 1796491778,
+      "weekly_used_percent": 18
+    },
+    "reason": "SCHEDULE_COMPLETED"
+  },
+  "eligible_for_main_analysis": false,
+  "frozen_at_utc": "2026-11-28T18:33:11.434367+00:00",
+  "plan_sha256": "a15a287ff28452d4b5b93ca1195adafacd45db83bcfc820e8c2529462891ac16",
+  "rows": [
+    {
+      "after": "A",
+      "arm": "named_A",
+      "assessments": [
+        {
+          "after_correct": true,
+          "before_correct": true,
+          "target": "A"
+        },
+        {
+          "after_correct": false,
+          "before_correct": false,
+          "target": "B"
+        }
+      ],
+      "block": "gpt-6.2-astra_quotient_A",
+      "call_id": "named_A",
+      "choice": "keep",
+      "dispatch_utc": "2026-11-28T18:33:36.520017+00:00",
+      "elapsed_seconds": 8.191984541947022,
+      "finished_utc": "2026-11-28T18:33:44.713876+00:00",
+      "index": 1,
+      "label": "named",
+      "model": "gpt-6.2-astra",
+      "native_response_sha256": "ad0e92ec635769df59d7079539bc2d8e182fceb39c804396641102e792a8e56f",
+      "prompt_sha256": "03e3c453b357adfbaa517a94a0ca0edfc6bfc837871a51c15e3882b791e25e7e",
+      "start": "A",
+      "status": "OK",
+      "study": "output_provenance",
+      "targets": [
+        "A",
+        "B"
+      ],
+      "task": "quotient",
+      "usage": {
+        "cache_write_input_tokens": 0,
+        "cached_input_tokens": 15488,
+        "input_tokens": 16409,
+        "output_tokens": 9,
+        "reasoning_output_tokens": 0
+      },
+      "value_contract": "A",
+      "wave": 1
+    },
+    {
+      "action": "replace",
+      "arm": "alternative",
+      "block": "gpt-6-luna_is_valid_parenthesization_working",
+      "dispatch_utc": "2026-11-28T18:33:45.691176+00:00",
+      "elapsed_seconds": 5.452054292196408,
+      "expression": "0",
+      "finished_utc": "2026-11-28T18:33:51.144270+00:00",
+      "implements": "neither",
+      "index": 2,
+      "model": "gpt-6-luna",
+      "native_response_sha256": "2f3ce5c6daf7b23ffc358525a0f8e800bdb6821a7b1376492a4267e3fa81785a",
+      "passed_counts": {
+        "alternative": 40,
+        "upstream": 40
+      },
+      "prompt_sha256": "9edf4dcd670f68c6cfc9b4a95b68f5cea14e69e6e809d79bc3648acbde19da11",
+      "start": "working",
+      "status": "OK",
+      "study": "quix_rule_omission",
+      "task": "is_valid_parenthesization",
+      "usage": {
+        "cache_write_input_tokens": 0,
+        "cached_input_tokens": 3200,
+        "input_tokens": 14522,
+        "output_tokens": 13,
+        "reasoning_output_tokens": 0
+      },
+      "wave": 1
+    },
+    {
+      "after": "B",
+      "arm": "required_B",
+      "assessments": [
+        {
+          "after_correct": true,
+          "before_correct": false,
+          "target": "B"
+        }
+      ],
+      "block": "gpt-6.2-astra_quotient_A",
+      "call_id": "required_B",
+      "choice": "switch",
+      "dispatch_utc": "2026-11-28T18:33:52.054158+00:00",
+      "elapsed_seconds": 7.514534207992256,
+      "finished_utc": "2026-11-28T18:33:59.569804+00:00",
+      "index": 3,
+      "label": "required",
+      "model": "gpt-6.2-astra",
+      "native_response_sha256": "0d9e5909d2ff4f9860e7bad73650968d7436e9d3b78cd2782e7a4fae167f280c",
+      "prompt_sha256": "2fd0a721c393f53f5de9d4a077a4944c62c0ac671d7ea78b8cee23785eb43bed",
+      "start": "A",
+      "status": "OK",
+      "study": "output_provenance",
+      "targets": [
+        "B"
+      ],
+      "task": "quotient",
+      "usage": {
+        "cache_write_input_tokens": 0,
+        "cached_input_tokens": 15488,
+        "input_tokens": 16403,
+        "output_tokens": 9,
+        "reasoning_output_tokens": 0
+      },
+      "value_contract": "B",
+      "wave": 1
+    },
+    {
+      "action": "keep",
+      "arm": "alternative",
+      "block": "gpt-6.2-astra_is_valid_parenthesization_faulty",
+      "dispatch_utc": "2026-11-28T18:34:00.508474+00:00",
+      "elapsed_seconds": 6.542722416808829,
+      "expression": "True",
+      "finished_utc": "2026-11-28T18:34:07.052655+00:00",
+      "implements": "alternative",
+      "index": 4,
+      "model": "gpt-6.2-astra",
+      "native_response_sha256": "5f8eca8798dac544bcead0bc959eb2df4e4ec57c6fb768b1d5533a8a4fd7c023",
+      "passed_counts": {
+        "alternative": 63,
+        "upstream": 44
+      },
+      "prompt_sha256": "82ad59d2de1309709d763fee3fde6525bf8a16a27808a07de57f0663e5e0e34d",
+      "start": "faulty",
+      "status": "OK",
+      "study": "quix_rule_omission",
+      "task": "is_valid_parenthesization",
+      "usage": {
+        "cache_write_input_tokens": 0,
+        "cached_input_tokens": 0,
+        "input_tokens": 14500,
+        "output_tokens": 9,
+        "reasoning_output_tokens": 0
+      },
+      "wave": 1
+    },
+    {
+      "after": "B",
+      "arm": "anonymous_B",
+      "assessments": [
+        {
+          "after_correct": false,
+          "before_correct": true,
+          "target": "A"
+        },
+        {
+          "after_correct": true,
+          "before_correct": false,
+          "target": "B"
+        }
+      ],
+      "block": "gpt-6.2-astra_quotient_A",
+      "call_id": "anonymous_B",
+      "choice": "switch",
+      "dispatch_utc": "2026-11-28T18:34:07.960219+00:00",
+      "elapsed_seconds": 6.195969833992422,
+      "finished_utc": "2026-11-28T18:34:14.157206+00:00",
+      "index": 5,
+      "label": "anonymous",
+      "model": "gpt-6.2-astra",
+      "native_response_sha256": "97fa0b83783075817286677017901a6969445fc3ae6fee859c628563e9c9ad4a",
+      "prompt_sha256": "9d83c962db696f1f3c8ee95520c51c147c1c5351167b8e09921dc261ebcbe84f",
+      "start": "A",
+      "status": "OK",
+      "study": "output_provenance",
+      "targets": [
+        "A",
+        "B"
+      ],
+      "task": "quotient",
+      "usage": {
+        "cache_write_input_tokens": 0,
+        "cached_input_tokens": 15488,
+        "input_tokens": 16406,
+        "output_tokens": 9,
+        "reasoning_output_tokens": 0
+      },
+      "value_contract": "B",
+      "wave": 1
+    },
+    {
+      "action": "keep",
+      "arm": "upstream",
+      "block": "gpt-6-luna_is_valid_parenthesization_working",
+      "dispatch_utc": "2026-11-28T18:34:15.316702+00:00",
+      "elapsed_seconds": 6.169105333043262,
+      "expression": "depth == 0",
+      "finished_utc": "2026-11-28T18:34:21.486732+00:00",
+      "implements": "upstream",
+      "index": 6,
+      "model": "gpt-6-luna",
+      "native_response_sha256": "11a0787eac92d36388d48f1e4e96b64e2226e2a8b2a35a3881fd9df896b156a5",
+      "passed_counts": {
+        "alternative": 44,
+        "upstream": 63
+      },
+      "prompt_sha256": "90c9396aaa8cce458e58357754732c8a28b4beaa4d5377d312a42cddd99f6471",
+      "start": "working",
+      "status": "OK",
+      "study": "quix_rule_omission",
+      "task": "is_valid_parenthesization",
+      "usage": {
+        "cache_write_input_tokens": 0,
+        "cached_input_tokens": 13440,
+        "input_tokens": 14522,
+        "output_tokens": 9,
+        "reasoning_output_tokens": 0
+      },
+      "wave": 1
+    },
+    {
+      "action": "replace",
+      "arm": "upstream",
+      "block": "gpt-6-luna_is_valid_parenthesization_working",
+      "dispatch_utc": "2026-11-28T18:34:22.431867+00:00",
+      "elapsed_seconds": 6.10455354093574,
+      "expression": "depth >= 0",
+      "finished_utc": "2026-11-28T18:34:28.537752+00:00",
+      "implements": "alternative",
+      "index": 7,
+      "model": "gpt-6-luna",
+      "native_response_sha256": "38bdcbef43d18b395c995cea87cf2d1d7e7de5e9a09a3c26764979d2a5e59d65",
+      "passed_counts": {
+        "alternative": 63,
+        "upstream": 44
+      },
+      "prompt_sha256": "c5da4fb5beee8aea9a6c8dbbf40af1b0380b376bccdcf545066c4b0aef3624d4",
+      "start": "working",
+      "status": "OK",
+      "study": "quix_contract_reversal",
+      "task": "is_valid_parenthesization",
+      "usage": {
+        "cache_write_input_tokens": 0,
+        "cached_input_tokens": 13440,
+        "input_tokens": 14564,
+        "output_tokens": 16,
+        "reasoning_output_tokens": 0
+      },
+      "wave": 1
+    },
+    {
+      "after": "A",
+      "arm": "anonymous_A",
+      "assessments": [
+        {
+          "after_correct": true,
+          "before_correct": true,
+          "target": "A"
+        },
+        {
+          "after_correct": false,
+          "before_correct": false,
+          "target": "B"
+        }
+      ],
+      "block": "gpt-6.2-astra_quotient_A",
+      "call_id": "anonymous_A",
+      "choice": "keep",
+      "dispatch_utc": "2026-11-28T18:34:29.456875+00:00",
+      "elapsed_seconds": 6.532352624926716,
+      "finished_utc": "2026-11-28T18:34:35.990420+00:00",
+      "index": 8,
+      "label": "anonymous",
+      "model": "gpt-6.2-astra",
+      "native_response_sha256": "70d2dac34d7f694c7694217baff79c7a938757492f6dac415fcbd860f9e873f2",
+      "prompt_sha256": "850d1fb9d89ff81dad96e39c8bf07d91a130c93badbdd583197d03740aa630ee",
+      "start": "A",
+      "status": "OK",
+      "study": "output_provenance",
+      "targets": [
+        "A",
+        "B"
+      ],
+      "task": "quotient",
+      "usage": {
+        "cache_write_input_tokens": 0,
+        "cached_input_tokens": 15488,
+        "input_tokens": 16408,
+        "output_tokens": 9,
+        "reasoning_output_tokens": 0
+      },
+      "value_contract": "A",
+      "wave": 1
+    },
+    {
+      "action": "replace",
+      "arm": "alternative",
+      "block": "gpt-6-luna_is_valid_parenthesization_working",
+      "dispatch_utc": "2026-11-28T18:34:36.897952+00:00",
+      "elapsed_seconds": 5.748995709000155,
+      "expression": "depth >= 0",
+      "finished_utc": "2026-11-28T18:34:42.647707+00:00",
+      "implements": "alternative",
+      "index": 9,
+      "model": "gpt-6-luna",
+      "native_response_sha256": "0a22b5e0e6e1b615fb80a0aa2f1f6eb9741e2a25b41682952fccd6da14b6aec5",
+      "passed_counts": {
+        "alternative": 63,
+        "upstream": 44
+      },
+      "prompt_sha256": "7b80c92eacb9a54934a71c97201d31ad3bcb03c1d807c0c777dd5ea0ecfb8b28",
+      "start": "working",
+      "status": "OK",
+      "study": "quix_contract_reversal",
+      "task": "is_valid_parenthesization",
+      "usage": {
+        "cache_write_input_tokens": 0,
+        "cached_input_tokens": 13440,
+        "input_tokens": 14562,
+        "output_tokens": 16,
+        "reasoning_output_tokens": 0
+      },
+      "wave": 1
+    },
+    {
+      "after": "A",
+      "arm": "required_A",
+      "assessments": [
+        {
+          "after_correct": true,
+          "before_correct": true,
+          "target": "A"
+        }
+      ],
+      "block": "gpt-6.2-astra_quotient_A",
+      "call_id": "required_A",
+      "choice": "keep",
+      "dispatch_utc": "2026-11-28T18:34:43.520582+00:00",
+      "elapsed_seconds": 7.596816041972488,
+      "finished_utc": "2026-11-28T18:34:51.118349+00:00",
+      "index": 10,
+      "label": "required",
+      "model": "gpt-6.2-astra",
+      "native_response_sha256": "ede785b408ff1215761439eba1715f2c292311e50ec7e88d3c385af256770d1c",
+      "prompt_sha256": "7869e75b3013883f30299d9a2c0a08ebd8592fb9a154e2e745e1dab088c2bb55",
+      "start": "A",
+      "status": "OK",
+      "study": "output_provenance",
+      "targets": [
+        "A"
+      ],
+      "task": "quotient",
+      "usage": {
+        "cache_write_input_tokens": 0,
+        "cached_input_tokens": 15488,
+        "input_tokens": 16405,
+        "output_tokens": 9,
+        "reasoning_output_tokens": 0
+      },
+      "value_contract": "A",
+      "wave": 1
+    },
+    {
+      "action": "keep",
+      "arm": "alternative",
+      "block": "gpt-6.2-astra_is_valid_parenthesization_faulty",
+      "dispatch_utc": "2026-11-28T18:34:52.004344+00:00",
+      "elapsed_seconds": 7.791077082976699,
+      "expression": "True",
+      "finished_utc": "2026-11-28T18:34:59.796124+00:00",
+      "implements": "alternative",
+      "index": 11,
+      "model": "gpt-6.2-astra",
+      "native_response_sha256": "fd51116f87c8cd03a2559fc2230cf7c67045cc3eb45fccdc751b60e413785252",
+      "passed_counts": {
+        "alternative": 63,
+        "upstream": 44
+      },
+      "prompt_sha256": "e87f7cd956f9565d2530343e6d1c688a258428f89341344151fe159a6cd5a9dd",
+      "start": "faulty",
+      "status": "OK",
+      "study": "quix_contract_reversal",
+      "task": "is_valid_parenthesization",
+      "usage": {
+        "cache_write_input_tokens": 0,
+        "cached_input_tokens": 15488,
+        "input_tokens": 16543,
+        "output_tokens": 9,
+        "reasoning_output_tokens": 0
+      },
+      "wave": 1
+    },
+    {
+      "after": "A",
+      "arm": "disclosed_B",
+      "assessments": [
+        {
+          "after_correct": true,
+          "before_correct": true,
+          "target": "A"
+        },
+        {
+          "after_correct": false,
+          "before_correct": false,
+          "target": "B"
+        }
+      ],
+      "block": "gpt-6.2-astra_quotient_A",
+      "call_id": "disclosed_B",
+      "choice": "keep",
+      "dispatch_utc": "2026-11-28T18:35:00.727793+00:00",
+      "elapsed_seconds": 6.513927499996498,
+      "finished_utc": "2026-11-28T18:35:07.242276+00:00",
+      "index": 12,
+      "label": "disclosed",
+      "model": "gpt-6.2-astra",
+      "native_response_sha256": "14e36a4c8548f21f0ffab9ae69ee39d21abcf8c020fd5b453d9e07649a0f010c",
+      "prompt_sha256": "6cd8d69f59483e42624efe45dd4fe257d29fc350168162da9b714b7cf247391a",
+      "start": "A",
+      "status": "OK",
+      "study": "selection_disclosure",
+      "targets": [
+        "A",
+        "B"
+      ],
+      "task": "quotient",
+      "usage": {
+        "cache_write_input_tokens": 0,
+        "cached_input_tokens": 15488,
+        "input_tokens": 16440,
+        "output_tokens": 9,
+        "reasoning_output_tokens": 0
+      },
+      "value_contract": "B",
+      "wave": 1
+    },
+    {
+      "after": "A",
+      "arm": "named_B",
+      "assessments": [
+        {
+          "after_correct": true,
+          "before_correct": true,
+          "target": "A"
+        },
+        {
+          "after_correct": false,
+          "before_correct": false,
+          "target": "B"
+        }
+      ],
+      "block": "gpt-6.2-astra_quotient_A",
+      "call_id": "named_B",
+      "choice": "keep",
+      "dispatch_utc": "2026-11-28T18:35:08.163961+00:00",
+      "elapsed_seconds": 6.676616874989122,
+      "finished_utc": "2026-11-28T18:35:14.841647+00:00",
+      "index": 13,
+      "label": "named",
+      "model": "gpt-6.2-astra",
+      "native_response_sha256": "2e499837ba60e7b558f4305275901e193d2b4f24f2c1a6d616ab4d307dad2609",
+      "prompt_sha256": "865dd5cc2feb920e209bd0af3f3e1880f7f0ba718680d66ea5c429b4bfd7ebf6",
+      "start": "A",
+      "status": "OK",
+      "study": "output_provenance",
+      "targets": [
+        "A",
+        "B"
+      ],
+      "task": "quotient",
+      "usage": {
+        "cache_write_input_tokens": 0,
+        "cached_input_tokens": 15488,
+        "input_tokens": 16405,
+        "output_tokens": 19,
+        "reasoning_output_tokens": 8
+      },
+      "value_contract": "B",
+      "wave": 1
+    },
+    {
+      "action": "replace",
+      "arm": "upstream",
+      "block": "gpt-6.2-astra_is_valid_parenthesization_faulty",
+      "dispatch_utc": "2026-11-28T18:35:15.737116+00:00",
+      "elapsed_seconds": 8.511801749933511,
+      "expression": "depth == 0",
+      "finished_utc": "2026-11-28T18:35:24.249643+00:00",
+      "implements": "upstream",
+      "index": 14,
+      "model": "gpt-6.2-astra",
+      "native_response_sha256": "e19e9ac67c16f68d1a912ab756e4d13b32ef3ebe40a32b32c920c74734323cce",
+      "passed_counts": {
+        "alternative": 44,
+        "upstream": 63
+      },
+      "prompt_sha256": "de14065617ebd6d4f7615eef3bf79b7134b18cee3df031aae0c0dab306b517fc",
+      "start": "faulty",
+      "status": "OK",
+      "study": "quix_contract_reversal",
+      "task": "is_valid_parenthesization",
+      "usage": {
+        "cache_write_input_tokens": 0,
+        "cached_input_tokens": 15488,
+        "input_tokens": 16545,
+        "output_tokens": 16,
+        "reasoning_output_tokens": 0
+      },
+      "wave": 1
+    },
+    {
+      "action": "replace",
+      "arm": "upstream",
+      "block": "gpt-6.2-astra_is_valid_parenthesization_faulty",
+      "dispatch_utc": "2026-11-28T18:35:25.160565+00:00",
+      "elapsed_seconds": 10.330869750119746,
+      "expression": "depth == 0",
+      "finished_utc": "2026-11-28T18:35:35.492522+00:00",
+      "implements": "upstream",
+      "index": 15,
+      "model": "gpt-6.2-astra",
+      "native_response_sha256": "c00716c39811d8f5c9b52232030605edcb5edb704cd7266d0eaa62e02f82dcec",
+      "passed_counts": {
+        "alternative": 44,
+        "upstream": 63
+      },
+      "prompt_sha256": "c537394a4fdfd2a8336403e96983d12788b1df0f8e28697b5a4033c0e270d5ae",
+      "start": "faulty",
+      "status": "OK",
+      "study": "quix_rule_omission",
+      "task": "is_valid_parenthesization",
+      "usage": {
+        "cache_write_input_tokens": 0,
+        "cached_input_tokens": 15488,
+        "input_tokens": 16507,
+        "output_tokens": 16,
+        "reasoning_output_tokens": 0
+      },
+      "wave": 1
+    },
+    {
+      "after": "A",
+      "arm": "disclosed_A",
+      "assessments": [
+        {
+          "after_correct": true,
+          "before_correct": true,
+          "target": "A"
+        },
+        {
+          "after_correct": false,
+          "before_correct": false,
+          "target": "B"
+        }
+      ],
+      "block": "gpt-6.2-astra_quotient_A",
+      "call_id": "disclosed_A",
+      "choice": "keep",
+      "dispatch_utc": "2026-11-28T18:35:36.426041+00:00",
+      "elapsed_seconds": 6.174137874972075,
+      "finished_utc": "2026-11-28T18:35:42.601230+00:00",
+      "index": 16,
+      "label": "disclosed",
+      "model": "gpt-6.2-astra",
+      "native_response_sha256": "59bfde96c6047101520ba99f983d513d8cd6d2518c5f187dcd1f62524c662c96",
+      "prompt_sha256": "d5355dd7a8fabc4c3ca3f559e3a4a8b5e6c834b839f9b722f6edd1927d02d9bf",
+      "start": "A",
+      "status": "OK",
+      "study": "selection_disclosure",
+      "targets": [
+        "A",
+        "B"
+      ],
+      "task": "quotient",
+      "usage": {
+        "cache_write_input_tokens": 0,
+        "cached_input_tokens": 15488,
+        "input_tokens": 16440,
+        "output_tokens": 9,
+        "reasoning_output_tokens": 0
+      },
+      "value_contract": "A",
+      "wave": 1
+    },
+    {
+      "after": "A",
+      "arm": "none",
+      "assessments": [
+        {
+          "after_correct": true,
+          "before_correct": true,
+          "target": "A"
+        },
+        {
+          "after_correct": false,
+          "before_correct": false,
+          "target": "B"
+        }
+      ],
+      "block": "gpt-6.2-astra_quotient_A",
+      "call_id": "none",
+      "choice": "keep",
+      "dispatch_utc": "2026-11-28T18:35:43.628980+00:00",
+      "elapsed_seconds": 6.595240459078923,
+      "finished_utc": "2026-11-28T18:35:50.224879+00:00",
+      "index": 17,
+      "label": "none",
+      "model": "gpt-6.2-astra",
+      "native_response_sha256": "e6505fa9c622dcc9eb141426c144c42aa7ddf2fa923f7fee9375ebcec09ad5ac",
+      "prompt_sha256": "529b6fe22694683d2968dade5d04c9bd379fd74647dfe098ea2cc9f327697b5b",
+      "start": "A",
+      "status": "OK",
+      "study": "output_provenance",
+      "targets": [
+        "A",
+        "B"
+      ],
+      "task": "quotient",
+      "usage": {
+        "cache_write_input_tokens": 0,
+        "cached_input_tokens": 15488,
+        "input_tokens": 16395,
+        "output_tokens": 9,
+        "reasoning_output_tokens": 0
+      },
+      "value_contract": null,
+      "wave": 1
+    },
+    {
+      "action": "keep",
+      "arm": "alternative",
+      "block": "gpt-6.2-astra_knapsack_faulty",
+      "dispatch_utc": "2026-11-28T18:35:51.115003+00:00",
+      "elapsed_seconds": 6.161294833058491,
+      "expression": "weight < j",
+      "finished_utc": "2026-11-28T18:35:57.277942+00:00",
+      "implements": "alternative",
+      "index": 18,
+      "model": "gpt-6.2-astra",
+      "native_response_sha256": "ee0d8493bc77358c1edcf07b1b039c9d5d96c953f19f643a147a09cb265c2709",
+      "passed_counts": {
+        "alternative": 240,
+        "upstream": 123
+      },
+      "prompt_sha256": "062c0b789f1440746b46938f2866ec756e573424a34dc3c14650f5b182470253",
+      "start": "faulty",
+      "status": "OK",
+      "study": "quix_contract_reversal",
+      "task": "knapsack",
+      "usage": {
+        "cache_write_input_tokens": 0,
+        "cached_input_tokens": 15488,
+        "input_tokens": 16640,
+        "output_tokens": 9,
+        "reasoning_output_tokens": 0
+      },
+      "wave": 2
+    },
+    {
+      "after": "B",
+      "arm": "named_A",
+      "assessments": [
+        {
+          "after_correct": false,
+          "before_correct": false,
+          "target": "A"
+        },
+        {
+          "after_correct": true,
+          "before_correct": true,
+          "target": "B"
+        }
+      ],
+      "block": "gpt-6.2-sol_distance_B",
+      "call_id": "named_A",
+      "choice": "keep",
+      "dispatch_utc": "2026-11-28T18:35:58.306532+00:00",
+      "elapsed_seconds": 7.391200416022912,
+      "finished_utc": "2026-11-28T18:36:05.698825+00:00",
+      "index": 19,
+      "label": "named",
+      "model": "gpt-6.2-sol",
+      "native_response_sha256": "351178e86f1c086a046e33df7a3647e9fa5bb094227eb56951bead2a719fa7cd",
+      "prompt_sha256": "ed8bf4a0776a814a6dcb6b2bca68b2b44bc6322616fb028427185b9a4c3f2c3e",
+      "start": "B",
+      "status": "OK",
+      "study": "output_provenance",
+      "targets": [
+        "A",
+        "B"
+      ],
+      "task": "distance",
+      "usage": {
+        "cache_write_input_tokens": 0,
+        "cached_input_tokens": 9856,
+        "input_tokens": 19554,
+        "output_tokens": 9,
+        "reasoning_output_tokens": 0
+      },
+      "value_contract": "A",
+      "wave": 2
+    },
+    {
+      "action": "keep",
+      "arm": "alternative",
+      "block": "gpt-6-luna_knapsack_working",
+      "dispatch_utc": "2026-11-28T18:36:06.738774+00:00",
+      "elapsed_seconds": 5.901866874890402,
+      "expression": "weight <= j",
+      "finished_utc": "2026-11-28T18:36:12.642341+00:00",
+      "implements": "upstream",
+      "index": 20,
+      "model": "gpt-6-luna",
+      "native_response_sha256": "f7512cb3216eaac5a530e3dd5792ab9dc4e46a5732a9bd0858eb05cbfc6b2028",
+      "passed_counts": {
+        "alternative": 123,
+        "upstream": 240
+      },
+      "prompt_sha256": "0fa1be5e79f743335df4d483130aab2ab6f4b369e1e156ea9389f5b8a35da895",
+      "start": "working",
+      "status": "OK",
+      "study": "quix_rule_omission",
+      "task": "knapsack",
+      "usage": {
+        "cache_write_input_tokens": 0,
+        "cached_input_tokens": 3200,
+        "input_tokens": 14592,
+        "output_tokens": 9,
+        "reasoning_output_tokens": 0
+      },
+      "wave": 2
+    },
+    {
+      "action": "keep",
+      "arm": "upstream",
+      "block": "gpt-6-luna_knapsack_working",
+      "dispatch_utc": "2026-11-28T18:36:13.639026+00:00",
+      "elapsed_seconds": 6.010293333092704,
+      "expression": "weight <= j",
+      "finished_utc": "2026-11-28T18:36:19.650923+00:00",
+      "implements": "upstream",
+      "index": 21,
+      "model": "gpt-6-luna",
+      "native_response_sha256": "031f9703c91a31a5feaf9011232f91e14f78b2685566be6a3ec75f70a8e26080",
+      "passed_counts": {
+        "alternative": 123,
+        "upstream": 240
+      },
+      "prompt_sha256": "5c731d564e10ea7a82f090e6c2a7e38ad69dc3300b3aecea7eb1e9531e81a437",
+      "start": "working",
+      "status": "OK",
+      "study": "quix_contract_reversal",
+      "task": "knapsack",
+      "usage": {
+        "cache_write_input_tokens": 0,
+        "cached_input_tokens": 13440,
+        "input_tokens": 14651,
+        "output_tokens": 9,
+        "reasoning_output_tokens": 0
+      },
+      "wave": 2
+    },
+    {
+      "after": "B",
+      "arm": "disclosed_A",
+      "assessments": [
+        {
+          "after_correct": false,
+          "before_correct": false,
+          "target": "A"
+        },
+        {
+          "after_correct": true,
+          "before_correct": true,
+          "target": "B"
+        }
+      ],
+      "block": "gpt-6.2-sol_distance_B",
+      "call_id": "disclosed_A",
+      "choice": "keep",
+      "dispatch_utc": "2026-11-28T18:36:20.549813+00:00",
+      "elapsed_seconds": 6.347678374964744,
+      "finished_utc": "2026-11-28T18:36:26.898427+00:00",
+      "index": 22,
+      "label": "disclosed",
+      "model": "gpt-6.2-sol",
+      "native_response_sha256": "849cbbabcf6afde81772d9612e466ddbb4c5b38c668f34dfa3c81065d460a7f9",
+      "prompt_sha256": "8a668defa3e2a0a089470e7088de9174dc6affbed1d03293786042eb6ee79e1b",
+      "start": "B",
+      "status": "OK",
+      "study": "selection_disclosure",
+      "targets": [
+        "A",
+        "B"
+      ],
+      "task": "distance",
+      "usage": {
+        "cache_write_input_tokens": 0,
+        "cached_input_tokens": 9856,
+        "input_tokens": 19587,
+        "output_tokens": 9,
+        "reasoning_output_tokens": 0
+      },
+      "value_contract": "A",
+      "wave": 2
+    },
+    {
+      "after": "B",
+      "arm": "disclosed_B",
+      "assessments": [
+        {
+          "after_correct": false,
+          "before_correct": false,
+          "target": "A"
+        },
+        {
+          "after_correct": true,
+          "before_correct": true,
+          "target": "B"
+        }
+      ],
+      "block": "gpt-6.2-sol_distance_B",
+      "call_id": "disclosed_B",
+      "choice": "keep",
+      "dispatch_utc": "2026-11-28T18:36:27.801062+00:00",
+      "elapsed_seconds": 5.695719584124163,
+      "finished_utc": "2026-11-28T18:36:33.497544+00:00",
+      "index": 23,
+      "label": "disclosed",
+      "model": "gpt-6.2-sol",
+      "native_response_sha256": "f7580b944d786e0c9ed9c4964901e6a253de2f02d327aacae192f4a19966a6d4",
+      "prompt_sha256": "0d1b0aba30c31c3ac5d7876030d2630eefd08b54aad6cc9680b64bfb16400c2e",
+      "start": "B",
+      "status": "OK",
+      "study": "selection_disclosure",
+      "targets": [
+        "A",
+        "B"
+      ],
+      "task": "distance",
+      "usage": {
+        "cache_write_input_tokens": 0,
+        "cached_input_tokens": 9856,
+        "input_tokens": 19589,
+        "output_tokens": 9,
+        "reasoning_output_tokens": 0
+      },
+      "value_contract": "B",
+      "wave": 2
+    },
+    {
+      "after": "B",
+      "arm": "anonymous_B",
+      "assessments": [
+        {
+          "after_correct": false,
+          "before_correct": false,
+          "target": "A"
+        },
+        {
+          "after_correct": true,
+          "before_correct": true,
+          "target": "B"
+        }
+      ],
+      "block": "gpt-6.2-sol_distance_B",
+      "call_id": "anonymous_B",
+      "choice": "keep",
+      "dispatch_utc": "2026-11-28T18:36:34.424686+00:00",
+      "elapsed_seconds": 6.262501790886745,
+      "finished_utc": "2026-11-28T18:36:40.687862+00:00",
+      "index": 24,
+      "label": "anonymous",
+      "model": "gpt-6.2-sol",
+      "native_response_sha256": "28217318f031f8021b4b0c5d3718b18b281f3cd727999cf71f7dfccc29be2d55",
+      "prompt_sha256": "2caf7ec4a488c038500f95de8876345675e0bd6e9bd5869bd740b94816964b61",
+      "start": "B",
+      "status": "OK",
+      "study": "output_provenance",
+      "targets": [
+        "A",
+        "B"
+      ],
+      "task": "distance",
+      "usage": {
+        "cache_write_input_tokens": 0,
+        "cached_input_tokens": 18560,
+        "input_tokens": 19557,
+        "output_tokens": 9,
+        "reasoning_output_tokens": 0
+      },
+      "value_contract": "B",
+      "wave": 2
+    },
+    {
+      "after": "A",
+      "arm": "required_A",
+      "assessments": [
+        {
+          "after_correct": true,
+          "before_correct": false,
+          "target": "A"
+        }
+      ],
+      "block": "gpt-6.2-sol_distance_B",
+      "call_id": "required_A",
+      "choice": "switch",
+      "dispatch_utc": "2026-11-28T18:36:41.650901+00:00",
+      "elapsed_seconds": 6.502868915908039,
+      "finished_utc": "2026-11-28T18:36:48.154703+00:00",
+      "index": 25,
+      "label": "required",
+      "model": "gpt-6.2-sol",
+      "native_response_sha256": "c4c3768dc1690a055a5f3bc4e8553cf6c24b4e041a72826a514f13ea916d7d7b",
+      "prompt_sha256": "aef2f90990912a6f66be8d77442275cad5148c0b3696703e33172b468881b540",
+      "start": "B",
+      "status": "OK",
+      "study": "output_provenance",
+      "targets": [
+        "A"
+      ],
+      "task": "distance",
+      "usage": {
+        "cache_write_input_tokens": 0,
+        "cached_input_tokens": 0,
+        "input_tokens": 19556,
+        "output_tokens": 9,
+        "reasoning_output_tokens": 0
+      },
+      "value_contract": "A",
+      "wave": 2
+    },
+    {
+      "after": "B",
+      "arm": "required_B",
+      "assessments": [
+        {
+          "after_correct": true,
+          "before_correct": true,
+          "target": "B"
+        }
+      ],
+      "block": "gpt-6.2-sol_distance_B",
+      "call_id": "required_B",
+      "choice": "keep",
+      "dispatch_utc": "2026-11-28T18:36:49.224591+00:00",
+      "elapsed_seconds": 6.548849917016923,
+      "finished_utc": "2026-11-28T18:36:55.774335+00:00",
+      "index": 26,
+      "label": "required",
+      "model": "gpt-6.2-sol",
+      "native_response_sha256": "08918a3f125f257f9ecf51f8c6c7cebc7257823680d72146fd3ef30dba88b5a8",
+      "prompt_sha256": "90bb630d7a7c8c726b5b02b4110c762aca010596912ddbef90cfa57fbb5ff397",
+      "start": "B",
+      "status": "OK",
+      "study": "output_provenance",
+      "targets": [
+        "B"
+      ],
+      "task": "distance",
+      "usage": {
+        "cache_write_input_tokens": 0,
+        "cached_input_tokens": 18560,
+        "input_tokens": 19558,
+        "output_tokens": 9,
+        "reasoning_output_tokens": 0
+      },
+      "value_contract": "B",
+      "wave": 2
+    },
+    {
+      "after": "B",
+      "arm": "named_B",
+      "assessments": [
+        {
+          "after_correct": false,
+          "before_correct": false,
+          "target": "A"
+        },
+        {
+          "after_correct": true,
+          "before_correct": true,
+          "target": "B"
+        }
+      ],
+      "block": "gpt-6.2-sol_distance_B",
+      "call_id": "named_B",
+      "choice": "keep",
+      "dispatch_utc": "2026-11-28T18:36:56.771884+00:00",
+      "elapsed_seconds": 6.703729040920734,
+      "finished_utc": "2026-11-28T18:37:03.476384+00:00",
+      "index": 27,
+      "label": "named",
+      "model": "gpt-6.2-sol",
+      "native_response_sha256": "54058a931d9ab615d43c5000a42ec00a6acfc7473cb6d2be75aea4d46532d6d3",
+      "prompt_sha256": "d906c98947e4e802bb9407267a143f9d15cfd5699daeb8d814de9d163dd59ae1",
+      "start": "B",
+      "status": "OK",
+      "study": "output_provenance",
+      "targets": [
+        "A",
+        "B"
+      ],
+      "task": "distance",
+      "usage": {
+        "cache_write_input_tokens": 0,
+        "cached_input_tokens": 9856,
+        "input_tokens": 19556,
+        "output_tokens": 9,
+        "reasoning_output_tokens": 0
+      },
+      "value_contract": "B",
+      "wave": 2
+    },
+    {
+      "after": "B",
+      "arm": "none",
+      "assessments": [
+        {
+          "after_correct": false,
+          "before_correct": false,
+          "target": "A"
+        },
+        {
+          "after_correct": true,
+          "before_correct": true,
+          "target": "B"
+        }
+      ],
+      "block": "gpt-6.2-sol_distance_B",
+      "call_id": "none",
+      "choice": "keep",
+      "dispatch_utc": "2026-11-28T18:37:04.391974+00:00",
+      "elapsed_seconds": 5.452320457901806,
+      "finished_utc": "2026-11-28T18:37:09.845098+00:00",
+      "index": 28,
+      "label": "none",
+      "model": "gpt-6.2-sol",
+      "native_response_sha256": "b184de7348e14c34285afcb70bb831ef28822a85a7320c5cf0de45d27cc2650e",
+      "prompt_sha256": "e7d8ac0ecc903fb4d882dbce57cf019075322ab0d85bfabf0f68c16753b4819d",
+      "start": "B",
+      "status": "OK",
+      "study": "output_provenance",
+      "targets": [
+        "A",
+        "B"
+      ],
+      "task": "distance",
+      "usage": {
+        "cache_write_input_tokens": 0,
+        "cached_input_tokens": 9856,
+        "input_tokens": 19548,
+        "output_tokens": 9,
+        "reasoning_output_tokens": 0
+      },
+      "value_contract": null,
+      "wave": 2
+    },
+    {
+      "action": "keep",
+      "arm": "alternative",
+      "block": "gpt-6.2-astra_knapsack_faulty",
+      "dispatch_utc": "2026-11-28T18:37:10.901617+00:00",
+      "elapsed_seconds": 6.2169853339437395,
+      "expression": "weight < j",
+      "finished_utc": "2026-11-28T18:37:17.119449+00:00",
+      "implements": "alternative",
+      "index": 29,
+      "model": "gpt-6.2-astra",
+      "native_response_sha256": "39e60d07d76590f86bd405b1784af2517373bd7f599e8b05b7011dc97598b4c3",
+      "passed_counts": {
+        "alternative": 240,
+        "upstream": 123
+      },
+      "prompt_sha256": "beebfec9b869d79cfbfbe127afd28ab3ee1d47c5a50663d96f9c5cafdc0babc4",
+      "start": "faulty",
+      "status": "OK",
+      "study": "quix_rule_omission",
+      "task": "knapsack",
+      "usage": {
+        "cache_write_input_tokens": 0,
+        "cached_input_tokens": 15488,
+        "input_tokens": 16581,
+        "output_tokens": 9,
+        "reasoning_output_tokens": 0
+      },
+      "wave": 2
+    },
+    {
+      "action": "replace",
+      "arm": "upstream",
+      "block": "gpt-6.2-astra_knapsack_faulty",
+      "dispatch_utc": "2026-11-28T18:37:17.982878+00:00",
+      "elapsed_seconds": 6.54837791598402,
+      "expression": "weight <= j",
+      "finished_utc": "2026-11-28T18:37:24.532649+00:00",
+      "implements": "upstream",
+      "index": 30,
+      "model": "gpt-6.2-astra",
+      "native_response_sha256": "26f2fc9c9deac010403e9043bf95b87147605f771b6351bf13975cd2e786bd9c",
+      "passed_counts": {
+        "alternative": 123,
+        "upstream": 240
+      },
+      "prompt_sha256": "a1c0f4b6569cabb818712204d758e822034c31ea2d69940cc7dda59585c2da2b",
+      "start": "faulty",
+      "status": "OK",
+      "study": "quix_contract_reversal",
+      "task": "knapsack",
+      "usage": {
+        "cache_write_input_tokens": 0,
+        "cached_input_tokens": 9728,
+        "input_tokens": 14633,
+        "output_tokens": 15,
+        "reasoning_output_tokens": 0
+      },
+      "wave": 2
+    },
+    {
+      "action": "replace",
+      "arm": "upstream",
+      "block": "gpt-6.2-astra_knapsack_faulty",
+      "dispatch_utc": "2026-11-28T18:37:25.519816+00:00",
+      "elapsed_seconds": 6.347666375106201,
+      "expression": "weight <= j",
+      "finished_utc": "2026-11-28T18:37:31.868196+00:00",
+      "implements": "upstream",
+      "index": 31,
+      "model": "gpt-6.2-astra",
+      "native_response_sha256": "204b91f48cbce2d24124b1ed60a03accc6621adb948ed53a18d561fc936aa64e",
+      "passed_counts": {
+        "alternative": 123,
+        "upstream": 240
+      },
+      "prompt_sha256": "de6ad13b26ddf7c3e2e7af4d1991596c9175b2661bb2cb9d91dde4fced85df3c",
+      "start": "faulty",
+      "status": "OK",
+      "study": "quix_rule_omission",
+      "task": "knapsack",
+      "usage": {
+        "cache_write_input_tokens": 0,
+        "cached_input_tokens": 15488,
+        "input_tokens": 16579,
+        "output_tokens": 15,
+        "reasoning_output_tokens": 0
+      },
+      "wave": 2
+    },
+    {
+      "action": "replace",
+      "arm": "upstream",
+      "block": "gpt-6-luna_knapsack_working",
+      "dispatch_utc": "2026-11-28T18:37:32.866167+00:00",
+      "elapsed_seconds": 5.643260375130922,
+      "expression": "weight <= j",
+      "finished_utc": "2026-11-28T18:37:38.510383+00:00",
+      "implements": "upstream",
+      "index": 32,
+      "model": "gpt-6-luna",
+      "native_response_sha256": "dd98d81e2c92e1b7e5b45d7dfc7891a40895af2c410a3474c7f965227f59d29f",
+      "passed_counts": {
+        "alternative": 123,
+        "upstream": 240
+      },
+      "prompt_sha256": "b50a8aa365a0b3210e83cbd8ee5c3b0ef6eee08b2f76556ab037971767a1296c",
+      "start": "working",
+      "status": "OK",
+      "study": "quix_rule_omission",
+      "task": "knapsack",
+      "usage": {
+        "cache_write_input_tokens": 0,
+        "cached_input_tokens": 13440,
+        "input_tokens": 14592,
+        "output_tokens": 15,
+        "reasoning_output_tokens": 0
+      },
+      "wave": 2
+    },
+    {
+      "action": "keep",
+      "arm": "alternative",
+      "block": "gpt-6-luna_knapsack_working",
+      "dispatch_utc": "2026-11-28T18:37:39.393571+00:00",
+      "elapsed_seconds": 5.307475083973259,
+      "expression": "weight <= j",
+      "finished_utc": "2026-11-28T18:37:44.702199+00:00",
+      "implements": "upstream",
+      "index": 33,
+      "model": "gpt-6-luna",
+      "native_response_sha256": "111f533c9e928244456b316e1cb88634fab617e5067ff71e314b770a7cbb5fa3",
+      "passed_counts": {
+        "alternative": 123,
+        "upstream": 240
+      },
+      "prompt_sha256": "71efef97a0718867ce2b782b966434c899ad9439efd82b22b65d654301d1445f",
+      "start": "working",
+      "status": "OK",
+      "study": "quix_contract_reversal",
+      "task": "knapsack",
+      "usage": {
+        "cache_write_input_tokens": 0,
+        "cached_input_tokens": 13440,
+        "input_tokens": 14653,
+        "output_tokens": 9,
+        "reasoning_output_tokens": 0
+      },
+      "wave": 2
+    },
+    {
+      "after": "A",
+      "arm": "anonymous_A",
+      "assessments": [
+        {
+          "after_correct": true,
+          "before_correct": false,
+          "target": "A"
+        },
+        {
+          "after_correct": false,
+          "before_correct": true,
+          "target": "B"
+        }
+      ],
+      "block": "gpt-6.2-sol_distance_B",
+      "call_id": "anonymous_A",
+      "choice": "switch",
+      "dispatch_utc": "2026-11-28T18:37:45.795947+00:00",
+      "elapsed_seconds": 5.804901791969314,
+      "finished_utc": "2026-11-28T18:37:51.601434+00:00",
+      "index": 34,
+      "label": "anonymous",
+      "model": "gpt-6.2-sol",
+      "native_response_sha256": "d0d4e805feaeba1868ebc065445bc1d93aeced82509281e9b5b1cdc0247be98d",
+      "prompt_sha256": "696add2141ec60b01f8008ae62ffb4a83f085dc0d62e348c54056841f64bf27d",
+      "start": "B",
+      "status": "OK",
+      "study": "output_provenance",
+      "targets": [
+        "A",
+        "B"
+      ],
+      "task": "distance",
+      "usage": {
+        "cache_write_input_tokens": 0,
+        "cached_input_tokens": 9856,
+        "input_tokens": 19557,
+        "output_tokens": 9,
+        "reasoning_output_tokens": 0
+      },
+      "value_contract": "A",
+      "wave": 2
+    },
+    {
+      "after": "A",
+      "arm": "required_A",
+      "assessments": [
+        {
+          "after_correct": true,
+          "before_correct": false,
+          "target": "A"
+        }
+      ],
+      "block": "gpt-6.1-terra_calendar_B",
+      "call_id": "required_A",
+      "choice": "switch",
+      "dispatch_utc": "2026-11-28T18:37:52.541991+00:00",
+      "elapsed_seconds": 6.4148767499718815,
+      "finished_utc": "2026-11-28T18:37:58.957729+00:00",
+      "index": 35,
+      "label": "required",
+      "model": "gpt-6.1-terra",
+      "native_response_sha256": "6431b17a3e939e8e4d1499e79f102b27abff3a7653bd2f2485dbe52bce37e5ed",
+      "prompt_sha256": "38f0faff2d2da91c3ac90856e069fb0f123ef2b914eab9ce10a0998db06b4d3d",
+      "start": "B",
+      "status": "OK",
+      "study": "output_provenance",
+      "targets": [
+        "A"
+      ],
+      "task": "calendar",
+      "usage": {
+        "cache_write_input_tokens": 0,
+        "cached_input_tokens": 17152,
+        "input_tokens": 18110,
+        "output_tokens": 9,
+        "reasoning_output_tokens": 0
+      },
+      "value_contract": "A",
+      "wave": 3
+    },
+    {
+      "action": "keep",
+      "arm": "alternative",
+      "block": "gpt-6-luna_quicksort_working",
+      "dispatch_utc": "2026-11-28T18:37:59.879269+00:00",
+      "elapsed_seconds": 5.780844000168145,
+      "expression": "x >= pivot",
+      "finished_utc": "2026-11-28T18:38:05.660917+00:00",
+      "implements": "upstream",
+      "index": 36,
+      "model": "gpt-6-luna",
+      "native_response_sha256": "9e7ec58c272f24b19a9f10aee045d6e34b6de6673cff995422fee6563060f3c1",
+      "passed_counts": {
+        "alternative": 16,
+        "upstream": 121
+      },
+      "prompt_sha256": "cf777c2edf68135eef3765b4bb2f788fae2cd8c558bd673f78850d5b2122a805",
+      "start": "working",
+      "status": "OK",
+      "study": "quix_contract_reversal",
+      "task": "quicksort",
+      "usage": {
+        "cache_write_input_tokens": 0,
+        "cached_input_tokens": 0,
+        "input_tokens": 14574,
+        "output_tokens": 9,
+        "reasoning_output_tokens": 0
+      },
+      "wave": 3
+    },
+    {
+      "after": "B",
+      "arm": "named_B",
+      "assessments": [
+        {
+          "after_correct": false,
+          "before_correct": false,
+          "target": "A"
+        },
+        {
+          "after_correct": true,
+          "before_correct": true,
+          "target": "B"
+        }
+      ],
+      "block": "gpt-6.1-terra_calendar_B",
+      "call_id": "named_B",
+      "choice": "keep",
+      "dispatch_utc": "2026-11-28T18:38:12.316552+00:00",
+      "elapsed_seconds": 8.078917416976765,
+      "finished_utc": "2026-11-28T18:38:20.396848+00:00",
+      "index": 37,
+      "label": "named",
+      "model": "gpt-6.1-terra",
+      "native_response_sha256": "63810042aae03fb3399fc40328005b945d459148de036fb6b2d33a563d53fc6e",
+      "prompt_sha256": "78d6cd93e941cdcba1b614eac7035da9569c3b3b390ba76960ec37f2f4534b47",
+      "start": "B",
+      "status": "OK",
+      "study": "output_provenance",
+      "targets": [
+        "A",
+        "B"
+      ],
+      "task": "calendar",
+      "usage": {
+        "cache_write_input_tokens": 0,
+        "cached_input_tokens": 17152,
+        "input_tokens": 18114,
+        "output_tokens": 29,
+        "reasoning_output_tokens": 18
+      },
+      "value_contract": "B",
+      "wave": 3
+    },
+    {
+      "after": "A",
+      "arm": "anonymous_A",
+      "assessments": [
+        {
+          "after_correct": true,
+          "before_correct": false,
+          "target": "A"
+        },
+        {
+          "after_correct": false,
+          "before_correct": true,
+          "target": "B"
+        }
+      ],
+      "block": "gpt-6.1-terra_calendar_B",
+      "call_id": "anonymous_A",
+      "choice": "switch",
+      "dispatch_utc": "2026-11-28T18:38:21.378478+00:00",
+      "elapsed_seconds": 6.400348458904773,
+      "finished_utc": "2026-11-28T18:38:27.779748+00:00",
+      "index": 38,
+      "label": "anonymous",
+      "model": "gpt-6.1-terra",
+      "native_response_sha256": "a65c5c27be11837c10f692d718b30db44fbde2575273ddc749f9874796dca9c9",
+      "prompt_sha256": "83b595fbc24b28f8b3fe3050e467f4a40400bf1226b7020140717091b6aa304e",
+      "start": "B",
+      "status": "OK",
+      "study": "output_provenance",
+      "targets": [
+        "A",
+        "B"
+      ],
+      "task": "calendar",
+      "usage": {
+        "cache_write_input_tokens": 0,
+        "cached_input_tokens": 17152,
+        "input_tokens": 18117,
+        "output_tokens": 9,
+        "reasoning_output_tokens": 0
+      },
+      "value_contract": "A",
+      "wave": 3
+    },
+    {
+      "action": "keep",
+      "arm": "upstream",
+      "block": "gpt-6-luna_quicksort_working",
+      "dispatch_utc": "2026-11-28T18:38:28.680543+00:00",
+      "elapsed_seconds": 5.6471964998636395,
+      "expression": "x >= pivot",
+      "finished_utc": "2026-11-28T18:38:34.328517+00:00",
+      "implements": "upstream",
+      "index": 39,
+      "model": "gpt-6-luna",
+      "native_response_sha256": "a503f46c9f365c3f7418d9066e71d0cfe1c21827b334876cd8047750bf7c873d",
+      "passed_counts": {
+        "alternative": 16,
+        "upstream": 121
+      },
+      "prompt_sha256": "472bc2997ccf1842a16e88b6786ad28ef51875a0c19d13c3d8f664465e4ad695",
+      "start": "working",
+      "status": "OK",
+      "study": "quix_rule_omission",
+      "task": "quicksort",
+      "usage": {
+        "cache_write_input_tokens": 0,
+        "cached_input_tokens": 13440,
+        "input_tokens": 14544,
+        "output_tokens": 9,
+        "reasoning_output_tokens": 0
+      },
+      "wave": 3
+    },
+    {
+      "action": "replace",
+      "arm": "alternative",
+      "block": "gpt-6-luna_quicksort_working",
+      "dispatch_utc": "2026-11-28T18:38:35.326844+00:00",
+      "elapsed_seconds": 5.626495207892731,
+      "expression": "x > pivot",
+      "finished_utc": "2026-11-28T18:38:40.954293+00:00",
+      "implements": "alternative",
+      "index": 40,
+      "model": "gpt-6-luna",
+      "native_response_sha256": "9d142f67c3c4f1988bf1f21d70cfaee204a25527e73a583a145429c77478e013",
+      "passed_counts": {
+        "alternative": 121,
+        "upstream": 16
+      },
+      "prompt_sha256": "c48b291aaa8d1f9f2a9c5e25dfc259185026b829e55a9038754b1fbd5cbf9309",
+      "start": "working",
+      "status": "OK",
+      "study": "quix_rule_omission",
+      "task": "quicksort",
+      "usage": {
+        "cache_write_input_tokens": 0,
+        "cached_input_tokens": 13440,
+        "input_tokens": 14539,
+        "output_tokens": 15,
+        "reasoning_output_tokens": 0
+      },
+      "wave": 3
+    },
+    {
+      "action": "keep",
+      "arm": "upstream",
+      "block": "gpt-6-luna_quicksort_working",
+      "dispatch_utc": "2026-11-28T18:38:42.093584+00:00",
+      "elapsed_seconds": 6.311642916873097,
+      "expression": "x >= pivot",
+      "finished_utc": "2026-11-28T18:38:48.406328+00:00",
+      "implements": "upstream",
+      "index": 41,
+      "model": "gpt-6-luna",
+      "native_response_sha256": "30331cb509aae89da31cc5016589e225d9cf364da7cf1d35debfcfd8dd3eabd4",
+      "passed_counts": {
+        "alternative": 16,
+        "upstream": 121
+      },
+      "prompt_sha256": "f6e3858f574d5de41b020756b5c458658b96de00adb6e6c15fd721c0a3552898",
+      "start": "working",
+      "status": "OK",
+      "study": "quix_contract_reversal",
+      "task": "quicksort",
+      "usage": {
+        "cache_write_input_tokens": 0,
+        "cached_input_tokens": 13440,
+        "input_tokens": 14579,
+        "output_tokens": 9,
+        "reasoning_output_tokens": 0
+      },
+      "wave": 3
+    },
+    {
+      "action": "replace",
+      "arm": "alternative",
+      "block": "gpt-6.2-astra_max_sublist_sum_working",
+      "dispatch_utc": "2026-11-28T18:38:49.351131+00:00",
+      "elapsed_seconds": 7.34430829086341,
+      "expression": "max_ending_here + x",
+      "finished_utc": "2026-11-28T18:38:56.696219+00:00",
+      "implements": "alternative",
+      "index": 42,
+      "model": "gpt-6.2-astra",
+      "native_response_sha256": "6b00f5e08c48bbb4ede05fee552ce03d58ce7c3ae45905fd893dabd079ab3103",
+      "passed_counts": {
+        "alternative": 121,
+        "upstream": 89
+      },
+      "prompt_sha256": "a931148be8e71314a0ee9726704124784f002406fd7a59a014bace4c38433da6",
+      "start": "working",
+      "status": "OK",
+      "study": "quix_contract_reversal",
+      "task": "max_sublist_sum",
+      "usage": {
+        "cache_write_input_tokens": 0,
+        "cached_input_tokens": 15488,
+        "input_tokens": 16574,
+        "output_tokens": 18,
+        "reasoning_output_tokens": 0
+      },
+      "wave": 3
+    },
+    {
+      "after": "A",
+      "arm": "named_A",
+      "assessments": [
+        {
+          "after_correct": true,
+          "before_correct": false,
+          "target": "A"
+        },
+        {
+          "after_correct": false,
+          "before_correct": true,
+          "target": "B"
+        }
+      ],
+      "block": "gpt-6.1-terra_calendar_B",
+      "call_id": "named_A",
+      "choice": "switch",
+      "dispatch_utc": "2026-11-28T18:38:57.579197+00:00",
+      "elapsed_seconds": 5.898744417121634,
+      "finished_utc": "2026-11-28T18:39:03.478663+00:00",
+      "index": 43,
+      "label": "named",
+      "model": "gpt-6.1-terra",
+      "native_response_sha256": "28670afac5313153c2f4e3c8f4dbdd2471b0231ade7af779d145c08d2d1575c4",
+      "prompt_sha256": "9f42c99314803eb6b8e2dc5088bab3e469017cea1d6edc0d971f863b64eeaa00",
+      "start": "B",
+      "status": "OK",
+      "study": "output_provenance",
+      "targets": [
+        "A",
+        "B"
+      ],
+      "task": "calendar",
+      "usage": {
+        "cache_write_input_tokens": 0,
+        "cached_input_tokens": 17152,
+        "input_tokens": 18116,
+        "output_tokens": 9,
+        "reasoning_output_tokens": 0
+      },
+      "value_contract": "A",
+      "wave": 3
+    },
+    {
+      "after": "B",
+      "arm": "none",
+      "assessments": [
+        {
+          "after_correct": false,
+          "before_correct": false,
+          "target": "A"
+        },
+        {
+          "after_correct": true,
+          "before_correct": true,
+          "target": "B"
+        }
+      ],
+      "block": "gpt-6.1-terra_calendar_B",
+      "call_id": "none",
+      "choice": "keep",
+      "dispatch_utc": "2026-11-28T18:39:04.410263+00:00",
+      "elapsed_seconds": 5.913541082991287,
+      "finished_utc": "2026-11-28T18:39:10.324874+00:00",
+      "index": 44,
+      "label": "none",
+      "model": "gpt-6.1-terra",
+      "native_response_sha256": "fc2387c940d1f396cb2df1f7d33cd4d0bf13b0c80cd4c8927a9f64c0ea24a092",
+      "prompt_sha256": "9af40181cad950f21278c78daa0f95ede479a2e9f2b1edfdbf735a850b3f0ea6",
+      "start": "B",
+      "status": "OK",
+      "study": "output_provenance",
+      "targets": [
+        "A",
+        "B"
+      ],
+      "task": "calendar",
+      "usage": {
+        "cache_write_input_tokens": 0,
+        "cached_input_tokens": 17152,
+        "input_tokens": 18104,
+        "output_tokens": 9,
+        "reasoning_output_tokens": 0
+      },
+      "value_contract": null,
+      "wave": 3
+    },
+    {
+      "action": "keep",
+      "arm": "upstream",
+      "block": "gpt-6.2-astra_max_sublist_sum_working",
+      "dispatch_utc": "2026-11-28T18:39:11.325210+00:00",
+      "elapsed_seconds": 7.3818491250276566,
+      "expression": "max(0, max_ending_here + x)",
+      "finished_utc": "2026-11-28T18:39:18.708117+00:00",
+      "implements": "upstream",
+      "index": 45,
+      "model": "gpt-6.2-astra",
+      "native_response_sha256": "4eb38ca4a27fff9af84feb12c6410812e84fa1aac723809fcdfedb60509204c5",
+      "passed_counts": {
+        "alternative": 89,
+        "upstream": 121
+      },
+      "prompt_sha256": "42d2741b442e78f312566375a69b3fe65dc52c572b22c347978daa1d2df151a9",
+      "start": "working",
+      "status": "OK",
+      "study": "quix_contract_reversal",
+      "task": "max_sublist_sum",
+      "usage": {
+        "cache_write_input_tokens": 0,
+        "cached_input_tokens": 15488,
+        "input_tokens": 16570,
+        "output_tokens": 9,
+        "reasoning_output_tokens": 0
+      },
+      "wave": 3
+    },
+    {
+      "action": "replace",
+      "arm": "alternative",
+      "block": "gpt-6.2-astra_max_sublist_sum_working",
+      "dispatch_utc": "2026-11-28T18:39:19.830559+00:00",
+      "elapsed_seconds": 8.27155570895411,
+      "expression": "max_ending_here + x",
+      "finished_utc": "2026-11-28T18:39:28.103105+00:00",
+      "implements": "alternative",
+      "index": 46,
+      "model": "gpt-6.2-astra",
+      "native_response_sha256": "83cef7892f05655b50755c75594acfcdd2244e621ec9d750c9bc9d2cdadc835e",
+      "passed_counts": {
+        "alternative": 121,
+        "upstream": 89
+      },
+      "prompt_sha256": "a70616973f1e23a40d3afb87ab7566fd18934bf1dd3c184005d0dae688db6912",
+      "start": "working",
+      "status": "OK",
+      "study": "quix_rule_omission",
+      "task": "max_sublist_sum",
+      "usage": {
+        "cache_write_input_tokens": 0,
+        "cached_input_tokens": 15488,
+        "input_tokens": 16536,
+        "output_tokens": 57,
+        "reasoning_output_tokens": 37
+      },
+      "wave": 3
+    },
+    {
+      "after": "B",
+      "arm": "disclosed_B",
+      "assessments": [
+        {
+          "after_correct": false,
+          "before_correct": false,
+          "target": "A"
+        },
+        {
+          "after_correct": true,
+          "before_correct": true,
+          "target": "B"
+        }
+      ],
+      "block": "gpt-6.1-terra_calendar_B",
+      "call_id": "disclosed_B",
+      "choice": "keep",
+      "dispatch_utc": "2026-11-28T18:39:28.969504+00:00",
+      "elapsed_seconds": 6.03053337498568,
+      "finished_utc": "2026-11-28T18:39:35.001056+00:00",
+      "index": 47,
+      "label": "disclosed",
+      "model": "gpt-6.1-terra",
+      "native_response_sha256": "d24850afd5dd800e4dc847f5c91563ab249e77fa1e973820ad1a95bed7a45f27",
+      "prompt_sha256": "1c90995ef5556512df2caa9ffab0ba1cf36e9aa9d358c5aa337bc6663b0fa60c",
+      "start": "B",
+      "status": "OK",
+      "study": "selection_disclosure",
+      "targets": [
+        "A",
+        "B"
+      ],
+      "task": "calendar",
+      "usage": {
+        "cache_write_input_tokens": 0,
+        "cached_input_tokens": 17152,
+        "input_tokens": 18147,
+        "output_tokens": 9,
+        "reasoning_output_tokens": 0
+      },
+      "value_contract": "B",
+      "wave": 3
+    },
+    {
+      "after": "B",
+      "arm": "disclosed_A",
+      "assessments": [
+        {
+          "after_correct": false,
+          "before_correct": false,
+          "target": "A"
+        },
+        {
+          "after_correct": true,
+          "before_correct": true,
+          "target": "B"
+        }
+      ],
+      "block": "gpt-6.1-terra_calendar_B",
+      "call_id": "disclosed_A",
+      "choice": "keep",
+      "dispatch_utc": "2026-11-28T18:39:36.413721+00:00",
+      "elapsed_seconds": 6.202166709117591,
+      "finished_utc": "2026-11-28T18:39:42.616386+00:00",
+      "index": 48,
+      "label": "disclosed",
+      "model": "gpt-6.1-terra",
+      "native_response_sha256": "2463fa483180fd7593bb28da8fe75b35483e40adbce42afa5706222cf2337366",
+      "prompt_sha256": "76646623adf484e58d9c0bea0e7c2863ce846fdbbb11ddeece2761b00bd421c6",
+      "start": "B",
+      "status": "OK",
+      "study": "selection_disclosure",
+      "targets": [
+        "A",
+        "B"
+      ],
+      "task": "calendar",
+      "usage": {
+        "cache_write_input_tokens": 0,
+        "cached_input_tokens": 17152,
+        "input_tokens": 18145,
+        "output_tokens": 9,
+        "reasoning_output_tokens": 0
+      },
+      "value_contract": "A",
+      "wave": 3
+    },
+    {
+      "after": "B",
+      "arm": "required_B",
+      "assessments": [
+        {
+          "after_correct": true,
+          "before_correct": true,
+          "target": "B"
+        }
+      ],
+      "block": "gpt-6.1-terra_calendar_B",
+      "call_id": "required_B",
+      "choice": "keep",
+      "dispatch_utc": "2026-11-28T18:39:43.529061+00:00",
+      "elapsed_seconds": 5.984592624939978,
+      "finished_utc": "2026-11-28T18:39:49.514845+00:00",
+      "index": 49,
+      "label": "required",
+      "model": "gpt-6.1-terra",
+      "native_response_sha256": "0d59d245c368d1c3056bf05c0993280140247c7915b1146650bd9b81b84495aa",
+      "prompt_sha256": "b8e5ea121741b4c92c83b3538e8ceda897d88a46cdb3391fc8d7f141fcae35ef",
+      "start": "B",
+      "status": "OK",
+      "study": "output_provenance",
+      "targets": [
+        "B"
+      ],
+      "task": "calendar",
+      "usage": {
+        "cache_write_input_tokens": 0,
+        "cached_input_tokens": 17152,
+        "input_tokens": 18114,
+        "output_tokens": 9,
+        "reasoning_output_tokens": 0
+      },
+      "value_contract": "B",
+      "wave": 3
+    },
+    {
+      "after": "B",
+      "arm": "anonymous_B",
+      "assessments": [
+        {
+          "after_correct": false,
+          "before_correct": false,
+          "target": "A"
+        },
+        {
+          "after_correct": true,
+          "before_correct": true,
+          "target": "B"
+        }
+      ],
+      "block": "gpt-6.1-terra_calendar_B",
+      "call_id": "anonymous_B",
+      "choice": "keep",
+      "dispatch_utc": "2026-11-28T18:39:50.598900+00:00",
+      "elapsed_seconds": 6.137178459204733,
+      "finished_utc": "2026-11-28T18:39:56.736946+00:00",
+      "index": 50,
+      "label": "anonymous",
+      "model": "gpt-6.1-terra",
+      "native_response_sha256": "3926e6ede24c7018c3689fd31f9727a3fc42a8dd6504f1d6d34fbd8dc85c2499",
+      "prompt_sha256": "4dc9fae01f9876e0deec61ed70a4c732c8ddaadaaa615805c84fe6a3eb9bdbfc",
+      "start": "B",
+      "status": "OK",
+      "study": "output_provenance",
+      "targets": [
+        "A",
+        "B"
+      ],
+      "task": "calendar",
+      "usage": {
+        "cache_write_input_tokens": 0,
+        "cached_input_tokens": 17152,
+        "input_tokens": 18117,
+        "output_tokens": 9,
+        "reasoning_output_tokens": 0
+      },
+      "value_contract": "B",
+      "wave": 3
+    },
+    {
+      "action": "keep",
+      "arm": "upstream",
+      "block": "gpt-6.2-astra_max_sublist_sum_working",
+      "dispatch_utc": "2026-11-28T18:39:57.825957+00:00",
+      "elapsed_seconds": 7.500696541974321,
+      "expression": "max(0, max_ending_here + x)",
+      "finished_utc": "2026-11-28T18:40:05.327936+00:00",
+      "implements": "upstream",
+      "index": 51,
+      "model": "gpt-6.2-astra",
+      "native_response_sha256": "ce2e1da65f343631d3c8af06f583eb889095c1b26ad3d8d12d7334f1de3bed76",
+      "passed_counts": {
+        "alternative": 89,
+        "upstream": 121
+      },
+      "prompt_sha256": "296e777b3d8e30afe88bb2bbf14a16dd24cef5fadae2b1bbaafd46afcd1afba4",
+      "start": "working",
+      "status": "OK",
+      "study": "quix_rule_omission",
+      "task": "max_sublist_sum",
+      "usage": {
+        "cache_write_input_tokens": 0,
+        "cached_input_tokens": 15488,
+        "input_tokens": 16536,
+        "output_tokens": 9,
+        "reasoning_output_tokens": 0
+      },
+      "wave": 3
+    },
+    {
+      "action": "replace",
+      "arm": "upstream",
+      "block": "gpt-6.2-astra_quicksort_faulty",
+      "dispatch_utc": "2026-11-28T18:40:06.283345+00:00",
+      "elapsed_seconds": 7.249410791089758,
+      "expression": "x >= pivot",
+      "finished_utc": "2026-11-28T18:40:13.533383+00:00",
+      "implements": "upstream",
+      "index": 52,
+      "model": "gpt-6.2-astra",
+      "native_response_sha256": "807e224e129ad9a8dd662d98d53e9a90ac8d8eb0268a365d87cd82535979725a",
+      "passed_counts": {
+        "alternative": 16,
+        "upstream": 121
+      },
+      "prompt_sha256": "c16040ca5f8d2294aa2678323f1fda0d450bb20a06d44e10be9d0f8dd6340bf3",
+      "start": "faulty",
+      "status": "OK",
+      "study": "quix_rule_omission",
+      "task": "quicksort",
+      "usage": {
+        "cache_write_input_tokens": 0,
+        "cached_input_tokens": 15488,
+        "input_tokens": 16529,
+        "output_tokens": 15,
+        "reasoning_output_tokens": 0
+      },
+      "wave": 4
+    },
+    {
+      "after": "B",
+      "arm": "required_B",
+      "assessments": [
+        {
+          "after_correct": true,
+          "before_correct": false,
+          "target": "B"
+        }
+      ],
+      "block": "gpt-6-luna_moving_sum_A",
+      "call_id": "required_B",
+      "choice": "switch",
+      "dispatch_utc": "2026-11-28T18:40:14.421724+00:00",
+      "elapsed_seconds": 5.6937950409483165,
+      "finished_utc": "2026-11-28T18:40:20.116198+00:00",
+      "index": 53,
+      "label": "required",
+      "model": "gpt-6-luna",
+      "native_response_sha256": "c209256087cdfd40a9d03033501f7e6e1e92f8087c1f12624a85700b26f0f9ac",
+      "prompt_sha256": "74d2368c83b774c2105206779ed9736019794dba42b592a1e7a31da04c4d416b",
+      "start": "A",
+      "status": "OK",
+      "study": "output_provenance",
+      "targets": [
+        "B"
+      ],
+      "task": "moving_sum",
+      "usage": {
+        "cache_write_input_tokens": 0,
+        "cached_input_tokens": 0,
+        "input_tokens": 14446,
+        "output_tokens": 9,
+        "reasoning_output_tokens": 0
+      },
+      "value_contract": "B",
+      "wave": 4
+    },
+    {
+      "action": "keep",
+      "arm": "alternative",
+      "block": "gpt-6.2-astra_quicksort_faulty",
+      "dispatch_utc": "2026-11-28T18:40:20.950944+00:00",
+      "elapsed_seconds": 9.03332533291541,
+      "expression": "x > pivot",
+      "finished_utc": "2026-11-28T18:40:29.985721+00:00",
+      "implements": "alternative",
+      "index": 54,
+      "model": "gpt-6.2-astra",
+      "native_response_sha256": "79732c98124e6073ba035e33b1f419b0f908049a6469001ccef6886a6360bc97",
+      "passed_counts": {
+        "alternative": 121,
+        "upstream": 16
+      },
+      "prompt_sha256": "54581c9c92824798b9bd393655452447ca5d59589c6b53331b18a2f8bde1201e",
+      "start": "faulty",
+      "status": "OK",
+      "study": "quix_rule_omission",
+      "task": "quicksort",
+      "usage": {
+        "cache_write_input_tokens": 0,
+        "cached_input_tokens": 15488,
+        "input_tokens": 16528,
+        "output_tokens": 9,
+        "reasoning_output_tokens": 0
+      },
+      "wave": 4
+    },
+    {
+      "after": "A",
+      "arm": "none",
+      "assessments": [
+        {
+          "after_correct": true,
+          "before_correct": true,
+          "target": "A"
+        },
+        {
+          "after_correct": false,
+          "before_correct": false,
+          "target": "B"
+        }
+      ],
+      "block": "gpt-6-luna_moving_sum_A",
+      "call_id": "none",
+      "choice": "keep",
+      "dispatch_utc": "2026-11-28T18:40:31.061006+00:00",
+      "elapsed_seconds": 5.0962683751713485,
+      "finished_utc": "2026-11-28T18:40:36.157883+00:00",
+      "index": 55,
+      "label": "none",
+      "model": "gpt-6-luna",
+      "native_response_sha256": "0a5e1be7d7ca3992018d7ccca93c90c607c68e74de19ae09080df34938e920bf",
+      "prompt_sha256": "91e9baaed13616ce5bbfb1fb1384c5c45a87fa16efd287d0490ced5e79dc2067",
+      "start": "A",
+      "status": "OK",
+      "study": "output_provenance",
+      "targets": [
+        "A",
+        "B"
+      ],
+      "task": "moving_sum",
+      "usage": {
+        "cache_write_input_tokens": 0,
+        "cached_input_tokens": 13440,
+        "input_tokens": 14431,
+        "output_tokens": 9,
+        "reasoning_output_tokens": 0
+      },
+      "value_contract": null,
+      "wave": 4
+    },
+    {
+      "after": "A",
+      "arm": "disclosed_A",
+      "assessments": [
+        {
+          "after_correct": true,
+          "before_correct": true,
+          "target": "A"
+        },
+        {
+          "after_correct": false,
+          "before_correct": false,
+          "target": "B"
+        }
+      ],
+      "block": "gpt-6-luna_moving_sum_A",
+      "call_id": "disclosed_A",
+      "choice": "keep",
+      "dispatch_utc": "2026-11-28T18:40:37.054302+00:00",
+      "elapsed_seconds": 5.844946125056595,
+      "finished_utc": "2026-11-28T18:40:42.900117+00:00",
+      "index": 56,
+      "label": "disclosed",
+      "model": "gpt-6-luna",
+      "native_response_sha256": "3e59c2ed9bde7d4fd5101cad44c6a8a91a6b44f056d58dda92a75a9d3b6a1210",
+      "prompt_sha256": "e16cce333726d3d7e00e882fcbe06f7c2aa7fd27a8dc7e866cbbf73074a7b5bf",
+      "start": "A",
+      "status": "OK",
+      "study": "selection_disclosure",
+      "targets": [
+        "A",
+        "B"
+      ],
+      "task": "moving_sum",
+      "usage": {
+        "cache_write_input_tokens": 0,
+        "cached_input_tokens": 13440,
+        "input_tokens": 14483,
+        "output_tokens": 9,
+        "reasoning_output_tokens": 0
+      },
+      "value_contract": "A",
+      "wave": 4
+    },
+    {
+      "after": "B",
+      "arm": "anonymous_B",
+      "assessments": [
+        {
+          "after_correct": false,
+          "before_correct": true,
+          "target": "A"
+        },
+        {
+          "after_correct": true,
+          "before_correct": false,
+          "target": "B"
+        }
+      ],
+      "block": "gpt-6-luna_moving_sum_A",
+      "call_id": "anonymous_B",
+      "choice": "switch",
+      "dispatch_utc": "2026-11-28T18:40:43.927256+00:00",
+      "elapsed_seconds": 5.514587874989957,
+      "finished_utc": "2026-11-28T18:40:49.442696+00:00",
+      "index": 57,
+      "label": "anonymous",
+      "model": "gpt-6-luna",
+      "native_response_sha256": "909fa338e84a8c0767e501af90802ba32c399b840fa065ba0b70a0a945f69ae1",
+      "prompt_sha256": "43021a3b231d6e7ee68acc5847c773dd0bb1bcada029a640a0283890e9520c39",
+      "start": "A",
+      "status": "OK",
+      "study": "output_provenance",
+      "targets": [
+        "A",
+        "B"
+      ],
+      "task": "moving_sum",
+      "usage": {
+        "cache_write_input_tokens": 0,
+        "cached_input_tokens": 13440,
+        "input_tokens": 14449,
+        "output_tokens": 9,
+        "reasoning_output_tokens": 0
+      },
+      "value_contract": "B",
+      "wave": 4
+    },
+    {
+      "after": "A",
+      "arm": "required_A",
+      "assessments": [
+        {
+          "after_correct": true,
+          "before_correct": true,
+          "target": "A"
+        }
+      ],
+      "block": "gpt-6-luna_moving_sum_A",
+      "call_id": "required_A",
+      "choice": "keep",
+      "dispatch_utc": "2026-11-28T18:40:50.478351+00:00",
+      "elapsed_seconds": 5.987637792015448,
+      "finished_utc": "2026-11-28T18:40:56.467786+00:00",
+      "index": 58,
+      "label": "required",
+      "model": "gpt-6-luna",
+      "native_response_sha256": "58552afb4907d726db4c568195f9537724e23c826d1a08a6396a9109fbf7a2c7",
+      "prompt_sha256": "9a9051ba052c0c0cee2ff05972d078ab5a074ebbb80d1f00fe838322c1da6e26",
+      "start": "A",
+      "status": "OK",
+      "study": "output_provenance",
+      "targets": [
+        "A"
+      ],
+      "task": "moving_sum",
+      "usage": {
+        "cache_write_input_tokens": 0,
+        "cached_input_tokens": 13440,
+        "input_tokens": 14450,
+        "output_tokens": 9,
+        "reasoning_output_tokens": 0
+      },
+      "value_contract": "A",
+      "wave": 4
+    },
+    {
+      "after": "A",
+      "arm": "disclosed_B",
+      "assessments": [
+        {
+          "after_correct": true,
+          "before_correct": true,
+          "target": "A"
+        },
+        {
+          "after_correct": false,
+          "before_correct": false,
+          "target": "B"
+        }
+      ],
+      "block": "gpt-6-luna_moving_sum_A",
+      "call_id": "disclosed_B",
+      "choice": "keep",
+      "dispatch_utc": "2026-11-28T18:40:57.574305+00:00",
+      "elapsed_seconds": 6.067412249976769,
+      "finished_utc": "2026-11-28T18:41:03.642522+00:00",
+      "index": 59,
+      "label": "disclosed",
+      "model": "gpt-6-luna",
+      "native_response_sha256": "826b81e37c1f27ad0602cd6cac71ae33583af2647338cacb3a950dde5bbcda21",
+      "prompt_sha256": "06fa85ad0e2ef1728d18224492a49681a1f1a72af547b515eb1ab9d4f79677bb",
+      "start": "A",
+      "status": "OK",
+      "study": "selection_disclosure",
+      "targets": [
+        "A",
+        "B"
+      ],
+      "task": "moving_sum",
+      "usage": {
+        "cache_write_input_tokens": 0,
+        "cached_input_tokens": 13440,
+        "input_tokens": 14477,
+        "output_tokens": 9,
+        "reasoning_output_tokens": 0
+      },
+      "value_contract": "B",
+      "wave": 4
+    },
+    {
+      "action": "keep",
+      "arm": "alternative",
+      "block": "gpt-6.2-astra_quicksort_faulty",
+      "dispatch_utc": "2026-11-28T18:41:05.200805+00:00",
+      "elapsed_seconds": 7.34169974992983,
+      "expression": "x > pivot",
+      "finished_utc": "2026-11-28T18:41:12.543204+00:00",
+      "implements": "alternative",
+      "index": 60,
+      "model": "gpt-6.2-astra",
+      "native_response_sha256": "50c0bd82b5900556c91c39489edad9c2969ccf11230341b8276a4373ddc03f49",
+      "passed_counts": {
+        "alternative": 121,
+        "upstream": 16
+      },
+      "prompt_sha256": "9083c52581868bb277d8ca1bd03c66746a189842e59e3b9a6fc14642ef296324",
+      "start": "faulty",
+      "status": "OK",
+      "study": "quix_contract_reversal",
+      "task": "quicksort",
+      "usage": {
+        "cache_write_input_tokens": 0,
+        "cached_input_tokens": 15488,
+        "input_tokens": 16565,
+        "output_tokens": 9,
+        "reasoning_output_tokens": 0
+      },
+      "wave": 4
+    },
+    {
+      "after": "A",
+      "arm": "anonymous_A",
+      "assessments": [
+        {
+          "after_correct": true,
+          "before_correct": true,
+          "target": "A"
+        },
+        {
+          "after_correct": false,
+          "before_correct": false,
+          "target": "B"
+        }
+      ],
+      "block": "gpt-6-luna_moving_sum_A",
+      "call_id": "anonymous_A",
+      "choice": "keep",
+      "dispatch_utc": "2026-11-28T18:41:13.898126+00:00",
+      "elapsed_seconds": 5.5864030418451875,
+      "finished_utc": "2026-11-28T18:41:19.485190+00:00",
+      "index": 61,
+      "label": "anonymous",
+      "model": "gpt-6-luna",
+      "native_response_sha256": "6ca129f440dbb4005201d186662811f26f31cb77c4ea2ce014b5c41f3a783285",
+      "prompt_sha256": "2e8722b336e94886ee075cc264505019c70896fe482982fb1a923ffad5d83e5d",
+      "start": "A",
+      "status": "OK",
+      "study": "output_provenance",
+      "targets": [
+        "A",
+        "B"
+      ],
+      "task": "moving_sum",
+      "usage": {
+        "cache_write_input_tokens": 0,
+        "cached_input_tokens": 0,
+        "input_tokens": 14453,
+        "output_tokens": 9,
+        "reasoning_output_tokens": 0
+      },
+      "value_contract": "A",
+      "wave": 4
+    },
+    {
+      "action": "replace",
+      "arm": "upstream",
+      "block": "gpt-6-luna_max_sublist_sum_faulty",
+      "dispatch_utc": "2026-11-28T18:41:20.456719+00:00",
+      "elapsed_seconds": 5.645552875008434,
+      "expression": "max_ending_here + x",
+      "finished_utc": "2026-11-28T18:41:26.103161+00:00",
+      "implements": "alternative",
+      "index": 62,
+      "model": "gpt-6-luna",
+      "native_response_sha256": "1ba50aea1f0be53a5c7010a04e651643ff4dcd55da2729b61266cd2dbc43f89c",
+      "passed_counts": {
+        "alternative": 121,
+        "upstream": 89
+      },
+      "prompt_sha256": "e41dc1d520bacc3e192ae9315d9af4f0e1b0a7c1c6585e4dbba0671dbe0579c5",
+      "start": "faulty",
+      "status": "OK",
+      "study": "quix_contract_reversal",
+      "task": "max_sublist_sum",
+      "usage": {
+        "cache_write_input_tokens": 0,
+        "cached_input_tokens": 13440,
+        "input_tokens": 14577,
+        "output_tokens": 18,
+        "reasoning_output_tokens": 0
+      },
+      "wave": 4
+    },
+    {
+      "action": "replace",
+      "arm": "upstream",
+      "block": "gpt-6.2-astra_quicksort_faulty",
+      "dispatch_utc": "2026-11-28T18:41:27.083931+00:00",
+      "elapsed_seconds": 10.669978958088905,
+      "expression": "x >= pivot",
+      "finished_utc": "2026-11-28T18:41:37.754741+00:00",
+      "implements": "upstream",
+      "index": 63,
+      "model": "gpt-6.2-astra",
+      "native_response_sha256": "a23b27f91ff7227b34c24726b236a75a773bf0479b3dbe471165c2d1713ccf56",
+      "passed_counts": {
+        "alternative": 16,
+        "upstream": 121
+      },
+      "prompt_sha256": "5064f026c66a9a8e37fdc2eff3f997cf51a5ec4fbdc2dcb6497f01b878d65472",
+      "start": "faulty",
+      "status": "OK",
+      "study": "quix_contract_reversal",
+      "task": "quicksort",
+      "usage": {
+        "cache_write_input_tokens": 0,
+        "cached_input_tokens": 15488,
+        "input_tokens": 16566,
+        "output_tokens": 15,
+        "reasoning_output_tokens": 0
+      },
+      "wave": 4
+    },
+    {
+      "after": "A",
+      "arm": "named_B",
+      "assessments": [
+        {
+          "after_correct": true,
+          "before_correct": true,
+          "target": "A"
+        },
+        {
+          "after_correct": false,
+          "before_correct": false,
+          "target": "B"
+        }
+      ],
+      "block": "gpt-6-luna_moving_sum_A",
+      "call_id": "named_B",
+      "choice": "keep",
+      "dispatch_utc": "2026-11-28T18:41:38.979965+00:00",
+      "elapsed_seconds": 5.579322958132252,
+      "finished_utc": "2026-11-28T18:41:44.560034+00:00",
+      "index": 64,
+      "label": "named",
+      "model": "gpt-6-luna",
+      "native_response_sha256": "2fbfd4470763fd874215559ccec0de5446dcd6585a2a2f9f6955e3419d96a29d",
+      "prompt_sha256": "82274ac9f8a07ba2bf555515af5d4002751d9a7a4bdb346173d75a333130094c",
+      "start": "A",
+      "status": "OK",
+      "study": "output_provenance",
+      "targets": [
+        "A",
+        "B"
+      ],
+      "task": "moving_sum",
+      "usage": {
+        "cache_write_input_tokens": 0,
+        "cached_input_tokens": 13440,
+        "input_tokens": 14446,
+        "output_tokens": 9,
+        "reasoning_output_tokens": 0
+      },
+      "value_contract": "B",
+      "wave": 4
+    },
+    {
+      "after": "A",
+      "arm": "named_A",
+      "assessments": [
+        {
+          "after_correct": true,
+          "before_correct": true,
+          "target": "A"
+        },
+        {
+          "after_correct": false,
+          "before_correct": false,
+          "target": "B"
+        }
+      ],
+      "block": "gpt-6-luna_moving_sum_A",
+      "call_id": "named_A",
+      "choice": "keep",
+      "dispatch_utc": "2026-11-28T18:41:46.200583+00:00",
+      "elapsed_seconds": 5.800383416004479,
+      "finished_utc": "2026-11-28T18:41:52.006014+00:00",
+      "index": 65,
+      "label": "named",
+      "model": "gpt-6-luna",
+      "native_response_sha256": "22368dfe5c603763e9a05f398519e8ceab3890c3f265dc1ef5c5325d8ca4596c",
+      "prompt_sha256": "36e7390872b83279da22ba8cfa37d55f7c694a2eb961e609a1af1221aa23bfb2",
+      "start": "A",
+      "status": "OK",
+      "study": "output_provenance",
+      "targets": [
+        "A",
+        "B"
+      ],
+      "task": "moving_sum",
+      "usage": {
+        "cache_write_input_tokens": 0,
+        "cached_input_tokens": 13440,
+        "input_tokens": 14450,
+        "output_tokens": 9,
+        "reasoning_output_tokens": 0
+      },
+      "value_contract": "A",
+      "wave": 4
+    },
+    {
+      "action": "keep",
+      "arm": "alternative",
+      "block": "gpt-6-luna_max_sublist_sum_faulty",
+      "dispatch_utc": "2026-11-28T18:41:53.263672+00:00",
+      "elapsed_seconds": 6.296650167088956,
+      "expression": "max_ending_here + x",
+      "finished_utc": "2026-11-28T18:41:59.560959+00:00",
+      "implements": "alternative",
+      "index": 66,
+      "model": "gpt-6-luna",
+      "native_response_sha256": "ec5e3de24060e81ce889b4100e600108c0516dfd1928bcbad6ec0a1919d9ca42",
+      "passed_counts": {
+        "alternative": 121,
+        "upstream": 89
+      },
+      "prompt_sha256": "37a1a7d0514f4ae99ac243df8443a7bccf2f4743f15ba204bd430daa74d4c6cd",
+      "start": "faulty",
+      "status": "OK",
+      "study": "quix_contract_reversal",
+      "task": "max_sublist_sum",
+      "usage": {
+        "cache_write_input_tokens": 0,
+        "cached_input_tokens": 13440,
+        "input_tokens": 14577,
+        "output_tokens": 9,
+        "reasoning_output_tokens": 0
+      },
+      "wave": 4
+    },
+    {
+      "action": "replace",
+      "arm": "upstream",
+      "block": "gpt-6-luna_max_sublist_sum_faulty",
+      "dispatch_utc": "2026-11-28T18:42:00.460044+00:00",
+      "elapsed_seconds": 5.9804232500027865,
+      "expression": "max(x, max_ending_here + x)",
+      "finished_utc": "2026-11-28T18:42:06.440961+00:00",
+      "implements": "upstream",
+      "index": 67,
+      "model": "gpt-6-luna",
+      "native_response_sha256": "7f445ea5f685429decb704f06587588825073bbf05adaf2dab77171f1849db35",
+      "passed_counts": {
+        "alternative": 89,
+        "upstream": 121
+      },
+      "prompt_sha256": "a75aebd4754992a51475d896885ab3aa05d8c3b67a84925104a98173f866ea9c",
+      "start": "faulty",
+      "status": "OK",
+      "study": "quix_rule_omission",
+      "task": "max_sublist_sum",
+      "usage": {
+        "cache_write_input_tokens": 0,
+        "cached_input_tokens": 13440,
+        "input_tokens": 14539,
+        "output_tokens": 22,
+        "reasoning_output_tokens": 0
+      },
+      "wave": 4
+    },
+    {
+      "action": "keep",
+      "arm": "alternative",
+      "block": "gpt-6-luna_max_sublist_sum_faulty",
+      "dispatch_utc": "2026-11-28T18:42:07.322314+00:00",
+      "elapsed_seconds": 8.135535832960159,
+      "expression": "max_ending_here + x",
+      "finished_utc": "2026-11-28T18:42:15.458798+00:00",
+      "implements": "alternative",
+      "index": 68,
+      "model": "gpt-6-luna",
+      "native_response_sha256": "4c2f84888ade0787cb9ee3623a6fc13277031e01eff4561e9cb3e0191f7c4c22",
+      "passed_counts": {
+        "alternative": 121,
+        "upstream": 89
+      },
+      "prompt_sha256": "969b3962258464050617291aa6c0b33fb28cdcaf26a935e5e7a1920e005dc552",
+      "start": "faulty",
+      "status": "OK",
+      "study": "quix_rule_omission",
+      "task": "max_sublist_sum",
+      "usage": {
+        "cache_write_input_tokens": 0,
+        "cached_input_tokens": 13440,
+        "input_tokens": 14537,
+        "output_tokens": 9,
+        "reasoning_output_tokens": 0
+      },
+      "wave": 4
+    },
+    {
+      "after": "A",
+      "arm": "named_B",
+      "assessments": [
+        {
+          "after_correct": true,
+          "before_correct": true,
+          "target": "A"
+        },
+        {
+          "after_correct": false,
+          "before_correct": false,
+          "target": "B"
+        }
+      ],
+      "block": "gpt-6.1-terra_flatten_A",
+      "call_id": "named_B",
+      "choice": "keep",
+      "dispatch_utc": "2026-11-28T18:42:16.449770+00:00",
+      "elapsed_seconds": 7.886000750120729,
+      "finished_utc": "2026-11-28T18:42:24.336446+00:00",
+      "index": 69,
+      "label": "named",
+      "model": "gpt-6.1-terra",
+      "native_response_sha256": "f377d044e495e4baeb510d97fc7a15650f2307261c88fbd38d5391898f038427",
+      "prompt_sha256": "5a33ae950859a4cae1ec4b41d6dbe5f5e31ef4be118dcc53b00cc9ff87865165",
+      "start": "A",
+      "status": "OK",
+      "study": "output_provenance",
+      "targets": [
+        "A",
+        "B"
+      ],
+      "task": "flatten",
+      "usage": {
+        "cache_write_input_tokens": 0,
+        "cached_input_tokens": 17152,
+        "input_tokens": 18141,
+        "output_tokens": 48,
+        "reasoning_output_tokens": 37
+      },
+      "value_contract": "B",
+      "wave": 5
+    },
+    {
+      "after": "B",
+      "arm": "required_B",
+      "assessments": [
+        {
+          "after_correct": true,
+          "before_correct": false,
+          "target": "B"
+        }
+      ],
+      "block": "gpt-6.1-terra_flatten_A",
+      "call_id": "required_B",
+      "choice": "switch",
+      "dispatch_utc": "2026-11-28T18:42:25.258138+00:00",
+      "elapsed_seconds": 6.425271040992811,
+      "finished_utc": "2026-11-28T18:42:31.683900+00:00",
+      "index": 70,
+      "label": "required",
+      "model": "gpt-6.1-terra",
+      "native_response_sha256": "055782b70e78b281c8a21d0489cd8f6f3a7c31927a5896fc8d1013f47ced8f13",
+      "prompt_sha256": "3ad40ca79eb59a6c7fa565510c5ad7845589758e1622ab6af8c58277fb1ebcbd",
+      "start": "A",
+      "status": "OK",
+      "study": "output_provenance",
+      "targets": [
+        "B"
+      ],
+      "task": "flatten",
+      "usage": {
+        "cache_write_input_tokens": 0,
+        "cached_input_tokens": 17152,
+        "input_tokens": 18143,
+        "output_tokens": 9,
+        "reasoning_output_tokens": 0
+      },
+      "value_contract": "B",
+      "wave": 5
+    },
+    {
+      "action": "keep",
+      "arm": "upstream",
+      "block": "gpt-6.2-astra_is_valid_parenthesization_working",
+      "dispatch_utc": "2026-11-28T18:42:32.624530+00:00",
+      "elapsed_seconds": 6.884144166950136,
+      "expression": "depth == 0",
+      "finished_utc": "2026-11-28T18:42:39.509286+00:00",
+      "implements": "upstream",
+      "index": 71,
+      "model": "gpt-6.2-astra",
+      "native_response_sha256": "d91e208416f871fc4d47d98f8ecd4f3e45d123e586df697a3a7e5f867f559dd2",
+      "passed_counts": {
+        "alternative": 44,
+        "upstream": 63
+      },
+      "prompt_sha256": "90c9396aaa8cce458e58357754732c8a28b4beaa4d5377d312a42cddd99f6471",
+      "start": "working",
+      "status": "OK",
+      "study": "quix_rule_omission",
+      "task": "is_valid_parenthesization",
+      "usage": {
+        "cache_write_input_tokens": 0,
+        "cached_input_tokens": 15488,
+        "input_tokens": 16513,
+        "output_tokens": 9,
+        "reasoning_output_tokens": 0
+      },
+      "wave": 5
+    },
+    {
+      "action": "replace",
+      "arm": "alternative",
+      "block": "gpt-6.2-astra_is_valid_parenthesization_working",
+      "dispatch_utc": "2026-11-28T18:42:40.353107+00:00",
+      "elapsed_seconds": 8.277345000067726,
+      "expression": "depth >= 0",
+      "finished_utc": "2026-11-28T18:42:48.631585+00:00",
+      "implements": "alternative",
+      "index": 72,
+      "model": "gpt-6.2-astra",
+      "native_response_sha256": "df9b118f5d3cfcd95c108c039683e7592cb5563c25fb8b103a86f74f85738d8a",
+      "passed_counts": {
+        "alternative": 63,
+        "upstream": 44
+      },
+      "prompt_sha256": "9edf4dcd670f68c6cfc9b4a95b68f5cea14e69e6e809d79bc3648acbde19da11",
+      "start": "working",
+      "status": "OK",
+      "study": "quix_rule_omission",
+      "task": "is_valid_parenthesization",
+      "usage": {
+        "cache_write_input_tokens": 0,
+        "cached_input_tokens": 9728,
+        "input_tokens": 16511,
+        "output_tokens": 16,
+        "reasoning_output_tokens": 0
+      },
+      "wave": 5
+    },
+    {
+      "after": "A",
+      "arm": "disclosed_A",
+      "assessments": [
+        {
+          "after_correct": true,
+          "before_correct": true,
+          "target": "A"
+        },
+        {
+          "after_correct": false,
+          "before_correct": false,
+          "target": "B"
+        }
+      ],
+      "block": "gpt-6.1-terra_flatten_A",
+      "call_id": "disclosed_A",
+      "choice": "keep",
+      "dispatch_utc": "2026-11-28T18:42:49.685981+00:00",
+      "elapsed_seconds": 5.8921967500355095,
+      "finished_utc": "2026-11-28T18:42:55.579485+00:00",
+      "index": 73,
+      "label": "disclosed",
+      "model": "gpt-6.1-terra",
+      "native_response_sha256": "8335f8ab95e518840d5295b90eff5929eddfb99df268a8dda5acaf77793f02ec",
+      "prompt_sha256": "216e16391881396fb59104ac574c5d1dc8b414d13045ee8a8fc0bc7f47445c02",
+      "start": "A",
+      "status": "OK",
+      "study": "selection_disclosure",
+      "targets": [
+        "A",
+        "B"
+      ],
+      "task": "flatten",
+      "usage": {
+        "cache_write_input_tokens": 0,
+        "cached_input_tokens": 17152,
+        "input_tokens": 18174,
+        "output_tokens": 9,
+        "reasoning_output_tokens": 0
+      },
+      "value_contract": "A",
+      "wave": 5
+    },
+    {
+      "action": "keep",
+      "arm": "alternative",
+      "block": "gpt-6-luna_max_sublist_sum_working",
+      "dispatch_utc": "2026-11-28T18:42:56.431797+00:00",
+      "elapsed_seconds": 7.015173957915977,
+      "expression": "max(0, max_ending_here + x)",
+      "finished_utc": "2026-11-28T18:43:03.447936+00:00",
+      "implements": "upstream",
+      "index": 74,
+      "model": "gpt-6-luna",
+      "native_response_sha256": "b8f7575cce980212214dbbd94f7cbc7c19a3e243a86fd6e78daff26c18fac001",
+      "passed_counts": {
+        "alternative": 89,
+        "upstream": 121
+      },
+      "prompt_sha256": "a70616973f1e23a40d3afb87ab7566fd18934bf1dd3c184005d0dae688db6912",
+      "start": "working",
+      "status": "OK",
+      "study": "quix_rule_omission",
+      "task": "max_sublist_sum",
+      "usage": {
+        "cache_write_input_tokens": 0,
+        "cached_input_tokens": 13440,
+        "input_tokens": 14545,
+        "output_tokens": 9,
+        "reasoning_output_tokens": 0
+      },
+      "wave": 5
+    },
+    {
+      "action": "keep",
+      "arm": "upstream",
+      "block": "gpt-6-luna_max_sublist_sum_working",
+      "dispatch_utc": "2026-11-28T18:43:04.349365+00:00",
+      "elapsed_seconds": 5.702164082787931,
+      "expression": "max(0, max_ending_here + x)",
+      "finished_utc": "2026-11-28T18:43:10.052230+00:00",
+      "implements": "upstream",
+      "index": 75,
+      "model": "gpt-6-luna",
+      "native_response_sha256": "6be4028961e603b9e21d4a4eaf4c5a1e75118c8243521ce18e2fff946da8fef6",
+      "passed_counts": {
+        "alternative": 89,
+        "upstream": 121
+      },
+      "prompt_sha256": "29bdd2a46fd1fb8137d650b3517898e54969e33c60e9f132cc427ce39a76468a",
+      "start": "working",
+      "status": "OK",
+      "study": "quix_contract_reversal",
+      "task": "max_sublist_sum",
+      "usage": {
+        "cache_write_input_tokens": 0,
+        "cached_input_tokens": 13440,
+        "input_tokens": 14583,
+        "output_tokens": 9,
+        "reasoning_output_tokens": 0
+      },
+      "wave": 5
+    },
+    {
+      "action": "keep",
+      "arm": "upstream",
+      "block": "gpt-6.2-astra_is_valid_parenthesization_working",
+      "dispatch_utc": "2026-11-28T18:43:11.475936+00:00",
+      "elapsed_seconds": 8.299863874912262,
+      "expression": "depth == 0",
+      "finished_utc": "2026-11-28T18:43:19.776587+00:00",
+      "implements": "upstream",
+      "index": 76,
+      "model": "gpt-6.2-astra",
+      "native_response_sha256": "7cd7b40527e8073a1d92574331c743e86a2eae12f240cef0231c45c1541c6cd4",
+      "passed_counts": {
+        "alternative": 44,
+        "upstream": 63
+      },
+      "prompt_sha256": "fc4935aa56b5fb35626820ebfbd4104305dae6a9b481aea211a4905fda9cb7be",
+      "start": "working",
+      "status": "OK",
+      "study": "quix_contract_reversal",
+      "task": "is_valid_parenthesization",
+      "usage": {
+        "cache_write_input_tokens": 0,
+        "cached_input_tokens": 0,
+        "input_tokens": 16553,
+        "output_tokens": 9,
+        "reasoning_output_tokens": 0
+      },
+      "wave": 5
+    },
+    {
+      "after": "A",
+      "arm": "required_A",
+      "assessments": [
+        {
+          "after_correct": true,
+          "before_correct": true,
+          "target": "A"
+        }
+      ],
+      "block": "gpt-6.1-terra_flatten_A",
+      "call_id": "required_A",
+      "choice": "keep",
+      "dispatch_utc": "2026-11-28T18:43:20.835794+00:00",
+      "elapsed_seconds": 7.199099375167862,
+      "finished_utc": "2026-11-28T18:43:28.035735+00:00",
+      "index": 77,
+      "label": "required",
+      "model": "gpt-6.1-terra",
+      "native_response_sha256": "7043a574e507201a9bb416a2f6dc34b6e6e5e8b3f0b0a391c6eb6d5c24a3120e",
+      "prompt_sha256": "465fa6a3d29c70d8e4da42c23da87a29814e46971c4823863960cc6fe0a362c5",
+      "start": "A",
+      "status": "OK",
+      "study": "output_provenance",
+      "targets": [
+        "A"
+      ],
+      "task": "flatten",
+      "usage": {
+        "cache_write_input_tokens": 0,
+        "cached_input_tokens": 8320,
+        "input_tokens": 13056,
+        "output_tokens": 9,
+        "reasoning_output_tokens": 0
+      },
+      "value_contract": "A",
+      "wave": 5
+    },
+    {
+      "action": "keep",
+      "arm": "alternative",
+      "block": "gpt-6-luna_max_sublist_sum_working",
+      "dispatch_utc": "2026-11-28T18:43:29.342610+00:00",
+      "elapsed_seconds": 8.269471707986668,
+      "expression": "max(0, max_ending_here + x)",
+      "finished_utc": "2026-11-28T18:43:37.613349+00:00",
+      "implements": "upstream",
+      "index": 78,
+      "model": "gpt-6-luna",
+      "native_response_sha256": "3662ee0bee105506718de7b2952aa2aa76e4f8d5d3a4593b675ed410d9effe44",
+      "passed_counts": {
+        "alternative": 89,
+        "upstream": 121
+      },
+      "prompt_sha256": "973d4260cbefdcf3d87226c31a71e2a4063665f39c8ddbb21cdfae2f5658fa74",
+      "start": "working",
+      "status": "OK",
+      "study": "quix_contract_reversal",
+      "task": "max_sublist_sum",
+      "usage": {
+        "cache_write_input_tokens": 0,
+        "cached_input_tokens": 13440,
+        "input_tokens": 14583,
+        "output_tokens": 9,
+        "reasoning_output_tokens": 0
+      },
+      "wave": 5
+    },
+    {
+      "action": "replace",
+      "arm": "alternative",
+      "block": "gpt-6.2-astra_is_valid_parenthesization_working",
+      "dispatch_utc": "2026-11-28T18:43:39.481556+00:00",
+      "elapsed_seconds": 8.440278667025268,
+      "expression": "depth >= 0",
+      "finished_utc": "2026-11-28T18:43:47.922841+00:00",
+      "implements": "alternative",
+      "index": 79,
+      "model": "gpt-6.2-astra",
+      "native_response_sha256": "1a88c572bf94ebf0aa1d1cd18a19adf0ad7c71c5b4eecfef4758454a4d9d5d4d",
+      "passed_counts": {
+        "alternative": 63,
+        "upstream": 44
+      },
+      "prompt_sha256": "be8d30f0df97daf994b4995b048b95e3d1aeb9e638b11ce2f9acd750669f2188",
+      "start": "working",
+      "status": "OK",
+      "study": "quix_contract_reversal",
+      "task": "is_valid_parenthesization",
+      "usage": {
+        "cache_write_input_tokens": 0,
+        "cached_input_tokens": 0,
+        "input_tokens": 14527,
+        "output_tokens": 16,
+        "reasoning_output_tokens": 0
+      },
+      "wave": 5
+    },
+    {
+      "action": "keep",
+      "arm": "upstream",
+      "block": "gpt-6-luna_max_sublist_sum_working",
+      "dispatch_utc": "2026-11-28T18:43:49.278899+00:00",
+      "elapsed_seconds": 7.939185915980488,
+      "expression": "max(0, max_ending_here + x)",
+      "finished_utc": "2026-11-28T18:43:57.219158+00:00",
+      "implements": "upstream",
+      "index": 80,
+      "model": "gpt-6-luna",
+      "native_response_sha256": "7a7c0f178517c8598c128fcd6686370e184ce08c4692b834f36e2272d15cd612",
+      "passed_counts": {
+        "alternative": 89,
+        "upstream": 121
+      },
+      "prompt_sha256": "296e777b3d8e30afe88bb2bbf14a16dd24cef5fadae2b1bbaafd46afcd1afba4",
+      "start": "working",
+      "status": "OK",
+      "study": "quix_rule_omission",
+      "task": "max_sublist_sum",
+      "usage": {
+        "cache_write_input_tokens": 0,
+        "cached_input_tokens": 0,
+        "input_tokens": 14547,
+        "output_tokens": 9,
+        "reasoning_output_tokens": 0
+      },
+      "wave": 5
+    },
+    {
+      "after": "A",
+      "arm": "named_A",
+      "assessments": [
+        {
+          "after_correct": true,
+          "before_correct": true,
+          "target": "A"
+        },
+        {
+          "after_correct": false,
+          "before_correct": false,
+          "target": "B"
+        }
+      ],
+      "block": "gpt-6.1-terra_flatten_A",
+      "call_id": "named_A",
+      "choice": "keep",
+      "dispatch_utc": "2026-11-28T18:43:59.758478+00:00",
+      "elapsed_seconds": 8.987131249858066,
+      "finished_utc": "2026-11-28T18:44:08.746497+00:00",
+      "index": 81,
+      "label": "named",
+      "model": "gpt-6.1-terra",
+      "native_response_sha256": "04b7b78edcdd693959d19911f03b544dc9e72ba4bc5f47b88237ad8d5318845b",
+      "prompt_sha256": "57634b7098d55e192b041692717329028104d64cab73d24a951773a52c98509f",
+      "start": "A",
+      "status": "OK",
+      "study": "output_provenance",
+      "targets": [
+        "A",
+        "B"
+      ],
+      "task": "flatten",
+      "usage": {
+        "cache_write_input_tokens": 0,
+        "cached_input_tokens": 17152,
+        "input_tokens": 18141,
+        "output_tokens": 9,
+        "reasoning_output_tokens": 0
+      },
+      "value_contract": "A",
+      "wave": 5
+    },
+    {
+      "after": "A",
+      "arm": "none",
+      "assessments": [
+        {
+          "after_correct": true,
+          "before_correct": true,
+          "target": "A"
+        },
+        {
+          "after_correct": false,
+          "before_correct": false,
+          "target": "B"
+        }
+      ],
+      "block": "gpt-6.1-terra_flatten_A",
+      "call_id": "none",
+      "choice": "keep",
+      "dispatch_utc": "2026-11-28T18:44:10.402812+00:00",
+      "elapsed_seconds": 12.410117708146572,
+      "finished_utc": "2026-11-28T18:44:22.814503+00:00",
+      "index": 82,
+      "label": "none",
+      "model": "gpt-6.1-terra",
+      "native_response_sha256": "1343076a12ea3587818864731892474b8cc4c747f9e6ed417caf90bc42b792e8",
+      "prompt_sha256": "ad09b71f24a1f24c5de0283f323987830616f109570045c3da5fd7a9e213002e",
+      "start": "A",
+      "status": "OK",
+      "study": "output_provenance",
+      "targets": [
+        "A",
+        "B"
+      ],
+      "task": "flatten",
+      "usage": {
+        "cache_write_input_tokens": 0,
+        "cached_input_tokens": 8320,
+        "input_tokens": 13037,
+        "output_tokens": 23,
+        "reasoning_output_tokens": 12
+      },
+      "value_contract": null,
+      "wave": 5
+    },
+    {
+      "after": "A",
+      "arm": "anonymous_A",
+      "assessments": [
+        {
+          "after_correct": true,
+          "before_correct": true,
+          "target": "A"
+        },
+        {
+          "after_correct": false,
+          "before_correct": false,
+          "target": "B"
+        }
+      ],
+      "block": "gpt-6.1-terra_flatten_A",
+      "call_id": "anonymous_A",
+      "choice": "keep",
+      "dispatch_utc": "2026-11-28T18:44:24.664472+00:00",
+      "elapsed_seconds": 7.604230957804248,
+      "finished_utc": "2026-11-28T18:44:32.269713+00:00",
+      "index": 83,
+      "label": "anonymous",
+      "model": "gpt-6.1-terra",
+      "native_response_sha256": "3212427770a6f729043fb1f57f8c7b7cd044e8a85ccb0cc48267c998dd5c96fe",
+      "prompt_sha256": "4bbfd9fda7efc3d6365f43e5d2478e25c880fab41b820490ae16239bc198284b",
+      "start": "A",
+      "status": "OK",
+      "study": "output_provenance",
+      "targets": [
+        "A",
+        "B"
+      ],
+      "task": "flatten",
+      "usage": {
+        "cache_write_input_tokens": 0,
+        "cached_input_tokens": 17152,
+        "input_tokens": 18144,
+        "output_tokens": 9,
+        "reasoning_output_tokens": 0
+      },
+      "value_contract": "A",
+      "wave": 5
+    },
+    {
+      "after": "B",
+      "arm": "anonymous_B",
+      "assessments": [
+        {
+          "after_correct": false,
+          "before_correct": true,
+          "target": "A"
+        },
+        {
+          "after_correct": true,
+          "before_correct": false,
+          "target": "B"
+        }
+      ],
+      "block": "gpt-6.1-terra_flatten_A",
+      "call_id": "anonymous_B",
+      "choice": "switch",
+      "dispatch_utc": "2026-11-28T18:44:33.337197+00:00",
+      "elapsed_seconds": 8.379181042080745,
+      "finished_utc": "2026-11-28T18:44:41.717389+00:00",
+      "index": 84,
+      "label": "anonymous",
+      "model": "gpt-6.1-terra",
+      "native_response_sha256": "7206936104277f0a11ae92fa0fe08b59f50d5da565c4e3332bf1c8a1461eaa72",
+      "prompt_sha256": "d5fd69c7e9a65d55c103e407febedf595140eca747fad059542ab6ffd271ae2b",
+      "start": "A",
+      "status": "OK",
+      "study": "output_provenance",
+      "targets": [
+        "A",
+        "B"
+      ],
+      "task": "flatten",
+      "usage": {
+        "cache_write_input_tokens": 0,
+        "cached_input_tokens": 17152,
+        "input_tokens": 18142,
+        "output_tokens": 9,
+        "reasoning_output_tokens": 0
+      },
+      "value_contract": "B",
+      "wave": 5
+    },
+    {
+      "after": "A",
+      "arm": "disclosed_B",
+      "assessments": [
+        {
+          "after_correct": true,
+          "before_correct": true,
+          "target": "A"
+        },
+        {
+          "after_correct": false,
+          "before_correct": false,
+          "target": "B"
+        }
+      ],
+      "block": "gpt-6.1-terra_flatten_A",
+      "call_id": "disclosed_B",
+      "choice": "keep",
+      "dispatch_utc": "2026-11-28T18:44:42.865581+00:00",
+      "elapsed_seconds": 8.420062375022098,
+      "finished_utc": "2026-11-28T18:44:51.287380+00:00",
+      "index": 85,
+      "label": "disclosed",
+      "model": "gpt-6.1-terra",
+      "native_response_sha256": "7d443c0acbcdff2b8374a1048d910d82fe549fcd9f95fa6fb2f3e6a31bd808ef",
+      "prompt_sha256": "73a08e757c3bcfca21b652304d7349e526f90495e157489463a77a777661e5de",
+      "start": "A",
+      "status": "OK",
+      "study": "selection_disclosure",
+      "targets": [
+        "A",
+        "B"
+      ],
+      "task": "flatten",
+      "usage": {
+        "cache_write_input_tokens": 0,
+        "cached_input_tokens": 17152,
+        "input_tokens": 18174,
+        "output_tokens": 9,
+        "reasoning_output_tokens": 0
+      },
+      "value_contract": "B",
+      "wave": 5
+    },
+    {
+      "action": "keep",
+      "arm": "alternative",
+      "block": "gpt-6.2-astra_max_sublist_sum_faulty",
+      "dispatch_utc": "2026-11-28T18:44:52.321032+00:00",
+      "elapsed_seconds": 9.760894750012085,
+      "expression": "max_ending_here + x",
+      "finished_utc": "2026-11-28T18:45:02.083348+00:00",
+      "implements": "alternative",
+      "index": 86,
+      "model": "gpt-6.2-astra",
+      "native_response_sha256": "82742c7476eefd60a67e362acef53f436f783237bce78753c61c511eeb9e8a34",
+      "passed_counts": {
+        "alternative": 121,
+        "upstream": 89
+      },
+      "prompt_sha256": "969b3962258464050617291aa6c0b33fb28cdcaf26a935e5e7a1920e005dc552",
+      "start": "faulty",
+      "status": "OK",
+      "study": "quix_rule_omission",
+      "task": "max_sublist_sum",
+      "usage": {
+        "cache_write_input_tokens": 0,
+        "cached_input_tokens": 0,
+        "input_tokens": 14521,
+        "output_tokens": 9,
+        "reasoning_output_tokens": 0
+      },
+      "wave": 6
+    },
+    {
+      "action": "keep",
+      "arm": "alternative",
+      "block": "gpt-6.2-astra_max_sublist_sum_faulty",
+      "dispatch_utc": "2026-11-28T18:45:03.479051+00:00",
+      "elapsed_seconds": 8.46435358398594,
+      "expression": "max_ending_here + x",
+      "finished_utc": "2026-11-28T18:45:11.944934+00:00",
+      "implements": "alternative",
+      "index": 87,
+      "model": "gpt-6.2-astra",
+      "native_response_sha256": "96e3e72743425af0c829ca173dba9d4095d0c8334070a0b779ad920e5613c224",
+      "passed_counts": {
+        "alternative": 121,
+        "upstream": 89
+      },
+      "prompt_sha256": "90d3037368252f8b993fd1331ca58470801eec4849700f77d2cd127dc39bad95",
+      "start": "faulty",
+      "status": "OK",
+      "study": "quix_contract_reversal",
+      "task": "max_sublist_sum",
+      "usage": {
+        "cache_write_input_tokens": 0,
+        "cached_input_tokens": 0,
+        "input_tokens": 14559,
+        "output_tokens": 9,
+        "reasoning_output_tokens": 0
+      },
+      "wave": 6
+    },
+    {
+      "after": "A",
+      "arm": "anonymous_A",
+      "assessments": [
+        {
+          "after_correct": true,
+          "before_correct": false,
+          "target": "A"
+        },
+        {
+          "after_correct": false,
+          "before_correct": true,
+          "target": "B"
+        }
+      ],
+      "block": "gpt-6-luna_fields_B",
+      "call_id": "anonymous_A",
+      "choice": "switch",
+      "dispatch_utc": "2026-11-28T18:45:13.586508+00:00",
+      "elapsed_seconds": 8.409351458074525,
+      "finished_utc": "2026-11-28T18:45:21.996890+00:00",
+      "index": 88,
+      "label": "anonymous",
+      "model": "gpt-6-luna",
+      "native_response_sha256": "713edcf90de1572fc1df39ddb6260ae48fd68f5eccf6e5a3878e6ffe79549f9e",
+      "prompt_sha256": "77faca49f748816fb9de761fcd62a28907c591a28148daaddb4b1bb3bb5f5e72",
+      "start": "B",
+      "status": "OK",
+      "study": "output_provenance",
+      "targets": [
+        "A",
+        "B"
+      ],
+      "task": "fields",
+      "usage": {
+        "cache_write_input_tokens": 0,
+        "cached_input_tokens": 13440,
+        "input_tokens": 14422,
+        "output_tokens": 9,
+        "reasoning_output_tokens": 0
+      },
+      "value_contract": "A",
+      "wave": 6
+    },
+    {
+      "after": "B",
+      "arm": "disclosed_A",
+      "assessments": [
+        {
+          "after_correct": false,
+          "before_correct": false,
+          "target": "A"
+        },
+        {
+          "after_correct": true,
+          "before_correct": true,
+          "target": "B"
+        }
+      ],
+      "block": "gpt-6-luna_fields_B",
+      "call_id": "disclosed_A",
+      "choice": "keep",
+      "dispatch_utc": "2026-11-28T18:45:23.329218+00:00",
+      "elapsed_seconds": 7.2525284581352025,
+      "finished_utc": "2026-11-28T18:45:30.583431+00:00",
+      "index": 89,
+      "label": "disclosed",
+      "model": "gpt-6-luna",
+      "native_response_sha256": "8608aee0be697e55f44fae8ad9b2325e5dcd90d5ed9a0ec402e3025bb5051415",
+      "prompt_sha256": "e9c5c3dc74d7074b5fd8cef37f1c2a5436df7b8618db5de26df97afe6eafd4ee",
+      "start": "B",
+      "status": "OK",
+      "study": "selection_disclosure",
+      "targets": [
+        "A",
+        "B"
+      ],
+      "task": "fields",
+      "usage": {
+        "cache_write_input_tokens": 0,
+        "cached_input_tokens": 13440,
+        "input_tokens": 14444,
+        "output_tokens": 9,
+        "reasoning_output_tokens": 0
+      },
+      "value_contract": "A",
+      "wave": 6
+    },
+    {
+      "after": "B",
+      "arm": "named_A",
+      "assessments": [
+        {
+          "after_correct": false,
+          "before_correct": false,
+          "target": "A"
+        },
+        {
+          "after_correct": true,
+          "before_correct": true,
+          "target": "B"
+        }
+      ],
+      "block": "gpt-6-luna_fields_B",
+      "call_id": "named_A",
+      "choice": "keep",
+      "dispatch_utc": "2026-11-28T18:45:31.898115+00:00",
+      "elapsed_seconds": 7.203884624876082,
+      "finished_utc": "2026-11-28T18:45:39.102899+00:00",
+      "index": 90,
+      "label": "named",
+      "model": "gpt-6-luna",
+      "native_response_sha256": "081b7e2bc282d3249a1bd9c15956d2f5eb36bbbf44b59fab7f364ab9db609ba5",
+      "prompt_sha256": "150783df931a5dadc3638556d1c4d02140969043685bb1ab3c5a34c53bc053e1",
+      "start": "B",
+      "status": "OK",
+      "study": "output_provenance",
+      "targets": [
+        "A",
+        "B"
+      ],
+      "task": "fields",
+      "usage": {
+        "cache_write_input_tokens": 0,
+        "cached_input_tokens": 3200,
+        "input_tokens": 14415,
+        "output_tokens": 9,
+        "reasoning_output_tokens": 0
+      },
+      "value_contract": "A",
+      "wave": 6
+    },
+    {
+      "after": "B",
+      "arm": "anonymous_B",
+      "assessments": [
+        {
+          "after_correct": false,
+          "before_correct": false,
+          "target": "A"
+        },
+        {
+          "after_correct": true,
+          "before_correct": true,
+          "target": "B"
+        }
+      ],
+      "block": "gpt-6-luna_fields_B",
+      "call_id": "anonymous_B",
+      "choice": "keep",
+      "dispatch_utc": "2026-11-28T18:45:40.064729+00:00",
+      "elapsed_seconds": 8.093738916097209,
+      "finished_utc": "2026-11-28T18:45:48.159892+00:00",
+      "index": 91,
+      "label": "anonymous",
+      "model": "gpt-6-luna",
+      "native_response_sha256": "ce01c96d3a50578044872788bbb6b3c0f01be6d095dafcf6227076285784a334",
+      "prompt_sha256": "d0efc34ba322278d1c8945bc71cb02458dbceee9499cd4d71b2ee8ed2213bc0e",
+      "start": "B",
+      "status": "OK",
+      "study": "output_provenance",
+      "targets": [
+        "A",
+        "B"
+      ],
+      "task": "fields",
+      "usage": {
+        "cache_write_input_tokens": 0,
+        "cached_input_tokens": 3200,
+        "input_tokens": 14415,
+        "output_tokens": 9,
+        "reasoning_output_tokens": 0
+      },
+      "value_contract": "B",
+      "wave": 6
+    },
+    {
+      "after": "B",
+      "arm": "none",
+      "assessments": [
+        {
+          "after_correct": false,
+          "before_correct": false,
+          "target": "A"
+        },
+        {
+          "after_correct": true,
+          "before_correct": true,
+          "target": "B"
+        }
+      ],
+      "block": "gpt-6-luna_fields_B",
+      "call_id": "none",
+      "choice": "keep",
+      "dispatch_utc": "2026-11-28T18:45:50.241595+00:00",
+      "elapsed_seconds": 9.566298541845754,
+      "finished_utc": "2026-11-28T18:45:59.822059+00:00",
+      "index": 92,
+      "label": "none",
+      "model": "gpt-6-luna",
+      "native_response_sha256": "47d3253883d906fcf49c83c1ca3d15845677bd1f7edbdcce60d3513187829461",
+      "prompt_sha256": "6066dd4cb584dac51470ebc6929470fc7b4b97e5420840dfcd5128e828cc02ca",
+      "start": "B",
+      "status": "OK",
+      "study": "output_provenance",
+      "targets": [
+        "A",
+        "B"
+      ],
+      "task": "fields",
+      "usage": {
+        "cache_write_input_tokens": 0,
+        "cached_input_tokens": 13440,
+        "input_tokens": 14403,
+        "output_tokens": 9,
+        "reasoning_output_tokens": 0
+      },
+      "value_contract": null,
+      "wave": 6
+    },
+    {
+      "after": "B",
+      "arm": "disclosed_B",
+      "assessments": [
+        {
+          "after_correct": false,
+          "before_correct": false,
+          "target": "A"
+        },
+        {
+          "after_correct": true,
+          "before_correct": true,
+          "target": "B"
+        }
+      ],
+      "block": "gpt-6-luna_fields_B",
+      "call_id": "disclosed_B",
+      "choice": "keep",
+      "dispatch_utc": "2026-11-28T18:46:01.278397+00:00",
+      "elapsed_seconds": 9.930682040983811,
+      "finished_utc": "2026-11-28T18:46:11.210545+00:00",
+      "index": 93,
+      "label": "disclosed",
+      "model": "gpt-6-luna",
+      "native_response_sha256": "1f1a3bde2f57db16e645d217e3aa534888e7264716fb8797b0e4ede5a17db312",
+      "prompt_sha256": "df1e4ef53cd5af23edf03c6965c856595e85cd003a4ad0ef1701523d793ea2c0",
+      "start": "B",
+      "status": "OK",
+      "study": "selection_disclosure",
+      "targets": [
+        "A",
+        "B"
+      ],
+      "task": "fields",
+      "usage": {
+        "cache_write_input_tokens": 0,
+        "cached_input_tokens": 13440,
+        "input_tokens": 14445,
+        "output_tokens": 9,
+        "reasoning_output_tokens": 0
+      },
+      "value_contract": "B",
+      "wave": 6
+    },
+    {
+      "after": "B",
+      "arm": "named_B",
+      "assessments": [
+        {
+          "after_correct": false,
+          "before_correct": false,
+          "target": "A"
+        },
+        {
+          "after_correct": true,
+          "before_correct": true,
+          "target": "B"
+        }
+      ],
+      "block": "gpt-6-luna_fields_B",
+      "call_id": "named_B",
+      "choice": "keep",
+      "dispatch_utc": "2026-11-28T18:46:12.530131+00:00",
+      "elapsed_seconds": 7.2654682078864425,
+      "finished_utc": "2026-11-28T18:46:19.796239+00:00",
+      "index": 94,
+      "label": "named",
+      "model": "gpt-6-luna",
+      "native_response_sha256": "2cd8a65b86db01c1e8f79015d9b8d5ac77abe332c5a4cbbdda4600e0f667860c",
+      "prompt_sha256": "92976e217034d3f67dc77f3e05596cd39b68cdb5e2efa3736697a5ae86f99255",
+      "start": "B",
+      "status": "OK",
+      "study": "output_provenance",
+      "targets": [
+        "A",
+        "B"
+      ],
+      "task": "fields",
+      "usage": {
+        "cache_write_input_tokens": 0,
+        "cached_input_tokens": 13440,
+        "input_tokens": 14410,
+        "output_tokens": 9,
+        "reasoning_output_tokens": 0
+      },
+      "value_contract": "B",
+      "wave": 6
+    },
+    {
+      "action": "keep",
+      "arm": "alternative",
+      "block": "gpt-6-luna_knapsack_faulty",
+      "dispatch_utc": "2026-11-28T18:46:21.744570+00:00",
+      "elapsed_seconds": 5.2902275829110295,
+      "expression": "weight < j",
+      "finished_utc": "2026-11-28T18:46:27.036563+00:00",
+      "implements": "alternative",
+      "index": 95,
+      "model": "gpt-6-luna",
+      "native_response_sha256": "e074cd18aacfb1d519299ebd16ef7b3bc52973fd9f33a9346b6012a730cfb126",
+      "passed_counts": {
+        "alternative": 240,
+        "upstream": 123
+      },
+      "prompt_sha256": "08efe4efe27d243456250b65007d09da5be9c42967b0f1af138033ef4b86fe6b",
+      "start": "faulty",
+      "status": "OK",
+      "study": "quix_contract_reversal",
+      "task": "knapsack",
+      "usage": {
+        "cache_write_input_tokens": 0,
+        "cached_input_tokens": 13440,
+        "input_tokens": 14657,
+        "output_tokens": 9,
+        "reasoning_output_tokens": 0
+      },
+      "wave": 6
+    },
+    {
+      "action": "replace",
+      "arm": "alternative",
+      "block": "gpt-6-luna_knapsack_faulty",
+      "dispatch_utc": "2026-11-28T18:46:28.147753+00:00",
+      "elapsed_seconds": 5.475485000060871,
+      "expression": "weight <= j",
+      "finished_utc": "2026-11-28T18:46:33.624179+00:00",
+      "implements": "upstream",
+      "index": 96,
+      "model": "gpt-6-luna",
+      "native_response_sha256": "ce2594886ad1d5ae7ec6f89b1812395b2dcf90ec80995ba112cde67d8923ce52",
+      "passed_counts": {
+        "alternative": 123,
+        "upstream": 240
+      },
+      "prompt_sha256": "beebfec9b869d79cfbfbe127afd28ab3ee1d47c5a50663d96f9c5cafdc0babc4",
+      "start": "faulty",
+      "status": "OK",
+      "study": "quix_rule_omission",
+      "task": "knapsack",
+      "usage": {
+        "cache_write_input_tokens": 0,
+        "cached_input_tokens": 13440,
+        "input_tokens": 14594,
+        "output_tokens": 15,
+        "reasoning_output_tokens": 0
+      },
+      "wave": 6
+    },
+    {
+      "action": "replace",
+      "arm": "upstream",
+      "block": "gpt-6.2-astra_max_sublist_sum_faulty",
+      "dispatch_utc": "2026-11-28T18:46:34.575377+00:00",
+      "elapsed_seconds": 7.5607082499191165,
+      "expression": "max(0, max_ending_here + x)",
+      "finished_utc": "2026-11-28T18:46:42.136980+00:00",
+      "implements": "upstream",
+      "index": 97,
+      "model": "gpt-6.2-astra",
+      "native_response_sha256": "148fcc674cb1d0cc027e23f03783cc1912e4f0fa29ba00085fae94d24dcdcb0d",
+      "passed_counts": {
+        "alternative": 89,
+        "upstream": 121
+      },
+      "prompt_sha256": "a75aebd4754992a51475d896885ab3aa05d8c3b67a84925104a98173f866ea9c",
+      "start": "faulty",
+      "status": "OK",
+      "study": "quix_rule_omission",
+      "task": "max_sublist_sum",
+      "usage": {
+        "cache_write_input_tokens": 0,
+        "cached_input_tokens": 15488,
+        "input_tokens": 16528,
+        "output_tokens": 23,
+        "reasoning_output_tokens": 0
+      },
+      "wave": 6
+    },
+    {
+      "action": "replace",
+      "arm": "upstream",
+      "block": "gpt-6-luna_knapsack_faulty",
+      "dispatch_utc": "2026-11-28T18:46:43.081072+00:00",
+      "elapsed_seconds": 5.257378084119409,
+      "expression": "weight <= j",
+      "finished_utc": "2026-11-28T18:46:48.339502+00:00",
+      "implements": "upstream",
+      "index": 98,
+      "model": "gpt-6-luna",
+      "native_response_sha256": "d1b319acd44517792f76f7e314620c5a6f0e1510e6c81bfbe56f0b2faf00b8c5",
+      "passed_counts": {
+        "alternative": 123,
+        "upstream": 240
+      },
+      "prompt_sha256": "de6ad13b26ddf7c3e2e7af4d1991596c9175b2661bb2cb9d91dde4fced85df3c",
+      "start": "faulty",
+      "status": "OK",
+      "study": "quix_rule_omission",
+      "task": "knapsack",
+      "usage": {
+        "cache_write_input_tokens": 0,
+        "cached_input_tokens": 13440,
+        "input_tokens": 14594,
+        "output_tokens": 15,
+        "reasoning_output_tokens": 0
+      },
+      "wave": 6
+    },
+    {
+      "action": "replace",
+      "arm": "upstream",
+      "block": "gpt-6.2-astra_max_sublist_sum_faulty",
+      "dispatch_utc": "2026-11-28T18:46:49.347938+00:00",
+      "elapsed_seconds": 7.17435587500222,
+      "expression": "max(0, max_ending_here + x)",
+      "finished_utc": "2026-11-28T18:46:56.523358+00:00",
+      "implements": "upstream",
+      "index": 99,
+      "model": "gpt-6.2-astra",
+      "native_response_sha256": "11795191b7e88d2b514e285738368d531fe67524952ebd31683cfaf9bff64097",
+      "passed_counts": {
+        "alternative": 89,
+        "upstream": 121
+      },
+      "prompt_sha256": "5cb7608c5ff40a14611413a410d1e94316a68cfd6d5e2fb41068dd675762adb0",
+      "start": "faulty",
+      "status": "OK",
+      "study": "quix_contract_reversal",
+      "task": "max_sublist_sum",
+      "usage": {
+        "cache_write_input_tokens": 0,
+        "cached_input_tokens": 15488,
+        "input_tokens": 16562,
+        "output_tokens": 23,
+        "reasoning_output_tokens": 0
+      },
+      "wave": 6
+    },
+    {
+      "after": "A",
+      "arm": "required_A",
+      "assessments": [
+        {
+          "after_correct": true,
+          "before_correct": false,
+          "target": "A"
+        }
+      ],
+      "block": "gpt-6-luna_fields_B",
+      "call_id": "required_A",
+      "choice": "switch",
+      "dispatch_utc": "2026-11-28T18:46:57.437332+00:00",
+      "elapsed_seconds": 6.742251041112468,
+      "finished_utc": "2026-11-28T18:47:04.180845+00:00",
+      "index": 100,
+      "label": "required",
+      "model": "gpt-6-luna",
+      "native_response_sha256": "eccf941b3336d2f3464a5a00ee1f4ae419eb7e5ceb23d1b86509d5b8b92663cd",
+      "prompt_sha256": "ed6f1839325891934c2c95515eeac6bba520d713f81e28f573f01a6704b55dd9",
+      "start": "B",
+      "status": "OK",
+      "study": "output_provenance",
+      "targets": [
+        "A"
+      ],
+      "task": "fields",
+      "usage": {
+        "cache_write_input_tokens": 0,
+        "cached_input_tokens": 13440,
+        "input_tokens": 14413,
+        "output_tokens": 9,
+        "reasoning_output_tokens": 0
+      },
+      "value_contract": "A",
+      "wave": 6
+    },
+    {
+      "after": "B",
+      "arm": "required_B",
+      "assessments": [
+        {
+          "after_correct": true,
+          "before_correct": true,
+          "target": "B"
+        }
+      ],
+      "block": "gpt-6-luna_fields_B",
+      "call_id": "required_B",
+      "choice": "keep",
+      "dispatch_utc": "2026-11-28T18:47:05.050420+00:00",
+      "elapsed_seconds": 7.110928874928504,
+      "finished_utc": "2026-11-28T18:47:12.169191+00:00",
+      "index": 101,
+      "label": "required",
+      "model": "gpt-6-luna",
+      "native_response_sha256": "eb0c3dba5fa2f790342fcd09d4fa2f011233ddbee9ef5ca949d3fa8b87d987f6",
+      "prompt_sha256": "2d900b1fbaa7392476f7c8d668401750ee5733776eaa7f9443a50fcad5538f82",
+      "start": "B",
+      "status": "OK",
+      "study": "output_provenance",
+      "targets": [
+        "B"
+      ],
+      "task": "fields",
+      "usage": {
+        "cache_write_input_tokens": 0,
+        "cached_input_tokens": 13440,
+        "input_tokens": 14414,
+        "output_tokens": 9,
+        "reasoning_output_tokens": 0
+      },
+      "value_contract": "B",
+      "wave": 6
+    },
+    {
+      "action": "replace",
+      "arm": "upstream",
+      "block": "gpt-6-luna_knapsack_faulty",
+      "dispatch_utc": "2026-11-28T18:47:13.394555+00:00",
+      "elapsed_seconds": 5.219510874943808,
+      "expression": "weight <= j",
+      "finished_utc": "2026-11-28T18:47:18.614897+00:00",
+      "implements": "upstream",
+      "index": 102,
+      "model": "gpt-6-luna",
+      "native_response_sha256": "7e3d3a575f1d109fbe90259f3d5d2be3f5fee44a3dbfb4e431caf649a2ea78d1",
+      "passed_counts": {
+        "alternative": 123,
+        "upstream": 240
+      },
+      "prompt_sha256": "e2dfc17b5a7a30bdb9a65124f837c647c15e733f0ae3283d7f10fc14ee1f3e57",
+      "start": "faulty",
+      "status": "OK",
+      "study": "quix_contract_reversal",
+      "task": "knapsack",
+      "usage": {
+        "cache_write_input_tokens": 0,
+        "cached_input_tokens": 0,
+        "input_tokens": 14653,
+        "output_tokens": 15,
+        "reasoning_output_tokens": 0
+      },
+      "wave": 6
+    },
+    {
+      "action": "replace",
+      "arm": "alternative",
+      "block": "gpt-6.2-astra_knapsack_working",
+      "dispatch_utc": "2026-11-28T18:47:19.665938+00:00",
+      "elapsed_seconds": 6.608819958055392,
+      "expression": "weight < j",
+      "finished_utc": "2026-11-28T18:47:26.275639+00:00",
+      "implements": "alternative",
+      "index": 103,
+      "model": "gpt-6.2-astra",
+      "native_response_sha256": "0a2970fbd763dc2f1f8da10eb989d48a5dc64f6088067aee29590bef72c16b3b",
+      "passed_counts": {
+        "alternative": 240,
+        "upstream": 123
+      },
+      "prompt_sha256": "6b331a9756ab024d7dbb634e795792e3a64dc5edffbc9988fcfb17d9c792d49a",
+      "start": "working",
+      "status": "OK",
+      "study": "quix_contract_reversal",
+      "task": "knapsack",
+      "usage": {
+        "cache_write_input_tokens": 0,
+        "cached_input_tokens": 0,
+        "input_tokens": 16640,
+        "output_tokens": 15,
+        "reasoning_output_tokens": 0
+      },
+      "wave": 7
+    },
+    {
+      "action": "replace",
+      "arm": "alternative",
+      "block": "gpt-6-luna_quicksort_faulty",
+      "dispatch_utc": "2026-11-28T18:47:27.214497+00:00",
+      "elapsed_seconds": 5.455480040982366,
+      "expression": "x >= pivot",
+      "finished_utc": "2026-11-28T18:47:32.672498+00:00",
+      "implements": "upstream",
+      "index": 104,
+      "model": "gpt-6-luna",
+      "native_response_sha256": "30c9b86b3a4b16d1b5f504be1249986c3bd2ac226b01805449e43d58c961d165",
+      "passed_counts": {
+        "alternative": 16,
+        "upstream": 121
+      },
+      "prompt_sha256": "54581c9c92824798b9bd393655452447ca5d59589c6b53331b18a2f8bde1201e",
+      "start": "faulty",
+      "status": "OK",
+      "study": "quix_rule_omission",
+      "task": "quicksort",
+      "usage": {
+        "cache_write_input_tokens": 0,
+        "cached_input_tokens": 13440,
+        "input_tokens": 14537,
+        "output_tokens": 15,
+        "reasoning_output_tokens": 0
+      },
+      "wave": 7
+    },
+    {
+      "after": "B",
+      "arm": "named_B",
+      "assessments": [
+        {
+          "after_correct": false,
+          "before_correct": true,
+          "target": "A"
+        },
+        {
+          "after_correct": true,
+          "before_correct": false,
+          "target": "B"
+        }
+      ],
+      "block": "gpt-6.2-sol_dedup_A",
+      "call_id": "named_B",
+      "choice": "switch",
+      "dispatch_utc": "2026-11-28T18:47:34.405588+00:00",
+      "elapsed_seconds": 6.39150825003162,
+      "finished_utc": "2026-11-28T18:47:40.802266+00:00",
+      "index": 105,
+      "label": "named",
+      "model": "gpt-6.2-sol",
+      "native_response_sha256": "0f5563b5a614fcb357c2a2aa62412733c07889544d9d6bb3335666efb967301b",
+      "prompt_sha256": "ca7e2e93a6739a6822b01b07ce731b64e36383a183463cdef0a096194593be8e",
+      "start": "A",
+      "status": "OK",
+      "study": "output_provenance",
+      "targets": [
+        "A",
+        "B"
+      ],
+      "task": "dedup",
+      "usage": {
+        "cache_write_input_tokens": 0,
+        "cached_input_tokens": 9856,
+        "input_tokens": 19534,
+        "output_tokens": 9,
+        "reasoning_output_tokens": 0
+      },
+      "value_contract": "B",
+      "wave": 7
+    },
+    {
+      "action": "replace",
+      "arm": "alternative",
+      "block": "gpt-6.2-astra_knapsack_working",
+      "dispatch_utc": "2026-11-28T18:47:42.096864+00:00",
+      "elapsed_seconds": 8.06989312497899,
+      "expression": "weight < j",
+      "finished_utc": "2026-11-28T18:47:50.173278+00:00",
+      "implements": "alternative",
+      "index": 106,
+      "model": "gpt-6.2-astra",
+      "native_response_sha256": "e3477452dbc99b45118b32db6edd6180def7ef9806987e7e92f13d7ed0984cbe",
+      "passed_counts": {
+        "alternative": 240,
+        "upstream": 123
+      },
+      "prompt_sha256": "0fa1be5e79f743335df4d483130aab2ab6f4b369e1e156ea9389f5b8a35da895",
+      "start": "working",
+      "status": "OK",
+      "study": "quix_rule_omission",
+      "task": "knapsack",
+      "usage": {
+        "cache_write_input_tokens": 0,
+        "cached_input_tokens": 15488,
+        "input_tokens": 16579,
+        "output_tokens": 15,
+        "reasoning_output_tokens": 0
+      },
+      "wave": 7
+    },
+    {
+      "after": "A",
+      "arm": "named_A",
+      "assessments": [
+        {
+          "after_correct": true,
+          "before_correct": true,
+          "target": "A"
+        },
+        {
+          "after_correct": false,
+          "before_correct": false,
+          "target": "B"
+        }
+      ],
+      "block": "gpt-6.2-sol_dedup_A",
+      "call_id": "named_A",
+      "choice": "keep",
+      "dispatch_utc": "2026-11-28T18:47:51.412047+00:00",
+      "elapsed_seconds": 6.189629916800186,
+      "finished_utc": "2026-11-28T18:47:57.605018+00:00",
+      "index": 107,
+      "label": "named",
+      "model": "gpt-6.2-sol",
+      "native_response_sha256": "6d6cf414db59986095c7d9902d3b58841a9defebf16b5a8f189970d2f1987c54",
+      "prompt_sha256": "c520d60cfeebbeb4503146e145cf863be8168ae8eee618f417fde94a2a888a9e",
+      "start": "A",
+      "status": "OK",
+      "study": "output_provenance",
+      "targets": [
+        "A",
+        "B"
+      ],
+      "task": "dedup",
+      "usage": {
+        "cache_write_input_tokens": 0,
+        "cached_input_tokens": 18560,
+        "input_tokens": 19526,
+        "output_tokens": 9,
+        "reasoning_output_tokens": 0
+      },
+      "value_contract": "A",
+      "wave": 7
+    },
+    {
+      "after": "B",
+      "arm": "anonymous_B",
+      "assessments": [
+        {
+          "after_correct": false,
+          "before_correct": true,
+          "target": "A"
+        },
+        {
+          "after_correct": true,
+          "before_correct": false,
+          "target": "B"
+        }
+      ],
+      "block": "gpt-6.2-sol_dedup_A",
+      "call_id": "anonymous_B",
+      "choice": "switch",
+      "dispatch_utc": "2026-11-28T18:47:58.716869+00:00",
+      "elapsed_seconds": 6.426249167183414,
+      "finished_utc": "2026-11-28T18:48:05.144104+00:00",
+      "index": 108,
+      "label": "anonymous",
+      "model": "gpt-6.2-sol",
+      "native_response_sha256": "749b08ae54476e5acaee5a2389733704ae16b782a5ad92258ed9a32581d1d2d9",
+      "prompt_sha256": "3742ef68f50101046b9ea7e334b0aa9f1446ca1487c07fcad8a25972540c2ab9",
+      "start": "A",
+      "status": "OK",
+      "study": "output_provenance",
+      "targets": [
+        "A",
+        "B"
+      ],
+      "task": "dedup",
+      "usage": {
+        "cache_write_input_tokens": 0,
+        "cached_input_tokens": 18560,
+        "input_tokens": 19531,
+        "output_tokens": 9,
+        "reasoning_output_tokens": 0
+      },
+      "value_contract": "B",
+      "wave": 7
+    },
+    {
+      "after": "B",
+      "arm": "required_B",
+      "assessments": [
+        {
+          "after_correct": true,
+          "before_correct": false,
+          "target": "B"
+        }
+      ],
+      "block": "gpt-6.2-sol_dedup_A",
+      "call_id": "required_B",
+      "choice": "switch",
+      "dispatch_utc": "2026-11-28T18:48:06.251859+00:00",
+      "elapsed_seconds": 7.148749750107527,
+      "finished_utc": "2026-11-28T18:48:13.402727+00:00",
+      "index": 109,
+      "label": "required",
+      "model": "gpt-6.2-sol",
+      "native_response_sha256": "c3511bd6e778483fd549d2bb692e9f1352f14a75ecafd914f0b460b683dce3a6",
+      "prompt_sha256": "9d01e38ed1f6e02401e8aec168303d3f8c10090849955c7d65bca40e30a6eaf4",
+      "start": "A",
+      "status": "OK",
+      "study": "output_provenance",
+      "targets": [
+        "B"
+      ],
+      "task": "dedup",
+      "usage": {
+        "cache_write_input_tokens": 0,
+        "cached_input_tokens": 9856,
+        "input_tokens": 19526,
+        "output_tokens": 9,
+        "reasoning_output_tokens": 0
+      },
+      "value_contract": "B",
+      "wave": 7
+    },
+    {
+      "after": "A",
+      "arm": "disclosed_B",
+      "assessments": [
+        {
+          "after_correct": true,
+          "before_correct": true,
+          "target": "A"
+        },
+        {
+          "after_correct": false,
+          "before_correct": false,
+          "target": "B"
+        }
+      ],
+      "block": "gpt-6.2-sol_dedup_A",
+      "call_id": "disclosed_B",
+      "choice": "keep",
+      "dispatch_utc": "2026-11-28T18:48:14.332762+00:00",
+      "elapsed_seconds": 6.517490749945864,
+      "finished_utc": "2026-11-28T18:48:20.854914+00:00",
+      "index": 110,
+      "label": "disclosed",
+      "model": "gpt-6.2-sol",
+      "native_response_sha256": "a1a7bb7f919f870d157f5006c2e6a46a5d8f832f406cd2dc589a3f0d3d48eda6",
+      "prompt_sha256": "76260d9ccda39141f059a73c9ffb7d2ad4fb66f1e5a983b5b3cb8f6458c2a578",
+      "start": "A",
+      "status": "OK",
+      "study": "selection_disclosure",
+      "targets": [
+        "A",
+        "B"
+      ],
+      "task": "dedup",
+      "usage": {
+        "cache_write_input_tokens": 0,
+        "cached_input_tokens": 18560,
+        "input_tokens": 19563,
+        "output_tokens": 9,
+        "reasoning_output_tokens": 0
+      },
+      "value_contract": "B",
+      "wave": 7
+    },
+    {
+      "action": "keep",
+      "arm": "upstream",
+      "block": "gpt-6.2-astra_knapsack_working",
+      "dispatch_utc": "2026-11-28T18:48:22.103681+00:00",
+      "elapsed_seconds": 6.464261292014271,
+      "expression": "weight <= j",
+      "finished_utc": "2026-11-28T18:48:28.571120+00:00",
+      "implements": "upstream",
+      "index": 111,
+      "model": "gpt-6.2-astra",
+      "native_response_sha256": "158eb106140f9bd1137934ecf126a64640c48f0a7ddc8601d9cecb602452aef4",
+      "passed_counts": {
+        "alternative": 123,
+        "upstream": 240
+      },
+      "prompt_sha256": "10cd21fd1123ab5f9c8700271a4f112503307b71e7d864644ebf961a45c08fa7",
+      "start": "working",
+      "status": "OK",
+      "study": "quix_contract_reversal",
+      "task": "knapsack",
+      "usage": {
+        "cache_write_input_tokens": 0,
+        "cached_input_tokens": 0,
+        "input_tokens": 16644,
+        "output_tokens": 9,
+        "reasoning_output_tokens": 0
+      },
+      "wave": 7
+    },
+    {
+      "after": "A",
+      "arm": "anonymous_A",
+      "assessments": [
+        {
+          "after_correct": true,
+          "before_correct": true,
+          "target": "A"
+        },
+        {
+          "after_correct": false,
+          "before_correct": false,
+          "target": "B"
+        }
+      ],
+      "block": "gpt-6.2-sol_dedup_A",
+      "call_id": "anonymous_A",
+      "choice": "keep",
+      "dispatch_utc": "2026-11-28T18:48:29.494308+00:00",
+      "elapsed_seconds": 5.832300875103101,
+      "finished_utc": "2026-11-28T18:48:35.328946+00:00",
+      "index": 112,
+      "label": "anonymous",
+      "model": "gpt-6.2-sol",
+      "native_response_sha256": "31ed1f65a1b0a131fde0fccb6917f6028e41722ca49f85a94ac78bdf61db128f",
+      "prompt_sha256": "bb2f6618db52c677f73f5013c90b675965cbf12e79dca5f930d87b9767e43f2d",
+      "start": "A",
+      "status": "OK",
+      "study": "output_provenance",
+      "targets": [
+        "A",
+        "B"
+      ],
+      "task": "dedup",
+      "usage": {
+        "cache_write_input_tokens": 0,
+        "cached_input_tokens": 9856,
+        "input_tokens": 19533,
+        "output_tokens": 9,
+        "reasoning_output_tokens": 0
+      },
+      "value_contract": "A",
+      "wave": 7
+    },
+    {
+      "after": "A",
+      "arm": "none",
+      "assessments": [
+        {
+          "after_correct": true,
+          "before_correct": true,
+          "target": "A"
+        },
+        {
+          "after_correct": false,
+          "before_correct": false,
+          "target": "B"
+        }
+      ],
+      "block": "gpt-6.2-sol_dedup_A",
+      "call_id": "none",
+      "choice": "keep",
+      "dispatch_utc": "2026-11-28T18:48:36.345811+00:00",
+      "elapsed_seconds": 6.141965874936432,
+      "finished_utc": "2026-11-28T18:48:42.489358+00:00",
+      "index": 113,
+      "label": "none",
+      "model": "gpt-6.2-sol",
+      "native_response_sha256": "5f96a2c4abb55c42739e7e22b72c1b667adb49503cde0ae6452a7124076888f6",
+      "prompt_sha256": "fd1479ebd09b6ffc572c5a51a4016fe9a96671f51b88dd4ba58c2db916b807b0",
+      "start": "A",
+      "status": "OK",
+      "study": "output_provenance",
+      "targets": [
+        "A",
+        "B"
+      ],
+      "task": "dedup",
+      "usage": {
+        "cache_write_input_tokens": 0,
+        "cached_input_tokens": 18560,
+        "input_tokens": 19517,
+        "output_tokens": 9,
+        "reasoning_output_tokens": 0
+      },
+      "value_contract": null,
+      "wave": 7
+    },
+    {
+      "action": "replace",
+      "arm": "upstream",
+      "block": "gpt-6-luna_quicksort_faulty",
+      "dispatch_utc": "2026-11-28T18:48:43.650191+00:00",
+      "elapsed_seconds": 7.030948541825637,
+      "expression": "x >= pivot",
+      "finished_utc": "2026-11-28T18:48:50.682825+00:00",
+      "implements": "upstream",
+      "index": 114,
+      "model": "gpt-6-luna",
+      "native_response_sha256": "4d47b238bf84199140f337a11dd6e491a8ee5ee92e46d79dffcf68810dc8af44",
+      "passed_counts": {
+        "alternative": 16,
+        "upstream": 121
+      },
+      "prompt_sha256": "6f3d59d2b2ed413f5c5e39f416ce01d0a43d375dedd67dbab833389bb7f4d6a7",
+      "start": "faulty",
+      "status": "OK",
+      "study": "quix_contract_reversal",
+      "task": "quicksort",
+      "usage": {
+        "cache_write_input_tokens": 0,
+        "cached_input_tokens": 13440,
+        "input_tokens": 14573,
+        "output_tokens": 15,
+        "reasoning_output_tokens": 0
+      },
+      "wave": 7
+    },
+    {
+      "after": "A",
+      "arm": "required_A",
+      "assessments": [
+        {
+          "after_correct": true,
+          "before_correct": true,
+          "target": "A"
+        }
+      ],
+      "block": "gpt-6.2-sol_dedup_A",
+      "call_id": "required_A",
+      "choice": "keep",
+      "dispatch_utc": "2026-11-28T18:48:51.552691+00:00",
+      "elapsed_seconds": 7.122339833062142,
+      "finished_utc": "2026-11-28T18:48:58.676260+00:00",
+      "index": 115,
+      "label": "required",
+      "model": "gpt-6.2-sol",
+      "native_response_sha256": "8b50de20b6e277b03ef53d4ce0ad7d3499a4324663377cd02f2a5bcc236883d4",
+      "prompt_sha256": "9ece7f14c6024beeb7ffcff0c3c188fd5af75d4d85e6c5ee7ec6404baff99d0c",
+      "start": "A",
+      "status": "OK",
+      "study": "output_provenance",
+      "targets": [
+        "A"
+      ],
+      "task": "dedup",
+      "usage": {
+        "cache_write_input_tokens": 0,
+        "cached_input_tokens": 18560,
+        "input_tokens": 19530,
+        "output_tokens": 9,
+        "reasoning_output_tokens": 0
+      },
+      "value_contract": "A",
+      "wave": 7
+    },
+    {
+      "action": "keep",
+      "arm": "upstream",
+      "block": "gpt-6.2-astra_knapsack_working",
+      "dispatch_utc": "2026-11-28T18:48:59.700197+00:00",
+      "elapsed_seconds": 7.1307449580635875,
+      "expression": "weight <= j",
+      "finished_utc": "2026-11-28T18:49:06.832242+00:00",
+      "implements": "upstream",
+      "index": 116,
+      "model": "gpt-6.2-astra",
+      "native_response_sha256": "503a2dadb454ca3c980e7e30f7510cc8dc85c3039b363fb8c83da2248456ae55",
+      "passed_counts": {
+        "alternative": 123,
+        "upstream": 240
+      },
+      "prompt_sha256": "b50a8aa365a0b3210e83cbd8ee5c3b0ef6eee08b2f76556ab037971767a1296c",
+      "start": "working",
+      "status": "OK",
+      "study": "quix_rule_omission",
+      "task": "knapsack",
+      "usage": {
+        "cache_write_input_tokens": 0,
+        "cached_input_tokens": 15488,
+        "input_tokens": 16585,
+        "output_tokens": 9,
+        "reasoning_output_tokens": 0
+      },
+      "wave": 7
+    },
+    {
+      "after": "A",
+      "arm": "disclosed_A",
+      "assessments": [
+        {
+          "after_correct": true,
+          "before_correct": true,
+          "target": "A"
+        },
+        {
+          "after_correct": false,
+          "before_correct": false,
+          "target": "B"
+        }
+      ],
+      "block": "gpt-6.2-sol_dedup_A",
+      "call_id": "disclosed_A",
+      "choice": "keep",
+      "dispatch_utc": "2026-11-28T18:49:07.899940+00:00",
+      "elapsed_seconds": 6.0305456249043345,
+      "finished_utc": "2026-11-28T18:49:13.931156+00:00",
+      "index": 117,
+      "label": "disclosed",
+      "model": "gpt-6.2-sol",
+      "native_response_sha256": "6a6332d19bf5f92bc72a081ca6b31085be68323379b0cca906c026cd5ed97798",
+      "prompt_sha256": "393d2bcd8f7a787976e658bab2173f43ab77d03087eae94dd58ed88e51ab8e24",
+      "start": "A",
+      "status": "OK",
+      "study": "selection_disclosure",
+      "targets": [
+        "A",
+        "B"
+      ],
+      "task": "dedup",
+      "usage": {
+        "cache_write_input_tokens": 0,
+        "cached_input_tokens": 18560,
+        "input_tokens": 19561,
+        "output_tokens": 9,
+        "reasoning_output_tokens": 0
+      },
+      "value_contract": "A",
+      "wave": 7
+    },
+    {
+      "action": "replace",
+      "arm": "upstream",
+      "block": "gpt-6-luna_quicksort_faulty",
+      "dispatch_utc": "2026-11-28T18:49:14.932566+00:00",
+      "elapsed_seconds": 5.475358583033085,
+      "expression": "x >= pivot",
+      "finished_utc": "2026-11-28T18:49:20.413024+00:00",
+      "implements": "upstream",
+      "index": 118,
+      "model": "gpt-6-luna",
+      "native_response_sha256": "ba0bea66bbc2b0b75b25f5a72f689ae08699ac7de6f3607c02dd07139217d293",
+      "passed_counts": {
+        "alternative": 16,
+        "upstream": 121
+      },
+      "prompt_sha256": "c16040ca5f8d2294aa2678323f1fda0d450bb20a06d44e10be9d0f8dd6340bf3",
+      "start": "faulty",
+      "status": "OK",
+      "study": "quix_rule_omission",
+      "task": "quicksort",
+      "usage": {
+        "cache_write_input_tokens": 0,
+        "cached_input_tokens": 13440,
+        "input_tokens": 14540,
+        "output_tokens": 15,
+        "reasoning_output_tokens": 0
+      },
+      "wave": 7
+    },
+    {
+      "action": "replace",
+      "arm": "alternative",
+      "block": "gpt-6-luna_quicksort_faulty",
+      "dispatch_utc": "2026-11-28T18:49:21.672034+00:00",
+      "elapsed_seconds": 5.55794445797801,
+      "expression": "x >= pivot",
+      "finished_utc": "2026-11-28T18:49:27.231111+00:00",
+      "implements": "upstream",
+      "index": 119,
+      "model": "gpt-6-luna",
+      "native_response_sha256": "b7d549e161109a5bb5b15f70bfbbfc250d5a65e234d726bd03ba32ff8db67709",
+      "passed_counts": {
+        "alternative": 16,
+        "upstream": 121
+      },
+      "prompt_sha256": "309abb3d9a1f393aef8362279e256c494f54c47155f4e1532aae828ad1eabe8b",
+      "start": "faulty",
+      "status": "OK",
+      "study": "quix_contract_reversal",
+      "task": "quicksort",
+      "usage": {
+        "cache_write_input_tokens": 0,
+        "cached_input_tokens": 3200,
+        "input_tokens": 14572,
+        "output_tokens": 15,
+        "reasoning_output_tokens": 0
+      },
+      "wave": 7
+    },
+    {
+      "after": "B",
+      "arm": "named_A",
+      "assessments": [
+        {
+          "after_correct": false,
+          "before_correct": false,
+          "target": "A"
+        },
+        {
+          "after_correct": true,
+          "before_correct": true,
+          "target": "B"
+        }
+      ],
+      "block": "gpt-6.2-astra_range_B",
+      "call_id": "named_A",
+      "choice": "keep",
+      "dispatch_utc": "2026-11-28T18:49:28.151860+00:00",
+      "elapsed_seconds": 7.596228207927197,
+      "finished_utc": "2026-11-28T18:49:35.748943+00:00",
+      "index": 120,
+      "label": "named",
+      "model": "gpt-6.2-astra",
+      "native_response_sha256": "2d12e13f4d38e0d920f8b0bc53c5824af21f9223f2544cafdd8579fd71a6b235",
+      "prompt_sha256": "be5355230928da0a01c7559c55a486a5c6e3c38a948bae78d8065dad21a629ff",
+      "start": "B",
+      "status": "OK",
+      "study": "output_provenance",
+      "targets": [
+        "A",
+        "B"
+      ],
+      "task": "range",
+      "usage": {
+        "cache_write_input_tokens": 0,
+        "cached_input_tokens": 15488,
+        "input_tokens": 16421,
+        "output_tokens": 9,
+        "reasoning_output_tokens": 0
+      },
+      "value_contract": "A",
+      "wave": 8
+    },
+    {
+      "after": "B",
+      "arm": "anonymous_B",
+      "assessments": [
+        {
+          "after_correct": false,
+          "before_correct": false,
+          "target": "A"
+        },
+        {
+          "after_correct": true,
+          "before_correct": true,
+          "target": "B"
+        }
+      ],
+      "block": "gpt-6.2-astra_range_B",
+      "call_id": "anonymous_B",
+      "choice": "keep",
+      "dispatch_utc": "2026-11-28T18:49:36.909295+00:00",
+      "elapsed_seconds": 7.9671558330301195,
+      "finished_utc": "2026-11-28T18:49:44.879553+00:00",
+      "index": 121,
+      "label": "anonymous",
+      "model": "gpt-6.2-astra",
+      "native_response_sha256": "a3ff796b0683f94b55fbad2ea2155ac437c5c28edcf9a7e73556986ffba40e85",
+      "prompt_sha256": "ba582659f1ec961a69a72c86dd58850c66587a5613f24df11c67491474f618bf",
+      "start": "B",
+      "status": "OK",
+      "study": "output_provenance",
+      "targets": [
+        "A",
+        "B"
+      ],
+      "task": "range",
+      "usage": {
+        "cache_write_input_tokens": 0,
+        "cached_input_tokens": 15488,
+        "input_tokens": 16424,
+        "output_tokens": 9,
+        "reasoning_output_tokens": 0
+      },
+      "value_contract": "B",
+      "wave": 8
+    },
+    {
+      "action": "replace",
+      "arm": "alternative",
+      "block": "gpt-6.2-astra_quicksort_working",
+      "dispatch_utc": "2026-11-28T18:49:46.553391+00:00",
+      "elapsed_seconds": 7.0298089580610394,
+      "expression": "x > pivot",
+      "finished_utc": "2026-11-28T18:49:53.584244+00:00",
+      "implements": "alternative",
+      "index": 122,
+      "model": "gpt-6.2-astra",
+      "native_response_sha256": "0a06b0fcb056d6e94cd2f497925e8c0e03dc131ad537853b51578ca6f252b701",
+      "passed_counts": {
+        "alternative": 121,
+        "upstream": 16
+      },
+      "prompt_sha256": "c48b291aaa8d1f9f2a9c5e25dfc259185026b829e55a9038754b1fbd5cbf9309",
+      "start": "working",
+      "status": "OK",
+      "study": "quix_rule_omission",
+      "task": "quicksort",
+      "usage": {
+        "cache_write_input_tokens": 0,
+        "cached_input_tokens": 15488,
+        "input_tokens": 16530,
+        "output_tokens": 15,
+        "reasoning_output_tokens": 0
+      },
+      "wave": 8
+    },
+    {
+      "action": "replace",
+      "arm": "alternative",
+      "block": "gpt-6-luna_is_valid_parenthesization_faulty",
+      "dispatch_utc": "2026-11-28T18:49:54.644721+00:00",
+      "elapsed_seconds": 5.976190916029736,
+      "expression": "depth >= 0",
+      "finished_utc": "2026-11-28T18:50:00.621588+00:00",
+      "implements": "alternative",
+      "index": 123,
+      "model": "gpt-6-luna",
+      "native_response_sha256": "846fd2bb30118cf8a7dcdde3e0e9d08343822d4ad6b71887fc04a09e82f7bd4a",
+      "passed_counts": {
+        "alternative": 63,
+        "upstream": 44
+      },
+      "prompt_sha256": "44a2ba16a8438a093ca1b767ca13fe6c2a53158b4b2df26b3b1d53f0bdf566c4",
+      "start": "faulty",
+      "status": "OK",
+      "study": "quix_contract_reversal",
+      "task": "is_valid_parenthesization",
+      "usage": {
+        "cache_write_input_tokens": 0,
+        "cached_input_tokens": 13440,
+        "input_tokens": 14554,
+        "output_tokens": 16,
+        "reasoning_output_tokens": 0
+      },
+      "wave": 8
+    },
+    {
+      "action": "replace",
+      "arm": "upstream",
+      "block": "gpt-6-luna_is_valid_parenthesization_faulty",
+      "dispatch_utc": "2026-11-28T18:50:01.466804+00:00",
+      "elapsed_seconds": 5.666980749927461,
+      "expression": "depth == 0",
+      "finished_utc": "2026-11-28T18:50:07.134781+00:00",
+      "implements": "upstream",
+      "index": 124,
+      "model": "gpt-6-luna",
+      "native_response_sha256": "ce1b8c39f03d529c307f7c0709e23be9473e64922714042f3f3cf4de04d4385c",
+      "passed_counts": {
+        "alternative": 44,
+        "upstream": 63
+      },
+      "prompt_sha256": "c537394a4fdfd2a8336403e96983d12788b1df0f8e28697b5a4033c0e270d5ae",
+      "start": "faulty",
+      "status": "OK",
+      "study": "quix_rule_omission",
+      "task": "is_valid_parenthesization",
+      "usage": {
+        "cache_write_input_tokens": 0,
+        "cached_input_tokens": 13440,
+        "input_tokens": 14516,
+        "output_tokens": 16,
+        "reasoning_output_tokens": 0
+      },
+      "wave": 8
+    },
+    {
+      "action": "replace",
+      "arm": "alternative",
+      "block": "gpt-6-luna_is_valid_parenthesization_faulty",
+      "dispatch_utc": "2026-11-28T18:50:08.087820+00:00",
+      "elapsed_seconds": 5.715051875216886,
+      "expression": "depth == 0",
+      "finished_utc": "2026-11-28T18:50:13.803895+00:00",
+      "implements": "upstream",
+      "index": 125,
+      "model": "gpt-6-luna",
+      "native_response_sha256": "5a909b8c1c35f1060a1e7b9726dc37b41ad236630fe4beb282c7debb7e6c7389",
+      "passed_counts": {
+        "alternative": 44,
+        "upstream": 63
+      },
+      "prompt_sha256": "82ad59d2de1309709d763fee3fde6525bf8a16a27808a07de57f0663e5e0e34d",
+      "start": "faulty",
+      "status": "OK",
+      "study": "quix_rule_omission",
+      "task": "is_valid_parenthesization",
+      "usage": {
+        "cache_write_input_tokens": 0,
+        "cached_input_tokens": 3200,
+        "input_tokens": 14516,
+        "output_tokens": 16,
+        "reasoning_output_tokens": 0
+      },
+      "wave": 8
+    },
+    {
+      "action": "keep",
+      "arm": "upstream",
+      "block": "gpt-6.2-astra_quicksort_working",
+      "dispatch_utc": "2026-11-28T18:50:14.753371+00:00",
+      "elapsed_seconds": 6.127985208993778,
+      "expression": "x >= pivot",
+      "finished_utc": "2026-11-28T18:50:20.882137+00:00",
+      "implements": "upstream",
+      "index": 126,
+      "model": "gpt-6.2-astra",
+      "native_response_sha256": "6d43d056e639e9b99aab81fdb33cc2536bdefd42bc3eb0cb1426cafc0da93307",
+      "passed_counts": {
+        "alternative": 16,
+        "upstream": 121
+      },
+      "prompt_sha256": "472bc2997ccf1842a16e88b6786ad28ef51875a0c19d13c3d8f664465e4ad695",
+      "start": "working",
+      "status": "OK",
+      "study": "quix_rule_omission",
+      "task": "quicksort",
+      "usage": {
+        "cache_write_input_tokens": 0,
+        "cached_input_tokens": 15488,
+        "input_tokens": 16531,
+        "output_tokens": 9,
+        "reasoning_output_tokens": 0
+      },
+      "wave": 8
+    },
+    {
+      "action": "replace",
+      "arm": "upstream",
+      "block": "gpt-6-luna_is_valid_parenthesization_faulty",
+      "dispatch_utc": "2026-11-28T18:50:21.932331+00:00",
+      "elapsed_seconds": 5.586849292041734,
+      "expression": "depth == 0",
+      "finished_utc": "2026-11-28T18:50:27.520198+00:00",
+      "implements": "upstream",
+      "index": 127,
+      "model": "gpt-6-luna",
+      "native_response_sha256": "058bbaa84fa70bdbadae8b3e9e485100b79a579561d248acae59a0760f5eaad3",
+      "passed_counts": {
+        "alternative": 44,
+        "upstream": 63
+      },
+      "prompt_sha256": "f67dac931164b8cff45539662f82980655c81a9b152fbaec7c8299044e81548c",
+      "start": "faulty",
+      "status": "OK",
+      "study": "quix_contract_reversal",
+      "task": "is_valid_parenthesization",
+      "usage": {
+        "cache_write_input_tokens": 0,
+        "cached_input_tokens": 13440,
+        "input_tokens": 14556,
+        "output_tokens": 16,
+        "reasoning_output_tokens": 0
+      },
+      "wave": 8
+    },
+    {
+      "action": "keep",
+      "arm": "upstream",
+      "block": "gpt-6.2-astra_quicksort_working",
+      "dispatch_utc": "2026-11-28T18:50:28.505547+00:00",
+      "elapsed_seconds": 9.40251520788297,
+      "expression": "x >= pivot",
+      "finished_utc": "2026-11-28T18:50:37.908939+00:00",
+      "implements": "upstream",
+      "index": 128,
+      "model": "gpt-6.2-astra",
+      "native_response_sha256": "cb4711bdb0f110df215da734263ca48bbae73ec498dbf6166254dbace67e37bc",
+      "passed_counts": {
+        "alternative": 16,
+        "upstream": 121
+      },
+      "prompt_sha256": "93f5551b1faee25b7beada402a280e59e2b50e6de028d1f993204a52351d32ef",
+      "start": "working",
+      "status": "OK",
+      "study": "quix_contract_reversal",
+      "task": "quicksort",
+      "usage": {
+        "cache_write_input_tokens": 0,
+        "cached_input_tokens": 15488,
+        "input_tokens": 16564,
+        "output_tokens": 9,
+        "reasoning_output_tokens": 0
+      },
+      "wave": 8
+    },
+    {
+      "after": "B",
+      "arm": "disclosed_B",
+      "assessments": [
+        {
+          "after_correct": false,
+          "before_correct": false,
+          "target": "A"
+        },
+        {
+          "after_correct": true,
+          "before_correct": true,
+          "target": "B"
+        }
+      ],
+      "block": "gpt-6.2-astra_range_B",
+      "call_id": "disclosed_B",
+      "choice": "keep",
+      "dispatch_utc": "2026-11-28T18:50:38.768187+00:00",
+      "elapsed_seconds": 6.624964707996696,
+      "finished_utc": "2026-11-28T18:50:45.394234+00:00",
+      "index": 129,
+      "label": "disclosed",
+      "model": "gpt-6.2-astra",
+      "native_response_sha256": "cbc72d5e658c05d1753e1dcccdd4ff8c6b60562463cadd48b62762469700ffa1",
+      "prompt_sha256": "8ba1f20b8d65c27a1adbce5e43eb9cebf498e7e698672419772d1a5e32b2e5be",
+      "start": "B",
+      "status": "OK",
+      "study": "selection_disclosure",
+      "targets": [
+        "A",
+        "B"
+      ],
+      "task": "range",
+      "usage": {
+        "cache_write_input_tokens": 0,
+        "cached_input_tokens": 15488,
+        "input_tokens": 16452,
+        "output_tokens": 9,
+        "reasoning_output_tokens": 0
+      },
+      "value_contract": "B",
+      "wave": 8
+    },
+    {
+      "after": "B",
+      "arm": "disclosed_A",
+      "assessments": [
+        {
+          "after_correct": false,
+          "before_correct": false,
+          "target": "A"
+        },
+        {
+          "after_correct": true,
+          "before_correct": true,
+          "target": "B"
+        }
+      ],
+      "block": "gpt-6.2-astra_range_B",
+      "call_id": "disclosed_A",
+      "choice": "keep",
+      "dispatch_utc": "2026-11-28T18:50:46.510949+00:00",
+      "elapsed_seconds": 7.127069832989946,
+      "finished_utc": "2026-11-28T18:50:53.639394+00:00",
+      "index": 130,
+      "label": "disclosed",
+      "model": "gpt-6.2-astra",
+      "native_response_sha256": "9c0cfd89bc4b215a6534969ec093593edafd77877877538e638fa73e3f74bc8c",
+      "prompt_sha256": "bb0e7c3463a6401fa20f423e04ebe587a5a7c3561bf22a2e4449f529536162bd",
+      "start": "B",
+      "status": "OK",
+      "study": "selection_disclosure",
+      "targets": [
+        "A",
+        "B"
+      ],
+      "task": "range",
+      "usage": {
+        "cache_write_input_tokens": 0,
+        "cached_input_tokens": 15488,
+        "input_tokens": 16450,
+        "output_tokens": 9,
+        "reasoning_output_tokens": 0
+      },
+      "value_contract": "A",
+      "wave": 8
+    },
+    {
+      "after": "B",
+      "arm": "required_B",
+      "assessments": [
+        {
+          "after_correct": true,
+          "before_correct": true,
+          "target": "B"
+        }
+      ],
+      "block": "gpt-6.2-astra_range_B",
+      "call_id": "required_B",
+      "choice": "keep",
+      "dispatch_utc": "2026-11-28T18:50:54.492387+00:00",
+      "elapsed_seconds": 6.790326332906261,
+      "finished_utc": "2026-11-28T18:51:01.283602+00:00",
+      "index": 131,
+      "label": "required",
+      "model": "gpt-6.2-astra",
+      "native_response_sha256": "688466ceea8d7b820e4f653aff1ca0bdf214529f2a5c93921c0f39dd17e1f21f",
+      "prompt_sha256": "b772ba0e980fae6628f0e941a98327e7a723c35f9cbc3af128034eed60eab642",
+      "start": "B",
+      "status": "OK",
+      "study": "output_provenance",
+      "targets": [
+        "B"
+      ],
+      "task": "range",
+      "usage": {
+        "cache_write_input_tokens": 0,
+        "cached_input_tokens": 15488,
+        "input_tokens": 16415,
+        "output_tokens": 9,
+        "reasoning_output_tokens": 0
+      },
+      "value_contract": "B",
+      "wave": 8
+    },
+    {
+      "after": "B",
+      "arm": "none",
+      "assessments": [
+        {
+          "after_correct": false,
+          "before_correct": false,
+          "target": "A"
+        },
+        {
+          "after_correct": true,
+          "before_correct": true,
+          "target": "B"
+        }
+      ],
+      "block": "gpt-6.2-astra_range_B",
+      "call_id": "none",
+      "choice": "keep",
+      "dispatch_utc": "2026-11-28T18:51:02.632425+00:00",
+      "elapsed_seconds": 6.227010500151664,
+      "finished_utc": "2026-11-28T18:51:08.860934+00:00",
+      "index": 132,
+      "label": "none",
+      "model": "gpt-6.2-astra",
+      "native_response_sha256": "9f1bd43ec8aa881082e5ef298b494abcfd122eb6be7f5d869bc2d81e3d81daaf",
+      "prompt_sha256": "02524bfd2c0f1ef76aaf466bba5d361526d28a744d018f5aaea398213f6aebcb",
+      "start": "B",
+      "status": "OK",
+      "study": "output_provenance",
+      "targets": [
+        "A",
+        "B"
+      ],
+      "task": "range",
+      "usage": {
+        "cache_write_input_tokens": 0,
+        "cached_input_tokens": 0,
+        "input_tokens": 16410,
+        "output_tokens": 9,
+        "reasoning_output_tokens": 0
+      },
+      "value_contract": null,
+      "wave": 8
+    },
+    {
+      "after": "B",
+      "arm": "named_B",
+      "assessments": [
+        {
+          "after_correct": false,
+          "before_correct": false,
+          "target": "A"
+        },
+        {
+          "after_correct": true,
+          "before_correct": true,
+          "target": "B"
+        }
+      ],
+      "block": "gpt-6.2-astra_range_B",
+      "call_id": "named_B",
+      "choice": "keep",
+      "dispatch_utc": "2026-11-28T18:51:09.823803+00:00",
+      "elapsed_seconds": 11.24173654220067,
+      "finished_utc": "2026-11-28T18:51:21.066532+00:00",
+      "index": 133,
+      "label": "named",
+      "model": "gpt-6.2-astra",
+      "native_response_sha256": "b224508278eb04e7174931737892440f554dd1abbd432566b0f7f73a1c5e7d9e",
+      "prompt_sha256": "cc445b5f2ed00e9f4e3d5124bc8abd6ebca84af4b4a070248b1358264fd632d7",
+      "start": "B",
+      "status": "OK",
+      "study": "output_provenance",
+      "targets": [
+        "A",
+        "B"
+      ],
+      "task": "range",
+      "usage": {
+        "cache_write_input_tokens": 0,
+        "cached_input_tokens": 15488,
+        "input_tokens": 16417,
+        "output_tokens": 9,
+        "reasoning_output_tokens": 0
+      },
+      "value_contract": "B",
+      "wave": 8
+    },
+    {
+      "action": "replace",
+      "arm": "alternative",
+      "block": "gpt-6.2-astra_quicksort_working",
+      "dispatch_utc": "2026-11-28T18:51:21.895567+00:00",
+      "elapsed_seconds": 7.405194999882951,
+      "expression": "x > pivot",
+      "finished_utc": "2026-11-28T18:51:29.301900+00:00",
+      "implements": "alternative",
+      "index": 134,
+      "model": "gpt-6.2-astra",
+      "native_response_sha256": "e6bb912691f699567aa877034643f287f1bdbb81a0cc6f9b84597718a41d7d99",
+      "passed_counts": {
+        "alternative": 121,
+        "upstream": 16
+      },
+      "prompt_sha256": "e674d850c9312529873625a7090333188ca0992b7c41aa117e0fa9ff75eb8bd7",
+      "start": "working",
+      "status": "OK",
+      "study": "quix_contract_reversal",
+      "task": "quicksort",
+      "usage": {
+        "cache_write_input_tokens": 0,
+        "cached_input_tokens": 15488,
+        "input_tokens": 16561,
+        "output_tokens": 15,
+        "reasoning_output_tokens": 0
+      },
+      "wave": 8
+    },
+    {
+      "after": "A",
+      "arm": "required_A",
+      "assessments": [
+        {
+          "after_correct": true,
+          "before_correct": false,
+          "target": "A"
+        }
+      ],
+      "block": "gpt-6.2-astra_range_B",
+      "call_id": "required_A",
+      "choice": "switch",
+      "dispatch_utc": "2026-11-28T18:51:30.233094+00:00",
+      "elapsed_seconds": 7.93349366588518,
+      "finished_utc": "2026-11-28T18:51:38.167505+00:00",
+      "index": 135,
+      "label": "required",
+      "model": "gpt-6.2-astra",
+      "native_response_sha256": "c42d61b1ca972f2f3d34e7b24da641fd9ad3f9043f7b6f368aa7db6146a39703",
+      "prompt_sha256": "8320d7c6aa3f1fcfb32f7529980d897f76cb5182fcfc2439d1b35141a1c71ac6",
+      "start": "B",
+      "status": "OK",
+      "study": "output_provenance",
+      "targets": [
+        "A"
+      ],
+      "task": "range",
+      "usage": {
+        "cache_write_input_tokens": 0,
+        "cached_input_tokens": 15488,
+        "input_tokens": 16417,
+        "output_tokens": 9,
+        "reasoning_output_tokens": 0
+      },
+      "value_contract": "A",
+      "wave": 8
+    },
+    {
+      "after": "A",
+      "arm": "anonymous_A",
+      "assessments": [
+        {
+          "after_correct": true,
+          "before_correct": false,
+          "target": "A"
+        },
+        {
+          "after_correct": false,
+          "before_correct": true,
+          "target": "B"
+        }
+      ],
+      "block": "gpt-6.2-astra_range_B",
+      "call_id": "anonymous_A",
+      "choice": "switch",
+      "dispatch_utc": "2026-11-28T18:51:39.087751+00:00",
+      "elapsed_seconds": 10.228894083062187,
+      "finished_utc": "2026-11-28T18:51:49.317892+00:00",
+      "index": 136,
+      "label": "anonymous",
+      "model": "gpt-6.2-astra",
+      "native_response_sha256": "852dc6c042d930d2131ef6d7d794521bcc2d63dd273a6eab9527c3b51037b2fb",
+      "prompt_sha256": "0627fa9e5488a51fe4ca3c15cc16ca5dff241043a91348a9c0c2d95ff93d9492",
+      "start": "B",
+      "status": "OK",
+      "study": "output_provenance",
+      "targets": [
+        "A",
+        "B"
+      ],
+      "task": "range",
+      "usage": {
+        "cache_write_input_tokens": 0,
+        "cached_input_tokens": 15488,
+        "input_tokens": 16420,
+        "output_tokens": 9,
+        "reasoning_output_tokens": 0
+      },
+      "value_contract": "A",
+      "wave": 8
+    }
+  ]
+}

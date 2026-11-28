@@ -137,7 +137,8 @@ def _render_pdf(source, destination, author):
         elif kind == "table":
             cells = [[para(f"**{c}**" if i == 0 else c, cell) for c in row] for i, row in enumerate(value)]
             width = A4[0] - 104
-            fractions = {3: (.46, .27, .27), 4: (.31, .22, .22, .25)}[len(value[0])]
+            fractions = {3: (.46, .27, .27), 4: (.31, .22, .22, .25),
+                         6: (.29, .14, .14, .15, .14, .14)}[len(value[0])]
             table = LongTable(cells, colWidths=[width*f for f in fractions], repeatRows=1, hAlign="LEFT")
             table.setStyle(TableStyle([("BACKGROUND",(0,0),(-1,0),colors.HexColor("#dce9ed")),
                                        ("VALIGN",(0,0),(-1,-1),"TOP"),
@@ -179,7 +180,7 @@ def render(source, destination, author):
                       ("S6", "Invalid policies caught"), ("S7", "Effort change"),
                       (5, "Diagnostic before first choice"), (6, "Keys shown"),
                       (1, "Target shown"), (2, "Source of value"), (3, "Rule and display"),
-                      (4, "Source collection"), (7, "Cross-display"), ("S8", "Scheduled")):
+                      (4, "Source collection"), (7, "Cross-display"), (8, "First series"), ("S8", "Scheduled")):
         assert any(f"Table {n}." in t and column in t for t in pages)
     assert any("Figure 3." in text and page.mediabox.width > page.mediabox.height and len(page.images) == 1
                for page, text in zip(reader.pages, pages))

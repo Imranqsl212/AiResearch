@@ -22,6 +22,12 @@ FOLLOWUPS = {
     "matplotlib_replication_20261128": (),
 }
 FOLLOWUP_FILES = (
+    "experiments/week2_replication.py", "experiments/week2_subscription_window.py",
+    "analysis/week2_report.py", "docs/FEEDBACK_REPLICATION_20261129.md",
+    "analysis/week2_replication_20261129/plan.json", "analysis/week2_replication_20261129/freeze.json",
+    "analysis/week2_replication_20261129/expanded_domain_note.json",
+    "analysis/week2_replication_20261129/results.json",
+    "analysis/week2_replication_20261129/comparison.md",
     "analysis/matplotlib_axis_integration_20261128/replay.py",
     "analysis/matplotlib_axis_integration_20261128/results.json",
     "analysis/matplotlib_axis_integration_20261128/comparison.md",
@@ -72,7 +78,7 @@ Open paper/c5/checker_feedback.pdf for the identified article. From the extracte
 
     python3 -B -m paper.c5.verify_feedback
 
-Python 3.10 or later and the standard library suffice. The verifier checks every listed file digest, all seven main tables, the nine-study roster, historical transitions, returned expressions, functional outcomes and resource counters. The following commands isolate individual findings.
+Python 3.10 or later and the standard library suffice. The verifier checks every listed file digest, all eight main tables, the first window's nine-study roster, the second window's separate replication cohort, historical transitions, returned expressions, functional outcomes and resource counters.
 
 | Question | Offline command |
 | --- | --- |
@@ -80,6 +86,7 @@ Python 3.10 or later and the standard library suffice. The verifier checks every
 | What do the maintainers' original QuixBugs tests report? | python3 -B -m analysis.quix_upstream_tests |
 | Which source choices still pass on disjoint expanded inputs? | python3 -B -m analysis.quix_expanded_domain check |
 | What happens if the names and definitions of both contracts are omitted? | python3 -B -m analysis.quix_rule_omission_report --check |
+| Which paired behaviors recur in the second collection window? | python3 -B -m analysis.week2_report --check |
 | Does changing the caption on an identical value alter choices? | python3 -B -m analysis.output_provenance_report --check |
 | What does naming the required convention add? | python3 -B -m analysis.feedback_factorial_report --check |
 | Which edits passed the Matplotlib and tqdm maintenance checks? | python3 -B -m analysis.production_patch_report --check |
