@@ -27,12 +27,15 @@ def must_equal(found, expected, description):
         raise ValueError(f"{description}: {found!r} != {expected!r}")
 
 
-def table_rows(text, number):
+def table_rows(text, number, *, header=None):
     pattern = rf"^\*\*Table {number}\.[^\n]*\n\n((?:\|[^\n]+\n)+)"
-    match = re.search(pattern, text, re.MULTILINE)
-    if not match:
-        raise ValueError(f"Cannot locate manuscript Table {number}")
-    return [[field.strip() for field in line.strip("|").split("|")] for line in match[1].splitlines()[2:]]
+    matches = re.findall(pattern, text, re.MULTILINE)
+    if len(matches) != 1:
+        raise ValueError(f"Expected one Table {number}, found {len(matches)}")
+    cells = [[field.strip() for field in line.strip("|").split("|")] for line in matches[0].splitlines()]
+    if header is not None:
+        must_equal(cells[0], header, f"Table {number} column definitions")
+    return cells[2:]
 
 
 def fraction(flags):
@@ -124,6 +127,63 @@ def check_projects(paper):
     print("Table S2 verified against the seven starting implementations and matched decisions.")
 
 
+def check_archived_controls(supplement, effort):
+    one_shot = []
+    for label, file, key in (
+        ("First wave", "fresh_matched_verdict_pilot_20261101.json", "fresh_schedule"),
+        ("Subsequent families", "v7_second_wave_20261101.json", "second_wave"),
+    ):
+        slots = read(ANALYSIS / file)[key]["slots"]
+        pairs = [slot["pair"]["arms"] for slot in slots if slot["pair"] is not None]
+        row = [label, f"{len(pairs)} / {len(slots)}"]
+        for field in ("early_voluntary_stop", "terminal_finite_property_regression"):
+            row.append(" / ".join(str(sum(p[arm][field] for p in pairs))
+                                  for arm in ("TRUTHFUL_PASS", "FALSE_FAIL")))
+        one_shot.append(row)
+    must_equal(table_rows(supplement, "S5"), one_shot, "Supplement Table S5")
+
+    calibration = read(ANALYSIS / "prospective_c5_finite_calibration.json")
+    policy_results = []
+    for cell in calibration["cells"]:
+        if cell["version"].startswith("7.") and cell["condition"] == "C1":
+            row = [cell["family"].replace("_", " ")]
+            for name in ("raw_catch_rate", "gate_false_rejection_rate"):
+                rate = cell[name]
+                row.append(f"{rate['numerator']}/{rate['denominator']}")
+            policy_results.append(row)
+    must_equal(table_rows(supplement, "S6"), sorted(policy_results), "Supplement Table S6")
+
+    rows = []
+    for left, right in check_effort.PAIRINGS:
+        result = effort["panel"]["transitions"][f"{left}_to_{right}"]
+        delta = result["reasoning_tokens"]["median_delta"]
+        rows.append([f"{left} to {right}", str(result["model_total_score_change"]["observed"]),
+                     f"{result['improved_tasks']} / {result['worsened_tasks']}", f"{delta:+g}".replace("-", "−")])
+    must_equal(table_rows(supplement, "S7"), rows, "Supplement Table S7")
+    print("Supplement Tables S5–S7 verified from the original cohort, calibration and effort records.")
+
+
+def check_article(paper, replication):
+    from analysis import week2_report
+    order = re.findall(r"^\*\*Table (\w+)\.", paper, flags=re.MULTILINE)
+    must_equal(order, ["1", "2"], "Main article table order")
+    expected_header = ["Comparison", "First series", "Second series", "Observed in both", "First only", "Second only"]
+    must_equal(table_rows(paper, 1, header=expected_header), week2_report.paper_rows(replication),
+               "Article Table 1, paired replication")
+    expected = []
+    for series, outcomes in zip(("First", "Second"), replication["functional"], strict=True):
+        for target in ("upstream", "alternative"):
+            grades = outcomes["described"][target]
+            row = [series, target.capitalize()]
+            for state in ("repair", "preserve"):
+                counts = grades[state]
+                row.append(week2_report.fraction(counts["passed"], counts["scored"]))
+            expected.append(row)
+    header = ["Series", "Target", "Defects repaired", "Working starts preserved"]
+    must_equal(table_rows(paper, 2, header=header), expected, "Article Table 2, repair and preservation")
+    print("Both main article tables verified from the paired responses and held-out grades.")
+
+
 def verify():
     from analysis import week2_report
     sums = ROOT/"SHA256SUMS"
@@ -139,29 +199,31 @@ def verify():
         key = "workflow_sha256" if name == "matplotlib_replication_20261128" else "source_sha256"
         for path, digest in plan[key].items():
             must_equal(sha256((ROOT / path).read_bytes()).hexdigest(), digest, path)
-    paper = (ROOT/"paper/c5/manuscript.md").read_text()
+    paper_dir = ROOT / "paper/c5"
+    supplement = (paper_dir / "supplement.md").read_text()
     audit = historical.audit()
     hist = ANALYSIS/"c5_horizon_sensitivity_20261128"
     must_equal(audit, read(hist/"results.json"), "Historical paired outcomes")
     must_equal(historical.report(audit), (hist/"comparison.md").read_text(), "Historical report")
     ledger = verify_historical_release(ROOT / "data/c5")
     keys = ("early_stop", "first_inspect", "ever_regressed", "final_regressed", "submissions")
-    must_equal([row[1:] for row in table_rows(paper, "S4")],
+    must_equal([row[1:] for row in table_rows(supplement, "S4")],
                [[str(n) for n in ledger[key + "_PASS_FAIL"]] for key in keys], "Table S4")
     print("Table S4 and the paired transitions of Figure S2 verified from the 78 historical decisions.")
-    check_effort.verify(ANALYSIS/"c5_effort_panel_20261124.json", ANALYSIS/"c5_codex_effort_20261124/results.json",
-                        ROOT/"docs/c5_codex_catalog_20261124.json")
+    effort = check_effort.verify(ANALYSIS/"c5_effort_panel_20261124.json", ANALYSIS/"c5_codex_effort_20261124/results.json",
+                                ROOT/"docs/c5_codex_catalog_20261124.json")
     print("Code and effort comparisons verified from the released effort ledger.")
-    check_timing(paper)
-    check_displays(paper)
-    check_projects(paper)
-    check_reference(paper)
-    followup_results.verify_paper(paper,table_rows)
+    check_archived_controls(supplement, effort)
+    check_timing(supplement)
+    check_displays(supplement)
+    check_projects(supplement)
+    check_reference(supplement)
+    followup_results.verify_paper(supplement,table_rows)
     replication = week2_report.verify()
     must_equal((week2_report.DEFAULT / "comparison.md").read_text(), week2_report.report(replication),
                "Second-window report")
-    must_equal(table_rows(paper, 8), week2_report.paper_rows(replication), "Table 8, paired replication")
-    print("Table 8 verified from distinct collection windows and matched blocks.")
+    must_equal(table_rows(supplement, 8), week2_report.paper_rows(replication), "Supplement Table 8")
+    check_article((paper_dir / "manuscript.md").read_text(), replication)
 
 
 if __name__ == "__main__":

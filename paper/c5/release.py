@@ -47,13 +47,14 @@ def payload(blind):
         manifest = json.loads(result["provenance.json"])
         result["provenance.json"] = (json.dumps({k:manifest[k] for k in
             ("schema_version","jsonl_sha256","schema_sha256","terminal_cases_sha256","pairs","arms","events","submissions")}, indent=2) + "\n").encode()
-        pdf = ROOT / "paper/c5/checker_feedback_anonymous.pdf"
-        reader = PdfReader(str(pdf))
-        visible = (str(reader.metadata) + "\n".join(p.extract_text() or "" for p in reader.pages)).encode()
-        assert not IDENTITY.search(visible) and not SENSITIVE.search(visible)
-        result["manuscript.pdf"] = pdf.read_bytes()
-        result["README.md"] = (b"# Review copy\n\nThe PDF reports an exploratory paired study. "
-            b"Run `python3 check_release.py` in this directory to reproduce Table S4 and the branch counts in Figure S2 from 78 decisions. "
+        for member, source in (("manuscript.pdf", "checker_feedback_anonymous.pdf"), ("supplement.pdf", "supplement.pdf")):
+            pdf = ROOT / "paper/c5" / source
+            reader = PdfReader(str(pdf))
+            visible = (str(reader.metadata) + "\n".join(p.extract_text() or "" for p in reader.pages)).encode()
+            assert not IDENTITY.search(visible) and not SENSITIVE.search(visible)
+            result[member] = pdf.read_bytes()
+        result["README.md"] = (b"# Review copy\n\nOpen manuscript.pdf for the article and supplement.pdf for its additional analyses. "
+            b"Run `python3 check_release.py` in this directory to reproduce supplementary Table S4 and the branch counts in supplementary Figure S2 from 78 decisions. "
             b"The figure's failing-candidate counts (truthful PASS / false FAIL) at decisions 1, 2 and 3 are 4/1, 8/6 and 5/7. "
             b"Only a candidate submission updates the retained state; inspection, stopping and later prefixes after completion preserve it. "
             b"These are prefixes of the same three-decision workflow, not separately assigned budget interventions. "
@@ -65,7 +66,7 @@ def payload(blind):
             b"(https://github.com/Imranqsl212/AiResearch/blob/3b5679d5b2df0d231a981fdd1419eb37fb0df721/analysis/c5_feedback_action_20261104.json)")
         result["README.md"] = b"---\npretty_name: C5 paired continuation decisions\nconfigs:\n- config_name: default\n  data_files:\n  - split: observation\n    path: trajectories.jsonl\n---\n\n" + result["README.md"]
         result["README.md"] += (b"\nFor a standalone check, run `python3 check_release.py` next to the JSONL. "
-            b"It independently reproduces Table S4 and the failing-candidate counts plotted in Figure S2 "
+            b"It independently reproduces supplementary Table S4 and the failing-candidate counts plotted in supplementary Figure S2 "
             b"(truthful PASS / false FAIL): 4/1, 8/6 and 5/7 at decisions 1, 2 and 3. "
             b"Only submissions change retained candidate state; an early completed branch keeps its terminal state at later prefixes. "
             b"These prefixes do not estimate separately announced budget interventions. "
