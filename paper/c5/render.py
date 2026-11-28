@@ -1,4 +1,4 @@
-"""Render the two C5 manuscripts and the anonymous review copy of the primary paper."""
+"""Render the submission manuscript, its blinded copy and the shared supplement."""
 import csv
 import json
 import re
@@ -23,6 +23,7 @@ from paper.c5.interval_figure import interval_figure
 from paper.build_submission import AUTHOR, FONT_REG, FONT_BOLD, inline, markdown_blocks, review_manuscript
 
 HERE = Path(__file__).resolve().parent
+SUBMISSION = HERE.parents[1] / "submission" / "when-should-a-model-put-the-bug-back.pdf"
 
 
 def observed_horizon():
@@ -98,7 +99,7 @@ def observed_horizon():
     return combined
 
 
-def _render_pdf(source, destination, author):
+def _render_pdf(source, destination, author, running_title):
     pdfmetrics.registerFont(TTFont("C5Body", str(FONT_REG)))
     pdfmetrics.registerFont(TTFont("C5Bold", str(FONT_BOLD)))
     pdfmetrics.registerFontFamily("C5Body", normal="C5Body", bold="C5Bold", italic="C5Body", boldItalic="C5Bold")
@@ -111,6 +112,8 @@ def _render_pdf(source, destination, author):
     caption = style("Caption", 10, 14, spaceBefore=5, spaceAfter=5)
     cell = style("Cell", 10, 13, alignment=TA_LEFT)
     def para(line, fmt):
+        # Local evidence links work in the Markdown inside the extracted packet.
+        line = re.sub(r"\[([^\]]+)\]\((?!https?://)[^)]+\)", r"\1", line)
         return Paragraph(inline(line).replace('name="Body"', 'name="C5Body"'), fmt)
     story = []
     table_caption = None
@@ -155,7 +158,7 @@ def _render_pdf(source, destination, author):
     def footer(canvas, doc):
         canvas.setFont("C5Body", 9)
         canvas.setFillColor(colors.HexColor("#50636b"))
-        canvas.drawString(52, 26, "Checker feedback in coding-agent repair")
+        canvas.drawString(52, 26, running_title)
         canvas.drawRightString(doc.pageTemplate.pagesize[0]-52, 26, str(doc.page))
     doc = BaseDocTemplate(str(destination), pagesize=A4, leftMargin=46, rightMargin=46,
                           topMargin=43, bottomMargin=46, author=author, title=source.splitlines()[0][2:],
@@ -173,16 +176,32 @@ def _render_pdf(source, destination, author):
     return reader, pages
 
 
+def check_tables(pages, expected):
+    for number, column in expected:
+        if not any(f"Table {number}." in page and column in page for page in pages):
+            raise ValueError(f"Missing Table {number} and its column {column!r} in the rendered PDF")
+
+
 def render(source, destination, author):
-    reader, pages = _render_pdf(source, destination, author)
-    for n, column in (("S1", "New display"), ("S2", "Project"), ("S3", "Reference example"),
+    title = source.splitlines()[0].removeprefix("# ")
+    _, pages = _render_pdf(source, destination, author, title)
+    check_tables(pages, ((1, "First series"), (2, "Defects repaired")))
+    for number in (1, 2):
+        if not any(f"Figure {number}." in page for page in pages):
+            raise ValueError(f"Missing Figure {number} in the submission manuscript")
+
+
+def render_supplement(source):
+    if review_manuscript(source) != source:
+        raise ValueError("The shared supplement must already be suitable for anonymous review")
+    reader, pages = _render_pdf(source, HERE / "supplement.pdf", "", "Supplementary material")
+    check_tables(pages, (("S1", "New display"), ("S2", "Project"), ("S3", "Reference example"),
                       ("S4", "Truthful PASS"), ("S5", "Verified pairs"),
                       ("S6", "Invalid policies caught"), ("S7", "Effort change"),
                       (5, "Diagnostic before first choice"), (6, "Keys shown"),
                       (1, "Target shown"), (2, "Source of value"), (3, "Rule and display"),
-                      (4, "Source collection"), (7, "Cross-display"), (8, "First series"), ("S8", "Scheduled")):
-        assert any(f"Table {n}." in t and column in t for t in pages)
-    assert any("Figure 3." in text and page.mediabox.width > page.mediabox.height and len(page.images) == 1
+                      (4, "Source collection"), (7, "Cross-display"), (8, "First series"), ("S8", "Scheduled")))
+    assert any("Figure S3." in text and page.mediabox.width > page.mediabox.height and len(page.images) == 1
                for page, text in zip(reader.pages, pages))
 
 
@@ -191,17 +210,13 @@ if __name__ == "__main__":
     directory = HERE / "figures"
     directory.mkdir(exist_ok=True)
     manuscript = (HERE / "manuscript.md").read_text()
-    figures = [("feedback_example", feedback_example()), ("observed_horizon", observed_horizon())]
-    if "figures/contract_reversal.png" in manuscript:
-        figures.append(("contract_reversal", contract_figure()))
-    if "figures/probe_reversal.png" in manuscript:
-        figures.append(("probe_reversal", interval_figure()))
+    supplement = (HERE / "supplement.md").read_text()
+    figures = [("feedback_example", feedback_example()), ("observed_horizon", observed_horizon()),
+               ("contract_reversal", contract_figure()), ("probe_reversal", interval_figure())]
     for name, drawing in figures:
         graph = pdfium.PdfDocument(renderPDF.drawToString(drawing))
         graph[0].render(scale=3).to_pil().save(directory / f"{name}.png")
-    render(manuscript, HERE / "checker_feedback.pdf", AUTHOR)
+    SUBMISSION.parent.mkdir(exist_ok=True)
+    render(manuscript, SUBMISSION, AUTHOR)
     render(review_manuscript(manuscript), HERE / "checker_feedback_anonymous.pdf", "")
-    alternative = (HERE / "alternative_manuscript.md").read_text()
-    _, pages = _render_pdf(alternative, HERE / "alternative_manuscript.pdf", AUTHOR)
-    for n, column in ((1, "Outcome by starting state"), (2, "Keys in the displayed run")):
-        assert any(f"Table {n}." in page and column in page for page in pages)
+    render_supplement(supplement)

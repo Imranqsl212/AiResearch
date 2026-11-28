@@ -54,6 +54,7 @@ FOLLOWUP_FILES = (
 )
 CONTENTS = (
     "paper/c5/manuscript.md", "paper/c5/checker_feedback.pdf",
+    "paper/c5/supplement.md", "paper/c5/supplement.pdf",
     "paper/c5/figures/feedback_example.png", "paper/c5/feedback_example.py",
     "paper/c5/figures/effort_panel.png", "paper/c5/figures/observed_horizon.png",
     "paper/c5/check_effort.py", "paper/c5/verify_feedback.py",
@@ -63,6 +64,8 @@ CONTENTS = (
     "analysis/c5_horizon_sensitivity_20261128/results.json", "analysis/checker_timing_pilot_20261126.py",
     "analysis/cross_project_display_report.py", "analysis/pprint_postedit_report.py", "analysis/pprint_display_report.py", "analysis/reference_example_report.py",
     "analysis/c5_effort_panel_20261124.json", "analysis/c5_codex_effort_20261124/results.json",
+    "analysis/fresh_matched_verdict_pilot_20261101.json", "analysis/v7_second_wave_20261101.json",
+    "analysis/prospective_c5_finite_calibration.json", "analysis/r1_20_live_feasibility_audit_20261005.json",
     "docs/c5_codex_catalog_20261124.json", "docs/CHECKER_TIMING_PILOT_20261126.md",
     "docs/CROSS_PROJECT_DISPLAY_20261128.md", "docs/PPRINT_POSTEDIT_20261127.md", "docs/PPRINT_DISPLAY_20261128.md",
     "docs/REFERENCE_EXAMPLE_CONTROL_20261128.md", "external_checker_audit_20261124/sources.json",
@@ -72,13 +75,15 @@ CONTENTS = (
     "experiments/pprint_postedit_probes.py", "experiments/pprint_display_fork.py",
     "experiments/reference_example_control.py", "experiments/cross_project_display.py",
 )
-README = """# Checking the code-repair experiments
+README = """# When Should a Model Put the Bug Back?
 
-Open paper/c5/checker_feedback.pdf for the identified article. From the extracted directory, run:
+Read the [identified article](paper/c5/checker_feedback.pdf). The [supplementary material](paper/c5/supplement.pdf) contains the complete analysis tables, additional controls and historical comparisons.
 
-    python3 -B -m paper.c5.verify_feedback
+From the extracted directory, run the following command.
 
-Python 3.10 or later and the standard library suffice. The verifier checks every listed file digest, all eight main tables, the first window's nine-study roster, the second window's separate replication cohort, historical transitions, returned expressions, functional outcomes and resource counters.
+    python3 -B -S -m paper.c5.verify_feedback
+
+Python 3.10 or later and the standard library suffice. The verifier checks the file digests and reconstructs both main tables and the supplementary comparisons from the archived decisions. The studies in the first collection window and the separately collected second series retain their original assignments and denominators.
 
 | Question | Offline command |
 | --- | --- |
@@ -100,7 +105,6 @@ Add --allow-cd to the SWE-bench command for the documented directory-prefix sens
 
 Each native assignment stays in its original roster. Some identical prompts have one response graded against two possible target contracts. The CPython checkpoints repeat a single sorting defect. The archive preserves the earlier dateutil and CPython timing pilots and contains separate calibration records, target conventions, edited expressions, exclusions and unstarted slots. Each results file binds the corresponding local plan digest. Raw private session streams remain local. Public grades can be reconstructed, while native token extraction and provider identity require other evidence.
 
-Independent human review and the prospective verdict-by-budget experiment remain pending.
 """
 
 def build(path, anonymous=False):
@@ -132,19 +136,19 @@ def build(path, anonymous=False):
         source = "paper/c5/manuscript.md"
         contents[source] = review_manuscript(contents[source].decode()).encode()
         pdf = ROOT / "paper/c5/checker_feedback_anonymous.pdf"
-        reader = PdfReader(str(pdf))
-        pdf_strings = [str(reader.metadata)]
-        for page in reader.pages:
-            pdf_strings.append(page.extract_text() or "")
-            pdf_strings.extend(str(a.get_object().get("/A", {})) for a in page.get("/Annots", []))
-        visible = "\n".join(pdf_strings).encode()
+        for document in (pdf, ROOT / "paper/c5/supplement.pdf"):
+            reader = PdfReader(str(document))
+            pdf_strings = [str(reader.metadata)]
+            for page in reader.pages:
+                pdf_strings.append(page.extract_text() or "")
+                pdf_strings.extend(str(a.get_object().get("/A", {})) for a in page.get("/Annots", []))
+            if author_id.search("\n".join(pdf_strings).encode()):
+                raise ValueError(f"Author identifier in blinded {document.name}")
         for name, raw in contents.items():
             if name.endswith((".pdf", ".png")):
                 continue
             if author_id.search(name.encode()) or author_id.search(raw):
                 raise ValueError(f"Author identifier in blinded packet file {name}")
-        if author_id.search(visible):
-            raise ValueError("Author identifier in blinded PDF")
         contents["paper/c5/checker_feedback.pdf"] = pdf.read_bytes()
         instructions = instructions.replace("identified article", "author-blinded article")
     contents["README.md"] = instructions.encode()
