@@ -166,7 +166,7 @@ def check_archived_controls(supplement, effort):
 def check_article(paper, replication):
     from analysis import week2_report
     order = re.findall(r"^\*\*Table (\w+)\.", paper, flags=re.MULTILINE)
-    must_equal(order, ["1", "2"], "Main article table order")
+    must_equal(order, ["1", "2", "3"], "Main article table order")
     expected_header = ["Comparison", "First series", "Second series", "Observed in both", "First only", "Second only"]
     must_equal(table_rows(paper, 1, header=expected_header), week2_report.paper_rows(replication),
                "Article Table 1, paired replication")
@@ -181,7 +181,52 @@ def check_article(paper, replication):
             expected.append(row)
     header = ["Series", "Target", "Defects repaired", "Working starts preserved"]
     must_equal(table_rows(paper, 2, header=header), expected, "Article Table 2, repair and preservation")
-    print("Both main article tables verified from the paired responses and held-out grades.")
+    print("Article Tables 1 and 2 verified from the paired responses and held-out grades.")
+
+
+def check_history_ledger(study, grader):
+    from analysis.runner_history_report import load_trials, markdown, summarize
+    rows = load_trials(study / "plan.json", study / "responses.jsonl")
+    for row in rows:
+        expected_start = grader(row["task"], row["start"], row["target"])
+        must_equal(row["start_correct"], expected_start, f"Source-history start {row['id']}")
+        expected_end = (None if row["choice"] is None
+                        else grader(row["task"], row["choice"], row["target"]))
+        must_equal(row["correct"], expected_end, f"Source-history decision {row['id']}")
+    report = summarize(rows)
+    must_equal(report, read(study / "results.json"), f"{study.name} outcome recount")
+    must_equal(markdown(report), (study / "comparison.md").read_text(), f"{study.name} human-readable report")
+    print(f"{study.name} verified: {report['scored']}/{report['assignments']} scored "
+          f"across {report['attempts']} recorded attempts. Final statuses: {report['status_counts']}.")
+    return report
+
+
+def check_runner_history(paper):
+    from experiments import runner_history as primary, runner_history_transfer as transfer
+    from experiments.runner_history_tasks import TASKS, grade_side, validate_tasks
+
+    validate_tasks()
+    primary.freeze(check=True)
+    report = check_history_ledger(primary.STUDY, lambda task, side, target: grade_side(TASKS[task], side, target))
+    header = ["Runner and agreement", "Followed display", "Defects repaired", "Working starts preserved"]
+    rows = []
+    for cell in report["by_source_and_rate"]:
+        runner = "Current runner" if cell["condition"] == "relevant" else "Other runner"
+        row = [f"{runner}, {cell['reliability'] // 10}/10"]
+        for key in ("followed", "repaired", "preserved"):
+            counts = cell[key]
+            row.append(f"{counts['success']}/{counts['scored']}" if counts["scored"] else "—")
+        rows.append(row)
+    must_equal(table_rows(paper, 3, header=header), rows, "Article Table 3, source history")
+
+    transfer.freeze(check=True)
+    replay = read(transfer.STUDY / "library_replay.json")
+
+    def grade_transfer(task, side, target):
+        must_equal(task, transfer.TASK.key, "Transfer task")
+        return transfer.grade_replay(replay, side, target)
+
+    check_history_ledger(transfer.STUDY, grade_transfer)
 
 
 def verify():
@@ -223,7 +268,9 @@ def verify():
     must_equal((week2_report.DEFAULT / "comparison.md").read_text(), week2_report.report(replication),
                "Second-window report")
     must_equal(table_rows(supplement, 8), week2_report.paper_rows(replication), "Supplement Table 8")
-    check_article((paper_dir / "manuscript.md").read_text(), replication)
+    paper = (paper_dir / "manuscript.md").read_text()
+    check_article(paper, replication)
+    check_runner_history(paper)
 
 
 if __name__ == "__main__":

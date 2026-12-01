@@ -1,0 +1,48 @@
+{
+  "python_version": "3.12.14",
+  "pandas_version": "2.2.3",
+  "cases": [
+    {
+      "input": "v1x2",
+      "a": "vX",
+      "b": "v1x2",
+      "default": "v1x2"
+    },
+    {
+      "input": "1.2",
+      "a": "X",
+      "b": "X",
+      "default": "X"
+    },
+    {
+      "input": "1-2 and 1.2",
+      "a": "X and X",
+      "b": "1-2 and X",
+      "default": "1-2 and X"
+    },
+    {
+      "input": "1a21b2",
+      "a": "XX",
+      "b": "1a21b2",
+      "default": "1a21b2"
+    },
+    {
+      "input": "1\n2",
+      "a": "1\n2",
+      "b": "1\n2",
+      "default": "1\n2"
+    },
+    {
+      "input": "112",
+      "a": "X",
+      "b": "112",
+      "default": "112"
+    },
+    {
+      "input": "",
+      "a": "",
+      "b": "",
+      "default": ""
+    }
+  ]
+}

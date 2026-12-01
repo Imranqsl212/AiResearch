@@ -1,6 +1,12 @@
 # Technical supplement
 
-Supplement to *When Should a Model Put the Bug Back?* Tables 1–8 and S1–S8 retain their identifiers from the study records. Table and figure references below are local to this supplement. In the article, Table 1 gives the paired replication and Table 2 gives repair and preservation under the two described contracts. Each study keeps its original enrollment and denominators.
+Supplement to *When Should a Model Put the Bug Back?* Tables 1–8 and S1–S8 retain their identifiers from the study records. Table and figure references below are local to this supplement. In the article, Table 1 gives the paired replication, Table 2 gives repair and preservation under the two described contracts, and Table 3 gives the source-history experiment. Each study keeps its original enrollment and denominators.
+
+## Source histories and compatibility modes
+
+In the December study, each runner had its own ten-card deck. A card either selected the requested program or selected the other program. The model saw a calibration pass through all ten cards for each runner. We drew one new card index per task and reused that index across conditions and opposing caller assignments. This pairing holds the starting code and displayed value fixed across the comparison of interest. It also means the 96 assignments span four API boundaries and four current card draws. The two choices at the midpoint have equal expected accuracy. The rate at which the model selected the displayed program at that midpoint describes its behavior under ambiguity.
+
+The release contains the prompts, the six undisplayed tests per task, model responses and per-task changes between the one-card and nine-card conditions. A separate 24-assignment pandas study uses one additional card draw on a documented change in defaults. Its archive includes an executable check of both explicit modes on a modern pandas installation. [Primary protocol](../../analysis/runner_history_20261201/protocol.md) · [Primary results](../../analysis/runner_history_20261201/comparison.md) · [pandas protocol](../../analysis/runner_history_transfer_20261201/protocol.md) · [pandas results](../../analysis/runner_history_transfer_20261201/comparison.md)
 
 ## Contract and caption controls
 

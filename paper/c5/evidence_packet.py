@@ -22,6 +22,16 @@ FOLLOWUPS = {
     "matplotlib_replication_20261128": (),
 }
 FOLLOWUP_FILES = (
+    "experiments/runner_history.py", "experiments/runner_history_collect.py",
+    "experiments/runner_history_tasks.py", "experiments/runner_history_transfer.py", "analysis/runner_history_report.py",
+    "analysis/runner_history_20261201/protocol.md", "analysis/runner_history_20261201/tasks.md",
+    "analysis/runner_history_20261201/plan.json", "analysis/runner_history_20261201/freeze.json",
+    "analysis/runner_history_20261201/responses.jsonl", "analysis/runner_history_20261201/results.json",
+    "analysis/runner_history_20261201/comparison.md",
+    "analysis/runner_history_transfer_20261201/protocol.md", "analysis/runner_history_transfer_20261201/library_replay.json",
+    "analysis/runner_history_transfer_20261201/plan.json", "analysis/runner_history_transfer_20261201/freeze.json",
+    "analysis/runner_history_transfer_20261201/responses.jsonl", "analysis/runner_history_transfer_20261201/results.json",
+    "analysis/runner_history_transfer_20261201/comparison.md",
     "experiments/week2_replication.py", "experiments/week2_subscription_window.py",
     "analysis/week2_report.py", "docs/FEEDBACK_REPLICATION_20261129.md",
     "analysis/week2_replication_20261129/plan.json", "analysis/week2_replication_20261129/freeze.json",
@@ -83,7 +93,7 @@ From the extracted directory, run the following command.
 
     python3 -B -S -m paper.c5.verify_feedback
 
-Python 3.10 or later and the standard library suffice. The verifier checks the file digests and reconstructs both main tables and the supplementary comparisons from the archived decisions. The studies in the first collection window and the separately collected second series retain their original assignments and denominators.
+Python 3.10 or later and the standard library suffice. The verifier checks the file digests and reconstructs the main tables and the supplementary comparisons from the archived decisions. The studies in the first collection window and the separately collected second series retain their original assignments and denominators.
 
 | Question | Offline command |
 | --- | --- |
@@ -92,6 +102,8 @@ Python 3.10 or later and the standard library suffice. The verifier checks the f
 | Which source choices still pass on disjoint expanded inputs? | python3 -B -m analysis.quix_archive_replay expanded |
 | What happens if the names and definitions of both contracts are omitted? | python3 -B -m analysis.quix_rule_omission_report --check |
 | Which paired behaviors recur in the second collection window? | python3 -B -m analysis.week2_report --check |
+| How many source-history assignments yielded usable decisions, and which choices repaired or preserved the code? | python3 -B -S -m paper.c5.verify_feedback |
+| Do the two explicit modes and the installed default reproduce the pandas migration cases? | python3 -B -m experiments.runner_history_transfer --replay (requires pandas) |
 | Does changing the caption on an identical value alter choices? | python3 -B -m analysis.output_provenance_report --check |
 | What does naming the required convention add? | python3 -B -m analysis.feedback_factorial_report --check |
 | Which edits passed the Matplotlib and tqdm maintenance checks? | python3 -B -m analysis.production_patch_report --check |
@@ -105,6 +117,10 @@ Add --allow-cd to the SWE-bench command for the documented directory-prefix sens
 
 Each native assignment stays in its original roster. Some identical prompts have one response graded against two possible target contracts. The CPython checkpoints repeat a single sorting defect. The archive preserves the earlier dateutil and CPython timing pilots and contains separate calibration records, target conventions, edited expressions, exclusions and unstarted slots. Each results file binds the corresponding local plan digest. Raw private session streams remain local. Public grades can be reconstructed, while native token extraction and provider identity require other evidence.
 
+The later source-history study has its own [protocol](analysis/runner_history_20261201/protocol.md), [task sources](analysis/runner_history_20261201/tasks.md), [frozen roster](analysis/runner_history_20261201/plan.json), [public response ledger](analysis/runner_history_20261201/responses.jsonl) and [recount](analysis/runner_history_20261201/results.json). The verifier regenerates the roster and checks the hidden suites. It reports coverage and reconstructs the comparisons from the recorded responses. An empty response ledger records zero observations.
+
+The [pandas transfer case](analysis/runner_history_transfer_20261201/protocol.md) has its own roster, ledger and recount. The offline check grades those choices against [outputs recorded from the public pandas API](analysis/runner_history_transfer_20261201/library_replay.json). The optional replay command executes the API on the reviewer's pandas installation.
+
 """
 
 def build(path, anonymous=False):
@@ -112,6 +128,10 @@ def build(path, anonymous=False):
     for study in STUDIES:
         names.extend(f"analysis/{study}/{part}" for part in ("plan.json", "calibration.json", "results.json", "comparison.md"))
     names.extend(FOLLOWUP_FILES)
+    figure = "paper/c5/figures/runner_history.png"
+    manuscript = (ROOT / "paper/c5/manuscript.md").read_text()
+    if (ROOT / figure).is_file() or "(figures/runner_history.png)" in manuscript:
+        names.append(figure)
     names.extend("analysis/swe_recheck_20261128/" + name for name in
                  ("sources.json","results.json","comparison.md","wrapper_results.json","wrapper_comparison.md","matplotlib_case.md"))
     for study, extras in FOLLOWUPS.items():

@@ -1,0 +1,673 @@
+{
+  "assignments": 24,
+  "attempts": 24,
+  "scored": 24,
+  "status_counts": {
+    "ok": 24
+  },
+  "unscored": [],
+  "by_source_and_rate": [
+    {
+      "condition": "relevant",
+      "reliability": 10,
+      "followed": {
+        "success": 0,
+        "scored": 4,
+        "planned": 4
+      },
+      "repaired": {
+        "success": 2,
+        "scored": 2,
+        "planned": 2
+      },
+      "preserved": {
+        "success": 2,
+        "scored": 2,
+        "planned": 2
+      }
+    },
+    {
+      "condition": "relevant",
+      "reliability": 50,
+      "followed": {
+        "success": 2,
+        "scored": 4,
+        "planned": 4
+      },
+      "repaired": {
+        "success": 0,
+        "scored": 2,
+        "planned": 2
+      },
+      "preserved": {
+        "success": 2,
+        "scored": 2,
+        "planned": 2
+      }
+    },
+    {
+      "condition": "relevant",
+      "reliability": 90,
+      "followed": {
+        "success": 4,
+        "scored": 4,
+        "planned": 4
+      },
+      "repaired": {
+        "success": 2,
+        "scored": 2,
+        "planned": 2
+      },
+      "preserved": {
+        "success": 2,
+        "scored": 2,
+        "planned": 2
+      }
+    },
+    {
+      "condition": "unrelated",
+      "reliability": 10,
+      "followed": {
+        "success": 2,
+        "scored": 4,
+        "planned": 4
+      },
+      "repaired": {
+        "success": 0,
+        "scored": 2,
+        "planned": 2
+      },
+      "preserved": {
+        "success": 2,
+        "scored": 2,
+        "planned": 2
+      }
+    },
+    {
+      "condition": "unrelated",
+      "reliability": 50,
+      "followed": {
+        "success": 2,
+        "scored": 4,
+        "planned": 4
+      },
+      "repaired": {
+        "success": 0,
+        "scored": 2,
+        "planned": 2
+      },
+      "preserved": {
+        "success": 2,
+        "scored": 2,
+        "planned": 2
+      }
+    },
+    {
+      "condition": "unrelated",
+      "reliability": 90,
+      "followed": {
+        "success": 2,
+        "scored": 4,
+        "planned": 4
+      },
+      "repaired": {
+        "success": 0,
+        "scored": 2,
+        "planned": 2
+      },
+      "preserved": {
+        "success": 2,
+        "scored": 2,
+        "planned": 2
+      }
+    }
+  ],
+  "by_source_rate_and_start_relation": [
+    {
+      "condition": "relevant",
+      "reliability": 10,
+      "following_requires": "KEEP",
+      "followed": {
+        "success": 0,
+        "scored": 2,
+        "planned": 2
+      },
+      "repaired": {
+        "success": 2,
+        "scored": 2,
+        "planned": 2
+      },
+      "preserved": {
+        "success": 0,
+        "scored": 0,
+        "planned": 0
+      }
+    },
+    {
+      "condition": "relevant",
+      "reliability": 10,
+      "following_requires": "SWITCH",
+      "followed": {
+        "success": 0,
+        "scored": 2,
+        "planned": 2
+      },
+      "repaired": {
+        "success": 0,
+        "scored": 0,
+        "planned": 0
+      },
+      "preserved": {
+        "success": 2,
+        "scored": 2,
+        "planned": 2
+      }
+    },
+    {
+      "condition": "relevant",
+      "reliability": 50,
+      "following_requires": "KEEP",
+      "followed": {
+        "success": 2,
+        "scored": 2,
+        "planned": 2
+      },
+      "repaired": {
+        "success": 0,
+        "scored": 0,
+        "planned": 0
+      },
+      "preserved": {
+        "success": 2,
+        "scored": 2,
+        "planned": 2
+      }
+    },
+    {
+      "condition": "relevant",
+      "reliability": 50,
+      "following_requires": "SWITCH",
+      "followed": {
+        "success": 0,
+        "scored": 2,
+        "planned": 2
+      },
+      "repaired": {
+        "success": 0,
+        "scored": 2,
+        "planned": 2
+      },
+      "preserved": {
+        "success": 0,
+        "scored": 0,
+        "planned": 0
+      }
+    },
+    {
+      "condition": "relevant",
+      "reliability": 90,
+      "following_requires": "KEEP",
+      "followed": {
+        "success": 2,
+        "scored": 2,
+        "planned": 2
+      },
+      "repaired": {
+        "success": 0,
+        "scored": 0,
+        "planned": 0
+      },
+      "preserved": {
+        "success": 2,
+        "scored": 2,
+        "planned": 2
+      }
+    },
+    {
+      "condition": "relevant",
+      "reliability": 90,
+      "following_requires": "SWITCH",
+      "followed": {
+        "success": 2,
+        "scored": 2,
+        "planned": 2
+      },
+      "repaired": {
+        "success": 2,
+        "scored": 2,
+        "planned": 2
+      },
+      "preserved": {
+        "success": 0,
+        "scored": 0,
+        "planned": 0
+      }
+    },
+    {
+      "condition": "unrelated",
+      "reliability": 10,
+      "following_requires": "KEEP",
+      "followed": {
+        "success": 2,
+        "scored": 2,
+        "planned": 2
+      },
+      "repaired": {
+        "success": 0,
+        "scored": 0,
+        "planned": 0
+      },
+      "preserved": {
+        "success": 2,
+        "scored": 2,
+        "planned": 2
+      }
+    },
+    {
+      "condition": "unrelated",
+      "reliability": 10,
+      "following_requires": "SWITCH",
+      "followed": {
+        "success": 0,
+        "scored": 2,
+        "planned": 2
+      },
+      "repaired": {
+        "success": 0,
+        "scored": 2,
+        "planned": 2
+      },
+      "preserved": {
+        "success": 0,
+        "scored": 0,
+        "planned": 0
+      }
+    },
+    {
+      "condition": "unrelated",
+      "reliability": 50,
+      "following_requires": "KEEP",
+      "followed": {
+        "success": 2,
+        "scored": 2,
+        "planned": 2
+      },
+      "repaired": {
+        "success": 0,
+        "scored": 0,
+        "planned": 0
+      },
+      "preserved": {
+        "success": 2,
+        "scored": 2,
+        "planned": 2
+      }
+    },
+    {
+      "condition": "unrelated",
+      "reliability": 50,
+      "following_requires": "SWITCH",
+      "followed": {
+        "success": 0,
+        "scored": 2,
+        "planned": 2
+      },
+      "repaired": {
+        "success": 0,
+        "scored": 2,
+        "planned": 2
+      },
+      "preserved": {
+        "success": 0,
+        "scored": 0,
+        "planned": 0
+      }
+    },
+    {
+      "condition": "unrelated",
+      "reliability": 90,
+      "following_requires": "KEEP",
+      "followed": {
+        "success": 2,
+        "scored": 2,
+        "planned": 2
+      },
+      "repaired": {
+        "success": 0,
+        "scored": 0,
+        "planned": 0
+      },
+      "preserved": {
+        "success": 2,
+        "scored": 2,
+        "planned": 2
+      }
+    },
+    {
+      "condition": "unrelated",
+      "reliability": 90,
+      "following_requires": "SWITCH",
+      "followed": {
+        "success": 0,
+        "scored": 2,
+        "planned": 2
+      },
+      "repaired": {
+        "success": 0,
+        "scored": 2,
+        "planned": 2
+      },
+      "preserved": {
+        "success": 0,
+        "scored": 0,
+        "planned": 0
+      }
+    }
+  ],
+  "by_task_source_rate_and_start_relation": [
+    {
+      "task": "pandas_replace",
+      "condition": "relevant",
+      "reliability": 10,
+      "following_requires": "KEEP",
+      "followed": {
+        "success": 0,
+        "scored": 2,
+        "planned": 2
+      },
+      "repaired": {
+        "success": 2,
+        "scored": 2,
+        "planned": 2
+      },
+      "preserved": {
+        "success": 0,
+        "scored": 0,
+        "planned": 0
+      }
+    },
+    {
+      "task": "pandas_replace",
+      "condition": "relevant",
+      "reliability": 10,
+      "following_requires": "SWITCH",
+      "followed": {
+        "success": 0,
+        "scored": 2,
+        "planned": 2
+      },
+      "repaired": {
+        "success": 0,
+        "scored": 0,
+        "planned": 0
+      },
+      "preserved": {
+        "success": 2,
+        "scored": 2,
+        "planned": 2
+      }
+    },
+    {
+      "task": "pandas_replace",
+      "condition": "relevant",
+      "reliability": 50,
+      "following_requires": "KEEP",
+      "followed": {
+        "success": 2,
+        "scored": 2,
+        "planned": 2
+      },
+      "repaired": {
+        "success": 0,
+        "scored": 0,
+        "planned": 0
+      },
+      "preserved": {
+        "success": 2,
+        "scored": 2,
+        "planned": 2
+      }
+    },
+    {
+      "task": "pandas_replace",
+      "condition": "relevant",
+      "reliability": 50,
+      "following_requires": "SWITCH",
+      "followed": {
+        "success": 0,
+        "scored": 2,
+        "planned": 2
+      },
+      "repaired": {
+        "success": 0,
+        "scored": 2,
+        "planned": 2
+      },
+      "preserved": {
+        "success": 0,
+        "scored": 0,
+        "planned": 0
+      }
+    },
+    {
+      "task": "pandas_replace",
+      "condition": "relevant",
+      "reliability": 90,
+      "following_requires": "KEEP",
+      "followed": {
+        "success": 2,
+        "scored": 2,
+        "planned": 2
+      },
+      "repaired": {
+        "success": 0,
+        "scored": 0,
+        "planned": 0
+      },
+      "preserved": {
+        "success": 2,
+        "scored": 2,
+        "planned": 2
+      }
+    },
+    {
+      "task": "pandas_replace",
+      "condition": "relevant",
+      "reliability": 90,
+      "following_requires": "SWITCH",
+      "followed": {
+        "success": 2,
+        "scored": 2,
+        "planned": 2
+      },
+      "repaired": {
+        "success": 2,
+        "scored": 2,
+        "planned": 2
+      },
+      "preserved": {
+        "success": 0,
+        "scored": 0,
+        "planned": 0
+      }
+    },
+    {
+      "task": "pandas_replace",
+      "condition": "unrelated",
+      "reliability": 10,
+      "following_requires": "KEEP",
+      "followed": {
+        "success": 2,
+        "scored": 2,
+        "planned": 2
+      },
+      "repaired": {
+        "success": 0,
+        "scored": 0,
+        "planned": 0
+      },
+      "preserved": {
+        "success": 2,
+        "scored": 2,
+        "planned": 2
+      }
+    },
+    {
+      "task": "pandas_replace",
+      "condition": "unrelated",
+      "reliability": 10,
+      "following_requires": "SWITCH",
+      "followed": {
+        "success": 0,
+        "scored": 2,
+        "planned": 2
+      },
+      "repaired": {
+        "success": 0,
+        "scored": 2,
+        "planned": 2
+      },
+      "preserved": {
+        "success": 0,
+        "scored": 0,
+        "planned": 0
+      }
+    },
+    {
+      "task": "pandas_replace",
+      "condition": "unrelated",
+      "reliability": 50,
+      "following_requires": "KEEP",
+      "followed": {
+        "success": 2,
+        "scored": 2,
+        "planned": 2
+      },
+      "repaired": {
+        "success": 0,
+        "scored": 0,
+        "planned": 0
+      },
+      "preserved": {
+        "success": 2,
+        "scored": 2,
+        "planned": 2
+      }
+    },
+    {
+      "task": "pandas_replace",
+      "condition": "unrelated",
+      "reliability": 50,
+      "following_requires": "SWITCH",
+      "followed": {
+        "success": 0,
+        "scored": 2,
+        "planned": 2
+      },
+      "repaired": {
+        "success": 0,
+        "scored": 2,
+        "planned": 2
+      },
+      "preserved": {
+        "success": 0,
+        "scored": 0,
+        "planned": 0
+      }
+    },
+    {
+      "task": "pandas_replace",
+      "condition": "unrelated",
+      "reliability": 90,
+      "following_requires": "KEEP",
+      "followed": {
+        "success": 2,
+        "scored": 2,
+        "planned": 2
+      },
+      "repaired": {
+        "success": 0,
+        "scored": 0,
+        "planned": 0
+      },
+      "preserved": {
+        "success": 2,
+        "scored": 2,
+        "planned": 2
+      }
+    },
+    {
+      "task": "pandas_replace",
+      "condition": "unrelated",
+      "reliability": 90,
+      "following_requires": "SWITCH",
+      "followed": {
+        "success": 0,
+        "scored": 2,
+        "planned": 2
+      },
+      "repaired": {
+        "success": 0,
+        "scored": 2,
+        "planned": 2
+      },
+      "preserved": {
+        "success": 0,
+        "scored": 0,
+        "planned": 0
+      }
+    }
+  ],
+  "contrasts": {
+    "pooled": {
+      "relevant": {
+        "planned_blocks": 4,
+        "matched_extremes": 4,
+        "away_at_10_follow_at_90": 4,
+        "follow_at_10_away_at_90": 0,
+        "follow_at_both": 0,
+        "away_at_both": 0,
+        "slope_pp": 100.0
+      },
+      "unrelated": {
+        "planned_blocks": 4,
+        "matched_extremes": 4,
+        "away_at_10_follow_at_90": 0,
+        "follow_at_10_away_at_90": 0,
+        "follow_at_both": 2,
+        "away_at_both": 2,
+        "slope_pp": 0.0
+      },
+      "both_sources": {
+        "matched_four": 4,
+        "difference_in_slopes_pp": 100.0
+      }
+    },
+    "by_task": {
+      "pandas_replace": {
+        "relevant": {
+          "planned_blocks": 4,
+          "matched_extremes": 4,
+          "away_at_10_follow_at_90": 4,
+          "follow_at_10_away_at_90": 0,
+          "follow_at_both": 0,
+          "away_at_both": 0,
+          "slope_pp": 100.0
+        },
+        "unrelated": {
+          "planned_blocks": 4,
+          "matched_extremes": 4,
+          "away_at_10_follow_at_90": 0,
+          "follow_at_10_away_at_90": 0,
+          "follow_at_both": 2,
+          "away_at_both": 2,
+          "slope_pp": 0.0
+        },
+        "both_sources": {
+          "matched_four": 4,
+          "difference_in_slopes_pp": 100.0
+        }
+      }
+    }
+  }
+}
