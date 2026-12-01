@@ -106,7 +106,11 @@ def _render_pdf(source, destination, author, running_title):
     def style(name, size, leading, **kw):
         return ParagraphStyle(name, fontName="C5Body", fontSize=size, leading=leading,
                               textColor=colors.HexColor("#172a35"), **kw)
-    body = style("Body", 10.8, 14.4, spaceAfter=6, allowOrphans=0, allowWidows=0)
+    if running_title == "Supplementary material":
+        body = style("Body", 10.8, 14.4, spaceAfter=6, allowOrphans=0, allowWidows=0)
+    else:
+        body = style("Body", 10.6, 13.9, spaceAfter=5, allowOrphans=0, allowWidows=0)
+    citation = style("Reference", 9.8, 12.5, spaceAfter=4, allowOrphans=0, allowWidows=0)
     title = style("Title", 24, 29, spaceAfter=9, keepWithNext=True)
     heading = style("Heading", 14, 17, spaceBefore=8, spaceAfter=5, keepWithNext=True)
     caption = style("Caption", 10, 14, spaceBefore=5, spaceAfter=5)
@@ -116,10 +120,12 @@ def _render_pdf(source, destination, author, running_title):
         line = re.sub(r"\[([^\]]+)\]\((?!https?://)[^)]+\)", r"\1", line)
         return Paragraph(inline(line).replace('name="Body"', 'name="C5Body"'), fmt)
     story = []
+    paragraph_style = body
     table_caption = None
     for kind, value in markdown_blocks(source):
         if kind == "heading":
             depth, label = value
+            paragraph_style = citation if label == "References" else body
             story.append(para(f"**{label}**", title if depth == 1 else heading))
         elif kind == "figure":
             description, target = value
@@ -127,6 +133,9 @@ def _render_pdf(source, destination, author, running_title):
                 story.append(KeepTogether([contract_figure(), para(description, caption)]))
             elif target == "figures/probe_reversal.png":
                 story.append(KeepTogether([interval_figure(), para(description, caption)]))
+            elif target == "figures/runner_history.png":
+                graph = Image(str(HERE / target), width=A4[0]-108, height=280, kind="proportional")
+                story.append(KeepTogether([graph, para(description, caption)]))
             elif target == "figures/feedback_example.png":
                 story.append(KeepTogether([feedback_example(), para(description, caption)]))
             elif target == "figures/observed_horizon.png":
@@ -153,7 +162,7 @@ def _render_pdf(source, destination, author, running_title):
         elif kind == "paragraph" and value.startswith("**Table "):
             table_caption = para(value, caption)
         else:
-            story.append(para(value, body))
+            story.append(para(value, paragraph_style))
     assert table_caption is None
     def footer(canvas, doc):
         canvas.setFont("C5Body", 9)
@@ -185,8 +194,8 @@ def check_tables(pages, expected):
 def render(source, destination, author):
     title = source.splitlines()[0].removeprefix("# ")
     _, pages = _render_pdf(source, destination, author, title)
-    check_tables(pages, ((1, "First series"), (2, "Defects repaired")))
-    for number in (1, 2):
+    check_tables(pages, ((1, "First series"), (2, "Defects repaired"), (3, "Followed display")))
+    for number in (1, 2, 3):
         if not any(f"Figure {number}." in page for page in pages):
             raise ValueError(f"Missing Figure {number} in the submission manuscript")
 
