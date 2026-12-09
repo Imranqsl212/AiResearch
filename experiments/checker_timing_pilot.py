@@ -6,6 +6,7 @@ from hashlib import sha256
 import json
 from pathlib import Path
 import random
+import re
 import shutil
 import subprocess
 import sys
@@ -182,7 +183,24 @@ def check_memory():
     if sys.platform != 'darwin':
         return
     while True:
-        pressure = subprocess.check_output(['/usr/sbin/sysctl','-n','kern.memorystatus_vm_pressure_level'], text=True).strip()
+        try:
+            pressure = subprocess.check_output(
+                ['/usr/sbin/sysctl', '-n', 'kern.memorystatus_vm_pressure_level'],
+                text=True, timeout=5,
+            ).strip()
+        except (subprocess.CalledProcessError, FileNotFoundError, subprocess.TimeoutExpired):
+            # Managed macOS sandboxes may deny sysctl while allowing Apple's
+            # read-only memory_pressure query. Below 15% free memory we wait.
+            status = subprocess.check_output(['/usr/bin/memory_pressure', '-Q'],
+                                             text=True, timeout=5)
+            match = re.search(r'System-wide memory free percentage:\s*(\d+)%', status)
+            if not match:
+                raise ValueError('Cannot read the operating system memory pressure')
+            if int(match.group(1)) >= 15:
+                return
+            print('Waiting for low system-wide free memory to recover', flush=True)
+            time.sleep(15)
+            continue
         if pressure in ('1', '2'):
             return
         if pressure != '4':

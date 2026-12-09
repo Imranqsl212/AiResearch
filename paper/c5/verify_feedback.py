@@ -16,6 +16,11 @@ from paper.c5 import check_effort, followup_results
 
 ROOT = Path(__file__).resolve().parents[2]
 ANALYSIS = ROOT / "analysis"
+ARCHIVED_SOURCE_SNAPSHOTS = {
+    ("experiments/checker_timing_pilot.py",
+     "48f52b1ad3139ecda58a3cc01760550cad4f47873d65a16c1da78cddfd0ccda3"):
+        ROOT / "analysis/source_snapshots/checker_timing_pilot_20261124.py",
+}
 
 
 def read(path):
@@ -166,7 +171,7 @@ def check_archived_controls(supplement, effort):
 def check_article(paper, replication):
     from analysis import week2_report
     order = re.findall(r"^\*\*Table (\w+)\.", paper, flags=re.MULTILINE)
-    must_equal(order, ["1", "2", "3"], "Main article table order")
+    must_equal(order, ["1", "2", "3", "4", "5"], "Main article table order")
     expected_header = ["Comparison", "First series", "Second series", "Observed in both", "First only", "Second only"]
     must_equal(table_rows(paper, 1, header=expected_header), week2_report.paper_rows(replication),
                "Article Table 1, paired replication")
@@ -229,6 +234,87 @@ def check_runner_history(paper):
     check_history_ledger(transfer.STUDY, grade_transfer)
 
 
+def check_runner_history_v2(paper, supplement):
+    from experiments import runner_history_panel_v2 as study
+    from analysis import runner_history_panel_v2_report as report
+
+    study.freeze(check=True)
+    plan_path = study.STUDY / "plan.json"
+    response_path = study.STUDY / "responses.jsonl"
+    plan, rows = report.base.load(plan_path, response_path)
+    result = report.base.summarize(plan, rows)
+    result["independent_history_draws_per_task"] = plan["independent_history_draws_per_task"]
+    result["selection_status"] = plan["selection_status"]
+    must_equal(result, read(study.STUDY / "results.json"), "V2 runner-history recount")
+    must_equal(report.render(result), (study.STUDY / "comparison.md").read_text(),
+               "V2 runner-history comparison")
+    must_equal((result["assignments"], result["scored"], result["attempts"], result["status_counts"]),
+               (3072, 3072, 3075, {"ok": 3072}), "V2 runner-history coverage")
+    must_equal([(cell["model"], cell["effort"], cell["followed"]["scored"])
+                for cell in result["config_cells"] if cell["condition"] == "relevant" and
+                cell["reliability"] == 10],
+               [("gpt-6-luna", "high", 128), ("gpt-6-luna", "low", 128),
+                ("gpt-6.2-sol", "high", 128), ("gpt-6.2-sol", "low", 128)],
+               "V2 complete configuration cells")
+
+    cells = {(cell["model"], cell["effort"], cell["condition"], cell["reliability"]): cell
+             for cell in result["config_cells"]}
+    effects = {(effect["model"], effect["effort"]): effect
+               for effect in result["difference_in_slopes"]}
+    labels = {"gpt-6-luna": "GPT-6 Luna", "gpt-6.2-sol": "GPT-6.2 Sol"}
+
+    def frac(item):
+        return f"{item['success']}/{item['scored']}"
+
+    def pp(value):
+        return f"{value:+.1f}".replace("-", "−")
+
+    table4 = []
+    table5 = []
+    supplement_rows = []
+    tasks = ("configparser", "decimal", "statistics", "textwrap")
+    for model in ("gpt-6-luna", "gpt-6.2-sol"):
+        for effort in ("low", "high"):
+            key = model, effort
+            relevant = [cells[key + ("relevant", rate)]["followed"] for rate in (10, 50, 90)]
+            unrelated_low = cells[key + ("unrelated", 10)]["followed"]
+            unrelated_high = cells[key + ("unrelated", 90)]["followed"]
+            control_slope = 100 * (unrelated_high["success"] / unrelated_high["scored"] -
+                                   unrelated_low["success"] / unrelated_low["scored"])
+            table4.append([f"{labels[model]}, {effort}", *(frac(item) for item in relevant),
+                           pp(control_slope), pp(effects[key]["difference_in_slopes_pp"])])
+            high_relevant = cells[key + ("relevant", 90)]
+            table5.append([f"{labels[model]}, {effort}", frac(high_relevant["repaired"]),
+                           frac(high_relevant["preserved"])])
+            for task in tasks:
+                def task_follow(condition, rate):
+                    return cells[key + (condition, rate)]["by_task"][task]["followed"]
+                current = [task_follow("relevant", rate) for rate in (10, 50, 90)]
+                other_low = task_follow("unrelated", 10)
+                other_high = task_follow("unrelated", 90)
+                task_control_slope = 100 * (other_high["success"] / other_high["scored"] -
+                                            other_low["success"] / other_low["scored"])
+                task_effect = effects[key]["task_effects_pp"][task]
+                supplement_rows.append([
+                    f"{labels[model]} / {effort} · {task}", *(frac(item) for item in current),
+                    pp(task_control_slope), pp(task_effect),
+                ])
+
+    must_equal(table_rows(paper, 4, header=["Model and effort", "Current 1/10", "Current 5/10",
+                                            "Current 9/10", "Unrelated slope (pp)",
+                                            "Difference-in-slopes (pp)"]),
+               table4, "Article Table 4, V2 history contrast")
+    must_equal(table_rows(paper, 5, header=["Model and effort", "Defects repaired",
+                                            "Working starts preserved"]),
+               table5, "Article Table 5, V2 repair and preservation")
+    must_equal(table_rows(supplement, "S9", header=["Model-effort / task", "Current 1/10",
+                                                      "Current 5/10", "Current 9/10",
+                                                      "Unrelated slope (pp)",
+                                                      "Difference-in-slopes (pp)"]),
+               supplement_rows, "Supplement Table S9, V2 task breakdown")
+    print("V2 runner-history replication verified: 3,072/3,072 scored across four complete configurations.")
+
+
 def verify():
     from analysis import week2_report
     sums = ROOT/"SHA256SUMS"
@@ -243,7 +329,8 @@ def verify():
                    read(study / "results.json")["plan_sha256"], f"{name} plan digest")
         key = "workflow_sha256" if name == "matplotlib_replication_20261128" else "source_sha256"
         for path, digest in plan[key].items():
-            must_equal(sha256((ROOT / path).read_bytes()).hexdigest(), digest, path)
+            source_path = ARCHIVED_SOURCE_SNAPSHOTS.get((path, digest), ROOT / path)
+            must_equal(sha256(source_path.read_bytes()).hexdigest(), digest, path)
     paper_dir = ROOT / "paper/c5"
     supplement = (paper_dir / "supplement.md").read_text()
     audit = historical.audit()
@@ -271,6 +358,7 @@ def verify():
     paper = (paper_dir / "manuscript.md").read_text()
     check_article(paper, replication)
     check_runner_history(paper)
+    check_runner_history_v2(paper, supplement)
 
 
 if __name__ == "__main__":

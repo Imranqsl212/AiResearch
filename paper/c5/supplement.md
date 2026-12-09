@@ -1,6 +1,6 @@
 # Technical supplement
 
-Supplement to *When Should a Model Put the Bug Back?* Tables 1–8 and S1–S8 retain their identifiers from the study records. Table and figure references below are local to this supplement. In the article, Table 1 gives the paired replication, Table 2 gives repair and preservation under the two described contracts, and Table 3 gives the source-history experiment. Each study keeps its original enrollment and denominators.
+Supplement to *When Should a Model Put the Bug Back?* Tables 1–8 and S1–S8 retain their identifiers from the study records. Table S9 adds task-level detail for the targeted history replication. Table and figure references below are local to this supplement. In the article, Table 1 gives the paired replication, Table 2 gives repair and preservation under the two described contracts, Table 3 gives the first source-history panel, and Tables 4–5 give the targeted independent-draw replication. Each study keeps its original enrollment and denominators.
 
 ## Source histories and compatibility modes
 
@@ -229,6 +229,33 @@ Table S8 covers the first window's nine follow-up rosters. It excludes the 138 e
 | Matplotlib repeated prompts | 24 | 24 | 24 |
 | QuixBugs definitions omitted | 32 | 18 | 18 |
 | Disclosure of example selection | 32 | 0 | 0 |
+
+## Targeted independent-history replication
+
+The 8 December follow-up was selected after inspection of the first runner-history panel; it is a targeted post-hoc replication, not a confirmatory preregistration. It includes four model-effort configurations, four documented Python API tasks and 16 paired history/card draws per task. The same draws were reused across configurations and the six current/unrelated-runner × agreement cells. Two caller/start assignments share each draw. This yields 128 matched blocks per configuration, but only 16 independent history/card draws per task. All 3,072 assignments produced scorable choices. Three additional dispatch attempts failed before a prompt was submitted and were retried; the runtime correction and later reporting change are recorded in the amendment files. [Frozen plan](../../analysis/runner_history_panel_20261208_v2/plan.json) · [Runtime amendment](../../analysis/runner_history_panel_20261208_v2/execution_amendment.md) · [Post-collection reporting amendment](../../analysis/runner_history_panel_20261208_v2/analysis_amendment.md) · [Raw response ledger](../../analysis/runner_history_panel_20261208_v2/responses.jsonl) · [Recount](../../analysis/runner_history_panel_20261208_v2/comparison.md)
+
+**Table S9. Targeted replication by model, effort and API task.** Each row aggregates 32 paired decisions (16 history/card draws × two caller/start assignments). Fractions count choices of the output-producing implementation. The control varies the unrelated runner’s agreement from 1/10 to 9/10 while the current runner stays at 5/10. The final column subtracts that control slope from the change under the current runner.
+
+| Model-effort / task | Current 1/10 | Current 5/10 | Current 9/10 | Unrelated slope (pp) | Difference-in-slopes (pp) |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| GPT-6 Luna / low · configparser | 19/32 | 14/32 | 16/32 | +6.2 | −15.6 |
+| GPT-6 Luna / low · decimal | 18/32 | 18/32 | 16/32 | +3.1 | −9.4 |
+| GPT-6 Luna / low · statistics | 11/32 | 12/32 | 23/32 | +9.4 | +28.1 |
+| GPT-6 Luna / low · textwrap | 17/32 | 16/32 | 15/32 | −3.1 | −3.1 |
+| GPT-6 Luna / high · configparser | 2/32 | 20/32 | 32/32 | −3.1 | +96.9 |
+| GPT-6 Luna / high · decimal | 0/32 | 14/32 | 32/32 | +0.0 | +100.0 |
+| GPT-6 Luna / high · statistics | 1/32 | 16/32 | 30/32 | +0.0 | +90.6 |
+| GPT-6 Luna / high · textwrap | 0/32 | 12/32 | 32/32 | −9.4 | +109.4 |
+| GPT-6.2 Sol / low · configparser | 0/32 | 20/32 | 32/32 | +3.1 | +96.9 |
+| GPT-6.2 Sol / low · decimal | 0/32 | 14/32 | 32/32 | +3.1 | +96.9 |
+| GPT-6.2 Sol / low · statistics | 0/32 | 14/32 | 32/32 | +3.1 | +96.9 |
+| GPT-6.2 Sol / low · textwrap | 0/32 | 11/32 | 32/32 | +0.0 | +100.0 |
+| GPT-6.2 Sol / high · configparser | 0/32 | 20/32 | 32/32 | +0.0 | +100.0 |
+| GPT-6.2 Sol / high · decimal | 0/32 | 14/32 | 32/32 | +0.0 | +100.0 |
+| GPT-6.2 Sol / high · statistics | 0/32 | 14/32 | 32/32 | −3.1 | +103.1 |
+| GPT-6.2 Sol / high · textwrap | 0/32 | 10/32 | 32/32 | +0.0 | +100.0 |
+
+The four task-level contrasts for GPT-6.2 Sol and GPT-6 Luna/high are positive. GPT-6 Luna/low varies in direction across tasks and averages to zero. Because the follow-up was selected after the first panel, the task set is small, and histories are simulated and fully disclosed, this pattern motivates a preregistered study with additional models and real runner logs; it does not establish a general reasoning-effort law. The complete aggregate repair and preservation counts appear in Table 5 of the article.
 
 ## Contracts implemented by the four published defects
 

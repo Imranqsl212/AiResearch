@@ -1,0 +1,138 @@
+{
+  "collected_at_utc": "2026-12-08T11:17:54.691687+00:00",
+  "source_command": "codex debug models",
+  "selection_rule": "All eleven Codex CLI picker models supporting both low/high, plus Claude Code latest Opus and Sonnet aliases supporting low/high and Haiku default-only as reported by CLI/docs.",
+  "models": [
+    {
+      "slug": "gpt-6.2-sol",
+      "display_name": "GPT-6.2-Sol",
+      "provider": "codex",
+      "efforts": [
+        "low",
+        "high"
+      ]
+    },
+    {
+      "slug": "gpt-6.2-astra",
+      "display_name": "GPT-6.2-Astra",
+      "provider": "codex",
+      "efforts": [
+        "low",
+        "high"
+      ]
+    },
+    {
+      "slug": "gpt-6-astra",
+      "display_name": "GPT-6-Astra",
+      "provider": "codex",
+      "efforts": [
+        "low",
+        "high"
+      ]
+    },
+    {
+      "slug": "gpt-6.1-sol",
+      "display_name": "GPT-6.1-Sol",
+      "provider": "codex",
+      "efforts": [
+        "low",
+        "high"
+      ]
+    },
+    {
+      "slug": "gpt-6.1-terra",
+      "display_name": "GPT-6.1 Terra",
+      "provider": "codex",
+      "efforts": [
+        "low",
+        "high"
+      ]
+    },
+    {
+      "slug": "gpt-6-sol",
+      "display_name": "GPT-6-Sol",
+      "provider": "codex",
+      "efforts": [
+        "low",
+        "high"
+      ]
+    },
+    {
+      "slug": "gpt-6-luna",
+      "display_name": "GPT-6-Luna",
+      "provider": "codex",
+      "efforts": [
+        "low",
+        "high"
+      ]
+    },
+    {
+      "slug": "gpt-5.6-sol",
+      "display_name": "GPT-5.6-Sol",
+      "provider": "codex",
+      "efforts": [
+        "low",
+        "high"
+      ]
+    },
+    {
+      "slug": "gpt-5.6-terra",
+      "display_name": "GPT-5.6-Terra",
+      "provider": "codex",
+      "efforts": [
+        "low",
+        "high"
+      ]
+    },
+    {
+      "slug": "gpt-5.6-luna",
+      "display_name": "GPT-5.6-Luna",
+      "provider": "codex",
+      "efforts": [
+        "low",
+        "high"
+      ]
+    },
+    {
+      "slug": "gpt-5.5",
+      "display_name": "GPT-5.5",
+      "provider": "codex",
+      "efforts": [
+        "low",
+        "high"
+      ]
+    },
+    {
+      "provider": "claude",
+      "slug": "opus",
+      "display_name": "Claude Opus latest alias",
+      "efforts": [
+        "low",
+        "high"
+      ]
+    },
+    {
+      "provider": "claude",
+      "slug": "sonnet",
+      "display_name": "Claude Sonnet latest alias",
+      "efforts": [
+        "low",
+        "high"
+      ]
+    },
+    {
+      "provider": "claude",
+      "slug": "haiku",
+      "display_name": "Claude Haiku latest alias",
+      "efforts": [
+        "default"
+      ]
+    }
+  ],
+  "cli_versions": {
+    "codex": "codex-cli 0.172.0",
+    "claude": "2.1.148 (Claude Code)"
+  },
+  "effort_rationale": "Claude Haiku currently does not expose effort control. It is included once at its provider default. Opus and Sonnet use low/high.",
+  "official_claude_model_status": "https://docs.anthropic.com/en/docs/about-claude/model-deprecations"
+}

@@ -133,7 +133,7 @@ def _render_pdf(source, destination, author, running_title):
                 story.append(KeepTogether([contract_figure(), para(description, caption)]))
             elif target == "figures/probe_reversal.png":
                 story.append(KeepTogether([interval_figure(), para(description, caption)]))
-            elif target == "figures/runner_history.png":
+            elif target in ("figures/runner_history.png", "figures/runner_history_v2.png"):
                 graph = Image(str(HERE / target), width=A4[0]-108, height=280, kind="proportional")
                 story.append(KeepTogether([graph, para(description, caption)]))
             elif target == "figures/feedback_example.png":
@@ -194,8 +194,9 @@ def check_tables(pages, expected):
 def render(source, destination, author):
     title = source.splitlines()[0].removeprefix("# ")
     _, pages = _render_pdf(source, destination, author, title)
-    check_tables(pages, ((1, "First series"), (2, "Defects repaired"), (3, "Followed display")))
-    for number in (1, 2, 3):
+    check_tables(pages, ((1, "First series"), (2, "Defects repaired"), (3, "Followed display"),
+                         (4, "Current 1/10"), (5, "Defects repaired")))
+    for number in (1, 2, 3, 4):
         if not any(f"Figure {number}." in page for page in pages):
             raise ValueError(f"Missing Figure {number} in the submission manuscript")
 
@@ -209,7 +210,8 @@ def render_supplement(source):
                       ("S6", "Invalid policies caught"), ("S7", "Effort change"),
                       (5, "Diagnostic before first choice"), (6, "Keys shown"),
                       (1, "Target shown"), (2, "Source of value"), (3, "Rule and display"),
-                      (4, "Source collection"), (7, "Cross-display"), (8, "First series"), ("S8", "Scheduled")))
+                      (4, "Source collection"), (7, "Cross-display"), (8, "First series"),
+                      ("S8", "Scheduled"), ("S9", "Current 1/10")))
     assert any("Figure S3." in text and page.mediabox.width > page.mediabox.height and len(page.images) == 1
                for page, text in zip(reader.pages, pages))
 
