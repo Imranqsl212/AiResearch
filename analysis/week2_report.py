@@ -115,6 +115,13 @@ def key_for(row):
     return row["study"], row["block"], row["arm"]
 
 
+ARCHIVED_SOURCE_SNAPSHOTS = {
+    ("experiments/checker_timing_pilot.py",
+     "48f52b1ad3139ecda58a3cc01760550cad4f47873d65a16c1da78cddfd0ccda3"):
+        Path("analysis/source_snapshots/checker_timing_pilot_20261124.py"),
+}
+
+
 def check_hashes(plan, root):
     hashes = plan["source_sha256"]
     required = {f"analysis/{s}_20261128/{f}.json" for s in STUDIES for f in ("plan", "results")}
@@ -122,7 +129,8 @@ def check_hashes(plan, root):
     for filename, expected in hashes.items():
         relative = Path(filename)
         require(not relative.is_absolute() and ".." not in relative.parts, "Invalid source path")
-        require(digest(root / relative) == expected, f"Frozen source differs at {filename}")
+        source = ARCHIVED_SOURCE_SNAPSHOTS.get((filename, expected), relative)
+        require(digest(root / source) == expected, f"Frozen source differs at {filename}")
 
 
 def check_response(row, original_call, grade_cal, caption_cal):

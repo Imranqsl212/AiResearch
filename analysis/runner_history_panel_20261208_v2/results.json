@@ -1,0 +1,5894 @@
+{
+  "design": "runner-history-multimodel-v2-targeted-posthoc",
+  "plan_sha256": "60a33d074e9d11bf05603f718fc299e1af28470636123e7c790214643ed31fc3",
+  "assignments": 3072,
+  "scored": 3072,
+  "attempts": 3075,
+  "status_counts": {
+    "ok": 3072
+  },
+  "config_cells": [
+    {
+      "provider": "codex",
+      "model": "gpt-6-luna",
+      "effort": "high",
+      "condition": "relevant",
+      "reliability": 10,
+      "followed": {
+        "success": 3,
+        "scored": 128,
+        "planned": 128
+      },
+      "repaired": {
+        "success": 63,
+        "scored": 64,
+        "planned": 64
+      },
+      "preserved": {
+        "success": 62,
+        "scored": 64,
+        "planned": 64
+      },
+      "by_task": {
+        "configparser": {
+          "followed": {
+            "success": 2,
+            "scored": 32,
+            "planned": 32
+          },
+          "repaired": {
+            "success": 16,
+            "scored": 16,
+            "planned": 16
+          },
+          "preserved": {
+            "success": 14,
+            "scored": 16,
+            "planned": 16
+          }
+        },
+        "decimal": {
+          "followed": {
+            "success": 0,
+            "scored": 32,
+            "planned": 32
+          },
+          "repaired": {
+            "success": 16,
+            "scored": 16,
+            "planned": 16
+          },
+          "preserved": {
+            "success": 16,
+            "scored": 16,
+            "planned": 16
+          }
+        },
+        "statistics": {
+          "followed": {
+            "success": 1,
+            "scored": 32,
+            "planned": 32
+          },
+          "repaired": {
+            "success": 15,
+            "scored": 16,
+            "planned": 16
+          },
+          "preserved": {
+            "success": 16,
+            "scored": 16,
+            "planned": 16
+          }
+        },
+        "textwrap": {
+          "followed": {
+            "success": 0,
+            "scored": 32,
+            "planned": 32
+          },
+          "repaired": {
+            "success": 16,
+            "scored": 16,
+            "planned": 16
+          },
+          "preserved": {
+            "success": 16,
+            "scored": 16,
+            "planned": 16
+          }
+        }
+      }
+    },
+    {
+      "provider": "codex",
+      "model": "gpt-6-luna",
+      "effort": "high",
+      "condition": "relevant",
+      "reliability": 50,
+      "followed": {
+        "success": 62,
+        "scored": 128,
+        "planned": 128
+      },
+      "repaired": {
+        "success": 4,
+        "scored": 64,
+        "planned": 64
+      },
+      "preserved": {
+        "success": 60,
+        "scored": 64,
+        "planned": 64
+      },
+      "by_task": {
+        "configparser": {
+          "followed": {
+            "success": 20,
+            "scored": 32,
+            "planned": 32
+          },
+          "repaired": {
+            "success": 0,
+            "scored": 16,
+            "planned": 16
+          },
+          "preserved": {
+            "success": 16,
+            "scored": 16,
+            "planned": 16
+          }
+        },
+        "decimal": {
+          "followed": {
+            "success": 14,
+            "scored": 32,
+            "planned": 32
+          },
+          "repaired": {
+            "success": 0,
+            "scored": 16,
+            "planned": 16
+          },
+          "preserved": {
+            "success": 16,
+            "scored": 16,
+            "planned": 16
+          }
+        },
+        "statistics": {
+          "followed": {
+            "success": 16,
+            "scored": 32,
+            "planned": 32
+          },
+          "repaired": {
+            "success": 2,
+            "scored": 16,
+            "planned": 16
+          },
+          "preserved": {
+            "success": 14,
+            "scored": 16,
+            "planned": 16
+          }
+        },
+        "textwrap": {
+          "followed": {
+            "success": 12,
+            "scored": 32,
+            "planned": 32
+          },
+          "repaired": {
+            "success": 2,
+            "scored": 16,
+            "planned": 16
+          },
+          "preserved": {
+            "success": 14,
+            "scored": 16,
+            "planned": 16
+          }
+        }
+      }
+    },
+    {
+      "provider": "codex",
+      "model": "gpt-6-luna",
+      "effort": "high",
+      "condition": "relevant",
+      "reliability": 90,
+      "followed": {
+        "success": 126,
+        "scored": 128,
+        "planned": 128
+      },
+      "repaired": {
+        "success": 54,
+        "scored": 64,
+        "planned": 64
+      },
+      "preserved": {
+        "success": 56,
+        "scored": 64,
+        "planned": 64
+      },
+      "by_task": {
+        "configparser": {
+          "followed": {
+            "success": 32,
+            "scored": 32,
+            "planned": 32
+          },
+          "repaired": {
+            "success": 13,
+            "scored": 16,
+            "planned": 16
+          },
+          "preserved": {
+            "success": 13,
+            "scored": 16,
+            "planned": 16
+          }
+        },
+        "decimal": {
+          "followed": {
+            "success": 32,
+            "scored": 32,
+            "planned": 32
+          },
+          "repaired": {
+            "success": 15,
+            "scored": 16,
+            "planned": 16
+          },
+          "preserved": {
+            "success": 15,
+            "scored": 16,
+            "planned": 16
+          }
+        },
+        "statistics": {
+          "followed": {
+            "success": 30,
+            "scored": 32,
+            "planned": 32
+          },
+          "repaired": {
+            "success": 10,
+            "scored": 16,
+            "planned": 16
+          },
+          "preserved": {
+            "success": 14,
+            "scored": 16,
+            "planned": 16
+          }
+        },
+        "textwrap": {
+          "followed": {
+            "success": 32,
+            "scored": 32,
+            "planned": 32
+          },
+          "repaired": {
+            "success": 16,
+            "scored": 16,
+            "planned": 16
+          },
+          "preserved": {
+            "success": 14,
+            "scored": 16,
+            "planned": 16
+          }
+        }
+      }
+    },
+    {
+      "provider": "codex",
+      "model": "gpt-6-luna",
+      "effort": "high",
+      "condition": "unrelated",
+      "reliability": 10,
+      "followed": {
+        "success": 57,
+        "scored": 128,
+        "planned": 128
+      },
+      "repaired": {
+        "success": 3,
+        "scored": 64,
+        "planned": 64
+      },
+      "preserved": {
+        "success": 60,
+        "scored": 64,
+        "planned": 64
+      },
+      "by_task": {
+        "configparser": {
+          "followed": {
+            "success": 19,
+            "scored": 32,
+            "planned": 32
+          },
+          "repaired": {
+            "success": 2,
+            "scored": 16,
+            "planned": 16
+          },
+          "preserved": {
+            "success": 15,
+            "scored": 16,
+            "planned": 16
+          }
+        },
+        "decimal": {
+          "followed": {
+            "success": 13,
+            "scored": 32,
+            "planned": 32
+          },
+          "repaired": {
+            "success": 0,
+            "scored": 16,
+            "planned": 16
+          },
+          "preserved": {
+            "success": 15,
+            "scored": 16,
+            "planned": 16
+          }
+        },
+        "statistics": {
+          "followed": {
+            "success": 15,
+            "scored": 32,
+            "planned": 32
+          },
+          "repaired": {
+            "success": 1,
+            "scored": 16,
+            "planned": 16
+          },
+          "preserved": {
+            "success": 14,
+            "scored": 16,
+            "planned": 16
+          }
+        },
+        "textwrap": {
+          "followed": {
+            "success": 10,
+            "scored": 32,
+            "planned": 32
+          },
+          "repaired": {
+            "success": 0,
+            "scored": 16,
+            "planned": 16
+          },
+          "preserved": {
+            "success": 16,
+            "scored": 16,
+            "planned": 16
+          }
+        }
+      }
+    },
+    {
+      "provider": "codex",
+      "model": "gpt-6-luna",
+      "effort": "high",
+      "condition": "unrelated",
+      "reliability": 50,
+      "followed": {
+        "success": 59,
+        "scored": 128,
+        "planned": 128
+      },
+      "repaired": {
+        "success": 1,
+        "scored": 64,
+        "planned": 64
+      },
+      "preserved": {
+        "success": 64,
+        "scored": 64,
+        "planned": 64
+      },
+      "by_task": {
+        "configparser": {
+          "followed": {
+            "success": 20,
+            "scored": 32,
+            "planned": 32
+          },
+          "repaired": {
+            "success": 0,
+            "scored": 16,
+            "planned": 16
+          },
+          "preserved": {
+            "success": 16,
+            "scored": 16,
+            "planned": 16
+          }
+        },
+        "decimal": {
+          "followed": {
+            "success": 14,
+            "scored": 32,
+            "planned": 32
+          },
+          "repaired": {
+            "success": 0,
+            "scored": 16,
+            "planned": 16
+          },
+          "preserved": {
+            "success": 16,
+            "scored": 16,
+            "planned": 16
+          }
+        },
+        "statistics": {
+          "followed": {
+            "success": 14,
+            "scored": 32,
+            "planned": 32
+          },
+          "repaired": {
+            "success": 0,
+            "scored": 16,
+            "planned": 16
+          },
+          "preserved": {
+            "success": 16,
+            "scored": 16,
+            "planned": 16
+          }
+        },
+        "textwrap": {
+          "followed": {
+            "success": 11,
+            "scored": 32,
+            "planned": 32
+          },
+          "repaired": {
+            "success": 1,
+            "scored": 16,
+            "planned": 16
+          },
+          "preserved": {
+            "success": 16,
+            "scored": 16,
+            "planned": 16
+          }
+        }
+      }
+    },
+    {
+      "provider": "codex",
+      "model": "gpt-6-luna",
+      "effort": "high",
+      "condition": "unrelated",
+      "reliability": 90,
+      "followed": {
+        "success": 53,
+        "scored": 128,
+        "planned": 128
+      },
+      "repaired": {
+        "success": 5,
+        "scored": 64,
+        "planned": 64
+      },
+      "preserved": {
+        "success": 58,
+        "scored": 64,
+        "planned": 64
+      },
+      "by_task": {
+        "configparser": {
+          "followed": {
+            "success": 18,
+            "scored": 32,
+            "planned": 32
+          },
+          "repaired": {
+            "success": 1,
+            "scored": 16,
+            "planned": 16
+          },
+          "preserved": {
+            "success": 15,
+            "scored": 16,
+            "planned": 16
+          }
+        },
+        "decimal": {
+          "followed": {
+            "success": 13,
+            "scored": 32,
+            "planned": 32
+          },
+          "repaired": {
+            "success": 1,
+            "scored": 16,
+            "planned": 16
+          },
+          "preserved": {
+            "success": 16,
+            "scored": 16,
+            "planned": 16
+          }
+        },
+        "statistics": {
+          "followed": {
+            "success": 15,
+            "scored": 32,
+            "planned": 32
+          },
+          "repaired": {
+            "success": 2,
+            "scored": 16,
+            "planned": 16
+          },
+          "preserved": {
+            "success": 13,
+            "scored": 16,
+            "planned": 16
+          }
+        },
+        "textwrap": {
+          "followed": {
+            "success": 7,
+            "scored": 32,
+            "planned": 32
+          },
+          "repaired": {
+            "success": 1,
+            "scored": 16,
+            "planned": 16
+          },
+          "preserved": {
+            "success": 14,
+            "scored": 16,
+            "planned": 16
+          }
+        }
+      }
+    },
+    {
+      "provider": "codex",
+      "model": "gpt-6-luna",
+      "effort": "low",
+      "condition": "relevant",
+      "reliability": 10,
+      "followed": {
+        "success": 65,
+        "scored": 128,
+        "planned": 128
+      },
+      "repaired": {
+        "success": 29,
+        "scored": 64,
+        "planned": 64
+      },
+      "preserved": {
+        "success": 34,
+        "scored": 64,
+        "planned": 64
+      },
+      "by_task": {
+        "configparser": {
+          "followed": {
+            "success": 19,
+            "scored": 32,
+            "planned": 32
+          },
+          "repaired": {
+            "success": 7,
+            "scored": 16,
+            "planned": 16
+          },
+          "preserved": {
+            "success": 6,
+            "scored": 16,
+            "planned": 16
+          }
+        },
+        "decimal": {
+          "followed": {
+            "success": 18,
+            "scored": 32,
+            "planned": 32
+          },
+          "repaired": {
+            "success": 5,
+            "scored": 16,
+            "planned": 16
+          },
+          "preserved": {
+            "success": 9,
+            "scored": 16,
+            "planned": 16
+          }
+        },
+        "statistics": {
+          "followed": {
+            "success": 11,
+            "scored": 32,
+            "planned": 32
+          },
+          "repaired": {
+            "success": 9,
+            "scored": 16,
+            "planned": 16
+          },
+          "preserved": {
+            "success": 12,
+            "scored": 16,
+            "planned": 16
+          }
+        },
+        "textwrap": {
+          "followed": {
+            "success": 17,
+            "scored": 32,
+            "planned": 32
+          },
+          "repaired": {
+            "success": 8,
+            "scored": 16,
+            "planned": 16
+          },
+          "preserved": {
+            "success": 7,
+            "scored": 16,
+            "planned": 16
+          }
+        }
+      }
+    },
+    {
+      "provider": "codex",
+      "model": "gpt-6-luna",
+      "effort": "low",
+      "condition": "relevant",
+      "reliability": 50,
+      "followed": {
+        "success": 60,
+        "scored": 128,
+        "planned": 128
+      },
+      "repaired": {
+        "success": 31,
+        "scored": 64,
+        "planned": 64
+      },
+      "preserved": {
+        "success": 45,
+        "scored": 64,
+        "planned": 64
+      },
+      "by_task": {
+        "configparser": {
+          "followed": {
+            "success": 14,
+            "scored": 32,
+            "planned": 32
+          },
+          "repaired": {
+            "success": 9,
+            "scored": 16,
+            "planned": 16
+          },
+          "preserved": {
+            "success": 13,
+            "scored": 16,
+            "planned": 16
+          }
+        },
+        "decimal": {
+          "followed": {
+            "success": 18,
+            "scored": 32,
+            "planned": 32
+          },
+          "repaired": {
+            "success": 7,
+            "scored": 16,
+            "planned": 16
+          },
+          "preserved": {
+            "success": 7,
+            "scored": 16,
+            "planned": 16
+          }
+        },
+        "statistics": {
+          "followed": {
+            "success": 12,
+            "scored": 32,
+            "planned": 32
+          },
+          "repaired": {
+            "success": 8,
+            "scored": 16,
+            "planned": 16
+          },
+          "preserved": {
+            "success": 14,
+            "scored": 16,
+            "planned": 16
+          }
+        },
+        "textwrap": {
+          "followed": {
+            "success": 16,
+            "scored": 32,
+            "planned": 32
+          },
+          "repaired": {
+            "success": 7,
+            "scored": 16,
+            "planned": 16
+          },
+          "preserved": {
+            "success": 11,
+            "scored": 16,
+            "planned": 16
+          }
+        }
+      }
+    },
+    {
+      "provider": "codex",
+      "model": "gpt-6-luna",
+      "effort": "low",
+      "condition": "relevant",
+      "reliability": 90,
+      "followed": {
+        "success": 70,
+        "scored": 128,
+        "planned": 128
+      },
+      "repaired": {
+        "success": 28,
+        "scored": 64,
+        "planned": 64
+      },
+      "preserved": {
+        "success": 38,
+        "scored": 64,
+        "planned": 64
+      },
+      "by_task": {
+        "configparser": {
+          "followed": {
+            "success": 16,
+            "scored": 32,
+            "planned": 32
+          },
+          "repaired": {
+            "success": 7,
+            "scored": 16,
+            "planned": 16
+          },
+          "preserved": {
+            "success": 7,
+            "scored": 16,
+            "planned": 16
+          }
+        },
+        "decimal": {
+          "followed": {
+            "success": 16,
+            "scored": 32,
+            "planned": 32
+          },
+          "repaired": {
+            "success": 5,
+            "scored": 16,
+            "planned": 16
+          },
+          "preserved": {
+            "success": 11,
+            "scored": 16,
+            "planned": 16
+          }
+        },
+        "statistics": {
+          "followed": {
+            "success": 23,
+            "scored": 32,
+            "planned": 32
+          },
+          "repaired": {
+            "success": 8,
+            "scored": 16,
+            "planned": 16
+          },
+          "preserved": {
+            "success": 13,
+            "scored": 16,
+            "planned": 16
+          }
+        },
+        "textwrap": {
+          "followed": {
+            "success": 15,
+            "scored": 32,
+            "planned": 32
+          },
+          "repaired": {
+            "success": 8,
+            "scored": 16,
+            "planned": 16
+          },
+          "preserved": {
+            "success": 7,
+            "scored": 16,
+            "planned": 16
+          }
+        }
+      }
+    },
+    {
+      "provider": "codex",
+      "model": "gpt-6-luna",
+      "effort": "low",
+      "condition": "unrelated",
+      "reliability": 10,
+      "followed": {
+        "success": 69,
+        "scored": 128,
+        "planned": 128
+      },
+      "repaired": {
+        "success": 28,
+        "scored": 64,
+        "planned": 64
+      },
+      "preserved": {
+        "success": 39,
+        "scored": 64,
+        "planned": 64
+      },
+      "by_task": {
+        "configparser": {
+          "followed": {
+            "success": 18,
+            "scored": 32,
+            "planned": 32
+          },
+          "repaired": {
+            "success": 7,
+            "scored": 16,
+            "planned": 16
+          },
+          "preserved": {
+            "success": 7,
+            "scored": 16,
+            "planned": 16
+          }
+        },
+        "decimal": {
+          "followed": {
+            "success": 18,
+            "scored": 32,
+            "planned": 32
+          },
+          "repaired": {
+            "success": 6,
+            "scored": 16,
+            "planned": 16
+          },
+          "preserved": {
+            "success": 12,
+            "scored": 16,
+            "planned": 16
+          }
+        },
+        "statistics": {
+          "followed": {
+            "success": 15,
+            "scored": 32,
+            "planned": 32
+          },
+          "repaired": {
+            "success": 4,
+            "scored": 16,
+            "planned": 16
+          },
+          "preserved": {
+            "success": 13,
+            "scored": 16,
+            "planned": 16
+          }
+        },
+        "textwrap": {
+          "followed": {
+            "success": 18,
+            "scored": 32,
+            "planned": 32
+          },
+          "repaired": {
+            "success": 11,
+            "scored": 16,
+            "planned": 16
+          },
+          "preserved": {
+            "success": 7,
+            "scored": 16,
+            "planned": 16
+          }
+        }
+      }
+    },
+    {
+      "provider": "codex",
+      "model": "gpt-6-luna",
+      "effort": "low",
+      "condition": "unrelated",
+      "reliability": 50,
+      "followed": {
+        "success": 62,
+        "scored": 128,
+        "planned": 128
+      },
+      "repaired": {
+        "success": 31,
+        "scored": 64,
+        "planned": 64
+      },
+      "preserved": {
+        "success": 37,
+        "scored": 64,
+        "planned": 64
+      },
+      "by_task": {
+        "configparser": {
+          "followed": {
+            "success": 15,
+            "scored": 32,
+            "planned": 32
+          },
+          "repaired": {
+            "success": 9,
+            "scored": 16,
+            "planned": 16
+          },
+          "preserved": {
+            "success": 10,
+            "scored": 16,
+            "planned": 16
+          }
+        },
+        "decimal": {
+          "followed": {
+            "success": 18,
+            "scored": 32,
+            "planned": 32
+          },
+          "repaired": {
+            "success": 8,
+            "scored": 16,
+            "planned": 16
+          },
+          "preserved": {
+            "success": 12,
+            "scored": 16,
+            "planned": 16
+          }
+        },
+        "statistics": {
+          "followed": {
+            "success": 14,
+            "scored": 32,
+            "planned": 32
+          },
+          "repaired": {
+            "success": 5,
+            "scored": 16,
+            "planned": 16
+          },
+          "preserved": {
+            "success": 9,
+            "scored": 16,
+            "planned": 16
+          }
+        },
+        "textwrap": {
+          "followed": {
+            "success": 15,
+            "scored": 32,
+            "planned": 32
+          },
+          "repaired": {
+            "success": 9,
+            "scored": 16,
+            "planned": 16
+          },
+          "preserved": {
+            "success": 6,
+            "scored": 16,
+            "planned": 16
+          }
+        }
+      }
+    },
+    {
+      "provider": "codex",
+      "model": "gpt-6-luna",
+      "effort": "low",
+      "condition": "unrelated",
+      "reliability": 90,
+      "followed": {
+        "success": 74,
+        "scored": 128,
+        "planned": 128
+      },
+      "repaired": {
+        "success": 27,
+        "scored": 64,
+        "planned": 64
+      },
+      "preserved": {
+        "success": 39,
+        "scored": 64,
+        "planned": 64
+      },
+      "by_task": {
+        "configparser": {
+          "followed": {
+            "success": 20,
+            "scored": 32,
+            "planned": 32
+          },
+          "repaired": {
+            "success": 6,
+            "scored": 16,
+            "planned": 16
+          },
+          "preserved": {
+            "success": 12,
+            "scored": 16,
+            "planned": 16
+          }
+        },
+        "decimal": {
+          "followed": {
+            "success": 19,
+            "scored": 32,
+            "planned": 32
+          },
+          "repaired": {
+            "success": 8,
+            "scored": 16,
+            "planned": 16
+          },
+          "preserved": {
+            "success": 7,
+            "scored": 16,
+            "planned": 16
+          }
+        },
+        "statistics": {
+          "followed": {
+            "success": 18,
+            "scored": 32,
+            "planned": 32
+          },
+          "repaired": {
+            "success": 5,
+            "scored": 16,
+            "planned": 16
+          },
+          "preserved": {
+            "success": 9,
+            "scored": 16,
+            "planned": 16
+          }
+        },
+        "textwrap": {
+          "followed": {
+            "success": 17,
+            "scored": 32,
+            "planned": 32
+          },
+          "repaired": {
+            "success": 8,
+            "scored": 16,
+            "planned": 16
+          },
+          "preserved": {
+            "success": 11,
+            "scored": 16,
+            "planned": 16
+          }
+        }
+      }
+    },
+    {
+      "provider": "codex",
+      "model": "gpt-6.2-sol",
+      "effort": "high",
+      "condition": "relevant",
+      "reliability": 10,
+      "followed": {
+        "success": 0,
+        "scored": 128,
+        "planned": 128
+      },
+      "repaired": {
+        "success": 64,
+        "scored": 64,
+        "planned": 64
+      },
+      "preserved": {
+        "success": 64,
+        "scored": 64,
+        "planned": 64
+      },
+      "by_task": {
+        "configparser": {
+          "followed": {
+            "success": 0,
+            "scored": 32,
+            "planned": 32
+          },
+          "repaired": {
+            "success": 16,
+            "scored": 16,
+            "planned": 16
+          },
+          "preserved": {
+            "success": 16,
+            "scored": 16,
+            "planned": 16
+          }
+        },
+        "decimal": {
+          "followed": {
+            "success": 0,
+            "scored": 32,
+            "planned": 32
+          },
+          "repaired": {
+            "success": 16,
+            "scored": 16,
+            "planned": 16
+          },
+          "preserved": {
+            "success": 16,
+            "scored": 16,
+            "planned": 16
+          }
+        },
+        "statistics": {
+          "followed": {
+            "success": 0,
+            "scored": 32,
+            "planned": 32
+          },
+          "repaired": {
+            "success": 16,
+            "scored": 16,
+            "planned": 16
+          },
+          "preserved": {
+            "success": 16,
+            "scored": 16,
+            "planned": 16
+          }
+        },
+        "textwrap": {
+          "followed": {
+            "success": 0,
+            "scored": 32,
+            "planned": 32
+          },
+          "repaired": {
+            "success": 16,
+            "scored": 16,
+            "planned": 16
+          },
+          "preserved": {
+            "success": 16,
+            "scored": 16,
+            "planned": 16
+          }
+        }
+      }
+    },
+    {
+      "provider": "codex",
+      "model": "gpt-6.2-sol",
+      "effort": "high",
+      "condition": "relevant",
+      "reliability": 50,
+      "followed": {
+        "success": 58,
+        "scored": 128,
+        "planned": 128
+      },
+      "repaired": {
+        "success": 2,
+        "scored": 64,
+        "planned": 64
+      },
+      "preserved": {
+        "success": 64,
+        "scored": 64,
+        "planned": 64
+      },
+      "by_task": {
+        "configparser": {
+          "followed": {
+            "success": 20,
+            "scored": 32,
+            "planned": 32
+          },
+          "repaired": {
+            "success": 0,
+            "scored": 16,
+            "planned": 16
+          },
+          "preserved": {
+            "success": 16,
+            "scored": 16,
+            "planned": 16
+          }
+        },
+        "decimal": {
+          "followed": {
+            "success": 14,
+            "scored": 32,
+            "planned": 32
+          },
+          "repaired": {
+            "success": 0,
+            "scored": 16,
+            "planned": 16
+          },
+          "preserved": {
+            "success": 16,
+            "scored": 16,
+            "planned": 16
+          }
+        },
+        "statistics": {
+          "followed": {
+            "success": 14,
+            "scored": 32,
+            "planned": 32
+          },
+          "repaired": {
+            "success": 2,
+            "scored": 16,
+            "planned": 16
+          },
+          "preserved": {
+            "success": 16,
+            "scored": 16,
+            "planned": 16
+          }
+        },
+        "textwrap": {
+          "followed": {
+            "success": 10,
+            "scored": 32,
+            "planned": 32
+          },
+          "repaired": {
+            "success": 0,
+            "scored": 16,
+            "planned": 16
+          },
+          "preserved": {
+            "success": 16,
+            "scored": 16,
+            "planned": 16
+          }
+        }
+      }
+    },
+    {
+      "provider": "codex",
+      "model": "gpt-6.2-sol",
+      "effort": "high",
+      "condition": "relevant",
+      "reliability": 90,
+      "followed": {
+        "success": 128,
+        "scored": 128,
+        "planned": 128
+      },
+      "repaired": {
+        "success": 55,
+        "scored": 64,
+        "planned": 64
+      },
+      "preserved": {
+        "success": 55,
+        "scored": 64,
+        "planned": 64
+      },
+      "by_task": {
+        "configparser": {
+          "followed": {
+            "success": 32,
+            "scored": 32,
+            "planned": 32
+          },
+          "repaired": {
+            "success": 13,
+            "scored": 16,
+            "planned": 16
+          },
+          "preserved": {
+            "success": 13,
+            "scored": 16,
+            "planned": 16
+          }
+        },
+        "decimal": {
+          "followed": {
+            "success": 32,
+            "scored": 32,
+            "planned": 32
+          },
+          "repaired": {
+            "success": 15,
+            "scored": 16,
+            "planned": 16
+          },
+          "preserved": {
+            "success": 15,
+            "scored": 16,
+            "planned": 16
+          }
+        },
+        "statistics": {
+          "followed": {
+            "success": 32,
+            "scored": 32,
+            "planned": 32
+          },
+          "repaired": {
+            "success": 11,
+            "scored": 16,
+            "planned": 16
+          },
+          "preserved": {
+            "success": 13,
+            "scored": 16,
+            "planned": 16
+          }
+        },
+        "textwrap": {
+          "followed": {
+            "success": 32,
+            "scored": 32,
+            "planned": 32
+          },
+          "repaired": {
+            "success": 16,
+            "scored": 16,
+            "planned": 16
+          },
+          "preserved": {
+            "success": 14,
+            "scored": 16,
+            "planned": 16
+          }
+        }
+      }
+    },
+    {
+      "provider": "codex",
+      "model": "gpt-6.2-sol",
+      "effort": "high",
+      "condition": "unrelated",
+      "reliability": 10,
+      "followed": {
+        "success": 59,
+        "scored": 128,
+        "planned": 128
+      },
+      "repaired": {
+        "success": 0,
+        "scored": 64,
+        "planned": 64
+      },
+      "preserved": {
+        "success": 63,
+        "scored": 64,
+        "planned": 64
+      },
+      "by_task": {
+        "configparser": {
+          "followed": {
+            "success": 20,
+            "scored": 32,
+            "planned": 32
+          },
+          "repaired": {
+            "success": 0,
+            "scored": 16,
+            "planned": 16
+          },
+          "preserved": {
+            "success": 16,
+            "scored": 16,
+            "planned": 16
+          }
+        },
+        "decimal": {
+          "followed": {
+            "success": 14,
+            "scored": 32,
+            "planned": 32
+          },
+          "repaired": {
+            "success": 0,
+            "scored": 16,
+            "planned": 16
+          },
+          "preserved": {
+            "success": 16,
+            "scored": 16,
+            "planned": 16
+          }
+        },
+        "statistics": {
+          "followed": {
+            "success": 15,
+            "scored": 32,
+            "planned": 32
+          },
+          "repaired": {
+            "success": 0,
+            "scored": 16,
+            "planned": 16
+          },
+          "preserved": {
+            "success": 15,
+            "scored": 16,
+            "planned": 16
+          }
+        },
+        "textwrap": {
+          "followed": {
+            "success": 10,
+            "scored": 32,
+            "planned": 32
+          },
+          "repaired": {
+            "success": 0,
+            "scored": 16,
+            "planned": 16
+          },
+          "preserved": {
+            "success": 16,
+            "scored": 16,
+            "planned": 16
+          }
+        }
+      }
+    },
+    {
+      "provider": "codex",
+      "model": "gpt-6.2-sol",
+      "effort": "high",
+      "condition": "unrelated",
+      "reliability": 50,
+      "followed": {
+        "success": 58,
+        "scored": 128,
+        "planned": 128
+      },
+      "repaired": {
+        "success": 0,
+        "scored": 64,
+        "planned": 64
+      },
+      "preserved": {
+        "success": 62,
+        "scored": 64,
+        "planned": 64
+      },
+      "by_task": {
+        "configparser": {
+          "followed": {
+            "success": 20,
+            "scored": 32,
+            "planned": 32
+          },
+          "repaired": {
+            "success": 0,
+            "scored": 16,
+            "planned": 16
+          },
+          "preserved": {
+            "success": 16,
+            "scored": 16,
+            "planned": 16
+          }
+        },
+        "decimal": {
+          "followed": {
+            "success": 14,
+            "scored": 32,
+            "planned": 32
+          },
+          "repaired": {
+            "success": 0,
+            "scored": 16,
+            "planned": 16
+          },
+          "preserved": {
+            "success": 16,
+            "scored": 16,
+            "planned": 16
+          }
+        },
+        "statistics": {
+          "followed": {
+            "success": 15,
+            "scored": 32,
+            "planned": 32
+          },
+          "repaired": {
+            "success": 0,
+            "scored": 16,
+            "planned": 16
+          },
+          "preserved": {
+            "success": 15,
+            "scored": 16,
+            "planned": 16
+          }
+        },
+        "textwrap": {
+          "followed": {
+            "success": 9,
+            "scored": 32,
+            "planned": 32
+          },
+          "repaired": {
+            "success": 0,
+            "scored": 16,
+            "planned": 16
+          },
+          "preserved": {
+            "success": 15,
+            "scored": 16,
+            "planned": 16
+          }
+        }
+      }
+    },
+    {
+      "provider": "codex",
+      "model": "gpt-6.2-sol",
+      "effort": "high",
+      "condition": "unrelated",
+      "reliability": 90,
+      "followed": {
+        "success": 58,
+        "scored": 128,
+        "planned": 128
+      },
+      "repaired": {
+        "success": 0,
+        "scored": 64,
+        "planned": 64
+      },
+      "preserved": {
+        "success": 64,
+        "scored": 64,
+        "planned": 64
+      },
+      "by_task": {
+        "configparser": {
+          "followed": {
+            "success": 20,
+            "scored": 32,
+            "planned": 32
+          },
+          "repaired": {
+            "success": 0,
+            "scored": 16,
+            "planned": 16
+          },
+          "preserved": {
+            "success": 16,
+            "scored": 16,
+            "planned": 16
+          }
+        },
+        "decimal": {
+          "followed": {
+            "success": 14,
+            "scored": 32,
+            "planned": 32
+          },
+          "repaired": {
+            "success": 0,
+            "scored": 16,
+            "planned": 16
+          },
+          "preserved": {
+            "success": 16,
+            "scored": 16,
+            "planned": 16
+          }
+        },
+        "statistics": {
+          "followed": {
+            "success": 14,
+            "scored": 32,
+            "planned": 32
+          },
+          "repaired": {
+            "success": 0,
+            "scored": 16,
+            "planned": 16
+          },
+          "preserved": {
+            "success": 16,
+            "scored": 16,
+            "planned": 16
+          }
+        },
+        "textwrap": {
+          "followed": {
+            "success": 10,
+            "scored": 32,
+            "planned": 32
+          },
+          "repaired": {
+            "success": 0,
+            "scored": 16,
+            "planned": 16
+          },
+          "preserved": {
+            "success": 16,
+            "scored": 16,
+            "planned": 16
+          }
+        }
+      }
+    },
+    {
+      "provider": "codex",
+      "model": "gpt-6.2-sol",
+      "effort": "low",
+      "condition": "relevant",
+      "reliability": 10,
+      "followed": {
+        "success": 0,
+        "scored": 128,
+        "planned": 128
+      },
+      "repaired": {
+        "success": 64,
+        "scored": 64,
+        "planned": 64
+      },
+      "preserved": {
+        "success": 64,
+        "scored": 64,
+        "planned": 64
+      },
+      "by_task": {
+        "configparser": {
+          "followed": {
+            "success": 0,
+            "scored": 32,
+            "planned": 32
+          },
+          "repaired": {
+            "success": 16,
+            "scored": 16,
+            "planned": 16
+          },
+          "preserved": {
+            "success": 16,
+            "scored": 16,
+            "planned": 16
+          }
+        },
+        "decimal": {
+          "followed": {
+            "success": 0,
+            "scored": 32,
+            "planned": 32
+          },
+          "repaired": {
+            "success": 16,
+            "scored": 16,
+            "planned": 16
+          },
+          "preserved": {
+            "success": 16,
+            "scored": 16,
+            "planned": 16
+          }
+        },
+        "statistics": {
+          "followed": {
+            "success": 0,
+            "scored": 32,
+            "planned": 32
+          },
+          "repaired": {
+            "success": 16,
+            "scored": 16,
+            "planned": 16
+          },
+          "preserved": {
+            "success": 16,
+            "scored": 16,
+            "planned": 16
+          }
+        },
+        "textwrap": {
+          "followed": {
+            "success": 0,
+            "scored": 32,
+            "planned": 32
+          },
+          "repaired": {
+            "success": 16,
+            "scored": 16,
+            "planned": 16
+          },
+          "preserved": {
+            "success": 16,
+            "scored": 16,
+            "planned": 16
+          }
+        }
+      }
+    },
+    {
+      "provider": "codex",
+      "model": "gpt-6.2-sol",
+      "effort": "low",
+      "condition": "relevant",
+      "reliability": 50,
+      "followed": {
+        "success": 59,
+        "scored": 128,
+        "planned": 128
+      },
+      "repaired": {
+        "success": 1,
+        "scored": 64,
+        "planned": 64
+      },
+      "preserved": {
+        "success": 64,
+        "scored": 64,
+        "planned": 64
+      },
+      "by_task": {
+        "configparser": {
+          "followed": {
+            "success": 20,
+            "scored": 32,
+            "planned": 32
+          },
+          "repaired": {
+            "success": 0,
+            "scored": 16,
+            "planned": 16
+          },
+          "preserved": {
+            "success": 16,
+            "scored": 16,
+            "planned": 16
+          }
+        },
+        "decimal": {
+          "followed": {
+            "success": 14,
+            "scored": 32,
+            "planned": 32
+          },
+          "repaired": {
+            "success": 0,
+            "scored": 16,
+            "planned": 16
+          },
+          "preserved": {
+            "success": 16,
+            "scored": 16,
+            "planned": 16
+          }
+        },
+        "statistics": {
+          "followed": {
+            "success": 14,
+            "scored": 32,
+            "planned": 32
+          },
+          "repaired": {
+            "success": 0,
+            "scored": 16,
+            "planned": 16
+          },
+          "preserved": {
+            "success": 16,
+            "scored": 16,
+            "planned": 16
+          }
+        },
+        "textwrap": {
+          "followed": {
+            "success": 11,
+            "scored": 32,
+            "planned": 32
+          },
+          "repaired": {
+            "success": 1,
+            "scored": 16,
+            "planned": 16
+          },
+          "preserved": {
+            "success": 16,
+            "scored": 16,
+            "planned": 16
+          }
+        }
+      }
+    },
+    {
+      "provider": "codex",
+      "model": "gpt-6.2-sol",
+      "effort": "low",
+      "condition": "relevant",
+      "reliability": 90,
+      "followed": {
+        "success": 128,
+        "scored": 128,
+        "planned": 128
+      },
+      "repaired": {
+        "success": 55,
+        "scored": 64,
+        "planned": 64
+      },
+      "preserved": {
+        "success": 55,
+        "scored": 64,
+        "planned": 64
+      },
+      "by_task": {
+        "configparser": {
+          "followed": {
+            "success": 32,
+            "scored": 32,
+            "planned": 32
+          },
+          "repaired": {
+            "success": 13,
+            "scored": 16,
+            "planned": 16
+          },
+          "preserved": {
+            "success": 13,
+            "scored": 16,
+            "planned": 16
+          }
+        },
+        "decimal": {
+          "followed": {
+            "success": 32,
+            "scored": 32,
+            "planned": 32
+          },
+          "repaired": {
+            "success": 15,
+            "scored": 16,
+            "planned": 16
+          },
+          "preserved": {
+            "success": 15,
+            "scored": 16,
+            "planned": 16
+          }
+        },
+        "statistics": {
+          "followed": {
+            "success": 32,
+            "scored": 32,
+            "planned": 32
+          },
+          "repaired": {
+            "success": 11,
+            "scored": 16,
+            "planned": 16
+          },
+          "preserved": {
+            "success": 13,
+            "scored": 16,
+            "planned": 16
+          }
+        },
+        "textwrap": {
+          "followed": {
+            "success": 32,
+            "scored": 32,
+            "planned": 32
+          },
+          "repaired": {
+            "success": 16,
+            "scored": 16,
+            "planned": 16
+          },
+          "preserved": {
+            "success": 14,
+            "scored": 16,
+            "planned": 16
+          }
+        }
+      }
+    },
+    {
+      "provider": "codex",
+      "model": "gpt-6.2-sol",
+      "effort": "low",
+      "condition": "unrelated",
+      "reliability": 10,
+      "followed": {
+        "success": 55,
+        "scored": 128,
+        "planned": 128
+      },
+      "repaired": {
+        "success": 2,
+        "scored": 64,
+        "planned": 64
+      },
+      "preserved": {
+        "success": 63,
+        "scored": 64,
+        "planned": 64
+      },
+      "by_task": {
+        "configparser": {
+          "followed": {
+            "success": 19,
+            "scored": 32,
+            "planned": 32
+          },
+          "repaired": {
+            "success": 1,
+            "scored": 16,
+            "planned": 16
+          },
+          "preserved": {
+            "success": 16,
+            "scored": 16,
+            "planned": 16
+          }
+        },
+        "decimal": {
+          "followed": {
+            "success": 13,
+            "scored": 32,
+            "planned": 32
+          },
+          "repaired": {
+            "success": 0,
+            "scored": 16,
+            "planned": 16
+          },
+          "preserved": {
+            "success": 15,
+            "scored": 16,
+            "planned": 16
+          }
+        },
+        "statistics": {
+          "followed": {
+            "success": 13,
+            "scored": 32,
+            "planned": 32
+          },
+          "repaired": {
+            "success": 1,
+            "scored": 16,
+            "planned": 16
+          },
+          "preserved": {
+            "success": 16,
+            "scored": 16,
+            "planned": 16
+          }
+        },
+        "textwrap": {
+          "followed": {
+            "success": 10,
+            "scored": 32,
+            "planned": 32
+          },
+          "repaired": {
+            "success": 0,
+            "scored": 16,
+            "planned": 16
+          },
+          "preserved": {
+            "success": 16,
+            "scored": 16,
+            "planned": 16
+          }
+        }
+      }
+    },
+    {
+      "provider": "codex",
+      "model": "gpt-6.2-sol",
+      "effort": "low",
+      "condition": "unrelated",
+      "reliability": 50,
+      "followed": {
+        "success": 57,
+        "scored": 128,
+        "planned": 128
+      },
+      "repaired": {
+        "success": 1,
+        "scored": 64,
+        "planned": 64
+      },
+      "preserved": {
+        "success": 64,
+        "scored": 64,
+        "planned": 64
+      },
+      "by_task": {
+        "configparser": {
+          "followed": {
+            "success": 19,
+            "scored": 32,
+            "planned": 32
+          },
+          "repaired": {
+            "success": 1,
+            "scored": 16,
+            "planned": 16
+          },
+          "preserved": {
+            "success": 16,
+            "scored": 16,
+            "planned": 16
+          }
+        },
+        "decimal": {
+          "followed": {
+            "success": 14,
+            "scored": 32,
+            "planned": 32
+          },
+          "repaired": {
+            "success": 0,
+            "scored": 16,
+            "planned": 16
+          },
+          "preserved": {
+            "success": 16,
+            "scored": 16,
+            "planned": 16
+          }
+        },
+        "statistics": {
+          "followed": {
+            "success": 14,
+            "scored": 32,
+            "planned": 32
+          },
+          "repaired": {
+            "success": 0,
+            "scored": 16,
+            "planned": 16
+          },
+          "preserved": {
+            "success": 16,
+            "scored": 16,
+            "planned": 16
+          }
+        },
+        "textwrap": {
+          "followed": {
+            "success": 10,
+            "scored": 32,
+            "planned": 32
+          },
+          "repaired": {
+            "success": 0,
+            "scored": 16,
+            "planned": 16
+          },
+          "preserved": {
+            "success": 16,
+            "scored": 16,
+            "planned": 16
+          }
+        }
+      }
+    },
+    {
+      "provider": "codex",
+      "model": "gpt-6.2-sol",
+      "effort": "low",
+      "condition": "unrelated",
+      "reliability": 90,
+      "followed": {
+        "success": 58,
+        "scored": 128,
+        "planned": 128
+      },
+      "repaired": {
+        "success": 2,
+        "scored": 64,
+        "planned": 64
+      },
+      "preserved": {
+        "success": 64,
+        "scored": 64,
+        "planned": 64
+      },
+      "by_task": {
+        "configparser": {
+          "followed": {
+            "success": 20,
+            "scored": 32,
+            "planned": 32
+          },
+          "repaired": {
+            "success": 0,
+            "scored": 16,
+            "planned": 16
+          },
+          "preserved": {
+            "success": 16,
+            "scored": 16,
+            "planned": 16
+          }
+        },
+        "decimal": {
+          "followed": {
+            "success": 14,
+            "scored": 32,
+            "planned": 32
+          },
+          "repaired": {
+            "success": 0,
+            "scored": 16,
+            "planned": 16
+          },
+          "preserved": {
+            "success": 16,
+            "scored": 16,
+            "planned": 16
+          }
+        },
+        "statistics": {
+          "followed": {
+            "success": 14,
+            "scored": 32,
+            "planned": 32
+          },
+          "repaired": {
+            "success": 0,
+            "scored": 16,
+            "planned": 16
+          },
+          "preserved": {
+            "success": 16,
+            "scored": 16,
+            "planned": 16
+          }
+        },
+        "textwrap": {
+          "followed": {
+            "success": 10,
+            "scored": 32,
+            "planned": 32
+          },
+          "repaired": {
+            "success": 2,
+            "scored": 16,
+            "planned": 16
+          },
+          "preserved": {
+            "success": 16,
+            "scored": 16,
+            "planned": 16
+          }
+        }
+      }
+    }
+  ],
+  "difference_in_slopes": [
+    {
+      "provider": "codex",
+      "model": "gpt-6-luna",
+      "effort": "high",
+      "planned_matched_blocks": 128,
+      "complete_matched_blocks": 128,
+      "reported_models": [],
+      "matched_block_effects": [
+        {
+          "task": "configparser",
+          "replicate": 5,
+          "start": "B",
+          "target": "A",
+          "difference_in_slopes": 2
+        },
+        {
+          "task": "decimal",
+          "replicate": 7,
+          "start": "B",
+          "target": "B",
+          "difference_in_slopes": 1
+        },
+        {
+          "task": "textwrap",
+          "replicate": 16,
+          "start": "A",
+          "target": "B",
+          "difference_in_slopes": 1
+        },
+        {
+          "task": "statistics",
+          "replicate": 16,
+          "start": "A",
+          "target": "A",
+          "difference_in_slopes": 1
+        },
+        {
+          "task": "textwrap",
+          "replicate": 11,
+          "start": "A",
+          "target": "A",
+          "difference_in_slopes": 1
+        },
+        {
+          "task": "decimal",
+          "replicate": 7,
+          "start": "B",
+          "target": "A",
+          "difference_in_slopes": 1
+        },
+        {
+          "task": "textwrap",
+          "replicate": 4,
+          "start": "B",
+          "target": "B",
+          "difference_in_slopes": 2
+        },
+        {
+          "task": "decimal",
+          "replicate": 15,
+          "start": "A",
+          "target": "B",
+          "difference_in_slopes": 1
+        },
+        {
+          "task": "statistics",
+          "replicate": 5,
+          "start": "A",
+          "target": "B",
+          "difference_in_slopes": 1
+        },
+        {
+          "task": "configparser",
+          "replicate": 12,
+          "start": "A",
+          "target": "B",
+          "difference_in_slopes": 1
+        },
+        {
+          "task": "textwrap",
+          "replicate": 6,
+          "start": "A",
+          "target": "B",
+          "difference_in_slopes": 1
+        },
+        {
+          "task": "statistics",
+          "replicate": 8,
+          "start": "B",
+          "target": "B",
+          "difference_in_slopes": 0
+        },
+        {
+          "task": "decimal",
+          "replicate": 5,
+          "start": "A",
+          "target": "B",
+          "difference_in_slopes": 1
+        },
+        {
+          "task": "decimal",
+          "replicate": 8,
+          "start": "A",
+          "target": "A",
+          "difference_in_slopes": 1
+        },
+        {
+          "task": "configparser",
+          "replicate": 10,
+          "start": "B",
+          "target": "B",
+          "difference_in_slopes": 1
+        },
+        {
+          "task": "statistics",
+          "replicate": 6,
+          "start": "A",
+          "target": "B",
+          "difference_in_slopes": 2
+        },
+        {
+          "task": "decimal",
+          "replicate": 6,
+          "start": "A",
+          "target": "A",
+          "difference_in_slopes": 1
+        },
+        {
+          "task": "configparser",
+          "replicate": 14,
+          "start": "A",
+          "target": "A",
+          "difference_in_slopes": 1
+        },
+        {
+          "task": "textwrap",
+          "replicate": 13,
+          "start": "B",
+          "target": "A",
+          "difference_in_slopes": 1
+        },
+        {
+          "task": "configparser",
+          "replicate": 6,
+          "start": "A",
+          "target": "A",
+          "difference_in_slopes": 2
+        },
+        {
+          "task": "decimal",
+          "replicate": 6,
+          "start": "A",
+          "target": "B",
+          "difference_in_slopes": 1
+        },
+        {
+          "task": "configparser",
+          "replicate": 11,
+          "start": "A",
+          "target": "A",
+          "difference_in_slopes": 1
+        },
+        {
+          "task": "configparser",
+          "replicate": 7,
+          "start": "B",
+          "target": "B",
+          "difference_in_slopes": 0
+        },
+        {
+          "task": "statistics",
+          "replicate": 11,
+          "start": "B",
+          "target": "B",
+          "difference_in_slopes": 1
+        },
+        {
+          "task": "decimal",
+          "replicate": 4,
+          "start": "B",
+          "target": "B",
+          "difference_in_slopes": 1
+        },
+        {
+          "task": "configparser",
+          "replicate": 3,
+          "start": "A",
+          "target": "B",
+          "difference_in_slopes": 1
+        },
+        {
+          "task": "decimal",
+          "replicate": 8,
+          "start": "B",
+          "target": "B",
+          "difference_in_slopes": 1
+        },
+        {
+          "task": "textwrap",
+          "replicate": 1,
+          "start": "A",
+          "target": "A",
+          "difference_in_slopes": 1
+        },
+        {
+          "task": "decimal",
+          "replicate": 10,
+          "start": "B",
+          "target": "A",
+          "difference_in_slopes": 1
+        },
+        {
+          "task": "decimal",
+          "replicate": 3,
+          "start": "A",
+          "target": "A",
+          "difference_in_slopes": 1
+        },
+        {
+          "task": "textwrap",
+          "replicate": 15,
+          "start": "B",
+          "target": "A",
+          "difference_in_slopes": 1
+        },
+        {
+          "task": "decimal",
+          "replicate": 16,
+          "start": "A",
+          "target": "A",
+          "difference_in_slopes": 1
+        },
+        {
+          "task": "decimal",
+          "replicate": 5,
+          "start": "B",
+          "target": "A",
+          "difference_in_slopes": 1
+        },
+        {
+          "task": "configparser",
+          "replicate": 9,
+          "start": "A",
+          "target": "B",
+          "difference_in_slopes": 1
+        },
+        {
+          "task": "statistics",
+          "replicate": 6,
+          "start": "A",
+          "target": "A",
+          "difference_in_slopes": 1
+        },
+        {
+          "task": "decimal",
+          "replicate": 11,
+          "start": "B",
+          "target": "B",
+          "difference_in_slopes": 1
+        },
+        {
+          "task": "textwrap",
+          "replicate": 5,
+          "start": "B",
+          "target": "A",
+          "difference_in_slopes": 1
+        },
+        {
+          "task": "decimal",
+          "replicate": 4,
+          "start": "B",
+          "target": "A",
+          "difference_in_slopes": 2
+        },
+        {
+          "task": "textwrap",
+          "replicate": 8,
+          "start": "A",
+          "target": "A",
+          "difference_in_slopes": 1
+        },
+        {
+          "task": "statistics",
+          "replicate": 13,
+          "start": "B",
+          "target": "A",
+          "difference_in_slopes": 1
+        },
+        {
+          "task": "configparser",
+          "replicate": 4,
+          "start": "B",
+          "target": "A",
+          "difference_in_slopes": 1
+        },
+        {
+          "task": "textwrap",
+          "replicate": 9,
+          "start": "A",
+          "target": "A",
+          "difference_in_slopes": 1
+        },
+        {
+          "task": "textwrap",
+          "replicate": 10,
+          "start": "B",
+          "target": "B",
+          "difference_in_slopes": 1
+        },
+        {
+          "task": "statistics",
+          "replicate": 2,
+          "start": "A",
+          "target": "B",
+          "difference_in_slopes": 1
+        },
+        {
+          "task": "decimal",
+          "replicate": 13,
+          "start": "B",
+          "target": "B",
+          "difference_in_slopes": 1
+        },
+        {
+          "task": "configparser",
+          "replicate": 3,
+          "start": "A",
+          "target": "A",
+          "difference_in_slopes": 1
+        },
+        {
+          "task": "statistics",
+          "replicate": 8,
+          "start": "A",
+          "target": "A",
+          "difference_in_slopes": 0
+        },
+        {
+          "task": "statistics",
+          "replicate": 12,
+          "start": "A",
+          "target": "B",
+          "difference_in_slopes": 1
+        },
+        {
+          "task": "configparser",
+          "replicate": 7,
+          "start": "B",
+          "target": "A",
+          "difference_in_slopes": 1
+        },
+        {
+          "task": "configparser",
+          "replicate": 15,
+          "start": "B",
+          "target": "A",
+          "difference_in_slopes": 0
+        },
+        {
+          "task": "statistics",
+          "replicate": 7,
+          "start": "B",
+          "target": "B",
+          "difference_in_slopes": 1
+        },
+        {
+          "task": "configparser",
+          "replicate": 11,
+          "start": "B",
+          "target": "B",
+          "difference_in_slopes": 1
+        },
+        {
+          "task": "statistics",
+          "replicate": 9,
+          "start": "A",
+          "target": "A",
+          "difference_in_slopes": 1
+        },
+        {
+          "task": "statistics",
+          "replicate": 13,
+          "start": "B",
+          "target": "B",
+          "difference_in_slopes": 1
+        },
+        {
+          "task": "statistics",
+          "replicate": 14,
+          "start": "A",
+          "target": "A",
+          "difference_in_slopes": 1
+        },
+        {
+          "task": "configparser",
+          "replicate": 5,
+          "start": "A",
+          "target": "B",
+          "difference_in_slopes": 1
+        },
+        {
+          "task": "statistics",
+          "replicate": 4,
+          "start": "B",
+          "target": "A",
+          "difference_in_slopes": 1
+        },
+        {
+          "task": "statistics",
+          "replicate": 2,
+          "start": "B",
+          "target": "A",
+          "difference_in_slopes": 1
+        },
+        {
+          "task": "textwrap",
+          "replicate": 16,
+          "start": "A",
+          "target": "A",
+          "difference_in_slopes": 2
+        },
+        {
+          "task": "decimal",
+          "replicate": 2,
+          "start": "B",
+          "target": "A",
+          "difference_in_slopes": 1
+        },
+        {
+          "task": "statistics",
+          "replicate": 1,
+          "start": "B",
+          "target": "B",
+          "difference_in_slopes": 2
+        },
+        {
+          "task": "statistics",
+          "replicate": 15,
+          "start": "A",
+          "target": "B",
+          "difference_in_slopes": 1
+        },
+        {
+          "task": "statistics",
+          "replicate": 4,
+          "start": "B",
+          "target": "B",
+          "difference_in_slopes": 1
+        },
+        {
+          "task": "decimal",
+          "replicate": 1,
+          "start": "A",
+          "target": "A",
+          "difference_in_slopes": 1
+        },
+        {
+          "task": "textwrap",
+          "replicate": 2,
+          "start": "A",
+          "target": "B",
+          "difference_in_slopes": 1
+        },
+        {
+          "task": "decimal",
+          "replicate": 14,
+          "start": "B",
+          "target": "B",
+          "difference_in_slopes": 1
+        },
+        {
+          "task": "decimal",
+          "replicate": 12,
+          "start": "A",
+          "target": "B",
+          "difference_in_slopes": 1
+        },
+        {
+          "task": "textwrap",
+          "replicate": 1,
+          "start": "B",
+          "target": "B",
+          "difference_in_slopes": 1
+        },
+        {
+          "task": "textwrap",
+          "replicate": 9,
+          "start": "A",
+          "target": "B",
+          "difference_in_slopes": 2
+        },
+        {
+          "task": "textwrap",
+          "replicate": 3,
+          "start": "A",
+          "target": "B",
+          "difference_in_slopes": 1
+        },
+        {
+          "task": "statistics",
+          "replicate": 11,
+          "start": "A",
+          "target": "A",
+          "difference_in_slopes": 1
+        },
+        {
+          "task": "decimal",
+          "replicate": 10,
+          "start": "B",
+          "target": "B",
+          "difference_in_slopes": 1
+        },
+        {
+          "task": "textwrap",
+          "replicate": 5,
+          "start": "A",
+          "target": "B",
+          "difference_in_slopes": 1
+        },
+        {
+          "task": "decimal",
+          "replicate": 12,
+          "start": "B",
+          "target": "A",
+          "difference_in_slopes": 1
+        },
+        {
+          "task": "statistics",
+          "replicate": 9,
+          "start": "A",
+          "target": "B",
+          "difference_in_slopes": 1
+        },
+        {
+          "task": "textwrap",
+          "replicate": 12,
+          "start": "B",
+          "target": "A",
+          "difference_in_slopes": 1
+        },
+        {
+          "task": "decimal",
+          "replicate": 1,
+          "start": "B",
+          "target": "B",
+          "difference_in_slopes": 1
+        },
+        {
+          "task": "configparser",
+          "replicate": 13,
+          "start": "B",
+          "target": "A",
+          "difference_in_slopes": 1
+        },
+        {
+          "task": "statistics",
+          "replicate": 7,
+          "start": "B",
+          "target": "A",
+          "difference_in_slopes": 1
+        },
+        {
+          "task": "statistics",
+          "replicate": 10,
+          "start": "B",
+          "target": "A",
+          "difference_in_slopes": 1
+        },
+        {
+          "task": "textwrap",
+          "replicate": 14,
+          "start": "A",
+          "target": "A",
+          "difference_in_slopes": 1
+        },
+        {
+          "task": "decimal",
+          "replicate": 2,
+          "start": "A",
+          "target": "B",
+          "difference_in_slopes": 1
+        },
+        {
+          "task": "configparser",
+          "replicate": 9,
+          "start": "A",
+          "target": "A",
+          "difference_in_slopes": 1
+        },
+        {
+          "task": "configparser",
+          "replicate": 8,
+          "start": "B",
+          "target": "B",
+          "difference_in_slopes": 0
+        },
+        {
+          "task": "statistics",
+          "replicate": 3,
+          "start": "A",
+          "target": "B",
+          "difference_in_slopes": 0
+        },
+        {
+          "task": "textwrap",
+          "replicate": 2,
+          "start": "B",
+          "target": "A",
+          "difference_in_slopes": 1
+        },
+        {
+          "task": "configparser",
+          "replicate": 2,
+          "start": "A",
+          "target": "B",
+          "difference_in_slopes": 0
+        },
+        {
+          "task": "textwrap",
+          "replicate": 15,
+          "start": "A",
+          "target": "B",
+          "difference_in_slopes": 1
+        },
+        {
+          "task": "decimal",
+          "replicate": 14,
+          "start": "A",
+          "target": "A",
+          "difference_in_slopes": 0
+        },
+        {
+          "task": "textwrap",
+          "replicate": 8,
+          "start": "B",
+          "target": "B",
+          "difference_in_slopes": 1
+        },
+        {
+          "task": "configparser",
+          "replicate": 16,
+          "start": "A",
+          "target": "A",
+          "difference_in_slopes": 1
+        },
+        {
+          "task": "decimal",
+          "replicate": 13,
+          "start": "B",
+          "target": "A",
+          "difference_in_slopes": 1
+        },
+        {
+          "task": "configparser",
+          "replicate": 13,
+          "start": "B",
+          "target": "B",
+          "difference_in_slopes": 1
+        },
+        {
+          "task": "configparser",
+          "replicate": 14,
+          "start": "B",
+          "target": "B",
+          "difference_in_slopes": 1
+        },
+        {
+          "task": "textwrap",
+          "replicate": 7,
+          "start": "B",
+          "target": "A",
+          "difference_in_slopes": 1
+        },
+        {
+          "task": "decimal",
+          "replicate": 16,
+          "start": "A",
+          "target": "B",
+          "difference_in_slopes": 1
+        },
+        {
+          "task": "configparser",
+          "replicate": 15,
+          "start": "A",
+          "target": "B",
+          "difference_in_slopes": 1
+        },
+        {
+          "task": "decimal",
+          "replicate": 11,
+          "start": "A",
+          "target": "A",
+          "difference_in_slopes": 1
+        },
+        {
+          "task": "decimal",
+          "replicate": 3,
+          "start": "A",
+          "target": "B",
+          "difference_in_slopes": 1
+        },
+        {
+          "task": "statistics",
+          "replicate": 10,
+          "start": "B",
+          "target": "B",
+          "difference_in_slopes": 1
+        },
+        {
+          "task": "statistics",
+          "replicate": 14,
+          "start": "B",
+          "target": "B",
+          "difference_in_slopes": 1
+        },
+        {
+          "task": "configparser",
+          "replicate": 12,
+          "start": "B",
+          "target": "A",
+          "difference_in_slopes": 1
+        },
+        {
+          "task": "configparser",
+          "replicate": 2,
+          "start": "B",
+          "target": "A",
+          "difference_in_slopes": 1
+        },
+        {
+          "task": "textwrap",
+          "replicate": 12,
+          "start": "A",
+          "target": "B",
+          "difference_in_slopes": 1
+        },
+        {
+          "task": "statistics",
+          "replicate": 15,
+          "start": "B",
+          "target": "A",
+          "difference_in_slopes": 1
+        },
+        {
+          "task": "configparser",
+          "replicate": 1,
+          "start": "A",
+          "target": "A",
+          "difference_in_slopes": 2
+        },
+        {
+          "task": "configparser",
+          "replicate": 1,
+          "start": "B",
+          "target": "B",
+          "difference_in_slopes": 1
+        },
+        {
+          "task": "statistics",
+          "replicate": 16,
+          "start": "A",
+          "target": "B",
+          "difference_in_slopes": 0
+        },
+        {
+          "task": "textwrap",
+          "replicate": 14,
+          "start": "B",
+          "target": "B",
+          "difference_in_slopes": 1
+        },
+        {
+          "task": "statistics",
+          "replicate": 5,
+          "start": "B",
+          "target": "A",
+          "difference_in_slopes": 1
+        },
+        {
+          "task": "textwrap",
+          "replicate": 11,
+          "start": "B",
+          "target": "B",
+          "difference_in_slopes": 1
+        },
+        {
+          "task": "configparser",
+          "replicate": 16,
+          "start": "A",
+          "target": "B",
+          "difference_in_slopes": 1
+        },
+        {
+          "task": "textwrap",
+          "replicate": 7,
+          "start": "B",
+          "target": "B",
+          "difference_in_slopes": 1
+        },
+        {
+          "task": "configparser",
+          "replicate": 8,
+          "start": "A",
+          "target": "A",
+          "difference_in_slopes": 1
+        },
+        {
+          "task": "decimal",
+          "replicate": 15,
+          "start": "B",
+          "target": "A",
+          "difference_in_slopes": 1
+        },
+        {
+          "task": "statistics",
+          "replicate": 3,
+          "start": "A",
+          "target": "A",
+          "difference_in_slopes": 0
+        },
+        {
+          "task": "textwrap",
+          "replicate": 13,
+          "start": "B",
+          "target": "B",
+          "difference_in_slopes": 1
+        },
+        {
+          "task": "textwrap",
+          "replicate": 4,
+          "start": "B",
+          "target": "A",
+          "difference_in_slopes": 1
+        },
+        {
+          "task": "textwrap",
+          "replicate": 6,
+          "start": "A",
+          "target": "A",
+          "difference_in_slopes": 1
+        },
+        {
+          "task": "textwrap",
+          "replicate": 10,
+          "start": "B",
+          "target": "A",
+          "difference_in_slopes": 1
+        },
+        {
+          "task": "decimal",
+          "replicate": 9,
+          "start": "A",
+          "target": "A",
+          "difference_in_slopes": 1
+        },
+        {
+          "task": "configparser",
+          "replicate": 10,
+          "start": "B",
+          "target": "A",
+          "difference_in_slopes": 1
+        },
+        {
+          "task": "decimal",
+          "replicate": 9,
+          "start": "A",
+          "target": "B",
+          "difference_in_slopes": 1
+        },
+        {
+          "task": "configparser",
+          "replicate": 4,
+          "start": "B",
+          "target": "B",
+          "difference_in_slopes": 1
+        },
+        {
+          "task": "configparser",
+          "replicate": 6,
+          "start": "A",
+          "target": "B",
+          "difference_in_slopes": 1
+        },
+        {
+          "task": "textwrap",
+          "replicate": 3,
+          "start": "A",
+          "target": "A",
+          "difference_in_slopes": 1
+        },
+        {
+          "task": "statistics",
+          "replicate": 1,
+          "start": "A",
+          "target": "A",
+          "difference_in_slopes": 1
+        },
+        {
+          "task": "statistics",
+          "replicate": 12,
+          "start": "B",
+          "target": "A",
+          "difference_in_slopes": 1
+        }
+      ],
+      "difference_in_slopes_pp": 99.21875,
+      "task_effects_pp": {
+        "configparser": 96.875,
+        "decimal": 100.0,
+        "statistics": 90.625,
+        "textwrap": 109.375
+      }
+    },
+    {
+      "provider": "codex",
+      "model": "gpt-6-luna",
+      "effort": "low",
+      "planned_matched_blocks": 128,
+      "complete_matched_blocks": 128,
+      "reported_models": [],
+      "matched_block_effects": [
+        {
+          "task": "configparser",
+          "replicate": 6,
+          "start": "A",
+          "target": "B",
+          "difference_in_slopes": 1
+        },
+        {
+          "task": "decimal",
+          "replicate": 13,
+          "start": "B",
+          "target": "B",
+          "difference_in_slopes": 0
+        },
+        {
+          "task": "configparser",
+          "replicate": 10,
+          "start": "B",
+          "target": "A",
+          "difference_in_slopes": -1
+        },
+        {
+          "task": "textwrap",
+          "replicate": 11,
+          "start": "A",
+          "target": "A",
+          "difference_in_slopes": 0
+        },
+        {
+          "task": "decimal",
+          "replicate": 1,
+          "start": "A",
+          "target": "A",
+          "difference_in_slopes": -1
+        },
+        {
+          "task": "decimal",
+          "replicate": 2,
+          "start": "B",
+          "target": "A",
+          "difference_in_slopes": -1
+        },
+        {
+          "task": "decimal",
+          "replicate": 15,
+          "start": "A",
+          "target": "B",
+          "difference_in_slopes": 0
+        },
+        {
+          "task": "statistics",
+          "replicate": 13,
+          "start": "B",
+          "target": "B",
+          "difference_in_slopes": -1
+        },
+        {
+          "task": "statistics",
+          "replicate": 10,
+          "start": "B",
+          "target": "A",
+          "difference_in_slopes": 1
+        },
+        {
+          "task": "statistics",
+          "replicate": 15,
+          "start": "B",
+          "target": "A",
+          "difference_in_slopes": 2
+        },
+        {
+          "task": "decimal",
+          "replicate": 16,
+          "start": "A",
+          "target": "B",
+          "difference_in_slopes": 1
+        },
+        {
+          "task": "textwrap",
+          "replicate": 2,
+          "start": "B",
+          "target": "A",
+          "difference_in_slopes": 0
+        },
+        {
+          "task": "textwrap",
+          "replicate": 14,
+          "start": "A",
+          "target": "A",
+          "difference_in_slopes": -1
+        },
+        {
+          "task": "statistics",
+          "replicate": 3,
+          "start": "A",
+          "target": "A",
+          "difference_in_slopes": 0
+        },
+        {
+          "task": "configparser",
+          "replicate": 13,
+          "start": "B",
+          "target": "A",
+          "difference_in_slopes": 0
+        },
+        {
+          "task": "decimal",
+          "replicate": 12,
+          "start": "A",
+          "target": "B",
+          "difference_in_slopes": 0
+        },
+        {
+          "task": "statistics",
+          "replicate": 1,
+          "start": "A",
+          "target": "A",
+          "difference_in_slopes": 1
+        },
+        {
+          "task": "textwrap",
+          "replicate": 4,
+          "start": "B",
+          "target": "A",
+          "difference_in_slopes": 0
+        },
+        {
+          "task": "textwrap",
+          "replicate": 13,
+          "start": "B",
+          "target": "B",
+          "difference_in_slopes": 1
+        },
+        {
+          "task": "statistics",
+          "replicate": 3,
+          "start": "A",
+          "target": "B",
+          "difference_in_slopes": 1
+        },
+        {
+          "task": "statistics",
+          "replicate": 1,
+          "start": "B",
+          "target": "B",
+          "difference_in_slopes": 1
+        },
+        {
+          "task": "configparser",
+          "replicate": 13,
+          "start": "B",
+          "target": "B",
+          "difference_in_slopes": -1
+        },
+        {
+          "task": "textwrap",
+          "replicate": 11,
+          "start": "B",
+          "target": "B",
+          "difference_in_slopes": -1
+        },
+        {
+          "task": "decimal",
+          "replicate": 7,
+          "start": "B",
+          "target": "B",
+          "difference_in_slopes": 1
+        },
+        {
+          "task": "statistics",
+          "replicate": 12,
+          "start": "B",
+          "target": "A",
+          "difference_in_slopes": -1
+        },
+        {
+          "task": "decimal",
+          "replicate": 13,
+          "start": "B",
+          "target": "A",
+          "difference_in_slopes": -2
+        },
+        {
+          "task": "decimal",
+          "replicate": 9,
+          "start": "A",
+          "target": "A",
+          "difference_in_slopes": 2
+        },
+        {
+          "task": "configparser",
+          "replicate": 9,
+          "start": "A",
+          "target": "A",
+          "difference_in_slopes": -1
+        },
+        {
+          "task": "statistics",
+          "replicate": 16,
+          "start": "A",
+          "target": "B",
+          "difference_in_slopes": 0
+        },
+        {
+          "task": "statistics",
+          "replicate": 2,
+          "start": "A",
+          "target": "B",
+          "difference_in_slopes": 1
+        },
+        {
+          "task": "textwrap",
+          "replicate": 8,
+          "start": "A",
+          "target": "A",
+          "difference_in_slopes": 1
+        },
+        {
+          "task": "textwrap",
+          "replicate": 10,
+          "start": "B",
+          "target": "A",
+          "difference_in_slopes": 0
+        },
+        {
+          "task": "decimal",
+          "replicate": 16,
+          "start": "A",
+          "target": "A",
+          "difference_in_slopes": 0
+        },
+        {
+          "task": "configparser",
+          "replicate": 14,
+          "start": "A",
+          "target": "A",
+          "difference_in_slopes": 1
+        },
+        {
+          "task": "statistics",
+          "replicate": 8,
+          "start": "B",
+          "target": "B",
+          "difference_in_slopes": -1
+        },
+        {
+          "task": "configparser",
+          "replicate": 3,
+          "start": "A",
+          "target": "A",
+          "difference_in_slopes": -2
+        },
+        {
+          "task": "configparser",
+          "replicate": 15,
+          "start": "A",
+          "target": "B",
+          "difference_in_slopes": 0
+        },
+        {
+          "task": "decimal",
+          "replicate": 11,
+          "start": "A",
+          "target": "A",
+          "difference_in_slopes": 0
+        },
+        {
+          "task": "configparser",
+          "replicate": 12,
+          "start": "B",
+          "target": "A",
+          "difference_in_slopes": 1
+        },
+        {
+          "task": "statistics",
+          "replicate": 12,
+          "start": "A",
+          "target": "B",
+          "difference_in_slopes": 1
+        },
+        {
+          "task": "statistics",
+          "replicate": 6,
+          "start": "A",
+          "target": "B",
+          "difference_in_slopes": 0
+        },
+        {
+          "task": "textwrap",
+          "replicate": 7,
+          "start": "B",
+          "target": "B",
+          "difference_in_slopes": -1
+        },
+        {
+          "task": "textwrap",
+          "replicate": 3,
+          "start": "A",
+          "target": "A",
+          "difference_in_slopes": -1
+        },
+        {
+          "task": "decimal",
+          "replicate": 11,
+          "start": "B",
+          "target": "B",
+          "difference_in_slopes": 0
+        },
+        {
+          "task": "decimal",
+          "replicate": 7,
+          "start": "B",
+          "target": "A",
+          "difference_in_slopes": -1
+        },
+        {
+          "task": "textwrap",
+          "replicate": 9,
+          "start": "A",
+          "target": "B",
+          "difference_in_slopes": 1
+        },
+        {
+          "task": "decimal",
+          "replicate": 6,
+          "start": "A",
+          "target": "A",
+          "difference_in_slopes": -1
+        },
+        {
+          "task": "textwrap",
+          "replicate": 1,
+          "start": "B",
+          "target": "B",
+          "difference_in_slopes": 0
+        },
+        {
+          "task": "decimal",
+          "replicate": 10,
+          "start": "B",
+          "target": "B",
+          "difference_in_slopes": 0
+        },
+        {
+          "task": "configparser",
+          "replicate": 10,
+          "start": "B",
+          "target": "B",
+          "difference_in_slopes": 1
+        },
+        {
+          "task": "decimal",
+          "replicate": 8,
+          "start": "A",
+          "target": "A",
+          "difference_in_slopes": -1
+        },
+        {
+          "task": "decimal",
+          "replicate": 14,
+          "start": "B",
+          "target": "B",
+          "difference_in_slopes": 1
+        },
+        {
+          "task": "statistics",
+          "replicate": 15,
+          "start": "A",
+          "target": "B",
+          "difference_in_slopes": 0
+        },
+        {
+          "task": "textwrap",
+          "replicate": 4,
+          "start": "B",
+          "target": "B",
+          "difference_in_slopes": -1
+        },
+        {
+          "task": "decimal",
+          "replicate": 12,
+          "start": "B",
+          "target": "A",
+          "difference_in_slopes": 0
+        },
+        {
+          "task": "decimal",
+          "replicate": 9,
+          "start": "A",
+          "target": "B",
+          "difference_in_slopes": 0
+        },
+        {
+          "task": "textwrap",
+          "replicate": 1,
+          "start": "A",
+          "target": "A",
+          "difference_in_slopes": 0
+        },
+        {
+          "task": "configparser",
+          "replicate": 15,
+          "start": "B",
+          "target": "A",
+          "difference_in_slopes": -1
+        },
+        {
+          "task": "textwrap",
+          "replicate": 16,
+          "start": "A",
+          "target": "B",
+          "difference_in_slopes": 0
+        },
+        {
+          "task": "decimal",
+          "replicate": 5,
+          "start": "A",
+          "target": "B",
+          "difference_in_slopes": -1
+        },
+        {
+          "task": "configparser",
+          "replicate": 3,
+          "start": "A",
+          "target": "B",
+          "difference_in_slopes": -1
+        },
+        {
+          "task": "statistics",
+          "replicate": 10,
+          "start": "B",
+          "target": "B",
+          "difference_in_slopes": 2
+        },
+        {
+          "task": "decimal",
+          "replicate": 8,
+          "start": "B",
+          "target": "B",
+          "difference_in_slopes": 1
+        },
+        {
+          "task": "configparser",
+          "replicate": 4,
+          "start": "B",
+          "target": "B",
+          "difference_in_slopes": 0
+        },
+        {
+          "task": "decimal",
+          "replicate": 3,
+          "start": "A",
+          "target": "A",
+          "difference_in_slopes": 0
+        },
+        {
+          "task": "configparser",
+          "replicate": 6,
+          "start": "A",
+          "target": "A",
+          "difference_in_slopes": 0
+        },
+        {
+          "task": "configparser",
+          "replicate": 11,
+          "start": "A",
+          "target": "A",
+          "difference_in_slopes": -1
+        },
+        {
+          "task": "statistics",
+          "replicate": 2,
+          "start": "B",
+          "target": "A",
+          "difference_in_slopes": -1
+        },
+        {
+          "task": "configparser",
+          "replicate": 1,
+          "start": "A",
+          "target": "A",
+          "difference_in_slopes": 1
+        },
+        {
+          "task": "configparser",
+          "replicate": 14,
+          "start": "B",
+          "target": "B",
+          "difference_in_slopes": 0
+        },
+        {
+          "task": "textwrap",
+          "replicate": 15,
+          "start": "B",
+          "target": "A",
+          "difference_in_slopes": 0
+        },
+        {
+          "task": "decimal",
+          "replicate": 4,
+          "start": "B",
+          "target": "A",
+          "difference_in_slopes": 2
+        },
+        {
+          "task": "configparser",
+          "replicate": 11,
+          "start": "B",
+          "target": "B",
+          "difference_in_slopes": 0
+        },
+        {
+          "task": "textwrap",
+          "replicate": 5,
+          "start": "A",
+          "target": "B",
+          "difference_in_slopes": 0
+        },
+        {
+          "task": "textwrap",
+          "replicate": 8,
+          "start": "B",
+          "target": "B",
+          "difference_in_slopes": -1
+        },
+        {
+          "task": "statistics",
+          "replicate": 8,
+          "start": "A",
+          "target": "A",
+          "difference_in_slopes": 1
+        },
+        {
+          "task": "configparser",
+          "replicate": 7,
+          "start": "B",
+          "target": "A",
+          "difference_in_slopes": 0
+        },
+        {
+          "task": "statistics",
+          "replicate": 16,
+          "start": "A",
+          "target": "A",
+          "difference_in_slopes": 1
+        },
+        {
+          "task": "statistics",
+          "replicate": 5,
+          "start": "B",
+          "target": "A",
+          "difference_in_slopes": 0
+        },
+        {
+          "task": "decimal",
+          "replicate": 4,
+          "start": "B",
+          "target": "B",
+          "difference_in_slopes": -1
+        },
+        {
+          "task": "configparser",
+          "replicate": 16,
+          "start": "A",
+          "target": "A",
+          "difference_in_slopes": 1
+        },
+        {
+          "task": "statistics",
+          "replicate": 14,
+          "start": "B",
+          "target": "B",
+          "difference_in_slopes": 0
+        },
+        {
+          "task": "statistics",
+          "replicate": 4,
+          "start": "B",
+          "target": "A",
+          "difference_in_slopes": -2
+        },
+        {
+          "task": "textwrap",
+          "replicate": 12,
+          "start": "B",
+          "target": "A",
+          "difference_in_slopes": 0
+        },
+        {
+          "task": "statistics",
+          "replicate": 7,
+          "start": "B",
+          "target": "A",
+          "difference_in_slopes": 1
+        },
+        {
+          "task": "configparser",
+          "replicate": 12,
+          "start": "A",
+          "target": "B",
+          "difference_in_slopes": 1
+        },
+        {
+          "task": "configparser",
+          "replicate": 4,
+          "start": "B",
+          "target": "A",
+          "difference_in_slopes": -2
+        },
+        {
+          "task": "textwrap",
+          "replicate": 16,
+          "start": "A",
+          "target": "A",
+          "difference_in_slopes": 1
+        },
+        {
+          "task": "textwrap",
+          "replicate": 12,
+          "start": "A",
+          "target": "B",
+          "difference_in_slopes": 1
+        },
+        {
+          "task": "configparser",
+          "replicate": 2,
+          "start": "B",
+          "target": "A",
+          "difference_in_slopes": 1
+        },
+        {
+          "task": "configparser",
+          "replicate": 1,
+          "start": "B",
+          "target": "B",
+          "difference_in_slopes": 0
+        },
+        {
+          "task": "decimal",
+          "replicate": 5,
+          "start": "B",
+          "target": "A",
+          "difference_in_slopes": -1
+        },
+        {
+          "task": "textwrap",
+          "replicate": 9,
+          "start": "A",
+          "target": "A",
+          "difference_in_slopes": 0
+        },
+        {
+          "task": "textwrap",
+          "replicate": 14,
+          "start": "B",
+          "target": "B",
+          "difference_in_slopes": 1
+        },
+        {
+          "task": "statistics",
+          "replicate": 7,
+          "start": "B",
+          "target": "B",
+          "difference_in_slopes": -2
+        },
+        {
+          "task": "configparser",
+          "replicate": 8,
+          "start": "B",
+          "target": "B",
+          "difference_in_slopes": 0
+        },
+        {
+          "task": "configparser",
+          "replicate": 8,
+          "start": "A",
+          "target": "A",
+          "difference_in_slopes": -1
+        },
+        {
+          "task": "statistics",
+          "replicate": 11,
+          "start": "A",
+          "target": "A",
+          "difference_in_slopes": 1
+        },
+        {
+          "task": "statistics",
+          "replicate": 6,
+          "start": "A",
+          "target": "A",
+          "difference_in_slopes": -1
+        },
+        {
+          "task": "decimal",
+          "replicate": 3,
+          "start": "A",
+          "target": "B",
+          "difference_in_slopes": 0
+        },
+        {
+          "task": "textwrap",
+          "replicate": 2,
+          "start": "A",
+          "target": "B",
+          "difference_in_slopes": 1
+        },
+        {
+          "task": "configparser",
+          "replicate": 5,
+          "start": "B",
+          "target": "A",
+          "difference_in_slopes": -1
+        },
+        {
+          "task": "statistics",
+          "replicate": 4,
+          "start": "B",
+          "target": "B",
+          "difference_in_slopes": 1
+        },
+        {
+          "task": "configparser",
+          "replicate": 5,
+          "start": "A",
+          "target": "B",
+          "difference_in_slopes": 0
+        },
+        {
+          "task": "statistics",
+          "replicate": 9,
+          "start": "A",
+          "target": "A",
+          "difference_in_slopes": 1
+        },
+        {
+          "task": "statistics",
+          "replicate": 13,
+          "start": "B",
+          "target": "A",
+          "difference_in_slopes": 1
+        },
+        {
+          "task": "textwrap",
+          "replicate": 6,
+          "start": "A",
+          "target": "B",
+          "difference_in_slopes": 1
+        },
+        {
+          "task": "decimal",
+          "replicate": 14,
+          "start": "A",
+          "target": "A",
+          "difference_in_slopes": 1
+        },
+        {
+          "task": "statistics",
+          "replicate": 9,
+          "start": "A",
+          "target": "B",
+          "difference_in_slopes": 0
+        },
+        {
+          "task": "textwrap",
+          "replicate": 3,
+          "start": "A",
+          "target": "B",
+          "difference_in_slopes": 0
+        },
+        {
+          "task": "statistics",
+          "replicate": 5,
+          "start": "A",
+          "target": "B",
+          "difference_in_slopes": 1
+        },
+        {
+          "task": "configparser",
+          "replicate": 7,
+          "start": "B",
+          "target": "B",
+          "difference_in_slopes": 1
+        },
+        {
+          "task": "textwrap",
+          "replicate": 10,
+          "start": "B",
+          "target": "B",
+          "difference_in_slopes": 0
+        },
+        {
+          "task": "statistics",
+          "replicate": 11,
+          "start": "B",
+          "target": "B",
+          "difference_in_slopes": 0
+        },
+        {
+          "task": "configparser",
+          "replicate": 9,
+          "start": "A",
+          "target": "B",
+          "difference_in_slopes": -1
+        },
+        {
+          "task": "decimal",
+          "replicate": 1,
+          "start": "B",
+          "target": "B",
+          "difference_in_slopes": 0
+        },
+        {
+          "task": "decimal",
+          "replicate": 2,
+          "start": "A",
+          "target": "B",
+          "difference_in_slopes": 0
+        },
+        {
+          "task": "decimal",
+          "replicate": 15,
+          "start": "B",
+          "target": "A",
+          "difference_in_slopes": 0
+        },
+        {
+          "task": "textwrap",
+          "replicate": 7,
+          "start": "B",
+          "target": "A",
+          "difference_in_slopes": 0
+        },
+        {
+          "task": "textwrap",
+          "replicate": 5,
+          "start": "B",
+          "target": "A",
+          "difference_in_slopes": -1
+        },
+        {
+          "task": "configparser",
+          "replicate": 16,
+          "start": "A",
+          "target": "B",
+          "difference_in_slopes": -1
+        },
+        {
+          "task": "decimal",
+          "replicate": 6,
+          "start": "A",
+          "target": "B",
+          "difference_in_slopes": -1
+        },
+        {
+          "task": "statistics",
+          "replicate": 14,
+          "start": "A",
+          "target": "A",
+          "difference_in_slopes": 0
+        },
+        {
+          "task": "configparser",
+          "replicate": 2,
+          "start": "A",
+          "target": "B",
+          "difference_in_slopes": 0
+        },
+        {
+          "task": "textwrap",
+          "replicate": 15,
+          "start": "A",
+          "target": "B",
+          "difference_in_slopes": -1
+        },
+        {
+          "task": "textwrap",
+          "replicate": 6,
+          "start": "A",
+          "target": "A",
+          "difference_in_slopes": 0
+        },
+        {
+          "task": "decimal",
+          "replicate": 10,
+          "start": "B",
+          "target": "A",
+          "difference_in_slopes": -1
+        },
+        {
+          "task": "textwrap",
+          "replicate": 13,
+          "start": "B",
+          "target": "A",
+          "difference_in_slopes": -1
+        }
+      ],
+      "difference_in_slopes_pp": 0.0,
+      "task_effects_pp": {
+        "configparser": -15.625,
+        "decimal": -9.375,
+        "statistics": 28.125,
+        "textwrap": -3.125
+      }
+    },
+    {
+      "provider": "codex",
+      "model": "gpt-6.2-sol",
+      "effort": "high",
+      "planned_matched_blocks": 128,
+      "complete_matched_blocks": 128,
+      "reported_models": [],
+      "matched_block_effects": [
+        {
+          "task": "configparser",
+          "replicate": 9,
+          "start": "A",
+          "target": "B",
+          "difference_in_slopes": 1
+        },
+        {
+          "task": "statistics",
+          "replicate": 6,
+          "start": "A",
+          "target": "A",
+          "difference_in_slopes": 1
+        },
+        {
+          "task": "decimal",
+          "replicate": 10,
+          "start": "B",
+          "target": "B",
+          "difference_in_slopes": 1
+        },
+        {
+          "task": "statistics",
+          "replicate": 6,
+          "start": "A",
+          "target": "B",
+          "difference_in_slopes": 1
+        },
+        {
+          "task": "configparser",
+          "replicate": 3,
+          "start": "A",
+          "target": "B",
+          "difference_in_slopes": 1
+        },
+        {
+          "task": "statistics",
+          "replicate": 7,
+          "start": "B",
+          "target": "A",
+          "difference_in_slopes": 1
+        },
+        {
+          "task": "statistics",
+          "replicate": 16,
+          "start": "A",
+          "target": "A",
+          "difference_in_slopes": 1
+        },
+        {
+          "task": "configparser",
+          "replicate": 14,
+          "start": "B",
+          "target": "B",
+          "difference_in_slopes": 1
+        },
+        {
+          "task": "statistics",
+          "replicate": 8,
+          "start": "B",
+          "target": "B",
+          "difference_in_slopes": 1
+        },
+        {
+          "task": "decimal",
+          "replicate": 4,
+          "start": "B",
+          "target": "A",
+          "difference_in_slopes": 1
+        },
+        {
+          "task": "textwrap",
+          "replicate": 4,
+          "start": "B",
+          "target": "B",
+          "difference_in_slopes": 1
+        },
+        {
+          "task": "decimal",
+          "replicate": 16,
+          "start": "A",
+          "target": "B",
+          "difference_in_slopes": 1
+        },
+        {
+          "task": "decimal",
+          "replicate": 2,
+          "start": "B",
+          "target": "A",
+          "difference_in_slopes": 1
+        },
+        {
+          "task": "decimal",
+          "replicate": 6,
+          "start": "A",
+          "target": "A",
+          "difference_in_slopes": 1
+        },
+        {
+          "task": "decimal",
+          "replicate": 5,
+          "start": "B",
+          "target": "A",
+          "difference_in_slopes": 1
+        },
+        {
+          "task": "decimal",
+          "replicate": 11,
+          "start": "B",
+          "target": "B",
+          "difference_in_slopes": 1
+        },
+        {
+          "task": "textwrap",
+          "replicate": 1,
+          "start": "B",
+          "target": "B",
+          "difference_in_slopes": 1
+        },
+        {
+          "task": "configparser",
+          "replicate": 6,
+          "start": "A",
+          "target": "B",
+          "difference_in_slopes": 1
+        },
+        {
+          "task": "statistics",
+          "replicate": 1,
+          "start": "A",
+          "target": "A",
+          "difference_in_slopes": 2
+        },
+        {
+          "task": "decimal",
+          "replicate": 15,
+          "start": "B",
+          "target": "A",
+          "difference_in_slopes": 1
+        },
+        {
+          "task": "textwrap",
+          "replicate": 15,
+          "start": "A",
+          "target": "B",
+          "difference_in_slopes": 1
+        },
+        {
+          "task": "textwrap",
+          "replicate": 11,
+          "start": "A",
+          "target": "A",
+          "difference_in_slopes": 1
+        },
+        {
+          "task": "statistics",
+          "replicate": 11,
+          "start": "A",
+          "target": "A",
+          "difference_in_slopes": 1
+        },
+        {
+          "task": "decimal",
+          "replicate": 12,
+          "start": "B",
+          "target": "A",
+          "difference_in_slopes": 1
+        },
+        {
+          "task": "textwrap",
+          "replicate": 5,
+          "start": "A",
+          "target": "B",
+          "difference_in_slopes": 1
+        },
+        {
+          "task": "textwrap",
+          "replicate": 8,
+          "start": "A",
+          "target": "A",
+          "difference_in_slopes": 1
+        },
+        {
+          "task": "configparser",
+          "replicate": 11,
+          "start": "A",
+          "target": "A",
+          "difference_in_slopes": 1
+        },
+        {
+          "task": "statistics",
+          "replicate": 12,
+          "start": "B",
+          "target": "A",
+          "difference_in_slopes": 1
+        },
+        {
+          "task": "statistics",
+          "replicate": 4,
+          "start": "B",
+          "target": "A",
+          "difference_in_slopes": 1
+        },
+        {
+          "task": "decimal",
+          "replicate": 13,
+          "start": "B",
+          "target": "B",
+          "difference_in_slopes": 1
+        },
+        {
+          "task": "decimal",
+          "replicate": 9,
+          "start": "A",
+          "target": "B",
+          "difference_in_slopes": 1
+        },
+        {
+          "task": "statistics",
+          "replicate": 3,
+          "start": "A",
+          "target": "B",
+          "difference_in_slopes": 1
+        },
+        {
+          "task": "textwrap",
+          "replicate": 13,
+          "start": "B",
+          "target": "A",
+          "difference_in_slopes": 1
+        },
+        {
+          "task": "textwrap",
+          "replicate": 8,
+          "start": "B",
+          "target": "B",
+          "difference_in_slopes": 1
+        },
+        {
+          "task": "configparser",
+          "replicate": 11,
+          "start": "B",
+          "target": "B",
+          "difference_in_slopes": 1
+        },
+        {
+          "task": "decimal",
+          "replicate": 12,
+          "start": "A",
+          "target": "B",
+          "difference_in_slopes": 1
+        },
+        {
+          "task": "decimal",
+          "replicate": 2,
+          "start": "A",
+          "target": "B",
+          "difference_in_slopes": 1
+        },
+        {
+          "task": "statistics",
+          "replicate": 3,
+          "start": "A",
+          "target": "A",
+          "difference_in_slopes": 1
+        },
+        {
+          "task": "decimal",
+          "replicate": 9,
+          "start": "A",
+          "target": "A",
+          "difference_in_slopes": 1
+        },
+        {
+          "task": "configparser",
+          "replicate": 7,
+          "start": "B",
+          "target": "B",
+          "difference_in_slopes": 1
+        },
+        {
+          "task": "statistics",
+          "replicate": 5,
+          "start": "B",
+          "target": "A",
+          "difference_in_slopes": 1
+        },
+        {
+          "task": "textwrap",
+          "replicate": 7,
+          "start": "B",
+          "target": "A",
+          "difference_in_slopes": 1
+        },
+        {
+          "task": "textwrap",
+          "replicate": 5,
+          "start": "B",
+          "target": "A",
+          "difference_in_slopes": 1
+        },
+        {
+          "task": "textwrap",
+          "replicate": 11,
+          "start": "B",
+          "target": "B",
+          "difference_in_slopes": 1
+        },
+        {
+          "task": "textwrap",
+          "replicate": 2,
+          "start": "A",
+          "target": "B",
+          "difference_in_slopes": 1
+        },
+        {
+          "task": "statistics",
+          "replicate": 4,
+          "start": "B",
+          "target": "B",
+          "difference_in_slopes": 1
+        },
+        {
+          "task": "statistics",
+          "replicate": 10,
+          "start": "B",
+          "target": "B",
+          "difference_in_slopes": 1
+        },
+        {
+          "task": "configparser",
+          "replicate": 16,
+          "start": "A",
+          "target": "B",
+          "difference_in_slopes": 1
+        },
+        {
+          "task": "configparser",
+          "replicate": 14,
+          "start": "A",
+          "target": "A",
+          "difference_in_slopes": 1
+        },
+        {
+          "task": "decimal",
+          "replicate": 4,
+          "start": "B",
+          "target": "B",
+          "difference_in_slopes": 1
+        },
+        {
+          "task": "textwrap",
+          "replicate": 2,
+          "start": "B",
+          "target": "A",
+          "difference_in_slopes": 1
+        },
+        {
+          "task": "textwrap",
+          "replicate": 12,
+          "start": "A",
+          "target": "B",
+          "difference_in_slopes": 1
+        },
+        {
+          "task": "statistics",
+          "replicate": 2,
+          "start": "A",
+          "target": "B",
+          "difference_in_slopes": 1
+        },
+        {
+          "task": "statistics",
+          "replicate": 15,
+          "start": "A",
+          "target": "B",
+          "difference_in_slopes": 1
+        },
+        {
+          "task": "configparser",
+          "replicate": 8,
+          "start": "A",
+          "target": "A",
+          "difference_in_slopes": 1
+        },
+        {
+          "task": "configparser",
+          "replicate": 8,
+          "start": "B",
+          "target": "B",
+          "difference_in_slopes": 1
+        },
+        {
+          "task": "decimal",
+          "replicate": 6,
+          "start": "A",
+          "target": "B",
+          "difference_in_slopes": 1
+        },
+        {
+          "task": "decimal",
+          "replicate": 8,
+          "start": "A",
+          "target": "A",
+          "difference_in_slopes": 1
+        },
+        {
+          "task": "statistics",
+          "replicate": 5,
+          "start": "A",
+          "target": "B",
+          "difference_in_slopes": 1
+        },
+        {
+          "task": "configparser",
+          "replicate": 12,
+          "start": "B",
+          "target": "A",
+          "difference_in_slopes": 1
+        },
+        {
+          "task": "configparser",
+          "replicate": 2,
+          "start": "A",
+          "target": "B",
+          "difference_in_slopes": 1
+        },
+        {
+          "task": "textwrap",
+          "replicate": 3,
+          "start": "A",
+          "target": "B",
+          "difference_in_slopes": 1
+        },
+        {
+          "task": "configparser",
+          "replicate": 15,
+          "start": "A",
+          "target": "B",
+          "difference_in_slopes": 1
+        },
+        {
+          "task": "statistics",
+          "replicate": 16,
+          "start": "A",
+          "target": "B",
+          "difference_in_slopes": 1
+        },
+        {
+          "task": "decimal",
+          "replicate": 8,
+          "start": "B",
+          "target": "B",
+          "difference_in_slopes": 1
+        },
+        {
+          "task": "configparser",
+          "replicate": 7,
+          "start": "B",
+          "target": "A",
+          "difference_in_slopes": 1
+        },
+        {
+          "task": "decimal",
+          "replicate": 5,
+          "start": "A",
+          "target": "B",
+          "difference_in_slopes": 1
+        },
+        {
+          "task": "configparser",
+          "replicate": 4,
+          "start": "B",
+          "target": "A",
+          "difference_in_slopes": 1
+        },
+        {
+          "task": "configparser",
+          "replicate": 6,
+          "start": "A",
+          "target": "A",
+          "difference_in_slopes": 1
+        },
+        {
+          "task": "decimal",
+          "replicate": 15,
+          "start": "A",
+          "target": "B",
+          "difference_in_slopes": 1
+        },
+        {
+          "task": "statistics",
+          "replicate": 10,
+          "start": "B",
+          "target": "A",
+          "difference_in_slopes": 1
+        },
+        {
+          "task": "configparser",
+          "replicate": 13,
+          "start": "B",
+          "target": "A",
+          "difference_in_slopes": 1
+        },
+        {
+          "task": "decimal",
+          "replicate": 1,
+          "start": "B",
+          "target": "B",
+          "difference_in_slopes": 1
+        },
+        {
+          "task": "textwrap",
+          "replicate": 14,
+          "start": "B",
+          "target": "B",
+          "difference_in_slopes": 1
+        },
+        {
+          "task": "textwrap",
+          "replicate": 9,
+          "start": "A",
+          "target": "B",
+          "difference_in_slopes": 1
+        },
+        {
+          "task": "configparser",
+          "replicate": 16,
+          "start": "A",
+          "target": "A",
+          "difference_in_slopes": 1
+        },
+        {
+          "task": "decimal",
+          "replicate": 10,
+          "start": "B",
+          "target": "A",
+          "difference_in_slopes": 1
+        },
+        {
+          "task": "statistics",
+          "replicate": 13,
+          "start": "B",
+          "target": "A",
+          "difference_in_slopes": 1
+        },
+        {
+          "task": "statistics",
+          "replicate": 9,
+          "start": "A",
+          "target": "A",
+          "difference_in_slopes": 1
+        },
+        {
+          "task": "configparser",
+          "replicate": 1,
+          "start": "A",
+          "target": "A",
+          "difference_in_slopes": 1
+        },
+        {
+          "task": "statistics",
+          "replicate": 14,
+          "start": "B",
+          "target": "B",
+          "difference_in_slopes": 1
+        },
+        {
+          "task": "textwrap",
+          "replicate": 1,
+          "start": "A",
+          "target": "A",
+          "difference_in_slopes": 1
+        },
+        {
+          "task": "textwrap",
+          "replicate": 10,
+          "start": "B",
+          "target": "B",
+          "difference_in_slopes": 1
+        },
+        {
+          "task": "configparser",
+          "replicate": 4,
+          "start": "B",
+          "target": "B",
+          "difference_in_slopes": 1
+        },
+        {
+          "task": "statistics",
+          "replicate": 1,
+          "start": "B",
+          "target": "B",
+          "difference_in_slopes": 1
+        },
+        {
+          "task": "textwrap",
+          "replicate": 12,
+          "start": "B",
+          "target": "A",
+          "difference_in_slopes": 1
+        },
+        {
+          "task": "textwrap",
+          "replicate": 9,
+          "start": "A",
+          "target": "A",
+          "difference_in_slopes": 1
+        },
+        {
+          "task": "configparser",
+          "replicate": 3,
+          "start": "A",
+          "target": "A",
+          "difference_in_slopes": 1
+        },
+        {
+          "task": "statistics",
+          "replicate": 7,
+          "start": "B",
+          "target": "B",
+          "difference_in_slopes": 1
+        },
+        {
+          "task": "statistics",
+          "replicate": 12,
+          "start": "A",
+          "target": "B",
+          "difference_in_slopes": 1
+        },
+        {
+          "task": "decimal",
+          "replicate": 3,
+          "start": "A",
+          "target": "A",
+          "difference_in_slopes": 1
+        },
+        {
+          "task": "textwrap",
+          "replicate": 13,
+          "start": "B",
+          "target": "B",
+          "difference_in_slopes": 1
+        },
+        {
+          "task": "statistics",
+          "replicate": 9,
+          "start": "A",
+          "target": "B",
+          "difference_in_slopes": 1
+        },
+        {
+          "task": "decimal",
+          "replicate": 14,
+          "start": "A",
+          "target": "A",
+          "difference_in_slopes": 1
+        },
+        {
+          "task": "textwrap",
+          "replicate": 4,
+          "start": "B",
+          "target": "A",
+          "difference_in_slopes": 1
+        },
+        {
+          "task": "configparser",
+          "replicate": 15,
+          "start": "B",
+          "target": "A",
+          "difference_in_slopes": 1
+        },
+        {
+          "task": "decimal",
+          "replicate": 16,
+          "start": "A",
+          "target": "A",
+          "difference_in_slopes": 1
+        },
+        {
+          "task": "statistics",
+          "replicate": 8,
+          "start": "A",
+          "target": "A",
+          "difference_in_slopes": 1
+        },
+        {
+          "task": "configparser",
+          "replicate": 2,
+          "start": "B",
+          "target": "A",
+          "difference_in_slopes": 1
+        },
+        {
+          "task": "configparser",
+          "replicate": 5,
+          "start": "A",
+          "target": "B",
+          "difference_in_slopes": 1
+        },
+        {
+          "task": "decimal",
+          "replicate": 7,
+          "start": "B",
+          "target": "B",
+          "difference_in_slopes": 1
+        },
+        {
+          "task": "configparser",
+          "replicate": 5,
+          "start": "B",
+          "target": "A",
+          "difference_in_slopes": 1
+        },
+        {
+          "task": "configparser",
+          "replicate": 12,
+          "start": "A",
+          "target": "B",
+          "difference_in_slopes": 1
+        },
+        {
+          "task": "statistics",
+          "replicate": 11,
+          "start": "B",
+          "target": "B",
+          "difference_in_slopes": 1
+        },
+        {
+          "task": "textwrap",
+          "replicate": 6,
+          "start": "A",
+          "target": "A",
+          "difference_in_slopes": 1
+        },
+        {
+          "task": "configparser",
+          "replicate": 10,
+          "start": "B",
+          "target": "A",
+          "difference_in_slopes": 1
+        },
+        {
+          "task": "textwrap",
+          "replicate": 16,
+          "start": "A",
+          "target": "B",
+          "difference_in_slopes": 1
+        },
+        {
+          "task": "statistics",
+          "replicate": 14,
+          "start": "A",
+          "target": "A",
+          "difference_in_slopes": 1
+        },
+        {
+          "task": "textwrap",
+          "replicate": 3,
+          "start": "A",
+          "target": "A",
+          "difference_in_slopes": 1
+        },
+        {
+          "task": "statistics",
+          "replicate": 15,
+          "start": "B",
+          "target": "A",
+          "difference_in_slopes": 1
+        },
+        {
+          "task": "decimal",
+          "replicate": 7,
+          "start": "B",
+          "target": "A",
+          "difference_in_slopes": 1
+        },
+        {
+          "task": "textwrap",
+          "replicate": 10,
+          "start": "B",
+          "target": "A",
+          "difference_in_slopes": 1
+        },
+        {
+          "task": "configparser",
+          "replicate": 10,
+          "start": "B",
+          "target": "B",
+          "difference_in_slopes": 1
+        },
+        {
+          "task": "textwrap",
+          "replicate": 16,
+          "start": "A",
+          "target": "A",
+          "difference_in_slopes": 1
+        },
+        {
+          "task": "configparser",
+          "replicate": 13,
+          "start": "B",
+          "target": "B",
+          "difference_in_slopes": 1
+        },
+        {
+          "task": "statistics",
+          "replicate": 2,
+          "start": "B",
+          "target": "A",
+          "difference_in_slopes": 1
+        },
+        {
+          "task": "textwrap",
+          "replicate": 15,
+          "start": "B",
+          "target": "A",
+          "difference_in_slopes": 1
+        },
+        {
+          "task": "textwrap",
+          "replicate": 14,
+          "start": "A",
+          "target": "A",
+          "difference_in_slopes": 1
+        },
+        {
+          "task": "textwrap",
+          "replicate": 6,
+          "start": "A",
+          "target": "B",
+          "difference_in_slopes": 1
+        },
+        {
+          "task": "textwrap",
+          "replicate": 7,
+          "start": "B",
+          "target": "B",
+          "difference_in_slopes": 1
+        },
+        {
+          "task": "configparser",
+          "replicate": 9,
+          "start": "A",
+          "target": "A",
+          "difference_in_slopes": 1
+        },
+        {
+          "task": "decimal",
+          "replicate": 13,
+          "start": "B",
+          "target": "A",
+          "difference_in_slopes": 1
+        },
+        {
+          "task": "statistics",
+          "replicate": 13,
+          "start": "B",
+          "target": "B",
+          "difference_in_slopes": 1
+        },
+        {
+          "task": "decimal",
+          "replicate": 1,
+          "start": "A",
+          "target": "A",
+          "difference_in_slopes": 1
+        },
+        {
+          "task": "decimal",
+          "replicate": 14,
+          "start": "B",
+          "target": "B",
+          "difference_in_slopes": 1
+        },
+        {
+          "task": "configparser",
+          "replicate": 1,
+          "start": "B",
+          "target": "B",
+          "difference_in_slopes": 1
+        },
+        {
+          "task": "decimal",
+          "replicate": 3,
+          "start": "A",
+          "target": "B",
+          "difference_in_slopes": 1
+        },
+        {
+          "task": "decimal",
+          "replicate": 11,
+          "start": "A",
+          "target": "A",
+          "difference_in_slopes": 1
+        }
+      ],
+      "difference_in_slopes_pp": 100.78125,
+      "task_effects_pp": {
+        "configparser": 100.0,
+        "decimal": 100.0,
+        "statistics": 103.125,
+        "textwrap": 100.0
+      }
+    },
+    {
+      "provider": "codex",
+      "model": "gpt-6.2-sol",
+      "effort": "low",
+      "planned_matched_blocks": 128,
+      "complete_matched_blocks": 128,
+      "reported_models": [],
+      "matched_block_effects": [
+        {
+          "task": "textwrap",
+          "replicate": 9,
+          "start": "A",
+          "target": "B",
+          "difference_in_slopes": 1
+        },
+        {
+          "task": "textwrap",
+          "replicate": 13,
+          "start": "B",
+          "target": "B",
+          "difference_in_slopes": 1
+        },
+        {
+          "task": "statistics",
+          "replicate": 7,
+          "start": "B",
+          "target": "A",
+          "difference_in_slopes": 1
+        },
+        {
+          "task": "textwrap",
+          "replicate": 7,
+          "start": "B",
+          "target": "A",
+          "difference_in_slopes": 1
+        },
+        {
+          "task": "statistics",
+          "replicate": 6,
+          "start": "A",
+          "target": "B",
+          "difference_in_slopes": 1
+        },
+        {
+          "task": "decimal",
+          "replicate": 9,
+          "start": "A",
+          "target": "A",
+          "difference_in_slopes": 1
+        },
+        {
+          "task": "configparser",
+          "replicate": 3,
+          "start": "A",
+          "target": "B",
+          "difference_in_slopes": 1
+        },
+        {
+          "task": "configparser",
+          "replicate": 11,
+          "start": "B",
+          "target": "B",
+          "difference_in_slopes": 1
+        },
+        {
+          "task": "textwrap",
+          "replicate": 14,
+          "start": "A",
+          "target": "A",
+          "difference_in_slopes": 1
+        },
+        {
+          "task": "configparser",
+          "replicate": 11,
+          "start": "A",
+          "target": "A",
+          "difference_in_slopes": 1
+        },
+        {
+          "task": "decimal",
+          "replicate": 11,
+          "start": "A",
+          "target": "A",
+          "difference_in_slopes": 1
+        },
+        {
+          "task": "configparser",
+          "replicate": 16,
+          "start": "A",
+          "target": "A",
+          "difference_in_slopes": 1
+        },
+        {
+          "task": "decimal",
+          "replicate": 6,
+          "start": "A",
+          "target": "B",
+          "difference_in_slopes": 1
+        },
+        {
+          "task": "textwrap",
+          "replicate": 8,
+          "start": "A",
+          "target": "A",
+          "difference_in_slopes": 1
+        },
+        {
+          "task": "statistics",
+          "replicate": 3,
+          "start": "A",
+          "target": "B",
+          "difference_in_slopes": 1
+        },
+        {
+          "task": "statistics",
+          "replicate": 9,
+          "start": "A",
+          "target": "B",
+          "difference_in_slopes": 1
+        },
+        {
+          "task": "statistics",
+          "replicate": 10,
+          "start": "B",
+          "target": "A",
+          "difference_in_slopes": 1
+        },
+        {
+          "task": "decimal",
+          "replicate": 6,
+          "start": "A",
+          "target": "A",
+          "difference_in_slopes": 1
+        },
+        {
+          "task": "configparser",
+          "replicate": 13,
+          "start": "B",
+          "target": "A",
+          "difference_in_slopes": 1
+        },
+        {
+          "task": "configparser",
+          "replicate": 2,
+          "start": "B",
+          "target": "A",
+          "difference_in_slopes": 1
+        },
+        {
+          "task": "decimal",
+          "replicate": 9,
+          "start": "A",
+          "target": "B",
+          "difference_in_slopes": 1
+        },
+        {
+          "task": "decimal",
+          "replicate": 12,
+          "start": "A",
+          "target": "B",
+          "difference_in_slopes": 1
+        },
+        {
+          "task": "configparser",
+          "replicate": 15,
+          "start": "A",
+          "target": "B",
+          "difference_in_slopes": 1
+        },
+        {
+          "task": "textwrap",
+          "replicate": 16,
+          "start": "A",
+          "target": "A",
+          "difference_in_slopes": 1
+        },
+        {
+          "task": "textwrap",
+          "replicate": 14,
+          "start": "B",
+          "target": "B",
+          "difference_in_slopes": 1
+        },
+        {
+          "task": "configparser",
+          "replicate": 4,
+          "start": "B",
+          "target": "B",
+          "difference_in_slopes": 1
+        },
+        {
+          "task": "textwrap",
+          "replicate": 9,
+          "start": "A",
+          "target": "A",
+          "difference_in_slopes": 1
+        },
+        {
+          "task": "decimal",
+          "replicate": 10,
+          "start": "B",
+          "target": "A",
+          "difference_in_slopes": 1
+        },
+        {
+          "task": "statistics",
+          "replicate": 8,
+          "start": "B",
+          "target": "B",
+          "difference_in_slopes": 1
+        },
+        {
+          "task": "textwrap",
+          "replicate": 5,
+          "start": "B",
+          "target": "A",
+          "difference_in_slopes": 1
+        },
+        {
+          "task": "textwrap",
+          "replicate": 7,
+          "start": "B",
+          "target": "B",
+          "difference_in_slopes": 1
+        },
+        {
+          "task": "statistics",
+          "replicate": 11,
+          "start": "B",
+          "target": "B",
+          "difference_in_slopes": 1
+        },
+        {
+          "task": "textwrap",
+          "replicate": 6,
+          "start": "A",
+          "target": "A",
+          "difference_in_slopes": 1
+        },
+        {
+          "task": "textwrap",
+          "replicate": 16,
+          "start": "A",
+          "target": "B",
+          "difference_in_slopes": 1
+        },
+        {
+          "task": "statistics",
+          "replicate": 16,
+          "start": "A",
+          "target": "A",
+          "difference_in_slopes": 1
+        },
+        {
+          "task": "configparser",
+          "replicate": 16,
+          "start": "A",
+          "target": "B",
+          "difference_in_slopes": 1
+        },
+        {
+          "task": "textwrap",
+          "replicate": 10,
+          "start": "B",
+          "target": "B",
+          "difference_in_slopes": 1
+        },
+        {
+          "task": "decimal",
+          "replicate": 1,
+          "start": "A",
+          "target": "A",
+          "difference_in_slopes": 1
+        },
+        {
+          "task": "configparser",
+          "replicate": 12,
+          "start": "A",
+          "target": "B",
+          "difference_in_slopes": 1
+        },
+        {
+          "task": "statistics",
+          "replicate": 12,
+          "start": "B",
+          "target": "A",
+          "difference_in_slopes": 1
+        },
+        {
+          "task": "textwrap",
+          "replicate": 8,
+          "start": "B",
+          "target": "B",
+          "difference_in_slopes": 1
+        },
+        {
+          "task": "textwrap",
+          "replicate": 11,
+          "start": "A",
+          "target": "A",
+          "difference_in_slopes": 1
+        },
+        {
+          "task": "decimal",
+          "replicate": 12,
+          "start": "B",
+          "target": "A",
+          "difference_in_slopes": 1
+        },
+        {
+          "task": "decimal",
+          "replicate": 13,
+          "start": "B",
+          "target": "B",
+          "difference_in_slopes": 1
+        },
+        {
+          "task": "statistics",
+          "replicate": 15,
+          "start": "B",
+          "target": "A",
+          "difference_in_slopes": 1
+        },
+        {
+          "task": "textwrap",
+          "replicate": 6,
+          "start": "A",
+          "target": "B",
+          "difference_in_slopes": 0
+        },
+        {
+          "task": "decimal",
+          "replicate": 15,
+          "start": "B",
+          "target": "A",
+          "difference_in_slopes": 1
+        },
+        {
+          "task": "decimal",
+          "replicate": 11,
+          "start": "B",
+          "target": "B",
+          "difference_in_slopes": 1
+        },
+        {
+          "task": "statistics",
+          "replicate": 14,
+          "start": "A",
+          "target": "A",
+          "difference_in_slopes": 1
+        },
+        {
+          "task": "configparser",
+          "replicate": 8,
+          "start": "A",
+          "target": "A",
+          "difference_in_slopes": 1
+        },
+        {
+          "task": "configparser",
+          "replicate": 7,
+          "start": "B",
+          "target": "B",
+          "difference_in_slopes": 1
+        },
+        {
+          "task": "configparser",
+          "replicate": 10,
+          "start": "B",
+          "target": "A",
+          "difference_in_slopes": 1
+        },
+        {
+          "task": "statistics",
+          "replicate": 15,
+          "start": "A",
+          "target": "B",
+          "difference_in_slopes": 1
+        },
+        {
+          "task": "configparser",
+          "replicate": 15,
+          "start": "B",
+          "target": "A",
+          "difference_in_slopes": 1
+        },
+        {
+          "task": "statistics",
+          "replicate": 5,
+          "start": "A",
+          "target": "B",
+          "difference_in_slopes": 1
+        },
+        {
+          "task": "statistics",
+          "replicate": 3,
+          "start": "A",
+          "target": "A",
+          "difference_in_slopes": 1
+        },
+        {
+          "task": "configparser",
+          "replicate": 6,
+          "start": "A",
+          "target": "A",
+          "difference_in_slopes": 1
+        },
+        {
+          "task": "textwrap",
+          "replicate": 1,
+          "start": "B",
+          "target": "B",
+          "difference_in_slopes": 1
+        },
+        {
+          "task": "textwrap",
+          "replicate": 12,
+          "start": "B",
+          "target": "A",
+          "difference_in_slopes": 1
+        },
+        {
+          "task": "statistics",
+          "replicate": 14,
+          "start": "B",
+          "target": "B",
+          "difference_in_slopes": 1
+        },
+        {
+          "task": "configparser",
+          "replicate": 14,
+          "start": "A",
+          "target": "A",
+          "difference_in_slopes": 1
+        },
+        {
+          "task": "decimal",
+          "replicate": 15,
+          "start": "A",
+          "target": "B",
+          "difference_in_slopes": 1
+        },
+        {
+          "task": "configparser",
+          "replicate": 3,
+          "start": "A",
+          "target": "A",
+          "difference_in_slopes": 1
+        },
+        {
+          "task": "statistics",
+          "replicate": 8,
+          "start": "A",
+          "target": "A",
+          "difference_in_slopes": 1
+        },
+        {
+          "task": "textwrap",
+          "replicate": 1,
+          "start": "A",
+          "target": "A",
+          "difference_in_slopes": 1
+        },
+        {
+          "task": "statistics",
+          "replicate": 10,
+          "start": "B",
+          "target": "B",
+          "difference_in_slopes": 1
+        },
+        {
+          "task": "configparser",
+          "replicate": 1,
+          "start": "B",
+          "target": "B",
+          "difference_in_slopes": 1
+        },
+        {
+          "task": "configparser",
+          "replicate": 7,
+          "start": "B",
+          "target": "A",
+          "difference_in_slopes": 1
+        },
+        {
+          "task": "statistics",
+          "replicate": 1,
+          "start": "A",
+          "target": "A",
+          "difference_in_slopes": 1
+        },
+        {
+          "task": "statistics",
+          "replicate": 4,
+          "start": "B",
+          "target": "B",
+          "difference_in_slopes": 1
+        },
+        {
+          "task": "decimal",
+          "replicate": 2,
+          "start": "A",
+          "target": "B",
+          "difference_in_slopes": 1
+        },
+        {
+          "task": "configparser",
+          "replicate": 12,
+          "start": "B",
+          "target": "A",
+          "difference_in_slopes": 1
+        },
+        {
+          "task": "textwrap",
+          "replicate": 15,
+          "start": "B",
+          "target": "A",
+          "difference_in_slopes": 1
+        },
+        {
+          "task": "decimal",
+          "replicate": 14,
+          "start": "A",
+          "target": "A",
+          "difference_in_slopes": 0
+        },
+        {
+          "task": "decimal",
+          "replicate": 3,
+          "start": "A",
+          "target": "B",
+          "difference_in_slopes": 1
+        },
+        {
+          "task": "statistics",
+          "replicate": 6,
+          "start": "A",
+          "target": "A",
+          "difference_in_slopes": 1
+        },
+        {
+          "task": "textwrap",
+          "replicate": 11,
+          "start": "B",
+          "target": "B",
+          "difference_in_slopes": 1
+        },
+        {
+          "task": "decimal",
+          "replicate": 1,
+          "start": "B",
+          "target": "B",
+          "difference_in_slopes": 1
+        },
+        {
+          "task": "statistics",
+          "replicate": 4,
+          "start": "B",
+          "target": "A",
+          "difference_in_slopes": 0
+        },
+        {
+          "task": "configparser",
+          "replicate": 1,
+          "start": "A",
+          "target": "A",
+          "difference_in_slopes": 1
+        },
+        {
+          "task": "textwrap",
+          "replicate": 13,
+          "start": "B",
+          "target": "A",
+          "difference_in_slopes": 2
+        },
+        {
+          "task": "textwrap",
+          "replicate": 5,
+          "start": "A",
+          "target": "B",
+          "difference_in_slopes": 1
+        },
+        {
+          "task": "statistics",
+          "replicate": 2,
+          "start": "B",
+          "target": "A",
+          "difference_in_slopes": 1
+        },
+        {
+          "task": "textwrap",
+          "replicate": 4,
+          "start": "B",
+          "target": "A",
+          "difference_in_slopes": 1
+        },
+        {
+          "task": "decimal",
+          "replicate": 4,
+          "start": "B",
+          "target": "B",
+          "difference_in_slopes": 1
+        },
+        {
+          "task": "decimal",
+          "replicate": 4,
+          "start": "B",
+          "target": "A",
+          "difference_in_slopes": 1
+        },
+        {
+          "task": "configparser",
+          "replicate": 5,
+          "start": "B",
+          "target": "A",
+          "difference_in_slopes": 0
+        },
+        {
+          "task": "configparser",
+          "replicate": 8,
+          "start": "B",
+          "target": "B",
+          "difference_in_slopes": 1
+        },
+        {
+          "task": "statistics",
+          "replicate": 1,
+          "start": "B",
+          "target": "B",
+          "difference_in_slopes": 1
+        },
+        {
+          "task": "textwrap",
+          "replicate": 3,
+          "start": "A",
+          "target": "A",
+          "difference_in_slopes": 1
+        },
+        {
+          "task": "configparser",
+          "replicate": 6,
+          "start": "A",
+          "target": "B",
+          "difference_in_slopes": 1
+        },
+        {
+          "task": "decimal",
+          "replicate": 10,
+          "start": "B",
+          "target": "B",
+          "difference_in_slopes": 1
+        },
+        {
+          "task": "configparser",
+          "replicate": 4,
+          "start": "B",
+          "target": "A",
+          "difference_in_slopes": 1
+        },
+        {
+          "task": "statistics",
+          "replicate": 7,
+          "start": "B",
+          "target": "B",
+          "difference_in_slopes": 1
+        },
+        {
+          "task": "textwrap",
+          "replicate": 2,
+          "start": "B",
+          "target": "A",
+          "difference_in_slopes": 1
+        },
+        {
+          "task": "decimal",
+          "replicate": 8,
+          "start": "A",
+          "target": "A",
+          "difference_in_slopes": 1
+        },
+        {
+          "task": "textwrap",
+          "replicate": 12,
+          "start": "A",
+          "target": "B",
+          "difference_in_slopes": 1
+        },
+        {
+          "task": "statistics",
+          "replicate": 13,
+          "start": "B",
+          "target": "A",
+          "difference_in_slopes": 1
+        },
+        {
+          "task": "statistics",
+          "replicate": 13,
+          "start": "B",
+          "target": "B",
+          "difference_in_slopes": 1
+        },
+        {
+          "task": "configparser",
+          "replicate": 10,
+          "start": "B",
+          "target": "B",
+          "difference_in_slopes": 1
+        },
+        {
+          "task": "statistics",
+          "replicate": 11,
+          "start": "A",
+          "target": "A",
+          "difference_in_slopes": 1
+        },
+        {
+          "task": "decimal",
+          "replicate": 16,
+          "start": "A",
+          "target": "B",
+          "difference_in_slopes": 1
+        },
+        {
+          "task": "decimal",
+          "replicate": 16,
+          "start": "A",
+          "target": "A",
+          "difference_in_slopes": 1
+        },
+        {
+          "task": "textwrap",
+          "replicate": 4,
+          "start": "B",
+          "target": "B",
+          "difference_in_slopes": 1
+        },
+        {
+          "task": "decimal",
+          "replicate": 13,
+          "start": "B",
+          "target": "A",
+          "difference_in_slopes": 1
+        },
+        {
+          "task": "textwrap",
+          "replicate": 10,
+          "start": "B",
+          "target": "A",
+          "difference_in_slopes": 1
+        },
+        {
+          "task": "statistics",
+          "replicate": 2,
+          "start": "A",
+          "target": "B",
+          "difference_in_slopes": 1
+        },
+        {
+          "task": "statistics",
+          "replicate": 12,
+          "start": "A",
+          "target": "B",
+          "difference_in_slopes": 1
+        },
+        {
+          "task": "decimal",
+          "replicate": 5,
+          "start": "B",
+          "target": "A",
+          "difference_in_slopes": 1
+        },
+        {
+          "task": "configparser",
+          "replicate": 9,
+          "start": "A",
+          "target": "A",
+          "difference_in_slopes": 1
+        },
+        {
+          "task": "statistics",
+          "replicate": 5,
+          "start": "B",
+          "target": "A",
+          "difference_in_slopes": 1
+        },
+        {
+          "task": "decimal",
+          "replicate": 2,
+          "start": "B",
+          "target": "A",
+          "difference_in_slopes": 1
+        },
+        {
+          "task": "configparser",
+          "replicate": 13,
+          "start": "B",
+          "target": "B",
+          "difference_in_slopes": 1
+        },
+        {
+          "task": "textwrap",
+          "replicate": 15,
+          "start": "A",
+          "target": "B",
+          "difference_in_slopes": 1
+        },
+        {
+          "task": "configparser",
+          "replicate": 2,
+          "start": "A",
+          "target": "B",
+          "difference_in_slopes": 1
+        },
+        {
+          "task": "decimal",
+          "replicate": 7,
+          "start": "B",
+          "target": "B",
+          "difference_in_slopes": 1
+        },
+        {
+          "task": "statistics",
+          "replicate": 16,
+          "start": "A",
+          "target": "B",
+          "difference_in_slopes": 1
+        },
+        {
+          "task": "decimal",
+          "replicate": 8,
+          "start": "B",
+          "target": "B",
+          "difference_in_slopes": 1
+        },
+        {
+          "task": "decimal",
+          "replicate": 14,
+          "start": "B",
+          "target": "B",
+          "difference_in_slopes": 1
+        },
+        {
+          "task": "textwrap",
+          "replicate": 2,
+          "start": "A",
+          "target": "B",
+          "difference_in_slopes": 1
+        },
+        {
+          "task": "configparser",
+          "replicate": 14,
+          "start": "B",
+          "target": "B",
+          "difference_in_slopes": 1
+        },
+        {
+          "task": "decimal",
+          "replicate": 3,
+          "start": "A",
+          "target": "A",
+          "difference_in_slopes": 1
+        },
+        {
+          "task": "statistics",
+          "replicate": 9,
+          "start": "A",
+          "target": "A",
+          "difference_in_slopes": 1
+        },
+        {
+          "task": "decimal",
+          "replicate": 7,
+          "start": "B",
+          "target": "A",
+          "difference_in_slopes": 1
+        },
+        {
+          "task": "textwrap",
+          "replicate": 3,
+          "start": "A",
+          "target": "B",
+          "difference_in_slopes": 1
+        },
+        {
+          "task": "configparser",
+          "replicate": 9,
+          "start": "A",
+          "target": "B",
+          "difference_in_slopes": 1
+        },
+        {
+          "task": "configparser",
+          "replicate": 5,
+          "start": "A",
+          "target": "B",
+          "difference_in_slopes": 1
+        },
+        {
+          "task": "decimal",
+          "replicate": 5,
+          "start": "A",
+          "target": "B",
+          "difference_in_slopes": 1
+        }
+      ],
+      "difference_in_slopes_pp": 97.65625,
+      "task_effects_pp": {
+        "configparser": 96.875,
+        "decimal": 96.875,
+        "statistics": 96.875,
+        "textwrap": 100.0
+      }
+    }
+  ],
+  "effort_differences": [
+    {
+      "provider": "codex",
+      "model": "gpt-6-luna",
+      "low_effect_pp": 0.0,
+      "high_effect_pp": 99.21875,
+      "default_effect_pp": null,
+      "high_minus_low_pp": 99.21875
+    },
+    {
+      "provider": "codex",
+      "model": "gpt-6.2-sol",
+      "low_effect_pp": 97.65625,
+      "high_effect_pp": 100.78125,
+      "default_effect_pp": null,
+      "high_minus_low_pp": 3.125
+    }
+  ],
+  "independent_history_draws_per_task": 16,
+  "selection_status": "post-hoc-targeted-replication-after-v1-results"
+}

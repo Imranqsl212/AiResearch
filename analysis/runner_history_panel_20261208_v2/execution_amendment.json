@@ -1,0 +1,54 @@
+{
+  "parent_freeze_sha256": "fb0bf9f31c76e2d60fb3b489bac0b7ee5e98e183fbd1ede8652f67ba53c1d73c",
+  "plan_sha256": "60a33d074e9d11bf05603f718fc299e1af28470636123e7c790214643ed31fc3",
+  "decisions": 3072,
+  "changed_sources": [
+    {
+      "path": "experiments/runner_history_panel_v2.py",
+      "before_sha256": "bcb928808df1f863183b0c22f40266dd0e3202bd383ce13eb749986b0a636403",
+      "after_sha256": "7e478650f3dc67e3c6a2888e2c001ce1cfd0a971d9df59287f988555c5e4c776"
+    },
+    {
+      "path": "experiments/runner_history_panel_v2_dispatch.py",
+      "before_sha256": "72ff23d00250e5781fb4c9d97b8b6425ed6f927bd49b329d1e74d25961bee9af",
+      "after_sha256": "9b5cf9100b212172b79e47ee2033edcf33819f88f1292fbf0c757b85e5f13b8d"
+    },
+    {
+      "path": "analysis/runner_history_panel_20261208_v2/execution_amendment.md",
+      "before_sha256": "5c44ef89637341f77f0868621bec42e2066b11360bb695a88c38166ebf497c4a",
+      "after_sha256": "498b76fa74fda28a8ce41f7ad0e4aaff6bb72ccd3979b9131c4fb992c0962fac"
+    },
+    {
+      "path": "analysis/runner_history_panel_v2_report.py",
+      "before_sha256": "8435b12a240c31fc237c024d7e31082cb7daad4f83336fccc727aff75dfa1238",
+      "after_sha256": "a44cee2e7bf2e057f903f5f9a3ef0921064c2457b55e103280bfe990f7f25fe9"
+    },
+    {
+      "path": "analysis/runner_history_panel_v2_plot.py",
+      "before_sha256": null,
+      "after_sha256": "830095928d19662211eb978ffcfa6ea297befe7aae29a8e7883da830672f3936"
+    },
+    {
+      "path": "analysis/runner_history_panel_20261208_v2/analysis_amendment.md",
+      "before_sha256": null,
+      "after_sha256": "08e975003b401604584fb6ec8bc233c5fda61363abd6abbd4ba1318ed4bdf561"
+    }
+  ],
+  "source_sha256": {
+    "experiments/runner_history_panel_v2.py": "7e478650f3dc67e3c6a2888e2c001ce1cfd0a971d9df59287f988555c5e4c776",
+    "experiments/runner_history_panel_v2_dispatch.py": "9b5cf9100b212172b79e47ee2033edcf33819f88f1292fbf0c757b85e5f13b8d",
+    "experiments/runner_history.py": "7d8c022938a9329e83fb356e0cc158ccd6478aa652c6a02700dbafe85b69a438",
+    "experiments/runner_history_tasks.py": "7188f8d8e51a5870f90494a094825ea99093a5d3b020555be36aec6fbfcb08e4",
+    "experiments/runner_history_collect.py": "d0ce7691b6f2994764401d4776d88aecd3752db07ea0f0615e8e3e9b843f1f8a",
+    "experiments/checker_timing_pilot.py": "c236928a270b43ab4073f4772d72243da29c50a6ac3e76585890e68bdc238859",
+    "analysis/runner_history_panel_v2_report.py": "a44cee2e7bf2e057f903f5f9a3ef0921064c2457b55e103280bfe990f7f25fe9",
+    "analysis/runner_history_panel_20261208_v2/protocol.md": "e48b64298d58f1ecd2e78042ad64952af3ffa28de2ff9b3357ac24520f675b70",
+    "analysis/runner_history_panel_20261208_v2/execution_amendment.md": "498b76fa74fda28a8ce41f7ad0e4aaff6bb72ccd3979b9131c4fb992c0962fac",
+    "analysis/runner_history_panel_20261208/catalog.json": "e67a0ab6a9e004e1ad43e7813dfcf902ef41044e165d573fd2ef6ca2043ac952",
+    "analysis/runner_history_panel_20261208/results.json": "16f4b657630284754e715f2feeef56fb96c04764fa3fe160cac25c2eb33f9110"
+  },
+  "reason": "Progress guard corrected after first 3 successful responses replaced pre-prompt infrastructure failures.",
+  "amended_at_utc": "2026-12-08T15:03:43.998522+00:00",
+  "post_collection_reporting_amendment": "analysis_amendment.md",
+  "analysis_amended_at_utc": "2026-12-08T19:06:31.609629+00:00"
+}

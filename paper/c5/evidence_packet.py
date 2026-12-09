@@ -61,6 +61,23 @@ FOLLOWUP_FILES = (
     "analysis/swe_recheck.py", "docs/SWE_RECHECK_20261128.md", "docs/SWE_RECHECK_WRAPPER_SENSITIVITY_20261128.md",
     "external_audit_20261122/selection.json", "external_audit_20261122/episodes.csv",
     "analysis/historical_protocol_stop_recount_20261104.json",
+    "experiments/runner_history_panel_v2.py", "experiments/runner_history_panel_v2_dispatch.py",
+    "analysis/runner_history_panel_v2_report.py", "analysis/runner_history_panel_v2_plot.py",
+    "tests/test_runner_history_panel_v2.py",
+    "analysis/source_snapshots/checker_timing_pilot_20261124.py",
+    "analysis/source_snapshots/README.md",
+    "analysis/runner_history_panel_20261208_v2/protocol.md",
+    "analysis/runner_history_panel_20261208_v2/plan.json",
+    "analysis/runner_history_panel_20261208_v2/freeze.json",
+    "analysis/runner_history_panel_20261208_v2/execution_amendment.md",
+    "analysis/runner_history_panel_20261208_v2/execution_amendment.json",
+    "analysis/runner_history_panel_20261208_v2/analysis_amendment.md",
+    "analysis/runner_history_panel_20261208_v2/analysis_amendment.json",
+    "analysis/runner_history_panel_20261208_v2/responses.jsonl",
+    "analysis/runner_history_panel_20261208_v2/resource_supervisor_log.jsonl",
+    "analysis/runner_history_panel_20261208_v2/results.json",
+    "analysis/runner_history_panel_20261208_v2/comparison.md",
+    "analysis/runner_history_panel_20261208_v2/figure.png",
 )
 CONTENTS = (
     "paper/c5/manuscript.md", "paper/c5/checker_feedback.pdf",
@@ -76,6 +93,10 @@ CONTENTS = (
     "analysis/c5_effort_panel_20261124.json", "analysis/c5_codex_effort_20261124/results.json",
     "analysis/fresh_matched_verdict_pilot_20261101.json", "analysis/v7_second_wave_20261101.json",
     "analysis/prospective_c5_finite_calibration.json", "analysis/r1_20_live_feasibility_audit_20261005.json",
+    "analysis/runner_history_panel_20261208_v2/results.json",
+    "analysis/runner_history_panel_20261208_v2/comparison.md",
+    "analysis/runner_history_panel_20261208_v2/figure.png",
+    "paper/c5/figures/runner_history_v2.png",
     "docs/c5_codex_catalog_20261124.json", "docs/CHECKER_TIMING_PILOT_20261126.md",
     "docs/CROSS_PROJECT_DISPLAY_20261128.md", "docs/PPRINT_POSTEDIT_20261127.md", "docs/PPRINT_DISPLAY_20261128.md",
     "docs/REFERENCE_EXAMPLE_CONTROL_20261128.md", "external_checker_audit_20261124/sources.json",
@@ -120,6 +141,8 @@ Each native assignment stays in its original roster. Some identical prompts have
 The later source-history study has its own [protocol](analysis/runner_history_20261201/protocol.md), [task sources](analysis/runner_history_20261201/tasks.md), [frozen roster](analysis/runner_history_20261201/plan.json), [public response ledger](analysis/runner_history_20261201/responses.jsonl) and [recount](analysis/runner_history_20261201/results.json). The verifier regenerates the roster and checks the hidden suites. It reports coverage and reconstructs the comparisons from the recorded responses. An empty response ledger records zero observations.
 
 The [pandas transfer case](analysis/runner_history_transfer_20261201/protocol.md) has its own roster, ledger and recount. The offline check grades those choices against [outputs recorded from the public pandas API](analysis/runner_history_transfer_20261201/library_replay.json). The optional replay command executes the API on the reviewer's pandas installation.
+
+The 8 December independent-history replication is a targeted post-hoc study, not a confirmatory preregistration. Its frozen plan, runtime amendment, response ledger and resource log are in `analysis/runner_history_panel_20261208_v2/`. Rebuild its counts and figure with `python3 -B -m analysis.runner_history_panel_v2_report --plan analysis/runner_history_panel_20261208_v2/plan.json --responses analysis/runner_history_panel_20261208_v2/responses.jsonl --report analysis/runner_history_panel_20261208_v2/comparison.md --figure analysis/runner_history_panel_20261208_v2/figure.png`.
 
 """
 
