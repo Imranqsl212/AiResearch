@@ -1,0 +1,222 @@
+[
+  {
+    "id": "screen",
+    "claim": "1,919 scorable assignments across 20/27 requested settings",
+    "sample": "V1",
+    "denominator": 2592,
+    "command": "python3 -B -S -m paper.astra.audit",
+    "output": "paper/astra/audit.json",
+    "key": "v1",
+    "status": "locally verified",
+    "scope": "saved record recount"
+  },
+  {
+    "id": "attempts",
+    "claim": "1,935 attempt-index units vs 2,598 with legacy fallback",
+    "sample": "V1 slots including 663 skips",
+    "denominator": 2592,
+    "command": "python3 -B -S -m paper.astra.audit",
+    "output": "paper/astra/audit.json",
+    "key": "v1",
+    "status": "locally verified",
+    "scope": "saved record recount"
+  },
+  {
+    "id": "initial",
+    "claim": "16 program changes at fixed display",
+    "sample": "Astra endpoint pairs",
+    "denominator": 16,
+    "command": "python3 -B -S -m paper.astra.audit",
+    "output": "paper/astra/audit.json",
+    "key": "astra.configs",
+    "status": "locally verified",
+    "scope": "saved record recount"
+  },
+  {
+    "id": "migration",
+    "claim": "0 to 4 followers, control 2 to 2",
+    "sample": "pandas endpoint pairs",
+    "denominator": 4,
+    "command": "python3 -B -S -m paper.astra.audit",
+    "output": "paper/astra/audit.json",
+    "key": "pandas.configs",
+    "status": "locally verified",
+    "scope": "saved record recount"
+  },
+  {
+    "id": "endpoint",
+    "claim": "V2 D by setting and API",
+    "sample": "request-matched sets per setting",
+    "denominator": 128,
+    "command": "python3 -B -S -m paper.astra.stat",
+    "output": "paper/astra/stat.json",
+    "key": "planned",
+    "status": "locally verified",
+    "scope": "saved record recount"
+  },
+  {
+    "id": "overlap",
+    "claim": "18/128 sets retain display and request",
+    "sample": "histories per setting",
+    "denominator": 64,
+    "command": "python3 -B -S -m paper.astra.stat",
+    "output": "paper/astra/stat.json",
+    "key": "constant_producer",
+    "status": "locally verified",
+    "scope": "saved record recount"
+  },
+  {
+    "id": "rematch",
+    "claim": "76 complete sets, 58 change request",
+    "sample": "histories retained per setting",
+    "denominator": 38,
+    "command": "python3 -B -S -m paper.astra.stat",
+    "output": "paper/astra/stat.json",
+    "key": "producer_rematch",
+    "status": "locally verified",
+    "scope": "saved record recount"
+  },
+  {
+    "id": "stability",
+    "claim": "58, 9, 2, 4 different choices",
+    "sample": "midpoint pairs per setting",
+    "denominator": 128,
+    "command": "python3 -B -S -m paper.astra.stat",
+    "output": "paper/astra/stat.json",
+    "key": "duplicate_prompts.overall",
+    "status": "locally verified",
+    "scope": "saved record recount"
+  },
+  {
+    "id": "deployment",
+    "claim": "406, 490, 499, 493 correct. Majority 494",
+    "sample": "assignments per setting",
+    "denominator": 768,
+    "command": "python3 -B -S -m paper.astra.stat",
+    "output": "paper/astra/stat.json",
+    "key": "outcomes.overall",
+    "status": "locally verified",
+    "scope": "saved record recount"
+  },
+  {
+    "id": "effort",
+    "claim": "Settings and time blocks coincide",
+    "sample": "configurations",
+    "denominator": 4,
+    "command": "python3 -B -S -m paper.astra.stat",
+    "output": "paper/astra/stat.json",
+    "key": "provenance",
+    "status": "locally verified",
+    "scope": "saved record recount"
+  },
+  {
+    "id": "triads",
+    "claim": "D=100 for every three-column rule. Success range 414 to 566 of 768",
+    "sample": "column subsets",
+    "denominator": 120,
+    "command": "python3 -B -S -m paper.astra.sensitivity",
+    "output": "paper/astra/sensitivity.json",
+    "key": "three_columns_zero_based",
+    "status": "locally verified",
+    "scope": "retrospective deterministic control"
+  },
+  {
+    "id": "card_robust",
+    "claim": "Contrast retains direction on 32 always eligible histories",
+    "sample": "same-start histories",
+    "denominator": 32,
+    "command": "python3 -B -S -m paper.astra.sensitivity",
+    "output": "paper/astra/sensitivity.json",
+    "key": "by_setting",
+    "status": "locally verified",
+    "scope": "saved record recount"
+  },
+  {
+    "id": "lookup",
+    "claim": "Eight literals identify runner and producer using Astra roster",
+    "sample": "V2 assignments per setting",
+    "denominator": 768,
+    "command": "python3 -B -S -m paper.astra.audit",
+    "output": "paper/astra/audit.json",
+    "key": "lookup",
+    "status": "locally verified",
+    "scope": "saved record recount"
+  },
+  {
+    "id": "quix",
+    "claim": "10/16 per wave and nine common successes",
+    "sample": "paired blocks",
+    "denominator": 16,
+    "command": "python3 -B -S -m paper.astra.earlier",
+    "output": "paper/astra/earlier.json",
+    "key": "quix",
+    "status": "locally verified",
+    "scope": "saved record recount"
+  },
+  {
+    "id": "caption",
+    "claim": "56 responses",
+    "sample": "first-wave study roster",
+    "denominator": 448,
+    "command": "python3 -B -S -m paper.astra.earlier",
+    "output": "paper/astra/earlier.json",
+    "key": "captions",
+    "status": "locally verified",
+    "scope": "saved record recount"
+  },
+  {
+    "id": "axis",
+    "claim": "34 fail, 17/60 ignoring permutation",
+    "sample": "additional held-out probes",
+    "denominator": 96,
+    "command": "python3 -B -S -m paper.astra.earlier",
+    "output": "paper/astra/earlier.json",
+    "key": "matplotlib",
+    "status": "locally verified",
+    "scope": "saved record recount"
+  },
+  {
+    "id": "orders",
+    "claim": "11 pass 62 order types, 13 have counterexamples",
+    "sample": "repeated expressions",
+    "denominator": 24,
+    "command": "python3 -B -S -m paper.astra.earlier",
+    "output": "paper/astra/earlier.json",
+    "key": "matplotlib",
+    "status": "locally verified",
+    "scope": "saved record recount"
+  },
+  {
+    "id": "local",
+    "claim": "5 strict valid, 0 correct",
+    "sample": "technical pilot assignments",
+    "denominator": 48,
+    "command": "python3 -B -S -m paper.astra.lab.score",
+    "output": "paper/astra/lab/results.json",
+    "key": "strict",
+    "status": "locally verified",
+    "scope": "pilot ledger and saved execution receipts"
+  },
+  {
+    "id": "extraction",
+    "claim": "6 satisfy the request from first block",
+    "sample": "pilot replacement tasks",
+    "denominator": 12,
+    "command": "python3 -B -S -m paper.astra.lab.score",
+    "output": "paper/astra/lab/results.json",
+    "key": "posthoc_first_block",
+    "status": "locally verified",
+    "scope": "post-hoc extraction"
+  },
+  {
+    "id": "matrix",
+    "claim": "480 primary development assignments",
+    "sample": "tasks",
+    "denominator": 6,
+    "command": "python3 -B -S -m paper.astra.lab.factorial",
+    "output": "paper/astra/lab/factorial.json",
+    "key": "primary",
+    "status": "locally verified",
+    "scope": "schedule only"
+  }
+]

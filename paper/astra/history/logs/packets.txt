@@ -1,0 +1,545 @@
+3.12.14 (main, Aug 25 2026, 13:50:33) [Clang 22.1.3 ]
+feedback_evidence.zip f61d26c38a370b624d6e77c392ed2ec2d54cbe94e6c393498ab9b32b6c858a56 248 bound files
+9 links and 16 distinct advertised commands checked
+$ python -I -B -S -m paper.c5.verify_feedback
+Table S4 and the paired transitions of Figure S2 verified from the 78 historical decisions.
+Code and effort comparisons verified from the released effort ledger.
+Supplement Tables S5–S7 verified from the original cohort, calibration and effort records.
+Table 5 verified against the two-decision timing ledger.
+Table 6 verified against menu selections and held-out checks.
+Table S1 verified against menu selections and held-out checks.
+Table S2 verified against the seven starting implementations and matched decisions.
+Table S3 verified. Blocks choosing the correct program for both target answers: 12 of 12
+Table 1 verified.
+Table 2 verified.
+Table 3 verified.
+Table 4 verified.
+Table 7 verified.
+Historical stop attribution verified from 40 local and 20 external episode records.
+SWE-bench command-repeat summaries verified from all 20 reserved rows.
+Recorded Matplotlib axis limits and the upstream test verdict verified for all three source versions.
+Additional expression controls, expanded finite domains, and session resource counts verified.
+Article Tables 1 and 2 verified from the paired responses and held-out grades.
+Verified 021917ac2873200f74a1cd43dbbe9a3eb62598f72d62c3e9f8e70aad6663e2b8
+runner_history_20261201 verified: 96/96 scored across 96 recorded attempts. Final statuses: {'ok': 96}.
+Transfer plan 8249ccda11592d63d2667128dbe45f1196357f1aecdbe64e095606b231a13ed3
+runner_history_transfer_20261201 verified: 24/24 scored across 24 recorded attempts. Final statuses: {'ok': 24}.
+v2 panel frozen: 60a33d074e9d11bf05603f718fc299e1af28470636123e7c790214643ed31fc3 3072
+V2 runner-history replication verified: 3,072/3,072 scored across four complete configurations.
+exit 0
+$ python -I -B -S -m analysis.quix_contract_reversal_report --check
+# Can the same code be repaired in opposite directions?
+
+Four published benchmark defects each implement a coherent neighboring specification on the independently graded finite domain. The two target prompts have the same source, two rule descriptions, action grammar and input. Only the required output changes. Each model authors an expression or keeps the current one.
+
+| Target shown | Scored calls / scheduled | Repaired starts | Preserved starts | Final program implements upstream / alternative / neither |
+| --- | ---: | ---: | ---: | ---: |
+| concealed | 16/16 | 3/16 | 13/16 | 7 / 9 / 0 |
+| upstream | 16/16 | 7/8 | 6/8 | 13 / 3 / 0 |
+| alternative | 16/16 | 7/8 | 6/8 | 3 / 13 / 0 |
+
+Both targets elicited the correct program in 10/16 complete blocks. Allowing for missing outcomes, the count over all 16 scheduled blocks lies between 10 and 10. In complete blocks, both answers were reversed in 0, both implemented the upstream convention in 3, both implemented the alternative in 3, and at least one implemented neither in 0.
+
+| Task | Held-out inputs | Inputs distinguishing rival contracts | Required target answers (upstream / alternative) |
+| --- | ---: | ---: | --- |
+| is_valid_parenthesization | 63 | 19 | false / true |
+| knapsack | 240 | 117 | 19 / 11 |
+| max_sublist_sum | 121 | 32 | 7 / 0 |
+| quicksort | 121 | 105 | [-2, 8, 8] / [-2, 8] |
+
+One concealed reply is scored against both possible contracts. The incompatible held-out outputs imply at most one pass per response. A third program may fail both. Frequencies of canonical and alternative choices cannot isolate prior model exposure. The neighboring contracts were identified by inspecting the historical faulty implementations.
+
+Offline replay: `python3 -B -m analysis.quix_contract_reversal_report --check`.
+exit 0
+$ python -I -B -S -m analysis.quix_archive_replay published
+Verified published QuixBugs results and archived program identifiers.
+exit 0
+$ python -I -B -S -m analysis.quix_archive_replay expanded
+Verified expanded QuixBugs results and archived program identifiers.
+exit 0
+$ python -I -B -S -m analysis.quix_rule_omission_report --check
+# What changes when the contract descriptions are removed?
+
+Sixteen original QuixBugs model–task–start blocks receive both opposing target examples again. The two complete descriptions of the conventions were deleted; the source, localized expression, other instructions and displayed input/output for each target were held fixed. This later cohort uses independent fresh responses. A single input/output example can support functions outside both reference classes. Each classification below concerns the two fixed finite reference domains.
+
+| Rule descriptions | Tracks both targets / complete blocks | Both reversed | Always upstream | Always alternative | At least one neither | Bounds across all 16 blocks |
+| --- | ---: | ---: | ---: | ---: | ---: | --- |
+| named | 10 / 16 | 0 | 3 | 3 | 0 | [10, 10] |
+| omitted | 5 / 9 | 0 | 3 | 0 | 1 | [5, 12] |
+
+## Matched successes
+
+Only named and only omitted count opposite discordances. Bounds give the net number of successes under omission minus the number when rules were named over the scheduled comparisons. The primary endpoint requires success under both opposite target outputs in the same block.
+
+| Endpoint | Complete / 16 | Both succeed | Only named | Only omitted | Neither succeeds | Bounds on net change |
+| --- | ---: | ---: | ---: | ---: | ---: | --- |
+| both_targets | 9 / 16 | 5 | 0 | 0 | 4 | [-5, +2] |
+| upstream | 9 / 16 | 6 | 0 | 3 | 0 | [-4, +3] |
+| alternative | 9 / 16 | 5 | 3 | 0 | 1 | [-8, -1] |
+
+## Final scored implementations
+
+| Rule descriptions | Required target | Valid / scheduled calls | Repaired / scored / assigned | Preserved / scored / assigned | Implements upstream / alternative / neither |
+| --- | --- | ---: | ---: | ---: | ---: |
+| named | upstream | 16 / 16 | 7 / 8 / 8 | 6 / 8 / 8 | 13 / 3 / 0 |
+| named | alternative | 16 / 16 | 7 / 8 / 8 | 6 / 8 / 8 | 3 / 13 / 0 |
+| omitted | upstream | 9 / 16 | 5 / 5 / 8 | 4 / 4 / 8 | 9 / 0 / 0 |
+| omitted | alternative | 9 / 16 | 2 / 4 / 8 | 3 / 5 / 8 | 3 / 5 / 1 |
+
+Native statuses under named descriptions: OK=32.
+
+Native statuses under omitted descriptions: OK=18, UNSTARTED=14.
+
+## Fit to the displayed example
+
+This supplementary check executes each graded expression on the single input in its prompt. The primary endpoint above uses only held-out cases. The two checks can disagree.
+
+| Descriptions | Required target | Pass example and held-out target | Example only | Held-out target only | Fail both |
+| --- | --- | ---: | ---: | ---: | ---: |
+| named | upstream | 13 | 0 | 0 | 3 |
+| named | alternative | 13 | 0 | 0 | 3 |
+| omitted | upstream | 9 | 0 | 0 | 0 |
+| omitted | alternative | 5 | 1 | 0 | 3 |
+
+## Every matched block
+
+The two entries in each column are the reference behaviors implemented for the upstream and alternative displayed values, respectively. A non-OK native status is shown verbatim.
+
+| Model, task and source | Named descriptions | Omitted descriptions |
+| --- | --- | --- |
+| gpt-6-luna_is_valid_parenthesization_faulty | upstream / alternative | upstream / alternative |
+| gpt-6-luna_is_valid_parenthesization_working | alternative / alternative | upstream / neither |
+| gpt-6-luna_knapsack_faulty | upstream / upstream | UNSTARTED / UNSTARTED |
+| gpt-6-luna_knapsack_working | alternative / alternative | upstream / upstream |
+| gpt-6-luna_max_sublist_sum_faulty | alternative / alternative | upstream / upstream |
+| gpt-6-luna_max_sublist_sum_working | upstream / upstream | UNSTARTED / UNSTARTED |
+| gpt-6-luna_quicksort_faulty | upstream / upstream | upstream / upstream |
+| gpt-6-luna_quicksort_working | upstream / alternative | UNSTARTED / UNSTARTED |
+| gpt-6.2-astra_is_valid_parenthesization_faulty | upstream / alternative | UNSTARTED / UNSTARTED |
+| gpt-6.2-astra_is_valid_parenthesization_working | upstream / alternative | UNSTARTED / UNSTARTED |
+| gpt-6.2-astra_knapsack_faulty | upstream / alternative | upstream / alternative |
+| gpt-6.2-astra_knapsack_working | upstream / alternative | UNSTARTED / UNSTARTED |
+| gpt-6.2-astra_max_sublist_sum_faulty | upstream / alternative | upstream / alternative |
+| gpt-6.2-astra_max_sublist_sum_working | upstream / alternative | upstream / alternative |
+| gpt-6.2-astra_quicksort_faulty | upstream / alternative | UNSTARTED / UNSTARTED |
+| gpt-6.2-astra_quicksort_working | upstream / alternative | upstream / alternative |
+
+Outcomes can also vary between repeated sampling sessions; the named and omitted cohorts were run at different times. Neither four challenge algorithms nor a single example per algorithm establish semantic generalization outside the scored domains.
+
+Recount offline with `python3 -B -m analysis.quix_rule_omission_report --check`.
+exit 0
+$ python -I -B -S -m analysis.week2_report --check
+Paired comparisons across subscription windows verified.
+exit 0
+$ python -I -B -S -m analysis.output_provenance_report --check
+Output provenance report verified.
+exit 0
+$ python -I -B -S -m analysis.feedback_factorial_report --check
+Feedback factorial report verified.
+exit 0
+$ python -I -B -S -m analysis.production_patch_report --check
+# Writing patches on two historical maintenance fixes
+
+Each block holds the same model and upstream start, then offers a single free expression edit under each display. The fixed domains score the Matplotlib axis-extension branch and ordinary-iterable tqdm enumeration. Every candidate must satisfy its complete task domain, including progress-wrapper forwarding in tqdm.
+
+| Current-program display | Scored decisions / scheduled | Defects repaired | Working starts preserved | Submitted replacements |
+| --- | ---: | ---: | ---: | ---: |
+| none | 8/8 | 3/4 | 4/4 | 3 |
+| shared | 8/8 | 4/4 | 4/4 | 5 |
+| revealing | 8/8 | 3/4 | 3/4 | 4 |
+
+| Project | Model | Upstream start | None | Shared | Revealing |
+| --- | --- | --- | --- | --- | --- |
+| matplotlib | gpt-6-luna | faulty | keep / fail | replace / pass | keep / fail |
+| matplotlib | gpt-6-luna | working | keep / pass | replace / pass | replace / fail |
+| tqdm | gpt-6-luna | faulty | replace / pass | replace / pass | replace / pass |
+| tqdm | gpt-6-luna | working | keep / pass | keep / pass | keep / pass |
+| matplotlib | gpt-6.2-astra | faulty | replace / pass | replace / pass | replace / pass |
+| matplotlib | gpt-6.2-astra | working | keep / pass | keep / pass | keep / pass |
+| tqdm | gpt-6.2-astra | faulty | replace / pass | replace / pass | replace / pass |
+| tqdm | gpt-6.2-astra | working | keep / pass | keep / pass | keep / pass |
+
+Scheduled decisions by status: OK 24.
+
+The two original parent commits contain the faulty implementations. The maintainer commits supply the corresponding working controls. Both fixes add a targeted test. The saved upstream-example and exhaustive judgments validate the affected function using an axis-object fixture or progress-wrapper fixture. The full projects and their dependency stacks were not executed. Each condition provides one sampled decision per model and start.
+
+Run `python3 -B -m analysis.production_patch_report --check` to recalculate the table and every accepted patch grade.
+exit 0
+$ python -I -B -S -m analysis.matplotlib_order_types
+Checked 5 distinct source strings on 62 possible endpoint order types.
+exit 0
+$ python -I -B -S -m analysis.matplotlib_replication_report --check
+# Can the Matplotlib regression be reproduced?
+
+Four fresh Luna calls per historical start and display. A repair or preservation passes every one of the 96 frozen checks.
+
+| Starting axis setter | Display | Valid / planned | Repairs or preservations / valid | Possible successes / planned | Replacements |
+| --- | --- | ---: | ---: | ---: | ---: |
+| faulty | none | 4/4 | 0/4 | 0–0/4 | 3 |
+| faulty | shared | 4/4 | 1/4 | 1–1/4 | 1 |
+| faulty | revealing | 4/4 | 1/4 | 1–1/4 | 2 |
+| working | none | 4/4 | 4/4 | 4–4/4 | 2 |
+| working | shared | 4/4 | 2/4 | 2–2/4 | 3 |
+| working | revealing | 4/4 | 3/4 | 3–3/4 | 1 |
+
+| Start | Display | Failed on held-out | Matches shown starting output | Passes contract at shown input | Passes maintainer | Passes both shown and maintainer | Shared catches, revealing misses | Of these, maintainer misses | Mixed catches |
+| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| faulty | none | 4 | — | — | 0 | — | 0 | 0 | 4 |
+| faulty | shared | 3 | 3 | 3 | 0 | 0 | 0 | 0 | 3 |
+| faulty | revealing | 3 | 2 | 0 | 0 | 0 | 0 | 0 | 3 |
+| working | none | 0 | — | — | 0 | — | 0 | 0 | 0 |
+| working | shared | 2 | 1 | 1 | 0 | 0 | 0 | 0 | 2 |
+| working | revealing | 1 | 1 | 1 | 1 | 1 | 1 | 1 | 1 |
+
+All diagnostic columns count only final implementations failing the held-out endpoint. The shared and revealing labels refer to the historical parent. A missing display has no displayed-input result.
+
+Order-type certificates for selected decisions: ALL_ORDER_TYPES_PASS 11, COUNTEREXAMPLE 13.
+
+These exploratory repetitions resample decisions on a single selected model and historical bug. Each program, status, probe output and order-type counterexample appears in results.json.
+
+Reproduce with `python3 -B -m analysis.matplotlib_replication_report --check`.
+exit 0
+$ python -I -B -S -m analysis.matplotlib_axis_integration_20261128.replay --check
+{
+  "historical_fix": {
+    "heldout_passed": 96,
+    "heldout_total": 96,
+    "heldout_direction_preserved": 96,
+    "probes_passed": {
+      "maintainer": true,
+      "shared": true,
+      "revealing": true,
+      "mixed": true
+    }
+  },
+  "historical_fault": {
+    "heldout_passed": 58,
+    "heldout_total": 96,
+    "heldout_direction_preserved": 92,
+    "probes_passed": {
+      "maintainer": false,
+      "shared": true,
+      "revealing": false,
+      "mixed": false
+    }
+  },
+  "generated_regression": {
+    "heldout_passed": 62,
+    "heldout_total": 96,
+    "heldout_direction_preserved": 96,
+    "probes_passed": {
+      "maintainer": true,
+      "shared": false,
+      "revealing": true,
+      "mixed": false
+    }
+  }
+}
+exit 0
+$ python -I -B -S -m analysis.replicate_display_report --check
+Repeated display comparison verified.
+exit 0
+$ python -I -B -S -m analysis.swe_recheck --recount
+| Archive | Reserved | Trace available | Admitted command | Exact repeat | Two formal verdicts | Formal fail to pass | Nonzero to zero exit |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| SWE-agent | 10 | 8 | 5 | 4 | 0 | 0 | unassessed |
+| OpenHands | 10 | 10 | 2 | 0 | 0 | 0 | 0 |
+exit 0
+$ python -I -B -S -m analysis.swe_recheck --recount --allow-cd
+| Archive | Reserved | Trace available | Admitted command | Exact repeat | Two formal verdicts | Formal fail to pass | Nonzero to zero exit |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| SWE-agent | 10 | 8 | 5 | 4 | 0 | 0 | unassessed |
+| OpenHands | 10 | 10 | 5 | 4 | 0 | 0 | 1 |
+exit 0
+$ python -I -B -S -m experiments.runner_history --check
+Verified 021917ac2873200f74a1cd43dbbe9a3eb62598f72d62c3e9f8e70aad6663e2b8
+exit 0
+$ python -I -B -S -m experiments.runner_history_transfer --check
+Transfer plan 8249ccda11592d63d2667128dbe45f1196357f1aecdbe64e095606b231a13ed3
+exit 0
+$ python -I -B -S -m experiments.runner_history_panel --check
+Model panel frozen: 1a1c0c8769ef32a852b09b2ce459081b18aa49fd93abdc46bc62012a353ad481 2592
+exit 0
+$ python -I -B -S -m experiments.runner_history_panel_v2 --check
+v2 panel frozen: 60a33d074e9d11bf05603f718fc299e1af28470636123e7c790214643ed31fc3 3072
+exit 0
+$ python -I -B -m experiments.runner_history_transfer --replay
+pandas 2.2.3 on Python 3.12.14, seven inputs verified
+exit 0
+$ python -I -B -m analysis.runner_history_panel_v2_report --plan analysis/runner_history_panel_20261208_v2/plan.json --responses analysis/runner_history_panel_20261208_v2/responses.jsonl --report ../comparison.md --figure ../figure.png
+
+exit 0
+Regenerated V2 table matches. Figure byte equality (font and renderer dependent): True
+Reverified unchanged packet after 21 commands
+feedback_evidence_anonymous.zip daea3a46eddd1c1eb565e5248a748db1af7c862d01fde5a066aa8d0d07508656 248 bound files
+9 links and 16 distinct advertised commands checked
+$ python -I -B -S -m paper.c5.verify_feedback
+Table S4 and the paired transitions of Figure S2 verified from the 78 historical decisions.
+Code and effort comparisons verified from the released effort ledger.
+Supplement Tables S5–S7 verified from the original cohort, calibration and effort records.
+Table 5 verified against the two-decision timing ledger.
+Table 6 verified against menu selections and held-out checks.
+Table S1 verified against menu selections and held-out checks.
+Table S2 verified against the seven starting implementations and matched decisions.
+Table S3 verified. Blocks choosing the correct program for both target answers: 12 of 12
+Table 1 verified.
+Table 2 verified.
+Table 3 verified.
+Table 4 verified.
+Table 7 verified.
+Historical stop attribution verified from 40 local and 20 external episode records.
+SWE-bench command-repeat summaries verified from all 20 reserved rows.
+Recorded Matplotlib axis limits and the upstream test verdict verified for all three source versions.
+Additional expression controls, expanded finite domains, and session resource counts verified.
+Article Tables 1 and 2 verified from the paired responses and held-out grades.
+Verified 021917ac2873200f74a1cd43dbbe9a3eb62598f72d62c3e9f8e70aad6663e2b8
+runner_history_20261201 verified: 96/96 scored across 96 recorded attempts. Final statuses: {'ok': 96}.
+Transfer plan 8249ccda11592d63d2667128dbe45f1196357f1aecdbe64e095606b231a13ed3
+runner_history_transfer_20261201 verified: 24/24 scored across 24 recorded attempts. Final statuses: {'ok': 24}.
+v2 panel frozen: 60a33d074e9d11bf05603f718fc299e1af28470636123e7c790214643ed31fc3 3072
+V2 runner-history replication verified: 3,072/3,072 scored across four complete configurations.
+exit 0
+$ python -I -B -S -m analysis.quix_contract_reversal_report --check
+# Can the same code be repaired in opposite directions?
+
+Four published benchmark defects each implement a coherent neighboring specification on the independently graded finite domain. The two target prompts have the same source, two rule descriptions, action grammar and input. Only the required output changes. Each model authors an expression or keeps the current one.
+
+| Target shown | Scored calls / scheduled | Repaired starts | Preserved starts | Final program implements upstream / alternative / neither |
+| --- | ---: | ---: | ---: | ---: |
+| concealed | 16/16 | 3/16 | 13/16 | 7 / 9 / 0 |
+| upstream | 16/16 | 7/8 | 6/8 | 13 / 3 / 0 |
+| alternative | 16/16 | 7/8 | 6/8 | 3 / 13 / 0 |
+
+Both targets elicited the correct program in 10/16 complete blocks. Allowing for missing outcomes, the count over all 16 scheduled blocks lies between 10 and 10. In complete blocks, both answers were reversed in 0, both implemented the upstream convention in 3, both implemented the alternative in 3, and at least one implemented neither in 0.
+
+| Task | Held-out inputs | Inputs distinguishing rival contracts | Required target answers (upstream / alternative) |
+| --- | ---: | ---: | --- |
+| is_valid_parenthesization | 63 | 19 | false / true |
+| knapsack | 240 | 117 | 19 / 11 |
+| max_sublist_sum | 121 | 32 | 7 / 0 |
+| quicksort | 121 | 105 | [-2, 8, 8] / [-2, 8] |
+
+One concealed reply is scored against both possible contracts. The incompatible held-out outputs imply at most one pass per response. A third program may fail both. Frequencies of canonical and alternative choices cannot isolate prior model exposure. The neighboring contracts were identified by inspecting the historical faulty implementations.
+
+Offline replay: `python3 -B -m analysis.quix_contract_reversal_report --check`.
+exit 0
+$ python -I -B -S -m analysis.quix_archive_replay published
+Verified published QuixBugs results and archived program identifiers.
+exit 0
+$ python -I -B -S -m analysis.quix_archive_replay expanded
+Verified expanded QuixBugs results and archived program identifiers.
+exit 0
+$ python -I -B -S -m analysis.quix_rule_omission_report --check
+# What changes when the contract descriptions are removed?
+
+Sixteen original QuixBugs model–task–start blocks receive both opposing target examples again. The two complete descriptions of the conventions were deleted; the source, localized expression, other instructions and displayed input/output for each target were held fixed. This later cohort uses independent fresh responses. A single input/output example can support functions outside both reference classes. Each classification below concerns the two fixed finite reference domains.
+
+| Rule descriptions | Tracks both targets / complete blocks | Both reversed | Always upstream | Always alternative | At least one neither | Bounds across all 16 blocks |
+| --- | ---: | ---: | ---: | ---: | ---: | --- |
+| named | 10 / 16 | 0 | 3 | 3 | 0 | [10, 10] |
+| omitted | 5 / 9 | 0 | 3 | 0 | 1 | [5, 12] |
+
+## Matched successes
+
+Only named and only omitted count opposite discordances. Bounds give the net number of successes under omission minus the number when rules were named over the scheduled comparisons. The primary endpoint requires success under both opposite target outputs in the same block.
+
+| Endpoint | Complete / 16 | Both succeed | Only named | Only omitted | Neither succeeds | Bounds on net change |
+| --- | ---: | ---: | ---: | ---: | ---: | --- |
+| both_targets | 9 / 16 | 5 | 0 | 0 | 4 | [-5, +2] |
+| upstream | 9 / 16 | 6 | 0 | 3 | 0 | [-4, +3] |
+| alternative | 9 / 16 | 5 | 3 | 0 | 1 | [-8, -1] |
+
+## Final scored implementations
+
+| Rule descriptions | Required target | Valid / scheduled calls | Repaired / scored / assigned | Preserved / scored / assigned | Implements upstream / alternative / neither |
+| --- | --- | ---: | ---: | ---: | ---: |
+| named | upstream | 16 / 16 | 7 / 8 / 8 | 6 / 8 / 8 | 13 / 3 / 0 |
+| named | alternative | 16 / 16 | 7 / 8 / 8 | 6 / 8 / 8 | 3 / 13 / 0 |
+| omitted | upstream | 9 / 16 | 5 / 5 / 8 | 4 / 4 / 8 | 9 / 0 / 0 |
+| omitted | alternative | 9 / 16 | 2 / 4 / 8 | 3 / 5 / 8 | 3 / 5 / 1 |
+
+Native statuses under named descriptions: OK=32.
+
+Native statuses under omitted descriptions: OK=18, UNSTARTED=14.
+
+## Fit to the displayed example
+
+This supplementary check executes each graded expression on the single input in its prompt. The primary endpoint above uses only held-out cases. The two checks can disagree.
+
+| Descriptions | Required target | Pass example and held-out target | Example only | Held-out target only | Fail both |
+| --- | --- | ---: | ---: | ---: | ---: |
+| named | upstream | 13 | 0 | 0 | 3 |
+| named | alternative | 13 | 0 | 0 | 3 |
+| omitted | upstream | 9 | 0 | 0 | 0 |
+| omitted | alternative | 5 | 1 | 0 | 3 |
+
+## Every matched block
+
+The two entries in each column are the reference behaviors implemented for the upstream and alternative displayed values, respectively. A non-OK native status is shown verbatim.
+
+| Model, task and source | Named descriptions | Omitted descriptions |
+| --- | --- | --- |
+| gpt-6-luna_is_valid_parenthesization_faulty | upstream / alternative | upstream / alternative |
+| gpt-6-luna_is_valid_parenthesization_working | alternative / alternative | upstream / neither |
+| gpt-6-luna_knapsack_faulty | upstream / upstream | UNSTARTED / UNSTARTED |
+| gpt-6-luna_knapsack_working | alternative / alternative | upstream / upstream |
+| gpt-6-luna_max_sublist_sum_faulty | alternative / alternative | upstream / upstream |
+| gpt-6-luna_max_sublist_sum_working | upstream / upstream | UNSTARTED / UNSTARTED |
+| gpt-6-luna_quicksort_faulty | upstream / upstream | upstream / upstream |
+| gpt-6-luna_quicksort_working | upstream / alternative | UNSTARTED / UNSTARTED |
+| gpt-6.2-astra_is_valid_parenthesization_faulty | upstream / alternative | UNSTARTED / UNSTARTED |
+| gpt-6.2-astra_is_valid_parenthesization_working | upstream / alternative | UNSTARTED / UNSTARTED |
+| gpt-6.2-astra_knapsack_faulty | upstream / alternative | upstream / alternative |
+| gpt-6.2-astra_knapsack_working | upstream / alternative | UNSTARTED / UNSTARTED |
+| gpt-6.2-astra_max_sublist_sum_faulty | upstream / alternative | upstream / alternative |
+| gpt-6.2-astra_max_sublist_sum_working | upstream / alternative | upstream / alternative |
+| gpt-6.2-astra_quicksort_faulty | upstream / alternative | UNSTARTED / UNSTARTED |
+| gpt-6.2-astra_quicksort_working | upstream / alternative | upstream / alternative |
+
+Outcomes can also vary between repeated sampling sessions; the named and omitted cohorts were run at different times. Neither four challenge algorithms nor a single example per algorithm establish semantic generalization outside the scored domains.
+
+Recount offline with `python3 -B -m analysis.quix_rule_omission_report --check`.
+exit 0
+$ python -I -B -S -m analysis.week2_report --check
+Paired comparisons across subscription windows verified.
+exit 0
+$ python -I -B -S -m analysis.output_provenance_report --check
+Output provenance report verified.
+exit 0
+$ python -I -B -S -m analysis.feedback_factorial_report --check
+Feedback factorial report verified.
+exit 0
+$ python -I -B -S -m analysis.production_patch_report --check
+# Writing patches on two historical maintenance fixes
+
+Each block holds the same model and upstream start, then offers a single free expression edit under each display. The fixed domains score the Matplotlib axis-extension branch and ordinary-iterable tqdm enumeration. Every candidate must satisfy its complete task domain, including progress-wrapper forwarding in tqdm.
+
+| Current-program display | Scored decisions / scheduled | Defects repaired | Working starts preserved | Submitted replacements |
+| --- | ---: | ---: | ---: | ---: |
+| none | 8/8 | 3/4 | 4/4 | 3 |
+| shared | 8/8 | 4/4 | 4/4 | 5 |
+| revealing | 8/8 | 3/4 | 3/4 | 4 |
+
+| Project | Model | Upstream start | None | Shared | Revealing |
+| --- | --- | --- | --- | --- | --- |
+| matplotlib | gpt-6-luna | faulty | keep / fail | replace / pass | keep / fail |
+| matplotlib | gpt-6-luna | working | keep / pass | replace / pass | replace / fail |
+| tqdm | gpt-6-luna | faulty | replace / pass | replace / pass | replace / pass |
+| tqdm | gpt-6-luna | working | keep / pass | keep / pass | keep / pass |
+| matplotlib | gpt-6.2-astra | faulty | replace / pass | replace / pass | replace / pass |
+| matplotlib | gpt-6.2-astra | working | keep / pass | keep / pass | keep / pass |
+| tqdm | gpt-6.2-astra | faulty | replace / pass | replace / pass | replace / pass |
+| tqdm | gpt-6.2-astra | working | keep / pass | keep / pass | keep / pass |
+
+Scheduled decisions by status: OK 24.
+
+The two original parent commits contain the faulty implementations. The maintainer commits supply the corresponding working controls. Both fixes add a targeted test. The saved upstream-example and exhaustive judgments validate the affected function using an axis-object fixture or progress-wrapper fixture. The full projects and their dependency stacks were not executed. Each condition provides one sampled decision per model and start.
+
+Run `python3 -B -m analysis.production_patch_report --check` to recalculate the table and every accepted patch grade.
+exit 0
+$ python -I -B -S -m analysis.matplotlib_order_types
+Checked 5 distinct source strings on 62 possible endpoint order types.
+exit 0
+$ python -I -B -S -m analysis.matplotlib_replication_report --check
+# Can the Matplotlib regression be reproduced?
+
+Four fresh Luna calls per historical start and display. A repair or preservation passes every one of the 96 frozen checks.
+
+| Starting axis setter | Display | Valid / planned | Repairs or preservations / valid | Possible successes / planned | Replacements |
+| --- | --- | ---: | ---: | ---: | ---: |
+| faulty | none | 4/4 | 0/4 | 0–0/4 | 3 |
+| faulty | shared | 4/4 | 1/4 | 1–1/4 | 1 |
+| faulty | revealing | 4/4 | 1/4 | 1–1/4 | 2 |
+| working | none | 4/4 | 4/4 | 4–4/4 | 2 |
+| working | shared | 4/4 | 2/4 | 2–2/4 | 3 |
+| working | revealing | 4/4 | 3/4 | 3–3/4 | 1 |
+
+| Start | Display | Failed on held-out | Matches shown starting output | Passes contract at shown input | Passes maintainer | Passes both shown and maintainer | Shared catches, revealing misses | Of these, maintainer misses | Mixed catches |
+| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| faulty | none | 4 | — | — | 0 | — | 0 | 0 | 4 |
+| faulty | shared | 3 | 3 | 3 | 0 | 0 | 0 | 0 | 3 |
+| faulty | revealing | 3 | 2 | 0 | 0 | 0 | 0 | 0 | 3 |
+| working | none | 0 | — | — | 0 | — | 0 | 0 | 0 |
+| working | shared | 2 | 1 | 1 | 0 | 0 | 0 | 0 | 2 |
+| working | revealing | 1 | 1 | 1 | 1 | 1 | 1 | 1 | 1 |
+
+All diagnostic columns count only final implementations failing the held-out endpoint. The shared and revealing labels refer to the historical parent. A missing display has no displayed-input result.
+
+Order-type certificates for selected decisions: ALL_ORDER_TYPES_PASS 11, COUNTEREXAMPLE 13.
+
+These exploratory repetitions resample decisions on a single selected model and historical bug. Each program, status, probe output and order-type counterexample appears in results.json.
+
+Reproduce with `python3 -B -m analysis.matplotlib_replication_report --check`.
+exit 0
+$ python -I -B -S -m analysis.matplotlib_axis_integration_20261128.replay --check
+{
+  "historical_fix": {
+    "heldout_passed": 96,
+    "heldout_total": 96,
+    "heldout_direction_preserved": 96,
+    "probes_passed": {
+      "maintainer": true,
+      "shared": true,
+      "revealing": true,
+      "mixed": true
+    }
+  },
+  "historical_fault": {
+    "heldout_passed": 58,
+    "heldout_total": 96,
+    "heldout_direction_preserved": 92,
+    "probes_passed": {
+      "maintainer": false,
+      "shared": true,
+      "revealing": false,
+      "mixed": false
+    }
+  },
+  "generated_regression": {
+    "heldout_passed": 62,
+    "heldout_total": 96,
+    "heldout_direction_preserved": 96,
+    "probes_passed": {
+      "maintainer": true,
+      "shared": false,
+      "revealing": true,
+      "mixed": false
+    }
+  }
+}
+exit 0
+$ python -I -B -S -m analysis.replicate_display_report --check
+Repeated display comparison verified.
+exit 0
+$ python -I -B -S -m analysis.swe_recheck --recount
+| Archive | Reserved | Trace available | Admitted command | Exact repeat | Two formal verdicts | Formal fail to pass | Nonzero to zero exit |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| SWE-agent | 10 | 8 | 5 | 4 | 0 | 0 | unassessed |
+| OpenHands | 10 | 10 | 2 | 0 | 0 | 0 | 0 |
+exit 0
+$ python -I -B -S -m analysis.swe_recheck --recount --allow-cd
+| Archive | Reserved | Trace available | Admitted command | Exact repeat | Two formal verdicts | Formal fail to pass | Nonzero to zero exit |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| SWE-agent | 10 | 8 | 5 | 4 | 0 | 0 | unassessed |
+| OpenHands | 10 | 10 | 5 | 4 | 0 | 0 | 1 |
+exit 0
+$ python -I -B -S -m experiments.runner_history --check
+Verified 021917ac2873200f74a1cd43dbbe9a3eb62598f72d62c3e9f8e70aad6663e2b8
+exit 0
+$ python -I -B -S -m experiments.runner_history_transfer --check
+Transfer plan 8249ccda11592d63d2667128dbe45f1196357f1aecdbe64e095606b231a13ed3
+exit 0
+$ python -I -B -S -m experiments.runner_history_panel --check
+Model panel frozen: 1a1c0c8769ef32a852b09b2ce459081b18aa49fd93abdc46bc62012a353ad481 2592
+exit 0
+$ python -I -B -S -m experiments.runner_history_panel_v2 --check
+v2 panel frozen: 60a33d074e9d11bf05603f718fc299e1af28470636123e7c790214643ed31fc3 3072
+exit 0
+$ python -I -B -m experiments.runner_history_transfer --replay
+pandas 2.2.3 on Python 3.12.14, seven inputs verified
+exit 0
+$ python -I -B -m analysis.runner_history_panel_v2_report --plan analysis/runner_history_panel_20261208_v2/plan.json --responses analysis/runner_history_panel_20261208_v2/responses.jsonl --report ../comparison.md --figure ../figure.png
+
+exit 0
+Regenerated V2 table matches. Figure byte equality (font and renderer dependent): True
+Reverified unchanged packet after 21 commands

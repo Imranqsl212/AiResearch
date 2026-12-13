@@ -1,0 +1,1418 @@
+{
+  "status": "Illustrative planning scenarios only. No empirical pilot or selection of a final sample.",
+  "scenarios_in_order": [
+    "no_reduction",
+    "small",
+    "planning",
+    "larger",
+    "repair_down_2pp",
+    "repair_at_margin",
+    "repair_up_3pp",
+    "independent_arms",
+    "same_visible_draw",
+    "heterogeneous",
+    "one_percent_missing_adverse_bounds",
+    "two_percent_missing_adverse_bounds"
+  ],
+  "parameter_order": [
+    "regression_reduction",
+    "repair_gain",
+    "project_SD",
+    "task_SD",
+    "independent_arm_fraction",
+    "missing_call_probability",
+    "shared_target_draw_fraction"
+  ],
+  "draws_per_scenario": 6000,
+  "synthetic_project_pool_size": 16000,
+  "q": [
+    0.1,
+    0.4,
+    0.5,
+    0.6,
+    0.9
+  ],
+  "seed": 20261213,
+  "noninferiority_margin": 0.05,
+  "tasks_per_project": 4,
+  "budget": {
+    "15": {
+      "tasks": 60,
+      "primary_calls": 4800,
+      "with_A_and_C_same_grid": 14400,
+      "max_if_every_C_asks": 19200,
+      "primary_serial_hours_if_60s": 80.0
+    },
+    "20": {
+      "tasks": 80,
+      "primary_calls": 6400,
+      "with_A_and_C_same_grid": 19200,
+      "max_if_every_C_asks": 25600,
+      "primary_serial_hours_if_60s": 106.67
+    },
+    "25": {
+      "tasks": 100,
+      "primary_calls": 8000,
+      "with_A_and_C_same_grid": 24000,
+      "max_if_every_C_asks": 32000,
+      "primary_serial_hours_if_60s": 133.33
+    },
+    "30": {
+      "tasks": 120,
+      "primary_calls": 9600,
+      "with_A_and_C_same_grid": 28800,
+      "max_if_every_C_asks": 38400,
+      "primary_serial_hours_if_60s": 160.0
+    },
+    "45": {
+      "tasks": 180,
+      "primary_calls": 14400,
+      "with_A_and_C_same_grid": 43200,
+      "max_if_every_C_asks": 57600,
+      "primary_serial_hours_if_60s": 240.0
+    },
+    "60": {
+      "tasks": 240,
+      "primary_calls": 19200,
+      "with_A_and_C_same_grid": 57600,
+      "max_if_every_C_asks": 76800,
+      "primary_serial_hours_if_60s": 320.0
+    },
+    "90": {
+      "tasks": 360,
+      "primary_calls": 28800,
+      "with_A_and_C_same_grid": 86400,
+      "max_if_every_C_asks": 115200,
+      "primary_serial_hours_if_60s": 480.0
+    },
+    "120": {
+      "tasks": 480,
+      "primary_calls": 38400,
+      "with_A_and_C_same_grid": 115200,
+      "max_if_every_C_asks": 153600,
+      "primary_serial_hours_if_60s": 640.0
+    }
+  },
+  "runs": {
+    "no_reduction": {
+      "seed": 20261213,
+      "parameters": [
+        0,
+        0,
+        0.04,
+        0.04,
+        0.5,
+        0,
+        0
+      ],
+      "pool_means_pp": [
+        -0.0675,
+        0.0101
+      ],
+      "project_SD_pp": [
+        8.0995,
+        7.9955
+      ],
+      "sizes": {
+        "15": {
+          "reduction_rejections": 142,
+          "repair_NI_rejections": 3757,
+          "joint_rejections": 84,
+          "joint_frequency": 0.014,
+          "joint_and_estimated_reduction_at_least_5pp": 29,
+          "mean_halfwidth_pp": [
+            4.399,
+            4.339
+          ]
+        },
+        "20": {
+          "reduction_rejections": 142,
+          "repair_NI_rejections": 4593,
+          "joint_rejections": 98,
+          "joint_frequency": 0.01633,
+          "joint_and_estimated_reduction_at_least_5pp": 12,
+          "mean_halfwidth_pp": [
+            3.741,
+            3.678
+          ]
+        },
+        "25": {
+          "reduction_rejections": 129,
+          "repair_NI_rejections": 5145,
+          "joint_rejections": 106,
+          "joint_frequency": 0.01767,
+          "joint_and_estimated_reduction_at_least_5pp": 1,
+          "mean_halfwidth_pp": [
+            3.308,
+            3.252
+          ]
+        },
+        "30": {
+          "reduction_rejections": 146,
+          "repair_NI_rejections": 5505,
+          "joint_rejections": 133,
+          "joint_frequency": 0.02217,
+          "joint_and_estimated_reduction_at_least_5pp": 0,
+          "mean_halfwidth_pp": [
+            2.996,
+            2.951
+          ]
+        },
+        "45": {
+          "reduction_rejections": 131,
+          "repair_NI_rejections": 5894,
+          "joint_rejections": 130,
+          "joint_frequency": 0.02167,
+          "joint_and_estimated_reduction_at_least_5pp": 0,
+          "mean_halfwidth_pp": [
+            2.417,
+            2.387
+          ]
+        },
+        "60": {
+          "reduction_rejections": 136,
+          "repair_NI_rejections": 5989,
+          "joint_rejections": 136,
+          "joint_frequency": 0.02267,
+          "joint_and_estimated_reduction_at_least_5pp": 0,
+          "mean_halfwidth_pp": [
+            2.084,
+            2.056
+          ]
+        },
+        "90": {
+          "reduction_rejections": 115,
+          "repair_NI_rejections": 6000,
+          "joint_rejections": 115,
+          "joint_frequency": 0.01917,
+          "joint_and_estimated_reduction_at_least_5pp": 0,
+          "mean_halfwidth_pp": [
+            1.692,
+            1.671
+          ]
+        },
+        "120": {
+          "reduction_rejections": 124,
+          "repair_NI_rejections": 6000,
+          "joint_rejections": 124,
+          "joint_frequency": 0.02067,
+          "joint_and_estimated_reduction_at_least_5pp": 0,
+          "mean_halfwidth_pp": [
+            1.462,
+            1.444
+          ]
+        }
+      }
+    },
+    "small": {
+      "seed": 20261214,
+      "parameters": [
+        0.02,
+        0,
+        0.04,
+        0.04,
+        0.5,
+        0,
+        0
+      ],
+      "pool_means_pp": [
+        1.9439,
+        0.0296
+      ],
+      "project_SD_pp": [
+        8.0685,
+        8.0446
+      ],
+      "sizes": {
+        "15": {
+          "reduction_rejections": 817,
+          "repair_NI_rejections": 3729,
+          "joint_rejections": 493,
+          "joint_frequency": 0.08217,
+          "joint_and_estimated_reduction_at_least_5pp": 251,
+          "mean_halfwidth_pp": [
+            4.398,
+            4.387
+          ]
+        },
+        "20": {
+          "reduction_rejections": 1033,
+          "repair_NI_rejections": 4541,
+          "joint_rejections": 768,
+          "joint_frequency": 0.128,
+          "joint_and_estimated_reduction_at_least_5pp": 204,
+          "mean_halfwidth_pp": [
+            3.737,
+            3.717
+          ]
+        },
+        "25": {
+          "reduction_rejections": 1220,
+          "repair_NI_rejections": 5122,
+          "joint_rejections": 1040,
+          "joint_frequency": 0.17333,
+          "joint_and_estimated_reduction_at_least_5pp": 145,
+          "mean_halfwidth_pp": [
+            3.306,
+            3.292
+          ]
+        },
+        "30": {
+          "reduction_rejections": 1433,
+          "repair_NI_rejections": 5516,
+          "joint_rejections": 1321,
+          "joint_frequency": 0.22017,
+          "joint_and_estimated_reduction_at_least_5pp": 103,
+          "mean_halfwidth_pp": [
+            2.996,
+            2.982
+          ]
+        },
+        "45": {
+          "reduction_rejections": 2095,
+          "repair_NI_rejections": 5913,
+          "joint_rejections": 2065,
+          "joint_frequency": 0.34417,
+          "joint_and_estimated_reduction_at_least_5pp": 32,
+          "mean_halfwidth_pp": [
+            2.416,
+            2.406
+          ]
+        },
+        "60": {
+          "reduction_rejections": 2695,
+          "repair_NI_rejections": 5983,
+          "joint_rejections": 2688,
+          "joint_frequency": 0.448,
+          "joint_and_estimated_reduction_at_least_5pp": 11,
+          "mean_halfwidth_pp": [
+            2.081,
+            2.07
+          ]
+        },
+        "90": {
+          "reduction_rejections": 3719,
+          "repair_NI_rejections": 6000,
+          "joint_rejections": 3719,
+          "joint_frequency": 0.61983,
+          "joint_and_estimated_reduction_at_least_5pp": 1,
+          "mean_halfwidth_pp": [
+            1.687,
+            1.68
+          ]
+        },
+        "120": {
+          "reduction_rejections": 4484,
+          "repair_NI_rejections": 6000,
+          "joint_rejections": 4484,
+          "joint_frequency": 0.74733,
+          "joint_and_estimated_reduction_at_least_5pp": 0,
+          "mean_halfwidth_pp": [
+            1.457,
+            1.451
+          ]
+        }
+      }
+    },
+    "planning": {
+      "seed": 20261215,
+      "parameters": [
+        0.05,
+        0,
+        0.04,
+        0.04,
+        0.5,
+        0,
+        0
+      ],
+      "pool_means_pp": [
+        4.9969,
+        -0.0713
+      ],
+      "project_SD_pp": [
+        8.0298,
+        8.0577
+      ],
+      "sizes": {
+        "15": {
+          "reduction_rejections": 3674,
+          "repair_NI_rejections": 3571,
+          "joint_rejections": 2191,
+          "joint_frequency": 0.36517,
+          "joint_and_estimated_reduction_at_least_5pp": 1737,
+          "mean_halfwidth_pp": [
+            4.39,
+            4.391
+          ]
+        },
+        "20": {
+          "reduction_rejections": 4542,
+          "repair_NI_rejections": 4408,
+          "joint_rejections": 3331,
+          "joint_frequency": 0.55517,
+          "joint_and_estimated_reduction_at_least_5pp": 2193,
+          "mean_halfwidth_pp": [
+            3.727,
+            3.732
+          ]
+        },
+        "25": {
+          "reduction_rejections": 5098,
+          "repair_NI_rejections": 5016,
+          "joint_rejections": 4253,
+          "joint_frequency": 0.70883,
+          "joint_and_estimated_reduction_at_least_5pp": 2495,
+          "mean_halfwidth_pp": [
+            3.29,
+            3.299
+          ]
+        },
+        "30": {
+          "reduction_rejections": 5461,
+          "repair_NI_rejections": 5426,
+          "joint_rejections": 4930,
+          "joint_frequency": 0.82167,
+          "joint_and_estimated_reduction_at_least_5pp": 2685,
+          "mean_halfwidth_pp": [
+            2.981,
+            2.989
+          ]
+        },
+        "45": {
+          "reduction_rejections": 5908,
+          "repair_NI_rejections": 5892,
+          "joint_rejections": 5802,
+          "joint_frequency": 0.967,
+          "joint_and_estimated_reduction_at_least_5pp": 2912,
+          "mean_halfwidth_pp": [
+            2.403,
+            2.411
+          ]
+        },
+        "60": {
+          "reduction_rejections": 5983,
+          "repair_NI_rejections": 5979,
+          "joint_rejections": 5963,
+          "joint_frequency": 0.99383,
+          "joint_and_estimated_reduction_at_least_5pp": 2981,
+          "mean_halfwidth_pp": [
+            2.07,
+            2.077
+          ]
+        },
+        "90": {
+          "reduction_rejections": 6000,
+          "repair_NI_rejections": 6000,
+          "joint_rejections": 6000,
+          "joint_frequency": 1.0,
+          "joint_and_estimated_reduction_at_least_5pp": 2969,
+          "mean_halfwidth_pp": [
+            1.679,
+            1.685
+          ]
+        },
+        "120": {
+          "reduction_rejections": 6000,
+          "repair_NI_rejections": 6000,
+          "joint_rejections": 6000,
+          "joint_frequency": 1.0,
+          "joint_and_estimated_reduction_at_least_5pp": 3000,
+          "mean_halfwidth_pp": [
+            1.45,
+            1.454
+          ]
+        }
+      }
+    },
+    "larger": {
+      "seed": 20261216,
+      "parameters": [
+        0.08,
+        0,
+        0.04,
+        0.04,
+        0.5,
+        0,
+        0
+      ],
+      "pool_means_pp": [
+        7.9255,
+        -0.0468
+      ],
+      "project_SD_pp": [
+        8.109,
+        8.0505
+      ],
+      "sizes": {
+        "15": {
+          "reduction_rejections": 5641,
+          "repair_NI_rejections": 3653,
+          "joint_rejections": 3429,
+          "joint_frequency": 0.5715,
+          "joint_and_estimated_reduction_at_least_5pp": 3299,
+          "mean_halfwidth_pp": [
+            4.41,
+            4.391
+          ]
+        },
+        "20": {
+          "reduction_rejections": 5909,
+          "repair_NI_rejections": 4499,
+          "joint_rejections": 4431,
+          "joint_frequency": 0.7385,
+          "joint_and_estimated_reduction_at_least_5pp": 4281,
+          "mean_halfwidth_pp": [
+            3.749,
+            3.722
+          ]
+        },
+        "25": {
+          "reduction_rejections": 5979,
+          "repair_NI_rejections": 5042,
+          "joint_rejections": 5027,
+          "joint_frequency": 0.83783,
+          "joint_and_estimated_reduction_at_least_5pp": 4857,
+          "mean_halfwidth_pp": [
+            3.313,
+            3.291
+          ]
+        },
+        "30": {
+          "reduction_rejections": 5999,
+          "repair_NI_rejections": 5421,
+          "joint_rejections": 5420,
+          "joint_frequency": 0.90333,
+          "joint_and_estimated_reduction_at_least_5pp": 5283,
+          "mean_halfwidth_pp": [
+            3.0,
+            2.979
+          ]
+        },
+        "45": {
+          "reduction_rejections": 6000,
+          "repair_NI_rejections": 5879,
+          "joint_rejections": 5879,
+          "joint_frequency": 0.97983,
+          "joint_and_estimated_reduction_at_least_5pp": 5842,
+          "mean_halfwidth_pp": [
+            2.425,
+            2.401
+          ]
+        },
+        "60": {
+          "reduction_rejections": 6000,
+          "repair_NI_rejections": 5984,
+          "joint_rejections": 5984,
+          "joint_frequency": 0.99733,
+          "joint_and_estimated_reduction_at_least_5pp": 5970,
+          "mean_halfwidth_pp": [
+            2.087,
+            2.068
+          ]
+        },
+        "90": {
+          "reduction_rejections": 6000,
+          "repair_NI_rejections": 6000,
+          "joint_rejections": 6000,
+          "joint_frequency": 1.0,
+          "joint_and_estimated_reduction_at_least_5pp": 6000,
+          "mean_halfwidth_pp": [
+            1.695,
+            1.68
+          ]
+        },
+        "120": {
+          "reduction_rejections": 6000,
+          "repair_NI_rejections": 6000,
+          "joint_rejections": 6000,
+          "joint_frequency": 1.0,
+          "joint_and_estimated_reduction_at_least_5pp": 6000,
+          "mean_halfwidth_pp": [
+            1.464,
+            1.452
+          ]
+        }
+      }
+    },
+    "repair_down_2pp": {
+      "seed": 20261217,
+      "parameters": [
+        0.05,
+        -0.02,
+        0.04,
+        0.04,
+        0.5,
+        0,
+        0
+      ],
+      "pool_means_pp": [
+        5.0495,
+        -2.1078
+      ],
+      "project_SD_pp": [
+        8.0761,
+        8.0068
+      ],
+      "sizes": {
+        "15": {
+          "reduction_rejections": 3678,
+          "repair_NI_rejections": 1537,
+          "joint_rejections": 943,
+          "joint_frequency": 0.15717,
+          "joint_and_estimated_reduction_at_least_5pp": 740,
+          "mean_halfwidth_pp": [
+            4.399,
+            4.355
+          ]
+        },
+        "20": {
+          "reduction_rejections": 4519,
+          "repair_NI_rejections": 2015,
+          "joint_rejections": 1530,
+          "joint_frequency": 0.255,
+          "joint_and_estimated_reduction_at_least_5pp": 1031,
+          "mean_halfwidth_pp": [
+            3.732,
+            3.701
+          ]
+        },
+        "25": {
+          "reduction_rejections": 5106,
+          "repair_NI_rejections": 2421,
+          "joint_rejections": 2073,
+          "joint_frequency": 0.3455,
+          "joint_and_estimated_reduction_at_least_5pp": 1225,
+          "mean_halfwidth_pp": [
+            3.304,
+            3.273
+          ]
+        },
+        "30": {
+          "reduction_rejections": 5438,
+          "repair_NI_rejections": 2881,
+          "joint_rejections": 2626,
+          "joint_frequency": 0.43767,
+          "joint_and_estimated_reduction_at_least_5pp": 1464,
+          "mean_halfwidth_pp": [
+            2.992,
+            2.964
+          ]
+        },
+        "45": {
+          "reduction_rejections": 5909,
+          "repair_NI_rejections": 4004,
+          "joint_rejections": 3949,
+          "joint_frequency": 0.65817,
+          "joint_and_estimated_reduction_at_least_5pp": 2055,
+          "mean_halfwidth_pp": [
+            2.414,
+            2.394
+          ]
+        },
+        "60": {
+          "reduction_rejections": 5979,
+          "repair_NI_rejections": 4715,
+          "joint_rejections": 4698,
+          "joint_frequency": 0.783,
+          "joint_and_estimated_reduction_at_least_5pp": 2426,
+          "mean_halfwidth_pp": [
+            2.077,
+            2.062
+          ]
+        },
+        "90": {
+          "reduction_rejections": 6000,
+          "repair_NI_rejections": 5566,
+          "joint_rejections": 5566,
+          "joint_frequency": 0.92767,
+          "joint_and_estimated_reduction_at_least_5pp": 2881,
+          "mean_halfwidth_pp": [
+            1.687,
+            1.674
+          ]
+        },
+        "120": {
+          "reduction_rejections": 6000,
+          "repair_NI_rejections": 5854,
+          "joint_rejections": 5854,
+          "joint_frequency": 0.97567,
+          "joint_and_estimated_reduction_at_least_5pp": 3088,
+          "mean_halfwidth_pp": [
+            1.457,
+            1.446
+          ]
+        }
+      }
+    },
+    "repair_at_margin": {
+      "seed": 20261218,
+      "parameters": [
+        0.05,
+        -0.05,
+        0.04,
+        0.04,
+        0.5,
+        0,
+        0
+      ],
+      "pool_means_pp": [
+        5.0216,
+        -5.0701
+      ],
+      "project_SD_pp": [
+        7.97,
+        8.0413
+      ],
+      "sizes": {
+        "15": {
+          "reduction_rejections": 3807,
+          "repair_NI_rejections": 125,
+          "joint_rejections": 69,
+          "joint_frequency": 0.0115,
+          "joint_and_estimated_reduction_at_least_5pp": 52,
+          "mean_halfwidth_pp": [
+            4.332,
+            4.387
+          ]
+        },
+        "20": {
+          "reduction_rejections": 4569,
+          "repair_NI_rejections": 142,
+          "joint_rejections": 101,
+          "joint_frequency": 0.01683,
+          "joint_and_estimated_reduction_at_least_5pp": 70,
+          "mean_halfwidth_pp": [
+            3.681,
+            3.721
+          ]
+        },
+        "25": {
+          "reduction_rejections": 5133,
+          "repair_NI_rejections": 142,
+          "joint_rejections": 122,
+          "joint_frequency": 0.02033,
+          "joint_and_estimated_reduction_at_least_5pp": 70,
+          "mean_halfwidth_pp": [
+            3.256,
+            3.292
+          ]
+        },
+        "30": {
+          "reduction_rejections": 5466,
+          "repair_NI_rejections": 130,
+          "joint_rejections": 123,
+          "joint_frequency": 0.0205,
+          "joint_and_estimated_reduction_at_least_5pp": 59,
+          "mean_halfwidth_pp": [
+            2.953,
+            2.98
+          ]
+        },
+        "45": {
+          "reduction_rejections": 5910,
+          "repair_NI_rejections": 130,
+          "joint_rejections": 126,
+          "joint_frequency": 0.021,
+          "joint_and_estimated_reduction_at_least_5pp": 65,
+          "mean_halfwidth_pp": [
+            2.386,
+            2.403
+          ]
+        },
+        "60": {
+          "reduction_rejections": 5989,
+          "repair_NI_rejections": 147,
+          "joint_rejections": 146,
+          "joint_frequency": 0.02433,
+          "joint_and_estimated_reduction_at_least_5pp": 78,
+          "mean_halfwidth_pp": [
+            2.053,
+            2.069
+          ]
+        },
+        "90": {
+          "reduction_rejections": 5999,
+          "repair_NI_rejections": 135,
+          "joint_rejections": 135,
+          "joint_frequency": 0.0225,
+          "joint_and_estimated_reduction_at_least_5pp": 73,
+          "mean_halfwidth_pp": [
+            1.668,
+            1.68
+          ]
+        },
+        "120": {
+          "reduction_rejections": 6000,
+          "repair_NI_rejections": 123,
+          "joint_rejections": 123,
+          "joint_frequency": 0.0205,
+          "joint_and_estimated_reduction_at_least_5pp": 72,
+          "mean_halfwidth_pp": [
+            1.44,
+            1.451
+          ]
+        }
+      }
+    },
+    "repair_up_3pp": {
+      "seed": 20261219,
+      "parameters": [
+        0.05,
+        0.03,
+        0.04,
+        0.04,
+        0.5,
+        0,
+        0
+      ],
+      "pool_means_pp": [
+        4.9002,
+        2.9943
+      ],
+      "project_SD_pp": [
+        8.093,
+        8.1028
+      ],
+      "sizes": {
+        "15": {
+          "reduction_rejections": 3535,
+          "repair_NI_rejections": 5680,
+          "joint_rejections": 3354,
+          "joint_frequency": 0.559,
+          "joint_and_estimated_reduction_at_least_5pp": 2599,
+          "mean_halfwidth_pp": [
+            4.41,
+            4.414
+          ]
+        },
+        "20": {
+          "reduction_rejections": 4382,
+          "repair_NI_rejections": 5921,
+          "joint_rejections": 4326,
+          "joint_frequency": 0.721,
+          "joint_and_estimated_reduction_at_least_5pp": 2761,
+          "mean_halfwidth_pp": [
+            3.736,
+            3.745
+          ]
+        },
+        "25": {
+          "reduction_rejections": 4994,
+          "repair_NI_rejections": 5991,
+          "joint_rejections": 4986,
+          "joint_frequency": 0.831,
+          "joint_and_estimated_reduction_at_least_5pp": 2805,
+          "mean_halfwidth_pp": [
+            3.303,
+            3.31
+          ]
+        },
+        "30": {
+          "reduction_rejections": 5343,
+          "repair_NI_rejections": 5997,
+          "joint_rejections": 5340,
+          "joint_frequency": 0.89,
+          "joint_and_estimated_reduction_at_least_5pp": 2809,
+          "mean_halfwidth_pp": [
+            2.994,
+            3.001
+          ]
+        },
+        "45": {
+          "reduction_rejections": 5876,
+          "repair_NI_rejections": 6000,
+          "joint_rejections": 5876,
+          "joint_frequency": 0.97933,
+          "joint_and_estimated_reduction_at_least_5pp": 2815,
+          "mean_halfwidth_pp": [
+            2.416,
+            2.42
+          ]
+        },
+        "60": {
+          "reduction_rejections": 5976,
+          "repair_NI_rejections": 6000,
+          "joint_rejections": 5976,
+          "joint_frequency": 0.996,
+          "joint_and_estimated_reduction_at_least_5pp": 2771,
+          "mean_halfwidth_pp": [
+            2.081,
+            2.083
+          ]
+        },
+        "90": {
+          "reduction_rejections": 6000,
+          "repair_NI_rejections": 6000,
+          "joint_rejections": 6000,
+          "joint_frequency": 1.0,
+          "joint_and_estimated_reduction_at_least_5pp": 2658,
+          "mean_halfwidth_pp": [
+            1.692,
+            1.692
+          ]
+        },
+        "120": {
+          "reduction_rejections": 6000,
+          "repair_NI_rejections": 6000,
+          "joint_rejections": 6000,
+          "joint_frequency": 1.0,
+          "joint_and_estimated_reduction_at_least_5pp": 2633,
+          "mean_halfwidth_pp": [
+            1.461,
+            1.462
+          ]
+        }
+      }
+    },
+    "independent_arms": {
+      "seed": 20261220,
+      "parameters": [
+        0.05,
+        0,
+        0.04,
+        0.04,
+        1,
+        0,
+        0
+      ],
+      "pool_means_pp": [
+        4.9036,
+        -0.0397
+      ],
+      "project_SD_pp": [
+        9.8644,
+        9.9988
+      ],
+      "sizes": {
+        "15": {
+          "reduction_rejections": 2609,
+          "repair_NI_rejections": 2619,
+          "joint_rejections": 1173,
+          "joint_frequency": 0.1955,
+          "joint_and_estimated_reduction_at_least_5pp": 1077,
+          "mean_halfwidth_pp": [
+            5.369,
+            5.433
+          ]
+        },
+        "20": {
+          "reduction_rejections": 3431,
+          "repair_NI_rejections": 3381,
+          "joint_rejections": 1933,
+          "joint_frequency": 0.32217,
+          "joint_and_estimated_reduction_at_least_5pp": 1627,
+          "mean_halfwidth_pp": [
+            4.552,
+            4.615
+          ]
+        },
+        "25": {
+          "reduction_rejections": 4028,
+          "repair_NI_rejections": 4000,
+          "joint_rejections": 2698,
+          "joint_frequency": 0.44967,
+          "joint_and_estimated_reduction_at_least_5pp": 1979,
+          "mean_halfwidth_pp": [
+            4.031,
+            4.081
+          ]
+        },
+        "30": {
+          "reduction_rejections": 4500,
+          "repair_NI_rejections": 4477,
+          "joint_rejections": 3381,
+          "joint_frequency": 0.5635,
+          "joint_and_estimated_reduction_at_least_5pp": 2185,
+          "mean_halfwidth_pp": [
+            3.652,
+            3.696
+          ]
+        },
+        "45": {
+          "reduction_rejections": 5397,
+          "repair_NI_rejections": 5445,
+          "joint_rejections": 4907,
+          "joint_frequency": 0.81783,
+          "joint_and_estimated_reduction_at_least_5pp": 2638,
+          "mean_halfwidth_pp": [
+            2.949,
+            2.984
+          ]
+        },
+        "60": {
+          "reduction_rejections": 5807,
+          "repair_NI_rejections": 5814,
+          "joint_rejections": 5625,
+          "joint_frequency": 0.9375,
+          "joint_and_estimated_reduction_at_least_5pp": 2718,
+          "mean_halfwidth_pp": [
+            2.537,
+            2.572
+          ]
+        },
+        "90": {
+          "reduction_rejections": 5985,
+          "repair_NI_rejections": 5982,
+          "joint_rejections": 5967,
+          "joint_frequency": 0.9945,
+          "joint_and_estimated_reduction_at_least_5pp": 2763,
+          "mean_halfwidth_pp": [
+            2.06,
+            2.088
+          ]
+        },
+        "120": {
+          "reduction_rejections": 5998,
+          "repair_NI_rejections": 5999,
+          "joint_rejections": 5997,
+          "joint_frequency": 0.9995,
+          "joint_and_estimated_reduction_at_least_5pp": 2761,
+          "mean_halfwidth_pp": [
+            1.779,
+            1.803
+          ]
+        }
+      }
+    },
+    "same_visible_draw": {
+      "seed": 20261221,
+      "parameters": [
+        0.05,
+        0,
+        0.04,
+        0.04,
+        0.5,
+        0,
+        1
+      ],
+      "pool_means_pp": [
+        5.0605,
+        0.0628
+      ],
+      "project_SD_pp": [
+        8.0883,
+        8.0751
+      ],
+      "sizes": {
+        "15": {
+          "reduction_rejections": 3709,
+          "repair_NI_rejections": 3682,
+          "joint_rejections": 1980,
+          "joint_frequency": 0.33,
+          "joint_and_estimated_reduction_at_least_5pp": 1452,
+          "mean_halfwidth_pp": [
+            4.424,
+            4.397
+          ]
+        },
+        "20": {
+          "reduction_rejections": 4567,
+          "repair_NI_rejections": 4551,
+          "joint_rejections": 3304,
+          "joint_frequency": 0.55067,
+          "joint_and_estimated_reduction_at_least_5pp": 2053,
+          "mean_halfwidth_pp": [
+            3.756,
+            3.736
+          ]
+        },
+        "25": {
+          "reduction_rejections": 5120,
+          "repair_NI_rejections": 5096,
+          "joint_rejections": 4260,
+          "joint_frequency": 0.71,
+          "joint_and_estimated_reduction_at_least_5pp": 2420,
+          "mean_halfwidth_pp": [
+            3.314,
+            3.299
+          ]
+        },
+        "30": {
+          "reduction_rejections": 5489,
+          "repair_NI_rejections": 5476,
+          "joint_rejections": 4971,
+          "joint_frequency": 0.8285,
+          "joint_and_estimated_reduction_at_least_5pp": 2664,
+          "mean_halfwidth_pp": [
+            3.004,
+            2.991
+          ]
+        },
+        "45": {
+          "reduction_rejections": 5909,
+          "repair_NI_rejections": 5912,
+          "joint_rejections": 5821,
+          "joint_frequency": 0.97017,
+          "joint_and_estimated_reduction_at_least_5pp": 3033,
+          "mean_halfwidth_pp": [
+            2.426,
+            2.412
+          ]
+        },
+        "60": {
+          "reduction_rejections": 5985,
+          "repair_NI_rejections": 5990,
+          "joint_rejections": 5975,
+          "joint_frequency": 0.99583,
+          "joint_and_estimated_reduction_at_least_5pp": 3136,
+          "mean_halfwidth_pp": [
+            2.087,
+            2.079
+          ]
+        },
+        "90": {
+          "reduction_rejections": 6000,
+          "repair_NI_rejections": 6000,
+          "joint_rejections": 6000,
+          "joint_frequency": 1.0,
+          "joint_and_estimated_reduction_at_least_5pp": 3183,
+          "mean_halfwidth_pp": [
+            1.693,
+            1.688
+          ]
+        },
+        "120": {
+          "reduction_rejections": 6000,
+          "repair_NI_rejections": 6000,
+          "joint_rejections": 6000,
+          "joint_frequency": 1.0,
+          "joint_and_estimated_reduction_at_least_5pp": 3177,
+          "mean_halfwidth_pp": [
+            1.461,
+            1.459
+          ]
+        }
+      }
+    },
+    "heterogeneous": {
+      "seed": 20261222,
+      "parameters": [
+        0.05,
+        0,
+        0.08,
+        0.04,
+        0.5,
+        0,
+        0
+      ],
+      "pool_means_pp": [
+        5.1407,
+        0.0461
+      ],
+      "project_SD_pp": [
+        10.6643,
+        10.7226
+      ],
+      "sizes": {
+        "15": {
+          "reduction_rejections": 2396,
+          "repair_NI_rejections": 2349,
+          "joint_rejections": 908,
+          "joint_frequency": 0.15133,
+          "joint_and_estimated_reduction_at_least_5pp": 879,
+          "mean_halfwidth_pp": [
+            5.825,
+            5.844
+          ]
+        },
+        "20": {
+          "reduction_rejections": 3138,
+          "repair_NI_rejections": 3061,
+          "joint_rejections": 1589,
+          "joint_frequency": 0.26483,
+          "joint_and_estimated_reduction_at_least_5pp": 1454,
+          "mean_halfwidth_pp": [
+            4.943,
+            4.961
+          ]
+        },
+        "25": {
+          "reduction_rejections": 3790,
+          "repair_NI_rejections": 3697,
+          "joint_rejections": 2335,
+          "joint_frequency": 0.38917,
+          "joint_and_estimated_reduction_at_least_5pp": 1926,
+          "mean_halfwidth_pp": [
+            4.373,
+            4.388
+          ]
+        },
+        "30": {
+          "reduction_rejections": 4300,
+          "repair_NI_rejections": 4209,
+          "joint_rejections": 3020,
+          "joint_frequency": 0.50333,
+          "joint_and_estimated_reduction_at_least_5pp": 2244,
+          "mean_halfwidth_pp": [
+            3.959,
+            3.975
+          ]
+        },
+        "45": {
+          "reduction_rejections": 5307,
+          "repair_NI_rejections": 5238,
+          "joint_rejections": 4637,
+          "joint_frequency": 0.77283,
+          "joint_and_estimated_reduction_at_least_5pp": 2782,
+          "mean_halfwidth_pp": [
+            3.191,
+            3.206
+          ]
+        },
+        "60": {
+          "reduction_rejections": 5755,
+          "repair_NI_rejections": 5692,
+          "joint_rejections": 5463,
+          "joint_frequency": 0.9105,
+          "joint_and_estimated_reduction_at_least_5pp": 3039,
+          "mean_halfwidth_pp": [
+            2.744,
+            2.762
+          ]
+        },
+        "90": {
+          "reduction_rejections": 5972,
+          "repair_NI_rejections": 5965,
+          "joint_rejections": 5937,
+          "joint_frequency": 0.9895,
+          "joint_and_estimated_reduction_at_least_5pp": 3286,
+          "mean_halfwidth_pp": [
+            2.228,
+            2.242
+          ]
+        },
+        "120": {
+          "reduction_rejections": 5996,
+          "repair_NI_rejections": 5993,
+          "joint_rejections": 5989,
+          "joint_frequency": 0.99817,
+          "joint_and_estimated_reduction_at_least_5pp": 3338,
+          "mean_halfwidth_pp": [
+            1.924,
+            1.935
+          ]
+        }
+      }
+    },
+    "one_percent_missing_adverse_bounds": {
+      "seed": 20261223,
+      "parameters": [
+        0.05,
+        0,
+        0.04,
+        0.04,
+        0.5,
+        0.01,
+        0
+      ],
+      "pool_means_pp": [
+        3.9017,
+        -0.9944
+      ],
+      "project_SD_pp": [
+        8.0878,
+        8.0035
+      ],
+      "sizes": {
+        "15": {
+          "reduction_rejections": 2516,
+          "repair_NI_rejections": 2549,
+          "joint_rejections": 1028,
+          "joint_frequency": 0.17133,
+          "joint_and_estimated_reduction_at_least_5pp": 733,
+          "mean_halfwidth_pp": [
+            4.389,
+            4.382
+          ]
+        },
+        "20": {
+          "reduction_rejections": 3250,
+          "repair_NI_rejections": 3388,
+          "joint_rejections": 1808,
+          "joint_frequency": 0.30133,
+          "joint_and_estimated_reduction_at_least_5pp": 933,
+          "mean_halfwidth_pp": [
+            3.733,
+            3.712
+          ]
+        },
+        "25": {
+          "reduction_rejections": 3810,
+          "repair_NI_rejections": 4046,
+          "joint_rejections": 2563,
+          "joint_frequency": 0.42717,
+          "joint_and_estimated_reduction_at_least_5pp": 1014,
+          "mean_halfwidth_pp": [
+            3.305,
+            3.282
+          ]
+        },
+        "30": {
+          "reduction_rejections": 4382,
+          "repair_NI_rejections": 4584,
+          "joint_rejections": 3359,
+          "joint_frequency": 0.55983,
+          "joint_and_estimated_reduction_at_least_5pp": 1098,
+          "mean_halfwidth_pp": [
+            2.995,
+            2.97
+          ]
+        },
+        "45": {
+          "reduction_rejections": 5352,
+          "repair_NI_rejections": 5453,
+          "joint_rejections": 4871,
+          "joint_frequency": 0.81183,
+          "joint_and_estimated_reduction_at_least_5pp": 941,
+          "mean_halfwidth_pp": [
+            2.414,
+            2.393
+          ]
+        },
+        "60": {
+          "reduction_rejections": 5747,
+          "repair_NI_rejections": 5833,
+          "joint_rejections": 5587,
+          "joint_frequency": 0.93117,
+          "joint_and_estimated_reduction_at_least_5pp": 783,
+          "mean_halfwidth_pp": [
+            2.08,
+            2.062
+          ]
+        },
+        "90": {
+          "reduction_rejections": 5966,
+          "repair_NI_rejections": 5978,
+          "joint_rejections": 5944,
+          "joint_frequency": 0.99067,
+          "joint_and_estimated_reduction_at_least_5pp": 572,
+          "mean_halfwidth_pp": [
+            1.689,
+            1.673
+          ]
+        },
+        "120": {
+          "reduction_rejections": 5997,
+          "repair_NI_rejections": 5999,
+          "joint_rejections": 5996,
+          "joint_frequency": 0.99933,
+          "joint_and_estimated_reduction_at_least_5pp": 381,
+          "mean_halfwidth_pp": [
+            1.459,
+            1.445
+          ]
+        }
+      }
+    },
+    "two_percent_missing_adverse_bounds": {
+      "seed": 20261224,
+      "parameters": [
+        0.05,
+        0,
+        0.04,
+        0.04,
+        0.5,
+        0.02,
+        0
+      ],
+      "pool_means_pp": [
+        2.8365,
+        -2.0542
+      ],
+      "project_SD_pp": [
+        8.1848,
+        8.1346
+      ],
+      "sizes": {
+        "15": {
+          "reduction_rejections": 1436,
+          "repair_NI_rejections": 1509,
+          "joint_rejections": 362,
+          "joint_frequency": 0.06033,
+          "joint_and_estimated_reduction_at_least_5pp": 199,
+          "mean_halfwidth_pp": [
+            4.447,
+            4.43
+          ]
+        },
+        "20": {
+          "reduction_rejections": 1822,
+          "repair_NI_rejections": 2000,
+          "joint_rejections": 616,
+          "joint_frequency": 0.10267,
+          "joint_and_estimated_reduction_at_least_5pp": 234,
+          "mean_halfwidth_pp": [
+            3.785,
+            3.76
+          ]
+        },
+        "25": {
+          "reduction_rejections": 2341,
+          "repair_NI_rejections": 2463,
+          "joint_rejections": 990,
+          "joint_frequency": 0.165,
+          "joint_and_estimated_reduction_at_least_5pp": 246,
+          "mean_halfwidth_pp": [
+            3.348,
+            3.323
+          ]
+        },
+        "30": {
+          "reduction_rejections": 2719,
+          "repair_NI_rejections": 2924,
+          "joint_rejections": 1351,
+          "joint_frequency": 0.22517,
+          "joint_and_estimated_reduction_at_least_5pp": 219,
+          "mean_halfwidth_pp": [
+            3.034,
+            3.011
+          ]
+        },
+        "45": {
+          "reduction_rejections": 3737,
+          "repair_NI_rejections": 3932,
+          "joint_rejections": 2466,
+          "joint_frequency": 0.411,
+          "joint_and_estimated_reduction_at_least_5pp": 157,
+          "mean_halfwidth_pp": [
+            2.449,
+            2.431
+          ]
+        },
+        "60": {
+          "reduction_rejections": 4547,
+          "repair_NI_rejections": 4681,
+          "joint_rejections": 3557,
+          "joint_frequency": 0.59283,
+          "joint_and_estimated_reduction_at_least_5pp": 94,
+          "mean_halfwidth_pp": [
+            2.107,
+            2.092
+          ]
+        },
+        "90": {
+          "reduction_rejections": 5445,
+          "repair_NI_rejections": 5551,
+          "joint_rejections": 5046,
+          "joint_frequency": 0.841,
+          "joint_and_estimated_reduction_at_least_5pp": 37,
+          "mean_halfwidth_pp": [
+            1.71,
+            1.698
+          ]
+        },
+        "120": {
+          "reduction_rejections": 5794,
+          "repair_NI_rejections": 5861,
+          "joint_rejections": 5660,
+          "joint_frequency": 0.94333,
+          "joint_and_estimated_reduction_at_least_5pp": 11,
+          "mean_halfwidth_pp": [
+            1.477,
+            1.467
+          ]
+        }
+      }
+    }
+  }
+}

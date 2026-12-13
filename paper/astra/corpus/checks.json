@@ -1,0 +1,55 @@
+{
+  "source_sha256": "b523da71ac7c7b2480d1097c696614aa5daeb00d474d345ce5fef43284c48ba1",
+  "runtime": {
+    "python": "3.12.14",
+    "numpy": "2.3.5",
+    "pandas": "2.2.3",
+    "sqlite": "3.53.1"
+  },
+  "tasks": {
+    "emit": {
+      "fixture_inputs": 5,
+      "fixture_separating": 4,
+      "additional_inputs": 24,
+      "additional_separating": 24
+    },
+    "totals": {
+      "fixture_inputs": 5,
+      "fixture_separating": 5,
+      "additional_inputs": 118,
+      "additional_separating": 118
+    },
+    "row": {
+      "fixture_inputs": 5,
+      "fixture_separating": 4,
+      "additional_inputs": 399,
+      "additional_separating": 314
+    },
+    "count": {
+      "fixture_inputs": 5,
+      "fixture_separating": 3,
+      "additional_inputs": 339,
+      "additional_separating": 215
+    },
+    "middle": {
+      "fixture_inputs": 5,
+      "fixture_separating": 3,
+      "additional_inputs": 119,
+      "additional_separating": 48
+    },
+    "ranks": {
+      "fixture_inputs": 5,
+      "fixture_separating": 3,
+      "additional_inputs": 120,
+      "additional_separating": 63
+    }
+  },
+  "totals": {
+    "fixture_inputs": 30,
+    "fixture_separating": 22,
+    "additional_inputs": 1119,
+    "additional_separating": 782
+  },
+  "sides_per_input": 2,
+  "mismatches": 0
+}

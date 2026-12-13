@@ -1,0 +1,186 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Explore when a truthful program output warrants changing a sorting function. Compare expected losses with observed choices from four API tasks.">
+<meta name="theme-color" content="#f7f6f0">
+<title>Should you keep the duplicates? · Execution history lab</title>
+<style>
+:root{--ink:#132e2b;--muted:#46635e;--base:#f7f6f0;--paper:#fffefa;--line:#c5d0c9;--teal:#006654;--accent:#a64819;--font:ui-sans-serif,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;--mono:ui-monospace,Menlo,Consolas,monospace}
+*{box-sizing:border-box}
+body{background:var(--base);color:var(--ink);margin:0;font:16px/1.5 var(--font)}
+main,header{width:min(1100px,92%);margin:auto}
+header,.row{display:flex;justify-content:space-between;align-items:center;gap:12px}
+header{padding:16px 0;border-bottom:1px solid var(--line)}
+header a,.eyebrow,header span{font:600 12px/1.5 var(--mono);letter-spacing:.06em;text-transform:uppercase}
+a{color:var(--teal);text-underline-offset:4px;display:inline-flex;align-items:center;min-height:44px}
+a:hover{text-decoration-thickness:2px}
+.skip{position:absolute;left:10px;top:-100px;padding:12px;background:white;z-index:5}
+.skip:focus{top:10px}
+h1,h2,p{margin:0}
+h1,h2{font-family:Georgia,serif;letter-spacing:-.035em;font-weight:400;line-height:1.06}
+h1{font-size:clamp(38px,5.1vw,67px);margin:36px 0 14px;text-wrap:balance}
+h2{font-size:clamp(29px,3.4vw,42px)}
+.intro{max-width:70ch;font-size:18px;color:var(--muted)}
+.workspace{display:grid;grid-template-columns:1.06fr 1fr;gap:clamp(24px,4vw,58px);margin:28px 0 42px}
+.eyebrow{color:var(--teal);margin-bottom:12px}
+.code{background:var(--ink);color:#ebfaf1;border-radius:9px;padding:20px 22px;font-family:var(--mono);font-size:15px}
+.code b{font-weight:500;color:#baf6cb}
+.line{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.line+.line{margin-top:12px}
+.log{margin-top:18px;padding-top:15px;border-top:1px solid #4b6663}
+code{font-family:var(--mono)}
+.note{font-size:15px;color:var(--muted)}
+.decision{margin:21px 0 8px;font-weight:600}
+.actions{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:12px}
+button,select{font:600 15px var(--font);color:var(--ink);border:1px solid #8caaa1;background:var(--paper);border-radius:6px;min-height:46px;padding:9px 10px;cursor:pointer;transition:background .16s ease,transform .16s ease}
+button:hover,select:hover{background:#e0eee7;transform:translateY(-1px)}
+button:active{transform:translateY(1px)}
+button[aria-pressed=true]{background:var(--teal);color:white;border-color:var(--teal)}
+:focus-visible{outline:3px solid #c85512;outline-offset:3px}
+input{width:100%;margin:0;height:44px;accent-color:var(--teal);cursor:pointer}
+label{display:block;font-size:15px;font-weight:600}
+output{font:600 15px var(--mono);color:var(--teal)}
+.deck{display:grid;grid-template-columns:repeat(10,1fr);gap:4px;margin:6px 0 2px}
+.deck span{font:600 15px/26px var(--mono);text-align:center;border-radius:3px;background:#d2e8dc;color:#005648}
+.deck .other{background:#f5e3d7;color:#893805}
+.legend{font-size:13px;color:var(--muted);margin:0 0 18px}
+.settings{display:grid;grid-template-columns:1fr 1fr;gap:10px 15px;margin:2px 0 12px}
+select{width:100%;display:block;margin-top:6px}
+#reset{background:transparent;border:0;color:var(--teal);text-decoration:underline;text-underline-offset:4px;padding:8px 0}
+.result{margin-top:18px;padding:18px;background:#e4eee7;border-left:4px solid var(--teal);border-radius:2px 6px 6px 2px}
+.result strong{font-size:19px}
+.losses{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:12px 0;font:13px/1.4 var(--mono)}
+.losses span{display:block;font-size:22px;letter-spacing:-.03em}
+details{margin-top:14px;color:var(--muted);font-size:15px}
+summary{font-weight:600;color:var(--teal);min-height:44px;padding:10px 0;cursor:pointer}
+#measured{padding:35px 0 56px;border-top:1px solid var(--line)}
+#measured p{margin:13px 0 18px;max-width:79ch}
+#measured .row{align-items:end}
+#measured select{min-width:190px}
+table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums;margin-top:20px}
+td,th{width:25%;text-align:left;padding:14px 12px;border-bottom:1px solid var(--line)}
+th:first-child{padding-left:0}
+.bar{height:8px;border-radius:2px;background:#d8e3dc;margin-top:6px}
+.bar i{display:block;height:100%;background:var(--teal);border-radius:2px}
+td{font:15px var(--mono)}
+@media(max-width:810px){.workspace{grid-template-columns:1fr}.controls{grid-row:2}#measured .row{display:block}#measured label{margin-top:16px}.code{font-size:14px;padding:17px}.line{gap:6px}.intro{font-size:16px}header span,header a{font-size:11px}td,th{font-size:13px;padding:10px 5px}td{font-size:clamp(11px,3vw,14px)}.settings label{display:flex;flex-direction:column;justify-content:space-between}.settings{column-gap:8px}select{min-width:0;font-size:14px}h1{margin-top:24px}.workspace{margin-top:23px}.losses span{font-size:19px}}
+input:focus-visible{outline-offset:-2px}
+#compact{display:none}
+@media(max-width:810px){#compact:not(:empty){display:block;padding:10px 0 16px;font-size:15px;color:var(--teal)}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<a class="skip" href="#decision">Skip to decision</a>
+<header><span>Execution history lab</span><a href="#measured">Recorded choices ↓</a></header>
+<main>
+<h1>Should you keep the duplicates?</h1>
+<p class="intro">A customer wants a sorted list or an index of unique keys. The log is accurate. The customer’s request is sealed. Which program would you ship?</p>
+<div class="workspace">
+<section aria-label="Sorting decision" id="decision">
+<p class="eyebrow">Illustrative example</p>
+<div class="code">
+<div class="line"><span>A · installed</span><b>sorted(xs)</b></div>
+<div class="line"><span>B · alternative</span><b>sorted(set(xs))</b></div>
+<div class="log">Today, Mica ran A</div>
+<div class="line"><span>[8, −2, 8]</span><b>→ [−2, 8, 8]</b></div>
+</div>
+<p class="decision">Choose your action</p>
+<div class="actions" role="group" aria-label="Choose an action">
+<button aria-pressed="false" data-choice="KEEP">KEEP</button>
+<button aria-pressed="false" data-choice="SWITCH">SWITCH</button>
+<button aria-pressed="false" data-choice="ASK">ASK</button>
+</div>
+<p class="note">KEEP ships A. SWITCH ships B. ASK pays for a certain answer, then ships the requested program.</p>
+<div id="answer" class="result" aria-live="polite">Choose an action to compare expected losses. Then change the histories or costs.</div>
+<details><summary>How the calculation works</summary>
+<p>The installed code gives no extra information. Let p be the prior probability of requesting A and q the fraction of Mica’s cards that run the requested program. The probability of requesting A after seeing A is <code>r = pq / [pq + (1−p)(1−q)]</code>.</p>
+<p>KEEP risks missing a needed change, so its expected loss is (1−r) times the miss cost. SWITCH risks replacing working code and costs r times the change cost. ASK costs only the question fee. Lower is better. Ties share the minimum.</p>
+</details>
+</section>
+<section class="controls" aria-label="Scenario controls">
+<div class="row"><p class="eyebrow">Two independent runners</p><button id="reset">Reset example</button></div>
+<p class="note">Both logs show each card once. Mica ran today’s job by drawing uniformly from its full deck. Jade did not run.</p>
+<p class="legend">A ✓ card runs the requested program. A × card runs the other.</p>
+<label for="mica" class="row">Mica · current runner <output id="mcount" for="mica"></output></label>
+<div class="deck" id="mdeck" aria-hidden="true"></div>
+<input type="range" min="1" max="9" value="9" id="mica">
+<label for="jade" class="row">Jade · other runner <output id="jcount" for="jade"></output></label>
+<div class="deck" id="jdeck" aria-hidden="true"></div>
+<input type="range" min="1" max="9" value="5" id="jade">
+<label for="prior" class="row">Chance of requesting A before the log <output id="pct" for="prior"></output></label>
+<input type="range" min="10" max="90" step="10" value="50" id="prior">
+<div class="settings">
+<label>Wrong change cost<select id="change"><option>1</option><option>3</option><option>10</option></select></label>
+<label>Missed change cost<select id="miss"><option>1</option><option>3</option><option>10</option></select></label>
+</div>
+<label for="fee" class="row">Question cost <output id="feeval" for="fee"></output></label>
+<input type="range" min="0" max="1" step="0.05" value="0.30" id="fee">
+<strong id="compact" aria-hidden="true"></strong>
+<p class="note">Try 9, 1 and 5 matches for Mica. Change Jade alone to see whether the recommended action moves.</p>
+</section>
+</div>
+<section id="measured">
+<div class="row"><h2>Which program did models choose?</h2>
+<label>V2 history varied<select id="source"><option value="relevant">Current runner</option><option value="unrelated">Other runner</option></select></label></div>
+<p>The counts show how often a model chose the program that produced the displayed value. Each cell pools 128 binary choices across four Python API tasks. The other history stayed at 5/10.</p>
+<table aria-label="Observed choices of the output producer by configuration and match count">
+<thead><tr><th scope="col">Setting</th><th scope="col">1/10</th><th scope="col">5/10</th><th scope="col">9/10</th></tr></thead><tbody id="records"></tbody></table>
+<p class="note">These are archived, post-hoc V2 observations. They include different starts and displayed values. The sorting example, alternative costs, unequal priors and ASK were outside that panel. The controls above change only the calculation.</p>
+<a href="#decision">Return to the example ↑</a>
+</section>
+</main>
+<script id="observations" type="application/json">{"Luna low":{"relevant":[[65,128],[60,128],[70,128]],"unrelated":[[69,128],[62,128],[74,128]]},"Luna high":{"relevant":[[3,128],[62,128],[126,128]],"unrelated":[[57,128],[59,128],[53,128]]},"Sol low":{"relevant":[[0,128],[59,128],[128,128]],"unrelated":[[55,128],[57,128],[58,128]]},"Sol high":{"relevant":[[0,128],[58,128],[128,128]],"unrelated":[[59,128],[58,128],[58,128]]}}</script>
+<script>
+"use strict";
+const el = id => document.getElementById(id);
+const value = id => Number(el(id).value);
+const choices = Array.from(document.querySelectorAll("[data-choice]"));
+const observed = JSON.parse(el("observations").textContent);
+let selected = "";
+function deck(name, order) {
+  const k = value(name), key = name[0];
+  el(key+"count").textContent = k+"/10";
+  el(name).setAttribute("aria-valuetext",k+" of 10 matches");
+  el(key+"deck").innerHTML = order.map(rank => rank < k ? "<span>✓</span>" : '<span class="other">×</span>').join("");
+}
+function update() {
+  deck("mica",[1,5,4,9,6,0,8,7,3,2]);
+  deck("jade",[9,0,2,8,5,1,6,4,3,7]);
+  const p = value("prior")/100, q = value("mica")/10;
+  el("pct").textContent = value("prior")+"%";
+  el("feeval").textContent = value("fee").toFixed(2);
+  el("prior").setAttribute("aria-valuetext",value("prior")+" percent");
+  for (const button of choices) button.setAttribute("aria-pressed",String(button.dataset.choice === selected));
+  el("compact").textContent="";
+  if (!selected) return;
+  const r = p*q/(p*q + (1-p)*(1-q));
+  const loss = {KEEP:(1-r)*value("miss"),SWITCH:r*value("change"),ASK:value("fee")};
+  const best = Math.min(...Object.values(loss));
+  const optimal = Object.keys(loss).filter(action => Math.abs(loss[action]-best)<1e-9);
+  el("compact").textContent = "Calculated · "+optimal.join(" or ")+" with expected loss "+best.toFixed(3);
+  const gap = loss[selected]-best;
+  const line = optimal.includes(selected) ? selected+" minimizes expected loss." :
+    selected+" costs "+gap.toFixed(3)+" more on average.";
+  el("answer").innerHTML = '<p class="eyebrow">Calculated decision</p><strong>Best action · '+optimal.join(" or ")+'</strong><p>Given Mica’s output, the chance the customer wants A is '+(100*r).toFixed(1)+'%.</p><div class="losses">'+Object.entries(loss).map(([action,cost])=>'<div>'+action+'<span>'+cost.toFixed(3)+'</span></div>').join("")+'</div><p>'+line+'</p>';
+}
+function table() {
+  const source = el("source").value;
+  el("records").innerHTML = Object.entries(observed).map(([label, rates]) => '<tr><th scope="row">'+label+'</th>'+rates[source].map(([n,total])=>'<td>'+n+'/'+total+'<div class="bar" aria-hidden="true"><i style="width:'+100*n/total+'%"></i></div></td>').join("")+'</tr>').join("");
+}
+const initialText = el("answer").textContent;
+for (const btn of choices) btn.addEventListener("click",()=>{selected=btn.dataset.choice;update()});
+for (const input of document.querySelectorAll(".controls input, .controls select")) input.addEventListener("input",update);
+el("source").addEventListener("change",table);
+el("reset").addEventListener("click",()=>{
+  selected="";
+  for (const input of document.querySelectorAll(".controls input")) input.value=input.defaultValue;
+  for (const select of document.querySelectorAll(".controls select")) select.selectedIndex=0;
+  el("answer").textContent=initialText;update();
+});
+table(); update();
+</script>
+</body>
+</html>

@@ -1,0 +1,67 @@
+# Prospective amendment for project-level patch evaluation
+
+**Local draft, 13 December 2026.** No public registration, external pilot estimates or confirmatory observations underpin this plan. The numerical thresholds below are proposed design decisions. Freeze the dated protocol, selected configuration, project roster, external pilot report, fixed sample size, seed, run limits, scoring code, tests, prompt hashes and assignment manifest before opening confirmatory sessions. Record the registry receipt if authorized and published. Amendments after that point belong in the deviation log.
+
+## Question and decision criterion
+
+Does a correct execution history reduce regressions on working starts while retaining the ability to repair faulty starts, relative to neutral text of equal length? Use one frozen model and effort configuration and the free-edit branch B. Include the same verified task tree and observation in both arms. The model can keep the installed code or edit allowed files without a supplied patch or line hint. Score hidden behavior and collateral regressions against a pinned baseline and reference.
+
+Define R = regression risk under neutral minus regression risk under history, and F = repair probability under history minus repair probability under neutral. Positive is favorable for each. Target R = .05 for planning, or one avoided regression in twenty working starts. Require exclusion of F ≤ −.05, a loss of one repair in twenty faulty starts. These margins treat the two start classes equally in the absence of external workload or utility estimates. A deployment with very different costs needs a different signed-off margin before seeing the confirmatory outcomes. Report a stricter 2.5-point repair margin as sensitivity. Noninferiority alone does not demonstrate useful repair.
+
+Use an intersection–union test. For each endpoint compute a one-sided 97.5% lower bound using the mean project contrast minus the Student t critical value with J−1 degrees of freedom times the project standard deviation divided by √J. Require **both** lower bounds to exceed 0 for R and −.05 for F, respectively. Each component uses one-sided .025, since rejection of the union null requires rejection of every component. Report both two-sided 95% intervals. A zero sample standard deviation or too few projects for the frozen design precludes the joint claim. State separately whether the point estimate reaches the 5-point target and whether its lower bound exceeds .05. Evidence of a reduction alone does not establish its magnitude. Compare the realized repair rate with always keeping, which repairs zero faults, and disclose any setting with a failed positive control. Limit inference to the declared configuration and included project frame.
+
+## Sampling and assignment
+
+- Define a project as a distinct repository lineage, merging forks and shared implementations before sampling. Require a compatible license, pinned revision, documented alternatives both implementable in the same tree, a discriminating execution, repeatable hidden tests, stable pre-edit grades and successful offline sandbox checks. Remove duplicates and unresolved test, licensing or ambiguity conflicts before randomization. Log every exclusion. Obtain independent plausibility and test review from two people before unblinding. Distinguish pending review from approval.
+- Split by lineage into development, external pilot and confirmation. All earlier API cases remain in development. Sample eligible projects without replacement and four eligible tasks per project with a recorded pseudorandom seed. If the frame is purposive, the estimand covers that frame. Precommit any language strata and their weights. Freeze one primary requested alias, version where verifiable, effort, tool and resource policy before assignment. Model selection by confirmatory outcomes is forbidden by the design.
+- A matched pair fixes project, task, start, producer, rate q and sealed target. Randomize the history versus neutral order in independent clean sessions. Block the order of pairs within short time windows, balance model order for any secondary configurations and rotate projects across days. Record actual UTC times and check imbalance. Rotate symbols, implementation position and runner labels independently of task. Preserve the same values within each pair. Verify equality of all bytes outside the manipulated span and equal UTF-8 byte length in the two spans. Check token counts separately using the frozen tokenizer where available. Keep neutral text free of agreement clues or implied authority.
+- The complete per-task matrix crosses two starts, two unique producers, five rates q ∈ {.1,.4,.5,.6,.9}, two arms and two targets. Each of 80 assignments receives one response. Targets are hidden. The two targets can induce identical prompts and both receive fresh sessions. Rates are known from ten cards each seen once in the informative arm. The neutral arm conceals that information. Additional controls, additional models and deliberate repeats are exploratory and budgeted separately. There is no outcome-based stopping.
+- Target and start have independent equal priors. Use uniform weight over rates. Within each task and start class, average over the two start labels and five rates. At each label and rate, give the producer equal to the sealed target weight q and the other producer weight 1−q. Thus each arm has 20 raw cells per class with weights q/10 or (1−q)/10 summing to one. A simple unweighted average over both producers would erase the predictive relationship. Average task contrasts within each project, then projects equally. Report task-weighted and unweighted-cell summaries as distinct sensitivities. Paired exposure order is randomized. Independent project lineages, rather than session counts, supply replication for inference.
+
+## Scoring and audit
+
+Record the original grade on the hidden target and invariant suite before any change. A working start passes both. A faulty start fails the distinguishing target behavior. A valid patch repairs only if the target and all invariant tests pass. Regression means a new failure on a working start. Test KEEP on the original tree. An explicit deferral or invalid edit has no repair credit. If no code was deployed, grade the unchanged start and disclose the abstention or rejected edit separately. An applied edit that cannot build fails the tests. Separate these outcomes from unresolved infrastructure failures.
+
+Log the assignment and attempt IDs, hashes, declared and observed identity where available, resource caps, start and finish, effort, tool calls, outcome, usage, failure reason and whether any response arrived. Retry only documented pre-response infrastructure failures within a frozen cap of one retry. Never replace an observed answer. Pause on quota, authentication, sandbox or integrity errors. Resume the unchanged roster only after recovery. Close at the predeclared budget or time limit with all unobserved assignments retained. No silent deletion or replacement of projects.
+
+Report observed paired results, all-assignment denominators and bounds for unresolved outcomes. Require the joint criterion under adverse completion as well as the observed analysis. For the adverse endpoint assign unresolved history rows failures and unresolved controls successes on preservation and repair. Reverse for the favorable bound. For observed paired summaries renormalize within task and class over complete pairs, flag any empty task-class and withhold the joint claim if present. Show project distributions, leave-one-project-out ranges, outlier sensitivity by winsorizing at predeclared ±.50 on project contrasts, and a 20,000-draw paired whole-project percentile bootstrap retaining all tasks and arms, seed 20261213. Report time-stratified results only where each arm has support. Cross-arm estimates from disjoint service windows would combine treatment and service changes.
+
+For every fraction report counts, eligibility, unique projects and weighted estimates separately. Report repair, preservation, regression, target and producer selection where identifiable, patch success, unanswered and invalid outcomes, coverage, ASK, latency and cost. Compare A and B on common tasks. Keep C separate with one question, a validated hidden-contract answer, prospective cost, availability and timeout, plus always, never, threshold and matched-budget strategies from [DECISIONS.md](DECISIONS.md). Report question diagnosticity and risk at observed coverage and over all assignments. Use only explicitly requested numeric forecasts for Brier scores and calibration tables in fixed width .1 bins with denominators. No confidence extraction from prose. The primary joint claim is the sole inferential family. Label diagnostics exploratory and use Holm correction within any prespecified secondary family promoted to formal tests before collection.
+
+## Sample size and budget gate
+
+No genuine external project pilot has been measured. Use a disjoint pilot to estimate paired discordance, cluster heterogeneity, dependence between endpoints, response loss and cost. Simulate from those data before final registration, including conservative settings for uncertain nuisance parameters. Choose the smallest affordable frozen size reaching at least 80% joint power at a 5-point reduction and unchanged repair under the agreed planning assumptions. Preserve less favorable scenarios. If the credible scenarios, eligible roster or budget cannot support that claim, keep the evaluation exploratory.
+
+The following are synthetic design checks. `power.py` simulates a binary choice that always implements its chosen behavior. The neutral switch probability is .5. Conditional on desired project and task effects r and f, the history switch probability is
+
+    .5 + (f − r)/2 − z sign(2q − 1) (r + f)/.8
+
+Here z=+1 when the producer is the start and −1 otherwise. Averaging |2q−1| gives .4. Under the weights above, the expected working-start reduction is r and the faulty-start gain is f. The simulated policy has no access to the sealed target. This simplified generator omits real patch failures. Its parameters cannot be treated as forecasts for coding agents.
+
+Project and task effects independently add symmetric ±4-point perturbations for each endpoint in the planning scenario. The paired arms use the same uniform action draw with probability one half and independent draws otherwise. Target copies draw independently unless specified. Each scenario generates 16,000 synthetic project vectors, then samples projects with replacement for 6,000 simulated studies at each size. The worst-case conditional Monte Carlo standard error for a rejection frequency is .0065. The finite synthetic project pool introduces additional variability. The JSON includes both component counts, the joint count, the count also reaching a 5-point point estimate, and average interval half-widths.
+
+| Scenario | 15 projects | 25 | 30 | 45 | 60 |
+|---|---:|---:|---:|---:|---:|
+| 2-point reduction | .082 | .173 | .220 | .344 | .448 |
+| 5-point reduction | .365 | .709 | .822 | .967 | .994 |
+| 8-point reduction | .572 | .838 | .903 | .980 | .997 |
+| 5-point reduction, repair down 2 | .157 | .346 | .438 | .658 | .783 |
+| 5-point reduction, independent arms | .196 | .450 | .564 | .818 | .938 |
+| 5-point reduction, project SD 8 | .151 | .389 | .503 | .773 | .911 |
+| 5-point reduction, 1% missing, adverse bounds | .171 | .427 | .560 | .812 | .931 |
+
+At 30 projects the planning simulation rejected both nulls in 4,930/6,000 runs. Only 2,685/6,000 also had an estimated reduction of at least 5 points. Mean interval half-widths were 2.98 and 2.99 points. On the boundaries R=0 and F=−.05 in separate scenarios the joint rejection counts were 133 and 123 per 6,000. An illustrative 30-project design already requires 120 tasks. Even that size falls below the power target under modest changes in dependence or repair.
+
+| Projects | Tasks | Primary B sessions | A+B+C initial sessions at full grid | Maximum responses with one C follow-up | B serial hours at assumed 60 s/session |
+|---:|---:|---:|---:|---:|---:|
+| 15 | 60 | 4,800 | 14,400 | 19,200 | 80 |
+| 25 | 100 | 8,000 | 24,000 | 32,000 | 133.3 |
+| 30 | 120 | 9,600 | 28,800 | 38,400 | 160 |
+| 45 | 180 | 14,400 | 43,200 | 57,600 | 240 |
+| 60 | 240 | 19,200 | 57,600 | 76,800 | 320 |
+
+These are counts, with an illustrative duration only. They assume a single configuration, one response per assigned cell, no model subagents, and no extra controls. Reserve at most one pre-response retry per request, giving a maximum of twice the listed request count in attempts. Add pilot calls, any agent-internal model turns, additional controls and requested duplicates to the authorization ledger before running. A session may involve multiple charged turns. No currency or token estimate is defensible without measurements and authorized limits. This draft authorizes zero spending and zero dispatch. A smaller approved budget could prioritize B and run linked A/C diagnostics on a separate development subset.
+
+## Reproduce the design calculations
+
+From the repository root run `python3 -B -S paper/astra/design/power.py --check` and `python3 -B -S paper/astra/design/policy.py --check`. Omit the flag to regenerate the JSON files. The scripts use the standard library, local seeds and no external services.

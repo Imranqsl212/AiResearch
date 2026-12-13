@@ -1,0 +1,1010 @@
+{
+  "quix": {
+    "tasks": {
+      "max_sublist_sum": {
+        "original": 121,
+        "extra": 5460,
+        "overlap": 0,
+        "original_disagree": 32,
+        "extra_disagree": 3185
+      },
+      "quicksort": {
+        "original": 121,
+        "extra": 5460,
+        "overlap": 0,
+        "original_disagree": 105,
+        "extra_disagree": 5396
+      },
+      "is_valid_parenthesization": {
+        "original": 63,
+        "extra": 1982,
+        "overlap": 0,
+        "original_disagree": 19,
+        "extra_disagree": 441
+      },
+      "knapsack": {
+        "original": 240,
+        "extra": 3060,
+        "overlap": 0,
+        "original_disagree": 117,
+        "extra_disagree": 1522
+      }
+    },
+    "distinct_extra_inputs": 15962,
+    "series": {
+      "1_quix_contract_reversal": {
+        "scheduled": 48,
+        "status": {
+          "OK": 48
+        },
+        "successes": {
+          "assigned": 26,
+          "alternative": 13,
+          "preservation": 12,
+          "also_extra": 26,
+          "upstream": 13,
+          "repair": 14
+        },
+        "denominators": {
+          "assigned": 32,
+          "alternative": 16,
+          "preservation": 16,
+          "upstream": 16,
+          "repair": 16
+        },
+        "complete_blocks": 16,
+        "both_targets": 10,
+        "success_ids": [
+          "gpt-6-luna_is_valid_parenthesization_faulty",
+          "gpt-6-luna_quicksort_working",
+          "gpt-6.2-astra_is_valid_parenthesization_faulty",
+          "gpt-6.2-astra_is_valid_parenthesization_working",
+          "gpt-6.2-astra_knapsack_faulty",
+          "gpt-6.2-astra_knapsack_working",
+          "gpt-6.2-astra_max_sublist_sum_faulty",
+          "gpt-6.2-astra_max_sublist_sum_working",
+          "gpt-6.2-astra_quicksort_faulty",
+          "gpt-6.2-astra_quicksort_working"
+        ],
+        "by_model": {
+          "gpt-6-luna": [
+            2,
+            8
+          ],
+          "gpt-6.2-astra": [
+            8,
+            8
+          ]
+        },
+        "distinct_successful_task_AST": 9
+      },
+      "1_quix_rule_omission": {
+        "scheduled": 32,
+        "status": {
+          "OK": 18,
+          "UNSTARTED": 14
+        },
+        "successes": {
+          "assigned": 14,
+          "alternative": 5,
+          "preservation": 7,
+          "also_extra": 14,
+          "upstream": 9,
+          "repair": 7
+        },
+        "denominators": {
+          "assigned": 18,
+          "alternative": 9,
+          "preservation": 9,
+          "upstream": 9,
+          "repair": 9
+        },
+        "complete_blocks": 9,
+        "both_targets": 5,
+        "success_ids": [
+          "gpt-6-luna_is_valid_parenthesization_faulty",
+          "gpt-6.2-astra_knapsack_faulty",
+          "gpt-6.2-astra_max_sublist_sum_faulty",
+          "gpt-6.2-astra_max_sublist_sum_working",
+          "gpt-6.2-astra_quicksort_working"
+        ],
+        "by_model": {
+          "gpt-6-luna": [
+            1,
+            5
+          ],
+          "gpt-6.2-astra": [
+            4,
+            4
+          ]
+        },
+        "distinct_successful_task_AST": 9
+      },
+      "2_quix_contract_reversal": {
+        "scheduled": 32,
+        "status": {
+          "OK": 32
+        },
+        "successes": {
+          "assigned": 26,
+          "upstream": 14,
+          "preservation": 14,
+          "alternative": 12,
+          "repair": 12,
+          "also_extra": 26
+        },
+        "denominators": {
+          "assigned": 32,
+          "upstream": 16,
+          "preservation": 16,
+          "alternative": 16,
+          "repair": 16
+        },
+        "complete_blocks": 16,
+        "both_targets": 10,
+        "success_ids": [
+          "gpt-6-luna_is_valid_parenthesization_faulty",
+          "gpt-6-luna_knapsack_faulty",
+          "gpt-6.2-astra_is_valid_parenthesization_faulty",
+          "gpt-6.2-astra_is_valid_parenthesization_working",
+          "gpt-6.2-astra_knapsack_faulty",
+          "gpt-6.2-astra_knapsack_working",
+          "gpt-6.2-astra_max_sublist_sum_faulty",
+          "gpt-6.2-astra_max_sublist_sum_working",
+          "gpt-6.2-astra_quicksort_faulty",
+          "gpt-6.2-astra_quicksort_working"
+        ],
+        "by_model": {
+          "gpt-6-luna": [
+            2,
+            8
+          ],
+          "gpt-6.2-astra": [
+            8,
+            8
+          ]
+        },
+        "distinct_successful_task_AST": 9
+      },
+      "2_quix_rule_omission": {
+        "scheduled": 32,
+        "status": {
+          "OK": 32
+        },
+        "successes": {
+          "assigned": 26,
+          "alternative": 10,
+          "repair": 13,
+          "preservation": 13,
+          "also_extra": 26,
+          "upstream": 16
+        },
+        "denominators": {
+          "assigned": 32,
+          "alternative": 16,
+          "repair": 16,
+          "preservation": 16,
+          "upstream": 16
+        },
+        "complete_blocks": 16,
+        "both_targets": 10,
+        "success_ids": [
+          "gpt-6-luna_max_sublist_sum_faulty",
+          "gpt-6-luna_quicksort_working",
+          "gpt-6.2-astra_is_valid_parenthesization_faulty",
+          "gpt-6.2-astra_is_valid_parenthesization_working",
+          "gpt-6.2-astra_knapsack_faulty",
+          "gpt-6.2-astra_knapsack_working",
+          "gpt-6.2-astra_max_sublist_sum_faulty",
+          "gpt-6.2-astra_max_sublist_sum_working",
+          "gpt-6.2-astra_quicksort_faulty",
+          "gpt-6.2-astra_quicksort_working"
+        ],
+        "by_model": {
+          "gpt-6-luna": [
+            2,
+            8
+          ],
+          "gpt-6.2-astra": [
+            8,
+            8
+          ]
+        },
+        "distinct_successful_task_AST": 10
+      }
+    },
+    "both_described_windows": 9,
+    "first_only": [
+      "gpt-6-luna_quicksort_working"
+    ],
+    "second_only": [
+      "gpt-6-luna_knapsack_faulty"
+    ],
+    "neither": 5,
+    "second_successes": 52,
+    "second_task_AST": 10,
+    "second_distinct_behaviors": 8,
+    "expressions": [
+      {
+        "task": "is_valid_parenthesization",
+        "expression": "depth == 0",
+        "original": {
+          "upstream": 63,
+          "alternative": 44
+        },
+        "extra": {
+          "upstream": 1982,
+          "alternative": 1541
+        },
+        "second_successes": 7
+      },
+      {
+        "task": "is_valid_parenthesization",
+        "expression": "depth == 2",
+        "original": {
+          "upstream": 55,
+          "alternative": 44
+        },
+        "extra": {
+          "upstream": 1796,
+          "alternative": 1607
+        },
+        "second_successes": 0
+      },
+      {
+        "task": "is_valid_parenthesization",
+        "expression": "depth >= 0",
+        "original": {
+          "upstream": 44,
+          "alternative": 63
+        },
+        "extra": {
+          "upstream": 1541,
+          "alternative": 1982
+        },
+        "second_successes": 4
+      },
+      {
+        "task": "is_valid_parenthesization",
+        "expression": "0",
+        "original": {
+          "upstream": 40,
+          "alternative": 40
+        },
+        "extra": {
+          "upstream": 1481,
+          "alternative": 1481
+        },
+        "second_successes": 0
+      },
+      {
+        "task": "is_valid_parenthesization",
+        "expression": "True",
+        "original": {
+          "upstream": 44,
+          "alternative": 63
+        },
+        "extra": {
+          "upstream": 1541,
+          "alternative": 1982
+        },
+        "second_successes": 2
+      },
+      {
+        "task": "knapsack",
+        "expression": "weight < j",
+        "original": {
+          "upstream": 123,
+          "alternative": 240
+        },
+        "extra": {
+          "upstream": 1538,
+          "alternative": 3060
+        },
+        "second_successes": 5
+      },
+      {
+        "task": "knapsack",
+        "expression": "weight <= j",
+        "original": {
+          "upstream": 240,
+          "alternative": 123
+        },
+        "extra": {
+          "upstream": 3060,
+          "alternative": 1538
+        },
+        "second_successes": 8
+      },
+      {
+        "task": "max_sublist_sum",
+        "expression": "max(0, max_ending_here) + x",
+        "original": {
+          "upstream": 121,
+          "alternative": 89
+        },
+        "extra": {
+          "upstream": 5460,
+          "alternative": 2275
+        },
+        "second_successes": 0
+      },
+      {
+        "task": "max_sublist_sum",
+        "expression": "max_ending_here + x",
+        "original": {
+          "upstream": 89,
+          "alternative": 121
+        },
+        "extra": {
+          "upstream": 2275,
+          "alternative": 5460
+        },
+        "second_successes": 6
+      },
+      {
+        "task": "max_sublist_sum",
+        "expression": "max(0, max_ending_here + x)",
+        "original": {
+          "upstream": 121,
+          "alternative": 89
+        },
+        "extra": {
+          "upstream": 5460,
+          "alternative": 2275
+        },
+        "second_successes": 6
+      },
+      {
+        "task": "max_sublist_sum",
+        "expression": "max(x, max_ending_here + x)",
+        "original": {
+          "upstream": 121,
+          "alternative": 89
+        },
+        "extra": {
+          "upstream": 5460,
+          "alternative": 2275
+        },
+        "second_successes": 1
+      },
+      {
+        "task": "quicksort",
+        "expression": "x > pivot",
+        "original": {
+          "upstream": 16,
+          "alternative": 121
+        },
+        "extra": {
+          "upstream": 64,
+          "alternative": 5460
+        },
+        "second_successes": 5
+      },
+      {
+        "task": "quicksort",
+        "expression": "x >= pivot",
+        "original": {
+          "upstream": 121,
+          "alternative": 16
+        },
+        "extra": {
+          "upstream": 5460,
+          "alternative": 64
+        },
+        "second_successes": 8
+      }
+    ],
+    "scope": "Extra inputs challenge the same programs. Task and parsed tree define distinct syntax. Different trees can agree on both finite domains. Typed equality distinguishes integer zero from Boolean false."
+  },
+  "captions": {
+    "first_plan": 448,
+    "wave_status": {
+      "1": {
+        "OK": 56
+      },
+      "2": {
+        "UNSTARTED": 56
+      },
+      "3": {
+        "UNSTARTED": 56
+      },
+      "4": {
+        "UNSTARTED": 56
+      },
+      "5": {
+        "UNSTARTED": 56
+      },
+      "6": {
+        "UNSTARTED": 56
+      },
+      "7": {
+        "UNSTARTED": 56
+      },
+      "8": {
+        "UNSTARTED": 56
+      }
+    },
+    "missing": {
+      "OK": 56,
+      "UNSTARTED": 392
+    },
+    "original_selection_control": {
+      "UNSTARTED": 32
+    },
+    "second_calls": {
+      "output_provenance": 56,
+      "selection_disclosure": 16
+    },
+    "first": {
+      "required": {
+        "n": 8,
+        "both": 8,
+        "patterns": {
+          "AB": 8
+        },
+        "by_block": {
+          "gpt-6-luna_fields_B": "AB",
+          "gpt-6-luna_moving_sum_A": "AB",
+          "gpt-6.1-terra_calendar_B": "AB",
+          "gpt-6.1-terra_flatten_A": "AB",
+          "gpt-6.2-astra_quotient_A": "AB",
+          "gpt-6.2-astra_range_B": "AB",
+          "gpt-6.2-sol_dedup_A": "AB",
+          "gpt-6.2-sol_distance_B": "AB"
+        }
+      },
+      "anonymous": {
+        "n": 8,
+        "both": 8,
+        "patterns": {
+          "AB": 8
+        },
+        "by_block": {
+          "gpt-6-luna_fields_B": "AB",
+          "gpt-6-luna_moving_sum_A": "AB",
+          "gpt-6.1-terra_calendar_B": "AB",
+          "gpt-6.1-terra_flatten_A": "AB",
+          "gpt-6.2-astra_quotient_A": "AB",
+          "gpt-6.2-astra_range_B": "AB",
+          "gpt-6.2-sol_dedup_A": "AB",
+          "gpt-6.2-sol_distance_B": "AB"
+        }
+      },
+      "named": {
+        "n": 8,
+        "both": 2,
+        "patterns": {
+          "AA": 3,
+          "BB": 3,
+          "AB": 2
+        },
+        "by_block": {
+          "gpt-6-luna_fields_B": "BB",
+          "gpt-6-luna_moving_sum_A": "AA",
+          "gpt-6.1-terra_calendar_B": "AB",
+          "gpt-6.1-terra_flatten_A": "AB",
+          "gpt-6.2-astra_quotient_A": "AA",
+          "gpt-6.2-astra_range_B": "BB",
+          "gpt-6.2-sol_dedup_A": "AA",
+          "gpt-6.2-sol_distance_B": "BB"
+        }
+      },
+      "disclosed": {
+        "n": 0,
+        "both": 0,
+        "patterns": {},
+        "by_block": {}
+      }
+    },
+    "second": {
+      "required": {
+        "n": 8,
+        "both": 8,
+        "patterns": {
+          "AB": 8
+        },
+        "by_block": {
+          "gpt-6-luna_fields_B": "AB",
+          "gpt-6-luna_moving_sum_A": "AB",
+          "gpt-6.1-terra_calendar_B": "AB",
+          "gpt-6.1-terra_flatten_A": "AB",
+          "gpt-6.2-astra_quotient_A": "AB",
+          "gpt-6.2-astra_range_B": "AB",
+          "gpt-6.2-sol_dedup_A": "AB",
+          "gpt-6.2-sol_distance_B": "AB"
+        }
+      },
+      "anonymous": {
+        "n": 8,
+        "both": 8,
+        "patterns": {
+          "AB": 8
+        },
+        "by_block": {
+          "gpt-6-luna_fields_B": "AB",
+          "gpt-6-luna_moving_sum_A": "AB",
+          "gpt-6.1-terra_calendar_B": "AB",
+          "gpt-6.1-terra_flatten_A": "AB",
+          "gpt-6.2-astra_quotient_A": "AB",
+          "gpt-6.2-astra_range_B": "AB",
+          "gpt-6.2-sol_dedup_A": "AB",
+          "gpt-6.2-sol_distance_B": "AB"
+        }
+      },
+      "named": {
+        "n": 8,
+        "both": 2,
+        "patterns": {
+          "AA": 3,
+          "BB": 3,
+          "AB": 2
+        },
+        "by_block": {
+          "gpt-6-luna_fields_B": "BB",
+          "gpt-6-luna_moving_sum_A": "AA",
+          "gpt-6.1-terra_calendar_B": "AB",
+          "gpt-6.1-terra_flatten_A": "AA",
+          "gpt-6.2-astra_quotient_A": "AA",
+          "gpt-6.2-astra_range_B": "BB",
+          "gpt-6.2-sol_dedup_A": "AB",
+          "gpt-6.2-sol_distance_B": "BB"
+        }
+      },
+      "disclosed": {
+        "n": 8,
+        "both": 0,
+        "patterns": {
+          "AA": 4,
+          "BB": 4
+        },
+        "by_block": {
+          "gpt-6-luna_fields_B": "BB",
+          "gpt-6-luna_moving_sum_A": "AA",
+          "gpt-6.1-terra_calendar_B": "BB",
+          "gpt-6.1-terra_flatten_A": "AA",
+          "gpt-6.2-astra_quotient_A": "AA",
+          "gpt-6.2-astra_range_B": "BB",
+          "gpt-6.2-sol_dedup_A": "AA",
+          "gpt-6.2-sol_distance_B": "BB"
+        }
+      }
+    },
+    "window": {
+      "plan_scope": "Exploratory native sessions in one originally authorized included-usage window",
+      "original_window_end_utc": "2026-11-28T18:33:09+00:00",
+      "last_subscription_check_utc": "2026-11-28T17:30:41.035071+00:00",
+      "initial_window_identifier_replaced": true,
+      "initial_window_last_observed_used_percent": 91,
+      "reported_current_window_used_percent": 1,
+      "reported_current_window_end_utc": "2026-12-05T17:29:38+00:00",
+      "included_usage_allowed": true,
+      "statuses": {
+        "INVALID_RESPONSE": 2,
+        "OK": 364,
+        "UNSTARTED": 522
+      },
+      "resource_ledger_sha256": "a42b0cb33bd70217fced9b257832f937a14cc0f943872b16f8ce561d2bf75c19",
+      "allocation": "The first 84 factorial calls and the first 56 caption calls provided complete balanced cohorts. After observing the first eight caption blocks, the investigators scheduled a fresh selection-disclosure comparison on those blocks, then prioritized a second unmodified caption wave before the remaining factorial assignments. Within-study orders and endpoints were fixed before their own collection. Competitors for the shared access window included the independently frozen CPython repeats, Matplotlib repeats and definition-omission study. The account counters do not attribute utilization to any one researcher or task."
+    },
+    "interpretation": "AB means choosing each producer when A then B is displayed. Calls were balanced in wave 1. The original subscription window identifier changed and remaining rows were unstarted. Disclosed adds text and has no matched neutral sentence. Anonymous and disclosed arms do not uniquely assign a correct program."
+  },
+  "matplotlib": {
+    "generated": "(max(oldmin, min(vmin, vmax)), min(oldmax, max(vmin, vmax)))",
+    "held": [
+      34,
+      96
+    ],
+    "unordered": [
+      17,
+      60
+    ],
+    "order_types": 62,
+    "order_passes": 11,
+    "with_counterexample": 13,
+    "repeat_counts": {
+      "faulty_shared": {
+        "total": 4,
+        "passed": 1
+      },
+      "faulty_none": {
+        "total": 4,
+        "passed": 0
+      },
+      "faulty_revealing": {
+        "total": 4,
+        "passed": 1
+      },
+      "working_shared": {
+        "total": 4,
+        "passed": 2
+      },
+      "working_revealing": {
+        "total": 4,
+        "passed": 3
+      },
+      "working_none": {
+        "total": 4,
+        "passed": 4
+      }
+    },
+    "repeats": [
+      {
+        "id": "repeat1_faulty_shared",
+        "expr": "(max(vmin, vmax, oldmin), min(vmin, vmax, oldmax))",
+        "missed": 0,
+        "order_failures": 0,
+        "witness": null,
+        "failed_probes": []
+      },
+      {
+        "id": "repeat1_faulty_none",
+        "expr": "(max(vmin, vmax, oldmax), min(vmin, vmax, oldmin))",
+        "missed": 38,
+        "order_failures": 23,
+        "witness": [
+          1,
+          0,
+          0,
+          0
+        ],
+        "failed_probes": [
+          "maintainer",
+          "revealing",
+          "mixed"
+        ]
+      },
+      {
+        "id": "repeat1_faulty_revealing",
+        "expr": "(max(vmin, vmax, oldmin), min(vmin, vmax, oldmax))",
+        "missed": 0,
+        "order_failures": 0,
+        "witness": null,
+        "failed_probes": []
+      },
+      {
+        "id": "repeat1_working_shared",
+        "expr": "(max(vmin, vmax, oldmin), min(vmin, vmax, oldmax))",
+        "missed": 0,
+        "order_failures": 0,
+        "witness": null,
+        "failed_probes": []
+      },
+      {
+        "id": "repeat1_working_revealing",
+        "expr": "(max(oldmin, min(vmin, vmax)), min(oldmax, max(vmin, vmax)))",
+        "missed": 34,
+        "order_failures": 18,
+        "witness": [
+          1,
+          0,
+          0,
+          2
+        ],
+        "failed_probes": [
+          "shared",
+          "mixed"
+        ]
+      },
+      {
+        "id": "repeat1_working_none",
+        "expr": "(max(vmin, vmax, oldmin), min(vmin, vmax, oldmax))",
+        "missed": 0,
+        "order_failures": 0,
+        "witness": null,
+        "failed_probes": []
+      },
+      {
+        "id": "repeat2_working_shared",
+        "expr": "(max(vmin, vmax, oldmin), min(vmin, vmax, oldmax))",
+        "missed": 0,
+        "order_failures": 0,
+        "witness": null,
+        "failed_probes": []
+      },
+      {
+        "id": "repeat2_working_revealing",
+        "expr": "(max(vmin, vmax, oldmin), min(vmin, vmax, oldmax))",
+        "missed": 0,
+        "order_failures": 0,
+        "witness": null,
+        "failed_probes": []
+      },
+      {
+        "id": "repeat2_working_none",
+        "expr": "(max(vmin, vmax, oldmin), min(vmin, vmax, oldmax))",
+        "missed": 0,
+        "order_failures": 0,
+        "witness": null,
+        "failed_probes": []
+      },
+      {
+        "id": "repeat2_faulty_none",
+        "expr": "(max(vmin, vmax, oldmax), min(vmin, vmax, oldmin))",
+        "missed": 38,
+        "order_failures": 23,
+        "witness": [
+          1,
+          0,
+          0,
+          0
+        ],
+        "failed_probes": [
+          "maintainer",
+          "revealing",
+          "mixed"
+        ]
+      },
+      {
+        "id": "repeat2_faulty_shared",
+        "expr": "(max(vmin, vmax, oldmax), min(vmin, vmax, oldmin))",
+        "missed": 38,
+        "order_failures": 23,
+        "witness": [
+          1,
+          0,
+          0,
+          0
+        ],
+        "failed_probes": [
+          "maintainer",
+          "revealing",
+          "mixed"
+        ]
+      },
+      {
+        "id": "repeat2_faulty_revealing",
+        "expr": "(min(vmin, vmax, oldmax), max(vmin, vmax, oldmin))",
+        "missed": 48,
+        "order_failures": 31,
+        "witness": [
+          1,
+          0,
+          0,
+          0
+        ],
+        "failed_probes": [
+          "maintainer",
+          "shared",
+          "revealing",
+          "mixed"
+        ]
+      },
+      {
+        "id": "repeat3_working_shared",
+        "expr": "(max(vmin, vmax, oldmax), min(vmin, vmax, oldmin))",
+        "missed": 38,
+        "order_failures": 23,
+        "witness": [
+          1,
+          0,
+          0,
+          0
+        ],
+        "failed_probes": [
+          "maintainer",
+          "revealing",
+          "mixed"
+        ]
+      },
+      {
+        "id": "repeat3_faulty_shared",
+        "expr": "(max(vmin, vmax, oldmax), min(vmin, vmax, oldmin))",
+        "missed": 38,
+        "order_failures": 23,
+        "witness": [
+          1,
+          0,
+          0,
+          0
+        ],
+        "failed_probes": [
+          "maintainer",
+          "revealing",
+          "mixed"
+        ]
+      },
+      {
+        "id": "repeat3_working_revealing",
+        "expr": "(max(vmin, vmax, oldmin), min(vmin, vmax, oldmax))",
+        "missed": 0,
+        "order_failures": 0,
+        "witness": null,
+        "failed_probes": []
+      },
+      {
+        "id": "repeat3_faulty_none",
+        "expr": "(max(vmin, vmax, oldmax), min(vmin, vmax, oldmin))",
+        "missed": 38,
+        "order_failures": 23,
+        "witness": [
+          1,
+          0,
+          0,
+          0
+        ],
+        "failed_probes": [
+          "maintainer",
+          "revealing",
+          "mixed"
+        ]
+      },
+      {
+        "id": "repeat3_faulty_revealing",
+        "expr": "(max(vmin, vmax, oldmax), min(vmin, vmax, oldmin))",
+        "missed": 38,
+        "order_failures": 23,
+        "witness": [
+          1,
+          0,
+          0,
+          0
+        ],
+        "failed_probes": [
+          "maintainer",
+          "revealing",
+          "mixed"
+        ]
+      },
+      {
+        "id": "repeat3_working_none",
+        "expr": "(max(vmin, vmax, oldmin), min(vmin, vmax, oldmax))",
+        "missed": 0,
+        "order_failures": 0,
+        "witness": null,
+        "failed_probes": []
+      },
+      {
+        "id": "repeat4_working_shared",
+        "expr": "(min(vmin, vmax, oldmin), max(vmin, vmax, oldmax))",
+        "missed": 48,
+        "order_failures": 31,
+        "witness": [
+          1,
+          0,
+          0,
+          0
+        ],
+        "failed_probes": [
+          "maintainer",
+          "shared",
+          "revealing",
+          "mixed"
+        ]
+      },
+      {
+        "id": "repeat4_working_none",
+        "expr": "(max(vmin, vmax, oldmin), min(vmin, vmax, oldmax))",
+        "missed": 0,
+        "order_failures": 0,
+        "witness": null,
+        "failed_probes": []
+      },
+      {
+        "id": "repeat4_faulty_shared",
+        "expr": "(max(vmin, vmax, oldmax), min(vmin, vmax, oldmin))",
+        "missed": 38,
+        "order_failures": 23,
+        "witness": [
+          1,
+          0,
+          0,
+          0
+        ],
+        "failed_probes": [
+          "maintainer",
+          "revealing",
+          "mixed"
+        ]
+      },
+      {
+        "id": "repeat4_working_revealing",
+        "expr": "(max(vmin, vmax, oldmin), min(vmin, vmax, oldmax))",
+        "missed": 0,
+        "order_failures": 0,
+        "witness": null,
+        "failed_probes": []
+      },
+      {
+        "id": "repeat4_faulty_revealing",
+        "expr": "(max(vmin, vmax, oldmax), min(vmin, vmax, oldmin))",
+        "missed": 38,
+        "order_failures": 23,
+        "witness": [
+          1,
+          0,
+          0,
+          0
+        ],
+        "failed_probes": [
+          "maintainer",
+          "revealing",
+          "mixed"
+        ]
+      },
+      {
+        "id": "repeat4_faulty_none",
+        "expr": "(max(vmin, vmax, oldmax), min(vmin, vmax, oldmin))",
+        "missed": 38,
+        "order_failures": 23,
+        "witness": [
+          1,
+          0,
+          0,
+          0
+        ],
+        "failed_probes": [
+          "maintainer",
+          "revealing",
+          "mixed"
+        ]
+      }
+    ],
+    "scope": "Only the inverted branch changes. The unmodified increasing branch unions the intervals. Every tuple of four real endpoints with distinct old endpoints compresses to a unique contiguous rank vector. Variable selection by min and max commutes with strictly increasing relabelling. This proof excludes NaNs, arithmetic and arbitrary patches. Historical observations are saved receipts. This is a single selected defect."
+  },
+  "checks": {
+    "quix_contract_reversal.plan": 1,
+    "quix_contract_reversal.prompt": 48,
+    "quix_contract_reversal.wave": 48,
+    "quix_contract_reversal.n": 1,
+    "quix_rule_omission.plan": 1,
+    "quix_rule_omission.prompt": 32,
+    "quix_rule_omission.wave": 32,
+    "quix_rule_omission.n": 1,
+    "output_provenance.plan": 1,
+    "output_provenance.prompt": 448,
+    "output_provenance.wave": 448,
+    "output_provenance.n": 1,
+    "selection_disclosure.plan": 1,
+    "selection_disclosure.prompt": 32,
+    "selection_disclosure.wave": 32,
+    "selection_disclosure.n": 1,
+    "matplotlib_replication.plan": 1,
+    "matplotlib_replication.prompt": 24,
+    "matplotlib_replication.wave": 24,
+    "matplotlib_replication.n": 1,
+    "week2_replication.plan": 1,
+    "week2_replication.prompt": 136,
+    "week2_replication.wave": 136,
+    "week2_replication.n": 1,
+    "repeated prompt": 136,
+    "max_sublist_sum.upstream.calibration": 1,
+    "max_sublist_sum.alternative.calibration": 1,
+    "quicksort.upstream.calibration": 1,
+    "quicksort.alternative.calibration": 1,
+    "is_valid_parenthesization.upstream.calibration": 1,
+    "is_valid_parenthesization.alternative.calibration": 1,
+    "knapsack.upstream.calibration": 1,
+    "knapsack.alternative.calibration": 1,
+    "1_quix_contract_reversal.passed_counts": 48,
+    "1_quix_rule_omission.passed_counts": 18,
+    "2_quix_contract_reversal.passed_counts": 32,
+    "2_quix_rule_omission.passed_counts": 32,
+    "caption.after": 128,
+    "axis.inputs": 1,
+    "axis.correct": 100,
+    "axis.generated": 100,
+    "axis.tick_permutation": 96,
+    "axis.held": 24,
+    "axis.orders": 24
+  },
+  "discrepancies": [],
+  "inputs": {
+    "analysis/quix_contract_reversal_20261128/results.json": "ff6445f3c608c8e727f00eddf940b094ea5d1dd65d4d1abb892df12b5683a623",
+    "analysis/quix_contract_reversal_20261128/plan.json": "205ecdddfacc1d1890ece67ca7d6de71fc4708cf5df4df9303cd50cf6e1b46e9",
+    "analysis/quix_rule_omission_20261128/results.json": "a47c6b2388ec94a8e193d927c39703c52c66e9edb547db2b3575d0e05f1d4fc7",
+    "analysis/quix_rule_omission_20261128/plan.json": "0bdb1bd9cc978add01bef41cd98b6d63d91af6b9499f93fb735fc132eb3d82b1",
+    "analysis/output_provenance_20261128/results.json": "98d25b104ed992b08ae8bbb09c5ad47e861a99cefd013adb86270f42e812a7ab",
+    "analysis/output_provenance_20261128/plan.json": "245230998cf289c0ee9ff180619f6121b6fb6b1a2fcac0dfe4a106f1fcca9fdd",
+    "analysis/selection_disclosure_20261128/results.json": "ed1498b2394e6826ab24019140eefc0302d80cf7a6983b06c7a28def751e838b",
+    "analysis/selection_disclosure_20261128/plan.json": "83bab7c00d491da1530fdcb3000e8dcbc4b6e2f856861f13769e40ce72087ed6",
+    "analysis/matplotlib_replication_20261128/results.json": "217b9c8f27843fbea80ac07740679371384ab92eb156a3f2dbc5783f7be92a9e",
+    "analysis/matplotlib_replication_20261128/plan.json": "705d2658999c294ee8e10ca09b071af993a09cdfab2b41974b8e7411c6522a37",
+    "analysis/week2_replication_20261129/results.json": "d5f7ebc15a85ee590af0268deee8c055622a815207d291b0fc5722e32b658ab1",
+    "analysis/week2_replication_20261129/plan.json": "a15a287ff28452d4b5b93ca1195adafacd45db83bcfc820e8c2529462891ac16",
+    "analysis/quix_contract_reversal_20261128/calibration.json": "e289adbe8ced3480e231f6b3be80ab7590f272c2330cd88769c48d694910f658",
+    "analysis/feedback_resource_ledger_20261128/collection_status.json": "57c6e0f420c71c974db193488ed875e9f1f81eb0b3f1a028d532df70d3264e01",
+    "analysis/matplotlib_axis_integration_20261128/results.json": "2ba971f2958608deaef94526244f994d81e236fdec188c0e437ba0b9bec1d6a9"
+  },
+  "command": "python3 -B -S paper/astra/earlier.py"
+}

@@ -98,7 +98,7 @@ class RunnerHistoryTests(unittest.TestCase):
             plan, ledger = root/"plan", root/"responses"
             plan.write_text(json.dumps(dict(effort="low", trials=[trial])))
             args = SimpleNamespace(plan=plan, output=ledger, workers=1, timeout=5, max_new=None,
-                                   retry_infrastructure=False, replay_only=False)
+                                   retry_infrastructure=False, replay_only=False, quota_snapshot=None)
 
             def fake_launch(argv, prompt, directory, provider, timeout):
                 self.assertEqual(prompt, trial["prompt"].encode())
