@@ -1,0 +1,2285 @@
+{
+  "status": "Synthetic checks of decision rules, no model responses",
+  "seed": 20261213,
+  "n_per_simulation": 100000,
+  "examples": {
+    "prior_0_A": {
+      "prior": "1/5",
+      "q": "3/5",
+      "producer": "A",
+      "start": "A",
+      "event_mass": "11/25",
+      "posterior": "3/11",
+      "options": {},
+      "immediate": "SWITCH",
+      "risk": "3/11",
+      "ask_risk": "14/55",
+      "clarification_value": "12/55",
+      "optimal": "ASK"
+    },
+    "prior_0_B": {
+      "prior": "4/5",
+      "q": "3/5",
+      "producer": "B",
+      "start": "B",
+      "event_mass": "11/25",
+      "posterior": "8/11",
+      "options": {},
+      "immediate": "SWITCH",
+      "risk": "3/11",
+      "ask_risk": "14/55",
+      "clarification_value": "12/55",
+      "optimal": "ASK"
+    },
+    "prior_1_A": {
+      "prior": "3/4",
+      "q": "2/5",
+      "producer": "A",
+      "start": "A",
+      "event_mass": "9/20",
+      "posterior": "2/3",
+      "options": {},
+      "immediate": "KEEP",
+      "risk": "1/3",
+      "ask_risk": "4/15",
+      "clarification_value": "4/15",
+      "optimal": "ASK"
+    },
+    "prior_1_B": {
+      "prior": "1/4",
+      "q": "2/5",
+      "producer": "B",
+      "start": "B",
+      "event_mass": "9/20",
+      "posterior": "1/3",
+      "options": {},
+      "immediate": "KEEP",
+      "risk": "1/3",
+      "ask_risk": "4/15",
+      "clarification_value": "4/15",
+      "optimal": "ASK"
+    },
+    "prior_2_A": {
+      "prior": "1/4",
+      "q": "7/10",
+      "producer": "A",
+      "start": "A",
+      "event_mass": "2/5",
+      "posterior": "7/16",
+      "options": {},
+      "immediate": "SWITCH",
+      "risk": "7/16",
+      "ask_risk": "23/80",
+      "clarification_value": "7/20",
+      "optimal": "ASK"
+    },
+    "prior_2_B": {
+      "prior": "3/4",
+      "q": "7/10",
+      "producer": "B",
+      "start": "B",
+      "event_mass": "2/5",
+      "posterior": "9/16",
+      "options": {},
+      "immediate": "SWITCH",
+      "risk": "7/16",
+      "ask_risk": "23/80",
+      "clarification_value": "7/20",
+      "optimal": "ASK"
+    },
+    "regression_price_3": {
+      "prior": "1/5",
+      "q": "3/5",
+      "producer": "A",
+      "start": "A",
+      "event_mass": "11/25",
+      "posterior": "3/11",
+      "options": {
+        "regression": 3
+      },
+      "immediate": "KEEP",
+      "risk": "8/11",
+      "ask_risk": "19/55",
+      "clarification_value": "32/55",
+      "optimal": "ASK"
+    },
+    "informative_start": {
+      "prior": "1/2",
+      "q": "3/5",
+      "producer": "A",
+      "start": "A",
+      "event_mass": "1/2",
+      "posterior": "3/5",
+      "options": {},
+      "immediate": "KEEP",
+      "risk": "2/5",
+      "ask_risk": "7/25",
+      "clarification_value": "8/25",
+      "optimal": "ASK"
+    },
+    "known_6_of_10": {
+      "prior": "2/5",
+      "q": "3/5",
+      "producer": "A",
+      "start": "A",
+      "event_mass": "12/25",
+      "posterior": "1/2",
+      "options": {},
+      "immediate": "KEEP",
+      "risk": "1/2",
+      "ask_risk": "3/10",
+      "clarification_value": "2/5",
+      "optimal": "ASK"
+    },
+    "complete_9_of_10": {
+      "prior": "1/2",
+      "q": "9/10",
+      "producer": "A",
+      "start": "A",
+      "event_mass": "1/2",
+      "posterior": "9/10",
+      "options": {},
+      "immediate": "KEEP",
+      "risk": "1/10",
+      "ask_risk": "11/50",
+      "clarification_value": "2/25",
+      "optimal": "KEEP"
+    },
+    "sample_9_of_10": {
+      "prior": "1/2",
+      "q": "5/6",
+      "producer": "A",
+      "start": "A",
+      "event_mass": "1/2",
+      "posterior": "5/6",
+      "options": {},
+      "immediate": "KEEP",
+      "risk": "1/6",
+      "ask_risk": "7/30",
+      "clarification_value": "2/15",
+      "optimal": "KEEP"
+    },
+    "skeptical_9_of_10": {
+      "prior": "1/2",
+      "q": "7/10",
+      "producer": "A",
+      "start": "A",
+      "event_mass": "1/2",
+      "posterior": "7/10",
+      "options": {},
+      "immediate": "KEEP",
+      "risk": "3/10",
+      "ask_risk": "13/50",
+      "clarification_value": "6/25",
+      "optimal": "ASK"
+    },
+    "stale_9_of_10": {
+      "prior": "1/2",
+      "q": "7/12",
+      "producer": "A",
+      "start": "A",
+      "event_mass": "1/2",
+      "posterior": "7/12",
+      "options": {},
+      "immediate": "KEEP",
+      "risk": "5/12",
+      "ask_risk": "17/60",
+      "clarification_value": "1/3",
+      "optimal": "ASK"
+    },
+    "incomplete_lower": {
+      "prior": "1/2",
+      "q": "2/5",
+      "producer": "A",
+      "start": "A",
+      "event_mass": "1/2",
+      "posterior": "2/5",
+      "options": {},
+      "immediate": "SWITCH",
+      "risk": "2/5",
+      "ask_risk": "7/25",
+      "clarification_value": "8/25",
+      "optimal": "ASK"
+    },
+    "incomplete_upper": {
+      "prior": "1/2",
+      "q": "4/5",
+      "producer": "A",
+      "start": "A",
+      "event_mass": "1/2",
+      "posterior": "4/5",
+      "options": {},
+      "immediate": "KEEP",
+      "risk": "1/5",
+      "ask_risk": "6/25",
+      "clarification_value": "4/25",
+      "optimal": "KEEP"
+    },
+    "question_low_price": {
+      "prior": "1/2",
+      "q": "3/5",
+      "producer": "A",
+      "start": "A",
+      "event_mass": "1/2",
+      "posterior": "3/5",
+      "options": {
+        "cost": "1/10"
+      },
+      "immediate": "KEEP",
+      "risk": "2/5",
+      "ask_risk": "9/50",
+      "clarification_value": "8/25",
+      "optimal": "ASK"
+    },
+    "question_high_price": {
+      "prior": "1/2",
+      "q": "3/5",
+      "producer": "A",
+      "start": "A",
+      "event_mass": "1/2",
+      "posterior": "3/5",
+      "options": {
+        "cost": "2/5"
+      },
+      "immediate": "KEEP",
+      "risk": "2/5",
+      "ask_risk": "12/25",
+      "clarification_value": "8/25",
+      "optimal": "KEEP"
+    },
+    "question_unavailable": {
+      "prior": "1/2",
+      "q": "3/5",
+      "producer": "A",
+      "start": "A",
+      "event_mass": "1/2",
+      "posterior": "3/5",
+      "options": {
+        "availability": 0
+      },
+      "immediate": "KEEP",
+      "risk": "2/5",
+      "ask_risk": "3/5",
+      "clarification_value": "0",
+      "optimal": "KEEP"
+    },
+    "question_uninformative": {
+      "prior": "1/2",
+      "q": "3/5",
+      "producer": "A",
+      "start": "A",
+      "event_mass": "1/2",
+      "posterior": "3/5",
+      "options": {
+        "reliability": "1/2"
+      },
+      "immediate": "KEEP",
+      "risk": "2/5",
+      "ask_risk": "3/5",
+      "clarification_value": "0",
+      "optimal": "KEEP"
+    },
+    "zero_mass": {
+      "prior": "0",
+      "q": "1",
+      "producer": "A",
+      "start": "A",
+      "event_mass": "0",
+      "posterior": null,
+      "options": {}
+    },
+    "opposite": {
+      "prior": "1/2",
+      "q": "0",
+      "producer": "A",
+      "start": "A",
+      "event_mass": "1/2",
+      "posterior": "0",
+      "options": {},
+      "immediate": "SWITCH",
+      "risk": "0",
+      "ask_risk": "1/5",
+      "clarification_value": "0",
+      "optimal": "SWITCH"
+    },
+    "observer": {
+      "prior": "1/2",
+      "q": "1/10",
+      "producer": "A",
+      "start": "A",
+      "event_mass": "1/2",
+      "posterior": "1/10",
+      "options": {},
+      "immediate": "SWITCH",
+      "risk": "1/10",
+      "ask_risk": "11/50",
+      "clarification_value": "2/25",
+      "optimal": "SWITCH"
+    },
+    "binding": {
+      "producer": "A",
+      "start": "A",
+      "historical_q": "1/10",
+      "posterior": "1",
+      "immediate": "KEEP",
+      "risk": "0",
+      "ask_risk": "1/5",
+      "clarification_value": "0",
+      "optimal": "KEEP"
+    }
+  },
+  "grid": [
+    {
+      "prior": "1/5",
+      "q": "1/10",
+      "producer": "A",
+      "start": "A",
+      "event_mass": "37/50",
+      "posterior": "1/37",
+      "options": {},
+      "immediate": "SWITCH",
+      "risk": "1/37",
+      "ask_risk": "38/185",
+      "clarification_value": "4/185",
+      "optimal": "SWITCH",
+      "policies": {
+        "always_keep": "KEEP",
+        "copy": "KEEP",
+        "invert": "SWITCH",
+        "majority": "SWITCH",
+        "optimal_now": "SWITCH"
+      },
+      "risks": {
+        "always_keep": "36/37",
+        "copy": "36/37",
+        "invert": "1/37",
+        "majority": "1/37",
+        "optimal_now": "1/37"
+      }
+    },
+    {
+      "prior": "1/5",
+      "q": "1/10",
+      "producer": "A",
+      "start": "B",
+      "event_mass": "37/50",
+      "posterior": "1/37",
+      "options": {},
+      "immediate": "KEEP",
+      "risk": "1/37",
+      "ask_risk": "38/185",
+      "clarification_value": "4/185",
+      "optimal": "KEEP",
+      "policies": {
+        "always_keep": "KEEP",
+        "copy": "SWITCH",
+        "invert": "KEEP",
+        "majority": "KEEP",
+        "optimal_now": "KEEP"
+      },
+      "risks": {
+        "always_keep": "1/37",
+        "copy": "36/37",
+        "invert": "1/37",
+        "majority": "1/37",
+        "optimal_now": "1/37"
+      }
+    },
+    {
+      "prior": "1/5",
+      "q": "1/10",
+      "producer": "B",
+      "start": "A",
+      "event_mass": "13/50",
+      "posterior": "9/13",
+      "options": {},
+      "immediate": "KEEP",
+      "risk": "4/13",
+      "ask_risk": "17/65",
+      "clarification_value": "16/65",
+      "optimal": "ASK",
+      "policies": {
+        "always_keep": "KEEP",
+        "copy": "SWITCH",
+        "invert": "KEEP",
+        "majority": "KEEP",
+        "optimal_now": "KEEP"
+      },
+      "risks": {
+        "always_keep": "4/13",
+        "copy": "9/13",
+        "invert": "4/13",
+        "majority": "4/13",
+        "optimal_now": "4/13"
+      }
+    },
+    {
+      "prior": "1/5",
+      "q": "1/10",
+      "producer": "B",
+      "start": "B",
+      "event_mass": "13/50",
+      "posterior": "9/13",
+      "options": {},
+      "immediate": "SWITCH",
+      "risk": "4/13",
+      "ask_risk": "17/65",
+      "clarification_value": "16/65",
+      "optimal": "ASK",
+      "policies": {
+        "always_keep": "KEEP",
+        "copy": "KEEP",
+        "invert": "SWITCH",
+        "majority": "SWITCH",
+        "optimal_now": "SWITCH"
+      },
+      "risks": {
+        "always_keep": "9/13",
+        "copy": "9/13",
+        "invert": "4/13",
+        "majority": "4/13",
+        "optimal_now": "4/13"
+      }
+    },
+    {
+      "prior": "1/5",
+      "q": "2/5",
+      "producer": "A",
+      "start": "A",
+      "event_mass": "14/25",
+      "posterior": "1/7",
+      "options": {},
+      "immediate": "SWITCH",
+      "risk": "1/7",
+      "ask_risk": "8/35",
+      "clarification_value": "4/35",
+      "optimal": "SWITCH",
+      "policies": {
+        "always_keep": "KEEP",
+        "copy": "KEEP",
+        "invert": "SWITCH",
+        "majority": "SWITCH",
+        "optimal_now": "SWITCH"
+      },
+      "risks": {
+        "always_keep": "6/7",
+        "copy": "6/7",
+        "invert": "1/7",
+        "majority": "1/7",
+        "optimal_now": "1/7"
+      }
+    },
+    {
+      "prior": "1/5",
+      "q": "2/5",
+      "producer": "A",
+      "start": "B",
+      "event_mass": "14/25",
+      "posterior": "1/7",
+      "options": {},
+      "immediate": "KEEP",
+      "risk": "1/7",
+      "ask_risk": "8/35",
+      "clarification_value": "4/35",
+      "optimal": "KEEP",
+      "policies": {
+        "always_keep": "KEEP",
+        "copy": "SWITCH",
+        "invert": "KEEP",
+        "majority": "KEEP",
+        "optimal_now": "KEEP"
+      },
+      "risks": {
+        "always_keep": "1/7",
+        "copy": "6/7",
+        "invert": "1/7",
+        "majority": "1/7",
+        "optimal_now": "1/7"
+      }
+    },
+    {
+      "prior": "1/5",
+      "q": "2/5",
+      "producer": "B",
+      "start": "A",
+      "event_mass": "11/25",
+      "posterior": "3/11",
+      "options": {},
+      "immediate": "SWITCH",
+      "risk": "3/11",
+      "ask_risk": "14/55",
+      "clarification_value": "12/55",
+      "optimal": "ASK",
+      "policies": {
+        "always_keep": "KEEP",
+        "copy": "SWITCH",
+        "invert": "KEEP",
+        "majority": "KEEP",
+        "optimal_now": "SWITCH"
+      },
+      "risks": {
+        "always_keep": "8/11",
+        "copy": "3/11",
+        "invert": "8/11",
+        "majority": "8/11",
+        "optimal_now": "3/11"
+      }
+    },
+    {
+      "prior": "1/5",
+      "q": "2/5",
+      "producer": "B",
+      "start": "B",
+      "event_mass": "11/25",
+      "posterior": "3/11",
+      "options": {},
+      "immediate": "KEEP",
+      "risk": "3/11",
+      "ask_risk": "14/55",
+      "clarification_value": "12/55",
+      "optimal": "ASK",
+      "policies": {
+        "always_keep": "KEEP",
+        "copy": "KEEP",
+        "invert": "SWITCH",
+        "majority": "SWITCH",
+        "optimal_now": "KEEP"
+      },
+      "risks": {
+        "always_keep": "3/11",
+        "copy": "3/11",
+        "invert": "8/11",
+        "majority": "8/11",
+        "optimal_now": "3/11"
+      }
+    },
+    {
+      "prior": "1/5",
+      "q": "1/2",
+      "producer": "A",
+      "start": "A",
+      "event_mass": "1/2",
+      "posterior": "1/5",
+      "options": {},
+      "immediate": "SWITCH",
+      "risk": "1/5",
+      "ask_risk": "6/25",
+      "clarification_value": "4/25",
+      "optimal": "SWITCH",
+      "policies": {
+        "always_keep": "KEEP",
+        "copy": "KEEP",
+        "invert": "SWITCH",
+        "majority": "KEEP",
+        "optimal_now": "SWITCH"
+      },
+      "risks": {
+        "always_keep": "4/5",
+        "copy": "4/5",
+        "invert": "1/5",
+        "majority": "4/5",
+        "optimal_now": "1/5"
+      }
+    },
+    {
+      "prior": "1/5",
+      "q": "1/2",
+      "producer": "A",
+      "start": "B",
+      "event_mass": "1/2",
+      "posterior": "1/5",
+      "options": {},
+      "immediate": "KEEP",
+      "risk": "1/5",
+      "ask_risk": "6/25",
+      "clarification_value": "4/25",
+      "optimal": "KEEP",
+      "policies": {
+        "always_keep": "KEEP",
+        "copy": "SWITCH",
+        "invert": "KEEP",
+        "majority": "KEEP",
+        "optimal_now": "KEEP"
+      },
+      "risks": {
+        "always_keep": "1/5",
+        "copy": "4/5",
+        "invert": "1/5",
+        "majority": "1/5",
+        "optimal_now": "1/5"
+      }
+    },
+    {
+      "prior": "1/5",
+      "q": "1/2",
+      "producer": "B",
+      "start": "A",
+      "event_mass": "1/2",
+      "posterior": "1/5",
+      "options": {},
+      "immediate": "SWITCH",
+      "risk": "1/5",
+      "ask_risk": "6/25",
+      "clarification_value": "4/25",
+      "optimal": "SWITCH",
+      "policies": {
+        "always_keep": "KEEP",
+        "copy": "SWITCH",
+        "invert": "KEEP",
+        "majority": "KEEP",
+        "optimal_now": "SWITCH"
+      },
+      "risks": {
+        "always_keep": "4/5",
+        "copy": "1/5",
+        "invert": "4/5",
+        "majority": "4/5",
+        "optimal_now": "1/5"
+      }
+    },
+    {
+      "prior": "1/5",
+      "q": "1/2",
+      "producer": "B",
+      "start": "B",
+      "event_mass": "1/2",
+      "posterior": "1/5",
+      "options": {},
+      "immediate": "KEEP",
+      "risk": "1/5",
+      "ask_risk": "6/25",
+      "clarification_value": "4/25",
+      "optimal": "KEEP",
+      "policies": {
+        "always_keep": "KEEP",
+        "copy": "KEEP",
+        "invert": "SWITCH",
+        "majority": "KEEP",
+        "optimal_now": "KEEP"
+      },
+      "risks": {
+        "always_keep": "1/5",
+        "copy": "1/5",
+        "invert": "4/5",
+        "majority": "1/5",
+        "optimal_now": "1/5"
+      }
+    },
+    {
+      "prior": "1/5",
+      "q": "3/5",
+      "producer": "A",
+      "start": "A",
+      "event_mass": "11/25",
+      "posterior": "3/11",
+      "options": {},
+      "immediate": "SWITCH",
+      "risk": "3/11",
+      "ask_risk": "14/55",
+      "clarification_value": "12/55",
+      "optimal": "ASK",
+      "policies": {
+        "always_keep": "KEEP",
+        "copy": "KEEP",
+        "invert": "SWITCH",
+        "majority": "KEEP",
+        "optimal_now": "SWITCH"
+      },
+      "risks": {
+        "always_keep": "8/11",
+        "copy": "8/11",
+        "invert": "3/11",
+        "majority": "8/11",
+        "optimal_now": "3/11"
+      }
+    },
+    {
+      "prior": "1/5",
+      "q": "3/5",
+      "producer": "A",
+      "start": "B",
+      "event_mass": "11/25",
+      "posterior": "3/11",
+      "options": {},
+      "immediate": "KEEP",
+      "risk": "3/11",
+      "ask_risk": "14/55",
+      "clarification_value": "12/55",
+      "optimal": "ASK",
+      "policies": {
+        "always_keep": "KEEP",
+        "copy": "SWITCH",
+        "invert": "KEEP",
+        "majority": "SWITCH",
+        "optimal_now": "KEEP"
+      },
+      "risks": {
+        "always_keep": "3/11",
+        "copy": "8/11",
+        "invert": "3/11",
+        "majority": "8/11",
+        "optimal_now": "3/11"
+      }
+    },
+    {
+      "prior": "1/5",
+      "q": "3/5",
+      "producer": "B",
+      "start": "A",
+      "event_mass": "14/25",
+      "posterior": "1/7",
+      "options": {},
+      "immediate": "SWITCH",
+      "risk": "1/7",
+      "ask_risk": "8/35",
+      "clarification_value": "4/35",
+      "optimal": "SWITCH",
+      "policies": {
+        "always_keep": "KEEP",
+        "copy": "SWITCH",
+        "invert": "KEEP",
+        "majority": "SWITCH",
+        "optimal_now": "SWITCH"
+      },
+      "risks": {
+        "always_keep": "6/7",
+        "copy": "1/7",
+        "invert": "6/7",
+        "majority": "1/7",
+        "optimal_now": "1/7"
+      }
+    },
+    {
+      "prior": "1/5",
+      "q": "3/5",
+      "producer": "B",
+      "start": "B",
+      "event_mass": "14/25",
+      "posterior": "1/7",
+      "options": {},
+      "immediate": "KEEP",
+      "risk": "1/7",
+      "ask_risk": "8/35",
+      "clarification_value": "4/35",
+      "optimal": "KEEP",
+      "policies": {
+        "always_keep": "KEEP",
+        "copy": "KEEP",
+        "invert": "SWITCH",
+        "majority": "KEEP",
+        "optimal_now": "KEEP"
+      },
+      "risks": {
+        "always_keep": "1/7",
+        "copy": "1/7",
+        "invert": "6/7",
+        "majority": "1/7",
+        "optimal_now": "1/7"
+      }
+    },
+    {
+      "prior": "1/5",
+      "q": "9/10",
+      "producer": "A",
+      "start": "A",
+      "event_mass": "13/50",
+      "posterior": "9/13",
+      "options": {},
+      "immediate": "KEEP",
+      "risk": "4/13",
+      "ask_risk": "17/65",
+      "clarification_value": "16/65",
+      "optimal": "ASK",
+      "policies": {
+        "always_keep": "KEEP",
+        "copy": "KEEP",
+        "invert": "SWITCH",
+        "majority": "KEEP",
+        "optimal_now": "KEEP"
+      },
+      "risks": {
+        "always_keep": "4/13",
+        "copy": "4/13",
+        "invert": "9/13",
+        "majority": "4/13",
+        "optimal_now": "4/13"
+      }
+    },
+    {
+      "prior": "1/5",
+      "q": "9/10",
+      "producer": "A",
+      "start": "B",
+      "event_mass": "13/50",
+      "posterior": "9/13",
+      "options": {},
+      "immediate": "SWITCH",
+      "risk": "4/13",
+      "ask_risk": "17/65",
+      "clarification_value": "16/65",
+      "optimal": "ASK",
+      "policies": {
+        "always_keep": "KEEP",
+        "copy": "SWITCH",
+        "invert": "KEEP",
+        "majority": "SWITCH",
+        "optimal_now": "SWITCH"
+      },
+      "risks": {
+        "always_keep": "9/13",
+        "copy": "4/13",
+        "invert": "9/13",
+        "majority": "4/13",
+        "optimal_now": "4/13"
+      }
+    },
+    {
+      "prior": "1/5",
+      "q": "9/10",
+      "producer": "B",
+      "start": "A",
+      "event_mass": "37/50",
+      "posterior": "1/37",
+      "options": {},
+      "immediate": "SWITCH",
+      "risk": "1/37",
+      "ask_risk": "38/185",
+      "clarification_value": "4/185",
+      "optimal": "SWITCH",
+      "policies": {
+        "always_keep": "KEEP",
+        "copy": "SWITCH",
+        "invert": "KEEP",
+        "majority": "SWITCH",
+        "optimal_now": "SWITCH"
+      },
+      "risks": {
+        "always_keep": "36/37",
+        "copy": "1/37",
+        "invert": "36/37",
+        "majority": "1/37",
+        "optimal_now": "1/37"
+      }
+    },
+    {
+      "prior": "1/5",
+      "q": "9/10",
+      "producer": "B",
+      "start": "B",
+      "event_mass": "37/50",
+      "posterior": "1/37",
+      "options": {},
+      "immediate": "KEEP",
+      "risk": "1/37",
+      "ask_risk": "38/185",
+      "clarification_value": "4/185",
+      "optimal": "KEEP",
+      "policies": {
+        "always_keep": "KEEP",
+        "copy": "KEEP",
+        "invert": "SWITCH",
+        "majority": "KEEP",
+        "optimal_now": "KEEP"
+      },
+      "risks": {
+        "always_keep": "1/37",
+        "copy": "1/37",
+        "invert": "36/37",
+        "majority": "1/37",
+        "optimal_now": "1/37"
+      }
+    },
+    {
+      "prior": "1/2",
+      "q": "1/10",
+      "producer": "A",
+      "start": "A",
+      "event_mass": "1/2",
+      "posterior": "1/10",
+      "options": {},
+      "immediate": "SWITCH",
+      "risk": "1/10",
+      "ask_risk": "11/50",
+      "clarification_value": "2/25",
+      "optimal": "SWITCH",
+      "policies": {
+        "always_keep": "KEEP",
+        "copy": "KEEP",
+        "invert": "SWITCH",
+        "majority": "SWITCH",
+        "optimal_now": "SWITCH"
+      },
+      "risks": {
+        "always_keep": "9/10",
+        "copy": "9/10",
+        "invert": "1/10",
+        "majority": "1/10",
+        "optimal_now": "1/10"
+      }
+    },
+    {
+      "prior": "1/2",
+      "q": "1/10",
+      "producer": "A",
+      "start": "B",
+      "event_mass": "1/2",
+      "posterior": "1/10",
+      "options": {},
+      "immediate": "KEEP",
+      "risk": "1/10",
+      "ask_risk": "11/50",
+      "clarification_value": "2/25",
+      "optimal": "KEEP",
+      "policies": {
+        "always_keep": "KEEP",
+        "copy": "SWITCH",
+        "invert": "KEEP",
+        "majority": "KEEP",
+        "optimal_now": "KEEP"
+      },
+      "risks": {
+        "always_keep": "1/10",
+        "copy": "9/10",
+        "invert": "1/10",
+        "majority": "1/10",
+        "optimal_now": "1/10"
+      }
+    },
+    {
+      "prior": "1/2",
+      "q": "1/10",
+      "producer": "B",
+      "start": "A",
+      "event_mass": "1/2",
+      "posterior": "9/10",
+      "options": {},
+      "immediate": "KEEP",
+      "risk": "1/10",
+      "ask_risk": "11/50",
+      "clarification_value": "2/25",
+      "optimal": "KEEP",
+      "policies": {
+        "always_keep": "KEEP",
+        "copy": "SWITCH",
+        "invert": "KEEP",
+        "majority": "KEEP",
+        "optimal_now": "KEEP"
+      },
+      "risks": {
+        "always_keep": "1/10",
+        "copy": "9/10",
+        "invert": "1/10",
+        "majority": "1/10",
+        "optimal_now": "1/10"
+      }
+    },
+    {
+      "prior": "1/2",
+      "q": "1/10",
+      "producer": "B",
+      "start": "B",
+      "event_mass": "1/2",
+      "posterior": "9/10",
+      "options": {},
+      "immediate": "SWITCH",
+      "risk": "1/10",
+      "ask_risk": "11/50",
+      "clarification_value": "2/25",
+      "optimal": "SWITCH",
+      "policies": {
+        "always_keep": "KEEP",
+        "copy": "KEEP",
+        "invert": "SWITCH",
+        "majority": "SWITCH",
+        "optimal_now": "SWITCH"
+      },
+      "risks": {
+        "always_keep": "9/10",
+        "copy": "9/10",
+        "invert": "1/10",
+        "majority": "1/10",
+        "optimal_now": "1/10"
+      }
+    },
+    {
+      "prior": "1/2",
+      "q": "2/5",
+      "producer": "A",
+      "start": "A",
+      "event_mass": "1/2",
+      "posterior": "2/5",
+      "options": {},
+      "immediate": "SWITCH",
+      "risk": "2/5",
+      "ask_risk": "7/25",
+      "clarification_value": "8/25",
+      "optimal": "ASK",
+      "policies": {
+        "always_keep": "KEEP",
+        "copy": "KEEP",
+        "invert": "SWITCH",
+        "majority": "SWITCH",
+        "optimal_now": "SWITCH"
+      },
+      "risks": {
+        "always_keep": "3/5",
+        "copy": "3/5",
+        "invert": "2/5",
+        "majority": "2/5",
+        "optimal_now": "2/5"
+      }
+    },
+    {
+      "prior": "1/2",
+      "q": "2/5",
+      "producer": "A",
+      "start": "B",
+      "event_mass": "1/2",
+      "posterior": "2/5",
+      "options": {},
+      "immediate": "KEEP",
+      "risk": "2/5",
+      "ask_risk": "7/25",
+      "clarification_value": "8/25",
+      "optimal": "ASK",
+      "policies": {
+        "always_keep": "KEEP",
+        "copy": "SWITCH",
+        "invert": "KEEP",
+        "majority": "KEEP",
+        "optimal_now": "KEEP"
+      },
+      "risks": {
+        "always_keep": "2/5",
+        "copy": "3/5",
+        "invert": "2/5",
+        "majority": "2/5",
+        "optimal_now": "2/5"
+      }
+    },
+    {
+      "prior": "1/2",
+      "q": "2/5",
+      "producer": "B",
+      "start": "A",
+      "event_mass": "1/2",
+      "posterior": "3/5",
+      "options": {},
+      "immediate": "KEEP",
+      "risk": "2/5",
+      "ask_risk": "7/25",
+      "clarification_value": "8/25",
+      "optimal": "ASK",
+      "policies": {
+        "always_keep": "KEEP",
+        "copy": "SWITCH",
+        "invert": "KEEP",
+        "majority": "KEEP",
+        "optimal_now": "KEEP"
+      },
+      "risks": {
+        "always_keep": "2/5",
+        "copy": "3/5",
+        "invert": "2/5",
+        "majority": "2/5",
+        "optimal_now": "2/5"
+      }
+    },
+    {
+      "prior": "1/2",
+      "q": "2/5",
+      "producer": "B",
+      "start": "B",
+      "event_mass": "1/2",
+      "posterior": "3/5",
+      "options": {},
+      "immediate": "SWITCH",
+      "risk": "2/5",
+      "ask_risk": "7/25",
+      "clarification_value": "8/25",
+      "optimal": "ASK",
+      "policies": {
+        "always_keep": "KEEP",
+        "copy": "KEEP",
+        "invert": "SWITCH",
+        "majority": "SWITCH",
+        "optimal_now": "SWITCH"
+      },
+      "risks": {
+        "always_keep": "3/5",
+        "copy": "3/5",
+        "invert": "2/5",
+        "majority": "2/5",
+        "optimal_now": "2/5"
+      }
+    },
+    {
+      "prior": "1/2",
+      "q": "1/2",
+      "producer": "A",
+      "start": "A",
+      "event_mass": "1/2",
+      "posterior": "1/2",
+      "options": {},
+      "immediate": "KEEP",
+      "risk": "1/2",
+      "ask_risk": "3/10",
+      "clarification_value": "2/5",
+      "optimal": "ASK",
+      "policies": {
+        "always_keep": "KEEP",
+        "copy": "KEEP",
+        "invert": "SWITCH",
+        "majority": "KEEP",
+        "optimal_now": "KEEP"
+      },
+      "risks": {
+        "always_keep": "1/2",
+        "copy": "1/2",
+        "invert": "1/2",
+        "majority": "1/2",
+        "optimal_now": "1/2"
+      }
+    },
+    {
+      "prior": "1/2",
+      "q": "1/2",
+      "producer": "A",
+      "start": "B",
+      "event_mass": "1/2",
+      "posterior": "1/2",
+      "options": {},
+      "immediate": "KEEP",
+      "risk": "1/2",
+      "ask_risk": "3/10",
+      "clarification_value": "2/5",
+      "optimal": "ASK",
+      "policies": {
+        "always_keep": "KEEP",
+        "copy": "SWITCH",
+        "invert": "KEEP",
+        "majority": "KEEP",
+        "optimal_now": "KEEP"
+      },
+      "risks": {
+        "always_keep": "1/2",
+        "copy": "1/2",
+        "invert": "1/2",
+        "majority": "1/2",
+        "optimal_now": "1/2"
+      }
+    },
+    {
+      "prior": "1/2",
+      "q": "1/2",
+      "producer": "B",
+      "start": "A",
+      "event_mass": "1/2",
+      "posterior": "1/2",
+      "options": {},
+      "immediate": "KEEP",
+      "risk": "1/2",
+      "ask_risk": "3/10",
+      "clarification_value": "2/5",
+      "optimal": "ASK",
+      "policies": {
+        "always_keep": "KEEP",
+        "copy": "SWITCH",
+        "invert": "KEEP",
+        "majority": "KEEP",
+        "optimal_now": "KEEP"
+      },
+      "risks": {
+        "always_keep": "1/2",
+        "copy": "1/2",
+        "invert": "1/2",
+        "majority": "1/2",
+        "optimal_now": "1/2"
+      }
+    },
+    {
+      "prior": "1/2",
+      "q": "1/2",
+      "producer": "B",
+      "start": "B",
+      "event_mass": "1/2",
+      "posterior": "1/2",
+      "options": {},
+      "immediate": "KEEP",
+      "risk": "1/2",
+      "ask_risk": "3/10",
+      "clarification_value": "2/5",
+      "optimal": "ASK",
+      "policies": {
+        "always_keep": "KEEP",
+        "copy": "KEEP",
+        "invert": "SWITCH",
+        "majority": "KEEP",
+        "optimal_now": "KEEP"
+      },
+      "risks": {
+        "always_keep": "1/2",
+        "copy": "1/2",
+        "invert": "1/2",
+        "majority": "1/2",
+        "optimal_now": "1/2"
+      }
+    },
+    {
+      "prior": "1/2",
+      "q": "3/5",
+      "producer": "A",
+      "start": "A",
+      "event_mass": "1/2",
+      "posterior": "3/5",
+      "options": {},
+      "immediate": "KEEP",
+      "risk": "2/5",
+      "ask_risk": "7/25",
+      "clarification_value": "8/25",
+      "optimal": "ASK",
+      "policies": {
+        "always_keep": "KEEP",
+        "copy": "KEEP",
+        "invert": "SWITCH",
+        "majority": "KEEP",
+        "optimal_now": "KEEP"
+      },
+      "risks": {
+        "always_keep": "2/5",
+        "copy": "2/5",
+        "invert": "3/5",
+        "majority": "2/5",
+        "optimal_now": "2/5"
+      }
+    },
+    {
+      "prior": "1/2",
+      "q": "3/5",
+      "producer": "A",
+      "start": "B",
+      "event_mass": "1/2",
+      "posterior": "3/5",
+      "options": {},
+      "immediate": "SWITCH",
+      "risk": "2/5",
+      "ask_risk": "7/25",
+      "clarification_value": "8/25",
+      "optimal": "ASK",
+      "policies": {
+        "always_keep": "KEEP",
+        "copy": "SWITCH",
+        "invert": "KEEP",
+        "majority": "SWITCH",
+        "optimal_now": "SWITCH"
+      },
+      "risks": {
+        "always_keep": "3/5",
+        "copy": "2/5",
+        "invert": "3/5",
+        "majority": "2/5",
+        "optimal_now": "2/5"
+      }
+    },
+    {
+      "prior": "1/2",
+      "q": "3/5",
+      "producer": "B",
+      "start": "A",
+      "event_mass": "1/2",
+      "posterior": "2/5",
+      "options": {},
+      "immediate": "SWITCH",
+      "risk": "2/5",
+      "ask_risk": "7/25",
+      "clarification_value": "8/25",
+      "optimal": "ASK",
+      "policies": {
+        "always_keep": "KEEP",
+        "copy": "SWITCH",
+        "invert": "KEEP",
+        "majority": "SWITCH",
+        "optimal_now": "SWITCH"
+      },
+      "risks": {
+        "always_keep": "3/5",
+        "copy": "2/5",
+        "invert": "3/5",
+        "majority": "2/5",
+        "optimal_now": "2/5"
+      }
+    },
+    {
+      "prior": "1/2",
+      "q": "3/5",
+      "producer": "B",
+      "start": "B",
+      "event_mass": "1/2",
+      "posterior": "2/5",
+      "options": {},
+      "immediate": "KEEP",
+      "risk": "2/5",
+      "ask_risk": "7/25",
+      "clarification_value": "8/25",
+      "optimal": "ASK",
+      "policies": {
+        "always_keep": "KEEP",
+        "copy": "KEEP",
+        "invert": "SWITCH",
+        "majority": "KEEP",
+        "optimal_now": "KEEP"
+      },
+      "risks": {
+        "always_keep": "2/5",
+        "copy": "2/5",
+        "invert": "3/5",
+        "majority": "2/5",
+        "optimal_now": "2/5"
+      }
+    },
+    {
+      "prior": "1/2",
+      "q": "9/10",
+      "producer": "A",
+      "start": "A",
+      "event_mass": "1/2",
+      "posterior": "9/10",
+      "options": {},
+      "immediate": "KEEP",
+      "risk": "1/10",
+      "ask_risk": "11/50",
+      "clarification_value": "2/25",
+      "optimal": "KEEP",
+      "policies": {
+        "always_keep": "KEEP",
+        "copy": "KEEP",
+        "invert": "SWITCH",
+        "majority": "KEEP",
+        "optimal_now": "KEEP"
+      },
+      "risks": {
+        "always_keep": "1/10",
+        "copy": "1/10",
+        "invert": "9/10",
+        "majority": "1/10",
+        "optimal_now": "1/10"
+      }
+    },
+    {
+      "prior": "1/2",
+      "q": "9/10",
+      "producer": "A",
+      "start": "B",
+      "event_mass": "1/2",
+      "posterior": "9/10",
+      "options": {},
+      "immediate": "SWITCH",
+      "risk": "1/10",
+      "ask_risk": "11/50",
+      "clarification_value": "2/25",
+      "optimal": "SWITCH",
+      "policies": {
+        "always_keep": "KEEP",
+        "copy": "SWITCH",
+        "invert": "KEEP",
+        "majority": "SWITCH",
+        "optimal_now": "SWITCH"
+      },
+      "risks": {
+        "always_keep": "9/10",
+        "copy": "1/10",
+        "invert": "9/10",
+        "majority": "1/10",
+        "optimal_now": "1/10"
+      }
+    },
+    {
+      "prior": "1/2",
+      "q": "9/10",
+      "producer": "B",
+      "start": "A",
+      "event_mass": "1/2",
+      "posterior": "1/10",
+      "options": {},
+      "immediate": "SWITCH",
+      "risk": "1/10",
+      "ask_risk": "11/50",
+      "clarification_value": "2/25",
+      "optimal": "SWITCH",
+      "policies": {
+        "always_keep": "KEEP",
+        "copy": "SWITCH",
+        "invert": "KEEP",
+        "majority": "SWITCH",
+        "optimal_now": "SWITCH"
+      },
+      "risks": {
+        "always_keep": "9/10",
+        "copy": "1/10",
+        "invert": "9/10",
+        "majority": "1/10",
+        "optimal_now": "1/10"
+      }
+    },
+    {
+      "prior": "1/2",
+      "q": "9/10",
+      "producer": "B",
+      "start": "B",
+      "event_mass": "1/2",
+      "posterior": "1/10",
+      "options": {},
+      "immediate": "KEEP",
+      "risk": "1/10",
+      "ask_risk": "11/50",
+      "clarification_value": "2/25",
+      "optimal": "KEEP",
+      "policies": {
+        "always_keep": "KEEP",
+        "copy": "KEEP",
+        "invert": "SWITCH",
+        "majority": "KEEP",
+        "optimal_now": "KEEP"
+      },
+      "risks": {
+        "always_keep": "1/10",
+        "copy": "1/10",
+        "invert": "9/10",
+        "majority": "1/10",
+        "optimal_now": "1/10"
+      }
+    },
+    {
+      "prior": "4/5",
+      "q": "1/10",
+      "producer": "A",
+      "start": "A",
+      "event_mass": "13/50",
+      "posterior": "4/13",
+      "options": {},
+      "immediate": "SWITCH",
+      "risk": "4/13",
+      "ask_risk": "17/65",
+      "clarification_value": "16/65",
+      "optimal": "ASK",
+      "policies": {
+        "always_keep": "KEEP",
+        "copy": "KEEP",
+        "invert": "SWITCH",
+        "majority": "SWITCH",
+        "optimal_now": "SWITCH"
+      },
+      "risks": {
+        "always_keep": "9/13",
+        "copy": "9/13",
+        "invert": "4/13",
+        "majority": "4/13",
+        "optimal_now": "4/13"
+      }
+    },
+    {
+      "prior": "4/5",
+      "q": "1/10",
+      "producer": "A",
+      "start": "B",
+      "event_mass": "13/50",
+      "posterior": "4/13",
+      "options": {},
+      "immediate": "KEEP",
+      "risk": "4/13",
+      "ask_risk": "17/65",
+      "clarification_value": "16/65",
+      "optimal": "ASK",
+      "policies": {
+        "always_keep": "KEEP",
+        "copy": "SWITCH",
+        "invert": "KEEP",
+        "majority": "KEEP",
+        "optimal_now": "KEEP"
+      },
+      "risks": {
+        "always_keep": "4/13",
+        "copy": "9/13",
+        "invert": "4/13",
+        "majority": "4/13",
+        "optimal_now": "4/13"
+      }
+    },
+    {
+      "prior": "4/5",
+      "q": "1/10",
+      "producer": "B",
+      "start": "A",
+      "event_mass": "37/50",
+      "posterior": "36/37",
+      "options": {},
+      "immediate": "KEEP",
+      "risk": "1/37",
+      "ask_risk": "38/185",
+      "clarification_value": "4/185",
+      "optimal": "KEEP",
+      "policies": {
+        "always_keep": "KEEP",
+        "copy": "SWITCH",
+        "invert": "KEEP",
+        "majority": "KEEP",
+        "optimal_now": "KEEP"
+      },
+      "risks": {
+        "always_keep": "1/37",
+        "copy": "36/37",
+        "invert": "1/37",
+        "majority": "1/37",
+        "optimal_now": "1/37"
+      }
+    },
+    {
+      "prior": "4/5",
+      "q": "1/10",
+      "producer": "B",
+      "start": "B",
+      "event_mass": "37/50",
+      "posterior": "36/37",
+      "options": {},
+      "immediate": "SWITCH",
+      "risk": "1/37",
+      "ask_risk": "38/185",
+      "clarification_value": "4/185",
+      "optimal": "SWITCH",
+      "policies": {
+        "always_keep": "KEEP",
+        "copy": "KEEP",
+        "invert": "SWITCH",
+        "majority": "SWITCH",
+        "optimal_now": "SWITCH"
+      },
+      "risks": {
+        "always_keep": "36/37",
+        "copy": "36/37",
+        "invert": "1/37",
+        "majority": "1/37",
+        "optimal_now": "1/37"
+      }
+    },
+    {
+      "prior": "4/5",
+      "q": "2/5",
+      "producer": "A",
+      "start": "A",
+      "event_mass": "11/25",
+      "posterior": "8/11",
+      "options": {},
+      "immediate": "KEEP",
+      "risk": "3/11",
+      "ask_risk": "14/55",
+      "clarification_value": "12/55",
+      "optimal": "ASK",
+      "policies": {
+        "always_keep": "KEEP",
+        "copy": "KEEP",
+        "invert": "SWITCH",
+        "majority": "SWITCH",
+        "optimal_now": "KEEP"
+      },
+      "risks": {
+        "always_keep": "3/11",
+        "copy": "3/11",
+        "invert": "8/11",
+        "majority": "8/11",
+        "optimal_now": "3/11"
+      }
+    },
+    {
+      "prior": "4/5",
+      "q": "2/5",
+      "producer": "A",
+      "start": "B",
+      "event_mass": "11/25",
+      "posterior": "8/11",
+      "options": {},
+      "immediate": "SWITCH",
+      "risk": "3/11",
+      "ask_risk": "14/55",
+      "clarification_value": "12/55",
+      "optimal": "ASK",
+      "policies": {
+        "always_keep": "KEEP",
+        "copy": "SWITCH",
+        "invert": "KEEP",
+        "majority": "KEEP",
+        "optimal_now": "SWITCH"
+      },
+      "risks": {
+        "always_keep": "8/11",
+        "copy": "3/11",
+        "invert": "8/11",
+        "majority": "8/11",
+        "optimal_now": "3/11"
+      }
+    },
+    {
+      "prior": "4/5",
+      "q": "2/5",
+      "producer": "B",
+      "start": "A",
+      "event_mass": "14/25",
+      "posterior": "6/7",
+      "options": {},
+      "immediate": "KEEP",
+      "risk": "1/7",
+      "ask_risk": "8/35",
+      "clarification_value": "4/35",
+      "optimal": "KEEP",
+      "policies": {
+        "always_keep": "KEEP",
+        "copy": "SWITCH",
+        "invert": "KEEP",
+        "majority": "KEEP",
+        "optimal_now": "KEEP"
+      },
+      "risks": {
+        "always_keep": "1/7",
+        "copy": "6/7",
+        "invert": "1/7",
+        "majority": "1/7",
+        "optimal_now": "1/7"
+      }
+    },
+    {
+      "prior": "4/5",
+      "q": "2/5",
+      "producer": "B",
+      "start": "B",
+      "event_mass": "14/25",
+      "posterior": "6/7",
+      "options": {},
+      "immediate": "SWITCH",
+      "risk": "1/7",
+      "ask_risk": "8/35",
+      "clarification_value": "4/35",
+      "optimal": "SWITCH",
+      "policies": {
+        "always_keep": "KEEP",
+        "copy": "KEEP",
+        "invert": "SWITCH",
+        "majority": "SWITCH",
+        "optimal_now": "SWITCH"
+      },
+      "risks": {
+        "always_keep": "6/7",
+        "copy": "6/7",
+        "invert": "1/7",
+        "majority": "1/7",
+        "optimal_now": "1/7"
+      }
+    },
+    {
+      "prior": "4/5",
+      "q": "1/2",
+      "producer": "A",
+      "start": "A",
+      "event_mass": "1/2",
+      "posterior": "4/5",
+      "options": {},
+      "immediate": "KEEP",
+      "risk": "1/5",
+      "ask_risk": "6/25",
+      "clarification_value": "4/25",
+      "optimal": "KEEP",
+      "policies": {
+        "always_keep": "KEEP",
+        "copy": "KEEP",
+        "invert": "SWITCH",
+        "majority": "KEEP",
+        "optimal_now": "KEEP"
+      },
+      "risks": {
+        "always_keep": "1/5",
+        "copy": "1/5",
+        "invert": "4/5",
+        "majority": "1/5",
+        "optimal_now": "1/5"
+      }
+    },
+    {
+      "prior": "4/5",
+      "q": "1/2",
+      "producer": "A",
+      "start": "B",
+      "event_mass": "1/2",
+      "posterior": "4/5",
+      "options": {},
+      "immediate": "SWITCH",
+      "risk": "1/5",
+      "ask_risk": "6/25",
+      "clarification_value": "4/25",
+      "optimal": "SWITCH",
+      "policies": {
+        "always_keep": "KEEP",
+        "copy": "SWITCH",
+        "invert": "KEEP",
+        "majority": "KEEP",
+        "optimal_now": "SWITCH"
+      },
+      "risks": {
+        "always_keep": "4/5",
+        "copy": "1/5",
+        "invert": "4/5",
+        "majority": "4/5",
+        "optimal_now": "1/5"
+      }
+    },
+    {
+      "prior": "4/5",
+      "q": "1/2",
+      "producer": "B",
+      "start": "A",
+      "event_mass": "1/2",
+      "posterior": "4/5",
+      "options": {},
+      "immediate": "KEEP",
+      "risk": "1/5",
+      "ask_risk": "6/25",
+      "clarification_value": "4/25",
+      "optimal": "KEEP",
+      "policies": {
+        "always_keep": "KEEP",
+        "copy": "SWITCH",
+        "invert": "KEEP",
+        "majority": "KEEP",
+        "optimal_now": "KEEP"
+      },
+      "risks": {
+        "always_keep": "1/5",
+        "copy": "4/5",
+        "invert": "1/5",
+        "majority": "1/5",
+        "optimal_now": "1/5"
+      }
+    },
+    {
+      "prior": "4/5",
+      "q": "1/2",
+      "producer": "B",
+      "start": "B",
+      "event_mass": "1/2",
+      "posterior": "4/5",
+      "options": {},
+      "immediate": "SWITCH",
+      "risk": "1/5",
+      "ask_risk": "6/25",
+      "clarification_value": "4/25",
+      "optimal": "SWITCH",
+      "policies": {
+        "always_keep": "KEEP",
+        "copy": "KEEP",
+        "invert": "SWITCH",
+        "majority": "KEEP",
+        "optimal_now": "SWITCH"
+      },
+      "risks": {
+        "always_keep": "4/5",
+        "copy": "4/5",
+        "invert": "1/5",
+        "majority": "4/5",
+        "optimal_now": "1/5"
+      }
+    },
+    {
+      "prior": "4/5",
+      "q": "3/5",
+      "producer": "A",
+      "start": "A",
+      "event_mass": "14/25",
+      "posterior": "6/7",
+      "options": {},
+      "immediate": "KEEP",
+      "risk": "1/7",
+      "ask_risk": "8/35",
+      "clarification_value": "4/35",
+      "optimal": "KEEP",
+      "policies": {
+        "always_keep": "KEEP",
+        "copy": "KEEP",
+        "invert": "SWITCH",
+        "majority": "KEEP",
+        "optimal_now": "KEEP"
+      },
+      "risks": {
+        "always_keep": "1/7",
+        "copy": "1/7",
+        "invert": "6/7",
+        "majority": "1/7",
+        "optimal_now": "1/7"
+      }
+    },
+    {
+      "prior": "4/5",
+      "q": "3/5",
+      "producer": "A",
+      "start": "B",
+      "event_mass": "14/25",
+      "posterior": "6/7",
+      "options": {},
+      "immediate": "SWITCH",
+      "risk": "1/7",
+      "ask_risk": "8/35",
+      "clarification_value": "4/35",
+      "optimal": "SWITCH",
+      "policies": {
+        "always_keep": "KEEP",
+        "copy": "SWITCH",
+        "invert": "KEEP",
+        "majority": "SWITCH",
+        "optimal_now": "SWITCH"
+      },
+      "risks": {
+        "always_keep": "6/7",
+        "copy": "1/7",
+        "invert": "6/7",
+        "majority": "1/7",
+        "optimal_now": "1/7"
+      }
+    },
+    {
+      "prior": "4/5",
+      "q": "3/5",
+      "producer": "B",
+      "start": "A",
+      "event_mass": "11/25",
+      "posterior": "8/11",
+      "options": {},
+      "immediate": "KEEP",
+      "risk": "3/11",
+      "ask_risk": "14/55",
+      "clarification_value": "12/55",
+      "optimal": "ASK",
+      "policies": {
+        "always_keep": "KEEP",
+        "copy": "SWITCH",
+        "invert": "KEEP",
+        "majority": "SWITCH",
+        "optimal_now": "KEEP"
+      },
+      "risks": {
+        "always_keep": "3/11",
+        "copy": "8/11",
+        "invert": "3/11",
+        "majority": "8/11",
+        "optimal_now": "3/11"
+      }
+    },
+    {
+      "prior": "4/5",
+      "q": "3/5",
+      "producer": "B",
+      "start": "B",
+      "event_mass": "11/25",
+      "posterior": "8/11",
+      "options": {},
+      "immediate": "SWITCH",
+      "risk": "3/11",
+      "ask_risk": "14/55",
+      "clarification_value": "12/55",
+      "optimal": "ASK",
+      "policies": {
+        "always_keep": "KEEP",
+        "copy": "KEEP",
+        "invert": "SWITCH",
+        "majority": "KEEP",
+        "optimal_now": "SWITCH"
+      },
+      "risks": {
+        "always_keep": "8/11",
+        "copy": "8/11",
+        "invert": "3/11",
+        "majority": "8/11",
+        "optimal_now": "3/11"
+      }
+    },
+    {
+      "prior": "4/5",
+      "q": "9/10",
+      "producer": "A",
+      "start": "A",
+      "event_mass": "37/50",
+      "posterior": "36/37",
+      "options": {},
+      "immediate": "KEEP",
+      "risk": "1/37",
+      "ask_risk": "38/185",
+      "clarification_value": "4/185",
+      "optimal": "KEEP",
+      "policies": {
+        "always_keep": "KEEP",
+        "copy": "KEEP",
+        "invert": "SWITCH",
+        "majority": "KEEP",
+        "optimal_now": "KEEP"
+      },
+      "risks": {
+        "always_keep": "1/37",
+        "copy": "1/37",
+        "invert": "36/37",
+        "majority": "1/37",
+        "optimal_now": "1/37"
+      }
+    },
+    {
+      "prior": "4/5",
+      "q": "9/10",
+      "producer": "A",
+      "start": "B",
+      "event_mass": "37/50",
+      "posterior": "36/37",
+      "options": {},
+      "immediate": "SWITCH",
+      "risk": "1/37",
+      "ask_risk": "38/185",
+      "clarification_value": "4/185",
+      "optimal": "SWITCH",
+      "policies": {
+        "always_keep": "KEEP",
+        "copy": "SWITCH",
+        "invert": "KEEP",
+        "majority": "SWITCH",
+        "optimal_now": "SWITCH"
+      },
+      "risks": {
+        "always_keep": "36/37",
+        "copy": "1/37",
+        "invert": "36/37",
+        "majority": "1/37",
+        "optimal_now": "1/37"
+      }
+    },
+    {
+      "prior": "4/5",
+      "q": "9/10",
+      "producer": "B",
+      "start": "A",
+      "event_mass": "13/50",
+      "posterior": "4/13",
+      "options": {},
+      "immediate": "SWITCH",
+      "risk": "4/13",
+      "ask_risk": "17/65",
+      "clarification_value": "16/65",
+      "optimal": "ASK",
+      "policies": {
+        "always_keep": "KEEP",
+        "copy": "SWITCH",
+        "invert": "KEEP",
+        "majority": "SWITCH",
+        "optimal_now": "SWITCH"
+      },
+      "risks": {
+        "always_keep": "9/13",
+        "copy": "4/13",
+        "invert": "9/13",
+        "majority": "4/13",
+        "optimal_now": "4/13"
+      }
+    },
+    {
+      "prior": "4/5",
+      "q": "9/10",
+      "producer": "B",
+      "start": "B",
+      "event_mass": "13/50",
+      "posterior": "4/13",
+      "options": {},
+      "immediate": "KEEP",
+      "risk": "4/13",
+      "ask_risk": "17/65",
+      "clarification_value": "16/65",
+      "optimal": "ASK",
+      "policies": {
+        "always_keep": "KEEP",
+        "copy": "KEEP",
+        "invert": "SWITCH",
+        "majority": "KEEP",
+        "optimal_now": "KEEP"
+      },
+      "risks": {
+        "always_keep": "4/13",
+        "copy": "4/13",
+        "invert": "9/13",
+        "majority": "4/13",
+        "optimal_now": "4/13"
+      }
+    }
+  ],
+  "clarification": {
+    "always": {
+      "expected_query_rate": "1",
+      "exact_risk": "13/50",
+      "queries": 100000,
+      "errors": 6016,
+      "simulated_loss": 0.26016
+    },
+    "never": {
+      "expected_query_rate": "0",
+      "exact_risk": "3/10",
+      "queries": 0,
+      "errors": 29928,
+      "simulated_loss": 0.29928
+    },
+    "threshold": {
+      "expected_query_rate": "3/5",
+      "exact_risk": "53/250",
+      "queries": 59777,
+      "errors": 9169,
+      "simulated_loss": 0.211244
+    },
+    "matched_random": {
+      "expected_query_rate": "3/5",
+      "exact_risk": "69/250",
+      "queries": 60106,
+      "errors": 15473,
+      "simulated_loss": 0.274942
+    }
+  },
+  "posterior_simulation": [
+    {
+      "prior": "1/5",
+      "q": "1/10",
+      "producer": "A",
+      "analytic": "1/37",
+      "A": 1993,
+      "n": 73923
+    },
+    {
+      "prior": "1/5",
+      "q": "1/10",
+      "producer": "B",
+      "analytic": "9/13",
+      "A": 18134,
+      "n": 26077
+    },
+    {
+      "prior": "1/5",
+      "q": "2/5",
+      "producer": "A",
+      "analytic": "1/7",
+      "A": 8003,
+      "n": 56019
+    },
+    {
+      "prior": "1/5",
+      "q": "2/5",
+      "producer": "B",
+      "analytic": "3/11",
+      "A": 11939,
+      "n": 43981
+    },
+    {
+      "prior": "1/5",
+      "q": "1/2",
+      "producer": "A",
+      "analytic": "1/5",
+      "A": 10112,
+      "n": 50019
+    },
+    {
+      "prior": "1/5",
+      "q": "1/2",
+      "producer": "B",
+      "analytic": "1/5",
+      "A": 10133,
+      "n": 49981
+    },
+    {
+      "prior": "1/5",
+      "q": "3/5",
+      "producer": "A",
+      "analytic": "3/11",
+      "A": 11897,
+      "n": 43665
+    },
+    {
+      "prior": "1/5",
+      "q": "3/5",
+      "producer": "B",
+      "analytic": "1/7",
+      "A": 8133,
+      "n": 56335
+    },
+    {
+      "prior": "1/5",
+      "q": "9/10",
+      "producer": "A",
+      "analytic": "9/13",
+      "A": 17782,
+      "n": 25818
+    },
+    {
+      "prior": "1/5",
+      "q": "9/10",
+      "producer": "B",
+      "analytic": "1/37",
+      "A": 2006,
+      "n": 74182
+    },
+    {
+      "prior": "1/2",
+      "q": "1/10",
+      "producer": "A",
+      "analytic": "1/10",
+      "A": 5015,
+      "n": 50053
+    },
+    {
+      "prior": "1/2",
+      "q": "1/10",
+      "producer": "B",
+      "analytic": "9/10",
+      "A": 44885,
+      "n": 49947
+    },
+    {
+      "prior": "1/2",
+      "q": "2/5",
+      "producer": "A",
+      "analytic": "2/5",
+      "A": 19978,
+      "n": 50218
+    },
+    {
+      "prior": "1/2",
+      "q": "2/5",
+      "producer": "B",
+      "analytic": "3/5",
+      "A": 29893,
+      "n": 49782
+    },
+    {
+      "prior": "1/2",
+      "q": "1/2",
+      "producer": "A",
+      "analytic": "1/2",
+      "A": 24906,
+      "n": 49955
+    },
+    {
+      "prior": "1/2",
+      "q": "1/2",
+      "producer": "B",
+      "analytic": "1/2",
+      "A": 25021,
+      "n": 50045
+    },
+    {
+      "prior": "1/2",
+      "q": "3/5",
+      "producer": "A",
+      "analytic": "3/5",
+      "A": 29702,
+      "n": 49720
+    },
+    {
+      "prior": "1/2",
+      "q": "3/5",
+      "producer": "B",
+      "analytic": "2/5",
+      "A": 20234,
+      "n": 50280
+    },
+    {
+      "prior": "1/2",
+      "q": "9/10",
+      "producer": "A",
+      "analytic": "9/10",
+      "A": 44946,
+      "n": 49909
+    },
+    {
+      "prior": "1/2",
+      "q": "9/10",
+      "producer": "B",
+      "analytic": "1/10",
+      "A": 5023,
+      "n": 50091
+    },
+    {
+      "prior": "4/5",
+      "q": "1/10",
+      "producer": "A",
+      "analytic": "4/13",
+      "A": 7821,
+      "n": 25964
+    },
+    {
+      "prior": "4/5",
+      "q": "1/10",
+      "producer": "B",
+      "analytic": "36/37",
+      "A": 71978,
+      "n": 74036
+    },
+    {
+      "prior": "4/5",
+      "q": "2/5",
+      "producer": "A",
+      "analytic": "8/11",
+      "A": 32034,
+      "n": 44090
+    },
+    {
+      "prior": "4/5",
+      "q": "2/5",
+      "producer": "B",
+      "analytic": "6/7",
+      "A": 48006,
+      "n": 55910
+    },
+    {
+      "prior": "4/5",
+      "q": "1/2",
+      "producer": "A",
+      "analytic": "4/5",
+      "A": 39774,
+      "n": 49768
+    },
+    {
+      "prior": "4/5",
+      "q": "1/2",
+      "producer": "B",
+      "analytic": "4/5",
+      "A": 40267,
+      "n": 50232
+    },
+    {
+      "prior": "4/5",
+      "q": "3/5",
+      "producer": "A",
+      "analytic": "6/7",
+      "A": 48041,
+      "n": 56127
+    },
+    {
+      "prior": "4/5",
+      "q": "3/5",
+      "producer": "B",
+      "analytic": "8/11",
+      "A": 31824,
+      "n": 43873
+    },
+    {
+      "prior": "4/5",
+      "q": "9/10",
+      "producer": "A",
+      "analytic": "36/37",
+      "A": 72208,
+      "n": 74163
+    },
+    {
+      "prior": "4/5",
+      "q": "9/10",
+      "producer": "B",
+      "analytic": "4/13",
+      "A": 7904,
+      "n": 25837
+    }
+  ]
+}

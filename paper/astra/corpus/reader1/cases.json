@@ -1,0 +1,389 @@
+[
+  {
+    "item": "R1-01",
+    "requirements": {
+      "X": "include opening zero",
+      "Y": "include only accumulated values"
+    },
+    "implementations": {
+      "X": "from itertools import accumulate\ndef transform(x):\n    return list(accumulate(x, initial=0))\n",
+      "Y": "from itertools import accumulate\ndef transform(x):\n    return list(accumulate(x, initial=None))\n"
+    },
+    "checks": [
+      {
+        "input": [
+          2,
+          -1
+        ],
+        "X": [
+          0,
+          2,
+          1
+        ],
+        "Y": [
+          2,
+          1
+        ]
+      },
+      {
+        "input": [],
+        "X": [
+          0
+        ],
+        "Y": []
+      },
+      {
+        "input": [
+          -7
+        ],
+        "X": [
+          0,
+          -7
+        ],
+        "Y": [
+          -7
+        ]
+      },
+      {
+        "input": [
+          0,
+          0
+        ],
+        "X": [
+          0,
+          0,
+          0
+        ],
+        "Y": [
+          0,
+          0
+        ]
+      },
+      {
+        "input": [
+          3,
+          4,
+          -8
+        ],
+        "X": [
+          0,
+          3,
+          7,
+          -1
+        ],
+        "Y": [
+          3,
+          7,
+          -1
+        ]
+      }
+    ]
+  },
+  {
+    "item": "R1-02",
+    "requirements": {
+      "X": "count distinct non-null values",
+      "Y": "count all non-null occurrences"
+    },
+    "implementations": {
+      "X": "import sqlite3\ndef transform(x):\n    db = sqlite3.connect(':memory:')\n    db.execute('create table t(v)')\n    db.executemany('insert into t values (?)', [(i,) for i in x])\n    return db.execute('select count(distinct v) from t').fetchone()[0]\n",
+      "Y": "import sqlite3\ndef transform(x):\n    db = sqlite3.connect(':memory:')\n    db.execute('create table t(v)')\n    db.executemany('insert into t values (?)', [(i,) for i in x])\n    return db.execute('select count(v) from t').fetchone()[0]\n"
+    },
+    "checks": [
+      {
+        "input": [
+          4,
+          4,
+          1
+        ],
+        "X": 2,
+        "Y": 3
+      },
+      {
+        "input": [
+          null,
+          0,
+          0
+        ],
+        "X": 1,
+        "Y": 2
+      },
+      {
+        "input": [],
+        "X": 0,
+        "Y": 0
+      },
+      {
+        "input": [
+          1,
+          null,
+          -1
+        ],
+        "X": 2,
+        "Y": 2
+      },
+      {
+        "input": [
+          8,
+          8,
+          8,
+          8
+        ],
+        "X": 1,
+        "Y": 4
+      }
+    ]
+  },
+  {
+    "item": "R1-03",
+    "requirements": {
+      "X": "dense ascending ranks",
+      "Y": "minimum ascending ranks with gaps"
+    },
+    "implementations": {
+      "X": "import pandas as pd\ndef transform(x):\n    return pd.Series(x).rank(method='dense').tolist()\n",
+      "Y": "import pandas as pd\ndef transform(x):\n    return pd.Series(x).rank(method='min').tolist()\n"
+    },
+    "checks": [
+      {
+        "input": [
+          1,
+          1,
+          3
+        ],
+        "X": [
+          1.0,
+          1.0,
+          2.0
+        ],
+        "Y": [
+          1.0,
+          1.0,
+          3.0
+        ]
+      },
+      {
+        "input": [
+          3,
+          1,
+          1
+        ],
+        "X": [
+          2.0,
+          1.0,
+          1.0
+        ],
+        "Y": [
+          3.0,
+          1.0,
+          1.0
+        ]
+      },
+      {
+        "input": [
+          0
+        ],
+        "X": [
+          1.0
+        ],
+        "Y": [
+          1.0
+        ]
+      },
+      {
+        "input": [
+          -1,
+          0,
+          0,
+          6
+        ],
+        "X": [
+          1.0,
+          2.0,
+          2.0,
+          3.0
+        ],
+        "Y": [
+          1.0,
+          2.0,
+          2.0,
+          4.0
+        ]
+      },
+      {
+        "input": [
+          5,
+          5
+        ],
+        "X": [
+          1.0,
+          1.0
+        ],
+        "Y": [
+          1.0,
+          1.0
+        ]
+      }
+    ]
+  },
+  {
+    "item": "R1-04",
+    "requirements": {
+      "X": "use higher middle",
+      "Y": "use lower middle"
+    },
+    "implementations": {
+      "X": "import numpy as np\ndef transform(x):\n    return int(np.quantile(x, 0.5, method='higher'))\n",
+      "Y": "import numpy as np\ndef transform(x):\n    return int(np.quantile(x, 0.5, method='lower'))\n"
+    },
+    "checks": [
+      {
+        "input": [
+          1,
+          5
+        ],
+        "X": 5,
+        "Y": 1
+      },
+      {
+        "input": [
+          3,
+          4,
+          8,
+          0
+        ],
+        "X": 4,
+        "Y": 3
+      },
+      {
+        "input": [
+          2
+        ],
+        "X": 2,
+        "Y": 2
+      },
+      {
+        "input": [
+          -2,
+          -1
+        ],
+        "X": -1,
+        "Y": -2
+      },
+      {
+        "input": [
+          1,
+          1,
+          1,
+          2
+        ],
+        "X": 1,
+        "Y": 1
+      }
+    ]
+  },
+  {
+    "item": "R1-05",
+    "requirements": {
+      "X": "quote only where needed",
+      "Y": "quote every field"
+    },
+    "implementations": {
+      "X": "import csv, io\ndef transform(x):\n    buf = io.StringIO()\n    csv.writer(buf, quoting=csv.QUOTE_MINIMAL).writerow(x)\n    return buf.getvalue()\n",
+      "Y": "import csv, io\ndef transform(x):\n    buf = io.StringIO()\n    csv.writer(buf, quoting=csv.QUOTE_ALL).writerow(x)\n    return buf.getvalue()\n"
+    },
+    "checks": [
+      {
+        "input": [
+          "a",
+          "b"
+        ],
+        "X": "a,b\r\n",
+        "Y": "\"a\",\"b\"\r\n"
+      },
+      {
+        "input": [
+          "a,b",
+          "x"
+        ],
+        "X": "\"a,b\",x\r\n",
+        "Y": "\"a,b\",\"x\"\r\n"
+      },
+      {
+        "input": [
+          ""
+        ],
+        "X": "\"\"\r\n",
+        "Y": "\"\"\r\n"
+      },
+      {
+        "input": [
+          "a\"b",
+          "c"
+        ],
+        "X": "\"a\"\"b\",c\r\n",
+        "Y": "\"a\"\"b\",\"c\"\r\n"
+      },
+      {
+        "input": [
+          "",
+          "x"
+        ],
+        "X": ",x\r\n",
+        "Y": "\"\",\"x\"\r\n"
+      }
+    ]
+  },
+  {
+    "item": "R1-06",
+    "requirements": {
+      "X": "preserve insertion order",
+      "Y": "sort object keys"
+    },
+    "implementations": {
+      "X": "import json\ndef transform(x):\n    return json.dumps(x, sort_keys=False)\n",
+      "Y": "import json\ndef transform(x):\n    return json.dumps(x, sort_keys=True)\n"
+    },
+    "checks": [
+      {
+        "input": {
+          "z": 3,
+          "a": 2
+        },
+        "X": "{\"z\": 3, \"a\": 2}",
+        "Y": "{\"a\": 2, \"z\": 3}"
+      },
+      {
+        "input": {
+          "b": 1,
+          "A": 0
+        },
+        "X": "{\"b\": 1, \"A\": 0}",
+        "Y": "{\"A\": 0, \"b\": 1}"
+      },
+      {
+        "input": {},
+        "X": "{}",
+        "Y": "{}"
+      },
+      {
+        "input": {
+          "two": 2,
+          "one": 1
+        },
+        "X": "{\"two\": 2, \"one\": 1}",
+        "Y": "{\"one\": 1, \"two\": 2}"
+      },
+      {
+        "input": {
+          "a": {
+            "q": 1,
+            "k": 2
+          }
+        },
+        "X": "{\"a\": {\"q\": 1, \"k\": 2}}",
+        "Y": "{\"a\": {\"k\": 2, \"q\": 1}}"
+      }
+    ]
+  }
+]

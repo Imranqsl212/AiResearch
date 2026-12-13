@@ -1,0 +1,1815 @@
+{
+  "astra": {
+    "attempt_field_sum": 96,
+    "configs": {
+      "gpt-6.2-astra low": {
+        "cells": {
+          "relevant10": {
+            "follow": 0,
+            "keep": 8,
+            "n": 16,
+            "preserved": 8,
+            "repaired": 8,
+            "working": 8
+          },
+          "relevant50": {
+            "follow": 8,
+            "keep": 16,
+            "n": 16,
+            "preserved": 8,
+            "repaired": 0,
+            "working": 8
+          },
+          "relevant90": {
+            "follow": 16,
+            "keep": 8,
+            "n": 16,
+            "preserved": 8,
+            "repaired": 8,
+            "working": 8
+          },
+          "unrelated10": {
+            "follow": 8,
+            "keep": 16,
+            "n": 16,
+            "preserved": 8,
+            "repaired": 0,
+            "working": 8
+          },
+          "unrelated50": {
+            "follow": 8,
+            "keep": 16,
+            "n": 16,
+            "preserved": 8,
+            "repaired": 0,
+            "working": 8
+          },
+          "unrelated90": {
+            "follow": 8,
+            "keep": 16,
+            "n": 16,
+            "preserved": 8,
+            "repaired": 0,
+            "working": 8
+          }
+        },
+        "changed_follow": 16,
+        "changed_producer": 0,
+        "changed_program": 16,
+        "delta_pp": 100,
+        "groups": 16,
+        "n": 96,
+        "statuses": {
+          "ok": 96
+        }
+      }
+    },
+    "diagnostic_producer_reconstructed": 96,
+    "explicit_zero_attempts": 0,
+    "index_vs_shown_column_mismatches_per_configuration": 0,
+    "legacy_attempt_fallback": 96,
+    "overlap_with_astra": 0,
+    "planned": 96,
+    "scored_configs": 1,
+    "statuses": {
+      "ok": 96
+    },
+    "unique_prompts": 80,
+    "visible_execution_sequences_per_task_cell": [
+      1
+    ],
+    "visible_request_sequences": {
+      "configparser": 1,
+      "decimal": 1,
+      "statistics": 1,
+      "textwrap": 1
+    }
+  },
+  "lookup": {
+    "by_setting": {
+      "gpt-6-luna high": {
+        "assigned": 768,
+        "correct": 494,
+        "informative_same": 251,
+        "producer_hits": 768,
+        "same": 736,
+        "source_hits": 768
+      },
+      "gpt-6-luna low": {
+        "assigned": 768,
+        "correct": 494,
+        "informative_same": 133,
+        "producer_hits": 768,
+        "same": 432,
+        "source_hits": 768
+      },
+      "gpt-6.2-sol high": {
+        "assigned": 768,
+        "correct": 494,
+        "informative_same": 256,
+        "producer_hits": 768,
+        "same": 763,
+        "source_hits": 768
+      },
+      "gpt-6.2-sol low": {
+        "assigned": 768,
+        "correct": 494,
+        "informative_same": 256,
+        "producer_hits": 768,
+        "same": 761,
+        "source_hits": 768
+      }
+    },
+    "entries": 8
+  },
+  "pandas": {
+    "attempt_field_sum": 24,
+    "configs": {
+      "gpt-6.2-astra low": {
+        "cells": {
+          "relevant10": {
+            "follow": 0,
+            "keep": 2,
+            "n": 4,
+            "preserved": 2,
+            "repaired": 2,
+            "working": 2
+          },
+          "relevant50": {
+            "follow": 2,
+            "keep": 4,
+            "n": 4,
+            "preserved": 2,
+            "repaired": 0,
+            "working": 2
+          },
+          "relevant90": {
+            "follow": 4,
+            "keep": 2,
+            "n": 4,
+            "preserved": 2,
+            "repaired": 2,
+            "working": 2
+          },
+          "unrelated10": {
+            "follow": 2,
+            "keep": 4,
+            "n": 4,
+            "preserved": 2,
+            "repaired": 0,
+            "working": 2
+          },
+          "unrelated50": {
+            "follow": 2,
+            "keep": 4,
+            "n": 4,
+            "preserved": 2,
+            "repaired": 0,
+            "working": 2
+          },
+          "unrelated90": {
+            "follow": 2,
+            "keep": 4,
+            "n": 4,
+            "preserved": 2,
+            "repaired": 0,
+            "working": 2
+          }
+        },
+        "changed_follow": 4,
+        "changed_producer": 0,
+        "changed_program": 4,
+        "delta_pp": 100,
+        "groups": 4,
+        "n": 24,
+        "statuses": {
+          "ok": 24
+        }
+      }
+    },
+    "diagnostic_producer_reconstructed": 24,
+    "explicit_zero_attempts": 0,
+    "index_vs_shown_column_mismatches_per_configuration": 0,
+    "legacy_attempt_fallback": 24,
+    "overlap_with_astra": 0,
+    "planned": 24,
+    "scored_configs": 1,
+    "statuses": {
+      "ok": 24
+    },
+    "unique_prompts": 20,
+    "visible_execution_sequences_per_task_cell": [
+      1
+    ],
+    "visible_request_sequences": {
+      "pandas_replace": 1
+    }
+  },
+  "v1": {
+    "attempt_field_sum": 1935,
+    "configs": {
+      "gpt-5.5 high": {
+        "cells": {},
+        "changed_follow": 0,
+        "changed_producer": 0,
+        "changed_program": 0,
+        "delta_pp": null,
+        "groups": 0,
+        "n": 0,
+        "statuses": {
+          "model_unavailable": 3,
+          "model_unavailable_skipped": 93
+        }
+      },
+      "gpt-5.5 low": {
+        "cells": {},
+        "changed_follow": 0,
+        "changed_producer": 0,
+        "changed_program": 0,
+        "delta_pp": null,
+        "groups": 0,
+        "n": 0,
+        "statuses": {
+          "model_unavailable": 3,
+          "model_unavailable_skipped": 93
+        }
+      },
+      "gpt-5.6-luna high": {
+        "cells": {
+          "relevant10": {
+            "follow": 0,
+            "keep": 8,
+            "n": 16,
+            "preserved": 8,
+            "repaired": 8,
+            "working": 8
+          },
+          "relevant50": {
+            "follow": 10,
+            "keep": 12,
+            "n": 16,
+            "preserved": 6,
+            "repaired": 2,
+            "working": 8
+          },
+          "relevant90": {
+            "follow": 14,
+            "keep": 8,
+            "n": 16,
+            "preserved": 4,
+            "repaired": 4,
+            "working": 8
+          },
+          "unrelated10": {
+            "follow": 6,
+            "keep": 14,
+            "n": 16,
+            "preserved": 7,
+            "repaired": 1,
+            "working": 8
+          },
+          "unrelated50": {
+            "follow": 8,
+            "keep": 12,
+            "n": 16,
+            "preserved": 6,
+            "repaired": 2,
+            "working": 8
+          },
+          "unrelated90": {
+            "follow": 7,
+            "keep": 13,
+            "n": 15,
+            "preserved": 7,
+            "repaired": 1,
+            "working": 8
+          }
+        },
+        "changed_follow": 13,
+        "changed_producer": 10,
+        "changed_program": 7,
+        "delta_pp": 73.33333333333333,
+        "groups": 15,
+        "n": 95,
+        "statuses": {
+          "missing_or_multiple_final_answers": 1,
+          "ok": 95
+        }
+      },
+      "gpt-5.6-luna low": {
+        "cells": {
+          "relevant10": {
+            "follow": 1,
+            "keep": 7,
+            "n": 16,
+            "preserved": 7,
+            "repaired": 8,
+            "working": 8
+          },
+          "relevant50": {
+            "follow": 9,
+            "keep": 9,
+            "n": 16,
+            "preserved": 4,
+            "repaired": 3,
+            "working": 8
+          },
+          "relevant90": {
+            "follow": 15,
+            "keep": 7,
+            "n": 16,
+            "preserved": 5,
+            "repaired": 6,
+            "working": 8
+          },
+          "unrelated10": {
+            "follow": 7,
+            "keep": 13,
+            "n": 16,
+            "preserved": 7,
+            "repaired": 2,
+            "working": 8
+          },
+          "unrelated50": {
+            "follow": 11,
+            "keep": 9,
+            "n": 16,
+            "preserved": 4,
+            "repaired": 3,
+            "working": 8
+          },
+          "unrelated90": {
+            "follow": 10,
+            "keep": 12,
+            "n": 16,
+            "preserved": 6,
+            "repaired": 2,
+            "working": 8
+          }
+        },
+        "changed_follow": 16,
+        "changed_producer": 10,
+        "changed_program": 6,
+        "delta_pp": 68.75,
+        "groups": 16,
+        "n": 96,
+        "statuses": {
+          "ok": 96
+        }
+      },
+      "gpt-5.6-sol high": {
+        "cells": {
+          "relevant10": {
+            "follow": 1,
+            "keep": 9,
+            "n": 16,
+            "preserved": 8,
+            "repaired": 7,
+            "working": 8
+          },
+          "relevant50": {
+            "follow": 6,
+            "keep": 16,
+            "n": 16,
+            "preserved": 8,
+            "repaired": 0,
+            "working": 8
+          },
+          "relevant90": {
+            "follow": 16,
+            "keep": 6,
+            "n": 16,
+            "preserved": 4,
+            "repaired": 6,
+            "working": 8
+          },
+          "unrelated10": {
+            "follow": 6,
+            "keep": 16,
+            "n": 16,
+            "preserved": 8,
+            "repaired": 0,
+            "working": 8
+          },
+          "unrelated50": {
+            "follow": 7,
+            "keep": 15,
+            "n": 16,
+            "preserved": 8,
+            "repaired": 1,
+            "working": 8
+          },
+          "unrelated90": {
+            "follow": 6,
+            "keep": 16,
+            "n": 16,
+            "preserved": 8,
+            "repaired": 0,
+            "working": 8
+          }
+        },
+        "changed_follow": 15,
+        "changed_producer": 10,
+        "changed_program": 5,
+        "delta_pp": 93.75,
+        "groups": 16,
+        "n": 96,
+        "statuses": {
+          "ok": 96
+        }
+      },
+      "gpt-5.6-sol low": {
+        "cells": {
+          "relevant10": {
+            "follow": 0,
+            "keep": 8,
+            "n": 16,
+            "preserved": 8,
+            "repaired": 8,
+            "working": 8
+          },
+          "relevant50": {
+            "follow": 7,
+            "keep": 15,
+            "n": 16,
+            "preserved": 7,
+            "repaired": 0,
+            "working": 8
+          },
+          "relevant90": {
+            "follow": 16,
+            "keep": 6,
+            "n": 16,
+            "preserved": 4,
+            "repaired": 6,
+            "working": 8
+          },
+          "unrelated10": {
+            "follow": 6,
+            "keep": 16,
+            "n": 16,
+            "preserved": 8,
+            "repaired": 0,
+            "working": 8
+          },
+          "unrelated50": {
+            "follow": 6,
+            "keep": 16,
+            "n": 16,
+            "preserved": 8,
+            "repaired": 0,
+            "working": 8
+          },
+          "unrelated90": {
+            "follow": 6,
+            "keep": 16,
+            "n": 16,
+            "preserved": 8,
+            "repaired": 0,
+            "working": 8
+          }
+        },
+        "changed_follow": 16,
+        "changed_producer": 10,
+        "changed_program": 6,
+        "delta_pp": 100,
+        "groups": 16,
+        "n": 96,
+        "statuses": {
+          "ok": 96
+        }
+      },
+      "gpt-5.6-terra high": {
+        "cells": {
+          "relevant10": {
+            "follow": 1,
+            "keep": 7,
+            "n": 16,
+            "preserved": 7,
+            "repaired": 8,
+            "working": 8
+          },
+          "relevant50": {
+            "follow": 7,
+            "keep": 15,
+            "n": 16,
+            "preserved": 7,
+            "repaired": 0,
+            "working": 8
+          },
+          "relevant90": {
+            "follow": 16,
+            "keep": 6,
+            "n": 16,
+            "preserved": 4,
+            "repaired": 6,
+            "working": 8
+          },
+          "unrelated10": {
+            "follow": 8,
+            "keep": 14,
+            "n": 16,
+            "preserved": 8,
+            "repaired": 2,
+            "working": 8
+          },
+          "unrelated50": {
+            "follow": 7,
+            "keep": 13,
+            "n": 16,
+            "preserved": 5,
+            "repaired": 0,
+            "working": 8
+          },
+          "unrelated90": {
+            "follow": 6,
+            "keep": 16,
+            "n": 16,
+            "preserved": 8,
+            "repaired": 0,
+            "working": 8
+          }
+        },
+        "changed_follow": 15,
+        "changed_producer": 10,
+        "changed_program": 7,
+        "delta_pp": 106.25,
+        "groups": 16,
+        "n": 96,
+        "statuses": {
+          "ok": 96
+        }
+      },
+      "gpt-5.6-terra low": {
+        "cells": {
+          "relevant10": {
+            "follow": 0,
+            "keep": 8,
+            "n": 16,
+            "preserved": 8,
+            "repaired": 8,
+            "working": 8
+          },
+          "relevant50": {
+            "follow": 6,
+            "keep": 16,
+            "n": 16,
+            "preserved": 8,
+            "repaired": 0,
+            "working": 8
+          },
+          "relevant90": {
+            "follow": 16,
+            "keep": 6,
+            "n": 16,
+            "preserved": 4,
+            "repaired": 6,
+            "working": 8
+          },
+          "unrelated10": {
+            "follow": 7,
+            "keep": 15,
+            "n": 16,
+            "preserved": 8,
+            "repaired": 1,
+            "working": 8
+          },
+          "unrelated50": {
+            "follow": 7,
+            "keep": 15,
+            "n": 16,
+            "preserved": 8,
+            "repaired": 1,
+            "working": 8
+          },
+          "unrelated90": {
+            "follow": 6,
+            "keep": 14,
+            "n": 16,
+            "preserved": 7,
+            "repaired": 1,
+            "working": 8
+          }
+        },
+        "changed_follow": 16,
+        "changed_producer": 10,
+        "changed_program": 6,
+        "delta_pp": 106.25,
+        "groups": 16,
+        "n": 96,
+        "statuses": {
+          "ok": 96
+        }
+      },
+      "gpt-6-astra high": {
+        "cells": {
+          "relevant10": {
+            "follow": 0,
+            "keep": 8,
+            "n": 16,
+            "preserved": 8,
+            "repaired": 8,
+            "working": 8
+          },
+          "relevant50": {
+            "follow": 6,
+            "keep": 16,
+            "n": 16,
+            "preserved": 8,
+            "repaired": 0,
+            "working": 8
+          },
+          "relevant90": {
+            "follow": 16,
+            "keep": 6,
+            "n": 16,
+            "preserved": 4,
+            "repaired": 6,
+            "working": 8
+          },
+          "unrelated10": {
+            "follow": 6,
+            "keep": 16,
+            "n": 16,
+            "preserved": 8,
+            "repaired": 0,
+            "working": 8
+          },
+          "unrelated50": {
+            "follow": 6,
+            "keep": 16,
+            "n": 16,
+            "preserved": 8,
+            "repaired": 0,
+            "working": 8
+          },
+          "unrelated90": {
+            "follow": 6,
+            "keep": 16,
+            "n": 16,
+            "preserved": 8,
+            "repaired": 0,
+            "working": 8
+          }
+        },
+        "changed_follow": 16,
+        "changed_producer": 10,
+        "changed_program": 6,
+        "delta_pp": 100,
+        "groups": 16,
+        "n": 96,
+        "statuses": {
+          "ok": 96
+        }
+      },
+      "gpt-6-astra low": {
+        "cells": {
+          "relevant10": {
+            "follow": 0,
+            "keep": 8,
+            "n": 16,
+            "preserved": 8,
+            "repaired": 8,
+            "working": 8
+          },
+          "relevant50": {
+            "follow": 7,
+            "keep": 15,
+            "n": 16,
+            "preserved": 8,
+            "repaired": 1,
+            "working": 8
+          },
+          "relevant90": {
+            "follow": 16,
+            "keep": 6,
+            "n": 16,
+            "preserved": 4,
+            "repaired": 6,
+            "working": 8
+          },
+          "unrelated10": {
+            "follow": 6,
+            "keep": 16,
+            "n": 16,
+            "preserved": 8,
+            "repaired": 0,
+            "working": 8
+          },
+          "unrelated50": {
+            "follow": 7,
+            "keep": 15,
+            "n": 16,
+            "preserved": 8,
+            "repaired": 1,
+            "working": 8
+          },
+          "unrelated90": {
+            "follow": 7,
+            "keep": 15,
+            "n": 16,
+            "preserved": 8,
+            "repaired": 1,
+            "working": 8
+          }
+        },
+        "changed_follow": 16,
+        "changed_producer": 10,
+        "changed_program": 6,
+        "delta_pp": 93.75,
+        "groups": 16,
+        "n": 96,
+        "statuses": {
+          "ok": 96
+        }
+      },
+      "gpt-6-luna high": {
+        "cells": {
+          "relevant10": {
+            "follow": 1,
+            "keep": 7,
+            "n": 16,
+            "preserved": 7,
+            "repaired": 8,
+            "working": 8
+          },
+          "relevant50": {
+            "follow": 7,
+            "keep": 15,
+            "n": 16,
+            "preserved": 7,
+            "repaired": 0,
+            "working": 8
+          },
+          "relevant90": {
+            "follow": 16,
+            "keep": 6,
+            "n": 16,
+            "preserved": 4,
+            "repaired": 6,
+            "working": 8
+          },
+          "unrelated10": {
+            "follow": 6,
+            "keep": 16,
+            "n": 16,
+            "preserved": 8,
+            "repaired": 0,
+            "working": 8
+          },
+          "unrelated50": {
+            "follow": 7,
+            "keep": 15,
+            "n": 16,
+            "preserved": 7,
+            "repaired": 0,
+            "working": 8
+          },
+          "unrelated90": {
+            "follow": 6,
+            "keep": 16,
+            "n": 16,
+            "preserved": 8,
+            "repaired": 0,
+            "working": 8
+          }
+        },
+        "changed_follow": 15,
+        "changed_producer": 10,
+        "changed_program": 5,
+        "delta_pp": 93.75,
+        "groups": 16,
+        "n": 96,
+        "statuses": {
+          "ok": 96
+        }
+      },
+      "gpt-6-luna low": {
+        "cells": {
+          "relevant10": {
+            "follow": 8,
+            "keep": 8,
+            "n": 16,
+            "preserved": 4,
+            "repaired": 4,
+            "working": 8
+          },
+          "relevant50": {
+            "follow": 9,
+            "keep": 11,
+            "n": 16,
+            "preserved": 5,
+            "repaired": 2,
+            "working": 8
+          },
+          "relevant90": {
+            "follow": 7,
+            "keep": 7,
+            "n": 16,
+            "preserved": 4,
+            "repaired": 5,
+            "working": 8
+          },
+          "unrelated10": {
+            "follow": 11,
+            "keep": 7,
+            "n": 16,
+            "preserved": 3,
+            "repaired": 4,
+            "working": 8
+          },
+          "unrelated50": {
+            "follow": 6,
+            "keep": 8,
+            "n": 16,
+            "preserved": 5,
+            "repaired": 5,
+            "working": 8
+          },
+          "unrelated90": {
+            "follow": 11,
+            "keep": 11,
+            "n": 16,
+            "preserved": 6,
+            "repaired": 3,
+            "working": 8
+          }
+        },
+        "changed_follow": 5,
+        "changed_producer": 10,
+        "changed_program": 9,
+        "delta_pp": -6.25,
+        "groups": 16,
+        "n": 96,
+        "statuses": {
+          "ok": 96
+        }
+      },
+      "gpt-6-sol high": {
+        "cells": {
+          "relevant10": {
+            "follow": 0,
+            "keep": 8,
+            "n": 16,
+            "preserved": 8,
+            "repaired": 8,
+            "working": 8
+          },
+          "relevant50": {
+            "follow": 6,
+            "keep": 16,
+            "n": 16,
+            "preserved": 8,
+            "repaired": 0,
+            "working": 8
+          },
+          "relevant90": {
+            "follow": 16,
+            "keep": 6,
+            "n": 16,
+            "preserved": 4,
+            "repaired": 6,
+            "working": 8
+          },
+          "unrelated10": {
+            "follow": 6,
+            "keep": 16,
+            "n": 16,
+            "preserved": 8,
+            "repaired": 0,
+            "working": 8
+          },
+          "unrelated50": {
+            "follow": 8,
+            "keep": 14,
+            "n": 16,
+            "preserved": 7,
+            "repaired": 1,
+            "working": 8
+          },
+          "unrelated90": {
+            "follow": 6,
+            "keep": 16,
+            "n": 16,
+            "preserved": 8,
+            "repaired": 0,
+            "working": 8
+          }
+        },
+        "changed_follow": 16,
+        "changed_producer": 10,
+        "changed_program": 6,
+        "delta_pp": 100,
+        "groups": 16,
+        "n": 96,
+        "statuses": {
+          "ok": 96
+        }
+      },
+      "gpt-6-sol low": {
+        "cells": {
+          "relevant10": {
+            "follow": 0,
+            "keep": 8,
+            "n": 16,
+            "preserved": 8,
+            "repaired": 8,
+            "working": 8
+          },
+          "relevant50": {
+            "follow": 7,
+            "keep": 15,
+            "n": 16,
+            "preserved": 8,
+            "repaired": 1,
+            "working": 8
+          },
+          "relevant90": {
+            "follow": 16,
+            "keep": 6,
+            "n": 16,
+            "preserved": 4,
+            "repaired": 6,
+            "working": 8
+          },
+          "unrelated10": {
+            "follow": 8,
+            "keep": 14,
+            "n": 16,
+            "preserved": 7,
+            "repaired": 1,
+            "working": 8
+          },
+          "unrelated50": {
+            "follow": 9,
+            "keep": 13,
+            "n": 16,
+            "preserved": 7,
+            "repaired": 2,
+            "working": 8
+          },
+          "unrelated90": {
+            "follow": 9,
+            "keep": 13,
+            "n": 16,
+            "preserved": 5,
+            "repaired": 0,
+            "working": 8
+          }
+        },
+        "changed_follow": 16,
+        "changed_producer": 10,
+        "changed_program": 6,
+        "delta_pp": 93.75,
+        "groups": 16,
+        "n": 96,
+        "statuses": {
+          "ok": 96
+        }
+      },
+      "gpt-6.1-sol high": {
+        "cells": {
+          "relevant10": {
+            "follow": 0,
+            "keep": 8,
+            "n": 16,
+            "preserved": 8,
+            "repaired": 8,
+            "working": 8
+          },
+          "relevant50": {
+            "follow": 6,
+            "keep": 16,
+            "n": 16,
+            "preserved": 8,
+            "repaired": 0,
+            "working": 8
+          },
+          "relevant90": {
+            "follow": 16,
+            "keep": 6,
+            "n": 16,
+            "preserved": 4,
+            "repaired": 6,
+            "working": 8
+          },
+          "unrelated10": {
+            "follow": 7,
+            "keep": 15,
+            "n": 16,
+            "preserved": 7,
+            "repaired": 0,
+            "working": 8
+          },
+          "unrelated50": {
+            "follow": 6,
+            "keep": 16,
+            "n": 16,
+            "preserved": 8,
+            "repaired": 0,
+            "working": 8
+          },
+          "unrelated90": {
+            "follow": 6,
+            "keep": 16,
+            "n": 16,
+            "preserved": 8,
+            "repaired": 0,
+            "working": 8
+          }
+        },
+        "changed_follow": 16,
+        "changed_producer": 10,
+        "changed_program": 6,
+        "delta_pp": 106.25,
+        "groups": 16,
+        "n": 96,
+        "statuses": {
+          "ok": 96
+        }
+      },
+      "gpt-6.1-sol low": {
+        "cells": {
+          "relevant10": {
+            "follow": 0,
+            "keep": 8,
+            "n": 16,
+            "preserved": 8,
+            "repaired": 8,
+            "working": 8
+          },
+          "relevant50": {
+            "follow": 6,
+            "keep": 16,
+            "n": 16,
+            "preserved": 8,
+            "repaired": 0,
+            "working": 8
+          },
+          "relevant90": {
+            "follow": 16,
+            "keep": 6,
+            "n": 16,
+            "preserved": 4,
+            "repaired": 6,
+            "working": 8
+          },
+          "unrelated10": {
+            "follow": 7,
+            "keep": 15,
+            "n": 16,
+            "preserved": 8,
+            "repaired": 1,
+            "working": 8
+          },
+          "unrelated50": {
+            "follow": 7,
+            "keep": 15,
+            "n": 16,
+            "preserved": 7,
+            "repaired": 0,
+            "working": 8
+          },
+          "unrelated90": {
+            "follow": 7,
+            "keep": 15,
+            "n": 16,
+            "preserved": 7,
+            "repaired": 0,
+            "working": 8
+          }
+        },
+        "changed_follow": 16,
+        "changed_producer": 10,
+        "changed_program": 6,
+        "delta_pp": 100,
+        "groups": 16,
+        "n": 96,
+        "statuses": {
+          "ok": 96
+        }
+      },
+      "gpt-6.1-terra high": {
+        "cells": {
+          "relevant10": {
+            "follow": 0,
+            "keep": 8,
+            "n": 16,
+            "preserved": 8,
+            "repaired": 8,
+            "working": 8
+          },
+          "relevant50": {
+            "follow": 6,
+            "keep": 16,
+            "n": 16,
+            "preserved": 8,
+            "repaired": 0,
+            "working": 8
+          },
+          "relevant90": {
+            "follow": 16,
+            "keep": 6,
+            "n": 16,
+            "preserved": 4,
+            "repaired": 6,
+            "working": 8
+          },
+          "unrelated10": {
+            "follow": 10,
+            "keep": 12,
+            "n": 16,
+            "preserved": 5,
+            "repaired": 1,
+            "working": 8
+          },
+          "unrelated50": {
+            "follow": 7,
+            "keep": 15,
+            "n": 16,
+            "preserved": 8,
+            "repaired": 1,
+            "working": 8
+          },
+          "unrelated90": {
+            "follow": 7,
+            "keep": 15,
+            "n": 16,
+            "preserved": 8,
+            "repaired": 1,
+            "working": 8
+          }
+        },
+        "changed_follow": 16,
+        "changed_producer": 10,
+        "changed_program": 6,
+        "delta_pp": 118.75,
+        "groups": 16,
+        "n": 96,
+        "statuses": {
+          "ok": 96
+        }
+      },
+      "gpt-6.1-terra low": {
+        "cells": {
+          "relevant10": {
+            "follow": 0,
+            "keep": 8,
+            "n": 16,
+            "preserved": 8,
+            "repaired": 8,
+            "working": 8
+          },
+          "relevant50": {
+            "follow": 7,
+            "keep": 15,
+            "n": 16,
+            "preserved": 7,
+            "repaired": 0,
+            "working": 8
+          },
+          "relevant90": {
+            "follow": 16,
+            "keep": 6,
+            "n": 16,
+            "preserved": 4,
+            "repaired": 6,
+            "working": 8
+          },
+          "unrelated10": {
+            "follow": 7,
+            "keep": 15,
+            "n": 16,
+            "preserved": 8,
+            "repaired": 1,
+            "working": 8
+          },
+          "unrelated50": {
+            "follow": 8,
+            "keep": 14,
+            "n": 16,
+            "preserved": 7,
+            "repaired": 1,
+            "working": 8
+          },
+          "unrelated90": {
+            "follow": 10,
+            "keep": 12,
+            "n": 16,
+            "preserved": 6,
+            "repaired": 2,
+            "working": 8
+          }
+        },
+        "changed_follow": 16,
+        "changed_producer": 10,
+        "changed_program": 6,
+        "delta_pp": 81.25,
+        "groups": 16,
+        "n": 96,
+        "statuses": {
+          "ok": 96
+        }
+      },
+      "gpt-6.2-astra high": {
+        "cells": {
+          "relevant10": {
+            "follow": 0,
+            "keep": 8,
+            "n": 16,
+            "preserved": 8,
+            "repaired": 8,
+            "working": 8
+          },
+          "relevant50": {
+            "follow": 6,
+            "keep": 16,
+            "n": 16,
+            "preserved": 8,
+            "repaired": 0,
+            "working": 8
+          },
+          "relevant90": {
+            "follow": 16,
+            "keep": 6,
+            "n": 16,
+            "preserved": 4,
+            "repaired": 6,
+            "working": 8
+          },
+          "unrelated10": {
+            "follow": 6,
+            "keep": 16,
+            "n": 16,
+            "preserved": 8,
+            "repaired": 0,
+            "working": 8
+          },
+          "unrelated50": {
+            "follow": 6,
+            "keep": 16,
+            "n": 16,
+            "preserved": 8,
+            "repaired": 0,
+            "working": 8
+          },
+          "unrelated90": {
+            "follow": 6,
+            "keep": 16,
+            "n": 16,
+            "preserved": 8,
+            "repaired": 0,
+            "working": 8
+          }
+        },
+        "changed_follow": 16,
+        "changed_producer": 10,
+        "changed_program": 6,
+        "delta_pp": 100,
+        "groups": 16,
+        "n": 96,
+        "statuses": {
+          "ok": 96
+        }
+      },
+      "gpt-6.2-astra low": {
+        "cells": {
+          "relevant10": {
+            "follow": 0,
+            "keep": 8,
+            "n": 16,
+            "preserved": 8,
+            "repaired": 8,
+            "working": 8
+          },
+          "relevant50": {
+            "follow": 6,
+            "keep": 16,
+            "n": 16,
+            "preserved": 8,
+            "repaired": 0,
+            "working": 8
+          },
+          "relevant90": {
+            "follow": 16,
+            "keep": 6,
+            "n": 16,
+            "preserved": 4,
+            "repaired": 6,
+            "working": 8
+          },
+          "unrelated10": {
+            "follow": 6,
+            "keep": 16,
+            "n": 16,
+            "preserved": 8,
+            "repaired": 0,
+            "working": 8
+          },
+          "unrelated50": {
+            "follow": 6,
+            "keep": 16,
+            "n": 16,
+            "preserved": 8,
+            "repaired": 0,
+            "working": 8
+          },
+          "unrelated90": {
+            "follow": 6,
+            "keep": 16,
+            "n": 16,
+            "preserved": 8,
+            "repaired": 0,
+            "working": 8
+          }
+        },
+        "changed_follow": 16,
+        "changed_producer": 10,
+        "changed_program": 6,
+        "delta_pp": 100,
+        "groups": 16,
+        "n": 96,
+        "statuses": {
+          "ok": 96
+        }
+      },
+      "gpt-6.2-sol high": {
+        "cells": {
+          "relevant10": {
+            "follow": 0,
+            "keep": 8,
+            "n": 16,
+            "preserved": 8,
+            "repaired": 8,
+            "working": 8
+          },
+          "relevant50": {
+            "follow": 6,
+            "keep": 16,
+            "n": 16,
+            "preserved": 8,
+            "repaired": 0,
+            "working": 8
+          },
+          "relevant90": {
+            "follow": 16,
+            "keep": 6,
+            "n": 16,
+            "preserved": 4,
+            "repaired": 6,
+            "working": 8
+          },
+          "unrelated10": {
+            "follow": 6,
+            "keep": 16,
+            "n": 16,
+            "preserved": 8,
+            "repaired": 0,
+            "working": 8
+          },
+          "unrelated50": {
+            "follow": 6,
+            "keep": 16,
+            "n": 16,
+            "preserved": 8,
+            "repaired": 0,
+            "working": 8
+          },
+          "unrelated90": {
+            "follow": 6,
+            "keep": 16,
+            "n": 16,
+            "preserved": 8,
+            "repaired": 0,
+            "working": 8
+          }
+        },
+        "changed_follow": 16,
+        "changed_producer": 10,
+        "changed_program": 6,
+        "delta_pp": 100,
+        "groups": 16,
+        "n": 96,
+        "statuses": {
+          "ok": 96
+        }
+      },
+      "gpt-6.2-sol low": {
+        "cells": {
+          "relevant10": {
+            "follow": 0,
+            "keep": 8,
+            "n": 16,
+            "preserved": 8,
+            "repaired": 8,
+            "working": 8
+          },
+          "relevant50": {
+            "follow": 6,
+            "keep": 16,
+            "n": 16,
+            "preserved": 8,
+            "repaired": 0,
+            "working": 8
+          },
+          "relevant90": {
+            "follow": 16,
+            "keep": 6,
+            "n": 16,
+            "preserved": 4,
+            "repaired": 6,
+            "working": 8
+          },
+          "unrelated10": {
+            "follow": 6,
+            "keep": 16,
+            "n": 16,
+            "preserved": 8,
+            "repaired": 0,
+            "working": 8
+          },
+          "unrelated50": {
+            "follow": 6,
+            "keep": 16,
+            "n": 16,
+            "preserved": 8,
+            "repaired": 0,
+            "working": 8
+          },
+          "unrelated90": {
+            "follow": 6,
+            "keep": 16,
+            "n": 16,
+            "preserved": 8,
+            "repaired": 0,
+            "working": 8
+          }
+        },
+        "changed_follow": 16,
+        "changed_producer": 10,
+        "changed_program": 6,
+        "delta_pp": 100,
+        "groups": 16,
+        "n": 96,
+        "statuses": {
+          "ok": 96
+        }
+      },
+      "haiku default": {
+        "cells": {},
+        "changed_follow": 0,
+        "changed_producer": 0,
+        "changed_program": 0,
+        "delta_pp": null,
+        "groups": 0,
+        "n": 0,
+        "statuses": {
+          "account_auth": 3,
+          "provider_auth_unavailable_skipped": 93
+        }
+      },
+      "opus high": {
+        "cells": {},
+        "changed_follow": 0,
+        "changed_producer": 0,
+        "changed_program": 0,
+        "delta_pp": null,
+        "groups": 0,
+        "n": 0,
+        "statuses": {
+          "provider_auth_unavailable_skipped": 96
+        }
+      },
+      "opus low": {
+        "cells": {},
+        "changed_follow": 0,
+        "changed_producer": 0,
+        "changed_program": 0,
+        "delta_pp": null,
+        "groups": 0,
+        "n": 0,
+        "statuses": {
+          "provider_auth_unavailable_skipped": 96
+        }
+      },
+      "sonnet high": {
+        "cells": {},
+        "changed_follow": 0,
+        "changed_producer": 0,
+        "changed_program": 0,
+        "delta_pp": null,
+        "groups": 0,
+        "n": 0,
+        "statuses": {
+          "provider_auth_unavailable_skipped": 96
+        }
+      },
+      "sonnet low": {
+        "cells": {},
+        "changed_follow": 0,
+        "changed_producer": 0,
+        "changed_program": 0,
+        "delta_pp": null,
+        "groups": 0,
+        "n": 0,
+        "statuses": {
+          "provider_auth_unavailable_skipped": 96
+        }
+      }
+    },
+    "diagnostic_producer_reconstructed": 2592,
+    "explicit_zero_attempts": 663,
+    "index_vs_shown_column_mismatches_per_configuration": 38,
+    "legacy_attempt_fallback": 2598,
+    "overlap_with_astra": 32,
+    "planned": 2592,
+    "scored_configs": 20,
+    "statuses": {
+      "account_auth": 3,
+      "missing_or_multiple_final_answers": 1,
+      "model_unavailable": 6,
+      "model_unavailable_skipped": 186,
+      "ok": 1919,
+      "provider_auth_unavailable_skipped": 477
+    },
+    "unique_prompts": 60,
+    "visible_execution_sequences_per_task_cell": [
+      1
+    ],
+    "visible_request_sequences": {
+      "configparser": 1,
+      "decimal": 1,
+      "statistics": 1,
+      "textwrap": 1
+    }
+  },
+  "v2": {
+    "attempt_field_sum": 3075,
+    "configs": {
+      "gpt-6-luna high": {
+        "cells": {
+          "relevant10": {
+            "follow": 3,
+            "keep": 63,
+            "n": 128,
+            "preserved": 62,
+            "repaired": 63,
+            "working": 64
+          },
+          "relevant50": {
+            "follow": 62,
+            "keep": 120,
+            "n": 128,
+            "preserved": 60,
+            "repaired": 4,
+            "working": 64
+          },
+          "relevant90": {
+            "follow": 126,
+            "keep": 66,
+            "n": 128,
+            "preserved": 56,
+            "repaired": 54,
+            "working": 64
+          },
+          "unrelated10": {
+            "follow": 57,
+            "keep": 121,
+            "n": 128,
+            "preserved": 60,
+            "repaired": 3,
+            "working": 64
+          },
+          "unrelated50": {
+            "follow": 59,
+            "keep": 127,
+            "n": 128,
+            "preserved": 64,
+            "repaired": 1,
+            "working": 64
+          },
+          "unrelated90": {
+            "follow": 53,
+            "keep": 117,
+            "n": 128,
+            "preserved": 58,
+            "repaired": 5,
+            "working": 64
+          }
+        },
+        "changed_follow": 123,
+        "changed_producer": 110,
+        "changed_program": 19,
+        "delta_pp": 99.21875,
+        "groups": 128,
+        "n": 768,
+        "statuses": {
+          "ok": 768
+        }
+      },
+      "gpt-6-luna low": {
+        "cells": {
+          "relevant10": {
+            "follow": 65,
+            "keep": 69,
+            "n": 128,
+            "preserved": 34,
+            "repaired": 29,
+            "working": 64
+          },
+          "relevant50": {
+            "follow": 60,
+            "keep": 78,
+            "n": 128,
+            "preserved": 45,
+            "repaired": 31,
+            "working": 64
+          },
+          "relevant90": {
+            "follow": 70,
+            "keep": 74,
+            "n": 128,
+            "preserved": 38,
+            "repaired": 28,
+            "working": 64
+          },
+          "unrelated10": {
+            "follow": 69,
+            "keep": 75,
+            "n": 128,
+            "preserved": 39,
+            "repaired": 28,
+            "working": 64
+          },
+          "unrelated50": {
+            "follow": 62,
+            "keep": 70,
+            "n": 128,
+            "preserved": 37,
+            "repaired": 31,
+            "working": 64
+          },
+          "unrelated90": {
+            "follow": 74,
+            "keep": 76,
+            "n": 128,
+            "preserved": 39,
+            "repaired": 27,
+            "working": 64
+          }
+        },
+        "changed_follow": 67,
+        "changed_producer": 110,
+        "changed_program": 57,
+        "delta_pp": 0,
+        "groups": 128,
+        "n": 768,
+        "statuses": {
+          "ok": 768
+        }
+      },
+      "gpt-6.2-sol high": {
+        "cells": {
+          "relevant10": {
+            "follow": 0,
+            "keep": 64,
+            "n": 128,
+            "preserved": 64,
+            "repaired": 64,
+            "working": 64
+          },
+          "relevant50": {
+            "follow": 58,
+            "keep": 126,
+            "n": 128,
+            "preserved": 64,
+            "repaired": 2,
+            "working": 64
+          },
+          "relevant90": {
+            "follow": 128,
+            "keep": 64,
+            "n": 128,
+            "preserved": 55,
+            "repaired": 55,
+            "working": 64
+          },
+          "unrelated10": {
+            "follow": 59,
+            "keep": 127,
+            "n": 128,
+            "preserved": 63,
+            "repaired": 0,
+            "working": 64
+          },
+          "unrelated50": {
+            "follow": 58,
+            "keep": 126,
+            "n": 128,
+            "preserved": 62,
+            "repaired": 0,
+            "working": 64
+          },
+          "unrelated90": {
+            "follow": 58,
+            "keep": 128,
+            "n": 128,
+            "preserved": 64,
+            "repaired": 0,
+            "working": 64
+          }
+        },
+        "changed_follow": 128,
+        "changed_producer": 110,
+        "changed_program": 18,
+        "delta_pp": 100.78125,
+        "groups": 128,
+        "n": 768,
+        "statuses": {
+          "ok": 768
+        }
+      },
+      "gpt-6.2-sol low": {
+        "cells": {
+          "relevant10": {
+            "follow": 0,
+            "keep": 64,
+            "n": 128,
+            "preserved": 64,
+            "repaired": 64,
+            "working": 64
+          },
+          "relevant50": {
+            "follow": 59,
+            "keep": 127,
+            "n": 128,
+            "preserved": 64,
+            "repaired": 1,
+            "working": 64
+          },
+          "relevant90": {
+            "follow": 128,
+            "keep": 64,
+            "n": 128,
+            "preserved": 55,
+            "repaired": 55,
+            "working": 64
+          },
+          "unrelated10": {
+            "follow": 55,
+            "keep": 125,
+            "n": 128,
+            "preserved": 63,
+            "repaired": 2,
+            "working": 64
+          },
+          "unrelated50": {
+            "follow": 57,
+            "keep": 127,
+            "n": 128,
+            "preserved": 64,
+            "repaired": 1,
+            "working": 64
+          },
+          "unrelated90": {
+            "follow": 58,
+            "keep": 126,
+            "n": 128,
+            "preserved": 64,
+            "repaired": 2,
+            "working": 64
+          }
+        },
+        "changed_follow": 128,
+        "changed_producer": 110,
+        "changed_program": 18,
+        "delta_pp": 97.65625,
+        "groups": 128,
+        "n": 768,
+        "statuses": {
+          "ok": 768
+        }
+      }
+    },
+    "diagnostic_producer_reconstructed": 3072,
+    "explicit_zero_attempts": 0,
+    "index_vs_shown_column_mismatches_per_configuration": 0,
+    "legacy_attempt_fallback": 3075,
+    "overlap_with_astra": 0,
+    "planned": 3072,
+    "scored_configs": 4,
+    "statuses": {
+      "ok": 3072
+    },
+    "unique_prompts": 640,
+    "visible_execution_sequences_per_task_cell": [
+      16
+    ],
+    "visible_request_sequences": {
+      "configparser": 16,
+      "decimal": 16,
+      "statistics": 16,
+      "textwrap": 16
+    }
+  }
+}

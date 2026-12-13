@@ -1,14 +1,40 @@
 from hashlib import sha256
 import json
+from pathlib import Path
+from tempfile import TemporaryDirectory
 import unittest
+from unittest.mock import patch
 
 from analysis import quix_rule_omission_report as report
 from experiments import quix_rule_omission as collector
 
 
+def november_materials(snapshot=None):
+    """Replay both November plans against the bytes they actually froze."""
+    root = collector.ROOT
+    checker = "experiments/checker_timing_pilot.py"
+    if snapshot is None:
+        snapshot = root / "analysis/source_snapshots/checker_timing_pilot_20261124.py"
+    sources = {name: (snapshot if name == checker else root / name).read_bytes()
+               for name in collector.BOUND}
+    for study in (collector.original, collector):
+        expected = json.loads((study.PUBLIC / "plan.json").read_bytes())["source_sha256"]
+        if {name: sha256(sources[name]).hexdigest() for name in study.BOUND} != expected:
+            raise ValueError("November source binding mismatch")
+    # These collectors also hash their own source. Leave both unchanged and
+    # redirect only the two source roots for this test's reconstruction.
+    with TemporaryDirectory() as tmp:
+        tree = Path(tmp)
+        for name, data in sources.items():
+            (tree / name).parent.mkdir(parents=True, exist_ok=True)
+            (tree / name).write_bytes(data)
+        with patch.object(collector, "ROOT", tree), patch.object(collector.core, "ROOT", tree):
+            return collector.materials()
+
+
 class OmittedRuleTests(unittest.TestCase):
     def setUp(self):
-        self.plan,self.sources,self.cal=collector.materials()
+        self.plan,self.sources,self.cal=november_materials()
         self.old=json.loads((collector.original.PUBLIC/"plan.json").read_bytes())
         self.rows=[]
         for b in self.plan["blocks"]:

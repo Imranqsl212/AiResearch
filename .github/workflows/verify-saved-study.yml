@@ -158,3 +158,27 @@ jobs:
         run: python -m pip install --no-cache-dir -r paper/requirements-render.txt
       - name: Check page limit, formatting, and anonymous metadata
         run: python -B -m unittest -q paper.test_submission_rendering
+
+  execution-history-revision:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v7
+        with:
+          python-version: '3.12'
+      - name: Recompute evidence, pilot receipts and controls without model access
+        run: |
+          python3 -B -S -m paper.astra.replay --full
+          python3 -B -S paper/astra/history/bindings.py
+      - name: Guard historical fixtures in the cold environment
+        run: python3 -B -S paper/astra/history/check_suite.py --cold
+      - name: Replay each delivered ZIP in isolation
+        run: |
+          for name in anonymous authors; do
+            output="$RUNNER_TEMP/astra-$name"
+            python3 -m zipfile -e "paper/astra/dist/$name.zip" "$output"
+            (cd "$output" && python3 -B -S -m paper.astra.replay)
+          done
