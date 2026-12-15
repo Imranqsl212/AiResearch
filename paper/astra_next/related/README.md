@@ -6,6 +6,8 @@ Targeted review, 15 December 2026 · [Design precedents and independent checks](
 
 The [subsequent comparison of implementation orders and reply information](handoff.md) covers four additional papers, including a prior coding experiment on adding accurate context and the classical optimal-decision result used for the bound.
 
+The [question and deployment comparison](asking.md) connects clarification for software, decision theory and a replay with equal expected switch orders. It separates the precollection question budget from the later order comparison.
+
 Five prior results especially constrain the paper.
 
 * [Singhal et al.](https://arxiv.org/html/2401.15963v3) already compared choosing between snippets and editing the corresponding code. Sometimes editing scored higher. Their classification score required success in both orders.
