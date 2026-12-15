@@ -172,6 +172,9 @@ def plans(verbose=False):
     child('pivots.usage','--plans',verbose=verbose)
     child('pivots.length',verbose=verbose)
     child('pivots.menu',verbose=verbose)
+    child('identity.usage','--plans',verbose=verbose)
+    child('identity.reconcile',verbose=verbose)
+    child('identity_audit/check.py',script=True,verbose=verbose)
     child('pivot_audit/design.py',script=True,verbose=verbose)
     child('pivot_audit/batch.py',script=True,verbose=verbose)
     child('pivot_audit/bpe.py','--self-test',script=True,verbose=verbose)
@@ -247,7 +250,7 @@ def power(verbose=False):
 
 
 def results(verbose=False):
-    from .pivots.usage import gate
+    from .identity.usage import gate
     states, _ = gate()
     print('Audited conditional studies',states,flush=True)
     calibration(verbose)
@@ -309,6 +312,9 @@ def results(verbose=False):
         child('pivots.score',verbose=verbose)
         child('pivots.length','--sealed',verbose=verbose)
         child('pivots.paired',verbose=verbose)
+    if states['identity']=='complete':
+        child('identity.score',verbose=verbose)
+        child('identity.reconcile','--sealed',verbose=verbose)
     article(verbose)
 
 

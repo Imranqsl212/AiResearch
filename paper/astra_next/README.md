@@ -18,6 +18,8 @@ This checks the two interface screens and regenerates the article and supplement
 
 ## Choose a route
 
+The [index of all planned collections](disposition/series.md) distinguishes a scheduled assignment from a measured response. The [producer identity study](identity/README.md) tests when a version label adds information to a displayed result.
+
 | Goal | Where to start | What to check |
 |---|---|---|
 | Decide whether to trust an example | [Worked costs](fieldguide/developer.md) and [demo](demo/README.md) | Leave the sorter and display alone. Try four matches, six matches and a cheap question. |
