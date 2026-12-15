@@ -1,5 +1,6 @@
 """Worked examples and small certificates for the analytical benchmarks."""
 from fractions import Fraction
+from ..depth_lab.design import table as sharp_designs
 from .schema import Sheet, read
 
 
@@ -136,4 +137,53 @@ def theory():
     p.eq("At the root, 34E + 3R ≥ 968.    At R ≤ 240, hits ≤ 896/17.")
     p.p("An integer hit count cannot exceed 52. Mix the 232-read tree with weight 15/17 and a 300-read, 58-hit tree with weight 2/17 to attain the fractional bound. Perfect agreement requires 324/60 reads on average, versus 366/60 in the best fixed order with stopping.")
     p.call("On the 40-row balanced design, at a price of .021 per read the best single read buys .52−.021 = .499 success net of cost, below .50 for stopping. Reading to certainty buys .60−4.5 × .021 = .5055. This benchmark prices access to individual bits.")
+    yield p
+
+    p = Sheet("size", "theory", "How small can a decisive test be?",
+              "At five reads, requiring equal numbers of equally weighted histories doubles the smallest test against adaptive rules.",
+              ["first_two/README.md","identification/README.md","depth/README.md",
+               "depth_check/README.md","seven/README.md"])
+    p.p("The reader knows the possible histories and their weights. The only new information it can get is the answer at a position it chooses. It may use earlier answers to make the next choice. What distribution forces even the best reader to miss the largest possible fraction of decisions? How many distinct histories must carry positive mass?")
+    designs = sharp_designs()
+    p.table("Minimum number of histories forcing the stated error at a hard limit",
+            ["Reads", "Error", "Any", "Equal", "Balanced", "Both"],
+            [[r["depth"], str(1-Fraction(*r["ceiling"])), r["any"], r["equal"], r["balanced"], r["both"]]
+             for r in designs],
+            groups=(2,4,6))
+    p.p("Equal gives every distinct history the same probability. Balanced puts equal total probability on four and six. Both constraints together also balance row counts. Each row solves its own design problem. At seven reads fewer histories are needed than at six because the largest achievable error itself falls.")
+    p.h("Why these errors?")
+    p.p("On any given history there are six positions that vote for the correct policy. Read a random subset of the stated size and choose the majority, tossing a fair coin at ties. At five reads, at least three of four misleading positions appear in 66 of 252 subsets. Every distribution therefore admits some rule missing at most 66/252. The full uniform distribution attains the bound. After any path of distinct reads, the numbers of possible completions depend only on the counts of ones and zeros.")
+    p.call("All bounds concern binary access to the varying field. Use them to calibrate what a simple policy could score on a proposed test. They assign no reading depth to a neural model.")
+    yield p
+
+    p = Sheet("adaptive", "theory", "Five reads, two kinds of shortcut",
+              "On one balanced test, choosing positions based on earlier answers prevents 14 mistakes even though every fixed set of five does equally well.",
+              ["depth/design.py", "depth/README.md", "depth_check/check.py",
+               "related_update/five.md", "demo/index.html"])
+    p.table("Fewest mistakes in the indicated units of probability mass",
+            ["Design", "Rows", "Mass", "Fixed 5", "Adaptive 5", "Adaptive 6"],
+            [["Balanced",210,210,55,41,22], ["First bit fixed",210,210,55,55,35],
+             ["Weighted mixture",308,420,110,110,70], ["All histories",420,420,110,110,110]])
+    p.p("Try history 3 in the offline demonstration. Both rules start with 1, 1, 0. The first reads the next two entries, both ones. Six of the seven compatible rows have six matches. The second reads the last two entries, both zeros. Now six of seven have four matches. This time the adaptive rule is right. Across the whole test it gets 169 correct, the fixed rule 155.")
+    p.h("Why doubling the number of histories can be necessary")
+    p.p("Identify each history by the four positions that would vote against its correct label, and call that set B. All 210 possible sets must have equal mass for optimal resistance at depth five. Equality of the majority errors on all five-position subsets forces this by a full-rank linear system.")
+    p.p("Let p(B) be the fraction of the mass of B assigned to four matches. After seeing two ones and two zeros, every last position must give the same error. Otherwise a fixed majority can be improved on that branch alone. The equations force p(B) to be a constant plus a sum of position weights. With class balance, at most 112 blocks can put all their mass on one label. This leaves at least 98 blocks needing both labels.")
+    p.eq("112 + 2 × 98 = 308     ·     Equal weights require both labels everywhere.")
+    p.call("At depth four, expanding a hardest 60-row test to a different hardest 120-row test can make five reads sufficient for perfection. On the larger construction the parity of five fixed positions gives the answer.")
+    yield p
+
+    p = Sheet("average", "theory", "If a reader can save time on easy rows",
+              "With a budget of four reads on average, only uniform sampling of all 420 histories forces the maximum error against randomized policies.",
+              ["mean_design/README.md","mean_design/verify.py","stopping/tables.md","related_update/README.md"])
+    p.h("How to attain the bound")
+    p.p("Count one error as one unit and price each read at 9/139. Let E and R be totals over 420 equally likely histories. At any prefix, stopping costs the smaller class count. Continuing incurs the price times the number of remaining histories, plus the two optimal child costs. Minimizing these quantities under uniform sampling gives the inequality below.")
+    p.eq("139E + 9R ≥ 27,132     ·     At R = 1,680, E/420 ≥ 143/695")
+    p.table("Two rules that tie at this price, with a lottery between them",
+            ["Rule", "Total reads", "Errors", "Probability"],
+            [["One read",420,168,"34/139"], ["Stop at a count boundary",2088,60,"105/139"]])
+    p.p("In the second rule, stop if either bit occurs five times. Also stop on a two-to-zero or four-to-one lead. Take the majority. The lottery reaches the lower bound. Permuting positions and randomly complementing the input and output makes this performance attainable under every distribution.")
+    p.h("How one branch rules out smaller tests")
+    p.p("After the prefix 1010101 the possible endings are 000, 011, 101 and 110. Reading a one proves the high class immediately. A zero requires one further read. Only one high word pays that extra cost. The reader can choose which one.")
+    p.p("If two high histories related by a single exchange have unequal probability, some permutation gives both this prefix and charges the heavier one. Switch the read to charge the lighter one. Use the savings to mix in a little perfect classification. That strictly improves the score.")
+    p.call("Equal probabilities must therefore propagate through all high histories and likewise through all low histories. A separate argument using the tie after the first read forces the two classes to have equal mass at this budget.")
     yield p

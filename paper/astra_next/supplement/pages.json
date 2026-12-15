@@ -23,21 +23,21 @@
           [
             "prior",
             8,
-            15,
+            18,
             "Decision rules",
             "Optimal actions and short logs"
           ],
           [
             "panel",
-            16,
-            22,
+            19,
+            25,
             "History experiments",
             "What changed with the display fixed"
           ],
           [
             "screen",
-            23,
-            32,
+            26,
+            35,
             "Software changes",
             "Code, interfaces and execution checks"
           ]
@@ -1396,6 +1396,293 @@
     "page": 15
   },
   {
+    "id": "size",
+    "group": "theory",
+    "label": "Decision rules",
+    "title": "How small can a decisive test be?",
+    "lead": "At five reads, requiring equal numbers of equally weighted histories doubles the smallest test against adaptive rules.",
+    "blocks": [
+      {
+        "kind": "paragraph",
+        "text": "The reader knows the possible histories and their weights. The only new information it can get is the answer at a position it chooses. It may use earlier answers to make the next choice. What distribution forces even the best reader to miss the largest possible fraction of decisions? How many distinct histories must carry positive mass?"
+      },
+      {
+        "kind": "table",
+        "title": "Minimum number of histories forcing the stated error at a hard limit",
+        "data": [
+          [
+            "Reads",
+            "Error",
+            "Any",
+            "Equal",
+            "Balanced",
+            "Both"
+          ],
+          [
+            "1",
+            "2/5",
+            "4",
+            "5",
+            "5",
+            "10"
+          ],
+          [
+            "2",
+            "2/5",
+            "8",
+            "10",
+            "8",
+            "10"
+          ],
+          [
+            "3",
+            "1/3",
+            "30",
+            "30",
+            "30",
+            "30"
+          ],
+          [
+            "4",
+            "1/3",
+            "60",
+            "60",
+            "60",
+            "60"
+          ],
+          [
+            "5",
+            "11/42",
+            "210",
+            "210",
+            "308",
+            "420"
+          ],
+          [
+            "6",
+            "11/42",
+            "420",
+            "420",
+            "420",
+            "420"
+          ],
+          [
+            "7",
+            "1/6",
+            "210",
+            "210",
+            "308",
+            "420"
+          ],
+          [
+            "8",
+            "1/6",
+            "420",
+            "420",
+            "420",
+            "420"
+          ]
+        ],
+        "left": 1,
+        "groups": [
+          2,
+          4,
+          6
+        ],
+        "compact": false
+      },
+      {
+        "kind": "paragraph",
+        "text": "Equal gives every distinct history the same probability. Balanced puts equal total probability on four and six. Both constraints together also balance row counts. Each row solves its own design problem. At seven reads fewer histories are needed than at six because the largest achievable error itself falls."
+      },
+      {
+        "kind": "heading",
+        "text": "Why these errors?"
+      },
+      {
+        "kind": "paragraph",
+        "text": "On any given history there are six positions that vote for the correct policy. Read a random subset of the stated size and choose the majority, tossing a fair coin at ties. At five reads, at least three of four misleading positions appear in 66 of 252 subsets. Every distribution therefore admits some rule missing at most 66/252. The full uniform distribution attains the bound. After any path of distinct reads, the numbers of possible completions depend only on the counts of ones and zeros."
+      },
+      {
+        "kind": "takeaway",
+        "text": "All bounds concern binary access to the varying field. Use them to calibrate what a simple policy could score on a proposed test. They assign no reading depth to a neural model."
+      }
+    ],
+    "sources": [
+      "first_two/README.md",
+      "identification/README.md",
+      "depth/README.md",
+      "depth_check/README.md",
+      "seven/README.md"
+    ],
+    "page": 16
+  },
+  {
+    "id": "adaptive",
+    "group": "theory",
+    "label": "Decision rules",
+    "title": "Five reads, two kinds of shortcut",
+    "lead": "On one balanced test, choosing positions based on earlier answers prevents 14 mistakes even though every fixed set of five does equally well.",
+    "blocks": [
+      {
+        "kind": "table",
+        "title": "Fewest mistakes in the indicated units of probability mass",
+        "data": [
+          [
+            "Design",
+            "Rows",
+            "Mass",
+            "Fixed 5",
+            "Adaptive 5",
+            "Adaptive 6"
+          ],
+          [
+            "Balanced",
+            "210",
+            "210",
+            "55",
+            "41",
+            "22"
+          ],
+          [
+            "First bit fixed",
+            "210",
+            "210",
+            "55",
+            "55",
+            "35"
+          ],
+          [
+            "Weighted mixture",
+            "308",
+            "420",
+            "110",
+            "110",
+            "70"
+          ],
+          [
+            "All histories",
+            "420",
+            "420",
+            "110",
+            "110",
+            "110"
+          ]
+        ],
+        "left": 1,
+        "groups": [],
+        "compact": false
+      },
+      {
+        "kind": "paragraph",
+        "text": "Try history 3 in the offline demonstration. Both rules start with 1, 1, 0. The first reads the next two entries, both ones. Six of the seven compatible rows have six matches. The second reads the last two entries, both zeros. Now six of seven have four matches. This time the adaptive rule is right. Across the whole test it gets 169 correct, the fixed rule 155."
+      },
+      {
+        "kind": "heading",
+        "text": "Why doubling the number of histories can be necessary"
+      },
+      {
+        "kind": "paragraph",
+        "text": "Identify each history by the four positions that would vote against its correct label, and call that set B. All 210 possible sets must have equal mass for optimal resistance at depth five. Equality of the majority errors on all five-position subsets forces this by a full-rank linear system."
+      },
+      {
+        "kind": "paragraph",
+        "text": "Let p(B) be the fraction of the mass of B assigned to four matches. After seeing two ones and two zeros, every last position must give the same error. Otherwise a fixed majority can be improved on that branch alone. The equations force p(B) to be a constant plus a sum of position weights. With class balance, at most 112 blocks can put all their mass on one label. This leaves at least 98 blocks needing both labels."
+      },
+      {
+        "kind": "identity",
+        "text": "112 + 2 × 98 = 308     ·     Equal weights require both labels everywhere."
+      },
+      {
+        "kind": "takeaway",
+        "text": "At depth four, expanding a hardest 60-row test to a different hardest 120-row test can make five reads sufficient for perfection. On the larger construction the parity of five fixed positions gives the answer."
+      }
+    ],
+    "sources": [
+      "depth/design.py",
+      "depth/README.md",
+      "depth_check/check.py",
+      "related_update/five.md",
+      "demo/index.html"
+    ],
+    "page": 17
+  },
+  {
+    "id": "average",
+    "group": "theory",
+    "label": "Decision rules",
+    "title": "If a reader can save time on easy rows",
+    "lead": "With a budget of four reads on average, only uniform sampling of all 420 histories forces the maximum error against randomized policies.",
+    "blocks": [
+      {
+        "kind": "heading",
+        "text": "How to attain the bound"
+      },
+      {
+        "kind": "paragraph",
+        "text": "Count one error as one unit and price each read at 9/139. Let E and R be totals over 420 equally likely histories. At any prefix, stopping costs the smaller class count. Continuing incurs the price times the number of remaining histories, plus the two optimal child costs. Minimizing these quantities under uniform sampling gives the inequality below."
+      },
+      {
+        "kind": "identity",
+        "text": "139E + 9R ≥ 27,132     ·     At R = 1,680, E/420 ≥ 143/695"
+      },
+      {
+        "kind": "table",
+        "title": "Two rules that tie at this price, with a lottery between them",
+        "data": [
+          [
+            "Rule",
+            "Total reads",
+            "Errors",
+            "Probability"
+          ],
+          [
+            "One read",
+            "420",
+            "168",
+            "34/139"
+          ],
+          [
+            "Stop at a count boundary",
+            "2088",
+            "60",
+            "105/139"
+          ]
+        ],
+        "left": 1,
+        "groups": [],
+        "compact": false
+      },
+      {
+        "kind": "paragraph",
+        "text": "In the second rule, stop if either bit occurs five times. Also stop on a two-to-zero or four-to-one lead. Take the majority. The lottery reaches the lower bound. Permuting positions and randomly complementing the input and output makes this performance attainable under every distribution."
+      },
+      {
+        "kind": "heading",
+        "text": "How one branch rules out smaller tests"
+      },
+      {
+        "kind": "paragraph",
+        "text": "After the prefix 1010101 the possible endings are 000, 011, 101 and 110. Reading a one proves the high class immediately. A zero requires one further read. Only one high word pays that extra cost. The reader can choose which one."
+      },
+      {
+        "kind": "paragraph",
+        "text": "If two high histories related by a single exchange have unequal probability, some permutation gives both this prefix and charges the heavier one. Switch the read to charge the lighter one. Use the savings to mix in a little perfect classification. That strictly improves the score."
+      },
+      {
+        "kind": "takeaway",
+        "text": "Equal probabilities must therefore propagate through all high histories and likewise through all low histories. A separate argument using the tie after the first read forces the two classes to have equal mass at this budget."
+      }
+    ],
+    "sources": [
+      "mean_design/README.md",
+      "mean_design/verify.py",
+      "stopping/tables.md",
+      "related_update/README.md"
+    ],
+    "page": 18
+  },
+  {
     "id": "panel",
     "group": "histories",
     "label": "History experiments",
@@ -1551,7 +1838,7 @@
       "readout/panel.json",
       "recount_panel/results.json"
     ],
-    "page": 16
+    "page": 19
   },
   {
     "id": "contexts",
@@ -1742,7 +2029,7 @@
       "panel_score.py",
       "PANEL.md"
     ],
-    "page": 17
+    "page": 20
   },
   {
     "id": "producer",
@@ -1940,7 +2227,7 @@
       "readout/panel.py",
       "readout/panel.json"
     ],
-    "page": 18
+    "page": 21
   },
   {
     "id": "swap",
@@ -2034,7 +2321,7 @@
       "transpositions/results.json",
       "transposition_audit/verify.py"
     ],
-    "page": 19
+    "page": 22
   },
   {
     "id": "fitting",
@@ -2164,7 +2451,7 @@
       "shortcuts/panel.json",
       "shortcuts/verify.py"
     ],
-    "page": 20
+    "page": 23
   },
   {
     "id": "repeats",
@@ -2277,7 +2564,7 @@
       "noise_floor/construct.py",
       "noise_floor/certificates.json"
     ],
-    "page": 21
+    "page": 24
   },
   {
     "id": "game",
@@ -2350,7 +2637,7 @@
       "reissue/PROTOCOL.md",
       "reissue/design.py"
     ],
-    "page": 22
+    "page": 25
   },
   {
     "id": "screen",
@@ -2454,7 +2741,7 @@
       "SCREEN.md",
       "screen.json"
     ],
-    "page": 23
+    "page": 26
   },
   {
     "id": "projects",
@@ -2611,7 +2898,7 @@
       "upstream/provenance.json",
       "human/README.md"
     ],
-    "page": 24
+    "page": 27
   },
   {
     "id": "exposure",
@@ -2742,7 +3029,7 @@
       "exposure/PYTEST.md",
       "independent/holdout.json"
     ],
-    "page": 25
+    "page": 28
   },
   {
     "id": "faults",
@@ -2877,7 +3164,7 @@
       "suite_strength/supplement.json",
       "extra_checks/README.md"
     ],
-    "page": 26
+    "page": 29
   },
   {
     "id": "delivery",
@@ -2964,7 +3251,7 @@
       "transfer/grade.py",
       "transfer/score.py"
     ],
-    "page": 27
+    "page": 30
   },
   {
     "id": "mass",
@@ -3049,7 +3336,7 @@
       "sensitivity/README.md",
       "channel_shift/README.md"
     ],
-    "page": 28
+    "page": 31
   },
   {
     "id": "mechanism",
@@ -3121,7 +3408,7 @@
       "attribution/README.md",
       "decision/README.md"
     ],
-    "page": 29
+    "page": 32
   },
   {
     "id": "veto",
@@ -3189,7 +3476,7 @@
       "deploy/test_rules.py",
       "upstream/README.md"
     ],
-    "page": 30
+    "page": 33
   },
   {
     "id": "editsize",
@@ -3262,7 +3549,7 @@
       "upstream/cases.json",
       "independent/README.md"
     ],
-    "page": 31
+    "page": 34
   },
   {
     "id": "radix",
@@ -3343,6 +3630,6 @@
       "lab_edit/fixture/audit.json",
       "trees/references.json"
     ],
-    "page": 32
+    "page": 35
   }
 ]

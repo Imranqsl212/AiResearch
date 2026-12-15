@@ -122,6 +122,9 @@ def plans(verbose=False):
     child('depth/design.py',script=True,verbose=verbose)
     child('depth_check/check.py',script=True,verbose=verbose)
     child('mean_design/verify.py',script=True,verbose=verbose)
+    for proof in ('verify','paired','uniform'):
+        child('seven/'+proof+'.py',script=True,verbose=verbose)
+    child('depth_lab','table',verbose=verbose)
     child('independent/verify.py','--check',script=True,verbose=verbose)
     child('human/review.py','--check',script=True,verbose=verbose)
     child('option_review.review','--check',verbose=verbose)

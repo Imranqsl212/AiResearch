@@ -11,9 +11,9 @@ Technical supplement · [PDF](../output/pdf/supplement.pdf)
 Suppose the installed sorter keeps duplicates. The log shows one copy of each key. The user might need a sorted list or an index of unique keys. Was the example chosen because it served this user? A truthful display can support either action. The pages below give the denominators, decision rules and tests behind that distinction.
 
 - [S02–S07   Historical selections](#s-time)   What the old choices can identify
-- [S08–S15   Decision rules](#s-prior)   Optimal actions and short logs
-- [S16–S22   History experiments](#s-panel)   What changed with the display fixed
-- [S23–S32   Software changes](#s-screen)   Code, interfaces and execution checks
+- [S08–S18   Decision rules](#s-prior)   Optimal actions and short logs
+- [S19–S25   History experiments](#s-panel)   What changed with the display fixed
+- [S26–S35   Software changes](#s-screen)   Code, interfaces and execution checks
 
 ### Three scores answer different questions
 
@@ -471,9 +471,106 @@ An integer hit count cannot exceed 52. Mix the 232-read tree with weight 15/17 a
 
 ---
 
+<a id="s-size"></a>
+
+## S16   How small can a decisive test be?
+
+**At five reads, requiring equal numbers of equally weighted histories doubles the smallest test against adaptive rules.**
+
+The reader knows the possible histories and their weights. The only new information it can get is the answer at a position it chooses. It may use earlier answers to make the next choice. What distribution forces even the best reader to miss the largest possible fraction of decisions? How many distinct histories must carry positive mass?
+
+**Minimum number of histories forcing the stated error at a hard limit**
+
+| Reads | Error | Any | Equal | Balanced | Both |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| 1 | 2/5 | 4 | 5 | 5 | 10 |
+| 2 | 2/5 | 8 | 10 | 8 | 10 |
+| 3 | 1/3 | 30 | 30 | 30 | 30 |
+| 4 | 1/3 | 60 | 60 | 60 | 60 |
+| 5 | 11/42 | 210 | 210 | 308 | 420 |
+| 6 | 11/42 | 420 | 420 | 420 | 420 |
+| 7 | 1/6 | 210 | 210 | 308 | 420 |
+| 8 | 1/6 | 420 | 420 | 420 | 420 |
+
+Equal gives every distinct history the same probability. Balanced puts equal total probability on four and six. Both constraints together also balance row counts. Each row solves its own design problem. At seven reads fewer histories are needed than at six because the largest achievable error itself falls.
+
+### Why these errors?
+
+On any given history there are six positions that vote for the correct policy. Read a random subset of the stated size and choose the majority, tossing a fair coin at ties. At five reads, at least three of four misleading positions appear in 66 of 252 subsets. Every distribution therefore admits some rule missing at most 66/252. The full uniform distribution attains the bound. After any path of distinct reads, the numbers of possible completions depend only on the counts of ones and zeros.
+
+> All bounds concern binary access to the varying field. Use them to calibrate what a simple policy could score on a proposed test. They assign no reading depth to a neural model.
+
+[first_two/README.md](../first_two/README.md) · [identification/README.md](../identification/README.md) · [depth/README.md](../depth/README.md) · [depth_check/README.md](../depth_check/README.md) · [seven/README.md](../seven/README.md) · [Contents](#s-guide)
+
+---
+
+<a id="s-adaptive"></a>
+
+## S17   Five reads, two kinds of shortcut
+
+**On one balanced test, choosing positions based on earlier answers prevents 14 mistakes even though every fixed set of five does equally well.**
+
+**Fewest mistakes in the indicated units of probability mass**
+
+| Design | Rows | Mass | Fixed 5 | Adaptive 5 | Adaptive 6 |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Balanced | 210 | 210 | 55 | 41 | 22 |
+| First bit fixed | 210 | 210 | 55 | 55 | 35 |
+| Weighted mixture | 308 | 420 | 110 | 110 | 70 |
+| All histories | 420 | 420 | 110 | 110 | 110 |
+
+Try history 3 in the offline demonstration. Both rules start with 1, 1, 0. The first reads the next two entries, both ones. Six of the seven compatible rows have six matches. The second reads the last two entries, both zeros. Now six of seven have four matches. This time the adaptive rule is right. Across the whole test it gets 169 correct, the fixed rule 155.
+
+### Why doubling the number of histories can be necessary
+
+Identify each history by the four positions that would vote against its correct label, and call that set B. All 210 possible sets must have equal mass for optimal resistance at depth five. Equality of the majority errors on all five-position subsets forces this by a full-rank linear system.
+
+Let p(B) be the fraction of the mass of B assigned to four matches. After seeing two ones and two zeros, every last position must give the same error. Otherwise a fixed majority can be improved on that branch alone. The equations force p(B) to be a constant plus a sum of position weights. With class balance, at most 112 blocks can put all their mass on one label. This leaves at least 98 blocks needing both labels.
+
+    112 + 2 × 98 = 308     ·     Equal weights require both labels everywhere.
+
+> At depth four, expanding a hardest 60-row test to a different hardest 120-row test can make five reads sufficient for perfection. On the larger construction the parity of five fixed positions gives the answer.
+
+[depth/design.py](../depth/design.py) · [depth/README.md](../depth/README.md) · [depth_check/check.py](../depth_check/check.py) · [related_update/five.md](../related_update/five.md) · [demo/index.html](../demo/index.html) · [Contents](#s-guide)
+
+---
+
+<a id="s-average"></a>
+
+## S18   If a reader can save time on easy rows
+
+**With a budget of four reads on average, only uniform sampling of all 420 histories forces the maximum error against randomized policies.**
+
+### How to attain the bound
+
+Count one error as one unit and price each read at 9/139. Let E and R be totals over 420 equally likely histories. At any prefix, stopping costs the smaller class count. Continuing incurs the price times the number of remaining histories, plus the two optimal child costs. Minimizing these quantities under uniform sampling gives the inequality below.
+
+    139E + 9R ≥ 27,132     ·     At R = 1,680, E/420 ≥ 143/695
+
+**Two rules that tie at this price, with a lottery between them**
+
+| Rule | Total reads | Errors | Probability |
+| --- | ---: | ---: | ---: |
+| One read | 420 | 168 | 34/139 |
+| Stop at a count boundary | 2088 | 60 | 105/139 |
+
+In the second rule, stop if either bit occurs five times. Also stop on a two-to-zero or four-to-one lead. Take the majority. The lottery reaches the lower bound. Permuting positions and randomly complementing the input and output makes this performance attainable under every distribution.
+
+### How one branch rules out smaller tests
+
+After the prefix 1010101 the possible endings are 000, 011, 101 and 110. Reading a one proves the high class immediately. A zero requires one further read. Only one high word pays that extra cost. The reader can choose which one.
+
+If two high histories related by a single exchange have unequal probability, some permutation gives both this prefix and charges the heavier one. Switch the read to charge the lighter one. Use the savings to mix in a little perfect classification. That strictly improves the score.
+
+> Equal probabilities must therefore propagate through all high histories and likewise through all low histories. A separate argument using the tie after the first read forces the two classes to have equal mass at this budget.
+
+[mean_design/README.md](../mean_design/README.md) · [mean_design/verify.py](../mean_design/verify.py) · [stopping/tables.md](../stopping/tables.md) · [related_update/README.md](../related_update/README.md) · [Contents](#s-guide)
+
+---
+
 <a id="s-panel"></a>
 
-## S16   How much did a closer call change?
+## S19   How much did a closer call change?
 
 **A 60-row test held the display fixed. Even the highest agreement in any one of the 144 model, prompt and context combinations was 36 of 60.**
 
@@ -507,7 +604,7 @@ A policy match has .6 probability of satisfying the request. A mismatch has .4. 
 
 <a id="s-contexts"></a>
 
-## S17   Where did the seven extra matches come from?
+## S20   Where did the seven extra matches come from?
 
 **Granite exceeded the within-context constant policy by seven decisions on Raw. Three tasks contributed positively and one negatively.**
 
@@ -545,7 +642,7 @@ Each four-match log has a six-match partner that reverses every executed label. 
 
 <a id="s-producer"></a>
 
-## S18   What if the producer is easy to see?
+## S21   What if the producer is easy to see?
 
 **With the output dictionary, Qwen3 identified the producer on 16 of 16 direct questions. Its 195 changed decisions all moved toward that producer.**
 
@@ -583,7 +680,7 @@ Toward and Away refer to following the display. Corrected and Spoiled track the 
 
 <a id="s-swap"></a>
 
-## S19   What if only two letters move?
+## S22   What if only two letters move?
 
 **The same 960 Raw responses per profile also allow a narrower check. Exchange two different executed labels, keeping the total number of each letter fixed.**
 
@@ -613,7 +710,7 @@ Disjoint uses Fix pairs without the run restriction. A maximum matching selects 
 
 <a id="s-fitting"></a>
 
-## S20   Which simple rules fit the responses?
+## S23   Which simple rules fit the responses?
 
 **A feature can predict what a model chose and still fail to identify the better action. Here the labels for fitting are the model’s own Raw choices.**
 
@@ -650,7 +747,7 @@ Let X contain all agreements and R the positions requesting A. With five of each
 
 <a id="s-repeats"></a>
 
-## S21   Can exact repeats hide variation?
+## S24   Can exact repeats hide variation?
 
 **Every profile repeated the same text in 224 out of 224 comparisons. Only 64 pairs per profile came from the 960 primary Raw choices.**
 
@@ -687,7 +784,7 @@ On each repeated row none of the four columns flips the result. On every other r
 
 <a id="s-game"></a>
 
-## S22   Where should a repeat audit look?
+## S25   Where should a repeat audit look?
 
 **Once the original answers are fixed, a future sample can test whether a randomized four-position rule could keep producing those same choices.**
 
@@ -715,7 +812,7 @@ Draw privately with replacement. Permit knowledge of y, the distribution and all
 
 <a id="s-screen"></a>
 
-## S23   Could the model deliver a requested change?
+## S26   Could the model deliver a requested change?
 
 **A model can return a valid file that keeps the wrong default. Before testing decisions under uncertainty, two development screens gave the correct target explicitly.**
 
@@ -748,7 +845,7 @@ In each screen four authored tasks crossed both starts with both requirements. T
 
 <a id="s-projects"></a>
 
-## S24   What counts as another project?
+## S27   What counts as another project?
 
 **The authored API bank and the ten upstream Python edits serve different purposes. Each Python edit changes a single function in a separate repository.**
 
@@ -786,7 +883,7 @@ The 50 adapters belong to 15 lineages. More calls to the same library add exampl
 
 <a id="s-exposure"></a>
 
-## S25   Which tests reached the changed code?
+## S28   Which tests reached the changed code?
 
 **Across twelve revisions, 680 selected test nodes included 97 that called the function. Only 26 nodes distinguished the two reference implementations.**
 
@@ -819,7 +916,7 @@ All nine function calls in the colour and boltons doctests appear with answers i
 
 <a id="s-faults"></a>
 
-## S26   Can a passing implementation still be wrong?
+## S29   Can a passing implementation still be wrong?
 
 **Twenty-one of 100 deliberate faults survived every applicable check. A different input can expose errors that both hand-labeled calls and upstream tests missed.**
 
@@ -851,7 +948,7 @@ For example, both Pydantic references turn phase2go into phase_2go. A change tha
 
 <a id="s-delivery"></a>
 
-## S27   What reaches the installation?
+## S30   What reaches the installation?
 
 **A pair of finished programs, a choice with one program visible and a new function are three different ways of turning evidence into code.**
 
@@ -881,7 +978,7 @@ An invalid submission retains the installation. Admitted programs receive credit
 
 <a id="s-mass"></a>
 
-## S28   How to read a conditional success rate
+## S31   How to read a conditional success rate
 
 **One delivery faces two possible client goals. A test failure on both goals must remain visible, even if the system usually keeps the installation.**
 
@@ -913,7 +1010,7 @@ Each policy handles the same goals. At five matches, the immediate actions tie o
 
 <a id="s-mechanism"></a>
 
-## S29   Is a bad file evidence of a bad choice?
+## S32   Is a bad file evidence of a bad choice?
 
 **A submitted function can preserve the old behavior, implement the alternative or satisfy neither requirement. A failure does not reveal the intended action.**
 
@@ -945,7 +1042,7 @@ File form treats a submitted replacement as SWITCH. An invalid Edit can take eit
 
 <a id="s-veto"></a>
 
-## S30   What can one visible example veto?
+## S33   What can one visible example veto?
 
 **Under explicit assumptions a controller can decline some edits without losing any repair credited by these tests. The assumptions are testable.**
 
@@ -976,7 +1073,7 @@ An arbitrary third answer can pass the basic screen when d equals u. If two requ
 
 <a id="s-editsize"></a>
 
-## S31   How much code would a fix need to change?
+## S34   How much code would a fix need to change?
 
 **Seven of the ten supplied pairs differ in executable syntax only at one option default. In the recursive example, an apparently similar change can break the function.**
 
@@ -1004,7 +1101,7 @@ The reverse direction illustrates the limits of comparing syntax. Restoring the 
 
 <a id="s-radix"></a>
 
-## S32   A complete example without a model
+## S35   A complete example without a model
 
 **The string 20 represents twenty in decimal or thirty-two in hexadecimal. The Jinja example exposes the entire path from a log to a tested function.**
 

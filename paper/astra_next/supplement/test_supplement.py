@@ -67,6 +67,26 @@ class SupplementTests(TestCase):
         for row in self.table("mass"):
             self.assertEqual(int(row[1])+int(row[2]),2*int(row[3]))
 
+    def test_design_margins(self):
+        from fractions import Fraction
+        from math import comb
+        for n, error, any_size, uniform, balanced, both in self.table("size"):
+            k = int(n)
+            wrong = sum(Fraction(comb(4,j)*comb(6,k-j),2 if 2*j == k else 1)
+                        for j in range((k+1)//2,5) if 0 <= k-j <= 6)
+            self.assertEqual(wrong/comb(10,k),Fraction(error))
+            self.assertLessEqual(int(any_size),min(int(uniform),int(balanced)))
+            self.assertGreaterEqual(int(both),max(int(uniform),int(balanced)))
+        from ..depth.design import schedules, fixed_losses, adaptive
+        for row, hist in zip(self.table("adaptive"),schedules().values(),strict=True):
+            self.assertEqual(list(map(int,row[1:])),[
+                len(hist),sum(hist.values()),min(fixed_losses(hist,5)),adaptive(hist,5),adaptive(hist,6)])
+        means = self.table("average")
+        def avg(column):
+            return sum(int(r[column])*Fraction(r[3]) for r in means)/420
+        self.assertEqual(avg(1),4)
+        self.assertEqual(avg(2),Fraction(143,695))
+
     def test_bad_shape(self):
         p = Sheet("x","audit","Example","Lead",["Makefile","replay.py"])
         with self.assertRaises(ValueError):
