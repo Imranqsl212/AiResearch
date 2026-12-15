@@ -2,6 +2,8 @@
 
 **Local prospective design, 15 December 2026.** The simulation assumptions, calibration rules and reporting grid were set without reading transfer responses or outcomes. The [synthetic reference](synthetic.md) concerns hypothetical future studies. The [ten-project transfer protocol](../transfer/README.md) remains exploratory. This document neither registers a study publicly nor authorizes calls, spending or changes to the pilot.
 
+The [power bounds](../power_limits/README.md) give the complementary worst-case calculation. A favorable scenario cannot establish 80% power uniformly. Even 480 independent groups give less than 4.86% power at one admissible alternative under uniform error control. The proposed test can fail for every sample size on a constant law.
+
 ## What drives the budget
 
 Under the central assumptions, joint t power for a five-point gain with unchanged repair rises from .023 at 24 independent projects to .818 at 96. At the same 2,304 calls as the 96-project design, repeating layouts on 48 projects yields .643 or .373 as dependence rises. Sampling two lineages per owner yields .494. Prioritize additional independent owners when the choice is available.

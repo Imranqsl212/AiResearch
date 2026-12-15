@@ -200,6 +200,10 @@ def plans(verbose=False):
     child('transposition_audit/verify.py',script=True,verbose=verbose)
     child('query_audit/verify.py',script=True,verbose=verbose)
     child('planning_audit/verify.py','--check',script=True,verbose=verbose)
+    child('power_limits.report',verbose=verbose)
+    for folder,report in [('floor_check','records.json'),('worst_check','certificate.json')]:
+        actual = child(folder+'/verify.py',script=True,verbose=verbose)
+        check(json.loads(actual)==json.loads((ROOT/folder/report).read_bytes()),'power audit '+folder)
     child('recount_panel/recount.py','--plans-only',script=True,verbose=verbose)
     child('recount_transfer/recount.py','--plans-only',script=True,verbose=verbose)
     child('defaults/analyze.py',script=True,verbose=verbose)

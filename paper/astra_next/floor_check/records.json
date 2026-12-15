@@ -1,0 +1,106 @@
+{
+  "minimum_even_owners": {
+    "contamination": 72,
+    "iid_preservation": 3138,
+    "iid_joint": 3998,
+    "heterogeneous_joint": 4046
+  },
+  "certificates": {
+    "contamination": [
+      {
+        "n": 70,
+        "power": "0.760660638388",
+        "reaches_target": false
+      },
+      {
+        "n": 71,
+        "power": "0.798693670307",
+        "reaches_target": false
+      },
+      {
+        "n": 72,
+        "power": "0.838628353823",
+        "reaches_target": true
+      }
+    ],
+    "iid_preservation": [
+      {
+        "n": 480,
+        "power": "0.193635016933",
+        "reaches_target": false,
+        "k": 261,
+        "gamma": "0.036948527845"
+      },
+      {
+        "n": 3136,
+        "power": "0.799796770621",
+        "reaches_target": false,
+        "k": 1623,
+        "gamma": "0.616914250924"
+      },
+      {
+        "n": 3137,
+        "power": "0.799989204302",
+        "reaches_target": false,
+        "k": 1623,
+        "gamma": "0.112851881351"
+      },
+      {
+        "n": 3138,
+        "power": "0.800044996844",
+        "reaches_target": true,
+        "k": 1624,
+        "gamma": "0.599280723591"
+      }
+    ],
+    "iid_joint": [
+      {
+        "n": 3996,
+        "power": "0.799846368661",
+        "reaches_target": false,
+        "left": 1955,
+        "right": 2036,
+        "gamma_left": "0.770136281873",
+        "gamma_right": "0.502802444212"
+      },
+      {
+        "n": 3997,
+        "power": "0.800048861311",
+        "reaches_target": true,
+        "left": 1955,
+        "right": 2037,
+        "gamma_left": "0.287748147825",
+        "gamma_right": "0.026983259015"
+      },
+      {
+        "n": 3998,
+        "power": "0.800135631916",
+        "reaches_target": true,
+        "left": 1956,
+        "right": 2037,
+        "gamma_left": "0.807955330191",
+        "gamma_right": "0.537361095701"
+      }
+    ],
+    "heterogeneous_joint": [
+      {
+        "n": 3899,
+        "power": "0.799983235719",
+        "reaches_target": false,
+        "left": 1960,
+        "right": 2040,
+        "gamma_left": "0.372383503127",
+        "gamma_right": "0.628983894385"
+      },
+      {
+        "n": 3900,
+        "power": "0.800195000103",
+        "reaches_target": true,
+        "left": 1961,
+        "right": 2041,
+        "gamma_left": "0.881624812844",
+        "gamma_right": "0.163025651484"
+      }
+    ]
+  }
+}
