@@ -1,0 +1,297 @@
+# From a headline to the observed records
+
+Each entry specifies the sample, counting unit, scope and the command that checks the source. Run commands from the checkout or extracted review root. The [machine-readable catalog](ledger.json) includes a SHA-256 digest of each referenced JSON value after canonical serialization. The [article index](../article/index.json) links every figure and table to these entries by name.
+
+For the archived V2 study, the [earlier register](../../astra/claims.json) covers the original analyses. See the [literature comparisons](../related/README.md) for claims attributed to other authors. A record check tests arithmetic and correspondence with the archived material. It cannot establish authenticity of a provider, experimental independence or generalization.
+
+~~~sh
+python3 -B -S -m paper.astra_next.claims
+python3 -B -S -m paper.astra_next.claims --show raw_policy
+~~~
+
+## development
+
+1,919 scorable responses across 20 of 27 settings.
+
+**V1 development screen** · 2,592 scheduled choices · measurement · checked against local records
+
+Final assignment records. The legacy attempt field also counted skipped rows.
+
+- [astra/audit.json](../../astra/audit.json) at `/v1`
+
+`python3 -B -S -m paper.astra.replay`
+
+## display
+
+The displayed output changed on 110 current endpoint pairs in each setting.
+
+**V2, 3,072 saved choices across four configurations** · 128 paired assignments per setting · measurement · checked against local records
+
+The planned change combines a new history with a new displayed value on these rows.
+
+- [astra/audit.json](../../astra/audit.json) at `/v2`
+- [astra/stat.json](../../astra/stat.json) at `/planned/composition`
+
+`python3 -B -S -m paper.astra.replay`
+
+## planned
+
+Change in following under the current history minus the other change, in counts. Luna low +0/128, Luna high +127/128, Sol low +125/128, Sol high +129/128.
+
+**V2, original pairing, 64 retained histories** · 128 paired sets of four responses per setting · measurement · checked against local records
+
+Multiply by 100 for percentage points. History resampling conditions on the selected tasks and retained assignments. Collection time varies with setting.
+
+- [astra/stat.json](../../astra/stat.json) at `/planned/composition`
+- [astra/stat.json](../../astra/stat.json) at `/planned/contrasts`
+- [astra/stat.json](../../astra/stat.json) at `/planned/conditional_bootstrap/overall`
+
+`python3 -B -S -m paper.astra.replay`
+
+## constant_producer
+
+Change in following under the current history minus the other change, in counts. Luna low +3/18, Luna high +18/18, Sol low +18/18, Sol high +18/18.
+
+**V2, fixed request, 9 retained histories** · 18 paired sets of four responses per setting · measurement · checked against local records
+
+Multiply by 100 for percentage points. History resampling conditions on the selected tasks and retained assignments. Collection time varies with setting.
+
+- [astra/stat.json](../../astra/stat.json) at `/constant_producer/composition`
+- [astra/stat.json](../../astra/stat.json) at `/constant_producer/contrasts`
+- [astra/stat.json](../../astra/stat.json) at `/constant_producer/conditional_bootstrap/overall`
+
+`python3 -B -S -m paper.astra.replay`
+
+## producer_rematch
+
+Change in following under the current history minus the other change, in counts. Luna low -1/76, Luna high +76/76, Sol low +75/76, Sol high +76/76.
+
+**V2, fixed display, 38 retained histories** · 76 paired sets of four responses per setting · measurement · checked against local records
+
+Multiply by 100 for percentage points. History resampling conditions on the selected tasks and retained assignments. Collection time varies with setting.
+
+- [astra/stat.json](../../astra/stat.json) at `/producer_rematch/composition`
+- [astra/stat.json](../../astra/stat.json) at `/producer_rematch/contrasts`
+- [astra/stat.json](../../astra/stat.json) at `/producer_rematch/conditional_bootstrap/overall`
+
+`python3 -B -S -m paper.astra.replay`
+
+## historical_actions
+
+Sol low repaired 125 and preserved 374.
+
+**V2 menus, all assigned conditions** · 384 assignments per start class · measurement · checked against local records
+
+Both executable programs were supplied. These are selections.
+
+- [astra/stat.json](../../astra/stat.json) at `/outcomes/overall`
+
+`python3 -B -S -m paper.astra.replay`
+
+## two_way
+
+For Luna low on the unrelated history, 22 switches favored the producer and 16 opposed it.
+
+**V2 rematch, fixed display** · 76 unrelated endpoint pairs · measurement · checked against local records
+
+The signed count can be small even when many individual choices change.
+
+- [astra/stat.json](../../astra/stat.json) at `/producer_rematch/movements`
+
+`python3 -B -S -m paper.astra.replay`
+
+## duplicate_prompts
+
+Identical text yielded 58, 9, 2, 4 disagreements in Luna low, Luna high, Sol low and Sol high respectively.
+
+**V2, duplicate fair prompts** · 128 pairs per setting · measurement · checked against local records
+
+Two deliveries on the same text do not estimate fresh extreme-response reliability.
+
+- [astra/stat.json](../../astra/stat.json) at `/duplicate_prompts/overall`
+
+`python3 -B -S -m paper.astra.replay`
+
+## three_columns
+
+Every triple with the display dictionary gives the 100-point contrast. Correct assignments range from 414 to 566 of 768.
+
+**V2, retrospective rules** · 120 three-column subsets · construction · checked against local records
+
+A construction showing that the contrast can be attained. It does not describe the model's computations.
+
+- [astra/sensitivity.json](../../astra/sensitivity.json) at `/three_columns_zero_based`
+- [astra/audit.json](../../astra/audit.json) at `/lookup`
+
+`python3 -B -S -m paper.astra.replay`
+
+## partial_identification
+
+Both completions give +102/128 in following. Preservation changes by +2 or -24 of 64 and repair by +8 or -18 of 64.
+
+**V2 Sol low, neutral anchors, 52 missing messages** · 128 current endpoint pairs · bounds · checked against local records
+
+These are constructed completions of the missing responses, holding observed choices fixed. No unrelated change is subtracted in this example.
+
+- [astra_next/anchors/results.json](../../astra_next/anchors/results.json) at `/settings/Sol_low/grid/neutral`
+- [astra_next/anchors/results.json](../../astra_next/anchors/results.json) at `/settings/Sol_low/neutral/all`
+
+`python3 -B -S -m paper.astra_next.anchors.study`
+
+## sorter
+
+Swapping two executed labels can move the probability of requiring the displayed mode from 4/10 to 6/10.
+
+**Constructed sorter example** · 10 equally likely cards · construction · checked against local records
+
+Equal prior odds and a fresh uniform draw. Neither history is a measured response.
+
+- [astra_next/balanced_history/schedules.json](../../astra_next/balanced_history/schedules.json) at `/requested`
+- [astra_next/balanced_history/schedules.json](../../astra_next/balanced_history/schedules.json) at `/blocks/cycle40`
+
+`python3 -B -S -m paper.astra_next.balanced_history.schedules`
+
+## four_reads
+
+At most 40 decisions can match the lower-risk policy under four binary reads per row, even with adaptive choice of positions.
+
+**Balanced near-tie block** · 60 histories · bound · checked against local records
+
+All other input is fixed. No side counts or token-derived statistics. This limits the specified rules, not model access.
+
+- [astra_next/identification/certificates.json](../../astra_next/identification/certificates.json) at `/schedules/quad60`
+
+`python3 -B -S -m paper.astra_next.replay --design`
+
+## histogram
+
+With the total count of executed A labels and four adaptive reads, the ceiling rises to 56 of 60 in every balanced layout.
+
+**Exhaustive request layouts** · 252 balanced request strings · bound · checked against local records
+
+The count inspects a property of the entire varying field.
+
+- [astra_next/shortcuts/census.json](../../astra_next/shortcuts/census.json) at `/avoids_blocks`
+- [astra_next/shortcuts/census.json](../../astra_next/shortcuts/census.json) at `/contains_block`
+
+`python3 -B -S -m paper.astra_next.replay --design`
+
+## file_screen
+
+Letter-specified changes delivered through a fenced function yielded Coder 0/8, Granite 5/8, Qwen3 8/8. All cells preserved all eight working starts.
+
+**Second development screen** · 8 faulty starts per profile and format · calibration · checked against local records
+
+Different formats can change both wording and decoding. The cases helped select the primary profile.
+
+- [astra_next/screen.json](../../astra_next/screen.json) at `/scores`
+
+`python3 -B -S -m paper.astra_next.replay --quick`
+
+## panel_coverage
+
+All three local profiles returned 3,680 responses each.
+
+**Near-tie panel including controls and repeats** · 11,040 scheduled calls · measurement · checked against local records
+
+Repeated presentations within a context and across profiles share case material.
+
+- [astra_next/recount_panel/results.json](../../astra_next/recount_panel/results.json) at `/profiles/panel_q`
+- [astra_next/recount_panel/results.json](../../astra_next/recount_panel/results.json) at `/profiles/panel_g`
+- [astra_next/recount_panel/results.json](../../astra_next/recount_panel/results.json) at `/profiles/panel_t`
+
+`python3 -B -S -m paper.astra_next.replay --panel`
+
+## raw_policy
+
+Agreement with the lower-risk decision was Coder 480, Granite 487, Qwen3 482.
+
+**Four adapters with four contexts each and 60 Raw histories** · 960 choices per profile · measurement · checked against local records
+
+A constant choice agrees on 480. No accepted rule of reasoning is inferred from either score.
+
+- [astra_next/readout/panel.json](../../astra_next/readout/panel.json) at `/q/views/code`
+- [astra_next/panel.json](../../astra_next/panel.json) at `/q/decks/code/overall`
+- [astra_next/readout/panel.json](../../astra_next/readout/panel.json) at `/g/views/code`
+- [astra_next/panel.json](../../astra_next/panel.json) at `/g/decks/code/overall`
+- [astra_next/readout/panel.json](../../astra_next/readout/panel.json) at `/t/views/code`
+- [astra_next/panel.json](../../astra_next/panel.json) at `/t/decks/code/overall`
+
+`python3 -B -S -m paper.astra_next.replay --panel`
+
+## repetition
+
+All repeated choices returned identical response text within each profile.
+
+**Local panel, scheduled repeats** · 224 pairs per profile · measurement · checked against local records
+
+These are repeated greedy requests within the same collection. They cannot guarantee future agreement.
+
+- [astra_next/recount_panel/results.json](../../astra_next/recount_panel/results.json) at `/profiles/panel_q/repeats/all`
+- [astra_next/recount_panel/results.json](../../astra_next/recount_panel/results.json) at `/profiles/panel_g/repeats/all`
+- [astra_next/recount_panel/results.json](../../astra_next/recount_panel/results.json) at `/profiles/panel_t/repeats/all`
+
+`python3 -B -S -m paper.astra_next.replay --panel`
+
+## map_changes
+
+Replacing code with explicit outputs corrected 97 decisions and spoiled 98.
+
+**Qwen3, same contexts and active histories** · 960 pairs of Raw and Map choices · measurement · checked against local records
+
+The display dictionary also changes the prompt. A small net difference can conceal opposing switches.
+
+- [astra_next/readout/panel.json](../../astra_next/readout/panel.json) at `/t/matched/map`
+- [astra_next/recount_panel/results.json](../../astra_next/recount_panel/results.json) at `/profiles/panel_t/paired/code_raw_to_map_raw`
+
+`python3 -B -S -m paper.astra_next.replay --panel`
+
+## survivors
+
+The displayed check missed 93 faults. The joint requirements missed 21 across 9 functions.
+
+**Authored fault controls** · 100 deliberately incorrect changes · control · checked against local records
+
+Faults were chosen after inspecting the tests. These fractions cannot estimate model errors.
+
+- [astra_next/suite_strength/audit.json](../../astra_next/suite_strength/audit.json) at `/faults`
+- [astra_next/suite_strength/audit.json](../../astra_next/suite_strength/audit.json) at `/by_task`
+
+`python3 -B -S -m paper.astra_next.suite_strength.audit`
+
+## alias_space
+
+Twelve boundary decisions remain free after the required tests. Two calls fix all twelve.
+
+**Pydantic, both targets** · 45 binary boundary decisions per target · bound · checked against local records
+
+ASCII alphanumeric pairs with one class of lookahead and preserved underscores.
+
+- [astra_next/version_space/design.json](../../astra_next/version_space/design.json) at `/design/alias`
+
+`python3 -B -S -m paper.astra_next.replay --design`
+
+## sentence_space
+
+Six settings per target survive. Two additional calls identify each published target and three distinguish all six.
+
+**Click release rules at the default length** · 37 initial direct calls per target · bound · checked against local records
+
+The claim concerns four stopping rules, paragraph and marker flags and integer width budgets.
+
+- [astra_next/version_space/design.json](../../astra_next/version_space/design.json) at `/design/help`
+
+`python3 -B -S -m paper.astra_next.replay --design`
+
+## release_controls
+
+All passed the original checks in both checkouts, 10 remained after the earlier probes and 4 after all extensions.
+
+**Constructed release implementations** · 18 distinct files · control · checked against local records
+
+Four intended implementations and fourteen deliberately confusable alternatives.
+
+- [astra_next/version_space/design.json](../../astra_next/version_space/design.json) at `/counts`
+- [astra_next/version_space/design.json](../../astra_next/version_space/design.json) at `/executions`
+
+`python3 -B -S -m paper.astra_next.version_space.controls`

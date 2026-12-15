@@ -1,6 +1,6 @@
 # Making and checking the paper
 
-[Article](study.md) · [Editable LaTeX](study.tex) · [Blind text](blind.md) · [Blind LaTeX](blind.tex) · [Bibliography](article.bib) · [Semantic table and figure map](index.json)
+[Article](study.md) · [Editable LaTeX](study.tex) · [Blind text](blind.md) · [Blind LaTeX](blind.tex) · [Bibliography](article.bib) · [Semantic table and figure map](index.json) · [Claim register](../claims/README.md)
 
 The two Markdown and two LaTeX exports share [opening paragraphs](opening.md.in), [remaining sections](source.md.in), [typed table cells and captions](values.py) and three bibliographies. Use these inputs to make revisions. The byline uses the order and spellings in the project's citation record. A blinded package omits the named exports and byline. Use `--blind-only` with compose and build there.
 

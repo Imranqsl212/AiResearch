@@ -1,0 +1,565 @@
+{
+  "alias_space": {
+    "claim": "Twelve boundary decisions remain free after the required tests. Two calls fix all twelve.",
+    "command": "python3 -B -S -m paper.astra_next.replay --design",
+    "denominator": 45,
+    "display": [],
+    "evidence": [
+      {
+        "key": "/design/alias",
+        "output": "paper/astra_next/version_space/design.json",
+        "sha256": "0f0d57427feb43255c4d3436d18152ba19ea28e2893a179dea243f96164de074"
+      }
+    ],
+    "id": "alias_space",
+    "kind": "bound",
+    "sample": "Pydantic, both targets",
+    "scope": "ASCII alphanumeric pairs with one class of lookahead and preserved underscores.",
+    "status": "checked against local records",
+    "unit": "binary boundary decisions per target"
+  },
+  "constant_producer": {
+    "claim": "Change in following under the current history minus the other change, in counts. Luna low +3/18, Luna high +18/18, Sol low +18/18, Sol high +18/18.",
+    "command": "python3 -B -S -m paper.astra.replay",
+    "denominator": 18,
+    "display": [
+      "pairings"
+    ],
+    "evidence": [
+      {
+        "key": "/constant_producer/composition",
+        "output": "paper/astra/stat.json",
+        "sha256": "c3416c3d7f936b209fbd2cffabb3c5e11cf98f7d712b51f307a42ae73fe8acfa"
+      },
+      {
+        "key": "/constant_producer/contrasts",
+        "output": "paper/astra/stat.json",
+        "sha256": "d684f04721f02ca611ceff6fe8c1f4e3003d7628e9dba5b33795056551166e43"
+      },
+      {
+        "key": "/constant_producer/conditional_bootstrap/overall",
+        "output": "paper/astra/stat.json",
+        "sha256": "bd5a17257bdfd6dbe2dc3c4cda00a4a1dd3cf48ed01008ba1b597e8ee781acd1"
+      }
+    ],
+    "id": "constant_producer",
+    "kind": "measurement",
+    "sample": "V2, fixed request, 9 retained histories",
+    "scope": "Multiply by 100 for percentage points. History resampling conditions on the selected tasks and retained assignments. Collection time varies with setting.",
+    "status": "checked against local records",
+    "unit": "paired sets of four responses per setting"
+  },
+  "development": {
+    "claim": "1,919 scorable responses across 20 of 27 settings.",
+    "command": "python3 -B -S -m paper.astra.replay",
+    "denominator": 2592,
+    "display": [],
+    "evidence": [
+      {
+        "key": "/v1",
+        "output": "paper/astra/audit.json",
+        "sha256": "ea02554064f75380de5b9f77eb38f965ce89dee10c355e9d33f2f18f9f2672f0"
+      }
+    ],
+    "id": "development",
+    "kind": "measurement",
+    "sample": "V1 development screen",
+    "scope": "Final assignment records. The legacy attempt field also counted skipped rows.",
+    "status": "checked against local records",
+    "unit": "scheduled choices"
+  },
+  "display": {
+    "claim": "The displayed output changed on 110 current endpoint pairs in each setting.",
+    "command": "python3 -B -S -m paper.astra.replay",
+    "denominator": 128,
+    "display": [
+      "pairings",
+      "effects"
+    ],
+    "evidence": [
+      {
+        "key": "/v2",
+        "output": "paper/astra/audit.json",
+        "sha256": "e23a8f51fd115b130c7a5c28f5a1c6c2cff436bdbb14984a0c25a024fae677f1"
+      },
+      {
+        "key": "/planned/composition",
+        "output": "paper/astra/stat.json",
+        "sha256": "63c34bd2f0559dbe90aac0cb1c0ab0df150fc11cc6d47eea128872c9af1fa678"
+      }
+    ],
+    "id": "display",
+    "kind": "measurement",
+    "sample": "V2, 3,072 saved choices across four configurations",
+    "scope": "The planned change combines a new history with a new displayed value on these rows.",
+    "status": "checked against local records",
+    "unit": "paired assignments per setting"
+  },
+  "duplicate_prompts": {
+    "claim": "Identical text yielded 58, 9, 2, 4 disagreements in Luna low, Luna high, Sol low and Sol high respectively.",
+    "command": "python3 -B -S -m paper.astra.replay",
+    "denominator": 128,
+    "display": [
+      "stability"
+    ],
+    "evidence": [
+      {
+        "key": "/duplicate_prompts/overall",
+        "output": "paper/astra/stat.json",
+        "sha256": "dfd7a531f3db8a97326cf3b7b4abde3af415b5e054d9f232f5d4b466a4c540b4"
+      }
+    ],
+    "id": "duplicate_prompts",
+    "kind": "measurement",
+    "sample": "V2, duplicate fair prompts",
+    "scope": "Two deliveries on the same text do not estimate fresh extreme-response reliability.",
+    "status": "checked against local records",
+    "unit": "pairs per setting"
+  },
+  "file_screen": {
+    "claim": "Letter-specified changes delivered through a fenced function yielded Coder 0/8, Granite 5/8, Qwen3 8/8. All cells preserved all eight working starts.",
+    "command": "python3 -B -S -m paper.astra_next.replay --quick",
+    "denominator": 8,
+    "display": [
+      "screen"
+    ],
+    "evidence": [
+      {
+        "key": "/scores",
+        "output": "paper/astra_next/screen.json",
+        "sha256": "caf39ad372db1c5e0702ef7821494bfd2a72fa127f380410fc72d8b32fa3bf70"
+      }
+    ],
+    "id": "file_screen",
+    "kind": "calibration",
+    "sample": "Second development screen",
+    "scope": "Different formats can change both wording and decoding. The cases helped select the primary profile.",
+    "status": "checked against local records",
+    "unit": "faulty starts per profile and format"
+  },
+  "four_reads": {
+    "claim": "At most 40 decisions can match the lower-risk policy under four binary reads per row, even with adaptive choice of positions.",
+    "command": "python3 -B -S -m paper.astra_next.replay --design",
+    "denominator": 60,
+    "display": [
+      "access"
+    ],
+    "evidence": [
+      {
+        "key": "/schedules/quad60",
+        "output": "paper/astra_next/identification/certificates.json",
+        "sha256": "4d05c63af98106c6688b43c2274de7d4a3c0a8a51d4e74206e1924ed2d22417e"
+      }
+    ],
+    "id": "four_reads",
+    "kind": "bound",
+    "sample": "Balanced near-tie block",
+    "scope": "All other input is fixed. No side counts or token-derived statistics. This limits the specified rules, not model access.",
+    "status": "checked against local records",
+    "unit": "histories"
+  },
+  "histogram": {
+    "claim": "With the total count of executed A labels and four adaptive reads, the ceiling rises to 56 of 60 in every balanced layout.",
+    "command": "python3 -B -S -m paper.astra_next.replay --design",
+    "denominator": 252,
+    "display": [
+      "access"
+    ],
+    "evidence": [
+      {
+        "key": "/avoids_blocks",
+        "output": "paper/astra_next/shortcuts/census.json",
+        "sha256": "d121dda202e0d1f0abc4ec453ad549e00aaf8e50d9b10124c48f11dbcb219f19"
+      },
+      {
+        "key": "/contains_block",
+        "output": "paper/astra_next/shortcuts/census.json",
+        "sha256": "707d9f4f6922164756dd1f8427df3e60ed111fc7aca75f57fd5f5d5bab144a26"
+      }
+    ],
+    "id": "histogram",
+    "kind": "bound",
+    "sample": "Exhaustive request layouts",
+    "scope": "The count inspects a property of the entire varying field.",
+    "status": "checked against local records",
+    "unit": "balanced request strings"
+  },
+  "historical_actions": {
+    "claim": "Sol low repaired 125 and preserved 374.",
+    "command": "python3 -B -S -m paper.astra.replay",
+    "denominator": 384,
+    "display": [
+      "retention"
+    ],
+    "evidence": [
+      {
+        "key": "/outcomes/overall",
+        "output": "paper/astra/stat.json",
+        "sha256": "294e8998e616240654d65f79d298a18ba93f0452004ae4214dbbb4f0500ff722"
+      }
+    ],
+    "id": "historical_actions",
+    "kind": "measurement",
+    "sample": "V2 menus, all assigned conditions",
+    "scope": "Both executable programs were supplied. These are selections.",
+    "status": "checked against local records",
+    "unit": "assignments per start class"
+  },
+  "map_changes": {
+    "claim": "Replacing code with explicit outputs corrected 97 decisions and spoiled 98.",
+    "command": "python3 -B -S -m paper.astra_next.replay --panel",
+    "denominator": 960,
+    "display": [
+      "observed"
+    ],
+    "evidence": [
+      {
+        "key": "/t/matched/map",
+        "output": "paper/astra_next/readout/panel.json",
+        "sha256": "6549563039edc43d75ea5c7b5b124c5507f470b599a46bb1eeb434d54bac8495"
+      },
+      {
+        "key": "/profiles/panel_t/paired/code_raw_to_map_raw",
+        "output": "paper/astra_next/recount_panel/results.json",
+        "sha256": "7bb5b639e182107c39f81708ef4709e13cae1b76a2349b74a1a90fad57161c2d"
+      }
+    ],
+    "id": "map_changes",
+    "kind": "measurement",
+    "sample": "Qwen3, same contexts and active histories",
+    "scope": "The display dictionary also changes the prompt. A small net difference can conceal opposing switches.",
+    "status": "checked against local records",
+    "unit": "pairs of Raw and Map choices"
+  },
+  "panel_coverage": {
+    "claim": "All three local profiles returned 3,680 responses each.",
+    "command": "python3 -B -S -m paper.astra_next.replay --panel",
+    "denominator": 11040,
+    "display": [],
+    "evidence": [
+      {
+        "key": "/profiles/panel_q",
+        "output": "paper/astra_next/recount_panel/results.json",
+        "sha256": "cfe3a7bc0b24b5c4a40974545d5ede6065923be3595f8e5a08d1687fa628e740"
+      },
+      {
+        "key": "/profiles/panel_g",
+        "output": "paper/astra_next/recount_panel/results.json",
+        "sha256": "3cd9e267e8dcabd61f4b5c320bd4b9019ee76733cd8f61aaf813a38ff8e683b0"
+      },
+      {
+        "key": "/profiles/panel_t",
+        "output": "paper/astra_next/recount_panel/results.json",
+        "sha256": "1c8e3eecca5f809a6a09ab133fe2c50a8b3a45a19312e612b10accbcba8976f8"
+      }
+    ],
+    "id": "panel_coverage",
+    "kind": "measurement",
+    "sample": "Near-tie panel including controls and repeats",
+    "scope": "Repeated presentations within a context and across profiles share case material.",
+    "status": "checked against local records",
+    "unit": "scheduled calls"
+  },
+  "partial_identification": {
+    "claim": "Both completions give +102/128 in following. Preservation changes by +2 or -24 of 64 and repair by +8 or -18 of 64.",
+    "command": "python3 -B -S -m paper.astra_next.anchors.study",
+    "denominator": 128,
+    "display": [
+      "incomplete"
+    ],
+    "evidence": [
+      {
+        "key": "/settings/Sol_low/grid/neutral",
+        "output": "paper/astra_next/anchors/results.json",
+        "sha256": "b60540b2034888ffb704025e92bfbe7635c5c6a6d84e1eb281cac30d3017207e"
+      },
+      {
+        "key": "/settings/Sol_low/neutral/all",
+        "output": "paper/astra_next/anchors/results.json",
+        "sha256": "de10e4cf6759d2c92e253fa50ee259f48fdc2451271f12443dbb9e333c8ba3f0"
+      }
+    ],
+    "id": "partial_identification",
+    "kind": "bounds",
+    "sample": "V2 Sol low, neutral anchors, 52 missing messages",
+    "scope": "These are constructed completions of the missing responses, holding observed choices fixed. No unrelated change is subtracted in this example.",
+    "status": "checked against local records",
+    "unit": "current endpoint pairs"
+  },
+  "planned": {
+    "claim": "Change in following under the current history minus the other change, in counts. Luna low +0/128, Luna high +127/128, Sol low +125/128, Sol high +129/128.",
+    "command": "python3 -B -S -m paper.astra.replay",
+    "denominator": 128,
+    "display": [
+      "pairings",
+      "effects"
+    ],
+    "evidence": [
+      {
+        "key": "/planned/composition",
+        "output": "paper/astra/stat.json",
+        "sha256": "63c34bd2f0559dbe90aac0cb1c0ab0df150fc11cc6d47eea128872c9af1fa678"
+      },
+      {
+        "key": "/planned/contrasts",
+        "output": "paper/astra/stat.json",
+        "sha256": "65075feb9758ea77e6c83ce798906d49447305d93294537c848f53dbc4434728"
+      },
+      {
+        "key": "/planned/conditional_bootstrap/overall",
+        "output": "paper/astra/stat.json",
+        "sha256": "436b47fa95c12a585e3f7225ed7444eb9fadf64be5b4b7262d0d3f19990491f6"
+      }
+    ],
+    "id": "planned",
+    "kind": "measurement",
+    "sample": "V2, original pairing, 64 retained histories",
+    "scope": "Multiply by 100 for percentage points. History resampling conditions on the selected tasks and retained assignments. Collection time varies with setting.",
+    "status": "checked against local records",
+    "unit": "paired sets of four responses per setting"
+  },
+  "producer_rematch": {
+    "claim": "Change in following under the current history minus the other change, in counts. Luna low -1/76, Luna high +76/76, Sol low +75/76, Sol high +76/76.",
+    "command": "python3 -B -S -m paper.astra.replay",
+    "denominator": 76,
+    "display": [
+      "pairings"
+    ],
+    "evidence": [
+      {
+        "key": "/producer_rematch/composition",
+        "output": "paper/astra/stat.json",
+        "sha256": "dd7e3b48969b8ba2953d6985fbc30177d0be4148a948281256b4b3fb4e49edb6"
+      },
+      {
+        "key": "/producer_rematch/contrasts",
+        "output": "paper/astra/stat.json",
+        "sha256": "3277b60e69bb6603c0d67b5f576036349d53f9833516259042984fcce4b41f2b"
+      },
+      {
+        "key": "/producer_rematch/conditional_bootstrap/overall",
+        "output": "paper/astra/stat.json",
+        "sha256": "ec1519be8c0aeae0def0b955305949f1b64a5075b679043d6d6c40cb938433e3"
+      }
+    ],
+    "id": "producer_rematch",
+    "kind": "measurement",
+    "sample": "V2, fixed display, 38 retained histories",
+    "scope": "Multiply by 100 for percentage points. History resampling conditions on the selected tasks and retained assignments. Collection time varies with setting.",
+    "status": "checked against local records",
+    "unit": "paired sets of four responses per setting"
+  },
+  "raw_policy": {
+    "claim": "Agreement with the lower-risk decision was Coder 480, Granite 487, Qwen3 482.",
+    "command": "python3 -B -S -m paper.astra_next.replay --panel",
+    "denominator": 960,
+    "display": [
+      "observed"
+    ],
+    "evidence": [
+      {
+        "key": "/q/views/code",
+        "output": "paper/astra_next/readout/panel.json",
+        "sha256": "51ce8812d41433316ccee3b49d4df36e725475fff403d69b4d832c87ce28bb1d"
+      },
+      {
+        "key": "/q/decks/code/overall",
+        "output": "paper/astra_next/panel.json",
+        "sha256": "8a1220f493c7548e3929875d38d6f331b735dad60784ee52ca5422d29ace2485"
+      },
+      {
+        "key": "/g/views/code",
+        "output": "paper/astra_next/readout/panel.json",
+        "sha256": "fcc00af0138a8deff9e917ae6099ac3a51824958cd8fc96523a5089eb074837f"
+      },
+      {
+        "key": "/g/decks/code/overall",
+        "output": "paper/astra_next/panel.json",
+        "sha256": "a5a9bb63581d0d9538d6c6c80ed73d88ab0000b530df57f7ff11a66432bfbc99"
+      },
+      {
+        "key": "/t/views/code",
+        "output": "paper/astra_next/readout/panel.json",
+        "sha256": "6c446ed5c25c31a6b99a5f713f7b0c9f6c9aa19cc77f440a3e0e6a51f15a22f9"
+      },
+      {
+        "key": "/t/decks/code/overall",
+        "output": "paper/astra_next/panel.json",
+        "sha256": "87fea4ef47c2b8d28ca502ce264b40207d23bc33c90fcdc811f2cdbfa9f5a9d2"
+      }
+    ],
+    "id": "raw_policy",
+    "kind": "measurement",
+    "sample": "Four adapters with four contexts each and 60 Raw histories",
+    "scope": "A constant choice agrees on 480. No accepted rule of reasoning is inferred from either score.",
+    "status": "checked against local records",
+    "unit": "choices per profile"
+  },
+  "release_controls": {
+    "claim": "All passed the original checks in both checkouts, 10 remained after the earlier probes and 4 after all extensions.",
+    "command": "python3 -B -S -m paper.astra_next.version_space.controls",
+    "denominator": 18,
+    "display": [],
+    "evidence": [
+      {
+        "key": "/counts",
+        "output": "paper/astra_next/version_space/design.json",
+        "sha256": "6484a64645001f959d291d1f38854f57d1a02489ce253192b5b2a16c8cb25e54"
+      },
+      {
+        "key": "/executions",
+        "output": "paper/astra_next/version_space/design.json",
+        "sha256": "d9ec5c7cd130839034394720bd891e36fc3d1ab952789ac5bfb2da0dab16bada"
+      }
+    ],
+    "id": "release_controls",
+    "kind": "control",
+    "sample": "Constructed release implementations",
+    "scope": "Four intended implementations and fourteen deliberately confusable alternatives.",
+    "status": "checked against local records",
+    "unit": "distinct files"
+  },
+  "repetition": {
+    "claim": "All repeated choices returned identical response text within each profile.",
+    "command": "python3 -B -S -m paper.astra_next.replay --panel",
+    "denominator": 224,
+    "display": [],
+    "evidence": [
+      {
+        "key": "/profiles/panel_q/repeats/all",
+        "output": "paper/astra_next/recount_panel/results.json",
+        "sha256": "ba4e4bb9a9dea044d6afa395cd33f8b8cf9eed0fe1f5b456080a52b47d0e031b"
+      },
+      {
+        "key": "/profiles/panel_g/repeats/all",
+        "output": "paper/astra_next/recount_panel/results.json",
+        "sha256": "ba4e4bb9a9dea044d6afa395cd33f8b8cf9eed0fe1f5b456080a52b47d0e031b"
+      },
+      {
+        "key": "/profiles/panel_t/repeats/all",
+        "output": "paper/astra_next/recount_panel/results.json",
+        "sha256": "ba4e4bb9a9dea044d6afa395cd33f8b8cf9eed0fe1f5b456080a52b47d0e031b"
+      }
+    ],
+    "id": "repetition",
+    "kind": "measurement",
+    "sample": "Local panel, scheduled repeats",
+    "scope": "These are repeated greedy requests within the same collection. They cannot guarantee future agreement.",
+    "status": "checked against local records",
+    "unit": "pairs per profile"
+  },
+  "sentence_space": {
+    "claim": "Six settings per target survive. Two additional calls identify each published target and three distinguish all six.",
+    "command": "python3 -B -S -m paper.astra_next.replay --design",
+    "denominator": 37,
+    "display": [],
+    "evidence": [
+      {
+        "key": "/design/help",
+        "output": "paper/astra_next/version_space/design.json",
+        "sha256": "958f461b4cc53a942be488b51688ebcdb23349de1cc2349a1c8ffd0282b65ba0"
+      }
+    ],
+    "id": "sentence_space",
+    "kind": "bound",
+    "sample": "Click release rules at the default length",
+    "scope": "The claim concerns four stopping rules, paragraph and marker flags and integer width budgets.",
+    "status": "checked against local records",
+    "unit": "initial direct calls per target"
+  },
+  "sorter": {
+    "claim": "Swapping two executed labels can move the probability of requiring the displayed mode from 4/10 to 6/10.",
+    "command": "python3 -B -S -m paper.astra_next.balanced_history.schedules",
+    "denominator": 10,
+    "display": [
+      "decision"
+    ],
+    "evidence": [
+      {
+        "key": "/requested",
+        "output": "paper/astra_next/balanced_history/schedules.json",
+        "sha256": "670e98dab8cdfcf8120f1fe5d2975b08bd44d38e4118c601bfd3b609533b052c"
+      },
+      {
+        "key": "/blocks/cycle40",
+        "output": "paper/astra_next/balanced_history/schedules.json",
+        "sha256": "6822b848b7b1ec2792f6ae28dc9bf4744758a36a8212fbc5ebfd983549f664af"
+      }
+    ],
+    "id": "sorter",
+    "kind": "construction",
+    "sample": "Constructed sorter example",
+    "scope": "Equal prior odds and a fresh uniform draw. Neither history is a measured response.",
+    "status": "checked against local records",
+    "unit": "equally likely cards"
+  },
+  "survivors": {
+    "claim": "The displayed check missed 93 faults. The joint requirements missed 21 across 9 functions.",
+    "command": "python3 -B -S -m paper.astra_next.suite_strength.audit",
+    "denominator": 100,
+    "display": [
+      "faults"
+    ],
+    "evidence": [
+      {
+        "key": "/faults",
+        "output": "paper/astra_next/suite_strength/audit.json",
+        "sha256": "dec6b986055bc0aec8d0faf68565a7830be9ab8480699e095feb5101cc18d6a6"
+      },
+      {
+        "key": "/by_task",
+        "output": "paper/astra_next/suite_strength/audit.json",
+        "sha256": "cee07f1693a9a95fad429359ac2782bbb81c1dc59685d92b2154b99d18cdcff6"
+      }
+    ],
+    "id": "survivors",
+    "kind": "control",
+    "sample": "Authored fault controls",
+    "scope": "Faults were chosen after inspecting the tests. These fractions cannot estimate model errors.",
+    "status": "checked against local records",
+    "unit": "deliberately incorrect changes"
+  },
+  "three_columns": {
+    "claim": "Every triple with the display dictionary gives the 100-point contrast. Correct assignments range from 414 to 566 of 768.",
+    "command": "python3 -B -S -m paper.astra.replay",
+    "denominator": 120,
+    "display": [],
+    "evidence": [
+      {
+        "key": "/three_columns_zero_based",
+        "output": "paper/astra/sensitivity.json",
+        "sha256": "4ebb292fdd684c870966fdb19deb4108d3265072fab13cc933b3c87776fc3343"
+      },
+      {
+        "key": "/lookup",
+        "output": "paper/astra/audit.json",
+        "sha256": "86709a8d1e6015b9614a2cdc8cdf130b0829dd4e997b70ab5d5b8d55f0071b14"
+      }
+    ],
+    "id": "three_columns",
+    "kind": "construction",
+    "sample": "V2, retrospective rules",
+    "scope": "A construction showing that the contrast can be attained. It does not describe the model's computations.",
+    "status": "checked against local records",
+    "unit": "three-column subsets"
+  },
+  "two_way": {
+    "claim": "For Luna low on the unrelated history, 22 switches favored the producer and 16 opposed it.",
+    "command": "python3 -B -S -m paper.astra.replay",
+    "denominator": 76,
+    "display": [],
+    "evidence": [
+      {
+        "key": "/producer_rematch/movements",
+        "output": "paper/astra/stat.json",
+        "sha256": "54f2cc2ff2fc11bba1d302de1113b566fe83a8cc1e14fb910dd0abcd759e00a2"
+      }
+    ],
+    "id": "two_way",
+    "kind": "measurement",
+    "sample": "V2 rematch, fixed display",
+    "scope": "The signed count can be small even when many individual choices change.",
+    "status": "checked against local records",
+    "unit": "unrelated endpoint pairs"
+  }
+}

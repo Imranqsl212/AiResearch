@@ -31,6 +31,44 @@
     "yuviler2026expairt": 4,
     "zhang2026epistemic": 7
   },
+  "claims": {
+    "access": [
+      "four_reads",
+      "histogram"
+    ],
+    "decision": [
+      "sorter"
+    ],
+    "effects": [
+      "display",
+      "planned"
+    ],
+    "faults": [
+      "survivors"
+    ],
+    "incomplete": [
+      "partial_identification"
+    ],
+    "observed": [
+      "raw_policy",
+      "map_changes"
+    ],
+    "pairings": [
+      "display",
+      "planned",
+      "constant_producer",
+      "producer_rematch"
+    ],
+    "retention": [
+      "historical_actions"
+    ],
+    "screen": [
+      "file_screen"
+    ],
+    "stability": [
+      "duplicate_prompts"
+    ]
+  },
   "equations": {
     "contrast": "D=100\\,\\overline{(Y_{C9}-Y_{C1})-(Y_{O9}-Y_{O1})}.",
     "edit": "L_{\\rm keep}-L_{\\rm edit}=(1-w)(M d-k)-w[G(1-u)+k].",

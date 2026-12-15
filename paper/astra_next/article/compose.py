@@ -228,7 +228,8 @@ class Source:
         return "\n\n".join(mr)+"\n","\n\n".join(tr)+"\n"
 
     def index(self):
-        return {"bibliography":self.cites,"order":self.order,
+        from ..claims import crosswalk
+        return {"bibliography":self.cites,"order":self.order,"claims":crosswalk(self.order),
                 "tables":{k:self.tables[k] for k in self.order["table"]},
                 "figures":{k:FIGURES[k][1] for k in self.order["figure"]},
                 "equations":{k:EQUATIONS[k] for k in self.order["equation"]}}

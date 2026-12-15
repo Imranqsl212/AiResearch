@@ -85,6 +85,7 @@ def article(verbose=False):
     child('demo.build',verbose=verbose)
     child('article.compose',*flags,verbose=verbose)
     child('supplement.compose',verbose=verbose)
+    child('claims',verbose=verbose)
 
 
 def ledger(name,flags,report,rows,verbose=False):

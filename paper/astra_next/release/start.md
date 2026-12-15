@@ -20,6 +20,8 @@ The offline path needs no service account, network, package installation or mode
 
 ## Trace a claim
 
+Start with the [claim register](paper/astra_next/claims/README.md) for denominators, limits, commands and exact data keys.
+
 - [Table sources, captions and cells](paper/astra_next/article/index.json) identify tables by meaning. [Rendering instructions](paper/astra_next/article/README.md) cover the separate dependency stack.
 - [Request integrity](paper/astra_next/integrity/README.md) records the assignment totals and corruption tests. [Frozen budgets](paper/astra_next/usage/plans.md) distinguish planned counts from delivered results.
 - [Historical review](paper/astra/REVIEW.md) reconstructs the earlier choice experiment. The two complete technical screens have their own [first](paper/astra_next/CALIBRATION.md) and [second](paper/astra_next/SCREEN.md) reports.

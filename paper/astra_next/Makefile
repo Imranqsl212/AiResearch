@@ -25,6 +25,7 @@ history:
 	$(MAKE) -f paper/astra/Makefile PYTHON=$(PYTHON) history
 tables:
 	$(OFF).article.compose --write
+	$(OFF).claims --write
 	$(OFF).supplement.compose --write
 figures:
 	$(DOC).article.figures
