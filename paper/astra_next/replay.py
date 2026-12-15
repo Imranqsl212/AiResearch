@@ -185,6 +185,7 @@ def plans(verbose=False):
     child('identity.usage','--plans',verbose=verbose)
     child('wording.usage','--plans',verbose=verbose)
     child('wording_audit.audit',verbose=verbose)
+    child('full_rows.usage','--plans',verbose=verbose)
     child('identity.reconcile',verbose=verbose)
     child('identity.price',verbose=verbose)
     child('identity_audit/check.py',script=True,verbose=verbose)
@@ -274,7 +275,7 @@ def power(verbose=False):
 
 
 def results(verbose=False):
-    from .wording.usage import gate
+    from .full_rows.usage import gate
     states, _ = gate()
     print('Audited conditional studies',states,flush=True)
     calibration(verbose)
@@ -351,6 +352,10 @@ def results(verbose=False):
     if states['wording'] != 'absent':
         child('wording.score',verbose=verbose)
         child('wording_audit.audit','--sealed',verbose=verbose)
+    if states['full_rows'] == 'complete':
+        child('full_rows.score',verbose=verbose)
+        child('full_rows.shape',verbose=verbose)
+        child('full_rows/verify_shape.py',script=True,verbose=verbose)
     article(verbose)
 
 
