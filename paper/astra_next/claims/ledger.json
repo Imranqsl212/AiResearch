@@ -505,6 +505,30 @@
     "status": "checked against local records",
     "unit": "planned decisions"
   },
+  "outside_pair": {
+    "claim": "At an honor rate of 0.4, adding a third released behavior can reduce the request probability for 2.5.3 from 0.6 to 0.3 on exactly the same display.",
+    "command": "python3 -B -S -m paper.astra_next.usage_evidence.releases",
+    "denominator": 3,
+    "display": [],
+    "evidence": [
+      {
+        "key": "/answers",
+        "output": "paper/astra_next/usage_evidence/releases.json",
+        "sha256": "b214d136af0855258a55be416e42cfb01c01b8497bcd2af9aae8bee423f19b1e"
+      },
+      {
+        "key": "/posterior",
+        "output": "paper/astra_next/usage_evidence/releases.json",
+        "sha256": "6760a6347b1e58e912503d74ebe9f34d03d874ed99da8bed8030d7e630e5f506"
+      }
+    ],
+    "id": "outside_pair",
+    "kind": "construction",
+    "sample": "Uniform request and uniform selection of another producer on a mismatch",
+    "scope": "Hypothetical service on ASCII letters, digits and underscores. No caller preferences estimated.",
+    "status": "checked against local records",
+    "unit": "distinct behaviors"
+  },
   "panel_coverage": {
     "claim": "All three local profiles returned 3,680 responses each.",
     "command": "python3 -B -S -m paper.astra_next.replay --panel",
@@ -620,6 +644,30 @@
     "scope": "Multiply by 100 for percentage points. History resampling conditions on the selected tasks and retained assignments. Collection time varies with setting.",
     "status": "checked against local records",
     "unit": "paired sets of four responses per setting"
+  },
+  "position_probability": {
+    "claim": "The highest chance of meeting both point targets with one fixed binary slot rule is 5.82% under independent uniform block permutations.",
+    "command": "python3 -B -S -m paper.astra_next.order_audit.lottery",
+    "denominator": 40,
+    "display": [],
+    "evidence": [
+      {
+        "key": "/k",
+        "output": "paper/astra_next/order_audit/lottery.json",
+        "sha256": "956e511f30ea777fed7f329d92a673a172200d88588ef6d0fe5294ae27e4f4bc"
+      },
+      {
+        "key": "/best",
+        "output": "paper/astra_next/order_audit/lottery.json",
+        "sha256": "0eab237c30239ccd7c185caa6b9b738cb6cf3cc0fb029b2be97c92a16143be5f"
+      }
+    ],
+    "id": "position_probability",
+    "kind": "bound",
+    "sample": "Forty Edit blocks with 18 slots each",
+    "scope": "A preselected slot rule in a hypothetical reshuffle. This is separate from searching the realized order or estimating model errors.",
+    "status": "checked against local records",
+    "unit": "idealized independent permutations"
   },
   "prior_menu": {
     "claim": "Eight non-execution fields permit 460 correct decisions and 110 perfect quartets. A batch reader of unlabeled questions with contract length can get all 480.",
@@ -1078,6 +1126,35 @@
     "scope": "Six adapters repeat the earlier pilot. Mirror and fork metadata do not prove independence.",
     "status": "checked against local records",
     "unit": "task pairs"
+  },
+  "third_release": {
+    "claim": "The 2.8.0 Pydantic function passed all 71 selected project tests across both earlier revisions. Its returns matched 2.6.4 on 26 of 37 client calls.",
+    "command": "python3 -B -S -m paper.astra_next.usage_evidence.suites",
+    "denominator": 71,
+    "display": [],
+    "evidence": [
+      {
+        "key": "/patterns",
+        "output": "paper/astra_next/usage_evidence/releases.json",
+        "sha256": "1b017ba83ce392765db2798cec48bf97dd0d8b296f50aed5b9b06b2eda6b824b"
+      },
+      {
+        "key": "/summary",
+        "output": "paper/astra_next/usage_evidence/matrix.json",
+        "sha256": "9841c1692f0f3dfb6ac3a1bae12486a8d231b7da3370657d08e0348a384251f3"
+      },
+      {
+        "key": "/raw/trees",
+        "output": "paper/astra_next/usage_evidence/matrix.json",
+        "sha256": "dffdef6d15b187a548fdb76547264b9f7a00619fdf884fb72a4bf10558c414a3"
+      }
+    ],
+    "id": "third_release",
+    "kind": "control",
+    "sample": "Cross-version installation on the two pilot revisions",
+    "scope": "Selected tests only. These two versions were evaluated as possible requested behaviors. No model responses.",
+    "status": "checked against local records",
+    "unit": "revision and test pairs"
   },
   "three_columns": {
     "claim": "Every triple with the display dictionary gives the 100-point contrast. Correct assignments range from 414 to 566 of 768.",

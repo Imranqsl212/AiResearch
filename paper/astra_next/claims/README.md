@@ -612,3 +612,43 @@ Arbitrary independent complete grade laws. An existence proof distinct from the 
 - [astra_next/worst_check/certificate.json](../../astra_next/worst_check/certificate.json) at `/construction`
 
 `python3 -B -S -m paper.astra_next.power_limits.report`
+
+## third_release
+
+The 2.8.0 Pydantic function passed all 71 selected project tests across both earlier revisions. Its returns matched 2.6.4 on 26 of 37 client calls.
+
+**Cross-version installation on the two pilot revisions** · 71 revision and test pairs · control · checked against local records
+
+Selected tests only. These two versions were evaluated as possible requested behaviors. No model responses.
+
+- [astra_next/usage_evidence/releases.json](../../astra_next/usage_evidence/releases.json) at `/patterns`
+- [astra_next/usage_evidence/matrix.json](../../astra_next/usage_evidence/matrix.json) at `/summary`
+- [astra_next/usage_evidence/matrix.json](../../astra_next/usage_evidence/matrix.json) at `/raw/trees`
+
+`python3 -B -S -m paper.astra_next.usage_evidence.suites`
+
+## outside_pair
+
+At an honor rate of 0.4, adding a third released behavior can reduce the request probability for 2.5.3 from 0.6 to 0.3 on exactly the same display.
+
+**Uniform request and uniform selection of another producer on a mismatch** · 3 distinct behaviors · construction · checked against local records
+
+Hypothetical service on ASCII letters, digits and underscores. No caller preferences estimated.
+
+- [astra_next/usage_evidence/releases.json](../../astra_next/usage_evidence/releases.json) at `/answers`
+- [astra_next/usage_evidence/releases.json](../../astra_next/usage_evidence/releases.json) at `/posterior`
+
+`python3 -B -S -m paper.astra_next.usage_evidence.releases`
+
+## position_probability
+
+The highest chance of meeting both point targets with one fixed binary slot rule is 5.82% under independent uniform block permutations.
+
+**Forty Edit blocks with 18 slots each** · 40 idealized independent permutations · bound · checked against local records
+
+A preselected slot rule in a hypothetical reshuffle. This is separate from searching the realized order or estimating model errors.
+
+- [astra_next/order_audit/lottery.json](../../astra_next/order_audit/lottery.json) at `/k`
+- [astra_next/order_audit/lottery.json](../../astra_next/order_audit/lottery.json) at `/best`
+
+`python3 -B -S -m paper.astra_next.order_audit.lottery`

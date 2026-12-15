@@ -465,3 +465,28 @@ def tools(r):
           "Five-point preservation gain and unchanged repair",4200,"owners in the sufficient construction",
           RUN+"power_limits.report",[x+"overlap",x+"achievable",y+"obstruction",y+"construction"],
           "Arbitrary independent complete grade laws. An existence proof distinct from the registration draft. No collection proposal.",kind="bound")
+    x="usage_evidence/releases.json#/"
+    y="usage_evidence/matrix.json#/"
+    matched = [z["client"]["same_as_target"][2] for z in r.get(x+"patterns")]
+    check(matched==[23,26] and r.get(x+"domain")==19596 and r.get(y+"summary/counts/2.8.1")[2]==23,
+          "actual hybrid release")
+    called = [z for group in r.get(y+"raw/trees").values() for z in group[2]["tests"].values()]
+    check(len(called)==71 and all(z["result"]=="passed" for z in called) and sum(t["called"] for t in called)==35,
+          "later code against both project suites")
+    r.add("third_release","The 2.8.0 Pydantic function passed all 71 selected project tests across both earlier revisions. Its returns matched 2.6.4 on 26 of 37 client calls.",
+          "Cross-version installation on the two pilot revisions",71,"revision and test pairs",
+          RUN+"usage_evidence.suites",[x+"patterns",y+"summary",y+"raw/trees"],
+          "Selected tests only. These two versions were evaluated as possible requested behaviors. No model responses.",kind="control")
+    check(r.get(x+"posterior/2")==["3/5","2/5"] and r.get(x+"posterior/3")==["3/10","7/20","7/20"],
+          "more than two behaviors")
+    r.add("outside_pair","At an honor rate of 0.4, adding a third released behavior can reduce the request probability for 2.5.3 from 0.6 to 0.3 on exactly the same display.",
+          "Uniform request and uniform selection of another producer on a mismatch",3,"distinct behaviors",
+          RUN+"usage_evidence.releases",[x+"answers",x+"posterior"],
+          "Hypothetical service on ASCII letters, digits and underscores. No caller preferences estimated.",kind="construction")
+    x="order_audit/lottery.json#/"
+    check(r.get(x+"best")=={"standard":7,"tighter":8} and r.get(x+"n")==40,"position maxima")
+    check(abs(r.get(x+"k/7/p_standard")-.05815775463193642)<1e-14,"position gate")
+    r.add("position_probability","The highest chance of meeting both point targets with one fixed binary slot rule is 5.82% under independent uniform block permutations.",
+          "Forty Edit blocks with 18 slots each",40,"idealized independent permutations",
+          RUN+"order_audit.lottery",[x+"k",x+"best"],
+          "A preselected slot rule in a hypothetical reshuffle. This is separate from searching the realized order or estimating model errors.",kind="bound")

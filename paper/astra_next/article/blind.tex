@@ -19,11 +19,11 @@
 
 \section{The maintainer's decision}
 
-A sorter just lost a duplicate. Given \texttt{[8, -2, 8]}, the reported output is \texttt{[-2, 8]}. A maintainer has already restored both copies of 8. That repair is right for a customer sorting a list. It breaks the index of a customer who needs one entry per key. Should a coding assistant put the apparent bug back?
+An upgrade of Pydantic changed how a field was named. Under version 2.8.0, \texttt{SomethingV2} became \texttt{something\_v\_2}. A caller wanted \texttt{something\_v2} back. The project restored that behavior in 2.8.1 \cite{aliasissue,aliasrelease}. Now imagine that a support ticket contains only a transcript showing \texttt{something\_v\_2}. Should a coding assistant put the apparent bug back?
 
-Ask where the example came from. A requirements owner could have supplied an expected answer for the index. A build service could instead have picked one of two programs and faithfully reported what it printed. If the service normally runs the program the customer wants, the output favors the index. If it usually picks the alternative for comparison, exactly the same output favors the list.
+Consider a smaller example. The sorter in Fig.~\ref{fig:decision} returns only one copy of 8. A requirements owner could have supplied that expected answer for an index of unique keys. A build service could instead have picked one of two programs and faithfully reported what it printed. If the service normally runs the program the customer wants, the output favors the index. If it usually picks the alternative for comparison, exactly the same output favors a sorted list with both copies of 8.
 
-Fig.~\ref{fig:decision} makes this distinction testable. In both histories the same input, installed program and display reach the assistant. Even the number of A and B labels stays fixed. Swapping two letters in the service record moves the probability that the customer needs an index from 40\% to 60\%. With a choice between ready programs, a maintainer minimizing the chance of error should reverse the decision. With a risky edit or a cheap way to ask, the decision can differ.
+In both histories the same input, installed program and display reach the assistant. Even the number of A and B labels stays fixed. Swapping two letters in the service record moves the probability that the customer needs an index from 40\% to 60\%. With a choice between ready programs, a maintainer minimizing the chance of error should reverse the decision. With a risky edit or a cheap way to ask, the decision can differ.
 
 \begin{figure*}[!tb]
 \centering
@@ -344,6 +344,12 @@ Without the parameter name, a tool tried each Boolean or base change and require
 
 To measure the scope of this control, we held out the ten function names. Across the same packages we found 861 other top-level definitions after excluding private-looking names and paths and overload declarations. With only required positional arguments supplied, the tool offered one edit for 60 functions and several for 19. Even among the 125 definitions with Boolean defaults, it supported only 79. These counts measure where the tool can propose a change. We do not know which changes a client would want.
 
+\subsection{When a third release fits the example}
+
+In the Pydantic case the display for \texttt{XMLParser} reads \texttt{xml\_parser}. Among our two versions it identifies 2.6.4. We later installed the function from 2.8.0 into both pilot revisions. It produced the same display and passed all 71 selected project tests, including the 35 calling it. Its digit rule still made it disagree with 2.6.4 on 11 of the 37 client calls. It also failed 14 calls for 2.5.3. In the later 2.8.1 test file, one of 24 direct cases detects the difference from 2.8.0.
+
+Adding that third behavior can reverse the recommendation. Assume equal priors and a runner that honors a request with probability 0.4 and otherwise chooses uniformly among the remaining behaviors. With two behaviors the display favors 2.5.3 by 0.6 to 0.4. With three the probabilities in release order are 0.30, 0.35 and 0.35. It is worth checking which programs could have run before counting how often a runner complied.
+
 \subsection{When the project and client tests disagree}
 
 For an additional control, we inserted each of two published functions into both releases of Django, packaging, Rich and tabulate. We chose short text transformations with unchanged parameter shapes. The other published body failed a selected project test in six of eight installations. Of 42 revision and test pairs, 38 called the function and nine distinguished the implementations. In Rich the only calling test in each release rejects the other version. Preserving every old test would reject the intended migration. Excusing that failure leaves no calling test in this selection. We therefore also checked 37 inputs per project. All 296 typed returns matched expectations, with the two releases differing on 90 of the 148 inputs.
@@ -389,6 +395,10 @@ Codex assisted with study design, code, execution, statistical analysis, source 
 \begin{thebibliography}{99}
 
 \raggedright
+
+\bibitem{aliasissue}  simonarcher99, ``\href{https://github.com/pydantic/pydantic/issues/9811}{Bug in to\_snake alias generator in Pydantic V2.8},'' Pydantic issue 9811, 2024.
+
+\bibitem{aliasrelease}  Pydantic, ``\href{https://github.com/pydantic/pydantic/releases/tag/v2.8.1}{Pydantic v2.8.1},'' Release notes, 2024.
 
 \bibitem{weyuker82} E. J. Weyuker, ``\href{https://doi.org/10.1093/comjnl/25.4.465}{On Testing Non-Testable Programs},'' The Computer Journal, vol. 25, no. 4, pp. 465--470, 1982.
 

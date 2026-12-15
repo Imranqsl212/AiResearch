@@ -37,14 +37,14 @@
           [
             "screen",
             38,
-            54,
+            56,
             "Software changes",
             "Code, interfaces and execution checks"
           ],
           [
             "independent-owners",
-            55,
-            56,
+            57,
+            58,
             "Reproduction",
             "Replay, budgets and open issues"
           ]
@@ -5483,6 +5483,240 @@
     "page": 54
   },
   {
+    "id": "extra-version",
+    "group": "engineering",
+    "label": "Software changes",
+    "title": "Which version printed the example?",
+    "lead": "For the actual Pydantic input, three released functions agree on the display. One has a different digit rule from the other two.",
+    "blocks": [
+      {
+        "kind": "table",
+        "title": "Returned string by released function",
+        "data": [
+          [
+            "Argument",
+            "2.5.3",
+            "2.6.4",
+            "2.8.0",
+            "2.8.1"
+          ],
+          [
+            "XMLParser",
+            "xmlparser",
+            "xml_parser",
+            "xml_parser",
+            "xml_parser"
+          ],
+          [
+            "SomethingV2",
+            "something_v_2",
+            "something_v2",
+            "something_v_2",
+            "something_v2"
+          ],
+          [
+            "V2-a",
+            "v_2-a",
+            "v2-a",
+            "v_2_a",
+            "v2_a"
+          ]
+        ],
+        "left": 1,
+        "groups": [],
+        "compact": false
+      },
+      {
+        "kind": "paragraph",
+        "text": "A user asked to restore something_v2 after upgrading to 2.8.0. That version combines the earlier separator before a digit with the later split at the end of an acronym. The next patch release retained the acronym change and removed the extra separator."
+      },
+      {
+        "kind": "table",
+        "title": "Passed direct parameter cases from each version of the test file",
+        "data": [
+          [
+            "File",
+            "Cases",
+            "2.5.3",
+            "2.6.4",
+            "2.8.0",
+            "2.8.1"
+          ],
+          [
+            "2.5.3",
+            "17",
+            "17",
+            "17",
+            "17",
+            "17"
+          ],
+          [
+            "2.6.4",
+            "18",
+            "17",
+            "18",
+            "18",
+            "18"
+          ],
+          [
+            "2.8.0",
+            "23",
+            "19",
+            "20",
+            "23",
+            "23"
+          ],
+          [
+            "2.8.1",
+            "24",
+            "19",
+            "21",
+            "23",
+            "24"
+          ]
+        ],
+        "left": 1,
+        "groups": [],
+        "compact": false
+      },
+      {
+        "kind": "paragraph",
+        "text": "Across all eight tags and 19,596 inputs per tag, four sets of outputs appeared. We also installed the four distinct implementations in both study revisions. The 2.8.0 function passed every selected project test but agreed with only 23 and 26 of 37 client calls for the two targets."
+      },
+      {
+        "kind": "heading",
+        "text": "When two alternatives are too few"
+      },
+      {
+        "kind": "paragraph",
+        "text": "On ASCII letters, digits and underscores only three behaviors remain. To separate them in one call, test two capitals followed by a lowercase letter and a capital followed by a digit. The patterns cannot overlap. AAaA1 is shortest. Only 2.6.4 and 2.8.1 coincide. Hyphens separate that pair if allowed. V2- then distinguishes all four."
+      },
+      {
+        "kind": "takeaway",
+        "text": "With uniform requests over K behaviors, honor rate q and a uniform alternative on error, observing a return favors any compatible request over any incompatible one exactly when q exceeds 1/K. At q = 0.4 the choice reverses between two and three behaviors. These priors are hypothetical."
+      }
+    ],
+    "sources": [
+      "usage_evidence/README.md",
+      "usage_evidence/main.md",
+      "usage_evidence/migration.md",
+      "usage_evidence/matrix.json",
+      "alias_check/README.md"
+    ],
+    "page": 55
+  },
+  {
+    "id": "slot-order",
+    "group": "engineering",
+    "label": "Software changes",
+    "title": "Could presentation order mimic a gain?",
+    "lead": "Imagine a service whose output changes just once per block of 18 file requests. It can meet both point targets on the actual assignment orders.",
+    "blocks": [
+      {
+        "kind": "paragraph",
+        "text": "The rule delivers the installation through the listed slot, then the alternative D or neither behavior N. Slots restart in every Edit context. A rule that never changes inside a context has exactly zero gain in both endpoints, even if it differs across contexts."
+      },
+      {
+        "kind": "table",
+        "title": "Point changes on 40 blocks per order. P and R are preservation and repair in percent.",
+        "data": [
+          [
+            "Order",
+            "Last S",
+            "Then",
+            "Mask P",
+            "Mask R",
+            "Raw P",
+            "Raw R",
+            "P gain",
+            "R gain"
+          ],
+          [
+            "Qwen3",
+            "13",
+            "D",
+            "70.0",
+            "30.0",
+            "75.1",
+            "25.1",
+            "+5.1",
+            "−4.9"
+          ],
+          [
+            "Granite",
+            "17",
+            "D",
+            "90.0",
+            "10.0",
+            "96.2",
+            "5.2",
+            "+6.2",
+            "−4.8"
+          ],
+          [
+            "Qwen3",
+            "15",
+            "N",
+            "77.5",
+            "0.0",
+            "85.9",
+            "0.0",
+            "+8.4",
+            "+0.0"
+          ],
+          [
+            "Granite",
+            "15",
+            "N",
+            "77.5",
+            "0.0",
+            "86.6",
+            "0.0",
+            "+9.1",
+            "+0.0"
+          ]
+        ],
+        "left": 1,
+        "groups": [
+          3
+        ],
+        "compact": false
+      },
+      {
+        "kind": "paragraph",
+        "text": "These rules were found after inspecting the assignments. The slot number never appears in the message. A service without order information cannot directly apply this rule. The two bottom rows show why absolute repair also matters."
+      },
+      {
+        "kind": "heading",
+        "text": "Choosing a rule before shuffling"
+      },
+      {
+        "kind": "paragraph",
+        "text": "Fix k slots for S and deliver D elsewhere. Under independent uniform permutations in each block, the chance of meeting both targets peaks at 5.8158% with k = 7. Convolve the possible pairs of changes over all 40 blocks, weighting each assignment to six scored slots by the number of compatible assignments to the other twelve. This distribution describes a comparator under reshuffling."
+      },
+      {
+        "kind": "heading",
+        "text": "A remedy with six primary positions"
+      },
+      {
+        "kind": "paragraph",
+        "text": "In a future schedule put the five Raw histories and one Masked control in their own block. Across n such blocks the smallest possible maximum absolute change on either endpoint by a slot rule is r(6−r)/(5n), where r is n modulo six. Choose distinct rotations of a cycle with working weights Masked, 1, 4, 5, 6, 9, using a new cycle when a group of six is full."
+      },
+      {
+        "kind": "takeaway",
+        "text": "Each complete cycle cancels the gain in every position. A randomized version can do so for several groupings at once. Blocking cannot protect against arbitrary effects of project and time together."
+      }
+    ],
+    "sources": [
+      "order_audit/README.md",
+      "order_audit/certificate.tsv",
+      "order_audit/lottery.json",
+      "registration/ORDER.md",
+      "order_check/verify_slots.py"
+    ],
+    "page": 56
+  },
+  {
     "id": "independent-owners",
     "group": "audit",
     "label": "Reproduction",
@@ -5589,7 +5823,7 @@
       "power_limits/controls.py",
       "power_limits/bounds.json"
     ],
-    "page": 55
+    "page": 57
   },
   {
     "id": "uniform-power",
@@ -5667,6 +5901,6 @@
       "worst_check/README.md",
       "worst_check/certificate.json"
     ],
-    "page": 56
+    "page": 58
   }
 ]

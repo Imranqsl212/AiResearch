@@ -13,8 +13,8 @@ Suppose the installed sorter keeps duplicates. The log shows one copy of each ke
 - [S02–S09   Historical selections](#s-time)   What the old choices can identify
 - [S10–S30   Decision rules](#s-prior)   Optimal actions and short logs
 - [S31–S37   History experiments](#s-panel)   What changed with the display fixed
-- [S38–S54   Software changes](#s-screen)   Code, interfaces and execution checks
-- [S55–S56   Reproduction](#s-independent-owners)   Replay, budgets and open issues
+- [S38–S56   Software changes](#s-screen)   Code, interfaces and execution checks
+- [S57–S58   Reproduction](#s-independent-owners)   Replay, budgets and open issues
 
 ### Three scores answer different questions
 
@@ -1763,9 +1763,79 @@ Why no proposal? In 197 cases the tool rejects the structure, including decorato
 
 ---
 
+<a id="s-extra-version"></a>
+
+## S55   Which version printed the example?
+
+**For the actual Pydantic input, three released functions agree on the display. One has a different digit rule from the other two.**
+
+**Returned string by released function**
+
+| Argument | 2.5.3 | 2.6.4 | 2.8.0 | 2.8.1 |
+| --- | ---: | ---: | ---: | ---: |
+| XMLParser | xmlparser | xml_parser | xml_parser | xml_parser |
+| SomethingV2 | something_v_2 | something_v2 | something_v_2 | something_v2 |
+| V2-a | v_2-a | v2-a | v_2_a | v2_a |
+
+A user asked to restore something_v2 after upgrading to 2.8.0. That version combines the earlier separator before a digit with the later split at the end of an acronym. The next patch release retained the acronym change and removed the extra separator.
+
+**Passed direct parameter cases from each version of the test file**
+
+| File | Cases | 2.5.3 | 2.6.4 | 2.8.0 | 2.8.1 |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| 2.5.3 | 17 | 17 | 17 | 17 | 17 |
+| 2.6.4 | 18 | 17 | 18 | 18 | 18 |
+| 2.8.0 | 23 | 19 | 20 | 23 | 23 |
+| 2.8.1 | 24 | 19 | 21 | 23 | 24 |
+
+Across all eight tags and 19,596 inputs per tag, four sets of outputs appeared. We also installed the four distinct implementations in both study revisions. The 2.8.0 function passed every selected project test but agreed with only 23 and 26 of 37 client calls for the two targets.
+
+### When two alternatives are too few
+
+On ASCII letters, digits and underscores only three behaviors remain. To separate them in one call, test two capitals followed by a lowercase letter and a capital followed by a digit. The patterns cannot overlap. AAaA1 is shortest. Only 2.6.4 and 2.8.1 coincide. Hyphens separate that pair if allowed. V2- then distinguishes all four.
+
+> With uniform requests over K behaviors, honor rate q and a uniform alternative on error, observing a return favors any compatible request over any incompatible one exactly when q exceeds 1/K. At q = 0.4 the choice reverses between two and three behaviors. These priors are hypothetical.
+
+[usage_evidence/README.md](../usage_evidence/README.md) · [usage_evidence/main.md](../usage_evidence/main.md) · [usage_evidence/migration.md](../usage_evidence/migration.md) · [usage_evidence/matrix.json](../usage_evidence/matrix.json) · [alias_check/README.md](../alias_check/README.md) · [Contents](#s-guide)
+
+---
+
+<a id="s-slot-order"></a>
+
+## S56   Could presentation order mimic a gain?
+
+**Imagine a service whose output changes just once per block of 18 file requests. It can meet both point targets on the actual assignment orders.**
+
+The rule delivers the installation through the listed slot, then the alternative D or neither behavior N. Slots restart in every Edit context. A rule that never changes inside a context has exactly zero gain in both endpoints, even if it differs across contexts.
+
+**Point changes on 40 blocks per order. P and R are preservation and repair in percent.**
+
+| Order | Last S | Then | Mask P | Mask R | Raw P | Raw R | P gain | R gain |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Qwen3 | 13 | D | 70.0 | 30.0 | 75.1 | 25.1 | +5.1 | −4.9 |
+| Granite | 17 | D | 90.0 | 10.0 | 96.2 | 5.2 | +6.2 | −4.8 |
+| Qwen3 | 15 | N | 77.5 | 0.0 | 85.9 | 0.0 | +8.4 | +0.0 |
+| Granite | 15 | N | 77.5 | 0.0 | 86.6 | 0.0 | +9.1 | +0.0 |
+
+These rules were found after inspecting the assignments. The slot number never appears in the message. A service without order information cannot directly apply this rule. The two bottom rows show why absolute repair also matters.
+
+### Choosing a rule before shuffling
+
+Fix k slots for S and deliver D elsewhere. Under independent uniform permutations in each block, the chance of meeting both targets peaks at 5.8158% with k = 7. Convolve the possible pairs of changes over all 40 blocks, weighting each assignment to six scored slots by the number of compatible assignments to the other twelve. This distribution describes a comparator under reshuffling.
+
+### A remedy with six primary positions
+
+In a future schedule put the five Raw histories and one Masked control in their own block. Across n such blocks the smallest possible maximum absolute change on either endpoint by a slot rule is r(6−r)/(5n), where r is n modulo six. Choose distinct rotations of a cycle with working weights Masked, 1, 4, 5, 6, 9, using a new cycle when a group of six is full.
+
+> Each complete cycle cancels the gain in every position. A randomized version can do so for several groupings at once. Blocking cannot protect against arbitrary effects of project and time together.
+
+[order_audit/README.md](../order_audit/README.md) · [order_audit/certificate.tsv](../order_audit/certificate.tsv) · [order_audit/lottery.json](../order_audit/lottery.json) · [registration/ORDER.md](../registration/ORDER.md) · [order_check/verify_slots.py](../order_check/verify_slots.py) · [Contents](#s-guide)
+
+---
+
 <a id="s-independent-owners"></a>
 
-## S55   When is a replication large enough?
+## S57   When is a replication large enough?
 
 **Changing the mix of projects can change the answer even at identical mean effects. Reissuing a prompt supplies no new project.**
 
@@ -1798,7 +1868,7 @@ The fifth column also requires an observed preservation gain of at least five po
 
 <a id="s-uniform-power"></a>
 
-## S56   What if the planning assumptions fail?
+## S58   What if the planning assumptions fail?
 
 **A schedule with 480 independent groups can clear a simulation screen yet permit less than 5% power at another distribution with the same means.**
 

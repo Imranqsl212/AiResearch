@@ -46,13 +46,13 @@ def value(s):
     s = s.replace(r"{\'c}","ć").replace(r'{\"u}',"ü").replace(r"{\'a}","á")
     s = s.replace(r"{\"o}","ö").replace(r"{\'e}","é").replace(r"{\v{s}}","š")
     s = s.replace("{","").replace("}","").replace("--","–").replace(r"\&","&")
-    return unicodedata.normalize("NFC",s)
+    return unicodedata.normalize("NFC",s.replace(r"\_","_"))
 
 
 def references():
     refs = {}
     for p in (ROOT.parent/"astra/related/sources.bib",ROOT/"related/sources.bib",
-              ROOT/"test_sources/sources.bib"):
+              ROOT/"test_sources/sources.bib",ROOT/"usage_evidence/sources.bib"):
         for item in re.finditer(r"^@(\w+)\{([^,\s]+),\n(.*?)^\}",p.read_text(),re.M|re.S):
             kind,key,entry = item.groups()
             fields = {k:value(v) for k,v in re.findall(r"^\s*(\w+) = \{(.*)\},?$",entry,re.M)}

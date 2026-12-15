@@ -156,6 +156,12 @@ Without the parameter name, a tool tried each Boolean or base change and require
 
 To measure the scope of this control, we held out the ten function names. Across the same packages we found 861 other top-level definitions after excluding private-looking names and paths and overload declarations. With only required positional arguments supplied, the tool offered one edit for 60 functions and several for 19. Even among the 125 definitions with Boolean defaults, it supported only 79. These counts measure where the tool can propose a change. We do not know which changes a client would want.
 
+### When a third release fits the example
+
+In the Pydantic case the display for ~XMLParser~ reads ~xml_parser~. Among our two versions it identifies 2.6.4. We later installed the function from 2.8.0 into both pilot revisions. It produced the same display and passed all 71 selected project tests, including the 35 calling it. Its digit rule still made it disagree with 2.6.4 on 11 of the 37 client calls. It also failed 14 calls for 2.5.3. In the later 2.8.1 test file, one of 24 direct cases detects the difference from 2.8.0.
+
+Adding that third behavior can reverse the recommendation. Assume equal priors and a runner that honors a request with probability 0.4 and otherwise chooses uniformly among the remaining behaviors. With two behaviors the display favors 2.5.3 by 0.6 to 0.4. With three the probabilities in release order are 0.30, 0.35 and 0.35. It is worth checking which programs could have run before counting how often a runner complied.
+
 ### When the project and client tests disagree
 
 For an additional control, we inserted each of two published functions into both releases of Django, packaging, Rich and tabulate. We chose short text transformations with unchanged parameter shapes. The other published body failed a selected project test in six of eight installations. Of 42 revision and test pairs, 38 called the function and nine distinguished the implementations. In Rich the only calling test in each release rejects the other version. Preserving every old test would reject the intended migration. Excusing that failure leaves no calling test in this selection. We therefore also checked 37 inputs per project. All 296 typed returns matched expectations, with the two releases differing on 90 of the 148 inputs.

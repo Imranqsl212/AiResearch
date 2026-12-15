@@ -41,3 +41,21 @@ The [certificate](certificate.tsv) includes absolute rates, the stricter margin 
 python3.11 -B -S paper/astra_next/order_audit/audit.py
 python3.11 -B -S paper/astra_next/order_audit/test_audit.py
 ```
+
+## What if the rule had been fixed first?
+
+Independently and uniformly permute all 18 messages within each of the 40 blocks. For this calculation assume ideal permutations, irrespective of the seeded procedure used for the actual logs. Before drawing anything, decide which k slots implement S and assign D elsewhere. The chance of clearing both point targets depends only on k. The largest is **5.8158%**, at k = 7. The maximum with the stricter repair margin is **2.3512%**, at k = 8. The cutoff at 13 in the observed schedule would give a 5.3318% chance if fixed beforehand. The earlier search over realized schedules has no such interpretation. These are probabilities for a constructed comparator. They are neither p-values on model outputs nor the error rate of a confirmation test.
+
+One block has 18 choose k equiprobable sets of presentations assigned S. For the six scored ones write s₁, s₄, s₅, s₆, s₉, m for indicators that each delivers S. The number of sets yielding those indicators is 12 choose (k minus their sum), zero outside the feasible range. Define
+
+    d = s₁ + s₄ + s₅ + s₆ + s₉ − 5m
+    c = 4(s₉ − s₁) + s₆ − s₄
+
+Raw minus Masked preservation and repair numerators are 5d+c and −5d+c, in thousandths after summing over all blocks. Reversing the producer relationship merely permutes the five Raw weights. Convolve the one-block counts 40 times. Sum weights where the preservation numerator is at least 50 and the repair numerator strictly exceeds −50 or −25. Denominators equal (18 choose k) to the 40th power. Replacing S by D negates both numerators and exchanges k with 18−k.
+
+The [exact table](lottery.json) includes integer event counts and denominators. The [calculator](lottery.py) packs coefficients with enough space to prevent carries. [Tests](test_lottery.py) use direct convolution on smaller cases and at both extremes with 40 blocks.
+
+~~~sh
+python3 -I -B -S paper/astra_next/order_audit/lottery.py
+python3 -B -S -m unittest paper.astra_next.order_audit.test_lottery
+~~~

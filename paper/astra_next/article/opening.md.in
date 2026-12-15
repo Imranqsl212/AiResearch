@@ -6,11 +6,11 @@ Abstract. A program can report a run truthfully and still point to the wrong req
 
 ## The maintainer's decision
 
-A sorter just lost a duplicate. Given ~[8, -2, 8]~, the reported output is ~[-2, 8]~. A maintainer has already restored both copies of 8. That repair is right for a customer sorting a list. It breaks the index of a customer who needs one entry per key. Should a coding assistant put the apparent bug back?
+An upgrade of Pydantic changed how a field was named. Under version 2.8.0, ~SomethingV2~ became ~something_v_2~. A caller wanted ~something_v2~ back. The project restored that behavior in 2.8.1 @c(aliasissue,aliasrelease). Now imagine that a support ticket contains only a transcript showing ~something_v_2~. Should a coding assistant put the apparent bug back?
 
-Ask where the example came from. A requirements owner could have supplied an expected answer for the index. A build service could instead have picked one of two programs and faithfully reported what it printed. If the service normally runs the program the customer wants, the output favors the index. If it usually picks the alternative for comparison, exactly the same output favors the list.
+Consider a smaller example. The sorter in @f(decision) returns only one copy of 8. A requirements owner could have supplied that expected answer for an index of unique keys. A build service could instead have picked one of two programs and faithfully reported what it printed. If the service normally runs the program the customer wants, the output favors the index. If it usually picks the alternative for comparison, exactly the same output favors a sorted list with both copies of 8.
 
-@f(decision) makes this distinction testable. In both histories the same input, installed program and display reach the assistant. Even the number of A and B labels stays fixed. Swapping two letters in the service record moves the probability that the customer needs an index from 40% to 60%. With a choice between ready programs, a maintainer minimizing the chance of error should reverse the decision. With a risky edit or a cheap way to ask, the decision can differ.
+In both histories the same input, installed program and display reach the assistant. Even the number of A and B labels stays fixed. Swapping two letters in the service record moves the probability that the customer needs an index from 40% to 60%. With a choice between ready programs, a maintainer minimizing the chance of error should reverse the decision. With a risky edit or a cheap way to ask, the decision can differ.
 
 !figure decision
 

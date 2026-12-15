@@ -257,6 +257,7 @@ def reissued(verbose=False):
 
 def power(verbose=False):
     """Keep the synthetic design separate from its calibration on completed projects."""
+    child('order_audit.lottery',verbose=verbose)
     child('planning.power','--check',verbose=verbose)
     with tempfile.TemporaryDirectory() as tmp:
         report,table = Path(tmp)/'sealed.json',Path(tmp)/'sealed.md'
