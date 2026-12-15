@@ -4,6 +4,9 @@ authority.test_authority
 balanced_history.test_schedules
 balanced_history.test_study
 clarify.test_query
+consistency_aux.test_consistency
+consistency_edit.test_agreement
+consistency_other.test_compare
 crossed.test_crossed
 decision.test_decision
 deploy.test_rules
@@ -20,6 +23,8 @@ lab.test_lab
 module_scope.test_modules
 planning.test_power
 priors.test_priors
+query_audit.test_bound
+query_value.test_rules
 recount_aux.test_recount
 recount_edges.test_recount
 recount_other.test_archives
@@ -33,5 +38,6 @@ suite_strength.test_suite_strength
 test_panel
 test_screen
 test_session
+ticket_audit.test_audit
 transfer.test_transfer
 usage.test_usage

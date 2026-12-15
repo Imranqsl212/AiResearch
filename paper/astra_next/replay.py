@@ -1,10 +1,12 @@
 """Reproduce registered requests and recorded outcomes locally. No live model path."""
 import argparse
+import gzip
 import json
 import os
 from pathlib import Path
 import subprocess
 import sys
+import tempfile
 from time import monotonic
 
 from .record import ROOT, RUNS, check
@@ -84,12 +86,20 @@ def article(verbose=False):
     child('article.compose',*flags,verbose=verbose)
 
 
+def ledger(name,flags,report,rows,verbose=False):
+    """Reproduce trial-level ledgers outside the distributed copy."""
+    with tempfile.TemporaryDirectory() as tmp:
+        path = Path(tmp)/'rows.jsonl.gz'
+        data = child(name,*flags,'--ledger',path,script=name.endswith('.py'),verbose=verbose)
+        check(gzip.decompress(path.read_bytes())==gzip.decompress((ROOT/rows).read_bytes()),
+              'independent ledger changed '+rows)
+    check(json.loads(data)==json.loads((ROOT/report).read_bytes()),'independent count changed '+report)
+
+
 def calibration(verbose=False):
     for name in ('calibration_score','screen_score'):
         child(name,verbose=verbose)
-    alternate = child('recount_edges','--screens',verbose=verbose)
-    check(json.loads(alternate)==json.loads((ROOT/'recount_edges/screens.json').read_bytes()),
-          'independent technical screen counts')
+    ledger('recount_edges',('--screens',),'recount_edges/screens.json','recount_edges/screens.jsonl.gz',verbose)
     child('integrity.agreement','--screens',verbose=verbose)
 
 
@@ -105,6 +115,7 @@ def plans(verbose=False):
     child('upstream/verify.py','--check',script=True,verbose=verbose)
     child('independent/verify.py','--check',script=True,verbose=verbose)
     child('human/review.py','--check',script=True,verbose=verbose)
+    child('query_audit/verify.py',script=True,verbose=verbose)
     child('recount_panel/recount.py','--plans-only',script=True,verbose=verbose)
     child('recount_transfer/recount.py','--plans-only',script=True,verbose=verbose)
     for name in ('recount_aux','recount_other','recount_edges'):
@@ -142,11 +153,18 @@ def results(verbose=False):
         ('sensitivity',('paper/astra_next/transfer/results.json','--json'),'sensitivity/results.json'),
         ('sensitivity.exposure',('--json',),'sensitivity/subsets.json'),
         ('recount_aux',('--sealed',),'recount_aux/results.json'),
-        ('recount_other',('--sealed',),'recount_other/results.json'),
-        ('recount_transfer/recount.py',(),'recount_transfer/counts.json')]
+        ('recount_other',('--sealed',),'recount_other/results.json')]
     for name,flags,output in checks:
         content = child(name,*flags,script=name.endswith('.py'),verbose=verbose)
         check(json.loads(content)==json.loads((ROOT/output).read_bytes()),'independent replay drift '+name)
+    ledger('recount_transfer/recount.py',(),'recount_transfer/counts.json','recount_transfer/ledger.jsonl.gz',verbose)
+    ledger('recount_edges',('--modules',),'recount_edges/modules.json','recount_edges/modules.jsonl.gz',verbose)
+    for study in ('transfer','modules'):
+        child('consistency_edit',study,'--check',ROOT/('consistency_edit/'+study+'.json'),verbose=verbose)
+    child('consistency_aux',verbose=verbose)
+    child('ticket_audit',verbose=verbose)
+    child('consistency_other','--compare',ROOT/'consistency_other/results.json',verbose=verbose)
+    child('query_value.study',verbose=verbose)
     article(verbose)
 
 
