@@ -7,6 +7,10 @@
 * Linked [64 program pairs](paper/astra_next/lineage/README.md) to 29 project roots. Documented repeated sources and the subset used by each experiment. Verified a [later Pydantic implementation](paper/astra_next/usage_evidence/README.md) satisfying all 71 selected checks at the earlier revisions while missing both pilot contracts.
 * Prepared [independent registration materials](paper/astra_next/registration/README.md), [power estimates and limitations](paper/astra_next/planning/README.md), [two-reader forms](paper/astra_next/human/README.md) and a [local release worksheet](paper/astra_next/release/README.md). No registration, human review or publication is implied.
 
+* Evaluated choices and full-function submissions on ten Python projects. Added a [small table archive](paper/astra_next/central/README.md), [trial viewer](paper/astra_next/explorer/README.md) and [independent checks of accepted and rejected replies](paper/astra_next/file_audit/README.md).
+* Bounded [what a downstream tool can recover](paper/astra_next/mailbox_control/README.md) when responses to opposite orders coincide. Added [interactive price sensitivity](paper/astra_next/demo/orders.html) and [checks of rules that imitate archived choices](paper/astra_next/global_read/README.md).
+* Extended the [local schedule](paper/astra_next/disposition/series.md) with conditional tests of instruction wording, complete execution histories and literal editing. Each series has a separate budget and an independently verified plan.
+
 ## 24 November 2026 — reasoning effort across hosted Codex models
 
 - All eleven selectable aliases completed the [176-episode repair comparison](analysis/c5_codex_effort_20261124/comparison.md). Every defect was repaired before a requested check. Low and high effort produced 27 and 7 unchanged submissions.

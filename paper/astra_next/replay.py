@@ -322,6 +322,7 @@ def results(verbose=False):
     child('file_audit.recover',verbose=verbose)
     child('mailbox_control.study',verbose=verbose)
     child('mailbox_control.prices',verbose=verbose)
+    child('demo.orders',verbose=verbose)
     if states["modules"] == "complete":
         child('module_scope.score',verbose=verbose)
         ledger('recount_edges',('--modules',),'recount_edges/modules.json','recount_edges/modules.jsonl.gz',verbose)

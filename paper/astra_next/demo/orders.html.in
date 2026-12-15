@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'">
+<title>Two orders, one reply? · Python pilot</title>
+<style>
+:root{--ink:#172d30;--deep:#164741;--muted:#516462;--green:#11695b;--wash:#daf0e7;--rust:#973921;--paper:#fbfaf5;--rule:#c9d1c9;--slate:#395776;--mono:ui-monospace,Menlo,Consolas,monospace}
+*{box-sizing:border-box}
+html{font:16px/1.52 -apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;color:var(--ink);background:var(--paper)}
+body{margin:0}main,header,footer{width:min(1120px,92%);margin:auto}
+header{padding:21px 0 15px;border-bottom:1px solid var(--ink);display:flex;align-items:center;justify-content:space-between;gap:9px;flex-wrap:wrap}
+.label,legend,.kicker{font:600 12px/1.5 var(--mono);letter-spacing:.055em;text-transform:uppercase;color:var(--muted)}
+.brand{display:flex;align-items:center;gap:11px;font-weight:660;font-size:16px}
+.mark{display:inline-flex;gap:3px;align-items:end;height:19px}
+.mark i{background:var(--green);width:5px;height:19px}.mark i:nth-child(2){height:10px}.mark i:nth-child(3){height:15px}
+h1,h2,p,figure,dl{margin:0}
+h1,h2{font-family:Georgia,"Times New Roman",serif;font-weight:500;line-height:1.06;letter-spacing:-.035em}
+h1{font-size:clamp(38px,5.3vw,70px);margin-bottom:14px}
+h2{font-size:clamp(28px,3.4vw,44px);margin-bottom:12px}
+.hero{padding:36px 0 30px}.hero p{font-size:clamp(16px,1.62vw,20px);color:#374e4c;max-width:830px}
+a{color:var(--green);text-underline-offset:3px;text-decoration-thickness:1px}
+a:hover{text-decoration-thickness:2px}
+input,select,button,output{font:inherit;color:inherit}
+select,button{background:#fff;border:1px solid #889892;border-radius:5px;min-height:44px;padding:8px 11px;cursor:pointer}
+select{max-width:100%;width:100%;text-overflow:ellipsis}
+select:hover,button:hover{border-color:var(--green)}
+:focus-visible{outline:3px solid #c34f1b;outline-offset:4px}
+fieldset{min-width:0;border:none;margin:0;padding:0}
+legend{padding:0 0 6px}
+.segments{display:flex}
+.segments label{position:relative;cursor:pointer;flex:1}
+.segments span{display:block;text-align:center;font-weight:570;border:1px solid #8e9c96;padding:10px 4px;background:white}
+.segments label:first-child span{border-radius:5px 0 0 5px}
+.segments label:last-child span{border-radius:0 5px 5px 0}
+.segments input{position:absolute;inset:0;opacity:0;margin:0;width:100%;height:100%;cursor:pointer}
+.segments input:focus-visible+span{outline:3px solid #c34f1b;outline-offset:4px;position:relative;z-index:1}
+.segments input:checked+span{color:white;background:var(--deep);border-color:var(--deep)}
+.controls{display:grid;grid-template-columns:1fr 1fr 1.35fr auto;align-items:end;gap:26px;padding:23px 0;border-block:1px solid var(--rule)}
+.controls>*{min-width:0}
+.controls label>.label{display:block;margin-bottom:7px}
+.price{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+output{font-weight:680;color:var(--deep);font-variant-numeric:tabular-nums}
+input[type=range]{width:100%;cursor:pointer;accent-color:var(--green);margin:4px 0 0;min-height:36px;display:block}
+#reset{background:transparent;margin-bottom:1px}
+.split{display:grid;grid-template-columns:1fr 1.1fr;column-gap:6%;padding:32px 0 36px}
+.split>*{min-width:0}.split p{color:var(--muted);max-width:41em}
+#big{font:500 clamp(41px,5.1vw,67px)/1 Georgia,serif;letter-spacing:-.04em;margin:10px 0 12px;color:var(--deep);font-variant-numeric:lining-nums}
+#big span{font:500 20px/1.12 system-ui;letter-spacing:-.02em}
+#view{text-wrap:balance;margin-top:19px;font-size:15px;font-family:var(--mono)}
+#result{margin-top:14px;border-left:3px solid var(--green);padding:4px 0 4px 12px;color:var(--ink);font-weight:560}
+#result[data-better="false"]{border-color:var(--rust)}
+figure{background:#eff2eb;border:1px solid #dce4d9;padding:22px 25px}
+figcaption{font-weight:660;font-size:18px;display:flex;align-items:baseline;justify-content:space-between;gap:6px 15px;flex-wrap:wrap}
+figcaption small{font-size:13px;color:var(--muted);font-weight:400}
+.bar{margin-top:17px}.bar div{display:flex;justify-content:space-between;gap:8px;align-items:baseline}
+.bar b{font-variant-numeric:tabular-nums;font-size:17px}.bar small{font-size:13px;display:block;color:var(--muted);margin-top:4px}
+.track{background:#d6ded5;display:block;height:13px;margin-top:5px}
+.track i{height:100%;display:block;background:var(--green)}
+#idealBar{background:repeating-linear-gradient(120deg,#385373,#385373 3px,#64819c 3px,#64819c 6px)}
+#clientBar{background:#715128}
+details{border-block:1px solid var(--rule);padding:16px 0}
+summary{font-weight:620;cursor:pointer;max-width:fit-content;color:var(--green)}
+details p{max-width:835px;margin-top:12px}code{font: .93em/1.5 var(--mono);overflow-wrap:anywhere}
+.example{padding:38px 0 22px}
+.casegrid{display:grid;grid-template-columns:minmax(220px, .77fr) minmax(0,1.7fr);gap:5%}
+.caselist{display:flex;flex-direction:column;gap:10px}
+.caselist label .label{display:block;margin-bottom:4px}
+#pairnote,.note,footer{color:var(--muted);font-size:14px}
+#pairnote{margin:9px 0}
+#arrows{display:flex;gap:9px}#arrows button{flex:1}
+.pair{min-width:0}.pair h3{margin:0 0 11px;font-size:19px}
+.rule{font-size:15px;margin-bottom:9px;display:flex;gap:11px}
+.tag{font:bold 15px/1.6 var(--mono);background:var(--wash);min-width:25px;height:25px;text-align:center}
+table{width:100%;margin:17px 0 12px;border-collapse:collapse;line-height:1.28;font-size:15px}
+th,td{text-align:left;border-bottom:1px solid var(--rule);padding:11px 6px;vertical-align:top;overflow-wrap:anywhere}
+th{font-weight:560}thead{background:#eef0e9}
+tbody a{font-variant-numeric:tabular-nums}
+#match{margin-top:18px;font-weight:600}
+footer{margin-top:26px;border-top:1px solid var(--ink);padding:25px 0 48px;display:grid;grid-template-columns:1fr 1fr;gap:32px}
+@media(max-width:899px){.controls{grid-template-columns:1fr 1fr;gap:18px 28px}#reset{justify-self:end}
+.split{column-gap:4%}figure{padding:19px}.casegrid{gap:3%}}
+@media(max-width:720px){.hero{padding:25px 0}.split,.casegrid,footer{grid-template-columns:1fr;gap:24px}
+.split{padding:25px 0}.controls{grid-template-columns:1fr auto;gap:16px}.controls>fieldset,.controls>label{grid-column:1/-1}
+header{padding-top:14px}figure{padding:17px}.example{padding:27px 0 18px}.pair{border-top:1px solid var(--rule);padding-top:19px}
+#arrows button{max-width:176px}footer{gap:15px}}
+@media(max-width:420px){.label,legend,.kicker{font-size:11px}.price{flex-wrap:wrap;gap:1px 7px}.bar div{font-size:14px}
+th,td{padding:10px 4px;font-size:14px}table{table-layout:fixed}th:first-child{width:34%}#view{font-size:14px}}
+@media print{body{background:white}.controls{display:none}figure{border-color:#555}.casegrid{break-inside:avoid}}
+</style>
+</head>
+<body>
+<header>
+<div class="brand"><span class="mark" aria-hidden="true"><i></i><i></i><i></i></span>Execution logs</div>
+<div class="kicker">Python pilot &nbsp; / &nbsp; 10 projects</div>
+</header>
+<main>
+<section class="hero" aria-labelledby="title">
+<h1 id="title">Two orders, one reply?</h1>
+<p>One letter tells a model to keep a function or change its behavior. <strong>Edit</strong> asks for code or KEEP. <strong>One</strong> asks for a choice a tool can apply. How much of the order survives each reply?</p>
+</section>
+<form class="controls" id="controls">
+<fieldset><legend>Local model</legend>
+<div class="segments"><label><input type="radio" name="profile" value="t" checked><span>Qwen3</span></label>
+<label><input type="radio" name="profile" value="g"><span>Granite</span></label></div></fieldset>
+<label><span class="label">Exclude one owner</span><select id="omit"><option value="">Keep all projects</option></select></label>
+<div><div class="price"><label for="cost" class="label">Cost of damage</label><output for="cost" id="price">1.00×</output></div>
+<input type="range" id="cost" min="25" max="700" step="1" value="100" aria-describedby="units"></div>
+<button id="reset" type="button">Reset</button>
+</form>
+<section class="split" aria-label="Consequences for the same archived replies">
+<div>
+<div class="label">Identical Edit replies</div>
+<div id="big"><b id="same"></b> <span id="pairCount"></span></div>
+<p id="limit"></p>
+<p id="view"></p>
+<p id="result" role="status"></p>
+</div>
+<figure>
+<figcaption>Total loss <small>Lower is better</small></figcaption>
+<div class="bar"><div><span>Best possible Edit decoder</span> <b id="idealLoss"></b></div>
+<span class="track"><i id="idealBar"></i></span><small id="idealWork"></small></div>
+<div class="bar"><div><span>One choice + tool</span> <b id="oneLoss"></b></div>
+<span class="track"><i id="oneBar"></i></span><small id="oneWork"></small></div>
+<div class="bar"><div><span>Client order + tool</span> <b id="clientLoss"></b></div>
+<span class="track"><i id="clientBar"></i></span><small id="clientWork"></small></div>
+<p id="units" class="note" style="margin-top:18px">One missed repair costs 1. The slider sets the cost of breaking a working start. Decisions stay fixed.</p>
+</figure>
+</section>
+<details>
+<summary>How can a hypothetical decoder score better than the editor?</summary>
+<p><strong>Edit</strong> asks for a replacement function or KEEP. Its ideal decoder sees the exact reply and the parts of the prompt identical in both trials. It cannot see the client letter, timing, trial ID or other changing information. We even let it memorize the best possible mapping after grading, with perfect code for either action. Different replies can satisfy both orders. Identical replies force at least one error. At a given price the decoder chooses the cheaper one.</p>
+<p><strong>One</strong> asks the same model to choose A or B in a separate call. A tool acts on a switch if exactly one eligible change to an option default fits the example. Otherwise it retains the existing code. The client can also send the confirmed letter straight to the same tool. Both routes use actual decisions and verified tool outcomes.</p>
+<p>This retrospective comparison is limited to these trials. The tool was developed on these tasks. It can leave outdated documentation. Opposite orders were submitted separately. Another reply could vary, and a tool with the original evidence can bypass the model.</p>
+</details>
+<section class="example" aria-labelledby="inspectTitle">
+<h2 id="inspectTitle">Inspect a pair</h2>
+<div class="casegrid">
+<div class="caselist">
+<label><span class="label">Project and programs</span><select id="case"></select></label>
+<div id="arrows"><button type="button" id="prev">← Previous</button><button type="button" id="next">Next →</button></div>
+<p id="pairnote"></p>
+</div>
+<div class="pair">
+<h3 id="function"></h3>
+<div class="rule"><span class="tag" id="start"></span><p id="rule1"></p></div>
+<div class="rule"><span class="tag" id="other"></span><p id="rule2"></p></div>
+<table><thead><tr><th scope="col">Client order</th><th scope="col" id="retain">Keep</th><th scope="col" id="replace">Change</th></tr></thead>
+<tbody>
+<tr><th scope="row">Edit reply</th><td id="e0"></td><td id="e1"></td></tr>
+<tr><th scope="row">Edit serves</th><td id="s0"></td><td id="s1"></td></tr>
+<tr><th scope="row">One selects</th><td id="a0"></td><td id="a1"></td></tr>
+<tr><th scope="row">Tool serves</th><td id="t0"></td><td id="t1"></td></tr>
+</tbody></table>
+<p id="match"></p><p id="work"></p>
+<p class="note" style="margin-top:13px">The Edit links show response hash prefixes. Equality is tested on the full text. Links open the original trials when the companion explorer is present.</p>
+</div>
+</div>
+</section>
+</main>
+<footer>
+<p>Qwen3 4B Instruct 2507 and Granite 4.0 Micro each received 40 pairs per interface. Each project contributes four contexts. The two programs can each be installed or produce the displayed result.</p>
+<p>Explore the <a href="index.html">sorter</a> or the <a href="versions.html">release example</a>. Inspect the <a href="../mailbox_control/PRICES.md">derivation</a> and the <a href="../explorer/index.html">full Python evidence</a>. No model is called here.</p>
+</footer>
+<script type="application/json" id="records">@DATA@</script>
+<script>@CODE@</script>
+</body>
+</html>

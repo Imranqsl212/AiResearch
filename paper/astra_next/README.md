@@ -2,7 +2,7 @@
 
 A run can show the true result of the wrong program. Should an assistant follow it, change working code or ask the client?
 
-In a controlled test on four programming tasks, three local model profiles chose the lower-risk program **480, 487 and 482 times out of 960**. A choice that ignores the changing history scores 480. Those similar totals can hide opposite changes on individual prompts. Replacing Qwen3's code with explicit input–output pairs improved 97 of 960 decisions and spoiled 98.
+In a ten-project Python pilot, Qwen3 selected the requested change on 22 of 40 explicit change orders. Granite did so on 9 of 40. Asked for a full replacement function, **both delivered 0 of 40 repairs** under paired client and project tests. Strict preservation on 40 opposite orders was 28 for Qwen3 and 32 for Granite. This concerns two local profiles and one set of instructions. [Check every answer](explorer/index.html) and the [independent grades](file_audit/README.md).
 
 ![A sorter can preserve or remove the second 8. An exchange of two log entries changes the preferred answer.](article/figures/decision.png)
 
@@ -18,14 +18,22 @@ This checks the two interface screens and regenerates the article and supplement
 
 ## Choose a route
 
-The [index of all planned collections](disposition/series.md) distinguishes a scheduled assignment from a measured response. The [producer identity study](identity/README.md) tests when a version label adds information to a displayed result.
+The [study schedule](disposition/series.md) separates planned work from measured responses. The [decision experiment](readout/panel.md) compares three profiles on a different question. Each made 960 choices on near-tie code histories. Coder, Granite and Qwen3 chose the lower-risk program 480, 487 and 482 times. A fixed answer scores 480. Qwen3 improved on 97 assignments and lost on 98 when shown explicit input–output pairs in place of the programs.
+
+### Where did the client order go?
+
+The two explicit orders differed in one character. In 36/40 Qwen3 pairs and 40/40 Granite pairs the full-function reply repeated exactly. An implementer given the fixed prompt context and reply alone can get at most 44/80 and 40/80 right on these texts. The [reply analysis](mailbox_control/README.md) compares this ceiling with a separate decision passed to an unambiguous default change. The [interactive comparison](demo/orders.html) links both orders to each Edit reply and mode choice. The [price analysis](mailbox_control/PRICES.md) shows when the comparison reverses.
+
+![Preservations, repairs and the in-sample limit from identical answers. Giving the original order to the tool directly bypasses this limit.](article/figures/handoff.png)
+
+### Routes through the evidence
 
 | Goal | Where to start | What to check |
 |---|---|---|
 | Decide whether to trust an example | [Worked costs](fieldguide/developer.md) and [demo](demo/README.md) | Leave the sorter and display alone. Try four matches, six matches and a cheap question. |
 | Recalculate a paper result | [Claim register](claims/README.md), [display index](article/index.json) and [data dictionary](DATA.md) | Each registered measurement names the unit, denominator, source records and verification command. |
 | Understand the original comparison | [Historical review](../astra/REVIEW.md), [rematching](anchors/README.md), [audit from the prompts](anchor_audit/README.md) and [joint bounds](slot_audit/README.md) | Holding the request fixed can change what is printed. Holding the display fixed can change the request. |
-| Reproduce the local decisions | [Panel design](PANEL.md), [results](readout/panel.md) and [independent reconstruction](recount_panel/README.md) | The headline uses one of three test views. Each profile supplied 3,680 responses including diagnostic and repeat questions. |
+| Reproduce the local decisions | [Panel design](PANEL.md), [results](readout/panel.md) and [independent reconstruction](recount_panel/README.md) | The 960 near-tie decisions use one of three test views. Each profile supplied 3,680 responses including diagnostic and repeat questions. |
 | Check if a trace can settle the decision | [Opposite requests](card_law/README.md), [card checks](card_check/README.md) and [shared clarification costs](coupled_check/README.md) | Allow a card to execute a constant version and keep the exact producer marginal fair. See which counterfactual tests can restore a strict preference. |
 | Evaluate returned code | [Transfer protocol](transfer/README.md), [hidden calls](independent/README.md), [test sources](trees/README.md) and [independent grading](recount_transfer/README.md) | The [trial viewer](explorer/README.md) links an answer to the exact question and test outcomes. A submitted function can satisfy neither behavior. |
 | Ask which failures a test misses | [Option changes](mechanical/README.md), [other functions](option_census/README.md), [documentation](doc_examples/README.md) and [version discrimination](version_space/README.md) | A literal change can pass a behavior test but leave a stale example or break a recursive call. |
@@ -49,6 +57,8 @@ The [decision derivations](decision/README.md) specify priors, asymmetric costs,
 | What changes when only the source changes? | [Runner and layout crossing](crossed/PROTOCOL.md), [mandatory fictional constraints](authority/PROTOCOL.md), [historical format comparison](bridge/README.md) |
 | Do probabilities help? | [Forecasts](forecast/README.md), [cost thresholds](forecast_value/README.md), [priors, losses and missing history](priors/PROTOCOL.md) |
 | Does a change order work? | [Decomposition](attribution/README.md), [placement of correct deliveries](alignment/README.md), [public checks](deploy/README.md), [veto limits](policy_frontier/README.md), [project reweighting](sensitivity/README.md) |
+| Does wording or patch size matter? | [Editing instructions](wording/PROTOCOL.md), [minimal literal edits](compact_design/README.md), [compact response plans](compact/README.md) and [independent check](compact_check/README.md) |
+| Does a rule predict new histories? | [Two fitted rules](global_read/README.md), [complete histories](full_rows/README.md) and [independent reader](rows_check/README.md) |
 | What does asking buy? | [Clarification](clarify/README.md), [answer verification](ticket_audit/README.md), [question value with imperfect edits](query_value/README.md) |
 | How far do the cases travel? | [Python releases](upstream/README.md), [complete modules](module_scope/README.md), [four migration pairs](migrations/PROTOCOL.md), [independent migration examples](compat_checks/README.md), [JavaScript edits](js_transfer/README.md), [Go and Java adapters](cases/go_java/README.md) |
 

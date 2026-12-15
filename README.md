@@ -1,8 +1,8 @@
 # When Should a Model Put the Bug Back?
 
-A log shows a sorter dropping the second copy of 8. Should an assistant change the code? The answer depends on who selected the program, what the client asked for and how costly a failed edit would be.
+A run drops the second copy of 8. The installed sorter keeps both. Should a code assistant change it? A truthful example can come from a program the client never asked for.
 
-On four short programming tasks, three local model profiles chose the lower-risk program on **480, 487 and 482 of 960 decisions**. Ignoring the changing history scores 480. On Qwen3, replacing code with known outputs corrected 97 decisions and spoiled 98. These counts measure choices under a specified rule for selecting executions.
+In a pilot on ten Python projects, a client explicitly requested a change in 40 cases per profile. Given the installed function and two contracts, Qwen3 selected the requested change in **22/40** cases and Granite in **9/40**. Asked instead to return a replacement function, each delivered **0/40** repairs that passed the client and project checks. These counts concern one-turn requests with the original editing instructions. [Inspect the assignments](paper/astra_next/explorer/index.html) or [check the grades](paper/astra_next/file_audit/README.md).
 
 ![A sorter keeps two copies of 8 or just one. Changing two letters in the log while keeping the output fixed reverses the preferred decision.](paper/astra_next/article/figures/decision.png)
 
@@ -16,7 +16,15 @@ With Python 3.11 or newer, run the short, offline check from the checkout root.
 python3 -B -S -m paper.astra_next.replay --quick
 ~~~
 
-The quick check exercises the response controls and regenerates manuscript data in memory. Omit `--quick` to check the completed study against response and grading records in a full edition. Both modes work without accounts, models or network access. A fresh execution of proposed edits requires a separate environment.
+The quick check exercises the response controls and regenerates the manuscript data in memory. To reproduce the central Python table alone, download the [small ZIP](paper/astra_next/output/replication/table.zip) and run `python3 -I -B -S table.zip --all --projects` from its folder. This checks arithmetic on 4,320 grades. The [full replay](paper/astra_next/README.md#offline-checks) also verifies the recorded responses and test outcomes. Both paths work without accounts or model access.
+
+## What happens between the request and the code?
+
+Each of 40 pairs changes just one character of a binding client order. The complete replacement reply was identical in 36 Qwen3 pairs and all 40 Granite pairs. A downstream service seeing only the reply and fixed context cannot satisfy both orders in an identical pair. Even an ideal implementation is limited to **44/80** and **40/80** successes on these texts. Passing the separately solicited choice to a default-changing tool achieved **50/80** and **45/80**. Passing the original letter directly achieved **70/80**. In the [interactive comparison](paper/astra_next/demo/orders.html), change the cost of breaking working code or omit a project owner. This [post hoc comparison](paper/astra_next/mailbox_control/README.md) depends on [costs and project mix](paper/astra_next/mailbox_control/PRICES.md).
+
+![Preservation and repair counts on explicit orders. The shaded region bounds what can be recovered from the original Edit replies and fixed context.](paper/astra_next/article/figures/handoff.png)
+
+With the request hidden, the tool with a separate choice ties or falls short of that reply bound on raw logs. A [four-task experiment](paper/astra_next/readout/panel.md) tests selection close to a tie. Coder, Granite and Qwen3 chose the lower-risk program on 480, 487 and 482 of 960 decisions. Ignoring the changing history scores 480. Replacing code by the corresponding outputs corrected 97 Qwen3 decisions and spoiled 98.
 
 ## Try it or check a result
 

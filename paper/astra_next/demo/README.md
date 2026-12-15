@@ -66,3 +66,18 @@ python3 -B -S -m paper.astra_next.demo.releases
 node paper/astra_next/demo/check_versions.cjs
 node paper/astra_next/demo/test_versions.cjs
 ~~~
+
+## Two orders, one reply?
+
+Open [orders.html](orders.html) locally. A price of one values a broken working start and a missed repair equally. At two, Qwen3 plus a tool ties the best possible decoder of the original Edit text. For Granite the corresponding upper boundary is six. Omit an owner to remove all its project contexts and recompute the comparison. Reset restores Qwen3, all owners and unit costs.
+
+Each pair changes one client letter. The initial illustration is the first context where the Edit reply repeats and the actual One decision with the tool serves both orders. Browse all 40 pairs per profile, including the two Qwen3 cases where the reverse distinction occurs. The select box names the project, the installed mode and the mode that produced the example. The two eight-character prefixes summarize SHA-256 hashes of exact Edit replies. Following an underlined link opens the [trial explorer](../explorer/index.html) at the individual answer. Keep the two directories together for these links.
+
+The [cost derivation](../mailbox_control/PRICES.md) specifies the decoder's information. The first bar is an attainable limit from retrospective lookup with perfect implementation. The other bars price recorded decisions and [tested tool outcomes](../mechanical/README.md). No price is sent to a respondent. The values use integer hundredths. Lower bars mean smaller total loss within a setting.
+
+~~~sh
+python3 -B -S -m paper.astra_next.demo.orders
+node paper/astra_next/demo/check_orders.cjs
+~~~
+
+The first command rechecks data, source and the generated page. The Node check evaluates 676 prices in each of ten owner settings for each profile, 13,520 comparisons, and verifies 320 individual answer links. The optional [browser check](test_orders.cjs) uses Playwright and a local Chromium browser.
