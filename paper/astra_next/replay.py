@@ -187,6 +187,8 @@ def plans(verbose=False):
     child('wording_audit.audit',verbose=verbose)
     child('full_rows.usage','--plans',verbose=verbose)
     child('rows_check','--plans',verbose=verbose)
+    child('compact_design.feasible',verbose=verbose)
+    child('compact.usage','--plans',verbose=verbose)
     child('identity.reconcile',verbose=verbose)
     child('identity.price',verbose=verbose)
     child('identity_audit/check.py',script=True,verbose=verbose)
@@ -276,7 +278,7 @@ def power(verbose=False):
 
 
 def results(verbose=False):
-    from .full_rows.usage import gate
+    from .compact.usage import gate
     states, _ = gate()
     print('Audited conditional studies',states,flush=True)
     calibration(verbose)
@@ -358,6 +360,8 @@ def results(verbose=False):
         child('rows_check','--sealed',verbose=verbose)
         child('full_rows.shape',verbose=verbose)
         child('full_rows/verify_shape.py',script=True,verbose=verbose)
+    if states['compact'] != 'absent':
+        child('compact.score',verbose=verbose)
     article(verbose)
 
 

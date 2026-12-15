@@ -146,7 +146,7 @@ def study(label,preview):
         top = rel.parts[0]
         if top in OMIT or (top=='output' and rel.parts[1]!='pdf'):
             continue
-        if top in ('bridge','reissue','migrations','pivots','identity','wording','full_rows') and rel.parts[1]=='rosters' and rel.name=='events.jsonl':
+        if top in ('bridge','reissue','migrations','pivots','identity','wording','full_rows','compact') and rel.parts[1]=='rosters' and rel.name=='events.jsonl':
             continue
         if top=='runs' and len(rel.parts)>2 and rel.parts[2] not in (
                 'plan.jsonl.gz','freeze.json','events.jsonl.gz','seal.json'):
@@ -182,7 +182,9 @@ def study(label,preview):
     from ..pivots.usage import PATHS
     from ..identity.usage import PATHS as IDENTITY_PATHS
     from ..wording.usage import PATHS as WORDING_PATHS
-    from ..full_rows.usage import PATHS as ROWS_PATHS, gate
+    from ..full_rows.usage import PATHS as ROWS_PATHS
+    from ..compact.usage import PATHS as COMPACT_PATHS, gate
+    check(all(FOLDER+'/'+p in included for p in COMPACT_PATHS),'missing compact roster')
     check(all(FOLDER+'/'+p in included for p in ROWS_PATHS),'missing complete history roster')
     check(all(FOLDER+'/'+p in included for p in PATHS),'missing interaction roster')
     check(all(FOLDER+'/'+p in included for p in IDENTITY_PATHS),'missing identity roster')
