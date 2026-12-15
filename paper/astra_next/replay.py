@@ -160,6 +160,8 @@ def plans(verbose=False):
     child('pivots.length',verbose=verbose)
     child('pivots.menu',verbose=verbose)
     child('pivot_audit/design.py',script=True,verbose=verbose)
+    child('pivot_audit/batch.py',script=True,verbose=verbose)
+    child('pivot_audit/bpe.py','--self-test',script=True,verbose=verbose)
     child('eight_min/witness.py',script=True,verbose=verbose)
     child('eight_audit/certificate.py',script=True,verbose=verbose)
     child('option_review.review','--check',verbose=verbose)

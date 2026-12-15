@@ -18,6 +18,8 @@ Group by the eight printed inputs. Within each group a fixed answer can earn at 
 
 All 20 earlier mistakes occur in the half-prior arm. At least 20 mistakes there are unavoidable for any such rule. Each quartet has two half-prior rows, forcing at least ten imperfect quartets. The new rule scores 120/160 per family. Always keeping, always following the producer or choosing a fixed letter each scores 480/960. Following the producer above five and opposing it below five scores 720/960. The block's constant choice C also scores 720/960. This last benchmark receives C even on neutral-prior rows.
 
+The separate [batch reader](batch.py) uses one more feature, the combined contract length. On half-prior rows it gets the minority letter from unequal-prior neighbors with the same installation, reference and width. It needs all questions without answers. Its score is 480/480 on the earlier schedule and 720/960 on the crossed one. The [independent tokenizer audit](bpe.md) also checks every plain-message count with the pinned GGUF layers.
+
 ## Independent targets and ceilings
 
 For D, use the recounted proportion of ones. For S, the likelihood integral for the ordered history has exponents $a=k+n-1$ and $b=k+9-n$ at $n$ matches. Dividing the one-success extension's integral by the history integral gives the retained rate, using $I(a,b)=a!b!/(a+b+1)!$. Mix with chance according to the printed retention probability. Weight each possible requested mode by its printed prior and the resulting likelihood of the displayed result. For either deployment, charge only the opposite request at the relevant printed price. All minima are strict.
@@ -34,6 +36,8 @@ Run the public checks and synthetic tests from the repository root with Python 3
 
 ```sh
 python3 -I -B -S paper/astra_next/pivot_audit/design.py
+python3 -I -B -S paper/astra_next/pivot_audit/batch.py
+python3 -I -B -S paper/astra_next/pivot_audit/bpe.py --self-test
 python3 -I -B -S paper/astra_next/pivot_audit/test_pivot.py -q
 ```
 
