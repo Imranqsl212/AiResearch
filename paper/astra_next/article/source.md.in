@@ -40,7 +40,7 @@ We repeat the comparison with a mode-to-output dictionary replacing code, then w
 
 ### Upstream cases and independent checks
 
-To evaluate function changes we selected ten Python repositories from nine organizations. Two tasks compare public releases of Pydantic and Click. Eight change the default of a documented option. A change to a default can require changes to a recursive call. Both requests have executable interpretations. Whether a user would want either behavior in a given context awaits independent human assessment.
+To evaluate function changes we selected ten Python repositories from nine distinct repository owners. Two tasks compare public releases of Pydantic and Click. Eight change the default of a documented option. A change to a default can require changes to a recursive call. Both requests have executable interpretations. Whether a user would want either behavior in a given context awaits independent human assessment.
 
 For both targets, test the displayed call, twelve other default calls, explicit options where applicable and 24 independently constructed calls per project. Across ten projects these yield 578 distinct sets of arguments within functions. We also place each implementation into the actual source module at each relevant revision. Evaluate a candidate against every selected upstream test that the corresponding reference passes at that revision. A candidate can improve on a reference failure. The revised behavior may intentionally disagree with a test for the old default.
 
@@ -146,6 +146,16 @@ The first local screen favored a fenced file. Granite repaired six of eight star
 
 A failed explicit-request control makes failure on hidden requests ambiguous. We retain Coder as a diagnostic. Granite passed the words control with a fenced file but fell one short of the six-repair threshold with a letter. Qwen3 passed both. We reserve the selected common file interface for the matched editing pilot.
 
+### What a default change requires
+
+Could a tool implement these changes without writing a new function? We supplied the documented option name and changed only its default literal. This passed the joint tests in 15 of 16 directions across the eight option tasks. In the remaining case, a recursive call to ~camelize~ inherited the new default and called the function again on the same string. Passing the old value explicitly restored all 16 directions. The edits still left incorrect documentation in eight directions. Six others had no example or explicit default claim to check.
+
+Without the parameter name, a tool tried each Boolean or base change and required the return to change on the displayed input. If the display differed from the installation, we also required the new value to match it. This identified the right change in 15 directions. In the last, reversing an ordering and requiring strictly increasing values both returned false on ~[3, 5, 5, 7]~. The written requirement distinguishes them. A client could also specify the result for an increasing pair with no tie. These controls were designed on the pilot source. They offered no change for either release task.
+
+### When the project and client tests disagree
+
+For an additional control, we inserted each of two published functions into both releases of Django, packaging, Rich and tabulate. We chose short text transformations with unchanged parameter shapes. The other published body failed a selected project test in six of eight installations. Of 42 revision and test pairs, 38 called the function and nine distinguished the implementations. In Rich the only calling test in each release rejects the other version. Preserving every old test would reject the intended migration. Excusing that failure leaves no calling test in this selection. We therefore also checked 37 inputs per project. All 296 typed returns matched expectations, with the two releases differing on 90 of the 148 inputs.
+
 ### A file can pass and still be wrong
 
 PROBE uses variants that survive the original suite to design tests for generated patches @c(li2026probe). For every project we created changes such as dropping an explicit option, mishandling a boundary or silently changing numeric precision. Their intended targets were known, and additional inputs establish that every change is faulty. We chose the changes after inspecting the tests and before evaluating model submissions. @f(faults) reports which survived.
@@ -165,6 +175,8 @@ The first practical question is whether an example is binding. If the user suppl
 **Internal validity.** In the historical study, selection after screening, reused examples, changing producers and separate time blocks all narrow the interpretation. The same-display comparison addresses one of those problems. Dropping any single interface or the largest original configuration contrast still leaves positive original contrasts for at least two settings on every retained interface. Dropping all retrospective analyses removes the large same-display comparison. The small initial panel remains.
 
 **Construct and external validity.** These execution histories simulate a selection procedure with two possible requirements. The procedures are explicit, and hidden tests encode the specified behaviors. Real reports may leave the selector unidentified. A model can exploit a familiar output or simple log statistics. A passed suite may miss an unintended interaction. No localization, interactive debugging, repository maintenance or user benefit is measured by the historical menus. The ten upstream functions are purposive cases and include eight counterfactual defaults. The two-person review of requirement plausibility remains pending.
+
+**Overlap.** Our broader source inventory has 64 task pairs across 29 projects. Six adapters repeat earlier pilot material. Although all pairs differ, three of the 128 individual programs repeat another task's implementation. Click and Jinja share a repository owner. The inventory counts available material. Each comparison above uses a smaller subset.
 
 **Statistical validity.** Repeated prompts within a history do not create new sampled projects. A complete enumeration of a schedule can certify an error floor for a class of rules. It does not measure the prevalence of those rules among models. The development screens have eight trials in each start class per cell and time varies across profiles. Treat them as calibration checks.
 

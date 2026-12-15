@@ -13,7 +13,7 @@ Suppose the installed sorter keeps duplicates. The log shows one copy of each ke
 - [S02–S09   Historical selections](#s-time)   What the old choices can identify
 - [S10–S22   Decision rules](#s-prior)   Optimal actions and short logs
 - [S23–S29   History experiments](#s-panel)   What changed with the display fixed
-- [S30–S41   Software changes](#s-screen)   Code, interfaces and execution checks
+- [S30–S43   Software changes](#s-screen)   Code, interfaces and execution checks
 
 ### Three scores answer different questions
 
@@ -1325,3 +1325,70 @@ Require all selected tests that also pass with the requested reference in this i
 > These four pairs form a separate pilot. Each uses a short transformation on strings. The selected tests cannot certify a whole release. A two-reader package is ready for independent human assessment. No human ratings have been collected.
 
 [migrations/PROTOCOL.md](../migrations/PROTOCOL.md) · [migration_scout/README.md](../migration_scout/README.md) · [compat_tree/bindings.json](../compat_tree/bindings.json) · [compat_audit/README.md](../compat_audit/README.md) · [migration_review/README.md](../migration_review/README.md) · [Contents](#s-guide)
+
+---
+
+<a id="s-mechanical"></a>
+
+## S42   Is one new default enough?
+
+**A tool with the parameter name and one recursion rule implements all 16 directional changes in the eight option tasks. Documentation still contradicts the code in eight directions.**
+
+Parse the installed excerpt. Try each Boolean default left unspecified and exchange a base of 10 for 16 or vice versa. The eight option tasks yield 22 changes across their 16 installations. The two release tasks generate none. The study tasks informed these choices. The tool checks only the visible input when selecting a proposal.
+
+### One more change in inflection
+
+A false option asks camelize to use a lowercase initial. Inside that branch it calls itself with the same string and omits the option. Changing the default from true to false creates a cycle. All 29 calls with an omitted option and 17 with explicit false failed. All 17 with explicit true ran. Preserving true at the recursive call supplies our 23rd implementation.
+
+**Attempts to switch on original and substituted examples**
+
+| Rule | Of 32 | Of 548 | Declined¹ | Neither¹ |
+| --- | ---: | ---: | ---: | ---: |
+| Named, literal only | 30 | 502 | 0 | 46 |
+| Named, preserve recursion | 32 | 548 | 0 | 0 |
+| Only unique proposals | 30 | 508 | 40 | 0 |
+| First eligible | 30 | 524 | 0 | 24 |
+| Last eligible | 32 | 532 | 0 | 16 |
+
+The first two numeric columns count successful repairs. ¹ For the second experiment we substituted 137 inputs where the two modes differ, crossing starts and display producers. Some examples also enter the grade. The last two columns count refusals and admitted changes that satisfy neither behavior, both out of 548.
+
+> The tool leaves documentation untouched. Starting from releases, 7 of 16 example calls then have the wrong value. All reverse-direction examples still work, but three descriptions state the wrong default. Six directions lack both examples and specific default claims.
+
+[mechanical/README.md](../mechanical/README.md) · [mechanical/controls.json](../mechanical/controls.json) · [mech_audit/README.md](../mech_audit/README.md) · [doc_examples/report.json](../doc_examples/report.json) · [doc_examples/README.md](../doc_examples/README.md) · [Contents](#s-guide)
+
+---
+
+<a id="s-optionask"></a>
+
+## S43   One example can leave two possible edits
+
+**Replacing an ascending comparison with a descending one and making it strict both change the result on [3, 5, 5, 7]. A second example can separate the two proposals.**
+
+We rejected an exception, an unchanged value and, when the displayed result differs from the installation, any value other than the one displayed. This does not check the text of a requirement. A statement that values must be ascending already rules out a reverse sort.
+
+### U04   /   What does sorted mean?
+
+**One Boolean cannot distinguish three possibilities**
+
+| Input | Ascending | Strict | Descending |
+| --- | ---: | ---: | ---: |
+| [137, 137] | true | false | true |
+| [137, 211] | true | true | false |
+
+A singleton passes all three versions. The two short calls suffice. When a change is already binding, just the second question identifies which proposal to implement.
+
+### U09   /   What should fit on a label?
+
+**One separating string at each length limit k**
+
+| k | Input | Skip | Clip | Stop |
+| --- | --- | --- | --- | --- |
+| 3 | a xx b | a b | a x | a |
+| 5 | a xxxx b | a b | a xxx | a |
+| 8 | a xxxxxxx b | a b | a xxxxxx | a |
+
+For k at least three, use a, a space, k−1 copies of x, a space and b. The two word policies differ only when a word is rejected and a later one still fits. A first rejection at the beginning makes Stop equal Clip. Otherwise the rejected word puts the input over k. Another separator and word require at least k+3 characters. The construction attains this bound.
+
+> The filter retained two candidates on 40 of 548 presentations. They returned the same value on 30. In ten, today’s display came from the installation and both changes altered it. These checks use 30 new program executions. Client replies are hypothetical.
+
+[mechanical/QUESTIONS.md](../mechanical/QUESTIONS.md) · [mechanical/probes.py](../mechanical/probes.py) · [mechanical/questions.json](../mechanical/questions.json) · [mech_audit/audit.py](../mech_audit/audit.py) · [Contents](#s-guide)

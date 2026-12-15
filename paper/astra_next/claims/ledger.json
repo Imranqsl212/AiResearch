@@ -18,6 +18,54 @@
     "status": "checked against local records",
     "unit": "binary boundary decisions per target"
   },
+  "arguments": {
+    "claim": "The visible-output filter admitted one correct change in 508 scenarios and two candidates in 40.",
+    "command": "python3 -B -S -m paper.astra_next.mechanical.control",
+    "denominator": 548,
+    "display": [],
+    "evidence": [
+      {
+        "key": "/summary/options_diagnostic",
+        "output": "paper/astra_next/mechanical/controls.json",
+        "sha256": "27de4a33234a2c45640070a3784114eaf1cea1eb1aa173b60ef3083d629a61c5"
+      },
+      {
+        "key": "/rows",
+        "output": "paper/astra_next/mechanical/controls.json",
+        "sha256": "2ccc671a5587ce96f53730f7937c224c7b967503028762b8dc4bd347d3e9a239"
+      }
+    ],
+    "id": "arguments",
+    "kind": "control",
+    "sample": "137 distinguishing option calls crossed with two starts and two display producers",
+    "scope": "The rule ignores language that may disambiguate the candidates. The inputs also contribute to grading.",
+    "status": "checked against local records",
+    "unit": "switch scenarios"
+  },
+  "automatic": {
+    "claim": "A single token changed the default successfully in 15 directions. Preserving recursive bindings achieved 16.",
+    "command": "python3 -B -S -m paper.astra_next.mechanical.control",
+    "denominator": 16,
+    "display": [],
+    "evidence": [
+      {
+        "key": "/rows",
+        "output": "paper/astra_next/mechanical/controls.json",
+        "sha256": "2ccc671a5587ce96f53730f7937c224c7b967503028762b8dc4bd347d3e9a239"
+      },
+      {
+        "key": "/executions",
+        "output": "paper/astra_next/mechanical/controls.json",
+        "sha256": "16fc98bbee948e2b891552d58ab2249feb0d1566e514d2728c502f5e0b0d91c7"
+      }
+    ],
+    "id": "automatic",
+    "kind": "control",
+    "sample": "Eight default-setting tasks, both directions",
+    "scope": "The parameter is supplied. These are constructed controls on the same projects used to design the intervention.",
+    "status": "checked against local records",
+    "unit": "directional edits"
+  },
   "constant_producer": {
     "claim": "Change in following under the current history minus the other change, in counts. Luna low +3/18, Luna high +18/18, Sol low +18/18, Sol high +18/18.",
     "command": "python3 -B -S -m paper.astra.replay",
@@ -137,6 +185,35 @@
     "status": "checked against local records",
     "unit": "faulty starts per profile and format"
   },
+  "fixed_eight": {
+    "claim": "Twenty-four histories suffice to force one error from any fixed eight-position classifier. No set of 23 suffices.",
+    "command": "python3 -B -S -m paper.astra_next.replay --design",
+    "denominator": 420,
+    "display": [],
+    "evidence": [
+      {
+        "key": "/independent",
+        "output": "paper/astra_next/eight_audit/certificate.json",
+        "sha256": "03a8ea907a403960c2c56931782cdc706ac84740fe5574464d4dd35452402c9b"
+      },
+      {
+        "key": "/plain",
+        "output": "paper/astra_next/eight_audit/certificate.json",
+        "sha256": "6a4a4249b78348c503616bd9a4474984723f74865b82a4da8ac7eded7b04ad9e"
+      },
+      {
+        "key": "/sha256",
+        "output": "paper/astra_next/eight_audit/certificate.json",
+        "sha256": "fd4ed7ad76ad5d7a968d2212c1960eda2f4efcce2b6f2f7768b56da7849df464"
+      }
+    ],
+    "id": "fixed_eight",
+    "kind": "bound",
+    "sample": "Four or six ones, every other field fixed",
+    "scope": "Use the exhaustive target for the lower bound. Standard replay checks only the witness and terminal cases.",
+    "status": "checked against local records",
+    "unit": "possible histories"
+  },
   "four_reads": {
     "claim": "At most 40 decisions can match the lower-risk policy under four binary reads per row, even with adaptive choice of positions.",
     "command": "python3 -B -S -m paper.astra_next.replay --design",
@@ -204,6 +281,30 @@
     "scope": "Both executable programs were supplied. These are selections.",
     "status": "checked against local records",
     "unit": "assignments per start class"
+  },
+  "legacy": {
+    "claim": "In six installations a selected upstream check fails with the other published function.",
+    "command": "python3 -B -S -m paper.astra_next.compat_tree.suite",
+    "denominator": 8,
+    "display": [],
+    "evidence": [
+      {
+        "key": "/summary/counts",
+        "output": "paper/astra_next/compat_tree/bindings.json",
+        "sha256": "d3bc2a7ccbd9cbf3b4b3b0f51d6fde10e48b86ef7b20b1911a9cbef497dc9fad"
+      },
+      {
+        "key": "/summary/by_revision",
+        "output": "paper/astra_next/compat_tree/bindings.json",
+        "sha256": "d2af059cb3b64a2b910448ff10da16b581342e67f77f1636af307400aa118ece"
+      }
+    ],
+    "id": "legacy",
+    "kind": "control",
+    "sample": "Four additional release pairs",
+    "scope": "Only the selected historical tests were run. Both functions come from published releases.",
+    "status": "checked against local records",
+    "unit": "installations"
   },
   "map_changes": {
     "claim": "Replacing code with explicit outputs corrected 97 decisions and spoiled 98.",
@@ -493,6 +594,35 @@
     "status": "checked against local records",
     "unit": "equally likely cards"
   },
+  "stale": {
+    "claim": "After preserving recursion, eight directions retain a wrong example or an explicit claim about the previous default.",
+    "command": "python3 -B -S -m paper.astra_next.doc_examples",
+    "denominator": 16,
+    "display": [],
+    "evidence": [
+      {
+        "key": "/summary/upstream",
+        "output": "paper/astra_next/doc_examples/report.json",
+        "sha256": "5c85db6312237a30b46ae9e4caeda090155ef98770ba0a002595d1ee22fbfd93"
+      },
+      {
+        "key": "/summary/counterfactual",
+        "output": "paper/astra_next/doc_examples/report.json",
+        "sha256": "e32676857373a8ce218714cf65da0d067b015dd6a8ce75840c4e8b66f7e29d52"
+      },
+      {
+        "key": "/summary/all",
+        "output": "paper/astra_next/doc_examples/report.json",
+        "sha256": "e0e75fd575b484e6e3df3b5ac2d41dfeb2cd8bfc11bf41e0711b2e84fffe421f"
+      }
+    ],
+    "id": "stale",
+    "kind": "control",
+    "sample": "Docstrings in the two starting functions for each option task",
+    "scope": "Six directions lack both kinds of documentation. One input per side required resolving a named helper.",
+    "status": "checked against local records",
+    "unit": "directions"
+  },
   "survivors": {
     "claim": "The displayed check missed 93 faults. The joint requirements missed 21 across 9 functions.",
     "command": "python3 -B -S -m paper.astra_next.suite_strength.audit",
@@ -518,6 +648,35 @@
     "scope": "Faults were chosen after inspecting the tests. These fractions cannot estimate model errors.",
     "status": "checked against local records",
     "unit": "deliberately incorrect changes"
+  },
+  "tasks": {
+    "claim": "The corpus has 29 project roots. All 64 program pairs are distinct. Of 128 single programs, 125 are byte-distinct.",
+    "command": "python3 -B -S -m paper.astra_next.lineage.verify",
+    "denominator": 64,
+    "display": [],
+    "evidence": [
+      {
+        "key": "/sizes",
+        "output": "paper/astra_next/lineage/report.json",
+        "sha256": "5ea3704a6ae086a9d18942ac95f9ebd097f72694f64c62c707b57d6210db3f4f"
+      },
+      {
+        "key": "/projects",
+        "output": "paper/astra_next/lineage/report.json",
+        "sha256": "df26eef9d749025b5bb419600c81c59e77a46fd3a588274cb9c2675df884f719"
+      },
+      {
+        "key": "/common_github_owners",
+        "output": "paper/astra_next/lineage/report.json",
+        "sha256": "d82b65e58a64ad1e9a7d892dd03ea9fc1ebdd0106b8183ff649a46ddb19e3b88"
+      }
+    ],
+    "id": "tasks",
+    "kind": "inventory",
+    "sample": "Adapters and upstream tasks",
+    "scope": "Six adapters repeat the earlier pilot. Mirror and fork metadata do not prove independence.",
+    "status": "checked against local records",
+    "unit": "task pairs"
   },
   "three_columns": {
     "claim": "Every triple with the display dictionary gives the 100-point contrast. Correct assignments range from 414 to 566 of 768.",

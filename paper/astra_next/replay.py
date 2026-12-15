@@ -114,6 +114,9 @@ def plans(verbose=False):
                    'balanced_history.schedules','proof_review.check','decision.reference','decision.figure',
                    'decision.verify','shortcuts.features','suite_strength.audit','exposure'):
         child(module,verbose=verbose)
+    for module in ('lineage.verify','mechanical.control','mechanical.policies','mechanical.probes','doc_examples'):
+        child(module,verbose=verbose)
+    child('mech_audit/audit.py',script=True,verbose=verbose)
     child('upstream/verify.py','--check',script=True,verbose=verbose)
     child('js_evidence/audit.py',script=True,verbose=verbose)
     child('version_space.controls',verbose=verbose)
@@ -253,6 +256,7 @@ def results(verbose=False):
     child('query_value.study',verbose=verbose)
     child('policy_frontier.study','--sealed',verbose=verbose)
     child('edit_shape.study','--sealed',verbose=verbose)
+    child('mechanical.policies','--sealed',verbose=verbose)
     with tempfile.TemporaryDirectory() as tmp:
         dest = Path(tmp)/'readout'
         child('defaults/analyze.py','--sealed','--output',dest,script=True,verbose=verbose)

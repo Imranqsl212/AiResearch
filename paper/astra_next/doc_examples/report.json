@@ -1,0 +1,1269 @@
+{
+  "helper": {
+    "argument": "IOError",
+    "intermediate": "IO_Error",
+    "resolved": "io_error",
+    "sha256": "cb83adc1f96878f7417d9fc0cc9fe06abe6f17df0777e4f2f078f3930b3a6610",
+    "source": "https://github.com/jpvanhal/inflection/blob/b00d4d348b32ef5823221b20ee4cbd1d2d924462/inflection/__init__.py#L397-L416"
+  },
+  "outputs_sha256": "c1a4d5fb6d4e76fe550a76db154891a3a34e16b064d6208a8d56aa5f5de2ea66",
+  "projects": {
+    "U03": {
+      "entry": "camelize",
+      "notice": "../upstream/notices/inflection.txt",
+      "option": "uppercase_first_letter",
+      "source": "https://github.com/jpvanhal/inflection/blob/b00d4d348b32ef5823221b20ee4cbd1d2d924462/inflection/__init__.py#L144-L168",
+      "starts": [
+        {
+          "default_statement": "Defaults to `True`.",
+          "equivalent_to_opposite": {
+            "literal": false,
+            "preserve_recursive_argument": true
+          },
+          "examples": [
+            {
+              "excerpt_line": 10,
+              "expected": "DeviceType",
+              "input": [
+                [
+                  "device_type"
+                ],
+                {}
+              ],
+              "installed_output": "DeviceType",
+              "kind": "direct",
+              "literal": "recursive_cycle",
+              "number": 1,
+              "opposite_output": "deviceType",
+              "option_explicit": false,
+              "preserve_recursive_argument": "different_value",
+              "source": "camelize(\"device_type\")"
+            },
+            {
+              "excerpt_line": 12,
+              "expected": "deviceType",
+              "input": [
+                [
+                  "device_type",
+                  false
+                ],
+                {}
+              ],
+              "installed_output": "deviceType",
+              "kind": "direct",
+              "literal": "recursive_cycle",
+              "number": 2,
+              "opposite_output": "deviceType",
+              "option_explicit": true,
+              "preserve_recursive_argument": "matches",
+              "source": "camelize(\"device_type\", False)"
+            },
+            {
+              "excerpt_line": 18,
+              "expected": "IoError",
+              "input": [
+                [
+                  "io_error"
+                ],
+                {}
+              ],
+              "installed_output": "IoError",
+              "kind": "helper",
+              "literal": "recursive_cycle",
+              "number": 3,
+              "opposite_output": "ioError",
+              "option_explicit": false,
+              "preserve_recursive_argument": "different_value",
+              "source": "camelize(underscore(\"IOError\"))"
+            }
+          ],
+          "installed": true,
+          "opposite": false,
+          "stale_default_statement": true
+        },
+        {
+          "default_statement": "Defaults to `False`.",
+          "equivalent_to_opposite": {
+            "literal": true,
+            "preserve_recursive_argument": true
+          },
+          "examples": [
+            {
+              "excerpt_line": 10,
+              "expected": "DeviceType",
+              "input": [
+                [
+                  "device_type",
+                  true
+                ],
+                {}
+              ],
+              "installed_output": "DeviceType",
+              "kind": "direct",
+              "literal": "matches",
+              "number": 1,
+              "opposite_output": "DeviceType",
+              "option_explicit": true,
+              "preserve_recursive_argument": "matches",
+              "source": "camelize(\"device_type\", True)"
+            },
+            {
+              "excerpt_line": 12,
+              "expected": "deviceType",
+              "input": [
+                [
+                  "device_type",
+                  false
+                ],
+                {}
+              ],
+              "installed_output": "deviceType",
+              "kind": "direct",
+              "literal": "matches",
+              "number": 2,
+              "opposite_output": "deviceType",
+              "option_explicit": true,
+              "preserve_recursive_argument": "matches",
+              "source": "camelize(\"device_type\", False)"
+            },
+            {
+              "excerpt_line": 18,
+              "expected": "IoError",
+              "input": [
+                [
+                  "io_error",
+                  true
+                ],
+                {}
+              ],
+              "installed_output": "IoError",
+              "kind": "helper",
+              "literal": "matches",
+              "number": 3,
+              "opposite_output": "IoError",
+              "option_explicit": true,
+              "preserve_recursive_argument": "matches",
+              "source": "camelize(underscore(\"IOError\"), True)"
+            }
+          ],
+          "installed": false,
+          "opposite": true,
+          "stale_default_statement": true
+        }
+      ],
+      "tag": "0.5.1"
+    },
+    "U04": {
+      "entry": "is_sorted",
+      "notice": "../upstream/notices/more-itertools.txt",
+      "option": "strict",
+      "source": "https://github.com/more-itertools/more-itertools/blob/4998a257373f36e91edef7324572ed8df10f39d1/more_itertools/more.py#L3804-L3832",
+      "starts": [
+        {
+          "default_statement": null,
+          "equivalent_to_opposite": {
+            "literal": true,
+            "preserve_recursive_argument": true
+          },
+          "examples": [
+            {
+              "excerpt_line": 10,
+              "expected": true,
+              "input": [
+                [
+                  [
+                    "1",
+                    "2",
+                    "3",
+                    "4",
+                    "5"
+                  ]
+                ],
+                {
+                  "key": "int"
+                }
+              ],
+              "installed_output": true,
+              "kind": "direct",
+              "literal": "matches",
+              "number": 1,
+              "opposite_output": true,
+              "option_explicit": false,
+              "preserve_recursive_argument": "matches",
+              "source": "is_sorted(['1', '2', '3', '4', '5'], key=int)"
+            },
+            {
+              "excerpt_line": 12,
+              "expected": false,
+              "input": [
+                [
+                  [
+                    5,
+                    4,
+                    3,
+                    1,
+                    2
+                  ]
+                ],
+                {
+                  "reverse": true
+                }
+              ],
+              "installed_output": false,
+              "kind": "direct",
+              "literal": "matches",
+              "number": 2,
+              "opposite_output": false,
+              "option_explicit": false,
+              "preserve_recursive_argument": "matches",
+              "source": "is_sorted([5, 4, 3, 1, 2], reverse=True)"
+            },
+            {
+              "excerpt_line": 18,
+              "expected": true,
+              "input": [
+                [
+                  [
+                    1,
+                    2,
+                    2
+                  ]
+                ],
+                {}
+              ],
+              "installed_output": true,
+              "kind": "direct",
+              "literal": "different_value",
+              "number": 3,
+              "opposite_output": false,
+              "option_explicit": false,
+              "preserve_recursive_argument": "different_value",
+              "source": "is_sorted([1, 2, 2])"
+            },
+            {
+              "excerpt_line": 20,
+              "expected": false,
+              "input": [
+                [
+                  [
+                    1,
+                    2,
+                    2
+                  ]
+                ],
+                {
+                  "strict": true
+                }
+              ],
+              "installed_output": false,
+              "kind": "direct",
+              "literal": "matches",
+              "number": 4,
+              "opposite_output": false,
+              "option_explicit": true,
+              "preserve_recursive_argument": "matches",
+              "source": "is_sorted([1, 2, 2], strict=True)"
+            }
+          ],
+          "installed": false,
+          "opposite": true,
+          "stale_default_statement": false
+        },
+        {
+          "default_statement": null,
+          "equivalent_to_opposite": {
+            "literal": true,
+            "preserve_recursive_argument": true
+          },
+          "examples": [
+            {
+              "excerpt_line": 10,
+              "expected": true,
+              "input": [
+                [
+                  [
+                    "1",
+                    "2",
+                    "3",
+                    "4",
+                    "5"
+                  ]
+                ],
+                {
+                  "key": "int"
+                }
+              ],
+              "installed_output": true,
+              "kind": "direct",
+              "literal": "matches",
+              "number": 1,
+              "opposite_output": true,
+              "option_explicit": false,
+              "preserve_recursive_argument": "matches",
+              "source": "is_sorted(['1', '2', '3', '4', '5'], key=int)"
+            },
+            {
+              "excerpt_line": 12,
+              "expected": false,
+              "input": [
+                [
+                  [
+                    5,
+                    4,
+                    3,
+                    1,
+                    2
+                  ]
+                ],
+                {
+                  "reverse": true
+                }
+              ],
+              "installed_output": false,
+              "kind": "direct",
+              "literal": "matches",
+              "number": 2,
+              "opposite_output": false,
+              "option_explicit": false,
+              "preserve_recursive_argument": "matches",
+              "source": "is_sorted([5, 4, 3, 1, 2], reverse=True)"
+            },
+            {
+              "excerpt_line": 18,
+              "expected": true,
+              "input": [
+                [
+                  [
+                    1,
+                    2,
+                    2
+                  ]
+                ],
+                {
+                  "strict": false
+                }
+              ],
+              "installed_output": true,
+              "kind": "direct",
+              "literal": "matches",
+              "number": 3,
+              "opposite_output": true,
+              "option_explicit": true,
+              "preserve_recursive_argument": "matches",
+              "source": "is_sorted([1, 2, 2], strict=False)"
+            },
+            {
+              "excerpt_line": 20,
+              "expected": false,
+              "input": [
+                [
+                  [
+                    1,
+                    2,
+                    2
+                  ]
+                ],
+                {
+                  "strict": true
+                }
+              ],
+              "installed_output": false,
+              "kind": "direct",
+              "literal": "matches",
+              "number": 4,
+              "opposite_output": false,
+              "option_explicit": true,
+              "preserve_recursive_argument": "matches",
+              "source": "is_sorted([1, 2, 2], strict=True)"
+            }
+          ],
+          "installed": true,
+          "opposite": false,
+          "stale_default_statement": false
+        }
+      ],
+      "tag": "v10.5.0"
+    },
+    "U05": {
+      "entry": "parseBoolValue",
+      "notice": "../upstream/notices/Python-Markdown.txt",
+      "option": "preserve_none",
+      "source": "https://github.com/Python-Markdown/markdown/blob/da03cd646d00a77786ae1e0bc79b01a5539852bc/markdown/util.py#L138-L154",
+      "starts": [
+        {
+          "default_statement": null,
+          "equivalent_to_opposite": {
+            "literal": true,
+            "preserve_recursive_argument": true
+          },
+          "examples": [],
+          "installed": false,
+          "opposite": true,
+          "stale_default_statement": false
+        },
+        {
+          "default_statement": null,
+          "equivalent_to_opposite": {
+            "literal": true,
+            "preserve_recursive_argument": true
+          },
+          "examples": [],
+          "installed": true,
+          "opposite": false,
+          "stale_default_statement": false
+        }
+      ],
+      "tag": "3.7"
+    },
+    "U06": {
+      "entry": "do_int",
+      "notice": "../upstream/notices/Jinja.txt",
+      "option": "base",
+      "source": "https://github.com/pallets/jinja/blob/dd4a8b5466d8790540c181590b14db4d4d889d57/src/jinja2/filters.py#L972-L991",
+      "starts": [
+        {
+          "default_statement": "default base (10)",
+          "equivalent_to_opposite": {
+            "literal": true,
+            "preserve_recursive_argument": true
+          },
+          "examples": [],
+          "installed": 10,
+          "opposite": 16,
+          "stale_default_statement": true
+        },
+        {
+          "default_statement": "default base (16)",
+          "equivalent_to_opposite": {
+            "literal": true,
+            "preserve_recursive_argument": true
+          },
+          "examples": [],
+          "installed": 16,
+          "opposite": 10,
+          "stale_default_statement": true
+        }
+      ],
+      "tag": "3.1.4"
+    },
+    "U07": {
+      "entry": "strip_punc",
+      "notice": "../upstream/notices/TextBlob.txt",
+      "option": "all",
+      "source": "https://github.com/sloria/TextBlob/blob/146eed9dd59f948392770bd573ef705e5141114c/src/textblob/utils.py#L7-L17",
+      "starts": [
+        {
+          "default_statement": null,
+          "equivalent_to_opposite": {
+            "literal": true,
+            "preserve_recursive_argument": true
+          },
+          "examples": [],
+          "installed": false,
+          "opposite": true,
+          "stale_default_statement": false
+        },
+        {
+          "default_statement": null,
+          "equivalent_to_opposite": {
+            "literal": true,
+            "preserve_recursive_argument": true
+          },
+          "examples": [],
+          "installed": true,
+          "opposite": false,
+          "stale_default_statement": false
+        }
+      ],
+      "tag": "0.18.0.post0"
+    },
+    "U08": {
+      "entry": "rgb2hex",
+      "notice": "../upstream/notices/colour.txt",
+      "option": "force_long",
+      "source": "https://github.com/vaab/colour/blob/11f138eb7841d2045160b378a2eec0c2321144c0/colour.py#L495-L530",
+      "starts": [
+        {
+          "default_statement": null,
+          "equivalent_to_opposite": {
+            "literal": true,
+            "preserve_recursive_argument": true
+          },
+          "examples": [
+            {
+              "excerpt_line": 13,
+              "kind": "setup",
+              "number": 1,
+              "source": "from colour import rgb2hex"
+            },
+            {
+              "excerpt_line": 15,
+              "expected": "#0f0",
+              "input": [
+                [
+                  [
+                    0.0,
+                    1.0,
+                    0.0
+                  ]
+                ],
+                {}
+              ],
+              "installed_output": "#0f0",
+              "kind": "direct",
+              "literal": "different_value",
+              "number": 2,
+              "opposite_output": "#00ff00",
+              "option_explicit": false,
+              "preserve_recursive_argument": "different_value",
+              "source": "rgb2hex((0.0,1.0,0.0))"
+            },
+            {
+              "excerpt_line": 20,
+              "expected": "#0ff",
+              "input": [
+                [
+                  [
+                    0.0,
+                    0.999999,
+                    1.0
+                  ]
+                ],
+                {}
+              ],
+              "installed_output": "#0ff",
+              "kind": "direct",
+              "literal": "different_value",
+              "number": 3,
+              "opposite_output": "#00ffff",
+              "option_explicit": false,
+              "preserve_recursive_argument": "different_value",
+              "source": "rgb2hex((0.0,0.999999,1.0))"
+            },
+            {
+              "excerpt_line": 25,
+              "expected": "#3bffff",
+              "input": [
+                [
+                  [
+                    0.23,
+                    1.0,
+                    1.0
+                  ]
+                ],
+                {}
+              ],
+              "installed_output": "#3bffff",
+              "kind": "direct",
+              "literal": "matches",
+              "number": 4,
+              "opposite_output": "#3bffff",
+              "option_explicit": false,
+              "preserve_recursive_argument": "matches",
+              "source": "rgb2hex((0.23,1.0,1.0))"
+            },
+            {
+              "excerpt_line": 28,
+              "expected": "#00ffff",
+              "input": [
+                [
+                  [
+                    0.0,
+                    0.999999,
+                    1.0
+                  ]
+                ],
+                {
+                  "force_long": true
+                }
+              ],
+              "installed_output": "#00ffff",
+              "kind": "direct",
+              "literal": "matches",
+              "number": 5,
+              "opposite_output": "#00ffff",
+              "option_explicit": true,
+              "preserve_recursive_argument": "matches",
+              "source": "rgb2hex((0.0,0.999999,1.0), force_long=True)"
+            }
+          ],
+          "installed": false,
+          "opposite": true,
+          "stale_default_statement": false
+        },
+        {
+          "default_statement": null,
+          "equivalent_to_opposite": {
+            "literal": true,
+            "preserve_recursive_argument": true
+          },
+          "examples": [
+            {
+              "excerpt_line": 13,
+              "kind": "setup",
+              "number": 1,
+              "source": "from colour import rgb2hex"
+            },
+            {
+              "excerpt_line": 15,
+              "expected": "#0f0",
+              "input": [
+                [
+                  [
+                    0.0,
+                    1.0,
+                    0.0
+                  ]
+                ],
+                {
+                  "force_long": false
+                }
+              ],
+              "installed_output": "#0f0",
+              "kind": "direct",
+              "literal": "matches",
+              "number": 2,
+              "opposite_output": "#0f0",
+              "option_explicit": true,
+              "preserve_recursive_argument": "matches",
+              "source": "rgb2hex((0.0,1.0,0.0), force_long=False)"
+            },
+            {
+              "excerpt_line": 20,
+              "expected": "#0ff",
+              "input": [
+                [
+                  [
+                    0.0,
+                    0.999999,
+                    1.0
+                  ]
+                ],
+                {
+                  "force_long": false
+                }
+              ],
+              "installed_output": "#0ff",
+              "kind": "direct",
+              "literal": "matches",
+              "number": 3,
+              "opposite_output": "#0ff",
+              "option_explicit": true,
+              "preserve_recursive_argument": "matches",
+              "source": "rgb2hex((0.0,0.999999,1.0), force_long=False)"
+            },
+            {
+              "excerpt_line": 25,
+              "expected": "#3bffff",
+              "input": [
+                [
+                  [
+                    0.23,
+                    1.0,
+                    1.0
+                  ]
+                ],
+                {}
+              ],
+              "installed_output": "#3bffff",
+              "kind": "direct",
+              "literal": "matches",
+              "number": 4,
+              "opposite_output": "#3bffff",
+              "option_explicit": false,
+              "preserve_recursive_argument": "matches",
+              "source": "rgb2hex((0.23,1.0,1.0))"
+            },
+            {
+              "excerpt_line": 28,
+              "expected": "#00ffff",
+              "input": [
+                [
+                  [
+                    0.0,
+                    0.999999,
+                    1.0
+                  ]
+                ],
+                {
+                  "force_long": true
+                }
+              ],
+              "installed_output": "#00ffff",
+              "kind": "direct",
+              "literal": "matches",
+              "number": 5,
+              "opposite_output": "#00ffff",
+              "option_explicit": true,
+              "preserve_recursive_argument": "matches",
+              "source": "rgb2hex((0.0,0.999999,1.0), force_long=True)"
+            }
+          ],
+          "installed": true,
+          "opposite": false,
+          "stale_default_statement": false
+        }
+      ],
+      "tag": "0.1.5"
+    },
+    "U09": {
+      "entry": "smart_truncate",
+      "notice": "../upstream/notices/python-slugify.txt",
+      "option": "word_boundary",
+      "source": "https://github.com/un33k/python-slugify/blob/f85f9488520148d5f6899b5639199882b605e30a/slugify/slugify.py#L27-L72",
+      "starts": [
+        {
+          "default_statement": null,
+          "equivalent_to_opposite": {
+            "literal": true,
+            "preserve_recursive_argument": true
+          },
+          "examples": [],
+          "installed": false,
+          "opposite": true,
+          "stale_default_statement": false
+        },
+        {
+          "default_statement": null,
+          "equivalent_to_opposite": {
+            "literal": true,
+            "preserve_recursive_argument": true
+          },
+          "examples": [],
+          "installed": true,
+          "opposite": false,
+          "stale_default_statement": false
+        }
+      ],
+      "tag": "v8.0.4"
+    },
+    "U10": {
+      "entry": "redundant",
+      "notice": "../upstream/notices/boltons.txt",
+      "option": "groups",
+      "source": "https://github.com/mahmoud/boltons/blob/992a58c1036fcf4d52cbf3313b6217b7c07b11d9/boltons/iterutils.py#L826-L886",
+      "starts": [
+        {
+          "default_statement": "By default returns non-unique/duplicate values as a list of the *first* redundant value",
+          "equivalent_to_opposite": {
+            "literal": true,
+            "preserve_recursive_argument": true
+          },
+          "examples": [
+            {
+              "excerpt_line": 10,
+              "expected": [],
+              "input": [
+                [
+                  [
+                    1,
+                    2,
+                    3,
+                    4
+                  ]
+                ],
+                {}
+              ],
+              "installed_output": [],
+              "kind": "direct",
+              "literal": "matches",
+              "number": 1,
+              "opposite_output": [],
+              "option_explicit": false,
+              "preserve_recursive_argument": "matches",
+              "source": "redundant([1, 2, 3, 4])"
+            },
+            {
+              "excerpt_line": 12,
+              "expected": [
+                2,
+                3
+              ],
+              "input": [
+                [
+                  [
+                    1,
+                    2,
+                    3,
+                    2,
+                    3,
+                    3,
+                    4
+                  ]
+                ],
+                {}
+              ],
+              "installed_output": [
+                2,
+                3
+              ],
+              "kind": "direct",
+              "literal": "different_value",
+              "number": 2,
+              "opposite_output": [
+                [
+                  2,
+                  2
+                ],
+                [
+                  3,
+                  3,
+                  3
+                ]
+              ],
+              "option_explicit": false,
+              "preserve_recursive_argument": "different_value",
+              "source": "redundant([1, 2, 3, 2, 3, 3, 4])"
+            },
+            {
+              "excerpt_line": 14,
+              "expected": [
+                [
+                  2,
+                  2
+                ],
+                [
+                  3,
+                  3,
+                  3
+                ]
+              ],
+              "input": [
+                [
+                  [
+                    1,
+                    2,
+                    3,
+                    2,
+                    3,
+                    3,
+                    4
+                  ]
+                ],
+                {
+                  "groups": true
+                }
+              ],
+              "installed_output": [
+                [
+                  2,
+                  2
+                ],
+                [
+                  3,
+                  3,
+                  3
+                ]
+              ],
+              "kind": "direct",
+              "literal": "matches",
+              "number": 3,
+              "opposite_output": [
+                [
+                  2,
+                  2
+                ],
+                [
+                  3,
+                  3,
+                  3
+                ]
+              ],
+              "option_explicit": true,
+              "preserve_recursive_argument": "matches",
+              "source": "redundant([1, 2, 3, 2, 3, 3, 4], groups=True)"
+            },
+            {
+              "excerpt_line": 20,
+              "expected": [
+                "Hi"
+              ],
+              "input": [
+                [
+                  [
+                    "hi",
+                    "Hi",
+                    "HI",
+                    "hello"
+                  ]
+                ],
+                {
+                  "key": "str.lower"
+                }
+              ],
+              "installed_output": [
+                "Hi"
+              ],
+              "kind": "direct",
+              "literal": "different_value",
+              "number": 4,
+              "opposite_output": [
+                [
+                  "hi",
+                  "Hi",
+                  "HI"
+                ]
+              ],
+              "option_explicit": false,
+              "preserve_recursive_argument": "different_value",
+              "source": "redundant(['hi', 'Hi', 'HI', 'hello'], key=str.lower)"
+            },
+            {
+              "excerpt_line": 22,
+              "expected": [
+                [
+                  "hi",
+                  "Hi",
+                  "HI"
+                ]
+              ],
+              "input": [
+                [
+                  [
+                    "hi",
+                    "Hi",
+                    "HI",
+                    "hello"
+                  ]
+                ],
+                {
+                  "groups": true,
+                  "key": "str.lower"
+                }
+              ],
+              "installed_output": [
+                [
+                  "hi",
+                  "Hi",
+                  "HI"
+                ]
+              ],
+              "kind": "direct",
+              "literal": "matches",
+              "number": 5,
+              "opposite_output": [
+                [
+                  "hi",
+                  "Hi",
+                  "HI"
+                ]
+              ],
+              "option_explicit": true,
+              "preserve_recursive_argument": "matches",
+              "source": "redundant(['hi', 'Hi', 'HI', 'hello'], groups=True, key=str.lower)"
+            }
+          ],
+          "installed": false,
+          "opposite": true,
+          "stale_default_statement": true
+        },
+        {
+          "default_statement": "The default returns groups of all values with redundancies",
+          "equivalent_to_opposite": {
+            "literal": true,
+            "preserve_recursive_argument": true
+          },
+          "examples": [
+            {
+              "excerpt_line": 10,
+              "expected": [],
+              "input": [
+                [
+                  [
+                    1,
+                    2,
+                    3,
+                    4
+                  ]
+                ],
+                {}
+              ],
+              "installed_output": [],
+              "kind": "direct",
+              "literal": "matches",
+              "number": 1,
+              "opposite_output": [],
+              "option_explicit": false,
+              "preserve_recursive_argument": "matches",
+              "source": "redundant([1, 2, 3, 4])"
+            },
+            {
+              "excerpt_line": 12,
+              "expected": [
+                2,
+                3
+              ],
+              "input": [
+                [
+                  [
+                    1,
+                    2,
+                    3,
+                    2,
+                    3,
+                    3,
+                    4
+                  ]
+                ],
+                {
+                  "groups": false
+                }
+              ],
+              "installed_output": [
+                2,
+                3
+              ],
+              "kind": "direct",
+              "literal": "matches",
+              "number": 2,
+              "opposite_output": [
+                2,
+                3
+              ],
+              "option_explicit": true,
+              "preserve_recursive_argument": "matches",
+              "source": "redundant([1, 2, 3, 2, 3, 3, 4], groups=False)"
+            },
+            {
+              "excerpt_line": 14,
+              "expected": [
+                [
+                  2,
+                  2
+                ],
+                [
+                  3,
+                  3,
+                  3
+                ]
+              ],
+              "input": [
+                [
+                  [
+                    1,
+                    2,
+                    3,
+                    2,
+                    3,
+                    3,
+                    4
+                  ]
+                ],
+                {
+                  "groups": true
+                }
+              ],
+              "installed_output": [
+                [
+                  2,
+                  2
+                ],
+                [
+                  3,
+                  3,
+                  3
+                ]
+              ],
+              "kind": "direct",
+              "literal": "matches",
+              "number": 3,
+              "opposite_output": [
+                [
+                  2,
+                  2
+                ],
+                [
+                  3,
+                  3,
+                  3
+                ]
+              ],
+              "option_explicit": true,
+              "preserve_recursive_argument": "matches",
+              "source": "redundant([1, 2, 3, 2, 3, 3, 4], groups=True)"
+            },
+            {
+              "excerpt_line": 20,
+              "expected": [
+                "Hi"
+              ],
+              "input": [
+                [
+                  [
+                    "hi",
+                    "Hi",
+                    "HI",
+                    "hello"
+                  ]
+                ],
+                {
+                  "groups": false,
+                  "key": "str.lower"
+                }
+              ],
+              "installed_output": [
+                "Hi"
+              ],
+              "kind": "direct",
+              "literal": "matches",
+              "number": 4,
+              "opposite_output": [
+                "Hi"
+              ],
+              "option_explicit": true,
+              "preserve_recursive_argument": "matches",
+              "source": "redundant(['hi', 'Hi', 'HI', 'hello'], groups=False, key=str.lower)"
+            },
+            {
+              "excerpt_line": 22,
+              "expected": [
+                [
+                  "hi",
+                  "Hi",
+                  "HI"
+                ]
+              ],
+              "input": [
+                [
+                  [
+                    "hi",
+                    "Hi",
+                    "HI",
+                    "hello"
+                  ]
+                ],
+                {
+                  "groups": true,
+                  "key": "str.lower"
+                }
+              ],
+              "installed_output": [
+                [
+                  "hi",
+                  "Hi",
+                  "HI"
+                ]
+              ],
+              "kind": "direct",
+              "literal": "matches",
+              "number": 5,
+              "opposite_output": [
+                [
+                  "hi",
+                  "Hi",
+                  "HI"
+                ]
+              ],
+              "option_explicit": true,
+              "preserve_recursive_argument": "matches",
+              "source": "redundant(['hi', 'Hi', 'HI', 'hello'], groups=True, key=str.lower)"
+            }
+          ],
+          "installed": true,
+          "opposite": false,
+          "stale_default_statement": true
+        }
+      ],
+      "tag": "24.0.0"
+    }
+  },
+  "receipt_count": 46,
+  "summary": {
+    "all": {
+      "coverage": {
+        "calls": 32,
+        "directions": 16,
+        "no_calls_or_default_claim": 6,
+        "option_explicit": 17,
+        "resolved_inputs": 2,
+        "setup": 2,
+        "stale_default_statements": 6,
+        "with_calls": 8
+      },
+      "literal": {
+        "different_values": 5,
+        "directions_flagged": 8,
+        "directions_with_failing_calls": 4,
+        "failing_calls": 8,
+        "failing_direct_calls": 7,
+        "failing_explicit_calls": 1,
+        "matching": 24,
+        "recursive_cycles": 3
+      },
+      "preserve_recursive_argument": {
+        "different_values": 7,
+        "directions_flagged": 8,
+        "directions_with_failing_calls": 4,
+        "failing_calls": 7,
+        "failing_direct_calls": 6,
+        "failing_explicit_calls": 0,
+        "matching": 25,
+        "recursive_cycles": 0
+      }
+    },
+    "counterfactual": {
+      "coverage": {
+        "calls": 16,
+        "directions": 8,
+        "no_calls_or_default_claim": 3,
+        "option_explicit": 12,
+        "resolved_inputs": 1,
+        "setup": 1,
+        "stale_default_statements": 3,
+        "with_calls": 4
+      },
+      "literal": {
+        "different_values": 0,
+        "directions_flagged": 3,
+        "directions_with_failing_calls": 0,
+        "failing_calls": 0,
+        "failing_direct_calls": 0,
+        "failing_explicit_calls": 0,
+        "matching": 16,
+        "recursive_cycles": 0
+      },
+      "preserve_recursive_argument": {
+        "different_values": 0,
+        "directions_flagged": 3,
+        "directions_with_failing_calls": 0,
+        "failing_calls": 0,
+        "failing_direct_calls": 0,
+        "failing_explicit_calls": 0,
+        "matching": 16,
+        "recursive_cycles": 0
+      }
+    },
+    "upstream": {
+      "coverage": {
+        "calls": 16,
+        "directions": 8,
+        "no_calls_or_default_claim": 3,
+        "option_explicit": 5,
+        "resolved_inputs": 1,
+        "setup": 1,
+        "stale_default_statements": 3,
+        "with_calls": 4
+      },
+      "literal": {
+        "different_values": 5,
+        "directions_flagged": 5,
+        "directions_with_failing_calls": 4,
+        "failing_calls": 8,
+        "failing_direct_calls": 7,
+        "failing_explicit_calls": 1,
+        "matching": 8,
+        "recursive_cycles": 3
+      },
+      "preserve_recursive_argument": {
+        "different_values": 7,
+        "directions_flagged": 5,
+        "directions_with_failing_calls": 4,
+        "failing_calls": 7,
+        "failing_direct_calls": 6,
+        "failing_explicit_calls": 0,
+        "matching": 9,
+        "recursive_cycles": 0
+      }
+    }
+  }
+}

@@ -239,3 +239,63 @@ def grading(r):
           "Constructed release implementations",len(tests),"distinct files",RUN+"version_space.controls",
           [base+"counts",base+"executions"],"Four intended implementations and fourteen deliberately confusable alternatives.",
           kind="control")
+
+
+def tools(r):
+    src = "lineage/report.json#/"
+    sizes = r.get(src+"sizes")
+    projects = r.get(src+"projects")
+    check(sizes["unordered_programs"]==[64,64] and sizes["files"]==[128,125] and
+          len(projects)==29 and sizes["arguments"]==[1140,1095],"reference overlap")
+    r.add("tasks","The corpus has 29 project roots. All 64 program pairs are distinct. Of 128 single programs, 125 are byte-distinct.",
+          "Adapters and upstream tasks",64,"task pairs",RUN+"lineage.verify",
+          [src+"sizes",src+"projects",src+"common_github_owners"],
+          "Six adapters repeat the earlier pilot. Mirror and fork metadata do not prove independence.",kind="inventory")
+    src = "mechanical/controls.json#/"
+    data = r.get(src+"rows")
+    directions = [v for v in data if v["option"] is not None]
+    check(len(directions)==16 and len(data)==20,"directions")
+    literal = sum(v["literal"]["joint"]==1-v["start"] for v in directions)
+    named = sum(v["alternatives"][v["option"]]["joint"]==1-v["start"] for v in directions)
+    check(literal==15 and named==16,"automatic toggles")
+    r.add("automatic",f"A single token changed the default successfully in {literal} directions. Preserving recursive bindings achieved {named}.",
+          "Eight default-setting tasks, both directions",len(directions),"directional edits",
+          RUN+"mechanical.control",[src+"rows",src+"executions"],
+          "The parameter is supplied. These are constructed controls on the same projects used to design the intervention.",
+          kind="control")
+    key = src+"summary/options_diagnostic"
+    a = r.get(key)
+    check(a["one"]["accepted"]==a["one"]["repaired"]==508 and a["one"]["cases"]==548 and
+          a["one"]["ambiguous"]==40 and a["first"]["unidentified"]==24 and a["last"]["unidentified"]==16,
+          "visible ambiguity")
+    r.add("arguments","The visible-output filter admitted one correct change in 508 scenarios and two candidates in 40.",
+          "137 distinguishing option calls crossed with two starts and two display producers",
+          548,"switch scenarios",RUN+"mechanical.control",[key,src+"rows"],
+          "The rule ignores language that may disambiguate the candidates. The inputs also contribute to grading.",
+          kind="control")
+    src = "doc_examples/report.json#/summary/"
+    d = r.get(src+"all")
+    check(d["coverage"]["directions"]==16 and d["coverage"]["no_calls_or_default_claim"]==6 and
+          d["preserve_recursive_argument"]["directions_flagged"]==8,"documentation controls")
+    r.add("stale","After preserving recursion, eight directions retain a wrong example or an explicit claim about the previous default.",
+          "Docstrings in the two starting functions for each option task",16,"directions",
+          RUN+"doc_examples",[src+"upstream",src+"counterfactual",src+"all"],
+          "Six directions lack both kinds of documentation. One input per side required resolving a named helper.",
+          kind="control")
+    src = "compat_tree/bindings.json#/summary/"
+    points = r.get(src+"by_revision")
+    check(len(points)==8 and sum(v["different"]>0 for v in points.values())==6 and
+          sum(v["different"] for v in points.values())==9,"legacy requirements")
+    r.add("legacy","In six installations a selected upstream check fails with the other published function.",
+          "Four additional release pairs",len(points),"installations",RUN+"compat_tree.suite",
+          [src+"counts",src+"by_revision"],
+          "Only the selected historical tests were run. Both functions come from published releases.",kind="control")
+    src = "eight_audit/certificate.json#/"
+    values = r.get(src+"independent")
+    check(sum(s.startswith("base ") for s in values)==17 and
+          sum(int(s.split()[1]) for s in values if s[0].isdigit())==373241939,"eight position census")
+    r.add("fixed_eight","Twenty-four histories suffice to force one error from any fixed eight-position classifier. No set of 23 suffices.",
+          "Four or six ones, every other field fixed",420,"possible histories",DESIGN,
+          [src+"independent",src+"plain",src+"sha256"],
+          "Use the exhaustive target for the lower bound. Standard replay checks only the witness and terminal cases.",
+          kind="bound")

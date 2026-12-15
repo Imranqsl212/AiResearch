@@ -295,3 +295,84 @@ Four intended implementations and fourteen deliberately confusable alternatives.
 - [astra_next/version_space/design.json](../../astra_next/version_space/design.json) at `/executions`
 
 `python3 -B -S -m paper.astra_next.version_space.controls`
+
+## tasks
+
+The corpus has 29 project roots. All 64 program pairs are distinct. Of 128 single programs, 125 are byte-distinct.
+
+**Adapters and upstream tasks** · 64 task pairs · inventory · checked against local records
+
+Six adapters repeat the earlier pilot. Mirror and fork metadata do not prove independence.
+
+- [astra_next/lineage/report.json](../../astra_next/lineage/report.json) at `/sizes`
+- [astra_next/lineage/report.json](../../astra_next/lineage/report.json) at `/projects`
+- [astra_next/lineage/report.json](../../astra_next/lineage/report.json) at `/common_github_owners`
+
+`python3 -B -S -m paper.astra_next.lineage.verify`
+
+## automatic
+
+A single token changed the default successfully in 15 directions. Preserving recursive bindings achieved 16.
+
+**Eight default-setting tasks, both directions** · 16 directional edits · control · checked against local records
+
+The parameter is supplied. These are constructed controls on the same projects used to design the intervention.
+
+- [astra_next/mechanical/controls.json](../../astra_next/mechanical/controls.json) at `/rows`
+- [astra_next/mechanical/controls.json](../../astra_next/mechanical/controls.json) at `/executions`
+
+`python3 -B -S -m paper.astra_next.mechanical.control`
+
+## arguments
+
+The visible-output filter admitted one correct change in 508 scenarios and two candidates in 40.
+
+**137 distinguishing option calls crossed with two starts and two display producers** · 548 switch scenarios · control · checked against local records
+
+The rule ignores language that may disambiguate the candidates. The inputs also contribute to grading.
+
+- [astra_next/mechanical/controls.json](../../astra_next/mechanical/controls.json) at `/summary/options_diagnostic`
+- [astra_next/mechanical/controls.json](../../astra_next/mechanical/controls.json) at `/rows`
+
+`python3 -B -S -m paper.astra_next.mechanical.control`
+
+## stale
+
+After preserving recursion, eight directions retain a wrong example or an explicit claim about the previous default.
+
+**Docstrings in the two starting functions for each option task** · 16 directions · control · checked against local records
+
+Six directions lack both kinds of documentation. One input per side required resolving a named helper.
+
+- [astra_next/doc_examples/report.json](../../astra_next/doc_examples/report.json) at `/summary/upstream`
+- [astra_next/doc_examples/report.json](../../astra_next/doc_examples/report.json) at `/summary/counterfactual`
+- [astra_next/doc_examples/report.json](../../astra_next/doc_examples/report.json) at `/summary/all`
+
+`python3 -B -S -m paper.astra_next.doc_examples`
+
+## legacy
+
+In six installations a selected upstream check fails with the other published function.
+
+**Four additional release pairs** · 8 installations · control · checked against local records
+
+Only the selected historical tests were run. Both functions come from published releases.
+
+- [astra_next/compat_tree/bindings.json](../../astra_next/compat_tree/bindings.json) at `/summary/counts`
+- [astra_next/compat_tree/bindings.json](../../astra_next/compat_tree/bindings.json) at `/summary/by_revision`
+
+`python3 -B -S -m paper.astra_next.compat_tree.suite`
+
+## fixed_eight
+
+Twenty-four histories suffice to force one error from any fixed eight-position classifier. No set of 23 suffices.
+
+**Four or six ones, every other field fixed** · 420 possible histories · bound · checked against local records
+
+Use the exhaustive target for the lower bound. Standard replay checks only the witness and terminal cases.
+
+- [astra_next/eight_audit/certificate.json](../../astra_next/eight_audit/certificate.json) at `/independent`
+- [astra_next/eight_audit/certificate.json](../../astra_next/eight_audit/certificate.json) at `/plain`
+- [astra_next/eight_audit/certificate.json](../../astra_next/eight_audit/certificate.json) at `/sha256`
+
+`python3 -B -S -m paper.astra_next.replay --design`

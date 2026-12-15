@@ -244,3 +244,49 @@ def engineering():
     p.p("Require all selected tests that also pass with the requested reference in this installation. In addition require the displayed call and 36 hidden calls to match the target. The two versions differ on 90 of the 148 inputs across tasks. All 296 typed reference results agree with separate expectations. We also record what happens if every installed test has to pass.")
     p.call("These four pairs form a separate pilot. Each uses a short transformation on strings. The selected tests cannot certify a whole release. A two-reader package is ready for independent human assessment. No human ratings have been collected.")
     yield p
+
+    p = Sheet("mechanical","engineering","Is one new default enough?",
+              "A tool with the parameter name and one recursion rule implements all 16 directional changes in the eight option tasks. Documentation still contradicts the code in eight directions.",
+              ["mechanical/README.md","mechanical/controls.json","mech_audit/README.md",
+               "doc_examples/report.json","doc_examples/README.md"])
+    p.p("Parse the installed excerpt. Try each Boolean default left unspecified and exchange a base of 10 for 16 or vice versa. The eight option tasks yield 22 changes across their 16 installations. The two release tasks generate none. The study tasks informed these choices. The tool checks only the visible input when selecting a proposal.")
+    p.h("One more change in inflection")
+    p.p("A false option asks camelize to use a lowercase initial. Inside that branch it calls itself with the same string and omits the option. Changing the default from true to false creates a cycle. All 29 calls with an omitted option and 17 with explicit false failed. All 17 with explicit true ran. Preserving true at the recursive call supplies our 23rd implementation.")
+    rec = read("mechanical/controls.json")
+    kinds = []
+    for name,k in (("Named, literal only","literal"),("Named, preserve recursion","named"),
+                   ("Only unique proposals","one"),("First eligible","first"),("Last eligible","last")):
+        s = rec["summary"]["options_shown"][k]
+        v = rec["summary"]["options_diagnostic"][k]
+        kinds.append([name,s["repaired"],v["repaired"],v["cases"]-v["accepted"],v["unidentified"]])
+    p.table("Attempts to switch on original and substituted examples",
+            ["Rule","Of 32","Of 548","Declined¹","Neither¹"],kinds,compact=True)
+    p.p("The first two numeric columns count successful repairs. ¹ For the second experiment we substituted 137 inputs where the two modes differ, crossing starts and display producers. Some examples also enter the grade. The last two columns count refusals and admitted changes that satisfy neither behavior, both out of 548.")
+    doc = read("doc_examples/report.json")["summary"]
+    n = doc["upstream"]["preserve_recursive_argument"]["failing_calls"]
+    p.call(f"The tool leaves documentation untouched. Starting from releases, {n} of 16 example calls then have the wrong value. All reverse-direction examples still work, but three descriptions state the wrong default. Six directions lack both examples and specific default claims.")
+    yield p
+
+    p = Sheet("optionask","engineering","One example can leave two possible edits",
+              "Replacing an ascending comparison with a descending one and making it strict both change the result on [3, 5, 5, 7]. A second example can separate the two proposals.",
+              ["mechanical/QUESTIONS.md","mechanical/probes.py","mechanical/questions.json",
+               "mech_audit/audit.py"])
+    d = read("mechanical/questions.json")
+    p.p("We rejected an exception, an unchanged value and, when the displayed result differs from the installation, any value other than the one displayed. This does not check the text of a requirement. A statement that values must be ascending already rules out a reverse sort.")
+    p.h("U04   /   What does sorted mean?")
+    order = d["ordering"]
+    labels = ("installed","strict","reverse")
+    p.table("One Boolean cannot distinguish three possibilities",
+            ["Input", "Ascending","Strict","Descending"],
+            [[str(row["arguments"][0]),*[str(row["answers"][k]).lower() for k in labels]]
+             for row in order])
+    p.p("A singleton passes all three versions. The two short calls suffice. When a change is already binding, just the second question identifies which proposal to implement.")
+    p.h("U09   /   What should fit on a label?")
+    labels = ("installed","word_boundary","save_order")
+    p.table("One separating string at each length limit k",
+            ["k","Input","Skip","Clip","Stop"],
+            [[row["budget"],row["arguments"][0],*[row["answers"][k] for k in labels]]
+             for row in d["truncation"] if row["budget"] in (3,5,8)],left=5,compact=True)
+    p.p("For k at least three, use a, a space, k−1 copies of x, a space and b. The two word policies differ only when a word is rejected and a later one still fits. A first rejection at the beginning makes Stop equal Clip. Otherwise the rejected word puts the input over k. Another separator and word require at least k+3 characters. The construction attains this bound.")
+    p.call("The filter retained two candidates on 40 of 548 presentations. They returned the same value on 30. In ten, today’s display came from the installation and both changes altered it. These checks use 30 new program executions. Client replies are hypothetical.")
+    yield p

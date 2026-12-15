@@ -1,11 +1,11 @@
 """Evidence behind article displays, with denominators and precise scope."""
 from ..record import check
-from .register import Registry, history, limits, empirical, grading
+from .register import Registry, history, limits, empirical, grading, tools
 
 
 def catalog():
     r = Registry()
-    for section in (history, limits, empirical, grading):
+    for section in (history, limits, empirical, grading, tools):
         section(r)
     return r.items
 
