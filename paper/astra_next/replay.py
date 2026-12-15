@@ -115,6 +115,8 @@ def plans(verbose=False):
                    'decision.verify','shortcuts.features','suite_strength.audit','exposure'):
         child(module,verbose=verbose)
     child('upstream/verify.py','--check',script=True,verbose=verbose)
+    child('js_evidence/audit.py',script=True,verbose=verbose)
+    child('related_update/verify.py',script=True,verbose=verbose)
     child('independent/verify.py','--check',script=True,verbose=verbose)
     child('human/review.py','--check',script=True,verbose=verbose)
     child('option_review.review','--check',verbose=verbose)
