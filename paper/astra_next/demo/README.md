@@ -1,5 +1,7 @@
 # Decide what the sorter ought to do
 
+For the Pydantic example, go to [Which release should ship?](#which-release-should-ship).
+
 Open [index.html](index.html) locally in a current browser. It is one standalone file. Use Tab to move between controls, arrow keys to adjust a slider and Enter or Space on a button. The page sends no requests and saves no answers.
 
 1. Try keeping the installed version. Leave the input and display alone. Change today's runner from Iris to Jade and compare the losses. Moving the other runner's slider changes its own log only.
@@ -52,3 +54,15 @@ The browser check exercises keyboard, touch, evidence swaps, ties, changed costs
 In [the last exercise](index.html#replay) the model's task gives way to a question about the data source. A different system may always execute one program on some cards. Assume that both modes appear equally often on fresh runs and that a probe can force an identifiable card and the unobserved request. With four matches, testing cards 4, 6 and 9 under the study rule narrows the probability on B from 20–70% to 20–40%. KEEP is now strictly preferable. The exact rate still has three possibilities. Test every card, then change the simulated runner and check again. The same observed rows allow rates of 40%, 50% and 60% among others.
 
 The [derivation](../card_law/README.md) explains the difference between testing a choice and pinning down a likelihood. All answers in this exercise are constructed. It reuses no recorded model decisions. The Node check enumerates compatible decks for all 6,144 probe subsets across two logs and three systems. Keyboard and touch checks cover individual cards, presets and reset.
+
+## Which release should ship?
+
+Open [versions.html](versions.html) independently of the sorter. It runs offline. The first table distinguishes which version ran from which version the client requested. The input and both fees are editable. The default choice is another run at a total expected loss of 62 points. Switch to **Two** to deploy now. Choose **Four** and then **SomethingV2** to make a client question preferable. Try **V2-** instead and see which release each result selects.
+
+The final table shows actual Pydantic checks and stays fixed. The runner and costs are illustrative. The [calculation and proof](../usage_evidence/VALUE.md) give the exact scope. To verify the page from the root, run the following. Only the final command needs Playwright and the same browser setup as above.
+
+~~~sh
+python3 -B -S -m paper.astra_next.demo.releases
+node paper/astra_next/demo/check_versions.cjs
+node paper/astra_next/demo/test_versions.cjs
+~~~

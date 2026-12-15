@@ -30,6 +30,8 @@ Condition on `xml_parser` for the installed 2.5.3 with input `XMLParser`. The [t
 
 The choice reverses even if deployment is restricted to the two original programs. The model in the original experiment sees an explicit binary runner. Expanding the request space and changing how the runner errs define a different service. These probabilities say nothing about customers' actual version preferences.
 
+[Try the second run](../demo/versions.html) or see the [value of an additional example](VALUE.md). This is a different decision from asking the client to name the requested version.
+
 ## How much does a passing test establish?
 
 Each cell shows the number of direct parameter cases from the named upstream test file passed by each released body. Each row is a strict extension of its predecessor.

@@ -1,0 +1,448 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>Which version belongs in production? · Pydantic release lab</title>
+<style>
+:root{--ink:#102e30;--sub:#466064;--paper:#f5f4ec;--pale:#fffef9;--sea:#006858;--sea2:#124c45;--mint:#c6ecd8;--line:#b9cbc4;--quiet:#e8ede6;--rust:#883a12;--mono:ui-monospace,"SFMono-Regular",Consolas,"Liberation Mono",monospace;--serif:Georgia,serif}
+*{box-sizing:border-box}
+html{background:var(--paper);color:var(--ink);font:16px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;font-variant-numeric:tabular-nums;scroll-padding-top:18px}
+body,h1,h2,h3,p,ul,section,fieldset,figure{margin:0}
+body{padding:0 clamp(16px,5vw,72px) 28px}
+.frame{max-width:1120px;margin:0 auto}
+h1,h2{font:normal clamp(42px,5.3vw,76px)/1.03 var(--serif);letter-spacing:-.047em;text-wrap:balance}
+h2{font-size:clamp(32px,3.6vw,51px)}
+p{max-width:76ch;text-wrap:pretty}
+button,input{font:inherit;color:inherit}
+button,summary{cursor:pointer;touch-action:manipulation}
+button{border:1px solid var(--line);background:var(--pale);min-height:42px;padding:6px 14px;border-radius:5px;font-weight:620}
+button[aria-pressed=true]{background:var(--sea2);color:white;border-color:var(--sea2)}
+button:hover{border-color:var(--sea)}
+a{color:var(--sea);font-weight:610;text-underline-offset:4px}
+:focus-visible{outline:3px solid #c15012;outline-offset:4px}
+::selection{color:var(--ink);background:#caebc8}
+code,.num,output,input[type=text]{font-family:var(--mono);font-size:.95em}
+code{overflow-wrap:anywhere}
+header,nav,.brand,footer{display:flex;align-items:center;gap:22px}
+header,footer{justify-content:space-between;padding:16px 0;border-bottom:1px solid var(--line)}
+.brand{gap:11px;font-weight:720;letter-spacing:-.02em}
+.brand svg{height:31px;color:var(--sea)}
+nav,footer{font-size:.91rem}
+nav a{text-decoration:none}
+nav a:hover{text-decoration:underline}
+nav button{min-height:38px;background:transparent}
+.eyebrow,.stamp,th{font-size:.78rem;font-weight:740;letter-spacing:.092em;text-transform:uppercase}
+.eyebrow{color:var(--sea);margin-bottom:12px}
+.intro{padding:40px 0 24px}
+.intro p:last-child{font-size:clamp(1.06rem,1.45vw,1.23rem);margin-top:17px;color:var(--sub)}
+.trace{display:grid;grid-template-columns:1fr auto auto;align-items:center;gap:clamp(12px,3vw,42px);background:var(--ink);color:var(--pale);padding:20px 28px;border-radius:8px}
+.trace .stamp{color:var(--mint);display:flex;align-items:center;gap:10px}
+.trace code{font-weight:630;font-size:clamp(16px,2.12vw,28px);letter-spacing:-.032em}
+.trace strong{color:var(--mint)}
+.trace svg{width:19px}
+.cols{display:grid;grid-template-columns:minmax(220px,.88fr) minmax(420px,1.65fr);gap:clamp(24px,5.4vw,88px);padding:33px 0}
+.cols>*{min-width:0}
+fieldset{border:0;padding:0;min-width:0}
+label,legend,h3{font-size:1rem;font-weight:660;padding:0}
+.split{display:flex;gap:14px;align-items:center;justify-content:space-between}
+.split label{min-width:0}
+output{font-weight:700;color:var(--sea2);font-size:1.08rem}
+.hint,.hint p{font-size:.92rem;line-height:1.48;color:var(--sub)}
+input[type=range]{width:100%;height:36px;accent-color:var(--sea);margin:4px 0;cursor:pointer}
+.control+.control{margin-top:22px}
+.choose{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:11px 0}
+.choose button{padding:8px 2px}
+.choose .num{display:block;font-size:.78rem;font-weight:500}
+#group{min-height:2.8em}
+.ledger{background:var(--pale);border:1px solid var(--line);border-radius:8px;overflow:hidden;align-self:start}
+table{border-collapse:collapse;width:100%;text-align:left;table-layout:fixed}
+th,td{padding:12px 16px;border-bottom:1px solid var(--quiet)}
+th{font-size:.71rem;letter-spacing:.075em;color:var(--sub);white-space:nowrap}
+th:first-child{width:17%}
+th:nth-child(2){width:29%}
+td{font-family:var(--mono);font-size:.94rem}
+td:first-child{font-weight:700}
+td:nth-child(2){color:var(--sub)}
+.number{white-space:nowrap;text-align:right}
+.bar{border-radius:2px;background:var(--quiet);height:6px;margin-top:5px;overflow:hidden}
+.bar i{display:block;background:var(--sub);height:100%}
+.best .bar i{background:var(--sea)}
+.best{color:var(--sea);font-weight:740}
+.muted td:first-child,.muted td:nth-child(2){color:#626c6a}
+.verdict{background:var(--quiet);padding:16px 19px}
+.verdict p{font:normal clamp(21px,2vw,27px)/1.23 var(--serif);letter-spacing:-.02em}
+.verdict .hint{display:block;margin-top:7px}
+select{box-sizing:border-box;width:100%;font:inherit;font-family:var(--mono);font-size:.87rem;font-weight:520;border:1px solid var(--line);background:var(--pale);padding:12px 7px;color:var(--ink);border-radius:5px;margin:9px 0}
+.play{border-top:1px solid var(--line);padding-top:34px}
+.play>p:nth-of-type(2){margin-top:14px;color:var(--sub)}
+input[type=text]{background:var(--pale);padding:13px 12px;width:100%;border-radius:5px;border:1px solid var(--line);margin:9px 0;font-weight:610;font-size:1rem}
+input[aria-invalid=true]{border-color:var(--rust)}
+.chips{display:grid;grid-template-columns:repeat(6,1fr);gap:6px;margin-top:12px}
+.chips button{grid-column:span 2;font:600 .85rem var(--mono);padding:5px;min-height:40px}
+.chips button:nth-child(n+4){grid-column:span 3}
+#warning{color:var(--rust);margin-top:6px}
+#warning:empty{display:none}
+.bill{display:grid;gap:15px;padding:18px 20px}
+.bill .bar{height:10px;margin-top:7px}
+.bill span{font-weight:620}
+.bill .num{font-weight:620}
+.bill .best .bar i{background:var(--sea)}
+#plan{background:var(--sea2);color:var(--pale)}
+#plan .hint{color:#d8eee3}
+.paths{padding-top:20px}
+.paths h3{margin-bottom:5px}
+.path{display:grid;grid-template-columns:minmax(90px,1.2fr) auto minmax(80px,1.25fr);align-items:baseline;line-height:1.4;gap:14px;padding:10px 0;border-bottom:1px solid var(--line);font-size:.93rem}
+.path code{font-weight:700;color:var(--sea2)}
+.path span:nth-child(2){text-align:right;color:var(--sub)}
+.path strong{font-weight:620}
+#limits{margin-top:9px}
+.reference{border-top:1px solid var(--line);padding:31px 0}
+.reference .cols{grid-template-columns:1fr 1.47fr;gap:36px;padding:22px 0}
+.reference p+p{margin-top:12px}
+.reference td,.reference th{width:20%;padding:11px 8px;text-align:center;letter-spacing:0}
+.reference td:first-child,.reference th:first-child{text-align:left;padding-left:16px}
+.reference td{font-size:.9rem;color:var(--ink)}
+.reference td.pass{background:var(--quiet);color:var(--sea2);font-weight:600}
+.reference th{font-size:.85rem}
+.reference caption{padding:16px;text-align:left;font-weight:660;border-bottom:1px solid var(--line)}
+details{border-top:1px solid var(--line);padding:15px 0}
+summary{font-weight:630;color:var(--sea2)}
+details p{margin-top:10px}
+footer{align-items:baseline;border-top:1px solid var(--line);border-bottom:0}
+footer p{color:var(--sub);font-size:.84rem}
+@media(max-width:930px){
+ .cols{grid-template-columns:1fr 1.77fr;gap:24px}
+ th,td{padding:11px 9px}
+ .trace{padding:18px 16px;gap:17px}
+ .trace .stamp{letter-spacing:.045em}
+ .reference .cols{grid-template-columns:1fr;gap:22px}
+ #group{min-height:0}
+}
+@media(max-width:760px){
+ .cols{grid-template-columns:1fr;padding:23px 0}
+ .trace{grid-template-columns:minmax(0,1fr) auto;gap:8px 12px}
+ .trace .stamp{grid-column:1/-1}
+ .trace code{font-size:clamp(14px,3.7vw,20px)}
+ .intro{padding:28px 0 20px}
+ .control+.control{margin-top:16px}
+ .choose{margin:7px 0}
+ nav a{display:none}
+ .trace code:last-child{justify-self:end}
+ footer{flex-direction:column;gap:10px}
+}
+@media(max-width:500px){
+ body{padding-left:14px;padding-right:14px}
+ .trace{padding:15px;grid-template-columns:1fr;gap:6px}
+ .trace code{font-size:1.06rem}
+ .trace code:last-child{justify-self:start}
+ h1{font-size:clamp(36px,10.8vw,45px)}
+ .brand{font-size:.94rem}
+ header{padding:12px 0;gap:10px}
+ nav button{font-size:.83rem;padding:4px 10px}
+ th,td{padding:10px 5px}
+ th:first-child{width:19%}
+ th:nth-child(2){width:30%}
+ th{font-size:clamp(9px,2.55vw,11px);letter-spacing:.025em}
+ td{font-size:clamp(11px,3.06vw,14px)}
+ .reference td,.reference th{padding:10px 3px;font-size:clamp(11px,3.2vw,14px)}
+ .reference td:first-child,.reference th:first-child{padding-left:7px}
+ td:nth-child(2){overflow-wrap:anywhere}
+ .bill,.verdict{padding:15px}
+ .path{gap:10px;font-size:.85rem}
+ .path strong{overflow-wrap:anywhere}
+}
+@media print{button:not([aria-pressed=true]),nav,input[type=range]{display:none}.ledger,.trace,.path{break-inside:avoid}*{print-color-adjust:exact}}
+</style>
+</head>
+<body>
+<div class="frame">
+<header id="top">
+  <div class="brand">
+    <svg viewBox="0 0 38 32" fill="none" aria-hidden="true"><path stroke="currentColor" stroke-width="2.5" d="M5 6v8q0 12 12 12h8M5 6h18q8 0 8 7v8M25 5v5M13 20v9"/><g fill="currentColor"><circle cx="5" cy="6" r="4"/><circle cx="31" cy="26" r="5"/></g></svg>
+    Execution logs
+  </div>
+  <nav aria-label="Exercise"><a href="#second">Second example</a><a href="#evidence">Project tests</a><button id="reset">Reset</button></nav>
+</header>
+<main>
+<noscript>Enable JavaScript to change the runner and compare actions. Nothing leaves this file.</noscript>
+<section aria-labelledby="heading">
+  <div class="intro">
+    <p class="eyebrow">Pydantic · A release decision</p>
+    <h1 id="heading">Which version belongs in production?</h1>
+    <p>You have 2.5.3 installed. The log records the exact output. But the runner sometimes uses a different release from the one the client requested.</p>
+  </div>
+  <div class="trace">
+    <span class="stamp"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="10" cy="10" r="9"/><path d="m5 10 3 3 6-6"/></svg>Example log</span>
+    <code id="call">to_snake("XMLParser")</code><code>→ <strong id="result">xml_parser</strong></code>
+  </div>
+  <div class="cols">
+    <div>
+      <fieldset class="control"><legend>Eligible releases</legend>
+        <div class="choose" id="counts">
+          <button aria-pressed="false" data-k="2">Two<span class="num">to 2.6.4</span></button>
+          <button aria-pressed="true" data-k="3">Three<span class="num">to 2.8.0</span></button>
+          <button aria-pressed="false" data-k="4">Four<span class="num">to 2.8.1</span></button>
+        </div>
+        <p class="hint" id="group">Before seeing the log, each listed release is equally likely to be requested.</p>
+      </fieldset>
+      <div class="control">
+        <div class="split"><label for="q">Runner honors request</label><output for="q" id="qValue">40%</output></div>
+        <input id="q" type="range" min="0" max="100" value="40" aria-describedby="runner">
+        <p class="hint" id="runner">Otherwise it picks uniformly from the other releases.</p>
+      </div>
+      <div class="control">
+        <label for="obs">First log entry</label>
+        <select id="obs">
+          <option value="0">XMLParser → xml_parser</option>
+          <option value="1">XMLParser → xmlparser</option>
+          <option value="2">ItemCount → item_count</option>
+        </select>
+      </div>
+    </div>
+    <div class="ledger">
+      <table aria-label="Chances after the first log">
+        <thead><tr><th scope="col">Version</th><th scope="col">Return</th><th scope="col" class="number">Ran</th><th scope="col" class="number">Requested</th></tr></thead>
+        <tbody id="posterior"></tbody>
+      </table>
+      <div class="verdict" aria-live="polite" aria-atomic="true">
+        <p id="first"></p>
+        <span class="hint" id="why"></span>
+      </div>
+    </div>
+  </div>
+</section>
+<section class="play" id="second" aria-labelledby="heading2">
+  <p class="eyebrow">Cost of information</p>
+  <h2 id="heading2">Run a second example or ask the client?</h2>
+  <p>Deploying the wrong release costs 100 points. You can act now, send one more input to the <strong>same running version</strong>, or ask the client for a guaranteed correct answer. Each route ends with a deployment.</p>
+  <div class="cols">
+    <div>
+      <div class="control">
+        <label for="probe">Second input to <code>to_snake</code></label>
+        <input type="text" id="probe" spellcheck="false" autocomplete="off" autocapitalize="none" value="V2-a" maxlength="28" aria-describedby="valid warning">
+        <p class="hint" id="valid">Use 1–28 ASCII letters, digits, hyphens or underscores.</p>
+        <p class="hint" id="warning" role="alert"></p>
+        <div class="chips" id="probes" role="group" aria-label="Example inputs">
+          <button>V2-a</button><button>AAaA1</button><button>V2-</button><button>SomethingV2</button><button>XMLParser</button>
+        </div>
+      </div>
+      <div class="control">
+        <div class="split"><label for="fee">Second run fee</label><output for="fee" id="feeValue">2</output></div>
+        <input id="fee" type="range" min="0" max="100" value="2">
+      </div>
+      <div class="control">
+        <div class="split"><label for="ask">Client question fee</label><output for="ask" id="askValue">63</output></div>
+        <input id="ask" type="range" min="0" max="100" value="63">
+        <p class="hint">Fees are in points. All losses include the fee, even when the deployment is correct.</p>
+      </div>
+    </div>
+    <div>
+      <div class="ledger">
+        <div class="bill" id="bill" role="group" aria-label="Expected loss in points, lower is better"></div>
+        <div id="plan" class="verdict" aria-live="polite" aria-atomic="true">
+          <p id="action"></p>
+          <span class="hint" id="gain"></span>
+        </div>
+      </div>
+      <div class="paths" id="paths">
+        <h3>What to deploy after each second return</h3>
+        <div id="branches"></div>
+        <p class="hint" id="limits"></p>
+      </div>
+    </div>
+  </div>
+</section>
+<section class="reference" id="evidence" aria-labelledby="heading3">
+  <p class="eyebrow">Measured on released code</p>
+  <h2 id="heading3">Which versions pass the project tests?</h2>
+  <div class="cols">
+    <div>
+      <p>Each row uses the direct <code>to_snake</code> examples in one Pydantic release’s <code>test_utils.py</code>. Each column runs a different implementation. Shaded cells pass the entire row.</p>
+      <p>In our two original project harnesses, <strong>2.8.0 passes all 71 selected checks</strong>. Only 35 call this function. On 37 separate client inputs, it agrees with 2.6.4 on 26.</p>
+      <p class="hint">The table reports actual checks. The runner, request frequencies and costs above are hypothetical. No customer or model choices enter this calculation.</p>
+    </div>
+    <div class="ledger">
+      <table>
+        <caption>Direct cases passed by implementation</caption>
+        <thead id="gridHead"></thead>
+        <tbody id="gridBody"></tbody>
+      </table>
+    </div>
+  </div>
+  <details><summary>Why can adding one release change the decision?</summary>
+    <p>Start with the initial log and a runner that honors 40% of requests. With two releases, the observed return pins down 2.6.4. That runner is more likely to have disobeyed than obeyed. Deploy 2.5.3.</p>
+    <p>With three, each wrong release gets just 30% of the runs. The log now fits two releases. Each has a 35% chance of being requested. Adding 2.8.0 changes both the possible requests and the way the runner makes mistakes.</p>
+  </details>
+  <details><summary>How are the probabilities and losses calculated?</summary>
+    <p>Give each possible request an equal stack of tickets. Set aside the honor rate for that release, then split its remaining tickets equally among the other releases. Keep only tickets consistent with the log. The two columns count these tickets by running version and by request.</p>
+    <p>For another run, group the remaining tickets by the output they give on the new input. In each group deploy a release with the most request tickets. Add up the losing tickets across all groups, divide by the number retained and multiply by 100. Add the fee. All ties are exact before rounding.</p>
+    <p>Here the second run reuses the first process. A fresh draw would require different arithmetic. Hyphens may be outside the input contract in some projects. Without hyphens these tests cannot distinguish 2.6.4 from 2.8.1.</p>
+  </details>
+</section>
+</main>
+<footer><p>Offline example · No calls to a model, client or server.</p><a href="#top">Back to the log ↑</a></footer>
+</div>
+<script id="data" type="application/json">{"versions":["2.5.3","2.6.4","2.8.0","2.8.1"],"flags":[[0,1,0],[1,0,0],[1,1,1],[1,0,1]],"matrix":{"2.5.3":[17,17,17,17],"2.6.4":[17,18,18,18],"2.8.0":[19,20,23,23],"2.8.1":[19,21,23,24]},"extra":["A1B2","AAaA1","AB3Z","ABC","ABc","CAMELToSnake","Camel2","Camel2Snake","Camel2_","CamelToSnake","CamelToSnake_","Field7Block","HTTPResponse","HTTPServerV2","IOBufferSize","JSON2XMLValue","MP3ID3Tag","OSVersion2","PDF2Page","RocketAPIClient","SAMPLE_V2_ID","SKU","SomethingV2","USDTaxEURTotal","UTF16LE","V2-","V2-a","VATRate","XMLParser","ZONE1_F","_Camel2","_CamelToSnake","_Q9_","__CamelToSnake__","__URL64ByteCount__","__camelToSnake__","__workerPool42__","_camel2","_camelToSnake","_taxIDNumber_","camel2","camel2Snake","camel2_","camelToSnake","camelToSnake_","camel_to_snake","estimatedShipDate","latLon","mDNSResolver","p__Q","parseCSVFileName","parseXMLDocument","phase2go","plain_text","ratio16By9","recordUUID","region__ISOCode","roomB204","sendSMS24Hours","sku_1701_variant","startSKUNameV12SKUNameV12SKUNameV12SKUNameV12SKUNameV12SKUNameV12SKUNameV12SKUNameV12SKUNameV12SKUNameV12SKUNameV12SKUNameV12SKUNameV12SKUNameV12SKUNameV12SKUNameV12End","track007Title","userID","v2RGB8ColorMode","version202501ReleaseA"]}</script>
+<script id="math">
+"use strict";
+function snake(s,flags){
+  const [acr,digit,dash]=flags;
+  const upper=c=>/[A-Z]/.test(c), lower=c=>/[a-z]/.test(c), num=c=>/[0-9]/.test(c);
+  let out="";
+  for(let i=0;i<s.length;i++){
+    const ch=s[i],prev=s[i-1]||"",next=s[i+1]||"";
+    if(upper(ch)&&(lower(prev)||num(prev)||(acr&&upper(prev)&&lower(next))))out+="_";
+    if(num(ch)&&(lower(prev)||(digit&&upper(prev))))out+="_";
+    out+=dash&&ch==="-"?"_":ch.toLowerCase();
+  }
+  return out;
+}
+function options(a){
+  const best=Math.max(...a);
+  return a.flatMap((v,i)=>v===best?[i]:[]);
+}
+function partition(k,compatible,q,outputs){
+  const rows=new Map(),count=100*(k-1)*compatible.length;
+  for(const p of compatible){
+    const key=outputs[p];
+    if(!rows.has(key))rows.set(key,Array(k).fill(0));
+    const a=rows.get(key);
+    for(let j=0;j<k;j++)a[j]+=p===j?q*(k-1):100-q;
+  }
+  let correct=0;
+  const branches=[];
+  for(const [output,row] of rows){
+    correct+=Math.max(...row);
+    branches.push({output,row,picks:options(row),size:row.reduce((a,b)=>a+b,0)});
+  }
+  return {branches,correct,count};
+}
+function decide(k,compatible,q,outputs,fee,ask){
+  const initial=partition(k,compatible,q,Array(k).fill(""));
+  const {count,branches,correct}=initial;
+  const second=outputs?partition(k,compatible,q,outputs):null;
+  const gain=second?100*(second.correct-correct):null;
+  const losses=[100*(count-correct),second?100*(count-second.correct)+fee*count:null,ask*count];
+  const winners=options(losses.map(v=>v===null?-Infinity:-v));
+  return {first:branches[0],count,second,gain,losses,winners};
+}
+</script>
+<script id="render">
+"use strict";
+const $=id=>document.getElementById(id);
+const {versions,flags,matrix}=JSON.parse($("data").textContent);
+const observations=[["XMLParser","xml_parser"],["XMLParser","xmlparser"],["ItemCount","item_count"]];
+const actions=["Deploy now","Run again","Ask the client"];
+const fmt=n=>String(Number(n.toFixed(2)));
+const pct=(n,d)=>fmt(100*n/d)+"%";
+const list=(a,sep=" or ")=>a.length<3?a.map(i=>versions[i]).join(sep):a.slice(0,-1).map(i=>versions[i]).join(", ")+","+sep+versions[a.at(-1)];
+function elem(tag,txt="",cls=""){
+  const el=document.createElement(tag);
+  el.textContent=txt;
+  if(cls)el.className=cls;
+  return el;
+}
+function head(txt,scope="col"){
+  const el=elem("th",txt);
+  el.scope=scope;
+  return el;
+}
+function bar(r){
+  const rail=elem("div","","bar");
+  rail.setAttribute("aria-hidden","true");
+  const fill=elem("i");
+  fill.style.width=(r*100)+"%";
+  rail.append(fill);
+  return rail;
+}
+function prob(n,d,best=false){
+  const cell=elem("td",pct(n,d),best?"number best":"number");
+  cell.append(bar(n/d));
+  return cell;
+}
+let k=3;
+function show(){
+  const [arg,seen]=observations[+$("obs").value];
+  const probe=$("probe").value;
+  const valid=/^[A-Za-z0-9_-]{1,28}$/.test(probe);
+  const q=+$("q").value,fee=+$("fee").value,ask=+$("ask").value;
+  $("call").textContent='to_snake("'+arg+'")';
+  $("result").textContent=seen;
+  $("qValue").value=q+"%";
+  $("q").setAttribute("aria-valuetext",q+" percent");
+  $("feeValue").value=fee+"";
+  $("askValue").value=ask+"";
+  $("probe").setAttribute("aria-invalid",!valid);
+  $("warning").textContent=valid?"":"Enter a valid second input to compare another run.";
+  for(const b of $("counts").children)b.setAttribute("aria-pressed",+b.dataset.k===k);
+  for(const b of $("probes").children)b.setAttribute("aria-pressed",b.textContent===probe);
+  const active=flags.slice(0,k);
+  const returns=active.map(f=>snake(arg,f));
+  const compatible=returns.flatMap((s,i)=>s===seen?[i]:[]);
+  const out=valid?active.map(f=>snake(probe,f)):null;
+  const {first,count,second,gain,losses,winners}=decide(k,compatible,q,out,fee,ask);
+  const c=compatible.length;
+  $("posterior").replaceChildren();
+  for(let i=0;i<k;i++){
+    const run=compatible.includes(i);
+    const tr=elem("tr","",run?"":"muted");
+    tr.append(elem("td",versions[i]),elem("td",returns[i]),prob(+run,c),prob(first.row[i],count,first.picks.includes(i)));
+    $("posterior").append(tr);
+  }
+  $("first").textContent=first.picks.length===k?"All releases tie.":first.picks.length===1?
+    "The client most likely requested "+list(first.picks)+".":list(first.picks," and ")+" tie for first.";
+  const detail=c===k?"Every release returns this value.":c===1?"Only "+list(compatible)+" can produce this return.":c+" releases can produce this return.";
+  const direction=q*k===100?"The request and the runner’s choice are independent.":c===k?
+    "This entry leaves the request probabilities unchanged.":q*k>100?
+    "A matching release is more likely to be requested than a nonmatch.":"A nonmatching release is more likely to be requested than a match.";
+  $("why").textContent=detail+" "+direction;
+  $("bill").replaceChildren();
+  for(let i=0;i<3;i++){
+    const block=elem("div","",winners.includes(i)?"best":"");
+    const line=elem("div","","split");
+    line.append(elem("span",actions[i]),elem("span",losses[i]===null?"unavailable":fmt(losses[i]/count)+" pts","num"));
+    block.append(line,bar(losses[i]===null?0:losses[i]/(count*200)));
+    $("bill").append(block);
+  }
+  $("action").textContent=(winners.length>1?"Tie · ":"")+winners.map(i=>actions[i]).join(" / ")+" · "+fmt(losses[winners[0]]/count)+" pts";
+  $("gain").textContent=valid?"Lower is better. The second example saves "+fmt(gain/count)+" points before its "+fee+"-point fee.":"Only deployment and asking are compared.";
+  $("paths").hidden=!valid;
+  $("branches").replaceChildren();
+  if(!valid)return;
+  for(const b of second.branches){
+    const line=elem("div","","path");
+    line.append(elem("code",b.output),elem("span",pct(b.size,count)),elem("strong",b.picks.length===k?"Any release":list(b.picks)));
+    $("branches").append(line);
+  }
+  $("limits").textContent=(c===1?"The log already identifies the running version.":second.branches.length===c?
+    "Each possible running version gives a different result.":second.branches.length===1?
+    "The remaining versions agree on this example.":"This example still leaves some versions tied as possible runners.")+
+    " Percentages describe possible next outputs.";
+}
+function tests(){
+  const header=elem("tr");
+  header.append(head("Suite"),...versions.map(x=>head(x)));
+  $("gridHead").append(header);
+  for(const [i,v] of versions.entries()){
+    const tr=elem("tr");
+    const n=matrix[v][i];
+    tr.append(head(v,"row"),...matrix[v].map(y=>elem("td",y+"/"+n,y===n?"pass":"")));
+    $("gridBody").append(tr);
+  }
+}
+for(const b of $("counts").children)b.onclick=()=>{k=+b.dataset.k;show()};
+for(const b of $("probes").children)b.onclick=()=>{$("probe").value=b.textContent;show()};
+for(const id of ["q","probe","fee","ask","obs"])$(id).addEventListener("input",show);
+$("reset").onclick=()=>{
+  k=3;
+  for(const id of ["q","probe","fee","ask"])$(id).value=$(id).defaultValue;
+  $("obs").value=0;
+  show();
+};
+tests();
+show();
+</script>
+</body>
+</html>
