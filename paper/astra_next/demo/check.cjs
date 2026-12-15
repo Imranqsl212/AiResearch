@@ -9,6 +9,33 @@ const script=page.split('<script id="calculation">')[1].split("</script>")[0];
 const calculate=vm.runInNewContext(script+"\ncalculate",Object.create(null));
 const data=JSON.parse(page.split('id="data">')[1].split("</script>")[0]);
 {
+  const code=page.split('<script id="question-calculation">')[1].split("</script>")[0];
+  const fit=vm.runInNewContext(code+"\nmatchingVersions",Object.create(null));
+  const book=JSON.parse(fs.readFileSync(path.join(__dirname,"..","mechanical","questions.json"),"utf8"));
+  assert.deepEqual(data.questions,book);
+  const {ordering,truncation}=book;
+  assert.deepEqual(ordering.map(r=>r.arguments[0]),[[137,137],[137,211]]);
+  const candidates={installed:[true,true],strict:[false,true],reverse:[true,false]};
+  const choices=[null,true,false,"other"];
+  for(const a of choices)for(const b of choices){
+    const expected=Object.keys(candidates).filter(name=>
+      (a===null||candidates[name][0]===a)&&(b===null||candidates[name][1]===b));
+    assert.deepEqual(Array.from(fit(ordering,[a,b])).sort(),expected.sort());
+  }
+  assert.equal(truncation.length,8);
+  for(const item of truncation){
+    const [s,k]=item.arguments;
+    assert.deepEqual([s,k],["a "+"x".repeat(k-1)+" b",item.budget]);
+    assert.equal(s.length,item.minimum);
+    assert.deepEqual(item.answers,{installed:"a b",save_order:"a",word_boundary:s.substring(0,k)});
+    for(const [name,value] of Object.entries(item.answers))assert.deepEqual(Array.from(fit([item],[value])),[name]);
+    assert.equal(fit([item],[null]).length,3);
+    assert.equal(fit([item],["other"]).length,0);
+  }
+  assert.throws(()=>fit(ordering,[true]));
+  console.log("30 program returns and 56 possible client reply states verified.");
+}
+{
   const code=page.split('<script id="tree-calculation">')[1].split("</script>")[0];
   const compareReads=vm.runInNewContext(code+"\ncompareReads",Object.create(null));
   const theoretical={

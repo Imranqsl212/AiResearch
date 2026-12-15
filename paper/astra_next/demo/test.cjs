@@ -169,6 +169,39 @@ const {pathToFileURL}=require("node:url");
     }
     await page.selectOption("#path-id",initial);
     console.log("All 30 history and budget settings, keyboard and wraparound passed");
+    const answerButton=(i,j)=>page.locator("#suggestions fieldset").nth(i).locator("button").nth(j);
+    const verdict=()=>text("question-summary");
+    const liveVariants=()=>page.locator("#change-options .option:not(.out) strong").allTextContents();
+    assert.equal((await liveVariants()).length,3);
+    await answerButton(0,0).focus();
+    await press("Space");
+    assert.deepEqual(await liveVariants(),["Ascending","Descending"]);
+    await answerButton(1,1).click();
+    assert.deepEqual(await liveVariants(),["Descending"]);
+    await answerButton(0,1).click();
+    assert.match(await verdict(),/None fit/);
+    await answerButton(1,0).click();
+    assert.deepEqual(await liveVariants(),["Strictly ascending"]);
+    await answerButton(1,0).click();
+    assert.deepEqual(await liveVariants(),["Strictly ascending"]);
+    assert.equal(await answerButton(1,0).getAttribute("aria-pressed"),"false");
+    await page.locator("#clear-replies").click();
+    assert.match(await verdict(),/Three versions/);
+    await page.locator("#try-clip").click();
+    const budgets=await page.locator("#char-limit option").allTextContents();
+    assert.equal(budgets.length,8);
+    for(const k of budgets){
+      await page.selectOption("#char-limit",k);
+      assert.equal((await liveVariants()).length,3);
+      for(const [j,title] of ["Skip a word","Clip the text","Stop at a long word"].entries()){
+        await answerButton(0,j).click();
+        assert.deepEqual(await liveVariants(),[title]);
+      }
+      await answerButton(0,3).click();
+      assert.match(await verdict(),/None fit/);
+    }
+    await answerButton(0,1).click();
+    console.log("Both client examples, changed replies, all limits, inconsistent and unknown replies passed");
     const options=await page.locator("#series option").count();
     for(const width of [1440,1100,1024,961,820,801,768,541,540,390,360,320]){
       await page.setViewportSize({width,height:900});
@@ -191,6 +224,13 @@ const {pathToFileURL}=require("node:url");
       if([1440,820,390,320].includes(width))await shots(page,"review-"+width);
       if(process.env.SHOTS&&[1440,390].includes(width))await page.locator("#inspection").screenshot({path:path.join(process.env.SHOTS,"pair-"+width+".png")});
       if(process.env.SHOTS&&[1440,390].includes(width))await page.locator("#limits").screenshot({path:path.join(process.env.SHOTS,"limits-"+width+".png")});
+      if(process.env.SHOTS&&[1440,390,320].includes(width))await page.locator("#clarification").screenshot({path:path.join(process.env.SHOTS,"ask-"+width+".png")});
+      await page.locator("#try-sort").click();
+      await answerButton(0,0).click();
+      assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth-innerWidth),0);
+      if(process.env.SHOTS&&[1440,390,320].includes(width))await page.locator("#clarification").screenshot({path:path.join(process.env.SHOTS,"sort-"+width+".png")});
+      await page.locator("#try-clip").click();
+      await answerButton(0,1).click();
     }
     console.log("All datasets fit from 320 to 1440 px including breakpoint pairs");
     await page.locator("#reset").click();
@@ -198,6 +238,9 @@ const {pathToFileURL}=require("node:url");
     assert.equal(await page.locator("#series").inputValue(),"0");
     assert.equal(await page.locator("#iris").inputValue(),"9");
     assert.equal(await page.locator("#messages").evaluate(e=>e.open),false);
+    assert.equal(await page.locator("#try-sort").getAttribute("aria-pressed"),"true");
+    assert.equal(await page.locator("#char-limit").inputValue(),"3");
+    assert.equal((await liveVariants()).length,3);
     const mobile=await open(true);
     await mobile.locator('[data-choice="SWITCH"]').tap();
     assert.match(await mobile.locator("#comparison").innerText(),/minimizes/);
@@ -207,6 +250,9 @@ const {pathToFileURL}=require("node:url");
     assert.equal(await mobile.locator("#pair").inputValue(),"1");
     await mobile.locator("#path-change").tap();
     assert.notEqual(await mobile.locator("#path-id").inputValue(),initial);
+    await mobile.locator("#try-clip").tap();
+    await mobile.locator("#suggestions button").first().tap();
+    assert.match(await mobile.locator("#question-summary").innerText(),/Skip a word/);
     await shots(mobile,"touch");
     assert.deepEqual(issues,[]);
     console.log("Touch and reset passed, no browser errors or external requests. Chromium",browser.version());

@@ -95,6 +95,7 @@ def panel():
 def payload():
     return {"example": example(), "series": archive()+panel(),
             "limits": plans(),
+            "questions": json.loads((ROOT/"mechanical/questions.json").read_bytes()),
             "observations": json.loads((HERE/"choices.json").read_bytes())}
 
 

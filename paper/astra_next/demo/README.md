@@ -22,6 +22,12 @@ Under **Which positions would you read?**, start with the balanced 210 histories
 
 Try changing the budget while keeping the same history, then move to the 60-row local design. With four reads neither rule can exceed 40 correct. At six the adaptive rule gets all 60. The two 210-row designs show why the size of a test alone tells you little about the best shortcut. See the [design proof](../depth/README.md). Scores compare idealized rules. Both see only a limited set of positions. A language model can see all ten at once.
 
+## Ask for an example
+
+Open [Which example separates the fixes?](index.html#clarification). A sorted list with a tie can pass either the ascending or descending check. Answer true on the equal pair, then false on the rising pair. Only the descending rule remains. Change the first answer to false as well. None of the three proposals fits. Pick the same answer again to withdraw it.
+
+Try **Shorten a label**. At a limit of three, skipping a long word yields “a b”, clipping returns “a x” and stopping at the long word gives “a”. One answer separates the three versions. Changing the limit clears the reply. The [probe audit](../mechanical/QUESTIONS.md) explains how to construct a shortest input at each limit. The browser reads 30 saved Python returns. It neither executes supplied code nor collects client judgments.
+
 ## Check the file
 
 Run these offline from the checkout root. The first command compares the embedded data with the study sources. Append the explicit flag `--write` only to refresh a working copy. The second needs only Node and tests the browser calculation against a separate event enumeration over 178,200 scenarios. The third needs Playwright and a local Chromium build. Set BROWSER_PATH to a compatible executable if it is outside Playwright's cache. Optionally set SHOTS to an existing directory for full-page captures.
@@ -32,7 +38,7 @@ node paper/astra_next/demo/check.cjs
 node paper/astra_next/demo/test.cjs
 ~~~
 
-The second command also checks 11,280 decision paths across five designs and six read limits. The full release supports two checks against the original receipts. Both cover all 8,640 choices and 2,880 user messages.
+The second command also checks 11,280 decision paths across five designs and six read limits, plus 56 reply states across two example families. The full release supports two checks against the original receipts. Both cover all 8,640 choices and 2,880 user messages.
 
 ~~~sh
 python3 -B -S -m paper.astra_next.demo.examples
