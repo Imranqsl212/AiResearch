@@ -332,6 +332,7 @@ def results(verbose=False):
     child('consistency_aux',verbose=verbose)
     child('ticket_audit',verbose=verbose)
     child('coherence.study','--sealed',verbose=verbose)
+    child('coherence_audit.panel',verbose=verbose)
     child('consistency_other','--compare',ROOT/'consistency_other/results.json',verbose=verbose)
     child('query_value.study',verbose=verbose)
     child('policy_frontier.study','--sealed',verbose=verbose)
