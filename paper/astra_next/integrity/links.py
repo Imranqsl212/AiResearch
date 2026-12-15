@@ -25,12 +25,15 @@ def anchors(text):
     return found
 
 
-def inspect_links(paths,read):
+def inspect_links(paths,read,sources=None):
     files = set(paths)
     directories = {str(parent) for path in files for parent in PurePosixPath(path).parents}
     targets = {}
     count = fragments = 0
-    for name in sorted(files):
+    selected = files if sources is None else set(sources)
+    if not selected <= files:
+        raise ValueError("unknown Markdown source")
+    for name in sorted(selected):
         if not name.endswith(".md"):
             continue
         for match in INLINE.finditer(read(name).decode("utf-8")):

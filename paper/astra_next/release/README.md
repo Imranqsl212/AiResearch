@@ -17,8 +17,9 @@ From a complete, clean checkout, finish the [document build](../article/README.m
 make -f paper/astra_next/Makefile packets
 make -f paper/astra_next/Makefile check-packets
 python3 -I -B -S paper/astra_next/release/metadata.py --bundles
+python3 -B -S -m paper.astra_next.release.check_links
 ~~~
 
-`packets` regenerates `CITATION.cff` and the metadata draft, then assembles the archives and their separate reader note. Use this target only while editing the study. `check-packets` checks the derived files, compares archive bytes, extracts both to fresh temporary directories and runs independent offline checks in each. The metadata program checks byline, title, abstract, attribution, manifests, selected documents, file counts and sizes. It never publishes anything. The standalone [table ZIP](../central/README.md) checks arithmetic separately.
+`packets` regenerates `CITATION.cff` and the metadata draft, then assembles the archives and their separate reader note. Use this target only while editing the study. `check-packets` checks the derived files, compares archive bytes, extracts both to fresh temporary directories and runs independent offline checks in each. The metadata program checks byline, title, abstract, attribution, manifests, selected documents, file counts and sizes. The last command also checks local destinations across the checkout, both generated covers and the registration kit. None of these commands publishes anything. The standalone [table ZIP](../central/README.md) checks arithmetic separately.
 
 The archives are alternatives. Each contains the software and the earlier selection materials needed for its own replay. The editorial correspondence, talk, review memos, version control metadata and third-party software installations stay outside both. The main text and online supplement can also be examined separately in `output/pdf/`. Review priorities and authors' responses belong in a separate record.

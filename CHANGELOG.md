@@ -1,5 +1,12 @@
 # Project changes
 
+## 16 December 2026 — selection, evidence and executable changes
+
+* Added an [independent study directory](paper/astra_next/README.md) with its own paper, tests, offline replay, [sources](paper/astra_next/claims/README.md), demonstrations and local model adapters. The prior [study](paper/astra/README-local.md), c5 artifacts and historical responses retain their original formats.
+* Reconstructed the historical comparisons under [different ways to hold the output fixed](paper/astra_next/claims/README.md#producer_rematch). Added a local [fixed-display study](paper/astra_next/readout/panel.md) with 11,040 replies across three profiles including controls.
+* Linked [64 program pairs](paper/astra_next/lineage/README.md) to 29 project roots. Documented repeated sources and the subset used by each experiment. Verified a [later Pydantic implementation](paper/astra_next/usage_evidence/README.md) satisfying all 71 selected checks at the earlier revisions while missing both pilot contracts.
+* Prepared [independent registration materials](paper/astra_next/registration/README.md), [power estimates and limitations](paper/astra_next/planning/README.md), [two-reader forms](paper/astra_next/human/README.md) and a [local release worksheet](paper/astra_next/release/README.md). No registration, human review or publication is implied.
+
 ## 24 November 2026 — reasoning effort across hosted Codex models
 
 - All eleven selectable aliases completed the [176-episode repair comparison](analysis/c5_codex_effort_20261124/comparison.md). Every defect was repaired before a requested check. Low and high effort produced 27 and 7 unchanged submissions.
