@@ -1,0 +1,129 @@
+"use strict";
+const {chromium}=require("playwright");
+const assert=require("node:assert/strict");
+const path=require("node:path");
+const {pathToFileURL}=require("node:url");
+(async()=>{
+  const browser=await chromium.launch({headless:true,executablePath:process.env.BROWSER_PATH});
+  try{
+    const issues=[];
+    async function open(mobile=false){
+      const ctx=await browser.newContext({offline:true,hasTouch:mobile,isMobile:mobile,reducedMotion:"reduce",
+        viewport:mobile?{width:390,height:844}:{width:1440,height:930}});
+      const p=await ctx.newPage();
+      p.on("pageerror",e=>issues.push(e.message));
+      p.on("console",m=>{if(m.type()==="error")issues.push(m.text())});
+      p.on("request",r=>{if(!r.url().startsWith("file:"))issues.push(r.url())});
+      await p.goto(pathToFileURL(path.join(__dirname,"index.html")).href);
+      return p;
+    }
+    const page=await open();
+    const best=()=>page.locator("#conclusion").innerText();
+    const text=id=>page.locator("#"+id).innerText();
+    const shots=async (p,key)=>{
+      if(process.env.SHOTS)await p.screenshot({path:path.join(process.env.SHOTS,key+".png"),animations:"disabled",fullPage:true});
+    };
+    assert.equal(await page.locator("#result").isVisible(),false);
+    await shots(page,"start");
+    const press=key=>page.keyboard.press(key);
+    await press("Tab");
+    assert.equal(await page.evaluate(()=>document.activeElement.className),"skip");
+    for(let i=0;i<4;i++)await press("Tab");
+    assert.equal(await page.evaluate(()=>document.activeElement.textContent),"KEEP");
+    await press("Enter");
+    assert.match(await best(),/SWITCH/);
+    assert.match(await text("comparison"),/80 points/);
+    await press("Tab");
+    await press("Space");
+    assert.match(await text("comparison"),/minimizes/);
+    await page.locator("#jade").focus();
+    await press("End");
+    assert.match(await best(),/SWITCH/);
+    await press("Home");
+    await page.selectOption("#runner","Jade");
+    assert.match(await best(),/KEEP/);
+    assert.match(await text("posterior"),/ 0%/);
+    await page.selectOption("#runner","Iris");
+    await page.locator("#iris").focus();
+    for(let i=0;i<4;i++)await press("ArrowLeft");
+    assert.match(await best(),/ASK/);
+    await page.locator("#fee").focus();
+    await press("End");
+    assert.match(await best(),/Tie · KEEP or SWITCH/);
+    const preset=name=>page.locator('[data-preset="'+name+'"]').click();
+    await preset("four");
+    assert.match(await best(),/KEEP/);
+    const a=await text("history");
+    await preset("six");
+    const b=await text("history");
+    assert.match(await best(),/SWITCH/);
+    assert.equal([...b].filter((x,i)=>x!==a[i]).length,2);
+    await preset("prior");
+    assert.match(await text("posterior"),/27\.3%/);
+    assert.match(await best(),/KEEP/);
+    await page.locator("#miss").focus();
+    await press("End");
+    assert.match(await best(),/ASK/);
+    assert.match(await text("bars"),/61\.36/);
+    await page.locator("#fee").focus();
+    await press("End");
+    assert.match(await best(),/SWITCH/);
+    await preset("risk");
+    assert.match(await best(),/KEEP/);
+    await page.selectOption("#failure","restore");
+    assert.match(await best(),/SWITCH/);
+    await preset("ask");
+    assert.match(await best(),/ASK/);
+    await page.locator("#arrival").focus();
+    await press("Home");
+    assert.match(await best(),/SWITCH/);
+    await page.selectOption("#regime","sample");
+    assert.match(await text("posterior"),/58\.3%/);
+    await page.selectOption("#regime","reset");
+    assert.match(await text("posterior"),/52\.1%/);
+    await page.locator("#reset").click();
+    await page.locator('[data-choice="ASK"]').click();
+    await preset("ask");
+    const cells=page.locator("#observed td");
+    assert.equal(await cells.count(),12);
+    assert.equal(await cells.first().innerText(),"65/128");
+    await page.selectOption("#series","1");
+    assert.equal(await cells.first().innerText(),"69/128");
+    await page.locator("#derive summary").click();
+    console.log("Keyboard, evidence swap, irrelevance, price, prior, delivery, timing and archive passed");
+    const options=await page.locator("#series option").count();
+    for(const width of [1440,1100,1024,961,820,801,768,541,540,390,360,320]){
+      await page.setViewportSize({width,height:900});
+      await page.waitForFunction(()=>innerWidth>800||document.querySelector("#vote").previousElementSibling.matches(".console"));
+      if(width<=800){
+        assert(await page.evaluate(()=>document.querySelector(".console").getBoundingClientRect().bottom <= document.querySelector("#vote").getBoundingClientRect().top));
+      }
+      for(let series=0;series<options;series++){
+        await page.selectOption("#series",String(series));
+        const metrics=await page.evaluate(()=>{
+          const elements=sel=>Array.from(document.querySelectorAll(sel)).filter(e=>e.getClientRects().length);
+          return {
+            overflow:document.documentElement.scrollWidth-innerWidth,
+            small:elements("input,button,select,summary,a").filter(e=>e.getBoundingClientRect().height<44).map(e=>e.outerHTML.slice(0,90)),
+            clipped:elements("button,select,table,th,td,.cell,.version,code,.bits,.cost,output,.display,.log,.control,.runner-top,.lead").filter(e=>e.scrollWidth>e.clientWidth+1&&e.clientWidth>0).map(e=>e.outerHTML.slice(0,100))
+          };
+        });
+        assert.deepEqual(metrics,{overflow:0,small:[],clipped:[]},width+"px "+series+" "+JSON.stringify(metrics));
+      }
+      if([1440,820,390,320].includes(width))await shots(page,"review-"+width);
+    }
+    console.log("All datasets fit from 320 to 1440 px including breakpoint pairs");
+    await page.locator("#reset").click();
+    assert.equal(await page.locator("#result").isVisible(),false);
+    assert.equal(await page.locator("#series").inputValue(),"0");
+    assert.equal(await page.locator("#iris").inputValue(),"9");
+    const mobile=await open(true);
+    await mobile.locator('[data-choice="SWITCH"]').tap();
+    assert.match(await mobile.locator("#comparison").innerText(),/minimizes/);
+    await mobile.locator('[data-preset="four"]').tap();
+    assert.match(await mobile.locator("#conclusion").innerText(),/KEEP/);
+    await shots(mobile,"touch");
+    assert.deepEqual(issues,[]);
+    console.log("Touch and reset passed, no browser errors or external requests. Chromium",browser.version());
+  } finally {await browser.close()}
+})().catch(e=>{console.error(e);process.exitCode=1});
