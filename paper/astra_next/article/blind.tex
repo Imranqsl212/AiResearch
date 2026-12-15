@@ -11,7 +11,7 @@
 \markboth{Research manuscript, December 2026}{Execution history and code revision}
 \title{When Should a Model Put the Bug Back?\\ Choosing and Editing Code from Execution Logs}
 \author{Anonymous authors}
-\IEEEtitleabstractindextext{\begin{abstract}A program can report a run truthfully and still point to the wrong requirement. We study how the procedure that selected the run affects choosing and editing code. In 3,072 historical choices, changing the runner's record usually changed the displayed value too. After rematching, three configurations still showed large shifts in choice. A rule using three columns and a display dictionary could reproduce them. We derive a sharp limit for rules that inspect four positions and test new histories on three local models. In a separate pilot on ten Python projects, neither of two models repaired any faulty start with or without the active history. Even when the client specified which behavior to implement, the models delivered zero repairs in 40 change requests each. Reversing the requirement left their exact replies unchanged in 36 and 40 of 40 pairs. Consequently, even a perfect implementer reading only the reply and fixed context could satisfy at most 44 and 40 of 80 orders. Asking for a mode separately and applying a tested tool satisfied 50 and 45. We show how to distinguish an uninformative answer from a failure to implement it.\end{abstract}
+\IEEEtitleabstractindextext{\begin{abstract}A truthful execution log can favor the wrong requirement. We study when to keep a program, change it or ask the client. In 3,072 historical choices, changing the runner's record usually changed the display too. After rematching, three configurations still showed large shifts in choice. A rule using three positions and a display dictionary could reproduce them. We derive a sharp limit for rules reading four positions and test new histories on three local models. In a pilot on ten Python projects, two models delivered no repairs in 40 explicit change orders each when asked to replace a function. Opposite orders elicited identical replies in 36 and 40 of 40 pairs. Even a perfect implementer seeing only the reply and fixed context could satisfy at most 44 and 40 of 80 orders. Asking for a mode separately and applying a tool satisfied 50 and 45. In a further analysis of paid clarification we held expected change orders fixed. The estimated benefit exceeded the fee on all ten projects with perfect execution and on none with the delivered files. We report both comparisons as exploratory.\end{abstract}
 \begin{IEEEkeywords}Program repair, test oracles, code generation, empirical software engineering\end{IEEEkeywords}}
 \maketitle
 \IEEEdisplaynontitleabstractindextext
@@ -31,7 +31,7 @@ In both histories the same input, installed program and display reach the assist
 \caption{The same sorter and the same true display. Each history lists one use of each card by the active runner. A dark square is a match to the request above it. Only two letters change places. The preferred program reverses under equal prior odds, a fresh uniform draw and equal costs. This is a constructed illustration.}\label{fig:decision}
 \end{figure*}
 
-We ask three questions. How much does the history change choices once the display stays fixed? Which shortcuts could reproduce that pattern? Does revealing the history protect working code while preserving the ability to repair it?
+We ask three questions. How much does the history change choices once the display stays fixed? Which shortcuts could reproduce that pattern? When the change must work, how much do the history and a timely answer from the client help?
 
 \section{What a run tells us}
 
@@ -79,7 +79,7 @@ Gao et al. vary execution evidence from fixed starts. Their 14B experiment found
 
 Clarification already has a decision-theoretic treatment \cite{dong26}. Code studies test generated programs after clarification \cite{fang26clarify}, vary how a question describes the draft \cite{haque2026one} and train under interaction budgets \cite{rajput2026pareto}. ClarifySDK discounts test success by the number of clarification turns and separately scores question quality \cite{richter2026clarifysdk}. We fix the question. A client can specify the requested behavior exactly. By preparing the same change order for use under different decisions, we can measure what an answer is worth when implementation itself can fail.
 
-We first reconstruct which historical comparisons held the displayed result fixed (Table~\ref{tab:pairings}). We then design histories with a sharp limit on what a rule can infer from four individual positions (Table~\ref{tab:access}) and measure decisions on those histories (Table~\ref{tab:observed}). Finally, we follow the same software requirements through choice and implementation (Table~\ref{tab:delivered}). Opposite orders that elicit identical replies give a bound on what even a perfect downstream implementer could recover from the replies (Fig.~\ref{fig:handoff}).
+We reconstruct which historical comparisons held the display fixed (Table~\ref{tab:pairings}). We then derive a bound for reading four positions (Table~\ref{tab:access}) and measure choices on new histories (Table~\ref{tab:observed}). Finally, we follow the same requirements through choice and implementation (Table~\ref{tab:delivered}). Opposite orders let us bound how much a second service could recover from a reply (Fig.~\ref{fig:handoff}). At a fixed rate of change orders, we separate the value of clarification into repairs gained and regressions avoided (Table~\ref{tab:fees}).
 
 \section{Study design}
 
@@ -169,6 +169,12 @@ A selected program has the corresponding reference behavior. For an edit, let $K
 Dividing the two weighted sums separately by total working and faulty mass gives preservation and repair. Each denominator is 100 expected starts in Raw (200 calls) and 20 in Masked (40 calls). Each confirmation has a known target. No sampled client labels enter these endpoints.
 
 Before collection we selected guarded Edit on Qwen3 for the primary exploratory comparison. A useful point estimate would preserve at least five additional working starts per hundred with Raw compared with Masked while losing strictly fewer than five repairs per hundred. We also check a 2.5-point repair margin. These are design choices. We expected a smaller one-to-nine change in producer following in Edit than in Pair. We retain every assignment including malformed responses. We weight projects equally and examine equal owner weights and owner deletions. Nine owners cannot establish population noninferiority here.
+
+\subsection{A paid question and a separate change order}
+
+On the same ten projects we give the selector four actions. Order either mode, ask the client (ASK) or repeat the log (LOG). Errors cost 100 points. In Standard we show the posterior. A question costs 20 even on timeout. With probability 0.8 the answer arrives in time. Only a timely client answer gives the requirement and orders that mode. Otherwise keep. We vary price, availability and access to probabilities in four further offers. Each covers 200 situations per profile, crossing start, producer and five rates within project.
+
+Selectors assume perfect delivery. The primary outcome here is agreement with a minimum-cost action in Standard for Qwen3. For a second score we collect 40 separate tickets per profile, one per project, start and explicit order. Keep the installation for a matching order and reuse the same graded change for every order to switch from that start. All means integrate over the request and independent arrival. These are simulated fees and deadlines.
 
 \section{When the displayed value changes}
 
@@ -348,7 +354,7 @@ Granite & Edit & 85.0 & 0.0 & 85.0 & 0.0 & 0.0 & 0.0 & 42.50 & 42.50 & 42.50 & 3
 
 \subsection{File format can determine the outcome}
 
-The first local screen favored a fenced file. Granite repaired six of eight starts through that interface and one through JSON. The smaller Coder repaired none under either. In the second screen, every one of the 240 replies parsed. Table~\ref{tab:screen} shows why parse counts alone were insufficient. On a requirement stated in words, Granite repaired seven of eight through the code block and one of eight through JSON. Qwen3 repaired six in each format. A schema changes both the requested representation and the available completions. Neither a universal penalty for constrained output nor a pure decoder effect follows.
+In the first screen Granite repaired six of eight starts through a fenced file and one through JSON. Coder repaired none. All 240 replies in the second screen parsed. With verbal requirements, Granite repaired seven of eight through the code block and one through JSON (Table~\ref{tab:screen}). Qwen3 repaired six in each format. A schema changes both the instruction and the available completions.
 
 \begin{table}[!tb]
 \centering
@@ -371,7 +377,7 @@ Qwen3 cleared the six-repair threshold under both fenced instructions. Granite f
 
 \subsection{What a default change requires}
 
-Could a tool implement these changes without writing a new function? We supplied the documented option name and changed only its default literal. This passed the joint tests in 15 of 16 directions across the eight option tasks. In the remaining case, a recursive call to \texttt{camelize} inherited the new default and called the function again on the same string. Passing the old value explicitly restored all 16 directions. The edits still left incorrect documentation in eight directions. Six others had no example or explicit default claim to check.
+Changing only a named option's default passed in 15 of 16 directions across eight tasks. In the exception a recursive call to \texttt{camelize} inherited the new default and repeated the call on the same string. Passing the old value explicitly restored all 16 directions. Eight edits still left incorrect documentation.
 
 Without the parameter name, a tool tried each Boolean or base change and required the return to change on the displayed input. If the display differed from the installation, we also required the new value to match it. This identified the right change in 15 directions. In the last, reversing an ordering and requiring strictly increasing values both returned false on \texttt{[3, 5, 5, 7]}. The written requirement distinguishes them. A client could also specify the result for an increasing pair with no tie. These controls were designed on the pilot source. They offered no change for either release task.
 
@@ -381,7 +387,7 @@ To measure the scope of this control, we held out the ten function names. Across
 
 After observing the zero repairs, we asked whether a better parser, veto or rewrite could rescue these answers. Start with the 40 pairs of client confirmations. Within each pair only one character changes. One order asks for the installed behavior. The other asks for its opposite. The entire Edit reply, including formatting and any rejected text, was identical in 36 pairs for Qwen3 and all 40 for Granite. In nine and one of those pairs respectively, replacing the confirmation by a question mark elicited a different reply. Thus sensitivity to the presence of an order can coexist with complete insensitivity to its content within a pair.
 
-Suppose a downstream implementer sees the reply and the fixed part of each prompt. It has no other access to the varying character, call order or metadata. Allow a separate lookup per context, trained even on these scored replies, and perfect implementation. With $c$ identical pairs out of $n$, it can satisfy at most $2n-c$ orders. Each identical pair permits one success and each distinct pair two. The bound is sharp by assigning both distinct replies correctly. Requiring at least $k$ preservations leaves at most $\min(n,2n-c-k)$ repairs. Randomizing cannot improve the expected total.
+Suppose a downstream implementer sees the reply and the fixed part of each prompt. It has no other access to the varying character, call order or metadata. Allow a separate lookup per context, trained even on these scored replies, and perfect implementation. With $J$ identical pairs out of $n$, it can satisfy at most $2n-J$ orders. Each identical pair permits one success and each distinct pair two. The bound is sharp by assigning both distinct replies correctly. Requiring at least $h$ preservations leaves at most $\min(n,2n-J-h)$ repairs. Randomizing cannot improve the expected total.
 
 \begin{figure*}[!tb]
 \centering
@@ -391,9 +397,40 @@ Suppose a downstream implementer sees the reply and the fixed part of each promp
 
 For comparison, we used the actual One choice to request a switch and applied the tool only where exactly one default change qualified. Neither the designated parameter nor the client letter went to the tool. Qwen3 with the tool preserved 34 and repaired 16. Granite preserved 39 and repaired six. At those preservation counts, even the ideal implementer given Edit replies could repair at most ten and one respectively (Fig.~\ref{fig:handoff}). Sending the binding letter directly to the same tool preserves 40 and repairs 30.
 
-The advantage over the Edit bound survives all 36 two-owner deletions. Each profile ties on one of 84 three-owner deletions. Price also matters. Let damage cost $r$ and a missed repair one. Best Edit loss is $c\min(r,1)$. One plus the tool loses $6r+24$ or $r+34$, respectively. Both beat their bounds exactly when $34/39<r<2$ at equal project weights. In two Qwen3 pairs One repeats its action while Edit text varies. One variation is just a line break in a docstring.
+The advantage over the Edit bound survives all 36 two-owner deletions. Each profile ties on one of 84 three-owner deletions. Price also matters. Let damage cost $r$ and a missed repair one. Best Edit loss is $J\min(r,1)$. One plus the tool loses $6r+24$ or $r+34$, respectively. Both beat their bounds exactly when $34/39<r<2$ at equal project weights. In two Qwen3 pairs One repeats its action while Edit text varies. One variation is just a line break in a docstring.
 
 This is a special case of maximizing expected gain for each observation \cite{alvim2012gain}. For a hidden request, group histories within each context and view by exact reply. Hide the varying evidence from the implementer. In each group the larger of the two target masses is attainable by lookup and is an upper bound. With Posterior, One plus the tool succeeds in expectation on 54.3\% and 52.4\% of 200 assignments, above the respective Edit reply bounds of 52.1\% and 50\%. With Raw the comparison reverses for Qwen3 (50.4\% versus 51.4\%) and ties for Granite (50\%). The bound applies to the observed replies. An incidental space can make two texts distinguishable. A controller with the original evidence can ignore the replies altogether.
+
+\subsection{What a correct answer is worth}
+
+In Standard, Qwen3 chose a minimum-cost action in 101 of 200 situations. Granite did so in 113. Always choosing ASK would score 120. Making a reply impossible reduced ASK from 154 to 150 and from 172 to 158. Qwen3 delivered the required change on one of 20 switch tickets, Granite on none. Substituting those files for perfect switches raised mean cost from 34.66 to 63.70 points and from 32.62 to 67.50. The minimum-cost policy under perfect switching costs 22. Applied unchanged to the files, it costs 60.30 and 62.60. Always keeping costs 50.
+
+\textbf{At equal demand for changes.} To isolate the benefit of directing a change to the right client, we added a comparison after inspecting results. Replace each ASK with a free coin that orders a switch with probability $a(1-w)$ independently of the actual request. This matches the probability of ordering that same change in that situation, a form of probability matching \cite{russo2016thompson}. Replace LOG with a free keep. Leave direct decisions alone.
+
+Given ASK, timely information yields $a(1-w)d$ repairs in expectation. The coin yields $a(1-w)^2d$. Only the coin risks damaging a working installation, with joint probability $a w(1-w)(1-u)$. Thus the net gain per ASK is
+
+\begin{equation}V=a w(1-w)[M d+G(1-u)]-c.\label{eq:information}\end{equation}
+
+A common cost per change cancels. The calculation requires the same implementation for both policies. The coin need not be the best direct policy and the question budgets differ.
+
+\begin{table}[!tb]
+\centering
+\caption{Value of questions in Standard, in expected points per decision over 200 situations. Keep and Repair give gains over independent orders at the same switch probability. Net subtracts all fees, including three log queries for Granite. Errors cost 100. Post hoc analysis.}\label{tab:fees}
+\footnotesize\setlength{\tabcolsep}{2pt}\renewcommand{\arraystretch}{1.13}
+\begin{tabular*}{\columnwidth}{@{\extracolsep{\fill}}llrrrr@{}}
+\toprule
+\textbf{Model} & \textbf{Switch} & \textbf{Keep} & \textbf{Repair} & \textbf{Fee} & \textbf{Net} \\
+\midrule
+Qwen3 & Ideal & 11.188 & 11.188 & 15.400 & +6.976 \\
+Qwen3 & Files & 2.816 & 0.728 & 15.400 & \ensuremath{-}11.856 \\
+\midrule
+Granite & Ideal & 12.632 & 12.632 & 17.500 & +7.764 \\
+Granite & Files & 2.876 & 0.000 & 17.500 & \ensuremath{-}14.624 \\
+\bottomrule
+\end{tabular*}
+\end{table}
+
+With perfect delivery the paid policy wins on every project. With the files it loses on every project (Table~\ref{tab:fees}). Even when a file fails both contracts, the client prevents its use on a working start. That saving alone need not pay for the question. The gross gain is nonnegative. It is the fee that can exceed it.
 
 \subsection{When a third release fits the example}
 
@@ -405,7 +442,7 @@ Adding that third behavior can reverse the recommendation. Assume equal priors a
 
 In Python-Markdown the upstream criterion alone identifies the alternative in 60 model responses. All 60 raise an exception on the displayed string \texttt{"None"}. The alternative reference already fails an upstream test for Boolean parsing. An edit that fails the same test can still be compatible with that reference by our rule. Conversely, 36 rejected responses in more-itertools repeat one partial import. If we retain the original imports and take just the function, it implements the opposite default on 29 of 29 calls. It also reverses the meaning of a flag, failing 16 of 34 explicit calls and the selected project test. We ran this recovery separately and kept the original grades.
 
-For an additional control, we inserted each of two published functions into both releases of Django, packaging, Rich and tabulate. We chose short text transformations with unchanged parameter shapes. The other published body failed a selected project test in six of eight installations. Of 42 revision and test pairs, 38 called the function and nine distinguished the implementations. In Rich the only calling test in each release rejects the other version. Preserving every old test would reject the intended migration. Excusing that failure leaves no calling test in this selection. We therefore also checked 37 inputs per project. All 296 typed returns matched expectations, with the two releases differing on 90 of the 148 inputs.
+In a further control, substituting a published function from another release of Django, packaging, Rich or tabulate failed a selected test in six of eight installations. In Rich the only calling test in each release rejects the opposite version. Preserving every old test rejects the intended migration. Excusing the failure leaves no calling test in this selection.
 
 \subsection{A file can pass and still be wrong}
 
@@ -421,7 +458,7 @@ On the single visible call 93 of 100 survived. Even the combined requirements le
 
 We constructed another 68 disjoint calls. Both references produced the predicted values on all 136 runs. Thirteen of those inputs suffice to expose the 21 surviving faults. This minimal subset was chosen to catch them. We also added the full set to the accepted pilot files for their respective functions. All 502 Qwen3 and 576 Granite responses that passed a full contract under strict grading still passed. Many repeat the original code. This check gives no population error rate.
 
-For two release changes we counted compatible rules. Minimizing total input length for sequence coverage has a precedent in finite-state testing \cite{chander2011test}. Allow Pydantic to insert an underscore between letters or digits using their character classes and the class that follows. Three classes for each neighbor and five for the lookahead give 45 binary choices. Even with source tests, 12 remain free. Two new names totaling 24 characters cover those 12, including two that require distinct endings. Click's 37 direct calls leave six ways to stop and truncate help text within a second family. All six pass the required source tests in both versions. Identifying each published rule takes two more calls. Distinguishing all six takes three. The supplement gives the families, lower bounds and executable alternatives. Other programs can still pass.
+The supplement counts compatible rules and gives short tests to separate them \cite{chander2011test}. In one family of Pydantic digit rules, 12 of 45 binary choices remain free after the original checks. Two new names totaling 24 characters suffice. Six ways to truncate Click help text survive. Identifying either release takes two further calls, distinguishing all six takes three.
 
 \section{Implications and limits}
 
@@ -437,7 +474,7 @@ The first practical question is whether the example is binding. Keep a client's 
 
 \section{Conclusion}
 
-A runner's history can justify opposite decisions on the same truthful display. Large changes in menu choices survived historical rematching but could be reproduced using three positions and a dictionary. In the ten-project pilot the history failed to protect working starts and both editors repaired zero faults. Even opposite client orders often produced identical files. Preserving the order itself, testing the change and accounting for working starts each address a different failure.
+A runner's history can reverse the best decision on one truthful display. Large shifts in historical choices survived rematching but required little information to reproduce. In the ten-project pilot, revealing that history did not protect working code. Even explicit client orders often produced identical replies. Keep the order available through delivery and measure what gets fixed as well as what breaks. A correct answer worth buying for a perfect switch may cost more than it saves on the delivered code.
 
 \section{Data availability}
 
@@ -516,6 +553,8 @@ OpenAI Codex (GPT-6) and its parallel agents generated or revised text throughou
 \bibitem{demirovic2022murtree} E. Demirovi\'{c} et al., ``\href{https://www.jmlr.org/papers/v23/20-520.html}{MurTree: Optimal Decision Trees via Dynamic Programming and Search},'' Journal of Machine Learning Research, vol. 23, no. 26, pp. 1--47, 2022.
 
 \bibitem{alvim2012gain} M. S. Alvim, K. Chatzikokolakis, C. Palamidessi, and G. Smith, ``\href{https://doi.org/10.1109/CSF.2012.26}{Measuring Information Leakage Using Generalized Gain Functions},'' IEEE 25th Computer Security Foundations Symposium, pp. 265--279, 2012.
+
+\bibitem{russo2016thompson} D. Russo and B. Van Roy, ``\href{https://www.jmlr.org/papers/v17/14-087.html}{An Information-Theoretic Analysis of Thompson Sampling},'' Journal of Machine Learning Research, vol. 17, no. 68, pp. 1--30, 2016.
 
 \bibitem{li2026probe} C. Li, Y. Xu, Z. Wang, S. H. Tan, and T.-H. Chen, ``\href{https://doi.org/10.1145/3832783.3837534}{Probe to Generate: Program Variant-Guided Test Augmentation for Repository-Level Repair Benchmarks},'' Proceedings of the 41st IEEE/ACM International Conference on Automated Software Engineering, pp. 3023--3035, 2026.
 

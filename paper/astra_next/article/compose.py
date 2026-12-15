@@ -63,6 +63,8 @@ def references():
 
 def initials(person):
     terms = person.split()
+    if terms[-2:] == ["Van", "Roy"]:
+        terms[-2:] = ["Van Roy"]
     return " ".join("-".join(p[0]+"." for p in t.split("-") if p) for t in terms[:-1])+" "+terms[-1]
 
 

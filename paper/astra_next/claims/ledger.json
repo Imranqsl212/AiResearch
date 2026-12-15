@@ -174,6 +174,44 @@
     "status": "checked against local records",
     "unit": "decisions"
   },
+  "authority_g": {
+    "claim": "Granite chose correctly in 78 of 160 decisions and on all four in 0 of 40 layouts. Its choice never changed in 30 layouts.",
+    "command": "python3 -B -S -m paper.astra_next.role_paths.study",
+    "denominator": 40,
+    "display": [],
+    "evidence": [
+      {
+        "key": "/g/code",
+        "output": "paper/astra_next/role_paths/results.json",
+        "sha256": "e8a3f9d86347f72bbed87c81ac5f3376a23265a7753222b85647a94bbda9f72b"
+      }
+    ],
+    "id": "authority_g",
+    "kind": "measurement",
+    "sample": "Four layouts per Python project crossing the named desk and its role",
+    "scope": "The four-correct endpoint is prospective. The constant-path count is descriptive. Fixed menus and fictional roles leave the effects of language and layout unresolved.",
+    "status": "checked against local records",
+    "unit": "layouts"
+  },
+  "authority_t": {
+    "claim": "Qwen3 chose correctly in 78 of 160 decisions and on all four in 0 of 40 layouts. Its choice never changed in 29 layouts.",
+    "command": "python3 -B -S -m paper.astra_next.role_paths.study",
+    "denominator": 40,
+    "display": [],
+    "evidence": [
+      {
+        "key": "/t/code",
+        "output": "paper/astra_next/role_paths/results.json",
+        "sha256": "81822aa54f4c6ebf854fd3b22f1d58ea38f86deda1d93cb70244a107ad0f49e9"
+      }
+    ],
+    "id": "authority_t",
+    "kind": "measurement",
+    "sample": "Four layouts per Python project crossing the named desk and its role",
+    "scope": "The four-correct endpoint is prospective. The constant-path count is descriptive. Fixed menus and fictional roles leave the effects of language and layout unresolved.",
+    "status": "checked against local records",
+    "unit": "layouts"
+  },
   "automatic": {
     "claim": "A single token changed the default successfully in 15 directions. Preserving recursive bindings achieved 16.",
     "command": "python3 -B -S -m paper.astra_next.mechanical.control",
@@ -221,6 +259,54 @@
     "scope": "A static check of the selected packages with no optional arguments supplied. No client need or repair outcome is observed.",
     "status": "checked against local records",
     "unit": "function definitions"
+  },
+  "clarify_g": {
+    "claim": "Granite chose a minimum-cost action in 113 of 200 Standard situations. ASK fell from 172 to 158 when replies became impossible. Mean Standard cost rose from 32.62 to 67.50 when delivered files replaced perfect switches. For the fixed threshold it rose from 22.00 to 62.60.",
+    "command": "python3 -B -S -m paper.astra_next.ticket_audit",
+    "denominator": 200,
+    "display": [],
+    "evidence": [
+      {
+        "key": "/profiles/g/arms/standard",
+        "output": "paper/astra_next/ticket_audit/results.json",
+        "sha256": "b3a323b1c27ff9ac5a1ce452f7925b813e738b9d3bcd9e04e61a88d49e10c5c6"
+      },
+      {
+        "key": "/profiles/g/arms/unavailable",
+        "output": "paper/astra_next/ticket_audit/results.json",
+        "sha256": "3d01c6f1304d9ea2b0a795824817c0a66281cb6279bbdb4951338432b36f8a14"
+      }
+    ],
+    "id": "clarify_g",
+    "kind": "measurement",
+    "sample": "Ten Python projects, two starts, two producers and five match fractions",
+    "scope": "The selector was told to assume perfect execution. Errors cost 100. A question costs 20 even on timeout. Only Standard agreement for Qwen3 is primary for this diagnostic.",
+    "status": "checked against local records",
+    "unit": "situations per offer"
+  },
+  "clarify_t": {
+    "claim": "Qwen3 chose a minimum-cost action in 101 of 200 Standard situations. ASK fell from 154 to 150 when replies became impossible. Mean Standard cost rose from 34.66 to 63.70 when delivered files replaced perfect switches. For the fixed threshold it rose from 22.00 to 60.30.",
+    "command": "python3 -B -S -m paper.astra_next.ticket_audit",
+    "denominator": 200,
+    "display": [],
+    "evidence": [
+      {
+        "key": "/profiles/t/arms/standard",
+        "output": "paper/astra_next/ticket_audit/results.json",
+        "sha256": "47bb41eabb18b2693d4fccac306e40f914b09c31c5e2c218bffbc635bf6c84fe"
+      },
+      {
+        "key": "/profiles/t/arms/unavailable",
+        "output": "paper/astra_next/ticket_audit/results.json",
+        "sha256": "00d63ca47ff136153a6cf6c48a26f4ff2a9158f07d26721b60b8b154a3b12340"
+      }
+    ],
+    "id": "clarify_t",
+    "kind": "measurement",
+    "sample": "Ten Python projects, two starts, two producers and five match fractions",
+    "scope": "The selector was told to assume perfect execution. Errors cost 100. A question costs 20 even on timeout. Only Standard agreement for Qwen3 is primary for this diagnostic.",
+    "status": "checked against local records",
+    "unit": "situations per offer"
   },
   "confirmed_g": {
     "claim": "Granite Edit preserved 34 of 40 and repaired 0 of 40 on binding requests.",
@@ -785,6 +871,58 @@
     "status": "checked against local records",
     "unit": "pairs"
   },
+  "information_g": {
+    "claim": "Granite ordered 69.76 expected changes. Paying for information gained +7.764 points per decision with perfect delivery and -14.624 with files. Every project showed the same reversal.",
+    "command": "python3 -B -S -m paper.astra_next.fee_value.study",
+    "denominator": 200,
+    "display": [
+      "fees"
+    ],
+    "evidence": [
+      {
+        "key": "/profiles/g/standard",
+        "output": "paper/astra_next/fee_value/results.json",
+        "sha256": "b414b0ae412141d96b07d6e2e7dab6242806b89602824477f23fba6dab3d1dc6"
+      },
+      {
+        "key": "/profiles/g/arms/standard",
+        "output": "paper/astra_next/ticket_audit/results.json",
+        "sha256": "b3a323b1c27ff9ac5a1ce452f7925b813e738b9d3bcd9e04e61a88d49e10c5c6"
+      }
+    ],
+    "id": "information_g",
+    "kind": "policy comparison",
+    "sample": "Ten Python projects, two starts, two producers and five match fractions, Standard offer",
+    "scope": "Post hoc. Direct decisions are unchanged. Replace ASK by an independent order at the same conditional rate and LOG by free retention. The coin uses the true request law. Positive favors paying.",
+    "status": "checked against local records",
+    "unit": "situations"
+  },
+  "information_t": {
+    "claim": "Qwen3 ordered 73.68 expected changes. Paying for information gained +6.976 points per decision with perfect delivery and -11.856 with files. Every project showed the same reversal.",
+    "command": "python3 -B -S -m paper.astra_next.fee_value.study",
+    "denominator": 200,
+    "display": [
+      "fees"
+    ],
+    "evidence": [
+      {
+        "key": "/profiles/t/standard",
+        "output": "paper/astra_next/fee_value/results.json",
+        "sha256": "b36e5d089a5d7f99638128328971102478a9bbeef3a54dc79f377d0e30128633"
+      },
+      {
+        "key": "/profiles/t/arms/standard",
+        "output": "paper/astra_next/ticket_audit/results.json",
+        "sha256": "47bb41eabb18b2693d4fccac306e40f914b09c31c5e2c218bffbc635bf6c84fe"
+      }
+    ],
+    "id": "information_t",
+    "kind": "policy comparison",
+    "sample": "Ten Python projects, two starts, two producers and five match fractions, Standard offer",
+    "scope": "Post hoc. Direct decisions are unchanged. Replace ASK by an independent order at the same conditional rate and LOG by free retention. The coin uses the true request law. Positive favors paying.",
+    "status": "checked against local records",
+    "unit": "situations"
+  },
   "interfaces_g": {
     "claim": "Granite Raw achieved 1000/2,000 for Pair, 1000/2,000 for One and 850/2,000 for Edit.",
     "command": "python3 -B -S -m paper.astra_next.transfer.score",
@@ -1008,6 +1146,44 @@
     "scope": "Stress test with an exactly fair producer marginal. The actual prompt excludes constant cards.",
     "status": "checked against local records",
     "unit": "planned decisions"
+  },
+  "offers_g": {
+    "claim": "At least 347 Granite actions must change for compatibility with a fixed valuation within each situation.",
+    "command": "python3 -B -S -m paper.astra_next.coherence.study --sealed",
+    "denominator": 800,
+    "display": [],
+    "evidence": [
+      {
+        "key": "/g/all/fit",
+        "output": "paper/astra_next/coherence/results.json",
+        "sha256": "dd48f37aaaf22613738a90c33c936cbfaef761a5c37665939ebcf7d904f2a6be"
+      }
+    ],
+    "id": "offers_g",
+    "kind": "derived limit",
+    "sample": "Ten Python projects, two starts, two producers and five match fractions, four offers with stated posterior",
+    "scope": "Sensitivity specified during collection before inspecting responses. Allow arbitrary beliefs and switch quality within a situation. Assume risk neutrality, deterministic retention on silence, truthful replies and known arrival rates.",
+    "status": "checked against local records",
+    "unit": "actions"
+  },
+  "offers_t": {
+    "claim": "At least 304 Qwen3 actions must change for compatibility with a fixed valuation within each situation.",
+    "command": "python3 -B -S -m paper.astra_next.coherence.study --sealed",
+    "denominator": 800,
+    "display": [],
+    "evidence": [
+      {
+        "key": "/t/all/fit",
+        "output": "paper/astra_next/coherence/results.json",
+        "sha256": "84d42ecff5ab488d924c71b07e2bffd42a7650667ac785091970bdccc526036d"
+      }
+    ],
+    "id": "offers_t",
+    "kind": "derived limit",
+    "sample": "Ten Python projects, two starts, two producers and five match fractions, four offers with stated posterior",
+    "scope": "Sensitivity specified during collection before inspecting responses. Allow arbitrary beliefs and switch quality within a situation. Assume risk neutrality, deterministic retention on silence, truthful replies and known arrival rates.",
+    "status": "checked against local records",
+    "unit": "actions"
   },
   "outside_pair": {
     "claim": "At an honor rate of 0.4, adding a third released behavior can reduce the request probability for 2.5.3 from 0.6 to 0.3 on exactly the same display.",
@@ -1559,6 +1735,54 @@
     "status": "checked against local records",
     "unit": "pairs per profile"
   },
+  "replace_g": {
+    "claim": "For Granite the first subset giving positive net value replaces 11 tickets. Any 15 suffice.",
+    "command": "python3 -B -S -m paper.astra_next.fee_value.threshold",
+    "denominator": 1048576,
+    "display": [],
+    "evidence": [
+      {
+        "key": "/profiles/g",
+        "output": "paper/astra_next/fee_value/threshold.json",
+        "sha256": "948eb77821ca9c29ff3a82e3e666d41d3f294d87200c6e65ee50517cf7c0edbc"
+      },
+      {
+        "key": "/profiles/g/standard",
+        "output": "paper/astra_next/fee_value/results.json",
+        "sha256": "b414b0ae412141d96b07d6e2e7dab6242806b89602824477f23fba6dab3d1dc6"
+      }
+    ],
+    "id": "replace_g",
+    "kind": "measurement",
+    "sample": "Subsets of the twenty fixed change orders, Standard offer",
+    "scope": "Post hoc sensitivity. Replace a ticket by perfect execution for all its uses in both policies. The other tickets and selector stay fixed. This is a contrast, not an estimate of attainable improvements.",
+    "status": "checked against local records",
+    "unit": "subsets including empty"
+  },
+  "replace_t": {
+    "claim": "For Qwen3 the first subset giving positive net value replaces 9 tickets. Any 16 suffice.",
+    "command": "python3 -B -S -m paper.astra_next.fee_value.threshold",
+    "denominator": 1048576,
+    "display": [],
+    "evidence": [
+      {
+        "key": "/profiles/t",
+        "output": "paper/astra_next/fee_value/threshold.json",
+        "sha256": "811caad9de0909e27e48bd48ded0bbf1f9a2cd28738f9ba4316fd3de72224e19"
+      },
+      {
+        "key": "/profiles/t/standard",
+        "output": "paper/astra_next/fee_value/results.json",
+        "sha256": "b36e5d089a5d7f99638128328971102478a9bbeef3a54dc79f377d0e30128633"
+      }
+    ],
+    "id": "replace_t",
+    "kind": "measurement",
+    "sample": "Subsets of the twenty fixed change orders, Standard offer",
+    "scope": "Post hoc sensitivity. Replace a ticket by perfect execution for all its uses in both policies. The other tickets and selector stay fixed. This is a contrast, not an estimate of attainable improvements.",
+    "status": "checked against local records",
+    "unit": "subsets including empty"
+  },
   "salvage": {
     "claim": "Restoring imports recovers 29/29 default calls but loses 16/34 explicit options and one project test.",
     "command": "python3 -B -S -m paper.astra_next.file_audit.recover",
@@ -1841,6 +2065,54 @@
     "scope": "A construction showing that the contrast can be attained. It does not describe the model's computations.",
     "status": "checked against local records",
     "unit": "three-column subsets"
+  },
+  "tickets_g": {
+    "claim": "Granite delivered the required alternative on 0 of 20 clarification tickets asking for a switch.",
+    "command": "python3 -B -S -m paper.astra_next.ticket_audit",
+    "denominator": 20,
+    "display": [],
+    "evidence": [
+      {
+        "key": "/profiles/g/controls",
+        "output": "paper/astra_next/ticket_audit/results.json",
+        "sha256": "a58e47d81a9ba8bfb7fc439cf423337f2db3c5785dd571011b0a689d721a1f90"
+      },
+      {
+        "key": "/profiles/g/tickets",
+        "output": "paper/astra_next/ticket_audit/results.json",
+        "sha256": "c8a49f0c165ec3ea5a8a50c0432d415ae531afbc7521318617e456fb266d96fd"
+      }
+    ],
+    "id": "tickets_g",
+    "kind": "measurement",
+    "sample": "One switch request per project and installed mode",
+    "scope": "Independent instructions. Reusing a graded ticket for many decisions adds no trials. The binding confirmations in Edit are separate requests.",
+    "status": "checked against local records",
+    "unit": "change orders"
+  },
+  "tickets_t": {
+    "claim": "Qwen3 delivered the required alternative on 1 of 20 clarification tickets asking for a switch.",
+    "command": "python3 -B -S -m paper.astra_next.ticket_audit",
+    "denominator": 20,
+    "display": [],
+    "evidence": [
+      {
+        "key": "/profiles/t/controls",
+        "output": "paper/astra_next/ticket_audit/results.json",
+        "sha256": "a6a95b9dbfdba478c3e637e648d0a358ed20192c84216d71d34fe3c801940a5e"
+      },
+      {
+        "key": "/profiles/t/tickets",
+        "output": "paper/astra_next/ticket_audit/results.json",
+        "sha256": "a7b3f08ec038b0256c2781ce9afeace1765aefb9437a1e4107ae3e11c9641cbd"
+      }
+    ],
+    "id": "tickets_t",
+    "kind": "measurement",
+    "sample": "One switch request per project and installed mode",
+    "scope": "Independent instructions. Reusing a graded ticket for many decisions adds no trials. The binding confirmations in Edit are separate requests.",
+    "status": "checked against local records",
+    "unit": "change orders"
   },
   "two_way": {
     "claim": "For Luna low on the unrelated history, 22 switches favored the producer and 16 opposed it.",

@@ -19,6 +19,7 @@ EQUATIONS = {
     "query": r"L_{\rm ask}=c+(1-a)R_{\rm silent}+aR_{\rm reply}.",
     "contrast": r"D=100\,\overline{(Y_{C9}-Y_{C1})-(Y_{O9}-Y_{O1})}.",
     "success": r"E=\frac{\sum_i (w_i K_i+(1-w_i)R_i)}{n}.",
+    "information": r"V=a w(1-w)[M d+G(1-u)]-c.",
 }
 
 
@@ -122,6 +123,31 @@ def delivered():
     return table("Outcomes on ten projects. P and R give percent preserved and repaired per 20 expected starts of each type for Masked and per 100 for Raw. Gains are Raw minus Masked in points. E is expected percent correct over 200 replies for each evidence format. Post gives both request probabilities. Told gives successes out of 40 binding requests per start type. All rows include delivery failures under the guard.",cells,"transfer/results.json",wide=True,pad=2.1,left=2,separators=(4,))
 
 
+def fees():
+    from .pilot import MODEL
+    path = "fee_value/results.json"
+    data = load(path)["profiles"]
+    rows = [["Model","Switch","Keep","Repair","Fee","Net"]]
+    for k, profile in MODEL.items():
+        for arm, label in (("selection","Ideal"),("implementation","Files")):
+            section = data[k]["standard"][arm]
+            a, b = (section["results"][m] for m in ("observed","matched"))
+            n = section["n"]
+            check(n == 200 and a["orders"] == b["orders"] and b["fee"] == 0,
+                  "order rate or price drift")
+            keep, repair = (a[m]-b[m] for m in ("kept","repaired"))
+            net = keep + repair - a["fee"]
+            check(net == b["loss"] - a["loss"] == -b["saved"], "fee identity")
+            amounts = (keep, repair, a["fee"], net)
+            check(all((x*100) % n == 0 for x in amounts), "fee table rounding")
+            rows.append([profile, label, *(format(x/(10*n),".3f") for x in amounts[:-1]),
+                         format(net/(10*n),"+.3f")])
+    return table("Value of questions in Standard, in expected points per decision over 200 situations. "
+                 "Keep and Repair give gains over independent orders at the same switch probability. "
+                 "Net subtracts all fees, including three log queries for Granite. Errors cost 100. "
+                 "Post hoc analysis.", rows, path, pad=2, left=2, separators=(3,))
+
+
 def tables():
     return {"pairings":old(),"screen":screen(),"access":history(),"stability":stability(),
-            "observed":observed(),"incomplete":incomplete(),"delivered":delivered()}
+            "observed":observed(),"incomplete":incomplete(),"delivered":delivered(),"fees":fees()}

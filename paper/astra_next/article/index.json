@@ -6,14 +6,14 @@
     "barr15": 4,
     "bilous2026context": 13,
     "brier2021ten": 30,
-    "chander2011test": 35,
+    "chander2011test": 36,
     "chu2026calibrated": 11,
     "demirovic2022murtree": 32,
     "dong26": 20,
     "fang26clarify": 21,
     "farrag2026replication": 19,
     "gao2026looping": 17,
-    "geifman17": 36,
+    "geifman17": 37,
     "gloaguen2026fixedbench": 18,
     "haque2026one": 22,
     "iyer2021junta": 31,
@@ -21,7 +21,7 @@
     "kim2026inducing": 15,
     "kim2026regression": 16,
     "lee2026format": 26,
-    "li2026probe": 34,
+    "li2026probe": 35,
     "luo2025details": 12,
     "manski05": 29,
     "pournemat2026uncertainty": 10,
@@ -30,6 +30,7 @@
     "qi15": 27,
     "rajput2026pareto": 23,
     "richter2026clarifysdk": 24,
+    "russo2016thompson": 34,
     "singhal2024nofuneval": 14,
     "tam2024speak": 25,
     "weyuker82": 3,
@@ -59,6 +60,10 @@
     ],
     "faults": [
       "survivors"
+    ],
+    "fees": [
+      "information_t",
+      "information_g"
     ],
     "handoff": [
       "messages_t",
@@ -91,6 +96,7 @@
   "equations": {
     "contrast": "D=100\\,\\overline{(Y_{C9}-Y_{C1})-(Y_{O9}-Y_{O1})}.",
     "edit": "L_{\\rm keep}-L_{\\rm edit}=(1-w)(M d-k)-w[G(1-u)+k].",
+    "information": "V=a w(1-w)[M d+G(1-u)]-c.",
     "posterior": "\\Pr(T=A\\mid Z=A)=\\frac{p q}{p q+(1-p)(1-q)}.",
     "query": "L_{\\rm ask}=c+(1-a)R_{\\rm silent}+aR_{\\rm reply}.",
     "success": "E=\\frac{\\sum_i (w_i K_i+(1-w_i)R_i)}{n}."
@@ -107,7 +113,8 @@
       "edit",
       "query",
       "contrast",
-      "success"
+      "success",
+      "information"
     ],
     "figure": [
       "decision",
@@ -122,7 +129,8 @@
       "access",
       "observed",
       "delivered",
-      "screen"
+      "screen",
+      "fees"
     ]
   },
   "tables": {
@@ -328,6 +336,58 @@
       ],
       "source": "transfer/results.json",
       "wide": true
+    },
+    "fees": {
+      "caption": "Value of questions in Standard, in expected points per decision over 200 situations. Keep and Repair give gains over independent orders at the same switch probability. Net subtracts all fees, including three log queries for Granite. Errors cost 100. Post hoc analysis.",
+      "left": 2,
+      "pad": 2,
+      "rows": [
+        [
+          "Model",
+          "Switch",
+          "Keep",
+          "Repair",
+          "Fee",
+          "Net"
+        ],
+        [
+          "Qwen3",
+          "Ideal",
+          "11.188",
+          "11.188",
+          "15.400",
+          "+6.976"
+        ],
+        [
+          "Qwen3",
+          "Files",
+          "2.816",
+          "0.728",
+          "15.400",
+          "-11.856"
+        ],
+        [
+          "Granite",
+          "Ideal",
+          "12.632",
+          "12.632",
+          "17.500",
+          "+7.764"
+        ],
+        [
+          "Granite",
+          "Files",
+          "2.876",
+          "0.000",
+          "17.500",
+          "-14.624"
+        ]
+      ],
+      "separators": [
+        3
+      ],
+      "source": "fee_value/results.json",
+      "wide": false
     },
     "incomplete": {
       "caption": "Holding each neutral display fixed. Brackets give sharp bounds on the producer contrast in counts per 128 slots. The last two columns give changes from C1 to C9 per 64 starts of each type, inverting / copying on the 52 unseen texts.",

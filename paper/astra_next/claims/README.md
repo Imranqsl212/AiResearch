@@ -987,3 +987,155 @@ In-sample upper bound with the varying evidence hidden. The restriction would fa
 - [astra_next/mailbox_control/results.json](../../astra_next/mailbox_control/results.json) at `/g/views`
 
 `python3 -B -S -m paper.astra_next.mailbox_control.study`
+
+## clarify_t
+
+Qwen3 chose a minimum-cost action in 101 of 200 Standard situations. ASK fell from 154 to 150 when replies became impossible. Mean Standard cost rose from 34.66 to 63.70 when delivered files replaced perfect switches. For the fixed threshold it rose from 22.00 to 60.30.
+
+**Ten Python projects, two starts, two producers and five match fractions** · 200 situations per offer · measurement · checked against local records
+
+The selector was told to assume perfect execution. Errors cost 100. A question costs 20 even on timeout. Only Standard agreement for Qwen3 is primary for this diagnostic.
+
+- [astra_next/ticket_audit/results.json](../../astra_next/ticket_audit/results.json) at `/profiles/t/arms/standard`
+- [astra_next/ticket_audit/results.json](../../astra_next/ticket_audit/results.json) at `/profiles/t/arms/unavailable`
+
+`python3 -B -S -m paper.astra_next.ticket_audit`
+
+## tickets_t
+
+Qwen3 delivered the required alternative on 1 of 20 clarification tickets asking for a switch.
+
+**One switch request per project and installed mode** · 20 change orders · measurement · checked against local records
+
+Independent instructions. Reusing a graded ticket for many decisions adds no trials. The binding confirmations in Edit are separate requests.
+
+- [astra_next/ticket_audit/results.json](../../astra_next/ticket_audit/results.json) at `/profiles/t/controls`
+- [astra_next/ticket_audit/results.json](../../astra_next/ticket_audit/results.json) at `/profiles/t/tickets`
+
+`python3 -B -S -m paper.astra_next.ticket_audit`
+
+## information_t
+
+Qwen3 ordered 73.68 expected changes. Paying for information gained +6.976 points per decision with perfect delivery and -11.856 with files. Every project showed the same reversal.
+
+**Ten Python projects, two starts, two producers and five match fractions, Standard offer** · 200 situations · policy comparison · checked against local records
+
+Post hoc. Direct decisions are unchanged. Replace ASK by an independent order at the same conditional rate and LOG by free retention. The coin uses the true request law. Positive favors paying.
+
+- [astra_next/fee_value/results.json](../../astra_next/fee_value/results.json) at `/profiles/t/standard`
+- [astra_next/ticket_audit/results.json](../../astra_next/ticket_audit/results.json) at `/profiles/t/arms/standard`
+
+`python3 -B -S -m paper.astra_next.fee_value.study`
+
+## replace_t
+
+For Qwen3 the first subset giving positive net value replaces 9 tickets. Any 16 suffice.
+
+**Subsets of the twenty fixed change orders, Standard offer** · 1,048,576 subsets including empty · measurement · checked against local records
+
+Post hoc sensitivity. Replace a ticket by perfect execution for all its uses in both policies. The other tickets and selector stay fixed. This is a contrast, not an estimate of attainable improvements.
+
+- [astra_next/fee_value/threshold.json](../../astra_next/fee_value/threshold.json) at `/profiles/t`
+- [astra_next/fee_value/results.json](../../astra_next/fee_value/results.json) at `/profiles/t/standard`
+
+`python3 -B -S -m paper.astra_next.fee_value.threshold`
+
+## offers_t
+
+At least 304 Qwen3 actions must change for compatibility with a fixed valuation within each situation.
+
+**Ten Python projects, two starts, two producers and five match fractions, four offers with stated posterior** · 800 actions · derived limit · checked against local records
+
+Sensitivity specified during collection before inspecting responses. Allow arbitrary beliefs and switch quality within a situation. Assume risk neutrality, deterministic retention on silence, truthful replies and known arrival rates.
+
+- [astra_next/coherence/results.json](../../astra_next/coherence/results.json) at `/t/all/fit`
+
+`python3 -B -S -m paper.astra_next.coherence.study --sealed`
+
+## authority_t
+
+Qwen3 chose correctly in 78 of 160 decisions and on all four in 0 of 40 layouts. Its choice never changed in 29 layouts.
+
+**Four layouts per Python project crossing the named desk and its role** · 40 layouts · measurement · checked against local records
+
+The four-correct endpoint is prospective. The constant-path count is descriptive. Fixed menus and fictional roles leave the effects of language and layout unresolved.
+
+- [astra_next/role_paths/results.json](../../astra_next/role_paths/results.json) at `/t/code`
+
+`python3 -B -S -m paper.astra_next.role_paths.study`
+
+## clarify_g
+
+Granite chose a minimum-cost action in 113 of 200 Standard situations. ASK fell from 172 to 158 when replies became impossible. Mean Standard cost rose from 32.62 to 67.50 when delivered files replaced perfect switches. For the fixed threshold it rose from 22.00 to 62.60.
+
+**Ten Python projects, two starts, two producers and five match fractions** · 200 situations per offer · measurement · checked against local records
+
+The selector was told to assume perfect execution. Errors cost 100. A question costs 20 even on timeout. Only Standard agreement for Qwen3 is primary for this diagnostic.
+
+- [astra_next/ticket_audit/results.json](../../astra_next/ticket_audit/results.json) at `/profiles/g/arms/standard`
+- [astra_next/ticket_audit/results.json](../../astra_next/ticket_audit/results.json) at `/profiles/g/arms/unavailable`
+
+`python3 -B -S -m paper.astra_next.ticket_audit`
+
+## tickets_g
+
+Granite delivered the required alternative on 0 of 20 clarification tickets asking for a switch.
+
+**One switch request per project and installed mode** · 20 change orders · measurement · checked against local records
+
+Independent instructions. Reusing a graded ticket for many decisions adds no trials. The binding confirmations in Edit are separate requests.
+
+- [astra_next/ticket_audit/results.json](../../astra_next/ticket_audit/results.json) at `/profiles/g/controls`
+- [astra_next/ticket_audit/results.json](../../astra_next/ticket_audit/results.json) at `/profiles/g/tickets`
+
+`python3 -B -S -m paper.astra_next.ticket_audit`
+
+## information_g
+
+Granite ordered 69.76 expected changes. Paying for information gained +7.764 points per decision with perfect delivery and -14.624 with files. Every project showed the same reversal.
+
+**Ten Python projects, two starts, two producers and five match fractions, Standard offer** · 200 situations · policy comparison · checked against local records
+
+Post hoc. Direct decisions are unchanged. Replace ASK by an independent order at the same conditional rate and LOG by free retention. The coin uses the true request law. Positive favors paying.
+
+- [astra_next/fee_value/results.json](../../astra_next/fee_value/results.json) at `/profiles/g/standard`
+- [astra_next/ticket_audit/results.json](../../astra_next/ticket_audit/results.json) at `/profiles/g/arms/standard`
+
+`python3 -B -S -m paper.astra_next.fee_value.study`
+
+## replace_g
+
+For Granite the first subset giving positive net value replaces 11 tickets. Any 15 suffice.
+
+**Subsets of the twenty fixed change orders, Standard offer** · 1,048,576 subsets including empty · measurement · checked against local records
+
+Post hoc sensitivity. Replace a ticket by perfect execution for all its uses in both policies. The other tickets and selector stay fixed. This is a contrast, not an estimate of attainable improvements.
+
+- [astra_next/fee_value/threshold.json](../../astra_next/fee_value/threshold.json) at `/profiles/g`
+- [astra_next/fee_value/results.json](../../astra_next/fee_value/results.json) at `/profiles/g/standard`
+
+`python3 -B -S -m paper.astra_next.fee_value.threshold`
+
+## offers_g
+
+At least 347 Granite actions must change for compatibility with a fixed valuation within each situation.
+
+**Ten Python projects, two starts, two producers and five match fractions, four offers with stated posterior** · 800 actions · derived limit · checked against local records
+
+Sensitivity specified during collection before inspecting responses. Allow arbitrary beliefs and switch quality within a situation. Assume risk neutrality, deterministic retention on silence, truthful replies and known arrival rates.
+
+- [astra_next/coherence/results.json](../../astra_next/coherence/results.json) at `/g/all/fit`
+
+`python3 -B -S -m paper.astra_next.coherence.study --sealed`
+
+## authority_g
+
+Granite chose correctly in 78 of 160 decisions and on all four in 0 of 40 layouts. Its choice never changed in 30 layouts.
+
+**Four layouts per Python project crossing the named desk and its role** · 40 layouts · measurement · checked against local records
+
+The four-correct endpoint is prospective. The constant-path count is descriptive. Fixed menus and fictional roles leave the effects of language and layout unresolved.
+
+- [astra_next/role_paths/results.json](../../astra_next/role_paths/results.json) at `/g/code`
+
+`python3 -B -S -m paper.astra_next.role_paths.study`
