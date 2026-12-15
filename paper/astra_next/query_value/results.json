@@ -1,0 +1,2121 @@
+{
+  "clarification_sha256": "dea8863ea925b0c1b3f778151bea3275c3137f82cd60269dabe9e9e0df38d7f0",
+  "owners": {
+    "U01": "pydantic",
+    "U02": "pallets",
+    "U03": "jpvanhal",
+    "U04": "more-itertools",
+    "U05": "python-markdown",
+    "U06": "pallets",
+    "U07": "sloria",
+    "U08": "vaab",
+    "U09": "un33k",
+    "U10": "mahmoud"
+  },
+  "profiles": {
+    "g": {
+      "arms": {
+        "cheap": {
+          "by_owner_points": {
+            "jpvanhal": {
+              "ideal_rule": "54",
+              "keep": "50",
+              "minimax": "15421/288",
+              "oracle": "50",
+              "other_owners": "50",
+              "shared": "431/8"
+            },
+            "mahmoud": {
+              "ideal_rule": "54",
+              "keep": "50",
+              "minimax": "15421/288",
+              "oracle": "50",
+              "other_owners": "50",
+              "shared": "431/8"
+            },
+            "more-itertools": {
+              "ideal_rule": "55",
+              "keep": "50",
+              "minimax": "5183/96",
+              "oracle": "50",
+              "other_owners": "50",
+              "shared": "431/8"
+            },
+            "pallets": {
+              "ideal_rule": "54",
+              "keep": "50",
+              "minimax": "15421/288",
+              "oracle": "50",
+              "other_owners": "50",
+              "shared": "431/8"
+            },
+            "pydantic": {
+              "ideal_rule": "55",
+              "keep": "50",
+              "minimax": "5183/96",
+              "oracle": "50",
+              "other_owners": "50",
+              "shared": "431/8"
+            },
+            "python-markdown": {
+              "ideal_rule": "56",
+              "keep": "50",
+              "minimax": "15677/288",
+              "oracle": "50",
+              "other_owners": "50",
+              "shared": "431/8"
+            },
+            "sloria": {
+              "ideal_rule": "55",
+              "keep": "50",
+              "minimax": "5183/96",
+              "oracle": "50",
+              "other_owners": "50",
+              "shared": "431/8"
+            },
+            "un33k": {
+              "ideal_rule": "55",
+              "keep": "50",
+              "minimax": "5183/96",
+              "oracle": "50",
+              "other_owners": "50",
+              "shared": "431/8"
+            },
+            "vaab": {
+              "ideal_rule": "54",
+              "keep": "50",
+              "minimax": "15421/288",
+              "oracle": "50",
+              "other_owners": "50",
+              "shared": "431/8"
+            }
+          },
+          "equal_owner_points": {
+            "ideal_rule": "164/3",
+            "keep": "50",
+            "minimax": "46519/864",
+            "oracle": "50",
+            "other_owners": "50",
+            "shared": "431/8"
+          },
+          "minimax_per_ticket": {
+            "bound": "31/800",
+            "dual": "5/32",
+            "policy": [
+              [
+                "1",
+                "0",
+                "0"
+              ],
+              [
+                "1/8",
+                "0",
+                "7/8"
+              ],
+              [
+                "0",
+                "0",
+                "1"
+              ],
+              [
+                "0",
+                "0",
+                "1"
+              ],
+              [
+                "0",
+                "0",
+                "1"
+              ]
+            ]
+          },
+          "totals": {
+            "ideal_rule": {
+              "excess": "46/5",
+              "faulty": "100",
+              "fee": "8",
+              "informative": "128",
+              "kept": "494/5",
+              "loss": "546/5",
+              "mean_points": "273/5",
+              "n": 200,
+              "orders": "456/5",
+              "questions": "160",
+              "repaired": "0",
+              "working": "100"
+            },
+            "keep": {
+              "excess": "0",
+              "faulty": "100",
+              "fee": "0",
+              "informative": "0",
+              "kept": "100",
+              "loss": "100",
+              "mean_points": "50",
+              "n": 200,
+              "orders": "0",
+              "questions": "0",
+              "repaired": "0",
+              "working": "100"
+            },
+            "minimax": {
+              "excess": "5489/720",
+              "faulty": "100",
+              "fee": "1021/144",
+              "informative": "1021/9",
+              "kept": "1492/15",
+              "loss": "77489/720",
+              "mean_points": "77489/1440",
+              "n": 200,
+              "orders": "3464/45",
+              "questions": "5105/36",
+              "repaired": "0",
+              "working": "100"
+            },
+            "oracle": {
+              "excess": "0",
+              "faulty": "100",
+              "fee": "0",
+              "informative": "0",
+              "kept": "100",
+              "loss": "100",
+              "mean_points": "50",
+              "n": 200,
+              "orders": "0",
+              "questions": "0",
+              "repaired": "0",
+              "working": "100"
+            },
+            "other_owners": {
+              "excess": "0",
+              "faulty": "100",
+              "fee": "0",
+              "informative": "0",
+              "kept": "100",
+              "loss": "100",
+              "mean_points": "50",
+              "n": 200,
+              "orders": "0",
+              "questions": "0",
+              "repaired": "0",
+              "working": "100"
+            },
+            "shared": {
+              "excess": "31/4",
+              "faulty": "100",
+              "fee": "31/4",
+              "informative": "124",
+              "kept": "100",
+              "loss": "431/4",
+              "mean_points": "431/8",
+              "n": 200,
+              "orders": "376/5",
+              "questions": "155",
+              "repaired": "0",
+              "working": "100"
+            }
+          }
+        },
+        "expensive": {
+          "by_owner_points": {
+            "jpvanhal": {
+              "ideal_rule": "50",
+              "keep": "50",
+              "minimax": "50",
+              "oracle": "50",
+              "other_owners": "50",
+              "shared": "50"
+            },
+            "mahmoud": {
+              "ideal_rule": "50",
+              "keep": "50",
+              "minimax": "50",
+              "oracle": "50",
+              "other_owners": "50",
+              "shared": "50"
+            },
+            "more-itertools": {
+              "ideal_rule": "55",
+              "keep": "50",
+              "minimax": "470/9",
+              "oracle": "50",
+              "other_owners": "50",
+              "shared": "155/3"
+            },
+            "pallets": {
+              "ideal_rule": "50",
+              "keep": "50",
+              "minimax": "50",
+              "oracle": "50",
+              "other_owners": "50",
+              "shared": "50"
+            },
+            "pydantic": {
+              "ideal_rule": "55",
+              "keep": "50",
+              "minimax": "470/9",
+              "oracle": "50",
+              "other_owners": "50",
+              "shared": "155/3"
+            },
+            "python-markdown": {
+              "ideal_rule": "60",
+              "keep": "50",
+              "minimax": "490/9",
+              "oracle": "50",
+              "other_owners": "50",
+              "shared": "160/3"
+            },
+            "sloria": {
+              "ideal_rule": "55",
+              "keep": "50",
+              "minimax": "470/9",
+              "oracle": "50",
+              "other_owners": "50",
+              "shared": "155/3"
+            },
+            "un33k": {
+              "ideal_rule": "55",
+              "keep": "50",
+              "minimax": "470/9",
+              "oracle": "50",
+              "other_owners": "50",
+              "shared": "155/3"
+            },
+            "vaab": {
+              "ideal_rule": "50",
+              "keep": "50",
+              "minimax": "50",
+              "oracle": "50",
+              "other_owners": "50",
+              "shared": "50"
+            }
+          },
+          "equal_owner_points": {
+            "ideal_rule": "160/3",
+            "keep": "50",
+            "minimax": "1390/27",
+            "oracle": "50",
+            "other_owners": "50",
+            "shared": "460/9"
+          },
+          "minimax_per_ticket": {
+            "bound": "1/30",
+            "dual": "2/3",
+            "policy": [
+              [
+                "1",
+                "0",
+                "0"
+              ],
+              [
+                "1",
+                "0",
+                "0"
+              ],
+              [
+                "1",
+                "0",
+                "0"
+              ],
+              [
+                "5/6",
+                "1/6",
+                "0"
+              ],
+              [
+                "0",
+                "1",
+                "0"
+              ]
+            ]
+          },
+          "totals": {
+            "ideal_rule": {
+              "excess": "6",
+              "faulty": "100",
+              "fee": "0",
+              "informative": "0",
+              "kept": "94",
+              "loss": "106",
+              "mean_points": "53",
+              "n": 200,
+              "orders": "80",
+              "questions": "0",
+              "repaired": "0",
+              "working": "100"
+            },
+            "keep": {
+              "excess": "0",
+              "faulty": "100",
+              "fee": "0",
+              "informative": "0",
+              "kept": "100",
+              "loss": "100",
+              "mean_points": "50",
+              "n": 200,
+              "orders": "0",
+              "questions": "0",
+              "repaired": "0",
+              "working": "100"
+            },
+            "minimax": {
+              "excess": "8/3",
+              "faulty": "100",
+              "fee": "0",
+              "informative": "0",
+              "kept": "292/3",
+              "loss": "308/3",
+              "mean_points": "154/3",
+              "n": 200,
+              "orders": "440/9",
+              "questions": "0",
+              "repaired": "0",
+              "working": "100"
+            },
+            "oracle": {
+              "excess": "0",
+              "faulty": "100",
+              "fee": "0",
+              "informative": "0",
+              "kept": "100",
+              "loss": "100",
+              "mean_points": "50",
+              "n": 200,
+              "orders": "0",
+              "questions": "0",
+              "repaired": "0",
+              "working": "100"
+            },
+            "other_owners": {
+              "excess": "0",
+              "faulty": "100",
+              "fee": "0",
+              "informative": "0",
+              "kept": "100",
+              "loss": "100",
+              "mean_points": "50",
+              "n": 200,
+              "orders": "0",
+              "questions": "0",
+              "repaired": "0",
+              "working": "100"
+            },
+            "shared": {
+              "excess": "2",
+              "faulty": "100",
+              "fee": "0",
+              "informative": "0",
+              "kept": "98",
+              "loss": "102",
+              "mean_points": "51",
+              "n": 200,
+              "orders": "140/3",
+              "questions": "0",
+              "repaired": "0",
+              "working": "100"
+            }
+          }
+        },
+        "open": {
+          "by_owner_points": {
+            "jpvanhal": {
+              "ideal_rule": "62",
+              "keep": "50",
+              "minimax": "335/6",
+              "oracle": "50",
+              "other_owners": "50",
+              "shared": "271/5"
+            },
+            "mahmoud": {
+              "ideal_rule": "62",
+              "keep": "50",
+              "minimax": "335/6",
+              "oracle": "50",
+              "other_owners": "50",
+              "shared": "271/5"
+            },
+            "more-itertools": {
+              "ideal_rule": "63",
+              "keep": "50",
+              "minimax": "1021/18",
+              "oracle": "50",
+              "other_owners": "50",
+              "shared": "276/5"
+            },
+            "pallets": {
+              "ideal_rule": "62",
+              "keep": "50",
+              "minimax": "335/6",
+              "oracle": "50",
+              "other_owners": "50",
+              "shared": "271/5"
+            },
+            "pydantic": {
+              "ideal_rule": "63",
+              "keep": "50",
+              "minimax": "1021/18",
+              "oracle": "50",
+              "other_owners": "50",
+              "shared": "276/5"
+            },
+            "python-markdown": {
+              "ideal_rule": "64",
+              "keep": "50",
+              "minimax": "1037/18",
+              "oracle": "50",
+              "other_owners": "50",
+              "shared": "281/5"
+            },
+            "sloria": {
+              "ideal_rule": "63",
+              "keep": "50",
+              "minimax": "1021/18",
+              "oracle": "50",
+              "other_owners": "50",
+              "shared": "276/5"
+            },
+            "un33k": {
+              "ideal_rule": "63",
+              "keep": "50",
+              "minimax": "1021/18",
+              "oracle": "50",
+              "other_owners": "50",
+              "shared": "276/5"
+            },
+            "vaab": {
+              "ideal_rule": "62",
+              "keep": "50",
+              "minimax": "335/6",
+              "oracle": "50",
+              "other_owners": "50",
+              "shared": "271/5"
+            }
+          },
+          "equal_owner_points": {
+            "ideal_rule": "188/3",
+            "keep": "50",
+            "minimax": "3047/54",
+            "oracle": "50",
+            "other_owners": "50",
+            "shared": "823/15"
+          },
+          "minimax_per_ticket": {
+            "bound": "31/500",
+            "dual": "1/2",
+            "policy": [
+              [
+                "1",
+                "0",
+                "0"
+              ],
+              [
+                "1",
+                "0",
+                "0"
+              ],
+              [
+                "19/20",
+                "0",
+                "1/20"
+              ],
+              [
+                "0",
+                "0",
+                "1"
+              ],
+              [
+                "0",
+                "1",
+                "0"
+              ]
+            ]
+          },
+          "totals": {
+            "ideal_rule": {
+              "excess": "126/5",
+              "faulty": "100",
+              "fee": "24",
+              "informative": "96",
+              "kept": "494/5",
+              "loss": "626/5",
+              "mean_points": "313/5",
+              "n": 200,
+              "orders": "88",
+              "questions": "120",
+              "repaired": "0",
+              "working": "100"
+            },
+            "keep": {
+              "excess": "0",
+              "faulty": "100",
+              "fee": "0",
+              "informative": "0",
+              "kept": "100",
+              "loss": "100",
+              "mean_points": "50",
+              "n": 200,
+              "orders": "0",
+              "questions": "0",
+              "repaired": "0",
+              "working": "100"
+            },
+            "minimax": {
+              "excess": "191/15",
+              "faulty": "100",
+              "fee": "35/3",
+              "informative": "140/3",
+              "kept": "1484/15",
+              "loss": "1691/15",
+              "mean_points": "1691/30",
+              "n": 200,
+              "orders": "536/9",
+              "questions": "175/3",
+              "repaired": "0",
+              "working": "100"
+            },
+            "oracle": {
+              "excess": "0",
+              "faulty": "100",
+              "fee": "0",
+              "informative": "0",
+              "kept": "100",
+              "loss": "100",
+              "mean_points": "50",
+              "n": 200,
+              "orders": "0",
+              "questions": "0",
+              "repaired": "0",
+              "working": "100"
+            },
+            "other_owners": {
+              "excess": "0",
+              "faulty": "100",
+              "fee": "0",
+              "informative": "0",
+              "kept": "100",
+              "loss": "100",
+              "mean_points": "50",
+              "n": 200,
+              "orders": "0",
+              "questions": "0",
+              "repaired": "0",
+              "working": "100"
+            },
+            "shared": {
+              "excess": "48/5",
+              "faulty": "100",
+              "fee": "42/5",
+              "informative": "168/5",
+              "kept": "494/5",
+              "loss": "548/5",
+              "mean_points": "274/5",
+              "n": 200,
+              "orders": "60",
+              "questions": "42",
+              "repaired": "0",
+              "working": "100"
+            }
+          }
+        },
+        "standard": {
+          "by_owner_points": {
+            "jpvanhal": {
+              "ideal_rule": "62",
+              "keep": "50",
+              "minimax": "335/6",
+              "oracle": "50",
+              "other_owners": "50",
+              "shared": "271/5"
+            },
+            "mahmoud": {
+              "ideal_rule": "62",
+              "keep": "50",
+              "minimax": "335/6",
+              "oracle": "50",
+              "other_owners": "50",
+              "shared": "271/5"
+            },
+            "more-itertools": {
+              "ideal_rule": "63",
+              "keep": "50",
+              "minimax": "1021/18",
+              "oracle": "50",
+              "other_owners": "50",
+              "shared": "276/5"
+            },
+            "pallets": {
+              "ideal_rule": "62",
+              "keep": "50",
+              "minimax": "335/6",
+              "oracle": "50",
+              "other_owners": "50",
+              "shared": "271/5"
+            },
+            "pydantic": {
+              "ideal_rule": "63",
+              "keep": "50",
+              "minimax": "1021/18",
+              "oracle": "50",
+              "other_owners": "50",
+              "shared": "276/5"
+            },
+            "python-markdown": {
+              "ideal_rule": "64",
+              "keep": "50",
+              "minimax": "1037/18",
+              "oracle": "50",
+              "other_owners": "50",
+              "shared": "281/5"
+            },
+            "sloria": {
+              "ideal_rule": "63",
+              "keep": "50",
+              "minimax": "1021/18",
+              "oracle": "50",
+              "other_owners": "50",
+              "shared": "276/5"
+            },
+            "un33k": {
+              "ideal_rule": "63",
+              "keep": "50",
+              "minimax": "1021/18",
+              "oracle": "50",
+              "other_owners": "50",
+              "shared": "276/5"
+            },
+            "vaab": {
+              "ideal_rule": "62",
+              "keep": "50",
+              "minimax": "335/6",
+              "oracle": "50",
+              "other_owners": "50",
+              "shared": "271/5"
+            }
+          },
+          "equal_owner_points": {
+            "ideal_rule": "188/3",
+            "keep": "50",
+            "minimax": "3047/54",
+            "oracle": "50",
+            "other_owners": "50",
+            "shared": "823/15"
+          },
+          "minimax_per_ticket": {
+            "bound": "31/500",
+            "dual": "1/2",
+            "policy": [
+              [
+                "1",
+                "0",
+                "0"
+              ],
+              [
+                "1",
+                "0",
+                "0"
+              ],
+              [
+                "19/20",
+                "0",
+                "1/20"
+              ],
+              [
+                "0",
+                "0",
+                "1"
+              ],
+              [
+                "0",
+                "1",
+                "0"
+              ]
+            ]
+          },
+          "totals": {
+            "ideal_rule": {
+              "excess": "126/5",
+              "faulty": "100",
+              "fee": "24",
+              "informative": "96",
+              "kept": "494/5",
+              "loss": "626/5",
+              "mean_points": "313/5",
+              "n": 200,
+              "orders": "88",
+              "questions": "120",
+              "repaired": "0",
+              "working": "100"
+            },
+            "keep": {
+              "excess": "0",
+              "faulty": "100",
+              "fee": "0",
+              "informative": "0",
+              "kept": "100",
+              "loss": "100",
+              "mean_points": "50",
+              "n": 200,
+              "orders": "0",
+              "questions": "0",
+              "repaired": "0",
+              "working": "100"
+            },
+            "minimax": {
+              "excess": "191/15",
+              "faulty": "100",
+              "fee": "35/3",
+              "informative": "140/3",
+              "kept": "1484/15",
+              "loss": "1691/15",
+              "mean_points": "1691/30",
+              "n": 200,
+              "orders": "536/9",
+              "questions": "175/3",
+              "repaired": "0",
+              "working": "100"
+            },
+            "oracle": {
+              "excess": "0",
+              "faulty": "100",
+              "fee": "0",
+              "informative": "0",
+              "kept": "100",
+              "loss": "100",
+              "mean_points": "50",
+              "n": 200,
+              "orders": "0",
+              "questions": "0",
+              "repaired": "0",
+              "working": "100"
+            },
+            "other_owners": {
+              "excess": "0",
+              "faulty": "100",
+              "fee": "0",
+              "informative": "0",
+              "kept": "100",
+              "loss": "100",
+              "mean_points": "50",
+              "n": 200,
+              "orders": "0",
+              "questions": "0",
+              "repaired": "0",
+              "working": "100"
+            },
+            "shared": {
+              "excess": "48/5",
+              "faulty": "100",
+              "fee": "42/5",
+              "informative": "168/5",
+              "kept": "494/5",
+              "loss": "548/5",
+              "mean_points": "274/5",
+              "n": 200,
+              "orders": "60",
+              "questions": "42",
+              "repaired": "0",
+              "working": "100"
+            }
+          }
+        },
+        "unavailable": {
+          "by_owner_points": {
+            "jpvanhal": {
+              "ideal_rule": "50",
+              "keep": "50",
+              "minimax": "50",
+              "oracle": "50",
+              "other_owners": "50",
+              "shared": "50"
+            },
+            "mahmoud": {
+              "ideal_rule": "50",
+              "keep": "50",
+              "minimax": "50",
+              "oracle": "50",
+              "other_owners": "50",
+              "shared": "50"
+            },
+            "more-itertools": {
+              "ideal_rule": "55",
+              "keep": "50",
+              "minimax": "470/9",
+              "oracle": "50",
+              "other_owners": "50",
+              "shared": "155/3"
+            },
+            "pallets": {
+              "ideal_rule": "50",
+              "keep": "50",
+              "minimax": "50",
+              "oracle": "50",
+              "other_owners": "50",
+              "shared": "50"
+            },
+            "pydantic": {
+              "ideal_rule": "55",
+              "keep": "50",
+              "minimax": "470/9",
+              "oracle": "50",
+              "other_owners": "50",
+              "shared": "155/3"
+            },
+            "python-markdown": {
+              "ideal_rule": "60",
+              "keep": "50",
+              "minimax": "490/9",
+              "oracle": "50",
+              "other_owners": "50",
+              "shared": "160/3"
+            },
+            "sloria": {
+              "ideal_rule": "55",
+              "keep": "50",
+              "minimax": "470/9",
+              "oracle": "50",
+              "other_owners": "50",
+              "shared": "155/3"
+            },
+            "un33k": {
+              "ideal_rule": "55",
+              "keep": "50",
+              "minimax": "470/9",
+              "oracle": "50",
+              "other_owners": "50",
+              "shared": "155/3"
+            },
+            "vaab": {
+              "ideal_rule": "50",
+              "keep": "50",
+              "minimax": "50",
+              "oracle": "50",
+              "other_owners": "50",
+              "shared": "50"
+            }
+          },
+          "equal_owner_points": {
+            "ideal_rule": "160/3",
+            "keep": "50",
+            "minimax": "1390/27",
+            "oracle": "50",
+            "other_owners": "50",
+            "shared": "460/9"
+          },
+          "minimax_per_ticket": {
+            "bound": "1/30",
+            "dual": "2/3",
+            "policy": [
+              [
+                "1",
+                "0",
+                "0"
+              ],
+              [
+                "1",
+                "0",
+                "0"
+              ],
+              [
+                "1",
+                "0",
+                "0"
+              ],
+              [
+                "5/6",
+                "1/6",
+                "0"
+              ],
+              [
+                "0",
+                "1",
+                "0"
+              ]
+            ]
+          },
+          "totals": {
+            "ideal_rule": {
+              "excess": "6",
+              "faulty": "100",
+              "fee": "0",
+              "informative": "0",
+              "kept": "94",
+              "loss": "106",
+              "mean_points": "53",
+              "n": 200,
+              "orders": "80",
+              "questions": "0",
+              "repaired": "0",
+              "working": "100"
+            },
+            "keep": {
+              "excess": "0",
+              "faulty": "100",
+              "fee": "0",
+              "informative": "0",
+              "kept": "100",
+              "loss": "100",
+              "mean_points": "50",
+              "n": 200,
+              "orders": "0",
+              "questions": "0",
+              "repaired": "0",
+              "working": "100"
+            },
+            "minimax": {
+              "excess": "8/3",
+              "faulty": "100",
+              "fee": "0",
+              "informative": "0",
+              "kept": "292/3",
+              "loss": "308/3",
+              "mean_points": "154/3",
+              "n": 200,
+              "orders": "440/9",
+              "questions": "0",
+              "repaired": "0",
+              "working": "100"
+            },
+            "oracle": {
+              "excess": "0",
+              "faulty": "100",
+              "fee": "0",
+              "informative": "0",
+              "kept": "100",
+              "loss": "100",
+              "mean_points": "50",
+              "n": 200,
+              "orders": "0",
+              "questions": "0",
+              "repaired": "0",
+              "working": "100"
+            },
+            "other_owners": {
+              "excess": "0",
+              "faulty": "100",
+              "fee": "0",
+              "informative": "0",
+              "kept": "100",
+              "loss": "100",
+              "mean_points": "50",
+              "n": 200,
+              "orders": "0",
+              "questions": "0",
+              "repaired": "0",
+              "working": "100"
+            },
+            "shared": {
+              "excess": "2",
+              "faulty": "100",
+              "fee": "0",
+              "informative": "0",
+              "kept": "98",
+              "loss": "102",
+              "mean_points": "51",
+              "n": 200,
+              "orders": "140/3",
+              "questions": "0",
+              "repaired": "0",
+              "working": "100"
+            }
+          }
+        }
+      },
+      "calibration": {
+        "jpvanhal": [
+          "0",
+          "3/8"
+        ],
+        "mahmoud": [
+          "0",
+          "3/8"
+        ],
+        "more-itertools": [
+          "0",
+          "5/16"
+        ],
+        "pallets": [
+          "0",
+          "3/8"
+        ],
+        "pydantic": [
+          "0",
+          "5/16"
+        ],
+        "python-markdown": [
+          "0",
+          "1/4"
+        ],
+        "sloria": [
+          "0",
+          "5/16"
+        ],
+        "un33k": [
+          "0",
+          "5/16"
+        ],
+        "vaab": [
+          "0",
+          "3/8"
+        ]
+      },
+      "switch_tickets": {
+        "fail": 6,
+        "repair": 0,
+        "retain": 14
+      }
+    },
+    "t": {
+      "arms": {
+        "cheap": {
+          "by_owner_points": {
+            "jpvanhal": {
+              "ideal_rule": "55",
+              "keep": "50",
+              "minimax": "5183/96",
+              "oracle": "50",
+              "other_owners": "51",
+              "shared": "431/8"
+            },
+            "mahmoud": {
+              "ideal_rule": "55",
+              "keep": "50",
+              "minimax": "5183/96",
+              "oracle": "50",
+              "other_owners": "51",
+              "shared": "431/8"
+            },
+            "more-itertools": {
+              "ideal_rule": "54",
+              "keep": "50",
+              "minimax": "15421/288",
+              "oracle": "50",
+              "other_owners": "50",
+              "shared": "431/8"
+            },
+            "pallets": {
+              "ideal_rule": "218/5",
+              "keep": "50",
+              "minimax": "63889/1440",
+              "oracle": "203/5",
+              "other_owners": "50",
+              "shared": "1779/40"
+            },
+            "pydantic": {
+              "ideal_rule": "54",
+              "keep": "50",
+              "minimax": "15421/288",
+              "oracle": "50",
+              "other_owners": "50",
+              "shared": "431/8"
+            },
+            "python-markdown": {
+              "ideal_rule": "55",
+              "keep": "50",
+              "minimax": "5183/96",
+              "oracle": "50",
+              "other_owners": "51",
+              "shared": "431/8"
+            },
+            "sloria": {
+              "ideal_rule": "54",
+              "keep": "50",
+              "minimax": "15421/288",
+              "oracle": "50",
+              "other_owners": "50",
+              "shared": "431/8"
+            },
+            "un33k": {
+              "ideal_rule": "54",
+              "keep": "50",
+              "minimax": "15421/288",
+              "oracle": "50",
+              "other_owners": "50",
+              "shared": "431/8"
+            },
+            "vaab": {
+              "ideal_rule": "54",
+              "keep": "50",
+              "minimax": "15421/288",
+              "oracle": "50",
+              "other_owners": "50",
+              "shared": "431/8"
+            }
+          },
+          "equal_owner_points": {
+            "ideal_rule": "2393/45",
+            "keep": "50",
+            "minimax": "682649/12960",
+            "oracle": "2203/45",
+            "other_owners": "151/3",
+            "shared": "19019/360"
+          },
+          "minimax_per_ticket": {
+            "bound": "31/800",
+            "dual": "5/32",
+            "policy": [
+              [
+                "1",
+                "0",
+                "0"
+              ],
+              [
+                "1/8",
+                "0",
+                "7/8"
+              ],
+              [
+                "0",
+                "0",
+                "1"
+              ],
+              [
+                "0",
+                "0",
+                "1"
+              ],
+              [
+                "0",
+                "0",
+                "1"
+              ]
+            ]
+          },
+          "totals": {
+            "ideal_rule": {
+              "excess": "41/5",
+              "faulty": "100",
+              "fee": "8",
+              "informative": "128",
+              "kept": "496/5",
+              "loss": "2611/25",
+              "mean_points": "2611/50",
+              "n": 200,
+              "orders": "456/5",
+              "questions": "160",
+              "repaired": "109/25",
+              "working": "100"
+            },
+            "keep": {
+              "excess": "94/25",
+              "faulty": "100",
+              "fee": "0",
+              "informative": "0",
+              "kept": "100",
+              "loss": "100",
+              "mean_points": "50",
+              "n": 200,
+              "orders": "0",
+              "questions": "0",
+              "repaired": "0",
+              "working": "100"
+            },
+            "minimax": {
+              "excess": "1787/240",
+              "faulty": "100",
+              "fee": "1021/144",
+              "informative": "1021/9",
+              "kept": "4484/45",
+              "loss": "124423/1200",
+              "mean_points": "124423/2400",
+              "n": 200,
+              "orders": "3464/45",
+              "questions": "5105/36",
+              "repaired": "94/25",
+              "working": "100"
+            },
+            "oracle": {
+              "excess": "0",
+              "faulty": "100",
+              "fee": "2/5",
+              "informative": "32/5",
+              "kept": "499/5",
+              "loss": "2406/25",
+              "mean_points": "1203/25",
+              "n": 200,
+              "orders": "114/25",
+              "questions": "8",
+              "repaired": "109/25",
+              "working": "100"
+            },
+            "other_owners": {
+              "excess": "109/25",
+              "faulty": "100",
+              "fee": "0",
+              "informative": "0",
+              "kept": "497/5",
+              "loss": "503/5",
+              "mean_points": "503/10",
+              "n": 200,
+              "orders": "32",
+              "questions": "0",
+              "repaired": "0",
+              "working": "100"
+            },
+            "shared": {
+              "excess": "31/4",
+              "faulty": "100",
+              "fee": "31/4",
+              "informative": "124",
+              "kept": "100",
+              "loss": "10399/100",
+              "mean_points": "10399/200",
+              "n": 200,
+              "orders": "376/5",
+              "questions": "155",
+              "repaired": "94/25",
+              "working": "100"
+            }
+          }
+        },
+        "expensive": {
+          "by_owner_points": {
+            "jpvanhal": {
+              "ideal_rule": "55",
+              "keep": "50",
+              "minimax": "470/9",
+              "oracle": "50",
+              "other_owners": "51",
+              "shared": "155/3"
+            },
+            "mahmoud": {
+              "ideal_rule": "55",
+              "keep": "50",
+              "minimax": "470/9",
+              "oracle": "50",
+              "other_owners": "51",
+              "shared": "155/3"
+            },
+            "more-itertools": {
+              "ideal_rule": "50",
+              "keep": "50",
+              "minimax": "50",
+              "oracle": "50",
+              "other_owners": "50",
+              "shared": "50"
+            },
+            "pallets": {
+              "ideal_rule": "45",
+              "keep": "50",
+              "minimax": "415/9",
+              "oracle": "45",
+              "other_owners": "50",
+              "shared": "275/6"
+            },
+            "pydantic": {
+              "ideal_rule": "50",
+              "keep": "50",
+              "minimax": "50",
+              "oracle": "50",
+              "other_owners": "50",
+              "shared": "50"
+            },
+            "python-markdown": {
+              "ideal_rule": "55",
+              "keep": "50",
+              "minimax": "470/9",
+              "oracle": "50",
+              "other_owners": "51",
+              "shared": "155/3"
+            },
+            "sloria": {
+              "ideal_rule": "50",
+              "keep": "50",
+              "minimax": "50",
+              "oracle": "50",
+              "other_owners": "50",
+              "shared": "50"
+            },
+            "un33k": {
+              "ideal_rule": "50",
+              "keep": "50",
+              "minimax": "50",
+              "oracle": "50",
+              "other_owners": "50",
+              "shared": "50"
+            },
+            "vaab": {
+              "ideal_rule": "50",
+              "keep": "50",
+              "minimax": "50",
+              "oracle": "50",
+              "other_owners": "50",
+              "shared": "50"
+            }
+          },
+          "equal_owner_points": {
+            "ideal_rule": "460/9",
+            "keep": "50",
+            "minimax": "4075/81",
+            "oracle": "445/9",
+            "other_owners": "151/3",
+            "shared": "2705/54"
+          },
+          "minimax_per_ticket": {
+            "bound": "1/30",
+            "dual": "2/3",
+            "policy": [
+              [
+                "1",
+                "0",
+                "0"
+              ],
+              [
+                "1",
+                "0",
+                "0"
+              ],
+              [
+                "1",
+                "0",
+                "0"
+              ],
+              [
+                "5/6",
+                "1/6",
+                "0"
+              ],
+              [
+                "0",
+                "1",
+                "0"
+              ]
+            ]
+          },
+          "totals": {
+            "ideal_rule": {
+              "excess": "3",
+              "faulty": "100",
+              "fee": "0",
+              "informative": "0",
+              "kept": "96",
+              "loss": "101",
+              "mean_points": "101/2",
+              "n": 200,
+              "orders": "80",
+              "questions": "0",
+              "repaired": "3",
+              "working": "100"
+            },
+            "keep": {
+              "excess": "2",
+              "faulty": "100",
+              "fee": "0",
+              "informative": "0",
+              "kept": "100",
+              "loss": "100",
+              "mean_points": "50",
+              "n": 200,
+              "orders": "0",
+              "questions": "0",
+              "repaired": "0",
+              "working": "100"
+            },
+            "minimax": {
+              "excess": "16/9",
+              "faulty": "100",
+              "fee": "0",
+              "informative": "0",
+              "kept": "884/9",
+              "loss": "898/9",
+              "mean_points": "449/9",
+              "n": 200,
+              "orders": "440/9",
+              "questions": "0",
+              "repaired": "2",
+              "working": "100"
+            },
+            "oracle": {
+              "excess": "0",
+              "faulty": "100",
+              "fee": "0",
+              "informative": "0",
+              "kept": "99",
+              "loss": "98",
+              "mean_points": "49",
+              "n": 200,
+              "orders": "4",
+              "questions": "0",
+              "repaired": "3",
+              "working": "100"
+            },
+            "other_owners": {
+              "excess": "13/5",
+              "faulty": "100",
+              "fee": "0",
+              "informative": "0",
+              "kept": "497/5",
+              "loss": "503/5",
+              "mean_points": "503/10",
+              "n": 200,
+              "orders": "32",
+              "questions": "0",
+              "repaired": "0",
+              "working": "100"
+            },
+            "shared": {
+              "excess": "4/3",
+              "faulty": "100",
+              "fee": "0",
+              "informative": "0",
+              "kept": "296/3",
+              "loss": "298/3",
+              "mean_points": "149/3",
+              "n": 200,
+              "orders": "140/3",
+              "questions": "0",
+              "repaired": "2",
+              "working": "100"
+            }
+          }
+        },
+        "open": {
+          "by_owner_points": {
+            "jpvanhal": {
+              "ideal_rule": "63",
+              "keep": "50",
+              "minimax": "1021/18",
+              "oracle": "50",
+              "other_owners": "51",
+              "shared": "276/5"
+            },
+            "mahmoud": {
+              "ideal_rule": "63",
+              "keep": "50",
+              "minimax": "1021/18",
+              "oracle": "50",
+              "other_owners": "51",
+              "shared": "276/5"
+            },
+            "more-itertools": {
+              "ideal_rule": "62",
+              "keep": "50",
+              "minimax": "335/6",
+              "oracle": "50",
+              "other_owners": "50",
+              "shared": "271/5"
+            },
+            "pallets": {
+              "ideal_rule": "52",
+              "keep": "50",
+              "minimax": "887/18",
+              "oracle": "43",
+              "other_owners": "50",
+              "shared": "477/10"
+            },
+            "pydantic": {
+              "ideal_rule": "62",
+              "keep": "50",
+              "minimax": "335/6",
+              "oracle": "50",
+              "other_owners": "50",
+              "shared": "271/5"
+            },
+            "python-markdown": {
+              "ideal_rule": "63",
+              "keep": "50",
+              "minimax": "1021/18",
+              "oracle": "50",
+              "other_owners": "51",
+              "shared": "276/5"
+            },
+            "sloria": {
+              "ideal_rule": "62",
+              "keep": "50",
+              "minimax": "335/6",
+              "oracle": "50",
+              "other_owners": "50",
+              "shared": "271/5"
+            },
+            "un33k": {
+              "ideal_rule": "62",
+              "keep": "50",
+              "minimax": "335/6",
+              "oracle": "50",
+              "other_owners": "50",
+              "shared": "271/5"
+            },
+            "vaab": {
+              "ideal_rule": "62",
+              "keep": "50",
+              "minimax": "335/6",
+              "oracle": "50",
+              "other_owners": "50",
+              "shared": "271/5"
+            }
+          },
+          "equal_owner_points": {
+            "ideal_rule": "551/9",
+            "keep": "50",
+            "minimax": "8975/162",
+            "oracle": "443/9",
+            "other_owners": "151/3",
+            "shared": "4843/90"
+          },
+          "minimax_per_ticket": {
+            "bound": "31/500",
+            "dual": "1/2",
+            "policy": [
+              [
+                "1",
+                "0",
+                "0"
+              ],
+              [
+                "1",
+                "0",
+                "0"
+              ],
+              [
+                "19/20",
+                "0",
+                "1/20"
+              ],
+              [
+                "0",
+                "0",
+                "1"
+              ],
+              [
+                "0",
+                "1",
+                "0"
+              ]
+            ]
+          },
+          "totals": {
+            "ideal_rule": {
+              "excess": "117/5",
+              "faulty": "100",
+              "fee": "24",
+              "informative": "96",
+              "kept": "496/5",
+              "loss": "603/5",
+              "mean_points": "603/10",
+              "n": 200,
+              "orders": "88",
+              "questions": "120",
+              "repaired": "21/5",
+              "working": "100"
+            },
+            "keep": {
+              "excess": "14/5",
+              "faulty": "100",
+              "fee": "0",
+              "informative": "0",
+              "kept": "100",
+              "loss": "100",
+              "mean_points": "50",
+              "n": 200,
+              "orders": "0",
+              "questions": "0",
+              "repaired": "0",
+              "working": "100"
+            },
+            "minimax": {
+              "excess": "557/45",
+              "faulty": "100",
+              "fee": "35/3",
+              "informative": "140/3",
+              "kept": "4468/45",
+              "loss": "4931/45",
+              "mean_points": "4931/90",
+              "n": 200,
+              "orders": "536/9",
+              "questions": "175/3",
+              "repaired": "14/5",
+              "working": "100"
+            },
+            "oracle": {
+              "excess": "0",
+              "faulty": "100",
+              "fee": "6/5",
+              "informative": "24/5",
+              "kept": "499/5",
+              "loss": "486/5",
+              "mean_points": "243/5",
+              "n": 200,
+              "orders": "22/5",
+              "questions": "6",
+              "repaired": "21/5",
+              "working": "100"
+            },
+            "other_owners": {
+              "excess": "17/5",
+              "faulty": "100",
+              "fee": "0",
+              "informative": "0",
+              "kept": "497/5",
+              "loss": "503/5",
+              "mean_points": "503/10",
+              "n": 200,
+              "orders": "32",
+              "questions": "0",
+              "repaired": "0",
+              "working": "100"
+            },
+            "shared": {
+              "excess": "46/5",
+              "faulty": "100",
+              "fee": "42/5",
+              "informative": "168/5",
+              "kept": "496/5",
+              "loss": "532/5",
+              "mean_points": "266/5",
+              "n": 200,
+              "orders": "60",
+              "questions": "42",
+              "repaired": "14/5",
+              "working": "100"
+            }
+          }
+        },
+        "standard": {
+          "by_owner_points": {
+            "jpvanhal": {
+              "ideal_rule": "63",
+              "keep": "50",
+              "minimax": "1021/18",
+              "oracle": "50",
+              "other_owners": "51",
+              "shared": "276/5"
+            },
+            "mahmoud": {
+              "ideal_rule": "63",
+              "keep": "50",
+              "minimax": "1021/18",
+              "oracle": "50",
+              "other_owners": "51",
+              "shared": "276/5"
+            },
+            "more-itertools": {
+              "ideal_rule": "62",
+              "keep": "50",
+              "minimax": "335/6",
+              "oracle": "50",
+              "other_owners": "50",
+              "shared": "271/5"
+            },
+            "pallets": {
+              "ideal_rule": "52",
+              "keep": "50",
+              "minimax": "887/18",
+              "oracle": "43",
+              "other_owners": "50",
+              "shared": "477/10"
+            },
+            "pydantic": {
+              "ideal_rule": "62",
+              "keep": "50",
+              "minimax": "335/6",
+              "oracle": "50",
+              "other_owners": "50",
+              "shared": "271/5"
+            },
+            "python-markdown": {
+              "ideal_rule": "63",
+              "keep": "50",
+              "minimax": "1021/18",
+              "oracle": "50",
+              "other_owners": "51",
+              "shared": "276/5"
+            },
+            "sloria": {
+              "ideal_rule": "62",
+              "keep": "50",
+              "minimax": "335/6",
+              "oracle": "50",
+              "other_owners": "50",
+              "shared": "271/5"
+            },
+            "un33k": {
+              "ideal_rule": "62",
+              "keep": "50",
+              "minimax": "335/6",
+              "oracle": "50",
+              "other_owners": "50",
+              "shared": "271/5"
+            },
+            "vaab": {
+              "ideal_rule": "62",
+              "keep": "50",
+              "minimax": "335/6",
+              "oracle": "50",
+              "other_owners": "50",
+              "shared": "271/5"
+            }
+          },
+          "equal_owner_points": {
+            "ideal_rule": "551/9",
+            "keep": "50",
+            "minimax": "8975/162",
+            "oracle": "443/9",
+            "other_owners": "151/3",
+            "shared": "4843/90"
+          },
+          "minimax_per_ticket": {
+            "bound": "31/500",
+            "dual": "1/2",
+            "policy": [
+              [
+                "1",
+                "0",
+                "0"
+              ],
+              [
+                "1",
+                "0",
+                "0"
+              ],
+              [
+                "19/20",
+                "0",
+                "1/20"
+              ],
+              [
+                "0",
+                "0",
+                "1"
+              ],
+              [
+                "0",
+                "1",
+                "0"
+              ]
+            ]
+          },
+          "totals": {
+            "ideal_rule": {
+              "excess": "117/5",
+              "faulty": "100",
+              "fee": "24",
+              "informative": "96",
+              "kept": "496/5",
+              "loss": "603/5",
+              "mean_points": "603/10",
+              "n": 200,
+              "orders": "88",
+              "questions": "120",
+              "repaired": "21/5",
+              "working": "100"
+            },
+            "keep": {
+              "excess": "14/5",
+              "faulty": "100",
+              "fee": "0",
+              "informative": "0",
+              "kept": "100",
+              "loss": "100",
+              "mean_points": "50",
+              "n": 200,
+              "orders": "0",
+              "questions": "0",
+              "repaired": "0",
+              "working": "100"
+            },
+            "minimax": {
+              "excess": "557/45",
+              "faulty": "100",
+              "fee": "35/3",
+              "informative": "140/3",
+              "kept": "4468/45",
+              "loss": "4931/45",
+              "mean_points": "4931/90",
+              "n": 200,
+              "orders": "536/9",
+              "questions": "175/3",
+              "repaired": "14/5",
+              "working": "100"
+            },
+            "oracle": {
+              "excess": "0",
+              "faulty": "100",
+              "fee": "6/5",
+              "informative": "24/5",
+              "kept": "499/5",
+              "loss": "486/5",
+              "mean_points": "243/5",
+              "n": 200,
+              "orders": "22/5",
+              "questions": "6",
+              "repaired": "21/5",
+              "working": "100"
+            },
+            "other_owners": {
+              "excess": "17/5",
+              "faulty": "100",
+              "fee": "0",
+              "informative": "0",
+              "kept": "497/5",
+              "loss": "503/5",
+              "mean_points": "503/10",
+              "n": 200,
+              "orders": "32",
+              "questions": "0",
+              "repaired": "0",
+              "working": "100"
+            },
+            "shared": {
+              "excess": "46/5",
+              "faulty": "100",
+              "fee": "42/5",
+              "informative": "168/5",
+              "kept": "496/5",
+              "loss": "532/5",
+              "mean_points": "266/5",
+              "n": 200,
+              "orders": "60",
+              "questions": "42",
+              "repaired": "14/5",
+              "working": "100"
+            }
+          }
+        },
+        "unavailable": {
+          "by_owner_points": {
+            "jpvanhal": {
+              "ideal_rule": "55",
+              "keep": "50",
+              "minimax": "470/9",
+              "oracle": "50",
+              "other_owners": "51",
+              "shared": "155/3"
+            },
+            "mahmoud": {
+              "ideal_rule": "55",
+              "keep": "50",
+              "minimax": "470/9",
+              "oracle": "50",
+              "other_owners": "51",
+              "shared": "155/3"
+            },
+            "more-itertools": {
+              "ideal_rule": "50",
+              "keep": "50",
+              "minimax": "50",
+              "oracle": "50",
+              "other_owners": "50",
+              "shared": "50"
+            },
+            "pallets": {
+              "ideal_rule": "45",
+              "keep": "50",
+              "minimax": "415/9",
+              "oracle": "45",
+              "other_owners": "50",
+              "shared": "275/6"
+            },
+            "pydantic": {
+              "ideal_rule": "50",
+              "keep": "50",
+              "minimax": "50",
+              "oracle": "50",
+              "other_owners": "50",
+              "shared": "50"
+            },
+            "python-markdown": {
+              "ideal_rule": "55",
+              "keep": "50",
+              "minimax": "470/9",
+              "oracle": "50",
+              "other_owners": "51",
+              "shared": "155/3"
+            },
+            "sloria": {
+              "ideal_rule": "50",
+              "keep": "50",
+              "minimax": "50",
+              "oracle": "50",
+              "other_owners": "50",
+              "shared": "50"
+            },
+            "un33k": {
+              "ideal_rule": "50",
+              "keep": "50",
+              "minimax": "50",
+              "oracle": "50",
+              "other_owners": "50",
+              "shared": "50"
+            },
+            "vaab": {
+              "ideal_rule": "50",
+              "keep": "50",
+              "minimax": "50",
+              "oracle": "50",
+              "other_owners": "50",
+              "shared": "50"
+            }
+          },
+          "equal_owner_points": {
+            "ideal_rule": "460/9",
+            "keep": "50",
+            "minimax": "4075/81",
+            "oracle": "445/9",
+            "other_owners": "151/3",
+            "shared": "2705/54"
+          },
+          "minimax_per_ticket": {
+            "bound": "1/30",
+            "dual": "2/3",
+            "policy": [
+              [
+                "1",
+                "0",
+                "0"
+              ],
+              [
+                "1",
+                "0",
+                "0"
+              ],
+              [
+                "1",
+                "0",
+                "0"
+              ],
+              [
+                "5/6",
+                "1/6",
+                "0"
+              ],
+              [
+                "0",
+                "1",
+                "0"
+              ]
+            ]
+          },
+          "totals": {
+            "ideal_rule": {
+              "excess": "3",
+              "faulty": "100",
+              "fee": "0",
+              "informative": "0",
+              "kept": "96",
+              "loss": "101",
+              "mean_points": "101/2",
+              "n": 200,
+              "orders": "80",
+              "questions": "0",
+              "repaired": "3",
+              "working": "100"
+            },
+            "keep": {
+              "excess": "2",
+              "faulty": "100",
+              "fee": "0",
+              "informative": "0",
+              "kept": "100",
+              "loss": "100",
+              "mean_points": "50",
+              "n": 200,
+              "orders": "0",
+              "questions": "0",
+              "repaired": "0",
+              "working": "100"
+            },
+            "minimax": {
+              "excess": "16/9",
+              "faulty": "100",
+              "fee": "0",
+              "informative": "0",
+              "kept": "884/9",
+              "loss": "898/9",
+              "mean_points": "449/9",
+              "n": 200,
+              "orders": "440/9",
+              "questions": "0",
+              "repaired": "2",
+              "working": "100"
+            },
+            "oracle": {
+              "excess": "0",
+              "faulty": "100",
+              "fee": "0",
+              "informative": "0",
+              "kept": "99",
+              "loss": "98",
+              "mean_points": "49",
+              "n": 200,
+              "orders": "4",
+              "questions": "0",
+              "repaired": "3",
+              "working": "100"
+            },
+            "other_owners": {
+              "excess": "13/5",
+              "faulty": "100",
+              "fee": "0",
+              "informative": "0",
+              "kept": "497/5",
+              "loss": "503/5",
+              "mean_points": "503/10",
+              "n": 200,
+              "orders": "32",
+              "questions": "0",
+              "repaired": "0",
+              "working": "100"
+            },
+            "shared": {
+              "excess": "4/3",
+              "faulty": "100",
+              "fee": "0",
+              "informative": "0",
+              "kept": "296/3",
+              "loss": "298/3",
+              "mean_points": "149/3",
+              "n": 200,
+              "orders": "140/3",
+              "questions": "0",
+              "repaired": "2",
+              "working": "100"
+            }
+          }
+        }
+      },
+      "calibration": {
+        "jpvanhal": [
+          "1/32",
+          "5/32"
+        ],
+        "mahmoud": [
+          "1/32",
+          "5/32"
+        ],
+        "more-itertools": [
+          "1/32",
+          "7/32"
+        ],
+        "pallets": [
+          "0",
+          "3/16"
+        ],
+        "pydantic": [
+          "1/32",
+          "7/32"
+        ],
+        "python-markdown": [
+          "1/32",
+          "5/32"
+        ],
+        "sloria": [
+          "1/32",
+          "7/32"
+        ],
+        "un33k": [
+          "1/32",
+          "7/32"
+        ],
+        "vaab": [
+          "1/32",
+          "7/32"
+        ]
+      },
+      "switch_tickets": {
+        "fail": 3,
+        "repair": 1,
+        "retain": 16
+      }
+    }
+  }
+}

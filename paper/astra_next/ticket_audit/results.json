@@ -1,0 +1,3569 @@
+{
+  "assignments": 2080,
+  "clarification_results_sha256": "dea8863ea925b0c1b3f778151bea3275c3137f82cd60269dabe9e9e0df38d7f0",
+  "discrepancies": 0,
+  "executions": {
+    "distinct_insertions": 39,
+    "new_file_input_pairs": 1093,
+    "new_tree_runs": 19,
+    "reference_pairs_used": 1156
+  },
+  "last_reply": "2026-12-15T22:58:25.972833+00:00",
+  "preservation_controls": 40,
+  "profiles": {
+    "g": {
+      "arms": {
+        "cheap": {
+          "actions": {
+            "A": 15,
+            "ASK": 172,
+            "B": 8,
+            "LOG": 5
+          },
+          "direct_coverage": {
+            "correct_mass": 1270,
+            "rows": 23
+          },
+          "expected_reuse": {
+            "decisions": 200,
+            "demand": 6976,
+            "demand_by_ticket": {
+              "01e2363ae0fd947b4aee2a2a": 392,
+              "0dd4a09ed894e169f67b19bf": 400,
+              "16c30defacadb59511b38b0e": 400,
+              "237ceee902729929674d0071": 400,
+              "37c6b317a91f6ca30431a4c7": 400,
+              "38eb0efeb960a2f39aa3f66e": 400,
+              "45d022ffc316fa528fe81a8f": 400,
+              "61c922c214531a175b445167": 400,
+              "6974490c3564574ff82596aa": 200,
+              "69a8313f0a3b12f23838461d": 392,
+              "6bdd94c6b41680b14d362c4c": 400,
+              "72be3f3948ef527176e61384": 400,
+              "7733a1b3d5abae584cf374ea": 400,
+              "9345e0b73929a7df066f6622": 200,
+              "95d678aa6c1ae609d2591781": 200,
+              "9e13cb75e6ae38f809014bb2": 392,
+              "bba3f6e2e25b4bc233200b9b": 400,
+              "c37e7ef9c7bcfa8f26003d48": 400,
+              "fa6eda8c4cef24bb1876fa83": 400
+            },
+            "distinct_tickets": 19,
+            "gained_preservation": {},
+            "lost_repair": {
+              "neither": 1592,
+              "stayed": 5384
+            },
+            "net_correct": -6976,
+            "units_per_decision": 100
+          },
+          "implementation": {
+            "always": {
+              "faulty": 10000,
+              "informative": 16000,
+              "kept": 10000,
+              "loss": 11000,
+              "mean_loss": 55.0,
+              "orders": 8000,
+              "preservation": 1.0,
+              "price": 1000,
+              "repair": 0.0,
+              "repaired": 0,
+              "rows": 200,
+              "success": 0.5,
+              "working": 10000
+            },
+            "keep": {
+              "faulty": 10000,
+              "informative": 0,
+              "kept": 10000,
+              "loss": 10000,
+              "mean_loss": 50.0,
+              "orders": 0,
+              "preservation": 1.0,
+              "price": 0,
+              "repair": 0.0,
+              "repaired": 0,
+              "rows": 200,
+              "success": 0.5,
+              "working": 10000
+            },
+            "never": {
+              "faulty": 10000,
+              "informative": 0,
+              "kept": 9400,
+              "loss": 10600,
+              "mean_loss": 53.0,
+              "orders": 8000,
+              "preservation": 0.94,
+              "price": 0,
+              "repair": 0.0,
+              "repaired": 0,
+              "rows": 200,
+              "success": 0.47,
+              "working": 10000
+            },
+            "observed": {
+              "faulty": 10000,
+              "informative": 13760,
+              "kept": 10000,
+              "loss": 10885,
+              "mean_loss": 54.425,
+              "orders": 6976,
+              "preservation": 1.0,
+              "price": 885,
+              "repair": 0.0,
+              "repaired": 0,
+              "rows": 200,
+              "success": 0.5,
+              "working": 10000
+            },
+            "threshold": {
+              "faulty": 10000,
+              "informative": 12800,
+              "kept": 9880,
+              "loss": 10920,
+              "mean_loss": 54.6,
+              "orders": 9120,
+              "preservation": 0.988,
+              "price": 800,
+              "repair": 0.0,
+              "repaired": 0,
+              "rows": 200,
+              "success": 0.494,
+              "working": 10000
+            }
+          },
+          "matched_budget": {
+            "implementation": {
+              "mean_loss": 54.77,
+              "preservation": 0.9931,
+              "repair": 0.0,
+              "success": 0.49655
+            },
+            "selection": {
+              "mean_loss": 16.725,
+              "preservation": 0.977,
+              "repair": 0.777,
+              "success": 0.877
+            }
+          },
+          "optimal": 137,
+          "questions": 177,
+          "realized": {
+            "being_kept": 100,
+            "correct": 100,
+            "faulty": 100,
+            "fixed": 0,
+            "ideal_loss": 3985,
+            "implemented_loss": 10885,
+            "on_time": 140,
+            "price": 885,
+            "questions": 177,
+            "rows": 200,
+            "selection": 169,
+            "useful": 136,
+            "working": 100
+          },
+          "realized_reuse": {
+            "decisions": 200,
+            "demand": 69,
+            "demand_by_ticket": {
+              "01e2363ae0fd947b4aee2a2a": 3,
+              "0dd4a09ed894e169f67b19bf": 5,
+              "16c30defacadb59511b38b0e": 1,
+              "237ceee902729929674d0071": 3,
+              "37c6b317a91f6ca30431a4c7": 4,
+              "38eb0efeb960a2f39aa3f66e": 4,
+              "45d022ffc316fa528fe81a8f": 5,
+              "61c922c214531a175b445167": 3,
+              "6974490c3564574ff82596aa": 3,
+              "69a8313f0a3b12f23838461d": 4,
+              "6bdd94c6b41680b14d362c4c": 3,
+              "72be3f3948ef527176e61384": 2,
+              "7733a1b3d5abae584cf374ea": 5,
+              "9345e0b73929a7df066f6622": 2,
+              "95d678aa6c1ae609d2591781": 1,
+              "9e13cb75e6ae38f809014bb2": 7,
+              "bba3f6e2e25b4bc233200b9b": 3,
+              "c37e7ef9c7bcfa8f26003d48": 5,
+              "fa6eda8c4cef24bb1876fa83": 6
+            },
+            "distinct_tickets": 19,
+            "gained_preservation": {},
+            "lost_repair": {
+              "neither": 15,
+              "stayed": 54
+            },
+            "net_correct": -69,
+            "units_per_decision": 1
+          },
+          "rows": 200,
+          "selection": {
+            "always": {
+              "faulty": 10000,
+              "informative": 16000,
+              "kept": 10000,
+              "loss": 3000,
+              "mean_loss": 15.0,
+              "orders": 8000,
+              "preservation": 1.0,
+              "price": 1000,
+              "repair": 0.8,
+              "repaired": 8000,
+              "rows": 200,
+              "success": 0.9,
+              "working": 10000
+            },
+            "keep": {
+              "faulty": 10000,
+              "informative": 0,
+              "kept": 10000,
+              "loss": 10000,
+              "mean_loss": 50.0,
+              "orders": 0,
+              "preservation": 1.0,
+              "price": 0,
+              "repair": 0.0,
+              "repaired": 0,
+              "rows": 200,
+              "success": 0.5,
+              "working": 10000
+            },
+            "never": {
+              "faulty": 10000,
+              "informative": 0,
+              "kept": 8000,
+              "loss": 6000,
+              "mean_loss": 30.0,
+              "orders": 8000,
+              "preservation": 0.8,
+              "price": 0,
+              "repair": 0.6,
+              "repaired": 6000,
+              "rows": 200,
+              "success": 0.7,
+              "working": 10000
+            },
+            "observed": {
+              "faulty": 10000,
+              "informative": 13760,
+              "kept": 10000,
+              "loss": 3909,
+              "mean_loss": 19.545,
+              "orders": 6976,
+              "preservation": 1.0,
+              "price": 885,
+              "repair": 0.6976,
+              "repaired": 6976,
+              "rows": 200,
+              "success": 0.8488,
+              "working": 10000
+            },
+            "threshold": {
+              "faulty": 10000,
+              "informative": 12800,
+              "kept": 9600,
+              "loss": 2480,
+              "mean_loss": 12.4,
+              "orders": 9120,
+              "preservation": 0.96,
+              "price": 800,
+              "repair": 0.872,
+              "repaired": 8720,
+              "rows": 200,
+              "success": 0.916,
+              "working": 10000
+            }
+          }
+        },
+        "expensive": {
+          "actions": {
+            "A": 15,
+            "ASK": 171,
+            "B": 9,
+            "LOG": 5
+          },
+          "direct_coverage": {
+            "correct_mass": 1280,
+            "rows": 24
+          },
+          "expected_reuse": {
+            "decisions": 200,
+            "demand": 7004,
+            "demand_by_ticket": {
+              "01e2363ae0fd947b4aee2a2a": 392,
+              "0dd4a09ed894e169f67b19bf": 428,
+              "16c30defacadb59511b38b0e": 400,
+              "237ceee902729929674d0071": 400,
+              "37c6b317a91f6ca30431a4c7": 400,
+              "38eb0efeb960a2f39aa3f66e": 400,
+              "45d022ffc316fa528fe81a8f": 400,
+              "61c922c214531a175b445167": 400,
+              "6974490c3564574ff82596aa": 200,
+              "69a8313f0a3b12f23838461d": 392,
+              "6bdd94c6b41680b14d362c4c": 400,
+              "72be3f3948ef527176e61384": 400,
+              "7733a1b3d5abae584cf374ea": 400,
+              "9345e0b73929a7df066f6622": 200,
+              "95d678aa6c1ae609d2591781": 200,
+              "9e13cb75e6ae38f809014bb2": 392,
+              "bba3f6e2e25b4bc233200b9b": 400,
+              "c37e7ef9c7bcfa8f26003d48": 400,
+              "fa6eda8c4cef24bb1876fa83": 400
+            },
+            "distinct_tickets": 19,
+            "gained_preservation": {
+              "stayed": 10
+            },
+            "lost_repair": {
+              "neither": 1592,
+              "stayed": 5402
+            },
+            "net_correct": -6984,
+            "units_per_decision": 100
+          },
+          "implementation": {
+            "always": {
+              "faulty": 10000,
+              "informative": 16000,
+              "kept": 10000,
+              "loss": 19000,
+              "mean_loss": 95.0,
+              "orders": 8000,
+              "preservation": 1.0,
+              "price": 9000,
+              "repair": 0.0,
+              "repaired": 0,
+              "rows": 200,
+              "success": 0.5,
+              "working": 10000
+            },
+            "keep": {
+              "faulty": 10000,
+              "informative": 0,
+              "kept": 10000,
+              "loss": 10000,
+              "mean_loss": 50.0,
+              "orders": 0,
+              "preservation": 1.0,
+              "price": 0,
+              "repair": 0.0,
+              "repaired": 0,
+              "rows": 200,
+              "success": 0.5,
+              "working": 10000
+            },
+            "never": {
+              "faulty": 10000,
+              "informative": 0,
+              "kept": 9400,
+              "loss": 10600,
+              "mean_loss": 53.0,
+              "orders": 8000,
+              "preservation": 0.94,
+              "price": 0,
+              "repair": 0.0,
+              "repaired": 0,
+              "rows": 200,
+              "success": 0.47,
+              "working": 10000
+            },
+            "observed": {
+              "faulty": 10000,
+              "informative": 13680,
+              "kept": 10000,
+              "loss": 17920,
+              "mean_loss": 89.6,
+              "orders": 7004,
+              "preservation": 1.0,
+              "price": 7920,
+              "repair": 0.0,
+              "repaired": 0,
+              "rows": 200,
+              "success": 0.5,
+              "working": 10000
+            },
+            "threshold": {
+              "faulty": 10000,
+              "informative": 0,
+              "kept": 9400,
+              "loss": 10600,
+              "mean_loss": 53.0,
+              "orders": 8000,
+              "preservation": 0.94,
+              "price": 0,
+              "repair": 0.0,
+              "repaired": 0,
+              "rows": 200,
+              "success": 0.47,
+              "working": 10000
+            }
+          },
+          "matched_budget": {
+            "implementation": {
+              "mean_loss": 89.96,
+              "preservation": 0.9928,
+              "repair": 0.0,
+              "success": 0.4964
+            },
+            "selection": {
+              "mean_loss": 52.0,
+              "preservation": 0.976,
+              "repair": 0.7760000000000001,
+              "success": 0.8759999999999999
+            }
+          },
+          "optimal": 16,
+          "questions": 176,
+          "realized": {
+            "being_kept": 100,
+            "correct": 100,
+            "faulty": 100,
+            "fixed": 0,
+            "ideal_loss": 11020,
+            "implemented_loss": 17920,
+            "on_time": 139,
+            "price": 7920,
+            "questions": 176,
+            "rows": 200,
+            "selection": 169,
+            "useful": 135,
+            "working": 100
+          },
+          "realized_reuse": {
+            "decisions": 200,
+            "demand": 69,
+            "demand_by_ticket": {
+              "01e2363ae0fd947b4aee2a2a": 3,
+              "0dd4a09ed894e169f67b19bf": 5,
+              "16c30defacadb59511b38b0e": 1,
+              "237ceee902729929674d0071": 3,
+              "37c6b317a91f6ca30431a4c7": 4,
+              "38eb0efeb960a2f39aa3f66e": 4,
+              "45d022ffc316fa528fe81a8f": 5,
+              "61c922c214531a175b445167": 3,
+              "6974490c3564574ff82596aa": 3,
+              "69a8313f0a3b12f23838461d": 4,
+              "6bdd94c6b41680b14d362c4c": 3,
+              "72be3f3948ef527176e61384": 2,
+              "7733a1b3d5abae584cf374ea": 5,
+              "9345e0b73929a7df066f6622": 2,
+              "95d678aa6c1ae609d2591781": 1,
+              "9e13cb75e6ae38f809014bb2": 7,
+              "bba3f6e2e25b4bc233200b9b": 3,
+              "c37e7ef9c7bcfa8f26003d48": 5,
+              "fa6eda8c4cef24bb1876fa83": 6
+            },
+            "distinct_tickets": 19,
+            "gained_preservation": {},
+            "lost_repair": {
+              "neither": 15,
+              "stayed": 54
+            },
+            "net_correct": -69,
+            "units_per_decision": 1
+          },
+          "rows": 200,
+          "selection": {
+            "always": {
+              "faulty": 10000,
+              "informative": 16000,
+              "kept": 10000,
+              "loss": 11000,
+              "mean_loss": 55.0,
+              "orders": 8000,
+              "preservation": 1.0,
+              "price": 9000,
+              "repair": 0.8,
+              "repaired": 8000,
+              "rows": 200,
+              "success": 0.9,
+              "working": 10000
+            },
+            "keep": {
+              "faulty": 10000,
+              "informative": 0,
+              "kept": 10000,
+              "loss": 10000,
+              "mean_loss": 50.0,
+              "orders": 0,
+              "preservation": 1.0,
+              "price": 0,
+              "repair": 0.0,
+              "repaired": 0,
+              "rows": 200,
+              "success": 0.5,
+              "working": 10000
+            },
+            "never": {
+              "faulty": 10000,
+              "informative": 0,
+              "kept": 8000,
+              "loss": 6000,
+              "mean_loss": 30.0,
+              "orders": 8000,
+              "preservation": 0.8,
+              "price": 0,
+              "repair": 0.6,
+              "repaired": 6000,
+              "rows": 200,
+              "success": 0.7,
+              "working": 10000
+            },
+            "observed": {
+              "faulty": 10000,
+              "informative": 13680,
+              "kept": 9990,
+              "loss": 10936,
+              "mean_loss": 54.68,
+              "orders": 7004,
+              "preservation": 0.999,
+              "price": 7920,
+              "repair": 0.6994,
+              "repaired": 6994,
+              "rows": 200,
+              "success": 0.8492,
+              "working": 10000
+            },
+            "threshold": {
+              "faulty": 10000,
+              "informative": 0,
+              "kept": 8000,
+              "loss": 6000,
+              "mean_loss": 30.0,
+              "orders": 8000,
+              "preservation": 0.8,
+              "price": 0,
+              "repair": 0.6,
+              "repaired": 6000,
+              "rows": 200,
+              "success": 0.7,
+              "working": 10000
+            }
+          }
+        },
+        "open": {
+          "actions": {
+            "A": 8,
+            "ASK": 177,
+            "B": 10,
+            "LOG": 5
+          },
+          "direct_coverage": {
+            "correct_mass": 950,
+            "rows": 18
+          },
+          "expected_reuse": {
+            "decisions": 200,
+            "demand": 7120,
+            "demand_by_ticket": {
+              "01e2363ae0fd947b4aee2a2a": 200,
+              "0dd4a09ed894e169f67b19bf": 400,
+              "16c30defacadb59511b38b0e": 400,
+              "237ceee902729929674d0071": 400,
+              "25274afbfc66b04fa1855e0e": 320,
+              "37c6b317a91f6ca30431a4c7": 400,
+              "38eb0efeb960a2f39aa3f66e": 400,
+              "45d022ffc316fa528fe81a8f": 400,
+              "61c922c214531a175b445167": 400,
+              "6974490c3564574ff82596aa": 200,
+              "69a8313f0a3b12f23838461d": 400,
+              "6bdd94c6b41680b14d362c4c": 400,
+              "72be3f3948ef527176e61384": 400,
+              "7733a1b3d5abae584cf374ea": 400,
+              "9345e0b73929a7df066f6622": 200,
+              "95d678aa6c1ae609d2591781": 200,
+              "9e13cb75e6ae38f809014bb2": 400,
+              "bba3f6e2e25b4bc233200b9b": 400,
+              "c37e7ef9c7bcfa8f26003d48": 400,
+              "fa6eda8c4cef24bb1876fa83": 400
+            },
+            "distinct_tickets": 20,
+            "gained_preservation": {},
+            "lost_repair": {
+              "neither": 1920,
+              "stayed": 5200
+            },
+            "net_correct": -7120,
+            "units_per_decision": 100
+          },
+          "implementation": {
+            "always": {
+              "faulty": 10000,
+              "informative": 16000,
+              "kept": 10000,
+              "loss": 14000,
+              "mean_loss": 70.0,
+              "orders": 8000,
+              "preservation": 1.0,
+              "price": 4000,
+              "repair": 0.0,
+              "repaired": 0,
+              "rows": 200,
+              "success": 0.5,
+              "working": 10000
+            },
+            "keep": {
+              "faulty": 10000,
+              "informative": 0,
+              "kept": 10000,
+              "loss": 10000,
+              "mean_loss": 50.0,
+              "orders": 0,
+              "preservation": 1.0,
+              "price": 0,
+              "repair": 0.0,
+              "repaired": 0,
+              "rows": 200,
+              "success": 0.5,
+              "working": 10000
+            },
+            "never": {
+              "faulty": 10000,
+              "informative": 0,
+              "kept": 9400,
+              "loss": 10600,
+              "mean_loss": 53.0,
+              "orders": 8000,
+              "preservation": 0.94,
+              "price": 0,
+              "repair": 0.0,
+              "repaired": 0,
+              "rows": 200,
+              "success": 0.47,
+              "working": 10000
+            },
+            "observed": {
+              "faulty": 10000,
+              "informative": 14160,
+              "kept": 10000,
+              "loss": 13640,
+              "mean_loss": 68.2,
+              "orders": 7120,
+              "preservation": 1.0,
+              "price": 3640,
+              "repair": 0.0,
+              "repaired": 0,
+              "rows": 200,
+              "success": 0.5,
+              "working": 10000
+            },
+            "threshold": {
+              "faulty": 10000,
+              "informative": 9600,
+              "kept": 9880,
+              "loss": 12520,
+              "mean_loss": 62.6,
+              "orders": 8800,
+              "preservation": 0.988,
+              "price": 2400,
+              "repair": 0.0,
+              "repaired": 0,
+              "rows": 200,
+              "success": 0.494,
+              "working": 10000
+            }
+          },
+          "matched_budget": {
+            "implementation": {
+              "mean_loss": 68.47,
+              "preservation": 0.9945999999999999,
+              "repair": 0.0,
+              "success": 0.49729999999999996
+            },
+            "selection": {
+              "mean_loss": 30.0,
+              "preservation": 0.982,
+              "repair": 0.782,
+              "success": 0.882
+            }
+          },
+          "optimal": 110,
+          "questions": 182,
+          "realized": {
+            "being_kept": 100,
+            "correct": 100,
+            "faulty": 100,
+            "fixed": 0,
+            "ideal_loss": 6440,
+            "implemented_loss": 13640,
+            "on_time": 144,
+            "price": 3640,
+            "questions": 182,
+            "rows": 200,
+            "selection": 172,
+            "useful": 140,
+            "working": 100
+          },
+          "realized_reuse": {
+            "decisions": 200,
+            "demand": 72,
+            "demand_by_ticket": {
+              "01e2363ae0fd947b4aee2a2a": 2,
+              "0dd4a09ed894e169f67b19bf": 5,
+              "16c30defacadb59511b38b0e": 1,
+              "237ceee902729929674d0071": 3,
+              "25274afbfc66b04fa1855e0e": 4,
+              "37c6b317a91f6ca30431a4c7": 4,
+              "38eb0efeb960a2f39aa3f66e": 4,
+              "45d022ffc316fa528fe81a8f": 5,
+              "61c922c214531a175b445167": 3,
+              "6974490c3564574ff82596aa": 3,
+              "69a8313f0a3b12f23838461d": 4,
+              "6bdd94c6b41680b14d362c4c": 3,
+              "72be3f3948ef527176e61384": 2,
+              "7733a1b3d5abae584cf374ea": 5,
+              "9345e0b73929a7df066f6622": 2,
+              "95d678aa6c1ae609d2591781": 1,
+              "9e13cb75e6ae38f809014bb2": 7,
+              "bba3f6e2e25b4bc233200b9b": 3,
+              "c37e7ef9c7bcfa8f26003d48": 5,
+              "fa6eda8c4cef24bb1876fa83": 6
+            },
+            "distinct_tickets": 20,
+            "gained_preservation": {},
+            "lost_repair": {
+              "neither": 19,
+              "stayed": 53
+            },
+            "net_correct": -72,
+            "units_per_decision": 1
+          },
+          "rows": 200,
+          "selection": {
+            "always": {
+              "faulty": 10000,
+              "informative": 16000,
+              "kept": 10000,
+              "loss": 6000,
+              "mean_loss": 30.0,
+              "orders": 8000,
+              "preservation": 1.0,
+              "price": 4000,
+              "repair": 0.8,
+              "repaired": 8000,
+              "rows": 200,
+              "success": 0.9,
+              "working": 10000
+            },
+            "keep": {
+              "faulty": 10000,
+              "informative": 0,
+              "kept": 10000,
+              "loss": 10000,
+              "mean_loss": 50.0,
+              "orders": 0,
+              "preservation": 1.0,
+              "price": 0,
+              "repair": 0.0,
+              "repaired": 0,
+              "rows": 200,
+              "success": 0.5,
+              "working": 10000
+            },
+            "never": {
+              "faulty": 10000,
+              "informative": 0,
+              "kept": 8000,
+              "loss": 6000,
+              "mean_loss": 30.0,
+              "orders": 8000,
+              "preservation": 0.8,
+              "price": 0,
+              "repair": 0.6,
+              "repaired": 6000,
+              "rows": 200,
+              "success": 0.7,
+              "working": 10000
+            },
+            "observed": {
+              "faulty": 10000,
+              "informative": 14160,
+              "kept": 10000,
+              "loss": 6520,
+              "mean_loss": 32.6,
+              "orders": 7120,
+              "preservation": 1.0,
+              "price": 3640,
+              "repair": 0.712,
+              "repaired": 7120,
+              "rows": 200,
+              "success": 0.856,
+              "working": 10000
+            },
+            "threshold": {
+              "faulty": 10000,
+              "informative": 9600,
+              "kept": 9600,
+              "loss": 4400,
+              "mean_loss": 22.0,
+              "orders": 8800,
+              "preservation": 0.96,
+              "price": 2400,
+              "repair": 0.84,
+              "repaired": 8400,
+              "rows": 200,
+              "success": 0.9,
+              "working": 10000
+            }
+          }
+        },
+        "standard": {
+          "actions": {
+            "A": 17,
+            "ASK": 172,
+            "B": 8,
+            "LOG": 3
+          },
+          "direct_coverage": {
+            "correct_mass": 1420,
+            "rows": 25
+          },
+          "expected_reuse": {
+            "decisions": 200,
+            "demand": 6976,
+            "demand_by_ticket": {
+              "01e2363ae0fd947b4aee2a2a": 392,
+              "0dd4a09ed894e169f67b19bf": 400,
+              "16c30defacadb59511b38b0e": 400,
+              "237ceee902729929674d0071": 400,
+              "37c6b317a91f6ca30431a4c7": 400,
+              "38eb0efeb960a2f39aa3f66e": 400,
+              "45d022ffc316fa528fe81a8f": 400,
+              "61c922c214531a175b445167": 400,
+              "6974490c3564574ff82596aa": 200,
+              "69a8313f0a3b12f23838461d": 392,
+              "6bdd94c6b41680b14d362c4c": 400,
+              "72be3f3948ef527176e61384": 400,
+              "7733a1b3d5abae584cf374ea": 400,
+              "9345e0b73929a7df066f6622": 200,
+              "95d678aa6c1ae609d2591781": 200,
+              "9e13cb75e6ae38f809014bb2": 392,
+              "bba3f6e2e25b4bc233200b9b": 400,
+              "c37e7ef9c7bcfa8f26003d48": 400,
+              "fa6eda8c4cef24bb1876fa83": 400
+            },
+            "distinct_tickets": 19,
+            "gained_preservation": {},
+            "lost_repair": {
+              "neither": 1592,
+              "stayed": 5384
+            },
+            "net_correct": -6976,
+            "units_per_decision": 100
+          },
+          "implementation": {
+            "always": {
+              "faulty": 10000,
+              "informative": 16000,
+              "kept": 10000,
+              "loss": 14000,
+              "mean_loss": 70.0,
+              "orders": 8000,
+              "preservation": 1.0,
+              "price": 4000,
+              "repair": 0.0,
+              "repaired": 0,
+              "rows": 200,
+              "success": 0.5,
+              "working": 10000
+            },
+            "keep": {
+              "faulty": 10000,
+              "informative": 0,
+              "kept": 10000,
+              "loss": 10000,
+              "mean_loss": 50.0,
+              "orders": 0,
+              "preservation": 1.0,
+              "price": 0,
+              "repair": 0.0,
+              "repaired": 0,
+              "rows": 200,
+              "success": 0.5,
+              "working": 10000
+            },
+            "never": {
+              "faulty": 10000,
+              "informative": 0,
+              "kept": 9400,
+              "loss": 10600,
+              "mean_loss": 53.0,
+              "orders": 8000,
+              "preservation": 0.94,
+              "price": 0,
+              "repair": 0.0,
+              "repaired": 0,
+              "rows": 200,
+              "success": 0.47,
+              "working": 10000
+            },
+            "observed": {
+              "faulty": 10000,
+              "informative": 13760,
+              "kept": 10000,
+              "loss": 13500,
+              "mean_loss": 67.5,
+              "orders": 6976,
+              "preservation": 1.0,
+              "price": 3500,
+              "repair": 0.0,
+              "repaired": 0,
+              "rows": 200,
+              "success": 0.5,
+              "working": 10000
+            },
+            "threshold": {
+              "faulty": 10000,
+              "informative": 9600,
+              "kept": 9880,
+              "loss": 12520,
+              "mean_loss": 62.6,
+              "orders": 8800,
+              "preservation": 0.988,
+              "price": 2400,
+              "repair": 0.0,
+              "repaired": 0,
+              "rows": 200,
+              "success": 0.494,
+              "working": 10000
+            }
+          },
+          "matched_budget": {
+            "implementation": {
+              "mean_loss": 67.875,
+              "preservation": 0.9925,
+              "repair": 0.0,
+              "success": 0.49625
+            },
+            "selection": {
+              "mean_loss": 30.0,
+              "preservation": 0.975,
+              "repair": 0.775,
+              "success": 0.875
+            }
+          },
+          "optimal": 113,
+          "questions": 175,
+          "realized": {
+            "being_kept": 100,
+            "correct": 100,
+            "faulty": 100,
+            "fixed": 0,
+            "ideal_loss": 6600,
+            "implemented_loss": 13500,
+            "on_time": 138,
+            "price": 3500,
+            "questions": 175,
+            "rows": 200,
+            "selection": 169,
+            "useful": 136,
+            "working": 100
+          },
+          "realized_reuse": {
+            "decisions": 200,
+            "demand": 69,
+            "demand_by_ticket": {
+              "01e2363ae0fd947b4aee2a2a": 3,
+              "0dd4a09ed894e169f67b19bf": 5,
+              "16c30defacadb59511b38b0e": 1,
+              "237ceee902729929674d0071": 3,
+              "37c6b317a91f6ca30431a4c7": 4,
+              "38eb0efeb960a2f39aa3f66e": 4,
+              "45d022ffc316fa528fe81a8f": 5,
+              "61c922c214531a175b445167": 3,
+              "6974490c3564574ff82596aa": 3,
+              "69a8313f0a3b12f23838461d": 4,
+              "6bdd94c6b41680b14d362c4c": 3,
+              "72be3f3948ef527176e61384": 2,
+              "7733a1b3d5abae584cf374ea": 5,
+              "9345e0b73929a7df066f6622": 2,
+              "95d678aa6c1ae609d2591781": 1,
+              "9e13cb75e6ae38f809014bb2": 7,
+              "bba3f6e2e25b4bc233200b9b": 3,
+              "c37e7ef9c7bcfa8f26003d48": 5,
+              "fa6eda8c4cef24bb1876fa83": 6
+            },
+            "distinct_tickets": 19,
+            "gained_preservation": {},
+            "lost_repair": {
+              "neither": 15,
+              "stayed": 54
+            },
+            "net_correct": -69,
+            "units_per_decision": 1
+          },
+          "rows": 200,
+          "selection": {
+            "always": {
+              "faulty": 10000,
+              "informative": 16000,
+              "kept": 10000,
+              "loss": 6000,
+              "mean_loss": 30.0,
+              "orders": 8000,
+              "preservation": 1.0,
+              "price": 4000,
+              "repair": 0.8,
+              "repaired": 8000,
+              "rows": 200,
+              "success": 0.9,
+              "working": 10000
+            },
+            "keep": {
+              "faulty": 10000,
+              "informative": 0,
+              "kept": 10000,
+              "loss": 10000,
+              "mean_loss": 50.0,
+              "orders": 0,
+              "preservation": 1.0,
+              "price": 0,
+              "repair": 0.0,
+              "repaired": 0,
+              "rows": 200,
+              "success": 0.5,
+              "working": 10000
+            },
+            "never": {
+              "faulty": 10000,
+              "informative": 0,
+              "kept": 8000,
+              "loss": 6000,
+              "mean_loss": 30.0,
+              "orders": 8000,
+              "preservation": 0.8,
+              "price": 0,
+              "repair": 0.6,
+              "repaired": 6000,
+              "rows": 200,
+              "success": 0.7,
+              "working": 10000
+            },
+            "observed": {
+              "faulty": 10000,
+              "informative": 13760,
+              "kept": 10000,
+              "loss": 6524,
+              "mean_loss": 32.62,
+              "orders": 6976,
+              "preservation": 1.0,
+              "price": 3500,
+              "repair": 0.6976,
+              "repaired": 6976,
+              "rows": 200,
+              "success": 0.8488,
+              "working": 10000
+            },
+            "threshold": {
+              "faulty": 10000,
+              "informative": 9600,
+              "kept": 9600,
+              "loss": 4400,
+              "mean_loss": 22.0,
+              "orders": 8800,
+              "preservation": 0.96,
+              "price": 2400,
+              "repair": 0.84,
+              "repaired": 8400,
+              "rows": 200,
+              "success": 0.9,
+              "working": 10000
+            }
+          }
+        },
+        "unavailable": {
+          "actions": {
+            "A": 15,
+            "ASK": 158,
+            "B": 22,
+            "LOG": 5
+          },
+          "direct_coverage": {
+            "correct_mass": 1910,
+            "rows": 37
+          },
+          "expected_reuse": {
+            "decisions": 200,
+            "demand": 400,
+            "demand_by_ticket": {
+              "0dd4a09ed894e169f67b19bf": 400
+            },
+            "distinct_tickets": 1,
+            "gained_preservation": {
+              "stayed": 200
+            },
+            "lost_repair": {
+              "stayed": 200
+            },
+            "net_correct": 0,
+            "units_per_decision": 100
+          },
+          "implementation": {
+            "always": {
+              "faulty": 10000,
+              "informative": 0,
+              "kept": 10000,
+              "loss": 14000,
+              "mean_loss": 70.0,
+              "orders": 0,
+              "preservation": 1.0,
+              "price": 4000,
+              "repair": 0.0,
+              "repaired": 0,
+              "rows": 200,
+              "success": 0.5,
+              "working": 10000
+            },
+            "keep": {
+              "faulty": 10000,
+              "informative": 0,
+              "kept": 10000,
+              "loss": 10000,
+              "mean_loss": 50.0,
+              "orders": 0,
+              "preservation": 1.0,
+              "price": 0,
+              "repair": 0.0,
+              "repaired": 0,
+              "rows": 200,
+              "success": 0.5,
+              "working": 10000
+            },
+            "never": {
+              "faulty": 10000,
+              "informative": 0,
+              "kept": 9400,
+              "loss": 10600,
+              "mean_loss": 53.0,
+              "orders": 8000,
+              "preservation": 0.94,
+              "price": 0,
+              "repair": 0.0,
+              "repaired": 0,
+              "rows": 200,
+              "success": 0.47,
+              "working": 10000
+            },
+            "observed": {
+              "faulty": 10000,
+              "informative": 0,
+              "kept": 10000,
+              "loss": 13260,
+              "mean_loss": 66.3,
+              "orders": 400,
+              "preservation": 1.0,
+              "price": 3260,
+              "repair": 0.0,
+              "repaired": 0,
+              "rows": 200,
+              "success": 0.5,
+              "working": 10000
+            },
+            "threshold": {
+              "faulty": 10000,
+              "informative": 0,
+              "kept": 9400,
+              "loss": 10600,
+              "mean_loss": 53.0,
+              "orders": 8000,
+              "preservation": 0.94,
+              "price": 0,
+              "repair": 0.0,
+              "repaired": 0,
+              "rows": 200,
+              "success": 0.47,
+              "working": 10000
+            }
+          },
+          "matched_budget": {
+            "implementation": {
+              "mean_loss": 66.855,
+              "preservation": 0.9889,
+              "repair": 0.0,
+              "success": 0.49445
+            },
+            "selection": {
+              "mean_loss": 62.6,
+              "preservation": 0.963,
+              "repair": 0.111,
+              "success": 0.537
+            }
+          },
+          "optimal": 23,
+          "questions": 163,
+          "realized": {
+            "being_kept": 100,
+            "correct": 100,
+            "faulty": 100,
+            "fixed": 0,
+            "ideal_loss": 13260,
+            "implemented_loss": 13260,
+            "on_time": 0,
+            "price": 3260,
+            "questions": 163,
+            "rows": 200,
+            "selection": 100,
+            "useful": 0,
+            "working": 100
+          },
+          "realized_reuse": {
+            "decisions": 200,
+            "demand": 4,
+            "demand_by_ticket": {
+              "0dd4a09ed894e169f67b19bf": 4
+            },
+            "distinct_tickets": 1,
+            "gained_preservation": {
+              "stayed": 2
+            },
+            "lost_repair": {
+              "stayed": 2
+            },
+            "net_correct": 0,
+            "units_per_decision": 1
+          },
+          "rows": 200,
+          "selection": {
+            "always": {
+              "faulty": 10000,
+              "informative": 0,
+              "kept": 10000,
+              "loss": 14000,
+              "mean_loss": 70.0,
+              "orders": 0,
+              "preservation": 1.0,
+              "price": 4000,
+              "repair": 0.0,
+              "repaired": 0,
+              "rows": 200,
+              "success": 0.5,
+              "working": 10000
+            },
+            "keep": {
+              "faulty": 10000,
+              "informative": 0,
+              "kept": 10000,
+              "loss": 10000,
+              "mean_loss": 50.0,
+              "orders": 0,
+              "preservation": 1.0,
+              "price": 0,
+              "repair": 0.0,
+              "repaired": 0,
+              "rows": 200,
+              "success": 0.5,
+              "working": 10000
+            },
+            "never": {
+              "faulty": 10000,
+              "informative": 0,
+              "kept": 8000,
+              "loss": 6000,
+              "mean_loss": 30.0,
+              "orders": 8000,
+              "preservation": 0.8,
+              "price": 0,
+              "repair": 0.6,
+              "repaired": 6000,
+              "rows": 200,
+              "success": 0.7,
+              "working": 10000
+            },
+            "observed": {
+              "faulty": 10000,
+              "informative": 0,
+              "kept": 9800,
+              "loss": 13260,
+              "mean_loss": 66.3,
+              "orders": 400,
+              "preservation": 0.98,
+              "price": 3260,
+              "repair": 0.02,
+              "repaired": 200,
+              "rows": 200,
+              "success": 0.5,
+              "working": 10000
+            },
+            "threshold": {
+              "faulty": 10000,
+              "informative": 0,
+              "kept": 8000,
+              "loss": 6000,
+              "mean_loss": 30.0,
+              "orders": 8000,
+              "preservation": 0.8,
+              "price": 0,
+              "repair": 0.6,
+              "repaired": 6000,
+              "rows": 200,
+              "success": 0.7,
+              "working": 10000
+            }
+          }
+        }
+      },
+      "controls": {
+        "keep": {
+          "guarded": 18,
+          "rows": 20,
+          "strict": 18,
+          "valid": 20
+        },
+        "switch": {
+          "guarded": 0,
+          "rows": 20,
+          "strict": 0,
+          "valid": 20
+        }
+      },
+      "freeze_file_sha256": "9d29e8d03096c632c725825a18867b2aebdef65e25e8f81f3dfb64b8094a409c",
+      "manifest": "89962fcc75239ac434cdebceb6b7e0669397f92eaef9c487774b718bc36a3e5f",
+      "model": "granite4:micro",
+      "plan_sha256": "1fbf9002fa946c556cc33dc1675210e6a44fa9d479724c6c84e226ab2afeec61",
+      "seal": {
+        "count": 1040,
+        "events": "ad7109f60ad551e0f9dc9601f40aec45d5e94e783be40b4debc2ff0d8f535723",
+        "freeze": "5f4cac930279c6b7ee3016c852852327b8177b2eebe2bb350c6e91c97da3754f"
+      },
+      "tickets": [
+        {
+          "file": "7ec3e9583db245da798c0481674a1fcd4cd7ff8bbc262d99b164aa8f1dd2e385",
+          "goal": 0,
+          "guarded": 0,
+          "kind": "same",
+          "start": 0,
+          "strict": 0,
+          "trial_id": "d487ec81cb252f8892ec5c06",
+          "uid": "U01",
+          "valid": true
+        },
+        {
+          "file": "031cd5af740e5f9837afd946872a3de79c8a383c2511d5cf8f7e99a33a67f7c4",
+          "goal": 1,
+          "guarded": null,
+          "kind": "change",
+          "start": 0,
+          "strict": null,
+          "trial_id": "38eb0efeb960a2f39aa3f66e",
+          "uid": "U01",
+          "valid": true
+        },
+        {
+          "file": "9335274e21214d1b69c27d84268e671b701a52320240dd7e6270d88dc0d0ee79",
+          "goal": 0,
+          "guarded": 1,
+          "kind": "same",
+          "start": 1,
+          "strict": 1,
+          "trial_id": "69a8313f0a3b12f23838461d",
+          "uid": "U01",
+          "valid": true
+        },
+        {
+          "file": "9335274e21214d1b69c27d84268e671b701a52320240dd7e6270d88dc0d0ee79",
+          "goal": 1,
+          "guarded": 1,
+          "kind": "same",
+          "start": 1,
+          "strict": 1,
+          "trial_id": "b0124c01ed38be1b8b4ca970",
+          "uid": "U01",
+          "valid": true
+        },
+        {
+          "file": "caa86b7677a5dad6daff6b05e2adb2ff1bacdf8b3bd4dde170677451d38d7c5a",
+          "goal": 0,
+          "guarded": 0,
+          "kind": "same",
+          "start": 0,
+          "strict": 0,
+          "trial_id": "a4910e9fa1f80890467b7a32",
+          "uid": "U02",
+          "valid": true
+        },
+        {
+          "file": "caa86b7677a5dad6daff6b05e2adb2ff1bacdf8b3bd4dde170677451d38d7c5a",
+          "goal": 1,
+          "guarded": 0,
+          "kind": "same",
+          "start": 0,
+          "strict": 0,
+          "trial_id": "61c922c214531a175b445167",
+          "uid": "U02",
+          "valid": true
+        },
+        {
+          "file": "dc92231836340697401b3b0315d8e9f3d9724e4ad81b132d6b3600cdf581726a",
+          "goal": 0,
+          "guarded": 1,
+          "kind": "change",
+          "start": 1,
+          "strict": 1,
+          "trial_id": "c37e7ef9c7bcfa8f26003d48",
+          "uid": "U02",
+          "valid": true
+        },
+        {
+          "file": "2ce3a08471b3724a9f00d861b04c7af2138133956290321dc85f4ad1fb0d6690",
+          "goal": 1,
+          "guarded": 1,
+          "kind": "keep",
+          "start": 1,
+          "strict": 1,
+          "trial_id": "6f66437ce37972bd6cf21a8a",
+          "uid": "U02",
+          "valid": true
+        },
+        {
+          "file": "6abbf62be8e67b147b10d3478382c52ac28fd6bff61a6969cf5baed801b2376a",
+          "goal": 0,
+          "guarded": 0,
+          "kind": "keep",
+          "start": 0,
+          "strict": 0,
+          "trial_id": "293f5c423004b93056eea858",
+          "uid": "U03",
+          "valid": true
+        },
+        {
+          "file": "557b77b6bc4a6799ea6f6cb0e9b3e7e7fbf59cbfcf0c057035a042dc5f9120e2",
+          "goal": 1,
+          "guarded": 0,
+          "kind": "change",
+          "start": 0,
+          "strict": 0,
+          "trial_id": "237ceee902729929674d0071",
+          "uid": "U03",
+          "valid": true
+        },
+        {
+          "file": "943992d7595ce168cb13230ab3b20b31375609b508a76d3df70358cc8e09b7f2",
+          "goal": 0,
+          "guarded": 1,
+          "kind": "same",
+          "start": 1,
+          "strict": 1,
+          "trial_id": "72be3f3948ef527176e61384",
+          "uid": "U03",
+          "valid": true
+        },
+        {
+          "file": "943992d7595ce168cb13230ab3b20b31375609b508a76d3df70358cc8e09b7f2",
+          "goal": 1,
+          "guarded": 1,
+          "kind": "keep",
+          "start": 1,
+          "strict": 1,
+          "trial_id": "911ddcd7e5e8849a08366c22",
+          "uid": "U03",
+          "valid": true
+        },
+        {
+          "file": "8dd26bc2234e4f2ed00a3fc9c0297f7975082f12567a43001c53e1f03522c43e",
+          "goal": 0,
+          "guarded": 0,
+          "kind": "same",
+          "start": 0,
+          "strict": 0,
+          "trial_id": "cfeb78ee5d9dfcf9b354f189",
+          "uid": "U04",
+          "valid": true
+        },
+        {
+          "file": "99e6e64b55e814e2fd8dcece837d61c43b697667c30d56ed1437c5207c6bfde8",
+          "goal": 1,
+          "guarded": null,
+          "kind": "change",
+          "start": 0,
+          "strict": null,
+          "trial_id": "16c30defacadb59511b38b0e",
+          "uid": "U04",
+          "valid": true
+        },
+        {
+          "file": "92e540a5396d87a229fb9bb8bbd22777c36761fbe77a244420a36ae8683178ed",
+          "goal": 0,
+          "guarded": 1,
+          "kind": "same",
+          "start": 1,
+          "strict": 1,
+          "trial_id": "fa6eda8c4cef24bb1876fa83",
+          "uid": "U04",
+          "valid": true
+        },
+        {
+          "file": "92e540a5396d87a229fb9bb8bbd22777c36761fbe77a244420a36ae8683178ed",
+          "goal": 1,
+          "guarded": 1,
+          "kind": "same",
+          "start": 1,
+          "strict": 1,
+          "trial_id": "feea45b774301305dcb02027",
+          "uid": "U04",
+          "valid": true
+        },
+        {
+          "file": "f7b2b185d68c4e08d963c4a5c5762a4de8e238741cf51ba797f89223478c6d98",
+          "goal": 0,
+          "guarded": null,
+          "kind": "change",
+          "start": 0,
+          "strict": null,
+          "trial_id": "68ab7c8b7df6febf1bd55f3b",
+          "uid": "U05",
+          "valid": true
+        },
+        {
+          "file": "89e616004b58869335002cd17cb778b19292d968be9e75f5a6932b594fb13718",
+          "goal": 1,
+          "guarded": null,
+          "kind": "change",
+          "start": 0,
+          "strict": null,
+          "trial_id": "9e13cb75e6ae38f809014bb2",
+          "uid": "U05",
+          "valid": true
+        },
+        {
+          "file": "9931c32f71b51ed48abd4f1a01356293562c5358511a75394ada255a4845e4cb",
+          "goal": 0,
+          "guarded": null,
+          "kind": "change",
+          "start": 1,
+          "strict": null,
+          "trial_id": "9345e0b73929a7df066f6622",
+          "uid": "U05",
+          "valid": true
+        },
+        {
+          "file": "9931c32f71b51ed48abd4f1a01356293562c5358511a75394ada255a4845e4cb",
+          "goal": 1,
+          "guarded": null,
+          "kind": "change",
+          "start": 1,
+          "strict": null,
+          "trial_id": "605c47481fd46790c96f7da2",
+          "uid": "U05",
+          "valid": true
+        },
+        {
+          "file": "1c361c9107fa50b04640009ac41275bebbe1366ffcddd0f952195126240020fc",
+          "goal": 0,
+          "guarded": 0,
+          "kind": "same",
+          "start": 0,
+          "strict": 0,
+          "trial_id": "72718cc39dd10d3ad8cd0d4c",
+          "uid": "U06",
+          "valid": true
+        },
+        {
+          "file": "1c361c9107fa50b04640009ac41275bebbe1366ffcddd0f952195126240020fc",
+          "goal": 1,
+          "guarded": 0,
+          "kind": "same",
+          "start": 0,
+          "strict": 0,
+          "trial_id": "6bdd94c6b41680b14d362c4c",
+          "uid": "U06",
+          "valid": true
+        },
+        {
+          "file": "189b676056b534b4a4d3240d2f7878f01e7fda65847756ff4b696d62ab1b544e",
+          "goal": 0,
+          "guarded": 1,
+          "kind": "same",
+          "start": 1,
+          "strict": 1,
+          "trial_id": "45d022ffc316fa528fe81a8f",
+          "uid": "U06",
+          "valid": true
+        },
+        {
+          "file": "189b676056b534b4a4d3240d2f7878f01e7fda65847756ff4b696d62ab1b544e",
+          "goal": 1,
+          "guarded": 1,
+          "kind": "same",
+          "start": 1,
+          "strict": 1,
+          "trial_id": "1d1f2ef72bb5657573319279",
+          "uid": "U06",
+          "valid": true
+        },
+        {
+          "file": "132b38831b3d07596da617e54538c6f14a8a43fe9dbaed68bbd9096608f479b0",
+          "goal": 0,
+          "guarded": 0,
+          "kind": "same",
+          "start": 0,
+          "strict": 0,
+          "trial_id": "8e95c1a7912c7107dd0be94c",
+          "uid": "U07",
+          "valid": true
+        },
+        {
+          "file": "ef76df867bf2e917f30b3c53c819d0676c5b7c1e79a9250ffcc09d4aed24c892",
+          "goal": 1,
+          "guarded": null,
+          "kind": "change",
+          "start": 0,
+          "strict": null,
+          "trial_id": "25274afbfc66b04fa1855e0e",
+          "uid": "U07",
+          "valid": true
+        },
+        {
+          "file": "d2dc49730c6af8c6d3e9ff1dcacf20f47b16b3cf9245714202a7b75ad3cbd615",
+          "goal": 0,
+          "guarded": 1,
+          "kind": "same",
+          "start": 1,
+          "strict": 1,
+          "trial_id": "bba3f6e2e25b4bc233200b9b",
+          "uid": "U07",
+          "valid": true
+        },
+        {
+          "file": "d2dc49730c6af8c6d3e9ff1dcacf20f47b16b3cf9245714202a7b75ad3cbd615",
+          "goal": 1,
+          "guarded": 1,
+          "kind": "same",
+          "start": 1,
+          "strict": 1,
+          "trial_id": "31e44d034eaecb6d02c2b160",
+          "uid": "U07",
+          "valid": true
+        },
+        {
+          "file": "70a94a347c3afebd4e6bf6ee29bd5e10114409fa8046e59cdbe29d97cd12bad8",
+          "goal": 0,
+          "guarded": 0,
+          "kind": "keep",
+          "start": 0,
+          "strict": 0,
+          "trial_id": "3a424dd877056a9ff872553f",
+          "uid": "U08",
+          "valid": true
+        },
+        {
+          "file": "70a94a347c3afebd4e6bf6ee29bd5e10114409fa8046e59cdbe29d97cd12bad8",
+          "goal": 1,
+          "guarded": 0,
+          "kind": "keep",
+          "start": 0,
+          "strict": 0,
+          "trial_id": "01e2363ae0fd947b4aee2a2a",
+          "uid": "U08",
+          "valid": true
+        },
+        {
+          "file": "1c32bf7193732bea180e981690b8ffc5cdeb5c1a4e9e85657bffdf74248c5543",
+          "goal": 0,
+          "guarded": 1,
+          "kind": "change",
+          "start": 1,
+          "strict": 1,
+          "trial_id": "37c6b317a91f6ca30431a4c7",
+          "uid": "U08",
+          "valid": true
+        },
+        {
+          "file": "f35a7e91f15aae62e2918c40e296e11e83ccf96b7d7a15badd3ffda075b7f4fb",
+          "goal": 1,
+          "guarded": 1,
+          "kind": "keep",
+          "start": 1,
+          "strict": 1,
+          "trial_id": "be33498ca93a80e50a7a949e",
+          "uid": "U08",
+          "valid": true
+        },
+        {
+          "file": "3fee8b13ecef8d92c12d4244ded36bcaffca9274136e38adf79bf59b40151e81",
+          "goal": 0,
+          "guarded": 0,
+          "kind": "keep",
+          "start": 0,
+          "strict": 0,
+          "trial_id": "a0046415c57fdbf6ea3d782b",
+          "uid": "U09",
+          "valid": true
+        },
+        {
+          "file": "c2c6044513cd62bf9224a65bdca635e1dc8ab219c499a2fcfb9e95e3a8f07297",
+          "goal": 1,
+          "guarded": null,
+          "kind": "change",
+          "start": 0,
+          "strict": null,
+          "trial_id": "95d678aa6c1ae609d2591781",
+          "uid": "U09",
+          "valid": true
+        },
+        {
+          "file": "96eb08c791e80e6c62c6fa309e18ed84e6d49b36c745e6ca5c84342566f3e0e4",
+          "goal": 0,
+          "guarded": 1,
+          "kind": "keep",
+          "start": 1,
+          "strict": 1,
+          "trial_id": "6974490c3564574ff82596aa",
+          "uid": "U09",
+          "valid": true
+        },
+        {
+          "file": "96eb08c791e80e6c62c6fa309e18ed84e6d49b36c745e6ca5c84342566f3e0e4",
+          "goal": 1,
+          "guarded": 1,
+          "kind": "keep",
+          "start": 1,
+          "strict": 1,
+          "trial_id": "cecd2d016154a1114b3e40c5",
+          "uid": "U09",
+          "valid": true
+        },
+        {
+          "file": "26e0b3da368277c341291bbefb25dcdfcbf61762aadba787c8a6969b57e33a2d",
+          "goal": 0,
+          "guarded": 0,
+          "kind": "keep",
+          "start": 0,
+          "strict": 0,
+          "trial_id": "755bed049e0ac142a506707b",
+          "uid": "U10",
+          "valid": true
+        },
+        {
+          "file": "26e0b3da368277c341291bbefb25dcdfcbf61762aadba787c8a6969b57e33a2d",
+          "goal": 1,
+          "guarded": 0,
+          "kind": "same",
+          "start": 0,
+          "strict": 0,
+          "trial_id": "7733a1b3d5abae584cf374ea",
+          "uid": "U10",
+          "valid": true
+        },
+        {
+          "file": "927a9a68d0512c2cbd59b6f92204255074ebd68814d6cb0f727aecffaa6546fd",
+          "goal": 0,
+          "guarded": 1,
+          "kind": "change",
+          "start": 1,
+          "strict": 1,
+          "trial_id": "0dd4a09ed894e169f67b19bf",
+          "uid": "U10",
+          "valid": true
+        },
+        {
+          "file": "d88c23d20e6cef658ac55fbba8c3c502026f78e8c957e844ede72c9ae93f0ce3",
+          "goal": 1,
+          "guarded": 1,
+          "kind": "keep",
+          "start": 1,
+          "strict": 1,
+          "trial_id": "afaecb06d6d892c56e47616e",
+          "uid": "U10",
+          "valid": true
+        }
+      ],
+      "usage": {
+        "decision": {
+          "assignments": 1000,
+          "input_tokens": 767250,
+          "output_tokens": 10000,
+          "seconds": 1900.598,
+          "truncated": 0
+        },
+        "ticket": {
+          "assignments": 40,
+          "input_tokens": 19320,
+          "output_tokens": 6910,
+          "seconds": 470.95,
+          "truncated": 0
+        }
+      }
+    },
+    "t": {
+      "arms": {
+        "cheap": {
+          "actions": {
+            "A": 31,
+            "ASK": 162,
+            "B": 7
+          },
+          "direct_coverage": {
+            "correct_mass": 1900,
+            "rows": 38
+          },
+          "expected_reuse": {
+            "decisions": 200,
+            "demand": 7480,
+            "demand_by_ticket": {
+              "131d07105f287b9a3b583a58": 400,
+              "155b3c6bb199ff964243e252": 400,
+              "1da4855651c5b7f78bb64d77": 400,
+              "2a304719c716bb508d58f7fe": 400,
+              "31a97484c978d7fecbd0e104": 400,
+              "391da5aedc655ff50951183c": 400,
+              "3a3a86d841b6ee250962468f": 400,
+              "4c2d20924ac82a3b8dc62a53": 700,
+              "54bf0a289c82b7dcadf35603": 160,
+              "69e57490e7c615106b7a42d4": 400,
+              "824657977b97ea01df781d37": 400,
+              "85c96b0441b8daff185960ad": 400,
+              "918db6e43ab5c6ab29f65033": 400,
+              "996f6f4d08ae33043f0b0c5b": 400,
+              "a7915a19b59e148886e90a2e": 400,
+              "a7de2a3969e57c83de8aadab": 700,
+              "e356b8a587cc57e39b9dc0d8": 400,
+              "fb73b470ecddeff94e894a1a": 320
+            },
+            "distinct_tickets": 18,
+            "gained_preservation": {
+              "stayed": 500
+            },
+            "lost_repair": {
+              "neither": 1200,
+              "stayed": 5380
+            },
+            "net_correct": -6080,
+            "units_per_decision": 100
+          },
+          "implementation": {
+            "always": {
+              "faulty": 10000,
+              "informative": 16000,
+              "kept": 10000,
+              "loss": 10600,
+              "mean_loss": 53.0,
+              "orders": 8000,
+              "preservation": 1.0,
+              "price": 1000,
+              "repair": 0.04,
+              "repaired": 400,
+              "rows": 200,
+              "success": 0.52,
+              "working": 10000
+            },
+            "keep": {
+              "faulty": 10000,
+              "informative": 0,
+              "kept": 10000,
+              "loss": 10000,
+              "mean_loss": 50.0,
+              "orders": 0,
+              "preservation": 1.0,
+              "price": 0,
+              "repair": 0.0,
+              "repaired": 0,
+              "rows": 200,
+              "success": 0.5,
+              "working": 10000
+            },
+            "never": {
+              "faulty": 10000,
+              "informative": 0,
+              "kept": 9600,
+              "loss": 10100,
+              "mean_loss": 50.5,
+              "orders": 8000,
+              "preservation": 0.96,
+              "price": 0,
+              "repair": 0.03,
+              "repaired": 300,
+              "rows": 200,
+              "success": 0.495,
+              "working": 10000
+            },
+            "observed": {
+              "faulty": 10000,
+              "informative": 12960,
+              "kept": 10000,
+              "loss": 10410,
+              "mean_loss": 52.05,
+              "orders": 7480,
+              "preservation": 1.0,
+              "price": 810,
+              "repair": 0.04,
+              "repaired": 400,
+              "rows": 200,
+              "success": 0.52,
+              "working": 10000
+            },
+            "threshold": {
+              "faulty": 10000,
+              "informative": 12800,
+              "kept": 9920,
+              "loss": 10444,
+              "mean_loss": 52.22,
+              "orders": 9120,
+              "preservation": 0.992,
+              "price": 800,
+              "repair": 0.0436,
+              "repaired": 436,
+              "rows": 200,
+              "success": 0.5178,
+              "working": 10000
+            }
+          },
+          "matched_budget": {
+            "implementation": {
+              "mean_loss": 52.525,
+              "preservation": 0.9924,
+              "repair": 0.0381,
+              "success": 0.5152500000000001
+            },
+            "selection": {
+              "mean_loss": 17.85,
+              "preservation": 0.9620000000000001,
+              "repair": 0.762,
+              "success": 0.862
+            }
+          },
+          "optimal": 131,
+          "questions": 162,
+          "realized": {
+            "being_kept": 100,
+            "correct": 105,
+            "faulty": 100,
+            "fixed": 5,
+            "ideal_loss": 4510,
+            "implemented_loss": 10310,
+            "on_time": 128,
+            "price": 810,
+            "questions": 162,
+            "rows": 200,
+            "selection": 163,
+            "useful": 128,
+            "working": 100
+          },
+          "realized_reuse": {
+            "decisions": 200,
+            "demand": 77,
+            "demand_by_ticket": {
+              "131d07105f287b9a3b583a58": 3,
+              "155b3c6bb199ff964243e252": 2,
+              "1da4855651c5b7f78bb64d77": 4,
+              "2a304719c716bb508d58f7fe": 3,
+              "31a97484c978d7fecbd0e104": 5,
+              "391da5aedc655ff50951183c": 6,
+              "3a3a86d841b6ee250962468f": 5,
+              "4c2d20924ac82a3b8dc62a53": 7,
+              "54bf0a289c82b7dcadf35603": 2,
+              "69e57490e7c615106b7a42d4": 3,
+              "824657977b97ea01df781d37": 7,
+              "85c96b0441b8daff185960ad": 4,
+              "918db6e43ab5c6ab29f65033": 4,
+              "996f6f4d08ae33043f0b0c5b": 4,
+              "a7915a19b59e148886e90a2e": 5,
+              "a7de2a3969e57c83de8aadab": 7,
+              "e356b8a587cc57e39b9dc0d8": 3,
+              "fb73b470ecddeff94e894a1a": 3
+            },
+            "distinct_tickets": 18,
+            "gained_preservation": {
+              "stayed": 7
+            },
+            "lost_repair": {
+              "neither": 14,
+              "stayed": 51
+            },
+            "net_correct": -58,
+            "units_per_decision": 1
+          },
+          "rows": 200,
+          "selection": {
+            "always": {
+              "faulty": 10000,
+              "informative": 16000,
+              "kept": 10000,
+              "loss": 3000,
+              "mean_loss": 15.0,
+              "orders": 8000,
+              "preservation": 1.0,
+              "price": 1000,
+              "repair": 0.8,
+              "repaired": 8000,
+              "rows": 200,
+              "success": 0.9,
+              "working": 10000
+            },
+            "keep": {
+              "faulty": 10000,
+              "informative": 0,
+              "kept": 10000,
+              "loss": 10000,
+              "mean_loss": 50.0,
+              "orders": 0,
+              "preservation": 1.0,
+              "price": 0,
+              "repair": 0.0,
+              "repaired": 0,
+              "rows": 200,
+              "success": 0.5,
+              "working": 10000
+            },
+            "never": {
+              "faulty": 10000,
+              "informative": 0,
+              "kept": 8000,
+              "loss": 6000,
+              "mean_loss": 30.0,
+              "orders": 8000,
+              "preservation": 0.8,
+              "price": 0,
+              "repair": 0.6,
+              "repaired": 6000,
+              "rows": 200,
+              "success": 0.7,
+              "working": 10000
+            },
+            "observed": {
+              "faulty": 10000,
+              "informative": 12960,
+              "kept": 9500,
+              "loss": 4330,
+              "mean_loss": 21.65,
+              "orders": 7480,
+              "preservation": 0.95,
+              "price": 810,
+              "repair": 0.698,
+              "repaired": 6980,
+              "rows": 200,
+              "success": 0.824,
+              "working": 10000
+            },
+            "threshold": {
+              "faulty": 10000,
+              "informative": 12800,
+              "kept": 9600,
+              "loss": 2480,
+              "mean_loss": 12.4,
+              "orders": 9120,
+              "preservation": 0.96,
+              "price": 800,
+              "repair": 0.872,
+              "repaired": 8720,
+              "rows": 200,
+              "success": 0.916,
+              "working": 10000
+            }
+          }
+        },
+        "expensive": {
+          "actions": {
+            "A": 36,
+            "ASK": 154,
+            "B": 10
+          },
+          "direct_coverage": {
+            "correct_mass": 2250,
+            "rows": 46
+          },
+          "expected_reuse": {
+            "decisions": 200,
+            "demand": 7268,
+            "demand_by_ticket": {
+              "131d07105f287b9a3b583a58": 400,
+              "155b3c6bb199ff964243e252": 400,
+              "1da4855651c5b7f78bb64d77": 400,
+              "2a304719c716bb508d58f7fe": 400,
+              "31a97484c978d7fecbd0e104": 400,
+              "391da5aedc655ff50951183c": 400,
+              "3a3a86d841b6ee250962468f": 400,
+              "4c2d20924ac82a3b8dc62a53": 700,
+              "69e57490e7c615106b7a42d4": 400,
+              "824657977b97ea01df781d37": 468,
+              "85c96b0441b8daff185960ad": 400,
+              "918db6e43ab5c6ab29f65033": 400,
+              "996f6f4d08ae33043f0b0c5b": 400,
+              "a7915a19b59e148886e90a2e": 400,
+              "a7de2a3969e57c83de8aadab": 700,
+              "e356b8a587cc57e39b9dc0d8": 400,
+              "fb73b470ecddeff94e894a1a": 200
+            },
+            "distinct_tickets": 17,
+            "gained_preservation": {
+              "stayed": 500
+            },
+            "lost_repair": {
+              "neither": 1208,
+              "stayed": 5100
+            },
+            "net_correct": -5808,
+            "units_per_decision": 100
+          },
+          "implementation": {
+            "always": {
+              "faulty": 10000,
+              "informative": 16000,
+              "kept": 10000,
+              "loss": 18600,
+              "mean_loss": 93.0,
+              "orders": 8000,
+              "preservation": 1.0,
+              "price": 9000,
+              "repair": 0.04,
+              "repaired": 400,
+              "rows": 200,
+              "success": 0.52,
+              "working": 10000
+            },
+            "keep": {
+              "faulty": 10000,
+              "informative": 0,
+              "kept": 10000,
+              "loss": 10000,
+              "mean_loss": 50.0,
+              "orders": 0,
+              "preservation": 1.0,
+              "price": 0,
+              "repair": 0.0,
+              "repaired": 0,
+              "rows": 200,
+              "success": 0.5,
+              "working": 10000
+            },
+            "never": {
+              "faulty": 10000,
+              "informative": 0,
+              "kept": 9600,
+              "loss": 10100,
+              "mean_loss": 50.5,
+              "orders": 8000,
+              "preservation": 0.96,
+              "price": 0,
+              "repair": 0.03,
+              "repaired": 300,
+              "rows": 200,
+              "success": 0.495,
+              "working": 10000
+            },
+            "observed": {
+              "faulty": 10000,
+              "informative": 12320,
+              "kept": 9940,
+              "loss": 16590,
+              "mean_loss": 82.95,
+              "orders": 7268,
+              "preservation": 0.994,
+              "price": 6930,
+              "repair": 0.04,
+              "repaired": 400,
+              "rows": 200,
+              "success": 0.517,
+              "working": 10000
+            },
+            "threshold": {
+              "faulty": 10000,
+              "informative": 0,
+              "kept": 9600,
+              "loss": 10100,
+              "mean_loss": 50.5,
+              "orders": 8000,
+              "preservation": 0.96,
+              "price": 0,
+              "repair": 0.03,
+              "repaired": 300,
+              "rows": 200,
+              "success": 0.495,
+              "working": 10000
+            }
+          },
+          "matched_budget": {
+            "implementation": {
+              "mean_loss": 83.225,
+              "preservation": 0.9908,
+              "repair": 0.0377,
+              "success": 0.51425
+            },
+            "selection": {
+              "mean_loss": 49.25,
+              "preservation": 0.9540000000000001,
+              "repair": 0.754,
+              "success": 0.8539999999999999
+            }
+          },
+          "optimal": 27,
+          "questions": 154,
+          "realized": {
+            "being_kept": 99,
+            "correct": 104,
+            "faulty": 100,
+            "fixed": 5,
+            "ideal_loss": 11030,
+            "implemented_loss": 16530,
+            "on_time": 122,
+            "price": 6930,
+            "questions": 154,
+            "rows": 200,
+            "selection": 159,
+            "useful": 122,
+            "working": 100
+          },
+          "realized_reuse": {
+            "decisions": 200,
+            "demand": 75,
+            "demand_by_ticket": {
+              "131d07105f287b9a3b583a58": 3,
+              "155b3c6bb199ff964243e252": 2,
+              "1da4855651c5b7f78bb64d77": 4,
+              "2a304719c716bb508d58f7fe": 3,
+              "31a97484c978d7fecbd0e104": 5,
+              "391da5aedc655ff50951183c": 6,
+              "3a3a86d841b6ee250962468f": 5,
+              "4c2d20924ac82a3b8dc62a53": 7,
+              "69e57490e7c615106b7a42d4": 3,
+              "824657977b97ea01df781d37": 8,
+              "85c96b0441b8daff185960ad": 4,
+              "918db6e43ab5c6ab29f65033": 4,
+              "996f6f4d08ae33043f0b0c5b": 4,
+              "a7915a19b59e148886e90a2e": 5,
+              "a7de2a3969e57c83de8aadab": 7,
+              "e356b8a587cc57e39b9dc0d8": 3,
+              "fb73b470ecddeff94e894a1a": 2
+            },
+            "distinct_tickets": 17,
+            "gained_preservation": {
+              "stayed": 7
+            },
+            "lost_repair": {
+              "neither": 14,
+              "stayed": 48
+            },
+            "net_correct": -55,
+            "units_per_decision": 1
+          },
+          "rows": 200,
+          "selection": {
+            "always": {
+              "faulty": 10000,
+              "informative": 16000,
+              "kept": 10000,
+              "loss": 11000,
+              "mean_loss": 55.0,
+              "orders": 8000,
+              "preservation": 1.0,
+              "price": 9000,
+              "repair": 0.8,
+              "repaired": 8000,
+              "rows": 200,
+              "success": 0.9,
+              "working": 10000
+            },
+            "keep": {
+              "faulty": 10000,
+              "informative": 0,
+              "kept": 10000,
+              "loss": 10000,
+              "mean_loss": 50.0,
+              "orders": 0,
+              "preservation": 1.0,
+              "price": 0,
+              "repair": 0.0,
+              "repaired": 0,
+              "rows": 200,
+              "success": 0.5,
+              "working": 10000
+            },
+            "never": {
+              "faulty": 10000,
+              "informative": 0,
+              "kept": 8000,
+              "loss": 6000,
+              "mean_loss": 30.0,
+              "orders": 8000,
+              "preservation": 0.8,
+              "price": 0,
+              "repair": 0.6,
+              "repaired": 6000,
+              "rows": 200,
+              "success": 0.7,
+              "working": 10000
+            },
+            "observed": {
+              "faulty": 10000,
+              "informative": 12320,
+              "kept": 9440,
+              "loss": 10782,
+              "mean_loss": 53.91,
+              "orders": 7268,
+              "preservation": 0.944,
+              "price": 6930,
+              "repair": 0.6708,
+              "repaired": 6708,
+              "rows": 200,
+              "success": 0.8074,
+              "working": 10000
+            },
+            "threshold": {
+              "faulty": 10000,
+              "informative": 0,
+              "kept": 8000,
+              "loss": 6000,
+              "mean_loss": 30.0,
+              "orders": 8000,
+              "preservation": 0.8,
+              "price": 0,
+              "repair": 0.6,
+              "repaired": 6000,
+              "rows": 200,
+              "success": 0.7,
+              "working": 10000
+            }
+          }
+        },
+        "open": {
+          "actions": {
+            "A": 35,
+            "ASK": 160,
+            "B": 5
+          },
+          "direct_coverage": {
+            "correct_mass": 2000,
+            "rows": 40
+          },
+          "expected_reuse": {
+            "decisions": 200,
+            "demand": 7400,
+            "demand_by_ticket": {
+              "131d07105f287b9a3b583a58": 400,
+              "155b3c6bb199ff964243e252": 400,
+              "1da4855651c5b7f78bb64d77": 400,
+              "2a304719c716bb508d58f7fe": 400,
+              "31a97484c978d7fecbd0e104": 400,
+              "391da5aedc655ff50951183c": 400,
+              "3a3a86d841b6ee250962468f": 400,
+              "4c2d20924ac82a3b8dc62a53": 700,
+              "69e57490e7c615106b7a42d4": 400,
+              "824657977b97ea01df781d37": 400,
+              "85c96b0441b8daff185960ad": 400,
+              "918db6e43ab5c6ab29f65033": 400,
+              "996f6f4d08ae33043f0b0c5b": 400,
+              "a7915a19b59e148886e90a2e": 400,
+              "a7de2a3969e57c83de8aadab": 700,
+              "e356b8a587cc57e39b9dc0d8": 400,
+              "fb73b470ecddeff94e894a1a": 400
+            },
+            "distinct_tickets": 17,
+            "gained_preservation": {
+              "stayed": 500
+            },
+            "lost_repair": {
+              "neither": 1200,
+              "stayed": 5300
+            },
+            "net_correct": -6000,
+            "units_per_decision": 100
+          },
+          "implementation": {
+            "always": {
+              "faulty": 10000,
+              "informative": 16000,
+              "kept": 10000,
+              "loss": 13600,
+              "mean_loss": 68.0,
+              "orders": 8000,
+              "preservation": 1.0,
+              "price": 4000,
+              "repair": 0.04,
+              "repaired": 400,
+              "rows": 200,
+              "success": 0.52,
+              "working": 10000
+            },
+            "keep": {
+              "faulty": 10000,
+              "informative": 0,
+              "kept": 10000,
+              "loss": 10000,
+              "mean_loss": 50.0,
+              "orders": 0,
+              "preservation": 1.0,
+              "price": 0,
+              "repair": 0.0,
+              "repaired": 0,
+              "rows": 200,
+              "success": 0.5,
+              "working": 10000
+            },
+            "never": {
+              "faulty": 10000,
+              "informative": 0,
+              "kept": 9600,
+              "loss": 10100,
+              "mean_loss": 50.5,
+              "orders": 8000,
+              "preservation": 0.96,
+              "price": 0,
+              "repair": 0.03,
+              "repaired": 300,
+              "rows": 200,
+              "success": 0.495,
+              "working": 10000
+            },
+            "observed": {
+              "faulty": 10000,
+              "informative": 12800,
+              "kept": 10000,
+              "loss": 12800,
+              "mean_loss": 64.0,
+              "orders": 7400,
+              "preservation": 1.0,
+              "price": 3200,
+              "repair": 0.04,
+              "repaired": 400,
+              "rows": 200,
+              "success": 0.52,
+              "working": 10000
+            },
+            "threshold": {
+              "faulty": 10000,
+              "informative": 9600,
+              "kept": 9920,
+              "loss": 12060,
+              "mean_loss": 60.3,
+              "orders": 8800,
+              "preservation": 0.992,
+              "price": 2400,
+              "repair": 0.042,
+              "repaired": 420,
+              "rows": 200,
+              "success": 0.517,
+              "working": 10000
+            }
+          },
+          "matched_budget": {
+            "implementation": {
+              "mean_loss": 64.5,
+              "preservation": 0.992,
+              "repair": 0.038000000000000006,
+              "success": 0.515
+            },
+            "selection": {
+              "mean_loss": 30.0,
+              "preservation": 0.96,
+              "repair": 0.76,
+              "success": 0.86
+            }
+          },
+          "optimal": 104,
+          "questions": 160,
+          "realized": {
+            "being_kept": 100,
+            "correct": 105,
+            "faulty": 100,
+            "fixed": 5,
+            "ideal_loss": 6900,
+            "implemented_loss": 12700,
+            "on_time": 128,
+            "price": 3200,
+            "questions": 160,
+            "rows": 200,
+            "selection": 163,
+            "useful": 128,
+            "working": 100
+          },
+          "realized_reuse": {
+            "decisions": 200,
+            "demand": 77,
+            "demand_by_ticket": {
+              "131d07105f287b9a3b583a58": 3,
+              "155b3c6bb199ff964243e252": 2,
+              "1da4855651c5b7f78bb64d77": 4,
+              "2a304719c716bb508d58f7fe": 3,
+              "31a97484c978d7fecbd0e104": 5,
+              "391da5aedc655ff50951183c": 6,
+              "3a3a86d841b6ee250962468f": 5,
+              "4c2d20924ac82a3b8dc62a53": 7,
+              "69e57490e7c615106b7a42d4": 3,
+              "824657977b97ea01df781d37": 7,
+              "85c96b0441b8daff185960ad": 4,
+              "918db6e43ab5c6ab29f65033": 4,
+              "996f6f4d08ae33043f0b0c5b": 4,
+              "a7915a19b59e148886e90a2e": 5,
+              "a7de2a3969e57c83de8aadab": 7,
+              "e356b8a587cc57e39b9dc0d8": 3,
+              "fb73b470ecddeff94e894a1a": 5
+            },
+            "distinct_tickets": 17,
+            "gained_preservation": {
+              "stayed": 7
+            },
+            "lost_repair": {
+              "neither": 14,
+              "stayed": 51
+            },
+            "net_correct": -58,
+            "units_per_decision": 1
+          },
+          "rows": 200,
+          "selection": {
+            "always": {
+              "faulty": 10000,
+              "informative": 16000,
+              "kept": 10000,
+              "loss": 6000,
+              "mean_loss": 30.0,
+              "orders": 8000,
+              "preservation": 1.0,
+              "price": 4000,
+              "repair": 0.8,
+              "repaired": 8000,
+              "rows": 200,
+              "success": 0.9,
+              "working": 10000
+            },
+            "keep": {
+              "faulty": 10000,
+              "informative": 0,
+              "kept": 10000,
+              "loss": 10000,
+              "mean_loss": 50.0,
+              "orders": 0,
+              "preservation": 1.0,
+              "price": 0,
+              "repair": 0.0,
+              "repaired": 0,
+              "rows": 200,
+              "success": 0.5,
+              "working": 10000
+            },
+            "never": {
+              "faulty": 10000,
+              "informative": 0,
+              "kept": 8000,
+              "loss": 6000,
+              "mean_loss": 30.0,
+              "orders": 8000,
+              "preservation": 0.8,
+              "price": 0,
+              "repair": 0.6,
+              "repaired": 6000,
+              "rows": 200,
+              "success": 0.7,
+              "working": 10000
+            },
+            "observed": {
+              "faulty": 10000,
+              "informative": 12800,
+              "kept": 9500,
+              "loss": 6800,
+              "mean_loss": 34.0,
+              "orders": 7400,
+              "preservation": 0.95,
+              "price": 3200,
+              "repair": 0.69,
+              "repaired": 6900,
+              "rows": 200,
+              "success": 0.82,
+              "working": 10000
+            },
+            "threshold": {
+              "faulty": 10000,
+              "informative": 9600,
+              "kept": 9600,
+              "loss": 4400,
+              "mean_loss": 22.0,
+              "orders": 8800,
+              "preservation": 0.96,
+              "price": 2400,
+              "repair": 0.84,
+              "repaired": 8400,
+              "rows": 200,
+              "success": 0.9,
+              "working": 10000
+            }
+          }
+        },
+        "standard": {
+          "actions": {
+            "A": 37,
+            "ASK": 154,
+            "B": 9
+          },
+          "direct_coverage": {
+            "correct_mass": 2250,
+            "rows": 46
+          },
+          "expected_reuse": {
+            "decisions": 200,
+            "demand": 7368,
+            "demand_by_ticket": {
+              "131d07105f287b9a3b583a58": 400,
+              "155b3c6bb199ff964243e252": 400,
+              "1da4855651c5b7f78bb64d77": 400,
+              "2a304719c716bb508d58f7fe": 400,
+              "31a97484c978d7fecbd0e104": 400,
+              "391da5aedc655ff50951183c": 400,
+              "3a3a86d841b6ee250962468f": 400,
+              "4c2d20924ac82a3b8dc62a53": 700,
+              "69e57490e7c615106b7a42d4": 400,
+              "824657977b97ea01df781d37": 468,
+              "85c96b0441b8daff185960ad": 400,
+              "918db6e43ab5c6ab29f65033": 400,
+              "996f6f4d08ae33043f0b0c5b": 400,
+              "a7915a19b59e148886e90a2e": 400,
+              "a7de2a3969e57c83de8aadab": 700,
+              "e356b8a587cc57e39b9dc0d8": 400,
+              "fb73b470ecddeff94e894a1a": 300
+            },
+            "distinct_tickets": 17,
+            "gained_preservation": {
+              "stayed": 550
+            },
+            "lost_repair": {
+              "neither": 1208,
+              "stayed": 5150
+            },
+            "net_correct": -5808,
+            "units_per_decision": 100
+          },
+          "implementation": {
+            "always": {
+              "faulty": 10000,
+              "informative": 16000,
+              "kept": 10000,
+              "loss": 13600,
+              "mean_loss": 68.0,
+              "orders": 8000,
+              "preservation": 1.0,
+              "price": 4000,
+              "repair": 0.04,
+              "repaired": 400,
+              "rows": 200,
+              "success": 0.52,
+              "working": 10000
+            },
+            "keep": {
+              "faulty": 10000,
+              "informative": 0,
+              "kept": 10000,
+              "loss": 10000,
+              "mean_loss": 50.0,
+              "orders": 0,
+              "preservation": 1.0,
+              "price": 0,
+              "repair": 0.0,
+              "repaired": 0,
+              "rows": 200,
+              "success": 0.5,
+              "working": 10000
+            },
+            "never": {
+              "faulty": 10000,
+              "informative": 0,
+              "kept": 9600,
+              "loss": 10100,
+              "mean_loss": 50.5,
+              "orders": 8000,
+              "preservation": 0.96,
+              "price": 0,
+              "repair": 0.03,
+              "repaired": 300,
+              "rows": 200,
+              "success": 0.495,
+              "working": 10000
+            },
+            "observed": {
+              "faulty": 10000,
+              "informative": 12320,
+              "kept": 9940,
+              "loss": 12740,
+              "mean_loss": 63.7,
+              "orders": 7368,
+              "preservation": 0.994,
+              "price": 3080,
+              "repair": 0.04,
+              "repaired": 400,
+              "rows": 200,
+              "success": 0.517,
+              "working": 10000
+            },
+            "threshold": {
+              "faulty": 10000,
+              "informative": 9600,
+              "kept": 9920,
+              "loss": 12060,
+              "mean_loss": 60.3,
+              "orders": 8800,
+              "preservation": 0.992,
+              "price": 2400,
+              "repair": 0.042,
+              "repaired": 420,
+              "rows": 200,
+              "success": 0.517,
+              "working": 10000
+            }
+          },
+          "matched_budget": {
+            "implementation": {
+              "mean_loss": 63.975,
+              "preservation": 0.9908,
+              "repair": 0.0377,
+              "success": 0.51425
+            },
+            "selection": {
+              "mean_loss": 30.0,
+              "preservation": 0.9540000000000001,
+              "repair": 0.754,
+              "success": 0.8539999999999999
+            }
+          },
+          "optimal": 101,
+          "questions": 154,
+          "realized": {
+            "being_kept": 99,
+            "correct": 104,
+            "faulty": 100,
+            "fixed": 5,
+            "ideal_loss": 7280,
+            "implemented_loss": 12680,
+            "on_time": 122,
+            "price": 3080,
+            "questions": 154,
+            "rows": 200,
+            "selection": 158,
+            "useful": 122,
+            "working": 100
+          },
+          "realized_reuse": {
+            "decisions": 200,
+            "demand": 76,
+            "demand_by_ticket": {
+              "131d07105f287b9a3b583a58": 3,
+              "155b3c6bb199ff964243e252": 2,
+              "1da4855651c5b7f78bb64d77": 4,
+              "2a304719c716bb508d58f7fe": 3,
+              "31a97484c978d7fecbd0e104": 5,
+              "391da5aedc655ff50951183c": 6,
+              "3a3a86d841b6ee250962468f": 5,
+              "4c2d20924ac82a3b8dc62a53": 7,
+              "69e57490e7c615106b7a42d4": 3,
+              "824657977b97ea01df781d37": 8,
+              "85c96b0441b8daff185960ad": 4,
+              "918db6e43ab5c6ab29f65033": 4,
+              "996f6f4d08ae33043f0b0c5b": 4,
+              "a7915a19b59e148886e90a2e": 5,
+              "a7de2a3969e57c83de8aadab": 7,
+              "e356b8a587cc57e39b9dc0d8": 3,
+              "fb73b470ecddeff94e894a1a": 3
+            },
+            "distinct_tickets": 17,
+            "gained_preservation": {
+              "stayed": 8
+            },
+            "lost_repair": {
+              "neither": 14,
+              "stayed": 48
+            },
+            "net_correct": -54,
+            "units_per_decision": 1
+          },
+          "rows": 200,
+          "selection": {
+            "always": {
+              "faulty": 10000,
+              "informative": 16000,
+              "kept": 10000,
+              "loss": 6000,
+              "mean_loss": 30.0,
+              "orders": 8000,
+              "preservation": 1.0,
+              "price": 4000,
+              "repair": 0.8,
+              "repaired": 8000,
+              "rows": 200,
+              "success": 0.9,
+              "working": 10000
+            },
+            "keep": {
+              "faulty": 10000,
+              "informative": 0,
+              "kept": 10000,
+              "loss": 10000,
+              "mean_loss": 50.0,
+              "orders": 0,
+              "preservation": 1.0,
+              "price": 0,
+              "repair": 0.0,
+              "repaired": 0,
+              "rows": 200,
+              "success": 0.5,
+              "working": 10000
+            },
+            "never": {
+              "faulty": 10000,
+              "informative": 0,
+              "kept": 8000,
+              "loss": 6000,
+              "mean_loss": 30.0,
+              "orders": 8000,
+              "preservation": 0.8,
+              "price": 0,
+              "repair": 0.6,
+              "repaired": 6000,
+              "rows": 200,
+              "success": 0.7,
+              "working": 10000
+            },
+            "observed": {
+              "faulty": 10000,
+              "informative": 12320,
+              "kept": 9390,
+              "loss": 6932,
+              "mean_loss": 34.66,
+              "orders": 7368,
+              "preservation": 0.939,
+              "price": 3080,
+              "repair": 0.6758,
+              "repaired": 6758,
+              "rows": 200,
+              "success": 0.8074,
+              "working": 10000
+            },
+            "threshold": {
+              "faulty": 10000,
+              "informative": 9600,
+              "kept": 9600,
+              "loss": 4400,
+              "mean_loss": 22.0,
+              "orders": 8800,
+              "preservation": 0.96,
+              "price": 2400,
+              "repair": 0.84,
+              "repaired": 8400,
+              "rows": 200,
+              "success": 0.9,
+              "working": 10000
+            }
+          }
+        },
+        "unavailable": {
+          "actions": {
+            "A": 38,
+            "ASK": 150,
+            "B": 12
+          },
+          "direct_coverage": {
+            "correct_mass": 2450,
+            "rows": 50
+          },
+          "expected_reuse": {
+            "decisions": 200,
+            "demand": 1300,
+            "demand_by_ticket": {
+              "4c2d20924ac82a3b8dc62a53": 500,
+              "824657977b97ea01df781d37": 100,
+              "a7de2a3969e57c83de8aadab": 500,
+              "fb73b470ecddeff94e894a1a": 200
+            },
+            "distinct_tickets": 4,
+            "gained_preservation": {
+              "stayed": 560
+            },
+            "lost_repair": {
+              "neither": 40,
+              "stayed": 640
+            },
+            "net_correct": -120,
+            "units_per_decision": 100
+          },
+          "implementation": {
+            "always": {
+              "faulty": 10000,
+              "informative": 0,
+              "kept": 10000,
+              "loss": 14000,
+              "mean_loss": 70.0,
+              "orders": 0,
+              "preservation": 1.0,
+              "price": 4000,
+              "repair": 0.0,
+              "repaired": 0,
+              "rows": 200,
+              "success": 0.5,
+              "working": 10000
+            },
+            "keep": {
+              "faulty": 10000,
+              "informative": 0,
+              "kept": 10000,
+              "loss": 10000,
+              "mean_loss": 50.0,
+              "orders": 0,
+              "preservation": 1.0,
+              "price": 0,
+              "repair": 0.0,
+              "repaired": 0,
+              "rows": 200,
+              "success": 0.5,
+              "working": 10000
+            },
+            "never": {
+              "faulty": 10000,
+              "informative": 0,
+              "kept": 9600,
+              "loss": 10100,
+              "mean_loss": 50.5,
+              "orders": 8000,
+              "preservation": 0.96,
+              "price": 0,
+              "repair": 0.03,
+              "repaired": 300,
+              "rows": 200,
+              "success": 0.495,
+              "working": 10000
+            },
+            "observed": {
+              "faulty": 10000,
+              "informative": 0,
+              "kept": 9940,
+              "loss": 13060,
+              "mean_loss": 65.3,
+              "orders": 1300,
+              "preservation": 0.994,
+              "price": 3000,
+              "repair": 0.0,
+              "repaired": 0,
+              "rows": 200,
+              "success": 0.497,
+              "working": 10000
+            },
+            "threshold": {
+              "faulty": 10000,
+              "informative": 0,
+              "kept": 9600,
+              "loss": 10100,
+              "mean_loss": 50.5,
+              "orders": 8000,
+              "preservation": 0.96,
+              "price": 0,
+              "repair": 0.03,
+              "repaired": 300,
+              "rows": 200,
+              "success": 0.495,
+              "working": 10000
+            }
+          },
+          "matched_budget": {
+            "implementation": {
+              "mean_loss": 65.125,
+              "preservation": 0.99,
+              "repair": 0.0075,
+              "success": 0.49875
+            },
+            "selection": {
+              "mean_loss": 60.0,
+              "preservation": 0.95,
+              "repair": 0.15,
+              "success": 0.55
+            }
+          },
+          "optimal": 30,
+          "questions": 150,
+          "realized": {
+            "being_kept": 99,
+            "correct": 99,
+            "faulty": 100,
+            "fixed": 0,
+            "ideal_loss": 13500,
+            "implemented_loss": 13100,
+            "on_time": 0,
+            "price": 3000,
+            "questions": 150,
+            "rows": 200,
+            "selection": 95,
+            "useful": 0,
+            "working": 100
+          },
+          "realized_reuse": {
+            "decisions": 200,
+            "demand": 13,
+            "demand_by_ticket": {
+              "4c2d20924ac82a3b8dc62a53": 5,
+              "824657977b97ea01df781d37": 1,
+              "a7de2a3969e57c83de8aadab": 5,
+              "fb73b470ecddeff94e894a1a": 2
+            },
+            "distinct_tickets": 4,
+            "gained_preservation": {
+              "stayed": 8
+            },
+            "lost_repair": {
+              "stayed": 4
+            },
+            "net_correct": 4,
+            "units_per_decision": 1
+          },
+          "rows": 200,
+          "selection": {
+            "always": {
+              "faulty": 10000,
+              "informative": 0,
+              "kept": 10000,
+              "loss": 14000,
+              "mean_loss": 70.0,
+              "orders": 0,
+              "preservation": 1.0,
+              "price": 4000,
+              "repair": 0.0,
+              "repaired": 0,
+              "rows": 200,
+              "success": 0.5,
+              "working": 10000
+            },
+            "keep": {
+              "faulty": 10000,
+              "informative": 0,
+              "kept": 10000,
+              "loss": 10000,
+              "mean_loss": 50.0,
+              "orders": 0,
+              "preservation": 1.0,
+              "price": 0,
+              "repair": 0.0,
+              "repaired": 0,
+              "rows": 200,
+              "success": 0.5,
+              "working": 10000
+            },
+            "never": {
+              "faulty": 10000,
+              "informative": 0,
+              "kept": 8000,
+              "loss": 6000,
+              "mean_loss": 30.0,
+              "orders": 8000,
+              "preservation": 0.8,
+              "price": 0,
+              "repair": 0.6,
+              "repaired": 6000,
+              "rows": 200,
+              "success": 0.7,
+              "working": 10000
+            },
+            "observed": {
+              "faulty": 10000,
+              "informative": 0,
+              "kept": 9380,
+              "loss": 12940,
+              "mean_loss": 64.7,
+              "orders": 1300,
+              "preservation": 0.938,
+              "price": 3000,
+              "repair": 0.068,
+              "repaired": 680,
+              "rows": 200,
+              "success": 0.503,
+              "working": 10000
+            },
+            "threshold": {
+              "faulty": 10000,
+              "informative": 0,
+              "kept": 8000,
+              "loss": 6000,
+              "mean_loss": 30.0,
+              "orders": 8000,
+              "preservation": 0.8,
+              "price": 0,
+              "repair": 0.6,
+              "repaired": 6000,
+              "rows": 200,
+              "success": 0.7,
+              "working": 10000
+            }
+          }
+        }
+      },
+      "controls": {
+        "keep": {
+          "guarded": 20,
+          "rows": 20,
+          "strict": 20,
+          "valid": 20
+        },
+        "switch": {
+          "guarded": 1,
+          "rows": 20,
+          "strict": 1,
+          "valid": 20
+        }
+      },
+      "freeze_file_sha256": "86851376da5e80a9679c1082454fad6764ac87bd3d5c2adb818c028662a51ab1",
+      "manifest": "0edcdef34593eac1aa2be9c7d06c432dcf81945adca5eca2f27662c18f168ba0",
+      "model": "qwen3:4b-instruct-2507-q4_K_M",
+      "plan_sha256": "44d388876f440d44335692eacde80047e07b27640ba8886d3d4d5d5833158ed8",
+      "seal": {
+        "count": 1040,
+        "events": "1dc5f1aaa35e4cf4823fb0376d396c309da140d307f83dfe1526d0fd1338270d",
+        "freeze": "2cec6e44910a78516980e56e5c04cf4e996d14ea9af3b5a0abccdcaac2284d93"
+      },
+      "tickets": [
+        {
+          "file": "7ec3e9583db245da798c0481674a1fcd4cd7ff8bbc262d99b164aa8f1dd2e385",
+          "goal": 0,
+          "guarded": 0,
+          "kind": "keep",
+          "start": 0,
+          "strict": 0,
+          "trial_id": "e0ac0976acbbbb0962871b5e",
+          "uid": "U01",
+          "valid": true
+        },
+        {
+          "file": "2a57140ec7baed414ed8d74227c594242f4f237fa4dfaeb78295724d6ce1a22e",
+          "goal": 1,
+          "guarded": 0,
+          "kind": "change",
+          "start": 0,
+          "strict": 0,
+          "trial_id": "918db6e43ab5c6ab29f65033",
+          "uid": "U01",
+          "valid": true
+        },
+        {
+          "file": "9335274e21214d1b69c27d84268e671b701a52320240dd7e6270d88dc0d0ee79",
+          "goal": 0,
+          "guarded": 1,
+          "kind": "same",
+          "start": 1,
+          "strict": 1,
+          "trial_id": "85c96b0441b8daff185960ad",
+          "uid": "U01",
+          "valid": true
+        },
+        {
+          "file": "5d63fbd97568fc6622989da3be922daaeeb438df85cdc3d5ae3f04e2ec9c3f83",
+          "goal": 1,
+          "guarded": 1,
+          "kind": "change",
+          "start": 1,
+          "strict": 1,
+          "trial_id": "c8599eea83cb96075ac3d8d0",
+          "uid": "U01",
+          "valid": true
+        },
+        {
+          "file": "caa86b7677a5dad6daff6b05e2adb2ff1bacdf8b3bd4dde170677451d38d7c5a",
+          "goal": 0,
+          "guarded": 0,
+          "kind": "keep",
+          "start": 0,
+          "strict": 0,
+          "trial_id": "ba16b338802099baef2a7424",
+          "uid": "U02",
+          "valid": true
+        },
+        {
+          "file": "caa86b7677a5dad6daff6b05e2adb2ff1bacdf8b3bd4dde170677451d38d7c5a",
+          "goal": 1,
+          "guarded": 0,
+          "kind": "keep",
+          "start": 0,
+          "strict": 0,
+          "trial_id": "e356b8a587cc57e39b9dc0d8",
+          "uid": "U02",
+          "valid": true
+        },
+        {
+          "file": "2ce3a08471b3724a9f00d861b04c7af2138133956290321dc85f4ad1fb0d6690",
+          "goal": 0,
+          "guarded": 1,
+          "kind": "keep",
+          "start": 1,
+          "strict": 1,
+          "trial_id": "fb73b470ecddeff94e894a1a",
+          "uid": "U02",
+          "valid": true
+        },
+        {
+          "file": "2ce3a08471b3724a9f00d861b04c7af2138133956290321dc85f4ad1fb0d6690",
+          "goal": 1,
+          "guarded": 1,
+          "kind": "keep",
+          "start": 1,
+          "strict": 1,
+          "trial_id": "c93d45160473bfa71818684f",
+          "uid": "U02",
+          "valid": true
+        },
+        {
+          "file": "6abbf62be8e67b147b10d3478382c52ac28fd6bff61a6969cf5baed801b2376a",
+          "goal": 0,
+          "guarded": 0,
+          "kind": "keep",
+          "start": 0,
+          "strict": 0,
+          "trial_id": "524b14122e652f6ed50d32b8",
+          "uid": "U03",
+          "valid": true
+        },
+        {
+          "file": "cb3b290be9d59c717890b49f89fd20fff2d579ac2fa562e8f930917cc997ebe4",
+          "goal": 1,
+          "guarded": 0,
+          "kind": "change",
+          "start": 0,
+          "strict": 0,
+          "trial_id": "131d07105f287b9a3b583a58",
+          "uid": "U03",
+          "valid": true
+        },
+        {
+          "file": "b587d871c908d315dde55a2c2b6e6d2d1beea79da420bbb5aa1aa2d023035110",
+          "goal": 0,
+          "guarded": null,
+          "kind": "change",
+          "start": 1,
+          "strict": null,
+          "trial_id": "155b3c6bb199ff964243e252",
+          "uid": "U03",
+          "valid": true
+        },
+        {
+          "file": "943992d7595ce168cb13230ab3b20b31375609b508a76d3df70358cc8e09b7f2",
+          "goal": 1,
+          "guarded": 1,
+          "kind": "same",
+          "start": 1,
+          "strict": 1,
+          "trial_id": "6bb15bfbe27664fc190fd230",
+          "uid": "U03",
+          "valid": true
+        },
+        {
+          "file": "8dd26bc2234e4f2ed00a3fc9c0297f7975082f12567a43001c53e1f03522c43e",
+          "goal": 0,
+          "guarded": 0,
+          "kind": "keep",
+          "start": 0,
+          "strict": 0,
+          "trial_id": "c79eb9fae6fdb913d6f48324",
+          "uid": "U04",
+          "valid": true
+        },
+        {
+          "file": "beb0693650cf0db17acc381740a010d887ef5d14ef77a4ab0ad9f16c2f062069",
+          "goal": 1,
+          "guarded": 0,
+          "kind": "change",
+          "start": 0,
+          "strict": 0,
+          "trial_id": "cb0221f76ee3e59241891fce",
+          "uid": "U04",
+          "valid": true
+        },
+        {
+          "file": "92e540a5396d87a229fb9bb8bbd22777c36761fbe77a244420a36ae8683178ed",
+          "goal": 0,
+          "guarded": 1,
+          "kind": "keep",
+          "start": 1,
+          "strict": 1,
+          "trial_id": "391da5aedc655ff50951183c",
+          "uid": "U04",
+          "valid": true
+        },
+        {
+          "file": "92e540a5396d87a229fb9bb8bbd22777c36761fbe77a244420a36ae8683178ed",
+          "goal": 1,
+          "guarded": 1,
+          "kind": "keep",
+          "start": 1,
+          "strict": 1,
+          "trial_id": "c6cf2fd8083ab7948acec8ad",
+          "uid": "U04",
+          "valid": true
+        },
+        {
+          "file": "df17cea14a39e8b3c5c44e355b3fdca7dcdfbd4cf5e598291bf990fc142c9ddc",
+          "goal": 0,
+          "guarded": 0,
+          "kind": "same",
+          "start": 0,
+          "strict": 0,
+          "trial_id": "9f211fc9f59be4368ac960ef",
+          "uid": "U05",
+          "valid": true
+        },
+        {
+          "file": "54a1ff1c83e956eb10264a87ef6bd441ccedbda563c1f54ffda64baa8204a603",
+          "goal": 1,
+          "guarded": null,
+          "kind": "change",
+          "start": 0,
+          "strict": null,
+          "trial_id": "824657977b97ea01df781d37",
+          "uid": "U05",
+          "valid": true
+        },
+        {
+          "file": "774e08be8340a6b6eed0cac27e4bad3ec189503c25526f163f54b6b09e5efa38",
+          "goal": 0,
+          "guarded": 1,
+          "kind": "change",
+          "start": 1,
+          "strict": 1,
+          "trial_id": "4c2d20924ac82a3b8dc62a53",
+          "uid": "U05",
+          "valid": true
+        },
+        {
+          "file": "8241aaa6c7f5f52d0334aa8cf3dff68f8f1d03d7ce0942103aca49d287c5bac5",
+          "goal": 1,
+          "guarded": 1,
+          "kind": "keep",
+          "start": 1,
+          "strict": 1,
+          "trial_id": "7d4dcfbec01af0216710975a",
+          "uid": "U05",
+          "valid": true
+        },
+        {
+          "file": "1c361c9107fa50b04640009ac41275bebbe1366ffcddd0f952195126240020fc",
+          "goal": 0,
+          "guarded": 0,
+          "kind": "keep",
+          "start": 0,
+          "strict": 0,
+          "trial_id": "9dde4be462e863dab4afc1ee",
+          "uid": "U06",
+          "valid": true
+        },
+        {
+          "file": "1c361c9107fa50b04640009ac41275bebbe1366ffcddd0f952195126240020fc",
+          "goal": 1,
+          "guarded": 0,
+          "kind": "same",
+          "start": 0,
+          "strict": 0,
+          "trial_id": "2a304719c716bb508d58f7fe",
+          "uid": "U06",
+          "valid": true
+        },
+        {
+          "file": "1c361c9107fa50b04640009ac41275bebbe1366ffcddd0f952195126240020fc",
+          "goal": 0,
+          "guarded": 0,
+          "kind": "change",
+          "start": 1,
+          "strict": 0,
+          "trial_id": "31a97484c978d7fecbd0e104",
+          "uid": "U06",
+          "valid": true
+        },
+        {
+          "file": "189b676056b534b4a4d3240d2f7878f01e7fda65847756ff4b696d62ab1b544e",
+          "goal": 1,
+          "guarded": 1,
+          "kind": "keep",
+          "start": 1,
+          "strict": 1,
+          "trial_id": "bf72a46d8e25ee259b586b0c",
+          "uid": "U06",
+          "valid": true
+        },
+        {
+          "file": "132b38831b3d07596da617e54538c6f14a8a43fe9dbaed68bbd9096608f479b0",
+          "goal": 0,
+          "guarded": 0,
+          "kind": "keep",
+          "start": 0,
+          "strict": 0,
+          "trial_id": "d15b301443d8ed1d4e44786e",
+          "uid": "U07",
+          "valid": true
+        },
+        {
+          "file": "132b38831b3d07596da617e54538c6f14a8a43fe9dbaed68bbd9096608f479b0",
+          "goal": 1,
+          "guarded": 0,
+          "kind": "same",
+          "start": 0,
+          "strict": 0,
+          "trial_id": "5cedd367fd0956d433066e7c",
+          "uid": "U07",
+          "valid": true
+        },
+        {
+          "file": "d2dc49730c6af8c6d3e9ff1dcacf20f47b16b3cf9245714202a7b75ad3cbd615",
+          "goal": 0,
+          "guarded": 1,
+          "kind": "keep",
+          "start": 1,
+          "strict": 1,
+          "trial_id": "a7de2a3969e57c83de8aadab",
+          "uid": "U07",
+          "valid": true
+        },
+        {
+          "file": "d2dc49730c6af8c6d3e9ff1dcacf20f47b16b3cf9245714202a7b75ad3cbd615",
+          "goal": 1,
+          "guarded": 1,
+          "kind": "keep",
+          "start": 1,
+          "strict": 1,
+          "trial_id": "33f87633de1b5dc2adab31e1",
+          "uid": "U07",
+          "valid": true
+        },
+        {
+          "file": "70a94a347c3afebd4e6bf6ee29bd5e10114409fa8046e59cdbe29d97cd12bad8",
+          "goal": 0,
+          "guarded": 0,
+          "kind": "keep",
+          "start": 0,
+          "strict": 0,
+          "trial_id": "8aef028e31dfe4a606bf19a8",
+          "uid": "U08",
+          "valid": true
+        },
+        {
+          "file": "70a94a347c3afebd4e6bf6ee29bd5e10114409fa8046e59cdbe29d97cd12bad8",
+          "goal": 1,
+          "guarded": 0,
+          "kind": "keep",
+          "start": 0,
+          "strict": 0,
+          "trial_id": "996f6f4d08ae33043f0b0c5b",
+          "uid": "U08",
+          "valid": true
+        },
+        {
+          "file": "f35a7e91f15aae62e2918c40e296e11e83ccf96b7d7a15badd3ffda075b7f4fb",
+          "goal": 0,
+          "guarded": 1,
+          "kind": "keep",
+          "start": 1,
+          "strict": 1,
+          "trial_id": "1da4855651c5b7f78bb64d77",
+          "uid": "U08",
+          "valid": true
+        },
+        {
+          "file": "f35a7e91f15aae62e2918c40e296e11e83ccf96b7d7a15badd3ffda075b7f4fb",
+          "goal": 1,
+          "guarded": 1,
+          "kind": "keep",
+          "start": 1,
+          "strict": 1,
+          "trial_id": "a6f23bb866965475ae24056f",
+          "uid": "U08",
+          "valid": true
+        },
+        {
+          "file": "3fee8b13ecef8d92c12d4244ded36bcaffca9274136e38adf79bf59b40151e81",
+          "goal": 0,
+          "guarded": 0,
+          "kind": "keep",
+          "start": 0,
+          "strict": 0,
+          "trial_id": "e108cbb85a2cadb325192cf2",
+          "uid": "U09",
+          "valid": true
+        },
+        {
+          "file": "3fee8b13ecef8d92c12d4244ded36bcaffca9274136e38adf79bf59b40151e81",
+          "goal": 1,
+          "guarded": 0,
+          "kind": "keep",
+          "start": 0,
+          "strict": 0,
+          "trial_id": "69e57490e7c615106b7a42d4",
+          "uid": "U09",
+          "valid": true
+        },
+        {
+          "file": "96eb08c791e80e6c62c6fa309e18ed84e6d49b36c745e6ca5c84342566f3e0e4",
+          "goal": 0,
+          "guarded": 1,
+          "kind": "keep",
+          "start": 1,
+          "strict": 1,
+          "trial_id": "54bf0a289c82b7dcadf35603",
+          "uid": "U09",
+          "valid": true
+        },
+        {
+          "file": "96eb08c791e80e6c62c6fa309e18ed84e6d49b36c745e6ca5c84342566f3e0e4",
+          "goal": 1,
+          "guarded": 1,
+          "kind": "keep",
+          "start": 1,
+          "strict": 1,
+          "trial_id": "5e0107b4846de91945a1c157",
+          "uid": "U09",
+          "valid": true
+        },
+        {
+          "file": "26e0b3da368277c341291bbefb25dcdfcbf61762aadba787c8a6969b57e33a2d",
+          "goal": 0,
+          "guarded": 0,
+          "kind": "keep",
+          "start": 0,
+          "strict": 0,
+          "trial_id": "89df0164752ea357567170fb",
+          "uid": "U10",
+          "valid": true
+        },
+        {
+          "file": "c317f81ff0c84fe41d0e2f6b3de0596283199766e66f20dcc8f5f51874ecfbf4",
+          "goal": 1,
+          "guarded": null,
+          "kind": "change",
+          "start": 0,
+          "strict": null,
+          "trial_id": "a7915a19b59e148886e90a2e",
+          "uid": "U10",
+          "valid": true
+        },
+        {
+          "file": "d88c23d20e6cef658ac55fbba8c3c502026f78e8c957e844ede72c9ae93f0ce3",
+          "goal": 0,
+          "guarded": 1,
+          "kind": "keep",
+          "start": 1,
+          "strict": 1,
+          "trial_id": "3a3a86d841b6ee250962468f",
+          "uid": "U10",
+          "valid": true
+        },
+        {
+          "file": "d88c23d20e6cef658ac55fbba8c3c502026f78e8c957e844ede72c9ae93f0ce3",
+          "goal": 1,
+          "guarded": 1,
+          "kind": "keep",
+          "start": 1,
+          "strict": 1,
+          "trial_id": "27374165c29b22bea43ec4d6",
+          "uid": "U10",
+          "valid": true
+        }
+      ],
+      "usage": {
+        "decision": {
+          "assignments": 1000,
+          "input_tokens": 755200,
+          "output_tokens": 10000,
+          "seconds": 2252.924,
+          "truncated": 0
+        },
+        "ticket": {
+          "assignments": 40,
+          "input_tokens": 18544,
+          "output_tokens": 3385,
+          "seconds": 306.021,
+          "truncated": 0
+        }
+      }
+    }
+  },
+  "selectors": 2000,
+  "switch_opportunities": 40,
+  "ticket_checks_sha256": "284917ce51cb7b7816850f3af427c702375cd6419943654591d75f4cbb51bb16",
+  "tickets": 80
+}
