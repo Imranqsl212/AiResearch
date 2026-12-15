@@ -4,6 +4,7 @@ import json
 from pathlib import Path
 
 from . import catalog, crosswalk
+from .browser import reader
 from ..record import ROOT, check
 from ..consistency_edit.trace import read, same
 
@@ -12,6 +13,7 @@ HERE = Path(__file__).resolve().parent
 
 def markdown(rows):
     lines = ["# From a headline to the observed records",
+             "[Open the searchable offline register](index.html) to filter by claim text, evidence type, table or figure.",
              "Each entry specifies the sample, counting unit, scope and the command that checks the source. "
              "Run commands from the checkout or extracted review root. The [machine-readable catalog](ledger.json) "
              "includes a SHA-256 digest of each referenced JSON value after canonical serialization. "
@@ -43,7 +45,8 @@ def main():
     rows = catalog()
     index = read((ROOT/"article/index.json").read_bytes())
     same(crosswalk(index["order"],rows),index["claims"],"display map")
-    outputs = {"ledger.json":json.dumps(rows,indent=2,sort_keys=True,ensure_ascii=False,allow_nan=False)+"\n",
+    outputs = {"index.html":reader(rows,index["order"]),
+               "ledger.json":json.dumps(rows,indent=2,sort_keys=True,ensure_ascii=False,allow_nan=False)+"\n",
                "README.md":markdown(rows)}
     for name,s in outputs.items():
         path = HERE/name

@@ -22,7 +22,7 @@ The offline path needs no service account, network, package installation or mode
 
 The [full collection index](paper/astra_next/disposition/series.md) explains which results require both profiles to close. The [trace calculator](paper/astra_next/observability/README.md) covers executions that leave the program unidentified. The [tag experiment](paper/astra_next/identity/README.md) alters only one character in each matched pair.
 
-Use the [research guide](paper/astra_next/README.md) to choose an experiment or run a new model. Start with the [claim register](paper/astra_next/claims/README.md) for denominators, limits, commands and exact data keys.
+Use the [research guide](paper/astra_next/README.md) to choose an experiment or run a new model. Search the [claim register](paper/astra_next/claims/index.html) for denominators, limits, commands and exact data keys.
 
 - [Small pilot table](paper/astra_next/central/README.md) rebuilds the results from grades. The [release exercise](paper/astra_next/demo/versions.html) compares the value of more code execution with a direct client answer.
 - [Table sources, captions and cells](paper/astra_next/article/index.json) identify tables by meaning. [Rendering instructions](paper/astra_next/article/README.md) cover the separate dependency stack.

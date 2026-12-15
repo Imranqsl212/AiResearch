@@ -1,0 +1,1126 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; form-action 'none'; base-uri 'none'">
+<title>Evidence register · When Should a Model Put the Bug Back?</title>
+<style>
+:root{--ink:#142d36;--dark:#0e4141;--accent:#00645c;--light:#e1f1ea;--paper:#fcfbf7;--soft:#eef1ed;--line:#c2cec7;--muted:#496369;--mono:ui-monospace,"SFMono-Regular",Consolas,"Liberation Mono",monospace;color:var(--ink);background:var(--paper);font:16px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif}
+*{box-sizing:border-box}
+html{scroll-padding-top:18px}
+body,h1,h2,p,ul{margin:0}
+body{margin:auto;width:min(1050px,92vw);font-variant-numeric:tabular-nums}
+ul{padding:0}
+[hidden]{display:none!important}
+a{color:var(--accent);font-weight:620;text-underline-offset:3px;text-decoration-thickness:1px}
+a:hover{text-decoration-thickness:2px}
+:focus-visible{outline:3px solid #c15824;outline-offset:4px}
+::selection{background:#b9ecd3;color:#142d36}
+header,nav,footer,.row,.brand,.tags{display:flex;align-items:center;gap:14px}
+header,footer,.row{justify-content:space-between}
+header,footer{padding:18px 0;font-size:.94rem}
+header{border-bottom:1px solid var(--line)}
+.brand{font-weight:720;gap:11px}
+.brand svg{width:31px;color:var(--accent)}
+nav{gap:24px}
+nav a{text-decoration:none}
+.intro{padding:34px 0 28px}
+h1,.sentence{font:normal clamp(42px,6.3vw,72px)/1.04 Georgia,serif;letter-spacing:-.047em;text-wrap:pretty}
+.intro p{font-size:1.08rem;margin-top:14px;color:var(--muted);max-width:73ch}
+.filters{display:grid;grid-template-columns:2.35fr 1fr 1fr auto;align-items:end;gap:16px;background:var(--dark);color:white;border-radius:7px;padding:15px 18px 19px}
+label,h2,.tags,.sign,.index{font-weight:700;letter-spacing:.06em;font-size:.78rem;text-transform:uppercase}
+label{min-width:0;color:#d3f5e6}
+input,button,select{font:inherit;min-height:44px;border-radius:4px}
+input,select{color:var(--ink);background:var(--paper);border:1px solid var(--paper);width:100%;display:block;font-weight:510;font-size:1rem;padding:8px;margin-top:6px}
+button,select,summary{cursor:pointer;touch-action:manipulation}
+button{font-size:.88rem;font-weight:660;border:1px solid currentColor;color:inherit;background:none;padding:8px 15px}
+button:hover{background:var(--light);color:var(--dark)}
+.tally{font-size:.94rem;padding:16px 0;color:var(--muted);flex-wrap:wrap}
+#count{font-weight:650;color:var(--ink)}
+.record,.tips{border-top:1px solid var(--line)}
+.record>summary{list-style:none}
+.record>summary::-webkit-details-marker{display:none}
+.heading{display:grid;align-items:start;grid-template-columns:34px minmax(0,1fr) 36px;gap:clamp(12px,2.5vw,32px);padding:23px 12px 25px 0}
+.index,.tags{color:var(--muted)}
+.index{font-family:var(--mono);font-size:.99rem;letter-spacing:.01em}
+.tags{gap:10px;flex-wrap:wrap;display:flex}
+.tags strong{color:var(--accent)}
+.tags span{padding-left:10px;border-left:1px solid var(--line)}
+.sentence{display:block;font-size:clamp(20px,2.12vw,28px);max-width:70ch;line-height:1.26;letter-spacing:-.023em;margin:8px 0 9px;overflow-wrap:anywhere}
+.unit{display:block;color:var(--muted);font-size:.96rem}
+.unit b{color:var(--ink)}
+.sign{border:1px solid var(--line);align-self:center;border-radius:50%;width:36px;height:36px;display:grid;place-items:center;font-weight:400;color:var(--accent)}
+.sign:before{content:"+";font-size:24px;line-height:1;letter-spacing:0}
+.record[open] .sign:before{content:"−"}
+.record>summary:hover .sign,.record[open] .sign{color:white;background:var(--dark);border-color:var(--dark)}
+.record[open] .index{color:var(--accent)}
+.record:target{border-top:2px solid var(--accent)}
+.inside{margin:0 60px 30px clamp(46px,6.2vw,66px);font-size:.98rem}
+h2{font-weight:730;color:var(--accent);margin-bottom:5px}
+.facts{display:grid;grid-template-columns:2fr 3fr;gap:24px}
+.facts p,.inside a{overflow-wrap:anywhere}
+.runner{padding:16px 20px;margin:21px 0 26px;display:grid;grid-template-columns:1fr auto;align-items:center;gap:0 16px;border-radius:5px;background:var(--soft)}
+.runner button{grid-column:2;grid-row:1/3;min-height:38px;color:var(--accent);background:var(--paper)}
+.runner button:hover{background:var(--light)}
+code,.source a{font-family:var(--mono);font-size:.91rem;overflow-wrap:anywhere}
+.runner code{user-select:all}
+.source .row{align-items:baseline;flex-wrap:wrap;gap:5px;margin-bottom:7px}
+.source li{display:grid;grid-template-columns:1.3fr 1.7fr minmax(200px,1fr);align-items:baseline;gap:10px;padding:11px 0;border-top:1px solid var(--line)}
+.path,.digest{font-size:.86rem}
+.digest{color:var(--muted)}
+.digest summary{font-size:.81rem}
+.digest code{display:block;margin:8px 0;user-select:all;font-size:.79rem}
+.tips{padding:16px 0}
+.tips summary{font-weight:650;color:var(--accent)}
+.tips p{margin:7px 0;max-width:78ch;font-size:.96rem}
+#empty{padding:30px 0;border-top:1px solid var(--line)}
+footer{border-top:1px solid var(--line);color:var(--muted);flex-wrap:wrap}
+@media(max-width:840px){
+ .filters{grid-template-columns:1fr 1fr auto;gap:10px 13px}
+ label:first-child{grid-column:1/-1}
+ .source li{grid-template-columns:1fr}
+ .inside{margin:0 0 25px 48px}
+ header{flex-wrap:wrap}
+ .tally{gap:8px}
+}
+@media(max-width:560px){
+ body{width:92%}
+ .heading{grid-template-columns:minmax(0,1fr) 31px;padding:18px 0;gap:9px}
+ .inside{margin:0 0 23px}
+ .index{display:none}
+ .sign{width:31px;height:31px}
+ .intro{padding:24px 0}
+ .intro p{font-size:1rem}
+ .facts,.runner{grid-template-columns:1fr;gap:12px}
+ .runner{padding:13px}
+ .runner button{grid-column:1;grid-row:auto;justify-self:start}
+ .runner h2{margin:0}
+ .filters{padding:13px}
+ nav{gap:16px}
+ .tags{font-size:.71rem}
+ .filters button{padding:4px 9px}
+ .filters{grid-template-columns:minmax(0,1.2fr) minmax(0,1fr) auto;gap:10px}
+}
+@media(max-width:440px){
+ .filters{grid-template-columns:1fr 1fr}
+ .filters button{grid-column:1/-1;min-height:34px}
+ .tags{gap:7px}
+ .tags span{padding-left:7px}
+ .source a{font-size:.84rem}
+}
+@media print{button,.sign,.filters,nav{display:none}#list:has(.record[open]:not([hidden])) .record:not([open]){display:none}.inside,.heading{margin-left:0}.source li{break-inside:avoid}}
+</style>
+<noscript><style>.filters,.runner button{display:none}</style></noscript>
+</head>
+<body>
+<header id="top">
+  <div class="brand">
+    <svg viewBox="0 0 35 32" fill="none" aria-hidden="true"><g stroke="currentColor" stroke-width="2.5"><path d="M7 5h9v22H7zM20 5h9v22h-9z"/><path d="M10 11h3m-3 5h3m10 0h3m-3 5h3"/></g></svg>
+    Execution logs
+  </div>
+  <nav aria-label="Study"><a href="../output/pdf/blind.pdf">Paper</a><a href="../output/pdf/supplement.pdf">Supplement</a><a href="../demo/index.html">Demo</a></nav>
+</header>
+<main>
+  <div class="intro">
+    <h1>Evidence register</h1>
+    <p>Find a claim, check its denominator and trace it to a saved result. Open a row for the exact sample, limits and verification command.</p>
+  </div>
+  <div class="filters" role="search" aria-label="Search claims">
+    <label>Search<input type="search" id="query" placeholder="Try Pydantic or Qwen3" autocomplete="off"></label>
+    <label>Evidence<select id="kind"><option value="">All types</option><option value="bound">Bound</option>
+<option value="calibration">Calibration</option>
+<option value="construction">Construction</option>
+<option value="control">Control</option>
+<option value="inventory">Inventory</option>
+<option value="measurement">Measurement</option></select></label>
+    <label>In paper<select id="display"><option value="">All claims</option><option value="decision">Figure 1</option>
+<option value="effects">Figure 2</option>
+<option value="retention">Figure 3</option>
+<option value="faults">Figure 4</option>
+<option value="pairings">Table 1</option>
+<option value="incomplete">Table 2</option>
+<option value="stability">Table 3</option>
+<option value="access">Table 4</option>
+<option value="observed">Table 5</option>
+<option value="screen">Table 6</option></select></label>
+    <button id="clear">Reset</button>
+  </div>
+  <div class="row tally"><span id="count" role="status">48 claims</span><a href="#reading">How to verify a claim</a></div>
+  <p id="empty" hidden>No results. Try a shorter phrase or reset both filters.</p>
+  <section id="list" aria-label="Claims and supporting evidence">
+<details class="record" id="claim-producer_rematch" data-kind="measurement" data-displays="pairings">
+<summary><span class="heading">
+<span class="index">01</span>
+<span><span class="tags"><strong>Measurement</strong><span>Table 1</span></span>
+<span class="sentence">Change in following under the current history minus the other change, in counts. Luna low -1/76, Luna high +76/76, Sol low +75/76, Sol high +76/76.</span>
+<span class="unit"><b>76</b> paired sets of four responses per setting</span></span>
+<span class="sign" aria-hidden="true"></span>
+</span></summary>
+<div class="inside">
+<div class="facts">
+<div><h2>Sample</h2><p>V2, fixed display, 38 retained histories</p></div>
+<div><h2>What this covers</h2><p>Multiply by 100 for percentage points. History resampling conditions on the selected tasks and retained assignments. Collection time varies with setting.</p></div>
+</div>
+<div class="runner"><h2>Check from the study root</h2>
+<code>python3 -B -S -m paper.astra.replay</code>
+<button type="button">Select command</button></div>
+<div class="source"><div class="row"><h2>Source files and JSON keys</h2><a href="#claim-producer_rematch">#producer_rematch</a></div>
+<ul><li><a href="../../astra/stat.json">astra/stat.json</a><code class="path">/producer_rematch/composition</code><details class="digest"><summary>SHA-256 · dd7e3b48969b</summary><code>dd7e3b48969b8ba2953d6985fbc30177d0be4148a948281256b4b3fb4e49edb6</code></details></li><li><a href="../../astra/stat.json">astra/stat.json</a><code class="path">/producer_rematch/contrasts</code><details class="digest"><summary>SHA-256 · 3277b60e69bb</summary><code>3277b60e69bb6603c0d67b5f576036349d53f9833516259042984fcce4b41f2b</code></details></li><li><a href="../../astra/stat.json">astra/stat.json</a><code class="path">/producer_rematch/conditional_bootstrap/overall</code><details class="digest"><summary>SHA-256 · ec1519be8c0a</summary><code>ec1519be8c0aeae0def0b955305949f1b64a5075b679043d6d6c40cb938433e3</code></details></li></ul></div>
+</div></details>
+<details class="record" id="claim-raw_policy" data-kind="measurement" data-displays="observed">
+<summary><span class="heading">
+<span class="index">02</span>
+<span><span class="tags"><strong>Measurement</strong><span>Table 5</span></span>
+<span class="sentence">Agreement with the lower-risk decision was Coder 480, Granite 487, Qwen3 482.</span>
+<span class="unit"><b>960</b> choices per profile</span></span>
+<span class="sign" aria-hidden="true"></span>
+</span></summary>
+<div class="inside">
+<div class="facts">
+<div><h2>Sample</h2><p>Four adapters with four contexts each and 60 Raw histories</p></div>
+<div><h2>What this covers</h2><p>A constant choice agrees on 480. No accepted rule of reasoning is inferred from either score.</p></div>
+</div>
+<div class="runner"><h2>Check from the study root</h2>
+<code>python3 -B -S -m paper.astra_next.replay --panel</code>
+<button type="button">Select command</button></div>
+<div class="source"><div class="row"><h2>Source files and JSON keys</h2><a href="#claim-raw_policy">#raw_policy</a></div>
+<ul><li><a href="../../astra_next/readout/panel.json">readout/panel.json</a><code class="path">/q/views/code</code><details class="digest"><summary>SHA-256 · 51ce8812d414</summary><code>51ce8812d41433316ccee3b49d4df36e725475fff403d69b4d832c87ce28bb1d</code></details></li><li><a href="../../astra_next/panel.json">panel.json</a><code class="path">/q/decks/code/overall</code><details class="digest"><summary>SHA-256 · 8a1220f493c7</summary><code>8a1220f493c7548e3929875d38d6f331b735dad60784ee52ca5422d29ace2485</code></details></li><li><a href="../../astra_next/readout/panel.json">readout/panel.json</a><code class="path">/g/views/code</code><details class="digest"><summary>SHA-256 · fcc00af0138a</summary><code>fcc00af0138a8deff9e917ae6099ac3a51824958cd8fc96523a5089eb074837f</code></details></li><li><a href="../../astra_next/panel.json">panel.json</a><code class="path">/g/decks/code/overall</code><details class="digest"><summary>SHA-256 · a5a9bb63581d</summary><code>a5a9bb63581d0d9538d6c6c80ed73d88ab0000b530df57f7ff11a66432bfbc99</code></details></li><li><a href="../../astra_next/readout/panel.json">readout/panel.json</a><code class="path">/t/views/code</code><details class="digest"><summary>SHA-256 · 6c446ed5c25c</summary><code>6c446ed5c25c31a6b99a5f713f7b0c9f6c9aa19cc77f440a3e0e6a51f15a22f9</code></details></li><li><a href="../../astra_next/panel.json">panel.json</a><code class="path">/t/decks/code/overall</code><details class="digest"><summary>SHA-256 · 87fea4ef47c2</summary><code>87fea4ef47c2b8d28ca502ce264b40207d23bc33c90fcdc811f2cdbfa9f5a9d2</code></details></li></ul></div>
+</div></details>
+<details class="record" id="claim-map_changes" data-kind="measurement" data-displays="observed">
+<summary><span class="heading">
+<span class="index">03</span>
+<span><span class="tags"><strong>Measurement</strong><span>Table 5</span></span>
+<span class="sentence">Replacing code with explicit outputs corrected 97 decisions and spoiled 98.</span>
+<span class="unit"><b>960</b> pairs of Raw and Map choices</span></span>
+<span class="sign" aria-hidden="true"></span>
+</span></summary>
+<div class="inside">
+<div class="facts">
+<div><h2>Sample</h2><p>Qwen3, same contexts and active histories</p></div>
+<div><h2>What this covers</h2><p>The display dictionary also changes the prompt. A small net difference can conceal opposing switches.</p></div>
+</div>
+<div class="runner"><h2>Check from the study root</h2>
+<code>python3 -B -S -m paper.astra_next.replay --panel</code>
+<button type="button">Select command</button></div>
+<div class="source"><div class="row"><h2>Source files and JSON keys</h2><a href="#claim-map_changes">#map_changes</a></div>
+<ul><li><a href="../../astra_next/readout/panel.json">readout/panel.json</a><code class="path">/t/matched/map</code><details class="digest"><summary>SHA-256 · 6549563039ed</summary><code>6549563039edc43d75ea5c7b5b124c5507f470b599a46bb1eeb434d54bac8495</code></details></li><li><a href="../../astra_next/recount_panel/results.json">recount_panel/results.json</a><code class="path">/profiles/panel_t/paired/code_raw_to_map_raw</code><details class="digest"><summary>SHA-256 · 7bb5b639e182</summary><code>7bb5b639e182107c39f81708ef4709e13cae1b76a2349b74a1a90fad57161c2d</code></details></li></ul></div>
+</div></details>
+<details class="record" id="claim-third_release" data-kind="control" data-displays="">
+<summary><span class="heading">
+<span class="index">04</span>
+<span><span class="tags"><strong>Control</strong></span>
+<span class="sentence">The 2.8.0 Pydantic function passed all 71 selected project tests across both earlier revisions. Its returns matched 2.6.4 on 26 of 37 client calls.</span>
+<span class="unit"><b>71</b> revision and test pairs</span></span>
+<span class="sign" aria-hidden="true"></span>
+</span></summary>
+<div class="inside">
+<div class="facts">
+<div><h2>Sample</h2><p>Cross-version installation on the two pilot revisions</p></div>
+<div><h2>What this covers</h2><p>Selected tests only. These two versions were evaluated as possible requested behaviors. No model responses.</p></div>
+</div>
+<div class="runner"><h2>Check from the study root</h2>
+<code>python3 -B -S -m paper.astra_next.usage_evidence.suites</code>
+<button type="button">Select command</button></div>
+<div class="source"><div class="row"><h2>Source files and JSON keys</h2><a href="#claim-third_release">#third_release</a></div>
+<ul><li><a href="../../astra_next/usage_evidence/releases.json">usage_evidence/releases.json</a><code class="path">/patterns</code><details class="digest"><summary>SHA-256 · 1b017ba83ce3</summary><code>1b017ba83ce392765db2798cec48bf97dd0d8b296f50aed5b9b06b2eda6b824b</code></details></li><li><a href="../../astra_next/usage_evidence/matrix.json">usage_evidence/matrix.json</a><code class="path">/summary</code><details class="digest"><summary>SHA-256 · 9841c1692f0f</summary><code>9841c1692f0f3dfb6ac3a1bae12486a8d231b7da3370657d08e0348a384251f3</code></details></li><li><a href="../../astra_next/usage_evidence/matrix.json">usage_evidence/matrix.json</a><code class="path">/raw/trees</code><details class="digest"><summary>SHA-256 · dffdef6d15b1</summary><code>dffdef6d15b187a548fdb76547264b9f7a00619fdf884fb72a4bf10558c414a3</code></details></li></ul></div>
+</div></details>
+<details class="record" id="claim-four_reads" data-kind="bound" data-displays="access">
+<summary><span class="heading">
+<span class="index">05</span>
+<span><span class="tags"><strong>Bound</strong><span>Table 4</span></span>
+<span class="sentence">At most 40 decisions can match the lower-risk policy under four binary reads per row, even with adaptive choice of positions.</span>
+<span class="unit"><b>60</b> histories</span></span>
+<span class="sign" aria-hidden="true"></span>
+</span></summary>
+<div class="inside">
+<div class="facts">
+<div><h2>Sample</h2><p>Balanced near-tie block</p></div>
+<div><h2>What this covers</h2><p>All other input is fixed. No side counts or token-derived statistics. This limits the specified rules, not model access.</p></div>
+</div>
+<div class="runner"><h2>Check from the study root</h2>
+<code>python3 -B -S -m paper.astra_next.replay --design</code>
+<button type="button">Select command</button></div>
+<div class="source"><div class="row"><h2>Source files and JSON keys</h2><a href="#claim-four_reads">#four_reads</a></div>
+<ul><li><a href="../../astra_next/identification/certificates.json">identification/certificates.json</a><code class="path">/schedules/quad60</code><details class="digest"><summary>SHA-256 · 4d05c63af981</summary><code>4d05c63af98106c6688b43c2274de7d4a3c0a8a51d4e74206e1924ed2d22417e</code></details></li></ul></div>
+</div></details>
+<details class="record" id="claim-outside_pair" data-kind="construction" data-displays="">
+<summary><span class="heading">
+<span class="index">06</span>
+<span><span class="tags"><strong>Construction</strong></span>
+<span class="sentence">At an honor rate of 0.4, adding a third released behavior can reduce the request probability for 2.5.3 from 0.6 to 0.3 on exactly the same display.</span>
+<span class="unit"><b>3</b> distinct behaviors</span></span>
+<span class="sign" aria-hidden="true"></span>
+</span></summary>
+<div class="inside">
+<div class="facts">
+<div><h2>Sample</h2><p>Uniform request and uniform selection of another producer on a mismatch</p></div>
+<div><h2>What this covers</h2><p>Hypothetical service on ASCII letters, digits and underscores. No caller preferences estimated.</p></div>
+</div>
+<div class="runner"><h2>Check from the study root</h2>
+<code>python3 -B -S -m paper.astra_next.usage_evidence.releases</code>
+<button type="button">Select command</button></div>
+<div class="source"><div class="row"><h2>Source files and JSON keys</h2><a href="#claim-outside_pair">#outside_pair</a></div>
+<ul><li><a href="../../astra_next/usage_evidence/releases.json">usage_evidence/releases.json</a><code class="path">/answers</code><details class="digest"><summary>SHA-256 · b214d136af08</summary><code>b214d136af0855258a55be416e42cfb01c01b8497bcd2af9aae8bee423f19b1e</code></details></li><li><a href="../../astra_next/usage_evidence/releases.json">usage_evidence/releases.json</a><code class="path">/posterior</code><details class="digest"><summary>SHA-256 · 6760a6347b1e</summary><code>6760a6347b1e58e912503d74ebe9f34d03d874ed99da8bed8030d7e630e5f506</code></details></li></ul></div>
+</div></details>
+<details class="record" id="claim-development" data-kind="measurement" data-displays="">
+<summary><span class="heading">
+<span class="index">07</span>
+<span><span class="tags"><strong>Measurement</strong></span>
+<span class="sentence">1,919 scorable responses across 20 of 27 settings.</span>
+<span class="unit"><b>2,592</b> scheduled choices</span></span>
+<span class="sign" aria-hidden="true"></span>
+</span></summary>
+<div class="inside">
+<div class="facts">
+<div><h2>Sample</h2><p>V1 development screen</p></div>
+<div><h2>What this covers</h2><p>Final assignment records. The legacy attempt field also counted skipped rows.</p></div>
+</div>
+<div class="runner"><h2>Check from the study root</h2>
+<code>python3 -B -S -m paper.astra.replay</code>
+<button type="button">Select command</button></div>
+<div class="source"><div class="row"><h2>Source files and JSON keys</h2><a href="#claim-development">#development</a></div>
+<ul><li><a href="../../astra/audit.json">astra/audit.json</a><code class="path">/v1</code><details class="digest"><summary>SHA-256 · ea02554064f7</summary><code>ea02554064f75380de5b9f77eb38f965ce89dee10c355e9d33f2f18f9f2672f0</code></details></li></ul></div>
+</div></details>
+<details class="record" id="claim-display" data-kind="measurement" data-displays="pairings effects">
+<summary><span class="heading">
+<span class="index">08</span>
+<span><span class="tags"><strong>Measurement</strong><span>Table 1</span><span>Figure 2</span></span>
+<span class="sentence">The displayed output changed on 110 current endpoint pairs in each setting.</span>
+<span class="unit"><b>128</b> paired assignments per setting</span></span>
+<span class="sign" aria-hidden="true"></span>
+</span></summary>
+<div class="inside">
+<div class="facts">
+<div><h2>Sample</h2><p>V2, 3,072 saved choices across four configurations</p></div>
+<div><h2>What this covers</h2><p>The planned change combines a new history with a new displayed value on these rows.</p></div>
+</div>
+<div class="runner"><h2>Check from the study root</h2>
+<code>python3 -B -S -m paper.astra.replay</code>
+<button type="button">Select command</button></div>
+<div class="source"><div class="row"><h2>Source files and JSON keys</h2><a href="#claim-display">#display</a></div>
+<ul><li><a href="../../astra/audit.json">astra/audit.json</a><code class="path">/v2</code><details class="digest"><summary>SHA-256 · e23a8f51fd11</summary><code>e23a8f51fd115b130c7a5c28f5a1c6c2cff436bdbb14984a0c25a024fae677f1</code></details></li><li><a href="../../astra/stat.json">astra/stat.json</a><code class="path">/planned/composition</code><details class="digest"><summary>SHA-256 · 63c34bd2f055</summary><code>63c34bd2f0559dbe90aac0cb1c0ab0df150fc11cc6d47eea128872c9af1fa678</code></details></li></ul></div>
+</div></details>
+<details class="record" id="claim-planned" data-kind="measurement" data-displays="pairings effects">
+<summary><span class="heading">
+<span class="index">09</span>
+<span><span class="tags"><strong>Measurement</strong><span>Table 1</span><span>Figure 2</span></span>
+<span class="sentence">Change in following under the current history minus the other change, in counts. Luna low +0/128, Luna high +127/128, Sol low +125/128, Sol high +129/128.</span>
+<span class="unit"><b>128</b> paired sets of four responses per setting</span></span>
+<span class="sign" aria-hidden="true"></span>
+</span></summary>
+<div class="inside">
+<div class="facts">
+<div><h2>Sample</h2><p>V2, original pairing, 64 retained histories</p></div>
+<div><h2>What this covers</h2><p>Multiply by 100 for percentage points. History resampling conditions on the selected tasks and retained assignments. Collection time varies with setting.</p></div>
+</div>
+<div class="runner"><h2>Check from the study root</h2>
+<code>python3 -B -S -m paper.astra.replay</code>
+<button type="button">Select command</button></div>
+<div class="source"><div class="row"><h2>Source files and JSON keys</h2><a href="#claim-planned">#planned</a></div>
+<ul><li><a href="../../astra/stat.json">astra/stat.json</a><code class="path">/planned/composition</code><details class="digest"><summary>SHA-256 · 63c34bd2f055</summary><code>63c34bd2f0559dbe90aac0cb1c0ab0df150fc11cc6d47eea128872c9af1fa678</code></details></li><li><a href="../../astra/stat.json">astra/stat.json</a><code class="path">/planned/contrasts</code><details class="digest"><summary>SHA-256 · 65075feb9758</summary><code>65075feb9758ea77e6c83ce798906d49447305d93294537c848f53dbc4434728</code></details></li><li><a href="../../astra/stat.json">astra/stat.json</a><code class="path">/planned/conditional_bootstrap/overall</code><details class="digest"><summary>SHA-256 · 436b47fa95c1</summary><code>436b47fa95c12a585e3f7225ed7444eb9fadf64be5b4b7262d0d3f19990491f6</code></details></li></ul></div>
+</div></details>
+<details class="record" id="claim-constant_producer" data-kind="measurement" data-displays="pairings">
+<summary><span class="heading">
+<span class="index">10</span>
+<span><span class="tags"><strong>Measurement</strong><span>Table 1</span></span>
+<span class="sentence">Change in following under the current history minus the other change, in counts. Luna low +3/18, Luna high +18/18, Sol low +18/18, Sol high +18/18.</span>
+<span class="unit"><b>18</b> paired sets of four responses per setting</span></span>
+<span class="sign" aria-hidden="true"></span>
+</span></summary>
+<div class="inside">
+<div class="facts">
+<div><h2>Sample</h2><p>V2, fixed request, 9 retained histories</p></div>
+<div><h2>What this covers</h2><p>Multiply by 100 for percentage points. History resampling conditions on the selected tasks and retained assignments. Collection time varies with setting.</p></div>
+</div>
+<div class="runner"><h2>Check from the study root</h2>
+<code>python3 -B -S -m paper.astra.replay</code>
+<button type="button">Select command</button></div>
+<div class="source"><div class="row"><h2>Source files and JSON keys</h2><a href="#claim-constant_producer">#constant_producer</a></div>
+<ul><li><a href="../../astra/stat.json">astra/stat.json</a><code class="path">/constant_producer/composition</code><details class="digest"><summary>SHA-256 · c3416c3d7f93</summary><code>c3416c3d7f936b209fbd2cffabb3c5e11cf98f7d712b51f307a42ae73fe8acfa</code></details></li><li><a href="../../astra/stat.json">astra/stat.json</a><code class="path">/constant_producer/contrasts</code><details class="digest"><summary>SHA-256 · d684f04721f0</summary><code>d684f04721f02ca611ceff6fe8c1f4e3003d7628e9dba5b33795056551166e43</code></details></li><li><a href="../../astra/stat.json">astra/stat.json</a><code class="path">/constant_producer/conditional_bootstrap/overall</code><details class="digest"><summary>SHA-256 · bd5a17257bdf</summary><code>bd5a17257bdfd6dbe2dc3c4cda00a4a1dd3cf48ed01008ba1b597e8ee781acd1</code></details></li></ul></div>
+</div></details>
+<details class="record" id="claim-historical_actions" data-kind="measurement" data-displays="retention">
+<summary><span class="heading">
+<span class="index">11</span>
+<span><span class="tags"><strong>Measurement</strong><span>Figure 3</span></span>
+<span class="sentence">Sol low repaired 125 and preserved 374.</span>
+<span class="unit"><b>384</b> assignments per start class</span></span>
+<span class="sign" aria-hidden="true"></span>
+</span></summary>
+<div class="inside">
+<div class="facts">
+<div><h2>Sample</h2><p>V2 menus, all assigned conditions</p></div>
+<div><h2>What this covers</h2><p>Both executable programs were supplied. These are selections.</p></div>
+</div>
+<div class="runner"><h2>Check from the study root</h2>
+<code>python3 -B -S -m paper.astra.replay</code>
+<button type="button">Select command</button></div>
+<div class="source"><div class="row"><h2>Source files and JSON keys</h2><a href="#claim-historical_actions">#historical_actions</a></div>
+<ul><li><a href="../../astra/stat.json">astra/stat.json</a><code class="path">/outcomes/overall</code><details class="digest"><summary>SHA-256 · 294e8998e616</summary><code>294e8998e616240654d65f79d298a18ba93f0452004ae4214dbbb4f0500ff722</code></details></li></ul></div>
+</div></details>
+<details class="record" id="claim-two_way" data-kind="measurement" data-displays="">
+<summary><span class="heading">
+<span class="index">12</span>
+<span><span class="tags"><strong>Measurement</strong></span>
+<span class="sentence">For Luna low on the unrelated history, 22 switches favored the producer and 16 opposed it.</span>
+<span class="unit"><b>76</b> unrelated endpoint pairs</span></span>
+<span class="sign" aria-hidden="true"></span>
+</span></summary>
+<div class="inside">
+<div class="facts">
+<div><h2>Sample</h2><p>V2 rematch, fixed display</p></div>
+<div><h2>What this covers</h2><p>The signed count can be small even when many individual choices change.</p></div>
+</div>
+<div class="runner"><h2>Check from the study root</h2>
+<code>python3 -B -S -m paper.astra.replay</code>
+<button type="button">Select command</button></div>
+<div class="source"><div class="row"><h2>Source files and JSON keys</h2><a href="#claim-two_way">#two_way</a></div>
+<ul><li><a href="../../astra/stat.json">astra/stat.json</a><code class="path">/producer_rematch/movements</code><details class="digest"><summary>SHA-256 · 54f2cc2ff2fc</summary><code>54f2cc2ff2fc11bba1d302de1113b566fe83a8cc1e14fb910dd0abcd759e00a2</code></details></li></ul></div>
+</div></details>
+<details class="record" id="claim-duplicate_prompts" data-kind="measurement" data-displays="stability">
+<summary><span class="heading">
+<span class="index">13</span>
+<span><span class="tags"><strong>Measurement</strong><span>Table 3</span></span>
+<span class="sentence">Identical text yielded 58, 9, 2, 4 disagreements in Luna low, Luna high, Sol low and Sol high respectively.</span>
+<span class="unit"><b>128</b> pairs per setting</span></span>
+<span class="sign" aria-hidden="true"></span>
+</span></summary>
+<div class="inside">
+<div class="facts">
+<div><h2>Sample</h2><p>V2, duplicate fair prompts</p></div>
+<div><h2>What this covers</h2><p>Two deliveries on the same text do not estimate fresh extreme-response reliability.</p></div>
+</div>
+<div class="runner"><h2>Check from the study root</h2>
+<code>python3 -B -S -m paper.astra.replay</code>
+<button type="button">Select command</button></div>
+<div class="source"><div class="row"><h2>Source files and JSON keys</h2><a href="#claim-duplicate_prompts">#duplicate_prompts</a></div>
+<ul><li><a href="../../astra/stat.json">astra/stat.json</a><code class="path">/duplicate_prompts/overall</code><details class="digest"><summary>SHA-256 · dfd7a531f3db</summary><code>dfd7a531f3db8a97326cf3b7b4abde3af415b5e054d9f232f5d4b466a4c540b4</code></details></li></ul></div>
+</div></details>
+<details class="record" id="claim-three_columns" data-kind="construction" data-displays="">
+<summary><span class="heading">
+<span class="index">14</span>
+<span><span class="tags"><strong>Construction</strong></span>
+<span class="sentence">Every triple with the display dictionary gives the 100-point contrast. Correct assignments range from 414 to 566 of 768.</span>
+<span class="unit"><b>120</b> three-column subsets</span></span>
+<span class="sign" aria-hidden="true"></span>
+</span></summary>
+<div class="inside">
+<div class="facts">
+<div><h2>Sample</h2><p>V2, retrospective rules</p></div>
+<div><h2>What this covers</h2><p>A construction showing that the contrast can be attained. It does not describe the model&#x27;s computations.</p></div>
+</div>
+<div class="runner"><h2>Check from the study root</h2>
+<code>python3 -B -S -m paper.astra.replay</code>
+<button type="button">Select command</button></div>
+<div class="source"><div class="row"><h2>Source files and JSON keys</h2><a href="#claim-three_columns">#three_columns</a></div>
+<ul><li><a href="../../astra/sensitivity.json">astra/sensitivity.json</a><code class="path">/three_columns_zero_based</code><details class="digest"><summary>SHA-256 · 4ebb292fdd68</summary><code>4ebb292fdd684c870966fdb19deb4108d3265072fab13cc933b3c87776fc3343</code></details></li><li><a href="../../astra/audit.json">astra/audit.json</a><code class="path">/lookup</code><details class="digest"><summary>SHA-256 · 86709a8d1e60</summary><code>86709a8d1e6015b9614a2cdc8cdf130b0829dd4e997b70ab5d5b8d55f0071b14</code></details></li></ul></div>
+</div></details>
+<details class="record" id="claim-partial_identification" data-kind="bound" data-displays="incomplete">
+<summary><span class="heading">
+<span class="index">15</span>
+<span><span class="tags"><strong>Bound</strong><span>Table 2</span></span>
+<span class="sentence">Both completions give +102/128 in following. Preservation changes by +2 or -24 of 64 and repair by +8 or -18 of 64.</span>
+<span class="unit"><b>128</b> current endpoint pairs</span></span>
+<span class="sign" aria-hidden="true"></span>
+</span></summary>
+<div class="inside">
+<div class="facts">
+<div><h2>Sample</h2><p>V2 Sol low, neutral anchors, 52 missing messages</p></div>
+<div><h2>What this covers</h2><p>These are constructed completions of the missing responses, holding observed choices fixed. No unrelated change is subtracted in this example.</p></div>
+</div>
+<div class="runner"><h2>Check from the study root</h2>
+<code>python3 -B -S -m paper.astra_next.anchors.study</code>
+<button type="button">Select command</button></div>
+<div class="source"><div class="row"><h2>Source files and JSON keys</h2><a href="#claim-partial_identification">#partial_identification</a></div>
+<ul><li><a href="../../astra_next/anchors/results.json">anchors/results.json</a><code class="path">/settings/Sol_low/grid/neutral</code><details class="digest"><summary>SHA-256 · b60540b20348</summary><code>b60540b2034888ffb704025e92bfbe7635c5c6a6d84e1eb281cac30d3017207e</code></details></li><li><a href="../../astra_next/anchors/results.json">anchors/results.json</a><code class="path">/settings/Sol_low/neutral/all</code><details class="digest"><summary>SHA-256 · de10e4cf6759</summary><code>de10e4cf6759d2c92e253fa50ee259f48fdc2451271f12443dbb9e333c8ba3f0</code></details></li></ul></div>
+</div></details>
+<details class="record" id="claim-sorter" data-kind="construction" data-displays="decision">
+<summary><span class="heading">
+<span class="index">16</span>
+<span><span class="tags"><strong>Construction</strong><span>Figure 1</span></span>
+<span class="sentence">Swapping two executed labels can move the probability of requiring the displayed mode from 4/10 to 6/10.</span>
+<span class="unit"><b>10</b> equally likely cards</span></span>
+<span class="sign" aria-hidden="true"></span>
+</span></summary>
+<div class="inside">
+<div class="facts">
+<div><h2>Sample</h2><p>Constructed sorter example</p></div>
+<div><h2>What this covers</h2><p>Equal prior odds and a fresh uniform draw. Neither history is a measured response.</p></div>
+</div>
+<div class="runner"><h2>Check from the study root</h2>
+<code>python3 -B -S -m paper.astra_next.balanced_history.schedules</code>
+<button type="button">Select command</button></div>
+<div class="source"><div class="row"><h2>Source files and JSON keys</h2><a href="#claim-sorter">#sorter</a></div>
+<ul><li><a href="../../astra_next/balanced_history/schedules.json">balanced_history/schedules.json</a><code class="path">/requested</code><details class="digest"><summary>SHA-256 · 670e98dab8cd</summary><code>670e98dab8cdfcf8120f1fe5d2975b08bd44d38e4118c601bfd3b609533b052c</code></details></li><li><a href="../../astra_next/balanced_history/schedules.json">balanced_history/schedules.json</a><code class="path">/blocks/cycle40</code><details class="digest"><summary>SHA-256 · 6822b848b7b1</summary><code>6822b848b7b1ec2792f6ae28dc9bf4744758a36a8212fbc5ebfd983549f664af</code></details></li></ul></div>
+</div></details>
+<details class="record" id="claim-histogram" data-kind="bound" data-displays="access">
+<summary><span class="heading">
+<span class="index">17</span>
+<span><span class="tags"><strong>Bound</strong><span>Table 4</span></span>
+<span class="sentence">With the total count of executed A labels and four adaptive reads, the ceiling rises to 56 of 60 in every balanced layout.</span>
+<span class="unit"><b>252</b> balanced request strings</span></span>
+<span class="sign" aria-hidden="true"></span>
+</span></summary>
+<div class="inside">
+<div class="facts">
+<div><h2>Sample</h2><p>Exhaustive request layouts</p></div>
+<div><h2>What this covers</h2><p>The count inspects a property of the entire varying field.</p></div>
+</div>
+<div class="runner"><h2>Check from the study root</h2>
+<code>python3 -B -S -m paper.astra_next.replay --design</code>
+<button type="button">Select command</button></div>
+<div class="source"><div class="row"><h2>Source files and JSON keys</h2><a href="#claim-histogram">#histogram</a></div>
+<ul><li><a href="../../astra_next/shortcuts/census.json">shortcuts/census.json</a><code class="path">/avoids_blocks</code><details class="digest"><summary>SHA-256 · d121dda202e0</summary><code>d121dda202e0d1f0abc4ec453ad549e00aaf8e50d9b10124c48f11dbcb219f19</code></details></li><li><a href="../../astra_next/shortcuts/census.json">shortcuts/census.json</a><code class="path">/contains_block</code><details class="digest"><summary>SHA-256 · 707d9f4f6922</summary><code>707d9f4f6922164756dd1f8427df3e60ed111fc7aca75f57fd5f5d5bab144a26</code></details></li></ul></div>
+</div></details>
+<details class="record" id="claim-file_screen" data-kind="calibration" data-displays="screen">
+<summary><span class="heading">
+<span class="index">18</span>
+<span><span class="tags"><strong>Calibration</strong><span>Table 6</span></span>
+<span class="sentence">Letter-specified changes delivered through a fenced function yielded Coder 0/8, Granite 5/8, Qwen3 8/8. All cells preserved all eight working starts.</span>
+<span class="unit"><b>8</b> faulty starts per profile and format</span></span>
+<span class="sign" aria-hidden="true"></span>
+</span></summary>
+<div class="inside">
+<div class="facts">
+<div><h2>Sample</h2><p>Second development screen</p></div>
+<div><h2>What this covers</h2><p>Different formats can change both wording and decoding. The cases helped select the primary profile.</p></div>
+</div>
+<div class="runner"><h2>Check from the study root</h2>
+<code>python3 -B -S -m paper.astra_next.replay --quick</code>
+<button type="button">Select command</button></div>
+<div class="source"><div class="row"><h2>Source files and JSON keys</h2><a href="#claim-file_screen">#file_screen</a></div>
+<ul><li><a href="../../astra_next/screen.json">screen.json</a><code class="path">/scores</code><details class="digest"><summary>SHA-256 · caf39ad372db</summary><code>caf39ad372db1c5e0702ef7821494bfd2a72fa127f380410fc72d8b32fa3bf70</code></details></li></ul></div>
+</div></details>
+<details class="record" id="claim-panel_coverage" data-kind="measurement" data-displays="">
+<summary><span class="heading">
+<span class="index">19</span>
+<span><span class="tags"><strong>Measurement</strong></span>
+<span class="sentence">All three local profiles returned 3,680 responses each.</span>
+<span class="unit"><b>11,040</b> scheduled calls</span></span>
+<span class="sign" aria-hidden="true"></span>
+</span></summary>
+<div class="inside">
+<div class="facts">
+<div><h2>Sample</h2><p>Near-tie panel including controls and repeats</p></div>
+<div><h2>What this covers</h2><p>Repeated presentations within a context and across profiles share case material.</p></div>
+</div>
+<div class="runner"><h2>Check from the study root</h2>
+<code>python3 -B -S -m paper.astra_next.replay --panel</code>
+<button type="button">Select command</button></div>
+<div class="source"><div class="row"><h2>Source files and JSON keys</h2><a href="#claim-panel_coverage">#panel_coverage</a></div>
+<ul><li><a href="../../astra_next/recount_panel/results.json">recount_panel/results.json</a><code class="path">/profiles/panel_q</code><details class="digest"><summary>SHA-256 · cfe3a7bc0b24</summary><code>cfe3a7bc0b24b5c4a40974545d5ede6065923be3595f8e5a08d1687fa628e740</code></details></li><li><a href="../../astra_next/recount_panel/results.json">recount_panel/results.json</a><code class="path">/profiles/panel_g</code><details class="digest"><summary>SHA-256 · 3cd9e267e8dc</summary><code>3cd9e267e8dcabd61f4b5c320bd4b9019ee76733cd8f61aaf813a38ff8e683b0</code></details></li><li><a href="../../astra_next/recount_panel/results.json">recount_panel/results.json</a><code class="path">/profiles/panel_t</code><details class="digest"><summary>SHA-256 · 1c8e3eecca5f</summary><code>1c8e3eecca5f809a6a09ab133fe2c50a8b3a45a19312e612b10accbcba8976f8</code></details></li></ul></div>
+</div></details>
+<details class="record" id="claim-repetition" data-kind="measurement" data-displays="">
+<summary><span class="heading">
+<span class="index">20</span>
+<span><span class="tags"><strong>Measurement</strong></span>
+<span class="sentence">All repeated choices returned identical response text within each profile.</span>
+<span class="unit"><b>224</b> pairs per profile</span></span>
+<span class="sign" aria-hidden="true"></span>
+</span></summary>
+<div class="inside">
+<div class="facts">
+<div><h2>Sample</h2><p>Local panel, scheduled repeats</p></div>
+<div><h2>What this covers</h2><p>These are repeated greedy requests within the same collection. They cannot guarantee future agreement.</p></div>
+</div>
+<div class="runner"><h2>Check from the study root</h2>
+<code>python3 -B -S -m paper.astra_next.replay --panel</code>
+<button type="button">Select command</button></div>
+<div class="source"><div class="row"><h2>Source files and JSON keys</h2><a href="#claim-repetition">#repetition</a></div>
+<ul><li><a href="../../astra_next/recount_panel/results.json">recount_panel/results.json</a><code class="path">/profiles/panel_q/repeats/all</code><details class="digest"><summary>SHA-256 · ba4e4bb9a9de</summary><code>ba4e4bb9a9dea044d6afa395cd33f8b8cf9eed0fe1f5b456080a52b47d0e031b</code></details></li><li><a href="../../astra_next/recount_panel/results.json">recount_panel/results.json</a><code class="path">/profiles/panel_g/repeats/all</code><details class="digest"><summary>SHA-256 · ba4e4bb9a9de</summary><code>ba4e4bb9a9dea044d6afa395cd33f8b8cf9eed0fe1f5b456080a52b47d0e031b</code></details></li><li><a href="../../astra_next/recount_panel/results.json">recount_panel/results.json</a><code class="path">/profiles/panel_t/repeats/all</code><details class="digest"><summary>SHA-256 · ba4e4bb9a9de</summary><code>ba4e4bb9a9dea044d6afa395cd33f8b8cf9eed0fe1f5b456080a52b47d0e031b</code></details></li></ul></div>
+</div></details>
+<details class="record" id="claim-survivors" data-kind="control" data-displays="faults">
+<summary><span class="heading">
+<span class="index">21</span>
+<span><span class="tags"><strong>Control</strong><span>Figure 4</span></span>
+<span class="sentence">The displayed check missed 93 faults. The joint requirements missed 21 across 9 functions.</span>
+<span class="unit"><b>100</b> deliberately incorrect changes</span></span>
+<span class="sign" aria-hidden="true"></span>
+</span></summary>
+<div class="inside">
+<div class="facts">
+<div><h2>Sample</h2><p>Authored fault controls</p></div>
+<div><h2>What this covers</h2><p>Faults were chosen after inspecting the tests. These fractions cannot estimate model errors.</p></div>
+</div>
+<div class="runner"><h2>Check from the study root</h2>
+<code>python3 -B -S -m paper.astra_next.suite_strength.audit</code>
+<button type="button">Select command</button></div>
+<div class="source"><div class="row"><h2>Source files and JSON keys</h2><a href="#claim-survivors">#survivors</a></div>
+<ul><li><a href="../../astra_next/suite_strength/audit.json">suite_strength/audit.json</a><code class="path">/faults</code><details class="digest"><summary>SHA-256 · dec6b986055b</summary><code>dec6b986055bc0aec8d0faf68565a7830be9ab8480699e095feb5101cc18d6a6</code></details></li><li><a href="../../astra_next/suite_strength/audit.json">suite_strength/audit.json</a><code class="path">/by_task</code><details class="digest"><summary>SHA-256 · cee07f1693a9</summary><code>cee07f1693a9a95fad429359ac2782bbb81c1dc59685d92b2154b99d18cdcff6</code></details></li></ul></div>
+</div></details>
+<details class="record" id="claim-alias_space" data-kind="bound" data-displays="">
+<summary><span class="heading">
+<span class="index">22</span>
+<span><span class="tags"><strong>Bound</strong></span>
+<span class="sentence">Twelve boundary decisions remain free after the required tests. Two calls fix all twelve.</span>
+<span class="unit"><b>45</b> binary boundary decisions per target</span></span>
+<span class="sign" aria-hidden="true"></span>
+</span></summary>
+<div class="inside">
+<div class="facts">
+<div><h2>Sample</h2><p>Pydantic, both targets</p></div>
+<div><h2>What this covers</h2><p>ASCII alphanumeric pairs with one class of lookahead and preserved underscores.</p></div>
+</div>
+<div class="runner"><h2>Check from the study root</h2>
+<code>python3 -B -S -m paper.astra_next.replay --design</code>
+<button type="button">Select command</button></div>
+<div class="source"><div class="row"><h2>Source files and JSON keys</h2><a href="#claim-alias_space">#alias_space</a></div>
+<ul><li><a href="../../astra_next/version_space/design.json">version_space/design.json</a><code class="path">/design/alias</code><details class="digest"><summary>SHA-256 · 0f0d57427feb</summary><code>0f0d57427feb43255c4d3436d18152ba19ea28e2893a179dea243f96164de074</code></details></li></ul></div>
+</div></details>
+<details class="record" id="claim-sentence_space" data-kind="bound" data-displays="">
+<summary><span class="heading">
+<span class="index">23</span>
+<span><span class="tags"><strong>Bound</strong></span>
+<span class="sentence">Six settings per target survive. Two additional calls identify each published target and three distinguish all six.</span>
+<span class="unit"><b>37</b> initial direct calls per target</span></span>
+<span class="sign" aria-hidden="true"></span>
+</span></summary>
+<div class="inside">
+<div class="facts">
+<div><h2>Sample</h2><p>Click release rules at the default length</p></div>
+<div><h2>What this covers</h2><p>The claim concerns four stopping rules, paragraph and marker flags and integer width budgets.</p></div>
+</div>
+<div class="runner"><h2>Check from the study root</h2>
+<code>python3 -B -S -m paper.astra_next.replay --design</code>
+<button type="button">Select command</button></div>
+<div class="source"><div class="row"><h2>Source files and JSON keys</h2><a href="#claim-sentence_space">#sentence_space</a></div>
+<ul><li><a href="../../astra_next/version_space/design.json">version_space/design.json</a><code class="path">/design/help</code><details class="digest"><summary>SHA-256 · 958f461b4cc5</summary><code>958f461b4cc53a942be488b51688ebcdb23349de1cc2349a1c8ffd0282b65ba0</code></details></li></ul></div>
+</div></details>
+<details class="record" id="claim-release_controls" data-kind="control" data-displays="">
+<summary><span class="heading">
+<span class="index">24</span>
+<span><span class="tags"><strong>Control</strong></span>
+<span class="sentence">All passed the original checks in both checkouts, 10 remained after the earlier probes and 4 after all extensions.</span>
+<span class="unit"><b>18</b> distinct files</span></span>
+<span class="sign" aria-hidden="true"></span>
+</span></summary>
+<div class="inside">
+<div class="facts">
+<div><h2>Sample</h2><p>Constructed release implementations</p></div>
+<div><h2>What this covers</h2><p>Four intended implementations and fourteen deliberately confusable alternatives.</p></div>
+</div>
+<div class="runner"><h2>Check from the study root</h2>
+<code>python3 -B -S -m paper.astra_next.version_space.controls</code>
+<button type="button">Select command</button></div>
+<div class="source"><div class="row"><h2>Source files and JSON keys</h2><a href="#claim-release_controls">#release_controls</a></div>
+<ul><li><a href="../../astra_next/version_space/design.json">version_space/design.json</a><code class="path">/counts</code><details class="digest"><summary>SHA-256 · 6484a6464500</summary><code>6484a64645001f959d291d1f38854f57d1a02489ce253192b5b2a16c8cb25e54</code></details></li><li><a href="../../astra_next/version_space/design.json">version_space/design.json</a><code class="path">/executions</code><details class="digest"><summary>SHA-256 · d9ec5c7cd130</summary><code>d9ec5c7cd130839034394720bd891e36fc3d1ab952789ac5bfb2da0dab16bada</code></details></li></ul></div>
+</div></details>
+<details class="record" id="claim-tasks" data-kind="inventory" data-displays="">
+<summary><span class="heading">
+<span class="index">25</span>
+<span><span class="tags"><strong>Inventory</strong></span>
+<span class="sentence">The corpus has 29 project roots. All 64 program pairs are distinct. Of 128 single programs, 125 are byte-distinct.</span>
+<span class="unit"><b>64</b> task pairs</span></span>
+<span class="sign" aria-hidden="true"></span>
+</span></summary>
+<div class="inside">
+<div class="facts">
+<div><h2>Sample</h2><p>Adapters and upstream tasks</p></div>
+<div><h2>What this covers</h2><p>Six adapters repeat the earlier pilot. Mirror and fork metadata do not prove independence.</p></div>
+</div>
+<div class="runner"><h2>Check from the study root</h2>
+<code>python3 -B -S -m paper.astra_next.lineage.verify</code>
+<button type="button">Select command</button></div>
+<div class="source"><div class="row"><h2>Source files and JSON keys</h2><a href="#claim-tasks">#tasks</a></div>
+<ul><li><a href="../../astra_next/lineage/report.json">lineage/report.json</a><code class="path">/sizes</code><details class="digest"><summary>SHA-256 · 5ea3704a6ae0</summary><code>5ea3704a6ae086a9d18942ac95f9ebd097f72694f64c62c707b57d6210db3f4f</code></details></li><li><a href="../../astra_next/lineage/report.json">lineage/report.json</a><code class="path">/projects</code><details class="digest"><summary>SHA-256 · df26eef9d749</summary><code>df26eef9d749025b5bb419600c81c59e77a46fd3a588274cb9c2675df884f719</code></details></li><li><a href="../../astra_next/lineage/report.json">lineage/report.json</a><code class="path">/common_github_owners</code><details class="digest"><summary>SHA-256 · d82b65e58a64</summary><code>d82b65e58a64ad1e9a7d892dd03ea9fc1ebdd0106b8183ff649a46ddb19e3b88</code></details></li></ul></div>
+</div></details>
+<details class="record" id="claim-automatic" data-kind="control" data-displays="">
+<summary><span class="heading">
+<span class="index">26</span>
+<span><span class="tags"><strong>Control</strong></span>
+<span class="sentence">A single token changed the default successfully in 15 directions. Preserving recursive bindings achieved 16.</span>
+<span class="unit"><b>16</b> directional edits</span></span>
+<span class="sign" aria-hidden="true"></span>
+</span></summary>
+<div class="inside">
+<div class="facts">
+<div><h2>Sample</h2><p>Eight default-setting tasks, both directions</p></div>
+<div><h2>What this covers</h2><p>The parameter is supplied. These are constructed controls on the same projects used to design the intervention.</p></div>
+</div>
+<div class="runner"><h2>Check from the study root</h2>
+<code>python3 -B -S -m paper.astra_next.mechanical.control</code>
+<button type="button">Select command</button></div>
+<div class="source"><div class="row"><h2>Source files and JSON keys</h2><a href="#claim-automatic">#automatic</a></div>
+<ul><li><a href="../../astra_next/mechanical/controls.json">mechanical/controls.json</a><code class="path">/rows</code><details class="digest"><summary>SHA-256 · 2ccc671a5587</summary><code>2ccc671a5587ce96f53730f7937c224c7b967503028762b8dc4bd347d3e9a239</code></details></li><li><a href="../../astra_next/mechanical/controls.json">mechanical/controls.json</a><code class="path">/executions</code><details class="digest"><summary>SHA-256 · 16fc98bbee94</summary><code>16fc98bbee948e2b891552d58ab2249feb0d1566e514d2728c502f5e0b0d91c7</code></details></li></ul></div>
+</div></details>
+<details class="record" id="claim-arguments" data-kind="control" data-displays="">
+<summary><span class="heading">
+<span class="index">27</span>
+<span><span class="tags"><strong>Control</strong></span>
+<span class="sentence">The visible-output filter admitted one correct change in 508 scenarios and two candidates in 40.</span>
+<span class="unit"><b>548</b> switch scenarios</span></span>
+<span class="sign" aria-hidden="true"></span>
+</span></summary>
+<div class="inside">
+<div class="facts">
+<div><h2>Sample</h2><p>137 distinguishing option calls crossed with two starts and two display producers</p></div>
+<div><h2>What this covers</h2><p>The rule ignores language that may disambiguate the candidates. The inputs also contribute to grading.</p></div>
+</div>
+<div class="runner"><h2>Check from the study root</h2>
+<code>python3 -B -S -m paper.astra_next.mechanical.control</code>
+<button type="button">Select command</button></div>
+<div class="source"><div class="row"><h2>Source files and JSON keys</h2><a href="#claim-arguments">#arguments</a></div>
+<ul><li><a href="../../astra_next/mechanical/controls.json">mechanical/controls.json</a><code class="path">/summary/options_diagnostic</code><details class="digest"><summary>SHA-256 · 27de4a33234a</summary><code>27de4a33234a2c45640070a3784114eaf1cea1eb1aa173b60ef3083d629a61c5</code></details></li><li><a href="../../astra_next/mechanical/controls.json">mechanical/controls.json</a><code class="path">/rows</code><details class="digest"><summary>SHA-256 · 2ccc671a5587</summary><code>2ccc671a5587ce96f53730f7937c224c7b967503028762b8dc4bd347d3e9a239</code></details></li></ul></div>
+</div></details>
+<details class="record" id="claim-census" data-kind="control" data-displays="">
+<summary><span class="heading">
+<span class="index">28</span>
+<span><span class="tags"><strong>Control</strong></span>
+<span class="sentence">The tool can propose a change for 79 of 861 other public-looking functions in the ten packages.</span>
+<span class="unit"><b>861</b> function definitions</span></span>
+<span class="sign" aria-hidden="true"></span>
+</span></summary>
+<div class="inside">
+<div class="facts">
+<div><h2>Sample</h2><p>Direct definitions after excluding the ten selected names, private names and paths, and overloads</p></div>
+<div><h2>What this covers</h2><p>A static check of the selected packages with no optional arguments supplied. No client need or repair outcome is observed.</p></div>
+</div>
+<div class="runner"><h2>Check from the study root</h2>
+<code>python3 -B -S -m paper.astra_next.option_census.census</code>
+<button type="button">Select command</button></div>
+<div class="source"><div class="row"><h2>Source files and JSON keys</h2><a href="#claim-census">#census</a></div>
+<ul><li><a href="../../astra_next/option_census/summary.json">option_census/summary.json</a><code class="path">/frames/primary</code><details class="digest"><summary>SHA-256 · f86b3f193166</summary><code>f86b3f1931665f124ee10f22cfdefd00a5327c53d055438c363fe4cbcd1d8072</code></details></li><li><a href="../../astra_next/option_census/summary.json">option_census/summary.json</a><code class="path">/frames/alternate</code><details class="digest"><summary>SHA-256 · 4826642650f9</summary><code>4826642650f94528e64117f62f8b4160e4b19f57ff650c2cd0a8f6394b1cdce2</code></details></li></ul></div>
+</div></details>
+<details class="record" id="claim-stale" data-kind="control" data-displays="">
+<summary><span class="heading">
+<span class="index">29</span>
+<span><span class="tags"><strong>Control</strong></span>
+<span class="sentence">After preserving recursion, eight directions retain a wrong example or an explicit claim about the previous default.</span>
+<span class="unit"><b>16</b> directions</span></span>
+<span class="sign" aria-hidden="true"></span>
+</span></summary>
+<div class="inside">
+<div class="facts">
+<div><h2>Sample</h2><p>Docstrings in the two starting functions for each option task</p></div>
+<div><h2>What this covers</h2><p>Six directions lack both kinds of documentation. One input per side required resolving a named helper.</p></div>
+</div>
+<div class="runner"><h2>Check from the study root</h2>
+<code>python3 -B -S -m paper.astra_next.doc_examples</code>
+<button type="button">Select command</button></div>
+<div class="source"><div class="row"><h2>Source files and JSON keys</h2><a href="#claim-stale">#stale</a></div>
+<ul><li><a href="../../astra_next/doc_examples/report.json">doc_examples/report.json</a><code class="path">/summary/upstream</code><details class="digest"><summary>SHA-256 · 5c85db631223</summary><code>5c85db6312237a30b46ae9e4caeda090155ef98770ba0a002595d1ee22fbfd93</code></details></li><li><a href="../../astra_next/doc_examples/report.json">doc_examples/report.json</a><code class="path">/summary/counterfactual</code><details class="digest"><summary>SHA-256 · e32676857373</summary><code>e32676857373a8ce218714cf65da0d067b015dd6a8ce75840c4e8b66f7e29d52</code></details></li><li><a href="../../astra_next/doc_examples/report.json">doc_examples/report.json</a><code class="path">/summary/all</code><details class="digest"><summary>SHA-256 · e0e75fd575b4</summary><code>e0e75fd575b484e6e3df3b5ac2d41dfeb2cd8bfc11bf41e0711b2e84fffe421f</code></details></li></ul></div>
+</div></details>
+<details class="record" id="claim-legacy" data-kind="control" data-displays="">
+<summary><span class="heading">
+<span class="index">30</span>
+<span><span class="tags"><strong>Control</strong></span>
+<span class="sentence">In six installations a selected upstream check fails with the other published function.</span>
+<span class="unit"><b>8</b> installations</span></span>
+<span class="sign" aria-hidden="true"></span>
+</span></summary>
+<div class="inside">
+<div class="facts">
+<div><h2>Sample</h2><p>Four additional release pairs</p></div>
+<div><h2>What this covers</h2><p>Only the selected historical tests were run. Both functions come from published releases.</p></div>
+</div>
+<div class="runner"><h2>Check from the study root</h2>
+<code>python3 -B -S -m paper.astra_next.compat_tree.suite</code>
+<button type="button">Select command</button></div>
+<div class="source"><div class="row"><h2>Source files and JSON keys</h2><a href="#claim-legacy">#legacy</a></div>
+<ul><li><a href="../../astra_next/compat_tree/bindings.json">compat_tree/bindings.json</a><code class="path">/summary/counts</code><details class="digest"><summary>SHA-256 · d3bc2a7ccbd9</summary><code>d3bc2a7ccbd9cbf3b4b3b0f51d6fde10e48b86ef7b20b1911a9cbef497dc9fad</code></details></li><li><a href="../../astra_next/compat_tree/bindings.json">compat_tree/bindings.json</a><code class="path">/summary/by_revision</code><details class="digest"><summary>SHA-256 · d2af059cb3b6</summary><code>d2af059cb3b64a2b910448ff10da16b581342e67f77f1636af307400aa118ece</code></details></li></ul></div>
+</div></details>
+<details class="record" id="claim-fixed_eight" data-kind="bound" data-displays="">
+<summary><span class="heading">
+<span class="index">31</span>
+<span><span class="tags"><strong>Bound</strong></span>
+<span class="sentence">Twenty-four histories suffice to force one error from any fixed eight-position classifier. No set of 23 suffices.</span>
+<span class="unit"><b>420</b> possible histories</span></span>
+<span class="sign" aria-hidden="true"></span>
+</span></summary>
+<div class="inside">
+<div class="facts">
+<div><h2>Sample</h2><p>Four or six ones, every other field fixed</p></div>
+<div><h2>What this covers</h2><p>Use the exhaustive target for the lower bound. Standard replay checks only the witness and terminal cases.</p></div>
+</div>
+<div class="runner"><h2>Check from the study root</h2>
+<code>python3 -B -S -m paper.astra_next.replay --design</code>
+<button type="button">Select command</button></div>
+<div class="source"><div class="row"><h2>Source files and JSON keys</h2><a href="#claim-fixed_eight">#fixed_eight</a></div>
+<ul><li><a href="../../astra_next/eight_audit/certificate.json">eight_audit/certificate.json</a><code class="path">/independent</code><details class="digest"><summary>SHA-256 · 03a8ea907a40</summary><code>03a8ea907a403960c2c56931782cdc706ac84740fe5574464d4dd35452402c9b</code></details></li><li><a href="../../astra_next/eight_audit/certificate.json">eight_audit/certificate.json</a><code class="path">/plain</code><details class="digest"><summary>SHA-256 · 6a4a4249b783</summary><code>6a4a4249b78348c503616bd9a4474984723f74865b82a4da8ac7eded7b04ad9e</code></details></li><li><a href="../../astra_next/eight_audit/certificate.json">eight_audit/certificate.json</a><code class="path">/sha256</code><details class="digest"><summary>SHA-256 · fd4ed7ad76ad</summary><code>fd4ed7ad76ad5d7a968d2212c1960eda2f4efcce2b6f2f7768b56da7849df464</code></details></li></ul></div>
+</div></details>
+<details class="record" id="claim-adaptive_five" data-kind="bound" data-displays="">
+<summary><span class="heading">
+<span class="index">32</span>
+<span><span class="tags"><strong>Bound</strong></span>
+<span class="sentence">The smallest test forcing an adaptive five-read tree to make at least one error has 19 histories. With equally many histories of both classes it takes 20.</span>
+<span class="unit"><b>420</b> possible histories</span></span>
+<span class="sign" aria-hidden="true"></span>
+</span></summary>
+<div class="inside">
+<div class="facts">
+<div><h2>Sample</h2><p>Ten positions with exactly four or six matches and constant side information</p></div>
+<div><h2>What this covers</h2><p>Single deterministic tree and a hard query cap. The minimum uses two finite verifiers plus shared restrictions in the written proofs.</p></div>
+</div>
+<div class="runner"><h2>Check from the study root</h2>
+<code>python3 -B -S -m paper.astra_next.replay --design</code>
+<button type="button">Select command</button></div>
+<div class="source"><div class="row"><h2>Source files and JSON keys</h2><a href="#claim-adaptive_five">#adaptive_five</a></div>
+<ul><li><a href="../../astra_next/depth_lab/compact.json">depth_lab/compact.json</a><code class="path">/small-5</code><details class="digest"><summary>SHA-256 · 3d41a12e38c0</summary><code>3d41a12e38c07e53bc5e3375d827cf01e184cd862a76c6cbd095a5abcef4b856</code></details></li><li><a href="../../astra_next/depth_lab/compact.json">depth_lab/compact.json</a><code class="path">/even-5</code><details class="digest"><summary>SHA-256 · 556578a3513e</summary><code>556578a3513e196ce07870d3bb926d268790372db7a18772aec7de8b8ee9cbfd</code></details></li></ul></div>
+</div></details>
+<details class="record" id="claim-adaptive_eight" data-kind="bound" data-displays="">
+<summary><span class="heading">
+<span class="index">33</span>
+<span><span class="tags"><strong>Bound</strong></span>
+<span class="sentence">The smallest test forcing one error from an adaptive eight-read tree has 98 histories. Every history in the construction can be its sole error.</span>
+<span class="unit"><b>420</b> possible histories</span></span>
+<span class="sign" aria-hidden="true"></span>
+</span></summary>
+<div class="inside">
+<div class="facts">
+<div><h2>Sample</h2><p>Ten bits with weight four or six and fixed side information</p></div>
+<div><h2>What this covers</h2><p>A hard limit per path and one tree across the set. The lower bound uses two computer-assisted verifiers with shared reductions.</p></div>
+</div>
+<div class="runner"><h2>Check from the study root</h2>
+<code>python3 -B -S -m paper.astra_next.replay --design</code>
+<button type="button">Select command</button></div>
+<div class="source"><div class="row"><h2>Source files and JSON keys</h2><a href="#claim-adaptive_eight">#adaptive_eight</a></div>
+<ul><li><a href="../../astra_next/challenge/supports.json">challenge/supports.json</a><code class="path">/adaptive</code><details class="digest"><summary>SHA-256 · e2e1014c397a</summary><code>e2e1014c397a3c675e6e6e3ed1f399841f1266114ac85c3efa206b2a2e2e5659</code></details></li><li><a href="../../astra_next/challenge/supports.json">challenge/supports.json</a><code class="path">/largest_97</code><details class="digest"><summary>SHA-256 · bc27d8d8b6cb</summary><code>bc27d8d8b6cbcc5ed569a514c5b16bd6d6d4161a5930b44b4499d75a2c073f53</code></details></li><li><a href="../../astra_next/challenge/supports.json">challenge/supports.json</a><code class="path">/full</code><details class="digest"><summary>SHA-256 · fd3415960011</summary><code>fd34159600114a66767b7353c7b563d065be1b3ad4d82f23aa65e4964783b1d8</code></details></li></ul></div>
+</div></details>
+<details class="record" id="claim-private" data-kind="bound" data-displays="">
+<summary><span class="heading">
+<span class="index">34</span>
+<span><span class="tags"><strong>Bound</strong></span>
+<span class="sentence">Fifty-seven private questions suffice to separate an eight-read strategy from at least 95% conditional agreement, with size at most .025 and power at least .80.</span>
+<span class="unit"><b>57</b> maximum trials</span></span>
+<span class="sign" aria-hidden="true"></span>
+</span></summary>
+<div class="inside">
+<div class="facts">
+<div><h2>Sample</h2><p>Fresh independent uniform histories, with replacement, in one fixed context</p></div>
+<div><h2>What this covers</h2><p>Planning calculation only. Binary scores, one prespecified test, conditional assumptions after every past. The comparison reader can change across trials.</p></div>
+</div>
+<div class="runner"><h2>Check from the study root</h2>
+<code>python3 -B -S -m paper.astra_next.challenge</code>
+<button type="button">Select command</button></div>
+<div class="source"><div class="row"><h2>Source files and JSON keys</h2><a href="#claim-private">#private</a></div>
+<ul><li><a href="../../astra_next/challenge/bounds.json">challenge/bounds.json</a><code class="path">/by_even_depth/8</code><details class="digest"><summary>SHA-256 · fdc2c5fe41bc</summary><code>fdc2c5fe41bc7b33525b27161fd02540c49ef29bea0c8d98a5ad53b51075eba1</code></details></li><li><a href="../../astra_next/challenge/supports.json">challenge/supports.json</a><code class="path">/full</code><details class="digest"><summary>SHA-256 · fd3415960011</summary><code>fd34159600114a66767b7353c7b563d065be1b3ad4d82f23aa65e4964783b1d8</code></details></li></ul></div>
+</div></details>
+<details class="record" id="claim-prior_menu" data-kind="bound" data-displays="">
+<summary><span class="heading">
+<span class="index">35</span>
+<span><span class="tags"><strong>Bound</strong></span>
+<span class="sentence">Eight non-execution fields permit 460 correct decisions and 110 perfect quartets. A batch reader of unlabeled questions with contract length can get all 480.</span>
+<span class="unit"><b>480</b> questions</span></span>
+<span class="sign" aria-hidden="true"></span>
+</span></summary>
+<div class="inside">
+<div class="facts">
+<div><h2>Sample</h2><p>Earlier prior, price and source assignments per profile</p></div>
+<div><h2>What this covers</h2><p>Constructed after inspecting the designs. Each model receives one question at a time. The batch reader knows the whole menu.</p></div>
+</div>
+<div class="runner"><h2>Check from the study root</h2>
+<code>python3 -B -S -m paper.astra_next.replay --design</code>
+<button type="button">Select command</button></div>
+<div class="source"><div class="row"><h2>Source files and JSON keys</h2><a href="#claim-prior_menu">#prior_menu</a></div>
+<ul><li><a href="../../astra_next/pivots/old.json">pivots/old.json</a><code class="path">/total</code><details class="digest"><summary>SHA-256 · 998e4a891c55</summary><code>998e4a891c55b3985d99d8096bad78c4cc689ee6e48cd1f96dd2f3f38c77bb35</code></details></li><li><a href="../../astra_next/pivots/old.json">pivots/old.json</a><code class="path">/mixed</code><details class="digest"><summary>SHA-256 · 20143bbf93e2</summary><code>20143bbf93e204fbf8a1f4d2e42ae2d57e318b81407bf757d3001a59b672b861</code></details></li><li><a href="../../astra_next/pivots/old.json">pivots/old.json</a><code class="path">/ceiling</code><details class="digest"><summary>SHA-256 · 841a05fd378a</summary><code>841a05fd378a2c067058585e3691c2a3f5399206fded7a580fdbbc281003168e</code></details></li><li><a href="../../astra_next/pivots/menu.json">pivots/menu.json</a><code class="path">/priors</code><details class="digest"><summary>SHA-256 · bd94cb2f995a</summary><code>bd94cb2f995a304ff2c60f9983d362fe2772792f9ec200b52c11a0977eaaea8d</code></details></li></ul></div>
+</div></details>
+<details class="record" id="claim-crossed_menu" data-kind="bound" data-displays="">
+<summary><span class="heading">
+<span class="index">36</span>
+<span><span class="tags"><strong>Bound</strong></span>
+<span class="sentence">With two adaptive factor reads the ceiling is 720 correct. Free calibrated user-message length raises it to 816 in tokens and 912 in bytes.</span>
+<span class="unit"><b>960</b> questions</span></span>
+<span class="sign" aria-hidden="true"></span>
+</span></summary>
+<div class="inside">
+<div class="facts">
+<div><h2>Sample</h2><p>Two labelings of sixty project and parameter combinations per profile</p></div>
+<div><h2>What this covers</h2><p>Question design only. The hypothetical reader gets a separate calibration in every cube. Token counts use pinned user-message vectors without chat wrappers.</p></div>
+</div>
+<div class="runner"><h2>Check from the study root</h2>
+<code>python3 -B -S -m paper.astra_next.replay --design</code>
+<button type="button">Select command</button></div>
+<div class="source"><div class="row"><h2>Source files and JSON keys</h2><a href="#claim-crossed_menu">#crossed_menu</a></div>
+<ul><li><a href="../../astra_next/pivots/menu.json">pivots/menu.json</a><code class="path">/pivot</code><details class="digest"><summary>SHA-256 · fd3971f627c1</summary><code>fd3971f627c1675190dd15e675d0ecc06aac34a0bb6628daf8250d6343d6b2dc</code></details></li><li><a href="../../astra_next/pivots/length_effect.json">pivots/length_effect.json</a><code class="path">/g/bounds</code><details class="digest"><summary>SHA-256 · 8d62b7dff9ae</summary><code>8d62b7dff9ae869c779e452987b8e470c1dafc23f45f8ac5dbf181cf471402d6</code></details></li><li><a href="../../astra_next/pivots/length_effect.json">pivots/length_effect.json</a><code class="path">/t/bounds</code><details class="digest"><summary>SHA-256 · 8d62b7dff9ae</summary><code>8d62b7dff9ae869c779e452987b8e470c1dafc23f45f8ac5dbf181cf471402d6</code></details></li></ul></div>
+</div></details>
+<details class="record" id="claim-read_gap" data-kind="bound" data-displays="">
+<summary><span class="heading">
+<span class="index">37</span>
+<span><span class="tags"><strong>Bound</strong></span>
+<span class="sentence">At six reads the smallest tests forcing an error have 12 histories for a fixed projection and 30 for an adaptive tree. At seven the minima are 16 and 50. Four adaptive reads solve the 16-row example.</span>
+<span class="unit"><b>420</b> possible histories</span></span>
+<span class="sign" aria-hidden="true"></span>
+</span></summary>
+<div class="inside">
+<div class="facts">
+<div><h2>Sample</h2><p>Four or six matches among ten positions and constant side information</p></div>
+<div><h2>What this covers</h2><p>The proof uses written reductions and finite searches. Run the exhaustive target for native enumeration. Each budget restricts a common deterministic rule.</p></div>
+</div>
+<div class="runner"><h2>Check from the study root</h2>
+<code>python3 -B -S -m paper.astra_next.replay --design</code>
+<button type="button">Select command</button></div>
+<div class="source"><div class="row"><h2>Source files and JSON keys</h2><a href="#claim-read_gap">#read_gap</a></div>
+<ul><li><a href="../../astra_next/depth_lab/fixed.json">depth_lab/fixed.json</a><code class="path">/fixed-6</code><details class="digest"><summary>SHA-256 · 6fd9d613c2d0</summary><code>6fd9d613c2d0f21791907e5334285b1ecc224963177d3f0a4cd0adad0f5660b0</code></details></li><li><a href="../../astra_next/depth_lab/fixed.json">depth_lab/fixed.json</a><code class="path">/fixed-7</code><details class="digest"><summary>SHA-256 · 8f1e7c927fe5</summary><code>8f1e7c927fe58eeeb65db440f37ce4bd5ac3e310d6103d222470541f1be71c0f</code></details></li><li><a href="../../astra_next/depth_lab/fixed.json">depth_lab/fixed.json</a><code class="path">/fixedbalanced-6</code><details class="digest"><summary>SHA-256 · 6133acfccc64</summary><code>6133acfccc64bb0e00853c6d3e4df609d2681068ce3bfb638dab0ac14b156c6e</code></details></li><li><a href="../../astra_next/depth_lab/fixed.json">depth_lab/fixed.json</a><code class="path">/fixedbalanced-7</code><details class="digest"><summary>SHA-256 · a97e9cf20da0</summary><code>a97e9cf20da0975cb929651a5c02cabb36d5ee6502ff54bb16364e3c8edd5d29</code></details></li><li><a href="../../astra_next/depth_lab/compact.json">depth_lab/compact.json</a><code class="path">/small-6</code><details class="digest"><summary>SHA-256 · 1da98b98826e</summary><code>1da98b98826e17fee240eca08fb816cd1917ac5ae6c8b0636f8869a971a43de1</code></details></li><li><a href="../../astra_next/depth_lab/compact.json">depth_lab/compact.json</a><code class="path">/small-7</code><details class="digest"><summary>SHA-256 · 004a0d1bcfbb</summary><code>004a0d1bcfbb83439286c4441a8b25927f010906fce4a4b989f65b1c7afabb3b</code></details></li><li><a href="../../astra_next/depth_lab/compact.json">depth_lab/compact.json</a><code class="path">/even-6</code><details class="digest"><summary>SHA-256 · da2b3a5e7a6f</summary><code>da2b3a5e7a6f58cf99bdc3d42ab20780827fb04f6620a710c48dd4263364f7b7</code></details></li><li><a href="../../astra_next/depth_lab/compact.json">depth_lab/compact.json</a><code class="path">/even-7</code><details class="digest"><summary>SHA-256 · 8df03a92b4e6</summary><code>8df03a92b4e6c9e32f6ecafd472eecc208c0e9d2faee723d9d887d9ed8e505d7</code></details></li><li><a href="../../astra_next/fixed_short/certificate.json">fixed_short/certificate.json</a><code class="path">/sha256</code><details class="digest"><summary>SHA-256 · c6708159fbe4</summary><code>c6708159fbe42c103ce919c6454c09b830b9f34c266b22922747d480bc7df8b0</code></details></li><li><a href="../../astra_next/fixed_short/certificate.json">fixed_short/certificate.json</a><code class="path">/plain</code><details class="digest"><summary>SHA-256 · ecaad57f12d6</summary><code>ecaad57f12d6a330f42aab31880fd65294b6148e1f3526f60aadafa6329a6ee7</code></details></li><li><a href="../../astra_next/fixed_short/certificate.json">fixed_short/certificate.json</a><code class="path">/orbits_sha256</code><details class="digest"><summary>SHA-256 · bc68908f763e</summary><code>bc68908f763edb7d47f6b49028d9c5a0feef38db7d7d50ba7376830b620e3b90</code></details></li></ul></div>
+</div></details>
+<details class="record" id="claim-raw_layout" data-kind="control" data-displays="">
+<summary><span class="heading">
+<span class="index">38</span>
+<span><span class="tags"><strong>Control</strong></span>
+<span class="sentence">With a known producer, one three-read tree chooses the lower-loss mode on 40/40 non-tie cells. Omitting each project from fitting gives 35/40.</span>
+<span class="unit"><b>40</b> project and rate combinations</span></span>
+<span class="sign" aria-hidden="true"></span>
+</span></summary>
+<div class="inside">
+<div class="facts">
+<div><h2>Sample</h2><p>Fixed active histories of the Python plans</p></div>
+<div><h2>What this covers</h2><p>Fitted after inspecting layouts. Assumes a perfect executor and gives no evidence of the procedure used by any model.</p></div>
+</div>
+<div class="runner"><h2>Check from the study root</h2>
+<code>python3 -B -S -m paper.astra_next.shortcuts.menus</code>
+<button type="button">Select command</button></div>
+<div class="source"><div class="row"><h2>Source files and JSON keys</h2><a href="#claim-raw_layout">#raw_layout</a></div>
+<ul><li><a href="../../astra_next/shortcuts/menus.json">shortcuts/menus.json</a><code class="path">/transfer</code><details class="digest"><summary>SHA-256 · 00755531f30f</summary><code>00755531f30f356448f87c72d59d8c311ffa15157386a65489ab8f7b7d382eb1</code></details></li></ul></div>
+</div></details>
+<details class="record" id="claim-ask_agreement" data-kind="bound" data-displays="">
+<summary><span class="heading">
+<span class="index">39</span>
+<span><span class="tags"><strong>Bound</strong></span>
+<span class="sentence">Without a producer cue, increasing optimal-action hits from 120 to 160 raises the lowest mean loss from 30 to 38.</span>
+<span class="unit"><b>200</b> decisions</span></span>
+<span class="sign" aria-hidden="true"></span>
+</span></summary>
+<div class="inside">
+<div class="facts">
+<div><h2>Sample</h2><p>Open questions per profile, equally weighted producer pairs</p></div>
+<div><h2>What this covers</h2><p>A comparison of scripted policies. The actual action shuffle can provide an additional cue.</p></div>
+</div>
+<div class="runner"><h2>Check from the study root</h2>
+<code>python3 -B -S -m paper.astra_next.shortcuts.menus</code>
+<button type="button">Select command</button></div>
+<div class="source"><div class="row"><h2>Source files and JSON keys</h2><a href="#claim-ask_agreement">#ask_agreement</a></div>
+<ul><li><a href="../../astra_next/shortcuts/menus.json">shortcuts/menus.json</a><code class="path">/clarification</code><details class="digest"><summary>SHA-256 · 5982b0a7df6c</summary><code>5982b0a7df6c3ac814d3d3d358f5def482a6790cde20192c46f73b1f7d0d4cd4</code></details></li></ul></div>
+</div></details>
+<details class="record" id="claim-uniform_card" data-kind="control" data-displays="">
+<summary><span class="heading">
+<span class="index">40</span>
+<span><span class="tags"><strong>Control</strong></span>
+<span class="sentence">Sampling one active pair and releasing only an unambiguous change improves preservation and repair by 10.2 points each against Masked following.</span>
+<span class="unit"><b>10</b> projects</span></span>
+<span class="sign" aria-hidden="true"></span>
+</span></summary>
+<div class="inside">
+<div class="facts">
+<div><h2>Sample</h2><p>Ten projects, 200 Raw and 40 Masked assignments per profile</p></div>
+<div><h2>What this covers</h2><p>Scripted expectation. Independent reader and client draws. The automatic executor declines on two releases and was designed with access to these tasks.</p></div>
+</div>
+<div class="runner"><h2>Check from the study root</h2>
+<code>python3 -B -S -m paper.astra_next.retention.study</code>
+<button type="button">Select command</button></div>
+<div class="source"><div class="row"><h2>Source files and JSON keys</h2><a href="#claim-uniform_card">#uniform_card</a></div>
+<ul><li><a href="../../astra_next/retention/controls.json">retention/controls.json</a><code class="path">/policies/all/one</code><details class="digest"><summary>SHA-256 · 1e377ea85130</summary><code>1e377ea85130fd728a27a3eca3f1cc753528e4d1430a86313b038f4294e3fa27</code></details></li><li><a href="../../astra_next/retention/controls.json">retention/controls.json</a><code class="path">/policies/release/one</code><details class="digest"><summary>SHA-256 · 28068441ac8b</summary><code>28068441ac8bde7c6c9fd53e570dcb457dfab806cd9226d219970ea90412fa14</code></details></li><li><a href="../../astra_next/retention/controls.json">retention/controls.json</a><code class="path">/policies/option/one</code><details class="digest"><summary>SHA-256 · 50c4ce343a96</summary><code>50c4ce343a967285e67effb14cec5155fc361b9f1b79d9524dd7a5f86efa1ceb</code></details></li></ul></div>
+</div></details>
+<details class="record" id="claim-veto_only" data-kind="control" data-displays="">
+<summary><span class="heading">
+<span class="index">41</span>
+<span><span class="tags"><strong>Control</strong></span>
+<span class="sentence">A blind half-probability veto can meet both change criteria in expectation while meeting them with probability 3/16 in one panel.</span>
+<span class="unit"><b>40</b> initial deliveries</span></span>
+<span class="sign" aria-hidden="true"></span>
+</span></summary>
+<div class="inside">
+<div class="facts">
+<div><h2>Sample</h2><p>Hypothetical 36 installed, 3 alternative and 1 neither</p></div>
+<div><h2>What this covers</h2><p>One independent coin per equally weighted context. This example uses no model replies.</p></div>
+</div>
+<div class="runner"><h2>Check from the study root</h2>
+<code>python3 -B -S -m paper.astra_next.retention.study</code>
+<button type="button">Select command</button></div>
+<div class="source"><div class="row"><h2>Source files and JSON keys</h2><a href="#claim-veto_only">#veto_only</a></div>
+<ul><li><a href="../../astra_next/retention/controls.json">retention/controls.json</a><code class="path">/synthetic/example</code><details class="digest"><summary>SHA-256 · 9cf90bd25e08</summary><code>9cf90bd25e08d9f38f58471930752457db9d4a073e3fcd619872fa8dd392cb89</code></details></li></ul></div>
+</div></details>
+<details class="record" id="claim-shared_display" data-kind="inventory" data-displays="">
+<summary><span class="heading">
+<span class="index">42</span>
+<span><span class="tags"><strong>Inventory</strong></span>
+<span class="sentence">The two references agree on 295 of 784 additional calls without keywords. Each of the 64 designated displays separates its pair.</span>
+<span class="unit"><b>784</b> task and input combinations</span></span>
+<span class="sign" aria-hidden="true"></span>
+</span></summary>
+<div class="inside">
+<div class="facts">
+<div><h2>Sample</h2><p>Additional no-keyword calls from the 64 pairs</p></div>
+<div><h2>What this covers</h2><p>Selected reference calls. Some use identical inputs across tasks. No operational frequency or model success claim.</p></div>
+</div>
+<div class="runner"><h2>Check from the study root</h2>
+<code>python3 -B -S -m paper.astra_next.observability.study</code>
+<button type="button">Select command</button></div>
+<div class="source"><div class="row"><h2>Source files and JSON keys</h2><a href="#claim-shared_display">#shared_display</a></div>
+<ul><li><a href="../../astra_next/observability/counts.json">observability/counts.json</a><code class="path">/groups/all</code><details class="digest"><summary>SHA-256 · d72c05ec2fe5</summary><code>d72c05ec2fe53b69357f61ed4edee7305ed3bbc74b3c3a67205c2226fab72ebe</code></details></li><li><a href="../../astra_next/observability/counts.json">observability/counts.json</a><code class="path">/tasks</code><details class="digest"><summary>SHA-256 · fafacf0e8063</summary><code>fafacf0e80633be27bb16bedf0f2c7781fdff89b8f55c2e4c80dc43fe1bf709b</code></details></li></ul></div>
+</div></details>
+<details class="record" id="claim-id_value" data-kind="bound" data-displays="">
+<summary><span class="heading">
+<span class="index">43</span>
+<span><span class="tags"><strong>Bound</strong></span>
+<span class="sentence">Across five rates a free producer label raises expected optimal accuracy by 19,351/268,800, about 7.2 percentage points.</span>
+<span class="unit"><b>64</b> pairs</span></span>
+<span class="sign" aria-hidden="true"></span>
+</span></summary>
+<div class="inside">
+<div class="facts">
+<div><h2>Sample</h2><p>Equally weighted tasks with a random additional input, five match rates</p></div>
+<div><h2>What this covers</h2><p>Assumes known return maps, equal priors, symmetric errors, no question option and inputs independent of the runner and request.</p></div>
+</div>
+<div class="runner"><h2>Check from the study root</h2>
+<code>python3 -B -S -m paper.astra_next.observability.study</code>
+<button type="button">Select command</button></div>
+<div class="source"><div class="row"><h2>Source files and JSON keys</h2><a href="#claim-id_value">#id_value</a></div>
+<ul><li><a href="../../astra_next/observability/counts.json">observability/counts.json</a><code class="path">/groups/all/unit</code><details class="digest"><summary>SHA-256 · dbcee2bf02f0</summary><code>dbcee2bf02f060ff41ab7d3987fe734c447775f6533fb31e810853cf845ff8ff</code></details></li><li><a href="../../astra_next/observability/counts.json">observability/counts.json</a><code class="path">/rates</code><details class="digest"><summary>SHA-256 · 499961669926</summary><code>499961669926a1f29c5f0b3351a7a92ebbc185092f63acd63ae0c1dd75008dbb</code></details></li></ul></div>
+</div></details>
+<details class="record" id="claim-missing_requests" data-kind="bound" data-displays="">
+<summary><span class="heading">
+<span class="index">44</span>
+<span><span class="tags"><strong>Bound</strong></span>
+<span class="sentence">If cards can run a constant mode, 912 of 960 log rows also allow the opposite preference with the same margin.</span>
+<span class="unit"><b>960</b> planned decisions</span></span>
+<span class="sign" aria-hidden="true"></span>
+</span></summary>
+<div class="inside">
+<div class="facts">
+<div><h2>Sample</h2><p>Code with raw histories per profile</p></div>
+<div><h2>What this covers</h2><p>Stress test with an exactly fair producer marginal. The actual prompt excludes constant cards.</p></div>
+</div>
+<div class="runner"><h2>Check from the study root</h2>
+<code>python3 -B -S -m paper.astra_next.card_law.report</code>
+<button type="button">Select command</button></div>
+<div class="source"><div class="row"><h2>Source files and JSON keys</h2><a href="#claim-missing_requests">#missing_requests</a></div>
+<ul><li><a href="../../astra_next/card_law/summary.json">card_law/summary.json</a><code class="path">/panel</code><details class="digest"><summary>SHA-256 · d20cfb0fd1b0</summary><code>d20cfb0fd1b0a11550da7490d2f0378289dec792163401b2b08f911cd64f3d98</code></details></li><li><a href="../../astra_next/card_check/evidence.json">card_check/evidence.json</a><code class="path">/classes</code><details class="digest"><summary>SHA-256 · 13a674042d4a</summary><code>13a674042d4a1df45755a42decd055f14bdb0a600e41d1c17cdbf548f586e134</code></details></li></ul></div>
+</div></details>
+<details class="record" id="claim-shared_questions" data-kind="bound" data-displays="">
+<summary><span class="heading">
+<span class="index">45</span>
+<span><span class="tags"><strong>Bound</strong></span>
+<span class="sentence">With 20-point questions, always asking costs 30. The nominal optimum costs 22 and can reach 38 under an unknown rule.</span>
+<span class="unit"><b>200</b> planned decisions</span></span>
+<span class="sign" aria-hidden="true"></span>
+</span></summary>
+<div class="inside">
+<div class="facts">
+<div><h2>Sample</h2><p>50 logs, each shared across both starts and both displayed modes</p></div>
+<div><h2>What this covers</h2><p>Perfect deployment. Fair marginal, deterministic cards and one completion per project and rate. No model responses.</p></div>
+</div>
+<div class="runner"><h2>Check from the study root</h2>
+<code>python3 -B -S -m paper.astra_next.card_law.report</code>
+<button type="button">Select command</button></div>
+<div class="source"><div class="row"><h2>Source files and JSON keys</h2><a href="#claim-shared_questions">#shared_questions</a></div>
+<ul><li><a href="../../astra_next/card_law/design.json">card_law/design.json</a><code class="path">/ideal_corners</code><details class="digest"><summary>SHA-256 · ce93e733e59d</summary><code>ce93e733e59dadf28da7542732e99abfb2c5629fe3a74c7e765a517321c1d1ab</code></details></li><li><a href="../../astra_next/card_law/design.json">card_law/design.json</a><code class="path">/shared_by_count</code><details class="digest"><summary>SHA-256 · 2f8f57c8f6bd</summary><code>2f8f57c8f6bd24c683724897f466423fa304fbc7bf18017583bac62deee13adc</code></details></li><li><a href="../../astra_next/coupled_check/results.json">coupled_check/results.json</a><code class="path">/shared</code><details class="digest"><summary>SHA-256 · 6222173ceb96</summary><code>6222173ceb96e6c9f372fb06bf65e4790da3bd8fd6d27242163860acda31a790</code></details></li></ul></div>
+</div></details>
+<details class="record" id="claim-pilot_power" data-kind="bound" data-displays="">
+<summary><span class="heading">
+<span class="index">46</span>
+<span><span class="tags"><strong>Bound</strong></span>
+<span class="sentence">At nine independent owners any test controlling its level across all admissible laws has at most 3.88% power at the planning point.</span>
+<span class="unit"><b>9</b> hypothetically independent owners</span></span>
+<span class="sign" aria-hidden="true"></span>
+</span></summary>
+<div class="inside">
+<div class="facts">
+<div><h2>Sample</h2><p>Theoretical mean changes of .05 in preservation and zero in repair</p></div>
+<div><h2>What this covers</h2><p>Complete grade laws allowing independent substitution of a whole owner. Uniform level .025 for the joint claim. No pilot power was measured.</p></div>
+</div>
+<div class="runner"><h2>Check from the study root</h2>
+<code>python3 -B -S -m paper.astra_next.power_limits.report</code>
+<button type="button">Select command</button></div>
+<div class="source"><div class="row"><h2>Source files and JSON keys</h2><a href="#claim-pilot_power">#pilot_power</a></div>
+<ul><li><a href="../../astra_next/power_limits/bounds.json">power_limits/bounds.json</a><code class="path">/point_ceiling</code><details class="digest"><summary>SHA-256 · c7819c793281</summary><code>c7819c7932811f693c6f55b5482a275baf45cc27c33b895184bbbfb73cce0b0d</code></details></li><li><a href="../../astra_next/power_limits/bounds.json">power_limits/bounds.json</a><code class="path">/first_possible</code><details class="digest"><summary>SHA-256 · 3854f80d38c8</summary><code>3854f80d38c81296756598651b35f67bf7cd52623323b2a1742146f9d82df842</code></details></li><li><a href="../../astra_next/floor_check/records.json">floor_check/records.json</a><code class="path">/certificates/contamination</code><details class="digest"><summary>SHA-256 · deb9b6570497</summary><code>deb9b6570497b302d562bd343596a048f4bf0c06832d23e4beb5969e553072cb</code></details></li></ul></div>
+</div></details>
+<details class="record" id="claim-uniform_power" data-kind="bound" data-displays="">
+<summary><span class="heading">
+<span class="index">47</span>
+<span><span class="tags"><strong>Bound</strong></span>
+<span class="sentence">The smallest even sample sufficient for uniform 80% power with a suitable randomized grade test lies between 4,124 and 4,200 owners.</span>
+<span class="unit"><b>4,200</b> owners in the sufficient construction</span></span>
+<span class="sign" aria-hidden="true"></span>
+</span></summary>
+<div class="inside">
+<div class="facts">
+<div><h2>Sample</h2><p>Five-point preservation gain and unchanged repair</p></div>
+<div><h2>What this covers</h2><p>Arbitrary independent complete grade laws. An existence proof distinct from the registration draft. No collection proposal.</p></div>
+</div>
+<div class="runner"><h2>Check from the study root</h2>
+<code>python3 -B -S -m paper.astra_next.power_limits.report</code>
+<button type="button">Select command</button></div>
+<div class="source"><div class="row"><h2>Source files and JSON keys</h2><a href="#claim-uniform_power">#uniform_power</a></div>
+<ul><li><a href="../../astra_next/power_limits/bounds.json">power_limits/bounds.json</a><code class="path">/overlap</code><details class="digest"><summary>SHA-256 · fc8fa0606d91</summary><code>fc8fa0606d91c1de94968fc203c84e866d4c913aeb2aa5df800dc577d0168053</code></details></li><li><a href="../../astra_next/power_limits/bounds.json">power_limits/bounds.json</a><code class="path">/achievable</code><details class="digest"><summary>SHA-256 · 960aa4c716af</summary><code>960aa4c716af379d1fd2ee152c4535d99dd1e648a4b5f027a433c063513ab2ce</code></details></li><li><a href="../../astra_next/worst_check/certificate.json">worst_check/certificate.json</a><code class="path">/obstruction</code><details class="digest"><summary>SHA-256 · 55f059ed049c</summary><code>55f059ed049c331b9a3b145ff8d0d2f81d5d7f57cdc6acb1eda1554d08b55416</code></details></li><li><a href="../../astra_next/worst_check/certificate.json">worst_check/certificate.json</a><code class="path">/construction</code><details class="digest"><summary>SHA-256 · e93d5f4425f3</summary><code>e93d5f4425f337dc0016a034e0962e811ed02a2b0d074a4f990120b171c27c2d</code></details></li></ul></div>
+</div></details>
+<details class="record" id="claim-position_probability" data-kind="bound" data-displays="">
+<summary><span class="heading">
+<span class="index">48</span>
+<span><span class="tags"><strong>Bound</strong></span>
+<span class="sentence">The highest chance of meeting both point targets with one fixed binary slot rule is 5.82% under independent uniform block permutations.</span>
+<span class="unit"><b>40</b> idealized independent permutations</span></span>
+<span class="sign" aria-hidden="true"></span>
+</span></summary>
+<div class="inside">
+<div class="facts">
+<div><h2>Sample</h2><p>Forty Edit blocks with 18 slots each</p></div>
+<div><h2>What this covers</h2><p>A preselected slot rule in a hypothetical reshuffle. This is separate from searching the realized order or estimating model errors.</p></div>
+</div>
+<div class="runner"><h2>Check from the study root</h2>
+<code>python3 -B -S -m paper.astra_next.order_audit.lottery</code>
+<button type="button">Select command</button></div>
+<div class="source"><div class="row"><h2>Source files and JSON keys</h2><a href="#claim-position_probability">#position_probability</a></div>
+<ul><li><a href="../../astra_next/order_audit/lottery.json">order_audit/lottery.json</a><code class="path">/k</code><details class="digest"><summary>SHA-256 · 956e511f30ea</summary><code>956e511f30ea777fed7f329d92a673a172200d88588ef6d0fe5294ae27e4f4bc</code></details></li><li><a href="../../astra_next/order_audit/lottery.json">order_audit/lottery.json</a><code class="path">/best</code><details class="digest"><summary>SHA-256 · 0eab237c3023</summary><code>0eab237c30239ccd7c185caa6b9b738cb6cf3cc0fb029b2be97c92a16143be5f</code></details></li></ul></div>
+</div></details>
+  </section>
+  <details class="tips" id="reading">
+    <summary>How to verify a claim</summary>
+    <p>Run the command from the directory that contains the paper folder. These checks use saved records. They require Python 3.11 or later and no model account. The page never runs a command for you.</p>
+    <p>For each source, follow the link to its file and read the indicated JSON path. Array positions start at zero. A digest covers the selected value after canonical serialization. It does not certify who collected it.</p>
+    <p>Use <code>python3 -B -S -m paper.astra_next.claims --show raw_policy</code> to inspect one record or substitute any row’s identifier. The paper filter uses the numbering in the current study. Use the row identifier for comparisons between revisions.</p>
+    <p><a href="README.md">Read the text edition</a> · <a href="ledger.json">Open all records in JSON</a> · <a href="../README.md">Study guide</a></p>
+  </details>
+</main>
+<footer><span>Offline reader · No model calls or uploads</span><a href="#top">Back to search ↑</a></footer>
+<script>
+"use strict";
+const $=id=>document.getElementById(id);
+const inputs=["query","kind","display"].map($);
+const rows=[...document.querySelectorAll(".record")];
+const keywords=rows.map(r=>(r.id+" "+r.textContent).toLowerCase().replaceAll(",",""));
+function filter(){
+  const [query,kind,display]=inputs.map(x=>x.value.trim());
+  const words=query.toLowerCase().replaceAll(",","").split(/\s+/);
+  let found=0;
+  rows.forEach((r,i)=>{
+    r.hidden=!!((kind&&r.dataset.kind!==kind)||
+      (display&&!r.dataset.displays.split(" ").includes(display))||
+      !words.every(w=>keywords[i].includes(w)));
+    if(!r.hidden)found++;
+  });
+  $("count").textContent=found+" of "+rows.length+" claims";
+  $("empty").hidden=found!==0;
+}
+function clear(){
+  inputs.forEach(x=>x.value="");
+  filter();
+}
+function locate(){
+  const r=$(location.hash.slice(1));
+  if(!r||r.tagName!=="DETAILS")return;
+  if(r.hidden)clear();
+  r.open=true;
+  r.scrollIntoView();
+}
+for(const id of ["kind","query","display"])$(id).addEventListener("input",filter);
+$("clear").onclick=()=>{
+  clear();
+  document.querySelectorAll("details[open]").forEach(d=>d.open=false);
+  if(location.hash)location.hash="top";
+  $("query").focus();
+};
+for(const button of document.querySelectorAll(".runner button")){
+  button.addEventListener("click",()=>{
+    const range=document.createRange();
+    range.selectNodeContents(button.previousElementSibling);
+    const selection=window.getSelection();
+    selection.removeAllRanges();
+    selection.addRange(range);
+  });
+}
+window.addEventListener("hashchange",locate);
+document.querySelector('a[href="#reading"]').addEventListener("click",()=>{$("reading").open=true});
+filter();
+locate();
+</script>
+</body>
+</html>

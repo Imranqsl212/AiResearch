@@ -2,10 +2,12 @@
 from copy import deepcopy
 from pathlib import Path
 import re
+from urllib.parse import unquote
 from unittest import TestCase
 
 from . import catalog, crosswalk
 from .__main__ import markdown
+from .browser import reader
 from .register import pointer
 from ..record import ROOT, obj_hash
 from ..consistency_edit.trace import read
@@ -36,6 +38,26 @@ class Claims(TestCase):
         self.assertGreater(len(links),len(self.rows))
         for link in links:
             self.assertTrue((HERE/link).is_file(),link)
+
+    def test_searchable_edition(self):
+        markup = reader(self.rows,self.index["order"])
+        self.assertEqual(markup.encode(), (HERE/"index.html").read_bytes())
+        ids = re.findall(r'\bid="([^"]+)"',markup)
+        self.assertEqual(len(ids),len(set(ids)))
+        self.assertEqual({k[6:] for k in ids if k.startswith("claim-")},set(self.rows))
+        for link in re.findall(r'href="([^"]+)"',markup):
+            if link.startswith("#"):
+                self.assertIn(link[1:],ids)
+            else:
+                path = (HERE/unquote(link)).resolve()
+                self.assertTrue(path.is_relative_to(ROOT.parent) and path.is_file(),link)
+        for row in self.rows.values():
+            for e in row["evidence"]:
+                self.assertIn(e["sha256"],markup)
+        bad = deepcopy(self.rows)
+        bad["display"]["evidence"][0]["output"] = "paper/astra/../../hidden.txt"
+        with self.assertRaises(ValueError):
+            reader(bad,self.index["order"])
 
     def test_cell_coverage(self):
         order = self.index["order"]
