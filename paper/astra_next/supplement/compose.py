@@ -12,6 +12,7 @@ from .engineering import engineering
 from .pilot import pilot
 from .evidence import private, messages
 from .power import power
+from .questions import questions
 from .specificity import specificity
 
 
@@ -44,7 +45,7 @@ def guide(items):
 
 
 def compose():
-    sheets = [p for f in (archive, theory, histories, private, engineering, specificity, pilot, messages, power) for p in f()]
+    sheets = [p for f in (archive, theory, histories, private, engineering, specificity, pilot, messages, questions, power) for p in f()]
     parts = [p.record(i) for i,p in enumerate(sheets, 2)]
     doc = [guide(parts), *parts]
     check(len(set(p["id"] for p in doc)) == len(doc), "page identifiers")

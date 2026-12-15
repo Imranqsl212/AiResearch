@@ -140,3 +140,35 @@ class SupplementTests(TestCase):
             p.table("Bad",["a","b"],[(1,)])
         with self.assertRaises(ValueError):
             p.record(1)
+
+    def test_priced_decisions(self):
+        questions = self.table("query-choices")
+        offer = self.table("query-design")
+        self.assertEqual([row[-2] for row in offer], ["120","160","120","0","0"])
+        self.assertEqual([row[-1] for row in offer], ["22.0","12.4","22.0","30.0","30.0"])
+        self.assertEqual([int(questions[i][6]) for i in (2,7)], [101,113])
+        self.assertEqual([int(questions[i][3]) for i in (4,9)], [150,158])
+        for item in questions:
+            self.assertEqual(sum(map(int,item[2:6])), 200)
+        for a,b in zip(questions, self.table("query-paths"), strict=True):
+            self.assertEqual(a[:2], b[:2])
+            self.assertEqual(int(a[3])+int(a[4]), int(b[2]))
+            self.assertEqual(int(b[-2])+int(b[-3]), int(b[-1]))
+
+    def test_matched_workload(self):
+        from fractions import Fraction as F
+        z = self.table("question-value")
+        for a,b in zip(z[::2], z[1::2]):
+            self.assertEqual(a[2], b[2])
+            self.assertEqual(a[5], b[5])
+            self.assertLess(F(b[6]), 0)
+            self.assertGreater(F(a[6]), 0)
+        for line in z:
+            self.assertEqual(F(line[3])+F(line[4])-F(line[5]), F(line[6]))
+        projects = self.table("question-value", 1)
+        self.assertEqual(len(projects), 10)
+        for i,line in enumerate(z,1):
+            vals = [F(row[i]) for row in projects]
+            self.assertEqual(sum(vals)/len(vals), F(line[6]))
+            self.assertTrue(all(x*F(line[6]) > 0 for x in vals))
+        self.assertEqual([line[-1] for line in self.table("query-consistency",1)], ["304","347"])

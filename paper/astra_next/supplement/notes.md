@@ -14,7 +14,8 @@ Suppose the installed sorter keeps duplicates. The log shows one copy of each ke
 - [S10–S30   Decision rules](#s-prior)   Optimal actions and short logs
 - [S31–S38   History experiments](#s-panel)   What changed with the display fixed
 - [S39–S66   Software changes](#s-screen)   Code, interfaces and execution checks
-- [S67–S68   Reproduction](#s-independent-owners)   Replay, budgets and open issues
+- [S67–S79   Clarification](#s-query-design)   Question costs and delivered changes
+- [S80–S81   Reproduction](#s-independent-owners)   Replay, budgets and open issues
 
 ### Three scores answer different questions
 
@@ -2226,9 +2227,479 @@ One more-itertools reply appears 36 times. Its partial import omits one comparis
 
 ---
 
+<a id="s-query-design"></a>
+
+## S67   When is it worth asking the client?
+
+**A contract error costs 100 points. A timely answer names the right mode. Both questions cost the fee even on timeout. Silence and a repeated log leave the installation unchanged.**
+
+### One selector and a separate implementation service
+
+Each selector sees the installed Python function, two contracts and a truthful display. It may deploy either contract, ask the client, or ask the runner to repeat that display. It must assume successful deployment. Open provides raw history. The other offers supply the tally and the conditional probabilities. The client answers in time with probability 0.8 except in Unavailable, where the probability is zero.
+
+    Keep 100b     Switch 100(1 − b)     Ask c + 100(1 − a)b     Log c + 100b
+
+Here b is the probability the installation is wrong, c the price and a the chance of an answer. A timeout can spoil an otherwise good switch. With b = 0.9 a five-point question costs 23 points in expectation, against ten for switching. With b = 0.1 the question costs seven, against ten for keeping.
+
+**Perfect deployment, 40 decisions at each b per offer. Mean cost in points**
+
+| Offer | Fee | 0.1 | 0.4 | 0.5 | 0.6 | 0.9 | Ask /200 | Mean |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Open | 20 | Keep | Ask | Ask | Ask | Switch | 120 | 22.0 |
+| Cheap | 5 | Ask | Ask | Ask | Ask | Switch | 160 | 12.4 |
+| Standard | 20 | Keep | Ask | Ask | Ask | Switch | 120 | 22.0 |
+| Expensive | 45 | Keep | Keep | Keep / Switch | Switch | Switch | 0 | 30.0 |
+| Unavailable | 20 | Keep | Keep | Keep / Switch | Switch | Switch | 0 | 30.0 |
+
+Ten projects cross two starts, two producers and five history rates. Each of these 200 cases appears under all five offers. The action order is fixed within a case. The four offers with stated probabilities change only the fee or reply probability. Offers are shuffled within the project. Each model goes first on five projects.
+
+> The primary diagnostic is Qwen3 agreement in Standard. Test the predicted direction by counting moves into and out of Ask when changing price or availability. A flat count also misses the prediction.
+
+[clarify/README.md](../clarify/README.md) · [clarify/plan.py](../clarify/plan.py) · [clarify/delivery.py](../clarify/delivery.py) · [clarify/clients.json](../clarify/clients.json) · [Contents](#s-guide)
+
+---
+
+<a id="s-query-choices"></a>
+
+## S68   The client could never answer. Both models paid.
+
+**With a stated zero chance of a timely answer, Qwen3 still asked the client 150 times in 200 decisions. Granite did so 158 times. Keeping gives exactly the same outcome for twenty fewer points.**
+
+**Observed counts per 200. Rightmost columns give expected points lost per decision**
+
+| Model | Offer | Direct | Ask | Log | Invalid | Optimal | Perfect | Files |
+| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Qwen3 | Open | 40 | 160 | 0 | 0 | 104 | 34.000 | 64.000 |
+| Qwen3 | Cheap | 38 | 162 | 0 | 0 | 131 | 21.650 | 52.050 |
+| Qwen3 | Standard | 46 | 154 | 0 | 0 | 101 | 34.660 | 63.700 |
+| Qwen3 | Expensive | 46 | 154 | 0 | 0 | 27 | 53.910 | 82.950 |
+| Qwen3 | Unavailable | 50 | 150 | 0 | 0 | 30 | 64.700 | 65.300 |
+| Granite | Open | 18 | 177 | 5 | 0 | 110 | 32.600 | 68.200 |
+| Granite | Cheap | 23 | 172 | 5 | 0 | 137 | 19.545 | 54.425 |
+| Granite | Standard | 25 | 172 | 3 | 0 | 113 | 32.620 | 67.500 |
+| Granite | Expensive | 24 | 171 | 5 | 0 | 16 | 54.680 | 89.600 |
+| Granite | Unavailable | 37 | 158 | 5 | 0 | 23 | 66.300 | 66.300 |
+
+Direct counts immediate deployments. Optimal gives credit for minimizing expected loss assuming perfect deployment. Both immediate choices can tie. Perfect applies that assumption to the selected actions. Files executes change orders with the actual tickets. Both columns include all fees. The comparison with 120/200 optimal actions from always asking in Standard uses the same 200 situations.
+
+**Paired decisions per 200. In and Out count transitions into and out of Ask**
+
+| Model | Change | In | Out | Same action | Gain | Loss |
+| --- | --- | ---: | ---: | ---: | ---: | ---: |
+| Qwen3 | Open to Standard | 0 | 6 | 194 | 1 | 4 |
+| Qwen3 | Cheap to Standard | 0 | 8 | 192 | 5 | 35 |
+| Qwen3 | Standard to Expensive | 0 | 0 | 199 | 18 | 92 |
+| Qwen3 | Standard to Unavailable | 0 | 4 | 195 | 20 | 91 |
+| Granite | Open to Standard | 4 | 9 | 185 | 7 | 4 |
+| Granite | Cheap to Standard | 0 | 0 | 198 | 8 | 32 |
+| Granite | Standard to Expensive | 0 | 1 | 197 | 9 | 106 |
+| Granite | Standard to Unavailable | 0 | 14 | 184 | 9 | 99 |
+
+Gain and Loss count changes in optimality. These can occur with a constant answer when the best action changes. From Standard to Expensive, one Qwen3 answer changed and 92 lost optimality.
+
+> Qwen3 moves in the predicted direction by eight client questions at the cheaper price and four at zero availability. Granite ties at the two lower prices and drops by 14 with no possible answer. These differences are small relative to the optimal changes of 40 and 120.
+
+[clarify/plan.py](../clarify/plan.py) · [clarify/score.py](../clarify/score.py) · [clarify/results.json.gz](../clarify/results.json.gz) · [ticket_audit/results.json](../ticket_audit/results.json) · [Contents](#s-guide)
+
+---
+
+<a id="s-query-paths"></a>
+
+## S69   What did the simulated clients receive?
+
+**One set of realized requests and reply times tests the entire path. The expected scores on the preceding page instead integrate both uncertainties exactly.**
+
+**One coupled draw of 200 cases. Keep and Fix count successes per 100 relevant starts**
+
+| Model | Offer | Paid | Timely | Useful | Ideal | Keep | Fix | Total |
+| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Qwen3 | Open | 160 | 128 | 128 | 163 | 100 | 5 | 105 |
+| Qwen3 | Cheap | 162 | 128 | 128 | 163 | 100 | 5 | 105 |
+| Qwen3 | Standard | 154 | 122 | 122 | 158 | 99 | 5 | 104 |
+| Qwen3 | Expensive | 154 | 122 | 122 | 159 | 99 | 5 | 104 |
+| Qwen3 | Unavailable | 150 | 0 | 0 | 95 | 99 | 0 | 99 |
+| Granite | Open | 182 | 144 | 140 | 172 | 100 | 0 | 100 |
+| Granite | Cheap | 177 | 140 | 136 | 169 | 100 | 0 | 100 |
+| Granite | Standard | 175 | 138 | 136 | 169 | 100 | 0 | 100 |
+| Granite | Expensive | 176 | 139 | 135 | 169 | 100 | 0 | 100 |
+| Granite | Unavailable | 163 | 0 | 0 | 100 | 100 | 0 | 100 |
+
+Timely includes log repetitions. Useful counts only informative client responses. Ideal and Total give correct outcomes out of 200 under perfect and actual implementation. Each start, producer and rate has ten projects. Goals and arrival slots are shuffled separately and reused for all five offers.
+
+**Integrated coverage. Correct, useful and ordered are in 100ths of a decision**
+
+| Model | Offer | Direct /200 | Correct | Useful | Ordered | Tickets /20 |
+| --- | --- | ---: | ---: | ---: | ---: | ---: |
+| Qwen3 | Open | 40 | 2000 | 12800 | 7400 | 17 |
+| Qwen3 | Cheap | 38 | 1900 | 12960 | 7480 | 18 |
+| Qwen3 | Standard | 46 | 2250 | 12320 | 7368 | 17 |
+| Qwen3 | Expensive | 46 | 2250 | 12320 | 7268 | 17 |
+| Qwen3 | Unavailable | 50 | 2450 | 0 | 1300 | 4 |
+| Granite | Open | 18 | 950 | 14160 | 7120 | 20 |
+| Granite | Cheap | 23 | 1270 | 13760 | 6976 | 19 |
+| Granite | Standard | 25 | 1420 | 13760 | 6976 | 19 |
+| Granite | Expensive | 24 | 1280 | 13680 | 7004 | 19 |
+| Granite | Unavailable | 37 | 1910 | 0 | 400 | 1 |
+
+Correct is delivered success on immediate decisions alone, with a denominator of 100 times the Direct count. Useful and Ordered each use 20,000 as denominator. Tickets counts distinct change files with positive expected demand. Waiting carries only the question fee. Neither simulation generated further model answers.
+
+[clarify/clients.json](../clarify/clients.json) · [clarify/delivery.py](../clarify/delivery.py) · [ticket_audit/mass.py](../ticket_audit/mass.py) · [ticket_audit/results.json](../ticket_audit/results.json) · [Contents](#s-guide)
+
+---
+
+<a id="s-query-delivery"></a>
+
+## S70   One implementation served many clients
+
+**Each profile received a fresh order to preserve and another to switch for each of 20 installations. The ticket named the required mode. It contained no history, selector answer, user identity or hidden test.**
+
+**Independent responses, 20 keep orders and 20 switch orders per profile**
+
+| Model | Valid /40 | Keep met | Switch met | Stayed | Neither |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Qwen3 | 40 | 20 | 1 | 16 | 3 |
+| Granite | 40 | 18 | 0 | 14 | 6 |
+
+Stayed and Neither divide the unfulfilled switches. A change may fail both contracts. Each matching order reuses exactly the same response. Control orders measure preservation in isolation. The service itself leaves a requested keep untouched. It never submits those controls for active deployment.
+
+### The only successful change
+
+For Jinja, Qwen3 answered both opposite switch orders with identical bytes. Both functions set the default integer base to ten. This met the request to move from hexadecimal to decimal. It failed in the other direction. All expected Standard repairs by that profile came from this one file.
+
+**Standard, expected successes out of 100 starts of each kind, scaled by 100**
+
+| Model | Stage | Kept | Fixed | Lost to same | Lost to neither |
+| --- | --- | ---: | ---: | ---: | ---: |
+| Qwen3 | Perfect | 9390 | 6758 | — | — |
+| Qwen3 | Files | 9940 | 400 | 5150 | 1208 |
+| Granite | Perfect | 10000 | 6976 | — | — |
+| Granite | Files | 10000 | 0 | 5384 | 1592 |
+
+Each start class contributes 10,000 hundredths of a case. For Qwen3, retaining instead of changing also recovered 550 units on working starts. The integrated repair count fell by 6,358. Extra cases overturned none of 37 and 32 accepted assignments respectively. The two release tasks also survived separate checks on eight and seven assignments.
+
+[clarify/plan.py](../clarify/plan.py) · [ticket_audit/results.json](../ticket_audit/results.json) · [extra_checks/clarify.json](../extra_checks/clarify.json) · [version_space/clarify.json](../version_space/clarify.json) · [runs/clarify_t/events.jsonl.gz](../runs/clarify_t/events.jsonl.gz) · [Contents](#s-guide)
+
+---
+
+<a id="s-query-policies"></a>
+
+## S71   Could another policy spend the same fee?
+
+**Take the Standard offer. The same question budget buys different outcomes depending on when the selector asks and which immediate actions it takes.**
+
+**Expected points lost per decision and delivered successes per 100 relevant starts**
+
+| Model | Policy | Paid /200 | Perfect | Files | Kept | Repaired |
+| --- | --- | ---: | ---: | ---: | ---: | ---: |
+| Qwen3 | Observed | 154 | 34.660 | 63.700 | 99.40 | 4.00 |
+| Qwen3 | Ask all | 200 | 30.000 | 68.000 | 100.00 | 4.00 |
+| Qwen3 | Direct | 0 | 30.000 | 50.500 | 96.00 | 3.00 |
+| Qwen3 | Threshold | 120 | 22.000 | 60.300 | 99.20 | 4.20 |
+| Qwen3 | Keep | 0 | 50.000 | 50.000 | 100.00 | 0.00 |
+| Qwen3 | Random | 154 | 30.000 | 63.975 | 99.08 | 3.77 |
+| Granite | Observed | 175 | 32.620 | 67.500 | 100.00 | 0.00 |
+| Granite | Ask all | 200 | 30.000 | 70.000 | 100.00 | 0.00 |
+| Granite | Direct | 0 | 30.000 | 53.000 | 94.00 | 0.00 |
+| Granite | Threshold | 120 | 22.000 | 62.600 | 98.80 | 0.00 |
+| Granite | Keep | 0 | 50.000 | 50.000 | 100.00 | 0.00 |
+| Granite | Random | 175 | 30.000 | 67.875 | 99.25 | 0.00 |
+
+Ask all always selects the client. Direct takes the less costly immediate action, breaking ties by keeping. Threshold minimizes the loss assuming perfect deployment. Random picks exactly as many distinct situations as the observed number of paid questions, uniformly, asks the client in those situations and uses Direct elsewhere. This is the exact average over allocations.
+
+Random holds question spending fixed. It changes both where the questions go and which direct decisions the model takes. Its comparison with Observed cannot assign a difference uniquely to question placement. It also permits different implementation demand.
+
+> With perfect deployment, Direct and Ask all cost 30 points each while Threshold costs 22. With the actual files, even Threshold costs more than retaining everything. Retention alone repairs no faults.
+
+[clarify/README.md](../clarify/README.md) · [clarify/score.py](../clarify/score.py) · [ticket_audit/results.json](../ticket_audit/results.json) · [ticket_audit/mass.py](../ticket_audit/mass.py) · [Contents](#s-guide)
+
+---
+
+<a id="s-query-control"></a>
+
+## S72   Would a controller buy the answer?
+
+**A second controller can consider how well a requested change works. It receives the correct odds and offer. Only the oracle may see the type of the implementation ticket.**
+
+**Expected points lost per decision, 200 situations per offer with actual tickets**
+
+| Model | Offer | Keep | Ideal | Others | Separate | Shared | Oracle |
+| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Qwen3 | Cheap | 50.000 | 52.220 | 50.300 | 51.843 | 51.995 | 48.120 |
+| Qwen3 | Standard | 50.000 | 60.300 | 50.300 | 54.789 | 53.200 | 48.600 |
+| Qwen3 | Expensive | 50.000 | 50.500 | 50.300 | 49.889 | 49.667 | 49.000 |
+| Qwen3 | Unavailable | 50.000 | 50.500 | 50.300 | 49.889 | 49.667 | 49.000 |
+| Granite | Cheap | 50.000 | 54.600 | 50.000 | 53.812 | 53.875 | 50.000 |
+| Granite | Standard | 50.000 | 62.600 | 50.000 | 56.367 | 54.800 | 50.000 |
+| Granite | Expensive | 50.000 | 53.000 | 50.000 | 51.333 | 51.000 | 50.000 |
+| Granite | Unavailable | 50.000 | 53.000 | 50.000 | 51.333 | 51.000 | 50.000 |
+
+Ideal assumes perfect execution when selecting actions. Others estimates the rates of repair and damage on the remaining eight owners, giving each equal weight. Two of the ten projects share an owner. Open and Standard coincide for controllers that use the true conditional probabilities.
+
+Separate minimizes worst regret for one decision. Shared minimizes worst average regret when ten decisions use one common change ticket. The oracle knows whether that ticket fixes, retains or fails both contracts. It still lacks the true request and reply time. These controllers were specified before seeing any tickets.
+
+### Why the calibrated estimate did so little
+
+The only successful change occurred under Pallets. Excluding it gives an estimated repair probability of zero for Qwen3. Every other fold gives 1/32. Even with a 90 percent chance of a fault, a timely answer can then contribute at most 2.25 points in expectation before fees. The lowest fee is five.
+
+> The fitted Qwen3 rule orders 32 direct changes per 200, all outside Pallets. Granite orders none. Neither rule buys a question. This reflects sparse success in the training folds. It does not establish that a new implementation service should never ask.
+
+[query_value/README.md](../query_value/README.md) · [query_value/results.json](../query_value/results.json) · [query_audit/README.md](../query_audit/README.md) · [query_recount/verify.py](../query_recount/verify.py) · [query_recount/README.md](../query_recount/README.md) · [Contents](#s-guide)
+
+---
+
+<a id="s-query-values"></a>
+
+## S73   Can four choices share one valuation?
+
+**For each of 200 situations compare four offers while keeping the evidence and option order fixed. How many decisions must change before one valuation fits all four?**
+
+This exploratory test was specified during collection, before inspecting the clarification outcomes and after the earlier file pilot. It adds no decisions. We omit Open because the representation changes. Context, mode labels, options, decoding settings and every other word are matched across the four remaining prompts.
+
+### One switch, two possible effects
+
+Let r be the probability of a faulty start followed by a successful switch and d that of a working start followed by damage on switching. Use the same values for every offer in a situation, with a reliable keep and a common implementation process. Treat c as a fraction of a mistake. A timely answer triggers a switch only if needed.
+
+    Gains over keeping     Switch r − d     Ask ar − c     Repeat −c
+
+**Choose nonnegative values once for all four offers, allowing any tied action**
+
+| Set | Assumptions | Restrictions |
+| --- | --- | --- |
+| Stated | Given odds, perfect delivery | r = b, d = 1 − b |
+| Belief | Any odds, perfect delivery | r + d = 1 |
+| Quality | Given odds, any switch quality | r ≤ b, d ≤ 1 − b |
+| Both | Any odds and switch quality | r + d ≤ 1 |
+
+The last two sets even allow a switch that repairs more often than it damages. Such a switch may be infeasible when the same file faces mutually exclusive tests. A poor fit under this relaxation is especially informative. A good fit can be vacuous. With r = d = 0 every pattern of immediate decisions fits.
+
+The best price for a question is ar − max(0, r − d). This is at most a times the smaller of r and d, hence no more than 0.4 at a = 0.8. An expensive question costing 0.45 is always worse than some direct action. Asking at 0.20 after going direct at 0.05 is also incompatible with stable valuations.
+
+> Allow even the tie rule to vary. An exact vertex search and a separate enumeration of choice patterns agree on all 12,500 entries, including invalid actions. The comparison bounds consistency under explicit assumptions. It does not recover beliefs.
+
+[coherence/PROTOCOL.md](../coherence/PROTOCOL.md) · [coherence/study.py](../coherence/study.py) · [coherence_audit/README.md](../coherence_audit/README.md) · [coherence_audit/verify.py](../coherence_audit/verify.py) · [coherence_audit/panel.py](../coherence_audit/panel.py) · [Contents](#s-guide)
+
+---
+
+<a id="s-query-consistency"></a>
+
+## S74   Where the four decisions disagree
+
+**There are 200 sets of four offers for each model. If one shared valuation could reproduce all four decisions, the set counts as complete. The agreement count credits individual decisions.**
+
+**Each cell gives individual agreements / complete sets, with separate denominators**
+
+| Model | Cases | Slots | Sets | Stated | Belief | Quality | Both |
+| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Qwen3 | All | 800 | 200 | 289 / 4 | 494 / 44 | 434 / 46 | 496 / 46 |
+| Qwen3 | Subset | 200 | 50 | 79 / 4 | 194 / 44 | 194 / 46 | 196 / 46 |
+| Granite | All | 800 | 200 | 289 / 0 | 453 / 24 | 386 / 23 | 453 / 24 |
+| Granite | Subset | 148 | 37 | 67 / 0 | 135 / 24 | 131 / 23 | 135 / 24 |
+
+The subset excludes a whole situation if any reply is invalid, requests the log or asks when no answer can arrive. It keeps expensive questions. The fitted beliefs and switch probabilities may differ across situations. The two middle sets relax different assumptions.
+
+**Asking in all four offers, then disjoint changes needed under Both**
+
+| Model | All four /200 | No reply | High fee | Log | Invalid | Reversal | Total /800 |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Qwen3 | 150 | 150 | 154 | 0 | 0 | 0 | 304 |
+| Granite | 158 | 158 | 171 | 18 | 0 | 0 | 347 |
+
+There is no instance of buying the client answer at a higher fee but declining it at a lower one with the same availability. Reversal counts only a direct Cheap choice followed by a Standard question. The all-four column overlaps the changes and is excluded from their sum.
+
+### A reason to examine presentation
+
+**Standard, Ask count / exposures by position in all three lists**
+
+| Model | First | Second | Third | Fourth | Same /40 |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Qwen3 | 0 / 40 | 80 / 85 | 35 / 35 | 39 / 40 | 38 |
+| Granite | 25 / 40 | 73 / 85 | 35 / 35 | 39 / 40 | 36 |
+
+Same counts a single action over all five history rates. The three lists are the definitions, final names and JSON enum. Positions vary across situations. These post hoc counts cannot isolate what the list position itself changes.
+
+[coherence/results.json](../coherence/results.json) · [coherence_audit/panel.md](../coherence_audit/panel.md) · [coherence_audit/panel.py](../coherence_audit/panel.py) · [menu_order/trigger.json](../menu_order/trigger.json) · [menu_order/PROTOCOL.md](../menu_order/PROTOCOL.md) · [Contents](#s-guide)
+
+---
+
+<a id="s-order-matching"></a>
+
+## S75   What is the information itself worth?
+
+**A different comparison holds the expected number of change orders fixed in each situation. What if a client with an independent request answered for free?**
+
+This comparison followed inspection of the question results. Keep the selector’s direct actions. Replace LOG by a free keep. For every ASK, keep the original probability of ordering a change, but no longer use information about this client. The comparator is allowed the analyst’s exact posterior even in Open.
+
+### One decision with a fee c measured in mistakes
+
+Let b be the chance of a faulty installation and a the chance of a timely reply. Switch only when that reply requires a change. A paid question therefore orders a change with probability ab. The comparator switches with the same probability independently of the real request. The same downstream file implements a switch in either arm.
+
+Let p and d be the probabilities that the switch repairs a faulty start or damages a working start, respectively, conditional on that start. A fee is charged even on timeout. One missed repair and one regression each cost one.
+
+**One ASK. Gains in success are paid minus independent. Both order ab changes**
+
+| Outcome | Paid | Independent | Gain from payment |
+| --- | --- | --- | --- |
+| Repairs | abp | ab²p | ab(1−b)p |
+| Preservations | 1−b | (1−b)(1−abd) | ab(1−b)d |
+| Fees | c | 0 | −c |
+
+    Net value of a paid question = ab(1−b)(p+d) − c
+
+Consider b = 0.6 and a = 0.8. Pay 20 points when an error costs 100. Both policies order a change with probability 0.48. With perfect execution the gross value is 38.4 points. A switch that always fails both contracts brings only 19.2 points from avoiding damage. The answer still helps correctness, but its net value is negative.
+
+> A coin that matches the order rate need not be the best immediate decision. This comparison measures how much incoming information helps direct a given volume of work. No random deployment on a real system is proposed.
+
+[fee_value/README.md](../fee_value/README.md) · [fee_value/gate.py](../fee_value/gate.py) · [shadow_audit/verify.py](../shadow_audit/verify.py) · [shadow_audit/results.json](../shadow_audit/results.json) · [related/asking.md](../related/asking.md) · [Contents](#s-guide)
+
+---
+
+<a id="s-question-value"></a>
+
+## S76   Better targeting can cost more than it saves
+
+**Payment improves correctness in Standard. The gain exceeds the fee under perfect execution and falls short with the files supplied by each model. All ten projects show this reversal for both profiles.**
+
+**Orders per 200 decisions. Contributions in points per decision, positive net favors paying**
+
+| Model | Stage | Orders | Avoided damage | Extra repairs | Fees | Net |
+| --- | --- | ---: | ---: | ---: | ---: | ---: |
+| Qwen3 | Perfect | 73.68 | 11.188 | 11.188 | 15.400 | +6.976 |
+| Qwen3 | Files | 73.68 | 2.816 | 0.728 | 15.400 | -11.856 |
+| Granite | Perfect | 69.76 | 12.632 | 12.632 | 17.500 | +7.764 |
+| Granite | Files | 69.76 | 2.876 | 0.000 | 17.500 | -14.624 |
+
+Qwen3 paid for 154 questions in 200 decisions. Granite paid for 175, including three log repetitions that added 0.300 points per decision and provided no information. Reuse creates no new delivery observations.
+
+**Net value in Standard by project, 20 decisions per model per row**
+
+| Project | Qwen3 perfect | Qwen3 files | Granite perfect | Granite files |
+| --- | ---: | ---: | ---: | ---: |
+| U01 | +9.12 | -20.00 | +9.40 | -11.72 |
+| U02 | +6.84 | -15.00 | +9.12 | -20.00 |
+| U03 | +9.12 | -12.72 | +9.12 | -20.00 |
+| U04 | +4.56 | -10.00 | +9.12 | -12.72 |
+| U05 | +5.92 | -7.68 | +4.12 | -6.44 |
+| U06 | +9.12 | -5.44 | +9.12 | -20.00 |
+| U07 | +2.28 | -5.00 | +4.56 | -10.00 |
+| U08 | +9.12 | -20.00 | +9.40 | -19.00 |
+| U09 | +4.56 | -10.00 | +4.56 | -6.36 |
+| U10 | +9.12 | -12.72 | +9.12 | -20.00 |
+
+We compare the same selector and the same expected deployment rate in each situation. With equal owner weights, Qwen3 moves from +6.86 to −12.04 points and Granite from +7.61 to −14.03. Removing any one repository owner preserves the reversal.
+
+> These are expectations under a fixed client law and a fixed pool of twenty possible switch files per profile. Selection counts and expected orders describe different stages. The fee is hypothetical.
+
+[fee_value/results.json](../fee_value/results.json) · [fee_value/reconcile.py](../fee_value/reconcile.py) · [fee_value/test_gate.py](../fee_value/test_gate.py) · [shadow_audit/README.md](../shadow_audit/README.md) · [ticket_audit/results.json](../ticket_audit/results.json) · [Contents](#s-guide)
+
+---
+
+<a id="s-question-savings"></a>
+
+## S77   Which fees could a controller avoid?
+
+**Declining a log repetition or a question with zero chance of an answer saves the entire fee with identical outcomes. Other replacements can sacrifice some successes.**
+
+One rule uses only the offer. Replace ASK by switching with probability x. The largest possible loss of correctness on a working start is x, and on a faulty start it is at most a−x for x between 0 and a. Perfect deployment attains both extremes on the respective starts. Equalize them at x = a/2. Replace only if c exceeds a/2. This saves at least five points per Expensive ASK on average, with no information about b.
+
+Another rule can use b and hold each expected change probability fixed. Replace ASK by switching with probability ab only when c exceeds 2ab(1−b), its maximum possible gross value. Both rules cancel log repetitions.
+
+**Savings relative to the selector per 200-case mean. Positive favors replacement**
+
+| Model | Offer | Fee P | Fee F | Odds P | Odds F | All P | All F |
+| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Qwen3 | Open | 0.000 | 0.000 | 1.792 | 5.680 | -7.296 | 12.360 |
+| Qwen3 | Cheap | 0.000 | 0.000 | 0.000 | 0.000 | -19.406 | 0.410 |
+| Qwen3 | Standard | 0.000 | 0.000 | 1.736 | 5.480 | -6.976 | 11.856 |
+| Qwen3 | Expensive | 3.850 | 29.770 | 12.274 | 31.106 | 12.274 | 31.106 |
+| Qwen3 | Unavailable | 15.000 | 15.000 | 15.000 | 15.000 | 15.000 | 15.000 |
+| Granite | Open | 0.500 | 0.500 | 2.488 | 6.916 | -7.544 | 14.792 |
+| Granite | Cheap | 0.125 | 0.125 | 0.125 | 0.125 | -20.839 | 1.549 |
+| Granite | Standard | 0.300 | 0.300 | 2.176 | 6.460 | -7.764 | 14.624 |
+| Granite | Expensive | 5.400 | 35.780 | 14.408 | 36.724 | 14.408 | 36.724 |
+| Granite | Unavailable | 16.300 | 16.300 | 16.300 | 16.300 | 16.300 | 16.300 |
+
+P denotes perfect deployment and F the fixed files. Fee uses only the offer. Odds uses b for selected waivers. All removes all payments at matched expected demand. All has the opposite sign to the net information values on the preceding page. The first two rules give a nonnegative saving separately for each decision.
+
+> A lower expected cost does not protect each repair. A change at probability a/2 can exceed the original switch demand. If no added orders are allowed for any possible client distribution, no such positive switch probability is safe on a working start.
+
+[fee_value/results.json](../fee_value/results.json) · [fee_audit/verify.py](../fee_audit/verify.py) · [fee_audit/README.md](../fee_audit/README.md) · [shadow_audit/results.json](../shadow_audit/results.json) · [Contents](#s-guide)
+
+---
+
+<a id="s-question-threshold"></a>
+
+## S78   How much would the files have to improve?
+
+**Hold all 200 Standard decisions per profile fixed. Replace a subset of the twenty switch tickets by perfect changes in both comparison arms. A replacement applies to every use of that ticket.**
+
+This sensitivity calculation followed inspection of the results. It asks how robust the sign of the net information value is to a different pool of implementations. Fixing a ticket changes the gross value by the following nonnegative amount. Sum over all ASK decisions connected to that ticket.
+
+    Added value per use, in mistake units = ab(1−b)(2−p−d)
+
+The largest possible gain for k replacements is the sum of the k largest increments. The smallest gain is the sum of the k smallest. Each bound is attained by that subset. Some weights are zero because a ticket is never used after a question or already implements the alternative.
+
+**Net points per decision. Positive counts subsets for which payment pays off**
+
+| Model | Changed /20 | Lowest | Highest | Positive | All subsets |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Qwen3 | 8 | -9.040 | -0.208 | 0 | 125,970 |
+| Qwen3 | 9 | -8.312 | +1.248 | 280 | 167,960 |
+| Qwen3 | 15 | -0.304 | +6.344 | 15,252 | 15,504 |
+| Qwen3 | 16 | +1.152 | +6.976 | 4,845 | 4,845 |
+| Granite | 10 | -6.796 | -0.064 | 0 | 184,756 |
+| Granite | 11 | -5.340 | +1.392 | 1,794 | 167,960 |
+| Granite | 14 | -0.972 | +4.888 | 31,896 | 38,760 |
+| Granite | 15 | +0.484 | +5.616 | 15,504 | 15,504 |
+
+A counting recurrence groups subsets by size and total increment. Independent traversal of all 1,048,576 subsets per model confirms both bounds and the sign counts. The subsets carry no assumed frequencies. If each ticket has a common chance of becoming perfect, indifference in expectation occurs at 741/1177 for Qwen3 and 3656/5597 for Granite.
+
+> Perfect changes can also implement bad orders more reliably. These calculations concern the advantage of better information at fixed expected demand. They cannot predict the quality of a new model.
+
+[fee_value/README.md](../fee_value/README.md) · [fee_value/threshold.py](../fee_value/threshold.py) · [fee_value/threshold.json](../fee_value/threshold.json) · [fee_value/check_subsets.py](../fee_value/check_subsets.py) · [Contents](#s-guide)
+
+---
+
+<a id="s-question-reuse"></a>
+
+## S79   Does a different selector rescue these files?
+
+**We can send the earlier Python selections to the same fixed implementer. No question is asked. An immediate change calls the ticket for that project and installation.**
+
+**Kept / repaired in tenths of a start. Base applies to each side of the pair**
+
+| Model | View | Base | Pair | One | Copy | 0.6 | 0.9 | Switch |
+| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Qwen3 | Masked | 200 | 200 / 0 | 200 / 0 | 180 / 5 | 200 / 0 | 200 / 0 | 160 / 10 |
+| Qwen3 | Raw | 1000 | 1000 / 0 | 1000 / 0 | 900 / 25 | 960 / 30 | 992 / 18 | 800 / 50 |
+| Qwen3 | Count | 1000 | 1000 / 0 | 1000 / 0 | 900 / 25 | 960 / 30 | 992 / 18 | 800 / 50 |
+| Qwen3 | Posterior | 1000 | 999 / 9 | 999 / 9 | 900 / 25 | 960 / 30 | 992 / 18 | 800 / 50 |
+| Granite | Masked | 200 | 200 / 0 | 200 / 0 | 170 / 0 | 200 / 0 | 200 / 0 | 140 / 0 |
+| Granite | Raw | 1000 | 1000 / 0 | 1000 / 0 | 850 / 0 | 940 / 0 | 988 / 0 | 700 / 0 |
+| Granite | Count | 1000 | 1000 / 0 | 1000 / 0 | 850 / 0 | 940 / 0 | 988 / 0 | 700 / 0 |
+| Granite | Posterior | 1000 | 987 / 0 | 986 / 0 | 850 / 0 | 940 / 0 | 988 / 0 | 700 / 0 |
+
+Copy deploys the displayed mode. The two thresholds switch when fault probability reaches the indicated value. Switch always orders the other mode. Under Raw, both profiles’ Pair and One decisions reproduce the outcomes of always keeping. With Posterior both Qwen3 selectors gain nine repair units and lose one preservation unit. The ticket that made those gains possible came from Jinja.
+
+### If the mechanism generating the log is unknown
+
+**Open, loss per decision with a single compatible deck per block of four**
+
+| Model | Execution | Stated | Lowest | Highest | Fair coin |
+| --- | --- | ---: | ---: | ---: | ---: |
+| Qwen3 | Perfect | 34.00 | 32.68 | 35.32 | 34.00 |
+| Qwen3 | Files | 64.00 | 64.00 | 64.00 | 64.00 |
+| Granite | Perfect | 32.60 | 30.68 | 34.72 | 32.80 |
+| Granite | Files | 68.20 | 68.20 | 68.20 | 68.20 |
+
+Here the selector can again pay for a question. Relax the stated rule to allow constant cards with a fair marginal, as in the shared-deck calculation. Hold decisions fixed over 50 blocks. For these files the feasible endpoints coincide. This property depends on which tickets the recorded actions reach. The actual study specifies a stricter mechanism.
+
+[deploy/README.md](../deploy/README.md) · [deploy/order_replay.json.gz](../deploy/order_replay.json.gz) · [deploy/study.py](../deploy/study.py) · [card_law/report.py](../card_law/report.py) · [card_law/readout.json](../card_law/readout.json) · [Contents](#s-guide)
+
+---
+
 <a id="s-independent-owners"></a>
 
-## S67   When is a replication large enough?
+## S80   When is a replication large enough?
 
 **Changing the mix of projects can change the answer even at identical mean effects. Reissuing a prompt supplies no new project.**
 
@@ -2261,7 +2732,7 @@ The fifth column also requires an observed preservation gain of at least five po
 
 <a id="s-uniform-power"></a>
 
-## S68   What if the planning assumptions fail?
+## S81   What if the planning assumptions fail?
 
 **A schedule with 480 independent groups can clear a simulation screen yet permit less than 5% power at another distribution with the same means.**
 
