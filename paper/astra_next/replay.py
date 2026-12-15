@@ -122,6 +122,8 @@ def plans(verbose=False):
     child('upstream/verify.py','--check',script=True,verbose=verbose)
     child('js_evidence/audit.py',script=True,verbose=verbose)
     child('version_space.controls',verbose=verbose)
+    child('usage_evidence.releases',verbose=verbose)
+    child('usage_evidence.suites',verbose=verbose)
     child('version_space.queries',verbose=verbose)
     child('observability.study',verbose=verbose)
     child('display_audit/check.py','--all',script=True,verbose=verbose)
@@ -275,7 +277,7 @@ def results(verbose=False):
     print('Program outcomes and auxiliary measurements',flush=True)
     for name,flags in [('transfer.grade',()),('transfer.score',()),('explorer.build',()),
                        ('extra_checks.study',('transfer',)),
-                       ('version_space.replay',('transfer',)),
+                       ('version_space.replay',('transfer',)),('usage_evidence.deliveries',()),
                        ('deploy.study',()),('clarify.score',()),('extra_checks.study',('clarify',)),
                        ('version_space.replay',('clarify',)),
                        ('deploy.study',('--tickets',)),('card_law.report',('--sealed',)),('forecast.study',()),
