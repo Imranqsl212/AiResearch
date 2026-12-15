@@ -1,0 +1,34 @@
+{
+  "U01": [
+    {"args": ["phase2go"], "kwargs": {}, "outputs": ["phase_2go", "phase_2go"], "origin": "digit_lower"}
+  ],
+  "U02": [
+    {"args": ["Loading... Please wait."], "kwargs": {}, "outputs": ["Loading...", "Loading..."], "origin": "ellipsis"}
+  ],
+  "U03": [],
+  "U04": [
+    {"args": [[" z", "a"]], "kwargs": {}, "outputs": [true, true], "origin": "leading_space"},
+    {"args": [[9007199254740992, 9007199254740993]], "kwargs": {}, "outputs": [true, true], "origin": "large_increasing"},
+    {"args": [[9007199254740993, 9007199254740992]], "kwargs": {}, "outputs": [false, false], "origin": "large_decreasing"}
+  ],
+  "U05": [
+    {"args": ["y"], "kwargs": {}, "outputs": [true, true], "origin": "lower_short"}
+  ],
+  "U06": [
+    {"args": ["9007199254740993"], "kwargs": {}, "outputs": [9007199254740993, 10378291982571407763], "origin": "integer_text"}
+  ],
+  "U07": [
+    {"args": ["a\\b"], "kwargs": {"all": true}, "outputs": ["ab", "ab"], "origin": "backslash"},
+    {"args": ["A\r\nB"], "kwargs": {}, "outputs": ["A\r\nB", "A\r\nB"], "origin": "line_endings"}
+  ],
+  "U08": [
+    {"args": [[0.2, 0.8, 0.1]], "kwargs": {"force_long": false}, "outputs": ["#33cc19", "#33cc19"], "origin": "blue"},
+    {"args": [[0.500000003, 0.2, 0]], "kwargs": {}, "outputs": ["#803300", "#803300"], "origin": "near_half"}
+  ],
+  "U09": [
+    {"args": ["\tabc def\t", 0], "kwargs": {}, "outputs": ["\tabc def\t", "\tabc def\t"], "origin": "tabs"}
+  ],
+  "U10": [
+    {"args": [[1.2, 1.7]], "kwargs": {}, "outputs": [[], []], "origin": "float_keys"}
+  ]
+}
