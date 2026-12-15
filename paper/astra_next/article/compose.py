@@ -78,7 +78,7 @@ def reference(item):
         pub.append(venue)
     if not venue and "eprint" in d:
         pub += ["arXiv:"+d["eprint"],"preprint"]
-    for field,label in (("volume","vol. "),("number","no. "),("pages","pp. ")):
+    for field,label in (("volume","vol. "),("number","no. "),("pages","pp. "),("eid","Art. ")):
         if field in d:
             num = d[field]
             if field=="pages" and "–" not in num:

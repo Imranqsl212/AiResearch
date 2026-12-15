@@ -4,7 +4,9 @@ Targeted review, 15 December 2026 · [Design precedents and independent checks](
 
 **The defensible contribution is a measurement under a precise information constraint.** The displayed output identifies the program that ran. Its relevance to a hidden request depends on the execution rule. Holding that output and the rest of a prompt fixed, the experiment can ask how closely a decision follows the appropriate action on a deliberately difficult set of histories. The same measurement can then be compared across representations and, separately, with what an edited program does. No priority claim is needed.
 
-Four prior results especially constrain the paper.
+The [subsequent comparison of implementation orders and reply information](handoff.md) covers four additional papers, including a prior coding experiment on adding accurate context and the classical optimal-decision result used for the bound.
+
+Five prior results especially constrain the paper.
 
 * [Singhal et al.](https://arxiv.org/html/2401.15963v3) already compared choosing between snippets and editing the corresponding code. Sometimes editing scored higher. Their classification score required success in both orders.
 * [Kim](https://www.mdpi.com/2673-2688/7/10/392) already separates A/B failure recognition, A/B action choice and functional outcomes of returning a complete revised solution, including regressions. His evaluation record identifies the initial test result. The new question is how much information a truthful execution provides about an unstated goal.
