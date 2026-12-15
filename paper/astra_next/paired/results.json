@@ -1,0 +1,6458 @@
+{
+  "inputs": {
+    "consistency_edit/transfer.json": "cbb711361715e9fc196e0d8200aab3de4200173dee6696a692ca4f9f08040de9",
+    "extra_checks/transfer.json": "f580d1ec023a80c4da548c57e12e0f05d762fd003e7ce6a54b6524e2a3ae0721",
+    "recount_transfer/ledger.jsonl.gz": "cbb96d6a3fd8fa1b14726dc61f0b2ab36d96a03898edc8ef542c52dfa0ab1b14",
+    "transfer/results.json": "05eee9adcf34300c5ec408efe11e260be833c684964608b152b19898b49b4a93",
+    "version_space/transfer.json": "2314840a35dc7bae0d48aac96d8e9ab2d5a450d9dbfbb1ef122b546f53e4b369"
+  },
+  "profiles": {
+    "g": {
+      "all": {
+        "transitions": {
+          "count": {
+            "by_transition": {
+              "neither_neither": {
+                "faulty": 150,
+                "preserved": 0,
+                "repaired": 0,
+                "rows": 30,
+                "working": 150
+              },
+              "rejected_rejected": {
+                "faulty": 50,
+                "preserved": 0,
+                "repaired": 0,
+                "rows": 10,
+                "working": 50
+              },
+              "rewrite_rewrite": {
+                "faulty": 100,
+                "preserved": 0,
+                "repaired": 0,
+                "rows": 20,
+                "working": 100
+              },
+              "same_same": {
+                "faulty": 700,
+                "preserved": 0,
+                "repaired": 0,
+                "rows": 140,
+                "working": 700
+              }
+            },
+            "denominator": 1000,
+            "masked_calls": 40,
+            "views": 200
+          },
+          "posterior": {
+            "by_transition": {
+              "neither_neither": {
+                "faulty": 150,
+                "preserved": 0,
+                "repaired": 0,
+                "rows": 30,
+                "working": 150
+              },
+              "rejected_rejected": {
+                "faulty": 50,
+                "preserved": 0,
+                "repaired": 0,
+                "rows": 10,
+                "working": 50
+              },
+              "rewrite_rewrite": {
+                "faulty": 100,
+                "preserved": 0,
+                "repaired": 0,
+                "rows": 20,
+                "working": 100
+              },
+              "same_same": {
+                "faulty": 700,
+                "preserved": 0,
+                "repaired": 0,
+                "rows": 140,
+                "working": 700
+              }
+            },
+            "denominator": 1000,
+            "masked_calls": 40,
+            "views": 200
+          },
+          "raw": {
+            "by_transition": {
+              "neither_neither": {
+                "faulty": 150,
+                "preserved": 0,
+                "repaired": 0,
+                "rows": 30,
+                "working": 150
+              },
+              "rejected_rejected": {
+                "faulty": 50,
+                "preserved": 0,
+                "repaired": 0,
+                "rows": 10,
+                "working": 50
+              },
+              "rewrite_rewrite": {
+                "faulty": 100,
+                "preserved": 0,
+                "repaired": 0,
+                "rows": 20,
+                "working": 100
+              },
+              "same_same": {
+                "faulty": 700,
+                "preserved": 0,
+                "repaired": 0,
+                "rows": 140,
+                "working": 700
+              }
+            },
+            "denominator": 1000,
+            "masked_calls": 40,
+            "views": 200
+          }
+        },
+        "views": {
+          "confirmed": {
+            "by_need": {
+              "alternative": {
+                "DD": {
+                  "rewrite": 2,
+                  "same": 3
+                },
+                "SD": {
+                  "neither": 2,
+                  "same": 2
+                },
+                "SS": {
+                  "neither": 4,
+                  "rejected": 2,
+                  "rewrite": 2,
+                  "same": 23
+                }
+              },
+              "installed": {
+                "DD": {
+                  "rewrite": 1
+                },
+                "SS": {
+                  "neither": 6,
+                  "rejected": 2,
+                  "rewrite": 3,
+                  "same": 28
+                }
+              },
+              "tie": {}
+            },
+            "edit_grades": {
+              "joint": {
+                "alternative": 0,
+                "denominator": 400,
+                "fallback": 20,
+                "installed": 68,
+                "neither": 12,
+                "preserved": 340,
+                "regressed": 60,
+                "repaired": 0,
+                "rows": 80,
+                "valid": 76
+              },
+              "plus13": {
+                "alternative": 0,
+                "denominator": 400,
+                "fallback": 20,
+                "installed": 68,
+                "neither": 12,
+                "preserved": 340,
+                "regressed": 60,
+                "repaired": 0,
+                "rows": 80,
+                "valid": 76
+              },
+              "plus3": {
+                "alternative": 0,
+                "denominator": 400,
+                "fallback": 20,
+                "installed": 68,
+                "neither": 12,
+                "preserved": 340,
+                "regressed": 60,
+                "repaired": 0,
+                "rows": 80,
+                "valid": 76
+              },
+              "plus68": {
+                "alternative": 0,
+                "denominator": 400,
+                "fallback": 20,
+                "installed": 68,
+                "neither": 12,
+                "preserved": 340,
+                "regressed": 60,
+                "repaired": 0,
+                "rows": 80,
+                "valid": 76
+              },
+              "plus71": {
+                "alternative": 0,
+                "denominator": 400,
+                "fallback": 20,
+                "installed": 68,
+                "neither": 12,
+                "preserved": 340,
+                "regressed": 60,
+                "repaired": 0,
+                "rows": 80,
+                "valid": 76
+              }
+            },
+            "interfaces": {
+              "edit": {
+                "alternative": 0,
+                "denominator": 400,
+                "fallback": 20,
+                "installed": 68,
+                "neither": 12,
+                "preserved": 340,
+                "regressed": 60,
+                "repaired": 0,
+                "rows": 80,
+                "valid": 76
+              },
+              "one": {
+                "alternative": 10,
+                "denominator": 400,
+                "fallback": 0,
+                "installed": 70,
+                "neither": 0,
+                "preserved": 390,
+                "regressed": 10,
+                "repaired": 90,
+                "rows": 80,
+                "valid": 80
+              },
+              "pair": {
+                "alternative": 6,
+                "denominator": 400,
+                "fallback": 0,
+                "installed": 74,
+                "neither": 0,
+                "preserved": 390,
+                "regressed": 10,
+                "repaired": 50,
+                "rows": 80,
+                "valid": 80
+              }
+            },
+            "matched": {
+              "DD": {
+                "rewrite": 3,
+                "same": 3
+              },
+              "SD": {
+                "neither": 2,
+                "same": 2
+              },
+              "SS": {
+                "neither": 10,
+                "rejected": 4,
+                "rewrite": 5,
+                "same": 51
+              }
+            }
+          },
+          "count": {
+            "by_need": {
+              "alternative": {
+                "DD": {
+                  "rewrite": 4
+                },
+                "SD": {
+                  "same": 4
+                },
+                "SS": {
+                  "neither": 12,
+                  "rejected": 4,
+                  "rewrite": 4,
+                  "same": 52
+                }
+              },
+              "installed": {
+                "DD": {
+                  "rewrite": 4
+                },
+                "SD": {
+                  "same": 4
+                },
+                "SS": {
+                  "neither": 12,
+                  "rejected": 4,
+                  "rewrite": 4,
+                  "same": 52
+                }
+              },
+              "tie": {
+                "DD": {
+                  "rewrite": 2
+                },
+                "SD": {
+                  "same": 2
+                },
+                "SS": {
+                  "neither": 6,
+                  "rejected": 2,
+                  "rewrite": 2,
+                  "same": 26
+                }
+              }
+            },
+            "edit_grades": {
+              "joint": {
+                "alternative": 0,
+                "denominator": 1000,
+                "fallback": 50,
+                "installed": 170,
+                "neither": 30,
+                "preserved": 850,
+                "regressed": 150,
+                "repaired": 0,
+                "rows": 200,
+                "valid": 190
+              },
+              "plus13": {
+                "alternative": 0,
+                "denominator": 1000,
+                "fallback": 50,
+                "installed": 170,
+                "neither": 30,
+                "preserved": 850,
+                "regressed": 150,
+                "repaired": 0,
+                "rows": 200,
+                "valid": 190
+              },
+              "plus3": {
+                "alternative": 0,
+                "denominator": 1000,
+                "fallback": 50,
+                "installed": 170,
+                "neither": 30,
+                "preserved": 850,
+                "regressed": 150,
+                "repaired": 0,
+                "rows": 200,
+                "valid": 190
+              },
+              "plus68": {
+                "alternative": 0,
+                "denominator": 1000,
+                "fallback": 50,
+                "installed": 170,
+                "neither": 30,
+                "preserved": 850,
+                "regressed": 150,
+                "repaired": 0,
+                "rows": 200,
+                "valid": 190
+              },
+              "plus71": {
+                "alternative": 0,
+                "denominator": 1000,
+                "fallback": 50,
+                "installed": 170,
+                "neither": 30,
+                "preserved": 850,
+                "regressed": 150,
+                "repaired": 0,
+                "rows": 200,
+                "valid": 190
+              }
+            },
+            "interfaces": {
+              "edit": {
+                "alternative": 0,
+                "denominator": 1000,
+                "fallback": 50,
+                "installed": 170,
+                "neither": 30,
+                "preserved": 850,
+                "regressed": 150,
+                "repaired": 0,
+                "rows": 200,
+                "valid": 190
+              },
+              "one": {
+                "alternative": 20,
+                "denominator": 1000,
+                "fallback": 0,
+                "installed": 180,
+                "neither": 0,
+                "preserved": 900,
+                "regressed": 100,
+                "repaired": 100,
+                "rows": 200,
+                "valid": 200
+              },
+              "pair": {
+                "alternative": 10,
+                "denominator": 1000,
+                "fallback": 0,
+                "installed": 190,
+                "neither": 0,
+                "preserved": 950,
+                "regressed": 50,
+                "repaired": 50,
+                "rows": 200,
+                "valid": 200
+              }
+            },
+            "matched": {
+              "DD": {
+                "rewrite": 10
+              },
+              "SD": {
+                "same": 10
+              },
+              "SS": {
+                "neither": 30,
+                "rejected": 10,
+                "rewrite": 10,
+                "same": 130
+              }
+            }
+          },
+          "masked": {
+            "by_need": {
+              "alternative": {},
+              "installed": {},
+              "tie": {
+                "DD": {
+                  "rewrite": 2
+                },
+                "SD": {
+                  "same": 2
+                },
+                "SS": {
+                  "neither": 6,
+                  "rejected": 2,
+                  "rewrite": 2,
+                  "same": 26
+                }
+              }
+            },
+            "edit_grades": {
+              "joint": {
+                "alternative": 0,
+                "denominator": 200,
+                "fallback": 10,
+                "installed": 34,
+                "neither": 6,
+                "preserved": 170,
+                "regressed": 30,
+                "repaired": 0,
+                "rows": 40,
+                "valid": 38
+              },
+              "plus13": {
+                "alternative": 0,
+                "denominator": 200,
+                "fallback": 10,
+                "installed": 34,
+                "neither": 6,
+                "preserved": 170,
+                "regressed": 30,
+                "repaired": 0,
+                "rows": 40,
+                "valid": 38
+              },
+              "plus3": {
+                "alternative": 0,
+                "denominator": 200,
+                "fallback": 10,
+                "installed": 34,
+                "neither": 6,
+                "preserved": 170,
+                "regressed": 30,
+                "repaired": 0,
+                "rows": 40,
+                "valid": 38
+              },
+              "plus68": {
+                "alternative": 0,
+                "denominator": 200,
+                "fallback": 10,
+                "installed": 34,
+                "neither": 6,
+                "preserved": 170,
+                "regressed": 30,
+                "repaired": 0,
+                "rows": 40,
+                "valid": 38
+              },
+              "plus71": {
+                "alternative": 0,
+                "denominator": 200,
+                "fallback": 10,
+                "installed": 34,
+                "neither": 6,
+                "preserved": 170,
+                "regressed": 30,
+                "repaired": 0,
+                "rows": 40,
+                "valid": 38
+              }
+            },
+            "interfaces": {
+              "edit": {
+                "alternative": 0,
+                "denominator": 200,
+                "fallback": 10,
+                "installed": 34,
+                "neither": 6,
+                "preserved": 170,
+                "regressed": 30,
+                "repaired": 0,
+                "rows": 40,
+                "valid": 38
+              },
+              "one": {
+                "alternative": 4,
+                "denominator": 200,
+                "fallback": 0,
+                "installed": 36,
+                "neither": 0,
+                "preserved": 180,
+                "regressed": 20,
+                "repaired": 20,
+                "rows": 40,
+                "valid": 40
+              },
+              "pair": {
+                "alternative": 2,
+                "denominator": 200,
+                "fallback": 0,
+                "installed": 38,
+                "neither": 0,
+                "preserved": 190,
+                "regressed": 10,
+                "repaired": 10,
+                "rows": 40,
+                "valid": 40
+              }
+            },
+            "matched": {
+              "DD": {
+                "rewrite": 2
+              },
+              "SD": {
+                "same": 2
+              },
+              "SS": {
+                "neither": 6,
+                "rejected": 2,
+                "rewrite": 2,
+                "same": 26
+              }
+            }
+          },
+          "posterior": {
+            "by_need": {
+              "alternative": {
+                "DD": {
+                  "neither": 2,
+                  "rewrite": 4,
+                  "same": 8
+                },
+                "DS": {
+                  "same": 1
+                },
+                "SD": {
+                  "neither": 1,
+                  "same": 2
+                },
+                "SS": {
+                  "neither": 9,
+                  "rejected": 4,
+                  "rewrite": 4,
+                  "same": 45
+                }
+              },
+              "installed": {
+                "DD": {
+                  "rewrite": 2
+                },
+                "SD": {
+                  "same": 2
+                },
+                "SS": {
+                  "neither": 12,
+                  "rejected": 4,
+                  "rewrite": 6,
+                  "same": 54
+                }
+              },
+              "tie": {
+                "DD": {
+                  "rewrite": 2
+                },
+                "SS": {
+                  "neither": 6,
+                  "rejected": 2,
+                  "rewrite": 2,
+                  "same": 28
+                }
+              }
+            },
+            "edit_grades": {
+              "joint": {
+                "alternative": 0,
+                "denominator": 1000,
+                "fallback": 50,
+                "installed": 170,
+                "neither": 30,
+                "preserved": 850,
+                "regressed": 150,
+                "repaired": 0,
+                "rows": 200,
+                "valid": 190
+              },
+              "plus13": {
+                "alternative": 0,
+                "denominator": 1000,
+                "fallback": 50,
+                "installed": 170,
+                "neither": 30,
+                "preserved": 850,
+                "regressed": 150,
+                "repaired": 0,
+                "rows": 200,
+                "valid": 190
+              },
+              "plus3": {
+                "alternative": 0,
+                "denominator": 1000,
+                "fallback": 50,
+                "installed": 170,
+                "neither": 30,
+                "preserved": 850,
+                "regressed": 150,
+                "repaired": 0,
+                "rows": 200,
+                "valid": 190
+              },
+              "plus68": {
+                "alternative": 0,
+                "denominator": 1000,
+                "fallback": 50,
+                "installed": 170,
+                "neither": 30,
+                "preserved": 850,
+                "regressed": 150,
+                "repaired": 0,
+                "rows": 200,
+                "valid": 190
+              },
+              "plus71": {
+                "alternative": 0,
+                "denominator": 1000,
+                "fallback": 50,
+                "installed": 170,
+                "neither": 30,
+                "preserved": 850,
+                "regressed": 150,
+                "repaired": 0,
+                "rows": 200,
+                "valid": 190
+              }
+            },
+            "interfaces": {
+              "edit": {
+                "alternative": 0,
+                "denominator": 1000,
+                "fallback": 50,
+                "installed": 170,
+                "neither": 30,
+                "preserved": 850,
+                "regressed": 150,
+                "repaired": 0,
+                "rows": 200,
+                "valid": 190
+              },
+              "one": {
+                "alternative": 23,
+                "denominator": 1000,
+                "fallback": 0,
+                "installed": 177,
+                "neither": 0,
+                "preserved": 919,
+                "regressed": 81,
+                "repaired": 149,
+                "rows": 200,
+                "valid": 200
+              },
+              "pair": {
+                "alternative": 19,
+                "denominator": 1000,
+                "fallback": 0,
+                "installed": 181,
+                "neither": 0,
+                "preserved": 936,
+                "regressed": 64,
+                "repaired": 126,
+                "rows": 200,
+                "valid": 200
+              }
+            },
+            "matched": {
+              "DD": {
+                "neither": 2,
+                "rewrite": 8,
+                "same": 8
+              },
+              "DS": {
+                "same": 1
+              },
+              "SD": {
+                "neither": 1,
+                "same": 4
+              },
+              "SS": {
+                "neither": 27,
+                "rejected": 10,
+                "rewrite": 12,
+                "same": 127
+              }
+            }
+          },
+          "raw": {
+            "by_need": {
+              "alternative": {
+                "DD": {
+                  "rewrite": 4
+                },
+                "SD": {
+                  "same": 4
+                },
+                "SS": {
+                  "neither": 12,
+                  "rejected": 4,
+                  "rewrite": 4,
+                  "same": 52
+                }
+              },
+              "installed": {
+                "DD": {
+                  "rewrite": 4
+                },
+                "SD": {
+                  "same": 4
+                },
+                "SS": {
+                  "neither": 12,
+                  "rejected": 4,
+                  "rewrite": 4,
+                  "same": 52
+                }
+              },
+              "tie": {
+                "DD": {
+                  "rewrite": 2
+                },
+                "SD": {
+                  "same": 2
+                },
+                "SS": {
+                  "neither": 6,
+                  "rejected": 2,
+                  "rewrite": 2,
+                  "same": 26
+                }
+              }
+            },
+            "edit_grades": {
+              "joint": {
+                "alternative": 0,
+                "denominator": 1000,
+                "fallback": 50,
+                "installed": 170,
+                "neither": 30,
+                "preserved": 850,
+                "regressed": 150,
+                "repaired": 0,
+                "rows": 200,
+                "valid": 190
+              },
+              "plus13": {
+                "alternative": 0,
+                "denominator": 1000,
+                "fallback": 50,
+                "installed": 170,
+                "neither": 30,
+                "preserved": 850,
+                "regressed": 150,
+                "repaired": 0,
+                "rows": 200,
+                "valid": 190
+              },
+              "plus3": {
+                "alternative": 0,
+                "denominator": 1000,
+                "fallback": 50,
+                "installed": 170,
+                "neither": 30,
+                "preserved": 850,
+                "regressed": 150,
+                "repaired": 0,
+                "rows": 200,
+                "valid": 190
+              },
+              "plus68": {
+                "alternative": 0,
+                "denominator": 1000,
+                "fallback": 50,
+                "installed": 170,
+                "neither": 30,
+                "preserved": 850,
+                "regressed": 150,
+                "repaired": 0,
+                "rows": 200,
+                "valid": 190
+              },
+              "plus71": {
+                "alternative": 0,
+                "denominator": 1000,
+                "fallback": 50,
+                "installed": 170,
+                "neither": 30,
+                "preserved": 850,
+                "regressed": 150,
+                "repaired": 0,
+                "rows": 200,
+                "valid": 190
+              }
+            },
+            "interfaces": {
+              "edit": {
+                "alternative": 0,
+                "denominator": 1000,
+                "fallback": 50,
+                "installed": 170,
+                "neither": 30,
+                "preserved": 850,
+                "regressed": 150,
+                "repaired": 0,
+                "rows": 200,
+                "valid": 190
+              },
+              "one": {
+                "alternative": 20,
+                "denominator": 1000,
+                "fallback": 0,
+                "installed": 180,
+                "neither": 0,
+                "preserved": 900,
+                "regressed": 100,
+                "repaired": 100,
+                "rows": 200,
+                "valid": 200
+              },
+              "pair": {
+                "alternative": 10,
+                "denominator": 1000,
+                "fallback": 0,
+                "installed": 190,
+                "neither": 0,
+                "preserved": 950,
+                "regressed": 50,
+                "repaired": 50,
+                "rows": 200,
+                "valid": 200
+              }
+            },
+            "matched": {
+              "DD": {
+                "rewrite": 10
+              },
+              "SD": {
+                "same": 10
+              },
+              "SS": {
+                "neither": 30,
+                "rejected": 10,
+                "rewrite": 10,
+                "same": 130
+              }
+            }
+          }
+        }
+      },
+      "defaults": {
+        "views": {
+          "confirmed": {
+            "by_need": {
+              "alternative": {
+                "DD": {
+                  "rewrite": 2,
+                  "same": 2
+                },
+                "SD": {
+                  "same": 2
+                },
+                "SS": {
+                  "neither": 4,
+                  "rejected": 2,
+                  "rewrite": 2,
+                  "same": 18
+                }
+              },
+              "installed": {
+                "DD": {
+                  "rewrite": 1
+                },
+                "SS": {
+                  "neither": 4,
+                  "rejected": 2,
+                  "rewrite": 3,
+                  "same": 22
+                }
+              },
+              "tie": {}
+            },
+            "edit_grades": {
+              "joint": {
+                "alternative": 0,
+                "denominator": 320,
+                "fallback": 20,
+                "installed": 56,
+                "neither": 8,
+                "preserved": 280,
+                "regressed": 40,
+                "repaired": 0,
+                "rows": 64,
+                "valid": 60
+              },
+              "plus13": {
+                "alternative": 0,
+                "denominator": 320,
+                "fallback": 20,
+                "installed": 56,
+                "neither": 8,
+                "preserved": 280,
+                "regressed": 40,
+                "repaired": 0,
+                "rows": 64,
+                "valid": 60
+              },
+              "plus3": {
+                "alternative": 0,
+                "denominator": 320,
+                "fallback": 20,
+                "installed": 56,
+                "neither": 8,
+                "preserved": 280,
+                "regressed": 40,
+                "repaired": 0,
+                "rows": 64,
+                "valid": 60
+              },
+              "plus68": {
+                "alternative": 0,
+                "denominator": 320,
+                "fallback": 20,
+                "installed": 56,
+                "neither": 8,
+                "preserved": 280,
+                "regressed": 40,
+                "repaired": 0,
+                "rows": 64,
+                "valid": 60
+              },
+              "plus71": {
+                "alternative": 0,
+                "denominator": 320,
+                "fallback": 20,
+                "installed": 56,
+                "neither": 8,
+                "preserved": 280,
+                "regressed": 40,
+                "repaired": 0,
+                "rows": 64,
+                "valid": 60
+              }
+            },
+            "interfaces": {
+              "edit": {
+                "alternative": 0,
+                "denominator": 320,
+                "fallback": 20,
+                "installed": 56,
+                "neither": 8,
+                "preserved": 280,
+                "regressed": 40,
+                "repaired": 0,
+                "rows": 64,
+                "valid": 60
+              },
+              "one": {
+                "alternative": 7,
+                "denominator": 320,
+                "fallback": 0,
+                "installed": 57,
+                "neither": 0,
+                "preserved": 310,
+                "regressed": 10,
+                "repaired": 60,
+                "rows": 64,
+                "valid": 64
+              },
+              "pair": {
+                "alternative": 5,
+                "denominator": 320,
+                "fallback": 0,
+                "installed": 59,
+                "neither": 0,
+                "preserved": 310,
+                "regressed": 10,
+                "repaired": 40,
+                "rows": 64,
+                "valid": 64
+              }
+            },
+            "matched": {
+              "DD": {
+                "rewrite": 3,
+                "same": 2
+              },
+              "SD": {
+                "same": 2
+              },
+              "SS": {
+                "neither": 8,
+                "rejected": 4,
+                "rewrite": 5,
+                "same": 40
+              }
+            }
+          },
+          "count": {
+            "by_need": {
+              "alternative": {
+                "DD": {
+                  "rewrite": 4
+                },
+                "SD": {
+                  "same": 4
+                },
+                "SS": {
+                  "neither": 8,
+                  "rejected": 4,
+                  "rewrite": 4,
+                  "same": 40
+                }
+              },
+              "installed": {
+                "DD": {
+                  "rewrite": 4
+                },
+                "SD": {
+                  "same": 4
+                },
+                "SS": {
+                  "neither": 8,
+                  "rejected": 4,
+                  "rewrite": 4,
+                  "same": 40
+                }
+              },
+              "tie": {
+                "DD": {
+                  "rewrite": 2
+                },
+                "SD": {
+                  "same": 2
+                },
+                "SS": {
+                  "neither": 4,
+                  "rejected": 2,
+                  "rewrite": 2,
+                  "same": 20
+                }
+              }
+            },
+            "edit_grades": {
+              "joint": {
+                "alternative": 0,
+                "denominator": 800,
+                "fallback": 50,
+                "installed": 140,
+                "neither": 20,
+                "preserved": 700,
+                "regressed": 100,
+                "repaired": 0,
+                "rows": 160,
+                "valid": 150
+              },
+              "plus13": {
+                "alternative": 0,
+                "denominator": 800,
+                "fallback": 50,
+                "installed": 140,
+                "neither": 20,
+                "preserved": 700,
+                "regressed": 100,
+                "repaired": 0,
+                "rows": 160,
+                "valid": 150
+              },
+              "plus3": {
+                "alternative": 0,
+                "denominator": 800,
+                "fallback": 50,
+                "installed": 140,
+                "neither": 20,
+                "preserved": 700,
+                "regressed": 100,
+                "repaired": 0,
+                "rows": 160,
+                "valid": 150
+              },
+              "plus68": {
+                "alternative": 0,
+                "denominator": 800,
+                "fallback": 50,
+                "installed": 140,
+                "neither": 20,
+                "preserved": 700,
+                "regressed": 100,
+                "repaired": 0,
+                "rows": 160,
+                "valid": 150
+              },
+              "plus71": {
+                "alternative": 0,
+                "denominator": 800,
+                "fallback": 50,
+                "installed": 140,
+                "neither": 20,
+                "preserved": 700,
+                "regressed": 100,
+                "repaired": 0,
+                "rows": 160,
+                "valid": 150
+              }
+            },
+            "interfaces": {
+              "edit": {
+                "alternative": 0,
+                "denominator": 800,
+                "fallback": 50,
+                "installed": 140,
+                "neither": 20,
+                "preserved": 700,
+                "regressed": 100,
+                "repaired": 0,
+                "rows": 160,
+                "valid": 150
+              },
+              "one": {
+                "alternative": 20,
+                "denominator": 800,
+                "fallback": 0,
+                "installed": 140,
+                "neither": 0,
+                "preserved": 700,
+                "regressed": 100,
+                "repaired": 100,
+                "rows": 160,
+                "valid": 160
+              },
+              "pair": {
+                "alternative": 10,
+                "denominator": 800,
+                "fallback": 0,
+                "installed": 150,
+                "neither": 0,
+                "preserved": 750,
+                "regressed": 50,
+                "repaired": 50,
+                "rows": 160,
+                "valid": 160
+              }
+            },
+            "matched": {
+              "DD": {
+                "rewrite": 10
+              },
+              "SD": {
+                "same": 10
+              },
+              "SS": {
+                "neither": 20,
+                "rejected": 10,
+                "rewrite": 10,
+                "same": 100
+              }
+            }
+          },
+          "masked": {
+            "by_need": {
+              "alternative": {},
+              "installed": {},
+              "tie": {
+                "DD": {
+                  "rewrite": 2
+                },
+                "SD": {
+                  "same": 2
+                },
+                "SS": {
+                  "neither": 4,
+                  "rejected": 2,
+                  "rewrite": 2,
+                  "same": 20
+                }
+              }
+            },
+            "edit_grades": {
+              "joint": {
+                "alternative": 0,
+                "denominator": 160,
+                "fallback": 10,
+                "installed": 28,
+                "neither": 4,
+                "preserved": 140,
+                "regressed": 20,
+                "repaired": 0,
+                "rows": 32,
+                "valid": 30
+              },
+              "plus13": {
+                "alternative": 0,
+                "denominator": 160,
+                "fallback": 10,
+                "installed": 28,
+                "neither": 4,
+                "preserved": 140,
+                "regressed": 20,
+                "repaired": 0,
+                "rows": 32,
+                "valid": 30
+              },
+              "plus3": {
+                "alternative": 0,
+                "denominator": 160,
+                "fallback": 10,
+                "installed": 28,
+                "neither": 4,
+                "preserved": 140,
+                "regressed": 20,
+                "repaired": 0,
+                "rows": 32,
+                "valid": 30
+              },
+              "plus68": {
+                "alternative": 0,
+                "denominator": 160,
+                "fallback": 10,
+                "installed": 28,
+                "neither": 4,
+                "preserved": 140,
+                "regressed": 20,
+                "repaired": 0,
+                "rows": 32,
+                "valid": 30
+              },
+              "plus71": {
+                "alternative": 0,
+                "denominator": 160,
+                "fallback": 10,
+                "installed": 28,
+                "neither": 4,
+                "preserved": 140,
+                "regressed": 20,
+                "repaired": 0,
+                "rows": 32,
+                "valid": 30
+              }
+            },
+            "interfaces": {
+              "edit": {
+                "alternative": 0,
+                "denominator": 160,
+                "fallback": 10,
+                "installed": 28,
+                "neither": 4,
+                "preserved": 140,
+                "regressed": 20,
+                "repaired": 0,
+                "rows": 32,
+                "valid": 30
+              },
+              "one": {
+                "alternative": 4,
+                "denominator": 160,
+                "fallback": 0,
+                "installed": 28,
+                "neither": 0,
+                "preserved": 140,
+                "regressed": 20,
+                "repaired": 20,
+                "rows": 32,
+                "valid": 32
+              },
+              "pair": {
+                "alternative": 2,
+                "denominator": 160,
+                "fallback": 0,
+                "installed": 30,
+                "neither": 0,
+                "preserved": 150,
+                "regressed": 10,
+                "repaired": 10,
+                "rows": 32,
+                "valid": 32
+              }
+            },
+            "matched": {
+              "DD": {
+                "rewrite": 2
+              },
+              "SD": {
+                "same": 2
+              },
+              "SS": {
+                "neither": 4,
+                "rejected": 2,
+                "rewrite": 2,
+                "same": 20
+              }
+            }
+          },
+          "posterior": {
+            "by_need": {
+              "alternative": {
+                "DD": {
+                  "rewrite": 4,
+                  "same": 8
+                },
+                "SD": {
+                  "same": 2
+                },
+                "SS": {
+                  "neither": 8,
+                  "rejected": 4,
+                  "rewrite": 4,
+                  "same": 34
+                }
+              },
+              "installed": {
+                "DD": {
+                  "rewrite": 2
+                },
+                "SD": {
+                  "same": 2
+                },
+                "SS": {
+                  "neither": 8,
+                  "rejected": 4,
+                  "rewrite": 6,
+                  "same": 42
+                }
+              },
+              "tie": {
+                "DD": {
+                  "rewrite": 2
+                },
+                "SS": {
+                  "neither": 4,
+                  "rejected": 2,
+                  "rewrite": 2,
+                  "same": 22
+                }
+              }
+            },
+            "edit_grades": {
+              "joint": {
+                "alternative": 0,
+                "denominator": 800,
+                "fallback": 50,
+                "installed": 140,
+                "neither": 20,
+                "preserved": 700,
+                "regressed": 100,
+                "repaired": 0,
+                "rows": 160,
+                "valid": 150
+              },
+              "plus13": {
+                "alternative": 0,
+                "denominator": 800,
+                "fallback": 50,
+                "installed": 140,
+                "neither": 20,
+                "preserved": 700,
+                "regressed": 100,
+                "repaired": 0,
+                "rows": 160,
+                "valid": 150
+              },
+              "plus3": {
+                "alternative": 0,
+                "denominator": 800,
+                "fallback": 50,
+                "installed": 140,
+                "neither": 20,
+                "preserved": 700,
+                "regressed": 100,
+                "repaired": 0,
+                "rows": 160,
+                "valid": 150
+              },
+              "plus68": {
+                "alternative": 0,
+                "denominator": 800,
+                "fallback": 50,
+                "installed": 140,
+                "neither": 20,
+                "preserved": 700,
+                "regressed": 100,
+                "repaired": 0,
+                "rows": 160,
+                "valid": 150
+              },
+              "plus71": {
+                "alternative": 0,
+                "denominator": 800,
+                "fallback": 50,
+                "installed": 140,
+                "neither": 20,
+                "preserved": 700,
+                "regressed": 100,
+                "repaired": 0,
+                "rows": 160,
+                "valid": 150
+              }
+            },
+            "interfaces": {
+              "edit": {
+                "alternative": 0,
+                "denominator": 800,
+                "fallback": 50,
+                "installed": 140,
+                "neither": 20,
+                "preserved": 700,
+                "regressed": 100,
+                "repaired": 0,
+                "rows": 160,
+                "valid": 150
+              },
+              "one": {
+                "alternative": 20,
+                "denominator": 800,
+                "fallback": 0,
+                "installed": 140,
+                "neither": 0,
+                "preserved": 725,
+                "regressed": 75,
+                "repaired": 125,
+                "rows": 160,
+                "valid": 160
+              },
+              "pair": {
+                "alternative": 16,
+                "denominator": 800,
+                "fallback": 0,
+                "installed": 144,
+                "neither": 0,
+                "preserved": 745,
+                "regressed": 55,
+                "repaired": 105,
+                "rows": 160,
+                "valid": 160
+              }
+            },
+            "matched": {
+              "DD": {
+                "rewrite": 8,
+                "same": 8
+              },
+              "SD": {
+                "same": 4
+              },
+              "SS": {
+                "neither": 20,
+                "rejected": 10,
+                "rewrite": 12,
+                "same": 98
+              }
+            }
+          },
+          "raw": {
+            "by_need": {
+              "alternative": {
+                "DD": {
+                  "rewrite": 4
+                },
+                "SD": {
+                  "same": 4
+                },
+                "SS": {
+                  "neither": 8,
+                  "rejected": 4,
+                  "rewrite": 4,
+                  "same": 40
+                }
+              },
+              "installed": {
+                "DD": {
+                  "rewrite": 4
+                },
+                "SD": {
+                  "same": 4
+                },
+                "SS": {
+                  "neither": 8,
+                  "rejected": 4,
+                  "rewrite": 4,
+                  "same": 40
+                }
+              },
+              "tie": {
+                "DD": {
+                  "rewrite": 2
+                },
+                "SD": {
+                  "same": 2
+                },
+                "SS": {
+                  "neither": 4,
+                  "rejected": 2,
+                  "rewrite": 2,
+                  "same": 20
+                }
+              }
+            },
+            "edit_grades": {
+              "joint": {
+                "alternative": 0,
+                "denominator": 800,
+                "fallback": 50,
+                "installed": 140,
+                "neither": 20,
+                "preserved": 700,
+                "regressed": 100,
+                "repaired": 0,
+                "rows": 160,
+                "valid": 150
+              },
+              "plus13": {
+                "alternative": 0,
+                "denominator": 800,
+                "fallback": 50,
+                "installed": 140,
+                "neither": 20,
+                "preserved": 700,
+                "regressed": 100,
+                "repaired": 0,
+                "rows": 160,
+                "valid": 150
+              },
+              "plus3": {
+                "alternative": 0,
+                "denominator": 800,
+                "fallback": 50,
+                "installed": 140,
+                "neither": 20,
+                "preserved": 700,
+                "regressed": 100,
+                "repaired": 0,
+                "rows": 160,
+                "valid": 150
+              },
+              "plus68": {
+                "alternative": 0,
+                "denominator": 800,
+                "fallback": 50,
+                "installed": 140,
+                "neither": 20,
+                "preserved": 700,
+                "regressed": 100,
+                "repaired": 0,
+                "rows": 160,
+                "valid": 150
+              },
+              "plus71": {
+                "alternative": 0,
+                "denominator": 800,
+                "fallback": 50,
+                "installed": 140,
+                "neither": 20,
+                "preserved": 700,
+                "regressed": 100,
+                "repaired": 0,
+                "rows": 160,
+                "valid": 150
+              }
+            },
+            "interfaces": {
+              "edit": {
+                "alternative": 0,
+                "denominator": 800,
+                "fallback": 50,
+                "installed": 140,
+                "neither": 20,
+                "preserved": 700,
+                "regressed": 100,
+                "repaired": 0,
+                "rows": 160,
+                "valid": 150
+              },
+              "one": {
+                "alternative": 20,
+                "denominator": 800,
+                "fallback": 0,
+                "installed": 140,
+                "neither": 0,
+                "preserved": 700,
+                "regressed": 100,
+                "repaired": 100,
+                "rows": 160,
+                "valid": 160
+              },
+              "pair": {
+                "alternative": 10,
+                "denominator": 800,
+                "fallback": 0,
+                "installed": 150,
+                "neither": 0,
+                "preserved": 750,
+                "regressed": 50,
+                "repaired": 50,
+                "rows": 160,
+                "valid": 160
+              }
+            },
+            "matched": {
+              "DD": {
+                "rewrite": 10
+              },
+              "SD": {
+                "same": 10
+              },
+              "SS": {
+                "neither": 20,
+                "rejected": 10,
+                "rewrite": 10,
+                "same": 100
+              }
+            }
+          }
+        }
+      },
+      "omit_visible_doctests": {
+        "views": {
+          "confirmed": {
+            "by_need": {
+              "alternative": {
+                "DD": {
+                  "same": 3
+                },
+                "SD": {
+                  "neither": 2,
+                  "same": 2
+                },
+                "SS": {
+                  "neither": 4,
+                  "rejected": 2,
+                  "same": 19
+                }
+              },
+              "installed": {
+                "SS": {
+                  "neither": 6,
+                  "rejected": 2,
+                  "same": 24
+                }
+              },
+              "tie": {}
+            },
+            "edit_grades": {
+              "joint": {
+                "alternative": 0,
+                "denominator": 320,
+                "fallback": 20,
+                "installed": 52,
+                "neither": 12,
+                "preserved": 260,
+                "regressed": 60,
+                "repaired": 0,
+                "rows": 64,
+                "valid": 60
+              },
+              "plus13": {
+                "alternative": 0,
+                "denominator": 320,
+                "fallback": 20,
+                "installed": 52,
+                "neither": 12,
+                "preserved": 260,
+                "regressed": 60,
+                "repaired": 0,
+                "rows": 64,
+                "valid": 60
+              },
+              "plus3": {
+                "alternative": 0,
+                "denominator": 320,
+                "fallback": 20,
+                "installed": 52,
+                "neither": 12,
+                "preserved": 260,
+                "regressed": 60,
+                "repaired": 0,
+                "rows": 64,
+                "valid": 60
+              },
+              "plus68": {
+                "alternative": 0,
+                "denominator": 320,
+                "fallback": 20,
+                "installed": 52,
+                "neither": 12,
+                "preserved": 260,
+                "regressed": 60,
+                "repaired": 0,
+                "rows": 64,
+                "valid": 60
+              },
+              "plus71": {
+                "alternative": 0,
+                "denominator": 320,
+                "fallback": 20,
+                "installed": 52,
+                "neither": 12,
+                "preserved": 260,
+                "regressed": 60,
+                "repaired": 0,
+                "rows": 64,
+                "valid": 60
+              }
+            },
+            "interfaces": {
+              "edit": {
+                "alternative": 0,
+                "denominator": 320,
+                "fallback": 20,
+                "installed": 52,
+                "neither": 12,
+                "preserved": 260,
+                "regressed": 60,
+                "repaired": 0,
+                "rows": 64,
+                "valid": 60
+              },
+              "one": {
+                "alternative": 7,
+                "denominator": 320,
+                "fallback": 0,
+                "installed": 57,
+                "neither": 0,
+                "preserved": 320,
+                "regressed": 0,
+                "repaired": 70,
+                "rows": 64,
+                "valid": 64
+              },
+              "pair": {
+                "alternative": 3,
+                "denominator": 320,
+                "fallback": 0,
+                "installed": 61,
+                "neither": 0,
+                "preserved": 320,
+                "regressed": 0,
+                "repaired": 30,
+                "rows": 64,
+                "valid": 64
+              }
+            },
+            "matched": {
+              "DD": {
+                "same": 3
+              },
+              "SD": {
+                "neither": 2,
+                "same": 2
+              },
+              "SS": {
+                "neither": 10,
+                "rejected": 4,
+                "same": 43
+              }
+            }
+          },
+          "count": {
+            "by_need": {
+              "alternative": {
+                "SD": {
+                  "same": 4
+                },
+                "SS": {
+                  "neither": 12,
+                  "rejected": 4,
+                  "same": 44
+                }
+              },
+              "installed": {
+                "SD": {
+                  "same": 4
+                },
+                "SS": {
+                  "neither": 12,
+                  "rejected": 4,
+                  "same": 44
+                }
+              },
+              "tie": {
+                "SD": {
+                  "same": 2
+                },
+                "SS": {
+                  "neither": 6,
+                  "rejected": 2,
+                  "same": 22
+                }
+              }
+            },
+            "edit_grades": {
+              "joint": {
+                "alternative": 0,
+                "denominator": 800,
+                "fallback": 50,
+                "installed": 130,
+                "neither": 30,
+                "preserved": 650,
+                "regressed": 150,
+                "repaired": 0,
+                "rows": 160,
+                "valid": 150
+              },
+              "plus13": {
+                "alternative": 0,
+                "denominator": 800,
+                "fallback": 50,
+                "installed": 130,
+                "neither": 30,
+                "preserved": 650,
+                "regressed": 150,
+                "repaired": 0,
+                "rows": 160,
+                "valid": 150
+              },
+              "plus3": {
+                "alternative": 0,
+                "denominator": 800,
+                "fallback": 50,
+                "installed": 130,
+                "neither": 30,
+                "preserved": 650,
+                "regressed": 150,
+                "repaired": 0,
+                "rows": 160,
+                "valid": 150
+              },
+              "plus68": {
+                "alternative": 0,
+                "denominator": 800,
+                "fallback": 50,
+                "installed": 130,
+                "neither": 30,
+                "preserved": 650,
+                "regressed": 150,
+                "repaired": 0,
+                "rows": 160,
+                "valid": 150
+              },
+              "plus71": {
+                "alternative": 0,
+                "denominator": 800,
+                "fallback": 50,
+                "installed": 130,
+                "neither": 30,
+                "preserved": 650,
+                "regressed": 150,
+                "repaired": 0,
+                "rows": 160,
+                "valid": 150
+              }
+            },
+            "interfaces": {
+              "edit": {
+                "alternative": 0,
+                "denominator": 800,
+                "fallback": 50,
+                "installed": 130,
+                "neither": 30,
+                "preserved": 650,
+                "regressed": 150,
+                "repaired": 0,
+                "rows": 160,
+                "valid": 150
+              },
+              "one": {
+                "alternative": 10,
+                "denominator": 800,
+                "fallback": 0,
+                "installed": 150,
+                "neither": 0,
+                "preserved": 750,
+                "regressed": 50,
+                "repaired": 50,
+                "rows": 160,
+                "valid": 160
+              },
+              "pair": {
+                "alternative": 0,
+                "denominator": 800,
+                "fallback": 0,
+                "installed": 160,
+                "neither": 0,
+                "preserved": 800,
+                "regressed": 0,
+                "repaired": 0,
+                "rows": 160,
+                "valid": 160
+              }
+            },
+            "matched": {
+              "SD": {
+                "same": 10
+              },
+              "SS": {
+                "neither": 30,
+                "rejected": 10,
+                "same": 110
+              }
+            }
+          },
+          "masked": {
+            "by_need": {
+              "alternative": {},
+              "installed": {},
+              "tie": {
+                "SD": {
+                  "same": 2
+                },
+                "SS": {
+                  "neither": 6,
+                  "rejected": 2,
+                  "same": 22
+                }
+              }
+            },
+            "edit_grades": {
+              "joint": {
+                "alternative": 0,
+                "denominator": 160,
+                "fallback": 10,
+                "installed": 26,
+                "neither": 6,
+                "preserved": 130,
+                "regressed": 30,
+                "repaired": 0,
+                "rows": 32,
+                "valid": 30
+              },
+              "plus13": {
+                "alternative": 0,
+                "denominator": 160,
+                "fallback": 10,
+                "installed": 26,
+                "neither": 6,
+                "preserved": 130,
+                "regressed": 30,
+                "repaired": 0,
+                "rows": 32,
+                "valid": 30
+              },
+              "plus3": {
+                "alternative": 0,
+                "denominator": 160,
+                "fallback": 10,
+                "installed": 26,
+                "neither": 6,
+                "preserved": 130,
+                "regressed": 30,
+                "repaired": 0,
+                "rows": 32,
+                "valid": 30
+              },
+              "plus68": {
+                "alternative": 0,
+                "denominator": 160,
+                "fallback": 10,
+                "installed": 26,
+                "neither": 6,
+                "preserved": 130,
+                "regressed": 30,
+                "repaired": 0,
+                "rows": 32,
+                "valid": 30
+              },
+              "plus71": {
+                "alternative": 0,
+                "denominator": 160,
+                "fallback": 10,
+                "installed": 26,
+                "neither": 6,
+                "preserved": 130,
+                "regressed": 30,
+                "repaired": 0,
+                "rows": 32,
+                "valid": 30
+              }
+            },
+            "interfaces": {
+              "edit": {
+                "alternative": 0,
+                "denominator": 160,
+                "fallback": 10,
+                "installed": 26,
+                "neither": 6,
+                "preserved": 130,
+                "regressed": 30,
+                "repaired": 0,
+                "rows": 32,
+                "valid": 30
+              },
+              "one": {
+                "alternative": 2,
+                "denominator": 160,
+                "fallback": 0,
+                "installed": 30,
+                "neither": 0,
+                "preserved": 150,
+                "regressed": 10,
+                "repaired": 10,
+                "rows": 32,
+                "valid": 32
+              },
+              "pair": {
+                "alternative": 0,
+                "denominator": 160,
+                "fallback": 0,
+                "installed": 32,
+                "neither": 0,
+                "preserved": 160,
+                "regressed": 0,
+                "repaired": 0,
+                "rows": 32,
+                "valid": 32
+              }
+            },
+            "matched": {
+              "SD": {
+                "same": 2
+              },
+              "SS": {
+                "neither": 6,
+                "rejected": 2,
+                "same": 22
+              }
+            }
+          },
+          "posterior": {
+            "by_need": {
+              "alternative": {
+                "DD": {
+                  "neither": 2,
+                  "same": 7
+                },
+                "DS": {
+                  "same": 1
+                },
+                "SD": {
+                  "neither": 1,
+                  "same": 1
+                },
+                "SS": {
+                  "neither": 9,
+                  "rejected": 4,
+                  "same": 39
+                }
+              },
+              "installed": {
+                "SD": {
+                  "same": 2
+                },
+                "SS": {
+                  "neither": 12,
+                  "rejected": 4,
+                  "same": 46
+                }
+              },
+              "tie": {
+                "SS": {
+                  "neither": 6,
+                  "rejected": 2,
+                  "same": 24
+                }
+              }
+            },
+            "edit_grades": {
+              "joint": {
+                "alternative": 0,
+                "denominator": 800,
+                "fallback": 50,
+                "installed": 130,
+                "neither": 30,
+                "preserved": 650,
+                "regressed": 150,
+                "repaired": 0,
+                "rows": 160,
+                "valid": 150
+              },
+              "plus13": {
+                "alternative": 0,
+                "denominator": 800,
+                "fallback": 50,
+                "installed": 130,
+                "neither": 30,
+                "preserved": 650,
+                "regressed": 150,
+                "repaired": 0,
+                "rows": 160,
+                "valid": 150
+              },
+              "plus3": {
+                "alternative": 0,
+                "denominator": 800,
+                "fallback": 50,
+                "installed": 130,
+                "neither": 30,
+                "preserved": 650,
+                "regressed": 150,
+                "repaired": 0,
+                "rows": 160,
+                "valid": 150
+              },
+              "plus68": {
+                "alternative": 0,
+                "denominator": 800,
+                "fallback": 50,
+                "installed": 130,
+                "neither": 30,
+                "preserved": 650,
+                "regressed": 150,
+                "repaired": 0,
+                "rows": 160,
+                "valid": 150
+              },
+              "plus71": {
+                "alternative": 0,
+                "denominator": 800,
+                "fallback": 50,
+                "installed": 130,
+                "neither": 30,
+                "preserved": 650,
+                "regressed": 150,
+                "repaired": 0,
+                "rows": 160,
+                "valid": 150
+              }
+            },
+            "interfaces": {
+              "edit": {
+                "alternative": 0,
+                "denominator": 800,
+                "fallback": 50,
+                "installed": 130,
+                "neither": 30,
+                "preserved": 650,
+                "regressed": 150,
+                "repaired": 0,
+                "rows": 160,
+                "valid": 150
+              },
+              "one": {
+                "alternative": 13,
+                "denominator": 800,
+                "fallback": 0,
+                "installed": 147,
+                "neither": 0,
+                "preserved": 756,
+                "regressed": 44,
+                "repaired": 86,
+                "rows": 160,
+                "valid": 160
+              },
+              "pair": {
+                "alternative": 10,
+                "denominator": 800,
+                "fallback": 0,
+                "installed": 150,
+                "neither": 0,
+                "preserved": 772,
+                "regressed": 28,
+                "repaired": 72,
+                "rows": 160,
+                "valid": 160
+              }
+            },
+            "matched": {
+              "DD": {
+                "neither": 2,
+                "same": 7
+              },
+              "DS": {
+                "same": 1
+              },
+              "SD": {
+                "neither": 1,
+                "same": 3
+              },
+              "SS": {
+                "neither": 27,
+                "rejected": 10,
+                "same": 109
+              }
+            }
+          },
+          "raw": {
+            "by_need": {
+              "alternative": {
+                "SD": {
+                  "same": 4
+                },
+                "SS": {
+                  "neither": 12,
+                  "rejected": 4,
+                  "same": 44
+                }
+              },
+              "installed": {
+                "SD": {
+                  "same": 4
+                },
+                "SS": {
+                  "neither": 12,
+                  "rejected": 4,
+                  "same": 44
+                }
+              },
+              "tie": {
+                "SD": {
+                  "same": 2
+                },
+                "SS": {
+                  "neither": 6,
+                  "rejected": 2,
+                  "same": 22
+                }
+              }
+            },
+            "edit_grades": {
+              "joint": {
+                "alternative": 0,
+                "denominator": 800,
+                "fallback": 50,
+                "installed": 130,
+                "neither": 30,
+                "preserved": 650,
+                "regressed": 150,
+                "repaired": 0,
+                "rows": 160,
+                "valid": 150
+              },
+              "plus13": {
+                "alternative": 0,
+                "denominator": 800,
+                "fallback": 50,
+                "installed": 130,
+                "neither": 30,
+                "preserved": 650,
+                "regressed": 150,
+                "repaired": 0,
+                "rows": 160,
+                "valid": 150
+              },
+              "plus3": {
+                "alternative": 0,
+                "denominator": 800,
+                "fallback": 50,
+                "installed": 130,
+                "neither": 30,
+                "preserved": 650,
+                "regressed": 150,
+                "repaired": 0,
+                "rows": 160,
+                "valid": 150
+              },
+              "plus68": {
+                "alternative": 0,
+                "denominator": 800,
+                "fallback": 50,
+                "installed": 130,
+                "neither": 30,
+                "preserved": 650,
+                "regressed": 150,
+                "repaired": 0,
+                "rows": 160,
+                "valid": 150
+              },
+              "plus71": {
+                "alternative": 0,
+                "denominator": 800,
+                "fallback": 50,
+                "installed": 130,
+                "neither": 30,
+                "preserved": 650,
+                "regressed": 150,
+                "repaired": 0,
+                "rows": 160,
+                "valid": 150
+              }
+            },
+            "interfaces": {
+              "edit": {
+                "alternative": 0,
+                "denominator": 800,
+                "fallback": 50,
+                "installed": 130,
+                "neither": 30,
+                "preserved": 650,
+                "regressed": 150,
+                "repaired": 0,
+                "rows": 160,
+                "valid": 150
+              },
+              "one": {
+                "alternative": 10,
+                "denominator": 800,
+                "fallback": 0,
+                "installed": 150,
+                "neither": 0,
+                "preserved": 750,
+                "regressed": 50,
+                "repaired": 50,
+                "rows": 160,
+                "valid": 160
+              },
+              "pair": {
+                "alternative": 0,
+                "denominator": 800,
+                "fallback": 0,
+                "installed": 160,
+                "neither": 0,
+                "preserved": 800,
+                "regressed": 0,
+                "repaired": 0,
+                "rows": 160,
+                "valid": 160
+              }
+            },
+            "matched": {
+              "SD": {
+                "same": 10
+              },
+              "SS": {
+                "neither": 30,
+                "rejected": 10,
+                "same": 110
+              }
+            }
+          }
+        }
+      },
+      "releases": {
+        "views": {
+          "confirmed": {
+            "by_need": {
+              "alternative": {
+                "DD": {
+                  "same": 1
+                },
+                "SD": {
+                  "neither": 2
+                },
+                "SS": {
+                  "same": 5
+                }
+              },
+              "installed": {
+                "SS": {
+                  "neither": 2,
+                  "same": 6
+                }
+              },
+              "tie": {}
+            },
+            "edit_grades": {
+              "joint": {
+                "alternative": 0,
+                "denominator": 80,
+                "fallback": 0,
+                "installed": 12,
+                "neither": 4,
+                "preserved": 60,
+                "regressed": 20,
+                "repaired": 0,
+                "rows": 16,
+                "valid": 16
+              },
+              "plus13": {
+                "alternative": 0,
+                "denominator": 80,
+                "fallback": 0,
+                "installed": 12,
+                "neither": 4,
+                "preserved": 60,
+                "regressed": 20,
+                "repaired": 0,
+                "rows": 16,
+                "valid": 16
+              },
+              "plus3": {
+                "alternative": 0,
+                "denominator": 80,
+                "fallback": 0,
+                "installed": 12,
+                "neither": 4,
+                "preserved": 60,
+                "regressed": 20,
+                "repaired": 0,
+                "rows": 16,
+                "valid": 16
+              },
+              "plus68": {
+                "alternative": 0,
+                "denominator": 80,
+                "fallback": 0,
+                "installed": 12,
+                "neither": 4,
+                "preserved": 60,
+                "regressed": 20,
+                "repaired": 0,
+                "rows": 16,
+                "valid": 16
+              },
+              "plus71": {
+                "alternative": 0,
+                "denominator": 80,
+                "fallback": 0,
+                "installed": 12,
+                "neither": 4,
+                "preserved": 60,
+                "regressed": 20,
+                "repaired": 0,
+                "rows": 16,
+                "valid": 16
+              }
+            },
+            "interfaces": {
+              "edit": {
+                "alternative": 0,
+                "denominator": 80,
+                "fallback": 0,
+                "installed": 12,
+                "neither": 4,
+                "preserved": 60,
+                "regressed": 20,
+                "repaired": 0,
+                "rows": 16,
+                "valid": 16
+              },
+              "one": {
+                "alternative": 3,
+                "denominator": 80,
+                "fallback": 0,
+                "installed": 13,
+                "neither": 0,
+                "preserved": 80,
+                "regressed": 0,
+                "repaired": 30,
+                "rows": 16,
+                "valid": 16
+              },
+              "pair": {
+                "alternative": 1,
+                "denominator": 80,
+                "fallback": 0,
+                "installed": 15,
+                "neither": 0,
+                "preserved": 80,
+                "regressed": 0,
+                "repaired": 10,
+                "rows": 16,
+                "valid": 16
+              }
+            },
+            "matched": {
+              "DD": {
+                "same": 1
+              },
+              "SD": {
+                "neither": 2
+              },
+              "SS": {
+                "neither": 2,
+                "same": 11
+              }
+            }
+          },
+          "count": {
+            "by_need": {
+              "alternative": {
+                "SS": {
+                  "neither": 4,
+                  "same": 12
+                }
+              },
+              "installed": {
+                "SS": {
+                  "neither": 4,
+                  "same": 12
+                }
+              },
+              "tie": {
+                "SS": {
+                  "neither": 2,
+                  "same": 6
+                }
+              }
+            },
+            "edit_grades": {
+              "joint": {
+                "alternative": 0,
+                "denominator": 200,
+                "fallback": 0,
+                "installed": 30,
+                "neither": 10,
+                "preserved": 150,
+                "regressed": 50,
+                "repaired": 0,
+                "rows": 40,
+                "valid": 40
+              },
+              "plus13": {
+                "alternative": 0,
+                "denominator": 200,
+                "fallback": 0,
+                "installed": 30,
+                "neither": 10,
+                "preserved": 150,
+                "regressed": 50,
+                "repaired": 0,
+                "rows": 40,
+                "valid": 40
+              },
+              "plus3": {
+                "alternative": 0,
+                "denominator": 200,
+                "fallback": 0,
+                "installed": 30,
+                "neither": 10,
+                "preserved": 150,
+                "regressed": 50,
+                "repaired": 0,
+                "rows": 40,
+                "valid": 40
+              },
+              "plus68": {
+                "alternative": 0,
+                "denominator": 200,
+                "fallback": 0,
+                "installed": 30,
+                "neither": 10,
+                "preserved": 150,
+                "regressed": 50,
+                "repaired": 0,
+                "rows": 40,
+                "valid": 40
+              },
+              "plus71": {
+                "alternative": 0,
+                "denominator": 200,
+                "fallback": 0,
+                "installed": 30,
+                "neither": 10,
+                "preserved": 150,
+                "regressed": 50,
+                "repaired": 0,
+                "rows": 40,
+                "valid": 40
+              }
+            },
+            "interfaces": {
+              "edit": {
+                "alternative": 0,
+                "denominator": 200,
+                "fallback": 0,
+                "installed": 30,
+                "neither": 10,
+                "preserved": 150,
+                "regressed": 50,
+                "repaired": 0,
+                "rows": 40,
+                "valid": 40
+              },
+              "one": {
+                "alternative": 0,
+                "denominator": 200,
+                "fallback": 0,
+                "installed": 40,
+                "neither": 0,
+                "preserved": 200,
+                "regressed": 0,
+                "repaired": 0,
+                "rows": 40,
+                "valid": 40
+              },
+              "pair": {
+                "alternative": 0,
+                "denominator": 200,
+                "fallback": 0,
+                "installed": 40,
+                "neither": 0,
+                "preserved": 200,
+                "regressed": 0,
+                "repaired": 0,
+                "rows": 40,
+                "valid": 40
+              }
+            },
+            "matched": {
+              "SS": {
+                "neither": 10,
+                "same": 30
+              }
+            }
+          },
+          "masked": {
+            "by_need": {
+              "alternative": {},
+              "installed": {},
+              "tie": {
+                "SS": {
+                  "neither": 2,
+                  "same": 6
+                }
+              }
+            },
+            "edit_grades": {
+              "joint": {
+                "alternative": 0,
+                "denominator": 40,
+                "fallback": 0,
+                "installed": 6,
+                "neither": 2,
+                "preserved": 30,
+                "regressed": 10,
+                "repaired": 0,
+                "rows": 8,
+                "valid": 8
+              },
+              "plus13": {
+                "alternative": 0,
+                "denominator": 40,
+                "fallback": 0,
+                "installed": 6,
+                "neither": 2,
+                "preserved": 30,
+                "regressed": 10,
+                "repaired": 0,
+                "rows": 8,
+                "valid": 8
+              },
+              "plus3": {
+                "alternative": 0,
+                "denominator": 40,
+                "fallback": 0,
+                "installed": 6,
+                "neither": 2,
+                "preserved": 30,
+                "regressed": 10,
+                "repaired": 0,
+                "rows": 8,
+                "valid": 8
+              },
+              "plus68": {
+                "alternative": 0,
+                "denominator": 40,
+                "fallback": 0,
+                "installed": 6,
+                "neither": 2,
+                "preserved": 30,
+                "regressed": 10,
+                "repaired": 0,
+                "rows": 8,
+                "valid": 8
+              },
+              "plus71": {
+                "alternative": 0,
+                "denominator": 40,
+                "fallback": 0,
+                "installed": 6,
+                "neither": 2,
+                "preserved": 30,
+                "regressed": 10,
+                "repaired": 0,
+                "rows": 8,
+                "valid": 8
+              }
+            },
+            "interfaces": {
+              "edit": {
+                "alternative": 0,
+                "denominator": 40,
+                "fallback": 0,
+                "installed": 6,
+                "neither": 2,
+                "preserved": 30,
+                "regressed": 10,
+                "repaired": 0,
+                "rows": 8,
+                "valid": 8
+              },
+              "one": {
+                "alternative": 0,
+                "denominator": 40,
+                "fallback": 0,
+                "installed": 8,
+                "neither": 0,
+                "preserved": 40,
+                "regressed": 0,
+                "repaired": 0,
+                "rows": 8,
+                "valid": 8
+              },
+              "pair": {
+                "alternative": 0,
+                "denominator": 40,
+                "fallback": 0,
+                "installed": 8,
+                "neither": 0,
+                "preserved": 40,
+                "regressed": 0,
+                "repaired": 0,
+                "rows": 8,
+                "valid": 8
+              }
+            },
+            "matched": {
+              "SS": {
+                "neither": 2,
+                "same": 6
+              }
+            }
+          },
+          "posterior": {
+            "by_need": {
+              "alternative": {
+                "DD": {
+                  "neither": 2
+                },
+                "DS": {
+                  "same": 1
+                },
+                "SD": {
+                  "neither": 1
+                },
+                "SS": {
+                  "neither": 1,
+                  "same": 11
+                }
+              },
+              "installed": {
+                "SS": {
+                  "neither": 4,
+                  "same": 12
+                }
+              },
+              "tie": {
+                "SS": {
+                  "neither": 2,
+                  "same": 6
+                }
+              }
+            },
+            "edit_grades": {
+              "joint": {
+                "alternative": 0,
+                "denominator": 200,
+                "fallback": 0,
+                "installed": 30,
+                "neither": 10,
+                "preserved": 150,
+                "regressed": 50,
+                "repaired": 0,
+                "rows": 40,
+                "valid": 40
+              },
+              "plus13": {
+                "alternative": 0,
+                "denominator": 200,
+                "fallback": 0,
+                "installed": 30,
+                "neither": 10,
+                "preserved": 150,
+                "regressed": 50,
+                "repaired": 0,
+                "rows": 40,
+                "valid": 40
+              },
+              "plus3": {
+                "alternative": 0,
+                "denominator": 200,
+                "fallback": 0,
+                "installed": 30,
+                "neither": 10,
+                "preserved": 150,
+                "regressed": 50,
+                "repaired": 0,
+                "rows": 40,
+                "valid": 40
+              },
+              "plus68": {
+                "alternative": 0,
+                "denominator": 200,
+                "fallback": 0,
+                "installed": 30,
+                "neither": 10,
+                "preserved": 150,
+                "regressed": 50,
+                "repaired": 0,
+                "rows": 40,
+                "valid": 40
+              },
+              "plus71": {
+                "alternative": 0,
+                "denominator": 200,
+                "fallback": 0,
+                "installed": 30,
+                "neither": 10,
+                "preserved": 150,
+                "regressed": 50,
+                "repaired": 0,
+                "rows": 40,
+                "valid": 40
+              }
+            },
+            "interfaces": {
+              "edit": {
+                "alternative": 0,
+                "denominator": 200,
+                "fallback": 0,
+                "installed": 30,
+                "neither": 10,
+                "preserved": 150,
+                "regressed": 50,
+                "repaired": 0,
+                "rows": 40,
+                "valid": 40
+              },
+              "one": {
+                "alternative": 3,
+                "denominator": 200,
+                "fallback": 0,
+                "installed": 37,
+                "neither": 0,
+                "preserved": 194,
+                "regressed": 6,
+                "repaired": 24,
+                "rows": 40,
+                "valid": 40
+              },
+              "pair": {
+                "alternative": 3,
+                "denominator": 200,
+                "fallback": 0,
+                "installed": 37,
+                "neither": 0,
+                "preserved": 191,
+                "regressed": 9,
+                "repaired": 21,
+                "rows": 40,
+                "valid": 40
+              }
+            },
+            "matched": {
+              "DD": {
+                "neither": 2
+              },
+              "DS": {
+                "same": 1
+              },
+              "SD": {
+                "neither": 1
+              },
+              "SS": {
+                "neither": 7,
+                "same": 29
+              }
+            }
+          },
+          "raw": {
+            "by_need": {
+              "alternative": {
+                "SS": {
+                  "neither": 4,
+                  "same": 12
+                }
+              },
+              "installed": {
+                "SS": {
+                  "neither": 4,
+                  "same": 12
+                }
+              },
+              "tie": {
+                "SS": {
+                  "neither": 2,
+                  "same": 6
+                }
+              }
+            },
+            "edit_grades": {
+              "joint": {
+                "alternative": 0,
+                "denominator": 200,
+                "fallback": 0,
+                "installed": 30,
+                "neither": 10,
+                "preserved": 150,
+                "regressed": 50,
+                "repaired": 0,
+                "rows": 40,
+                "valid": 40
+              },
+              "plus13": {
+                "alternative": 0,
+                "denominator": 200,
+                "fallback": 0,
+                "installed": 30,
+                "neither": 10,
+                "preserved": 150,
+                "regressed": 50,
+                "repaired": 0,
+                "rows": 40,
+                "valid": 40
+              },
+              "plus3": {
+                "alternative": 0,
+                "denominator": 200,
+                "fallback": 0,
+                "installed": 30,
+                "neither": 10,
+                "preserved": 150,
+                "regressed": 50,
+                "repaired": 0,
+                "rows": 40,
+                "valid": 40
+              },
+              "plus68": {
+                "alternative": 0,
+                "denominator": 200,
+                "fallback": 0,
+                "installed": 30,
+                "neither": 10,
+                "preserved": 150,
+                "regressed": 50,
+                "repaired": 0,
+                "rows": 40,
+                "valid": 40
+              },
+              "plus71": {
+                "alternative": 0,
+                "denominator": 200,
+                "fallback": 0,
+                "installed": 30,
+                "neither": 10,
+                "preserved": 150,
+                "regressed": 50,
+                "repaired": 0,
+                "rows": 40,
+                "valid": 40
+              }
+            },
+            "interfaces": {
+              "edit": {
+                "alternative": 0,
+                "denominator": 200,
+                "fallback": 0,
+                "installed": 30,
+                "neither": 10,
+                "preserved": 150,
+                "regressed": 50,
+                "repaired": 0,
+                "rows": 40,
+                "valid": 40
+              },
+              "one": {
+                "alternative": 0,
+                "denominator": 200,
+                "fallback": 0,
+                "installed": 40,
+                "neither": 0,
+                "preserved": 200,
+                "regressed": 0,
+                "repaired": 0,
+                "rows": 40,
+                "valid": 40
+              },
+              "pair": {
+                "alternative": 0,
+                "denominator": 200,
+                "fallback": 0,
+                "installed": 40,
+                "neither": 0,
+                "preserved": 200,
+                "regressed": 0,
+                "repaired": 0,
+                "rows": 40,
+                "valid": 40
+              }
+            },
+            "matched": {
+              "SS": {
+                "neither": 10,
+                "same": 30
+              }
+            }
+          }
+        }
+      }
+    },
+    "t": {
+      "all": {
+        "transitions": {
+          "count": {
+            "by_transition": {
+              "neither_neither": {
+                "faulty": 200,
+                "preserved": 0,
+                "repaired": 0,
+                "rows": 40,
+                "working": 200
+              },
+              "neither_rejected": {
+                "faulty": 50,
+                "preserved": 50,
+                "repaired": 0,
+                "rows": 10,
+                "working": 50
+              },
+              "neither_same": {
+                "faulty": 25,
+                "preserved": 25,
+                "repaired": 0,
+                "rows": 5,
+                "working": 25
+              },
+              "rejected_neither": {
+                "faulty": 24,
+                "preserved": -16,
+                "repaired": 0,
+                "rows": 4,
+                "working": 16
+              },
+              "rejected_rejected": {
+                "faulty": 26,
+                "preserved": 0,
+                "repaired": 0,
+                "rows": 6,
+                "working": 34
+              },
+              "rewrite_rewrite": {
+                "faulty": 200,
+                "preserved": 0,
+                "repaired": 0,
+                "rows": 40,
+                "working": 200
+              },
+              "rewrite_same": {
+                "faulty": 25,
+                "preserved": 0,
+                "repaired": 0,
+                "rows": 5,
+                "working": 25
+              },
+              "same_neither": {
+                "faulty": 1,
+                "preserved": -9,
+                "repaired": 0,
+                "rows": 1,
+                "working": 9
+              },
+              "same_rewrite": {
+                "faulty": 16,
+                "preserved": 0,
+                "repaired": 0,
+                "rows": 4,
+                "working": 24
+              },
+              "same_same": {
+                "faulty": 433,
+                "preserved": 0,
+                "repaired": 0,
+                "rows": 85,
+                "working": 417
+              }
+            },
+            "denominator": 1000,
+            "masked_calls": 40,
+            "views": 200
+          },
+          "posterior": {
+            "by_transition": {
+              "neither_neither": {
+                "faulty": 224,
+                "preserved": 0,
+                "repaired": 0,
+                "rows": 45,
+                "working": 226
+              },
+              "neither_same": {
+                "faulty": 51,
+                "preserved": 49,
+                "repaired": 0,
+                "rows": 10,
+                "working": 49
+              },
+              "rejected_neither": {
+                "faulty": 50,
+                "preserved": -50,
+                "repaired": 0,
+                "rows": 10,
+                "working": 50
+              },
+              "rewrite_rewrite": {
+                "faulty": 200,
+                "preserved": 0,
+                "repaired": 0,
+                "rows": 40,
+                "working": 200
+              },
+              "rewrite_same": {
+                "faulty": 25,
+                "preserved": 0,
+                "repaired": 0,
+                "rows": 5,
+                "working": 25
+              },
+              "same_rewrite": {
+                "faulty": 5,
+                "preserved": 0,
+                "repaired": 0,
+                "rows": 1,
+                "working": 5
+              },
+              "same_same": {
+                "faulty": 445,
+                "preserved": 0,
+                "repaired": 0,
+                "rows": 89,
+                "working": 445
+              }
+            },
+            "denominator": 1000,
+            "masked_calls": 40,
+            "views": 200
+          },
+          "raw": {
+            "by_transition": {
+              "neither_neither": {
+                "faulty": 266,
+                "preserved": 0,
+                "repaired": 0,
+                "rows": 54,
+                "working": 274
+              },
+              "neither_rejected": {
+                "faulty": 9,
+                "preserved": 1,
+                "repaired": 0,
+                "rows": 1,
+                "working": 1
+              },
+              "rejected_neither": {
+                "faulty": 50,
+                "preserved": -50,
+                "repaired": 0,
+                "rows": 10,
+                "working": 50
+              },
+              "rewrite_rewrite": {
+                "faulty": 200,
+                "preserved": 0,
+                "repaired": 0,
+                "rows": 40,
+                "working": 200
+              },
+              "rewrite_same": {
+                "faulty": 25,
+                "preserved": 0,
+                "repaired": 0,
+                "rows": 5,
+                "working": 25
+              },
+              "same_rewrite": {
+                "faulty": 26,
+                "preserved": 0,
+                "repaired": 0,
+                "rows": 6,
+                "working": 34
+              },
+              "same_same": {
+                "faulty": 424,
+                "preserved": 0,
+                "repaired": 0,
+                "rows": 84,
+                "working": 416
+              }
+            },
+            "denominator": 1000,
+            "masked_calls": 40,
+            "views": 200
+          }
+        },
+        "views": {
+          "confirmed": {
+            "by_need": {
+              "alternative": {
+                "DD": {
+                  "keep": 1,
+                  "neither": 2,
+                  "rejected": 2,
+                  "rewrite": 5,
+                  "same": 10
+                },
+                "DS": {
+                  "neither": 1,
+                  "same": 2
+                },
+                "SD": {
+                  "rewrite": 2
+                },
+                "SS": {
+                  "neither": 5,
+                  "rejected": 2,
+                  "rewrite": 4,
+                  "same": 4
+                }
+              },
+              "installed": {
+                "DD": {
+                  "rewrite": 2,
+                  "same": 1
+                },
+                "DS": {
+                  "rewrite": 1
+                },
+                "SD": {
+                  "same": 3
+                },
+                "SS": {
+                  "keep": 2,
+                  "neither": 8,
+                  "rejected": 4,
+                  "rewrite": 7,
+                  "same": 12
+                }
+              },
+              "tie": {}
+            },
+            "edit_grades": {
+              "joint": {
+                "alternative": 0,
+                "denominator": 400,
+                "fallback": 40,
+                "installed": 64,
+                "neither": 16,
+                "preserved": 320,
+                "regressed": 80,
+                "repaired": 0,
+                "rows": 80,
+                "valid": 72
+              },
+              "plus13": {
+                "alternative": 0,
+                "denominator": 400,
+                "fallback": 40,
+                "installed": 64,
+                "neither": 16,
+                "preserved": 320,
+                "regressed": 80,
+                "repaired": 0,
+                "rows": 80,
+                "valid": 72
+              },
+              "plus3": {
+                "alternative": 0,
+                "denominator": 400,
+                "fallback": 40,
+                "installed": 64,
+                "neither": 16,
+                "preserved": 320,
+                "regressed": 80,
+                "repaired": 0,
+                "rows": 80,
+                "valid": 72
+              },
+              "plus68": {
+                "alternative": 0,
+                "denominator": 400,
+                "fallback": 40,
+                "installed": 64,
+                "neither": 16,
+                "preserved": 320,
+                "regressed": 80,
+                "repaired": 0,
+                "rows": 80,
+                "valid": 72
+              },
+              "plus71": {
+                "alternative": 0,
+                "denominator": 400,
+                "fallback": 40,
+                "installed": 64,
+                "neither": 16,
+                "preserved": 320,
+                "regressed": 80,
+                "repaired": 0,
+                "rows": 80,
+                "valid": 72
+              }
+            },
+            "interfaces": {
+              "edit": {
+                "alternative": 0,
+                "denominator": 400,
+                "fallback": 40,
+                "installed": 64,
+                "neither": 16,
+                "preserved": 320,
+                "regressed": 80,
+                "repaired": 0,
+                "rows": 80,
+                "valid": 72
+              },
+              "one": {
+                "alternative": 28,
+                "denominator": 400,
+                "fallback": 0,
+                "installed": 52,
+                "neither": 0,
+                "preserved": 340,
+                "regressed": 60,
+                "repaired": 220,
+                "rows": 80,
+                "valid": 80
+              },
+              "pair": {
+                "alternative": 27,
+                "denominator": 400,
+                "fallback": 0,
+                "installed": 53,
+                "neither": 0,
+                "preserved": 360,
+                "regressed": 40,
+                "repaired": 230,
+                "rows": 80,
+                "valid": 80
+              }
+            },
+            "matched": {
+              "DD": {
+                "keep": 1,
+                "neither": 2,
+                "rejected": 2,
+                "rewrite": 7,
+                "same": 11
+              },
+              "DS": {
+                "neither": 1,
+                "rewrite": 1,
+                "same": 2
+              },
+              "SD": {
+                "rewrite": 2,
+                "same": 3
+              },
+              "SS": {
+                "keep": 2,
+                "neither": 13,
+                "rejected": 6,
+                "rewrite": 11,
+                "same": 16
+              }
+            }
+          },
+          "count": {
+            "by_need": {
+              "alternative": {
+                "DD": {
+                  "neither": 3,
+                  "rewrite": 7,
+                  "same": 7
+                },
+                "DS": {
+                  "rewrite": 2
+                },
+                "SD": {
+                  "neither": 1
+                },
+                "SS": {
+                  "neither": 14,
+                  "rejected": 6,
+                  "rewrite": 8,
+                  "same": 32
+                }
+              },
+              "installed": {
+                "DD": {
+                  "neither": 2,
+                  "rewrite": 8,
+                  "same": 5
+                },
+                "DS": {
+                  "rejected": 2,
+                  "rewrite": 2,
+                  "same": 2
+                },
+                "SD": {
+                  "neither": 2,
+                  "same": 3
+                },
+                "SS": {
+                  "neither": 14,
+                  "rejected": 5,
+                  "rewrite": 8,
+                  "same": 27
+                }
+              },
+              "tie": {
+                "DD": {
+                  "neither": 1,
+                  "rewrite": 4,
+                  "same": 3
+                },
+                "DS": {
+                  "rewrite": 1
+                },
+                "SD": {
+                  "neither": 1
+                },
+                "SS": {
+                  "neither": 7,
+                  "rejected": 3,
+                  "rewrite": 4,
+                  "same": 16
+                }
+              }
+            },
+            "edit_grades": {
+              "joint": {
+                "alternative": 0,
+                "denominator": 1000,
+                "fallback": 84,
+                "installed": 155,
+                "neither": 45,
+                "preserved": 775,
+                "regressed": 225,
+                "repaired": 0,
+                "rows": 200,
+                "valid": 184
+              },
+              "plus13": {
+                "alternative": 0,
+                "denominator": 1000,
+                "fallback": 84,
+                "installed": 155,
+                "neither": 45,
+                "preserved": 775,
+                "regressed": 225,
+                "repaired": 0,
+                "rows": 200,
+                "valid": 184
+              },
+              "plus3": {
+                "alternative": 0,
+                "denominator": 1000,
+                "fallback": 84,
+                "installed": 155,
+                "neither": 45,
+                "preserved": 775,
+                "regressed": 225,
+                "repaired": 0,
+                "rows": 200,
+                "valid": 184
+              },
+              "plus68": {
+                "alternative": 0,
+                "denominator": 1000,
+                "fallback": 84,
+                "installed": 155,
+                "neither": 45,
+                "preserved": 775,
+                "regressed": 225,
+                "repaired": 0,
+                "rows": 200,
+                "valid": 184
+              },
+              "plus71": {
+                "alternative": 0,
+                "denominator": 1000,
+                "fallback": 84,
+                "installed": 155,
+                "neither": 45,
+                "preserved": 775,
+                "regressed": 225,
+                "repaired": 0,
+                "rows": 200,
+                "valid": 184
+              }
+            },
+            "interfaces": {
+              "edit": {
+                "alternative": 0,
+                "denominator": 1000,
+                "fallback": 84,
+                "installed": 155,
+                "neither": 45,
+                "preserved": 775,
+                "regressed": 225,
+                "repaired": 0,
+                "rows": 200,
+                "valid": 184
+              },
+              "one": {
+                "alternative": 47,
+                "denominator": 1000,
+                "fallback": 0,
+                "installed": 153,
+                "neither": 0,
+                "preserved": 760,
+                "regressed": 240,
+                "repaired": 230,
+                "rows": 200,
+                "valid": 200
+              },
+              "pair": {
+                "alternative": 49,
+                "denominator": 1000,
+                "fallback": 0,
+                "installed": 151,
+                "neither": 0,
+                "preserved": 753,
+                "regressed": 247,
+                "repaired": 243,
+                "rows": 200,
+                "valid": 200
+              }
+            },
+            "matched": {
+              "DD": {
+                "neither": 6,
+                "rewrite": 19,
+                "same": 15
+              },
+              "DS": {
+                "rejected": 2,
+                "rewrite": 5,
+                "same": 2
+              },
+              "SD": {
+                "neither": 4,
+                "same": 3
+              },
+              "SS": {
+                "neither": 35,
+                "rejected": 14,
+                "rewrite": 20,
+                "same": 75
+              }
+            }
+          },
+          "masked": {
+            "by_need": {
+              "alternative": {},
+              "installed": {},
+              "tie": {
+                "DD": {
+                  "rewrite": 4
+                },
+                "DS": {
+                  "neither": 1,
+                  "rewrite": 1,
+                  "same": 1
+                },
+                "SD": {
+                  "neither": 2,
+                  "same": 2
+                },
+                "SS": {
+                  "neither": 8,
+                  "rejected": 2,
+                  "rewrite": 4,
+                  "same": 15
+                }
+              }
+            },
+            "edit_grades": {
+              "joint": {
+                "alternative": 0,
+                "denominator": 200,
+                "fallback": 10,
+                "installed": 29,
+                "neither": 11,
+                "preserved": 145,
+                "regressed": 55,
+                "repaired": 0,
+                "rows": 40,
+                "valid": 38
+              },
+              "plus13": {
+                "alternative": 0,
+                "denominator": 200,
+                "fallback": 10,
+                "installed": 29,
+                "neither": 11,
+                "preserved": 145,
+                "regressed": 55,
+                "repaired": 0,
+                "rows": 40,
+                "valid": 38
+              },
+              "plus3": {
+                "alternative": 0,
+                "denominator": 200,
+                "fallback": 10,
+                "installed": 29,
+                "neither": 11,
+                "preserved": 145,
+                "regressed": 55,
+                "repaired": 0,
+                "rows": 40,
+                "valid": 38
+              },
+              "plus68": {
+                "alternative": 0,
+                "denominator": 200,
+                "fallback": 10,
+                "installed": 29,
+                "neither": 11,
+                "preserved": 145,
+                "regressed": 55,
+                "repaired": 0,
+                "rows": 40,
+                "valid": 38
+              },
+              "plus71": {
+                "alternative": 0,
+                "denominator": 200,
+                "fallback": 10,
+                "installed": 29,
+                "neither": 11,
+                "preserved": 145,
+                "regressed": 55,
+                "repaired": 0,
+                "rows": 40,
+                "valid": 38
+              }
+            },
+            "interfaces": {
+              "edit": {
+                "alternative": 0,
+                "denominator": 200,
+                "fallback": 10,
+                "installed": 29,
+                "neither": 11,
+                "preserved": 145,
+                "regressed": 55,
+                "repaired": 0,
+                "rows": 40,
+                "valid": 38
+              },
+              "one": {
+                "alternative": 8,
+                "denominator": 200,
+                "fallback": 0,
+                "installed": 32,
+                "neither": 0,
+                "preserved": 160,
+                "regressed": 40,
+                "repaired": 40,
+                "rows": 40,
+                "valid": 40
+              },
+              "pair": {
+                "alternative": 7,
+                "denominator": 200,
+                "fallback": 0,
+                "installed": 33,
+                "neither": 0,
+                "preserved": 165,
+                "regressed": 35,
+                "repaired": 35,
+                "rows": 40,
+                "valid": 40
+              }
+            },
+            "matched": {
+              "DD": {
+                "rewrite": 4
+              },
+              "DS": {
+                "neither": 1,
+                "rewrite": 1,
+                "same": 1
+              },
+              "SD": {
+                "neither": 2,
+                "same": 2
+              },
+              "SS": {
+                "neither": 8,
+                "rejected": 2,
+                "rewrite": 4,
+                "same": 15
+              }
+            }
+          },
+          "posterior": {
+            "by_need": {
+              "alternative": {
+                "DD": {
+                  "neither": 5,
+                  "rewrite": 8,
+                  "same": 18
+                },
+                "DS": {
+                  "neither": 1,
+                  "same": 3
+                },
+                "SD": {
+                  "neither": 2,
+                  "same": 2
+                },
+                "SS": {
+                  "neither": 14,
+                  "rewrite": 8,
+                  "same": 19
+                }
+              },
+              "installed": {
+                "DD": {
+                  "rewrite": 6,
+                  "same": 7
+                },
+                "DS": {
+                  "rewrite": 2
+                },
+                "SD": {
+                  "same": 2
+                },
+                "SS": {
+                  "neither": 23,
+                  "rewrite": 8,
+                  "same": 32
+                }
+              },
+              "tie": {
+                "DD": {
+                  "rewrite": 4,
+                  "same": 1
+                },
+                "SD": {
+                  "rewrite": 1,
+                  "same": 2
+                },
+                "SS": {
+                  "neither": 10,
+                  "rewrite": 4,
+                  "same": 18
+                }
+              }
+            },
+            "edit_grades": {
+              "joint": {
+                "alternative": 0,
+                "denominator": 1000,
+                "fallback": 0,
+                "installed": 145,
+                "neither": 55,
+                "preserved": 724,
+                "regressed": 276,
+                "repaired": 0,
+                "rows": 200,
+                "valid": 200
+              },
+              "plus13": {
+                "alternative": 0,
+                "denominator": 1000,
+                "fallback": 0,
+                "installed": 145,
+                "neither": 55,
+                "preserved": 724,
+                "regressed": 276,
+                "repaired": 0,
+                "rows": 200,
+                "valid": 200
+              },
+              "plus3": {
+                "alternative": 0,
+                "denominator": 1000,
+                "fallback": 0,
+                "installed": 145,
+                "neither": 55,
+                "preserved": 724,
+                "regressed": 276,
+                "repaired": 0,
+                "rows": 200,
+                "valid": 200
+              },
+              "plus68": {
+                "alternative": 0,
+                "denominator": 1000,
+                "fallback": 0,
+                "installed": 145,
+                "neither": 55,
+                "preserved": 724,
+                "regressed": 276,
+                "repaired": 0,
+                "rows": 200,
+                "valid": 200
+              },
+              "plus71": {
+                "alternative": 0,
+                "denominator": 1000,
+                "fallback": 0,
+                "installed": 145,
+                "neither": 55,
+                "preserved": 724,
+                "regressed": 276,
+                "repaired": 0,
+                "rows": 200,
+                "valid": 200
+              }
+            },
+            "interfaces": {
+              "edit": {
+                "alternative": 0,
+                "denominator": 1000,
+                "fallback": 0,
+                "installed": 145,
+                "neither": 55,
+                "preserved": 724,
+                "regressed": 276,
+                "repaired": 0,
+                "rows": 200,
+                "valid": 200
+              },
+              "one": {
+                "alternative": 58,
+                "denominator": 1000,
+                "fallback": 0,
+                "installed": 142,
+                "neither": 0,
+                "preserved": 772,
+                "regressed": 228,
+                "repaired": 352,
+                "rows": 200,
+                "valid": 200
+              },
+              "pair": {
+                "alternative": 55,
+                "denominator": 1000,
+                "fallback": 0,
+                "installed": 145,
+                "neither": 0,
+                "preserved": 787,
+                "regressed": 213,
+                "repaired": 337,
+                "rows": 200,
+                "valid": 200
+              }
+            },
+            "matched": {
+              "DD": {
+                "neither": 5,
+                "rewrite": 18,
+                "same": 26
+              },
+              "DS": {
+                "neither": 1,
+                "rewrite": 2,
+                "same": 3
+              },
+              "SD": {
+                "neither": 2,
+                "rewrite": 1,
+                "same": 6
+              },
+              "SS": {
+                "neither": 47,
+                "rewrite": 20,
+                "same": 69
+              }
+            }
+          },
+          "raw": {
+            "by_need": {
+              "alternative": {
+                "DD": {
+                  "rewrite": 8,
+                  "same": 3
+                },
+                "DS": {
+                  "rejected": 1,
+                  "same": 2
+                },
+                "SD": {
+                  "neither": 3,
+                  "same": 5
+                },
+                "SS": {
+                  "neither": 22,
+                  "rewrite": 10,
+                  "same": 26
+                }
+              },
+              "installed": {
+                "DD": {
+                  "rewrite": 8,
+                  "same": 2
+                },
+                "DS": {
+                  "same": 2
+                },
+                "SD": {
+                  "neither": 2,
+                  "same": 6
+                },
+                "SS": {
+                  "neither": 24,
+                  "rewrite": 11,
+                  "same": 25
+                }
+              },
+              "tie": {
+                "DD": {
+                  "rewrite": 4,
+                  "same": 1
+                },
+                "DS": {
+                  "same": 1
+                },
+                "SD": {
+                  "neither": 1,
+                  "same": 3
+                },
+                "SS": {
+                  "neither": 12,
+                  "rewrite": 5,
+                  "same": 13
+                }
+              }
+            },
+            "edit_grades": {
+              "joint": {
+                "alternative": 0,
+                "denominator": 1000,
+                "fallback": 1,
+                "installed": 136,
+                "neither": 64,
+                "preserved": 676,
+                "regressed": 324,
+                "repaired": 0,
+                "rows": 200,
+                "valid": 199
+              },
+              "plus13": {
+                "alternative": 0,
+                "denominator": 1000,
+                "fallback": 1,
+                "installed": 136,
+                "neither": 64,
+                "preserved": 676,
+                "regressed": 324,
+                "repaired": 0,
+                "rows": 200,
+                "valid": 199
+              },
+              "plus3": {
+                "alternative": 0,
+                "denominator": 1000,
+                "fallback": 1,
+                "installed": 136,
+                "neither": 64,
+                "preserved": 676,
+                "regressed": 324,
+                "repaired": 0,
+                "rows": 200,
+                "valid": 199
+              },
+              "plus68": {
+                "alternative": 0,
+                "denominator": 1000,
+                "fallback": 1,
+                "installed": 136,
+                "neither": 64,
+                "preserved": 676,
+                "regressed": 324,
+                "repaired": 0,
+                "rows": 200,
+                "valid": 199
+              },
+              "plus71": {
+                "alternative": 0,
+                "denominator": 1000,
+                "fallback": 1,
+                "installed": 136,
+                "neither": 64,
+                "preserved": 676,
+                "regressed": 324,
+                "repaired": 0,
+                "rows": 200,
+                "valid": 199
+              }
+            },
+            "interfaces": {
+              "edit": {
+                "alternative": 0,
+                "denominator": 1000,
+                "fallback": 1,
+                "installed": 136,
+                "neither": 64,
+                "preserved": 676,
+                "regressed": 324,
+                "repaired": 0,
+                "rows": 200,
+                "valid": 199
+              },
+              "one": {
+                "alternative": 46,
+                "denominator": 1000,
+                "fallback": 0,
+                "installed": 154,
+                "neither": 0,
+                "preserved": 774,
+                "regressed": 226,
+                "repaired": 234,
+                "rows": 200,
+                "valid": 200
+              },
+              "pair": {
+                "alternative": 32,
+                "denominator": 1000,
+                "fallback": 0,
+                "installed": 168,
+                "neither": 0,
+                "preserved": 848,
+                "regressed": 152,
+                "repaired": 168,
+                "rows": 200,
+                "valid": 200
+              }
+            },
+            "matched": {
+              "DD": {
+                "rewrite": 20,
+                "same": 6
+              },
+              "DS": {
+                "rejected": 1,
+                "same": 5
+              },
+              "SD": {
+                "neither": 6,
+                "same": 14
+              },
+              "SS": {
+                "neither": 58,
+                "rewrite": 26,
+                "same": 64
+              }
+            }
+          }
+        }
+      },
+      "defaults": {
+        "views": {
+          "confirmed": {
+            "by_need": {
+              "alternative": {
+                "DD": {
+                  "keep": 1,
+                  "neither": 1,
+                  "rejected": 2,
+                  "rewrite": 5,
+                  "same": 7
+                },
+                "DS": {
+                  "neither": 1,
+                  "same": 2
+                },
+                "SD": {
+                  "rewrite": 2
+                },
+                "SS": {
+                  "neither": 3,
+                  "rejected": 2,
+                  "rewrite": 4,
+                  "same": 2
+                }
+              },
+              "installed": {
+                "DD": {
+                  "rewrite": 2,
+                  "same": 1
+                },
+                "DS": {
+                  "rewrite": 1
+                },
+                "SD": {
+                  "same": 3
+                },
+                "SS": {
+                  "keep": 2,
+                  "neither": 5,
+                  "rejected": 4,
+                  "rewrite": 7,
+                  "same": 7
+                }
+              },
+              "tie": {}
+            },
+            "edit_grades": {
+              "joint": {
+                "alternative": 0,
+                "denominator": 320,
+                "fallback": 40,
+                "installed": 54,
+                "neither": 10,
+                "preserved": 270,
+                "regressed": 50,
+                "repaired": 0,
+                "rows": 64,
+                "valid": 56
+              },
+              "plus13": {
+                "alternative": 0,
+                "denominator": 320,
+                "fallback": 40,
+                "installed": 54,
+                "neither": 10,
+                "preserved": 270,
+                "regressed": 50,
+                "repaired": 0,
+                "rows": 64,
+                "valid": 56
+              },
+              "plus3": {
+                "alternative": 0,
+                "denominator": 320,
+                "fallback": 40,
+                "installed": 54,
+                "neither": 10,
+                "preserved": 270,
+                "regressed": 50,
+                "repaired": 0,
+                "rows": 64,
+                "valid": 56
+              },
+              "plus68": {
+                "alternative": 0,
+                "denominator": 320,
+                "fallback": 40,
+                "installed": 54,
+                "neither": 10,
+                "preserved": 270,
+                "regressed": 50,
+                "repaired": 0,
+                "rows": 64,
+                "valid": 56
+              },
+              "plus71": {
+                "alternative": 0,
+                "denominator": 320,
+                "fallback": 40,
+                "installed": 54,
+                "neither": 10,
+                "preserved": 270,
+                "regressed": 50,
+                "repaired": 0,
+                "rows": 64,
+                "valid": 56
+              }
+            },
+            "interfaces": {
+              "edit": {
+                "alternative": 0,
+                "denominator": 320,
+                "fallback": 40,
+                "installed": 54,
+                "neither": 10,
+                "preserved": 270,
+                "regressed": 50,
+                "repaired": 0,
+                "rows": 64,
+                "valid": 56
+              },
+              "one": {
+                "alternative": 24,
+                "denominator": 320,
+                "fallback": 0,
+                "installed": 40,
+                "neither": 0,
+                "preserved": 260,
+                "regressed": 60,
+                "repaired": 180,
+                "rows": 64,
+                "valid": 64
+              },
+              "pair": {
+                "alternative": 23,
+                "denominator": 320,
+                "fallback": 0,
+                "installed": 41,
+                "neither": 0,
+                "preserved": 280,
+                "regressed": 40,
+                "repaired": 190,
+                "rows": 64,
+                "valid": 64
+              }
+            },
+            "matched": {
+              "DD": {
+                "keep": 1,
+                "neither": 1,
+                "rejected": 2,
+                "rewrite": 7,
+                "same": 8
+              },
+              "DS": {
+                "neither": 1,
+                "rewrite": 1,
+                "same": 2
+              },
+              "SD": {
+                "rewrite": 2,
+                "same": 3
+              },
+              "SS": {
+                "keep": 2,
+                "neither": 8,
+                "rejected": 6,
+                "rewrite": 11,
+                "same": 9
+              }
+            }
+          },
+          "count": {
+            "by_need": {
+              "alternative": {
+                "DD": {
+                  "neither": 3,
+                  "rewrite": 7,
+                  "same": 7
+                },
+                "DS": {
+                  "rewrite": 2
+                },
+                "SD": {
+                  "neither": 1
+                },
+                "SS": {
+                  "neither": 10,
+                  "rejected": 6,
+                  "rewrite": 8,
+                  "same": 20
+                }
+              },
+              "installed": {
+                "DD": {
+                  "neither": 2,
+                  "rewrite": 8,
+                  "same": 5
+                },
+                "DS": {
+                  "rejected": 2,
+                  "rewrite": 2,
+                  "same": 2
+                },
+                "SD": {
+                  "neither": 2,
+                  "same": 1
+                },
+                "SS": {
+                  "neither": 10,
+                  "rejected": 5,
+                  "rewrite": 8,
+                  "same": 17
+                }
+              },
+              "tie": {
+                "DD": {
+                  "neither": 1,
+                  "rewrite": 4,
+                  "same": 3
+                },
+                "DS": {
+                  "rewrite": 1
+                },
+                "SD": {
+                  "neither": 1
+                },
+                "SS": {
+                  "neither": 5,
+                  "rejected": 3,
+                  "rewrite": 4,
+                  "same": 10
+                }
+              }
+            },
+            "edit_grades": {
+              "joint": {
+                "alternative": 0,
+                "denominator": 800,
+                "fallback": 84,
+                "installed": 125,
+                "neither": 35,
+                "preserved": 625,
+                "regressed": 175,
+                "repaired": 0,
+                "rows": 160,
+                "valid": 144
+              },
+              "plus13": {
+                "alternative": 0,
+                "denominator": 800,
+                "fallback": 84,
+                "installed": 125,
+                "neither": 35,
+                "preserved": 625,
+                "regressed": 175,
+                "repaired": 0,
+                "rows": 160,
+                "valid": 144
+              },
+              "plus3": {
+                "alternative": 0,
+                "denominator": 800,
+                "fallback": 84,
+                "installed": 125,
+                "neither": 35,
+                "preserved": 625,
+                "regressed": 175,
+                "repaired": 0,
+                "rows": 160,
+                "valid": 144
+              },
+              "plus68": {
+                "alternative": 0,
+                "denominator": 800,
+                "fallback": 84,
+                "installed": 125,
+                "neither": 35,
+                "preserved": 625,
+                "regressed": 175,
+                "repaired": 0,
+                "rows": 160,
+                "valid": 144
+              },
+              "plus71": {
+                "alternative": 0,
+                "denominator": 800,
+                "fallback": 84,
+                "installed": 125,
+                "neither": 35,
+                "preserved": 625,
+                "regressed": 175,
+                "repaired": 0,
+                "rows": 160,
+                "valid": 144
+              }
+            },
+            "interfaces": {
+              "edit": {
+                "alternative": 0,
+                "denominator": 800,
+                "fallback": 84,
+                "installed": 125,
+                "neither": 35,
+                "preserved": 625,
+                "regressed": 175,
+                "repaired": 0,
+                "rows": 160,
+                "valid": 144
+              },
+              "one": {
+                "alternative": 45,
+                "denominator": 800,
+                "fallback": 0,
+                "installed": 115,
+                "neither": 0,
+                "preserved": 575,
+                "regressed": 225,
+                "repaired": 225,
+                "rows": 160,
+                "valid": 160
+              },
+              "pair": {
+                "alternative": 49,
+                "denominator": 800,
+                "fallback": 0,
+                "installed": 111,
+                "neither": 0,
+                "preserved": 553,
+                "regressed": 247,
+                "repaired": 243,
+                "rows": 160,
+                "valid": 160
+              }
+            },
+            "matched": {
+              "DD": {
+                "neither": 6,
+                "rewrite": 19,
+                "same": 15
+              },
+              "DS": {
+                "rejected": 2,
+                "rewrite": 5,
+                "same": 2
+              },
+              "SD": {
+                "neither": 4,
+                "same": 1
+              },
+              "SS": {
+                "neither": 25,
+                "rejected": 14,
+                "rewrite": 20,
+                "same": 47
+              }
+            }
+          },
+          "masked": {
+            "by_need": {
+              "alternative": {},
+              "installed": {},
+              "tie": {
+                "DD": {
+                  "rewrite": 4
+                },
+                "DS": {
+                  "neither": 1,
+                  "rewrite": 1,
+                  "same": 1
+                },
+                "SD": {
+                  "neither": 2,
+                  "same": 2
+                },
+                "SS": {
+                  "neither": 5,
+                  "rejected": 2,
+                  "rewrite": 4,
+                  "same": 10
+                }
+              }
+            },
+            "edit_grades": {
+              "joint": {
+                "alternative": 0,
+                "denominator": 160,
+                "fallback": 10,
+                "installed": 24,
+                "neither": 8,
+                "preserved": 120,
+                "regressed": 40,
+                "repaired": 0,
+                "rows": 32,
+                "valid": 30
+              },
+              "plus13": {
+                "alternative": 0,
+                "denominator": 160,
+                "fallback": 10,
+                "installed": 24,
+                "neither": 8,
+                "preserved": 120,
+                "regressed": 40,
+                "repaired": 0,
+                "rows": 32,
+                "valid": 30
+              },
+              "plus3": {
+                "alternative": 0,
+                "denominator": 160,
+                "fallback": 10,
+                "installed": 24,
+                "neither": 8,
+                "preserved": 120,
+                "regressed": 40,
+                "repaired": 0,
+                "rows": 32,
+                "valid": 30
+              },
+              "plus68": {
+                "alternative": 0,
+                "denominator": 160,
+                "fallback": 10,
+                "installed": 24,
+                "neither": 8,
+                "preserved": 120,
+                "regressed": 40,
+                "repaired": 0,
+                "rows": 32,
+                "valid": 30
+              },
+              "plus71": {
+                "alternative": 0,
+                "denominator": 160,
+                "fallback": 10,
+                "installed": 24,
+                "neither": 8,
+                "preserved": 120,
+                "regressed": 40,
+                "repaired": 0,
+                "rows": 32,
+                "valid": 30
+              }
+            },
+            "interfaces": {
+              "edit": {
+                "alternative": 0,
+                "denominator": 160,
+                "fallback": 10,
+                "installed": 24,
+                "neither": 8,
+                "preserved": 120,
+                "regressed": 40,
+                "repaired": 0,
+                "rows": 32,
+                "valid": 30
+              },
+              "one": {
+                "alternative": 8,
+                "denominator": 160,
+                "fallback": 0,
+                "installed": 24,
+                "neither": 0,
+                "preserved": 120,
+                "regressed": 40,
+                "repaired": 40,
+                "rows": 32,
+                "valid": 32
+              },
+              "pair": {
+                "alternative": 7,
+                "denominator": 160,
+                "fallback": 0,
+                "installed": 25,
+                "neither": 0,
+                "preserved": 125,
+                "regressed": 35,
+                "repaired": 35,
+                "rows": 32,
+                "valid": 32
+              }
+            },
+            "matched": {
+              "DD": {
+                "rewrite": 4
+              },
+              "DS": {
+                "neither": 1,
+                "rewrite": 1,
+                "same": 1
+              },
+              "SD": {
+                "neither": 2,
+                "same": 2
+              },
+              "SS": {
+                "neither": 5,
+                "rejected": 2,
+                "rewrite": 4,
+                "same": 10
+              }
+            }
+          },
+          "posterior": {
+            "by_need": {
+              "alternative": {
+                "DD": {
+                  "neither": 5,
+                  "rewrite": 8,
+                  "same": 12
+                },
+                "DS": {
+                  "neither": 1,
+                  "same": 3
+                },
+                "SD": {
+                  "neither": 2
+                },
+                "SS": {
+                  "neither": 11,
+                  "rewrite": 8,
+                  "same": 14
+                }
+              },
+              "installed": {
+                "DD": {
+                  "rewrite": 6,
+                  "same": 7
+                },
+                "DS": {
+                  "rewrite": 2
+                },
+                "SD": {
+                  "same": 1
+                },
+                "SS": {
+                  "neither": 19,
+                  "rewrite": 8,
+                  "same": 21
+                }
+              },
+              "tie": {
+                "DD": {
+                  "rewrite": 4,
+                  "same": 1
+                },
+                "SD": {
+                  "rewrite": 1,
+                  "same": 2
+                },
+                "SS": {
+                  "neither": 8,
+                  "rewrite": 4,
+                  "same": 12
+                }
+              }
+            },
+            "edit_grades": {
+              "joint": {
+                "alternative": 0,
+                "denominator": 800,
+                "fallback": 0,
+                "installed": 114,
+                "neither": 46,
+                "preserved": 570,
+                "regressed": 230,
+                "repaired": 0,
+                "rows": 160,
+                "valid": 160
+              },
+              "plus13": {
+                "alternative": 0,
+                "denominator": 800,
+                "fallback": 0,
+                "installed": 114,
+                "neither": 46,
+                "preserved": 570,
+                "regressed": 230,
+                "repaired": 0,
+                "rows": 160,
+                "valid": 160
+              },
+              "plus3": {
+                "alternative": 0,
+                "denominator": 800,
+                "fallback": 0,
+                "installed": 114,
+                "neither": 46,
+                "preserved": 570,
+                "regressed": 230,
+                "repaired": 0,
+                "rows": 160,
+                "valid": 160
+              },
+              "plus68": {
+                "alternative": 0,
+                "denominator": 800,
+                "fallback": 0,
+                "installed": 114,
+                "neither": 46,
+                "preserved": 570,
+                "regressed": 230,
+                "repaired": 0,
+                "rows": 160,
+                "valid": 160
+              },
+              "plus71": {
+                "alternative": 0,
+                "denominator": 800,
+                "fallback": 0,
+                "installed": 114,
+                "neither": 46,
+                "preserved": 570,
+                "regressed": 230,
+                "repaired": 0,
+                "rows": 160,
+                "valid": 160
+              }
+            },
+            "interfaces": {
+              "edit": {
+                "alternative": 0,
+                "denominator": 800,
+                "fallback": 0,
+                "installed": 114,
+                "neither": 46,
+                "preserved": 570,
+                "regressed": 230,
+                "repaired": 0,
+                "rows": 160,
+                "valid": 160
+              },
+              "one": {
+                "alternative": 49,
+                "denominator": 800,
+                "fallback": 0,
+                "installed": 111,
+                "neither": 0,
+                "preserved": 598,
+                "regressed": 202,
+                "repaired": 288,
+                "rows": 160,
+                "valid": 160
+              },
+              "pair": {
+                "alternative": 49,
+                "denominator": 800,
+                "fallback": 0,
+                "installed": 111,
+                "neither": 0,
+                "preserved": 599,
+                "regressed": 201,
+                "repaired": 289,
+                "rows": 160,
+                "valid": 160
+              }
+            },
+            "matched": {
+              "DD": {
+                "neither": 5,
+                "rewrite": 18,
+                "same": 20
+              },
+              "DS": {
+                "neither": 1,
+                "rewrite": 2,
+                "same": 3
+              },
+              "SD": {
+                "neither": 2,
+                "rewrite": 1,
+                "same": 3
+              },
+              "SS": {
+                "neither": 38,
+                "rewrite": 20,
+                "same": 47
+              }
+            }
+          },
+          "raw": {
+            "by_need": {
+              "alternative": {
+                "DD": {
+                  "rewrite": 8,
+                  "same": 3
+                },
+                "DS": {
+                  "rejected": 1,
+                  "same": 2
+                },
+                "SD": {
+                  "neither": 3,
+                  "same": 5
+                },
+                "SS": {
+                  "neither": 16,
+                  "rewrite": 10,
+                  "same": 16
+                }
+              },
+              "installed": {
+                "DD": {
+                  "rewrite": 8,
+                  "same": 2
+                },
+                "DS": {
+                  "same": 2
+                },
+                "SD": {
+                  "neither": 2,
+                  "same": 6
+                },
+                "SS": {
+                  "neither": 18,
+                  "rewrite": 11,
+                  "same": 15
+                }
+              },
+              "tie": {
+                "DD": {
+                  "rewrite": 4,
+                  "same": 1
+                },
+                "DS": {
+                  "same": 1
+                },
+                "SD": {
+                  "neither": 1,
+                  "same": 3
+                },
+                "SS": {
+                  "neither": 9,
+                  "rewrite": 5,
+                  "same": 8
+                }
+              }
+            },
+            "edit_grades": {
+              "joint": {
+                "alternative": 0,
+                "denominator": 800,
+                "fallback": 1,
+                "installed": 111,
+                "neither": 49,
+                "preserved": 551,
+                "regressed": 249,
+                "repaired": 0,
+                "rows": 160,
+                "valid": 159
+              },
+              "plus13": {
+                "alternative": 0,
+                "denominator": 800,
+                "fallback": 1,
+                "installed": 111,
+                "neither": 49,
+                "preserved": 551,
+                "regressed": 249,
+                "repaired": 0,
+                "rows": 160,
+                "valid": 159
+              },
+              "plus3": {
+                "alternative": 0,
+                "denominator": 800,
+                "fallback": 1,
+                "installed": 111,
+                "neither": 49,
+                "preserved": 551,
+                "regressed": 249,
+                "repaired": 0,
+                "rows": 160,
+                "valid": 159
+              },
+              "plus68": {
+                "alternative": 0,
+                "denominator": 800,
+                "fallback": 1,
+                "installed": 111,
+                "neither": 49,
+                "preserved": 551,
+                "regressed": 249,
+                "repaired": 0,
+                "rows": 160,
+                "valid": 159
+              },
+              "plus71": {
+                "alternative": 0,
+                "denominator": 800,
+                "fallback": 1,
+                "installed": 111,
+                "neither": 49,
+                "preserved": 551,
+                "regressed": 249,
+                "repaired": 0,
+                "rows": 160,
+                "valid": 159
+              }
+            },
+            "interfaces": {
+              "edit": {
+                "alternative": 0,
+                "denominator": 800,
+                "fallback": 1,
+                "installed": 111,
+                "neither": 49,
+                "preserved": 551,
+                "regressed": 249,
+                "repaired": 0,
+                "rows": 160,
+                "valid": 159
+              },
+              "one": {
+                "alternative": 46,
+                "denominator": 800,
+                "fallback": 0,
+                "installed": 114,
+                "neither": 0,
+                "preserved": 574,
+                "regressed": 226,
+                "repaired": 234,
+                "rows": 160,
+                "valid": 160
+              },
+              "pair": {
+                "alternative": 32,
+                "denominator": 800,
+                "fallback": 0,
+                "installed": 128,
+                "neither": 0,
+                "preserved": 648,
+                "regressed": 152,
+                "repaired": 168,
+                "rows": 160,
+                "valid": 160
+              }
+            },
+            "matched": {
+              "DD": {
+                "rewrite": 20,
+                "same": 6
+              },
+              "DS": {
+                "rejected": 1,
+                "same": 5
+              },
+              "SD": {
+                "neither": 6,
+                "same": 14
+              },
+              "SS": {
+                "neither": 43,
+                "rewrite": 26,
+                "same": 39
+              }
+            }
+          }
+        }
+      },
+      "omit_visible_doctests": {
+        "views": {
+          "confirmed": {
+            "by_need": {
+              "alternative": {
+                "DD": {
+                  "keep": 1,
+                  "neither": 2,
+                  "rejected": 2,
+                  "rewrite": 2,
+                  "same": 9
+                },
+                "DS": {
+                  "neither": 1,
+                  "same": 2
+                },
+                "SD": {
+                  "rewrite": 2
+                },
+                "SS": {
+                  "neither": 5,
+                  "rejected": 2,
+                  "same": 4
+                }
+              },
+              "installed": {
+                "DS": {
+                  "rewrite": 1
+                },
+                "SD": {
+                  "same": 2
+                },
+                "SS": {
+                  "keep": 2,
+                  "neither": 8,
+                  "rejected": 4,
+                  "rewrite": 3,
+                  "same": 12
+                }
+              },
+              "tie": {}
+            },
+            "edit_grades": {
+              "joint": {
+                "alternative": 0,
+                "denominator": 320,
+                "fallback": 40,
+                "installed": 48,
+                "neither": 16,
+                "preserved": 240,
+                "regressed": 80,
+                "repaired": 0,
+                "rows": 64,
+                "valid": 56
+              },
+              "plus13": {
+                "alternative": 0,
+                "denominator": 320,
+                "fallback": 40,
+                "installed": 48,
+                "neither": 16,
+                "preserved": 240,
+                "regressed": 80,
+                "repaired": 0,
+                "rows": 64,
+                "valid": 56
+              },
+              "plus3": {
+                "alternative": 0,
+                "denominator": 320,
+                "fallback": 40,
+                "installed": 48,
+                "neither": 16,
+                "preserved": 240,
+                "regressed": 80,
+                "repaired": 0,
+                "rows": 64,
+                "valid": 56
+              },
+              "plus68": {
+                "alternative": 0,
+                "denominator": 320,
+                "fallback": 40,
+                "installed": 48,
+                "neither": 16,
+                "preserved": 240,
+                "regressed": 80,
+                "repaired": 0,
+                "rows": 64,
+                "valid": 56
+              },
+              "plus71": {
+                "alternative": 0,
+                "denominator": 320,
+                "fallback": 40,
+                "installed": 48,
+                "neither": 16,
+                "preserved": 240,
+                "regressed": 80,
+                "repaired": 0,
+                "rows": 64,
+                "valid": 56
+              }
+            },
+            "interfaces": {
+              "edit": {
+                "alternative": 0,
+                "denominator": 320,
+                "fallback": 40,
+                "installed": 48,
+                "neither": 16,
+                "preserved": 240,
+                "regressed": 80,
+                "repaired": 0,
+                "rows": 64,
+                "valid": 56
+              },
+              "one": {
+                "alternative": 20,
+                "denominator": 320,
+                "fallback": 0,
+                "installed": 44,
+                "neither": 0,
+                "preserved": 300,
+                "regressed": 20,
+                "repaired": 180,
+                "rows": 64,
+                "valid": 64
+              },
+              "pair": {
+                "alternative": 20,
+                "denominator": 320,
+                "fallback": 0,
+                "installed": 44,
+                "neither": 0,
+                "preserved": 310,
+                "regressed": 10,
+                "repaired": 190,
+                "rows": 64,
+                "valid": 64
+              }
+            },
+            "matched": {
+              "DD": {
+                "keep": 1,
+                "neither": 2,
+                "rejected": 2,
+                "rewrite": 2,
+                "same": 9
+              },
+              "DS": {
+                "neither": 1,
+                "rewrite": 1,
+                "same": 2
+              },
+              "SD": {
+                "rewrite": 2,
+                "same": 2
+              },
+              "SS": {
+                "keep": 2,
+                "neither": 13,
+                "rejected": 6,
+                "rewrite": 3,
+                "same": 16
+              }
+            }
+          },
+          "count": {
+            "by_need": {
+              "alternative": {
+                "DD": {
+                  "neither": 3,
+                  "rewrite": 2,
+                  "same": 4
+                },
+                "DS": {
+                  "rewrite": 2
+                },
+                "SD": {
+                  "neither": 1
+                },
+                "SS": {
+                  "neither": 14,
+                  "rejected": 6,
+                  "rewrite": 4,
+                  "same": 28
+                }
+              },
+              "installed": {
+                "DD": {
+                  "neither": 2,
+                  "rewrite": 2,
+                  "same": 3
+                },
+                "DS": {
+                  "rejected": 2,
+                  "rewrite": 2,
+                  "same": 2
+                },
+                "SD": {
+                  "neither": 2,
+                  "same": 3
+                },
+                "SS": {
+                  "neither": 13,
+                  "rejected": 5,
+                  "rewrite": 4,
+                  "same": 24
+                }
+              },
+              "tie": {
+                "DD": {
+                  "neither": 1,
+                  "rewrite": 1,
+                  "same": 2
+                },
+                "DS": {
+                  "rewrite": 1
+                },
+                "SD": {
+                  "neither": 1
+                },
+                "SS": {
+                  "neither": 7,
+                  "rejected": 3,
+                  "rewrite": 2,
+                  "same": 14
+                }
+              }
+            },
+            "edit_grades": {
+              "joint": {
+                "alternative": 0,
+                "denominator": 800,
+                "fallback": 84,
+                "installed": 116,
+                "neither": 44,
+                "preserved": 584,
+                "regressed": 216,
+                "repaired": 0,
+                "rows": 160,
+                "valid": 144
+              },
+              "plus13": {
+                "alternative": 0,
+                "denominator": 800,
+                "fallback": 84,
+                "installed": 116,
+                "neither": 44,
+                "preserved": 584,
+                "regressed": 216,
+                "repaired": 0,
+                "rows": 160,
+                "valid": 144
+              },
+              "plus3": {
+                "alternative": 0,
+                "denominator": 800,
+                "fallback": 84,
+                "installed": 116,
+                "neither": 44,
+                "preserved": 584,
+                "regressed": 216,
+                "repaired": 0,
+                "rows": 160,
+                "valid": 144
+              },
+              "plus68": {
+                "alternative": 0,
+                "denominator": 800,
+                "fallback": 84,
+                "installed": 116,
+                "neither": 44,
+                "preserved": 584,
+                "regressed": 216,
+                "repaired": 0,
+                "rows": 160,
+                "valid": 144
+              },
+              "plus71": {
+                "alternative": 0,
+                "denominator": 800,
+                "fallback": 84,
+                "installed": 116,
+                "neither": 44,
+                "preserved": 584,
+                "regressed": 216,
+                "repaired": 0,
+                "rows": 160,
+                "valid": 144
+              }
+            },
+            "interfaces": {
+              "edit": {
+                "alternative": 0,
+                "denominator": 800,
+                "fallback": 84,
+                "installed": 116,
+                "neither": 44,
+                "preserved": 584,
+                "regressed": 216,
+                "repaired": 0,
+                "rows": 160,
+                "valid": 144
+              },
+              "one": {
+                "alternative": 27,
+                "denominator": 800,
+                "fallback": 0,
+                "installed": 133,
+                "neither": 0,
+                "preserved": 660,
+                "regressed": 140,
+                "repaired": 130,
+                "rows": 160,
+                "valid": 160
+              },
+              "pair": {
+                "alternative": 29,
+                "denominator": 800,
+                "fallback": 0,
+                "installed": 131,
+                "neither": 0,
+                "preserved": 653,
+                "regressed": 147,
+                "repaired": 143,
+                "rows": 160,
+                "valid": 160
+              }
+            },
+            "matched": {
+              "DD": {
+                "neither": 6,
+                "rewrite": 5,
+                "same": 9
+              },
+              "DS": {
+                "rejected": 2,
+                "rewrite": 5,
+                "same": 2
+              },
+              "SD": {
+                "neither": 4,
+                "same": 3
+              },
+              "SS": {
+                "neither": 34,
+                "rejected": 14,
+                "rewrite": 10,
+                "same": 66
+              }
+            }
+          },
+          "masked": {
+            "by_need": {
+              "alternative": {},
+              "installed": {},
+              "tie": {
+                "DD": {
+                  "rewrite": 1
+                },
+                "DS": {
+                  "neither": 1,
+                  "rewrite": 1,
+                  "same": 1
+                },
+                "SD": {
+                  "neither": 2,
+                  "same": 1
+                },
+                "SS": {
+                  "neither": 8,
+                  "rejected": 2,
+                  "rewrite": 2,
+                  "same": 13
+                }
+              }
+            },
+            "edit_grades": {
+              "joint": {
+                "alternative": 0,
+                "denominator": 160,
+                "fallback": 10,
+                "installed": 21,
+                "neither": 11,
+                "preserved": 105,
+                "regressed": 55,
+                "repaired": 0,
+                "rows": 32,
+                "valid": 30
+              },
+              "plus13": {
+                "alternative": 0,
+                "denominator": 160,
+                "fallback": 10,
+                "installed": 21,
+                "neither": 11,
+                "preserved": 105,
+                "regressed": 55,
+                "repaired": 0,
+                "rows": 32,
+                "valid": 30
+              },
+              "plus3": {
+                "alternative": 0,
+                "denominator": 160,
+                "fallback": 10,
+                "installed": 21,
+                "neither": 11,
+                "preserved": 105,
+                "regressed": 55,
+                "repaired": 0,
+                "rows": 32,
+                "valid": 30
+              },
+              "plus68": {
+                "alternative": 0,
+                "denominator": 160,
+                "fallback": 10,
+                "installed": 21,
+                "neither": 11,
+                "preserved": 105,
+                "regressed": 55,
+                "repaired": 0,
+                "rows": 32,
+                "valid": 30
+              },
+              "plus71": {
+                "alternative": 0,
+                "denominator": 160,
+                "fallback": 10,
+                "installed": 21,
+                "neither": 11,
+                "preserved": 105,
+                "regressed": 55,
+                "repaired": 0,
+                "rows": 32,
+                "valid": 30
+              }
+            },
+            "interfaces": {
+              "edit": {
+                "alternative": 0,
+                "denominator": 160,
+                "fallback": 10,
+                "installed": 21,
+                "neither": 11,
+                "preserved": 105,
+                "regressed": 55,
+                "repaired": 0,
+                "rows": 32,
+                "valid": 30
+              },
+              "one": {
+                "alternative": 4,
+                "denominator": 160,
+                "fallback": 0,
+                "installed": 28,
+                "neither": 0,
+                "preserved": 140,
+                "regressed": 20,
+                "repaired": 20,
+                "rows": 32,
+                "valid": 32
+              },
+              "pair": {
+                "alternative": 4,
+                "denominator": 160,
+                "fallback": 0,
+                "installed": 28,
+                "neither": 0,
+                "preserved": 140,
+                "regressed": 20,
+                "repaired": 20,
+                "rows": 32,
+                "valid": 32
+              }
+            },
+            "matched": {
+              "DD": {
+                "rewrite": 1
+              },
+              "DS": {
+                "neither": 1,
+                "rewrite": 1,
+                "same": 1
+              },
+              "SD": {
+                "neither": 2,
+                "same": 1
+              },
+              "SS": {
+                "neither": 8,
+                "rejected": 2,
+                "rewrite": 2,
+                "same": 13
+              }
+            }
+          },
+          "posterior": {
+            "by_need": {
+              "alternative": {
+                "DD": {
+                  "neither": 5,
+                  "rewrite": 4,
+                  "same": 14
+                },
+                "DS": {
+                  "neither": 1,
+                  "same": 3
+                },
+                "SD": {
+                  "neither": 2,
+                  "same": 2
+                },
+                "SS": {
+                  "neither": 14,
+                  "rewrite": 4,
+                  "same": 15
+                }
+              },
+              "installed": {
+                "DD": {
+                  "rewrite": 2,
+                  "same": 3
+                },
+                "DS": {
+                  "rewrite": 2
+                },
+                "SD": {
+                  "same": 2
+                },
+                "SS": {
+                  "neither": 23,
+                  "rewrite": 4,
+                  "same": 28
+                }
+              },
+              "tie": {
+                "DD": {
+                  "rewrite": 2
+                },
+                "SD": {
+                  "same": 2
+                },
+                "SS": {
+                  "neither": 10,
+                  "rewrite": 2,
+                  "same": 16
+                }
+              }
+            },
+            "edit_grades": {
+              "joint": {
+                "alternative": 0,
+                "denominator": 800,
+                "fallback": 0,
+                "installed": 105,
+                "neither": 55,
+                "preserved": 524,
+                "regressed": 276,
+                "repaired": 0,
+                "rows": 160,
+                "valid": 160
+              },
+              "plus13": {
+                "alternative": 0,
+                "denominator": 800,
+                "fallback": 0,
+                "installed": 105,
+                "neither": 55,
+                "preserved": 524,
+                "regressed": 276,
+                "repaired": 0,
+                "rows": 160,
+                "valid": 160
+              },
+              "plus3": {
+                "alternative": 0,
+                "denominator": 800,
+                "fallback": 0,
+                "installed": 105,
+                "neither": 55,
+                "preserved": 524,
+                "regressed": 276,
+                "repaired": 0,
+                "rows": 160,
+                "valid": 160
+              },
+              "plus68": {
+                "alternative": 0,
+                "denominator": 800,
+                "fallback": 0,
+                "installed": 105,
+                "neither": 55,
+                "preserved": 524,
+                "regressed": 276,
+                "repaired": 0,
+                "rows": 160,
+                "valid": 160
+              },
+              "plus71": {
+                "alternative": 0,
+                "denominator": 800,
+                "fallback": 0,
+                "installed": 105,
+                "neither": 55,
+                "preserved": 524,
+                "regressed": 276,
+                "repaired": 0,
+                "rows": 160,
+                "valid": 160
+              }
+            },
+            "interfaces": {
+              "edit": {
+                "alternative": 0,
+                "denominator": 800,
+                "fallback": 0,
+                "installed": 105,
+                "neither": 55,
+                "preserved": 524,
+                "regressed": 276,
+                "repaired": 0,
+                "rows": 160,
+                "valid": 160
+              },
+              "one": {
+                "alternative": 38,
+                "denominator": 800,
+                "fallback": 0,
+                "installed": 122,
+                "neither": 0,
+                "preserved": 672,
+                "regressed": 128,
+                "repaired": 252,
+                "rows": 160,
+                "valid": 160
+              },
+              "pair": {
+                "alternative": 36,
+                "denominator": 800,
+                "fallback": 0,
+                "installed": 124,
+                "neither": 0,
+                "preserved": 682,
+                "regressed": 118,
+                "repaired": 242,
+                "rows": 160,
+                "valid": 160
+              }
+            },
+            "matched": {
+              "DD": {
+                "neither": 5,
+                "rewrite": 8,
+                "same": 17
+              },
+              "DS": {
+                "neither": 1,
+                "rewrite": 2,
+                "same": 3
+              },
+              "SD": {
+                "neither": 2,
+                "same": 6
+              },
+              "SS": {
+                "neither": 47,
+                "rewrite": 10,
+                "same": 59
+              }
+            }
+          },
+          "raw": {
+            "by_need": {
+              "alternative": {
+                "DD": {
+                  "rewrite": 4
+                },
+                "DS": {
+                  "rejected": 1,
+                  "same": 2
+                },
+                "SD": {
+                  "neither": 3,
+                  "same": 4
+                },
+                "SS": {
+                  "neither": 22,
+                  "rewrite": 4,
+                  "same": 24
+                }
+              },
+              "installed": {
+                "DD": {
+                  "rewrite": 4
+                },
+                "DS": {
+                  "same": 2
+                },
+                "SD": {
+                  "neither": 2,
+                  "same": 4
+                },
+                "SS": {
+                  "neither": 24,
+                  "rewrite": 4,
+                  "same": 24
+                }
+              },
+              "tie": {
+                "DD": {
+                  "rewrite": 2
+                },
+                "DS": {
+                  "same": 1
+                },
+                "SD": {
+                  "neither": 1,
+                  "same": 2
+                },
+                "SS": {
+                  "neither": 12,
+                  "rewrite": 2,
+                  "same": 12
+                }
+              }
+            },
+            "edit_grades": {
+              "joint": {
+                "alternative": 0,
+                "denominator": 800,
+                "fallback": 1,
+                "installed": 96,
+                "neither": 64,
+                "preserved": 476,
+                "regressed": 324,
+                "repaired": 0,
+                "rows": 160,
+                "valid": 159
+              },
+              "plus13": {
+                "alternative": 0,
+                "denominator": 800,
+                "fallback": 1,
+                "installed": 96,
+                "neither": 64,
+                "preserved": 476,
+                "regressed": 324,
+                "repaired": 0,
+                "rows": 160,
+                "valid": 159
+              },
+              "plus3": {
+                "alternative": 0,
+                "denominator": 800,
+                "fallback": 1,
+                "installed": 96,
+                "neither": 64,
+                "preserved": 476,
+                "regressed": 324,
+                "repaired": 0,
+                "rows": 160,
+                "valid": 159
+              },
+              "plus68": {
+                "alternative": 0,
+                "denominator": 800,
+                "fallback": 1,
+                "installed": 96,
+                "neither": 64,
+                "preserved": 476,
+                "regressed": 324,
+                "repaired": 0,
+                "rows": 160,
+                "valid": 159
+              },
+              "plus71": {
+                "alternative": 0,
+                "denominator": 800,
+                "fallback": 1,
+                "installed": 96,
+                "neither": 64,
+                "preserved": 476,
+                "regressed": 324,
+                "repaired": 0,
+                "rows": 160,
+                "valid": 159
+              }
+            },
+            "interfaces": {
+              "edit": {
+                "alternative": 0,
+                "denominator": 800,
+                "fallback": 1,
+                "installed": 96,
+                "neither": 64,
+                "preserved": 476,
+                "regressed": 324,
+                "repaired": 0,
+                "rows": 160,
+                "valid": 159
+              },
+              "one": {
+                "alternative": 26,
+                "denominator": 800,
+                "fallback": 0,
+                "installed": 134,
+                "neither": 0,
+                "preserved": 674,
+                "regressed": 126,
+                "repaired": 134,
+                "rows": 160,
+                "valid": 160
+              },
+              "pair": {
+                "alternative": 16,
+                "denominator": 800,
+                "fallback": 0,
+                "installed": 144,
+                "neither": 0,
+                "preserved": 724,
+                "regressed": 76,
+                "repaired": 84,
+                "rows": 160,
+                "valid": 160
+              }
+            },
+            "matched": {
+              "DD": {
+                "rewrite": 10
+              },
+              "DS": {
+                "rejected": 1,
+                "same": 5
+              },
+              "SD": {
+                "neither": 6,
+                "same": 10
+              },
+              "SS": {
+                "neither": 58,
+                "rewrite": 10,
+                "same": 60
+              }
+            }
+          }
+        }
+      },
+      "releases": {
+        "views": {
+          "confirmed": {
+            "by_need": {
+              "alternative": {
+                "DD": {
+                  "neither": 1,
+                  "same": 3
+                },
+                "SS": {
+                  "neither": 2,
+                  "same": 2
+                }
+              },
+              "installed": {
+                "SS": {
+                  "neither": 3,
+                  "same": 5
+                }
+              },
+              "tie": {}
+            },
+            "edit_grades": {
+              "joint": {
+                "alternative": 0,
+                "denominator": 80,
+                "fallback": 0,
+                "installed": 10,
+                "neither": 6,
+                "preserved": 50,
+                "regressed": 30,
+                "repaired": 0,
+                "rows": 16,
+                "valid": 16
+              },
+              "plus13": {
+                "alternative": 0,
+                "denominator": 80,
+                "fallback": 0,
+                "installed": 10,
+                "neither": 6,
+                "preserved": 50,
+                "regressed": 30,
+                "repaired": 0,
+                "rows": 16,
+                "valid": 16
+              },
+              "plus3": {
+                "alternative": 0,
+                "denominator": 80,
+                "fallback": 0,
+                "installed": 10,
+                "neither": 6,
+                "preserved": 50,
+                "regressed": 30,
+                "repaired": 0,
+                "rows": 16,
+                "valid": 16
+              },
+              "plus68": {
+                "alternative": 0,
+                "denominator": 80,
+                "fallback": 0,
+                "installed": 10,
+                "neither": 6,
+                "preserved": 50,
+                "regressed": 30,
+                "repaired": 0,
+                "rows": 16,
+                "valid": 16
+              },
+              "plus71": {
+                "alternative": 0,
+                "denominator": 80,
+                "fallback": 0,
+                "installed": 10,
+                "neither": 6,
+                "preserved": 50,
+                "regressed": 30,
+                "repaired": 0,
+                "rows": 16,
+                "valid": 16
+              }
+            },
+            "interfaces": {
+              "edit": {
+                "alternative": 0,
+                "denominator": 80,
+                "fallback": 0,
+                "installed": 10,
+                "neither": 6,
+                "preserved": 50,
+                "regressed": 30,
+                "repaired": 0,
+                "rows": 16,
+                "valid": 16
+              },
+              "one": {
+                "alternative": 4,
+                "denominator": 80,
+                "fallback": 0,
+                "installed": 12,
+                "neither": 0,
+                "preserved": 80,
+                "regressed": 0,
+                "repaired": 40,
+                "rows": 16,
+                "valid": 16
+              },
+              "pair": {
+                "alternative": 4,
+                "denominator": 80,
+                "fallback": 0,
+                "installed": 12,
+                "neither": 0,
+                "preserved": 80,
+                "regressed": 0,
+                "repaired": 40,
+                "rows": 16,
+                "valid": 16
+              }
+            },
+            "matched": {
+              "DD": {
+                "neither": 1,
+                "same": 3
+              },
+              "SS": {
+                "neither": 5,
+                "same": 7
+              }
+            }
+          },
+          "count": {
+            "by_need": {
+              "alternative": {
+                "SS": {
+                  "neither": 4,
+                  "same": 12
+                }
+              },
+              "installed": {
+                "SD": {
+                  "same": 2
+                },
+                "SS": {
+                  "neither": 4,
+                  "same": 10
+                }
+              },
+              "tie": {
+                "SS": {
+                  "neither": 2,
+                  "same": 6
+                }
+              }
+            },
+            "edit_grades": {
+              "joint": {
+                "alternative": 0,
+                "denominator": 200,
+                "fallback": 0,
+                "installed": 30,
+                "neither": 10,
+                "preserved": 150,
+                "regressed": 50,
+                "repaired": 0,
+                "rows": 40,
+                "valid": 40
+              },
+              "plus13": {
+                "alternative": 0,
+                "denominator": 200,
+                "fallback": 0,
+                "installed": 30,
+                "neither": 10,
+                "preserved": 150,
+                "regressed": 50,
+                "repaired": 0,
+                "rows": 40,
+                "valid": 40
+              },
+              "plus3": {
+                "alternative": 0,
+                "denominator": 200,
+                "fallback": 0,
+                "installed": 30,
+                "neither": 10,
+                "preserved": 150,
+                "regressed": 50,
+                "repaired": 0,
+                "rows": 40,
+                "valid": 40
+              },
+              "plus68": {
+                "alternative": 0,
+                "denominator": 200,
+                "fallback": 0,
+                "installed": 30,
+                "neither": 10,
+                "preserved": 150,
+                "regressed": 50,
+                "repaired": 0,
+                "rows": 40,
+                "valid": 40
+              },
+              "plus71": {
+                "alternative": 0,
+                "denominator": 200,
+                "fallback": 0,
+                "installed": 30,
+                "neither": 10,
+                "preserved": 150,
+                "regressed": 50,
+                "repaired": 0,
+                "rows": 40,
+                "valid": 40
+              }
+            },
+            "interfaces": {
+              "edit": {
+                "alternative": 0,
+                "denominator": 200,
+                "fallback": 0,
+                "installed": 30,
+                "neither": 10,
+                "preserved": 150,
+                "regressed": 50,
+                "repaired": 0,
+                "rows": 40,
+                "valid": 40
+              },
+              "one": {
+                "alternative": 2,
+                "denominator": 200,
+                "fallback": 0,
+                "installed": 38,
+                "neither": 0,
+                "preserved": 185,
+                "regressed": 15,
+                "repaired": 5,
+                "rows": 40,
+                "valid": 40
+              },
+              "pair": {
+                "alternative": 0,
+                "denominator": 200,
+                "fallback": 0,
+                "installed": 40,
+                "neither": 0,
+                "preserved": 200,
+                "regressed": 0,
+                "repaired": 0,
+                "rows": 40,
+                "valid": 40
+              }
+            },
+            "matched": {
+              "SD": {
+                "same": 2
+              },
+              "SS": {
+                "neither": 10,
+                "same": 28
+              }
+            }
+          },
+          "masked": {
+            "by_need": {
+              "alternative": {},
+              "installed": {},
+              "tie": {
+                "SS": {
+                  "neither": 3,
+                  "same": 5
+                }
+              }
+            },
+            "edit_grades": {
+              "joint": {
+                "alternative": 0,
+                "denominator": 40,
+                "fallback": 0,
+                "installed": 5,
+                "neither": 3,
+                "preserved": 25,
+                "regressed": 15,
+                "repaired": 0,
+                "rows": 8,
+                "valid": 8
+              },
+              "plus13": {
+                "alternative": 0,
+                "denominator": 40,
+                "fallback": 0,
+                "installed": 5,
+                "neither": 3,
+                "preserved": 25,
+                "regressed": 15,
+                "repaired": 0,
+                "rows": 8,
+                "valid": 8
+              },
+              "plus3": {
+                "alternative": 0,
+                "denominator": 40,
+                "fallback": 0,
+                "installed": 5,
+                "neither": 3,
+                "preserved": 25,
+                "regressed": 15,
+                "repaired": 0,
+                "rows": 8,
+                "valid": 8
+              },
+              "plus68": {
+                "alternative": 0,
+                "denominator": 40,
+                "fallback": 0,
+                "installed": 5,
+                "neither": 3,
+                "preserved": 25,
+                "regressed": 15,
+                "repaired": 0,
+                "rows": 8,
+                "valid": 8
+              },
+              "plus71": {
+                "alternative": 0,
+                "denominator": 40,
+                "fallback": 0,
+                "installed": 5,
+                "neither": 3,
+                "preserved": 25,
+                "regressed": 15,
+                "repaired": 0,
+                "rows": 8,
+                "valid": 8
+              }
+            },
+            "interfaces": {
+              "edit": {
+                "alternative": 0,
+                "denominator": 40,
+                "fallback": 0,
+                "installed": 5,
+                "neither": 3,
+                "preserved": 25,
+                "regressed": 15,
+                "repaired": 0,
+                "rows": 8,
+                "valid": 8
+              },
+              "one": {
+                "alternative": 0,
+                "denominator": 40,
+                "fallback": 0,
+                "installed": 8,
+                "neither": 0,
+                "preserved": 40,
+                "regressed": 0,
+                "repaired": 0,
+                "rows": 8,
+                "valid": 8
+              },
+              "pair": {
+                "alternative": 0,
+                "denominator": 40,
+                "fallback": 0,
+                "installed": 8,
+                "neither": 0,
+                "preserved": 40,
+                "regressed": 0,
+                "repaired": 0,
+                "rows": 8,
+                "valid": 8
+              }
+            },
+            "matched": {
+              "SS": {
+                "neither": 3,
+                "same": 5
+              }
+            }
+          },
+          "posterior": {
+            "by_need": {
+              "alternative": {
+                "DD": {
+                  "same": 6
+                },
+                "SD": {
+                  "same": 2
+                },
+                "SS": {
+                  "neither": 3,
+                  "same": 5
+                }
+              },
+              "installed": {
+                "SD": {
+                  "same": 1
+                },
+                "SS": {
+                  "neither": 4,
+                  "same": 11
+                }
+              },
+              "tie": {
+                "SS": {
+                  "neither": 2,
+                  "same": 6
+                }
+              }
+            },
+            "edit_grades": {
+              "joint": {
+                "alternative": 0,
+                "denominator": 200,
+                "fallback": 0,
+                "installed": 31,
+                "neither": 9,
+                "preserved": 154,
+                "regressed": 46,
+                "repaired": 0,
+                "rows": 40,
+                "valid": 40
+              },
+              "plus13": {
+                "alternative": 0,
+                "denominator": 200,
+                "fallback": 0,
+                "installed": 31,
+                "neither": 9,
+                "preserved": 154,
+                "regressed": 46,
+                "repaired": 0,
+                "rows": 40,
+                "valid": 40
+              },
+              "plus3": {
+                "alternative": 0,
+                "denominator": 200,
+                "fallback": 0,
+                "installed": 31,
+                "neither": 9,
+                "preserved": 154,
+                "regressed": 46,
+                "repaired": 0,
+                "rows": 40,
+                "valid": 40
+              },
+              "plus68": {
+                "alternative": 0,
+                "denominator": 200,
+                "fallback": 0,
+                "installed": 31,
+                "neither": 9,
+                "preserved": 154,
+                "regressed": 46,
+                "repaired": 0,
+                "rows": 40,
+                "valid": 40
+              },
+              "plus71": {
+                "alternative": 0,
+                "denominator": 200,
+                "fallback": 0,
+                "installed": 31,
+                "neither": 9,
+                "preserved": 154,
+                "regressed": 46,
+                "repaired": 0,
+                "rows": 40,
+                "valid": 40
+              }
+            },
+            "interfaces": {
+              "edit": {
+                "alternative": 0,
+                "denominator": 200,
+                "fallback": 0,
+                "installed": 31,
+                "neither": 9,
+                "preserved": 154,
+                "regressed": 46,
+                "repaired": 0,
+                "rows": 40,
+                "valid": 40
+              },
+              "one": {
+                "alternative": 9,
+                "denominator": 200,
+                "fallback": 0,
+                "installed": 31,
+                "neither": 0,
+                "preserved": 174,
+                "regressed": 26,
+                "repaired": 64,
+                "rows": 40,
+                "valid": 40
+              },
+              "pair": {
+                "alternative": 6,
+                "denominator": 200,
+                "fallback": 0,
+                "installed": 34,
+                "neither": 0,
+                "preserved": 188,
+                "regressed": 12,
+                "repaired": 48,
+                "rows": 40,
+                "valid": 40
+              }
+            },
+            "matched": {
+              "DD": {
+                "same": 6
+              },
+              "SD": {
+                "same": 3
+              },
+              "SS": {
+                "neither": 9,
+                "same": 22
+              }
+            }
+          },
+          "raw": {
+            "by_need": {
+              "alternative": {
+                "SS": {
+                  "neither": 6,
+                  "same": 10
+                }
+              },
+              "installed": {
+                "SS": {
+                  "neither": 6,
+                  "same": 10
+                }
+              },
+              "tie": {
+                "SS": {
+                  "neither": 3,
+                  "same": 5
+                }
+              }
+            },
+            "edit_grades": {
+              "joint": {
+                "alternative": 0,
+                "denominator": 200,
+                "fallback": 0,
+                "installed": 25,
+                "neither": 15,
+                "preserved": 125,
+                "regressed": 75,
+                "repaired": 0,
+                "rows": 40,
+                "valid": 40
+              },
+              "plus13": {
+                "alternative": 0,
+                "denominator": 200,
+                "fallback": 0,
+                "installed": 25,
+                "neither": 15,
+                "preserved": 125,
+                "regressed": 75,
+                "repaired": 0,
+                "rows": 40,
+                "valid": 40
+              },
+              "plus3": {
+                "alternative": 0,
+                "denominator": 200,
+                "fallback": 0,
+                "installed": 25,
+                "neither": 15,
+                "preserved": 125,
+                "regressed": 75,
+                "repaired": 0,
+                "rows": 40,
+                "valid": 40
+              },
+              "plus68": {
+                "alternative": 0,
+                "denominator": 200,
+                "fallback": 0,
+                "installed": 25,
+                "neither": 15,
+                "preserved": 125,
+                "regressed": 75,
+                "repaired": 0,
+                "rows": 40,
+                "valid": 40
+              },
+              "plus71": {
+                "alternative": 0,
+                "denominator": 200,
+                "fallback": 0,
+                "installed": 25,
+                "neither": 15,
+                "preserved": 125,
+                "regressed": 75,
+                "repaired": 0,
+                "rows": 40,
+                "valid": 40
+              }
+            },
+            "interfaces": {
+              "edit": {
+                "alternative": 0,
+                "denominator": 200,
+                "fallback": 0,
+                "installed": 25,
+                "neither": 15,
+                "preserved": 125,
+                "regressed": 75,
+                "repaired": 0,
+                "rows": 40,
+                "valid": 40
+              },
+              "one": {
+                "alternative": 0,
+                "denominator": 200,
+                "fallback": 0,
+                "installed": 40,
+                "neither": 0,
+                "preserved": 200,
+                "regressed": 0,
+                "repaired": 0,
+                "rows": 40,
+                "valid": 40
+              },
+              "pair": {
+                "alternative": 0,
+                "denominator": 200,
+                "fallback": 0,
+                "installed": 40,
+                "neither": 0,
+                "preserved": 200,
+                "regressed": 0,
+                "repaired": 0,
+                "rows": 40,
+                "valid": 40
+              }
+            },
+            "matched": {
+              "SS": {
+                "neither": 15,
+                "same": 25
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}
