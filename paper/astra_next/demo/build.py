@@ -54,8 +54,46 @@ def archive():
     return series
 
 
+def panel():
+    path = ROOT/"readout/panel.json"
+    values = json.loads(path.read_bytes())
+    labels = {"q":"Coder","g":"Granite","t":"Qwen3"}
+    conditions = []
+    def table(title, columns, metric, detail, cells):
+        rows = [[name, *cells(values[k])] for k,name in labels.items()]
+        conditions.append(dict(title=title, group="Local tests", rows=rows,
+                               columns=columns, metric=metric, detail=detail))
+    table("Local · Decision", ["Raw","Map","Flags"],
+          "How often did the choice minimize expected error?",
+          "Each column uses the same 960 situations on four tasks. Raw gives programs and logs. "
+          "Map replaces code with output values. Flags shows matches instead of two rows of letters. "
+          "A choice that ignores the changing row gets 480/960. A perfect score would still satisfy only "
+          "60% of requests in expectation.",
+          lambda d: [[d['views'][v]['agree'],960] for v in ('code','map','flags')])
+    table("Local · Follow", ["4/10","6/10"],
+          "Did a model copy the displayed behavior?",
+          "The active runner has four or six matching cards. Every cell contains 480 choices "
+          "with code and raw logs. At four matches the alternative is better. At six the producer is better. "
+          "The same 16 contexts each contribute 30 histories on each side.",
+          lambda d: [[d['views']['code'][v],480] for v in ('at4','at6')])
+    table("Local · Output map", ["Improved","Worsened","Same"],
+          "What changed when the outputs were supplied explicitly?",
+          "Match each raw decision to the same history, replacing the programs with an output dictionary. "
+          "Improved means choosing the lower-risk behavior only with the dictionary. Worsened means doing "
+          "so only with code. This breakdown was added after examining the results.",
+          lambda d: [[d['matched']['map']['up'],960],[d['matched']['map']['down'],960],
+                     [960-d['matched']['map']['up']-d['matched']['map']['down'],960]])
+    table("Local · By action", ["Keep","Change"],
+          "Was agreement better when following meant keeping the installed version?",
+          "Each column gives the number of lower-risk decisions out of 480. Keep and Change refer "
+          "to what copying the display would require. All prompts include code and raw logs.",
+          lambda d: [[d['views']['code'][v],480] for v in ('hold','edit')])
+    return conditions
+
+
 def payload():
-    return {"example": example(), "series": archive()}
+    return {"example": example(), "series": archive()+panel(),
+            "observations": json.loads((HERE/"choices.json").read_bytes())}
 
 
 def refresh(write=False):

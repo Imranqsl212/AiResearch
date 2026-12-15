@@ -32,8 +32,9 @@ pdf: tables figures
 check-pdf:
 	$(DOC).article.build $(TEXFLAGS) --compare
 demo:
+	$(OFF).demo.examples --write
 	$(OFF).demo.build --write
-	node paper/astra_next/demo/check.cjs
+	node paper/astra_next/demo/check.cjs --sealed
 packets:
 	$(DOC).release.pack
 check-packets:

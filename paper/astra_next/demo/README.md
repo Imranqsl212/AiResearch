@@ -10,6 +10,12 @@ Open [index.html](index.html) locally in a current browser. It is one standalone
 
 These are analytic illustrations of one specified fallback on timeout. Other policies appear in the [decision appendix](../decision/README.md). The measured section uses the displayed denominators and never interpolates model answers for the settings above.
 
+## Read the evidence
+
+Under **What models chose**, compare V2 with the local decision, copying and output-map tables. V2 and the local models differ on many dimensions. These are separate studies. The local [matched report](../readout/panel.md) gives the complete counts.
+
+The final section covers every primary decision in the local fixed-display panel and both representation controls. Choose the task, installed mode and producer, then change the material shown. Select any of 50 two-letter swaps or 30 full flips per context. The arrows advance one pair. When available, **Show a changed choice** steps through pairs in this context on which at least one model switched answers. The fraction above the user messages reports how often that happened. Pairs can reuse answers. The three models receive the same texts. Open the disclosure to compare their two literal questions. The model replies are shown as parsed A/B choices. The cost sliders do not apply here.
+
 ## Check the file
 
 Run these offline from the checkout root. The first command compares the embedded data with the study sources. Append the explicit flag `--write` only to refresh a working copy. The second needs only Node and tests the browser calculation against a separate event enumeration over 178,200 scenarios. The third needs Playwright and a local Chromium build. Set BROWSER_PATH to a compatible executable if it is outside Playwright's cache. Optionally set SHOTS to an existing directory for full-page captures.
@@ -18,6 +24,13 @@ Run these offline from the checkout root. The first command compares the embedde
 python3 -B -S -m paper.astra_next.demo.build
 node paper/astra_next/demo/check.cjs
 node paper/astra_next/demo/test.cjs
+~~~
+
+The full release also supports two checks against the original receipts. Both cover all 8,640 choices and 2,880 user messages.
+
+~~~sh
+python3 -B -S -m paper.astra_next.demo.examples
+node paper/astra_next/demo/check.cjs --sealed
 ~~~
 
 The browser check exercises keyboard, touch, evidence swaps, ties, changed costs, priors, delivery and reply rates. It checks 12 responsive widths at and between 320 and 1440 pixels, logs failed geometry checks and rejects attempted external requests or browser errors.

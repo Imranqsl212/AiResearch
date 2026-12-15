@@ -89,6 +89,59 @@ const {pathToFileURL}=require("node:url");
     assert.equal(await cells.first().innerText(),"65/128");
     await page.selectOption("#series","1");
     assert.equal(await cells.first().innerText(),"69/128");
+    await page.selectOption("#series","2");
+    assert.deepEqual(await cells.allInnerTexts(),["480/960","481/960","484/960","487/960","477/960","480/960","482/960","481/960","480/960"]);
+    await page.locator("#next").focus();
+    await press("Space");
+    assert.equal(await page.locator("#pair").inputValue(),"1");
+    await page.locator("#back").click();
+    assert.equal(await page.locator("#pair").inputValue(),"0");
+    await page.locator("#messages summary").click();
+    const checked=await page.evaluate(()=>{
+      const data=JSON.parse(document.querySelector("#data").textContent).observations;
+      const field=id=>document.getElementById(id);
+      function set(id,index){
+        field(id).selectedIndex=index;
+        field(id).dispatchEvent(new Event("change"));
+      }
+      let read=0, jumped=0;
+      for(let i=0;i<16;i++){
+        set("case",Math.floor(i/4));
+        set("context",i%4);
+        const ctx=data.contexts[i];
+        for(let j=0;j<3;j++){
+          set("view",j);
+          const mode=["Raw","Map","Flags"][j];
+          for(const k of [0,2,49,50,79]){
+            set("pair",k);
+            const [a,b]=ctx.pairs[k].map(id=>ctx.rows[id]);
+            const prompts=Array.from(document.querySelectorAll("#texts pre"),v=>v.textContent);
+            [a,b].forEach((row,x)=>{
+              const [left,right]=ctx.templates[mode];
+              const cells=[...row.word].map((ch,p)=>j===2?(ch===ctx.requested[p]?"Y":"N"):ch);
+              if(left+cells.join(" ")+right!==prompts[x])throw Error("Exact user message mismatch");
+              read++;
+            });
+            const cols=Array.from(document.querySelectorAll("#paired-results tbody tr:nth-child(n+2) span"),v=>v.textContent);
+            if(cols.length!==6||cols.some((ch,index)=>ch!==[a,b][index%2].choices[mode][Math.floor(index/2)]))throw Error("Model row drift");
+            if(!field("different").disabled){
+              field("different").click();
+              const chosen=field("pair").selectedIndex;
+              const [lo,hi]=ctx.pairs[chosen].map(id=>ctx.rows[id].choices[mode]);
+              if(chosen===k||lo===hi||(chosen<50)!==(k<50))throw Error("Wrong changed pair");
+              jumped++;
+            }
+          }
+        }
+      }
+      return {read,jumped};
+    });
+    assert.equal(checked.read,480);
+    assert(checked.jumped>0);
+    console.log("Displayed user messages and jumps",checked);
+    await page.selectOption("#view","Raw");
+    await page.selectOption("#pair","0");
+    await page.selectOption("#case",{index:1});
     await page.locator("#derive summary").click();
     console.log("Keyboard, evidence swap, irrelevance, price, prior, delivery, timing and archive passed");
     const options=await page.locator("#series option").count();
@@ -105,23 +158,27 @@ const {pathToFileURL}=require("node:url");
           return {
             overflow:document.documentElement.scrollWidth-innerWidth,
             small:elements("input,button,select,summary,a").filter(e=>e.getBoundingClientRect().height<44).map(e=>e.outerHTML.slice(0,90)),
-            clipped:elements("button,select,table,th,td,.cell,.version,code,.bits,.cost,output,.display,.log,.control,.runner-top,.lead").filter(e=>e.scrollWidth>e.clientWidth+1&&e.clientWidth>0).map(e=>e.outerHTML.slice(0,100))
+            clipped:elements("button,select,table,th,td,.cell,.version,code,.bits,.cost,output,.display,.log,.control,.runner-top,.lead,.message pre").filter(e=>e.scrollWidth>e.clientWidth+1&&e.clientWidth>0).map(e=>e.outerHTML.slice(0,100))
           };
         });
         assert.deepEqual(metrics,{overflow:0,small:[],clipped:[]},width+"px "+series+" "+JSON.stringify(metrics));
       }
       if([1440,820,390,320].includes(width))await shots(page,"review-"+width);
+      if(process.env.SHOTS&&[1440,390].includes(width))await page.locator("#inspection").screenshot({path:path.join(process.env.SHOTS,"pair-"+width+".png")});
     }
     console.log("All datasets fit from 320 to 1440 px including breakpoint pairs");
     await page.locator("#reset").click();
     assert.equal(await page.locator("#result").isVisible(),false);
     assert.equal(await page.locator("#series").inputValue(),"0");
     assert.equal(await page.locator("#iris").inputValue(),"9");
+    assert.equal(await page.locator("#messages").evaluate(e=>e.open),false);
     const mobile=await open(true);
     await mobile.locator('[data-choice="SWITCH"]').tap();
     assert.match(await mobile.locator("#comparison").innerText(),/minimizes/);
     await mobile.locator('[data-preset="four"]').tap();
     assert.match(await mobile.locator("#conclusion").innerText(),/KEEP/);
+    await mobile.locator("#next").tap();
+    assert.equal(await mobile.locator("#pair").inputValue(),"1");
     await shots(mobile,"touch");
     assert.deepEqual(issues,[]);
     console.log("Touch and reset passed, no browser errors or external requests. Chromium",browser.version());
