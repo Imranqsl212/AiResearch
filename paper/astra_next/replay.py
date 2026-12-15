@@ -122,6 +122,9 @@ def plans(verbose=False):
     child('planning_audit/verify.py','--check',script=True,verbose=verbose)
     child('recount_panel/recount.py','--plans-only',script=True,verbose=verbose)
     child('recount_transfer/recount.py','--plans-only',script=True,verbose=verbose)
+    child('defaults/analyze.py',script=True,verbose=verbose)
+    child('bridge.design',verbose=verbose)
+    child('bridge_audit/audit.py',script=True,verbose=verbose)
     for name in ('recount_aux','recount_other','recount_edges'):
         child(name,'--preflight',verbose=verbose)
     calibration(verbose)
@@ -183,6 +186,13 @@ def results(verbose=False):
     child('ticket_audit',verbose=verbose)
     child('consistency_other','--compare',ROOT/'consistency_other/results.json',verbose=verbose)
     child('query_value.study',verbose=verbose)
+    with tempfile.TemporaryDirectory() as tmp:
+        dest = Path(tmp)/'readout'
+        child('defaults/analyze.py','--sealed','--output',dest,script=True,verbose=verbose)
+        contents = lambda path: {p.name:p.read_bytes() for p in path.iterdir()}
+        check(contents(dest)==contents(ROOT/'defaults/readout'), 'matched defaults drift')
+    child('bridge.score',verbose=verbose)
+    child('bridge_audit/audit.py','--sealed',script=True,verbose=verbose)
     article(verbose)
 
 

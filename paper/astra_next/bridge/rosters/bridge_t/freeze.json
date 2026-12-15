@@ -1,0 +1,28 @@
+{
+  "count": 1824,
+  "design": {
+    "history_plan": "60a33d074e9d11bf05603f718fc299e1af28470636123e7c790214643ed31fc3",
+    "order": "350aa10dacc1431688685cb669fddc8a3095c21f0e9c66dcb4bcfc278d6e4876",
+    "start_before": "2026-12-16T04:25:00+00:00",
+    "stop_utc": "2026-12-16T06:35:00+00:00"
+  },
+  "frozen_utc": "2026-12-15T13:10:24.097780+00:00",
+  "manifest": "0edcdef34593eac1aa2be9c7d06c432dcf81945adca5eca2f27662c18f168ba0",
+  "maximum_output_tokens": 58368,
+  "model": "qwen3:4b-instruct-2507-q4_K_M",
+  "ollama": "0.35.0",
+  "plan_sha256": "fa1085d79910e4365361002b7c8b69bf2e428ed477331d52fb98bddb55e80a95",
+  "seed": 20261215,
+  "sources": {
+    "bridge/README.md": "6592804e5f654ac8a0fb72782d403ae2daca10d0c524552f07992c3516226ea6",
+    "bridge/design.py": "742170a43aba6e42ae43d75e88140673b58bb377474de24138878f07cd9718e7",
+    "bridge/run.py": "86d58fc2aab69d7dddcbed87dbf0ae6b669d257fc68263e34ccc2c920eec5fce",
+    "bridge/score.py": "f59fcc4e4587418d39f778b95d982794005a9d34e985924e7c866e7aa662181e",
+    "bridge/test_bridge.py": "88b6151834a8273ea7d1a2900c201097238adf9e1580bf75526d7d5d4ce714c5",
+    "collect.py": "4d3ebf8e0c346e3227dbeb38e53e062907d5d76bd2f6126be44ebf0a6d53fe73",
+    "interfaces.py": "7e2081bcda0d07b8d1291464060b3dd9c6ea6c80ff7e8d75659f9b2945b223a6",
+    "profiles.py": "3f9d63c37e0d2d672faa3c48ae2c8a4f4b6e373c769cf3283cdae0b079d69337",
+    "record.py": "ba5e0918649899e3969edfb4572336794ed0e5805337e113afc19c4137798146"
+  },
+  "wave": "bridge_t"
+}
