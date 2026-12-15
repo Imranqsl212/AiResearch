@@ -87,6 +87,23 @@ def stability():
     return table("V2 transitions on 128 pairs of identical prompts per setting. K keeps the installation and S switches it. The last column gives expected disagreements for independent pairing at the observed margins.",rows,"../astra/stat.json",pad=2.45)
 
 
+def incomplete():
+    a = load("anchors/results.json")["settings"]
+    rows = [["Setting","52 gaps","110 gaps","Preserve","Repair"]]
+    def pair(lo, hi):
+        return f"[{lo}, {hi}]".replace("-", "−")
+    for k,tag in zip(NAMES,LABELS):
+        d = a[k]
+        z = d["neutral"]["all"]
+        coverage = [pair(*d["sensitivity"][j]["follow"]) for j in (0,58)]
+        x,y = z["invert"], z["copy"]
+        check(x["follow"] == y["follow"] and x["correct"]-y["correct"] == 52,"anchor examples")
+        moves = [f'{x[field]:+d} / {y[field]:+d}'.replace("-", "−")
+                 for field in ("preserve_current","repair_current")]
+        rows.append([tag,*coverage,*moves])
+    return table("Holding each neutral display fixed. Brackets give sharp bounds on the producer contrast in counts per 128 slots. The last two columns give changes from C1 to C9 per 64 starts of each type, inverting / copying on the 52 unseen texts.",rows,"anchors/results.json",pad=2.2)
+
+
 def observed():
     summary = load("readout/panel.json")
     rows = [["Model","Raw","Map","Flags","Up","Down","Flat"]]
@@ -100,4 +117,5 @@ def observed():
 
 
 def tables():
-    return {"pairings":old(),"screen":screen(),"access":history(),"stability":stability(),"observed":observed()}
+    return {"pairings":old(),"screen":screen(),"access":history(),"stability":stability(),
+            "observed":observed(),"incomplete":incomplete()}

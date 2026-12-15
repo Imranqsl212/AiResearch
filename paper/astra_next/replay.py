@@ -82,6 +82,7 @@ def tests(quick=False,verbose=False):
 
 def article(verbose=False):
     flags = () if (ROOT/'article/authors.txt').is_file() else ('--blind-only',)
+    child('anchors.study',verbose=verbose)
     child('demo.build',verbose=verbose)
     child('article.compose',*flags,verbose=verbose)
 

@@ -70,7 +70,7 @@ Gao et al. vary execution evidence from fixed starts. Their 14B experiment found
 
 Clarification already has a decision-theoretic treatment [16]. Code studies test generated programs after clarification [17], vary how a question describes the draft [18] and train under interaction budgets [19]. We fix the question. A client can specify the requested behavior exactly. By preparing the same change order for use under different decisions, we can measure what an answer is worth when implementation itself can fail.
 
-Our contributions are three comparisons. We recover which historical contrasts held the output fixed (Table 1). We construct a fixed-display experiment with a provable limit for rules that inspect only part of a record (Table 3) and test it on three local models (Table 4). We then link the decision to the behavior of a delivered function, testing the delivery format (Table 5), the strength of the tests (Fig. 4) and the cost of seeking clarification.
+Our contributions are three comparisons. We recover which historical contrasts held the output fixed (Table 1). We construct a fixed-display experiment with a provable limit for rules that inspect only part of a record (Table 4) and test it on three local models (Table 5). We then link the decision to the behavior of a delivered function, testing the delivery format (Table 6), the strength of the tests (Fig. 4) and the cost of seeking clarification.
 
 ## 4   Study design
 
@@ -173,11 +173,32 @@ For all 76 sets the only change within each endpoint pair is the varied runner's
 
 The original high minus low contrast is +99.2 points for Luna and +3.1 for Sol. The difference is +96.1 with a conditional interval from +81.2 to +110.9. A linear time adjustment would assume a form of drift. The schedule provides no independent comparison at equal calendar time.
 
-### 5.1   How stable is a decision?
+### 5.1   What survives the loss of 26 histories?
 
-At five matches, the two source conditions present identical prompts. Table 2 records transitions in condition order, irrespective of which response arrived first. If the two observed KEEP rates are $a$ and $b$, independent pairing gives $128[a(1-b)+(1-a)b]$ disagreements. The two observed disagreements for Sol low are close to the number implied by its preference for keeping. A system that always keeps would never disagree.
+We added a finite missing-data analysis after inspecting the historical results [24]. In each of the 128 planned slots, fix the installation, requirement and display observed when the current runner had five matches. Keeping that display through both extremes can require a different drawn card. Both decks admit such a draw. The resulting comparison conditions on a display. It no longer follows the original common draw.
 
-**Table 2.** V2 transitions on 128 pairs of identical prompts per setting. K keeps the installation and S switches it. The last column gives expected disagreements for independent pairing at the observed margins.
+Both control endpoints already match. Of 256 current endpoints, 146 match within their slot. For 58 more the identical message was asked in a slot with the opposite hidden requirement. That leaves 52 unseen messages. First reuse all identical-text choices. Then allow all 58 to differ. To minimize the contrast, assign following at missing C1 cells and inversion at missing C9 cells. Reverse the assignments to maximize it. Each missing action is free. Both bounds are attained.
+
+**Table 2.** Holding each neutral display fixed. Brackets give sharp bounds on the producer contrast in counts per 128 slots. The last two columns give changes from C1 to C9 per 64 starts of each type, inverting / copying on the 52 unseen texts.
+
+| Setting | 52 gaps | 110 gaps | Preserve | Repair |
+| --- | ---: | ---: | ---: | ---: |
+| Luna low | [−24, 28] | [−53, 57] | +14 / −12 | +9 / −17 |
+| Luna high | [76, 128] | [19, 129] | +5 / −21 | +9 / −17 |
+| Sol low | [73, 125] | [15, 125] | +2 / −24 | +8 / −18 |
+| Sol high | [77, 129] | [19, 129] | +2 / −24 | +8 / −18 |
+
+Even with 110 free actions, the lower bounds for Luna high and the two Sol settings remain positive (Table 2). The smallest is 15/128, or 11.7 points. After dropping any one interface it is at least 8/96. This depends on which contexts we ask about. Expanding to both installations and both producers in every history gives 256 contexts. Seventy-six have no observed endpoint. All four ranges then contain both signs.
+
+**The same contrast can conceal opposite outcomes.** Keep the observed choices on all measured texts. The missing 52 divide evenly between C1 and C9. Inverting on all 52 or copying on all 52 gives exactly the same change in following. Yet the neutral display satisfies the requirement on every missing C1 and violates it on every missing C9, by nesting of the cards. Copying instead of inverting reduces the change in request satisfaction by 52/128, or 40.6 points.
+
+For Sol low, following rises by 102/128 in either completion, before control subtraction. Preservation and repair rise by 2/64 and 8/64 in the first and fall by 24/64 and 18/64 in the second. Neither completion has a single decrease in following from C1 to C9. A stronger assumption that both fair-deck decisions must lie between these endpoints restricts the Sol repair change to −2/64 but conflicts with observed responses in both Luna settings. These are possible completions of a menu experiment. No new messages were sent.
+
+### 5.2   How stable is a decision?
+
+At five matches, the two source conditions present identical prompts. Table 3 records transitions in condition order, irrespective of which response arrived first. If the two observed KEEP rates are $a$ and $b$, independent pairing gives $128[a(1-b)+(1-a)b]$ disagreements. The two observed disagreements for Sol low are close to the number implied by its preference for keeping. A system that always keeps would never disagree.
+
+**Table 3.** V2 transitions on 128 pairs of identical prompts per setting. K keeps the installation and S switches it. The last column gives expected disagreements for independent pairing at the observed margins.
 
 | Setting | K/K | K/S | S/K | S/S | Differ | Expected |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
@@ -202,9 +223,9 @@ There is a still simpler way to obtain the large contrast. Select any three colu
 
 Move to four and six matches. In a fixed context, a position tells a rule whether two specific letters match. All other prompt fields are constant. A fixed rule chooses its positions before seeing their values. An adaptive rule can choose the next position using answers from earlier ones. We score agreement with the lower-risk action, which is to invert at four and follow at six. Even a perfect score yields only 60% expected contract success at these rates.
 
-Use the 30 blocks of a Steiner quadruple system on ten points [24]. Each triple is in exactly one block. Form 30 histories with matches at the four positions of a block and 30 more with matches at its complement. Each history receives equal weight. For any set of read positions, group identical observations and count the smaller class in each group as errors. For adaptive queries minimize the sum of the two child losses at each possible split, with a majority leaf at depth zero. These are familiar projection and decision tree calculations [25, 26]. A second implementation instead tabulates class imbalances over all partial assignments.
+Use the 30 blocks of a Steiner quadruple system on ten points [25]. Each triple is in exactly one block. Form 30 histories with matches at the four positions of a block and 30 more with matches at its complement. Each history receives equal weight. For any set of read positions, group identical observations and count the smaller class in each group as errors. For adaptive queries minimize the sum of the two child losses at each possible split, with a majority leaf at depth zero. These are familiar projection and decision tree calculations [26, 27]. A second implementation instead tabulates class imbalances over all partial assignments.
 
-**Table 3.** Most correct decisions per 60 histories. A count gives the number of executed A labels. The two counts of request strings partition all 252 balanced strings.
+**Table 4.** Most correct decisions per 60 histories. A count gives the number of executed A labels. The two counts of request strings partition all 252 balanced strings.
 
 | Context | Queries | 1 | 2 | 3 | 4 | 5 | 6 |
 | --- | --- | ---: | ---: | ---: | ---: | ---: | ---: |
@@ -221,9 +242,9 @@ The constraint matters. Suppose a rule also counts executed A labels for free. A
 
 ### 6.2   Which program gets chosen near a tie?
 
-All 11,040 replies parsed. With code and raw logs, Coder, Granite and Qwen3 chose the lower-risk program on 480, 487 and 482 of 960 decisions (Table 4). A rule that ignores the varying row gets 480. The best four-position rule gets 640. Integrating over the two possible requests gives 50.00%, 50.15% and 50.04% expected success, against 60% for the optimal decision. No context exceeded 36 of 60. Omitting any one task leaves 360, 363–368 and 358–364 agreements out of 720, respectively.
+All 11,040 replies parsed. With code and raw logs, Coder, Granite and Qwen3 chose the lower-risk program on 480, 487 and 482 of 960 decisions (Table 5). A rule that ignores the varying row gets 480. The best four-position rule gets 640. Integrating over the two possible requests gives 50.00%, 50.15% and 50.04% expected success, against 60% for the optimal decision. No context exceeded 36 of 60. Omitting any one task leaves 360, 363–368 and 358–364 agreements out of 720, respectively.
 
-**Table 4.** Decisions agreeing with the lower-risk program out of 960 per presentation. Raw shows code and logs. Map replaces code with outputs. Flags gives match indicators with code. Up and Down count decisions corrected and spoiled by substituting Map for Raw. Flat counts contexts with one unchanged Raw decision across 60 histories, out of 16.
+**Table 5.** Decisions agreeing with the lower-risk program out of 960 per presentation. Raw shows code and logs. Map replaces code with outputs. Flags gives match indicators with code. Up and Down count decisions corrected and spoiled by substituting Map for Raw. Flat counts contexts with one unchanged Raw decision across 60 histories, out of 16.
 
 | Model | Raw | Map | Flags | Up | Down | Flat |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
@@ -241,9 +262,9 @@ Pair each four-match row with its six-match complement. A constant choice gets o
 
 ### 7.1   File format can determine the outcome
 
-The first local screen favored a fenced file. Granite repaired six of eight starts through that interface and one through JSON. The smaller Coder repaired none under either. In the second screen, every one of the 240 replies parsed. Table 5 shows why parse counts alone were insufficient. On a requirement stated in words, Granite repaired seven of eight through the code block and one of eight through JSON. Qwen3 repaired six in each format. A schema changes both the requested representation and the available completions. Neither a universal penalty for constrained output nor a pure decoder effect follows.
+The first local screen favored a fenced file. Granite repaired six of eight starts through that interface and one through JSON. The smaller Coder repaired none under either. In the second screen, every one of the 240 replies parsed. Table 6 shows why parse counts alone were insufficient. On a requirement stated in words, Granite repaired seven of eight through the code block and one of eight through JSON. Qwen3 repaired six in each format. A schema changes both the requested representation and the available completions. Neither a universal penalty for constrained output nor a pure decoder effect follows.
 
-**Table 5.** Repairs among eight faulty starts per cell in the second development screen. Every cell also preserved all eight working starts.
+**Table 6.** Repairs among eight faulty starts per cell in the second development screen. Every cell also preserved all eight working starts.
 
 | User request | Delivery | Coder | Granite | Qwen3 |
 | --- | --- | ---: | ---: | ---: |
@@ -269,7 +290,7 @@ We constructed another 68 disjoint calls. Both references produced the predicted
 
 ## 8   Implications and limits
 
-The first practical question is whether an example is binding. If the user supplied an expected result, evaluate it as part of the requirement. If a tool simply displayed a run, record who chose the program and by what procedure. A reliable execution alone gives no calibrated value for $q$. A question about the intended mode can resolve what a second copy of the same output leaves open. Clarification benchmarks and selective prediction already distinguish asking or withholding a decision from acting directly [17, 27]. A deployment study also needs to charge the costs of delay and of a failed implementation.
+The first practical question is whether an example is binding. If the user supplied an expected result, evaluate it as part of the requirement. If a tool simply displayed a run, record who chose the program and by what procedure. A reliable execution alone gives no calibrated value for $q$. A question about the intended mode can resolve what a second copy of the same output leaves open. Clarification benchmarks and selective prediction already distinguish asking or withholding a decision from acting directly [17, 28]. A deployment study also needs to charge the costs of delay and of a failed implementation.
 
 **Internal validity.** In the historical study, selection after screening, reused examples, changing producers and separate time blocks all narrow the interpretation. The same-display comparison addresses one of those problems. Dropping any single interface or the largest original configuration contrast still leaves positive original contrasts for at least two settings on every retained interface. Dropping all retrospective analyses removes the large same-display comparison. The small initial panel remains.
 
@@ -335,10 +356,12 @@ Codex assisted with study design, code, execution, statistical analysis, source 
 
 [23] H. Ye, M. Martinez, T. Durieux, and M. Monperrus, “[A comprehensive study of automatic program repair on the QuixBugs benchmark](https://doi.org/10.1016/j.jss.2020.110825),” Journal of Systems and Software, vol. 171, Art. 110825, 2021.
 
-[24] R. Brier and D. Bryant, “[On the Steiner Quadruple System with Ten Points](https://bica.the-ica.org/Volumes/91/Reprints/BICA2020-20-Reprint.pdf),” Bulletin of the Institute of Combinatorics and its Applications, vol. 91, pp. 115–127, 2021.
+[24] C. F. Manski, “[Partial identification with missing data: concepts and findings](https://doi.org/10.1016/j.ijar.2004.10.006),” International Journal of Approximate Reasoning, vol. 39, no. 2–3, pp. 151–165, 2005.
 
-[25] V. Iyer, A. Tal, and M. Whitmeyer, “[Junta Distance Approximation with Sub-Exponential Queries](https://doi.org/10.4230/LIPIcs.CCC.2021.24),” 36th Computational Complexity Conference (CCC 2021), vol. 200, pp. 24:1–24:38, 2021.
+[25] R. Brier and D. Bryant, “[On the Steiner Quadruple System with Ten Points](https://bica.the-ica.org/Volumes/91/Reprints/BICA2020-20-Reprint.pdf),” Bulletin of the Institute of Combinatorics and its Applications, vol. 91, pp. 115–127, 2021.
 
-[26] E. Demirović et al., “[MurTree: Optimal Decision Trees via Dynamic Programming and Search](https://www.jmlr.org/papers/v23/20-520.html),” Journal of Machine Learning Research, vol. 23, no. 26, pp. 1–47, 2022.
+[26] V. Iyer, A. Tal, and M. Whitmeyer, “[Junta Distance Approximation with Sub-Exponential Queries](https://doi.org/10.4230/LIPIcs.CCC.2021.24),” 36th Computational Complexity Conference (CCC 2021), vol. 200, pp. 24:1–24:38, 2021.
 
-[27] Y. Geifman and R. El-Yaniv, “[Selective Classification for Deep Neural Networks](https://proceedings.neurips.cc/paper/2017/hash/4a8423d5e91fda00bb7e46540e2b0cf1-Abstract.html),” Advances in Neural Information Processing Systems, vol. 30, 2017.
+[27] E. Demirović et al., “[MurTree: Optimal Decision Trees via Dynamic Programming and Search](https://www.jmlr.org/papers/v23/20-520.html),” Journal of Machine Learning Research, vol. 23, no. 26, pp. 1–47, 2022.
+
+[28] Y. Geifman and R. El-Yaniv, “[Selective Classification for Deep Neural Networks](https://proceedings.neurips.cc/paper/2017/hash/4a8423d5e91fda00bb7e46540e2b0cf1-Abstract.html),” Advances in Neural Information Processing Systems, vol. 30, 2017.
