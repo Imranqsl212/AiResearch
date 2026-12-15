@@ -136,6 +136,8 @@ def study(label,preview):
         top = rel.parts[0]
         if top in OMIT or (top=='output' and rel.parts[1]!='pdf'):
             continue
+        if top in ('bridge','reissue') and rel.parts[1]=='rosters' and rel.name=='events.jsonl':
+            continue
         if top=='runs' and len(rel.parts)>2 and rel.parts[2] not in (
                 'plan.jsonl.gz','freeze.json','events.jsonl.gz','seal.json'):
             raise ValueError('non-archival run file')
@@ -164,9 +166,12 @@ def study(label,preview):
     included['README.md'] = start.replace('@edition','blind' if blind else 'study').replace(
         '@flag',' --quick' if preview else '').encode()
     for key in rosters():
-        for member in ('plan.jsonl.gz','freeze.json') if preview else ('plan.jsonl.gz','freeze.json','events.jsonl.gz','seal.json'):
+        for member in ('plan.jsonl.gz','freeze.json'):
             check(FOLDER+'/runs/'+key+'/'+member in included, 'missing run artifact '+key+'/'+member)
     if not preview:
+        from ..disposition import required
+        for relative in required():
+            check(FOLDER+'/'+relative in included,'missing release evidence '+relative)
         check(FOLDER+'/output/pdf/supplement.pdf' in included,'missing supplement')
     audit(included,blind)
     included['SHA256SUMS'] = sums(included)

@@ -9,8 +9,7 @@ import sys
 import tempfile
 from time import monotonic
 
-from .record import ROOT, RUNS, check
-from .integrity.check import rosters
+from .record import ROOT, check
 
 BASE = ROOT.parents[1]
 PKG = "paper.astra_next"
@@ -199,13 +198,13 @@ def power(verbose=False):
 
 
 def results(verbose=False):
-    missing = [k for k in rosters() if not (RUNS/k/'seal.json').exists()]
-    check(not missing,'Incomplete receipt archive for '+', '.join(missing))
-    child('integrity.check','--sealed',verbose=verbose)
-    child('usage',verbose=verbose)
+    from .disposition import verify
+    states = verify()
+    print('Audited conditional studies',states,flush=True)
     calibration(verbose)
     panel(verbose)
-    reissued(verbose)
+    if states["reissue"] == "complete":
+        reissued(verbose)
     print('Program outcomes and auxiliary measurements',flush=True)
     for name,flags in [('transfer.grade',()),('transfer.score',()),('extra_checks.study',('transfer',)),
                        ('version_space.replay',('transfer',)),
@@ -214,8 +213,7 @@ def results(verbose=False):
                        ('deploy.study',('--tickets',)),('forecast.study',()),('priors.replay',()),
                        ('balanced_history.study',()),('shortcuts.study',('cycle',)),
                        ('js_transfer.grade',()),('js_transfer.score',()),('js_compat.score',()),
-                       ('crossed.score',()),
-                       ('module_scope.score',())]:
+                       ('crossed.score',())]:
         child(name,*flags,verbose=verbose)
     checks = [
         ('attribution.study',('--sealed',),'attribution/results.json'),
@@ -230,9 +228,11 @@ def results(verbose=False):
         content = child(name,*flags,script=name.endswith('.py'),verbose=verbose)
         check(json.loads(content)==json.loads((ROOT/output).read_bytes()),'independent replay drift '+name)
     ledger('recount_transfer/recount.py',(),'recount_transfer/counts.json','recount_transfer/ledger.jsonl.gz',verbose)
-    ledger('recount_edges',('--modules',),'recount_edges/modules.json','recount_edges/modules.jsonl.gz',verbose)
-    for study in ('transfer','modules'):
-        child('consistency_edit',study,'--check',ROOT/('consistency_edit/'+study+'.json'),verbose=verbose)
+    child('consistency_edit','transfer','--check',ROOT/'consistency_edit/transfer.json',verbose=verbose)
+    if states["modules"] == "complete":
+        child('module_scope.score',verbose=verbose)
+        ledger('recount_edges',('--modules',),'recount_edges/modules.json','recount_edges/modules.jsonl.gz',verbose)
+        child('consistency_edit','modules','--check',ROOT/'consistency_edit/modules.json',verbose=verbose)
     child('consistency_aux',verbose=verbose)
     child('ticket_audit',verbose=verbose)
     child('consistency_other','--compare',ROOT/'consistency_other/results.json',verbose=verbose)
@@ -244,8 +244,9 @@ def results(verbose=False):
         child('defaults/analyze.py','--sealed','--output',dest,script=True,verbose=verbose)
         contents = lambda path: {p.name:p.read_bytes() for p in path.iterdir()}
         check(contents(dest)==contents(ROOT/'defaults/readout'), 'matched defaults drift')
-    child('bridge.score',verbose=verbose)
-    child('bridge_audit/audit.py','--sealed',script=True,verbose=verbose)
+    if states["bridge"] == "complete":
+        child('bridge.score',verbose=verbose)
+        child('bridge_audit/audit.py','--sealed',script=True,verbose=verbose)
     article(verbose)
 
 
