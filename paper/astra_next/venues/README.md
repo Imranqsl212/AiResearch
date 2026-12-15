@@ -1,6 +1,6 @@
 # Journal choice for the study of code selection and editing
 
-15 December 2026 · [Policy checks and sources](SOURCES.md)
+16 December 2026 · [Policy checks and sources](SOURCES.md)
 
 **Primary — IEEE Transactions on Software Engineering (TSE).** When does the process that selected a truthful execution result justify changing working code? TSE readers can use the comparison between choosing an implementation and editing a function to assess what a coding benchmark measures. Report fixes and regressions separately. Limit inference to the ten Python functions, verified revisions, locally run open-weight models and histories studied. Repeated histories add observations within a function.
 
@@ -12,7 +12,7 @@ The comparison uses the study design only. The last column gives editorial judgm
 
 | Venue | Submission implications | Related work and fit |
 |---|---|---|
-| [IEEE TSE](SOURCES.md#ieee-tse-and-tdsc) | Named IEEE journal paper, separate supplements. Plan for at most 12 final pages to avoid overlength costs. Initial cap unresolved. | [Yu et al.](https://xing-hu.github.io/assets/papers/tse24fire.pdf) test code self-verification. [Della Porta et al.](https://www.computer.org/csdl/journal/ts/2026/11/11640876/2iECBwgzvuo) relate prompt properties to code quality. Hold visible code and output fixed when attributing a decision change to history. |
+| [IEEE TSE](SOURCES.md#ieee-tse-and-tdsc) | Named manuscript, separate supplements. No fixed regular-paper cap. Aim for at most 12 final pages. Journal-first requires a 200-word novelty statement. | [Yu et al.](https://xing-hu.github.io/assets/papers/tse24fire.pdf) test code self-verification. [Della Porta et al.](https://www.computer.org/csdl/journal/ts/2026/11/11640876/2iECBwgzvuo) relate prompt properties to code quality. Hold visible code and output fixed when attributing a decision change to history. |
 | [ACM TOSEM](SOURCES.md#acm-tosem-and-tops) | ACM-wide rules only. Confirm local format, review, artifacts and payment coverage. | [Zemín et al.](https://nmaguirre.github.io/assets/pdf/tosem2025.pdf) check test-accepted repairs against specifications. Show what source selection adds beyond test inadequacy. |
 | [TMLR](SOURCES.md#tmlr) | Double blind, TMLR LaTeX, justified length, public review after screening. | [Mozannar et al.](https://openreview.net/pdf?id=hGaWq5Buj7) compare benchmarks with programmer performance. Ask whether a model’s choices predict the behavior of its edited code. Human productivity remains unmeasured. |
 | [JMLR](SOURCES.md#jmlr) | JMLR LaTeX and cover letter. Scope excludes domain applications alone. | [PromptBench](https://www.jmlr.org/papers/v25/24-0023.html) offers a general evaluation toolkit. A convincing case would require a broadly validated ML method. |

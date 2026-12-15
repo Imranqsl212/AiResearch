@@ -1,10 +1,10 @@
 # Journal source log
 
-Checked 15 December 2026 for the [venue comparison](README.md). **Direct** means the page or paper opened. **Indexed** means the publisher's text was available through search. Indexed copies can lag updates. **Unresolved** means the accessible sources did not settle a question. Amounts are in US dollars. Taxes, discounts and institutional coverage can change the balance due.
+Checked 15 December 2026, with a direct TSE follow-up on 16 December 2026 (Bishkek), for the [venue comparison](README.md). **Direct** means the page or paper opened. **Indexed** means the publisher's text was available through search. Indexed copies can lag updates. **Unresolved** means the accessible sources did not settle a question. Amounts are in US dollars. Taxes, discounts and institutional coverage can change the balance due.
 
 ## IEEE TSE and TDSC
 
-**Indexed.** The [TSE call](https://www.computer.org/digital-library/journals/ts/cfp-ieee-transactions-on-software-engineering) covers software tools and encourages data sharing through IEEE DataPort. The [TDSC call](https://www.computer.org/digital-library/journals/tq/cfp-dependable-secure-computing) targets dependable and secure systems and offers Code Ocean. Both offer traditional and paid open access publication. The [Computer Society author guide](https://www.computer.org/publications/author-resources) supplies the shared rules below. The calls and guide failed to open directly.
+**Indexed.** The [TSE call](https://www.computer.org/digital-library/journals/ts/cfp-ieee-transactions-on-software-engineering) covers software tools and encourages data sharing through IEEE DataPort. The [TDSC call](https://www.computer.org/digital-library/journals/tq/cfp-dependable-secure-computing) targets dependable and secure systems and offers Code Ocean. Both offer traditional and paid open access publication. The calls were indexed. On 16 December the [Computer Society author guide](https://www.computer.org/publications/author-resources) opened in a browser via the journal's Author Guidelines link. The following shared rules are from that guide.
 
 | Decision | Check for a regular paper |
 |---|---|
@@ -18,7 +18,11 @@ Checked 15 December 2026 for the [venue comparison](README.md). **Direct** means
 
 **Direct.** Under [IEEE's AI policy](https://open.ieee.org/author-guidelines-for-artificial-intelligence-ai-generated-text/), identify systems that generated article content in the acknowledgments, with affected sections and extent of use, including figures and code. Document the models under evaluation separately in Methods.
 
-**Unresolved.** The selector and journal-specific submission instructions were unavailable. Verify the regular-paper submission limit, template version, permitted archive type and any additional code or data declaration. The 12-page charge threshold does not establish a submission cap. An indexed [January 2019 TSE editorial](https://ieeecs-media.computer.org/media/publications/tse/state_of_the_journal_2019.pdf#page=1) described unrestricted length then. The current cap remains unverified. No compulsory TSE repository deposit was established.
+**Direct, TSE only.** On 16 December the journal's [Author Information](https://www.computer.org/csdl/journal/ts/write-for-us/15090) page under Write for Us confirmed that regular papers have no hard page cap. Aim to keep core findings within 12 final double-column pages. Supplements must be separate and have no page limit. Online-only supplements are exempt from length fees. The [overlength policy](https://www.computer.org/csdl/journal/ts/write-for-us/201952) confirms the threshold and charge above. The journal's reference size is 7.875 by 10.75 inches at 9.5 pt with 11.5 pt leading. The local 10 pt IEEEtran draft provides a layout check only.
+
+**Track choice.** For [journal-first consideration](https://www.computer.org/csdl/journal/ts/write-for-us/15090) prepare a 200-word account of novelty. A modest extension of a conference article instead requires a statement identifying changes. A marked revision is encouraged for that route. Verify the complete publication record with the authors before selecting either. Retain the supplementary evidence. The regular journal-first route accommodates it. The short fast-lane condition excludes supplements. A 45-second pitch is encouraged and can be used publicly after acceptance. Author approval must include the clip.
+
+**Remaining checks.** [TSE's DataPort page](https://www.computer.org/csdl/journal/ts/write-for-us/201728) describes an upload option. No compulsory deposit was established. Confirm current template, permitted archive types, any additional code and data declarations and the author portal's required fields. The TDSC journal-specific length limit remains unresolved.
 
 ## TMLR
 
