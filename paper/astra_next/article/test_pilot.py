@@ -40,3 +40,30 @@ class Results(TestCase):
         a["by_profile"]["g"]["interfaces"]["edit"]["by_project"]["U01"]["raw"]["repair"] = 1
         with self.assertRaises(ValueError):
             summary(a)
+
+    def test_claims_and_missing(self):
+        from ..claims.register import Registry
+        from ..claims.replacements import edit_claims
+        from ..transfer.test_transfer import synthetic,policy
+        from ..transfer.score import score
+        good=score(synthetic(policy))
+        invalid=score(synthetic(lambda g:None,False))
+        series=dict(by_profile=dict(t=good,g=invalid))
+
+        def registry(data):
+            r=Registry()
+            r.data["transfer/results.json"]=data
+            edit_claims(r)
+            return r.items
+
+        items=registry(series)
+        self.assertIn("−",items["main_edit"]["scope"])
+        self.assertIn("-20.0",items["main_edit"]["claim"])
+        self.assertIn("+60.0",items["main_edit"]["claim"])
+        self.assertIn("repaired 40 of 40",items["confirmed_t"]["claim"])
+        self.assertIn("repaired 0 of 40",items["confirmed_g"]["claim"])
+        self.assertIn("0.0 points",items["alternate_edit"]["claim"])
+        self.assertEqual(len(items),8)
+        invalid["interfaces"]["edit"]["strict"]["raw"]["kept_mass"]=1
+        with self.assertRaisesRegex(ValueError,"fallback arithmetic"):
+            registry(series)
