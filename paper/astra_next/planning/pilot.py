@@ -11,6 +11,19 @@ ORGS = (("U02", "U06"),) + tuple((k,) for k in IDS if k not in ("U02", "U06"))
 ENDPOINTS = ("preservation", "repair")
 
 
+def _reachable():
+    # Row a, column b denotes a tenths kept and b tenths repaired. Each delivery
+    # may keep, repair or fail both. There are at most 100 repair tenths, so
+    # each 128-bit row is wide enough for all intermediate outcomes.
+    state = 1
+    for w in (1, 4, 5, 6, 9)*4:
+        state |= (state << (128*w)) | (state << (10-w))
+    return state
+
+
+RAW_SUPPORT = _reachable()
+
+
 def require(condition, reason):
     if not condition:
         raise ValueError(reason)
@@ -44,6 +57,9 @@ def _pair(record, rows, masked):
         require(all(a % 5 == 0 for a in amounts) and sum(amounts) <= mass, "impossible masked outcome")
     else:
         require(sum(amounts) <= 7*rows, "raw success exceeds perfect information use")
+        if rows == 20:
+            require((RAW_SUPPORT >> (128*amounts[0]+amounts[1])) & 1,
+                    "unattainable project masses for raw history")
     result = tuple(a / mass for a in amounts)
     _matches(record, result)
     return result

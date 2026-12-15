@@ -76,7 +76,7 @@ def markdown(result, digest):
         for msg in info["warnings"]:
             lines.extend(["**Caution**  " + msg, ""])
     lines += ["## Planning point and precision", "",
-              "The planning alternative improves preservation by five points with unchanged repair. "
+              "The planning alternative improves preservation by five points with unchanged repair. The test concerns positive preservation gain. This screen does not require the observed gain to reach five points or a lower bound to exceed five. "
               "A screen passes at the first listed size with a lower 95% Wilson limit of at least .80 "
               "for simulated joint power. The product column requires both t tests and both bounded products. "
               "The strict columns change the repair margin to 2.5 points. "

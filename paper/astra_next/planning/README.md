@@ -10,6 +10,10 @@ The t procedure first clears the power screen across all single-grid synthetic s
 
 The supplemental bounded-product requirement first clears the same power screen at 480 owners. That would mean 11,520 edit calls, up to 13,271,040 generated tokens and about 26–93 serial hours at the illustrative ordinary rates. With the tighter repair margin, the high-spread and nested-flip scenarios still miss the combined rule's power screen at 960 owners. No roster of 480 independent projects has been verified. These numbers show the cost of the assumptions and leave the actual study size open.
 
+**The 80% screen concerns detecting a positive gain.** The [independent design audit](../planning_audit/README.md) distinguishes this from requiring the point estimate or a lower confidence limit to exceed five points. With a true five-point gain, the high-spread model at 480 owners gives .90885 for detecting a positive gain while satisfying the repair condition and .47310 when also requiring a preservation estimate of at least five. At a true boundary of five points the chance of demonstrating a population gain strictly greater than five should be at most the test size under a valid procedure. Report absolute repair as well. A future registration must specify the target and choose a distinct planning alternative above any threshold to be demonstrated.
+
+Before collecting the 10-project pilot, a synthetic counterexample prompted a stronger integrity check on the summary reader. A retained mass of 100 tenths leaves no room for even one repaired tenth. Each project's raw pair must now belong to the exact set of 6,989 feasible integer pairs. Two implementations enumerate this support independently. The model prompts, scoring, weighting and simulations remain unchanged.
+
 ## Reproduce the calculations offline
 
 Run from the repository root with Python 3.11 or newer. Only the standard library is needed. The tests pass synthetic labels to the existing scoring arithmetic. The planner imports no grader, opens no journals and makes no service requests.

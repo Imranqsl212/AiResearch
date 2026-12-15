@@ -51,6 +51,16 @@ def synthetic_summary(constant=False):
 
 
 class PilotInput(unittest.TestCase):
+    def test_feasible_mass_lattice(self):
+        from ..planning_audit.verify import attainable_raw
+        states = attainable_raw()
+        self.assertEqual(len(states), 6989)
+        self.assertEqual(sum(1 << (128*k+r) for k,r in states),pilot.RAW_SUPPORT)
+        impossible = dict(rows=20,working_mass=100,faulty_mass=100,kept_mass=100,repaired_mass=1,
+                          preservation=1.,repair=.01,success=.505)
+        with self.assertRaisesRegex(ValueError,"unattainable project"):
+            pilot._pair(impossible,20,False)
+
     def test_transfer_score_contract(self):
         # Exercise the complete scorer on invented labels only. No grade bank,
         # assignment manifest, run log or submitted program is used.

@@ -118,6 +118,7 @@ def plans(verbose=False):
     child('lab_more','check',verbose=verbose)
     child('transpositions.study','--design',verbose=verbose)
     child('query_audit/verify.py',script=True,verbose=verbose)
+    child('planning_audit/verify.py','--check',script=True,verbose=verbose)
     child('recount_panel/recount.py','--plans-only',script=True,verbose=verbose)
     child('recount_transfer/recount.py','--plans-only',script=True,verbose=verbose)
     for name in ('recount_aux','recount_other','recount_edges'):
@@ -134,6 +135,17 @@ def panel(verbose=False):
     child('shortcuts.study','panel',verbose=verbose)
     child('transpositions.study',verbose=verbose)
     child('integrity.agreement',verbose=verbose)
+
+
+def power(verbose=False):
+    """Keep the synthetic design separate from its calibration on completed projects."""
+    child('planning.power','--check',verbose=verbose)
+    with tempfile.TemporaryDirectory() as tmp:
+        report,table = Path(tmp)/'sealed.json',Path(tmp)/'sealed.md'
+        child('planning.power','--pilot',ROOT/'transfer/results.json',
+              '--json',report,'--markdown',table,verbose=verbose)
+        for p in (report,table):
+            check(p.read_bytes()==(ROOT/'planning'/p.name).read_bytes(),'calibrated power '+p.name)
 
 
 def results(verbose=False):
@@ -206,8 +218,9 @@ def main():
             plans(v)
             child('proof_review.omissions',verbose=v)
             child('shortcuts.verify',verbose=v)
-            child('planning.power','--check',verbose=v)
         results(v)
+        if options.full:
+            power(v)
         message = 'Reproduced the study from sealed model and execution receipts.'
     manifest()
     print(message,flush=True)
