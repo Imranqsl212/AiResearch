@@ -138,6 +138,8 @@ def plans(verbose=False):
     for proof in ('witness','critical','middle','audit'):
         child('adaptive_once/'+proof+'.py',script=True,verbose=verbose)
     child('adaptive_verify/verify.py',script=True,verbose=verbose)
+    child('forecast_value.study',verbose=verbose)
+    child('price_audit/audit.py',script=True,verbose=verbose)
     child('challenge',verbose=verbose)
     child('challenge.witness',verbose=verbose)
     child('challenge_audit/audit.py',script=True,verbose=verbose)
@@ -234,7 +236,9 @@ def results(verbose=False):
                        ('version_space.replay',('transfer',)),
                        ('deploy.study',()),('clarify.score',()),('extra_checks.study',('clarify',)),
                        ('version_space.replay',('clarify',)),
-                       ('deploy.study',('--tickets',)),('forecast.study',()),('priors.replay',()),
+                       ('deploy.study',('--tickets',)),('forecast.study',()),
+                       ('forecast_value.study',('--sealed',)),('forecast_value.paired',()),
+                       ('priors.replay',()),
                        ('balanced_history.study',()),('shortcuts.study',('cycle',)),
                        ('js_transfer.grade',()),('js_transfer.score',()),('js_compat.score',()),
                        ('crossed.score',())]:

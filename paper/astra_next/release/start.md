@@ -20,7 +20,7 @@ The offline path needs no service account, network, package installation or mode
 
 ## Trace a claim
 
-Start with the [claim register](paper/astra_next/claims/README.md) for denominators, limits, commands and exact data keys.
+Use the [research guide](paper/astra_next/README.md) to choose an experiment or run a new model. Start with the [claim register](paper/astra_next/claims/README.md) for denominators, limits, commands and exact data keys.
 
 - [Table sources, captions and cells](paper/astra_next/article/index.json) identify tables by meaning. [Rendering instructions](paper/astra_next/article/README.md) cover the separate dependency stack.
 - [Request integrity](paper/astra_next/integrity/README.md) records the assignment totals and corruption tests. [Frozen budgets](paper/astra_next/usage/plans.md) distinguish planned counts from delivered results.
@@ -28,6 +28,7 @@ Start with the [claim register](paper/astra_next/claims/README.md) for denominat
 - [Choice](paper/astra_next/PANEL.md), [function replacement](paper/astra_next/transfer/README.md) and [one clarification](paper/astra_next/clarify/README.md) have separate protocols. The [location study](paper/astra_next/module_scope/README.md) is conditional. The [panel recount](paper/astra_next/recount_panel/README.md) and [transfer recount](paper/astra_next/recount_transfer/README.md) give independent implementations.
 - [Reference projects](paper/astra_next/upstream/README.md), [test selection](paper/astra_next/trees/README.md), [deliberately faulty implementations](paper/astra_next/suite_strength/README.md) and [attribution](paper/astra_next/distribution/README.md) describe the role of upstream material. Large source checkouts and weights are omitted.
 - [From a choice to a working file](paper/astra_next/lab_edit/README.md) gives a portable 96-assignment worked example and the full 2,160-assignment export for another model. The [choice](paper/astra_next/lab/README.md) and [clarification and forecast](paper/astra_next/lab_more/README.md) tools cover shorter studies. Use fresh working directories.
+- [Costs of acting on a forecast](paper/astra_next/forecast_value/README.md) include a counterexample and an independent calculation. A lower Brier score can raise the cost at a particular price.
 - [Limits on reading a log](paper/astra_next/depth_lab/README.md) compare fixed test sets. The [private sampling procedure](paper/astra_next/challenge/README.md) tests one revision on fresh histories. Both include local examples. The [coverage check](paper/astra_next/option_census/README.md) measures where an automatic edit is available.
 - [Two-reader review](paper/astra_next/human/README.md) and the [explicit option forms](paper/astra_next/option_review/README.md) are blank. [Economic model](paper/astra_next/decision/README.md), [future study planning](paper/astra_next/planning/README.md) and [related work](paper/astra_next/related/README.md) separate assumptions from observations.
 
