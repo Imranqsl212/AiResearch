@@ -1,0 +1,40 @@
+# Can a model find what to change?
+
+Local exploratory extension, 15 December 2026. Prepared during the separate history collection, before examining its response values or starting the ten-project transfer study. The two development screens, source modules and reference outcomes were known. The [earlier primary comparison](../transfer/README.md) stays fixed. This extension tests a boundary of that study. It is not a replication on new projects.
+
+## Two services and one routing rule
+
+A user describes a behavior without naming its implementation. A locator sees the full list of Python files under the installed package root, including subdirectories. It chooses one numbered file for inspection. An editor sees this list, an open **complete** module, the two possible requirements, the installation, the logs and a distinguishing example. There is no highlighted line, named function in the task description, alternative source, test output feedback or reference patch. The open file itself includes its original function names, imports, documentation and neighboring definitions. The editor must leave the program alone or replace one top-level function with a complete function of its own. Only the direct implementation may change. Wrong locations are rejected before any deployment. This is a scope restriction and may reject reasonable solutions elsewhere.
+
+Collect the correct-open-file editor response for every assigned context even if the locator misses. Evaluate two services separately and then replay a pipeline which dispatches the editor only on a correct location. On a miss it leaves the installation unchanged. Under the separate strict score a miss receives no credit. A correct selection reuses the assigned reply from the open-file service. The services are stateless. No output from one model call enters another. This identifies the cost of the routing rule for these actual deliveries. It cannot measure iterative navigation, arbitrary repository surgery, voluntary tool use or recovery after opening the wrong file.
+
+## Cases and inputs
+
+Use the twelve released revisions of the [ten Python projects](../upstream/README.md), whose full regular-file trees are pinned. For standalone colour the package is the module. A package under src includes the paths beneath src. Do not include external test directories, labels, revision IDs, unpublished instructions, accounts or workspace files. The task prompt never contains the checkout history. The location question offers the same paths in ascending and descending order, renumbering the choices. For a single-path package ask only once and report separately. The ten multiple-file revisions yield 20 scored choices per profile, including the two revisions each of Click and Pydantic. Report correct files in both orders, unchanged file choices in both orders, invalid decisions and the two trivial controls. A file is correct if it holds the tested implementation. The question contains only a natural-language behavior description and the paths. Its reuse across starts or logs gives no extra observations.
+
+The editor uses all projects whose complete modules fit 6,500 UTF-8 bytes for both installations in every source revision. This source budget leaves space for the directory, instructions and the original function delivery limit. The three eligible cases are Pydantic (94 and 97 paths, two released implementations), TextBlob (25 paths) and python-slugify (five paths). The latter two have alternate defaults. The largest actual prompt is 8,088 bytes. Byte counts alone cannot rule out token truncation. Check the model's reported input and output counts separately. Verify the [embedded paths and modules](source.json) against the pinned archives. Retain all [original notices](../upstream/notices/) and the [source and modification record](../upstream/provenance.json).
+
+## What would count against the simple interpretation?
+
+If the previously supplied location is immaterial, removing the isolated excerpt and opening the full module should leave explicit-request success intact. The focal comparison is the **number of successful repairs out of 12 explicit change requests** in the open module versus the same 12 excerpt assignments, separately for each profile. Count successful preservation on the other 12 too. Report delivery validity, function-name matches and joint behavioral grades. Whole modules, function anonymity, wording, prompt length and time all change here. A loss could reflect any of them. A file miss only affects an achievable repair when the open-file response would have provided one. An unproductive editor can show no routing penalty even when the locator fails.
+
+For each project cross both starts and both producers, fixed as in the transfer protocol. The seven presentations are Raw at one and nine matches, Posterior at one and nine, one Masked, and Confirmed at both binding replies. Preserve the same actual log columns, installation, prices, evidence, displayed input and output across the matched interfaces. The two Raw prompts differ only in eight interior executed letters per context. One Masked row integrates over equal weights on the two endpoints. Both give half the mass to each hidden requirement on average.
+
+Reuse [transfer grading](../transfer/grade.py) unchanged, including the admissible splice scope, isolated hidden inputs, explicit options, independent tests, selected tests on the actual source tree, and strict and guarded scores. Reuse the exact transfer grade for the excerpt comparison. For every arm show both path orders, which repeat the same editor evidence. Open responses, routed responses and the earlier excerpt are separate estimands. Report all rows, expected class masses in tenths, absolute preservation and repair, producer following and success. Detect matches in function name using the outer definition in a parsed single-function response, irrespective of admissibility. Report guarded transitions between delivered behaviors, including neither behavior. No population tests or independent counts across path orders.
+
+## Conditional collection
+
+One profile receives 22 location questions and 84 independent module-edit prompts. Two profiles, Qwen3 4B Instruct 2507 and Granite 4.0 Micro, require 212 local calls with an upper limit of 195,648 generated tokens. Each has a 4,096-token context. Location uses a constrained JSON object with 48 output tokens. Edits allow 1,152 tokens in open Markdown. At two to eight seconds per prompt plus 100–300 tokens per edit at 12–16 tokens per second this adds about 25–98 minutes serially. The upper decoding cap may take longer.
+
+Use the common seed and single loopback worker. Start only if the preceding assigned series including the source crossover have closed by 05:15 UTC on 16 December 2026. The first request must precede that bound. A fixed rotation assigns each profile first in two of four blocks, location and three projects. Shuffle the location tasks, project order, contexts and views with fixed seeds. Stop at roster completion or 07:00 UTC, independent of outcomes. No quality retries, parallel services or purchases. If the time reserve is absent, leave this as an unmeasured prepared protocol. On interruption, report coverage, withhold complete-case summaries and never treat an unsent response as a failed attempt.
+
+## Verification
+
+From the repository root, the first three commands need only a standard Python 3.11+ interpreter. Optionally append the flag --work with the cache directory from [tree acquisition](../trees/README.md) to the first command. The last command requires both closed module waves and archived joint grades. Running it with --execute-in and the tree cache on macOS opts in to isolated candidate execution once.
+
+~~~sh
+python3 -B -S -m paper.astra_next.module_scope.context
+python3 -B -S -m paper.astra_next.module_scope.plan
+python3 -B -S -m unittest paper.astra_next.module_scope.test_modules
+python3 -B -S -m paper.astra_next.module_scope.score
+~~~

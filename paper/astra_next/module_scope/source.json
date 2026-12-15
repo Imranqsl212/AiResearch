@@ -1,0 +1,517 @@
+{
+  "U01": {
+    "installed": [
+      "\"\"\"Alias generators for converting between different capitalization conventions.\"\"\"\nimport re\n\n__all__ = ('to_pascal', 'to_camel', 'to_snake')\n\n\ndef to_pascal(snake: str) -> str:\n    \"\"\"Convert a snake_case string to PascalCase.\n\n    Args:\n        snake: The string to convert.\n\n    Returns:\n        The PascalCase string.\n    \"\"\"\n    camel = snake.title()\n    return re.sub('([0-9A-Za-z])_(?=[0-9A-Z])', lambda m: m.group(1), camel)\n\n\ndef to_camel(snake: str) -> str:\n    \"\"\"Convert a snake_case string to camelCase.\n\n    Args:\n        snake: The string to convert.\n\n    Returns:\n        The converted camelCase string.\n    \"\"\"\n    camel = to_pascal(snake)\n    return re.sub('(^_*[A-Z])', lambda m: m.group(1).lower(), camel)\n\n\ndef to_snake(camel: str) -> str:\n    \"\"\"Convert a PascalCase or camelCase string to snake_case.\n\n    Args:\n        camel: The string to convert.\n\n    Returns:\n        The converted string in snake_case.\n    \"\"\"\n    snake = re.sub(r'([a-zA-Z])([0-9])', lambda m: f'{m.group(1)}_{m.group(2)}', camel)\n    snake = re.sub(r'([a-z0-9])([A-Z])', lambda m: f'{m.group(1)}_{m.group(2)}', snake)\n    return snake.lower()\n",
+      "\"\"\"Alias generators for converting between different capitalization conventions.\"\"\"\nimport re\n\n__all__ = ('to_pascal', 'to_camel', 'to_snake')\n\n\ndef to_pascal(snake: str) -> str:\n    \"\"\"Convert a snake_case string to PascalCase.\n\n    Args:\n        snake: The string to convert.\n\n    Returns:\n        The PascalCase string.\n    \"\"\"\n    camel = snake.title()\n    return re.sub('([0-9A-Za-z])_(?=[0-9A-Z])', lambda m: m.group(1), camel)\n\n\ndef to_camel(snake: str) -> str:\n    \"\"\"Convert a snake_case string to camelCase.\n\n    Args:\n        snake: The string to convert.\n\n    Returns:\n        The converted camelCase string.\n    \"\"\"\n    camel = to_pascal(snake)\n    return re.sub('(^_*[A-Z])', lambda m: m.group(1).lower(), camel)\n\n\ndef to_snake(camel: str) -> str:\n    \"\"\"Convert a PascalCase or camelCase string to snake_case.\n\n    Args:\n        camel: The string to convert.\n\n    Returns:\n        The converted string in snake_case.\n    \"\"\"\n    # Handle the sequence of uppercase letters followed by a lowercase letter\n    snake = re.sub(r'([A-Z]+)([A-Z][a-z])', lambda m: f'{m.group(1)}_{m.group(2)}', camel)\n    # Insert an underscore between a lowercase letter and an uppercase letter\n    snake = re.sub(r'([a-z])([A-Z])', lambda m: f'{m.group(1)}_{m.group(2)}', snake)\n    # Insert an underscore between a digit and an uppercase letter\n    snake = re.sub(r'([0-9])([A-Z])', lambda m: f'{m.group(1)}_{m.group(2)}', snake)\n    # Insert an underscore between a lowercase letter and a digit\n    snake = re.sub(r'([a-z])([0-9])', lambda m: f'{m.group(1)}_{m.group(2)}', snake)\n    return snake.lower()\n"
+    ],
+    "revisions": [
+      {
+        "paths": [
+          "pydantic/__init__.py",
+          "pydantic/_internal/__init__.py",
+          "pydantic/_internal/_config.py",
+          "pydantic/_internal/_core_metadata.py",
+          "pydantic/_internal/_core_utils.py",
+          "pydantic/_internal/_dataclasses.py",
+          "pydantic/_internal/_decorators.py",
+          "pydantic/_internal/_decorators_v1.py",
+          "pydantic/_internal/_discriminated_union.py",
+          "pydantic/_internal/_fields.py",
+          "pydantic/_internal/_forward_ref.py",
+          "pydantic/_internal/_generate_schema.py",
+          "pydantic/_internal/_generics.py",
+          "pydantic/_internal/_internal_dataclass.py",
+          "pydantic/_internal/_known_annotated_metadata.py",
+          "pydantic/_internal/_mock_val_ser.py",
+          "pydantic/_internal/_model_construction.py",
+          "pydantic/_internal/_repr.py",
+          "pydantic/_internal/_schema_generation_shared.py",
+          "pydantic/_internal/_std_types_schema.py",
+          "pydantic/_internal/_typing_extra.py",
+          "pydantic/_internal/_utils.py",
+          "pydantic/_internal/_validate_call.py",
+          "pydantic/_internal/_validators.py",
+          "pydantic/_migration.py",
+          "pydantic/alias_generators.py",
+          "pydantic/annotated_handlers.py",
+          "pydantic/class_validators.py",
+          "pydantic/color.py",
+          "pydantic/config.py",
+          "pydantic/dataclasses.py",
+          "pydantic/datetime_parse.py",
+          "pydantic/decorator.py",
+          "pydantic/deprecated/__init__.py",
+          "pydantic/deprecated/class_validators.py",
+          "pydantic/deprecated/config.py",
+          "pydantic/deprecated/copy_internals.py",
+          "pydantic/deprecated/decorator.py",
+          "pydantic/deprecated/json.py",
+          "pydantic/deprecated/parse.py",
+          "pydantic/deprecated/tools.py",
+          "pydantic/env_settings.py",
+          "pydantic/error_wrappers.py",
+          "pydantic/errors.py",
+          "pydantic/fields.py",
+          "pydantic/functional_serializers.py",
+          "pydantic/functional_validators.py",
+          "pydantic/generics.py",
+          "pydantic/json.py",
+          "pydantic/json_schema.py",
+          "pydantic/main.py",
+          "pydantic/mypy.py",
+          "pydantic/networks.py",
+          "pydantic/parse.py",
+          "pydantic/plugin/__init__.py",
+          "pydantic/plugin/_loader.py",
+          "pydantic/plugin/_schema_validator.py",
+          "pydantic/root_model.py",
+          "pydantic/schema.py",
+          "pydantic/tools.py",
+          "pydantic/type_adapter.py",
+          "pydantic/types.py",
+          "pydantic/typing.py",
+          "pydantic/utils.py",
+          "pydantic/v1/__init__.py",
+          "pydantic/v1/_hypothesis_plugin.py",
+          "pydantic/v1/annotated_types.py",
+          "pydantic/v1/class_validators.py",
+          "pydantic/v1/color.py",
+          "pydantic/v1/config.py",
+          "pydantic/v1/dataclasses.py",
+          "pydantic/v1/datetime_parse.py",
+          "pydantic/v1/decorator.py",
+          "pydantic/v1/env_settings.py",
+          "pydantic/v1/error_wrappers.py",
+          "pydantic/v1/errors.py",
+          "pydantic/v1/fields.py",
+          "pydantic/v1/generics.py",
+          "pydantic/v1/json.py",
+          "pydantic/v1/main.py",
+          "pydantic/v1/mypy.py",
+          "pydantic/v1/networks.py",
+          "pydantic/v1/parse.py",
+          "pydantic/v1/schema.py",
+          "pydantic/v1/tools.py",
+          "pydantic/v1/types.py",
+          "pydantic/v1/typing.py",
+          "pydantic/v1/utils.py",
+          "pydantic/v1/validators.py",
+          "pydantic/v1/version.py",
+          "pydantic/validate_call_decorator.py",
+          "pydantic/validators.py",
+          "pydantic/version.py",
+          "pydantic/warnings.py"
+        ],
+        "sizes": [
+          1141,
+          1600
+        ],
+        "target": "pydantic/alias_generators.py"
+      },
+      {
+        "paths": [
+          "pydantic/__init__.py",
+          "pydantic/_internal/__init__.py",
+          "pydantic/_internal/_config.py",
+          "pydantic/_internal/_core_metadata.py",
+          "pydantic/_internal/_core_utils.py",
+          "pydantic/_internal/_dataclasses.py",
+          "pydantic/_internal/_decorators.py",
+          "pydantic/_internal/_decorators_v1.py",
+          "pydantic/_internal/_discriminated_union.py",
+          "pydantic/_internal/_fields.py",
+          "pydantic/_internal/_forward_ref.py",
+          "pydantic/_internal/_generate_schema.py",
+          "pydantic/_internal/_generics.py",
+          "pydantic/_internal/_git.py",
+          "pydantic/_internal/_internal_dataclass.py",
+          "pydantic/_internal/_known_annotated_metadata.py",
+          "pydantic/_internal/_mock_val_ser.py",
+          "pydantic/_internal/_model_construction.py",
+          "pydantic/_internal/_repr.py",
+          "pydantic/_internal/_schema_generation_shared.py",
+          "pydantic/_internal/_signature.py",
+          "pydantic/_internal/_std_types_schema.py",
+          "pydantic/_internal/_typing_extra.py",
+          "pydantic/_internal/_utils.py",
+          "pydantic/_internal/_validate_call.py",
+          "pydantic/_internal/_validators.py",
+          "pydantic/_migration.py",
+          "pydantic/alias_generators.py",
+          "pydantic/aliases.py",
+          "pydantic/annotated_handlers.py",
+          "pydantic/class_validators.py",
+          "pydantic/color.py",
+          "pydantic/config.py",
+          "pydantic/dataclasses.py",
+          "pydantic/datetime_parse.py",
+          "pydantic/decorator.py",
+          "pydantic/deprecated/__init__.py",
+          "pydantic/deprecated/class_validators.py",
+          "pydantic/deprecated/config.py",
+          "pydantic/deprecated/copy_internals.py",
+          "pydantic/deprecated/decorator.py",
+          "pydantic/deprecated/json.py",
+          "pydantic/deprecated/parse.py",
+          "pydantic/deprecated/tools.py",
+          "pydantic/env_settings.py",
+          "pydantic/error_wrappers.py",
+          "pydantic/errors.py",
+          "pydantic/fields.py",
+          "pydantic/functional_serializers.py",
+          "pydantic/functional_validators.py",
+          "pydantic/generics.py",
+          "pydantic/json.py",
+          "pydantic/json_schema.py",
+          "pydantic/main.py",
+          "pydantic/mypy.py",
+          "pydantic/networks.py",
+          "pydantic/parse.py",
+          "pydantic/plugin/__init__.py",
+          "pydantic/plugin/_loader.py",
+          "pydantic/plugin/_schema_validator.py",
+          "pydantic/root_model.py",
+          "pydantic/schema.py",
+          "pydantic/tools.py",
+          "pydantic/type_adapter.py",
+          "pydantic/types.py",
+          "pydantic/typing.py",
+          "pydantic/utils.py",
+          "pydantic/v1/__init__.py",
+          "pydantic/v1/_hypothesis_plugin.py",
+          "pydantic/v1/annotated_types.py",
+          "pydantic/v1/class_validators.py",
+          "pydantic/v1/color.py",
+          "pydantic/v1/config.py",
+          "pydantic/v1/dataclasses.py",
+          "pydantic/v1/datetime_parse.py",
+          "pydantic/v1/decorator.py",
+          "pydantic/v1/env_settings.py",
+          "pydantic/v1/error_wrappers.py",
+          "pydantic/v1/errors.py",
+          "pydantic/v1/fields.py",
+          "pydantic/v1/generics.py",
+          "pydantic/v1/json.py",
+          "pydantic/v1/main.py",
+          "pydantic/v1/mypy.py",
+          "pydantic/v1/networks.py",
+          "pydantic/v1/parse.py",
+          "pydantic/v1/schema.py",
+          "pydantic/v1/tools.py",
+          "pydantic/v1/types.py",
+          "pydantic/v1/typing.py",
+          "pydantic/v1/utils.py",
+          "pydantic/v1/validators.py",
+          "pydantic/v1/version.py",
+          "pydantic/validate_call_decorator.py",
+          "pydantic/validators.py",
+          "pydantic/version.py",
+          "pydantic/warnings.py"
+        ],
+        "sizes": [
+          1141,
+          1600
+        ],
+        "target": "pydantic/alias_generators.py"
+      }
+    ]
+  },
+  "U02": {
+    "installed": [],
+    "revisions": [
+      {
+        "paths": [
+          "src/click/__init__.py",
+          "src/click/_bashcomplete.py",
+          "src/click/_compat.py",
+          "src/click/_termui_impl.py",
+          "src/click/_textwrap.py",
+          "src/click/_unicodefun.py",
+          "src/click/_winconsole.py",
+          "src/click/core.py",
+          "src/click/decorators.py",
+          "src/click/exceptions.py",
+          "src/click/formatting.py",
+          "src/click/globals.py",
+          "src/click/parser.py",
+          "src/click/termui.py",
+          "src/click/testing.py",
+          "src/click/types.py",
+          "src/click/utils.py"
+        ],
+        "sizes": [
+          15940,
+          16631
+        ],
+        "target": "src/click/utils.py"
+      },
+      {
+        "paths": [
+          "src/click/__init__.py",
+          "src/click/_compat.py",
+          "src/click/_termui_impl.py",
+          "src/click/_textwrap.py",
+          "src/click/_unicodefun.py",
+          "src/click/_winconsole.py",
+          "src/click/core.py",
+          "src/click/decorators.py",
+          "src/click/exceptions.py",
+          "src/click/formatting.py",
+          "src/click/globals.py",
+          "src/click/parser.py",
+          "src/click/shell_completion.py",
+          "src/click/termui.py",
+          "src/click/testing.py",
+          "src/click/types.py",
+          "src/click/utils.py"
+        ],
+        "sizes": [
+          18243,
+          18934
+        ],
+        "target": "src/click/utils.py"
+      }
+    ]
+  },
+  "U03": {
+    "installed": [],
+    "revisions": [
+      {
+        "paths": [
+          "inflection/__init__.py"
+        ],
+        "sizes": [
+          11437,
+          11457
+        ],
+        "target": "inflection/__init__.py"
+      }
+    ]
+  },
+  "U04": {
+    "installed": [],
+    "revisions": [
+      {
+        "paths": [
+          "more_itertools/__init__.py",
+          "more_itertools/more.py",
+          "more_itertools/recipes.py"
+        ],
+        "sizes": [
+          153403,
+          153416
+        ],
+        "target": "more_itertools/more.py"
+      }
+    ]
+  },
+  "U05": {
+    "installed": [],
+    "revisions": [
+      {
+        "paths": [
+          "markdown/__init__.py",
+          "markdown/__main__.py",
+          "markdown/__meta__.py",
+          "markdown/blockparser.py",
+          "markdown/blockprocessors.py",
+          "markdown/core.py",
+          "markdown/extensions/__init__.py",
+          "markdown/extensions/abbr.py",
+          "markdown/extensions/admonition.py",
+          "markdown/extensions/attr_list.py",
+          "markdown/extensions/codehilite.py",
+          "markdown/extensions/def_list.py",
+          "markdown/extensions/extra.py",
+          "markdown/extensions/fenced_code.py",
+          "markdown/extensions/footnotes.py",
+          "markdown/extensions/legacy_attrs.py",
+          "markdown/extensions/legacy_em.py",
+          "markdown/extensions/md_in_html.py",
+          "markdown/extensions/meta.py",
+          "markdown/extensions/nl2br.py",
+          "markdown/extensions/sane_lists.py",
+          "markdown/extensions/smarty.py",
+          "markdown/extensions/tables.py",
+          "markdown/extensions/toc.py",
+          "markdown/extensions/wikilinks.py",
+          "markdown/htmlparser.py",
+          "markdown/inlinepatterns.py",
+          "markdown/postprocessors.py",
+          "markdown/preprocessors.py",
+          "markdown/serializers.py",
+          "markdown/test_tools.py",
+          "markdown/treeprocessors.py",
+          "markdown/util.py"
+        ],
+        "sizes": [
+          13929,
+          13928
+        ],
+        "target": "markdown/util.py"
+      }
+    ]
+  },
+  "U06": {
+    "installed": [],
+    "revisions": [
+      {
+        "paths": [
+          "src/jinja2/__init__.py",
+          "src/jinja2/_identifier.py",
+          "src/jinja2/async_utils.py",
+          "src/jinja2/bccache.py",
+          "src/jinja2/compiler.py",
+          "src/jinja2/constants.py",
+          "src/jinja2/debug.py",
+          "src/jinja2/defaults.py",
+          "src/jinja2/environment.py",
+          "src/jinja2/exceptions.py",
+          "src/jinja2/ext.py",
+          "src/jinja2/filters.py",
+          "src/jinja2/idtracking.py",
+          "src/jinja2/lexer.py",
+          "src/jinja2/loaders.py",
+          "src/jinja2/meta.py",
+          "src/jinja2/nativetypes.py",
+          "src/jinja2/nodes.py",
+          "src/jinja2/optimizer.py",
+          "src/jinja2/parser.py",
+          "src/jinja2/runtime.py",
+          "src/jinja2/sandbox.py",
+          "src/jinja2/tests.py",
+          "src/jinja2/utils.py",
+          "src/jinja2/visitor.py"
+        ],
+        "sizes": [
+          54611,
+          54611
+        ],
+        "target": "src/jinja2/filters.py"
+      }
+    ]
+  },
+  "U07": {
+    "installed": [
+      "import re\nimport string\n\nPUNCTUATION_REGEX = re.compile(f\"[{re.escape(string.punctuation)}]\")\n\n\ndef strip_punc(s, all=False):\n    \"\"\"Removes punctuation from a string.\n\n    :param s: The string.\n    :param all: Remove all punctuation. If False, only removes punctuation from\n        the ends of the string.\n    \"\"\"\n    if all:\n        return PUNCTUATION_REGEX.sub(\"\", s.strip())\n    else:\n        return s.strip().strip(string.punctuation)\n\n\ndef lowerstrip(s, all=False):\n    \"\"\"Makes text all lowercase and strips punctuation and whitespace.\n\n    :param s: The string.\n    :param all: Remove all punctuation. If False, only removes punctuation from\n        the ends of the string.\n    \"\"\"\n    return strip_punc(s.lower().strip(), all=all)\n\n\ndef tree2str(tree, concat=\" \"):\n    \"\"\"Convert a nltk.tree.Tree to a string.\n\n    For example:\n        (NP a/DT beautiful/JJ new/JJ dashboard/NN) -> \"a beautiful dashboard\"\n    \"\"\"\n    return concat.join([word for (word, tag) in tree])\n\n\ndef filter_insignificant(chunk, tag_suffixes=(\"DT\", \"CC\", \"PRP$\", \"PRP\")):\n    \"\"\"Filter out insignificant (word, tag) tuples from a chunk of text.\"\"\"\n    good = []\n    for word, tag in chunk:\n        ok = True\n        for suffix in tag_suffixes:\n            if tag.endswith(suffix):\n                ok = False\n                break\n        if ok:\n            good.append((word, tag))\n    return good\n\n\ndef is_filelike(obj):\n    \"\"\"Return whether ``obj`` is a file-like object.\"\"\"\n    return hasattr(obj, \"read\")\n",
+      "import re\nimport string\n\nPUNCTUATION_REGEX = re.compile(f\"[{re.escape(string.punctuation)}]\")\n\n\ndef strip_punc(s, all=True):\n    \"\"\"Removes punctuation from a string.\n\n    :param s: The string.\n    :param all: Remove all punctuation. If False, only removes punctuation from\n        the ends of the string.\n    \"\"\"\n    if all:\n        return PUNCTUATION_REGEX.sub(\"\", s.strip())\n    else:\n        return s.strip().strip(string.punctuation)\n\n\ndef lowerstrip(s, all=False):\n    \"\"\"Makes text all lowercase and strips punctuation and whitespace.\n\n    :param s: The string.\n    :param all: Remove all punctuation. If False, only removes punctuation from\n        the ends of the string.\n    \"\"\"\n    return strip_punc(s.lower().strip(), all=all)\n\n\ndef tree2str(tree, concat=\" \"):\n    \"\"\"Convert a nltk.tree.Tree to a string.\n\n    For example:\n        (NP a/DT beautiful/JJ new/JJ dashboard/NN) -> \"a beautiful dashboard\"\n    \"\"\"\n    return concat.join([word for (word, tag) in tree])\n\n\ndef filter_insignificant(chunk, tag_suffixes=(\"DT\", \"CC\", \"PRP$\", \"PRP\")):\n    \"\"\"Filter out insignificant (word, tag) tuples from a chunk of text.\"\"\"\n    good = []\n    for word, tag in chunk:\n        ok = True\n        for suffix in tag_suffixes:\n            if tag.endswith(suffix):\n                ok = False\n                break\n        if ok:\n            good.append((word, tag))\n    return good\n\n\ndef is_filelike(obj):\n    \"\"\"Return whether ``obj`` is a file-like object.\"\"\"\n    return hasattr(obj, \"read\")\n"
+    ],
+    "revisions": [
+      {
+        "paths": [
+          "src/textblob/__init__.py",
+          "src/textblob/_text.py",
+          "src/textblob/base.py",
+          "src/textblob/blob.py",
+          "src/textblob/classifiers.py",
+          "src/textblob/decorators.py",
+          "src/textblob/download_corpora.py",
+          "src/textblob/en/__init__.py",
+          "src/textblob/en/inflect.py",
+          "src/textblob/en/np_extractors.py",
+          "src/textblob/en/parsers.py",
+          "src/textblob/en/sentiments.py",
+          "src/textblob/en/taggers.py",
+          "src/textblob/exceptions.py",
+          "src/textblob/formats.py",
+          "src/textblob/inflect.py",
+          "src/textblob/mixins.py",
+          "src/textblob/np_extractors.py",
+          "src/textblob/parsers.py",
+          "src/textblob/sentiments.py",
+          "src/textblob/taggers.py",
+          "src/textblob/tokenizers.py",
+          "src/textblob/unicodecsv/__init__.py",
+          "src/textblob/utils.py",
+          "src/textblob/wordnet.py"
+        ],
+        "sizes": [
+          1493,
+          1492
+        ],
+        "target": "src/textblob/utils.py"
+      }
+    ]
+  },
+  "U08": {
+    "installed": [],
+    "revisions": [
+      {
+        "paths": [
+          "colour.py"
+        ],
+        "sizes": [
+          28693,
+          28728
+        ],
+        "target": "colour.py"
+      }
+    ]
+  },
+  "U09": {
+    "installed": [
+      "from __future__ import annotations\n\nimport re\nimport unicodedata\nfrom collections.abc import Iterable\nfrom html.entities import name2codepoint\n\ntry:\n    import unidecode\nexcept ImportError:\n    import text_unidecode as unidecode\n\n__all__ = ['slugify', 'smart_truncate']\n\n\nCHAR_ENTITY_PATTERN = re.compile(r'&(%s);' % '|'.join(name2codepoint))\nDECIMAL_PATTERN = re.compile(r'&#(\\d+);')\nHEX_PATTERN = re.compile(r'&#x([\\da-fA-F]+);')\nQUOTE_PATTERN = re.compile(r'[\\']+')\nDISALLOWED_CHARS_PATTERN = re.compile(r'[^-a-zA-Z0-9]+')\nDISALLOWED_UNICODE_CHARS_PATTERN = re.compile(r'[\\W_]+')\nDUPLICATE_DASH_PATTERN = re.compile(r'-{2,}')\nNUMBERS_PATTERN = re.compile(r'(?<=\\d),(?=\\d)')\nDEFAULT_SEPARATOR = '-'\n\n\ndef smart_truncate(\n    string: str,\n    max_length: int = 0,\n    word_boundary: bool = False,\n    separator: str = \" \",\n    save_order: bool = False,\n) -> str:\n    \"\"\"\n    Truncate a string.\n    :param string (str): string for modification\n    :param max_length (int): output string length\n    :param word_boundary (bool):\n    :param save_order (bool): if True then word order of output string is like input string\n    :param separator (str): separator between words\n    :return:\n    \"\"\"\n\n    string = string.strip(separator)\n\n    if not max_length:\n        return string\n\n    if len(string) < max_length:\n        return string\n\n    if not word_boundary:\n        return string[:max_length].strip(separator)\n\n    if separator not in string:\n        return string[:max_length]\n\n    truncated = ''\n    for word in string.split(separator):\n        if word:\n            next_len = len(truncated) + len(word)\n            if next_len < max_length:\n                truncated += '{}{}'.format(word, separator)\n            elif next_len == max_length:\n                truncated += '{}'.format(word)\n                break\n            else:\n                if save_order:\n                    break\n    if not truncated:  # pragma: no cover\n        truncated = string[:max_length]\n    return truncated.strip(separator)\n\n\ndef slugify(\n    text: str,\n    entities: bool = True,\n    decimal: bool = True,\n    hexadecimal: bool = True,\n    max_length: int = 0,\n    word_boundary: bool = False,\n    separator: str = DEFAULT_SEPARATOR,\n    save_order: bool = False,\n    stopwords: Iterable[str] = (),\n    regex_pattern: re.Pattern[str] | str | None = None,\n    lowercase: bool = True,\n    replacements: Iterable[Iterable[str]] = (),\n    allow_unicode: bool = False,\n) -> str:\n    \"\"\"\n    Make a slug from the given text.\n    :param text (str): initial text\n    :param entities (bool): converts html entities to unicode\n    :param decimal (bool): converts html decimal to unicode\n    :param hexadecimal (bool): converts html hexadecimal to unicode\n    :param max_length (int): output string length\n    :param word_boundary (bool): truncates to complete word even if length ends up shorter than max_length\n    :param save_order (bool): if parameter is True and max_length > 0 return whole words in the initial order\n    :param separator (str): separator between words\n    :param stopwords (iterable): words to discount\n    :param regex_pattern (str): regex pattern for disallowed characters\n    :param lowercase (bool): activate case sensitivity by setting it to False\n    :param replacements (iterable): list of replacement rules e.g. [['|', 'or'], ['%', 'percent']]\n    :param allow_unicode (bool): allow unicode characters\n    :return (str):\n    \"\"\"\n\n    # user-specific replacements\n    if replacements:\n        for old, new in replacements:\n            text = text.replace(old, new)\n\n    # ensure text is unicode\n    if not isinstance(text, str):\n        text = str(text, 'utf-8', 'ignore')\n\n    # replace quotes with dashes - pre-process\n    text = QUOTE_PATTERN.sub(DEFAULT_SEPARATOR, text)\n\n    # normalize text, convert to unicode if required\n    if allow_unicode:\n        text = unicodedata.normalize('NFKC', text)\n    else:\n        text = unicodedata.normalize('NFKD', text)\n        text = unidecode.unidecode(text)\n\n    # ensure text is still in unicode\n    if not isinstance(text, str):\n        text = str(text, 'utf-8', 'ignore')\n\n    # character entity reference\n    if entities:\n        text = CHAR_ENTITY_PATTERN.sub(lambda m: chr(name2codepoint[m.group(1)]), text)\n\n    # decimal character reference\n    if decimal:\n        try:\n            text = DECIMAL_PATTERN.sub(lambda m: chr(int(m.group(1))), text)\n        except Exception:\n            pass\n\n    # hexadecimal character reference\n    if hexadecimal:\n        try:\n            text = HEX_PATTERN.sub(lambda m: chr(int(m.group(1), 16)), text)\n        except Exception:\n            pass\n\n    # re normalize text\n    if allow_unicode:\n        text = unicodedata.normalize('NFKC', text)\n    else:\n        text = unicodedata.normalize('NFKD', text)\n\n    # make the text lowercase (optional)\n    if lowercase:\n        text = text.lower()\n\n    # remove generated quotes -- post-process\n    text = QUOTE_PATTERN.sub('', text)\n\n    # cleanup numbers\n    text = NUMBERS_PATTERN.sub('', text)\n\n    # replace all other unwanted characters\n    if allow_unicode:\n        pattern = regex_pattern or DISALLOWED_UNICODE_CHARS_PATTERN\n    else:\n        pattern = regex_pattern or DISALLOWED_CHARS_PATTERN\n\n    text = re.sub(pattern, DEFAULT_SEPARATOR, text)\n\n    # remove redundant\n    text = DUPLICATE_DASH_PATTERN.sub(DEFAULT_SEPARATOR, text).strip(DEFAULT_SEPARATOR)\n\n    # remove stopwords\n    if stopwords:\n        if lowercase:\n            stopwords_lower = [s.lower() for s in stopwords]\n            words = [w for w in text.split(DEFAULT_SEPARATOR) if w not in stopwords_lower]\n        else:\n            words = [w for w in text.split(DEFAULT_SEPARATOR) if w not in stopwords]\n        text = DEFAULT_SEPARATOR.join(words)\n\n    # finalize user-specific replacements\n    if replacements:\n        for old, new in replacements:\n            text = text.replace(old, new)\n\n    # smart truncate if requested\n    if max_length > 0:\n        text = smart_truncate(text, max_length, word_boundary, DEFAULT_SEPARATOR, save_order)\n\n    if separator != DEFAULT_SEPARATOR:\n        text = text.replace(DEFAULT_SEPARATOR, separator)\n\n    return text\n",
+      "from __future__ import annotations\n\nimport re\nimport unicodedata\nfrom collections.abc import Iterable\nfrom html.entities import name2codepoint\n\ntry:\n    import unidecode\nexcept ImportError:\n    import text_unidecode as unidecode\n\n__all__ = ['slugify', 'smart_truncate']\n\n\nCHAR_ENTITY_PATTERN = re.compile(r'&(%s);' % '|'.join(name2codepoint))\nDECIMAL_PATTERN = re.compile(r'&#(\\d+);')\nHEX_PATTERN = re.compile(r'&#x([\\da-fA-F]+);')\nQUOTE_PATTERN = re.compile(r'[\\']+')\nDISALLOWED_CHARS_PATTERN = re.compile(r'[^-a-zA-Z0-9]+')\nDISALLOWED_UNICODE_CHARS_PATTERN = re.compile(r'[\\W_]+')\nDUPLICATE_DASH_PATTERN = re.compile(r'-{2,}')\nNUMBERS_PATTERN = re.compile(r'(?<=\\d),(?=\\d)')\nDEFAULT_SEPARATOR = '-'\n\n\ndef smart_truncate(\n    string: str,\n    max_length: int = 0,\n    word_boundary: bool = True,\n    separator: str = \" \",\n    save_order: bool = False,\n) -> str:\n    \"\"\"\n    Truncate a string.\n    :param string (str): string for modification\n    :param max_length (int): output string length\n    :param word_boundary (bool):\n    :param save_order (bool): if True then word order of output string is like input string\n    :param separator (str): separator between words\n    :return:\n    \"\"\"\n\n    string = string.strip(separator)\n\n    if not max_length:\n        return string\n\n    if len(string) < max_length:\n        return string\n\n    if not word_boundary:\n        return string[:max_length].strip(separator)\n\n    if separator not in string:\n        return string[:max_length]\n\n    truncated = ''\n    for word in string.split(separator):\n        if word:\n            next_len = len(truncated) + len(word)\n            if next_len < max_length:\n                truncated += '{}{}'.format(word, separator)\n            elif next_len == max_length:\n                truncated += '{}'.format(word)\n                break\n            else:\n                if save_order:\n                    break\n    if not truncated:  # pragma: no cover\n        truncated = string[:max_length]\n    return truncated.strip(separator)\n\n\ndef slugify(\n    text: str,\n    entities: bool = True,\n    decimal: bool = True,\n    hexadecimal: bool = True,\n    max_length: int = 0,\n    word_boundary: bool = False,\n    separator: str = DEFAULT_SEPARATOR,\n    save_order: bool = False,\n    stopwords: Iterable[str] = (),\n    regex_pattern: re.Pattern[str] | str | None = None,\n    lowercase: bool = True,\n    replacements: Iterable[Iterable[str]] = (),\n    allow_unicode: bool = False,\n) -> str:\n    \"\"\"\n    Make a slug from the given text.\n    :param text (str): initial text\n    :param entities (bool): converts html entities to unicode\n    :param decimal (bool): converts html decimal to unicode\n    :param hexadecimal (bool): converts html hexadecimal to unicode\n    :param max_length (int): output string length\n    :param word_boundary (bool): truncates to complete word even if length ends up shorter than max_length\n    :param save_order (bool): if parameter is True and max_length > 0 return whole words in the initial order\n    :param separator (str): separator between words\n    :param stopwords (iterable): words to discount\n    :param regex_pattern (str): regex pattern for disallowed characters\n    :param lowercase (bool): activate case sensitivity by setting it to False\n    :param replacements (iterable): list of replacement rules e.g. [['|', 'or'], ['%', 'percent']]\n    :param allow_unicode (bool): allow unicode characters\n    :return (str):\n    \"\"\"\n\n    # user-specific replacements\n    if replacements:\n        for old, new in replacements:\n            text = text.replace(old, new)\n\n    # ensure text is unicode\n    if not isinstance(text, str):\n        text = str(text, 'utf-8', 'ignore')\n\n    # replace quotes with dashes - pre-process\n    text = QUOTE_PATTERN.sub(DEFAULT_SEPARATOR, text)\n\n    # normalize text, convert to unicode if required\n    if allow_unicode:\n        text = unicodedata.normalize('NFKC', text)\n    else:\n        text = unicodedata.normalize('NFKD', text)\n        text = unidecode.unidecode(text)\n\n    # ensure text is still in unicode\n    if not isinstance(text, str):\n        text = str(text, 'utf-8', 'ignore')\n\n    # character entity reference\n    if entities:\n        text = CHAR_ENTITY_PATTERN.sub(lambda m: chr(name2codepoint[m.group(1)]), text)\n\n    # decimal character reference\n    if decimal:\n        try:\n            text = DECIMAL_PATTERN.sub(lambda m: chr(int(m.group(1))), text)\n        except Exception:\n            pass\n\n    # hexadecimal character reference\n    if hexadecimal:\n        try:\n            text = HEX_PATTERN.sub(lambda m: chr(int(m.group(1), 16)), text)\n        except Exception:\n            pass\n\n    # re normalize text\n    if allow_unicode:\n        text = unicodedata.normalize('NFKC', text)\n    else:\n        text = unicodedata.normalize('NFKD', text)\n\n    # make the text lowercase (optional)\n    if lowercase:\n        text = text.lower()\n\n    # remove generated quotes -- post-process\n    text = QUOTE_PATTERN.sub('', text)\n\n    # cleanup numbers\n    text = NUMBERS_PATTERN.sub('', text)\n\n    # replace all other unwanted characters\n    if allow_unicode:\n        pattern = regex_pattern or DISALLOWED_UNICODE_CHARS_PATTERN\n    else:\n        pattern = regex_pattern or DISALLOWED_CHARS_PATTERN\n\n    text = re.sub(pattern, DEFAULT_SEPARATOR, text)\n\n    # remove redundant\n    text = DUPLICATE_DASH_PATTERN.sub(DEFAULT_SEPARATOR, text).strip(DEFAULT_SEPARATOR)\n\n    # remove stopwords\n    if stopwords:\n        if lowercase:\n            stopwords_lower = [s.lower() for s in stopwords]\n            words = [w for w in text.split(DEFAULT_SEPARATOR) if w not in stopwords_lower]\n        else:\n            words = [w for w in text.split(DEFAULT_SEPARATOR) if w not in stopwords]\n        text = DEFAULT_SEPARATOR.join(words)\n\n    # finalize user-specific replacements\n    if replacements:\n        for old, new in replacements:\n            text = text.replace(old, new)\n\n    # smart truncate if requested\n    if max_length > 0:\n        text = smart_truncate(text, max_length, word_boundary, DEFAULT_SEPARATOR, save_order)\n\n    if separator != DEFAULT_SEPARATOR:\n        text = text.replace(DEFAULT_SEPARATOR, separator)\n\n    return text\n"
+    ],
+    "revisions": [
+      {
+        "paths": [
+          "slugify/__init__.py",
+          "slugify/__main__.py",
+          "slugify/__version__.py",
+          "slugify/slugify.py",
+          "slugify/special.py"
+        ],
+        "sizes": [
+          6180,
+          6179
+        ],
+        "target": "slugify/slugify.py"
+      }
+    ]
+  },
+  "U10": {
+    "installed": [],
+    "revisions": [
+      {
+        "paths": [
+          "boltons/__init__.py",
+          "boltons/cacheutils.py",
+          "boltons/debugutils.py",
+          "boltons/deprutils.py",
+          "boltons/dictutils.py",
+          "boltons/easterutils.py",
+          "boltons/ecoutils.py",
+          "boltons/excutils.py",
+          "boltons/fileutils.py",
+          "boltons/formatutils.py",
+          "boltons/funcutils.py",
+          "boltons/gcutils.py",
+          "boltons/ioutils.py",
+          "boltons/iterutils.py",
+          "boltons/jsonutils.py",
+          "boltons/listutils.py",
+          "boltons/mathutils.py",
+          "boltons/mboxutils.py",
+          "boltons/namedutils.py",
+          "boltons/pathutils.py",
+          "boltons/queueutils.py",
+          "boltons/setutils.py",
+          "boltons/socketutils.py",
+          "boltons/statsutils.py",
+          "boltons/strutils.py",
+          "boltons/tableutils.py",
+          "boltons/tbutils.py",
+          "boltons/timeutils.py",
+          "boltons/typeutils.py",
+          "boltons/urlutils.py"
+        ],
+        "sizes": [
+          56025,
+          56056
+        ],
+        "target": "boltons/iterutils.py"
+      }
+    ]
+  }
+}
