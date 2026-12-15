@@ -45,13 +45,14 @@ python3 -I -B -S paper/astra_next/recount_transfer/recount.py --plans-only
 ```
 
 After both waves are sealed and `transfer/executions.json.gz` exists, run the
-full recount. Output paths must be new. Omitting both output options prints
+full recount. To also check the [article table](../table_check/README.md), use `python3 -I -B -S paper/astra_next/table_check/verify.py` instead. For a separate recount, output paths must be new. Omitting both output options prints
 the full summary as JSON.
 
 ```sh
+WORK=$(mktemp -d)
 python3 -I -B -S paper/astra_next/recount_transfer/recount.py \
-  --output paper/astra_next/recount_transfer/counts.json \
-  --ledger paper/astra_next/recount_transfer/ledger.jsonl.gz
+  --output "$WORK/counts.json" \
+  --ledger "$WORK/ledger.jsonl.gz"
 ```
 
 ## What the checks establish

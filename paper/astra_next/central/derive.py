@@ -104,19 +104,23 @@ def exercise(raw):
         check(a==run("__main__.py") and b"4,320" in a,"archive differs from extraction")
 
 
-def emit(write=False):
+def emit(write=False, output=None):
     raw = build()
     exercise(raw)
-    if write:
-        FILE.parent.mkdir(parents=True,exist_ok=True)
-        create(FILE,raw)
     if FILE.exists():
         check(FILE.read_bytes()==raw,"different minimal archive")
-    print(FILE.name,len(raw),sha256(raw).hexdigest())
+    target = output if output is not None else FILE
+    if write or output is not None:
+        target.parent.mkdir(parents=True,exist_ok=True)
+        create(target,raw)
+        check(target.read_bytes()==raw,"different archive after write")
+    print(target.name,len(raw),sha256(raw).hexdigest())
 
 
 if __name__=="__main__":
     p = argparse.ArgumentParser(description=__doc__)
-    p.add_argument("--write",action="store_true")
+    location = p.add_mutually_exclusive_group()
+    location.add_argument("--write",action="store_true",help="Create the release archive in the checkout")
+    location.add_argument("--output",type=Path,help="Create a new archive at a separate path")
     args = p.parse_args()
-    emit(args.write)
+    emit(args.write,args.output)

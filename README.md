@@ -16,7 +16,17 @@ With Python 3.11 or newer, run the short, offline check from the checkout root.
 python3 -B -S -m paper.astra_next.replay --quick
 ~~~
 
-The quick check exercises the response controls and regenerates the manuscript data in memory. To reproduce the central Python table alone, download the [small ZIP](paper/astra_next/output/replication/table.zip) and run `python3 -I -B -S table.zip --all --projects` from its folder. This checks arithmetic on 4,320 grades. The [full replay](paper/astra_next/README.md#offline-checks) also verifies the recorded responses and test outcomes. Both paths work without accounts or model access.
+The quick check exercises the controls and regenerates the manuscript data in memory. To reconstruct the main Python table directly from the 4,320 responses and their saved test records, run the [independent reader](paper/astra_next/table_check/README.md).
+
+~~~sh
+python3 -I -B -S paper/astra_next/table_check/verify.py
+~~~
+
+For arithmetic on the grades alone, download the [small ZIP](paper/astra_next/output/replication/table.zip) and run `python3 -I -B -S table.zip --all --projects` from its folder. The [full replay](paper/astra_next/README.md#offline-checks) covers the other experiments as well. All three checks work without accounts or model access.
+
+## When does a question pay for itself?
+
+A selector could ask a simulated client for 20 points. A reply arrived in time with probability 0.8. An error cost 100. We compared paying for the answer with placing the same expected number of change orders independently of the actual client. With perfect execution the paid policy saved 6.976 points per decision for Qwen3 and 7.764 for Granite. Using the actual files it cost 11.856 and 14.624 points extra. Each estimate covers 200 decisions per profile and reuses 20 change tickets. The [calculation](paper/astra_next/fee_value/README.md) is exploratory. It does not price a real person's time.
 
 ## What happens between the request and the code?
 

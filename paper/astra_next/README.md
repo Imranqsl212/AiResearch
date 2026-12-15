@@ -14,7 +14,11 @@ From the repository root or a clean extracted review copy with Python 3.11 or ne
 python3 -B -S -m paper.astra_next.replay --quick
 ~~~
 
-This checks the two interface screens and regenerates the article and supplement content in memory. It opens no network connection and launches no model. It does not replay every recorded decision.
+This checks the two interface screens and regenerates the article and supplement content in memory. It opens no network connection and launches no model. To reconstruct the six rows of the delivery table from 4,320 responses and their saved test records, use the [independent reader](table_check/README.md).
+
+~~~sh
+python3 -I -B -S paper/astra_next/table_check/verify.py
+~~~
 
 ## Choose a route
 

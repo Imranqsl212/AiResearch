@@ -1,10 +1,16 @@
 """Use all 4,320 synthetic positions. No prompt, model answer or test receipt."""
 from io import BytesIO
 from itertools import product
+from pathlib import Path
+from tempfile import TemporaryDirectory
 from unittest import TestCase
+from unittest.mock import patch
+from contextlib import redirect_stdout
+from io import StringIO
 from zipfile import ZipFile
 
 from . import reader as r
+from . import derive
 from .derive import pack,exercise
 
 
@@ -21,6 +27,17 @@ def example():
 
 
 class Miniature(TestCase):
+    def test_separate_output(self):
+        data = pack(r.write_csv([r.HEAD,*example()]))
+        with TemporaryDirectory() as folder, patch.object(derive, "build", return_value=data), \
+                patch.object(derive, "FILE", Path(folder)/"built/table.zip"), redirect_stdout(StringIO()):
+            dest = Path(folder)/"elsewhere/grades.zip"
+            derive.emit(output=dest)
+            self.assertEqual(dest.read_bytes(),data)
+            self.assertFalse(derive.FILE.parent.exists())
+            with self.assertRaises(FileExistsError):
+                derive.emit(output=dest)
+
     def test_all(self):
         data = r.write_csv([r.HEAD,*example()])
         raw = pack(data)

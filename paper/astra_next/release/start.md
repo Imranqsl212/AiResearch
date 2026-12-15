@@ -18,6 +18,16 @@ python3 -B -S -m paper.astra_next.replay@flag
 
 The offline path needs no service account, network, package installation or model. It reads saved execution records for model submissions. For a brief check use --quick. For design certificates use --design. To exercise all regression tests use --tests. Extra historical replay and simulation are available in a complete copy with --full. Leave the distributed copy intact and write any new results elsewhere. The files prevent unnoticed changes only in conjunction with a trusted external digest. They do not authenticate a model provider or an independent registration date.
 
+## Reconstruct the delivery table alone
+
+In a complete edition run
+
+~~~sh
+python3 -I -B -S paper/astra_next/table_check/verify.py
+~~~
+
+The [independent reader](paper/astra_next/table_check/README.md) reconstructs 4,320 assignments from responses and saved execution receipts, calculates six rows and compares every cell with the article index, anonymous Markdown and LaTeX. It uses a temporary folder and leaves the distributed copy intact. It never executes a model's code.
+
 ## Trace a claim
 
 The [full collection index](paper/astra_next/disposition/series.md) explains which results require both profiles to close. The [trace calculator](paper/astra_next/observability/README.md) covers executions that leave the program unidentified. The [tag experiment](paper/astra_next/identity/README.md) alters only one character in each matched pair.

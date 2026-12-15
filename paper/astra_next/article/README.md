@@ -8,30 +8,31 @@ The reference list draws on the [earlier study](../../astra/related/sources.bib)
 
 ### Reproduce table cells without TeX
 
-From the checkout or private review root with Python 3.11 or later, use
+From the checkout or private review root with Python 3.11 or later, verify the delivery table directly from responses and saved execution receipts. Then check the anonymous exports. Both commands leave the archive intact.
 
 ~~~sh
-python3 -B -S -m paper.astra_next.article.compose
+python3 -I -B -S paper/astra_next/table_check/verify.py
+python3 -B -S -m paper.astra_next.article.compose --blind-only
 ~~~
 
-Add `--write` to regenerate text outputs. This command uses the saved numerical products. Their separate receipt replays validate those products. The composition check fails if a reference is missing or unused, or a generated Markdown, LaTeX, bibliography or table record differs.
+The second command uses saved numerical products. Omit `--blind-only` in the named edition to check both versions. In a working checkout add `--write` to the second command to regenerate text outputs. Their separate receipt replays validate those products. The composition check fails if a reference is missing or unused, or a generated Markdown, LaTeX, bibliography or table record differs.
 
 ### Typesetting
 
 The reference render used Python 3.12, the pinned packages in the earlier [requirements](../../astra/requirements.txt), ReportLab for vector figures, Tectonic 0.16.9, IEEEtran 1.8b in Computer Society journal mode and a fixed creation epoch. This is a working draft. Check the publisher's current template and rules before submission. Distribution of the embedded chart font is subject to the [Vera notice](VERA-NOTICE.txt).
 
 ~~~sh
-python -B -m paper.astra_next.article.figures
-python -B -m paper.astra_next.article.build
+python -B -m paper.astra_next.article.figures --check
+python -B -m paper.astra_next.article.build --blind-only
 ~~~
 
-The second command validates both delivered PDFs without invoking TeX. It checks the PDF byline, embedded fonts, external reference links and the actual table cells extracted from each page. The [chart check](vector.py) compares each displayed vector program byte for byte with the corresponding artwork and requires it to appear once, unclipped at the expected width, on its caption page. Figure type must be at least eight points at the rendered scale. Run figures with --check to regenerate the PDFs and PNGs privately and compare their bytes. This check requires the reference rendering environment. It does not replace visual inspection. Add `--write` to rebuild in the [output folder](../output/pdf/). Add `--compare` instead for an exact-byte rebuild check in a matching environment. Builds request cached resources only. Initial acquisition, when needed, separately opts into Tectonic's public resources with `--fetch --write`. A different TeX distribution can change pagination.
+The second command validates the blind PDF without invoking TeX. Omit `--blind-only` in the named edition to check both PDFs. It checks the PDF byline, embedded fonts, external reference links and the actual table cells extracted from each page. The [chart check](vector.py) compares each displayed vector program byte for byte with the corresponding artwork and requires it to appear once, unclipped at the expected width, on its caption page. Figure type must be at least eight points at the rendered scale. Run figures with --check to regenerate the PDFs and PNGs privately and compare their bytes. This check requires the reference rendering environment. It does not replace visual inspection. Add `--write` to rebuild in the [output folder](../output/pdf/). Add `--compare` instead for an exact-byte rebuild check in a matching environment. Builds request cached resources only. Initial acquisition, when needed, separately opts into Tectonic's public resources with `--fetch --write`. A different TeX distribution can change pagination.
 
 An offline option uses the exact [402 cached resources](TEX-FILES.sha256). The named bundle ID was 6ffe055852f8faf66c0acbe1a7fb27f87b869a90bad1204f3bf4d9683f597c7c. Obtain the files separately. Set RESOURCE_DIR to the populated flat directory within the Tectonic data cache and WORK to a new private working directory. No fonts or TeX distribution are supplied as a cache.
 
 ~~~sh
 python -B -S -m paper.astra_next.article.bundle "$RESOURCE_DIR" "$WORK/deps.zip"
-python -B -m paper.astra_next.article.build --bundle "$WORK/deps.zip" --compare
+python -B -m paper.astra_next.article.build --bundle "$WORK/deps.zip" --compare --blind-only
 ~~~
 
 For visual inspection, rasterize with Poppler. Check the actual size, equation spacing, page breaks, captions and figure contrast. The data audit cannot detect every visual issue.

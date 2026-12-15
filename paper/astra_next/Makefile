@@ -11,6 +11,7 @@ DOC = $(RENDER) -B -m $(PKG)
 verify:
 	$(REPLAY)
 central:
+	$(PYTHON) -I -B -S paper/astra_next/table_check/verify.py
 	$(OFF).central.derive
 full:
 	$(REPLAY) --full
