@@ -34,7 +34,9 @@ Two integer parameters govern truncation. If the normalized sentence fits width 
 | Add the six earlier U02 witnesses | 3 | 3 |
 | Also add the new 46-character input | 1 | 1 |
 
-The six survivors pair W in {45, 46, 47} with either of the two word-ending rules. Each passed the target-required source tests in both checkouts. “Loading... Please wait.” already distinguishes these stop rules. “Show an overview of the selected data sources.” excludes W = 46 and 47 for both published targets. A single call from 37 cannot do both jobs. Distinguishing 45 from 46 under the published stop rule requires a length of exactly 46. Ignoring the final period group can only extend that sentence, leaving the same retained prefix at W = 45. A 46-character call and “.. x” attain the 50-character lower bound for identifying each published target. A different design would be needed to distinguish all alternatives from each other.
+The six survivors pair W in {45, 46, 47} with either of the two word-ending rules. Each passed the target-required source tests in both checkouts. “Loading... Please wait.” already distinguishes these stop rules. “Show an overview of the selected data sources.” excludes W = 46 and 47 for both published targets. A single call from 37 cannot do both jobs. Distinguishing 45 from 46 under the published stop rule requires a length of exactly 46. Ignoring the final period group can only extend that sentence, leaving the same retained prefix at W = 45. A 46-character call and “.. x” attain the 50-character lower bound for identifying each published target. To separate all six settings with a fixed list, add a 47-character word to those two calls. The [bound of three calls and 97 characters](../test_sources/README.md) is sharp.
+
+The [adaptive query analysis](queries.md) gives exact tradeoffs if a reader can see a returned string before selecting the next input.
 
 ## Executed checks and secondary analyses
 

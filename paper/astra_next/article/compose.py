@@ -51,7 +51,8 @@ def value(s):
 
 def references():
     refs = {}
-    for p in (ROOT.parent/"astra/related/sources.bib",ROOT/"related/sources.bib"):
+    for p in (ROOT.parent/"astra/related/sources.bib",ROOT/"related/sources.bib",
+              ROOT/"test_sources/sources.bib"):
         for item in re.finditer(r"^@(\w+)\{([^,\s]+),\n(.*?)^\}",p.read_text(),re.M|re.S):
             kind,key,entry = item.groups()
             fields = {k:value(v) for k,v in re.findall(r"^\s*(\w+) = \{(.*)\},?$",entry,re.M)}

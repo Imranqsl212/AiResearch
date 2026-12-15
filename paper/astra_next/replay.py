@@ -116,6 +116,7 @@ def plans(verbose=False):
     child('upstream/verify.py','--check',script=True,verbose=verbose)
     child('js_evidence/audit.py',script=True,verbose=verbose)
     child('version_space.controls',verbose=verbose)
+    child('version_space.queries',verbose=verbose)
     child('release_check/verify.py',script=True,verbose=verbose)
     child('js_compat.score','--check-design',verbose=verbose)
     child('related_update/verify.py',script=True,verbose=verbose)
@@ -125,6 +126,9 @@ def plans(verbose=False):
     child('mean_design/verify.py',script=True,verbose=verbose)
     for proof in ('verify','paired','uniform'):
         child('seven/'+proof+'.py',script=True,verbose=verbose)
+    for proof in ('single','double'):
+        child('fixed_180/'+proof+'.py',script=True,verbose=verbose)
+    child('fixed_verify/proof.py',script=True,verbose=verbose)
     child('depth_lab','table',verbose=verbose)
     child('independent/verify.py','--check',script=True,verbose=verbose)
     child('human/review.py','--check',script=True,verbose=verbose)

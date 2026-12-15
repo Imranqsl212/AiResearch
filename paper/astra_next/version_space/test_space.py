@@ -9,7 +9,7 @@ from ..transfer.grade import Bank
 from ..transfer.plan import plan
 from .controls import controls
 from .design import (ALIAS, HELP, HERE, PROBES, TABLE, LOADING, audit, features,
-                     compatible, translate, separators, reference, shortest, missing)
+                     compatible, translate, separators, reference, shortest, missing, explanation)
 from .replay import revise, edit, ask
 
 
@@ -47,6 +47,20 @@ class VersionTests(unittest.TestCase):
         for r in audit()["help"]:
             self.assertEqual([len(r[k]) for k in ("standalone","augmented","with_length_only","completed")],
                              [6,3,2,1])
+
+    def test_six_signatures(self):
+        xs = ("x"*46,"x"*47,".. x")
+        self.assertEqual(sum(map(len,xs)),97)
+        for target in audit()["help"]:
+            replies = {tuple(explanation(x,c) for x in xs) for c in target["standalone"]}
+            self.assertEqual(len(replies),6)
+            for k in range(3):
+                self.assertLess(len({s[:k]+s[k+1:] for s in replies}),6)
+
+    def test_costs_with_feedback(self):
+        from .queries import costs
+        for r in audit()["help"]:
+            self.assertEqual(set(costs(r["standalone"])),{(3,97,16,488),(3,139,14,566),(3,139,13,602)})
 
     def test_live_receipts(self):
         data = controls()

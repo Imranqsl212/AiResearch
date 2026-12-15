@@ -334,7 +334,7 @@ A failed explicit-request control makes failure on hidden requests ambiguous. We
 
 \subsection{A file can pass and still be wrong}
 
-For every project we created changes such as dropping an explicit option, mishandling a boundary or silently changing numeric precision. Their intended targets were known, and additional inputs establish that every change is faulty. We chose the changes after inspecting the tests and before evaluating model submissions. Fig.~\ref{fig:faults} reports which survived.
+PROBE uses variants that survive the original suite to design tests for generated patches \cite{li2026probe}. For every project we created changes such as dropping an explicit option, mishandling a boundary or silently changing numeric precision. Their intended targets were known, and additional inputs establish that every change is faulty. We chose the changes after inspecting the tests and before evaluating model submissions. Fig.~\ref{fig:faults} reports which survived.
 
 \begin{figure}[!tb]
 \centering
@@ -346,7 +346,7 @@ On the single visible call 93 of 100 survived. Even the combined requirements le
 
 We constructed another 68 disjoint calls. Both references produced the predicted values on all 136 runs. Thirteen of those inputs suffice to expose the 21 surviving faults. This minimal subset was chosen to catch them. Its performance on those faults supplies no estimate of the error rate in model submissions. The primary tests stay fixed. A sensitivity analysis can add the thirteen and then the entire pool without giving previously rejected edits a second chance.
 
-For the two actual release changes we also counted compatible rules. Suppose Pydantic can insert an underscore between letters or digits using their character classes and the class that follows. Three classes for each neighbor and five for the lookahead give 45 binary choices. Even with source tests, 12 remain free. Two new names totaling 24 characters cover those 12, including two that require distinct endings. Click's 37 direct calls leave six ways to stop and truncate help text within a second family. All six pass the required source tests in both versions. An existing ellipsis example and one new 46-character sentence identify each published rule. The supplement gives the families, lower bounds and executable alternatives. Other programs can still pass.
+For two release changes we counted compatible rules. Minimizing total input length for sequence coverage has a precedent in finite-state testing \cite{chander2011test}. Allow Pydantic to insert an underscore between letters or digits using their character classes and the class that follows. Three classes for each neighbor and five for the lookahead give 45 binary choices. Even with source tests, 12 remain free. Two new names totaling 24 characters cover those 12, including two that require distinct endings. Click's 37 direct calls leave six ways to stop and truncate help text within a second family. All six pass the required source tests in both versions. Identifying each published rule takes two more calls. Distinguishing all six takes three. The supplement gives the families, lower bounds and executable alternatives. Other programs can still pass.
 
 \section{Implications and limits}
 
@@ -425,6 +425,10 @@ Codex assisted with study design, code, execution, statistical analysis, source 
 \bibitem{iyer2021junta} V. Iyer, A. Tal, and M. Whitmeyer, ``\href{https://doi.org/10.4230/LIPIcs.CCC.2021.24}{Junta Distance Approximation with Sub-Exponential Queries},'' 36th Computational Complexity Conference (CCC 2021), vol. 200, pp. 24:1--24:38, 2021.
 
 \bibitem{demirovic2022murtree} E. Demirovi\'{c} et al., ``\href{https://www.jmlr.org/papers/v23/20-520.html}{MurTree: Optimal Decision Trees via Dynamic Programming and Search},'' Journal of Machine Learning Research, vol. 23, no. 26, pp. 1--47, 2022.
+
+\bibitem{li2026probe} C. Li, Y. Xu, Z. Wang, S. H. Tan, and T.-H. Chen, ``\href{https://doi.org/10.1145/3832783.3837534}{Probe to Generate: Program Variant-Guided Test Augmentation for Repository-Level Repair Benchmarks},'' Proceedings of the 41st IEEE/ACM International Conference on Automated Software Engineering, pp. 3023--3035, 2026.
+
+\bibitem{chander2011test} A. Chander, D. Dhurjati, K. Sen, and D. Yu, ``\href{https://doi.org/10.1109/ICST.2011.64}{Optimal Test Input Sequence Generation for Finite State Models and Pushdown Systems},'' Fourth IEEE International Conference on Software Testing, Verification and Validation, pp. 140--149, 2011.
 
 \bibitem{geifman17} Y. Geifman and R. El-Yaniv, ``\href{https://proceedings.neurips.cc/paper/2017/hash/4a8423d5e91fda00bb7e46540e2b0cf1-Abstract.html}{Selective Classification for Deep Neural Networks},'' Advances in Neural Information Processing Systems, vol. 30, 2017.
 

@@ -172,6 +172,23 @@ def theory():
     p.call("At depth four, expanding a hardest 60-row test to a different hardest 120-row test can make five reads sufficient for perfection. On the larger construction the parity of five fixed positions gives the answer.")
     yield p
 
+    p = Sheet("seven", "theory", "Seven positions chosen in advance",
+              "Against a fixed choice of seven positions, the smallest equally weighted test forcing one mistake in six has 210 histories. Requiring every complement raises the minimum to 300.",
+              ["seven/README.md", "seven/uniform.md", "seven/paired.md",
+               "fixed_180/README.md", "fixed_verify/README.md"])
+    p.table("Minimum mistakes with seven reads, unit weight per row",
+            ["Construction", "Low", "High", "All", "Fixed", "Adaptive"],
+            [["First position fixed",84,126,210,35,35], ["Odd parity on five positions",100,110,210,35,15],
+             ["Complement pairs",150,150,300,50,16], ["All histories",210,210,420,70,70]])
+    p.p("Fixing the first position at one leaves either three or five ones among nine. Read any seven of the nine. Seeing three ones leaves one completion of each type. The 35 ways to see this tie force 35 errors. A rule that reads the fixed position can only lose information. The example with odd parity instead lets an adaptive rule save 20 errors.")
+    p.h("Why a smaller uniform test cannot do as well")
+    p.p("Each history has four misleading positions. Call this set a block, colored by whether the history has four or six ones. The majority of seven positions errs exactly when all three unread positions miss the block. Averaged over 120 ways to omit three positions, this happens 20 times. Attaining this average as a minimum requires every triple to miss the same number of blocks.")
+    p.eq("At 180 histories, each triple misses 30 blocks and lies in six.")
+    p.p("Counting triples forces the size to be a multiple of 30. Local counting rules exclude sizes below 180. At 180, if no block has both colors, each triple has exactly one missing extension. After relabeling a fixed pair there are 24 possible missing families. None allows colors that make majority optimal in every answer cell.")
+    p.p("With a two-color block, the blocks disjoint from it reduce to 41 graph pairs up to symmetry. The possible assignments to blocks meeting it in one or three positions reduce to 243 candidates. Each loses a required color when unsupported alternatives are deleted.")
+    p.call("An independent program reproduced the 24 and 243 exclusions and the 210-row witness. It reused the earlier argument below 180. The minimum here assumes equal weights.")
+    yield p
+
     p = Sheet("average", "theory", "If a reader can save time on easy rows",
               "With a budget of four reads on average, only uniform sampling of all 420 histories forces the maximum error against randomized policies.",
               ["mean_design/README.md","mean_design/verify.py","stopping/tables.md","related_update/README.md"])

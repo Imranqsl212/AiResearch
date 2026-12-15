@@ -148,7 +148,7 @@ A failed explicit-request control makes failure on hidden requests ambiguous. We
 
 ### A file can pass and still be wrong
 
-For every project we created changes such as dropping an explicit option, mishandling a boundary or silently changing numeric precision. Their intended targets were known, and additional inputs establish that every change is faulty. We chose the changes after inspecting the tests and before evaluating model submissions. @f(faults) reports which survived.
+PROBE uses variants that survive the original suite to design tests for generated patches @c(li2026probe). For every project we created changes such as dropping an explicit option, mishandling a boundary or silently changing numeric precision. Their intended targets were known, and additional inputs establish that every change is faulty. We chose the changes after inspecting the tests and before evaluating model submissions. @f(faults) reports which survived.
 
 !figure faults
 
@@ -156,7 +156,7 @@ On the single visible call 93 of 100 survived. Even the combined requirements le
 
 We constructed another 68 disjoint calls. Both references produced the predicted values on all 136 runs. Thirteen of those inputs suffice to expose the 21 surviving faults. This minimal subset was chosen to catch them. Its performance on those faults supplies no estimate of the error rate in model submissions. The primary tests stay fixed. A sensitivity analysis can add the thirteen and then the entire pool without giving previously rejected edits a second chance.
 
-For the two actual release changes we also counted compatible rules. Suppose Pydantic can insert an underscore between letters or digits using their character classes and the class that follows. Three classes for each neighbor and five for the lookahead give 45 binary choices. Even with source tests, 12 remain free. Two new names totaling 24 characters cover those 12, including two that require distinct endings. Click's 37 direct calls leave six ways to stop and truncate help text within a second family. All six pass the required source tests in both versions. An existing ellipsis example and one new 46-character sentence identify each published rule. The supplement gives the families, lower bounds and executable alternatives. Other programs can still pass.
+For two release changes we counted compatible rules. Minimizing total input length for sequence coverage has a precedent in finite-state testing @c(chander2011test). Allow Pydantic to insert an underscore between letters or digits using their character classes and the class that follows. Three classes for each neighbor and five for the lookahead give 45 binary choices. Even with source tests, 12 remain free. Two new names totaling 24 characters cover those 12, including two that require distinct endings. Click's 37 direct calls leave six ways to stop and truncate help text within a second family. All six pass the required source tests in both versions. Identifying each published rule takes two more calls. Distinguishing all six takes three. The supplement gives the families, lower bounds and executable alternatives. Other programs can still pass.
 
 ## Implications and limits
 

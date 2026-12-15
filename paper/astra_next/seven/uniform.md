@@ -1,6 +1,6 @@
 # Fixed reads without complement pairing
 
-Against all seven-position lookups, the smallest **uniform** test forcing error $1/6$ has either **180 or 210 histories**. The [parity construction](README.md) gives 210. Here we exclude fewer than 180 using small local counts. The [paired result](paired.md) gives the larger exact threshold of 300 when every history must also appear complemented.
+Against all seven-position lookups, the smallest **uniform** test forcing error $1/6$ has **210 histories**. The [parity construction](README.md) gives 210. Here we exclude fewer than 180 using small local counts. The [separate 180 check](../fixed_180/README.md) closes the remaining case. The [paired result](paired.md) gives the larger exact threshold of 300 when every history must also appear complemented.
 
 Encode each history by its four-set of ones for a low history or zeros for a high one. The two orientations are called colors. A block bearing both colors is double. As in the [triple count](paired.md#reduction-to-four-blocks-per-triple), count blocks with multiplicity, once per color. All fixed majorities must attain the same loss, so each triple lies in exactly $d$ blocks and the support size is $30d$. For a four-set $B$ with multiplicity $p_B$, inclusion and exclusion give $2d+p_B$ blocks disjoint from it.
 
@@ -35,7 +35,7 @@ For the final row, every triple $U$ has five single extensions, either monochrom
 
 For $d=3$ the exclusions exhaust the profiles. For $d=4,5$ they leave only monochromatic triples. For a fixed pair of points, form a graph on the other eight vertices, with an edge for each block extending the pair. It is simple and $d$-regular, hence connected since each component needs at least $d+1$ vertices. Edges sharing a vertex agree in color by the triple condition. Thus all triples containing that pair have the same color. Successive one-point exchanges connect all triples, forcing a single color everywhere. That cannot resist even a constant rule.
 
-The remaining uniform case below 210 has $d=6$. The local exclusions do not resolve it.
+The remaining uniform case below 210 has $d=6$. The [180-history analysis](../fixed_180/README.md) separates the cases with and without a double block.
 
 ~~~sh
 python3.11 -B -S paper/astra_next/seven/uniform.py

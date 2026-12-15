@@ -23,21 +23,21 @@
           [
             "prior",
             10,
-            20,
+            21,
             "Decision rules",
             "Optimal actions and short logs"
           ],
           [
             "panel",
-            21,
-            27,
+            22,
+            28,
             "History experiments",
             "What changed with the display fixed"
           ],
           [
             "screen",
-            28,
-            38,
+            29,
+            39,
             "Software changes",
             "Code, interfaces and execution checks"
           ]
@@ -1780,6 +1780,100 @@
     "page": 19
   },
   {
+    "id": "seven",
+    "group": "theory",
+    "label": "Decision rules",
+    "title": "Seven positions chosen in advance",
+    "lead": "Against a fixed choice of seven positions, the smallest equally weighted test forcing one mistake in six has 210 histories. Requiring every complement raises the minimum to 300.",
+    "blocks": [
+      {
+        "kind": "table",
+        "title": "Minimum mistakes with seven reads, unit weight per row",
+        "data": [
+          [
+            "Construction",
+            "Low",
+            "High",
+            "All",
+            "Fixed",
+            "Adaptive"
+          ],
+          [
+            "First position fixed",
+            "84",
+            "126",
+            "210",
+            "35",
+            "35"
+          ],
+          [
+            "Odd parity on five positions",
+            "100",
+            "110",
+            "210",
+            "35",
+            "15"
+          ],
+          [
+            "Complement pairs",
+            "150",
+            "150",
+            "300",
+            "50",
+            "16"
+          ],
+          [
+            "All histories",
+            "210",
+            "210",
+            "420",
+            "70",
+            "70"
+          ]
+        ],
+        "left": 1,
+        "groups": [],
+        "compact": false
+      },
+      {
+        "kind": "paragraph",
+        "text": "Fixing the first position at one leaves either three or five ones among nine. Read any seven of the nine. Seeing three ones leaves one completion of each type. The 35 ways to see this tie force 35 errors. A rule that reads the fixed position can only lose information. The example with odd parity instead lets an adaptive rule save 20 errors."
+      },
+      {
+        "kind": "heading",
+        "text": "Why a smaller uniform test cannot do as well"
+      },
+      {
+        "kind": "paragraph",
+        "text": "Each history has four misleading positions. Call this set a block, colored by whether the history has four or six ones. The majority of seven positions errs exactly when all three unread positions miss the block. Averaged over 120 ways to omit three positions, this happens 20 times. Attaining this average as a minimum requires every triple to miss the same number of blocks."
+      },
+      {
+        "kind": "identity",
+        "text": "At 180 histories, each triple misses 30 blocks and lies in six."
+      },
+      {
+        "kind": "paragraph",
+        "text": "Counting triples forces the size to be a multiple of 30. Local counting rules exclude sizes below 180. At 180, if no block has both colors, each triple has exactly one missing extension. After relabeling a fixed pair there are 24 possible missing families. None allows colors that make majority optimal in every answer cell."
+      },
+      {
+        "kind": "paragraph",
+        "text": "With a two-color block, the blocks disjoint from it reduce to 41 graph pairs up to symmetry. The possible assignments to blocks meeting it in one or three positions reduce to 243 candidates. Each loses a required color when unsupported alternatives are deleted."
+      },
+      {
+        "kind": "takeaway",
+        "text": "An independent program reproduced the 24 and 243 exclusions and the 210-row witness. It reused the earlier argument below 180. The minimum here assumes equal weights."
+      }
+    ],
+    "sources": [
+      "seven/README.md",
+      "seven/uniform.md",
+      "seven/paired.md",
+      "fixed_180/README.md",
+      "fixed_verify/README.md"
+    ],
+    "page": 20
+  },
+  {
     "id": "average",
     "group": "theory",
     "label": "Decision rules",
@@ -1852,7 +1946,7 @@
       "stopping/tables.md",
       "related_update/README.md"
     ],
-    "page": 20
+    "page": 21
   },
   {
     "id": "panel",
@@ -2010,7 +2104,7 @@
       "readout/panel.json",
       "recount_panel/results.json"
     ],
-    "page": 21
+    "page": 22
   },
   {
     "id": "contexts",
@@ -2201,7 +2295,7 @@
       "panel_score.py",
       "PANEL.md"
     ],
-    "page": 22
+    "page": 23
   },
   {
     "id": "producer",
@@ -2399,7 +2493,7 @@
       "readout/panel.py",
       "readout/panel.json"
     ],
-    "page": 23
+    "page": 24
   },
   {
     "id": "swap",
@@ -2493,7 +2587,7 @@
       "transpositions/results.json",
       "transposition_audit/verify.py"
     ],
-    "page": 24
+    "page": 25
   },
   {
     "id": "fitting",
@@ -2623,7 +2717,7 @@
       "shortcuts/panel.json",
       "shortcuts/verify.py"
     ],
-    "page": 25
+    "page": 26
   },
   {
     "id": "repeats",
@@ -2736,7 +2830,7 @@
       "noise_floor/construct.py",
       "noise_floor/certificates.json"
     ],
-    "page": 26
+    "page": 27
   },
   {
     "id": "game",
@@ -2809,7 +2903,7 @@
       "reissue/PROTOCOL.md",
       "reissue/design.py"
     ],
-    "page": 27
+    "page": 28
   },
   {
     "id": "screen",
@@ -2913,7 +3007,7 @@
       "SCREEN.md",
       "screen.json"
     ],
-    "page": 28
+    "page": 29
   },
   {
     "id": "projects",
@@ -3070,7 +3164,7 @@
       "upstream/provenance.json",
       "human/README.md"
     ],
-    "page": 29
+    "page": 30
   },
   {
     "id": "exposure",
@@ -3201,7 +3295,7 @@
       "exposure/PYTEST.md",
       "independent/holdout.json"
     ],
-    "page": 30
+    "page": 31
   },
   {
     "id": "faults",
@@ -3336,7 +3430,7 @@
       "suite_strength/supplement.json",
       "extra_checks/README.md"
     ],
-    "page": 31
+    "page": 32
   },
   {
     "id": "delivery",
@@ -3423,7 +3517,7 @@
       "transfer/grade.py",
       "transfer/score.py"
     ],
-    "page": 32
+    "page": 33
   },
   {
     "id": "mass",
@@ -3508,7 +3602,7 @@
       "sensitivity/README.md",
       "channel_shift/README.md"
     ],
-    "page": 33
+    "page": 34
   },
   {
     "id": "mechanism",
@@ -3580,7 +3674,7 @@
       "attribution/README.md",
       "decision/README.md"
     ],
-    "page": 34
+    "page": 35
   },
   {
     "id": "veto",
@@ -3648,7 +3742,7 @@
       "deploy/test_rules.py",
       "upstream/README.md"
     ],
-    "page": 35
+    "page": 36
   },
   {
     "id": "editsize",
@@ -3721,7 +3815,7 @@
       "upstream/cases.json",
       "independent/README.md"
     ],
-    "page": 36
+    "page": 37
   },
   {
     "id": "radix",
@@ -3802,7 +3896,7 @@
       "lab_edit/fixture/audit.json",
       "trees/references.json"
     ],
-    "page": 37
+    "page": 38
   },
   {
     "id": "families",
@@ -3897,6 +3991,6 @@
       "release_check/README.md",
       "extra_checks/README.md"
     ],
-    "page": 38
+    "page": 39
   }
 ]
