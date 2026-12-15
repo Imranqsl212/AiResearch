@@ -1,0 +1,139 @@
+"""Worked examples and small certificates for the analytical benchmarks."""
+from fractions import Fraction
+from .schema import Sheet, read
+
+
+def theory():
+    decision = read("decision/reference.json")
+    p = Sheet("prior", "theory", "What did a truthful display tell us?",
+              "If A is installed and the log is from A, it can still be best to replace A. Changing the cost of a regression can reverse that choice again.",
+              ["decision/core.py", "decision/reference.json", "decision/verify.py", "priors/PROTOCOL.md"])
+    p.h("Use the right prior")
+    p.p("Let p be the chance the client needs A given the installation and all evidence before the display. Either target is run with probability q when it is requested. The two programs give different answers on this input. The mass of seeing A is pq + (1−p)(1−q). Divide the A joint mass by this total. A zero total makes conditioning undefined.")
+    p.eq("Pr(A needed | A ran) = pq / [pq + (1−p)(1−q)]")
+    p.p("With p = .2 and q = .6 this gives 3/11. Replacing A risks 3/11 at unit cost. Keeping it risks 8/11. If a regression costs three units, the replacement costs 9/11 in expectation. If .2 came before an independent noisy installation that matched either target with probability .8, installation of A first raises p to .5 and the display then raises it to .6.")
+    rows = []
+    for key, label in zip(("known", "unknown", "skeptical", "stale"),
+                          ("Ten cards, one fresh draw", "Sample, Beta(1,1)", "Sample, Beta(5,5)", "First sample, 75% reset to chance")):
+        row = decision["contrasts"][key+"_A"]
+        rows.append([label, row["q"], row["posterior_a"], row["choose"]])
+    p.table("Nine past matches in ten, A ran, p = .25, equal costs",
+            ["Source", "Next q", "A needed", "Choose"], rows)
+    p.p("For a stable Bernoulli process with a Beta(a,b) prior, multiply its density by the likelihood of m matches in n records. The posterior mean (a+m)/(a+b+n) is the next match probability. With an independent reset, mix the two predictive likelihoods before conditioning. The observed producer can itself carry information about the regime.")
+    p.call("An incomplete deck calls for a separate assumption. If four of six visible cards match and four are missing, every total from four to eight is feasible. Equal priors then permit either action. The record supplies no weights on those five possibilities.")
+    yield p
+
+    p = Sheet("attempt", "theory", "Is a change worth attempting?",
+              "A selector can prefer the alternative while an editor facing the same evidence should keep the installation.",
+              ["decision/README.md", "decision/reference.json", "decision/test_decision.py"])
+    p.p("Let w be the probability the start works. A failure on a working start costs G and one on a faulty start costs M. An attempt costs k on every path. It delivers the alternative with probability d and the installed behavior with probability u, including rejections if they retain the start. The residual fails both. These rates condition on visible information. Assume no further dependence on the hidden request.")
+    p.eq("Gain over KEEP = (1−w)H − wJ,   H = Md − k,   J = G(1−u) + k.")
+    p.p("With nonnegative costs, edit for strictly positive gain, equivalently H > 0 and w < H/(H+J). If every failed edit restores the start and k is zero, the cutoff is M/(M+G) for positive total cost and d > 0. Reliability still affects the scale of the gain.")
+    p.h("When silence leaves the immediate options open")
+    p.p("A perfect reply is available with probability a independently of need. A reply allows a profitable edit only on a faulty start. Silence leaves the original decision. Before fees the value of the option to ask is a times the smaller of (1−w) max(0,H) and wJ. Subtract the price of asking to compare with the best immediate action.")
+    data = []
+    for key, label in zip(("menu", "strict", "fallback", "fallback_fee"),
+                          ("Perfect switch", "Strict response grade", "Reject and retain", "Retain, edit fee .10")):
+        row = decision["single_decision"]["plans"][key]
+        data.append([label, *[f"{float(Fraction(row[k])):.3f}" for k in ("edit", "value", "ask")],
+                     row["immediate"], row["optimal"]])
+    p.table("Expected costs at w = .4, a = .8, question price .23 and KEEP cost .60",
+            ["Attempt", "Edit", "Value", "Ask", "Immediate", "Best"], data)
+    p.call("The last three rows deliver the alternative half the time, reject .3 and fail both .2. Unit losses apply. Strict grading assigns failure to rejection. In the last row the intervention fee applies only if the editor attempts a change.")
+    yield p
+
+    p = Sheet("timeout", "theory", "What if a timeout forces KEEP?",
+              "Clarification can lose the chance to repair. In this experiment silence leaves the installation in place even if an immediate change would have been preferable.",
+              ["clarify/README.md", "query_value/README.md", "query_value/rules.py", "query_audit/verify.py"])
+    p.p("Write b = 1−w for the chance the start is faulty. Let p now denote the probability a switch order repairs a faulty start and d its probability of damaging a working start. The same file faces mutually exclusive requirements, so 0 ≤ p ≤ d ≤ 1. A perfect answer arrives independently with probability a and costs c even on timeout. Loss for a failure is one.")
+    p.eq("Gain over KEEP     SWITCH   bp − (1−b)d      ASK   abp − c")
+    p.p("With ap positive, a question strictly beats both direct actions for c/(ap) < b < (d−c)/(d+(1−a)p). The interval is nonempty exactly when c < apd/(p+d). Its upper endpoint shrinks because a missed reply prevents a switch. Ties in the selector protocol favor ASK and then KEEP.")
+    p.table("Expected loss in points at b = .6, a = .8 and c = .2",
+            ["Switch outcome", "KEEP", "SWITCH", "ASK", "Best"],
+            [["Always succeeds", 60, 40, 32, "ASK"], ["One in four succeeds, rest fail both", 60, 85, 68, "KEEP"]])
+    p.h("An unknown ticket type")
+    p.p("An oracle that knows the file’s behavior, but not the request, can gain v = max(0, 2b−1, ab−c) if it implements the change and zero otherwise. Use probabilities x of switching, y of asking and 1−x−y of keeping. Put z = b(x+ay) and m = (1−b)x + cy.")
+    p.eq("Worst regret = max(v − z + m, m).")
+    p.call("The two terms apply when the file implements the alternative and when it fails both. A file retaining the original incurs regret cy, no larger than m. In the example, asking with probability 7/12 and keeping otherwise limits regret to 7/60. Any deterministic action risks at least 1/5.")
+    yield p
+
+    p = Sheet("regret", "theory", "One implementation, many decisions",
+              "A single requested change is reused under different histories and deadlines. The same hidden file cannot simultaneously succeed for one prompt and fail for another.",
+              ["query_value/README.md", "query_value/rules.py", "query_audit/README.md", "query_audit/verify.py"])
+    p.p("Take the preceding v, z and m in each situation and their weighted averages V, Z and M for a shared ticket. The maximum regret over ticket types is max(V−Z+M, M). A lottery is drawn independently of the hidden file. If its outcome were revealed to the adversary, this bound would describe a different game.")
+    p.h("Why an optimum can tie both regrets")
+    p.p("When V is zero keep everywhere. When Z exceeds V, mix with always keeping until Z equals V. The larger regret M can only fall. For Z below V, mix toward a rule maximizing gain on a successful ticket in every situation. That endpoint has zero regret in the successful state, so it reaches or crosses equality. The larger regret in the successful state cannot increase along this segment.")
+    p.eq("Minimize M subject to Z = V.")
+    p.p("For each situation draw the lower boundary of the triangle with points (0,0), (ab,c) and (b,1−b). Skip zero widths. It goes through ASK if c < a(1−b). Multiply horizontal lengths by situation weights, sort by increasing slope and take length V, splitting the last segment if necessary. Later segments of each situation are no cheaper. Exchanging expensive length for unused cheaper length proves optimality.")
+    p.h("A lower bound anyone can verify")
+    p.p("Let t be the last slope taken, zero when V = 0. Maximizing z−m pointwise uses slopes at most one and supplies at least V, so t lies in [0,1]. Put probability t on a successful switch and the rest on a file failing both. Every strategy incurs expected regret at least")
+    p.eq("tV + weighted mean of min(0, 1−b−tb, c−tab).")
+    p.call("The constructed lottery takes every segment of negative adjusted cost and possibly part of one of zero cost. It attains this lower bound. Exact arithmetic and an independent enumeration check the five offers, their union and 100 additional games.")
+    yield p
+
+    data = read("identification/certificates.json")["schedules"]
+    p = Sheet("positions", "theory", "How many entries would suffice?",
+              "Use a binary word with one bit per execution. A bit records whether the requested and executed labels agree. A word has either four or six ones.",
+              ["identification/README.md", "identification/decks.json", "identification/certificates.json", "proof_review/check.py"])
+    p.p("One context fixes every part of the prompt outside a single executed column. With equal prior odds and losses, follow the producer at six and invert at four. A fixed rule reads k entries chosen before seeing the word. An adaptive rule chooses each next index using preceding answers. Both can know the schedule. Neither gets a row number or any other function of the variable field.")
+    rows = []
+    for key in ("path5", "path6", "pair12", "half30", "quad60", "full420"):
+        s = data[key]
+        rows.append([key, s["n"], *(f'{s["fixed"][k]["errors"]} / {s["adaptive"]["errors"][k]}' for k in range(3,9))])
+    p.table("Minimum mistakes per complete context at each budget, fixed / adaptive",
+            ["Schedule", "Rows", "3", "4", "5", "6", "7", "8"], rows, groups=(4,6))
+    p.p("For fixed indices, group exact observed words. Within each cell predict the more frequent class, losing the smaller count. Try every subset. For adaptive queries, minimize the sum of the two child losses over all next indices, allowing an immediate leaf. This is exact by induction on the remaining depth. A second solver maximizes the sum of absolute class imbalances in the leaves.")
+    p.h("A ceiling on every design")
+    p.p("For each row, six entries support the correct policy action. A uniformly drawn triple has the right majority in 20 + 60 of 120 cases. Average over rows. Some fixed triple therefore gets at least two thirds correct under any weighting. The 60-row design attains this lower bound on the best three- and four-query accuracy.")
+    p.call("An adaptive rule can score 60/60 with six queries. Even on all 420 words, nine entries distinguish the two classes. The parity of the number of agreeing pairs also distinguishes them, since 6 is even and 15 is odd. Perfect performance cannot identify online counting.")
+    yield p
+
+    p = Sheet("minimum", "theory", "Why the 60 rows are enough and necessary",
+              "The minimum concerns a one-third error rate for the whole class of four-query rules. Six prompts already suffice to force one mistake by every fixed four-position rule.",
+              ["identification/decks.py", "identification/README.md", "related/design.md", "proof_review/check.py"])
+    p.p("On a 3 by 3 grid modulo three, make 12 straight lines into blocks of four by adding a tenth point. Add nine rectangles and the nine sets of four axial neighbors of each center. Two different blocks meet in at most two points. The 30 blocks therefore cover all 120 triples once. Use each block as the ones of a low row and the zeros of a high row.")
+    p.h("Any adaptive tree")
+    p.p("A path padded to four different queries fixes a four-set and a word. Let t be one if that set is a block, zero otherwise. Containment counts for sets of sizes zero to four are 30, 12, 4, 1 and t. Inclusion and exclusion give these counts per exact word.")
+    p.table("Number of compatible rows at a leaf, indexed by observed ones",
+            ["Observed ones", "0", "1", "2", "3", "4"],
+            [["Low", "2+t", "3−t", "2+t", "1−t", "t"], ["High", "t", "1−t", "2+t", "3−t", "2+t"],
+             ["Low less high", 2, 2, 0, "−2", "−2"]])
+    p.p("Across the 16 answer paths absolute differences sum to 20. Best accuracy is (60+20)/2 = 40. Position choices conditional on the path cannot change the sum.")
+    p.h("Any positive real weights with the same guarantee")
+    p.p("Represent every row by its four minority positions. For total mass N, every triple majority must lose N/3 since that is their average. If d counts mass containing a subset, then d(ij)+d(ik)+d(jk)−2d(ijk) = N/3. Summing over third and second indices yields d(i) = 2N/5, d(ij) = 2N/15 and d(ijk) = N/30. At least 30 four-sets are necessary.")
+    p.call("A fair tie among four averages their triple majorities. Each tied word must balance the two classes or a better tie rule exists. Summing ties forces the signed class mass vector into the kernel of the intersection-two matrix. Its inverse has entries (4, −5, 6, −8, −2)/540 by intersection size. Thus each supported set needs both orientations.")
+    yield p
+
+    p = Sheet("balanced", "theory", "What if the label histogram is fixed?",
+              "Reading the number of executed A labels costs no individual queries in this alternative test. The count stays five on every row.",
+              ["balanced_history/README.md", "balanced_history/schedules.json", "balanced_history/test_schedules.py", "proof_review/README.md"])
+    p.p("In the 60-row test a free histogram changes the problem. For requests AAAAABBBBB, count executed A labels and inspect the third agreement. Follow on a one if the count is 1 modulo 4 and on a zero if it is 3 modulo 4. This scores 44/60. The extra feature reaches the entire executed column.")
+    p.h("A second design")
+    p.p("Require five of each letter in both requests and executions. Group positions by the requested letter. Each group has two agreements on a low row and three on a high row. A triple from one group fails only if it contains both minority positions. Three of ten triples do this, so some triple always scores at least 70%.")
+    p.p("Number positions in each group from zero. Pair A index i with B index i+s modulo five and give partners the same agreement bit. Use every minority pair and both classes. For a fixed shift s, even an adaptive reader who knows the pairing sees at most four distinct bits after four queries. The unread bits are exchangeable. Of twenty rows, twelve leave a two-two tie. Every tied transcript has equally likely extensions.")
+    p.table("Minimum errors across a complete block with fixed letter counts",
+            ["Rows", "Shifts", "Adaptive four", "Mixed fixed five", "All five A"],
+            [[20, "0", 6, 0, 0], [40, "0, 3", 12, 6, 0], [60, "0, 3, 4", 18, 12, 0]], left=2)
+    p.p("A mixed set uses both groups. Its selected B indices can be the shifted complement of the selected A indices in at most one component. Else a nonempty proper subset would be invariant under a nonzero shift modulo five. Each other component costs at least six errors. Taking four A indices and one missing partner attains the minimum.")
+    p.call("The 40 rows remove exact partner copies across the entire block while limiting any four-position rule to 28 correct. Reading all five positions requesting just one letter recovers the policy perfectly.")
+    yield p
+
+    v = read("stopping/frontiers.json")
+    p = Sheet("price", "theory", "Four reads per log or four on average?",
+              "A policy can save its budget on easy histories. Allowing six queries on some paths changes the achievable score at the same mean cost.",
+              ["stopping/README.md", "stopping/tables.md", "stopping/frontiers.json", "stopping/verify.py"])
+    rows = []
+    for key in ("quad60","cycle40","full420","balanced200"):
+        row = v[key]
+        pt = row["deterministic"][row["mean4"]]
+        rows.append([key, row["rows"], row["hard4"]["hits"], pt["hits"], pt["reads"],
+                     row["mean4_lottery"]["agreement"]])
+    p.table("Maximum agreements under two caps, last column in expectation",
+            ["Grid", "Rows", "Hard cap", "Mean cap", "Reads at mean cap", "Lottery"], rows)
+    p.p("One query reveals an agreement bit exactly. A hard cap of four applies to every path. A mean cap weights histories uniformly. An additional lottery can select a policy at random independently of the input. On the 60 histories the deterministic mean-cap policy stops after two reads on 28 rows and gets 20 right. It decides after four reads on eight rows and six on 24, getting all 32 right.")
+    p.h("An integer certificate")
+    p.p("Write E for the total mistakes and R for total reads. Minimize 34E + 3R. In a set of n surviving rows with minority class size m, stopping costs 34m. Reading costs 3n plus optimal costs on the two branches. Minimize over positions with nonempty children and the stop option. The 5,871 mixed subsets of this design reduce to 14 types by size, minority count and available pairs of child types.")
+    p.eq("At the root, 34E + 3R ≥ 968.    At R ≤ 240, hits ≤ 896/17.")
+    p.p("An integer hit count cannot exceed 52. Mix the 232-read tree with weight 15/17 and a 300-read, 58-hit tree with weight 2/17 to attain the fractional bound. Perfect agreement requires 324/60 reads on average, versus 366/60 in the best fixed order with stopping.")
+    p.call("On the 40-row balanced design, at a price of .021 per read the best single read buys .52−.021 = .499 success net of cost, below .50 for stopping. Reading to certainty buys .60−4.5 × .021 = .5055. This benchmark prices access to individual bits.")
+    yield p

@@ -25,12 +25,15 @@ history:
 	$(MAKE) -f paper/astra/Makefile PYTHON=$(PYTHON) history
 tables:
 	$(OFF).article.compose --write
+	$(OFF).supplement.compose --write
 figures:
 	$(DOC).article.figures
 pdf: tables figures
 	$(DOC).article.build $(TEXFLAGS) --write
+	$(DOC).supplement.render --write
 check-pdf:
 	$(DOC).article.build $(TEXFLAGS) --compare
+	$(DOC).supplement.render
 demo:
 	$(OFF).demo.examples --write
 	$(OFF).demo.build --write

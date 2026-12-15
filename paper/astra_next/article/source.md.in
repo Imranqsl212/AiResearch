@@ -118,7 +118,9 @@ Use the 30 blocks of a Steiner quadruple system on ten points @c(brier2021ten). 
 
 Both calculations give 20 errors out of 60 for the best deterministic four-query rule. To see why a larger universal error floor is impossible, select a uniformly random triple and use its majority. For four matches, 40 of 120 triples contain at least two matches. Complementing proves the other case. Thus some fixed triple gets at least two thirds correct on any mixture of these histories. The supplement shows why attaining this error floor also against four reads requires at least 60 distinct histories. Six adaptive reads suffice for perfect agreement on this particular schedule.
 
-The constraint matters. Suppose a rule also counts executed A labels for free. A request with five of each letter admits 252 arrangements. The histogram alone balances the two classes exactly. Its conjunction with just one selected position can yield 44 of 60 on 180 arrangements. Four adaptive positions plus that count yield 56 of 60 on every arrangement. Holding both histograms fixed on a separate 40-history schedule reduces the four-read maximum to 28 of 40. Other global features remain available. A stochastic rule can exceed a deterministic ceiling in a finite run even when its expected score cannot. Passing a ceiling cannot reveal a reasoning process.
+**Which budget?** A four-read limit on every path differs from four reads on average. An adaptive tree can stop after two reads on 28 histories, four on eight and six on 24. This uses 232 of 240 available reads and reaches 52/60, the exact deterministic maximum under the mean cap. The supplement gives the recurrence, a certificate and a randomized extension. A read means access to one agreement bit.
+
+Suppose a rule also counts executed A labels for free. A request with five of each letter admits 252 arrangements. The histogram alone balances the two classes exactly. Its conjunction with just one selected position can yield 44 of 60 on 180 arrangements. Four adaptive positions plus that count yield 56 of 60 on every arrangement. Holding both histograms fixed on a separate 40-history schedule reduces the four-read maximum to 28 of 40. Other global features remain available. A stochastic rule can exceed a deterministic ceiling in a finite run even when its expected score cannot.
 
 ### Which program gets chosen near a tie?
 
@@ -126,7 +128,9 @@ All 11,040 replies parsed. With code and raw logs, Coder, Granite and Qwen3 chos
 
 !table observed
 
-Pair each four-match row with its six-match complement. A constant choice gets one of the two decisions right. A change from inversion to following gets both right. The reverse change gets both wrong. Granite made 35 changes in the desired direction and 28 in reverse among 480 pairs. Qwen3 made 15 and 13. Coder never changed within a context. All three repeated the same choice on all 224 exact repeat pairs per profile. These few directionally useful changes would be easy to miss in an analysis of repetition alone.
+Pair each four-match row with its six-match complement. A constant choice gets one of the two decisions right. A change from inversion to following gets both right. The reverse change gets both wrong. Granite made 35 changes in the desired direction and 28 in reverse among 480 pairs. Qwen3 made 15 and 13. Coder never changed within a context.
+
+**What do exact repeats establish?** All three profiles agreed on all 224 repeated pairs apiece. Only 64 were Raw, the same four indices in each block. A randomized four-position lookup can reproduce any choices on those indices with certainty and give a fair coin elsewhere (supplement). While implausible for these nearly constant responses, this example rules out inferring stability across all histories from those repeat checks alone.
 
 **Making the producer explicit.** Asked which program generated the output, the profiles identified it in 8, 9 and 8 of 16 contexts with code, and 13, 15 and 16 with a dictionary. Better recognition did little for the main decision. In a retrospective pairing of Raw and Map, all 195 changed Qwen3 answers moved toward the displayed producer. This corrected 97 decisions at six matches and spoiled 98 at four. The substitution changed length and wording as well as the information needed to identify the producer.
 

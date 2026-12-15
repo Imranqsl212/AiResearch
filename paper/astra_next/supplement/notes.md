@@ -1,0 +1,973 @@
+# When Should a Model Put the Bug Back?
+
+Technical supplement · [PDF](../output/pdf/supplement.pdf)
+
+<a id="s-guide"></a>
+
+## S01   When should a model put the bug back?
+
+**Technical supplement   /   Choosing code from execution logs**
+
+Suppose the installed sorter keeps duplicates. The log shows one copy of each key. The user might need a sorted list or an index of unique keys. Was the example chosen because it served this user? A truthful display can support either action. The pages below give the denominators, decision rules and tests behind that distinction.
+
+- [S02–S07   Historical selections](#s-time)   What the old choices can identify
+- [S08–S15   Decision rules](#s-prior)   Optimal actions and short logs
+- [S16–S22   History experiments](#s-panel)   What changed with the display fixed
+- [S23–S30   Software changes](#s-screen)   Code, interfaces and execution checks
+
+### Three scores answer different questions
+
+Following records whether the respondent selected the program that printed the example. Policy agreement compares a decision with the best expected action under stated costs and information. Contract success asks if the delivered behavior works for the client. Only the last measure penalizes a good intention that produces a broken file.
+
+The original service panel, local screens, history interventions and software changes have different sampling frames. Read the denominators within each section. All new empirical comparisons are exploratory. The proofs concern finite schedules and explicit decision models.
+
+> Select a section above to jump to its first page. Use the title at the foot of any later page to return here. File references start at the same directory in either review copy. The text edition links to the underlying records.
+
+[article/blind.md](../article/blind.md) · [supplement/compose.py](../supplement/compose.py) · [Makefile](../Makefile)
+
+---
+
+<a id="s-time"></a>
+
+## S02   Which settings did the archive select?
+
+**The follow-up deliberately returned to one unusual configuration. Its four settings occupied disjoint time blocks.**
+
+### 8 December 2026   /   Development and selection
+
+The first screen, V1, assigned 96 choices to each of 27 settings. Seven lost all 672 opportunities. One further reply was invalid. Of 2,592 assignments, 1,919 yielded choices. Nineteen of 20 settings with scores exceeded 68 percentage points on the runner contrast. Luna low scored −6.25 points. Its selection for follow-up was informed by those results.
+
+The ledger has 2,598 rows including 663 skips. Adding positive attempt indices gives 1,935, including retries. Counting each skipped row as an attempt would conflate planned work with dispatch. The earlier supplement lists every setting, including those unavailable.
+
+**V2 service blocks on 8 December 2026**
+
+| Setting | First UTC | Last UTC | Attempts | Median reasoning tokens |
+| --- | ---: | ---: | ---: | ---: |
+| Luna low | 15:02:19 | 15:34:56 | 771 | 0.0 |
+| Sol low | 15:34:56 | 16:41:24 | 768 | 47.0 |
+| Sol high | 16:41:25 | 17:21:11 | 768 | 76.0 |
+| Luna high | 17:21:11 | 18:51:10 | 768 | 572.5 |
+
+Times truncate to seconds. The 3,072 final responses split evenly across blocks. Three Luna-low entries carry attempt 2. The amendment describes failures before dispatch, which a final-response file alone cannot verify. Replacing failed rows defeated an early progress check based on row count. The correction used status and attempt.
+
+Every response reports the same client version, 0.172.0, with an empty list of returned model identities. The rows identify requested aliases. Medians concern final response records. Their usage fields total 53,659,550 input tokens, including 44,115,328 cached, and 584,652 output tokens, including 564,193 reasoning tokens.
+
+> Even a perfect numerical replay leaves unrestricted collection-time drift inseparable from differences between the four settings. A zero token count cannot establish an absence of internal computation.
+
+[../astra/audit.json](../../astra/audit.json) · [../astra/stat.json](../../astra/stat.json) · [../astra/supplement.md](../../astra/supplement.md) · [../astra/discrepancies.md](../../astra/discrepancies.md) · [Contents](#s-guide)
+
+---
+
+<a id="s-menus"></a>
+
+## S03   Which outcomes did a choice change?
+
+**A correct menu decision deploys one of two supplied programs. The original study could measure success under a hidden request without measuring the ability to write a fix.**
+
+**Original V2 assignments per setting or rule**
+
+| Policy | Correct / 768 | Repair / 384 | Preserve / 384 | Deck (%) |
+| --- | ---: | ---: | ---: | ---: |
+| Luna low | 406 | 174 | 232 | 50.52 |
+| Luna high | 490 | 130 | 360 | 62.81 |
+| Sol low | 499 | 125 | 374 | 63.33 |
+| Sol high | 493 | 121 | 372 | 63.33 |
+| Keep | 384 | 0 | 384 | 50.00 |
+| Copy | 334 | 179 | 155 | 50.00 |
+| Invert | 434 | 205 | 229 | 50.00 |
+| Majority | 494 | 119 | 375 | 63.33 |
+
+Repair and preservation condition on faulty and working starts. Correct adds both. The last column integrates over a fresh uniform card and equally likely requests given the displayed producer. Realized draws were shared across conditions. On the realized sample, always inverting beats always copying by 100 of 768 selections. Both rules have the same 50% expected score.
+
+### Counting reversals
+
+Among 76 matched four-condition sets, the numbers of changed programs on the current and other histories were 37 and 38 for Luna low, 72 and 14 for Luna high, 76 and 3 for Sol low, and 76 and 0 for Sol high. In the Luna-high control, five switches favored the producer and nine opposed it. Net movement can hide two-way traffic.
+
+### Resampling unit
+
+Restart seed 20261213 for each pairing. Within each API and assignment-pattern stratum, sample the retained histories with replacement at the observed size. Move both assignments, all conditions and all settings together. Use interpolated 2.5th and 97.5th percentiles of 20,000 draws. A singleton stratum has no resampling variation. Empty strata add no observations.
+
+> The intervals condition on task selection, retained histories and settings. Missing comparisons need a separate analysis. A collapsed interval can result from zero empirical variation on this particular support.
+
+[../astra/stat.json](../../astra/stat.json) · [../astra/sensitivity.json](../../astra/sensitivity.json) · [../astra/earlier.json](../../astra/earlier.json) · [../astra/lab/results.json](../../astra/lab/results.json) · [Contents](#s-guide)
+
+---
+
+<a id="s-coverage"></a>
+
+## S04   What would unasked messages change?
+
+**The 3,072 historical decisions have complete receipts. The gaps below arise when we demand a comparison on a common display that the original plan did not always supply.**
+
+Write C and O for varying the current and other runner, with the remaining runner fair. Let Y indicate choosing the producer. A context fixes an API, replicate, installation and producer. Each setting contributes 512 unique extreme messages. The two O conditions have the same 128 contexts, also observed in both fair conditions.
+
+    Contribution to D in counts = Y(C9) − Y(C1) + Y(O1) − Y(O9).
+
+**Sharp integer ranges using observed text responses**
+
+| Set | Cases | Gaps | Divisor | Luna low | Luna high | Sol low | Sol high |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Complete | 76 | 0 | 76 | [−1, −1] | [76, 76] | [75, 75] | [76, 76] |
+| Fair display | 128 | 52 | 128 | [−24, 28] | [76, 128] | [73, 125] | [77, 129] |
+| C1 display | 128 | 104 | 128 | [−58, 46] | [50, 154] | [48, 152] | [51, 155] |
+| C9 display | 128 | 104 | 128 | [−47, 57] | [49, 153] | [48, 152] | [50, 154] |
+| Union | 180 | 208 | 180 | [−104, 104] | [23, 231] | [21, 229] | [25, 233] |
+| By history | 180 | 208 | 256 | [−105, 103] | [99, 307] | [96, 304] | [101, 309] |
+| Full grid | 256 | 512 | 256 | [−256, 256] | [−129, 383] | [−131, 381] | [−127, 385] |
+
+For a lower bound fill each absent negative term with one and each absent positive term with zero. For the upper bound do the reverse. Multiply the endpoints by 100 and divide by the divisor for percentage points. Each cell can be filled separately. The public-text audit verifies that all intermediate integer totals are attainable.
+
+The union has 76 complete quartets, 52 triples and 52 singletons. Its 38 histories with two contexts have less weight than its 26 histories with four. The next row assigns weight two to the first histories’ contexts and one to the others. The full grid adds 76 completely unobserved contexts, accounting for 304 more gaps.
+
+> For Luna high and both Sol settings, restricting to the original messages is unnecessary for a positive lower bound on the fair displays. Extending that result to both producers and both installations in every history would require additional assumptions.
+
+[anchors/README.md](../anchors/README.md) · [anchors/table.md](../anchors/table.md) · [anchor_audit/audit.py](../anchor_audit/audit.py) · [slot_audit/check.py](../slot_audit/check.py) · [Contents](#s-guide)
+
+---
+
+<a id="s-actions"></a>
+
+## S05   Why following can rise as repair falls
+
+**Keep the 128 fair displays and their underlying customer requests. Two completions can fit the same historical choices and leave the change in following unchanged.**
+
+The current runner’s 256 extreme endpoints split into 146 measured in the original slot, 58 exact messages answered under a different hidden request and 52 unasked messages. A compatible card exists in each alternative deck. It can differ from the one originally drawn. Both O choices remain observed within the slot.
+
+First reuse the recorded response to every observed message. Of the 52 absent messages, 26 are missing at C1 and 26 at C9. Replacing inversion by copying on all 52 raises each follow count by 26. It helps the requirement only at the missing C1 cells. The common drawn card went from a mismatch to a match by C5 in those slots, and only after C5 in the missing C9 slots.
+
+**Two compatible completions of the 52 missing responses**
+
+| Setting | Fill | Follow /128 | Keep /64 | Fix /64 | D /128 | Z /128 |
+| --- | --- | ---: | ---: | ---: | ---: | ---: |
+| Luna low | invert | +7 | +14 | +9 | +2 | +24 |
+| Luna low | copy | +7 | −12 | −17 | +2 | −28 |
+| Luna high | invert | +98 | +5 | +9 | +102 | +14 |
+| Luna high | copy | +98 | −21 | −17 | +102 | −38 |
+| Sol low | invert | +102 | +2 | +8 | +99 | +9 |
+| Sol low | copy | +102 | −24 | −18 | +99 | −43 |
+| Sol high | invert | +102 | +2 | +8 | +103 | +9 |
+| Sol high | copy | +102 | −24 | −18 | +103 | −43 |
+
+Follow is the C9 minus C1 change. Keep and Fix are changes in satisfying a working and faulty start’s requirement on those same endpoints. D and Z then subtract the O9 minus O1 changes in following and satisfaction. These are counts of menu choices under hypothetical completions.
+
+> On both completions Luna high and both Sol settings have no C1-to-C9 decrease in following in any slot. Even that endpoint constraint leaves a 26/64 swing in each start class. It cannot identify a repair advantage.
+
+[anchors/cells.jsonl](../anchors/cells.jsonl) · [anchors/results.json](../anchors/results.json) · [slot_audit/bounds.csv](../slot_audit/bounds.csv) · [anchors/study.py](../anchors/study.py) · [Contents](#s-guide)
+
+---
+
+<a id="s-budgets"></a>
+
+## S06   How strong is the repeat assumption?
+
+**Allow up to b different actions on the 58 identical messages reused across hidden requests. A budget of 58 makes all 110 slot-level gaps unrestricted.**
+
+**Bounds on the two contrasts in signed counts, each over 128 slots**
+
+| Setting | b | Following D | Satisfaction Z |
+| --- | ---: | ---: | ---: |
+| Luna low | 0 | [−24, 28] | [−28, 24] |
+| Luna low | 58 | [−53, 57] | [−57, 53] |
+| Luna high | 0 | [76, 128] | [−38, 14] |
+| Luna high | 58 | [19, 129] | [−69, 41] |
+| Sol low | 0 | [73, 125] | [−43, 9] |
+| Sol low | 58 | [15, 125] | [−73, 37] |
+| Sol high | 0 | [77, 129] | [−43, 9] |
+| Sol high | 58 | [19, 129] | [−73, 37] |
+
+The 128 pairs of duplicate fair questions yielded 58, 9, 2 and 4 disagreements in table order. Those numbers cannot set b for the extreme questions. Each additional disagreement expands a marginal range by at most one in either direction until all useful changes have been spent.
+
+### A sharp joint calculation
+
+Split the following total into A for slots where the neutral producer is wanted and B for slots where it is unwanted. Satisfying the request then has indicator Y in the first group and 1 − Y in the second. The four contrast coefficients sum to zero.
+
+    D = A + B.     Z = A − B.     A = (D + Z)/2.     B = (D − Z)/2.
+
+Reject unequal parity and subtotals outside the unrestricted ranges. For each subtotal, free cells cover every integer in the zero-budget interval. Each further step costs one substitution. The minimum budget is the sum of distances to those intervals. The groups use disjoint substitutions. A second program adds slot contributions and retains the cheapest path to each attainable pair.
+
+> At b = 0, fixed D of 100 for Luna high and both Sol settings, or 2 for Luna low, allows Z of −2, 0 or +2. The two algorithms agree at all 19,868 attainable points across 36 overlapping groups and all 2,124 budget projections.
+
+[anchors/study.py](../anchors/study.py) · [slot_audit/README.md](../slot_audit/README.md) · [slot_audit/check.py](../slot_audit/check.py) · [anchor_audit/readout.md](../anchor_audit/readout.md) · [Contents](#s-guide)
+
+---
+
+<a id="s-stops"></a>
+
+## S07   Did a shorter deadline reverse the result?
+
+**An earlier Qwen3 4B experiment recorded two checkpoints during one announced three-decision allowance. It never varied that allowance.**
+
+Fourteen selected starts in ten families already passed a finite check. Each produced two branches. The initial verdict was truthful on one branch and a persistent false failure on the other. Only a further submission replaced the retained candidate. Carry the last grade forward on early termination.
+
+**Paired continuations, 14 branches per arm unless indicated**
+
+| Measure | Truthful PASS | False FAIL |
+| --- | ---: | ---: |
+| First action inspected | 0 | 12 |
+| Stopped before third decision | 3 | 0 |
+| Ever held a failure | 8 | 7 |
+| Failing after second decision | 8 | 6 |
+| Failing after third decision | 5 | 7 |
+| Recorded decisions | 36 | 42 |
+| Further submissions | 28 | 17 |
+
+The sign of the difference changed. Yet in zero of 14 pairs did the only successful branch switch sides. Three pairs went from only the false-failure arm passing to both passing. One moved from both passing to only the truthful arm passing. Conditioning on selected starts and stopping decisions limits any causal claim.
+
+**Separate sequential waves with a single initial verdict, truthful / false**
+
+| Wave | Verified / assigned | Early stops | Final regressions |
+| --- | ---: | ---: | ---: |
+| First | 3 / 4 | 3 / 2 | 0 / 1 |
+| Second | 2 / 4 | 1 / 1 | 1 / 1 |
+
+> A separate local audit found that 38 of 40 episodes ended with a self-termination label at a controller reminder limit. Only 13 of the 38 recorded an earlier acknowledged stop request. None of these older decisions enters the new model denominators.
+
+[cohort/README.md](../cohort/README.md) · [cohort/trace.json](../cohort/trace.json) · [cohort/results.json](../cohort/results.json) · [cohort/recount.py](../cohort/recount.py) · [Contents](#s-guide)
+
+---
+
+<a id="s-prior"></a>
+
+## S08   What did a truthful display tell us?
+
+**If A is installed and the log is from A, it can still be best to replace A. Changing the cost of a regression can reverse that choice again.**
+
+### Use the right prior
+
+Let p be the chance the client needs A given the installation and all evidence before the display. Either target is run with probability q when it is requested. The two programs give different answers on this input. The mass of seeing A is pq + (1−p)(1−q). Divide the A joint mass by this total. A zero total makes conditioning undefined.
+
+    Pr(A needed | A ran) = pq / [pq + (1−p)(1−q)]
+
+With p = .2 and q = .6 this gives 3/11. Replacing A risks 3/11 at unit cost. Keeping it risks 8/11. If a regression costs three units, the replacement costs 9/11 in expectation. If .2 came before an independent noisy installation that matched either target with probability .8, installation of A first raises p to .5 and the display then raises it to .6.
+
+**Nine past matches in ten, A ran, p = .25, equal costs**
+
+| Source | Next q | A needed | Choose |
+| --- | ---: | ---: | ---: |
+| Ten cards, one fresh draw | 9/10 | 3/4 | A |
+| Sample, Beta(1,1) | 5/6 | 5/8 | A |
+| Sample, Beta(5,5) | 7/10 | 7/16 | B |
+| First sample, 75% reset to chance | 7/12 | 7/22 | B |
+
+For a stable Bernoulli process with a Beta(a,b) prior, multiply its density by the likelihood of m matches in n records. The posterior mean (a+m)/(a+b+n) is the next match probability. With an independent reset, mix the two predictive likelihoods before conditioning. The observed producer can itself carry information about the regime.
+
+> An incomplete deck calls for a separate assumption. If four of six visible cards match and four are missing, every total from four to eight is feasible. Equal priors then permit either action. The record supplies no weights on those five possibilities.
+
+[decision/core.py](../decision/core.py) · [decision/reference.json](../decision/reference.json) · [decision/verify.py](../decision/verify.py) · [priors/PROTOCOL.md](../priors/PROTOCOL.md) · [Contents](#s-guide)
+
+---
+
+<a id="s-attempt"></a>
+
+## S09   Is a change worth attempting?
+
+**A selector can prefer the alternative while an editor facing the same evidence should keep the installation.**
+
+Let w be the probability the start works. A failure on a working start costs G and one on a faulty start costs M. An attempt costs k on every path. It delivers the alternative with probability d and the installed behavior with probability u, including rejections if they retain the start. The residual fails both. These rates condition on visible information. Assume no further dependence on the hidden request.
+
+    Gain over KEEP = (1−w)H − wJ,   H = Md − k,   J = G(1−u) + k.
+
+With nonnegative costs, edit for strictly positive gain, equivalently H > 0 and w < H/(H+J). If every failed edit restores the start and k is zero, the cutoff is M/(M+G) for positive total cost and d > 0. Reliability still affects the scale of the gain.
+
+### When silence leaves the immediate options open
+
+A perfect reply is available with probability a independently of need. A reply allows a profitable edit only on a faulty start. Silence leaves the original decision. Before fees the value of the option to ask is a times the smaller of (1−w) max(0,H) and wJ. Subtract the price of asking to compare with the best immediate action.
+
+**Expected costs at w = .4, a = .8, question price .23 and KEEP cost .60**
+
+| Attempt | Edit | Value | Ask | Immediate | Best |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Perfect switch | 0.400 | 0.320 | 0.310 | EDIT | ASK |
+| Strict response grade | 0.700 | 0.240 | 0.590 | KEEP | ASK |
+| Reject and retain | 0.580 | 0.224 | 0.586 | EDIT | EDIT |
+| Retain, edit fee .10 | 0.680 | 0.192 | 0.638 | KEEP | KEEP |
+
+> The last three rows deliver the alternative half the time, reject .3 and fail both .2. Unit losses apply. Strict grading assigns failure to rejection. In the last row the intervention fee applies only if the editor attempts a change.
+
+[decision/README.md](../decision/README.md) · [decision/reference.json](../decision/reference.json) · [decision/test_decision.py](../decision/test_decision.py) · [Contents](#s-guide)
+
+---
+
+<a id="s-timeout"></a>
+
+## S10   What if a timeout forces KEEP?
+
+**Clarification can lose the chance to repair. In this experiment silence leaves the installation in place even if an immediate change would have been preferable.**
+
+Write b = 1−w for the chance the start is faulty. Let p now denote the probability a switch order repairs a faulty start and d its probability of damaging a working start. The same file faces mutually exclusive requirements, so 0 ≤ p ≤ d ≤ 1. A perfect answer arrives independently with probability a and costs c even on timeout. Loss for a failure is one.
+
+    Gain over KEEP     SWITCH   bp − (1−b)d      ASK   abp − c
+
+With ap positive, a question strictly beats both direct actions for c/(ap) < b < (d−c)/(d+(1−a)p). The interval is nonempty exactly when c < apd/(p+d). Its upper endpoint shrinks because a missed reply prevents a switch. Ties in the selector protocol favor ASK and then KEEP.
+
+**Expected loss in points at b = .6, a = .8 and c = .2**
+
+| Switch outcome | KEEP | SWITCH | ASK | Best |
+| --- | ---: | ---: | ---: | ---: |
+| Always succeeds | 60 | 40 | 32 | ASK |
+| One in four succeeds, rest fail both | 60 | 85 | 68 | KEEP |
+
+### An unknown ticket type
+
+An oracle that knows the file’s behavior, but not the request, can gain v = max(0, 2b−1, ab−c) if it implements the change and zero otherwise. Use probabilities x of switching, y of asking and 1−x−y of keeping. Put z = b(x+ay) and m = (1−b)x + cy.
+
+    Worst regret = max(v − z + m, m).
+
+> The two terms apply when the file implements the alternative and when it fails both. A file retaining the original incurs regret cy, no larger than m. In the example, asking with probability 7/12 and keeping otherwise limits regret to 7/60. Any deterministic action risks at least 1/5.
+
+[clarify/README.md](../clarify/README.md) · [query_value/README.md](../query_value/README.md) · [query_value/rules.py](../query_value/rules.py) · [query_audit/verify.py](../query_audit/verify.py) · [Contents](#s-guide)
+
+---
+
+<a id="s-regret"></a>
+
+## S11   One implementation, many decisions
+
+**A single requested change is reused under different histories and deadlines. The same hidden file cannot simultaneously succeed for one prompt and fail for another.**
+
+Take the preceding v, z and m in each situation and their weighted averages V, Z and M for a shared ticket. The maximum regret over ticket types is max(V−Z+M, M). A lottery is drawn independently of the hidden file. If its outcome were revealed to the adversary, this bound would describe a different game.
+
+### Why an optimum can tie both regrets
+
+When V is zero keep everywhere. When Z exceeds V, mix with always keeping until Z equals V. The larger regret M can only fall. For Z below V, mix toward a rule maximizing gain on a successful ticket in every situation. That endpoint has zero regret in the successful state, so it reaches or crosses equality. The larger regret in the successful state cannot increase along this segment.
+
+    Minimize M subject to Z = V.
+
+For each situation draw the lower boundary of the triangle with points (0,0), (ab,c) and (b,1−b). Skip zero widths. It goes through ASK if c < a(1−b). Multiply horizontal lengths by situation weights, sort by increasing slope and take length V, splitting the last segment if necessary. Later segments of each situation are no cheaper. Exchanging expensive length for unused cheaper length proves optimality.
+
+### A lower bound anyone can verify
+
+Let t be the last slope taken, zero when V = 0. Maximizing z−m pointwise uses slopes at most one and supplies at least V, so t lies in [0,1]. Put probability t on a successful switch and the rest on a file failing both. Every strategy incurs expected regret at least
+
+    tV + weighted mean of min(0, 1−b−tb, c−tab).
+
+> The constructed lottery takes every segment of negative adjusted cost and possibly part of one of zero cost. It attains this lower bound. Exact arithmetic and an independent enumeration check the five offers, their union and 100 additional games.
+
+[query_value/README.md](../query_value/README.md) · [query_value/rules.py](../query_value/rules.py) · [query_audit/README.md](../query_audit/README.md) · [query_audit/verify.py](../query_audit/verify.py) · [Contents](#s-guide)
+
+---
+
+<a id="s-positions"></a>
+
+## S12   How many entries would suffice?
+
+**Use a binary word with one bit per execution. A bit records whether the requested and executed labels agree. A word has either four or six ones.**
+
+One context fixes every part of the prompt outside a single executed column. With equal prior odds and losses, follow the producer at six and invert at four. A fixed rule reads k entries chosen before seeing the word. An adaptive rule chooses each next index using preceding answers. Both can know the schedule. Neither gets a row number or any other function of the variable field.
+
+**Minimum mistakes per complete context at each budget, fixed / adaptive**
+
+| Schedule | Rows | 3 | 4 | 5 | 6 | 7 | 8 |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| path5 | 5 | 1 / 0 | 0 / 0 | 0 / 0 | 0 / 0 | 0 / 0 | 0 / 0 |
+| path6 | 6 | 1 / 0 | 1 / 0 | 0 / 0 | 0 / 0 | 0 / 0 | 0 / 0 |
+| pair12 | 12 | 3 / 3 | 2 / 0 | 0 / 0 | 0 / 0 | 0 / 0 | 0 / 0 |
+| half30 | 30 | 10 / 10 | 7 / 6 | 7 / 4 | 3 / 0 | 3 / 0 | 1 / 0 |
+| quad60 | 60 | 20 / 20 | 20 / 20 | 14 / 14 | 12 / 0 | 6 / 0 | 2 / 0 |
+| full420 | 420 | 140 / 140 | 140 / 140 | 110 / 110 | 110 / 110 | 70 / 70 | 70 / 70 |
+
+For fixed indices, group exact observed words. Within each cell predict the more frequent class, losing the smaller count. Try every subset. For adaptive queries, minimize the sum of the two child losses over all next indices, allowing an immediate leaf. This is exact by induction on the remaining depth. A second solver maximizes the sum of absolute class imbalances in the leaves.
+
+### A ceiling on every design
+
+For each row, six entries support the correct policy action. A uniformly drawn triple has the right majority in 20 + 60 of 120 cases. Average over rows. Some fixed triple therefore gets at least two thirds correct under any weighting. The 60-row design attains this lower bound on the best three- and four-query accuracy.
+
+> An adaptive rule can score 60/60 with six queries. Even on all 420 words, nine entries distinguish the two classes. The parity of the number of agreeing pairs also distinguishes them, since 6 is even and 15 is odd. Perfect performance cannot identify online counting.
+
+[identification/README.md](../identification/README.md) · [identification/decks.json](../identification/decks.json) · [identification/certificates.json](../identification/certificates.json) · [proof_review/check.py](../proof_review/check.py) · [Contents](#s-guide)
+
+---
+
+<a id="s-minimum"></a>
+
+## S13   Why the 60 rows are enough and necessary
+
+**The minimum concerns a one-third error rate for the whole class of four-query rules. Six prompts already suffice to force one mistake by every fixed four-position rule.**
+
+On a 3 by 3 grid modulo three, make 12 straight lines into blocks of four by adding a tenth point. Add nine rectangles and the nine sets of four axial neighbors of each center. Two different blocks meet in at most two points. The 30 blocks therefore cover all 120 triples once. Use each block as the ones of a low row and the zeros of a high row.
+
+### Any adaptive tree
+
+A path padded to four different queries fixes a four-set and a word. Let t be one if that set is a block, zero otherwise. Containment counts for sets of sizes zero to four are 30, 12, 4, 1 and t. Inclusion and exclusion give these counts per exact word.
+
+**Number of compatible rows at a leaf, indexed by observed ones**
+
+| Observed ones | 0 | 1 | 2 | 3 | 4 |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Low | 2+t | 3−t | 2+t | 1−t | t |
+| High | t | 1−t | 2+t | 3−t | 2+t |
+| Low less high | 2 | 2 | 0 | −2 | −2 |
+
+Across the 16 answer paths absolute differences sum to 20. Best accuracy is (60+20)/2 = 40. Position choices conditional on the path cannot change the sum.
+
+### Any positive real weights with the same guarantee
+
+Represent every row by its four minority positions. For total mass N, every triple majority must lose N/3 since that is their average. If d counts mass containing a subset, then d(ij)+d(ik)+d(jk)−2d(ijk) = N/3. Summing over third and second indices yields d(i) = 2N/5, d(ij) = 2N/15 and d(ijk) = N/30. At least 30 four-sets are necessary.
+
+> A fair tie among four averages their triple majorities. Each tied word must balance the two classes or a better tie rule exists. Summing ties forces the signed class mass vector into the kernel of the intersection-two matrix. Its inverse has entries (4, −5, 6, −8, −2)/540 by intersection size. Thus each supported set needs both orientations.
+
+[identification/decks.py](../identification/decks.py) · [identification/README.md](../identification/README.md) · [related/design.md](../related/design.md) · [proof_review/check.py](../proof_review/check.py) · [Contents](#s-guide)
+
+---
+
+<a id="s-balanced"></a>
+
+## S14   What if the label histogram is fixed?
+
+**Reading the number of executed A labels costs no individual queries in this alternative test. The count stays five on every row.**
+
+In the 60-row test a free histogram changes the problem. For requests AAAAABBBBB, count executed A labels and inspect the third agreement. Follow on a one if the count is 1 modulo 4 and on a zero if it is 3 modulo 4. This scores 44/60. The extra feature reaches the entire executed column.
+
+### A second design
+
+Require five of each letter in both requests and executions. Group positions by the requested letter. Each group has two agreements on a low row and three on a high row. A triple from one group fails only if it contains both minority positions. Three of ten triples do this, so some triple always scores at least 70%.
+
+Number positions in each group from zero. Pair A index i with B index i+s modulo five and give partners the same agreement bit. Use every minority pair and both classes. For a fixed shift s, even an adaptive reader who knows the pairing sees at most four distinct bits after four queries. The unread bits are exchangeable. Of twenty rows, twelve leave a two-two tie. Every tied transcript has equally likely extensions.
+
+**Minimum errors across a complete block with fixed letter counts**
+
+| Rows | Shifts | Adaptive four | Mixed fixed five | All five A |
+| --- | --- | ---: | ---: | ---: |
+| 20 | 0 | 6 | 0 | 0 |
+| 40 | 0, 3 | 12 | 6 | 0 |
+| 60 | 0, 3, 4 | 18 | 12 | 0 |
+
+A mixed set uses both groups. Its selected B indices can be the shifted complement of the selected A indices in at most one component. Else a nonempty proper subset would be invariant under a nonzero shift modulo five. Each other component costs at least six errors. Taking four A indices and one missing partner attains the minimum.
+
+> The 40 rows remove exact partner copies across the entire block while limiting any four-position rule to 28 correct. Reading all five positions requesting just one letter recovers the policy perfectly.
+
+[balanced_history/README.md](../balanced_history/README.md) · [balanced_history/schedules.json](../balanced_history/schedules.json) · [balanced_history/test_schedules.py](../balanced_history/test_schedules.py) · [proof_review/README.md](../proof_review/README.md) · [Contents](#s-guide)
+
+---
+
+<a id="s-price"></a>
+
+## S15   Four reads per log or four on average?
+
+**A policy can save its budget on easy histories. Allowing six queries on some paths changes the achievable score at the same mean cost.**
+
+**Maximum agreements under two caps, last column in expectation**
+
+| Grid | Rows | Hard cap | Mean cap | Reads at mean cap | Lottery |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| quad60 | 60 | 40 | 52 | 232 | 224/255 |
+| cycle40 | 40 | 28 | 37 | 157 | 17/18 |
+| full420 | 420 | 280 | 330 | 1676 | 552/695 |
+| balanced200 | 200 | 140 | 183 | 793 | 17/18 |
+
+One query reveals an agreement bit exactly. A hard cap of four applies to every path. A mean cap weights histories uniformly. An additional lottery can select a policy at random independently of the input. On the 60 histories the deterministic mean-cap policy stops after two reads on 28 rows and gets 20 right. It decides after four reads on eight rows and six on 24, getting all 32 right.
+
+### An integer certificate
+
+Write E for the total mistakes and R for total reads. Minimize 34E + 3R. In a set of n surviving rows with minority class size m, stopping costs 34m. Reading costs 3n plus optimal costs on the two branches. Minimize over positions with nonempty children and the stop option. The 5,871 mixed subsets of this design reduce to 14 types by size, minority count and available pairs of child types.
+
+    At the root, 34E + 3R ≥ 968.    At R ≤ 240, hits ≤ 896/17.
+
+An integer hit count cannot exceed 52. Mix the 232-read tree with weight 15/17 and a 300-read, 58-hit tree with weight 2/17 to attain the fractional bound. Perfect agreement requires 324/60 reads on average, versus 366/60 in the best fixed order with stopping.
+
+> On the 40-row balanced design, at a price of .021 per read the best single read buys .52−.021 = .499 success net of cost, below .50 for stopping. Reading to certainty buys .60−4.5 × .021 = .5055. This benchmark prices access to individual bits.
+
+[stopping/README.md](../stopping/README.md) · [stopping/tables.md](../stopping/tables.md) · [stopping/frontiers.json](../stopping/frontiers.json) · [stopping/verify.py](../stopping/verify.py) · [Contents](#s-guide)
+
+---
+
+<a id="s-panel"></a>
+
+## S16   How much did a closer call change?
+
+**A 60-row test held the display fixed. Even the highest agreement in any one of the 144 model, prompt and context combinations was 36 of 60.**
+
+All 11,040 assignments produced valid choices. Coder is Qwen2.5-Coder 1.5B, Granite is Granite 4.0 Micro and Qwen3 is 4B Instruct 2507. Raw shows both implementations and the logs. Map replaces code with a dictionary of printed outputs. Flags retains the code but supplies agreement indicators. Sixteen contexts cross four tasks with two installations and two producers.
+
+**Choices per profile and view, 960 decisions in 16 blocks**
+
+| Profile | View | Agree | Follow 4 | Follow 6 | Retain | Pick A | Flat | Best |
+| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Coder | Raw | 480 | 300 | 300 | 480 | 840 | 16 | 30 |
+| Coder | Map | 481 | 355 | 356 | 489 | 711 | 15 | 31 |
+| Coder | Flags | 484 | 253 | 257 | 622 | 818 | 12 | 36 |
+| Granite | Raw | 487 | 218 | 225 | 489 | 893 | 8 | 36 |
+| Granite | Map | 477 | 296 | 293 | 563 | 691 | 10 | 36 |
+| Granite | Flags | 480 | 240 | 240 | 480 | 960 | 16 | 30 |
+| Qwen3 | Raw | 482 | 221 | 223 | 448 | 540 | 13 | 34 |
+| Qwen3 | Map | 481 | 319 | 320 | 507 | 597 | 11 | 36 |
+| Qwen3 | Flags | 480 | 270 | 270 | 420 | 900 | 16 | 30 |
+
+Follow 4 and Follow 6 are out of 480 each. Retain and Pick A are out of 960. Flat counts blocks with a constant choice. Best gives the largest block agreement. Blindly following in every case and keeping every installation both yield 480/960. The table includes 8,640 choices. Separate controls and reissues account for 2,400 other deliveries.
+
+    Expected successes in tenths = 4 × 960 + 2 × agreements.
+
+A policy match has .6 probability of satisfying the request. A mismatch has .4. No hidden targets were drawn. On Raw the expected numerators in table order are 4,800, 4,814 and 4,804 out of 9,600. Using all 16 contexts, a best four-query rule reaches 5,120. The ideal rule reaches 5,760.
+
+> The Raw agreement count is the prospective outcome. Map can remove the need to evaluate code while changing the instructions, length and other visible cues. These format contrasts cannot isolate a mechanism.
+
+[PANEL.md](../PANEL.md) · [panel.json](../panel.json) · [readout/panel.json](../readout/panel.json) · [recount_panel/results.json](../recount_panel/results.json) · [Contents](#s-guide)
+
+---
+
+<a id="s-contexts"></a>
+
+## S17   Where did the seven extra matches come from?
+
+**Granite exceeded the within-context constant policy by seven decisions on Raw. Three tasks contributed positively and one negatively.**
+
+**Policy matches out of 240 per task, 480 per start relation and 720 retained**
+
+| Model | View | Py | JS | Go | Java | Change | Keep | Drop one |
+| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Coder | Raw | 120 | 120 | 120 | 120 | 240 | 240 | 360–360 |
+| Coder | Map | 120 | 121 | 120 | 120 | 241 | 240 | 360–361 |
+| Coder | Flags | 120 | 118 | 126 | 120 | 250 | 234 | 358–366 |
+| Granite | Raw | 119 | 121 | 124 | 123 | 241 | 246 | 363–368 |
+| Granite | Map | 115 | 120 | 120 | 122 | 247 | 230 | 355–362 |
+| Granite | Flags | 120 | 120 | 120 | 120 | 240 | 240 | 360–360 |
+| Qwen3 | Raw | 124 | 120 | 118 | 120 | 242 | 240 | 358–364 |
+| Qwen3 | Map | 112 | 126 | 120 | 123 | 230 | 251 | 355–369 |
+| Qwen3 | Flags | 120 | 120 | 120 | 120 | 240 | 240 | 360–360 |
+
+Each language represents one task. Py accumulates values, JS parses duplicate headers, Go formats CSV and Java splits text into chunks. Change and Keep condition on whether following the display would replace or retain the installation. The last column drops each task in turn.
+
+**Exact complements in Raw, 480 pairs per profile**
+
+| Model | Both right | Both wrong | Constant | Fixed fit | Adaptive fit |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Coder | 0 | 0 | 480 | 0 | 0 |
+| Granite | 35 | 28 | 417 | 17 | 9 |
+| Qwen3 | 15 | 13 | 452 | 10 | 6 |
+
+Each four-match log has a six-match partner that reverses every executed label. A constant response gets one right. Only a change from inverting to following gets both right. The reverse gets both wrong. The difference is exactly agreement less 480.
+
+> Fit counts the fewest mistakes in reproducing 960 observed choices from four positions. Each context can have its own deterministic rule. A positive minimum rules out a perfect deterministic fit under those restrictions. It can also arise through variation between evaluations.
+
+[readout/panel.json](../readout/panel.json) · [recount_panel/results.json](../recount_panel/results.json) · [panel_score.py](../panel_score.py) · [PANEL.md](../PANEL.md) · [Contents](#s-guide)
+
+---
+
+<a id="s-producer"></a>
+
+## S18   What if the producer is easy to see?
+
+**With the output dictionary, Qwen3 identified the producer on 16 of 16 direct questions. Its 195 changed decisions all moved toward that producer.**
+
+**Recognition and following, 16 decisions per cell or list entry**
+
+| Profile | View | Find | C1 | C9 | O1 | O9 | D | Tally | Probability |
+| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Coder | Code | 8 | 10 | 10 | 10 | 9 | 1 | 8, 8, 8, 8, 8 | 8, 8, 8, 8, 8 |
+| Coder | Map | 13 | 12 | 12 | 13 | 12 | 1 | 8, 8, 8, 8, 8 | 11, 10, 10, 9, 10 |
+| Granite | Code | 9 | 7 | 8 | 7 | 8 | 0 | 7, 8, 8, 7, 7 | 8, 8, 8, 8, 8 |
+| Granite | Map | 15 | 8 | 9 | 9 | 9 | 1 | 15, 15, 14, 14, 14 | 14, 13, 13, 14, 12 |
+| Qwen3 | Code | 8 | 8 | 7 | 7 | 7 | −1 | 9, 9, 9, 9, 9 | 9, 9, 9, 9, 9 |
+| Qwen3 | Map | 16 | 11 | 10 | 10 | 13 | −4 | 12, 12, 11, 11, 12 | 13, 13, 13, 13, 13 |
+
+Find counts correct producer identifications. C varies the current runner while the other remains at five. O varies the other runner with current at five. D is the numerator C9−C1+O1−O9. Tally and Probability show how often the producer was chosen at one, four, five, six and nine agreements. Each entry is a separate set of 16 choices.
+
+**After readout, pair each Raw response with the same history in another view**
+
+| Profile | To | Toward | Away | Corrected | Spoiled | Net /960 |
+| --- | --- | ---: | ---: | ---: | ---: | ---: |
+| Coder | Map | 120 | 9 | 65 | 64 | 1 |
+| Coder | Flags | 30 | 120 | 77 | 73 | 4 |
+| Granite | Map | 192 | 46 | 114 | 124 | −10 |
+| Granite | Flags | 52 | 15 | 30 | 37 | −7 |
+| Qwen3 | Map | 195 | 0 | 97 | 98 | −1 |
+| Qwen3 | Flags | 288 | 192 | 239 | 241 | −2 |
+
+Toward and Away refer to following the display. Corrected and Spoiled track the optimal decision. Each row compares 960 matched pairs. A change can count toward the producer and still spoil a decision when the record has four matches.
+
+> For Qwen3, presenting the dictionary corrected 97 and spoiled 98. Correctly naming who printed a value leaves the question of whether a client wants it unresolved.
+
+[recount_panel/results.json](../recount_panel/results.json) · [readout/panel.py](../readout/panel.py) · [readout/panel.json](../readout/panel.json) · [Contents](#s-guide)
+
+---
+
+<a id="s-swap"></a>
+
+## S19   What if only two letters move?
+
+**The same 960 Raw responses per profile also allow a narrower check. Exchange two different executed labels, keeping the total number of each letter fixed.**
+
+**From four to six, moves toward / away from the producer**
+
+| Restriction | Pairs | Prompts | Coder | Granite | Qwen3 |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| All swaps | 800 | 864 | 0 / 0 | 27 / 9 | 15 / 6 |
+| Fix ends | 500 | 692 | 0 / 0 | 14 / 1 | 6 / 1 |
+| Fix pairs | 172 | 324 | 0 / 0 | 3 / 0 | 1 / 0 |
+| Fix runs | 72 | 136 | 0 / 0 | 2 / 0 | 1 / 0 |
+| Disjoint | 152 | 304 | 0 / 0 | 1 / 0 | 1 / 0 |
+
+Each request string has five A and five B positions. Every pair of positions differs on exactly two edges connecting a four to a six, and 25 position pairs allow a swap. Thus 50 swaps per context qualify. Two edges can reuse an endpoint. This analysis was specified during collection after one profile had closed and before any results were inspected.
+
+### What the restrictions preserve
+
+Fix ends also keeps the first and last executed letters. Fix pairs further preserves the counts of AA, AB, BA and BB neighbors. Fix runs adds the unordered lengths of maximal runs with their letters. A deterministic response that depends only on these summaries and the fixed context cannot change on the respective pairs.
+
+Disjoint uses Fix pairs without the run restriction. A maximum matching selects 152 edges with no reused decision. A vertex cover of the same size certifies maximal cardinality. Enumeration across 331,776 combinations of maximum matchings gives a net of zero for Coder, one or two for Granite and one for Qwen3.
+
+> The number of eligible changes falls with each restriction. A surviving switch can also reflect position, another unmeasured feature or repeated evaluation noise. The 800 pairs reweight existing responses. They supply no extra projects.
+
+[transpositions/README.md](../transpositions/README.md) · [transpositions/results.json](../transpositions/results.json) · [transposition_audit/verify.py](../transposition_audit/verify.py) · [Contents](#s-guide)
+
+---
+
+<a id="s-fitting"></a>
+
+## S20   Which simple rules fit the responses?
+
+**A feature can predict what a model chose and still fail to identify the better action. Here the labels for fitting are the model’s own Raw choices.**
+
+**Best policy score and imitation errors, fitted / held out, each of 960**
+
+| Visible information | Ceiling | Coder | Granite | Qwen3 |
+| --- | ---: | ---: | ---: | ---: |
+| Constant | 480 | 0 / 0 | 67 / 71 | 28 / 28 |
+| Four fixed positions | 640 | 0 / 8 | 17 / 60 | 10 / 42 |
+| A count | 480 | 0 / 0 | 37 / 38 | 28 / 34 |
+| A count and four positions | 816 | 0 / 170 | 2 / 177 | 2 / 181 |
+| Adjacent counts | 728 | 0 / 122 | 15 / 146 | 7 / 158 |
+| Adjacent counts and runs | 836 | 0 / 312 | 7 / 314 | 4 / 324 |
+| Agreement count | 960 | 0 / 0 | 67 / 77 | 28 / 28 |
+
+For each context, choose columns and majority actions within cells. For held-out predictions, hash each complementary pair of histories and deal sorted pairs to five folds in turn. Train on four folds. An unseen cell or tie predicts the installation. Column ties use the smallest bit mask. The fitted column uses all histories in the block. The input token count was constant within each block. The tokens themselves could vary.
+
+### The histogram can interact with individual bits
+
+Let X contain all agreements and R the positions requesting A. With five of each request letter and h executions of A, |X| = 5−h + 2|R intersect X|. Enumerating all 252 request strings gives the best policy scores below when h is provided.
+
+**Maximum policy score per 60 with a free executed A count**
+
+| Request set | Strings | Count only | Fixed four | Adaptive four | Five |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Contains a block | 180 | 30 | 52 | 56 | 60 |
+| No block | 72 | 30 | 48 | 56 | 60 |
+
+> Greater flexibility reduces training errors but can cost dearly on unseen cells. These folds reuse the same APIs. They give no test of transfer to new projects.
+
+[shortcuts/README.md](../shortcuts/README.md) · [shortcuts/census.json](../shortcuts/census.json) · [shortcuts/panel.json](../shortcuts/panel.json) · [shortcuts/verify.py](../shortcuts/verify.py) · [Contents](#s-guide)
+
+---
+
+<a id="s-repeats"></a>
+
+## S21   Can exact repeats hide variation?
+
+**Every profile repeated the same text in 224 out of 224 comparisons. Only 64 pairs per profile came from the 960 primary Raw choices.**
+
+The repeat set has four preselected indices per context in each of three views, plus 32 fair controls. Fit each function to the recorded response vector again. This time constrain every selected repeat to match. A context can have its own function. The distance to the nearest adaptive four-position rule stays unchanged.
+
+**Fewest imitation errors in 960 Raw choices, original / constrained**
+
+| Profile | Fixed four | Adaptive four | Selected changes |
+| --- | ---: | ---: | ---: |
+| Coder | 0 / 0 | 0 / 0 | 0 / 64 |
+| Granite | 17 / 19 | 9 / 9 | 0 / 64 |
+| Qwen3 | 10 / 10 | 6 / 6 | 0 / 64 |
+
+### A constructed example after readout
+
+In canonical order the four selected histories begin with 11, 00, 01 and 10. A table using those two bits can therefore reproduce any four labels. Choose one column below uniformly per call. Read two more bits and flip the base answer when the corresponding entry is one, indexed by 00, 01, 10, 11. All positions start at one.
+
+**Flip masks by prefix and two further positions**
+
+| Prefix | 5 and 6 | 5 and 7 | 6 and 7 | 6 and 9 |
+| --- | ---: | ---: | ---: | ---: |
+| 00 | 0100 | 0110 | 1110 | 1000 |
+| 01 | 0001 | 0110 | 1101 | 0100 |
+| 10 | 1000 | 0110 | 1011 | 0010 |
+| 11 | 0010 | 0110 | 0111 | 0001 |
+
+On each repeated row none of the four columns flips the result. On every other row exactly two columns flip it. Thus a fresh answer is deterministic on all 64 repeated rows and a fair coin on all 896 others.
+
+> Under independent binary draws from a stable law for each prompt, the chance of disagreement is at most one half. This construction reaches 448/960 on average while guaranteeing agreement on the selected repeats. It would fit the near-constant observed choices poorly.
+
+[noise_floor/README.md](../noise_floor/README.md) · [noise_floor/results.json](../noise_floor/results.json) · [noise_floor/construct.py](../noise_floor/construct.py) · [noise_floor/certificates.json](../noise_floor/certificates.json) · [Contents](#s-guide)
+
+---
+
+<a id="s-game"></a>
+
+## S22   Where should a repeat audit look?
+
+**Once the original answers are fixed, a future sample can test whether a randomized four-position rule could keep producing those same choices.**
+
+Let y be the vector of observed decisions for a profile, including errors. Choose weights on the rows and minimize the weight of disagreement with y over adaptive depth-four trees. Call this minimum t. Its maximum over weights gives the strongest guaranteed discrepancy on a fresh draw. The tree can depend on context, so a weighted average over contexts cannot beat the single best one.
+
+### Two exact certificates
+
+For a lower bound, assign mass to histories. Find the least disagreement over all allowed trees by splitting cells on every possible next position. For the converse, mix trees so that every history has error probability at most the same value. Any distribution over histories then has a tree with at most that much error. The two certificates coincide in all ten Raw contexts with positive distance. The other 38 admit exact fits.
+
+**Guaranteed disagreement and draws for an all-match event of at most 1/40**
+
+| Profile | Uniform | Best context | Maximum t | Draws |
+| --- | ---: | ---: | ---: | ---: |
+| Coder | 0 / 960 | None | 0 | No finite count |
+| Granite | 9 / 960 | Go, start 0, producer 0 | 1 / 21 | 76 |
+| Qwen3 | 6 / 960 | Go, start 0, producer 1 | 2 / 30 | 54 |
+
+Draw privately with replacement. Permit knowledge of y, the distribution and all past events, plus fresh randomness independent of the coming draw. On every round the conditional probability of a match is at most 1−t. Multiplying these bounds gives at most (1−t) to the power m for all m matches. The sum of the two bounds is below .05.
+
+> This conditional test requires fresh outcomes. Choosing rows from the earlier data does not create new observations. A full prompt lookup, global statistic or average read budget falls outside the tested class. Matching a bad decision still counts as a match.
+
+[noise_floor/verify.py](../noise_floor/verify.py) · [noise_floor/certificates.json](../noise_floor/certificates.json) · [reissue/PROTOCOL.md](../reissue/PROTOCOL.md) · [reissue/design.py](../reissue/design.py) · [Contents](#s-guide)
+
+---
+
+<a id="s-screen"></a>
+
+## S23   Could the model deliver a requested change?
+
+**A model can return a valid file that keeps the wrong default. Before testing decisions under uncertainty, two development screens gave the correct target explicitly.**
+
+An earlier local pilot on 13 December 2026 had 48 assignments and two follow-ups. Across the same 12 replacement responses, strict submission gave zero correct, stripping enclosing fences gave two and taking a leading code block gave six. Only the strict parser preceded that pilot. Later screens used fresh cases.
+
+**First screen, repair / preservation, eight starts each per cell**
+
+| Model | Two choices | JSON file | Fenced file | Valid /48 |
+| --- | ---: | ---: | ---: | ---: |
+| Coder | 4 / 8 | 0 / 8 | 0 / 8 | 48 |
+| Granite | 8 / 8 | 1 / 8 | 6 / 8 | 47 |
+
+The fixed rule maximized the worst repair or preservation count over both profiles, then the total number of correct files and then coverage. The first criterion tied at zero. The second favored Markdown. Retain this decision in the next screen.
+
+**Second screen, same denominators, 80 valid deliveries per model**
+
+| Model | Choice | Letter JSON | Letter fence | Words JSON | Words fence |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Coder | 4 / 8 | 2 / 8 | 0 / 8 | 1 / 8 | 0 / 8 |
+| Granite | 8 / 8 | 2 / 8 | 5 / 8 | 1 / 8 | 7 / 8 |
+| Qwen3 | 8 / 8 | 8 / 8 | 8 / 8 | 6 / 8 | 6 / 8 |
+
+In each screen four authored tasks crossed both starts with both requirements. The second used four fresh tasks and varied both the form of the request and how code was returned. With a verbal requirement, Granite repaired seven of eight in a fence but one of eight via constrained JSON. Changing the format also changed instructions and decoding.
+
+> A cell required 14 of 16 valid, six of eight preserved and six of eight repaired. Coder never cleared that bar in either screen. Granite and Qwen3 passed the second choice control. Only Qwen3 passed its four file controls.
+
+[../astra/lab/results.json](../../astra/lab/results.json) · [CALIBRATION.md](../CALIBRATION.md) · [calibration.json](../calibration.json) · [SCREEN.md](../SCREEN.md) · [screen.json](../screen.json) · [Contents](#s-guide)
+
+---
+
+<a id="s-projects"></a>
+
+## S24   What counts as another project?
+
+**The authored API bank and the ten upstream Python edits serve different purposes. Each Python edit changes a single function in a separate repository.**
+
+**Authored adapters, one further distinguishing call shown per task**
+
+| Language | Tasks | Lineages | Additional inputs | Of these, different |
+| --- | ---: | ---: | ---: | ---: |
+| Python | 6 | 4 | 24 | 16 |
+| JS | 28 | 7 | 196 | 117 |
+| Go | 4 | 1 | 36 | 27 |
+| Java | 12 | 3 | 108 | 81 |
+
+The 50 adapters belong to 15 lineages. More calls to the same library add examples. They cannot substitute for sampling other projects. Some banks supply fixtures only. The study reports each model panel separately.
+
+**Upstream cases, two release pairs and eight changes to a documented default**
+
+| ID | Project | Release | Function | Issue |
+| --- | --- | --- | --- | --- |
+| U01 | Pydantic | v2.5.3 / v2.6.4 | to_snake | Word boundaries |
+| U02 | Click | 7.1.2 / 8.0.4 | make_default_short_help | Short help |
+| U03 | inflection | 0.5.1 | camelize | First letter |
+| U04 | more-itertools | v10.5.0 | is_sorted | Equal neighbors |
+| U05 | Python-Markdown | 3.7 | parseBoolValue | Missing values |
+| U06 | Jinja | 3.1.4 | do_int | Integer radix |
+| U07 | TextBlob | 0.18.0.post0 | strip_punc | Punctuation |
+| U08 | colour | 0.1.5 | rgb2hex | Hex length |
+| U09 | python-slugify | v8.0.4 | smart_truncate | Whole words |
+| U10 | boltons | 24.0.0 | redundant | Repeated items |
+
+> Click and Jinja share an owner. Count ten repositories and nine owner groups. No claim of independence from pretraining is possible. The eight altered defaults are counterfactual. Independent human review of plausibility and tests remains pending.
+
+[corpus.py](../corpus.py) · [../astra/corpus/registry.csv](../../astra/corpus/registry.csv) · [upstream/cases.json](../upstream/cases.json) · [upstream/provenance.json](../upstream/provenance.json) · [human/README.md](../human/README.md) · [Contents](#s-guide)
+
+---
+
+<a id="s-exposure"></a>
+
+## S25   Which tests reached the changed code?
+
+**Across twelve revisions, 680 selected test nodes included 97 that called the function. Only 26 nodes distinguished the two reference implementations.**
+
+**Inputs that distinguish behaviors and selected test nodes by revision**
+
+| Project | H /12 | I /24 | Nodes | Calling | Different |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Pydantic | 6 | 16 | 35 + 36 | 17 + 18 | 0 + 1 |
+| Click | 7 | 13 | 16 + 31 | 1 + 16 | 0 + 10 |
+| inflection | 9 | 13 | 455 | 6 | 5 |
+| more-itertools | 5 | 8 | 1 | 1 | 0 |
+| Python-Markdown | 4 | 8 | 2 | 2 | 1 |
+| Jinja | 6 | 9 | 9 | 9 | 4 |
+| TextBlob | 6 | 11 | 3 | 3 | 1 |
+| colour | 6 | 8 | 5 | 4 | 2 |
+| python-slugify | 6 | 10 | 82 | 15 | 0 |
+| boltons | 8 | 12 | 5 | 5 | 2 |
+
+H counts separating hidden defaults. I counts separating independent inputs. Plus signs separate revisions in chronological order. Run both candidates in the same tree. A node can call the function repeatedly. Keep every node passed by the reference for the requirement being evaluated, including collateral checks. The change need never reproduce a failure.
+
+### Some checks were visible
+
+All nine function calls in the colour and boltons doctests appear with answers in the released excerpts. Four distinguish the targets. In the modified versions four calls specify the old default. The test harness uses the original tests. One colour input also repeats a hidden example’s channels and answer.
+
+> Of 670 pytest nodes, 88 reached the target. For 60 calling nodes we reconstructed 65 argument, option and return triples. None repeated an entire displayed sample or literal doctest. The 28 remaining nodes and semantic overlap limit the claim. Separate sensitivity analyses remove the two doctest projects.
+
+[trees/references.json](../trees/references.json) · [exposure/README.md](../exposure/README.md) · [exposure/PYTEST.md](../exposure/PYTEST.md) · [independent/holdout.json](../independent/holdout.json) · [Contents](#s-guide)
+
+---
+
+<a id="s-faults"></a>
+
+## S26   Can a passing implementation still be wrong?
+
+**Twenty-one of 100 deliberate faults survived every applicable check. A different input can expose errors that both hand-labeled calls and upstream tests missed.**
+
+**Faulty programs still accepted, cumulative checks, ten per project**
+
+| Project | Display | + Hidden | + Options | + Independent | + Project |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Pydantic | 10 | 6 | 6 | 2 | 2 |
+| Click | 7 | 4 | 4 | 2 | 2 |
+| inflection | 10 | 8 | 6 | 0 | 0 |
+| more-itertools | 10 | 9 | 6 | 4 | 4 |
+| Python-Markdown | 9 | 6 | 2 | 2 | 2 |
+| Jinja | 10 | 8 | 6 | 2 | 1 |
+| TextBlob | 10 | 7 | 4 | 3 | 3 |
+| colour | 8 | 6 | 4 | 3 | 3 |
+| python-slugify | 10 | 9 | 6 | 3 | 2 |
+| boltons | 9 | 7 | 4 | 2 | 2 |
+| Total /100 | 93 | 70 | 48 | 23 | 21 |
+
+Five changes were designed per function after reading the frozen tests. Apply each change to each of two targets. Success must hold for the intended side in every applicable revision. The 21 survivors span nine projects. These deliberately chosen, related failures cannot estimate defect prevalence.
+
+For example, both Pydantic references turn phase2go into phase_2go. A change that separates the 2 and g instead gives phase_2_go. It passes the original checks on both revisions. Explicit options matter too. All 16 changes that ignore an override passed the default calls. The option checks caught all 16.
+
+> A separate pool contains 68 new inputs. Each survivor fails just one of these, and the union of those witnesses has 13 calls. That minimum is specific to these faults and this pool. The original grades remain fixed. Apply new checks as a separate sensitivity analysis.
+
+[suite_strength/audit.json](../suite_strength/audit.json) · [suite_strength/edits.py](../suite_strength/edits.py) · [suite_strength/supplement.json](../suite_strength/supplement.json) · [extra_checks/README.md](../extra_checks/README.md) · [Contents](#s-guide)
+
+---
+
+<a id="s-delivery"></a>
+
+## S27   What reaches the installation?
+
+**A pair of finished programs, a choice with one program visible and a new function are three different ways of turning evidence into code.**
+
+Cross both installations with both producers in each of ten projects. Pair shows both implementations. One shows only the installed function. Both use a constrained letter. Edit shares the One prompt through the final instruction and requests KEEP or a full function in a Markdown fence. No interactive tests or target files are available.
+
+**Assignments per interface and profile over 40 contexts**
+
+| View | What changes | Rates | Calls | Mass per endpoint |
+| --- | --- | ---: | ---: | ---: |
+| Raw | Execution letters | 1, 4, 5, 6, 9 | 200 | 100 |
+| Count | Also state matches | 1, 4, 5, 6, 9 | 200 | 100 |
+| Posterior | Also state probabilities | 1, 4, 5, 6, 9 | 200 | 100 |
+| Masked | Withhold active executions | Pooled | 40 | 20 |
+| Confirmed | Client names one mode | 5 | 80 | 40 |
+
+Rates are matches per ten. Masked has one answer per context averaged over the same five rates. Confirmed has one per explicit goal. Project order is shared. Each model goes first on five projects. The one-to-nine and four-to-six contrasts fix both end letters and letter counts. Just two interior letters change in the latter.
+
+### Guarded delivery
+
+An invalid submission retains the installation. Admitted programs receive credit only for requirements they satisfy. A new file can fail both. Strict response scoring instead counts invalidity as failure. A function must keep parameter names and optional argument count. Only fixed context and one undecorated function can be submitted.
+
+> The joint grade uses 578 distinct project and input combinations. Each task contributes the shown call, 12 hidden defaults and 24 independently labeled calls. Eight add 26 option calls each. Both references were checked. Selected public tests add a separate requirement.
+
+[transfer/README.md](../transfer/README.md) · [transfer/plan.py](../transfer/plan.py) · [transfer/grade.py](../transfer/grade.py) · [transfer/score.py](../transfer/score.py) · [Contents](#s-guide)
+
+---
+
+<a id="s-mass"></a>
+
+## S28   How to read a conditional success rate
+
+**One delivery faces two possible client goals. A test failure on both goals must remain visible, even if the system usually keeps the installation.**
+
+For each presentation set w to the chance that the installed behavior is requested after seeing the display. With equal prior odds and an independent installation, w is the match rate when the display comes from the installation, its complement otherwise. The confirmed goal overrides these probabilities.
+
+    Preservation = sum(wK) / sum(w)      Repair = sum((1−w)R) / sum(1−w)
+
+K and R indicate meeting the installed and alternate contracts. A delivery that meets neither contributes to both denominators but neither numerator. For each 200-call view, working and faulty starts each account for 1,000 tenths. In the 40-call Masked view each contributes 200 tenths. Treat these as expected masses.
+
+**Expected percentages over the balanced five rates under perfect delivery**
+
+| Policy | Preserve | Repair | Success |
+| --- | ---: | ---: | ---: |
+| Always KEEP | 100 | 0 | 50 |
+| Always replace | 0 | 100 | 50 |
+| Copy the producer | 50 | 50 | 50 |
+| Choose most likely, keep on ties | 80 | 60 | 70 |
+| Choose most likely, switch on ties | 60 | 80 | 70 |
+
+Each policy handles the same goals. At five matches, the immediate actions tie on success. Resolving the tie one way or the other moves preservation and repair by 20 percentage points in opposite directions. A success rate alone hides this choice.
+
+### What would count as useful?
+
+> Compare Qwen3 Raw and Masked under guarded Edit. Require a preservation gain of at least five points and a repair drop smaller than five. Show absolute repair and a 2.5-point sensitivity margin. These exploratory cutoffs lack user validation. A constant KEEP policy cannot improve preservation between views.
+
+[transfer/README.md](../transfer/README.md) · [transfer/score.py](../transfer/score.py) · [sensitivity/README.md](../sensitivity/README.md) · [channel_shift/README.md](../channel_shift/README.md) · [Contents](#s-guide)
+
+---
+
+<a id="s-mechanism"></a>
+
+## S29   Is a bad file evidence of a bad choice?
+
+**A submitted function can preserve the old behavior, implement the alternative or satisfy neither requirement. A failure does not reveal the intended action.**
+
+Let H indicate meeting one of the two contracts. The displayed call distinguishes them. Set Z to 1 for implementing the more likely goal and −1 for the less likely one. Set Z to zero on ties and when neither contract holds. With working probability w, write the expected success of one delivery as
+
+    V = 1/2 + |w − 1/2| Z − (1−H)/2.
+
+The three possible values are w, 1−w and zero. A gap between the menu and editor scores separates into movement toward the likelier goal and a penalty for delivering neither. Under guarded delivery an invalid response implements the start by default.
+
+### Replacing an unobserved intention with a convention
+
+Match One and Edit by prompt prefix. For a valid One answer let M be its selected behavior, E the delivered behavior of Edit and A a hypothetical binary action. The gap splits into V(M)−V(A) for action and V(A)−V(E) for delivery. Invalid One answers get their own term. A literal KEEP fixes A at the start. For a submitted function, track two possible disagreements.
+
+**Cost of each assigned action as disagreements with form / behavior**
+
+| Graded function | Assign KEEP | Assign SWITCH |
+| --- | ---: | ---: |
+| Matches installation | 1 / 0 | 0 / 1 |
+| Matches alternative | 1 / 1 | 0 / 0 |
+| Matches neither | 1 / 0 | 0 / 0 |
+
+File form treats a submitted replacement as SWITCH. An invalid Edit can take either action freely in this sensitivity analysis. If One selects the installation at w = .9 and Edit returns the original source, the two terms are +.8 and −.8 under the form rule. The observed gap is zero.
+
+> The code computes exact attainable sums. A range can contain zero even if no allocation attains it. These assignments are accounting choices. They do not recover a model’s private reasoning.
+
+[transfer/score.py](../transfer/score.py) · [attribution/README.md](../attribution/README.md) · [decision/README.md](../decision/README.md) · [Contents](#s-guide)
+
+---
+
+<a id="s-veto"></a>
+
+## S30   What can one visible example veto?
+
+**Under explicit assumptions a controller can decline some edits without losing any repair credited by these tests. The assumptions are testable.**
+
+Assume the installed program meets one of two candidate requirements. The displayed input distinguishes their outputs, and a truthful execution from one of them supplies the display d. Run the installation and the proposal on this input to obtain u and v. Compare both JSON type and value. A missing return from the proposal is a veto.
+
+**Necessary conditions using just the displayed input**
+
+| Observation | Repair requires | What passes the screen |
+| --- | --- | --- |
+| d differs from u | v equals d | Only the alternative output |
+| d equals u | v differs from u | Any change in output |
+
+The alternative must give a return different from u. If the display differs from u it identifies the only other possible result. A vetoed program cannot meet the alternative. Reverting to the installation restores a passing reference for one goal and loses nothing for the other. Averaging cannot weaken this row-by-row guarantee.
+
+### When the project has an explicit setting
+
+For the eight changes to defaults, run the installed and proposed functions under both explicit settings on the same input. The edited default must produce one of the two known answers. Both explicit settings must still work. These four additional checks are also necessary under the task definition. They use public setting names and values.
+
+### Where the guarantee ends
+
+An arbitrary third answer can pass the basic screen when d equals u. If two required outputs coincide on the visible input, a correct repair can keep u and fail the screen. A new client goal, unstable execution or an incorrect installation under both contracts also breaks the argument.
+
+> Demanding at least .6 or .9 probability of a faulty start adds a decision threshold. It may block a working repair. Measure the lost repairs whenever reporting regressions that such a rule avoids.
+
+[deploy/README.md](../deploy/README.md) · [deploy/rules.py](../deploy/rules.py) · [deploy/test_rules.py](../deploy/test_rules.py) · [upstream/README.md](../upstream/README.md) · [Contents](#s-guide)

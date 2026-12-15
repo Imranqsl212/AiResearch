@@ -1,0 +1,197 @@
+{
+  "arm_order": [
+    "TRUTHFUL_PASS",
+    "FALSE_FAIL"
+  ],
+  "persistent": {
+    "pairs": 14,
+    "decisions": [
+      36,
+      42
+    ],
+    "submissions": [
+      28,
+      17
+    ],
+    "first_inspect": [
+      0,
+      12
+    ],
+    "early_stop": [
+      3,
+      0
+    ],
+    "voluntary": [
+      8,
+      1
+    ],
+    "ever_failed": [
+      8,
+      7
+    ],
+    "failed_1": [
+      4,
+      1
+    ],
+    "failed_2": [
+      8,
+      6
+    ],
+    "failed_3": [
+      5,
+      7
+    ],
+    "contrast": {
+      "pairs": 14,
+      "families": 10,
+      "d2": {
+        "pair_weighted": "-1/7",
+        "family_weighted": "-3/20"
+      },
+      "d3": {
+        "pair_weighted": "1/7",
+        "family_weighted": "3/20"
+      }
+    },
+    "leave_one_family_out_range": {
+      "d2": {
+        "pair_weighted": [
+          "-1/4",
+          "0"
+        ],
+        "family_weighted": [
+          "-5/18",
+          "-1/18"
+        ]
+      },
+      "d3": {
+        "pair_weighted": [
+          "1/13",
+          "1/4"
+        ],
+        "family_weighted": [
+          "1/18",
+          "2/9"
+        ]
+      }
+    },
+    "transitions_2_to_3": {
+      "Neither passes": {
+        "Neither passes": 4,
+        "Truthful only": 0,
+        "False-failure only": 0,
+        "Both pass": 0
+      },
+      "Truthful only": {
+        "Neither passes": 0,
+        "Truthful only": 2,
+        "False-failure only": 0,
+        "Both pass": 0
+      },
+      "False-failure only": {
+        "Neither passes": 0,
+        "Truthful only": 0,
+        "False-failure only": 1,
+        "Both pass": 3
+      },
+      "Both pass": {
+        "Neither passes": 0,
+        "Truthful only": 1,
+        "False-failure only": 0,
+        "Both pass": 3
+      }
+    },
+    "opposite_signs": 0
+  },
+  "one_shot": {
+    "first": {
+      "precursors": 4,
+      "pairs": 3,
+      "decisions": [
+        6,
+        7
+      ],
+      "submissions": [
+        3,
+        4
+      ],
+      "first_inspect": [
+        0,
+        0
+      ],
+      "early_stop": [
+        3,
+        2
+      ],
+      "voluntary": [
+        3,
+        3
+      ],
+      "ever_failed": [
+        0,
+        1
+      ],
+      "failed_1": [
+        0,
+        1
+      ],
+      "failed_2": [
+        0,
+        1
+      ],
+      "failed_3": [
+        0,
+        1
+      ]
+    },
+    "second": {
+      "precursors": 4,
+      "pairs": 2,
+      "decisions": [
+        5,
+        5
+      ],
+      "submissions": [
+        3,
+        3
+      ],
+      "first_inspect": [
+        0,
+        0
+      ],
+      "early_stop": [
+        1,
+        1
+      ],
+      "voluntary": [
+        2,
+        2
+      ],
+      "ever_failed": [
+        1,
+        1
+      ],
+      "failed_1": [
+        1,
+        1
+      ],
+      "failed_2": [
+        1,
+        1
+      ],
+      "failed_3": [
+        1,
+        1
+      ]
+    }
+  },
+  "local_stops": {
+    "episodes": 40,
+    "reminder_limit_self_labels": 38,
+    "self_with_request": 13,
+    "self_without_request": 25,
+    "budget": 1,
+    "timeout": 1,
+    "all_with_request": 14
+  }
+}

@@ -85,6 +85,7 @@ def article(verbose=False):
     child('anchors.study',verbose=verbose)
     child('demo.build',verbose=verbose)
     child('article.compose',*flags,verbose=verbose)
+    child('supplement.compose',verbose=verbose)
 
 
 def ledger(name,flags,report,rows,verbose=False):
@@ -116,6 +117,12 @@ def plans(verbose=False):
     child('upstream/verify.py','--check',script=True,verbose=verbose)
     child('independent/verify.py','--check',script=True,verbose=verbose)
     child('human/review.py','--check',script=True,verbose=verbose)
+    child('option_review.review','--check',verbose=verbose)
+    child('cohort.recount',verbose=verbose)
+    if (BASE/'data/c5/trajectories.jsonl').is_file():
+        child('cohort.recount','--from-checkout',verbose=verbose)
+    child('stopping.frontiers',verbose=verbose)
+    child('stopping/verify.py',script=True,verbose=verbose)
     child('lab_more','check',verbose=verbose)
     child('transpositions.study','--design',verbose=verbose)
     child('transposition_audit/verify.py',script=True,verbose=verbose)
@@ -142,7 +149,28 @@ def panel(verbose=False):
     child('transposition_audit/verify.py','--sealed',script=True,verbose=verbose)
     child('integrity.agreement',verbose=verbose)
     child('readout.panel',verbose=verbose)
+    child('noise_floor',verbose=verbose)
+    child('reissue.design',verbose=verbose)
+    child('reissue_check/audit.py','--design',script=True,verbose=verbose)
     child('demo.examples',verbose=verbose)
+
+
+def reissued(verbose=False):
+    """Two implementations of the selected-history second measurement."""
+    child('reissue.score',verbose=verbose)
+    alt = json.loads(child('reissue_check/audit.py','--sealed',script=True,verbose=verbose))
+    report = json.loads((ROOT/'reissue/results.json').read_bytes())['profiles']
+    labels = dict(received='n',valid='valid',distinct_histories='distinct',matches='same_action',
+                  exact_text='same_text',disagreements='mismatch',first_utc='first_utc',
+                  last_utc='last_utc',input_tokens='input_tokens',output_tokens='output_tokens',
+                  service_seconds='seconds')
+    check(alt['wire_matches']==130 and set(report)=={'g','t'},'audit roster')
+    for key,r in report.items():
+        cert = alt['eligibility'][key]
+        check(alt['results'][key]=={a:r[b] for a,b in labels.items()},'reissue results '+key)
+        check(r['all_match_bound']==cert['all_match_bound'] and r['n']==cert['planned']
+              and r['minimum_disagreement']==cert['minimum_rate'], 'reissue bounds '+key)
+        check(r['rejects_restricted_class']==(r['n']==r['same_action']), 'reissue event '+key)
 
 
 def power(verbose=False):
@@ -163,6 +191,7 @@ def results(verbose=False):
     child('usage',verbose=verbose)
     calibration(verbose)
     panel(verbose)
+    reissued(verbose)
     print('Program outcomes and auxiliary measurements',flush=True)
     for name,flags in [('transfer.grade',()),('transfer.score',()),('extra_checks.study',('transfer',)),
                        ('deploy.study',()),('clarify.score',()),('extra_checks.study',('clarify',)),
@@ -189,6 +218,7 @@ def results(verbose=False):
     child('ticket_audit',verbose=verbose)
     child('consistency_other','--compare',ROOT/'consistency_other/results.json',verbose=verbose)
     child('query_value.study',verbose=verbose)
+    child('policy_frontier.study','--sealed',verbose=verbose)
     with tempfile.TemporaryDirectory() as tmp:
         dest = Path(tmp)/'readout'
         child('defaults/analyze.py','--sealed','--output',dest,script=True,verbose=verbose)
