@@ -116,6 +116,7 @@ def plans(verbose=False):
         child(module,verbose=verbose)
     child('upstream/verify.py','--check',script=True,verbose=verbose)
     child('js_evidence/audit.py',script=True,verbose=verbose)
+    child('js_compat.score','--check-design',verbose=verbose)
     child('related_update/verify.py',script=True,verbose=verbose)
     child('independent/verify.py','--check',script=True,verbose=verbose)
     child('human/review.py','--check',script=True,verbose=verbose)
@@ -201,11 +202,14 @@ def results(verbose=False):
                        ('deploy.study',()),('clarify.score',()),('extra_checks.study',('clarify',)),
                        ('deploy.study',('--tickets',)),('forecast.study',()),('priors.replay',()),
                        ('balanced_history.study',()),('shortcuts.study',('cycle',)),
-                       ('js_transfer.grade',()),('js_transfer.score',()),('crossed.score',()),
+                       ('js_transfer.grade',()),('js_transfer.score',()),('js_compat.score',()),
+                       ('crossed.score',()),
                        ('module_scope.score',())]:
         child(name,*flags,verbose=verbose)
     checks = [
         ('attribution.study',('--sealed',),'attribution/results.json'),
+        ('alignment.study',('--sealed',),'alignment/results.json'),
+        ('source_shift',('--sealed','--json'),'source_shift/results.json'),
         ('sensitivity',('paper/astra_next/transfer/results.json','--json'),'sensitivity/results.json'),
         ('sensitivity.exposure',('--json',),'sensitivity/subsets.json'),
         ('channel_shift',('--json',),'channel_shift/results.json'),
