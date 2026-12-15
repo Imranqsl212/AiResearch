@@ -221,3 +221,38 @@ def theory():
     p.p("Every other omitted pair requires one base word and one extra word. Each possible extra word covers a set of these 36 pairs. Two implementations excluded every cover within the remaining budget. The second checks its last 17 descriptions again by conditioning on one pair. The shared reduction and the full enumeration are computer-assisted.")
     p.call("A fixed choice of eight positions can still score 23/24. Five adaptive reads can solve it perfectly. Forcing the maximum error of one sixth at eight reads takes all 420 rows.")
     yield p
+
+    data = read("challenge/supports.json")
+    p = Sheet("once", "theory", "What if the next read depends on the last?",
+              "Eight adaptive reads can classify any 97 histories perfectly. A balanced set of 98 forces one error. Even there the best accuracy is nearly 99%.",
+              ["adaptive_once/README.md","adaptive_once/eight.md","adaptive_verify/README.md",
+               "adaptive_verify/verify.py","challenge/supports.json"])
+    p.h("A shortfall of one")
+    p.p("In any test forcing a mistake, each possible first read has a reply that still forces an error with seven reads. Choose such a reply per position. Together they form a center. In the surviving set for a chosen one, give each low row weight three and each high row two. Reverse these weights for a chosen zero.")
+    p.p("Each of the ten sets needs weight at least 170. Two computational arguments use smaller sets recursively. A second verifier joins exact six-bit cases by agreement on shared rows. Only three critical sets of size 31 and 75 of size 32 survive for the specified seven-bit center. These constrain the eight-bit cases and then the nine-bit weights.")
+    p.table("Weight available from 97 rows after sorting, need 1,700",
+            ["Ones in center¹",0,1,2,3,4,5],
+            [["Maximum",*data["largest_97"][:6]]],compact=True)
+    p.p("¹ Complementing every bit exchanges the labels. At the best center the ten single flips contribute 22 each. The next 87 rows contribute 17 each. Adding rows to a harder small set cannot make classification easier. Thus the deficit excludes all smaller sets too.")
+    p.table("Minimum errors per set, eight positions",
+            ["Rows","Low","High","Fixed","Adaptive"],
+            [[r["size"],r["low"],r["high"],r["fixed"][8],r["adaptive"][8]]
+             for r in (data["fixed"],data["adaptive"],data["full"])],compact=True)
+    p.call("Delete a row from a smallest test. Some reader now fits all remaining rows, so it fails only on the deleted row when restored. Choosing the deleted row uniformly gives a randomized reader with 97/98 success on every row of the adaptive construction. Even a 95% score cannot rule it out.")
+    yield p
+
+    p = Sheet("private", "theory", "A shorter test with a statistical guarantee",
+              "Use all 420 possible histories, then draw just one at a time. At eight reads, 57 private draws suffice for a specified separation. This calculation uses no model observations.",
+              ["challenge/README.md","challenge/proof.md","challenge/bounds.json","challenge_audit/README.md"])
+    p.p("Keep one context and choose one depth in advance. Each fresh draw is uniform with replacement. Give the reader the producer for free. It may remember earlier draws and change trees, but may see only d current agreement bits. At eight reads, just the paths with four ones are ambiguous. Each of 70 such paths leaves one possible row of each type. The best conditional success rate is 350/420.")
+    p.h("A rule allowing occasional errors")
+    p.p("Reject the read limit with fewer than k errors among n calls. With exactly k errors, the first s must all be right. Stop when every completion gives the same decision. At eight reads four immediate errors are inconclusive and 53 initial successes suffice to reject.")
+    tests = read("challenge/bounds.json")["by_even_depth"]
+    p.table("Maximum false rejection and minimum power per test",
+            ["Reads","Ceiling","n","k","s","Size","Power"],
+            [[str(i-1)+"–"+str(i),d["p0"],d["n"],d["k"],d["s"],
+              f'{float(Fraction(d["null"]["reject"])):.5f}',f'{float(Fraction(d["alternative"]["reject"])):.5f}']
+             for i in (2,4,6,8) for d in (tests[str(i)],)],compact=True)
+    p.p("The alternative requires at least 95% conditional agreement after each past. The rejection event increases with successes. Coupling each score to an independent uniform draw bounds the probability by the binomial calculation at each boundary. With no extra coins the listed horizons are minimal for ordered binary scores, size at most 2.5% and power at least 80%. At eight reads a rule using just the final count needs 59 trials.")
+    p.call("Marginal rates cannot substitute for conditional rates. Make five errors at uniformly chosen positions in 57% of sequences and none in the rest. Each of the 57 positions is right with probability .95. Only 43% of sequences pass. The guarantee also fails if unread positions are available through a free tally.")
+    yield p

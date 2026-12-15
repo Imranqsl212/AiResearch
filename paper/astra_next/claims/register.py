@@ -313,3 +313,24 @@ def tools(r):
           [src+"independent",src+"plain",src+"sha256"],
           "Use the exhaustive target for the lower bound. Standard replay checks only the witness and terminal cases.",
           kind="bound")
+    src = "challenge/supports.json#/"
+    a = r.get(src+"adaptive")
+    check(a["low"]==a["high"]==49 and a["adaptive_sole"]==98 and a["adaptive"][8:10]==[1,0]
+          and max(r.get(src+"largest_97"))==1699 and r.get(src+"full")["adaptive"][8]==70,
+          "adaptive eight position census")
+    r.add("adaptive_eight","The smallest test forcing one error from an adaptive eight-read tree has 98 histories. Every history in the construction can be its sole error.",
+          "Ten bits with weight four or six and fixed side information",420,"possible histories",DESIGN,
+          [src+"adaptive",src+"largest_97",src+"full"],
+          "A hard limit per path and one tree across the set. The lower bound uses two computer-assisted verifiers with shared reductions.",
+          kind="bound")
+    src = "challenge/bounds.json#/by_even_depth/8"
+    a = r.get(src)
+    from fractions import Fraction as F
+    check((a["n"],a["k"],a["s"])==(57,4,4) and F(a["predecessor"]["upper"])<F(4,5)
+          and F(a["null"]["reject"])<=F(1,40) and F(a["alternative"]["reject"])>=F(4,5),
+          "private question horizon")
+    r.add("private","Fifty-seven private questions suffice to separate an eight-read strategy from at least 95% conditional agreement, with size at most .025 and power at least .80.",
+          "Fresh independent uniform histories, with replacement, in one fixed context",57,"maximum trials",RUN+"challenge",
+          [src,"challenge/supports.json#/full"],
+          "Planning calculation only. Binary scores, one prespecified test, conditional assumptions after every past. The comparison reader can change across trials.",
+          kind="bound")

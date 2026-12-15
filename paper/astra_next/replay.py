@@ -134,6 +134,12 @@ def plans(verbose=False):
     for proof in ('single','double'):
         child('fixed_180/'+proof+'.py',script=True,verbose=verbose)
     child('fixed_verify/proof.py',script=True,verbose=verbose)
+    for proof in ('witness','critical','middle','audit'):
+        child('adaptive_once/'+proof+'.py',script=True,verbose=verbose)
+    child('adaptive_verify/verify.py',script=True,verbose=verbose)
+    child('challenge',verbose=verbose)
+    child('challenge.witness',verbose=verbose)
+    child('challenge_audit/audit.py',script=True,verbose=verbose)
     child('depth_lab','table',verbose=verbose)
     child('independent/verify.py','--check',script=True,verbose=verbose)
     child('human/review.py','--check',script=True,verbose=verbose)

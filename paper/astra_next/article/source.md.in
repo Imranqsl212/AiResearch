@@ -122,6 +122,8 @@ Both calculations give 20 errors out of 60 for the best deterministic four-query
 
 Suppose a rule also counts executed A labels for free. A request with five of each letter admits 252 arrangements. The histogram alone balances the two classes exactly. Its conjunction with just one selected position can yield 44 of 60 on 180 arrangements. Four adaptive positions plus that count yield 56 of 60 on every arrangement. Holding both histograms fixed on a separate 40-history schedule reduces the four-read maximum to 28 of 40. Other global features remain available. A stochastic rule can exceed a deterministic ceiling in a finite run even when its expected score cannot.
 
+**One error or a useful error rate?** If an auditor wants to force just one mistake, eight fixed positions require a test of at least 24 histories. Eight adaptive reads require 98. Even on the latter test a reader can get 97 of 98 right, with any designated row as its sole error. On all 420 histories it gets at most 350 right. The supplement gives two computational checks of the adaptive minimum and a private sampling procedure for changing strategies.
+
 ### Which program gets chosen near a tie?
 
 All 11,040 replies parsed. With code and raw logs, Coder, Granite and Qwen3 chose the lower-risk program on 480, 487 and 482 of 960 decisions (@t(observed)). A rule that ignores the varying row gets 480. The best four-position rule gets 640. Integrating over the two possible requests gives 50.00%, 50.15% and 50.04% expected success, against 60% for the optimal decision. No context exceeded 36 of 60. Omitting any one task leaves 360, 363–368 and 358–364 agreements out of 720, respectively.

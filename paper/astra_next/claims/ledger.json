@@ -1,4 +1,33 @@
 {
+  "adaptive_eight": {
+    "claim": "The smallest test forcing one error from an adaptive eight-read tree has 98 histories. Every history in the construction can be its sole error.",
+    "command": "python3 -B -S -m paper.astra_next.replay --design",
+    "denominator": 420,
+    "display": [],
+    "evidence": [
+      {
+        "key": "/adaptive",
+        "output": "paper/astra_next/challenge/supports.json",
+        "sha256": "e2e1014c397a3c675e6e6e3ed1f399841f1266114ac85c3efa206b2a2e2e5659"
+      },
+      {
+        "key": "/largest_97",
+        "output": "paper/astra_next/challenge/supports.json",
+        "sha256": "bc27d8d8b6cbcc5ed569a514c5b16bd6d6d4161a5930b44b4499d75a2c073f53"
+      },
+      {
+        "key": "/full",
+        "output": "paper/astra_next/challenge/supports.json",
+        "sha256": "fd34159600114a66767b7353c7b563d065be1b3ad4d82f23aa65e4964783b1d8"
+      }
+    ],
+    "id": "adaptive_eight",
+    "kind": "bound",
+    "sample": "Ten bits with weight four or six and fixed side information",
+    "scope": "A hard limit per path and one tree across the set. The lower bound uses two computer-assisted verifiers with shared reductions.",
+    "status": "checked against local records",
+    "unit": "possible histories"
+  },
   "alias_space": {
     "claim": "Twelve boundary decisions remain free after the required tests. Two calls fix all twelve.",
     "command": "python3 -B -S -m paper.astra_next.replay --design",
@@ -442,6 +471,30 @@
     "scope": "Multiply by 100 for percentage points. History resampling conditions on the selected tasks and retained assignments. Collection time varies with setting.",
     "status": "checked against local records",
     "unit": "paired sets of four responses per setting"
+  },
+  "private": {
+    "claim": "Fifty-seven private questions suffice to separate an eight-read strategy from at least 95% conditional agreement, with size at most .025 and power at least .80.",
+    "command": "python3 -B -S -m paper.astra_next.challenge",
+    "denominator": 57,
+    "display": [],
+    "evidence": [
+      {
+        "key": "/by_even_depth/8",
+        "output": "paper/astra_next/challenge/bounds.json",
+        "sha256": "fdc2c5fe41bc7b33525b27161fd02540c49ef29bea0c8d98a5ad53b51075eba1"
+      },
+      {
+        "key": "/full",
+        "output": "paper/astra_next/challenge/supports.json",
+        "sha256": "fd34159600114a66767b7353c7b563d065be1b3ad4d82f23aa65e4964783b1d8"
+      }
+    ],
+    "id": "private",
+    "kind": "bound",
+    "sample": "Fresh independent uniform histories, with replacement, in one fixed context",
+    "scope": "Planning calculation only. Binary scores, one prespecified test, conditional assumptions after every past. The comparison reader can change across trials.",
+    "status": "checked against local records",
+    "unit": "maximum trials"
   },
   "producer_rematch": {
     "claim": "Change in following under the current history minus the other change, in counts. Luna low -1/76, Luna high +76/76, Sol low +75/76, Sol high +76/76.",

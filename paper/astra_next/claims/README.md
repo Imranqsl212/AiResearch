@@ -389,3 +389,30 @@ Use the exhaustive target for the lower bound. Standard replay checks only the w
 - [astra_next/eight_audit/certificate.json](../../astra_next/eight_audit/certificate.json) at `/sha256`
 
 `python3 -B -S -m paper.astra_next.replay --design`
+
+## adaptive_eight
+
+The smallest test forcing one error from an adaptive eight-read tree has 98 histories. Every history in the construction can be its sole error.
+
+**Ten bits with weight four or six and fixed side information** · 420 possible histories · bound · checked against local records
+
+A hard limit per path and one tree across the set. The lower bound uses two computer-assisted verifiers with shared reductions.
+
+- [astra_next/challenge/supports.json](../../astra_next/challenge/supports.json) at `/adaptive`
+- [astra_next/challenge/supports.json](../../astra_next/challenge/supports.json) at `/largest_97`
+- [astra_next/challenge/supports.json](../../astra_next/challenge/supports.json) at `/full`
+
+`python3 -B -S -m paper.astra_next.replay --design`
+
+## private
+
+Fifty-seven private questions suffice to separate an eight-read strategy from at least 95% conditional agreement, with size at most .025 and power at least .80.
+
+**Fresh independent uniform histories, with replacement, in one fixed context** · 57 maximum trials · bound · checked against local records
+
+Planning calculation only. Binary scores, one prespecified test, conditional assumptions after every past. The comparison reader can change across trials.
+
+- [astra_next/challenge/bounds.json](../../astra_next/challenge/bounds.json) at `/by_even_depth/8`
+- [astra_next/challenge/supports.json](../../astra_next/challenge/supports.json) at `/full`
+
+`python3 -B -S -m paper.astra_next.challenge`
