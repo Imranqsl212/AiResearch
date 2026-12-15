@@ -1,0 +1,188 @@
+"""Reproduce registered requests and recorded outcomes locally. No live model path."""
+import argparse
+import json
+import os
+from pathlib import Path
+import subprocess
+import sys
+from time import monotonic
+
+from .record import ROOT, RUNS, check
+from .integrity.check import rosters
+
+BASE = ROOT.parents[1]
+PKG = "paper.astra_next"
+SHORT = ("integrity.test_guards","test_session","test_screen","article.test_article")
+STANDALONE = ("recount_panel.test_recount",)
+# All commands are fixed below. The study uses Python only in this entry point.
+CHILD = """import runpy, sys
+def offline(event,args):
+    if event in ('socket.connect','socket.bind','socket.getaddrinfo','socket.sendto'):
+        raise RuntimeError('Unexpected network operation during offline replay')
+sys.addaudithook(offline)
+_, kind, target, *args = sys.argv
+sys.argv = [target,*args]
+if kind == 'module':
+    runpy.run_module(target,run_name='__main__',alter_sys=True)
+else:
+    from pathlib import Path
+    path=Path(target).resolve()
+    sys.path.insert(0,str(path.parent))
+    runpy.run_path(str(path),run_name='__main__')
+"""
+
+
+def manifest():
+    """Honor the finite file inventory in a distributed copy."""
+    path = BASE/'SHA256SUMS'
+    if path.is_file():
+        from ..astra.replay import check_manifest
+        check_manifest(BASE)
+    else:
+        check((BASE/'paper/c5/verify_feedback.py').is_file(),'missing review bundle SHA256SUMS')
+
+
+def child(command, *flags, script=False, verbose=False, quiet=False):
+    code = str(ROOT.relative_to(BASE)/command) if script else (
+        command if command.startswith('paper.') or command=='unittest' else PKG+'.'+command)
+    env = {"PYTHONUTF8":"1", "PYTHONNOUSERSITE":"1","LC_ALL":"C","PYTHONHASHSEED":"0"}
+    for key in ('SystemRoot','TMPDIR','TEMP','TMP'):
+        if key in os.environ:
+            env[key] = os.environ[key]
+    args = [sys.executable,'-B','-S','-c',CHILD,'script' if script else 'module',code,*map(str,flags)]
+    before = monotonic()
+    r = subprocess.run(args,cwd=BASE,env=env,capture_output=True,encoding='utf-8')
+    if verbose or r.returncode:
+        if r.stdout:
+            print(r.stdout.rstrip(),flush=True)
+        if r.stderr:
+            print(r.stderr.rstrip(),file=sys.stderr,flush=True)
+    check(r.returncode==0, f"replay failed for {command}, exit {r.returncode}")
+    if not quiet:
+        detail = [s for s in r.stderr.splitlines() if s.startswith('Ran ') and ' test' in s]
+        print(f"  pass  {command:<38} {monotonic()-before:6.1f}s",*detail,flush=True)
+    return r.stdout
+
+
+def tests(quick=False,verbose=False):
+    print('Offline controls and corruption tests',flush=True)
+    names_file = ROOT/'integrity/test-modules.txt'
+    files = names_file.read_text().splitlines()
+    check(set(SHORT+STANDALONE)<=set(files) and len(set(files))==len(files)>=31,'test manifest')
+    check(all((ROOT/(name.replace('.','/')+'.py')).is_file() for name in files),'missing test')
+    names = list(SHORT) if quick else [x for x in files if x not in STANDALONE]
+    child('unittest','-q',*[PKG+'.'+name for name in names],verbose=verbose)
+    if not quick:
+        # The independent recount uses adjacent modules with its own import root.
+        for name in STANDALONE:
+            child(name.replace('.','/')+'.py','-q',script=True,verbose=verbose)
+
+
+def article(verbose=False):
+    flags = () if (ROOT/'article/authors.txt').is_file() else ('--blind-only',)
+    child('demo.build',verbose=verbose)
+    child('article.compose',*flags,verbose=verbose)
+
+
+def calibration(verbose=False):
+    for name in ('calibration_score','screen_score'):
+        child(name,verbose=verbose)
+
+
+def plans(verbose=False):
+    print('Frozen designs, source controls and exact comparisons',flush=True)
+    child('integrity.check',verbose=verbose)
+    child('usage','--plans',verbose=verbose)
+    for module in ('corpus','distribution.check','transfer.references','trees.check','module_scope.context',
+                   'identification.decks','identification.certify','identification.v2','related.check_design',
+                   'balanced_history.schedules','proof_review.check','decision.reference','decision.figure',
+                   'decision.verify','shortcuts.features','suite_strength.audit'):
+        child(module,verbose=verbose)
+    child('upstream/verify.py','--check',script=True,verbose=verbose)
+    child('independent/verify.py','--check',script=True,verbose=verbose)
+    child('human/review.py','--check',script=True,verbose=verbose)
+    child('recount_panel/recount.py','--plans-only',script=True,verbose=verbose)
+    child('recount_transfer/recount.py','--plans-only',script=True,verbose=verbose)
+    for name in ('recount_aux','recount_other'):
+        child(name,'--preflight',verbose=verbose)
+    calibration(verbose)
+
+
+def panel(verbose=False):
+    print('Closed history panel and independent counts',flush=True)
+    child('rotation',verbose=verbose)
+    child('panel_score',verbose=verbose)
+    child('recount_panel/recount.py','--sealed','--compare','paper/astra_next/recount_panel/results.json',
+          script=True,verbose=verbose)
+    child('shortcuts.study','panel',verbose=verbose)
+
+
+def results(verbose=False):
+    missing = [k for k in rosters() if not (RUNS/k/'seal.json').exists()]
+    check(not missing,'Incomplete receipt archive for '+', '.join(missing))
+    child('integrity.check','--sealed',verbose=verbose)
+    child('usage',verbose=verbose)
+    calibration(verbose)
+    panel(verbose)
+    print('Program outcomes and auxiliary measurements',flush=True)
+    for name,flags in [('transfer.grade',()),('transfer.score',()),('extra_checks.study',('transfer',)),
+                       ('deploy.study',()),('clarify.score',()),('extra_checks.study',('clarify',)),
+                       ('deploy.study',('--tickets',)),('forecast.study',()),('priors.replay',()),
+                       ('balanced_history.study',()),('shortcuts.study',('cycle',)),
+                       ('js_transfer.grade',()),('js_transfer.score',()),('crossed.score',()),
+                       ('module_scope.score',())]:
+        child(name,*flags,verbose=verbose)
+    checks = [
+        ('attribution.study',('--sealed',),'attribution/results.json'),
+        ('recount_aux',('--sealed',),'recount_aux/results.json'),
+        ('recount_other',('--sealed',),'recount_other/results.json'),
+        ('recount_transfer/recount.py',(),'recount_transfer/counts.json')]
+    for name,flags,output in checks:
+        content = child(name,*flags,script=name.endswith('.py'),verbose=verbose)
+        check(json.loads(content)==json.loads((ROOT/output).read_bytes()),'independent replay drift '+name)
+    article(verbose)
+
+
+def main():
+    p = argparse.ArgumentParser(description=__doc__)
+    g = p.add_mutually_exclusive_group()
+    g.add_argument('--quick',action='store_true',help='fast smoke tests and two interface screens')
+    g.add_argument('--tests',action='store_true',help='all local control tests, no live services')
+    g.add_argument('--design',action='store_true',help='plans, documented examples and reference checks')
+    g.add_argument('--panel',action='store_true',help='sealed 11,040-choice panel alone')
+    g.add_argument('--full',action='store_true',help='add historical replay, design proofs, simulations and tests')
+    p.add_argument('--verbose',action='store_true')
+    options = p.parse_args()
+    v = options.verbose
+    check(sys.version_info>=(3,11) and __debug__,'use Python 3.11 or newer without -O')
+    manifest()
+    if options.quick:
+        tests(True,v)
+        calibration(v)
+        article(v)
+        message = 'Fast checks only. Use default replay to verify the complete evidence.'
+    elif options.tests:
+        tests(False,v)
+        message = 'Control tests passed.'
+    elif options.design:
+        plans(v)
+        message = 'Design and reference checks passed. Unsealed measurements were not read.'
+    elif options.panel:
+        panel(v)
+        message = 'Reproduced the closed history panel.'
+    else:
+        if options.full:
+            child('paper.astra.replay',verbose=v)
+            tests(False,v)
+            plans(v)
+            child('proof_review.omissions',verbose=v)
+            child('shortcuts.verify',verbose=v)
+            child('planning.power','--check',verbose=v)
+        results(v)
+        message = 'Reproduced the study from sealed model and execution receipts.'
+    manifest()
+    print(message,flush=True)
+
+
+if __name__=='__main__':
+    main()
