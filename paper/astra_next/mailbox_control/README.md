@@ -69,3 +69,5 @@ python3 -B -S -m paper.astra_next.mailbox_control.study
 ~~~
 
 The [reader](study.py) verifies the two seals and complete 4,320-call grid. It uses the [file audit](../file_audit/README.md) and [mechanical audit](../mech_audit/README.md) to reconstruct deliveries from shared receipts. It checks the resulting totals against [paired](../paired/README.md) and mechanical results. The [full report](results.json) uses tenths for view masses and physical counts in the separate confirmation analysis. It includes ideal, named and unambiguous execution for every control. The synthetic tests enumerate all 52 partitions of five histories and every decoder for the tested confirmation pairs.
+
+[Changing prices and projects](PRICES.md) gives exact cost thresholds, every nonempty subset of owners and examples where the same menu action accompanies different Edit replies.

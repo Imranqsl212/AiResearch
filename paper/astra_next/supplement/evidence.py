@@ -78,6 +78,37 @@ def messages():
     p.call("This post hoc limit applies to these fixed texts. Sharing the original order removes the restriction. The tool was developed on these tasks.")
     yield p
 
+    prices = read("mailbox_control/prices.json")
+    p = Sheet("reply-costs", "engineering", "When does the comparison reverse?",
+              "Hold the forty pairs fixed. Let a damaged working start cost r times as much as a missed repair. One plus the tool uses the actual choices. An ideal Edit decoder may adjust its lookup table for every price.",
+              ["mailbox_control/PRICES.md","mailbox_control/prices.json","mailbox_control/test_prices.py"])
+    p.p("A pair with different Edit replies need cost nothing. A pair with identical replies must pay the cheaper error. Let c count these identical pairs, a the damaging switches by One plus the tool and b its missed repairs. It beats the Edit limit only in the open interval below. The interval is empty if a + b reaches c.")
+    p.eq("a r + b < c min(r, 1)      exactly for      b / (c − a) < r < (c − b) / a      when a + b < c")
+    rows = []
+    for k, name in MODEL.items():
+        z = prices[k]
+        for key,label in (("all","Project"),("equal_owner","Owner")):
+            a = z["costs"][key]
+            rows.append([name,label,a["total"],a["collisions"],a["damage"],a["missed"],*a["wins"]])
+    p.table("Weighted pairs. Equal owner weights halve each Pallets project's contribution. Endpoints are ties.",
+            ["Profile","Weight","Pairs","c","a","b","Lower","Upper"],rows,left=2,groups=[3])
+    low = max(F(z["common_interval"][0]) for z in prices.values())
+    high = min(F(z["common_interval"][1]) for z in prices.values())
+    p.p(f"Intersect both weightings and all nine single-owner deletions for both profiles. The common interval is {low} < r < {high}. At equal prices, all 36 two-owner deletions preserve each advantage. For each profile one of 84 three-owner deletions gives a tie. These are subsets of the same pilot.")
+    p.h("Allow different losses on each order")
+    p.p("Let both costs vary independently in [1, K] in each context. The loss difference for one context is concave in its two weights. Its minimum occurs at a corner of this square. The four corner values are affine in K and meet at one. Take the smallest slope context by context and sum.")
+    rows = []
+    for k, name in MODEL.items():
+        a = prices[k]["heterogeneity"]
+        b = prices[k]["exceptions"]
+        rows.append([name,a["gap_at_one"],a["slope"],a["tie_at"],
+                     len(b["edit_cannot_reproduce_one_action"]),len(b["one_action_cannot_reproduce_edit"])])
+    p.table("Gap is the minimum Edit loss minus actual tool loss at K = 1. Only One and Only Edit count pairs out of 40 where just that interface varies. We use the One action and literal Edit text.",
+            ["Profile","Gap","Slope","Tie at K","Only One","Only Edit"],rows)
+    p.p("In the two reverse cases for Qwen3, One repeats its choice. Edit varies between KEEP and a faulty function in U09, and changes only the wrapping of a docstring in U10. Both differences count in favor of the ideal decoder.")
+    p.call("These are sensitivity analyses on recorded decisions. A new price in the prompt could change the decisions themselves.")
+    yield p
+
     p = Sheet("hidden-order", "engineering", "When the client does not answer",
               "The score here is expected mass. A decoder knows the task context and evidence format but cannot inspect the varying history, count or probabilities within that format.",
               ["mailbox_control/study.py", "mailbox_control/results.json", "transfer/results.json",

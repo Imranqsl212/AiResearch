@@ -274,6 +274,54 @@
     "status": "checked against local records",
     "unit": "explicit requests"
   },
+  "conflicts_g": {
+    "claim": "Granite One changed action in 8 pairs with identical Edit text. Edit changed text in 0 pairs with identical One actions.",
+    "command": "python3 -B -S -m paper.astra_next.mailbox_control.prices",
+    "denominator": 40,
+    "display": [],
+    "evidence": [
+      {
+        "key": "/g/exceptions",
+        "output": "paper/astra_next/mailbox_control/prices.json",
+        "sha256": "86275bc04411f75837ccc819dfa1c2de8436ed4dbc32d2cee81c5155e6d38aba"
+      },
+      {
+        "key": "/g/rows",
+        "output": "paper/astra_next/mailbox_control/prices.json",
+        "sha256": "fa8da042c8e7c934cdf8b8f8a9e3e598887163ffa102b7f9ad467e9609bd62da"
+      }
+    ],
+    "id": "conflicts_g",
+    "kind": "measurement",
+    "sample": "One binding letter changed, all other prompt bytes fixed",
+    "scope": "Actions use the parsed letter. Exact text includes whitespace, failed replacements and KEEP.",
+    "status": "checked against local records",
+    "unit": "pairs"
+  },
+  "conflicts_t": {
+    "claim": "Qwen3 One changed action in 14 pairs with identical Edit text. Edit changed text in 2 pairs with identical One actions.",
+    "command": "python3 -B -S -m paper.astra_next.mailbox_control.prices",
+    "denominator": 40,
+    "display": [],
+    "evidence": [
+      {
+        "key": "/t/exceptions",
+        "output": "paper/astra_next/mailbox_control/prices.json",
+        "sha256": "44f810d0b36d26657d269bcf60ad3851bcb58bbeb889da88cf18681222236d40"
+      },
+      {
+        "key": "/t/rows",
+        "output": "paper/astra_next/mailbox_control/prices.json",
+        "sha256": "36d110919ae5bde7fac2a77a1ea8a94031cd848d798dcb0dd0b1fa6aba2856c1"
+      }
+    ],
+    "id": "conflicts_t",
+    "kind": "measurement",
+    "sample": "One binding letter changed, all other prompt bytes fixed",
+    "scope": "Actions use the parsed letter. Exact text includes whitespace, failed replacements and KEEP.",
+    "status": "checked against local records",
+    "unit": "pairs"
+  },
   "constant_producer": {
     "claim": "Change in following under the current history minus the other change, in counts. Luna low +3/18, Luna high +18/18, Sol low +18/18, Sol high +18/18.",
     "command": "python3 -B -S -m paper.astra.replay",
@@ -304,6 +352,68 @@
     "scope": "Multiply by 100 for percentage points. History resampling conditions on the selected tasks and retained assignments. Collection time varies with setting.",
     "status": "checked against local records",
     "unit": "paired sets of four responses per setting"
+  },
+  "costs_g": {
+    "claim": "Granite One with the tool strictly beats the Edit limit for ratios in (34/39, 6). The interval shared by both weightings and all single-owner deletions is (32/35, 4). All 36 two-owner deletions preserve the unit-price advantage. One of 84 triples gives a tie.",
+    "command": "python3 -B -S -m paper.astra_next.mailbox_control.prices",
+    "denominator": 40,
+    "display": [
+      "handoff"
+    ],
+    "evidence": [
+      {
+        "key": "/g/costs",
+        "output": "paper/astra_next/mailbox_control/prices.json",
+        "sha256": "5e2e6854476167773196ffef457fa99e8e12d8e294af67296616b06be1ce6af5"
+      },
+      {
+        "key": "/g/deletions",
+        "output": "paper/astra_next/mailbox_control/prices.json",
+        "sha256": "72b5c631aa5e6f73bbe6fffb0465104bddacde27a04a2286c757688df19b85b8"
+      },
+      {
+        "key": "/g/common_interval",
+        "output": "paper/astra_next/mailbox_control/prices.json",
+        "sha256": "b8b744be47e64866cb317ca78b2a9d4b0b993507df68f717faf1758c40f3b7ac"
+      }
+    ],
+    "id": "costs_g",
+    "kind": "derived limit",
+    "sample": "One binding letter changed, all other prompt bytes fixed",
+    "scope": "Post hoc reweighting of fixed choices and a best-in-sample decoder. Owner subsets have no sampling interpretation.",
+    "status": "checked against local records",
+    "unit": "pairs at a common damage to miss price ratio"
+  },
+  "costs_t": {
+    "claim": "Qwen3 One with the tool strictly beats the Edit limit for ratios in (4/5, 2). The interval shared by both weightings and all single-owner deletions is (11/13, 5/3). All 36 two-owner deletions preserve the unit-price advantage. One of 84 triples gives a tie.",
+    "command": "python3 -B -S -m paper.astra_next.mailbox_control.prices",
+    "denominator": 40,
+    "display": [
+      "handoff"
+    ],
+    "evidence": [
+      {
+        "key": "/t/costs",
+        "output": "paper/astra_next/mailbox_control/prices.json",
+        "sha256": "632fb8d29e6a1a0755084dd4b0b87b9fbfd8bbd8e872abd34b427ac54e788dfc"
+      },
+      {
+        "key": "/t/deletions",
+        "output": "paper/astra_next/mailbox_control/prices.json",
+        "sha256": "cbdf850e405978bfe47345a832b059b2e09fe3655b8f49197134760f69c6327d"
+      },
+      {
+        "key": "/t/common_interval",
+        "output": "paper/astra_next/mailbox_control/prices.json",
+        "sha256": "5a570e236f3b09dd323b99ddc130ef0bb0bef7c8594b525d01c8a1892a10c076"
+      }
+    ],
+    "id": "costs_t",
+    "kind": "derived limit",
+    "sample": "One binding letter changed, all other prompt bytes fixed",
+    "scope": "Post hoc reweighting of fixed choices and a best-in-sample decoder. Owner subsets have no sampling interpretation.",
+    "status": "checked against local records",
+    "unit": "pairs at a common damage to miss price ratio"
   },
   "crossed_menu": {
     "claim": "With two adaptive factor reads the ceiling is 720 correct. Free calibrated user-message length raises it to 816 in tokens and 912 in bytes.",

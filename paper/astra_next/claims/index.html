@@ -149,7 +149,7 @@ footer{border-top:1px solid var(--line);color:var(--muted);flex-wrap:wrap}
 <option value="screen">Table 7</option></select></label>
     <button id="clear">Reset</button>
   </div>
-  <div class="row tally"><span id="count" role="status">69 claims</span><a href="#reading">How to verify a claim</a></div>
+  <div class="row tally"><span id="count" role="status">73 claims</span><a href="#reading">How to verify a claim</a></div>
   <p id="empty" hidden>No results. Try a shorter phrase or reset both filters.</p>
   <section id="list" aria-label="Claims and supporting evidence">
 <details class="record" id="claim-main_edit" data-kind="measurement" data-displays="delivered">
@@ -1387,9 +1387,47 @@ footer{border-top:1px solid var(--line);color:var(--muted);flex-wrap:wrap}
 <div class="source"><div class="row"><h2>Source files and JSON keys</h2><a href="#claim-repairs_t">#repairs_t</a></div>
 <ul><li><a href="../../astra_next/mailbox_control/results.json">mailbox_control/results.json</a><code class="path">/t/confirmed/sensitivity/all</code><details class="digest"><summary>SHA-256 · 48d75ac46da1</summary><code>48d75ac46da15c51b9f4a517257b20f172d9e67d726161efa62ec777e7dd3565</code></details></li><li><a href="../../astra_next/mailbox_control/results.json">mailbox_control/results.json</a><code class="path">/t/views/confirmed</code><details class="digest"><summary>SHA-256 · 3c0e00634b03</summary><code>3c0e00634b037ad60eb72973d02faef9e8efe47d4c8d4269215795f205e63911</code></details></li><li><a href="../../astra_next/mailbox_control/results.json">mailbox_control/results.json</a><code class="path">/t/confirmed/sensitivity</code><details class="digest"><summary>SHA-256 · 3084a6e6e6f1</summary><code>3084a6e6e6f13f01a40246453988fc66adef13aa7913642b7fb73bd9bb6cbdd9</code></details></li><li><a href="../../astra_next/transfer/results.json">transfer/results.json</a><code class="path">/by_profile/t/interfaces/edit/guarded/confirmed</code><details class="digest"><summary>SHA-256 · dbd0e88e4009</summary><code>dbd0e88e400908f4b970a17a13cc96c818deafed47abefe6158ec9f07c6323ac</code></details></li></ul></div>
 </div></details>
-<details class="record" id="claim-hidden_limit_t" data-kind="measurement" data-displays="">
+<details class="record" id="claim-costs_t" data-kind="derived limit" data-displays="handoff">
 <summary><span class="heading">
 <span class="index">66</span>
+<span><span class="tags"><strong>Derived Limit</strong><span>Figure 3</span></span>
+<span class="sentence">Qwen3 One with the tool strictly beats the Edit limit for ratios in (4/5, 2). The interval shared by both weightings and all single-owner deletions is (11/13, 5/3). All 36 two-owner deletions preserve the unit-price advantage. One of 84 triples gives a tie.</span>
+<span class="unit"><b>40</b> pairs at a common damage to miss price ratio</span></span>
+<span class="sign" aria-hidden="true"></span>
+</span></summary>
+<div class="inside">
+<div class="facts">
+<div><h2>Sample</h2><p>One binding letter changed, all other prompt bytes fixed</p></div>
+<div><h2>What this covers</h2><p>Post hoc reweighting of fixed choices and a best-in-sample decoder. Owner subsets have no sampling interpretation.</p></div>
+</div>
+<div class="runner"><h2>Check from the study root</h2>
+<code>python3 -B -S -m paper.astra_next.mailbox_control.prices</code>
+<button type="button">Select command</button></div>
+<div class="source"><div class="row"><h2>Source files and JSON keys</h2><a href="#claim-costs_t">#costs_t</a></div>
+<ul><li><a href="../../astra_next/mailbox_control/prices.json">mailbox_control/prices.json</a><code class="path">/t/costs</code><details class="digest"><summary>SHA-256 · 632fb8d29e6a</summary><code>632fb8d29e6a1a0755084dd4b0b87b9fbfd8bbd8e872abd34b427ac54e788dfc</code></details></li><li><a href="../../astra_next/mailbox_control/prices.json">mailbox_control/prices.json</a><code class="path">/t/deletions</code><details class="digest"><summary>SHA-256 · cbdf850e4059</summary><code>cbdf850e405978bfe47345a832b059b2e09fe3655b8f49197134760f69c6327d</code></details></li><li><a href="../../astra_next/mailbox_control/prices.json">mailbox_control/prices.json</a><code class="path">/t/common_interval</code><details class="digest"><summary>SHA-256 · 5a570e236f3b</summary><code>5a570e236f3b09dd323b99ddc130ef0bb0bef7c8594b525d01c8a1892a10c076</code></details></li></ul></div>
+</div></details>
+<details class="record" id="claim-conflicts_t" data-kind="measurement" data-displays="">
+<summary><span class="heading">
+<span class="index">67</span>
+<span><span class="tags"><strong>Measurement</strong></span>
+<span class="sentence">Qwen3 One changed action in 14 pairs with identical Edit text. Edit changed text in 2 pairs with identical One actions.</span>
+<span class="unit"><b>40</b> pairs</span></span>
+<span class="sign" aria-hidden="true"></span>
+</span></summary>
+<div class="inside">
+<div class="facts">
+<div><h2>Sample</h2><p>One binding letter changed, all other prompt bytes fixed</p></div>
+<div><h2>What this covers</h2><p>Actions use the parsed letter. Exact text includes whitespace, failed replacements and KEEP.</p></div>
+</div>
+<div class="runner"><h2>Check from the study root</h2>
+<code>python3 -B -S -m paper.astra_next.mailbox_control.prices</code>
+<button type="button">Select command</button></div>
+<div class="source"><div class="row"><h2>Source files and JSON keys</h2><a href="#claim-conflicts_t">#conflicts_t</a></div>
+<ul><li><a href="../../astra_next/mailbox_control/prices.json">mailbox_control/prices.json</a><code class="path">/t/exceptions</code><details class="digest"><summary>SHA-256 · 44f810d0b36d</summary><code>44f810d0b36d26657d269bcf60ad3851bcb58bbeb889da88cf18681222236d40</code></details></li><li><a href="../../astra_next/mailbox_control/prices.json">mailbox_control/prices.json</a><code class="path">/t/rows</code><details class="digest"><summary>SHA-256 · 36d110919ae5</summary><code>36d110919ae5bde7fac2a77a1ea8a94031cd848d798dcb0dd0b1fa6aba2856c1</code></details></li></ul></div>
+</div></details>
+<details class="record" id="claim-hidden_limit_t" data-kind="measurement" data-displays="">
+<summary><span class="heading">
+<span class="index">68</span>
 <span><span class="tags"><strong>Measurement</strong></span>
 <span class="sentence">Qwen3 One plus the tool versus the best Edit decoder. Raw 1008 versus 1028, Count 1000 versus 1036, Posterior 1086 versus 1042.</span>
 <span class="unit"><b>2,000</b> tenths of expected assignments per view</span></span>
@@ -1408,7 +1446,7 @@ footer{border-top:1px solid var(--line);color:var(--muted);flex-wrap:wrap}
 </div></details>
 <details class="record" id="claim-messages_g" data-kind="derived limit" data-displays="handoff">
 <summary><span class="heading">
-<span class="index">67</span>
+<span class="index">69</span>
 <span><span class="tags"><strong>Derived Limit</strong><span>Figure 3</span></span>
 <span class="sentence">Granite returned identical Edit text in 40 of 40 pairs. The best decoder can satisfy 40 of 80 orders.</span>
 <span class="unit"><b>40</b> pairs of opposing confirmations</span></span>
@@ -1427,7 +1465,7 @@ footer{border-top:1px solid var(--line);color:var(--muted);flex-wrap:wrap}
 </div></details>
 <details class="record" id="claim-repairs_g" data-kind="measurement" data-displays="handoff">
 <summary><span class="heading">
-<span class="index">68</span>
+<span class="index">70</span>
 <span><span class="tags"><strong>Measurement</strong><span>Figure 3</span></span>
 <span class="sentence">Granite One plus a default-changing tool preserves 39 and repairs 6. At that preservation the Edit reply limit is 1 repairs. Direct Edit scores 34 and 0. The client letter plus the tool scores 40 and 30.</span>
 <span class="unit"><b>40</b> orders per start class</span></span>
@@ -1444,9 +1482,47 @@ footer{border-top:1px solid var(--line);color:var(--muted);flex-wrap:wrap}
 <div class="source"><div class="row"><h2>Source files and JSON keys</h2><a href="#claim-repairs_g">#repairs_g</a></div>
 <ul><li><a href="../../astra_next/mailbox_control/results.json">mailbox_control/results.json</a><code class="path">/g/confirmed/sensitivity/all</code><details class="digest"><summary>SHA-256 · 22e21a430839</summary><code>22e21a43083964abe4e1211d93c257aab5e5b86008fab9ffe18c460174547744</code></details></li><li><a href="../../astra_next/mailbox_control/results.json">mailbox_control/results.json</a><code class="path">/g/views/confirmed</code><details class="digest"><summary>SHA-256 · 38a96ed908ff</summary><code>38a96ed908ff95518452079e5c59e8e0fdf2f786d51e820824396e73f5aff222</code></details></li><li><a href="../../astra_next/mailbox_control/results.json">mailbox_control/results.json</a><code class="path">/g/confirmed/sensitivity</code><details class="digest"><summary>SHA-256 · c9e5593282b3</summary><code>c9e5593282b343616096ca27d12968bf3db35208ceae0bf507775c05b5b44b36</code></details></li><li><a href="../../astra_next/transfer/results.json">transfer/results.json</a><code class="path">/by_profile/g/interfaces/edit/guarded/confirmed</code><details class="digest"><summary>SHA-256 · cce9fd470c22</summary><code>cce9fd470c221bcc074909f18489489a5a15cadd10772ee9141be10fee387f79</code></details></li></ul></div>
 </div></details>
+<details class="record" id="claim-costs_g" data-kind="derived limit" data-displays="handoff">
+<summary><span class="heading">
+<span class="index">71</span>
+<span><span class="tags"><strong>Derived Limit</strong><span>Figure 3</span></span>
+<span class="sentence">Granite One with the tool strictly beats the Edit limit for ratios in (34/39, 6). The interval shared by both weightings and all single-owner deletions is (32/35, 4). All 36 two-owner deletions preserve the unit-price advantage. One of 84 triples gives a tie.</span>
+<span class="unit"><b>40</b> pairs at a common damage to miss price ratio</span></span>
+<span class="sign" aria-hidden="true"></span>
+</span></summary>
+<div class="inside">
+<div class="facts">
+<div><h2>Sample</h2><p>One binding letter changed, all other prompt bytes fixed</p></div>
+<div><h2>What this covers</h2><p>Post hoc reweighting of fixed choices and a best-in-sample decoder. Owner subsets have no sampling interpretation.</p></div>
+</div>
+<div class="runner"><h2>Check from the study root</h2>
+<code>python3 -B -S -m paper.astra_next.mailbox_control.prices</code>
+<button type="button">Select command</button></div>
+<div class="source"><div class="row"><h2>Source files and JSON keys</h2><a href="#claim-costs_g">#costs_g</a></div>
+<ul><li><a href="../../astra_next/mailbox_control/prices.json">mailbox_control/prices.json</a><code class="path">/g/costs</code><details class="digest"><summary>SHA-256 · 5e2e68544761</summary><code>5e2e6854476167773196ffef457fa99e8e12d8e294af67296616b06be1ce6af5</code></details></li><li><a href="../../astra_next/mailbox_control/prices.json">mailbox_control/prices.json</a><code class="path">/g/deletions</code><details class="digest"><summary>SHA-256 · 72b5c631aa5e</summary><code>72b5c631aa5e6f73bbe6fffb0465104bddacde27a04a2286c757688df19b85b8</code></details></li><li><a href="../../astra_next/mailbox_control/prices.json">mailbox_control/prices.json</a><code class="path">/g/common_interval</code><details class="digest"><summary>SHA-256 · b8b744be47e6</summary><code>b8b744be47e64866cb317ca78b2a9d4b0b993507df68f717faf1758c40f3b7ac</code></details></li></ul></div>
+</div></details>
+<details class="record" id="claim-conflicts_g" data-kind="measurement" data-displays="">
+<summary><span class="heading">
+<span class="index">72</span>
+<span><span class="tags"><strong>Measurement</strong></span>
+<span class="sentence">Granite One changed action in 8 pairs with identical Edit text. Edit changed text in 0 pairs with identical One actions.</span>
+<span class="unit"><b>40</b> pairs</span></span>
+<span class="sign" aria-hidden="true"></span>
+</span></summary>
+<div class="inside">
+<div class="facts">
+<div><h2>Sample</h2><p>One binding letter changed, all other prompt bytes fixed</p></div>
+<div><h2>What this covers</h2><p>Actions use the parsed letter. Exact text includes whitespace, failed replacements and KEEP.</p></div>
+</div>
+<div class="runner"><h2>Check from the study root</h2>
+<code>python3 -B -S -m paper.astra_next.mailbox_control.prices</code>
+<button type="button">Select command</button></div>
+<div class="source"><div class="row"><h2>Source files and JSON keys</h2><a href="#claim-conflicts_g">#conflicts_g</a></div>
+<ul><li><a href="../../astra_next/mailbox_control/prices.json">mailbox_control/prices.json</a><code class="path">/g/exceptions</code><details class="digest"><summary>SHA-256 · 86275bc04411</summary><code>86275bc04411f75837ccc819dfa1c2de8436ed4dbc32d2cee81c5155e6d38aba</code></details></li><li><a href="../../astra_next/mailbox_control/prices.json">mailbox_control/prices.json</a><code class="path">/g/rows</code><details class="digest"><summary>SHA-256 · fa8da042c8e7</summary><code>fa8da042c8e7c934cdf8b8f8a9e3e598887163ffa102b7f9ad467e9609bd62da</code></details></li></ul></div>
+</div></details>
 <details class="record" id="claim-hidden_limit_g" data-kind="measurement" data-displays="">
 <summary><span class="heading">
-<span class="index">69</span>
+<span class="index">73</span>
 <span><span class="tags"><strong>Measurement</strong></span>
 <span class="sentence">Granite One plus the tool versus the best Edit decoder. Raw 1000 versus 1000, Count 1000 versus 1008, Posterior 1048 versus 1000.</span>
 <span class="unit"><b>2,000</b> tenths of expected assignments per view</span></span>

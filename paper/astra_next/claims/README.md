@@ -882,6 +882,33 @@ Post hoc comparison. The tool acts only on unambiguous switches, without a param
 
 `python3 -B -S -m paper.astra_next.mailbox_control.study`
 
+## costs_t
+
+Qwen3 One with the tool strictly beats the Edit limit for ratios in (4/5, 2). The interval shared by both weightings and all single-owner deletions is (11/13, 5/3). All 36 two-owner deletions preserve the unit-price advantage. One of 84 triples gives a tie.
+
+**One binding letter changed, all other prompt bytes fixed** · 40 pairs at a common damage to miss price ratio · derived limit · checked against local records
+
+Post hoc reweighting of fixed choices and a best-in-sample decoder. Owner subsets have no sampling interpretation.
+
+- [astra_next/mailbox_control/prices.json](../../astra_next/mailbox_control/prices.json) at `/t/costs`
+- [astra_next/mailbox_control/prices.json](../../astra_next/mailbox_control/prices.json) at `/t/deletions`
+- [astra_next/mailbox_control/prices.json](../../astra_next/mailbox_control/prices.json) at `/t/common_interval`
+
+`python3 -B -S -m paper.astra_next.mailbox_control.prices`
+
+## conflicts_t
+
+Qwen3 One changed action in 14 pairs with identical Edit text. Edit changed text in 2 pairs with identical One actions.
+
+**One binding letter changed, all other prompt bytes fixed** · 40 pairs · measurement · checked against local records
+
+Actions use the parsed letter. Exact text includes whitespace, failed replacements and KEEP.
+
+- [astra_next/mailbox_control/prices.json](../../astra_next/mailbox_control/prices.json) at `/t/exceptions`
+- [astra_next/mailbox_control/prices.json](../../astra_next/mailbox_control/prices.json) at `/t/rows`
+
+`python3 -B -S -m paper.astra_next.mailbox_control.prices`
+
 ## hidden_limit_t
 
 Qwen3 One plus the tool versus the best Edit decoder. Raw 1008 versus 1028, Count 1000 versus 1036, Posterior 1086 versus 1042.
@@ -921,6 +948,33 @@ Post hoc comparison. The tool acts only on unambiguous switches, without a param
 - [astra_next/transfer/results.json](../../astra_next/transfer/results.json) at `/by_profile/g/interfaces/edit/guarded/confirmed`
 
 `python3 -B -S -m paper.astra_next.mailbox_control.study`
+
+## costs_g
+
+Granite One with the tool strictly beats the Edit limit for ratios in (34/39, 6). The interval shared by both weightings and all single-owner deletions is (32/35, 4). All 36 two-owner deletions preserve the unit-price advantage. One of 84 triples gives a tie.
+
+**One binding letter changed, all other prompt bytes fixed** · 40 pairs at a common damage to miss price ratio · derived limit · checked against local records
+
+Post hoc reweighting of fixed choices and a best-in-sample decoder. Owner subsets have no sampling interpretation.
+
+- [astra_next/mailbox_control/prices.json](../../astra_next/mailbox_control/prices.json) at `/g/costs`
+- [astra_next/mailbox_control/prices.json](../../astra_next/mailbox_control/prices.json) at `/g/deletions`
+- [astra_next/mailbox_control/prices.json](../../astra_next/mailbox_control/prices.json) at `/g/common_interval`
+
+`python3 -B -S -m paper.astra_next.mailbox_control.prices`
+
+## conflicts_g
+
+Granite One changed action in 8 pairs with identical Edit text. Edit changed text in 0 pairs with identical One actions.
+
+**One binding letter changed, all other prompt bytes fixed** · 40 pairs · measurement · checked against local records
+
+Actions use the parsed letter. Exact text includes whitespace, failed replacements and KEEP.
+
+- [astra_next/mailbox_control/prices.json](../../astra_next/mailbox_control/prices.json) at `/g/exceptions`
+- [astra_next/mailbox_control/prices.json](../../astra_next/mailbox_control/prices.json) at `/g/rows`
+
+`python3 -B -S -m paper.astra_next.mailbox_control.prices`
 
 ## hidden_limit_g
 

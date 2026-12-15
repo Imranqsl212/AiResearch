@@ -37,14 +37,14 @@
           [
             "screen",
             39,
-            65,
+            66,
             "Software changes",
             "Code, interfaces and execution checks"
           ],
           [
             "independent-owners",
-            66,
             67,
+            68,
             "Reproduction",
             "Replay, budgets and open issues"
           ]
@@ -7002,6 +7002,143 @@
     "page": 63
   },
   {
+    "id": "reply-costs",
+    "group": "engineering",
+    "label": "Software changes",
+    "title": "When does the comparison reverse?",
+    "lead": "Hold the forty pairs fixed. Let a damaged working start cost r times as much as a missed repair. One plus the tool uses the actual choices. An ideal Edit decoder may adjust its lookup table for every price.",
+    "blocks": [
+      {
+        "kind": "paragraph",
+        "text": "A pair with different Edit replies need cost nothing. A pair with identical replies must pay the cheaper error. Let c count these identical pairs, a the damaging switches by One plus the tool and b its missed repairs. It beats the Edit limit only in the open interval below. The interval is empty if a + b reaches c."
+      },
+      {
+        "kind": "identity",
+        "text": "a r + b < c min(r, 1)      exactly for      b / (c − a) < r < (c − b) / a      when a + b < c"
+      },
+      {
+        "kind": "table",
+        "title": "Weighted pairs. Equal owner weights halve each Pallets project's contribution. Endpoints are ties.",
+        "data": [
+          [
+            "Profile",
+            "Weight",
+            "Pairs",
+            "c",
+            "a",
+            "b",
+            "Lower",
+            "Upper"
+          ],
+          [
+            "Qwen3",
+            "Project",
+            "40",
+            "36",
+            "6",
+            "24",
+            "4/5",
+            "2"
+          ],
+          [
+            "Qwen3",
+            "Owner",
+            "36",
+            "32",
+            "6",
+            "21",
+            "21/26",
+            "11/6"
+          ],
+          [
+            "Granite",
+            "Project",
+            "40",
+            "40",
+            "1",
+            "34",
+            "34/39",
+            "6"
+          ],
+          [
+            "Granite",
+            "Owner",
+            "36",
+            "36",
+            "1",
+            "30",
+            "6/7",
+            "6"
+          ]
+        ],
+        "left": 2,
+        "groups": [
+          3
+        ],
+        "compact": false
+      },
+      {
+        "kind": "paragraph",
+        "text": "Intersect both weightings and all nine single-owner deletions for both profiles. The common interval is 32/35 < r < 5/3. At equal prices, all 36 two-owner deletions preserve each advantage. For each profile one of 84 three-owner deletions gives a tie. These are subsets of the same pilot."
+      },
+      {
+        "kind": "heading",
+        "text": "Allow different losses on each order"
+      },
+      {
+        "kind": "paragraph",
+        "text": "Let both costs vary independently in [1, K] in each context. The loss difference for one context is concave in its two weights. Its minimum occurs at a corner of this square. The four corner values are affine in K and meet at one. Take the smallest slope context by context and sum."
+      },
+      {
+        "kind": "table",
+        "title": "Gap is the minimum Edit loss minus actual tool loss at K = 1. Only One and Only Edit count pairs out of 40 where just that interface varies. We use the One action and literal Edit text.",
+        "data": [
+          [
+            "Profile",
+            "Gap",
+            "Slope",
+            "Tie at K",
+            "Only One",
+            "Only Edit"
+          ],
+          [
+            "Qwen3",
+            "6",
+            "-30",
+            "6/5",
+            "14",
+            "2"
+          ],
+          [
+            "Granite",
+            "5",
+            "-35",
+            "8/7",
+            "8",
+            "0"
+          ]
+        ],
+        "left": 1,
+        "groups": [],
+        "compact": false
+      },
+      {
+        "kind": "paragraph",
+        "text": "In the two reverse cases for Qwen3, One repeats its choice. Edit varies between KEEP and a faulty function in U09, and changes only the wrapping of a docstring in U10. Both differences count in favor of the ideal decoder."
+      },
+      {
+        "kind": "takeaway",
+        "text": "These are sensitivity analyses on recorded decisions. A new price in the prompt could change the decisions themselves."
+      }
+    ],
+    "sources": [
+      "mailbox_control/PRICES.md",
+      "mailbox_control/prices.json",
+      "mailbox_control/test_prices.py"
+    ],
+    "page": 64
+  },
+  {
     "id": "hidden-order",
     "group": "engineering",
     "label": "Software changes",
@@ -7117,7 +7254,7 @@
       "transfer/results.json",
       "mechanical/controls.json"
     ],
-    "page": 64
+    "page": 65
   },
   {
     "id": "file-exceptions",
@@ -7241,7 +7378,7 @@
       "file_audit/verify.py",
       "file_audit/recover.py"
     ],
-    "page": 65
+    "page": 66
   },
   {
     "id": "independent-owners",
@@ -7350,7 +7487,7 @@
       "power_limits/controls.py",
       "power_limits/bounds.json"
     ],
-    "page": 66
+    "page": 67
   },
   {
     "id": "uniform-power",
@@ -7428,6 +7565,6 @@
       "worst_check/README.md",
       "worst_check/certificate.json"
     ],
-    "page": 67
+    "page": 68
   }
 ]

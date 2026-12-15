@@ -38,6 +38,30 @@ def delivery(r):
               common, n, "orders per start class", cmd, [*cite,root+"/confirmed/sensitivity",target],
               "Post hoc comparison. The tool acts only on unambiguous switches, without a parameter name supplied by the investigator. It was developed on these functions.",
               ("handoff",))
+        prices = "mailbox_control/prices.json#/"+p
+        z = r.get(prices)
+        cost = z["costs"]["all"]
+        sizes = z["deletions"]["by_size"]
+        check([int(cost[i]) for i in ("total","collisions","damage","missed")] ==
+              [n, d["equal"], n-k, n-m] and sizes[2]["worst"] > 0 and sizes[2]["subsets"] == 36 and
+              sizes[3]["tie"] == 1 and sizes[3]["subsets"] == 84 and sizes[3]["worst"] == 0,
+              "ownership counterexample")
+        lo, hi = cost["wins"]
+        left, right = z["common_interval"]
+        exc = z["exceptions"]
+        r.add("costs_"+p,
+              f"{name} One with the tool strictly beats the Edit limit for ratios in ({lo}, {hi}). "
+              f"The interval shared by both weightings and all single-owner deletions is ({left}, {right}). "
+              "All 36 two-owner deletions preserve the unit-price advantage. One of 84 triples gives a tie.",
+              common, n, "pairs at a common damage to miss price ratio", RUN+"mailbox_control.prices",
+              [prices+"/costs",prices+"/deletions",prices+"/common_interval"],
+              "Post hoc reweighting of fixed choices and a best-in-sample decoder. Owner subsets have no sampling interpretation.",
+              ("handoff",),"derived limit")
+        r.add("conflicts_"+p,
+              f'{name} One changed action in {len(exc["edit_cannot_reproduce_one_action"])} pairs with identical Edit text. '
+              f'Edit changed text in {len(exc["one_action_cannot_reproduce_edit"])} pairs with identical One actions.',
+              common, n, "pairs", RUN+"mailbox_control.prices",[prices+"/exceptions",prices+"/rows"],
+              "Actions use the parsed letter. Exact text includes whitespace, failed replacements and KEEP.")
         views = []
         for view in ("raw", "count", "posterior"):
             x = value["views"][view]

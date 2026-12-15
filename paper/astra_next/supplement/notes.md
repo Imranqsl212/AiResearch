@@ -13,8 +13,8 @@ Suppose the installed sorter keeps duplicates. The log shows one copy of each ke
 - [S02–S09   Historical selections](#s-time)   What the old choices can identify
 - [S10–S30   Decision rules](#s-prior)   Optimal actions and short logs
 - [S31–S38   History experiments](#s-panel)   What changed with the display fixed
-- [S39–S65   Software changes](#s-screen)   Code, interfaces and execution checks
-- [S66–S67   Reproduction](#s-independent-owners)   Replay, budgets and open issues
+- [S39–S66   Software changes](#s-screen)   Code, interfaces and execution checks
+- [S67–S68   Reproduction](#s-independent-owners)   Replay, budgets and open issues
 
 ### Three scores answer different questions
 
@@ -2114,9 +2114,49 @@ The tool tries admissible defaults without being given the parameter. It acts on
 
 ---
 
+<a id="s-reply-costs"></a>
+
+## S64   When does the comparison reverse?
+
+**Hold the forty pairs fixed. Let a damaged working start cost r times as much as a missed repair. One plus the tool uses the actual choices. An ideal Edit decoder may adjust its lookup table for every price.**
+
+A pair with different Edit replies need cost nothing. A pair with identical replies must pay the cheaper error. Let c count these identical pairs, a the damaging switches by One plus the tool and b its missed repairs. It beats the Edit limit only in the open interval below. The interval is empty if a + b reaches c.
+
+    a r + b < c min(r, 1)      exactly for      b / (c − a) < r < (c − b) / a      when a + b < c
+
+**Weighted pairs. Equal owner weights halve each Pallets project's contribution. Endpoints are ties.**
+
+| Profile | Weight | Pairs | c | a | b | Lower | Upper |
+| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Qwen3 | Project | 40 | 36 | 6 | 24 | 4/5 | 2 |
+| Qwen3 | Owner | 36 | 32 | 6 | 21 | 21/26 | 11/6 |
+| Granite | Project | 40 | 40 | 1 | 34 | 34/39 | 6 |
+| Granite | Owner | 36 | 36 | 1 | 30 | 6/7 | 6 |
+
+Intersect both weightings and all nine single-owner deletions for both profiles. The common interval is 32/35 < r < 5/3. At equal prices, all 36 two-owner deletions preserve each advantage. For each profile one of 84 three-owner deletions gives a tie. These are subsets of the same pilot.
+
+### Allow different losses on each order
+
+Let both costs vary independently in [1, K] in each context. The loss difference for one context is concave in its two weights. Its minimum occurs at a corner of this square. The four corner values are affine in K and meet at one. Take the smallest slope context by context and sum.
+
+**Gap is the minimum Edit loss minus actual tool loss at K = 1. Only One and Only Edit count pairs out of 40 where just that interface varies. We use the One action and literal Edit text.**
+
+| Profile | Gap | Slope | Tie at K | Only One | Only Edit |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Qwen3 | 6 | -30 | 6/5 | 14 | 2 |
+| Granite | 5 | -35 | 8/7 | 8 | 0 |
+
+In the two reverse cases for Qwen3, One repeats its choice. Edit varies between KEEP and a faulty function in U09, and changes only the wrapping of a docstring in U10. Both differences count in favor of the ideal decoder.
+
+> These are sensitivity analyses on recorded decisions. A new price in the prompt could change the decisions themselves.
+
+[mailbox_control/PRICES.md](../mailbox_control/PRICES.md) · [mailbox_control/prices.json](../mailbox_control/prices.json) · [mailbox_control/test_prices.py](../mailbox_control/test_prices.py) · [Contents](#s-guide)
+
+---
+
 <a id="s-hidden-order"></a>
 
-## S64   When the client does not answer
+## S65   When the client does not answer
 
 **The score here is expected mass. A decoder knows the task context and evidence format but cannot inspect the varying history, count or probabilities within that format.**
 
@@ -2151,7 +2191,7 @@ For an independent check, enumerate all 52 partitions of five histories and ever
 
 <a id="s-file-exceptions"></a>
 
-## S65   Do weaker checks uncover any repairs?
+## S66   Do weaker checks uncover any repairs?
 
 **Reconstruction used the archived responses, independent predictions of input behavior and test receipts. Every field of all 1,440 original edit records agreed.**
 
@@ -2188,7 +2228,7 @@ One more-itertools reply appears 36 times. Its partial import omits one comparis
 
 <a id="s-independent-owners"></a>
 
-## S66   When is a replication large enough?
+## S67   When is a replication large enough?
 
 **Changing the mix of projects can change the answer even at identical mean effects. Reissuing a prompt supplies no new project.**
 
@@ -2221,7 +2261,7 @@ The fifth column also requires an observed preservation gain of at least five po
 
 <a id="s-uniform-power"></a>
 
-## S67   What if the planning assumptions fail?
+## S68   What if the planning assumptions fail?
 
 **A schedule with 480 independent groups can clear a simulation screen yet permit less than 5% power at another distribution with the same means.**
 

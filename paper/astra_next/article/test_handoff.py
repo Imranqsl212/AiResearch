@@ -1,5 +1,6 @@
 """Cross-check the reported handoff bounds against different recorded projections."""
 from copy import deepcopy
+from fractions import Fraction
 import unittest
 
 from .handoff import points
@@ -42,7 +43,7 @@ class Handoff(unittest.TestCase):
     def test_sheets(self):
         def cells(sheet, n):
             return [b["data"][1:] for b in sheet.blocks if b["kind"] == "table"][n]
-        limits, hidden, exceptions = messages()
+        limits, prices, hidden, exceptions = messages()
         for m in cells(limits, 0):
             a, b, c, d = map(int, m[1:5])
             self.assertEqual(a+b+c, 40)
@@ -52,6 +53,16 @@ class Handoff(unittest.TestCase):
             self.assertEqual(p+r,total)
             if row[1] == "Edit limit at k":
                 self.assertEqual(total, cap)
+        for row in cells(prices, 0):
+            n, c, a, b, lower, upper = map(Fraction, row[2:])
+            self.assertLessEqual(c, n)
+            self.assertLess(lower, 1)
+            self.assertGreater(upper, 1)
+            for r in (lower, upper):
+                self.assertEqual(c*min(r,1),a*r+b)
+        for row in cells(prices, 1):
+            gap, slope, tie = map(Fraction, row[1:4])
+            self.assertEqual(gap+(tie-1)*slope,0)
         for r in cells(hidden, 0):
             self.assertEqual(int(r[5])>int(r[4]), r[1] == "Posterior")
         for r in cells(exceptions, 0):
