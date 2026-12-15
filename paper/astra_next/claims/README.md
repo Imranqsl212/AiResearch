@@ -530,3 +530,29 @@ One independent coin per equally weighted context. This example uses no model re
 - [astra_next/retention/controls.json](../../astra_next/retention/controls.json) at `/synthetic/example`
 
 `python3 -B -S -m paper.astra_next.retention.study`
+
+## shared_display
+
+The two references agree on 295 of 784 additional calls without keywords. Each of the 64 designated displays separates its pair.
+
+**Additional no-keyword calls from the 64 pairs** · 784 task and input combinations · inventory · checked against local records
+
+Selected reference calls. Some use identical inputs across tasks. No operational frequency or model success claim.
+
+- [astra_next/observability/counts.json](../../astra_next/observability/counts.json) at `/groups/all`
+- [astra_next/observability/counts.json](../../astra_next/observability/counts.json) at `/tasks`
+
+`python3 -B -S -m paper.astra_next.observability.study`
+
+## id_value
+
+Across five rates a free producer label raises expected optimal accuracy by 19,351/268,800, about 7.2 percentage points.
+
+**Equally weighted tasks with a random additional input, five match rates** · 64 pairs · bound · checked against local records
+
+Assumes known return maps, equal priors, symmetric errors, no question option and inputs independent of the runner and request.
+
+- [astra_next/observability/counts.json](../../astra_next/observability/counts.json) at `/groups/all/unit`
+- [astra_next/observability/counts.json](../../astra_next/observability/counts.json) at `/rates`
+
+`python3 -B -S -m paper.astra_next.observability.study`

@@ -407,6 +407,30 @@
     "status": "checked against local records",
     "unit": "assignments per start class"
   },
+  "id_value": {
+    "claim": "Across five rates a free producer label raises expected optimal accuracy by 19,351/268,800, about 7.2 percentage points.",
+    "command": "python3 -B -S -m paper.astra_next.observability.study",
+    "denominator": 64,
+    "display": [],
+    "evidence": [
+      {
+        "key": "/groups/all/unit",
+        "output": "paper/astra_next/observability/counts.json",
+        "sha256": "dbcee2bf02f060ff41ab7d3987fe734c447775f6533fb31e810853cf845ff8ff"
+      },
+      {
+        "key": "/rates",
+        "output": "paper/astra_next/observability/counts.json",
+        "sha256": "499961669926a1f29c5f0b3351a7a92ebbc185092f63acd63ae0c1dd75008dbb"
+      }
+    ],
+    "id": "id_value",
+    "kind": "bound",
+    "sample": "Equally weighted tasks with a random additional input, five match rates",
+    "scope": "Assumes known return maps, equal priors, symmetric errors, no question option and inputs independent of the runner and request.",
+    "status": "checked against local records",
+    "unit": "pairs"
+  },
   "legacy": {
     "claim": "In six installations a selected upstream check fails with the other published function.",
     "command": "python3 -B -S -m paper.astra_next.compat_tree.suite",
@@ -838,6 +862,30 @@
     "scope": "The claim concerns four stopping rules, paragraph and marker flags and integer width budgets.",
     "status": "checked against local records",
     "unit": "initial direct calls per target"
+  },
+  "shared_display": {
+    "claim": "The two references agree on 295 of 784 additional calls without keywords. Each of the 64 designated displays separates its pair.",
+    "command": "python3 -B -S -m paper.astra_next.observability.study",
+    "denominator": 784,
+    "display": [],
+    "evidence": [
+      {
+        "key": "/groups/all",
+        "output": "paper/astra_next/observability/counts.json",
+        "sha256": "d72c05ec2fe53b69357f61ed4edee7305ed3bbc74b3c3a67205c2226fab72ebe"
+      },
+      {
+        "key": "/tasks",
+        "output": "paper/astra_next/observability/counts.json",
+        "sha256": "fafacf0e80633be27bb16bedf0f2c7781fdff89b8f55c2e4c80dc43fe1bf709b"
+      }
+    ],
+    "id": "shared_display",
+    "kind": "inventory",
+    "sample": "Additional no-keyword calls from the 64 pairs",
+    "scope": "Selected reference calls. Some use identical inputs across tasks. No operational frequency or model success claim.",
+    "status": "checked against local records",
+    "unit": "task and input combinations"
   },
   "sorter": {
     "claim": "Swapping two executed labels can move the probability of requiring the displayed mode from 4/10 to 6/10.",

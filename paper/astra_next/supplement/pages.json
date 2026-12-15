@@ -37,7 +37,7 @@
           [
             "screen",
             36,
-            51,
+            52,
             "Software changes",
             "Code, interfaces and execution checks"
           ]
@@ -4499,6 +4499,100 @@
     "page": 44
   },
   {
+    "id": "distinguish",
+    "group": "engineering",
+    "label": "Software changes",
+    "title": "When does a result hide the program that ran?",
+    "lead": "Both U05 converters map the text “false” to false. For the string “None” one returns false and the other null. Rejecting a repair for leaving the first answer unchanged can reject the exact reference.",
+    "blocks": [
+      {
+        "kind": "table",
+        "title": "Inputs on which the references give the same result / inputs tested",
+        "data": [
+          [
+            "Group",
+            "Pairs",
+            "First example",
+            "Other, no keywords",
+            "With keywords"
+          ],
+          [
+            "Earlier adapters",
+            "6",
+            "0/6",
+            "8/24",
+            "–"
+          ],
+          [
+            "JavaScript",
+            "28",
+            "0/28",
+            "79/196",
+            "–"
+          ],
+          [
+            "Go, Java",
+            "16",
+            "0/16",
+            "36/144",
+            "–"
+          ],
+          [
+            "Python functions",
+            "10",
+            "0/10",
+            "121/292",
+            "68/68"
+          ],
+          [
+            "Release pairs",
+            "4",
+            "0/4",
+            "51/128",
+            "7/16"
+          ],
+          [
+            "All",
+            "64",
+            "0/64",
+            "295/784",
+            "75/84"
+          ]
+        ],
+        "left": 1,
+        "groups": [],
+        "compact": false
+      },
+      {
+        "kind": "paragraph",
+        "text": "Choose one of the 64 pairs uniformly. Draw an additional input without keywords uniformly and independently of the target and producer. Assume both output maps are known. In 59 tasks at least one such input leaves the producer unidentified."
+      },
+      {
+        "kind": "heading",
+        "text": "Value of a truthful producer label"
+      },
+      {
+        "kind": "paragraph",
+        "text": "Average equally over one, four, five, six and nine matches. With equal priors, symmetric loss and two ready programs, identifying the producer raises optimal accuracy from 50% to 70% on shared returns. Across the pool the gain is 7.20 points for equal task weights, 7.75 for equal project weights and 7.53 for equal input weights."
+      },
+      {
+        "kind": "takeaway",
+        "text": "A shared return cannot tell which program ran. Ask for the producer identity, replay the same version on an input that distinguishes the two, or ask the customer what they need. The prices and the source's fidelity determine which service is worth buying."
+      },
+      {
+        "kind": "paragraph",
+        "text": "This analysis changes the input distribution, leaving the actual trials intact. It concerns selected reference inputs. Natural frequencies and model responses to a new trace are separate empirical questions."
+      }
+    ],
+    "sources": [
+      "observability/README.md",
+      "observability/counts.json",
+      "display_audit/check.py",
+      "retry_audit/verify.py"
+    ],
+    "page": 45
+  },
+  {
     "id": "editsize",
     "group": "engineering",
     "label": "Software changes",
@@ -4569,7 +4663,7 @@
       "upstream/cases.json",
       "independent/README.md"
     ],
-    "page": 45
+    "page": 46
   },
   {
     "id": "radix",
@@ -4650,7 +4744,7 @@
       "lab_edit/fixture/audit.json",
       "trees/references.json"
     ],
-    "page": 46
+    "page": 47
   },
   {
     "id": "families",
@@ -4745,7 +4839,7 @@
       "release_check/README.md",
       "extra_checks/README.md"
     ],
-    "page": 47
+    "page": 48
   },
   {
     "id": "releases",
@@ -4863,7 +4957,7 @@
       "compat_audit/README.md",
       "migration_review/README.md"
     ],
-    "page": 48
+    "page": 49
   },
   {
     "id": "mechanical",
@@ -4951,7 +5045,7 @@
       "doc_examples/report.json",
       "doc_examples/README.md"
     ],
-    "page": 49
+    "page": 50
   },
   {
     "id": "optionask",
@@ -5055,7 +5149,7 @@
       "mechanical/questions.json",
       "mech_audit/audit.py"
     ],
-    "page": 50
+    "page": 51
   },
   {
     "id": "census",
@@ -5187,6 +5281,6 @@
       "option_census/summary.json",
       "option_census/README.md"
     ],
-    "page": 51
+    "page": 52
   }
 ]

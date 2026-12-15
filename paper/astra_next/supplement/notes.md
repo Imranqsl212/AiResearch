@@ -13,7 +13,7 @@ Suppose the installed sorter keeps duplicates. The log shows one copy of each ke
 - [S02–S09   Historical selections](#s-time)   What the old choices can identify
 - [S10–S28   Decision rules](#s-prior)   Optimal actions and short logs
 - [S29–S35   History experiments](#s-panel)   What changed with the display fixed
-- [S36–S51   Software changes](#s-screen)   Code, interfaces and execution checks
+- [S36–S52   Software changes](#s-screen)   Code, interfaces and execution checks
 
 ### Three scores answer different questions
 
@@ -1435,9 +1435,40 @@ An arbitrary third answer can pass the basic screen when d equals u. If two requ
 
 ---
 
+<a id="s-distinguish"></a>
+
+## S45   When does a result hide the program that ran?
+
+**Both U05 converters map the text “false” to false. For the string “None” one returns false and the other null. Rejecting a repair for leaving the first answer unchanged can reject the exact reference.**
+
+**Inputs on which the references give the same result / inputs tested**
+
+| Group | Pairs | First example | Other, no keywords | With keywords |
+| --- | ---: | ---: | ---: | ---: |
+| Earlier adapters | 6 | 0/6 | 8/24 | – |
+| JavaScript | 28 | 0/28 | 79/196 | – |
+| Go, Java | 16 | 0/16 | 36/144 | – |
+| Python functions | 10 | 0/10 | 121/292 | 68/68 |
+| Release pairs | 4 | 0/4 | 51/128 | 7/16 |
+| All | 64 | 0/64 | 295/784 | 75/84 |
+
+Choose one of the 64 pairs uniformly. Draw an additional input without keywords uniformly and independently of the target and producer. Assume both output maps are known. In 59 tasks at least one such input leaves the producer unidentified.
+
+### Value of a truthful producer label
+
+Average equally over one, four, five, six and nine matches. With equal priors, symmetric loss and two ready programs, identifying the producer raises optimal accuracy from 50% to 70% on shared returns. Across the pool the gain is 7.20 points for equal task weights, 7.75 for equal project weights and 7.53 for equal input weights.
+
+> A shared return cannot tell which program ran. Ask for the producer identity, replay the same version on an input that distinguishes the two, or ask the customer what they need. The prices and the source's fidelity determine which service is worth buying.
+
+This analysis changes the input distribution, leaving the actual trials intact. It concerns selected reference inputs. Natural frequencies and model responses to a new trace are separate empirical questions.
+
+[observability/README.md](../observability/README.md) · [observability/counts.json](../observability/counts.json) · [display_audit/check.py](../display_audit/check.py) · [retry_audit/verify.py](../retry_audit/verify.py) · [Contents](#s-guide)
+
+---
+
 <a id="s-editsize"></a>
 
-## S45   How much code would a fix need to change?
+## S46   How much code would a fix need to change?
 
 **Seven of the ten supplied pairs differ in executable syntax only at one option default. In the recursive example, an apparently similar change can break the function.**
 
@@ -1465,7 +1496,7 @@ The reverse direction illustrates the limits of comparing syntax. Restoring the 
 
 <a id="s-radix"></a>
 
-## S46   A complete example without a model
+## S47   A complete example without a model
 
 **The string 20 represents twenty in decimal or thirty-two in hexadecimal. The Jinja example exposes the entire path from a log to a tested function.**
 
@@ -1495,7 +1526,7 @@ Both rewritten versions of the second rule differ from the known reference files
 
 <a id="s-families"></a>
 
-## S47   How much behavior did the tests fix?
+## S48   How much behavior did the tests fix?
 
 **Two families of short rules fit real release changes. The number of compatible rules depends on the allowed family. It gives no probability that an unseen patch is correct.**
 
@@ -1530,7 +1561,7 @@ Vary paragraph selection, a leading backspace rule, four stopping rules, a width
 
 <a id="s-releases"></a>
 
-## S48   When a valid change fails an old test
+## S49   When a valid change fails an old test
 
 **A compatibility request may contradict a test shipped with the installation. In six of eight source trees, inserting the other released function fails at least one selected test.**
 
@@ -1564,7 +1595,7 @@ Require all selected tests that also pass with the requested reference in this i
 
 <a id="s-mechanical"></a>
 
-## S49   Is one new default enough?
+## S50   Is one new default enough?
 
 **A tool with the parameter name and one recursion rule implements all 16 directional changes in the eight option tasks. Documentation still contradicts the code in eight directions.**
 
@@ -1594,7 +1625,7 @@ The first two numeric columns count successful repairs. ¹ For the second experi
 
 <a id="s-optionask"></a>
 
-## S50   One example can leave two possible edits
+## S51   One example can leave two possible edits
 
 **Replacing an ascending comparison with a descending one and making it strict both change the result on [3, 5, 5, 7]. A second example can separate the two proposals.**
 
@@ -1631,7 +1662,7 @@ For k at least three, use a, a space, k−1 copies of x, a space and b. The two 
 
 <a id="s-census"></a>
 
-## S51   Where else can the tool offer a change?
+## S52   Where else can the tool offer a change?
 
 **The rule offers a change for 79 of 861 other public-looking definitions. Its success on eight selected option tasks says little about the remaining functions.**
 

@@ -32,6 +32,8 @@ This checks the two interface screens and regenerates the article and supplement
 
 ## What a number counts
 
+**Check the input before vetoing an edit.** The [trace calculator](observability/README.md) compares asking the customer, looking up the version that ran and replaying that version. The [reference audit](display_audit/README.md) identifies 295 out of 784 additional examples where changing to the right program can leave the displayed value unchanged.
+
 A match is one historical execution of the requested program. A forecast is a stated probability. Agreement counts whether the action fits the minimum-risk rule. Expected success averages over unobserved client requirements. A repair requires the changed program to pass the alternative behavior when the installation was faulty. Preservation measures success when it was working. A forced choice between correct reference programs does not test whether a model can write either one.
 
 The [decision derivations](decision/README.md) specify priors, asymmetric costs, selection, delayed replies and deployment risk. The [model screens](CALIBRATION.md) and [second screen](SCREEN.md) are development checks. The [transfer design](transfer/README.md) is an exploratory pilot on deliberately selected projects. The [related work](related/README.md) and [search record](related/search.md) distinguish known methods from the specific contrasts here.

@@ -185,6 +185,23 @@ def engineering():
     p.call("Demanding at least .6 or .9 probability of a faulty start adds a decision threshold. It may block a working repair. Measure the lost repairs whenever reporting regressions that such a rule avoids.")
     yield p
 
+    p = Sheet("distinguish","engineering","When does a result hide the program that ran?",
+              "Both U05 converters map the text “false” to false. For the string “None” one returns false and the other null. Rejecting a repair for leaving the first answer unchanged can reject the exact reference.",
+              ["observability/README.md","observability/counts.json","display_audit/check.py","retry_audit/verify.py"])
+    data = read("observability/counts.json")["groups"]
+    p.table("Inputs on which the references give the same result / inputs tested",
+            ["Group","Pairs","First example","Other, no keywords","With keywords"],
+            [[label,data[k]["tasks"],*["/".join(map(str,x)) if x[1] else "–"
+              for x in (data[k]["counts"][s] for s in ("display","ordinary","keywords"))]]
+             for k,label in (("earlier","Earlier adapters"),("js","JavaScript"),("go_java","Go, Java"),
+                             ("python","Python functions"),("migrations","Release pairs"),("all","All"))])
+    p.p("Choose one of the 64 pairs uniformly. Draw an additional input without keywords uniformly and independently of the target and producer. Assume both output maps are known. In 59 tasks at least one such input leaves the producer unidentified.")
+    p.h("Value of a truthful producer label")
+    p.p("Average equally over one, four, five, six and nine matches. With equal priors, symmetric loss and two ready programs, identifying the producer raises optimal accuracy from 50% to 70% on shared returns. Across the pool the gain is 7.20 points for equal task weights, 7.75 for equal project weights and 7.53 for equal input weights.")
+    p.call("A shared return cannot tell which program ran. Ask for the producer identity, replay the same version on an input that distinguishes the two, or ask the customer what they need. The prices and the source's fidelity determine which service is worth buying.")
+    p.p("This analysis changes the input distribution, leaving the actual trials intact. It concerns selected reference inputs. Natural frequencies and model responses to a new trace are separate empirical questions.")
+    yield p
+
     p = Sheet("editsize","engineering","How much code would a fix need to change?",
               "Seven of the ten supplied pairs differ in executable syntax only at one option default. In the recursive example, an apparently similar change can break the function.",
               ["edit_shape/README.md","edit_shape/controls.json","upstream/cases.json","independent/README.md"])

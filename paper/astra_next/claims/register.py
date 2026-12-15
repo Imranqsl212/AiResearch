@@ -417,3 +417,16 @@ def tools(r):
     r.add("veto_only","A blind half-probability veto can meet both change criteria in expectation while meeting them with probability 3/16 in one panel.",
           "Hypothetical 36 installed, 3 alternative and 1 neither",40,"initial deliveries",RUN+"retention.study",
           [x+"synthetic/example"],"One independent coin per equally weighted context. This example uses no model replies.",kind="control")
+    x="observability/counts.json#/groups/all"
+    obs=r.get(x)
+    check(obs["counts"]==dict(display=[0,64],ordinary=[295,784],keywords=[75,84])
+          and obs["tasks_with_shared"]==59 and obs["unit"]["task"]["free_identity_gain"]=="19351/268800",
+          "observable input inventory")
+    r.add("shared_display","The two references agree on 295 of 784 additional calls without keywords. Each of the 64 designated displays separates its pair.",
+          "Additional no-keyword calls from the 64 pairs",784,"task and input combinations",
+          RUN+"observability.study",[x,"observability/counts.json#/tasks"],
+          "Selected reference calls. Some use identical inputs across tasks. No operational frequency or model success claim.",kind="inventory")
+    r.add("id_value","Across five rates a free producer label raises expected optimal accuracy by 19,351/268,800, about 7.2 percentage points.",
+          "Equally weighted tasks with a random additional input, five match rates",64,"pairs",
+          RUN+"observability.study",[x+"/unit","observability/counts.json#/rates"],
+          "Assumes known return maps, equal priors, symmetric errors, no question option and inputs independent of the runner and request.",kind="bound")
