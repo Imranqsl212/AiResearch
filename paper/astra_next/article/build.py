@@ -14,6 +14,7 @@ from pypdf import PdfReader
 from ..record import ROOT,check,digest
 from .compose import artifacts,DIR
 from .values import FIGURES
+from .vector import inspect
 
 OUTPUT = ROOT/"output"/"pdf"
 BAD = re.compile(r"Overfull|Missing character|Rerun to get|undefined (?:citations|references)|"
@@ -85,7 +86,7 @@ def validate(name,content):
         check(len(pages)==1,"altered caption "+k)
         figures[k] = pages[0]
     return dict(pages=len(texts),references=len(links),tables=locations,figures=figures,
-                embedded_fonts=sorted(embedded),sha256=digest(content))
+                artwork=inspect(doc,figures),embedded_fonts=sorted(embedded),sha256=digest(content))
 
 
 def build(name,folder,bundle,fetch):

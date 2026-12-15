@@ -41,6 +41,8 @@ pdf: tables figures
 	$(DOC).supplement.render --write
 	$(DOC).fieldguide.render --write
 check-pdf:
+	$(DOC).article.figures --check
+	$(DOC).article.check_figure_errors
 	$(DOC).article.build $(TEXFLAGS) --compare
 	$(DOC).supplement.render
 	$(DOC).fieldguide.render

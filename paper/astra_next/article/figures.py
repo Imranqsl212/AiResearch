@@ -1,5 +1,7 @@
 """Data-bound artwork. All coordinates and font sizes are in points at journal size."""
+import argparse
 from io import BytesIO
+import tempfile
 import json
 from pathlib import Path
 
@@ -243,5 +245,23 @@ def build():
     faults()
 
 
+def compare():
+    global OUT
+    target = OUT
+    with tempfile.TemporaryDirectory() as tmp:
+        try:
+            OUT = Path(tmp)
+            build()
+            for p in OUT.iterdir():
+                check(p.read_bytes()==(target/p.name).read_bytes(),"stale graphic "+p.name)
+        finally:
+            OUT = target
+
+
 if __name__=="__main__":
-    build()
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--check",action="store_true")
+    if parser.parse_args().check:
+        compare()
+    else:
+        build()

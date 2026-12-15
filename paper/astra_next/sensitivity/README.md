@@ -13,6 +13,8 @@ pair, keeping its starts, producers and five-rate mixture intact. The four Maske
 answers enter once. The point criterion is **P ≥ .05 and R > −.05**. Also use
 R > −.025. Check both absolute repair levels even when the criterion holds.
 
+A later [paired resampling diagnostic](RESAMPLING.md) enumerates changes under whole-owner draws from the empirical distribution. It uses the same fixed grades and makes no population claim.
+
 ## Reproduce
 
 Run synthetic checks from the repository root with Python 3.11 or newer.

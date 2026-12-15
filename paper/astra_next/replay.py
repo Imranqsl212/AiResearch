@@ -303,6 +303,9 @@ def results(verbose=False):
     ledger('recount_transfer/recount.py',(),'recount_transfer/counts.json','recount_transfer/ledger.jsonl.gz',verbose)
     child('consistency_edit','transfer','--check',ROOT/'consistency_edit/transfer.json',verbose=verbose)
     child('central.derive',verbose=verbose)
+    mix = json.loads(child('sensitivity.resampling','--sealed',verbose=verbose))
+    check(mix==json.loads(child('mix_check/verify.py','--sealed',script=True,verbose=verbose)),
+          'paired owner resampling')
     child('paired',verbose=verbose)
     if states["modules"] == "complete":
         child('module_scope.score',verbose=verbose)
