@@ -140,7 +140,12 @@ def plans(verbose=False):
     child('adaptive_verify/verify.py',script=True,verbose=verbose)
     child('adaptive_middle/verify.py',script=True,verbose=verbose)
     child('middle_audit/audit.py',script=True,verbose=verbose)
+    for depth in ('six','seven'):
+        for root in ('adaptive_middle','middle_audit'):
+            child(root+'/'+depth+'.py',script=True,verbose=verbose)
     child('depth_lab.compact',verbose=verbose)
+    child('fixed_short/certificate.py',script=True,verbose=verbose)
+    child('depth_lab.fixed',verbose=verbose)
     child('forecast_value.study',verbose=verbose)
     child('price_audit/audit.py',script=True,verbose=verbose)
     child('challenge',verbose=verbose)
@@ -155,6 +160,7 @@ def plans(verbose=False):
         child(module,verbose=verbose)
     child('compat_audit/controls.py',script=True,verbose=verbose)
     child('migration_usage','--plans',verbose=verbose)
+    child('common_bits/verify.py',script=True,verbose=verbose)
     child('pivots.leakage',verbose=verbose)
     child('pivots.usage','--plans',verbose=verbose)
     child('pivots.length',verbose=verbose)

@@ -72,6 +72,10 @@ class SupplementTests(TestCase):
             self.assertEqual(int(p[2])+int(p[3]), int(p[4])+int(p[5]))
             self.assertEqual(int(p[4])-int(p[5]),int(p[6].replace("−","-")))
 
+    def test_fixed_projections(self):
+        self.assertEqual(self.table("depths")[6],["7","16","16","50","50","4"])
+        self.assertEqual(self.table("depths")[5],["6","12","12","30","30","4"])
+
     def test_price_cues(self):
         self.assertEqual([row[1:] for row in self.table("pricecue")],
                          [["460","720"],["480","720"],["480","960"]])

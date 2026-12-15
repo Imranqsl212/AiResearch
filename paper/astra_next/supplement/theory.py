@@ -268,6 +268,27 @@ def theory():
     yield p
 
     blocks=read("depth_lab/compact.json")
+    sets=read("depth_lab/fixed.json")
+    p = Sheet("depths", "theory", "Four reads can beat seven",
+              "Take 16 histories. Allow a reader to choose its next position after seeing earlier answers and four reads suffice. Every common set of seven positions fails.",
+              ["depth_lab/fixed.md","depth_lab/fixed.json","depth_lab/compact.md",
+               "fixed_short/certificate.json","fixed_short_audit/README.md"])
+    p.h("An example to trace")
+    p.p("Number positions from zero. Histories 1001110000 and 1001110110 agree through position 6. The first has four matches and the second six. At equal prior odds, one calls for opposing the producer and the other for following it. Every projection onto seven positions has at least one such conflict.")
+    p.p("On this pair a successful tree looks at positions 1, 0, 2 and 8. Only the fourth answer differs. Other histories take different paths. Run python3 -B -S -m paper.astra_next.depth_lab explain-fixed 7 for every path.")
+    rows=[]
+    for i in range(1,9):
+        f=sets["fixed-"+str(i)]
+        rows.append([i,f["size"],sets["fixedbalanced-"+str(i)]["size"],
+                     blocks["small-"+str(i)]["size"],blocks["even-"+str(i)]["size"],
+                     f["adaptive"].index(0)])
+    p.table("Fewest distinct rows forcing an error, plus reads needed to solve a fixed example",
+            ["Read cap","Fixed","Balanced","Adaptive","Balanced","Solve fixed"],rows,compact=True)
+    p.p("Each balanced column adds equal class sizes to the rule on its left. The last column allows adaptation on our smallest fixed examples. At seven reads, 102 of 120 projections force one mistake, 14 force two and four force three. The two shortest designs up to position permutations and global complementation share this distribution.")
+    p.p("For every set of 49 histories some seven-read tree is perfect. One set of 50 defeats them all. The lower bound uses restrictions after three answers. Two counts exclude the 49-row case. The proof links and reproduction commands are in the short-test guide.")
+    p.call("Every listed construction admits a different reader for each possible single error. A high score on a smallest test offers little protection against a reader that can vary its strategy.")
+    yield p
+
     p = Sheet("small", "theory", "A short public test for five reads",
               "Nineteen histories force one mistake from any one deterministic tree reading at most five positions per history. A balanced test needs twenty. Both results assume all other fields are fixed.",
               ["depth_lab/compact.md","depth_lab/compact.json","adaptive_middle/README.md",

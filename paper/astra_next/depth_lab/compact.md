@@ -30,7 +30,7 @@ Each entry in the first two numeric columns gives a support size. A balanced set
 | 7 | 50 | 50 | 210 | 420 |
 | 8 | 98 | 98 | 420 | 420 |
 
-The first two columns are minimal at depths 1–5 and 8. The remaining entries in those two columns are constructions. See the [small-case reductions](../adaptive_once/README.md), [five-query proof](../adaptive_middle/README.md), [independent five-query audit](../middle_audit/README.md) and [eight-query bound](../adaptive_verify/README.md).
+The first two columns are minimal at all eight depths. See the [small-case reductions](../adaptive_once/README.md), proofs at [five](../adaptive_middle/README.md), [six](../adaptive_middle/six.md) and [seven](../adaptive_middle/seven.md), their audits at [five](../middle_audit/README.md), [six](../middle_audit/six.md) and [seven](../middle_audit/seven.md), and the [eight-query bound](../adaptive_verify/README.md). For one common set of positions, [the minima differ](fixed.md).
 
 Balance forces the odd minima up by at least one. At depth two, the four-row exception requires a center and three opposite rows. A balanced support then takes at least six. At depths one to three, start from a word with five ones. Flip one of the first d+1 ones or one of the first d+1 zeros to give 2(d+1) distinct rows. Along the path of center answers, at least one word of either class survives through d reads. The [balanced constructions](../adaptive_once/README.md#constructions) supply the other depths.
 

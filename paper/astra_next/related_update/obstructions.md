@@ -18,7 +18,11 @@ For the same vector define a set for each reader containing exactly the historie
 |---|---:|---:|---:|
 | Adaptive four | 10 | 3 | 60 |
 | Adaptive five | 19 | 42/11 | 210 |
+| Adaptive six | 30 | 42/11 | 420 |
+| Adaptive seven | 50 | 6 | 210 |
 | Adaptive eight | 98 | 6 | 420 |
+
+The [short fixed and adaptive tests](../depth_lab/fixed.md) separate common projections from adaptive queries and link to the reductions behind these finite values.
 
 The last column allows unequal probabilities. For eight adaptive reads the integer optimum is more than sixteen times the fractional optimum. Six units of fractional weight do not correspond to a six-question test. For one particular practical guarantee, the [private sampling calculation](../challenge/README.md) uses 57 independent draws with replacement to control false rejection and power. This has its own assumptions and criterion.
 

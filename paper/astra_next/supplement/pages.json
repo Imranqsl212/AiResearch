@@ -23,21 +23,21 @@
           [
             "prior",
             10,
-            26,
+            27,
             "Decision rules",
             "Optimal actions and short logs"
           ],
           [
             "panel",
-            27,
-            33,
+            28,
+            34,
             "History experiments",
             "What changed with the display fixed"
           ],
           [
             "screen",
-            34,
-            48,
+            35,
+            49,
             "Software changes",
             "Code, interfaces and execution checks"
           ]
@@ -2237,6 +2237,128 @@
     "page": 24
   },
   {
+    "id": "depths",
+    "group": "theory",
+    "label": "Decision rules",
+    "title": "Four reads can beat seven",
+    "lead": "Take 16 histories. Allow a reader to choose its next position after seeing earlier answers and four reads suffice. Every common set of seven positions fails.",
+    "blocks": [
+      {
+        "kind": "heading",
+        "text": "An example to trace"
+      },
+      {
+        "kind": "paragraph",
+        "text": "Number positions from zero. Histories 1001110000 and 1001110110 agree through position 6. The first has four matches and the second six. At equal prior odds, one calls for opposing the producer and the other for following it. Every projection onto seven positions has at least one such conflict."
+      },
+      {
+        "kind": "paragraph",
+        "text": "On this pair a successful tree looks at positions 1, 0, 2 and 8. Only the fourth answer differs. Other histories take different paths. Run python3 -B -S -m paper.astra_next.depth_lab explain-fixed 7 for every path."
+      },
+      {
+        "kind": "table",
+        "title": "Fewest distinct rows forcing an error, plus reads needed to solve a fixed example",
+        "data": [
+          [
+            "Read cap",
+            "Fixed",
+            "Balanced",
+            "Adaptive",
+            "Balanced",
+            "Solve fixed"
+          ],
+          [
+            "1",
+            "3",
+            "4",
+            "3",
+            "4",
+            "2"
+          ],
+          [
+            "2",
+            "4",
+            "4",
+            "4",
+            "6",
+            "2"
+          ],
+          [
+            "3",
+            "5",
+            "6",
+            "7",
+            "8",
+            "3"
+          ],
+          [
+            "4",
+            "6",
+            "6",
+            "10",
+            "10",
+            "3"
+          ],
+          [
+            "5",
+            "9",
+            "10",
+            "19",
+            "20",
+            "4"
+          ],
+          [
+            "6",
+            "12",
+            "12",
+            "30",
+            "30",
+            "4"
+          ],
+          [
+            "7",
+            "16",
+            "16",
+            "50",
+            "50",
+            "4"
+          ],
+          [
+            "8",
+            "24",
+            "24",
+            "98",
+            "98",
+            "5"
+          ]
+        ],
+        "left": 1,
+        "groups": [],
+        "compact": true
+      },
+      {
+        "kind": "paragraph",
+        "text": "Each balanced column adds equal class sizes to the rule on its left. The last column allows adaptation on our smallest fixed examples. At seven reads, 102 of 120 projections force one mistake, 14 force two and four force three. The two shortest designs up to position permutations and global complementation share this distribution."
+      },
+      {
+        "kind": "paragraph",
+        "text": "For every set of 49 histories some seven-read tree is perfect. One set of 50 defeats them all. The lower bound uses restrictions after three answers. Two counts exclude the 49-row case. The proof links and reproduction commands are in the short-test guide."
+      },
+      {
+        "kind": "takeaway",
+        "text": "Every listed construction admits a different reader for each possible single error. A high score on a smallest test offers little protection against a reader that can vary its strategy."
+      }
+    ],
+    "sources": [
+      "depth_lab/fixed.md",
+      "depth_lab/fixed.json",
+      "depth_lab/compact.md",
+      "fixed_short/certificate.json",
+      "fixed_short_audit/README.md"
+    ],
+    "page": 25
+  },
+  {
     "id": "small",
     "group": "theory",
     "label": "Decision rules",
@@ -2315,7 +2437,7 @@
       "middle_audit/README.md",
       "related_update/obstructions.md"
     ],
-    "page": 25
+    "page": 26
   },
   {
     "id": "private",
@@ -2405,7 +2527,7 @@
       "challenge/bounds.json",
       "challenge_audit/README.md"
     ],
-    "page": 26
+    "page": 27
   },
   {
     "id": "panel",
@@ -2563,7 +2685,7 @@
       "readout/panel.json",
       "recount_panel/results.json"
     ],
-    "page": 27
+    "page": 28
   },
   {
     "id": "contexts",
@@ -2754,7 +2876,7 @@
       "panel_score.py",
       "PANEL.md"
     ],
-    "page": 28
+    "page": 29
   },
   {
     "id": "producer",
@@ -2952,7 +3074,7 @@
       "readout/panel.py",
       "readout/panel.json"
     ],
-    "page": 29
+    "page": 30
   },
   {
     "id": "swap",
@@ -3046,7 +3168,7 @@
       "transpositions/results.json",
       "transposition_audit/verify.py"
     ],
-    "page": 30
+    "page": 31
   },
   {
     "id": "fitting",
@@ -3176,7 +3298,7 @@
       "shortcuts/panel.json",
       "shortcuts/verify.py"
     ],
-    "page": 31
+    "page": 32
   },
   {
     "id": "repeats",
@@ -3289,7 +3411,7 @@
       "noise_floor/construct.py",
       "noise_floor/certificates.json"
     ],
-    "page": 32
+    "page": 33
   },
   {
     "id": "game",
@@ -3362,7 +3484,7 @@
       "reissue/PROTOCOL.md",
       "reissue/design.py"
     ],
-    "page": 33
+    "page": 34
   },
   {
     "id": "screen",
@@ -3466,7 +3588,7 @@
       "SCREEN.md",
       "screen.json"
     ],
-    "page": 34
+    "page": 35
   },
   {
     "id": "projects",
@@ -3623,7 +3745,7 @@
       "upstream/provenance.json",
       "human/README.md"
     ],
-    "page": 35
+    "page": 36
   },
   {
     "id": "exposure",
@@ -3754,7 +3876,7 @@
       "exposure/PYTEST.md",
       "independent/holdout.json"
     ],
-    "page": 36
+    "page": 37
   },
   {
     "id": "faults",
@@ -3889,7 +4011,7 @@
       "suite_strength/supplement.json",
       "extra_checks/README.md"
     ],
-    "page": 37
+    "page": 38
   },
   {
     "id": "delivery",
@@ -3976,7 +4098,7 @@
       "transfer/grade.py",
       "transfer/score.py"
     ],
-    "page": 38
+    "page": 39
   },
   {
     "id": "mass",
@@ -4061,7 +4183,7 @@
       "sensitivity/README.md",
       "channel_shift/README.md"
     ],
-    "page": 39
+    "page": 40
   },
   {
     "id": "mechanism",
@@ -4133,7 +4255,7 @@
       "attribution/README.md",
       "decision/README.md"
     ],
-    "page": 40
+    "page": 41
   },
   {
     "id": "veto",
@@ -4201,7 +4323,7 @@
       "deploy/test_rules.py",
       "upstream/README.md"
     ],
-    "page": 41
+    "page": 42
   },
   {
     "id": "editsize",
@@ -4274,7 +4396,7 @@
       "upstream/cases.json",
       "independent/README.md"
     ],
-    "page": 42
+    "page": 43
   },
   {
     "id": "radix",
@@ -4355,7 +4477,7 @@
       "lab_edit/fixture/audit.json",
       "trees/references.json"
     ],
-    "page": 43
+    "page": 44
   },
   {
     "id": "families",
@@ -4450,7 +4572,7 @@
       "release_check/README.md",
       "extra_checks/README.md"
     ],
-    "page": 44
+    "page": 45
   },
   {
     "id": "releases",
@@ -4568,7 +4690,7 @@
       "compat_audit/README.md",
       "migration_review/README.md"
     ],
-    "page": 45
+    "page": 46
   },
   {
     "id": "mechanical",
@@ -4656,7 +4778,7 @@
       "doc_examples/report.json",
       "doc_examples/README.md"
     ],
-    "page": 46
+    "page": 47
   },
   {
     "id": "optionask",
@@ -4760,7 +4882,7 @@
       "mechanical/questions.json",
       "mech_audit/audit.py"
     ],
-    "page": 47
+    "page": 48
   },
   {
     "id": "census",
@@ -4892,6 +5014,6 @@
       "option_census/summary.json",
       "option_census/README.md"
     ],
-    "page": 48
+    "page": 49
   }
 ]

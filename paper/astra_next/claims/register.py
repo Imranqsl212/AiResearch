@@ -365,3 +365,26 @@ def tools(r):
           [m+"pivot",*paths],
           "Question design only. The hypothetical reader gets a separate calibration in every cube. Token counts use pinned user-message vectors without chat wrappers.",
           kind="bound")
+    fixed="depth_lab/fixed.json#/"
+    adaptive="depth_lab/compact.json#/"
+    certificate="fixed_short/certificate.json#/"
+    controls=[]
+    for prefix,kind,sizes in (
+            (fixed,"fixed-",[3,4,5,6,9,12,16,24]),(fixed,"fixedbalanced-",[4,4,6,6,10,12,16,24]),
+            (adaptive,"small-",[3,4,7,10,19,30,50,98]),(adaptive,"even-",[4,6,8,10,20,30,50,98])):
+        for d,n in enumerate(sizes,1):
+            key=prefix+kind+str(d)
+            row=r.get(key)
+            objective="fixed" if prefix==fixed else "adaptive"
+            check(row["size"]==row[objective+"_sole"]==n and row[objective][d:d+2]==[1,0],
+                  "one-error witness "+key)
+            check(not row["balanced"] or row["low"]==row["high"],"balanced witness")
+            if d in (6,7):
+                controls.append(key)
+    check(r.get(fixed+"fixed-7")["adaptive"][:5]==[8,6,4,2,0] and
+          any(x.startswith("7 7 9 12096279 ") for x in r.get(certificate+"plain")),"projection enumeration")
+    r.add("read_gap","At six reads the smallest tests forcing an error have 12 histories for a fixed projection and 30 for an adaptive tree. At seven the minima are 16 and 50. Four adaptive reads solve the 16-row example.",
+          "Four or six matches among ten positions and constant side information",420,"possible histories",DESIGN,
+          [*controls,certificate+"sha256",certificate+"plain",certificate+"orbits_sha256"],
+          "The proof uses written reductions and finite searches. Run the exhaustive target for native enumeration. Each budget restricts a common deterministic rule.",
+          kind="bound")

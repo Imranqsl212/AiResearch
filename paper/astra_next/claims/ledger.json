@@ -660,6 +660,75 @@
     "status": "checked against local records",
     "unit": "choices per profile"
   },
+  "read_gap": {
+    "claim": "At six reads the smallest tests forcing an error have 12 histories for a fixed projection and 30 for an adaptive tree. At seven the minima are 16 and 50. Four adaptive reads solve the 16-row example.",
+    "command": "python3 -B -S -m paper.astra_next.replay --design",
+    "denominator": 420,
+    "display": [],
+    "evidence": [
+      {
+        "key": "/fixed-6",
+        "output": "paper/astra_next/depth_lab/fixed.json",
+        "sha256": "6fd9d613c2d0f21791907e5334285b1ecc224963177d3f0a4cd0adad0f5660b0"
+      },
+      {
+        "key": "/fixed-7",
+        "output": "paper/astra_next/depth_lab/fixed.json",
+        "sha256": "8f1e7c927fe58eeeb65db440f37ce4bd5ac3e310d6103d222470541f1be71c0f"
+      },
+      {
+        "key": "/fixedbalanced-6",
+        "output": "paper/astra_next/depth_lab/fixed.json",
+        "sha256": "6133acfccc64bb0e00853c6d3e4df609d2681068ce3bfb638dab0ac14b156c6e"
+      },
+      {
+        "key": "/fixedbalanced-7",
+        "output": "paper/astra_next/depth_lab/fixed.json",
+        "sha256": "a97e9cf20da0975cb929651a5c02cabb36d5ee6502ff54bb16364e3c8edd5d29"
+      },
+      {
+        "key": "/small-6",
+        "output": "paper/astra_next/depth_lab/compact.json",
+        "sha256": "1da98b98826e17fee240eca08fb816cd1917ac5ae6c8b0636f8869a971a43de1"
+      },
+      {
+        "key": "/small-7",
+        "output": "paper/astra_next/depth_lab/compact.json",
+        "sha256": "004a0d1bcfbb83439286c4441a8b25927f010906fce4a4b989f65b1c7afabb3b"
+      },
+      {
+        "key": "/even-6",
+        "output": "paper/astra_next/depth_lab/compact.json",
+        "sha256": "da2b3a5e7a6f58cf99bdc3d42ab20780827fb04f6620a710c48dd4263364f7b7"
+      },
+      {
+        "key": "/even-7",
+        "output": "paper/astra_next/depth_lab/compact.json",
+        "sha256": "8df03a92b4e6c9e32f6ecafd472eecc208c0e9d2faee723d9d887d9ed8e505d7"
+      },
+      {
+        "key": "/sha256",
+        "output": "paper/astra_next/fixed_short/certificate.json",
+        "sha256": "c6708159fbe42c103ce919c6454c09b830b9f34c266b22922747d480bc7df8b0"
+      },
+      {
+        "key": "/plain",
+        "output": "paper/astra_next/fixed_short/certificate.json",
+        "sha256": "ecaad57f12d6a330f42aab31880fd65294b6148e1f3526f60aadafa6329a6ee7"
+      },
+      {
+        "key": "/orbits_sha256",
+        "output": "paper/astra_next/fixed_short/certificate.json",
+        "sha256": "bc68908f763edb7d47f6b49028d9c5a0feef38db7d7d50ba7376830b620e3b90"
+      }
+    ],
+    "id": "read_gap",
+    "kind": "bound",
+    "sample": "Four or six matches among ten positions and constant side information",
+    "scope": "The proof uses written reductions and finite searches. Run the exhaustive target for native enumeration. Each budget restricts a common deterministic rule.",
+    "status": "checked against local records",
+    "unit": "possible histories"
+  },
   "release_controls": {
     "claim": "All passed the original checks in both checkouts, 10 remained after the earlier probes and 4 after all extensions.",
     "command": "python3 -B -S -m paper.astra_next.version_space.controls",

@@ -13,7 +13,7 @@ python3 -B -S -m paper.astra_next.depth_lab score "$work/demo"
 
 The toy keeps the installed program. It matches the policy on **154 of 308** distinct prompts. Under the specified weights that is **210 of 420** against an exact adaptive ceiling of **310 of 420**. The 112 histories shared by the two mixture components count twice in the score. Each gets one prompt.
 
-For a shorter test of whether **any** error is unavoidable, use the [one-error option](compact.md). Its scores answer a different question from the table below.
+For a shorter test of whether **any** error is unavoidable, use the [one-error option](compact.md). To see how four adaptive reads beat every fixed projection onto seven positions, run python3 -B -S -m paper.astra_next.depth_lab explain-fixed 7 or [try a fixed-position export](fixed.md). Its scores answer a different question from the table below.
 
 ## Choose a block
 

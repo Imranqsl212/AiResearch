@@ -11,9 +11,9 @@ Technical supplement · [PDF](../output/pdf/supplement.pdf)
 Suppose the installed sorter keeps duplicates. The log shows one copy of each key. The user might need a sorted list or an index of unique keys. Was the example chosen because it served this user? A truthful display can support either action. The pages below give the denominators, decision rules and tests behind that distinction.
 
 - [S02–S09   Historical selections](#s-time)   What the old choices can identify
-- [S10–S26   Decision rules](#s-prior)   Optimal actions and short logs
-- [S27–S33   History experiments](#s-panel)   What changed with the display fixed
-- [S34–S48   Software changes](#s-screen)   Code, interfaces and execution checks
+- [S10–S27   Decision rules](#s-prior)   Optimal actions and short logs
+- [S28–S34   History experiments](#s-panel)   What changed with the display fixed
+- [S35–S49   Software changes](#s-screen)   Code, interfaces and execution checks
 
 ### Three scores answer different questions
 
@@ -770,9 +770,44 @@ Each of the ten sets needs weight at least 170. Two computational arguments use 
 
 ---
 
+<a id="s-depths"></a>
+
+## S25   Four reads can beat seven
+
+**Take 16 histories. Allow a reader to choose its next position after seeing earlier answers and four reads suffice. Every common set of seven positions fails.**
+
+### An example to trace
+
+Number positions from zero. Histories 1001110000 and 1001110110 agree through position 6. The first has four matches and the second six. At equal prior odds, one calls for opposing the producer and the other for following it. Every projection onto seven positions has at least one such conflict.
+
+On this pair a successful tree looks at positions 1, 0, 2 and 8. Only the fourth answer differs. Other histories take different paths. Run python3 -B -S -m paper.astra_next.depth_lab explain-fixed 7 for every path.
+
+**Fewest distinct rows forcing an error, plus reads needed to solve a fixed example**
+
+| Read cap | Fixed | Balanced | Adaptive | Balanced | Solve fixed |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| 1 | 3 | 4 | 3 | 4 | 2 |
+| 2 | 4 | 4 | 4 | 6 | 2 |
+| 3 | 5 | 6 | 7 | 8 | 3 |
+| 4 | 6 | 6 | 10 | 10 | 3 |
+| 5 | 9 | 10 | 19 | 20 | 4 |
+| 6 | 12 | 12 | 30 | 30 | 4 |
+| 7 | 16 | 16 | 50 | 50 | 4 |
+| 8 | 24 | 24 | 98 | 98 | 5 |
+
+Each balanced column adds equal class sizes to the rule on its left. The last column allows adaptation on our smallest fixed examples. At seven reads, 102 of 120 projections force one mistake, 14 force two and four force three. The two shortest designs up to position permutations and global complementation share this distribution.
+
+For every set of 49 histories some seven-read tree is perfect. One set of 50 defeats them all. The lower bound uses restrictions after three answers. Two counts exclude the 49-row case. The proof links and reproduction commands are in the short-test guide.
+
+> Every listed construction admits a different reader for each possible single error. A high score on a smallest test offers little protection against a reader that can vary its strategy.
+
+[depth_lab/fixed.md](../depth_lab/fixed.md) · [depth_lab/fixed.json](../depth_lab/fixed.json) · [depth_lab/compact.md](../depth_lab/compact.md) · [fixed_short/certificate.json](../fixed_short/certificate.json) · [fixed_short_audit/README.md](../fixed_short_audit/README.md) · [Contents](#s-guide)
+
+---
+
 <a id="s-small"></a>
 
-## S25   A short public test for five reads
+## S26   A short public test for five reads
 
 **Nineteen histories force one mistake from any one deterministic tree reading at most five positions per history. A balanced test needs twenty. Both results assume all other fields are fixed.**
 
@@ -801,7 +836,7 @@ The lower bound excludes 18 rows by restricting the answer to each possible firs
 
 <a id="s-private"></a>
 
-## S26   A shorter test with a statistical guarantee
+## S27   A shorter test with a statistical guarantee
 
 **Use all 420 possible histories, then draw just one at a time. At eight reads, 57 private draws suffice for a specified separation. This calculation uses no model observations.**
 
@@ -830,7 +865,7 @@ The alternative requires at least 95% conditional agreement after each past. The
 
 <a id="s-panel"></a>
 
-## S27   How much did a closer call change?
+## S28   How much did a closer call change?
 
 **A 60-row test held the display fixed. Even the highest agreement in any one of the 144 model, prompt and context combinations was 36 of 60.**
 
@@ -864,7 +899,7 @@ A policy match has .6 probability of satisfying the request. A mismatch has .4. 
 
 <a id="s-contexts"></a>
 
-## S28   Where did the seven extra matches come from?
+## S29   Where did the seven extra matches come from?
 
 **Granite exceeded the within-context constant policy by seven decisions on Raw. Three tasks contributed positively and one negatively.**
 
@@ -902,7 +937,7 @@ Each four-match log has a six-match partner that reverses every executed label. 
 
 <a id="s-producer"></a>
 
-## S29   What if the producer is easy to see?
+## S30   What if the producer is easy to see?
 
 **With the output dictionary, Qwen3 identified the producer on 16 of 16 direct questions. Its 195 changed decisions all moved toward that producer.**
 
@@ -940,7 +975,7 @@ Toward and Away refer to following the display. Corrected and Spoiled track the 
 
 <a id="s-swap"></a>
 
-## S30   What if only two letters move?
+## S31   What if only two letters move?
 
 **The same 960 Raw responses per profile also allow a narrower check. Exchange two different executed labels, keeping the total number of each letter fixed.**
 
@@ -970,7 +1005,7 @@ Disjoint uses Fix pairs without the run restriction. A maximum matching selects 
 
 <a id="s-fitting"></a>
 
-## S31   Which simple rules fit the responses?
+## S32   Which simple rules fit the responses?
 
 **A feature can predict what a model chose and still fail to identify the better action. Here the labels for fitting are the model’s own Raw choices.**
 
@@ -1007,7 +1042,7 @@ Let X contain all agreements and R the positions requesting A. With five of each
 
 <a id="s-repeats"></a>
 
-## S32   Can exact repeats hide variation?
+## S33   Can exact repeats hide variation?
 
 **Every profile repeated the same text in 224 out of 224 comparisons. Only 64 pairs per profile came from the 960 primary Raw choices.**
 
@@ -1044,7 +1079,7 @@ On each repeated row none of the four columns flips the result. On every other r
 
 <a id="s-game"></a>
 
-## S33   Where should a repeat audit look?
+## S34   Where should a repeat audit look?
 
 **Once the original answers are fixed, a future sample can test whether a randomized four-position rule could keep producing those same choices.**
 
@@ -1072,7 +1107,7 @@ Draw privately with replacement. Permit knowledge of y, the distribution and all
 
 <a id="s-screen"></a>
 
-## S34   Could the model deliver a requested change?
+## S35   Could the model deliver a requested change?
 
 **A model can return a valid file that keeps the wrong default. Before testing decisions under uncertainty, two development screens gave the correct target explicitly.**
 
@@ -1105,7 +1140,7 @@ In each screen four authored tasks crossed both starts with both requirements. T
 
 <a id="s-projects"></a>
 
-## S35   What counts as another project?
+## S36   What counts as another project?
 
 **The authored API bank and the ten upstream Python edits serve different purposes. Each Python edit changes a single function in a separate repository.**
 
@@ -1143,7 +1178,7 @@ The 50 adapters belong to 15 lineages. More calls to the same library add exampl
 
 <a id="s-exposure"></a>
 
-## S36   Which tests reached the changed code?
+## S37   Which tests reached the changed code?
 
 **Across twelve revisions, 680 selected test nodes included 97 that called the function. Only 26 nodes distinguished the two reference implementations.**
 
@@ -1176,7 +1211,7 @@ All nine function calls in the colour and boltons doctests appear with answers i
 
 <a id="s-faults"></a>
 
-## S37   Can a passing implementation still be wrong?
+## S38   Can a passing implementation still be wrong?
 
 **Twenty-one of 100 deliberate faults survived every applicable check. A different input can expose errors that both hand-labeled calls and upstream tests missed.**
 
@@ -1208,7 +1243,7 @@ For example, both Pydantic references turn phase2go into phase_2go. A change tha
 
 <a id="s-delivery"></a>
 
-## S38   What reaches the installation?
+## S39   What reaches the installation?
 
 **A pair of finished programs, a choice with one program visible and a new function are three different ways of turning evidence into code.**
 
@@ -1238,7 +1273,7 @@ An invalid submission retains the installation. Admitted programs receive credit
 
 <a id="s-mass"></a>
 
-## S39   How to read a conditional success rate
+## S40   How to read a conditional success rate
 
 **One delivery faces two possible client goals. A test failure on both goals must remain visible, even if the system usually keeps the installation.**
 
@@ -1270,7 +1305,7 @@ Each policy handles the same goals. At five matches, the immediate actions tie o
 
 <a id="s-mechanism"></a>
 
-## S40   Is a bad file evidence of a bad choice?
+## S41   Is a bad file evidence of a bad choice?
 
 **A submitted function can preserve the old behavior, implement the alternative or satisfy neither requirement. A failure does not reveal the intended action.**
 
@@ -1302,7 +1337,7 @@ File form treats a submitted replacement as SWITCH. An invalid Edit can take eit
 
 <a id="s-veto"></a>
 
-## S41   What can one visible example veto?
+## S42   What can one visible example veto?
 
 **Under explicit assumptions a controller can decline some edits without losing any repair credited by these tests. The assumptions are testable.**
 
@@ -1333,7 +1368,7 @@ An arbitrary third answer can pass the basic screen when d equals u. If two requ
 
 <a id="s-editsize"></a>
 
-## S42   How much code would a fix need to change?
+## S43   How much code would a fix need to change?
 
 **Seven of the ten supplied pairs differ in executable syntax only at one option default. In the recursive example, an apparently similar change can break the function.**
 
@@ -1361,7 +1396,7 @@ The reverse direction illustrates the limits of comparing syntax. Restoring the 
 
 <a id="s-radix"></a>
 
-## S43   A complete example without a model
+## S44   A complete example without a model
 
 **The string 20 represents twenty in decimal or thirty-two in hexadecimal. The Jinja example exposes the entire path from a log to a tested function.**
 
@@ -1391,7 +1426,7 @@ Both rewritten versions of the second rule differ from the known reference files
 
 <a id="s-families"></a>
 
-## S44   How much behavior did the tests fix?
+## S45   How much behavior did the tests fix?
 
 **Two families of short rules fit real release changes. The number of compatible rules depends on the allowed family. It gives no probability that an unseen patch is correct.**
 
@@ -1426,7 +1461,7 @@ Vary paragraph selection, a leading backspace rule, four stopping rules, a width
 
 <a id="s-releases"></a>
 
-## S45   When a valid change fails an old test
+## S46   When a valid change fails an old test
 
 **A compatibility request may contradict a test shipped with the installation. In six of eight source trees, inserting the other released function fails at least one selected test.**
 
@@ -1460,7 +1495,7 @@ Require all selected tests that also pass with the requested reference in this i
 
 <a id="s-mechanical"></a>
 
-## S46   Is one new default enough?
+## S47   Is one new default enough?
 
 **A tool with the parameter name and one recursion rule implements all 16 directional changes in the eight option tasks. Documentation still contradicts the code in eight directions.**
 
@@ -1490,7 +1525,7 @@ The first two numeric columns count successful repairs. ¹ For the second experi
 
 <a id="s-optionask"></a>
 
-## S47   One example can leave two possible edits
+## S48   One example can leave two possible edits
 
 **Replacing an ascending comparison with a descending one and making it strict both change the result on [3, 5, 5, 7]. A second example can separate the two proposals.**
 
@@ -1527,7 +1562,7 @@ For k at least three, use a, a space, k−1 copies of x, a space and b. The two 
 
 <a id="s-census"></a>
 
-## S48   Where else can the tool offer a change?
+## S49   Where else can the tool offer a change?
 
 **The rule offers a change for 79 of 861 other public-looking definitions. Its success on eight selected option tasks says little about the remaining functions.**
 

@@ -19,6 +19,8 @@ design:
 tests:
 	$(REPLAY) --tests
 exhaustive:
+	$(PYTHON) -I -B -S paper/astra_next/fixed_short/certificate.py --exhaustive
+	$(PYTHON) -I -B -S paper/astra_next/fixed_short_audit/classify.py < paper/astra_next/fixed_short/orbits.txt
 	$(PYTHON) -I -B -S paper/astra_next/eight_audit/certificate.py --exhaustive
 panel:
 	$(REPLAY) --panel

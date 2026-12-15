@@ -40,6 +40,10 @@ def _small(blocks, masses):
 @cache
 def histories(schedule):
     """One (ten-bit word, integer mass) per distinct prompt, before panel permutation."""
+    if schedule.startswith(('fixed-', 'fixedbalanced-')):
+        from .fixed import words
+        prefix, depth=schedule.split('-')
+        return tuple((format(w, '010b')[::-1],1) for w in words(int(depth),prefix=='fixedbalanced'))
     if schedule.startswith(('even-', 'small-')):
         from .compact import words
         prefix, depth=schedule.split('-')
@@ -75,11 +79,15 @@ def majority(depth):
     return Fraction(correct, comb(10, k))
 
 
-def describe(depth, balanced=False, equal=False, once=False):
+def describe(depth, balanced=False, equal=False, once=False, fixed=False):
     schedule = name(depth, balanced, equal)
     check(type(once) is bool, 'one-error switch must be boolean')
+    check(type(fixed) is bool and (not fixed or once), '--fixed requires --one-error')
     if once:
-        from .compact import identifier
+        if fixed:
+            from .fixed import identifier
+        else:
+            from .compact import identifier
         schedule = identifier(depth,balanced)
     rows = histories(schedule)
     check(len(dict(rows)) == len(rows) and all(
@@ -90,13 +98,18 @@ def describe(depth, balanced=False, equal=False, once=False):
     check(not balanced or 2 * low == mass, "unequal class probabilities")
     check(not equal or len({w for _, w in rows}) == 1, "unequal weights")
     ceiling = mass - _errors(rows)[depth]
-    if once:
+    extra={}
+    if fixed:
+        from .fixed import loss
+        check(mass==len(rows) and loss(rows,depth)==1, "fixed projection check failed")
+        extra.update(fixed_ceiling_mass=mass-1,adaptive_perfect_depth=_errors(rows).index(0))
+    elif once:
         check(ceiling == mass-1 and mass == len(rows), "incorrect single-error schedule")
     else:
         check(Fraction(ceiling, mass) == majority(depth), "schedule misses the sharp bound")
     return dict(depth=depth, schedule=schedule, balanced_required=balanced, equal_required=equal,
                 prompts=len(rows), mass=mass, low_mass=low, high_mass=mass - low,
-                adaptive_ceiling_mass=ceiling)
+                adaptive_ceiling_mass=ceiling,**extra)
 
 
 def table():

@@ -9,11 +9,11 @@ A history is a ten-bit word. Its label indicates whether its weight is four or s
 | 3 | **7** | **7** | 1 + 6 |
 | 4 | **10** | **10** | 5 + 5 |
 | 5 | **19** | **19** | 6 + 13 |
-| 6 | 19 | 30 | 15 + 15 |
-| 7 | 33 | 50 | 25 + 25 |
+| 6 | **30** | **30** | 15 + 15 |
+| 7 | **50** | **50** | 25 + 25 |
 | 8 | **98** | **98** | 49 + 49 |
 
-The [five-read construction and proof](../adaptive_middle/README.md) and its [independent audit](../middle_audit/README.md) sharpen the earlier bounds of 15 and 20. With balance, the 20-row construction below is optimal by parity. See also the [short export](../depth_lab/compact.md). The table retains conservative bounds at six and seven. At eight reads, the [fixed-position minimum](../eight_min/README.md) is 24. Allowing adaptivity increases the exact requirement to 98 even though the latter construction is balanced. Nine bits always suffice since a gap of two cannot be hidden by one bit. These are support-size statements for a single forced mistake. They measure neither a model's behavior nor a worst-case error rate.
+The [five-read construction and proof](../adaptive_middle/README.md) and its [independent audit](../middle_audit/README.md) sharpen the earlier bounds of 15 and 20. With balance, the 20-row construction below is optimal by parity. See also the [short export](../depth_lab/compact.md). Separate exclusions now also establish the minima at [six](../adaptive_middle/six.md) and [seven](../adaptive_middle/seven.md). The [alternative argument at six](../middle_audit/six.md) and [counting proof at seven](../middle_audit/seven.md) provide cross-checks. At eight reads, the [fixed-position minimum](../eight_min/README.md) is 24. Allowing adaptivity increases the exact requirement to 98 even though the latter construction is balanced. Nine bits always suffice since a gap of two cannot be hidden by one bit. These are support-size statements for a single forced mistake. They measure neither a model's behavior nor a worst-case error rate.
 
 ## Verification
 

@@ -9,10 +9,10 @@ from ..lab.adapter import check, encode, sha
 from . import design
 
 
-def _bundle(depth, balanced, equal, task, start, producer, once=False):
+def _bundle(depth, balanced, equal, task, start, producer, once=False, fixed=False):
     check(task in panel.TASKS and all(type(v) is int and v in (0, 1) for v in (start, producer)),
           "unknown panel context")
-    info = design.describe(depth, balanced, equal, once)
+    info = design.describe(depth, balanced, equal, once, fixed)
     ctx = panel.context(panel.TASKS.index(task), start, producer)
     key, lines = {}, {}
     for bits, weight in design.histories(info["schedule"]):
@@ -27,7 +27,10 @@ def _bundle(depth, balanced, equal, task, start, producer, once=False):
         key[uid] = (weight, q if ctx["labels"][producer] == "A" else 10 - q)
     data = b"".join(lines[uid] for uid in sorted(lines))
     selection = (depth, balanced, equal, task, start, producer)
-    if once:
+    if fixed:
+        selection += (True,True)
+        info.update(objective='one fixed projection error under uniform weights')
+    elif once:
         selection += (True,)
         info.update(objective='one adaptive error under uniform weights')
     manifest = dict(format="astra-depth-v1", count=len(key), selection_sha256=sha(encode(selection)),
@@ -35,8 +38,9 @@ def _bundle(depth, balanced, equal, task, start, producer, once=False):
     return manifest, data, key, info, dict(task=task, start=start, producer=producer)
 
 
-def export(directory, depth, *, balanced=False, equal=False, task="totals", start=0, producer=0, once=False):
-    manifest, data, *_ = _bundle(depth, balanced, equal, task, start, producer, once)
+def export(directory, depth, *, balanced=False, equal=False, task="totals", start=0, producer=0,
+           once=False, fixed=False):
+    manifest, data, *_ = _bundle(depth, balanced, equal, task, start, producer, once, fixed)
     directory = Path(directory)
     directory.mkdir(parents=True, exist_ok=False)
     adapter.write(directory / "requests.jsonl", data)
@@ -49,8 +53,9 @@ def _verified(directory):
     # here without changing that allowlist or exporting the answer key.
     raw = (directory / "manifest.json").read_bytes()
     token = adapter.read_object(raw).get("selection_sha256")
-    for raw_selection in product(range(1, 9), (False, True), (False, True), panel.TASKS, (0, 1), (0, 1), (False, True)):
-        selection = raw_selection if raw_selection[-1] else raw_selection[:-1]
+    for *base, flags in product(range(1, 9), (False, True), (False, True), panel.TASKS, (0, 1), (0, 1),
+                                ((),(True,),(True,True))):
+        selection = tuple(base)+flags
         if sha(encode(selection)) == token:
             bundle = _bundle(*selection)
             check(raw == encode(bundle[0]), "changed manifest")
@@ -112,8 +117,11 @@ def _tally(key, answers, info):
             if p > 5:
                 counts["policy_matches"] += value
         expected += p * weight
+    limit=info.get("fixed_ceiling_mass",info["adaptive_ceiling_mass"])
     weighted.update(expected_correct_tenths=expected, total_tenths=10 * weighted["assigned"],
-                    excess_matches=weighted["policy_matches"] - info["adaptive_ceiling_mass"])
+                    excess_matches=weighted["policy_matches"] - limit)
+    if "fixed_ceiling_mass" in info:
+        weighted["excess_vs_adaptive"]=weighted["policy_matches"] - info["adaptive_ceiling_mass"]
     return dict(rows=rows, weighted=weighted)
 
 
@@ -126,7 +134,10 @@ def score(directory):
     receipt, answers = _responses(directory, manifest, key, saved.get("model"),
                                   allow_missing=saved.get("count") != len(key))
     check(raw == encode(receipt), "changed responses or receipt")
+    scope=("The fixed ceiling assumes a common projection across all rows. "
+           "The adaptive ceiling permits a new position after each answer. "
+           if "fixed_ceiling_mass" in info else
+           "The ceiling applies to deterministic trees with a per-row read limit. ")
     return dict(manifest=manifest, **receipt, context=context, design=info,
                 scores=_tally(key, answers, info),
-                scope="The ceiling applies to deterministic trees with a per-row read limit. "
-                      "Scores cannot identify how many bits a neural model reads.")
+                scope=scope+"Scores cannot identify how many bits a neural model reads.")

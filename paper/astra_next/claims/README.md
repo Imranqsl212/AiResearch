@@ -458,3 +458,25 @@ Question design only. The hypothetical reader gets a separate calibration in eve
 - [astra_next/pivots/length_effect.json](../../astra_next/pivots/length_effect.json) at `/t/bounds`
 
 `python3 -B -S -m paper.astra_next.replay --design`
+
+## read_gap
+
+At six reads the smallest tests forcing an error have 12 histories for a fixed projection and 30 for an adaptive tree. At seven the minima are 16 and 50. Four adaptive reads solve the 16-row example.
+
+**Four or six matches among ten positions and constant side information** · 420 possible histories · bound · checked against local records
+
+The proof uses written reductions and finite searches. Run the exhaustive target for native enumeration. Each budget restricts a common deterministic rule.
+
+- [astra_next/depth_lab/fixed.json](../../astra_next/depth_lab/fixed.json) at `/fixed-6`
+- [astra_next/depth_lab/fixed.json](../../astra_next/depth_lab/fixed.json) at `/fixed-7`
+- [astra_next/depth_lab/fixed.json](../../astra_next/depth_lab/fixed.json) at `/fixedbalanced-6`
+- [astra_next/depth_lab/fixed.json](../../astra_next/depth_lab/fixed.json) at `/fixedbalanced-7`
+- [astra_next/depth_lab/compact.json](../../astra_next/depth_lab/compact.json) at `/small-6`
+- [astra_next/depth_lab/compact.json](../../astra_next/depth_lab/compact.json) at `/small-7`
+- [astra_next/depth_lab/compact.json](../../astra_next/depth_lab/compact.json) at `/even-6`
+- [astra_next/depth_lab/compact.json](../../astra_next/depth_lab/compact.json) at `/even-7`
+- [astra_next/fixed_short/certificate.json](../../astra_next/fixed_short/certificate.json) at `/sha256`
+- [astra_next/fixed_short/certificate.json](../../astra_next/fixed_short/certificate.json) at `/plain`
+- [astra_next/fixed_short/certificate.json](../../astra_next/fixed_short/certificate.json) at `/orbits_sha256`
+
+`python3 -B -S -m paper.astra_next.replay --design`
