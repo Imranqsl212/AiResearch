@@ -1,0 +1,38 @@
+{
+  "status": "Local draft for a future deposit. No deposit, DOI or publication date.",
+  "resourceType": "Research software with accompanying study records",
+  "title": "When Should a Model Put the Bug Back? Choosing Code from Execution Logs",
+  "creators": [
+    {
+      "givenName": "Imran",
+      "familyName": "Zakirov"
+    },
+    {
+      "givenName": "Nuriya",
+      "familyName": "Iosifova"
+    },
+    {
+      "givenName": "Anna",
+      "familyName": "Kramich"
+    }
+  ],
+  "language": "en",
+  "subjects": [
+    "empirical software engineering",
+    "program repair",
+    "code generation",
+    "test oracles",
+    "decision theory",
+    "reproducibility"
+  ],
+  "description": "A program can report a run truthfully and still point to the wrong requirement. We study when a coding assistant should follow the output of a program selected by a fallible runner. In 3,072 historical choices on four Python interfaces, the displayed result changed in 110 of 128 endpoint comparisons per configuration. Rematching on installation and display retained 76 sets. Changing the executing runner's history moved choices by 98.7 to 100 percentage points more than changing an unrelated history in three configurations. The fourth contrast was negative 1.3 points. A rule using three columns and a display dictionary reproduced a 100-point contrast. We construct a harder test with a sharp bound for rules reading four positions. Three different local models agreed with the lower-risk choice in 480, 487 and 482 of 960 decisions. On one model, replacing code with known outputs corrected 97 decisions and spoiled 98. These experiments show how to separate recognizing a program's behavior from deciding whether a customer needs it.",
+  "repository": "https://github.com/Imranqsl212/AiResearch",
+  "repositoryScope": "The repository may contain an earlier revision. Verify the exact archived commit.",
+  "rightsReview": "paper/astra_next/distribution/README.md",
+  "authorDecisions": [
+    "Approve authorship, contributions and correspondence. Supply verified affiliations and identifiers.",
+    "Clear the exact files for redistribution, with licenses, third-party notices and permissions.",
+    "Select a repository, final version and release date. Archive a clean revision with a signed inventory.",
+    "Record only assigned persistent identifiers and confirmed links to the paper and prior versions."
+  ]
+}

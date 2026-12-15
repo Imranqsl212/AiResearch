@@ -7,7 +7,7 @@ OFF = $(PYTHON) -B -S -m $(PKG)
 REPLAY = $(OFF).replay
 DOC = $(RENDER) -B -m $(PKG)
 
-.PHONY: central verify full quick design tests history panel tables figures pdf check-pdf demo inspect packets check-packets exhaustive all
+.PHONY: metadata check-metadata central verify full quick design tests history panel tables figures pdf check-pdf demo inspect packets check-packets exhaustive all
 verify:
 	$(REPLAY)
 central:
@@ -55,8 +55,13 @@ demo:
 inspect:
 	$(OFF).explorer.build --write
 	node paper/astra_next/explorer/check.cjs
-packets:
+metadata:
+	$(PYTHON) -I -B -S paper/astra_next/release/metadata.py --write
+check-metadata:
+	$(PYTHON) -I -B -S paper/astra_next/release/metadata.py --bundles
+packets: metadata
 	$(DOC).release.pack
-check-packets:
+	$(PYTHON) -I -B -S paper/astra_next/release/metadata.py --bundles --write
+check-packets: check-metadata
 	$(DOC).release.pack --verify
 all: full history pdf demo packets check-packets

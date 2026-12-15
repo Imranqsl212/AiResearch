@@ -1,0 +1,24 @@
+# Author files for a local research release
+
+This folder stays outside both review ZIPs. The named copy alone includes the [citation file](../../../CITATION.cff). The [metadata draft](deposit-draft.json) is a worksheet for the authors. There is no persistent identifier, rights declaration, public release date or automatic upload. The repository URL can point to an older revision.
+
+## Is the paper ready to archive?
+
+1. Have each author review the manuscript, byline, AI disclosure, contribution statement, conflicts and funding. Recheck [venue requirements](../venues/SOURCES.md), manuscript history and [track](../submission/track.md). Confirm the corresponding address in a private author record. Complete the contact section in the separate reader note at the time of submission.
+2. Inspect the [rights inventory](../distribution/README.md) against the exact materials. Resolve study licensing, upstream notices, rights to measured outputs and privacy of supporting records. Where public sharing is unavailable, provide retrieval instructions and explicitly list which results cannot be checked. A rights-cleared derivative needs a new manifest.
+3. Choose the author-approved revision, deposition service and access terms. Verify the named package, citation and exact file checksums. Link the paper and software using their actual, separately assigned identifiers if available. Obtain a final approval for the files, venue and distribution mode.
+4. Keep the earlier revision available. The task, code fragments, data and results may identify an author even after bylines and paths are removed. If a venue solicits a blinded copy, recheck its public preprint and disclosure policies at that time.
+
+## Build the two alternatives
+
+From a complete, clean checkout, finish the [document build](../article/README.md) and confirm all intended research files are tracked. The next commands use the same rendering environment with Pillow and pypdf. Set `RENDER` accordingly.
+
+~~~sh
+make -f paper/astra_next/Makefile packets
+make -f paper/astra_next/Makefile check-packets
+python3 -I -B -S paper/astra_next/release/metadata.py --bundles
+~~~
+
+`packets` regenerates `CITATION.cff` and the metadata draft, then assembles the archives and their separate reader note. Use this target only while editing the study. `check-packets` checks the derived files, compares archive bytes, extracts both to fresh temporary directories and runs independent offline checks in each. The metadata program checks byline, title, abstract, attribution, manifests, selected documents, file counts and sizes. It never publishes anything. The standalone [table ZIP](../central/README.md) checks arithmetic separately.
+
+The archives are alternatives. Each contains the software and the earlier selection materials needed for its own replay. The editorial correspondence, talk, review memos, version control metadata and third-party software installations stay outside both. The main text and online supplement can also be examined separately in `output/pdf/`. Review priorities and authors' responses belong in a separate record.

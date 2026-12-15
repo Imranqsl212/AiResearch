@@ -48,7 +48,9 @@ def validate(name,content):
     check(not doc.is_encrypted and not doc.attachments,"document envelope")
     check(1<=len(doc.pages)<=12,"case outside planned page budget")
     expected = (DIR/"authors.txt").read_text().strip() if name=="study" else "Anonymous authors"
-    check(doc.metadata.author==expected and doc.metadata.title.startswith("When Should a Model"),"metadata")
+    lead,subtitle = (DIR/(name+".md")).read_text().split("\n\n",2)[:2]
+    title = lead.removeprefix("# ")+" "+subtitle.removeprefix("## ")
+    check(doc.metadata.author==expected and doc.metadata.title==title,"metadata")
     index = json.loads((DIR/"index.json").read_bytes())
     texts,links,embedded = [],set(),set()
     for p in doc.pages:
@@ -64,7 +66,8 @@ def validate(name,content):
                 href = str(act["/URI"])
                 check(href.startswith("https://"),"non-https link")
                 links.add(href)
-    check(clean(expected) in texts[0],"byline")
+    check(clean(expected) in texts[0] and clean(title) in texts[0],"title and byline")
+    check("ACKNOWLEDGMENTS" in "".join(texts).upper() and clean("OpenAI Codex (GPT-6)") in "".join(texts),"AI disclosure")
     links_wanted = set(re.findall(r"\\href\{([^}]+)\}",(DIR/(name+".tex")).read_text()))
     check(len(links_wanted)==len(index["bibliography"]) and links==links_wanted,"bibliography link drift")
     locations = {}

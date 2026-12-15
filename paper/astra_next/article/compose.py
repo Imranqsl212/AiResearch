@@ -195,7 +195,9 @@ class Source:
         tr = [start]
         section = sub = 0
         for block in self.blocks[3:]:
-            if block.startswith("## "):
+            if block=="## Acknowledgments":
+                m,t = block,r"\section*{Acknowledgments}"
+            elif block.startswith("## "):
                 section += 1
                 sub = 0
                 m,t = "## "+str(section)+"   "+block[3:],r"\section{"+escape(block[3:])+"}"

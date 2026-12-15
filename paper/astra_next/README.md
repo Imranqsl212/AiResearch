@@ -6,7 +6,7 @@ In a controlled test on four programming tasks, three local model profiles chose
 
 ![A sorter can preserve or remove the second 8. An exchange of two log entries changes the preferred answer.](article/figures/decision.png)
 
-[Paper](output/pdf/blind.pdf) · [Technical supplement](output/pdf/supplement.pdf) · [One page for developers](fieldguide/developer.pdf) · [Offline demonstration](demo/index.html) · [Evidence register](claims/README.md)
+[Paper](output/pdf/blind.pdf) · [Technical supplement](output/pdf/supplement.pdf) · [One page for developers](fieldguide/developer.pdf) · [Offline demonstration](demo/index.html) · [Pydantic example](demo/versions.html) · [Evidence register](claims/README.md)
 
 From the repository root or a clean extracted review copy with Python 3.11 or newer, run
 
