@@ -22,6 +22,17 @@ class SupplementTests(TestCase):
         self.assertEqual(self.markdown.encode(), (HERE/"notes.md").read_bytes())
         self.assertEqual(self.sheets, json.loads((HERE/"pages.json").read_bytes()))
 
+    def test_reusing_the_runner(self):
+        cases = self.table("same-producer")
+        self.assertEqual([r[-1] for r in cases],["Deploy","Run","Ask","Run","Deploy"])
+        for r in cases:
+            k,q,c,l = int(r[0]),int(r[1][:-1]),int(r[3]),int(r[4])
+            self.assertIn((k,c,l),( (2,1,1), (3,2,2), (4,3,2), (4,3,3) ))
+            self.assertEqual(r[-1],["Deploy","Run","Ask"][min(range(3),key=lambda i:float(r[5+i]))])
+            if q==20:
+                self.assertEqual(r[5:8],["60.00","62.00","63.00"])
+        self.assertEqual(cases[1][5:8],["65.00","62.00","63.00"])
+
     def test_guide(self):
         ix = [r["page"] for r in self.sheets]
         self.assertEqual(ix,list(range(1, len(ix)+1)))

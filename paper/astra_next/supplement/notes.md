@@ -13,8 +13,8 @@ Suppose the installed sorter keeps duplicates. The log shows one copy of each ke
 - [S02–S09   Historical selections](#s-time)   What the old choices can identify
 - [S10–S30   Decision rules](#s-prior)   Optimal actions and short logs
 - [S31–S37   History experiments](#s-panel)   What changed with the display fixed
-- [S38–S56   Software changes](#s-screen)   Code, interfaces and execution checks
-- [S57–S58   Reproduction](#s-independent-owners)   Replay, budgets and open issues
+- [S38–S57   Software changes](#s-screen)   Code, interfaces and execution checks
+- [S58–S59   Reproduction](#s-independent-owners)   Replay, budgets and open issues
 
 ### Three scores answer different questions
 
@@ -1833,9 +1833,45 @@ In a future schedule put the five Raw histories and one Masked control in their 
 
 ---
 
+<a id="s-same-producer"></a>
+
+## S57   When would another example help?
+
+**A diagnostic call can identify the executing release without improving the deployment decision. Asking the client can still be valuable.**
+
+### The second run keeps the same process
+
+Let K releases be equally likely requests. The runner honors a request with probability q. Otherwise it draws uniformly among the other K−1 versions. Let b = (1−q)/(K−1). Each running version is equally likely. After the first observation, let c of them remain possible. A new input splits these c into L nonempty return classes. Deploy any one of the K versions.
+
+A class of size s occurs with probability s/c. Given that class, a request has probability b+(q−b)/s inside it and b outside it. If q is at least b, choose any member of the class. The expected chance of a correct deployment after the second call is then
+
+    A(L) = b + (q − b)L/c.    Deploying immediately gives A(1).
+
+If q is smaller, choose outside the class and achieve b. The only exception is c = K and L = 1. Then every release has probability 1/K.
+
+### A wrong deployment costs 100 points
+
+Take XMLParser returning xml_parser. Use the first K entries from 2.5.3, 2.6.4, 2.8.0 and 2.8.1. The second call costs two points. Asking the client costs 63 and always resolves the requirement. Each entry below includes the cost of any remaining mistakes.
+
+**Expected loss for each action under five hypothetical settings**
+
+| K | q | Input | c | L | Deploy | Run | Ask | Least |
+| --- | --- | --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| 2 | 40% | V2-a | 1 | 1 | 40.00 | 42.00 | 63.00 | Deploy |
+| 3 | 40% | V2-a | 2 | 2 | 65.00 | 62.00 | 63.00 | Run |
+| 4 | 40% | SomethingV2 | 3 | 2 | 73.33 | 68.67 | 63.00 | Ask |
+| 4 | 40% | V2-a | 3 | 3 | 73.33 | 62.00 | 63.00 | Run |
+| 3 | 20% | V2-a | 2 | 2 | 60.00 | 62.00 | 63.00 | Deploy |
+
+> In the last row the first result already rules out one running version. Choosing that version achieves 40% accuracy. A second example tells us exactly what ran. The best accuracy is still 40%.
+
+[usage_evidence/VALUE.md](../usage_evidence/VALUE.md) · [demo/versions.html](../demo/versions.html) · [usage_evidence/value.py](../usage_evidence/value.py) · [demo/check_versions.cjs](../demo/check_versions.cjs) · [Contents](#s-guide)
+
+---
+
 <a id="s-independent-owners"></a>
 
-## S57   When is a replication large enough?
+## S58   When is a replication large enough?
 
 **Changing the mix of projects can change the answer even at identical mean effects. Reissuing a prompt supplies no new project.**
 
@@ -1868,7 +1904,7 @@ The fifth column also requires an observed preservation gain of at least five po
 
 <a id="s-uniform-power"></a>
 
-## S58   What if the planning assumptions fail?
+## S59   What if the planning assumptions fail?
 
 **A schedule with 480 independent groups can clear a simulation screen yet permit less than 5% power at another distribution with the same means.**
 

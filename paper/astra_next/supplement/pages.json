@@ -37,14 +37,14 @@
           [
             "screen",
             38,
-            56,
+            57,
             "Software changes",
             "Code, interfaces and execution checks"
           ],
           [
             "independent-owners",
-            57,
             58,
+            59,
             "Reproduction",
             "Replay, budgets and open issues"
           ]
@@ -5717,6 +5717,131 @@
     "page": 56
   },
   {
+    "id": "same-producer",
+    "group": "engineering",
+    "label": "Software changes",
+    "title": "When would another example help?",
+    "lead": "A diagnostic call can identify the executing release without improving the deployment decision. Asking the client can still be valuable.",
+    "blocks": [
+      {
+        "kind": "heading",
+        "text": "The second run keeps the same process"
+      },
+      {
+        "kind": "paragraph",
+        "text": "Let K releases be equally likely requests. The runner honors a request with probability q. Otherwise it draws uniformly among the other K−1 versions. Let b = (1−q)/(K−1). Each running version is equally likely. After the first observation, let c of them remain possible. A new input splits these c into L nonempty return classes. Deploy any one of the K versions."
+      },
+      {
+        "kind": "paragraph",
+        "text": "A class of size s occurs with probability s/c. Given that class, a request has probability b+(q−b)/s inside it and b outside it. If q is at least b, choose any member of the class. The expected chance of a correct deployment after the second call is then"
+      },
+      {
+        "kind": "identity",
+        "text": "A(L) = b + (q − b)L/c.    Deploying immediately gives A(1)."
+      },
+      {
+        "kind": "paragraph",
+        "text": "If q is smaller, choose outside the class and achieve b. The only exception is c = K and L = 1. Then every release has probability 1/K."
+      },
+      {
+        "kind": "heading",
+        "text": "A wrong deployment costs 100 points"
+      },
+      {
+        "kind": "paragraph",
+        "text": "Take XMLParser returning xml_parser. Use the first K entries from 2.5.3, 2.6.4, 2.8.0 and 2.8.1. The second call costs two points. Asking the client costs 63 and always resolves the requirement. Each entry below includes the cost of any remaining mistakes."
+      },
+      {
+        "kind": "table",
+        "title": "Expected loss for each action under five hypothetical settings",
+        "data": [
+          [
+            "K",
+            "q",
+            "Input",
+            "c",
+            "L",
+            "Deploy",
+            "Run",
+            "Ask",
+            "Least"
+          ],
+          [
+            "2",
+            "40%",
+            "V2-a",
+            "1",
+            "1",
+            "40.00",
+            "42.00",
+            "63.00",
+            "Deploy"
+          ],
+          [
+            "3",
+            "40%",
+            "V2-a",
+            "2",
+            "2",
+            "65.00",
+            "62.00",
+            "63.00",
+            "Run"
+          ],
+          [
+            "4",
+            "40%",
+            "SomethingV2",
+            "3",
+            "2",
+            "73.33",
+            "68.67",
+            "63.00",
+            "Ask"
+          ],
+          [
+            "4",
+            "40%",
+            "V2-a",
+            "3",
+            "3",
+            "73.33",
+            "62.00",
+            "63.00",
+            "Run"
+          ],
+          [
+            "3",
+            "20%",
+            "V2-a",
+            "2",
+            "2",
+            "60.00",
+            "62.00",
+            "63.00",
+            "Deploy"
+          ]
+        ],
+        "left": 3,
+        "groups": [
+          5
+        ],
+        "compact": false
+      },
+      {
+        "kind": "takeaway",
+        "text": "In the last row the first result already rules out one running version. Choosing that version achieves 40% accuracy. A second example tells us exactly what ran. The best accuracy is still 40%."
+      }
+    ],
+    "sources": [
+      "usage_evidence/VALUE.md",
+      "demo/versions.html",
+      "usage_evidence/value.py",
+      "demo/check_versions.cjs"
+    ],
+    "page": 57
+  },
+  {
     "id": "independent-owners",
     "group": "audit",
     "label": "Reproduction",
@@ -5823,7 +5948,7 @@
       "power_limits/controls.py",
       "power_limits/bounds.json"
     ],
-    "page": 57
+    "page": 58
   },
   {
     "id": "uniform-power",
@@ -5901,6 +6026,6 @@
       "worst_check/README.md",
       "worst_check/certificate.json"
     ],
-    "page": 58
+    "page": 59
   }
 ]
