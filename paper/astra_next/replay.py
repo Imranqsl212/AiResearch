@@ -115,6 +115,8 @@ def plans(verbose=False):
     child('upstream/verify.py','--check',script=True,verbose=verbose)
     child('independent/verify.py','--check',script=True,verbose=verbose)
     child('human/review.py','--check',script=True,verbose=verbose)
+    child('lab_more','check',verbose=verbose)
+    child('transpositions.study','--design',verbose=verbose)
     child('query_audit/verify.py',script=True,verbose=verbose)
     child('recount_panel/recount.py','--plans-only',script=True,verbose=verbose)
     child('recount_transfer/recount.py','--plans-only',script=True,verbose=verbose)
@@ -130,6 +132,7 @@ def panel(verbose=False):
     child('recount_panel/recount.py','--sealed','--compare','paper/astra_next/recount_panel/results.json',
           script=True,verbose=verbose)
     child('shortcuts.study','panel',verbose=verbose)
+    child('transpositions.study',verbose=verbose)
     child('integrity.agreement',verbose=verbose)
 
 
@@ -152,6 +155,7 @@ def results(verbose=False):
         ('attribution.study',('--sealed',),'attribution/results.json'),
         ('sensitivity',('paper/astra_next/transfer/results.json','--json'),'sensitivity/results.json'),
         ('sensitivity.exposure',('--json',),'sensitivity/subsets.json'),
+        ('channel_shift',('--json',),'channel_shift/results.json'),
         ('recount_aux',('--sealed',),'recount_aux/results.json'),
         ('recount_other',('--sealed',),'recount_other/results.json')]
     for name,flags,output in checks:
