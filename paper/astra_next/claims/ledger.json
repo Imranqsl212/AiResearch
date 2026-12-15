@@ -174,6 +174,35 @@
     "status": "checked against local records",
     "unit": "paired sets of four responses per setting"
   },
+  "crossed_menu": {
+    "claim": "With two adaptive factor reads the ceiling is 720 correct. Free calibrated user-message length raises it to 816 in tokens and 912 in bytes.",
+    "command": "python3 -B -S -m paper.astra_next.replay --design",
+    "denominator": 960,
+    "display": [],
+    "evidence": [
+      {
+        "key": "/pivot",
+        "output": "paper/astra_next/pivots/menu.json",
+        "sha256": "fd3971f627c1675190dd15e675d0ecc06aac34a0bb6628daf8250d6343d6b2dc"
+      },
+      {
+        "key": "/g/bounds",
+        "output": "paper/astra_next/pivots/length_effect.json",
+        "sha256": "8d62b7dff9ae869c779e452987b8e470c1dafc23f45f8ac5dbf181cf471402d6"
+      },
+      {
+        "key": "/t/bounds",
+        "output": "paper/astra_next/pivots/length_effect.json",
+        "sha256": "8d62b7dff9ae869c779e452987b8e470c1dafc23f45f8ac5dbf181cf471402d6"
+      }
+    ],
+    "id": "crossed_menu",
+    "kind": "bound",
+    "sample": "Two labelings of sixty project and parameter combinations per profile",
+    "scope": "Question design only. The hypothetical reader gets a separate calibration in every cube. Token counts use pinned user-message vectors without chat wrappers.",
+    "status": "checked against local records",
+    "unit": "questions"
+  },
   "development": {
     "claim": "1,919 scorable responses across 20 of 27 settings.",
     "command": "python3 -B -S -m paper.astra.replay",
@@ -495,6 +524,40 @@
     "scope": "Multiply by 100 for percentage points. History resampling conditions on the selected tasks and retained assignments. Collection time varies with setting.",
     "status": "checked against local records",
     "unit": "paired sets of four responses per setting"
+  },
+  "prior_menu": {
+    "claim": "Eight non-execution fields permit 460 correct decisions and 110 perfect quartets. A batch reader of unlabeled questions with contract length can get all 480.",
+    "command": "python3 -B -S -m paper.astra_next.replay --design",
+    "denominator": 480,
+    "display": [],
+    "evidence": [
+      {
+        "key": "/total",
+        "output": "paper/astra_next/pivots/old.json",
+        "sha256": "998e4a891c55b3985d99d8096bad78c4cc689ee6e48cd1f96dd2f3f38c77bb35"
+      },
+      {
+        "key": "/mixed",
+        "output": "paper/astra_next/pivots/old.json",
+        "sha256": "20143bbf93e204fbf8a1f4d2e42ae2d57e318b81407bf757d3001a59b672b861"
+      },
+      {
+        "key": "/ceiling",
+        "output": "paper/astra_next/pivots/old.json",
+        "sha256": "841a05fd378a2c067058585e3691c2a3f5399206fded7a580fdbbc281003168e"
+      },
+      {
+        "key": "/priors",
+        "output": "paper/astra_next/pivots/menu.json",
+        "sha256": "bd94cb2f995a304ff2c60f9983d362fe2772792f9ec200b52c11a0977eaaea8d"
+      }
+    ],
+    "id": "prior_menu",
+    "kind": "bound",
+    "sample": "Earlier prior, price and source assignments per profile",
+    "scope": "Constructed after inspecting the designs. Each model receives one question at a time. The batch reader knows the whole menu.",
+    "status": "checked against local records",
+    "unit": "questions"
   },
   "private": {
     "claim": "Fifty-seven private questions suffice to separate an eight-read strategy from at least 95% conditional agreement, with size at most .025 and power at least .80.",

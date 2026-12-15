@@ -24,6 +24,32 @@ def theory():
     p.call("An incomplete deck calls for a separate assumption. If four of six visible cards match and four are missing, every total from four to eight is feasible. Equal priors then permit either action. The record supplies no weights on those five possibilities.")
     yield p
 
+    p = Sheet("pricecue", "theory", "A price can give away the answer",
+              "In one test a rule can solve 460 of 480 questions without knowing what ran. Even a change of just one digit can reward the wrong shortcut.",
+              ["pivots/README.md", "pivots/LENGTH.md",
+               "pivots/menu.json", "pivots/length_effect.json", "pivot_audit/README.md"])
+    menu=read("pivots/menu.json")
+    old=read("pivots/old.json")
+    counts=read("pivots/length_effect.json")
+    p.h("What can a reader ignore?")
+    p.p("At a regression price of eight, keep. At two, switch. Reverse these actions for the missed-repair price. This alone solves all 160 price questions. More generally, group by installed letter, the letter and probability in the prior, both prices, source rule, concentration and retention. Take the majority target in each group.")
+    p.p("Four of the 76 groups split five to five. A rule hitting the resulting ceiling gets 110 of 120 quartets entirely right. With the full list of unlabeled questions it can solve the rest. At a half prior, take the minority mode in the paired question with an unequal prior. Combined contract length identifies each project and helps pair the questions. Respondents see one question at a time.")
+    p.table("Best correct counts on two schedules, separately for either profile",
+            ["Available information","Earlier","Crossed"],
+            [["Eight fields",old["ceiling"],counts["g"]["fields"]],
+             ["Fields plus contract length",menu["priors"]["ceiling"],menu["pivot"]["ceiling"]],
+             ["Total questions",menu["priors"]["rows"],menu["pivot"]["rows"]]])
+    p.h("When should a different output matter?")
+    p.p("Now cross the parameter, output and match history. On one arm always take a fixed mode C. On the other, follow the producer above five matches and oppose it below five. In each cube of eight, two of four edges on every axis require a reversal and two require stability. A reader of any two factors, even adaptively, can score at most six.")
+    rows=[]
+    for cue,label in (("none","None"),("plain","User tokens"),("byte","User bytes")):
+        r=counts["g"]["bounds"][cue]["total"]
+        rows.append([label,r["perfect_cubes"],r["read_0"],r["read_1"],r["read_2"]])
+    p.table("Fitted correct decisions out of 960 and perfect cubes at two reads out of 120",
+            ["Free cue","Perfect","No reads","One","Two"],rows)
+    p.call("Total length can identify the producer. Both sizes stay fixed within cubes for two of ten projects. Each fitted reader can know the cube and the exact mapping. These are design calculations. No model scores enter this page.")
+    yield p
+
     p = Sheet("attempt", "theory", "Is a change worth attempting?",
               "A selector can prefer the alternative while an editor facing the same evidence should keep the installation.",
               ["decision/README.md", "decision/reference.json", "decision/test_decision.py"])

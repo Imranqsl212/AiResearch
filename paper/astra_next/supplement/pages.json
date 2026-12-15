@@ -23,21 +23,21 @@
           [
             "prior",
             10,
-            25,
+            26,
             "Decision rules",
             "Optimal actions and short logs"
           ],
           [
             "panel",
-            26,
-            32,
+            27,
+            33,
             "History experiments",
             "What changed with the display fixed"
           ],
           [
             "screen",
-            33,
-            47,
+            34,
+            48,
             "Software changes",
             "Code, interfaces and execution checks"
           ]
@@ -985,6 +985,113 @@
     "page": 10
   },
   {
+    "id": "pricecue",
+    "group": "theory",
+    "label": "Decision rules",
+    "title": "A price can give away the answer",
+    "lead": "In one test a rule can solve 460 of 480 questions without knowing what ran. Even a change of just one digit can reward the wrong shortcut.",
+    "blocks": [
+      {
+        "kind": "heading",
+        "text": "What can a reader ignore?"
+      },
+      {
+        "kind": "paragraph",
+        "text": "At a regression price of eight, keep. At two, switch. Reverse these actions for the missed-repair price. This alone solves all 160 price questions. More generally, group by installed letter, the letter and probability in the prior, both prices, source rule, concentration and retention. Take the majority target in each group."
+      },
+      {
+        "kind": "paragraph",
+        "text": "Four of the 76 groups split five to five. A rule hitting the resulting ceiling gets 110 of 120 quartets entirely right. With the full list of unlabeled questions it can solve the rest. At a half prior, take the minority mode in the paired question with an unequal prior. Combined contract length identifies each project and helps pair the questions. Respondents see one question at a time."
+      },
+      {
+        "kind": "table",
+        "title": "Best correct counts on two schedules, separately for either profile",
+        "data": [
+          [
+            "Available information",
+            "Earlier",
+            "Crossed"
+          ],
+          [
+            "Eight fields",
+            "460",
+            "720"
+          ],
+          [
+            "Fields plus contract length",
+            "480",
+            "720"
+          ],
+          [
+            "Total questions",
+            "480",
+            "960"
+          ]
+        ],
+        "left": 1,
+        "groups": [],
+        "compact": false
+      },
+      {
+        "kind": "heading",
+        "text": "When should a different output matter?"
+      },
+      {
+        "kind": "paragraph",
+        "text": "Now cross the parameter, output and match history. On one arm always take a fixed mode C. On the other, follow the producer above five matches and oppose it below five. In each cube of eight, two of four edges on every axis require a reversal and two require stability. A reader of any two factors, even adaptively, can score at most six."
+      },
+      {
+        "kind": "table",
+        "title": "Fitted correct decisions out of 960 and perfect cubes at two reads out of 120",
+        "data": [
+          [
+            "Free cue",
+            "Perfect",
+            "No reads",
+            "One",
+            "Two"
+          ],
+          [
+            "None",
+            "0",
+            "720",
+            "720",
+            "720"
+          ],
+          [
+            "User tokens",
+            "48",
+            "720",
+            "720",
+            "816"
+          ],
+          [
+            "User bytes",
+            "96",
+            "720",
+            "720",
+            "912"
+          ]
+        ],
+        "left": 1,
+        "groups": [],
+        "compact": false
+      },
+      {
+        "kind": "takeaway",
+        "text": "Total length can identify the producer. Both sizes stay fixed within cubes for two of ten projects. Each fitted reader can know the cube and the exact mapping. These are design calculations. No model scores enter this page."
+      }
+    ],
+    "sources": [
+      "pivots/README.md",
+      "pivots/LENGTH.md",
+      "pivots/menu.json",
+      "pivots/length_effect.json",
+      "pivot_audit/README.md"
+    ],
+    "page": 11
+  },
+  {
     "id": "attempt",
     "group": "theory",
     "label": "Decision rules",
@@ -1070,7 +1177,7 @@
       "decision/reference.json",
       "decision/test_decision.py"
     ],
-    "page": 11
+    "page": 12
   },
   {
     "id": "timeout",
@@ -1144,7 +1251,7 @@
       "query_value/rules.py",
       "query_audit/verify.py"
     ],
-    "page": 12
+    "page": 13
   },
   {
     "id": "regret",
@@ -1196,7 +1303,7 @@
       "query_audit/README.md",
       "query_audit/verify.py"
     ],
-    "page": 13
+    "page": 14
   },
   {
     "id": "positions",
@@ -1314,7 +1421,7 @@
       "identification/certificates.json",
       "proof_review/check.py"
     ],
-    "page": 14
+    "page": 15
   },
   {
     "id": "minimum",
@@ -1399,7 +1506,7 @@
       "related/design.md",
       "proof_review/check.py"
     ],
-    "page": 15
+    "page": 16
   },
   {
     "id": "balanced",
@@ -1476,7 +1583,7 @@
       "balanced_history/test_schedules.py",
       "proof_review/README.md"
     ],
-    "page": 16
+    "page": 17
   },
   {
     "id": "price",
@@ -1565,7 +1672,7 @@
       "stopping/frontiers.json",
       "stopping/verify.py"
     ],
-    "page": 17
+    "page": 18
   },
   {
     "id": "size",
@@ -1687,7 +1794,7 @@
       "depth_check/README.md",
       "seven/README.md"
     ],
-    "page": 18
+    "page": 19
   },
   {
     "id": "adaptive",
@@ -1777,7 +1884,7 @@
       "related_update/five.md",
       "demo/index.html"
     ],
-    "page": 19
+    "page": 20
   },
   {
     "id": "seven",
@@ -1871,7 +1978,7 @@
       "fixed_180/README.md",
       "fixed_verify/README.md"
     ],
-    "page": 20
+    "page": 21
   },
   {
     "id": "average",
@@ -1946,7 +2053,7 @@
       "stopping/tables.md",
       "related_update/README.md"
     ],
-    "page": 21
+    "page": 22
   },
   {
     "id": "eight",
@@ -2026,7 +2133,7 @@
       "eight_audit/certificate.json",
       "eight_audit/certificate.py"
     ],
-    "page": 22
+    "page": 23
   },
   {
     "id": "once",
@@ -2127,7 +2234,7 @@
       "adaptive_verify/verify.py",
       "challenge/supports.json"
     ],
-    "page": 23
+    "page": 24
   },
   {
     "id": "small",
@@ -2208,7 +2315,7 @@
       "middle_audit/README.md",
       "related_update/obstructions.md"
     ],
-    "page": 24
+    "page": 25
   },
   {
     "id": "private",
@@ -2298,7 +2405,7 @@
       "challenge/bounds.json",
       "challenge_audit/README.md"
     ],
-    "page": 25
+    "page": 26
   },
   {
     "id": "panel",
@@ -2456,7 +2563,7 @@
       "readout/panel.json",
       "recount_panel/results.json"
     ],
-    "page": 26
+    "page": 27
   },
   {
     "id": "contexts",
@@ -2647,7 +2754,7 @@
       "panel_score.py",
       "PANEL.md"
     ],
-    "page": 27
+    "page": 28
   },
   {
     "id": "producer",
@@ -2845,7 +2952,7 @@
       "readout/panel.py",
       "readout/panel.json"
     ],
-    "page": 28
+    "page": 29
   },
   {
     "id": "swap",
@@ -2939,7 +3046,7 @@
       "transpositions/results.json",
       "transposition_audit/verify.py"
     ],
-    "page": 29
+    "page": 30
   },
   {
     "id": "fitting",
@@ -3069,7 +3176,7 @@
       "shortcuts/panel.json",
       "shortcuts/verify.py"
     ],
-    "page": 30
+    "page": 31
   },
   {
     "id": "repeats",
@@ -3182,7 +3289,7 @@
       "noise_floor/construct.py",
       "noise_floor/certificates.json"
     ],
-    "page": 31
+    "page": 32
   },
   {
     "id": "game",
@@ -3255,7 +3362,7 @@
       "reissue/PROTOCOL.md",
       "reissue/design.py"
     ],
-    "page": 32
+    "page": 33
   },
   {
     "id": "screen",
@@ -3359,7 +3466,7 @@
       "SCREEN.md",
       "screen.json"
     ],
-    "page": 33
+    "page": 34
   },
   {
     "id": "projects",
@@ -3516,7 +3623,7 @@
       "upstream/provenance.json",
       "human/README.md"
     ],
-    "page": 34
+    "page": 35
   },
   {
     "id": "exposure",
@@ -3647,7 +3754,7 @@
       "exposure/PYTEST.md",
       "independent/holdout.json"
     ],
-    "page": 35
+    "page": 36
   },
   {
     "id": "faults",
@@ -3782,7 +3889,7 @@
       "suite_strength/supplement.json",
       "extra_checks/README.md"
     ],
-    "page": 36
+    "page": 37
   },
   {
     "id": "delivery",
@@ -3869,7 +3976,7 @@
       "transfer/grade.py",
       "transfer/score.py"
     ],
-    "page": 37
+    "page": 38
   },
   {
     "id": "mass",
@@ -3954,7 +4061,7 @@
       "sensitivity/README.md",
       "channel_shift/README.md"
     ],
-    "page": 38
+    "page": 39
   },
   {
     "id": "mechanism",
@@ -4026,7 +4133,7 @@
       "attribution/README.md",
       "decision/README.md"
     ],
-    "page": 39
+    "page": 40
   },
   {
     "id": "veto",
@@ -4094,7 +4201,7 @@
       "deploy/test_rules.py",
       "upstream/README.md"
     ],
-    "page": 40
+    "page": 41
   },
   {
     "id": "editsize",
@@ -4167,7 +4274,7 @@
       "upstream/cases.json",
       "independent/README.md"
     ],
-    "page": 41
+    "page": 42
   },
   {
     "id": "radix",
@@ -4248,7 +4355,7 @@
       "lab_edit/fixture/audit.json",
       "trees/references.json"
     ],
-    "page": 42
+    "page": 43
   },
   {
     "id": "families",
@@ -4343,7 +4450,7 @@
       "release_check/README.md",
       "extra_checks/README.md"
     ],
-    "page": 43
+    "page": 44
   },
   {
     "id": "releases",
@@ -4461,7 +4568,7 @@
       "compat_audit/README.md",
       "migration_review/README.md"
     ],
-    "page": 44
+    "page": 45
   },
   {
     "id": "mechanical",
@@ -4549,7 +4656,7 @@
       "doc_examples/report.json",
       "doc_examples/README.md"
     ],
-    "page": 45
+    "page": 46
   },
   {
     "id": "optionask",
@@ -4653,7 +4760,7 @@
       "mechanical/questions.json",
       "mech_audit/audit.py"
     ],
-    "page": 46
+    "page": 47
   },
   {
     "id": "census",
@@ -4785,6 +4892,6 @@
       "option_census/summary.json",
       "option_census/README.md"
     ],
-    "page": 47
+    "page": 48
   }
 ]

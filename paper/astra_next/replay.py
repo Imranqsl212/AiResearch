@@ -155,6 +155,11 @@ def plans(verbose=False):
         child(module,verbose=verbose)
     child('compat_audit/controls.py',script=True,verbose=verbose)
     child('migration_usage','--plans',verbose=verbose)
+    child('pivots.leakage',verbose=verbose)
+    child('pivots.usage','--plans',verbose=verbose)
+    child('pivots.length',verbose=verbose)
+    child('pivots.menu',verbose=verbose)
+    child('pivot_audit/design.py',script=True,verbose=verbose)
     child('eight_min/witness.py',script=True,verbose=verbose)
     child('eight_audit/certificate.py',script=True,verbose=verbose)
     child('option_review.review','--check',verbose=verbose)
@@ -227,8 +232,8 @@ def power(verbose=False):
 
 
 def results(verbose=False):
-    from .migration_usage import verify
-    states = verify()
+    from .pivots.usage import gate
+    states, _ = gate()
     print('Audited conditional studies',states,flush=True)
     calibration(verbose)
     panel(verbose)
@@ -284,6 +289,10 @@ def results(verbose=False):
     if states["migrations"] == "complete":
         child('migrations.score',verbose=verbose)
         child('compat_audit.recount',verbose=verbose)
+    if states['pivots'] == 'complete':
+        child('pivots.score',verbose=verbose)
+        child('pivots.length','--sealed',verbose=verbose)
+        child('pivots.paired',verbose=verbose)
     article(verbose)
 
 

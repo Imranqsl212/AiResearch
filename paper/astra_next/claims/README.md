@@ -429,3 +429,32 @@ Planning calculation only. Binary scores, one prespecified test, conditional ass
 - [astra_next/challenge/supports.json](../../astra_next/challenge/supports.json) at `/full`
 
 `python3 -B -S -m paper.astra_next.challenge`
+
+## prior_menu
+
+Eight non-execution fields permit 460 correct decisions and 110 perfect quartets. A batch reader of unlabeled questions with contract length can get all 480.
+
+**Earlier prior, price and source assignments per profile** · 480 questions · bound · checked against local records
+
+Constructed after inspecting the designs. Each model receives one question at a time. The batch reader knows the whole menu.
+
+- [astra_next/pivots/old.json](../../astra_next/pivots/old.json) at `/total`
+- [astra_next/pivots/old.json](../../astra_next/pivots/old.json) at `/mixed`
+- [astra_next/pivots/old.json](../../astra_next/pivots/old.json) at `/ceiling`
+- [astra_next/pivots/menu.json](../../astra_next/pivots/menu.json) at `/priors`
+
+`python3 -B -S -m paper.astra_next.replay --design`
+
+## crossed_menu
+
+With two adaptive factor reads the ceiling is 720 correct. Free calibrated user-message length raises it to 816 in tokens and 912 in bytes.
+
+**Two labelings of sixty project and parameter combinations per profile** · 960 questions · bound · checked against local records
+
+Question design only. The hypothetical reader gets a separate calibration in every cube. Token counts use pinned user-message vectors without chat wrappers.
+
+- [astra_next/pivots/menu.json](../../astra_next/pivots/menu.json) at `/pivot`
+- [astra_next/pivots/length_effect.json](../../astra_next/pivots/length_effect.json) at `/g/bounds`
+- [astra_next/pivots/length_effect.json](../../astra_next/pivots/length_effect.json) at `/t/bounds`
+
+`python3 -B -S -m paper.astra_next.replay --design`

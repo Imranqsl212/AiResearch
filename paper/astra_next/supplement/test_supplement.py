@@ -72,6 +72,12 @@ class SupplementTests(TestCase):
             self.assertEqual(int(p[2])+int(p[3]), int(p[4])+int(p[5]))
             self.assertEqual(int(p[4])-int(p[5]),int(p[6].replace("−","-")))
 
+    def test_price_cues(self):
+        self.assertEqual([row[1:] for row in self.table("pricecue")],
+                         [["460","720"],["480","720"],["480","960"]])
+        self.assertEqual([row[1:] for row in self.table("pricecue",1)],
+                         [["0","720","720","720"],["48","720","720","816"],["96","720","720","912"]])
+
     def test_inventory(self):
         observed = [sum(int(n) for row in self.table("exposure") for n in row[i].split(" + "))
                     for i in range(1,6)]

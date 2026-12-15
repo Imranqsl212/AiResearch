@@ -146,7 +146,7 @@ def study(label,preview):
         top = rel.parts[0]
         if top in OMIT or (top=='output' and rel.parts[1]!='pdf'):
             continue
-        if top in ('bridge','reissue','migrations') and rel.parts[1]=='rosters' and rel.name=='events.jsonl':
+        if top in ('bridge','reissue','migrations','pivots') and rel.parts[1]=='rosters' and rel.name=='events.jsonl':
             continue
         if top=='runs' and len(rel.parts)>2 and rel.parts[2] not in (
                 'plan.jsonl.gz','freeze.json','events.jsonl.gz','seal.json'):
@@ -178,10 +178,12 @@ def study(label,preview):
     for key in rosters():
         for member in ('plan.jsonl.gz','freeze.json'):
             check(FOLDER+'/runs/'+key+'/'+member in included, 'missing run artifact '+key+'/'+member)
-    from ..migration_usage import PLAN_PATHS, required
+    from ..migration_usage import PLAN_PATHS
+    from ..pivots.usage import PATHS, gate
+    check(all(FOLDER+'/'+p in included for p in PATHS),'missing interaction roster')
     check(all(FOLDER+"/"+p in included for p in PLAN_PATHS), "missing release-pair roster")
     if not preview:
-        for relative in required():
+        for relative in gate()[1]:
             check(FOLDER+'/'+relative in included,'missing release evidence '+relative)
         check(FOLDER+'/output/pdf/supplement.pdf' in included,'missing supplement')
     audit(included,blind)

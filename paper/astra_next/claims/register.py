@@ -344,3 +344,24 @@ def tools(r):
           [src,"challenge/supports.json#/full"],
           "Planning calculation only. Binary scores, one prespecified test, conditional assumptions after every past. The comparison reader can change across trials.",
           kind="bound")
+    s="pivots/old.json#/"
+    m="pivots/menu.json#/"
+    p=r.get(m+"priors")
+    check(r.get(s+"total")==dict(rows=480,correct=460,contexts=120,perfect=110) and
+          r.get(s+"ceiling")==460 and len(r.get(s+"mixed"))==4 and p["distinct"]==480
+          and p["perfect"]==120 and p["correct"]==480,"prior menu")
+    r.add("prior_menu","Eight non-execution fields permit 460 correct decisions and 110 perfect quartets. A batch reader of unlabeled questions with contract length can get all 480.",
+          "Earlier prior, price and source assignments per profile",480,"questions",DESIGN,
+          [s+"total",s+"mixed",s+"ceiling",m+"priors"],
+          "Constructed after inspecting the designs. Each model receives one question at a time. The batch reader knows the whole menu.",
+          kind="bound")
+    paths=["pivots/length_effect.json#/"+k+"/bounds" for k in "gt"]
+    b=r.get(m+"pivot")
+    check(b["ceiling"]==b["correct"]==720 and b["perfect"]==0 and b["groups"]==60 and all(
+          [r.get(key)[u]["total"]["read_2"] for u in ("none","plain","byte","byte+plain")]==
+          [720,816,912,912] for key in paths),"crossed menu")
+    r.add("crossed_menu","With two adaptive factor reads the ceiling is 720 correct. Free calibrated user-message length raises it to 816 in tokens and 912 in bytes.",
+          "Two labelings of sixty project and parameter combinations per profile",960,"questions",DESIGN,
+          [m+"pivot",*paths],
+          "Question design only. The hypothetical reader gets a separate calibration in every cube. Token counts use pinned user-message vectors without chat wrappers.",
+          kind="bound")
