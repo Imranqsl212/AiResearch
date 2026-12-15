@@ -1,0 +1,367 @@
+{
+  "U01": {
+    "anchors": {
+      "legacy": {
+        "kind": "tests",
+        "source_index": 0,
+        "path": "tests/test_utils.py",
+        "lines": [
+          519,
+          542
+        ],
+        "url": "https://github.com/pydantic/pydantic/blob/9f58e785a5f1f2c34437f6e9b6adcd5b969e0df4/tests/test_utils.py#L519-L542",
+        "sha256": "eb4e10584a60ba11587f420c331d5ceacb1344562fd8012706f63c2dd6c7dc76",
+        "span_sha256": "13e9c981b13b7db7449dc1d252b3208697378027830e4ba43ab954e97cfb9e7c"
+      },
+      "new": {
+        "kind": "tests",
+        "source_index": 1,
+        "path": "tests/test_utils.py",
+        "lines": [
+          519,
+          543
+        ],
+        "url": "https://github.com/pydantic/pydantic/blob/6214a4bc472bfc4cd72232ab5d407dc640dc64aa/tests/test_utils.py#L519-L543",
+        "sha256": "87c24de29582ba141a43de57a748e5cb4ba446fc99311fffd68a01f57519a707",
+        "span_sha256": "8898ad63c44a964ffc42a65fc164702ca7f5cbd0089df7bf801e5538e4ca944a"
+      }
+    },
+    "origins": {
+      "acronym": "Move an uppercase run across several word boundaries, including a two-capital transition and repeated runs.",
+      "digits": "Vary the character before each digit run while retaining the boundary before an ensuing capital.",
+      "padding": "Keep pre-existing underscore counts fixed when changing case or inserting numeric boundaries.",
+      "plain": "Check ordinary camel case, terminal capitals and already normalized names."
+    }
+  },
+  "U02": {
+    "anchors": {
+      "legacy_docs": {
+        "kind": "documentation",
+        "source_index": 0,
+        "path": "docs/documentation.rst",
+        "lines": [
+          185,
+          190
+        ],
+        "url": "https://github.com/pallets/click/blob/1784558ed7c75c65764d2a434bd9cbb206ca939d/docs/documentation.rst#L185-L190",
+        "sha256": "41863db0ba19ac08804d1d76dec6466a9470771af58d1b53722e1a00a9688997",
+        "span_sha256": "48da8117a45f69858ed6de7f125e83adca1fc852ea67be202be8785e34aabdb6"
+      },
+      "legacy_commands": {
+        "kind": "integration tests",
+        "source_index": 0,
+        "path": "tests/test_commands.py",
+        "lines": [
+          43,
+          72
+        ],
+        "url": "https://github.com/pallets/click/blob/1784558ed7c75c65764d2a434bd9cbb206ca939d/tests/test_commands.py#L43-L72",
+        "sha256": "34015d246825d58ecda49759d955f3ddc62f7a702fb214af9e80c456f8f6ab8e",
+        "span_sha256": "baf25aa5be87eac6213f03bb2e1c5eb1294d280fc6ad45ae5c957bf573185819"
+      },
+      "new_helper": {
+        "kind": "tests",
+        "source_index": 1,
+        "path": "tests/test_utils.py",
+        "lines": [
+          473,
+          506
+        ],
+        "url": "https://github.com/pallets/click/blob/bf1a6d4956cbbbfd0a6f4dd6310c8110cf89f7fe/tests/test_utils.py#L473-L506",
+        "sha256": "916e8d865d50b917f3d01a47777126da0f749f6e0fdbe249f3b54b27de735d5b",
+        "span_sha256": "6769489aea6d3f4980944ee9ea707857635433378f1690f7e7d773c5be862c03"
+      }
+    },
+    "origins": {
+      "sentence": "Collapse whitespace, handle empty input and distinguish a final period from other marks.",
+      "paragraph": "Extend the first paragraph, retaining old scanning behavior and excluding later paragraphs on the newer release.",
+      "marker": "Check a standalone leading backspace, with and without other text or paragraphs.",
+      "budget": "Compare the last whole words at lengths 42 through 45 and when even the first word is too wide.",
+      "literal_width": "Pass the unchanged width by name on common behavior, including internal periods and a 45-character string."
+    }
+  },
+  "U03": {
+    "anchors": {
+      "identifier_pairs": {
+        "kind": "test data",
+        "source_index": 0,
+        "path": "test_inflection.py",
+        "lines": [
+          114,
+          126
+        ],
+        "url": "https://github.com/jpvanhal/inflection/blob/b00d4d348b32ef5823221b20ee4cbd1d2d924462/test_inflection.py#L114-L126",
+        "sha256": "f92c5085ba83c07192ca12fd024d828a734b7996226893bf9d72e649fc10200b",
+        "span_sha256": "ee1d089dd0b12c717074cf692c7991b00ec6838a59e0a82069d3da17608e03a3"
+      },
+      "casing": {
+        "kind": "tests",
+        "source_index": 0,
+        "path": "test_inflection.py",
+        "lines": [
+          342,
+          352
+        ],
+        "url": "https://github.com/jpvanhal/inflection/blob/b00d4d348b32ef5823221b20ee4cbd1d2d924462/test_inflection.py#L342-L352",
+        "sha256": "f92c5085ba83c07192ca12fd024d828a734b7996226893bf9d72e649fc10200b",
+        "span_sha256": "88bc5163d2a39f5ea88cf32bfa0af20b7dcb15881927b3716f90aba5fe1fd604"
+      }
+    },
+    "origins": {
+      "word_starts": "Capitalize the first character of each component and vary the first character of the result.",
+      "interior_case": "Keep the rest of mixed-case components and acronyms intact.",
+      "digits": "Digits at component starts survive both case choices.",
+      "override": "Set the leading case explicitly on inputs where changing the default alone would change the answer."
+    }
+  },
+  "U04": {
+    "anchors": {
+      "order": {
+        "kind": "tests",
+        "source_index": 0,
+        "path": "tests/test_more.py",
+        "lines": [
+          4325,
+          4350
+        ],
+        "url": "https://github.com/more-itertools/more-itertools/blob/4998a257373f36e91edef7324572ed8df10f39d1/tests/test_more.py#L4325-L4350",
+        "sha256": "25ff3da26039fa99b2b859f35b5105fd378b58d6289c56d8afb90fc5f63e4a3b",
+        "span_sha256": "3610c4585877f389570b77f8213b30a3249eb1df8f35cfc9e07e95697a8556b2"
+      },
+      "comparison": {
+        "kind": "test property",
+        "source_index": 0,
+        "path": "tests/test_more.py",
+        "lines": [
+          4377,
+          4395
+        ],
+        "url": "https://github.com/more-itertools/more-itertools/blob/4998a257373f36e91edef7324572ed8df10f39d1/tests/test_more.py#L4377-L4395",
+        "sha256": "25ff3da26039fa99b2b859f35b5105fd378b58d6289c56d8afb90fc5f63e4a3b",
+        "span_sha256": "b101880f62ec36b2b569486a172db32c9eedfd5aa4d0c77129cd5bdaeb332399"
+      }
+    },
+    "origins": {
+      "ties": "Insert repeated values at the beginning, middle or end of a sorted list.",
+      "order": "Preserve ordinary ascending order and reject genuine inversions, also for lexical and long inputs.",
+      "override": "Check explicit strictness on equal, increasing and descending neighbors."
+    }
+  },
+  "U05": {
+    "anchors": {
+      "parser": {
+        "kind": "tests",
+        "source_index": 0,
+        "path": "tests/test_apis.py",
+        "lines": [
+          735,
+          752
+        ],
+        "url": "https://github.com/Python-Markdown/markdown/blob/da03cd646d00a77786ae1e0bc79b01a5539852bc/tests/test_apis.py#L735-L752",
+        "sha256": "8e0f3bfaef02d6cf8d1752cbd1775ea1cbc94c2b232d09060fb88fd096837077",
+        "span_sha256": "c4878a0de4f9f428a57688e669a131047518f503bff713847f070969094160c7"
+      },
+      "configuration": {
+        "kind": "caller",
+        "source_index": 0,
+        "path": "markdown/extensions/__init__.py",
+        "lines": [
+          94,
+          113
+        ],
+        "url": "https://github.com/Python-Markdown/markdown/blob/da03cd646d00a77786ae1e0bc79b01a5539852bc/markdown/extensions/__init__.py#L94-L113",
+        "sha256": "f73d6486c74a095ae6ac9ff619fc6d3c07630f717231ee6f842ef098ce0ef66d",
+        "span_sha256": "bc23b97e9c0a8c26d051b9dd29e386214f6e51a6066eea5c4f717ba5d83be01e"
+      }
+    },
+    "origins": {
+      "missing": "Vary letter case in the missing-value spelling, keeping all previously unseen spellings across this and the override group.",
+      "spelling": "Keep recognized affirmatives and negatives invariant under both defaults.",
+      "override": "Select missing-value preservation explicitly on recognized strings, including both error-flag settings.",
+      "null": "Check actual null with each preservation choice and the error flag disabled."
+    }
+  },
+  "U06": {
+    "anchors": {
+      "conversion": {
+        "kind": "filter tests",
+        "source_index": 0,
+        "path": "tests/test_filters.py",
+        "lines": [
+          192,
+          215
+        ],
+        "url": "https://github.com/pallets/jinja/blob/dd4a8b5466d8790540c181590b14db4d4d889d57/tests/test_filters.py#L192-L215",
+        "sha256": "ebc0a20e25e783396c2a6ae4b5aad26735c1ddfab97567c6ac260efd424b8107",
+        "span_sha256": "9a918565d60d56f753ec842f939d78d8fb2c450d31b856781e74492dbb77ebc5"
+      }
+    },
+    "origins": {
+      "radix": "Exercise leading signs, whitespace, zeros, underscores, long values and prefixes as integer text.",
+      "fallback": "Use a decimal float fallback only when the whole string is not an integer in the requested radix.",
+      "number": "Truncate actual numeric inputs independently of string radix.",
+      "override": "Test the documented bases and independently vary fallback defaults on valid and invalid input."
+    }
+  },
+  "U07": {
+    "anchors": {
+      "edge_and_global": {
+        "kind": "tests",
+        "source_index": 0,
+        "path": "tests/test_utils.py",
+        "lines": [
+          10,
+          18
+        ],
+        "url": "https://github.com/sloria/TextBlob/blob/146eed9dd59f948392770bd573ef705e5141114c/tests/test_utils.py#L10-L18",
+        "sha256": "dc0af471209d7272f5adcb2ed3a4e05346ca116d2002180206f6a62d293c2227",
+        "span_sha256": "8a53b7b140224e3983a8bc1803937fcd3525ec684bb323f73b5178026b2128ef"
+      },
+      "alphabet": {
+        "kind": "module definition",
+        "source_index": 0,
+        "path": "src/textblob/utils.py",
+        "lines": [
+          1,
+          17
+        ],
+        "url": "https://github.com/sloria/TextBlob/blob/146eed9dd59f948392770bd573ef705e5141114c/src/textblob/utils.py#L1-L17",
+        "sha256": "6bc7f12ae75b5cfae3b71a5b7a7a0cc3b83301ca36a247d4d3bd934e42f3c3e1",
+        "span_sha256": "132b38831b3d07596da617e54538c6f14a8a43fe9dbaed68bbd9096608f479b0"
+      }
+    },
+    "origins": {
+      "interior": "Separate interior punctuation from edge punctuation, including every ASCII punctuation character.",
+      "trim": "Trim outer whitespace once. A later punctuation removal can expose additional whitespace.",
+      "unicode": "Keep non-ASCII punctuation unchanged in either mode.",
+      "override": "Explicitly select both treatments of internal punctuation and newly exposed whitespace."
+    }
+  },
+  "U08": {
+    "anchors": {
+      "notation": {
+        "kind": "documentation",
+        "source_index": 0,
+        "path": "README.rst",
+        "lines": [
+          148,
+          153
+        ],
+        "url": "https://github.com/vaab/colour/blob/11f138eb7841d2045160b378a2eec0c2321144c0/README.rst#L148-L153",
+        "sha256": "b01e79b09257871de9935227cd23b8987ff2e1f0b459c73a536542779bc1705f",
+        "span_sha256": "e7a00681f044fa806c0aa128723a90b6733ad1a0edd2c122e39681a1dc33df6b"
+      },
+      "properties": {
+        "kind": "caller",
+        "source_index": 0,
+        "path": "colour.py",
+        "lines": [
+          1017,
+          1021
+        ],
+        "url": "https://github.com/vaab/colour/blob/11f138eb7841d2045160b378a2eec0c2321144c0/colour.py#L1017-L1021",
+        "sha256": "18d84b55adbd817dac213e21efd05b9f21097990daeee491b78f42cf5cc92ff5",
+        "span_sha256": "e76ada4661ba07d60f5fe6470f4734e28663a44aa3c0a28d2729aa5fc8035564"
+      },
+      "byte_pairs": {
+        "kind": "docstrings and inverse",
+        "source_index": 0,
+        "path": "colour.py",
+        "lines": [
+          495,
+          570
+        ],
+        "url": "https://github.com/vaab/colour/blob/11f138eb7841d2045160b378a2eec0c2321144c0/colour.py#L495-L570",
+        "sha256": "18d84b55adbd817dac213e21efd05b9f21097990daeee491b78f42cf5cc92ff5",
+        "span_sha256": "2e5551f69a63d6d03b0413ce7556effd20c23d0503d015fd84ddc618aca5673a"
+      }
+    },
+    "origins": {
+      "compact": "Round to bytes and require divisibility by 17 in every channel before shortening.",
+      "long": "One unsuitable channel in any position forces six digits. Keep leading zeroes.",
+      "rounding": "Check ties and values on either side of the small rounding allowance in the original.",
+      "override": "Force a full or shortest valid spelling explicitly. Verify the same byte values after expansion."
+    }
+  },
+  "U09": {
+    "anchors": {
+      "utility": {
+        "kind": "tests",
+        "source_index": 0,
+        "path": "test.py",
+        "lines": [
+          531,
+          541
+        ],
+        "url": "https://github.com/un33k/python-slugify/blob/f85f9488520148d5f6899b5639199882b605e30a/test.py#L531-L541",
+        "sha256": "96a2fb00cb9a225c473cd0bcfab01286f16d47b51368a986a250e00a50ddcc92",
+        "span_sha256": "ed2913060ebf4cf849b80213263bfc26aea1b553480dc5591e68ecd11228f0c4"
+      },
+      "packing": {
+        "kind": "wrapper tests",
+        "source_index": 0,
+        "path": "test.py",
+        "lines": [
+          76,
+          118
+        ],
+        "url": "https://github.com/un33k/python-slugify/blob/f85f9488520148d5f6899b5639199882b605e30a/test.py#L76-L118",
+        "sha256": "96a2fb00cb9a225c473cd0bcfab01286f16d47b51368a986a250e00a50ddcc92",
+        "span_sha256": "a842e0ede8b84f3ece41b3711b313a1ef0c0e4e031edeb277223fe31891a353f"
+      },
+      "forwarding": {
+        "kind": "caller",
+        "source_index": 0,
+        "path": "slugify/slugify.py",
+        "lines": [
+          190,
+          195
+        ],
+        "url": "https://github.com/un33k/python-slugify/blob/f85f9488520148d5f6899b5639199882b605e30a/slugify/slugify.py#L190-L195",
+        "sha256": "3103ecc34bb68362d4fbc0414fb2b40ce946b40848c68287403e1f5a5b4a9656",
+        "span_sha256": "e085485f4033a25cb4fe190fb7ed3733f3e329869fda267a534dc26ebb0fd4e1"
+      }
+    },
+    "origins": {
+      "skip": "Pack whole words in encounter order, skipping words that do not fit when allowed.",
+      "prefix": "If no whole word fits, return a prefix, including the no-separator case.",
+      "fit": "Check exact boundaries, the unlimited setting and empty trimmed input.",
+      "override": "Specify boundary behavior with simple separators and with both ordering policies."
+    }
+  },
+  "U10": {
+    "anchors": {
+      "api": {
+        "kind": "documentation index",
+        "source_index": 0,
+        "path": "docs/iterutils.rst",
+        "lines": [
+          19,
+          28
+        ],
+        "url": "https://github.com/mahmoud/boltons/blob/992a58c1036fcf4d52cbf3313b6217b7c07b11d9/docs/iterutils.rst#L19-L28",
+        "sha256": "4a1e11f1380a13f798d41fd2a821f1ad8e775e737bf88e7db3bfdfc5f4e294d6",
+        "span_sha256": "47d0546f81781dcacd9571005624e9bdff588b43c15689b6625b2d051afce7a2"
+      },
+      "reports": {
+        "kind": "docstring examples",
+        "source_index": 0,
+        "path": "boltons/iterutils.py",
+        "lines": [
+          826,
+          859
+        ],
+        "url": "https://github.com/mahmoud/boltons/blob/992a58c1036fcf4d52cbf3313b6217b7c07b11d9/boltons/iterutils.py#L826-L859",
+        "sha256": "9fe8a7c9f2ae4f089a3daec37d5e869f876691bb794b843907785855b5fbc235",
+        "span_sha256": "7b7d26d05eca713638c3f70f83293ffbe27ebdcb465432adc9488159c5548ea9"
+      }
+    },
+    "origins": {
+      "order": "Sort repeated values by the index of their second occurrence, regardless of first or last position.",
+      "multiplicity": "Preserve every occurrence in a group and emit just one item in flat mode.",
+      "scalars": "Distinguish hashable scalar types and exact spellings, including null and falsey values.",
+      "unique": "Both modes return an empty list on unique values.",
+      "override": "Exercise grouped and flat reports with nonconsecutive, repeated and heterogeneous values."
+    }
+  }
+}
