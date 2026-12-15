@@ -54,7 +54,7 @@ The [decision derivations](decision/README.md) specify priors, asymmetric costs,
 | Question | Protocols and analyses |
 |---|---|
 | Can a history be read through a shortcut? | [Position limits](identification/README.md), [average length](stopping/README.md), [global features](shortcuts/README.md), [constant histograms](balanced_history/README.md), [two-letter exchanges](transpositions/README.md), [repeat limitations](noise_floor/README.md), [private repeat test](reissue/PROTOCOL.md) |
-| What changes when only the source changes? | [Runner and layout crossing](crossed/PROTOCOL.md), [mandatory fictional constraints](authority/PROTOCOL.md), [historical format comparison](bridge/README.md) |
+| What changes when only the source changes? | [Runner and layout crossing](crossed/PROTOCOL.md), [mandatory fictional constraints](authority/PROTOCOL.md), [paired outcomes and refusals](role_paths/README.md), [historical format comparison](bridge/README.md) |
 | Do probabilities help? | [Forecasts](forecast/README.md), [cost thresholds](forecast_value/README.md), [priors, losses and missing history](priors/PROTOCOL.md) |
 | Does a change order work? | [Decomposition](attribution/README.md), [placement of correct deliveries](alignment/README.md), [public checks](deploy/README.md), [veto limits](policy_frontier/README.md), [project reweighting](sensitivity/README.md) |
 | Does wording or patch size matter? | [Editing instructions](wording/PROTOCOL.md), [minimal literal edits](compact_design/README.md), [compact response plans](compact/README.md) and [independent check](compact_check/README.md) |

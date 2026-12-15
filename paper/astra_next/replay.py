@@ -334,6 +334,8 @@ def results(verbose=False):
         ledger('recount_edges',('--modules',),'recount_edges/modules.json','recount_edges/modules.jsonl.gz',verbose)
         child('consistency_edit','modules','--check',ROOT/'consistency_edit/modules.json',verbose=verbose)
     child('consistency_aux',verbose=verbose)
+    child('role_paths.study',verbose=verbose)
+    child('role_paths.reconcile',verbose=verbose)
     child('ticket_audit',verbose=verbose)
     child('coherence.study','--sealed',verbose=verbose)
     child('coherence_audit.panel',verbose=verbose)
