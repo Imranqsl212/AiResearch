@@ -203,6 +203,26 @@ const {pathToFileURL}=require("node:url");
     await answerButton(0,1).click();
     console.log("Both client examples, changed replies, all limits, inconsistent and unknown replies passed");
     const options=await page.locator("#series option").count();
+    const liveProbe=()=>text("probe-live");
+    const firstProbe = page.locator("#probe-cards button").first();
+    await firstProbe.focus();
+    await page.keyboard.press("Space");
+    assert.equal(await firstProbe.getAttribute("aria-pressed"),"true");
+    await page.keyboard.press("Enter");
+    assert.equal(await firstProbe.getAttribute("aria-pressed"),"false");
+    for(const [history,rule,t] of [["0","stated",4],["1","stated",6],["0","other",6],["1","other",4],["0","tie",5],["1","tie",5]]){
+      await page.selectOption("#history-count",history);
+      await page.selectOption("#test-deck",rule);
+      assert.match(await liveProbe(),/0 of 10 checked/);
+      await page.click("#probe-short");
+      if(rule==="stated")assert.match(await liveProbe(),t===4?/KEEP is better/:/SWITCH is better/);
+      await page.click("#probe-all");
+      assert.equal(await page.locator("#probe-live h3").innerText(),t+"0%");
+      await page.click("#probe-clear");
+    }
+    await page.selectOption("#history-count","0");
+    await page.selectOption("#test-deck","stated");
+    await page.click("#probe-short");
     for(const width of [1440,1100,1024,961,820,801,768,541,540,390,360,320]){
       await page.setViewportSize({width,height:900});
       await page.waitForFunction(()=>innerWidth>800||document.querySelector("#vote").previousElementSibling.matches(".console"));
@@ -221,6 +241,7 @@ const {pathToFileURL}=require("node:url");
         });
         assert.deepEqual(metrics,{overflow:0,small:[],clipped:[]},width+"px "+series+" "+JSON.stringify(metrics));
       }
+      if(process.env.SHOTS&&[1440,390,320].includes(width))await page.locator("#replay").screenshot({path:path.join(process.env.SHOTS,"probes-"+width+".png")});
       if([1440,820,390,320].includes(width))await shots(page,"review-"+width);
       if(process.env.SHOTS&&[1440,390].includes(width))await page.locator("#inspection").screenshot({path:path.join(process.env.SHOTS,"pair-"+width+".png")});
       if(process.env.SHOTS&&[1440,390].includes(width))await page.locator("#limits").screenshot({path:path.join(process.env.SHOTS,"limits-"+width+".png")});
@@ -253,6 +274,9 @@ const {pathToFileURL}=require("node:url");
     await mobile.locator("#try-clip").tap();
     await mobile.locator("#suggestions button").first().tap();
     assert.match(await mobile.locator("#question-summary").innerText(),/Skip a word/);
+    assert.match(await liveProbe(),/0 of 10 checked/);
+    await mobile.locator("#probe-short").tap();
+    assert.match(await mobile.locator("#probe-live").innerText(),/KEEP is better/);
     await shots(mobile,"touch");
     assert.deepEqual(issues,[]);
     console.log("Touch and reset passed, no browser errors or external requests. Chromium",browser.version());

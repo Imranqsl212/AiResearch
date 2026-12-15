@@ -46,3 +46,9 @@ node paper/astra_next/demo/check.cjs --sealed
 ~~~
 
 The browser check exercises keyboard, touch, evidence swaps, ties, changed costs, priors, delivery and reply rates. It checks 12 responsive widths at and between 320 and 1440 pixels, logs failed geometry checks and rejects attempted external requests or browser errors.
+
+## Can the runner ignore the request?
+
+In [the last exercise](index.html#replay) the model's task gives way to a question about the data source. A different system may always execute one program on some cards. Assume that both modes appear equally often on fresh runs and that a probe can force an identifiable card and the unobserved request. With four matches, testing cards 4, 6 and 9 under the study rule narrows the probability on B from 20–70% to 20–40%. KEEP is now strictly preferable. The exact rate still has three possibilities. Test every card, then change the simulated runner and check again. The same observed rows allow rates of 40%, 50% and 60% among others.
+
+The [derivation](../card_law/README.md) explains the difference between testing a choice and pinning down a likelihood. All answers in this exercise are constructed. It reuses no recorded model decisions. The Node check enumerates compatible decks for all 6,144 probe subsets across two logs and three systems. Keyboard and touch checks cover individual cards, presets and reset.

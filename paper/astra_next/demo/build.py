@@ -92,8 +92,21 @@ def panel():
     return conditions
 
 
+def probes():
+    from ..card_law.bounds import Log
+    e = example()
+    out = []
+    for m in (4,6):
+        g = Log(e["request"],e["runs"][m])
+        k = g.certify_sign(0)
+        assert len(k)==3
+        out.append(dict(matches=m,checks=[i+1 for i in k],stated=g.mirror,
+                        other=g.complete(10-m),tie=g.balanced_witness()))
+    return out
+
+
 def payload():
-    return {"example": example(), "series": archive()+panel(),
+    return {"probes":probes(), "example": example(), "series": archive()+panel(),
             "limits": plans(),
             "questions": json.loads((ROOT/"mechanical/questions.json").read_bytes()),
             "observations": json.loads((HERE/"choices.json").read_bytes())}

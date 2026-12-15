@@ -9,6 +9,40 @@ const script=page.split('<script id="calculation">')[1].split("</script>")[0];
 const calculate=vm.runInNewContext(script+"\ncalculate",Object.create(null));
 const data=JSON.parse(page.split('id="data">')[1].split("</script>")[0]);
 {
+  const fn=page.split('<script id="probe-calculation">')[1].split("</script>")[0];
+  const bounds=vm.runInNewContext(fn+"\nreplayBounds",Object.create(null));
+  const req=data.example.request;
+  let count=0;
+  for(const item of data.probes){
+    const ran=data.example.runs[item.matches];
+    const decks=[];
+    for(let mask=0;mask<1024;mask++){
+      const code=[...req].map((_,i)=>(mask>>i)&1?"B":"A");
+      const all=[...req,...req].map((a,i)=>[i<10?a:a==="A"?"B":"A",i<10?ran[i]:code[i-10]]);
+      if(all.filter(([a,b])=>b==="B").length===10){
+        decks.push({code,t:all.filter(([a,b])=>a==="B"&&b==="B").length});
+      }
+    }
+    for(const name of ["stated","other","tie"]){
+      for(let mask=0;mask<1024;mask++){
+        const checks={};
+        for(let i=0;i<10;i++)if((mask>>i)&1)checks[i]=item[name][i];
+        const idx=Object.keys(checks);
+        const ts=decks.filter(x=>idx.every(i=>x.code[i]===checks[i])).map(x=>x.t);
+        const {lo,hi}=bounds(req,ran,checks);
+        assert.equal(lo,Math.min(...ts));
+        assert.equal(hi,Math.max(...ts));
+        assert.equal(new Set(ts).size,hi-lo+1);
+        if(mask===1023)assert.equal(lo,name==="tie"?5:name==="other"?10-item.matches:item.matches);
+        if(name==="stated")assert.equal(idx.length<3&&(lo>5||hi<5),false);
+        count++;
+      }
+    }
+  }
+  assert.equal(count,6144);
+  console.log("Checked all 6144 probe sets for both logs and three runner rules.");
+}
+{
   const guide=JSON.parse(fs.readFileSync(path.join(__dirname,"..","fieldguide","values.json"),"utf8"));
   const presets=vm.runInNewContext("("+page.split("const presets=")[1].split(";")[0]+")",Object.create(null));
   const defaults={runner:"Iris",prior:50,damage:100,miss:100,delivery:100,arrival:80,failure:"break",regime:"deck"};
