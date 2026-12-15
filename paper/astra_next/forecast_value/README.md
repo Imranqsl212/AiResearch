@@ -4,6 +4,8 @@ A forecast can improve the mean Brier score and increase the cost of an edit at 
 
 See the [analysis plan](PROTOCOL.md) for the model, literature and missing-data rules, the [forecast protocol](../forecast/README.md) for the primary comparison and the [independent reconstruction](../price_audit/README.md) for a calculation from public contract text. This is a hypothetical controller that can switch perfectly. A direct menu choice is a separate elicitation. The [deployment analysis](../deploy/README.md) instead considers submitted code.
 
+The [observed forecasts](ORIENTATION.md) give an example in which the number of exact answers and the mean squared loss both rose. All 400 pairs across the two models were valid, so the common and fallback curves coincide. For each model adding a tally helps over just one tenth of the price axis. This segment is [0.3,0.4) for Granite and [0.4,0.5) for Qwen3. At equal prices it hurts both. A geometric interval length gives no frequency of real prices.
+
 ## Check the assignments and synthetic examples
 
 ~~~sh

@@ -196,6 +196,8 @@ def plans(verbose=False):
     child('compact_check','--plans',verbose=verbose)
     child('menu_order.usage','--plans',verbose=verbose)
     child('menu_recount/verify.py','--plans',script=True,verbose=verbose)
+    child('dual_tally.usage','--plans',verbose=verbose)
+    child('dual_audit/verify.py','--plans',script=True,verbose=verbose)
     child('identity.reconcile',verbose=verbose)
     child('identity.price',verbose=verbose)
     child('identity_audit/check.py',script=True,verbose=verbose)
@@ -285,7 +287,7 @@ def power(verbose=False):
 
 
 def results(verbose=False):
-    from .menu_order.usage import gate
+    from .dual_tally.usage import gate
     states, _ = gate()
     print('Audited conditional studies',states,flush=True)
     calibration(verbose)
@@ -386,10 +388,17 @@ def results(verbose=False):
         child('compact.score',verbose=verbose)
         if states['compact']=='complete':
             child('compact_check','--sealed',verbose=verbose)
+    child('forecast_value.orientation',verbose=verbose)
+    orientation = json.loads((ROOT/'forecast_value/orientation.json').read_bytes())
+    two = child('dual_audit/verify.py','--retrospective',script=True,verbose=verbose)
+    check(json.loads(two)=={k:z["tables"] for k,z in orientation.items()},'forecast orientation drift')
     child('menu_order.trigger',verbose=verbose)
     if states['menu_order']=='complete':
         child('menu_order.score',verbose=verbose)
         child('menu_recount/verify.py','--sealed',script=True,verbose=verbose)
+    if states['dual_tally']=='complete':
+        child('dual_tally.score',verbose=verbose)
+        child('dual_audit/verify.py','--sealed',script=True,verbose=verbose)
     article(verbose)
 
 
