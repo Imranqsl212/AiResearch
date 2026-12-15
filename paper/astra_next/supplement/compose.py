@@ -9,6 +9,7 @@ from .archive import archive
 from .theory import theory
 from .histories import histories
 from .engineering import engineering
+from .power import power
 
 
 POINTS = {"archive": "What the old choices can identify",
@@ -40,7 +41,7 @@ def guide(items):
 
 
 def compose():
-    sheets = [p for f in (archive, theory, histories, engineering) for p in f()]
+    sheets = [p for f in (archive, theory, histories, engineering, power) for p in f()]
     parts = [p.record(i) for i,p in enumerate(sheets, 2)]
     doc = [guide(parts), *parts]
     check(len(set(p["id"] for p in doc)) == len(doc), "page identifiers")

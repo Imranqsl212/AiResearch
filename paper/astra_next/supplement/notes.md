@@ -14,6 +14,7 @@ Suppose the installed sorter keeps duplicates. The log shows one copy of each ke
 - [S10–S30   Decision rules](#s-prior)   Optimal actions and short logs
 - [S31–S37   History experiments](#s-panel)   What changed with the display fixed
 - [S38–S54   Software changes](#s-screen)   Code, interfaces and execution checks
+- [S55–S56   Reproduction](#s-independent-owners)   Replay, budgets and open issues
 
 ### Three scores answer different questions
 
@@ -1759,3 +1760,70 @@ Why no proposal? In 197 cases the tool rejects the structure, including decorato
 > Among definitions with Boolean defaults, 79 of 125 qualify. Replacing Pydantic and Click with their later releases gives 79 of 863 overall. Pooling all definitions gives a 9.18% rate in the primary sample. Averaging the ten project rates gives 14.02%, weighing two definitions in python-slugify as heavily as 273 in Pydantic. Neither percentage measures demand for edits.
 
 [option_census/SCOPE.md](../option_census/SCOPE.md) · [option_census/summary.json](../option_census/summary.json) · [option_census/README.md](../option_census/README.md) · [Contents](#s-guide)
+
+---
+
+<a id="s-independent-owners"></a>
+
+## S55   When is a replication large enough?
+
+**Changing the mix of projects can change the answer even at identical mean effects. Reissuing a prompt supplies no new project.**
+
+### A proposed confirmation on new owners
+
+Let X and Y be one owner’s changes in preservation and repair, respectively, for Raw minus Masked. Both are in [−1,1]. Give J independent owner groups equal weight. Test the joint claim that mean X exceeds zero and mean Y exceeds −.05. The planning point has means .05 and zero. Each owner supplies 24 edit requests and eight confirmation controls.
+
+The draft combines a lower t limit above each boundary with a product greater than 40 and requires positive variances. For each contrast Z with null c, multiply 1+(Z−c)/2 over owners. Under the corresponding null, independence and the arithmetic–geometric mean inequality bound the expected product by one. Thus a false joint pass has probability at most 1/40.
+
+The five rates imply X+Y ≤ 1.40. Even for perfect choices, each context can earn at most 9+6+5+6+9 tenths. The geometric mean of the two factors per owner is at most 109/80. Both products can exceed 40 only from 12 owners on. Six pairs alternating (.70,.70) and (.75,.65) pass. This is an extreme constructed example.
+
+**Exact rejection probabilities under synthetic laws, rounded**
+
+| Scenario | J | t only | Draft | Also ≥.05 | Tighter |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Central | 288 | 0.9998 | 0.9709 | 0.5099 | 0.2115 |
+| Central | 480 | 1.0000 | 1.0000 | 0.5182 | 0.7235 |
+| High spread | 288 | 0.8594 | 0.4870 | 0.2883 | 0.0289 |
+| High spread | 480 | 0.9845 | 0.9088 | 0.4731 | 0.2652 |
+| Rare losses | 288 | 0.9979 | 0.9357 | 0.4678 | 0.2520 |
+| Rare losses | 480 | 1.0000 | 0.9996 | 0.5382 | 0.6544 |
+
+The fifth column also requires an observed preservation gain of at least five points. The last uses the draft with a tighter repair margin of 2.5 points. Rounding to 1.0000 does not mean certainty. The exact sums are available in the planning audit.
+
+> At 288 independent groups and zero true changes, the rare-loss law gives a false positive probability of 0.04618 with the t tests alone, above .025. The product checks reduce that probability to 0.000187.
+
+[registration/README.md](../registration/README.md) · [planning/README.md](../planning/README.md) · [planning_audit/tables.md](../planning_audit/tables.md) · [power_limits/controls.py](../power_limits/controls.py) · [power_limits/bounds.json](../power_limits/bounds.json) · [Contents](#s-guide)
+
+---
+
+<a id="s-uniform-power"></a>
+
+## S56   What if the planning assumptions fail?
+
+**A schedule with 480 independent groups can clear a simulation screen yet permit less than 5% power at another distribution with the same means.**
+
+Allow any independent laws on complete owner grade vectors. Retain the two means, giving each group equal weight. Control the probability of passing at .025 whenever at least one null holds. Here we consider any test using the grades, including randomized tests. The results concern detection alone.
+
+### Even at the most favorable alternative
+
+Independently replace each owner’s entire record by a feasible (−1,0) vector with probability 1/21. This makes mean X zero. With probability (20/21) raised to J, nothing changed. Conditional on that event, the rejection probability equals the original power. The product cannot exceed .025.
+
+    Power at (.05,0) ≤ min(1, (21/20)^J / 40)
+
+**Upper bounds, conditional on independent owners, rounded up**
+
+| Groups | 9 | 30 | 48 | 71 | 72 |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Power | 0.0388 | 0.1081 | 0.2601 | 0.7987 | 0.8387 |
+
+In a different example draw (1,−1) with probability one half. Otherwise draw (−1,1) or (−.75,1) with probabilities .6 and .4. At mixing probabilities 9/19 and 10/19 the two nulls respectively hold. The geometric mean of their likelihoods relative to the planning law is (360/361) raised to J/2, independent of the outcomes. At J=480, the arithmetic mean bound gives power below .04865.
+
+### A uniform guarantee
+
+Under three possible fixed records (1,−1), (−1,1) and (.70,.70), an exact comparison against two nearby null laws rules out 80% power through 4,122 owners. The cited certificates give all grades, probabilities and bounds. The upper bound on power at 4,122 is below .799790.
+
+Conversely, round each contrast independently to +1 or −1 while preserving its expectation. At 4,200 owners a randomized binomial test for each component gives joint power above .80018 by Hoeffding’s binary trial comparison and the union bound. This is an existence proof. The draft itself has zero power at constant effects.
+
+> The least even size guaranteeing 80% power across these laws with some valid test lies between 4,124 and 4,200. This bracket is not a proposed run. Real planning needs a defensible distribution of project effects and an eligible sampling frame.
+
+[power_limits/README.md](../power_limits/README.md) · [power_limits/bounds.json](../power_limits/bounds.json) · [floor_check/README.md](../floor_check/README.md) · [worst_check/README.md](../worst_check/README.md) · [worst_check/certificate.json](../worst_check/certificate.json) · [Contents](#s-guide)

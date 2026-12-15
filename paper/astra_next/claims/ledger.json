@@ -560,6 +560,35 @@
     "status": "checked against local records",
     "unit": "current endpoint pairs"
   },
+  "pilot_power": {
+    "claim": "At nine independent owners any test controlling its level across all admissible laws has at most 3.88% power at the planning point.",
+    "command": "python3 -B -S -m paper.astra_next.power_limits.report",
+    "denominator": 9,
+    "display": [],
+    "evidence": [
+      {
+        "key": "/point_ceiling",
+        "output": "paper/astra_next/power_limits/bounds.json",
+        "sha256": "c7819c7932811f693c6f55b5482a275baf45cc27c33b895184bbbfb73cce0b0d"
+      },
+      {
+        "key": "/first_possible",
+        "output": "paper/astra_next/power_limits/bounds.json",
+        "sha256": "3854f80d38c81296756598651b35f67bf7cd52623323b2a1742146f9d82df842"
+      },
+      {
+        "key": "/certificates/contamination",
+        "output": "paper/astra_next/floor_check/records.json",
+        "sha256": "deb9b6570497b302d562bd343596a048f4bf0c06832d23e4beb5969e553072cb"
+      }
+    ],
+    "id": "pilot_power",
+    "kind": "bound",
+    "sample": "Theoretical mean changes of .05 in preservation and zero in repair",
+    "scope": "Complete grade laws allowing independent substitution of a whole owner. Uniform level .025 for the joint claim. No pilot power was measured.",
+    "status": "checked against local records",
+    "unit": "hypothetically independent owners"
+  },
   "planned": {
     "claim": "Change in following under the current history minus the other change, in counts. Luna low +0/128, Luna high +127/128, Sol low +125/128, Sol high +129/128.",
     "command": "python3 -B -S -m paper.astra.replay",
@@ -1121,6 +1150,40 @@
     "scope": "Scripted expectation. Independent reader and client draws. The automatic executor declines on two releases and was designed with access to these tasks.",
     "status": "checked against local records",
     "unit": "projects"
+  },
+  "uniform_power": {
+    "claim": "The smallest even sample sufficient for uniform 80% power with a suitable randomized grade test lies between 4,124 and 4,200 owners.",
+    "command": "python3 -B -S -m paper.astra_next.power_limits.report",
+    "denominator": 4200,
+    "display": [],
+    "evidence": [
+      {
+        "key": "/overlap",
+        "output": "paper/astra_next/power_limits/bounds.json",
+        "sha256": "fc8fa0606d91c1de94968fc203c84e866d4c913aeb2aa5df800dc577d0168053"
+      },
+      {
+        "key": "/achievable",
+        "output": "paper/astra_next/power_limits/bounds.json",
+        "sha256": "960aa4c716af379d1fd2ee152c4535d99dd1e648a4b5f027a433c063513ab2ce"
+      },
+      {
+        "key": "/obstruction",
+        "output": "paper/astra_next/worst_check/certificate.json",
+        "sha256": "55f059ed049c331b9a3b145ff8d0d2f81d5d7f57cdc6acb1eda1554d08b55416"
+      },
+      {
+        "key": "/construction",
+        "output": "paper/astra_next/worst_check/certificate.json",
+        "sha256": "e93d5f4425f337dc0016a034e0962e811ed02a2b0d074a4f990120b171c27c2d"
+      }
+    ],
+    "id": "uniform_power",
+    "kind": "bound",
+    "sample": "Five-point preservation gain and unchanged repair",
+    "scope": "Arbitrary independent complete grade laws. An existence proof distinct from the registration draft. No collection proposal.",
+    "status": "checked against local records",
+    "unit": "owners in the sufficient construction"
   },
   "veto_only": {
     "claim": "A blind half-probability veto can meet both change criteria in expectation while meeting them with probability 3/16 in one panel.",

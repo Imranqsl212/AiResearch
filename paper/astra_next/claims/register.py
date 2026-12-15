@@ -449,3 +449,19 @@ def tools(r):
           "50 logs, each shared across both starts and both displayed modes",200,"planned decisions",
           RUN+"card_law.report",[y+"/ideal_corners",y+"/shared_by_count","coupled_check/results.json#/shared"],
           "Perfect deployment. Fair marginal, deterministic cards and one completion per project and rate. No model responses.",kind="bound")
+    x="power_limits/bounds.json#/"
+    check(r.get(x+"first_possible/first_owner_count")==12
+          and r.get("floor_check/records.json#/minimum_even_owners/contamination")==72
+          and r.get(x+"point_ceiling/9")=="0.038783205400","attainability")
+    r.add("pilot_power","At nine independent owners any test controlling its level across all admissible laws has at most 3.88% power at the planning point.",
+          "Theoretical mean changes of .05 in preservation and zero in repair",9,"hypothetically independent owners",
+          RUN+"power_limits.report",[x+"point_ceiling",x+"first_possible","floor_check/records.json#/certificates/contamination"],
+          "Complete grade laws allowing independent substitution of a whole owner. Uniform level .025 for the joint claim. No pilot power was measured.",kind="bound")
+    y="worst_check/certificate.json#/"
+    check(r.get(x+"even_minimum_range")==[4124,4200] and
+          r.get(y+"obstruction/owners")==4122 and r.get(y+"construction/owners")==4200 and
+          r.get(x+"paired_480")=="0.048580694388","uniform power")
+    r.add("uniform_power","The smallest even sample sufficient for uniform 80% power with a suitable randomized grade test lies between 4,124 and 4,200 owners.",
+          "Five-point preservation gain and unchanged repair",4200,"owners in the sufficient construction",
+          RUN+"power_limits.report",[x+"overlap",x+"achievable",y+"obstruction",y+"construction"],
+          "Arbitrary independent complete grade laws. An existence proof distinct from the registration draft. No collection proposal.",kind="bound")

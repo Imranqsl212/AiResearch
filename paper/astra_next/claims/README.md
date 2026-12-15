@@ -583,3 +583,32 @@ Perfect deployment. Fair marginal, deterministic cards and one completion per pr
 - [astra_next/coupled_check/results.json](../../astra_next/coupled_check/results.json) at `/shared`
 
 `python3 -B -S -m paper.astra_next.card_law.report`
+
+## pilot_power
+
+At nine independent owners any test controlling its level across all admissible laws has at most 3.88% power at the planning point.
+
+**Theoretical mean changes of .05 in preservation and zero in repair** · 9 hypothetically independent owners · bound · checked against local records
+
+Complete grade laws allowing independent substitution of a whole owner. Uniform level .025 for the joint claim. No pilot power was measured.
+
+- [astra_next/power_limits/bounds.json](../../astra_next/power_limits/bounds.json) at `/point_ceiling`
+- [astra_next/power_limits/bounds.json](../../astra_next/power_limits/bounds.json) at `/first_possible`
+- [astra_next/floor_check/records.json](../../astra_next/floor_check/records.json) at `/certificates/contamination`
+
+`python3 -B -S -m paper.astra_next.power_limits.report`
+
+## uniform_power
+
+The smallest even sample sufficient for uniform 80% power with a suitable randomized grade test lies between 4,124 and 4,200 owners.
+
+**Five-point preservation gain and unchanged repair** · 4,200 owners in the sufficient construction · bound · checked against local records
+
+Arbitrary independent complete grade laws. An existence proof distinct from the registration draft. No collection proposal.
+
+- [astra_next/power_limits/bounds.json](../../astra_next/power_limits/bounds.json) at `/overlap`
+- [astra_next/power_limits/bounds.json](../../astra_next/power_limits/bounds.json) at `/achievable`
+- [astra_next/worst_check/certificate.json](../../astra_next/worst_check/certificate.json) at `/obstruction`
+- [astra_next/worst_check/certificate.json](../../astra_next/worst_check/certificate.json) at `/construction`
+
+`python3 -B -S -m paper.astra_next.power_limits.report`
