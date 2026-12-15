@@ -15,13 +15,14 @@ ROOT = HERE.parent
 STEM = "paper/astra_next/"
 FILES = {
     ".":"__init__.py record.py",
-    "registration":"__init__.py README.md DRAW.md prior.json decision.py draw.py rehearse.py "
+    "registration":"__init__.py README.md DRAW.md ORDER.md test_order.py prior.json decision.py draw.py rehearse.py "
                    "test_decision.py test_draw.py roster.template.csv grades.template.csv",
     "planning":"__init__.py README.md pilot.py power.py tables.py synthetic.md",
     "planning_audit":"__init__.py README.md tables.md verify.py test_finite.py",
     "power_limits":"__init__.py README.md bounds.json controls.py overlap.py bernoulli.py report.py test_limits.py",
     "worst_check":"verify.py certificate.json README.md",
     "floor_check":"verify.py records.json README.md",
+    "order_check":"verify_slots.py",
 }
 LINK = re.compile(r"\[([^\]\n]+)\]\(([^()\n]+)\)")
 

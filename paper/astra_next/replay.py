@@ -202,6 +202,9 @@ def plans(verbose=False):
     child('planning_audit/verify.py','--check',script=True,verbose=verbose)
     child('power_limits.report',verbose=verbose)
     child('registration.known',verbose=verbose)
+    check(child('order_audit.audit',verbose=verbose)==(ROOT/'order_audit/certificate.tsv').read_text(),
+          'realized position rules')
+    child('order_check/verify_slots.py',script=True,verbose=verbose)
     for folder,report in [('floor_check','records.json'),('worst_check','certificate.json')]:
         actual = child(folder+'/verify.py',script=True,verbose=verbose)
         check(json.loads(actual)==json.loads((ROOT/folder/report).read_bytes()),'power audit '+folder)

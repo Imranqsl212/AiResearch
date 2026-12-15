@@ -172,11 +172,43 @@ def display(task,words):
     return fields
 
 
+def primary_orders(roster,tape):
+    """Balance ordinal position separately from sampled owner identity. See ORDER.md."""
+    cells = defaultdict(list)
+    for pool,_,_,_,bits in roster:
+        cells[bits].append(pool)
+    n = len(roster)//2
+    require(n and all(sum(len(v) for k,v in cells.items() if int(k[0])==b)==n for b in (0,1)),
+            "unequal label-swap groups")
+    shared = tape.permute(range(6))
+    result = {}
+    for distinct in (0,1):
+        wheel = ("masked", *(ARMS[4::-1] if distinct else ARMS[:5]))
+        for s in (0,1):
+            for b in (0,1):
+                # Four contiguous intervals. Choose the parity of the last two
+                # so that displayed labels are balanced as well as indices.
+                interval = 4*distinct+2*s+(b ^ int(s==1 and n%6 in (2,4)))
+                offset = interval*n
+                for k in sorted(key for key in cells if int(key[0])==b):
+                    pools = tape.permute(sorted(cells[k]))
+                    full = len(pools)//6*6
+                    for i,pool in enumerate(pools):
+                        if i%6==0:
+                            columns = tape.permute(range(6)) if i<full else shared
+                        order = tuple(wheel[(x-offset-i)%6] for x in columns)
+                        result[pool,s,s^distinct] = order
+                    offset += len(pools)
+    return result
+
+
 def assignments(roster,tape):
+    orders = primary_orders(roster,tape)
     for arm,presentations in [("primary",ARMS),("confirmation",("confirm_keep","confirm_change"))]:
         for pool,g,root,t,layout in tape.permute(roster):
             for s,z in tape.permute([(a,b) for a in range(2) for b in range(2)]):
-                for view in tape.permute(presentations):
+                order = orders[pool,s,z] if arm=="primary" else tape.permute(presentations)
+                for view in order:
                     yield (arm,pool,g,root,t,layout,s,z,view)
 
 

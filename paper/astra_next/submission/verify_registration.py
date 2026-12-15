@@ -33,9 +33,10 @@ def run(*args,cwd=BASE,capture=False):
 
 def verify(full):
     summary()
-    run("-m","unittest","-q","test_decision","test_draw",cwd=REG)
+    run("-m","unittest","-q","test_decision","test_draw","test_order",cwd=REG)
     run("-m","unittest","-q","paper.astra_next.power_limits.test_limits",
         "paper.astra_next.planning_audit.test_finite")
+    run(STUDY/"order_check"/"verify_slots.py")
     run("-m","paper.astra_next.power_limits.report")
     run(STUDY/"planning_audit"/"verify.py","--check")
     for folder,filename in [("floor_check","records.json"),("worst_check","certificate.json")]:
