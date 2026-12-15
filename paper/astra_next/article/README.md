@@ -25,7 +25,7 @@ python -B -m paper.astra_next.article.build
 
 The second command validates both delivered PDFs without invoking TeX. It checks the PDF byline, embedded fonts, external reference links and the actual table cells extracted from each page. Add `--write` to rebuild in the [output folder](../output/pdf/). Add `--compare` instead for an exact-byte rebuild check in a matching environment. Builds request cached resources only. Initial acquisition, when needed, separately opts into Tectonic's public resources with `--fetch --write`. A different TeX distribution can change pagination.
 
-An offline option uses the exact [400 cached resources](TEX-FILES.sha256). The named bundle ID was 6ffe055852f8faf66c0acbe1a7fb27f87b869a90bad1204f3bf4d9683f597c7c. Obtain the files separately. Set RESOURCE_DIR to the populated flat directory within the Tectonic data cache and WORK to a new private working directory. No fonts or TeX distribution are supplied as a cache.
+An offline option uses the exact [402 cached resources](TEX-FILES.sha256). The named bundle ID was 6ffe055852f8faf66c0acbe1a7fb27f87b869a90bad1204f3bf4d9683f597c7c. Obtain the files separately. Set RESOURCE_DIR to the populated flat directory within the Tectonic data cache and WORK to a new private working directory. No fonts or TeX distribution are supplied as a cache.
 
 ~~~sh
 python -B -S -m paper.astra_next.article.bundle "$RESOURCE_DIR" "$WORK/deps.zip"

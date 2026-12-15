@@ -1,27 +1,30 @@
 {
   "bibliography": {
     "barr15": 2,
-    "brier2021ten": 20,
+    "brier2021ten": 24,
     "chu2026calibrated": 9,
-    "demirovic2022murtree": 22,
-    "fang26clarify": 23,
+    "demirovic2022murtree": 26,
+    "dong26": 16,
+    "fang26clarify": 17,
     "farrag2026replication": 15,
     "gao2026looping": 13,
-    "geifman17": 24,
+    "geifman17": 27,
     "gloaguen2026fixedbench": 14,
-    "iyer2021junta": 21,
+    "haque2026one": 18,
+    "iyer2021junta": 25,
     "jha10": 3,
     "kim2026inducing": 11,
     "kim2026regression": 12,
-    "lee2026format": 17,
+    "lee2026format": 21,
     "pournemat2026uncertainty": 8,
     "pu20": 5,
     "pu2024rankings": 6,
-    "qi15": 18,
+    "qi15": 22,
+    "rajput2026pareto": 19,
     "singhal2024nofuneval": 10,
-    "tam2024speak": 16,
+    "tam2024speak": 20,
     "weyuker82": 1,
-    "ye21": 19,
+    "ye21": 23,
     "yuviler2026expairt": 4,
     "zhang2026epistemic": 7
   },
@@ -29,7 +32,8 @@
     "contrast": "D=100\\,\\overline{(Y_{C9}-Y_{C1})-(Y_{O9}-Y_{O1})}.",
     "edit": "L_{\\rm keep}-L_{\\rm edit}=(1-w)(M d-k)-w[G(1-u)+k].",
     "posterior": "\\Pr(T=A\\mid Z=A)=\\frac{p q}{p q+(1-p)(1-q)}.",
-    "query": "L_{\\rm ask}=c+(1-a)R_{\\rm silent}+aR_{\\rm reply}."
+    "query": "L_{\\rm ask}=c+(1-a)R_{\\rm silent}+aR_{\\rm reply}.",
+    "success": "E=\\frac{\\sum_i (w_i K_i+(1-w_i)R_i)}{n}."
   },
   "figures": {
     "decision": "The same sorter and the same true display. Each history lists one use of each card by the active runner. A dark square is a match to the request above it. Only two letters change places. The preferred program reverses under equal prior odds, a fresh uniform draw and equal costs. This is a constructed illustration.",
@@ -42,7 +46,8 @@
       "posterior",
       "edit",
       "query",
-      "contrast"
+      "contrast",
+      "success"
     ],
     "figure": [
       "decision",

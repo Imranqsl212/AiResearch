@@ -66,3 +66,7 @@ A working-start benefit needs an explicit comparator and a justified bound on ac
 ### Venue implications
 
 [IEEE TSE's call](https://www.computer.org/digital-library/journals/ts/cfp-ieee-transactions-on-software-engineering) includes assessment, tests and validation. A software engineering paper would be strongest if the same histories reveal when binary choices do or do not predict executable outcomes on separate projects. A choice-only result fits a narrower measurement paper. [TMLR's evaluation criteria](https://www.jmlr.org/tmlr/editorial-policies.html) emphasize claim support and interest to the learning community. For this audience, explain what the finite bound and the observed responses teach us about model evaluation beyond these four adapters. These are editorial judgments. Neither venue requires the particular experiments proposed here.
+
+## What happens after clarification?
+
+See the [deadline and implementation comparison](asking.md) for six further sources, including work on writing programs after a single clarification, query budgets, fallback choices and established minimax regret methods. The controller analysis and the observed selector actions answer different questions.

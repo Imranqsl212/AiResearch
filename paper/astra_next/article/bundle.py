@@ -7,7 +7,7 @@ from ..record import check,digest
 
 BUNDLE = "6ffe055852f8faf66c0acbe1a7fb27f87b869a90bad1204f3bf4d9683f597c7c"
 MANIFEST = Path(__file__).with_name("TEX-FILES.sha256")
-EXPECTED = "32712e0921e70f8b90c09d7a042cb1d530d126e92fc7dfd00e48577d687095fe"
+EXPECTED = "843501fd0b5e4ad10ef663f934bb81697ea47b2242f61f0c27be850f678f7470"
 
 
 def assemble(folder,target):
@@ -21,7 +21,7 @@ def assemble(folder,target):
         data = p.read_bytes()
         check(digest(data)==sha,"resource version changed "+name)
         pinned[name] = data
-    check(len(pinned)==400,"resource count")
+    check(len(pinned)==402,"resource count")
     with zipfile.ZipFile(target,"x") as z:
         for name,data in pinned.items():
             z.writestr(zipfile.ZipInfo(name),data)

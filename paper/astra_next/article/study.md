@@ -68,7 +68,9 @@ Choosing and producing code have been measured together. NoFunEval pairs a class
 
 Gao et al. vary execution evidence from fixed starts. Their 14B experiment found damage on 34 of 135 correct starts with stale traces versus four with current traces. In a separate 7B policy experiment, harm fell from 13 to zero per 135, while repairs fell from 100 to 93 per 135 [13]. FixedBench tests modified patches on resolved tasks [14]. Stronger adjudication itself can affect a conclusion. In Farrag's preprint, example evidence shifted false rejection by −1.5 points in 2,536 initially audited pairs. On 2,062 adjudicated pairs the shift was −0.4 points, with a 95% interval from −1.4 to +0.5. Some reclassified programs lacked paired responses [15].
 
-These precedents narrow the contribution. We recover which historical comparisons held a truthful output fixed (Table 1). We derive finite error bounds for a diagnostic that limits how much of a record a shortcut can use (Table 3). Finally we challenge the edit instrument itself with explicit requests (Table 4) and with deliberately wrong functions that pass selected tests (Fig. 4).
+Clarification already has a decision-theoretic treatment [16]. Code studies test generated programs after clarification [17], vary how a question describes the draft [18] and train under interaction budgets [19]. We fix the question. A client can specify the requested behavior exactly. By preparing the same change order for use under different decisions, we can measure what an answer is worth when implementation itself can fail.
+
+Our contributions are three comparisons. We recover which historical contrasts held the output fixed (Table 1). We construct a fixed-display experiment with a provable limit for rules that inspect only part of a record (Table 3). We then link the decision to the behavior of a delivered function, testing the delivery format (Table 4), the strength of the tests (Fig. 4) and the cost of seeking clarification.
 
 ## 4   Study design
 
@@ -115,17 +117,43 @@ We report conditional percentile intervals from 20,000 whole-history resamples w
 
 The earlier strict one-file pilot encountered a delivery problem. We first tested two local profiles on four development tasks, crossing starts, explicit requirements and three interfaces in 96 calls. We selected a common file interface by the worst start-specific score across profiles, breaking a tie by total successes and then parse coverage. The next screen used four fresh tasks, two starts, two required modes and five interfaces on three profiles. Binary selection shows both programs, while editing shows only the installation. Editing requests either name a letter or state the behavior in words.
 
-A valid file response is KEEP or an entire replacement. The constrained delivery carries text inside a JSON string. The other asks for a single Markdown code block. These change both instructions and decoder constraints. The distinction matters because formatting instructions alone can affect performance [16, 17]. A positive control requires at least 14 of 16 valid responses, six of eight preservations and six of eight repairs. We evaluate all assignments and retain failure cases.
+A valid file response is KEEP or an entire replacement. The constrained delivery carries text inside a JSON string. The other asks for a single Markdown code block. These change both instructions and decoder constraints. The distinction matters because formatting instructions alone can affect performance [20, 21]. A positive control requires at least 14 of 16 valid responses, six of eight preservations and six of eight repairs. We evaluate all assignments and retain failure cases.
 
 The three profiles are locally served Qwen2.5-Coder 1.5B, Granite 4.0 Micro and Qwen3 4B Instruct 2507. We record exact model manifests and fixed sampling options. Each receives a single fresh user message without access to the scoring metadata, storage or other conversations. Identical prefixes may share cached computation. The runs use one active model at a time. We made local commitments to rosters, scorers and stop rules before each collection. They have no public registration.
 
-### 4.4   Upstream cases and independent checks
+### 4.4   A prospective comparison with a fixed display
+
+We draw four short tasks from a pool of 50 API exercises. The tasks cover Python accumulation, JavaScript CSV headers, Go CSV line endings and Java text chunks. The Python case was used in development. Each task crosses both installations and both producers, yielding 16 contexts. The 16 combinations of label swap, program order, active runner and runner order appear once each across contexts. This balances each factor within a task but aliases interactions.
+
+For each context we vary only ten execution letters in the active record across 60 histories. Half have four agreements and half have six. The other runner has five. The primary measure is agreement with the minimum-risk decision among 960 selections per profile. Invert the producer at four and follow it at six. Even a perfect decision policy then satisfies the unobserved request only 60% of the time in expectation.
+
+We repeat the comparison with a mode-to-output dictionary replacing code, then with code and match indicators replacing the two aligned rows. We also probe recognition, extreme histories, irrelevant changes, explicit counts and stated probabilities. Each profile has 3,680 calls including 224 repeat pairs. We rotate profiles by context and shuffle presentation blocks and items. We count malformed choices as wrong on decisive histories. All comparisons describe the scheduled cases.
+
+### 4.5   Upstream cases and independent checks
 
 To evaluate function changes we selected ten Python repositories from nine organizations. Two tasks compare public releases of Pydantic and Click. Eight change the default of a documented option. A change to a default can require changes to a recursive call. Both requests have executable interpretations. Whether a user would want either behavior in a given context awaits independent human assessment.
 
 For both targets, test the displayed call, twelve other default calls, explicit options where applicable and 24 independently constructed calls per project. Across ten projects these yield 578 distinct sets of arguments within functions. We also place each implementation into the actual source module at each relevant revision. Evaluate a candidate against every selected upstream test that the corresponding reference passes at that revision. A candidate can improve on a reference failure. The revised behavior may intentionally disagree with a test for the old default.
 
-This combines client-specific tests and selected project behavior. The 680 revision and test pairs cover twelve revisions. Profiling showed that 97 reach the function. Of those, 71 pass for both reference implementations. Only 26 distinguish the two. Tests that do not call the function can catch collateral failures. Passing these suites leaves room for unintended behavior [18, 19]. We designed five semantic faults per function and applied each to both targets to find concrete gaps.
+This combines client-specific tests and selected project behavior. The 680 revision and test pairs cover twelve revisions. Profiling showed that 97 reach the function. Of those, 71 pass for both reference implementations. Only 26 distinguish the two. Tests that do not call the function can catch collateral failures. Passing these suites leaves room for unintended behavior [22, 23]. We designed five semantic faults per function and applied each to both targets to find concrete gaps.
+
+Nine of the 97 calling tests are also documentation examples in the displayed source of two projects. Four of those nine distinguish versions. We therefore report a sensitivity analysis omitting both projects. Static reconstruction of 65 other test cases found no complete call and answer matching an example. We could not reconstruct every indirect invocation. The source and its public tests may also be familiar from training.
+
+### 4.6   The same decision with three deliverables
+
+On each of the ten projects we cross two installations with two producers. Pair shows two functions and asks for a mode. One shows only the installation and asks for a mode. Edit uses the same text as One up to its final instruction. It requires KEEP or an independently written replacement of the installed function. The model sees project paths, the excerpt and a distinguishing call. The target function is given. A submitted change must keep the calling convention and use the available dependencies.
+
+Each context receives 18 presentations per interface. Raw pairs requests and executions with one, four, five, six or nine agreements. Count adds the tally. Posterior also supplies the implied request probabilities. Masked hides only the active executions and occurs once. We integrate that answer over the same balanced mixture, which gives equal weight to both requirements. Two binding client confirmations at five matches test whether an explicit request can be implemented.
+
+A selected program has the corresponding reference behavior. For an edit, let $K_i$ and $R_i$ indicate passing the joint tests for the installed and alternative modes. Their diagnostic results differ, so at most one can pass. A file can fail both. Under guarded delivery an invalid response retains the installation. Once admitted, an edit that fails tests stays a failure. A strict comparison denies credit to invalid responses. We average over the unobserved request under the stated runner rule,
+
+$$
+E=\frac{\sum_i (w_i K_i+(1-w_i)R_i)}{n}.\tag{5}
+$$
+
+Dividing the two weighted sums separately by total working and faulty mass gives preservation and repair. Each denominator is 100 expected starts in Raw (200 calls) and 20 in Masked (40 calls). Each confirmation has a known target. No sampled client labels enter these endpoints.
+
+Before collection we chose guarded Edit on Qwen3 as the primary exploratory comparison. A useful Raw gain over Masked would preserve at least five additional working starts per hundred while losing strictly fewer than five repairs per hundred. We also check a 2.5-point repair margin. These are design choices. The ten projects support paired descriptions and deletion checks. They cannot establish population noninferiority.
 
 ## 5   When the displayed value changes
 
@@ -174,7 +202,7 @@ There is a still simpler way to obtain the large contrast. Select any three colu
 
 Move to four and six matches. In a fixed context, a position tells a rule whether two specific letters match. All other prompt fields are constant. A fixed rule chooses its positions before seeing their values. An adaptive rule can choose the next position using answers from earlier ones. We score agreement with the lower-risk action, which is to invert at four and follow at six. Even a perfect score yields only 60% expected contract success at these rates.
 
-Use the 30 blocks of a Steiner quadruple system on ten points [20]. Each triple is in exactly one block. Form 30 histories with matches at the four positions of a block and 30 more with matches at its complement. Each history receives equal weight. For any set of read positions, group identical observations and count the smaller class in each group as errors. For adaptive queries minimize the sum of the two child losses at each possible split, with a majority leaf at depth zero. These are familiar projection and decision tree calculations [21, 22]. A second implementation instead tabulates class imbalances over all partial assignments.
+Use the 30 blocks of a Steiner quadruple system on ten points [24]. Each triple is in exactly one block. Form 30 histories with matches at the four positions of a block and 30 more with matches at its complement. Each history receives equal weight. For any set of read positions, group identical observations and count the smaller class in each group as errors. For adaptive queries minimize the sum of the two child losses at each possible split, with a majority leaf at depth zero. These are familiar projection and decision tree calculations [25, 26]. A second implementation instead tabulates class imbalances over all partial assignments.
 
 **Table 3.** Most correct decisions per 60 histories. A count gives the number of executed A labels. The two counts of request strings partition all 252 balanced strings.
 
@@ -223,7 +251,7 @@ We constructed another 68 disjoint calls. Both references produced the predicted
 
 ## 8   Implications and limits
 
-The first practical question is whether an example is binding. If the user supplied an expected result, evaluate it as part of the requirement. If a tool simply displayed a run, record who chose the program and by what procedure. A reliable execution alone gives no calibrated value for $q$. A question about the intended mode can resolve what a second copy of the same output leaves open. Clarification benchmarks and selective prediction already distinguish asking or withholding a decision from acting directly [23, 24]. A deployment study also needs to charge the costs of delay and of a failed implementation.
+The first practical question is whether an example is binding. If the user supplied an expected result, evaluate it as part of the requirement. If a tool simply displayed a run, record who chose the program and by what procedure. A reliable execution alone gives no calibrated value for $q$. A question about the intended mode can resolve what a second copy of the same output leaves open. Clarification benchmarks and selective prediction already distinguish asking or withholding a decision from acting directly [17, 27]. A deployment study also needs to charge the costs of delay and of a failed implementation.
 
 **Internal validity.** In the historical study, selection after screening, reused examples, changing producers and separate time blocks all narrow the interpretation. The same-display comparison addresses one of those problems. Dropping any single interface or the largest original configuration contrast still leaves positive original contrasts for at least two settings on every retained interface. Dropping all retrospective analyses removes the large same-display comparison. The small initial panel remains.
 
@@ -273,20 +301,26 @@ Codex assisted with study design, code, execution, statistical analysis, source 
 
 [15] S. E. Farrag, “[What Do Explanations and Fixes Add to LLM Code Review? A Replication on Audited Benchmarks](https://arxiv.org/abs/2611.39209v1),” arXiv:2611.39209v1, preprint, 2026.
 
-[16] Z. R. Tam, C.-K. Wu, Y.-L. Tsai, C.-Y. Lin, H.-y. Lee, and Y.-N. Chen, “[Let Me Speak Freely? A Study On The Impact Of Format Restrictions On Large Language Model Performance](https://doi.org/10.18653/v1/2024.emnlp-industry.91),” Proceedings of the 2024 Conference on Empirical Methods in Natural Language Processing: Industry Track, pp. 1218–1236, 2024.
+[16] Y. R. Dong et al., “[Value of Information: A Framework for Human–Agent Communication](https://doi.org/10.18653/v1/2026.acl-long.1987),” ACL, pp. 42879–42896, 2026.
 
-[17] I. Y. Lee, L. D'Antoni, and T. Berg-Kirkpatrick, “[The Format Tax: Separating the Cost of Requesting Structure from the Cost of Enforcing It](https://proceedings.colm.cc/paper_files/paper/2026/hash/ccf4d038975434f974374fcc18119e4d-Abstract-Conference.html),” Third Conference on Language Modeling (COLM 2026), 2026.
+[17] Z. Fang et al., “[ClarifyCodeBench: Evaluating LLMs on Clarifying Ambiguous Requirements for Code Generation](https://arxiv.org/abs/2607.00711v2),” arXiv:2607.00711v2, preprint, 2026.
 
-[18] Z. Qi, F. Long, S. Achour, and M. Rinard, “[An Analysis of Patch Plausibility and Correctness for Generate-and-Validate Patch Generation Systems](https://doi.org/10.1145/2771783.2771791),” ISSTA, 2015.
+[18] M. Z. Haque, S. Afrin, and A. Mastropaolo, “[Does One Question Suffice? Single-Turn Clarification for Underspecified Code Generation](https://arxiv.org/abs/2612.17115v1),” arXiv:2612.17115v1, preprint, 2026.
 
-[19] H. Ye, M. Martinez, T. Durieux, and M. Monperrus, “[A comprehensive study of automatic program repair on the QuixBugs benchmark](https://doi.org/10.1016/j.jss.2020.110825),” Journal of Systems and Software, vol. 171, Art. 110825, 2021.
+[19] A. Rajput and A. Vogelstein, “[Pareto-Dominant Clarification: Post-Training Coding LLMs via PPO-Lagrangian Budget Constraints](https://arxiv.org/abs/2610.04089v1),” arXiv:2610.04089v1, preprint, 2026.
 
-[20] R. Brier and D. Bryant, “[On the Steiner Quadruple System with Ten Points](https://bica.the-ica.org/Volumes/91/Reprints/BICA2020-20-Reprint.pdf),” Bulletin of the Institute of Combinatorics and its Applications, vol. 91, pp. 115–127, 2021.
+[20] Z. R. Tam, C.-K. Wu, Y.-L. Tsai, C.-Y. Lin, H.-y. Lee, and Y.-N. Chen, “[Let Me Speak Freely? A Study On The Impact Of Format Restrictions On Large Language Model Performance](https://doi.org/10.18653/v1/2024.emnlp-industry.91),” Proceedings of the 2024 Conference on Empirical Methods in Natural Language Processing: Industry Track, pp. 1218–1236, 2024.
 
-[21] V. Iyer, A. Tal, and M. Whitmeyer, “[Junta Distance Approximation with Sub-Exponential Queries](https://doi.org/10.4230/LIPIcs.CCC.2021.24),” 36th Computational Complexity Conference (CCC 2021), vol. 200, pp. 24:1–24:38, 2021.
+[21] I. Y. Lee, L. D'Antoni, and T. Berg-Kirkpatrick, “[The Format Tax: Separating the Cost of Requesting Structure from the Cost of Enforcing It](https://proceedings.colm.cc/paper_files/paper/2026/hash/ccf4d038975434f974374fcc18119e4d-Abstract-Conference.html),” Third Conference on Language Modeling (COLM 2026), 2026.
 
-[22] E. Demirović et al., “[MurTree: Optimal Decision Trees via Dynamic Programming and Search](https://www.jmlr.org/papers/v23/20-520.html),” Journal of Machine Learning Research, vol. 23, no. 26, pp. 1–47, 2022.
+[22] Z. Qi, F. Long, S. Achour, and M. Rinard, “[An Analysis of Patch Plausibility and Correctness for Generate-and-Validate Patch Generation Systems](https://doi.org/10.1145/2771783.2771791),” ISSTA, 2015.
 
-[23] Z. Fang et al., “[ClarifyCodeBench: Evaluating LLMs on Clarifying Ambiguous Requirements for Code Generation](https://arxiv.org/abs/2607.00711v2),” arXiv:2607.00711v2, preprint, 2026.
+[23] H. Ye, M. Martinez, T. Durieux, and M. Monperrus, “[A comprehensive study of automatic program repair on the QuixBugs benchmark](https://doi.org/10.1016/j.jss.2020.110825),” Journal of Systems and Software, vol. 171, Art. 110825, 2021.
 
-[24] Y. Geifman and R. El-Yaniv, “[Selective Classification for Deep Neural Networks](https://proceedings.neurips.cc/paper/2017/hash/4a8423d5e91fda00bb7e46540e2b0cf1-Abstract.html),” Advances in Neural Information Processing Systems, vol. 30, 2017.
+[24] R. Brier and D. Bryant, “[On the Steiner Quadruple System with Ten Points](https://bica.the-ica.org/Volumes/91/Reprints/BICA2020-20-Reprint.pdf),” Bulletin of the Institute of Combinatorics and its Applications, vol. 91, pp. 115–127, 2021.
+
+[25] V. Iyer, A. Tal, and M. Whitmeyer, “[Junta Distance Approximation with Sub-Exponential Queries](https://doi.org/10.4230/LIPIcs.CCC.2021.24),” 36th Computational Complexity Conference (CCC 2021), vol. 200, pp. 24:1–24:38, 2021.
+
+[26] E. Demirović et al., “[MurTree: Optimal Decision Trees via Dynamic Programming and Search](https://www.jmlr.org/papers/v23/20-520.html),” Journal of Machine Learning Research, vol. 23, no. 26, pp. 1–47, 2022.
+
+[27] Y. Geifman and R. El-Yaniv, “[Selective Classification for Deep Neural Networks](https://proceedings.neurips.cc/paper/2017/hash/4a8423d5e91fda00bb7e46540e2b0cf1-Abstract.html),” Advances in Neural Information Processing Systems, vol. 30, 2017.
