@@ -118,6 +118,8 @@ def plans(verbose=False):
     child('js_evidence/audit.py',script=True,verbose=verbose)
     child('js_compat.score','--check-design',verbose=verbose)
     child('related_update/verify.py',script=True,verbose=verbose)
+    child('first_two/verify.py',script=True,verbose=verbose)
+    child('depth/design.py',script=True,verbose=verbose)
     child('independent/verify.py','--check',script=True,verbose=verbose)
     child('human/review.py','--check',script=True,verbose=verbose)
     child('option_review.review','--check',verbose=verbose)
