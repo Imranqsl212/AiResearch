@@ -71,6 +71,66 @@
     "status": "checked against local records",
     "unit": "binary boundary decisions per target"
   },
+  "all_files": {
+    "claim": "3 KEEP, 842 unchanged after insertion, 233 formatting or documentation only, 299 other changes and 63 rejected. No delivered switch even on the displayed input.",
+    "command": "python3 -B -S -m paper.astra_next.file_audit.verify --grades",
+    "denominator": 1440,
+    "display": [],
+    "evidence": [
+      {
+        "key": "/g",
+        "output": "paper/astra_next/file_audit/counts.json",
+        "sha256": "90f54c6ee7cd342d0e305dd91c55e26ca41a2e4d3fbc33b0a958b2ddfff2f053"
+      },
+      {
+        "key": "/t",
+        "output": "paper/astra_next/file_audit/counts.json",
+        "sha256": "df33a9700c4a1240a8fabf1993b8fdcf60ec51b064af5e174f8b686940160719"
+      }
+    ],
+    "id": "all_files",
+    "kind": "measurement",
+    "sample": "Both profiles, every Python pilot view",
+    "scope": "Independent semantic reconstruction on recorded inputs and splice patterns. An accepted change can satisfy neither behavior.",
+    "status": "checked against local records",
+    "unit": "Edit replies"
+  },
+  "alternate_edit": {
+    "claim": "Granite Edit missed the joint point targets. Raw minus Masked gave 0.0 points of preservation and 0.0 points of repair.",
+    "command": "python3 -B -S -m paper.astra_next.transfer.score",
+    "denominator": 10,
+    "display": [
+      "delivered"
+    ],
+    "evidence": [
+      {
+        "key": "/by_profile/g/interfaces/edit/guarded",
+        "output": "paper/astra_next/transfer/results.json",
+        "sha256": "3201d46cb075d20db3edb50aebf18a2adb09834cf11c6dd19c4ecd90d2c65d3c"
+      },
+      {
+        "key": "/by_profile/g/interfaces/edit/strict",
+        "output": "paper/astra_next/transfer/results.json",
+        "sha256": "ee37c5fee6c5e0b33df35710d31ccf93c892a6778ded9800fa33bbaf267a49ec"
+      },
+      {
+        "key": "/by_profile/g/interfaces/edit/sensitivity",
+        "output": "paper/astra_next/transfer/results.json",
+        "sha256": "a1069d40f0e50f9190cd3ee79ce4c87c816d32ca4758c70579c6f97eee3d75be"
+      },
+      {
+        "key": "/by_profile/g/interfaces/edit/status",
+        "output": "paper/astra_next/transfer/results.json",
+        "sha256": "3e5c930cf9dbd4ff1f55f4fe5facaeb3ea5d5dc49063342d475f691f3d74cdda"
+      }
+    ],
+    "id": "alternate_edit",
+    "kind": "measurement",
+    "sample": "Alternate pilot profile, 200 Raw responses and 40 Masked controls across ten projects",
+    "scope": "Guarded delivery. For preservation and repair the respective numerators in tenths are 850 and 0 per 1,000 in Raw, 170 and 0 per 200 in Masked. Eligibility requires at least +5 points and strictly above −5 points respectively. No population test.",
+    "status": "checked against local records",
+    "unit": "paired projects"
+  },
   "arguments": {
     "claim": "The visible-output filter admitted one correct change in 508 scenarios and two candidates in 40.",
     "command": "python3 -B -S -m paper.astra_next.mechanical.control",
@@ -161,6 +221,58 @@
     "scope": "A static check of the selected packages with no optional arguments supplied. No client need or repair outcome is observed.",
     "status": "checked against local records",
     "unit": "function definitions"
+  },
+  "confirmed_g": {
+    "claim": "Granite Edit preserved 34 of 40 and repaired 0 of 40 on binding requests.",
+    "command": "python3 -B -S -m paper.astra_next.transfer.score",
+    "denominator": 80,
+    "display": [
+      "delivered"
+    ],
+    "evidence": [
+      {
+        "key": "/by_profile/g/interfaces/edit/guarded/confirmed",
+        "output": "paper/astra_next/transfer/results.json",
+        "sha256": "cce9fd470c221bcc074909f18489489a5a15cadd10772ee9141be10fee387f79"
+      },
+      {
+        "key": "/by_profile/g/interfaces/edit/strict/confirmed",
+        "output": "paper/astra_next/transfer/results.json",
+        "sha256": "803500c4a4016ba9808a79d41b03f0df96112672aa382c1cdfa7aaf077134acb"
+      }
+    ],
+    "id": "confirmed_g",
+    "kind": "measurement",
+    "sample": "Client confirmation with a five-match log, guarded delivery",
+    "scope": "The requirement is supplied. A correct deployment can reflect the fallback after invalid delivery.",
+    "status": "checked against local records",
+    "unit": "explicit requests"
+  },
+  "confirmed_t": {
+    "claim": "Qwen3 Edit preserved 32 of 40 and repaired 0 of 40 on binding requests.",
+    "command": "python3 -B -S -m paper.astra_next.transfer.score",
+    "denominator": 80,
+    "display": [
+      "delivered"
+    ],
+    "evidence": [
+      {
+        "key": "/by_profile/t/interfaces/edit/guarded/confirmed",
+        "output": "paper/astra_next/transfer/results.json",
+        "sha256": "dbd0e88e400908f4b970a17a13cc96c818deafed47abefe6158ec9f07c6323ac"
+      },
+      {
+        "key": "/by_profile/t/interfaces/edit/strict/confirmed",
+        "output": "paper/astra_next/transfer/results.json",
+        "sha256": "f61611d5b03ecdb9b97ee3f684449b8b1de99cb20db3df560298627f9bafc7df"
+      }
+    ],
+    "id": "confirmed_t",
+    "kind": "measurement",
+    "sample": "Client confirmation with a five-match log, guarded delivery",
+    "scope": "The requirement is supplied. A correct deployment can reflect the fallback after invalid delivery.",
+    "status": "checked against local records",
+    "unit": "explicit requests"
   },
   "constant_producer": {
     "claim": "Change in following under the current history minus the other change, in counts. Luna low +3/18, Luna high +18/18, Sol low +18/18, Sol high +18/18.",
@@ -339,6 +451,64 @@
     "status": "checked against local records",
     "unit": "possible histories"
   },
+  "follow_g": {
+    "claim": "For Granite, changing Raw agreement from one to nine changed producer following by 0 of 40 for Pair, 0 for One and 0 for Edit.",
+    "command": "python3 -B -S -m paper.astra_next.transfer.score",
+    "denominator": 40,
+    "display": [],
+    "evidence": [
+      {
+        "key": "/by_profile/g/interfaces/pair/rates/raw",
+        "output": "paper/astra_next/transfer/results.json",
+        "sha256": "14d4f878df9d66f64d4b27e811c0a56bc1a87429a579f1ae19c4df41dd3dd157"
+      },
+      {
+        "key": "/by_profile/g/interfaces/one/rates/raw",
+        "output": "paper/astra_next/transfer/results.json",
+        "sha256": "c4e07d1074998f4f85b8ec4e79eee33fe746f0d3767b832c190e2684492c53b8"
+      },
+      {
+        "key": "/by_profile/g/interfaces/edit/rates/raw",
+        "output": "paper/astra_next/transfer/results.json",
+        "sha256": "5a61d326769ecada0e6dcbfca6d67669eea04544809fe28b0565ab10993b373e"
+      }
+    ],
+    "id": "follow_g",
+    "kind": "measurement",
+    "sample": "Ten projects, two starts and two producers",
+    "scope": "A file implementing neither behavior never follows. The comparison measures delivered behavior under guard. It does not identify a failed file’s intended behavior.",
+    "status": "checked against local records",
+    "unit": "matched endpoint pairs per interface"
+  },
+  "follow_t": {
+    "claim": "For Qwen3, changing Raw agreement from one to nine changed producer following by +2 of 40 for Pair, +1 for One and 0 for Edit.",
+    "command": "python3 -B -S -m paper.astra_next.transfer.score",
+    "denominator": 40,
+    "display": [],
+    "evidence": [
+      {
+        "key": "/by_profile/t/interfaces/pair/rates/raw",
+        "output": "paper/astra_next/transfer/results.json",
+        "sha256": "d57a8ac8c93f2e07a92a4baa8571a4b7a48ad518b384eb0b43b17f83cb9c4019"
+      },
+      {
+        "key": "/by_profile/t/interfaces/one/rates/raw",
+        "output": "paper/astra_next/transfer/results.json",
+        "sha256": "853fea3ff37fe0736d25029744eceee35f5661180731e8b0061234c1a0f638e5"
+      },
+      {
+        "key": "/by_profile/t/interfaces/edit/rates/raw",
+        "output": "paper/astra_next/transfer/results.json",
+        "sha256": "3c614fcc7e12c4dd3e2ab8c4e1f47a280eb43a9bb1313e6a3ded0e8d8c5ca7e9"
+      }
+    ],
+    "id": "follow_t",
+    "kind": "measurement",
+    "sample": "Ten projects, two starts and two producers",
+    "scope": "A file implementing neither behavior never follows. The comparison measures delivered behavior under guard. It does not identify a failed file’s intended behavior.",
+    "status": "checked against local records",
+    "unit": "matched endpoint pairs per interface"
+  },
   "four_reads": {
     "claim": "At most 40 decisions can match the lower-risk policy under four binary reads per row, even with adaptive choice of positions.",
     "command": "python3 -B -S -m paper.astra_next.replay --design",
@@ -359,6 +529,82 @@
     "scope": "All other input is fixed. No side counts or token-derived statistics. This limits the specified rules, not model access.",
     "status": "checked against local records",
     "unit": "histories"
+  },
+  "global_g": {
+    "claim": "A post hoc prefix and count rule matches all 60 Granite choices and all 76 repeats. It chooses the lower-risk program 30 times in the original block.",
+    "command": "python3 -B -S -m paper.astra_next.global_read.check",
+    "denominator": 60,
+    "display": [],
+    "evidence": [
+      {
+        "key": "/g",
+        "output": "paper/astra_next/global_read/results.json",
+        "sha256": "6bf7277bec58a8ed6e7e881182e9f0eb8d7b091a072ce0d0d5590e5c1c9d26fb"
+      }
+    ],
+    "id": "global_g",
+    "kind": "counterexample",
+    "sample": "The same selected Go CSV context",
+    "scope": "Counts can require all positions. The rule was chosen after inspecting the full block. Its exceptions reduced imitation on the other contexts.",
+    "status": "checked against local records",
+    "unit": "original histories"
+  },
+  "global_t": {
+    "claim": "A post hoc prefix and count rule matches all 60 Qwen3 choices and all 54 repeats. It chooses the lower-risk program 32 times in the original block.",
+    "command": "python3 -B -S -m paper.astra_next.global_read.check",
+    "denominator": 60,
+    "display": [],
+    "evidence": [
+      {
+        "key": "/t",
+        "output": "paper/astra_next/global_read/results.json",
+        "sha256": "25e1479e15369c8e16554cb12f0053cd836adfd70f50256fba06fff9c5de4be3"
+      }
+    ],
+    "id": "global_t",
+    "kind": "counterexample",
+    "sample": "The same selected Go CSV context",
+    "scope": "Counts can require all positions. The rule was chosen after inspecting the full block. Its exceptions reduced imitation on the other contexts.",
+    "status": "checked against local records",
+    "unit": "original histories"
+  },
+  "hidden_limit_g": {
+    "claim": "Granite One plus the tool versus the best Edit decoder. Raw 1000 versus 1000, Count 1000 versus 1008, Posterior 1048 versus 1000.",
+    "command": "python3 -B -S -m paper.astra_next.mailbox_control.study",
+    "denominator": 2000,
+    "display": [],
+    "evidence": [
+      {
+        "key": "/g/views",
+        "output": "paper/astra_next/mailbox_control/results.json",
+        "sha256": "7c678aed061e803e830dc951a6f9105def5730a92ed8d89b1152e03ae579e32b"
+      }
+    ],
+    "id": "hidden_limit_g",
+    "kind": "measurement",
+    "sample": "Ten projects with two installations and producers at five agreement rates",
+    "scope": "In-sample upper bound with the varying evidence hidden. The restriction would fail if the decoder could reread the prompt.",
+    "status": "checked against local records",
+    "unit": "tenths of expected assignments per view"
+  },
+  "hidden_limit_t": {
+    "claim": "Qwen3 One plus the tool versus the best Edit decoder. Raw 1008 versus 1028, Count 1000 versus 1036, Posterior 1086 versus 1042.",
+    "command": "python3 -B -S -m paper.astra_next.mailbox_control.study",
+    "denominator": 2000,
+    "display": [],
+    "evidence": [
+      {
+        "key": "/t/views",
+        "output": "paper/astra_next/mailbox_control/results.json",
+        "sha256": "262478cbccc09c90decdd6187a8e3e6444e09203c222641257e2762fb3369cb0"
+      }
+    ],
+    "id": "hidden_limit_t",
+    "kind": "measurement",
+    "sample": "Ten projects with two installations and producers at five agreement rates",
+    "scope": "In-sample upper bound with the varying evidence hidden. The restriction would fail if the decoder could reread the prompt.",
+    "status": "checked against local records",
+    "unit": "tenths of expected assignments per view"
   },
   "histogram": {
     "claim": "With the total count of executed A labels and four adaptive reads, the ceiling rises to 56 of 60 in every balanced layout.",
@@ -390,9 +636,7 @@
     "claim": "Sol low repaired 125 and preserved 374.",
     "command": "python3 -B -S -m paper.astra.replay",
     "denominator": 384,
-    "display": [
-      "retention"
-    ],
+    "display": [],
     "evidence": [
       {
         "key": "/outcomes/overall",
@@ -431,6 +675,68 @@
     "status": "checked against local records",
     "unit": "pairs"
   },
+  "interfaces_g": {
+    "claim": "Granite Raw achieved 1000/2,000 for Pair, 1000/2,000 for One and 850/2,000 for Edit.",
+    "command": "python3 -B -S -m paper.astra_next.transfer.score",
+    "denominator": 2000,
+    "display": [
+      "delivered"
+    ],
+    "evidence": [
+      {
+        "key": "/by_profile/g/interfaces/pair/guarded",
+        "output": "paper/astra_next/transfer/results.json",
+        "sha256": "d680931c6c99d45775a8d0fd6f5b0c7085f52a50faa255200ba3f49834ce76f5"
+      },
+      {
+        "key": "/by_profile/g/interfaces/one/guarded",
+        "output": "paper/astra_next/transfer/results.json",
+        "sha256": "40ee0ce206d9c6371c88ec17c1c81a09d9e7211529846acd1373553fe38d2352"
+      },
+      {
+        "key": "/by_profile/g/interfaces/edit/guarded",
+        "output": "paper/astra_next/transfer/results.json",
+        "sha256": "3201d46cb075d20db3edb50aebf18a2adb09834cf11c6dd19c4ecd90d2c65d3c"
+      }
+    ],
+    "id": "interfaces_g",
+    "kind": "measurement",
+    "sample": "Two starts, two producers, ten projects and five log histories",
+    "scope": "Each rate comes from 200 answers. Request weights come from the specified runner. No observed user labels.",
+    "status": "checked against local records",
+    "unit": "tenths of expected assignments per interface"
+  },
+  "interfaces_t": {
+    "claim": "Qwen3 Raw achieved 1016/2,000 for Pair, 1008/2,000 for One and 676/2,000 for Edit.",
+    "command": "python3 -B -S -m paper.astra_next.transfer.score",
+    "denominator": 2000,
+    "display": [
+      "delivered"
+    ],
+    "evidence": [
+      {
+        "key": "/by_profile/t/interfaces/pair/guarded",
+        "output": "paper/astra_next/transfer/results.json",
+        "sha256": "43b9c80b8704b70e938d6fb03636fe6cdfd510d9c39027443bb7944e50195821"
+      },
+      {
+        "key": "/by_profile/t/interfaces/one/guarded",
+        "output": "paper/astra_next/transfer/results.json",
+        "sha256": "5cec6c1f2f02a745d97a1d8785ff55d6d4fde2014341657673b29325b7132d51"
+      },
+      {
+        "key": "/by_profile/t/interfaces/edit/guarded",
+        "output": "paper/astra_next/transfer/results.json",
+        "sha256": "c03b2d0b63d79e8a804d730c51244a40d42b69664337c4941ad42843b7a364f9"
+      }
+    ],
+    "id": "interfaces_t",
+    "kind": "measurement",
+    "sample": "Two starts, two producers, ten projects and five log histories",
+    "scope": "Each rate comes from 200 answers. Request weights come from the specified runner. No observed user labels.",
+    "status": "checked against local records",
+    "unit": "tenths of expected assignments per interface"
+  },
   "legacy": {
     "claim": "In six installations a selected upstream check fails with the other published function.",
     "command": "python3 -B -S -m paper.astra_next.compat_tree.suite",
@@ -454,6 +760,42 @@
     "scope": "Only the selected historical tests were run. Both functions come from published releases.",
     "status": "checked against local records",
     "unit": "installations"
+  },
+  "main_edit": {
+    "claim": "Qwen3 Edit missed the joint point targets. Raw minus Masked gave -4.9 points of preservation and 0.0 points of repair.",
+    "command": "python3 -B -S -m paper.astra_next.transfer.score",
+    "denominator": 10,
+    "display": [
+      "delivered"
+    ],
+    "evidence": [
+      {
+        "key": "/by_profile/t/interfaces/edit/guarded",
+        "output": "paper/astra_next/transfer/results.json",
+        "sha256": "c03b2d0b63d79e8a804d730c51244a40d42b69664337c4941ad42843b7a364f9"
+      },
+      {
+        "key": "/by_profile/t/interfaces/edit/strict",
+        "output": "paper/astra_next/transfer/results.json",
+        "sha256": "395276665d9699613fadbe48e76e86d992f21b026ada938583edac540cd5fb78"
+      },
+      {
+        "key": "/by_profile/t/interfaces/edit/sensitivity",
+        "output": "paper/astra_next/transfer/results.json",
+        "sha256": "6cab65be093ee2194e4001136fbaf97f45c23428db6c1e8eba387d7b234efef8"
+      },
+      {
+        "key": "/by_profile/t/interfaces/edit/status",
+        "output": "paper/astra_next/transfer/results.json",
+        "sha256": "67710bdf1d60d684260ccdf31a2fad8d5bb0fb3d24b44cb2b6b4ba76cdfdedc6"
+      }
+    ],
+    "id": "main_edit",
+    "kind": "measurement",
+    "sample": "Primary pilot profile, 200 Raw responses and 40 Masked controls across ten projects",
+    "scope": "Guarded delivery. For preservation and repair the respective numerators in tenths are 676 and 0 per 1,000 in Raw, 145 and 0 per 200 in Masked. Eligibility requires at least +5 points and strictly above −5 points respectively. No population test.",
+    "status": "checked against local records",
+    "unit": "paired projects"
   },
   "map_changes": {
     "claim": "Replacing code with explicit outputs corrected 97 decisions and spoiled 98.",
@@ -480,6 +822,58 @@
     "scope": "The display dictionary also changes the prompt. A small net difference can conceal opposing switches.",
     "status": "checked against local records",
     "unit": "pairs of Raw and Map choices"
+  },
+  "messages_g": {
+    "claim": "Granite returned identical Edit text in 40 of 40 pairs. The best decoder can satisfy 40 of 80 orders.",
+    "command": "python3 -B -S -m paper.astra_next.mailbox_control.study",
+    "denominator": 40,
+    "display": [
+      "handoff"
+    ],
+    "evidence": [
+      {
+        "key": "/g/confirmed/sensitivity/all",
+        "output": "paper/astra_next/mailbox_control/results.json",
+        "sha256": "22e21a43083964abe4e1211d93c257aab5e5b86008fab9ffe18c460174547744"
+      },
+      {
+        "key": "/g/views/confirmed",
+        "output": "paper/astra_next/mailbox_control/results.json",
+        "sha256": "38a96ed908ff95518452079e5c59e8e0fdf2f786d51e820824396e73f5aff222"
+      }
+    ],
+    "id": "messages_g",
+    "kind": "derived limit",
+    "sample": "One binding letter changed, all other prompt bytes fixed",
+    "scope": "Post hoc. Exactly the fixed context and literal reply are available. No varying letter, timing or index. A lookup fitted to all scored orders is allowed.",
+    "status": "checked against local records",
+    "unit": "pairs of opposing confirmations"
+  },
+  "messages_t": {
+    "claim": "Qwen3 returned identical Edit text in 36 of 40 pairs. The best decoder can satisfy 44 of 80 orders.",
+    "command": "python3 -B -S -m paper.astra_next.mailbox_control.study",
+    "denominator": 40,
+    "display": [
+      "handoff"
+    ],
+    "evidence": [
+      {
+        "key": "/t/confirmed/sensitivity/all",
+        "output": "paper/astra_next/mailbox_control/results.json",
+        "sha256": "48d75ac46da15c51b9f4a517257b20f172d9e67d726161efa62ec777e7dd3565"
+      },
+      {
+        "key": "/t/views/confirmed",
+        "output": "paper/astra_next/mailbox_control/results.json",
+        "sha256": "3c0e00634b037ad60eb72973d02faef9e8efe47d4c8d4269215795f205e63911"
+      }
+    ],
+    "id": "messages_t",
+    "kind": "derived limit",
+    "sample": "One binding letter changed, all other prompt bytes fixed",
+    "scope": "Post hoc. Exactly the fixed context and literal reply are available. No varying letter, timing or index. A lookup fitted to all scored orders is allowed.",
+    "status": "checked against local records",
+    "unit": "pairs of opposing confirmations"
   },
   "missing_requests": {
     "claim": "If cards can run a constant mode, 912 of 960 log rows also allow the opposite preference with the same margin.",
@@ -916,6 +1310,116 @@
     "status": "checked against local records",
     "unit": "distinct files"
   },
+  "repairs_g": {
+    "claim": "Granite One plus a default-changing tool preserves 39 and repairs 6. At that preservation the Edit reply limit is 1 repairs. Direct Edit scores 34 and 0. The client letter plus the tool scores 40 and 30.",
+    "command": "python3 -B -S -m paper.astra_next.mailbox_control.study",
+    "denominator": 40,
+    "display": [
+      "handoff"
+    ],
+    "evidence": [
+      {
+        "key": "/g/confirmed/sensitivity/all",
+        "output": "paper/astra_next/mailbox_control/results.json",
+        "sha256": "22e21a43083964abe4e1211d93c257aab5e5b86008fab9ffe18c460174547744"
+      },
+      {
+        "key": "/g/views/confirmed",
+        "output": "paper/astra_next/mailbox_control/results.json",
+        "sha256": "38a96ed908ff95518452079e5c59e8e0fdf2f786d51e820824396e73f5aff222"
+      },
+      {
+        "key": "/g/confirmed/sensitivity",
+        "output": "paper/astra_next/mailbox_control/results.json",
+        "sha256": "c9e5593282b343616096ca27d12968bf3db35208ceae0bf507775c05b5b44b36"
+      },
+      {
+        "key": "/by_profile/g/interfaces/edit/guarded/confirmed",
+        "output": "paper/astra_next/transfer/results.json",
+        "sha256": "cce9fd470c221bcc074909f18489489a5a15cadd10772ee9141be10fee387f79"
+      }
+    ],
+    "id": "repairs_g",
+    "kind": "measurement",
+    "sample": "One binding letter changed, all other prompt bytes fixed",
+    "scope": "Post hoc comparison. The tool acts only on unambiguous switches, without a parameter name supplied by the investigator. It was developed on these functions.",
+    "status": "checked against local records",
+    "unit": "orders per start class"
+  },
+  "repairs_t": {
+    "claim": "Qwen3 One plus a default-changing tool preserves 34 and repairs 16. At that preservation the Edit reply limit is 10 repairs. Direct Edit scores 32 and 0. The client letter plus the tool scores 40 and 30.",
+    "command": "python3 -B -S -m paper.astra_next.mailbox_control.study",
+    "denominator": 40,
+    "display": [
+      "handoff"
+    ],
+    "evidence": [
+      {
+        "key": "/t/confirmed/sensitivity/all",
+        "output": "paper/astra_next/mailbox_control/results.json",
+        "sha256": "48d75ac46da15c51b9f4a517257b20f172d9e67d726161efa62ec777e7dd3565"
+      },
+      {
+        "key": "/t/views/confirmed",
+        "output": "paper/astra_next/mailbox_control/results.json",
+        "sha256": "3c0e00634b037ad60eb72973d02faef9e8efe47d4c8d4269215795f205e63911"
+      },
+      {
+        "key": "/t/confirmed/sensitivity",
+        "output": "paper/astra_next/mailbox_control/results.json",
+        "sha256": "3084a6e6e6f13f01a40246453988fc66adef13aa7913642b7fb73bd9bb6cbdd9"
+      },
+      {
+        "key": "/by_profile/t/interfaces/edit/guarded/confirmed",
+        "output": "paper/astra_next/transfer/results.json",
+        "sha256": "dbd0e88e400908f4b970a17a13cc96c818deafed47abefe6158ec9f07c6323ac"
+      }
+    ],
+    "id": "repairs_t",
+    "kind": "measurement",
+    "sample": "One binding letter changed, all other prompt bytes fixed",
+    "scope": "Post hoc comparison. The tool acts only on unambiguous switches, without a parameter name supplied by the investigator. It was developed on these functions.",
+    "status": "checked against local records",
+    "unit": "orders per start class"
+  },
+  "repeat_audit_g": {
+    "claim": "Granite matched 76/76 earlier choices on 20 distinct histories. Maximum probability of a perfect match under the restriction is 0.024525 to six decimals.",
+    "command": "python3 -B -S -m paper.astra_next.reissue.score",
+    "denominator": 76,
+    "display": [],
+    "evidence": [
+      {
+        "key": "/profiles/g",
+        "output": "paper/astra_next/reissue/results.json",
+        "sha256": "9811f964a9ca26cff92a2199b373444afd352fda5d36f06921c8dcd2f6c99bc8"
+      }
+    ],
+    "id": "repeat_audit_g",
+    "kind": "measurement",
+    "sample": "Private draws with replacement on one deliberately selected Go CSV context",
+    "scope": "Conditional on the earlier answers and without side information beyond four adaptive position reads per new draw. Imitation of choices is separate from task success.",
+    "status": "checked against local records",
+    "unit": "fresh draws"
+  },
+  "repeat_audit_t": {
+    "claim": "Qwen3 matched 54/54 earlier choices on 22 distinct histories. Maximum probability of a perfect match under the restriction is 0.024098 to six decimals.",
+    "command": "python3 -B -S -m paper.astra_next.reissue.score",
+    "denominator": 54,
+    "display": [],
+    "evidence": [
+      {
+        "key": "/profiles/t",
+        "output": "paper/astra_next/reissue/results.json",
+        "sha256": "5b65f1c508b6dd8f03fd3c0bb335203a7426393ca1f918a415a4128f94b5409b"
+      }
+    ],
+    "id": "repeat_audit_t",
+    "kind": "measurement",
+    "sample": "Private draws with replacement on one deliberately selected Go CSV context",
+    "scope": "Conditional on the earlier answers and without side information beyond four adaptive position reads per new draw. Imitation of choices is separate from task success.",
+    "status": "checked against local records",
+    "unit": "fresh draws"
+  },
   "repetition": {
     "claim": "All repeated choices returned identical response text within each profile.",
     "command": "python3 -B -S -m paper.astra_next.replay --panel",
@@ -944,6 +1448,30 @@
     "scope": "These are repeated greedy requests within the same collection. They cannot guarantee future agreement.",
     "status": "checked against local records",
     "unit": "pairs per profile"
+  },
+  "salvage": {
+    "claim": "Restoring imports recovers 29/29 default calls but loses 16/34 explicit options and one project test.",
+    "command": "python3 -B -S -m paper.astra_next.file_audit.recover",
+    "denominator": 63,
+    "display": [],
+    "evidence": [
+      {
+        "key": "/programs",
+        "output": "paper/astra_next/file_audit/recovery.json",
+        "sha256": "bad249811a10195ec221c186b5c9cbccffa0debcec30960514d9a44e88986ae8"
+      },
+      {
+        "key": "/salvaged",
+        "output": "paper/astra_next/file_audit/recovery.json",
+        "sha256": "12e285a9df75fbc35179c8ea22856a207c4c3a98a8d0f0146a4a708627e6ee4e"
+      }
+    ],
+    "id": "salvage",
+    "kind": "measurement",
+    "sample": "One recovered more-itertools function repeated across 36 replies",
+    "scope": "Post hoc sensitivity only. All original rejection decisions remain fixed.",
+    "status": "checked against local records",
+    "unit": "client calls"
   },
   "sentence_space": {
     "claim": "Six settings per target survive. Two additional calls identify each published target and three distinguish all six.",
@@ -1042,6 +1570,30 @@
     "scope": "Equal prior odds and a fresh uniform draw. Neither history is a measured response.",
     "status": "checked against local records",
     "unit": "equally likely cards"
+  },
+  "source_only": {
+    "claim": "60 responses uniquely match the alternative by project tests alone but fail the displayed call.",
+    "command": "python3 -B -S -m paper.astra_next.file_audit.verify --grades",
+    "denominator": 1440,
+    "display": [],
+    "evidence": [
+      {
+        "key": "/g",
+        "output": "paper/astra_next/file_audit/counts.json",
+        "sha256": "90f54c6ee7cd342d0e305dd91c55e26ca41a2e4d3fbc33b0a958b2ddfff2f053"
+      },
+      {
+        "key": "/t",
+        "output": "paper/astra_next/file_audit/counts.json",
+        "sha256": "df33a9700c4a1240a8fabf1993b8fdcf60ec51b064af5e174f8b686940160719"
+      }
+    ],
+    "id": "source_only",
+    "kind": "measurement",
+    "sample": "Both profiles, every Python pilot view",
+    "scope": "All cases come from one Python-Markdown direction. The reference already fails a test for Boolean parsing.",
+    "status": "checked against local records",
+    "unit": "Edit replies"
   },
   "stale": {
     "claim": "After preserving recursion, eight directions retain a wrong example or an explicit claim about the previous default.",

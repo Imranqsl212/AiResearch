@@ -4,14 +4,14 @@
 \usepackage[scaled=.95]{helvet}
 \usepackage{cite,balance,array}
 \usepackage[hidelinks]{hyperref}
-\hypersetup{pdfauthor={Anonymous authors},pdftitle={When Should a Model Put the Bug Back? Choosing Code from Execution Logs}}
+\hypersetup{pdfauthor={Anonymous authors},pdftitle={When Should a Model Put the Bug Back? Choosing and Editing Code from Execution Logs}}
 \interdisplaylinepenalty=2500
 \setlength{\emergencystretch}{1.2em}
 \begin{document}
 \markboth{Research manuscript, December 2026}{Execution history and code revision}
-\title{When Should a Model Put the Bug Back?\\ Choosing Code from Execution Logs}
+\title{When Should a Model Put the Bug Back?\\ Choosing and Editing Code from Execution Logs}
 \author{Anonymous authors}
-\IEEEtitleabstractindextext{\begin{abstract}A program can report a run truthfully and still point to the wrong requirement. We study when a coding assistant should follow the output of a program selected by a fallible runner. In 3,072 historical choices on four Python interfaces, the displayed result changed in 110 of 128 endpoint comparisons per configuration. Rematching on installation and display retained 76 sets. Changing the executing runner's history moved choices by 98.7 to 100 percentage points more than changing an unrelated history in three configurations. The fourth contrast was negative 1.3 points. A rule using three columns and a display dictionary reproduced a 100-point contrast. We construct a harder test with a sharp bound for rules reading four positions. Three different local models agreed with the lower-risk choice in 480, 487 and 482 of 960 decisions. On one model, replacing code with known outputs corrected 97 decisions and spoiled 98. These experiments show how to separate recognizing a program's behavior from deciding whether a customer needs it.\end{abstract}
+\IEEEtitleabstractindextext{\begin{abstract}A program can report a run truthfully and still point to the wrong requirement. We study how the procedure that selected the run affects choosing and editing code. In 3,072 historical choices, changing the runner's record usually changed the displayed value too. After rematching, three configurations still showed large shifts in choice. A rule using three columns and a display dictionary could reproduce them. We derive a sharp limit for rules that inspect four positions and test new histories on three local models. In a separate pilot on ten Python projects, neither of two models repaired any faulty start with or without the active history. Even when the client specified which behavior to implement, the models delivered zero repairs in 40 change requests each. Reversing the requirement left their exact replies unchanged in 36 and 40 of 40 pairs. Consequently, even a perfect implementer reading only the reply and fixed context could satisfy at most 44 and 40 of 80 orders. Asking for a mode separately and applying a tested tool satisfied 50 and 45. We show how to distinguish an uninformative answer from a failure to implement it.\end{abstract}
 \begin{IEEEkeywords}Program repair, test oracles, code generation, empirical software engineering\end{IEEEkeywords}}
 \maketitle
 \IEEEdisplaynontitleabstractindextext
@@ -31,7 +31,7 @@ In both histories the same input, installed program and display reach the assist
 \caption{The same sorter and the same true display. Each history lists one use of each card by the active runner. A dark square is a match to the request above it. Only two letters change places. The preferred program reverses under equal prior odds, a fresh uniform draw and equal costs. This is a constructed illustration.}\label{fig:decision}
 \end{figure*}
 
-We ask three questions. How much of a change in choosing the producer survives when the display is held fixed? Which shortcuts could generate that pattern? How can we tell whether choosing a behavior results in a sound change to a function?
+We ask three questions. How much does the history change choices once the display stays fixed? Which shortcuts could reproduce that pattern? Does revealing the history protect working code while preserving the ability to repair it?
 
 \section{What a run tells us}
 
@@ -63,7 +63,7 @@ A question costing $c$ receives a timely answer with probability $a$. Denote the
 
 \begin{equation}L_{\rm ask}=c+(1-a)R_{\rm silent}+aR_{\rm reply}.\label{eq:query}\end{equation}
 
-With an immediate fallback of risk $R$ and a perfect answer followed by guaranteed implementation, ask if $c<aR$. With a fixed fallback to KEEP, use the keep risk on silence even when a switch would have been cheaper. An authoritative answer can settle what to implement while leaving execution risk intact.
+If silence leaves the best direct risk $R$ unchanged and a perfect reply guarantees correct deployment, ask if $c<aR$. With a fixed fallback to KEEP, use the keep risk on silence even when a switch would have been cheaper. An authoritative answer can settle what to implement while leaving execution risk intact.
 
 \section{What previous comparisons resolve}
 
@@ -77,7 +77,7 @@ Gao et al. vary execution evidence from fixed starts. Their 14B experiment found
 
 Clarification already has a decision-theoretic treatment \cite{dong26}. Code studies test generated programs after clarification \cite{fang26clarify}, vary how a question describes the draft \cite{haque2026one} and train under interaction budgets \cite{rajput2026pareto}. We fix the question. A client can specify the requested behavior exactly. By preparing the same change order for use under different decisions, we can measure what an answer is worth when implementation itself can fail.
 
-Our contributions are three comparisons. We recover which historical contrasts held the output fixed (Table~\ref{tab:pairings}). We construct a fixed-display experiment with a provable limit for rules that inspect only part of a record (Table~\ref{tab:access}) and test it on three local models (Table~\ref{tab:observed}). We then link the decision to the behavior of a delivered function, testing the delivery format (Table~\ref{tab:screen}), the strength of the tests (Fig.~\ref{fig:faults}) and the cost of seeking clarification.
+We first reconstruct which historical comparisons held the displayed result fixed (Table~\ref{tab:pairings}). We then design histories with a sharp limit on what a rule can infer from four individual positions (Table~\ref{tab:access}) and measure decisions on those histories (Table~\ref{tab:observed}). Finally, we follow the same software requirements through choice and implementation (Table~\ref{tab:delivered}). Opposite orders that elicit identical replies give a bound on what even a perfect downstream implementer could recover from the replies (Fig.~\ref{fig:handoff}).
 
 \section{Study design}
 
@@ -134,7 +134,7 @@ The earlier strict one-file pilot encountered a delivery problem. We first teste
 
 A valid file response is KEEP or an entire replacement. The constrained delivery carries text inside a JSON string. The other asks for a single Markdown code block. These change both instructions and decoder constraints. The distinction matters because formatting instructions alone can affect performance \cite{tam2024speak,lee2026format}. A positive control requires at least 14 of 16 valid responses, six of eight preservations and six of eight repairs. We evaluate all assignments and retain failure cases.
 
-The three profiles are locally served Qwen2.5-Coder 1.5B, Granite 4.0 Micro and Qwen3 4B Instruct 2507. We record exact model manifests and fixed sampling options. Each receives a single fresh user message without access to the scoring metadata, storage or other conversations. Identical prefixes may share cached computation. The runs use one active model at a time. We made local commitments to rosters, scorers and stop rules before each collection. They have no public registration.
+We served three local profiles through Ollama 0.35.0 with pinned model manifests. They were Qwen2.5-Coder 1.5B (Coder), Granite 4.0 Micro (Granite) and Qwen3 4B Instruct 2507 (Qwen3). With temperature zero and seed 20261215, selections allow 32 output tokens. File responses allow 384 tokens in development and 1,152 in the Python pilot. Each call receives one user message without scoring metadata, storage or other conversations. Identical prefixes may share cached computation. One model runs at a time. We locked rosters, scorers and stopping rules locally before each collection. We have no public registration.
 
 \subsection{A prospective comparison with a fixed display}
 
@@ -158,7 +158,7 @@ Nine of the 97 calling tests are documentation examples visible in two projects.
 
 On each of the ten projects we cross two installations with two producers. Pair shows two functions and asks for a mode. One shows only the installation and asks for a mode. Edit uses the same text as One up to its final instruction. It requires KEEP or an independently written replacement of the installed function. The model sees project paths, the excerpt and a distinguishing call. The target function is given. A submitted change must keep the calling convention and use the available dependencies.
 
-Each context receives 18 presentations per interface. Raw pairs requests and executions with one, four, five, six or nine agreements. Count adds the tally. Posterior also supplies the implied request probabilities. Masked hides only the active executions and occurs once. We integrate that answer over the same balanced mixture, which gives equal weight to both requirements. Two binding client confirmations at five matches test whether an explicit request can be implemented.
+We rotate profiles within a common random order of projects, with each going first on five projects, and shuffle contexts, interface blocks and presentations. Each context receives 18 presentations per interface. Raw pairs requests and executions with one, four, five, six or nine agreements. Count adds the tally. Posterior also supplies the implied request probabilities. Masked hides only the active executions and occurs once. We integrate that answer over the same balanced mixture, which gives equal weight to both requirements. Two binding client confirmations at five matches test whether an explicit request can be implemented.
 
 A selected program has the corresponding reference behavior. For an edit, let $K_i$ and $R_i$ indicate passing the joint tests for the installed and alternative modes. Their diagnostic results differ, so at most one can pass. A file can fail both. Under guarded delivery an invalid response retains the installation. Once admitted, an edit that fails tests stays a failure. A strict comparison denies credit to invalid responses. We average over the unobserved request under the stated runner rule,
 
@@ -166,7 +166,7 @@ A selected program has the corresponding reference behavior. For an edit, let $K
 
 Dividing the two weighted sums separately by total working and faulty mass gives preservation and repair. Each denominator is 100 expected starts in Raw (200 calls) and 20 in Masked (40 calls). Each confirmation has a known target. No sampled client labels enter these endpoints.
 
-Before collection we chose guarded Edit on Qwen3 as the primary exploratory comparison. A useful Raw gain over Masked would preserve at least five additional working starts per hundred while losing strictly fewer than five repairs per hundred. We also check a 2.5-point repair margin. These are design choices. The ten projects support paired descriptions and deletion checks. They cannot establish population noninferiority.
+Before collection we selected guarded Edit on Qwen3 for the primary exploratory comparison. A useful point estimate would preserve at least five additional working starts per hundred with Raw compared with Masked while losing strictly fewer than five repairs per hundred. We also check a 2.5-point repair margin. These are design choices. We expected a smaller one-to-nine change in producer following in Edit than in Pair. We retain every assignment including malformed responses. We weight projects equally and examine equal owner weights and owner deletions. Nine owners cannot establish population noninferiority here.
 
 \section{When the displayed value changes}
 
@@ -236,13 +236,7 @@ Sol high & 124 & 2 & 2 & 0 & 4 & 3.94 \\
 \end{tabular*}
 \end{table}
 
-Fig.~\ref{fig:retention} shows why both start classes matter. Sol low preserved 142 more working starts than Luna low and repaired 49 fewer faulty ones among 384 opportunities of each kind. Always retaining the installed program yields zero repairs. The majority policy made 494 correct choices out of 768, compared with 499 for Sol low. A check reconstructed the producer from the displayed input and output for every historical assignment. No separate historical question established whether the models recognized it.
-
-\begin{figure*}[!tb]
-\centering
-\includegraphics[width=\linewidth]{figures/retention.pdf}
-\caption{V2 behavior on 384 faulty and 384 working starts per row. A correct selection installs a supplied program. Copy selects the producer. Invert selects its opposite. Majority follows the producer above five matches, inverts below five and keeps on a tie.}\label{fig:retention}
-\end{figure*}
+The two start classes can move in opposite directions. Sol low preserved 142 more working starts than Luna low and repaired 49 fewer faulty ones among 384 opportunities of each kind. Always retaining the installed program yields zero repairs. The majority policy made 494 correct choices out of 768, compared with 499 for Sol low. A check reconstructed the producer from the displayed input and output for every historical assignment. No separate historical question established whether the models recognized it.
 
 \section{Which shortcuts survive?}
 
@@ -311,7 +305,44 @@ Pair each four-match row with its six-match complement. A constant choice gets o
 
 \textbf{Swapping two letters.} A secondary analysis defined during collection before inspecting answers compares 800 pairs differing only by a transposition of two execution letters. In 172 pairs the ends and the counts of each adjacent letter pair also stay fixed. Among these, Coder, Granite and Qwen3 reversed in the preferred direction 0, 3 and 1 times, with no reverse losses. The pairs share endpoints. Among all maximum selections of 152 endpoint-disjoint pairs, the gains are 0, 1 to 2 and 1. These are comparisons on existing histories. Model, task, signal strength and delivery all differ from V2.
 
-\section{Can we measure a working edit?}
+\subsection{Testing a restriction on what can be read}
+
+After seeing the choices, we selected the context in each profile hardest for a four-position reader to imitate. Both Granite and Qwen3 gave a Go CSV context. A constant per context fits Coder. We fixed a new test before drawing fresh messages. Allow the reader to know all earlier responses and to adapt to earlier trials. For the current draw it can query up to four individual agreement bits adaptively. Give it no other information about the history drawn.
+
+We found sets of 21 and 30 histories on which every such tree must disagree with at least one and two of the original choices respectively. Sample privately and uniformly with replacement. Even conditional on a run of matches, the miss probability on the next independent draw is at least $1/21$ or $2/30$. Granite matched 76/76 and Qwen3 54/54. The respective probabilities of perfect repetition under the restriction are at most $(20/21)^{76}$ and $(14/15)^{54}$. Their sum is below 0.049. This test concerns imitation of earlier choices. Only 20 and 22 distinct histories recurred.
+
+\textbf{A counterexample.} Count the more frequent letter in the active execution row. For Granite answer B when the first four letters are B and the count is at least seven. Otherwise answer A. For Qwen3 answer A when the first letter is B and the count at least nine. Otherwise answer B. These rules fit all 60 original choices apiece and every repeat. They choose the lower-risk action only 30 and 32 times in the original 60. We fitted the rules after the fact. They use a global count outside the restriction and read no code.
+
+\section{Does the history help when the edit must work?}
+
+\subsection{What the pilot found}
+
+The primary comparison missed its target (Table~\ref{tab:delivered}). Qwen3 preserved 67.6\% with Raw and 72.5\% with Masked, a loss of 4.9 points. Granite preserved 85\% in both. Neither repaired any faulty start in either view. The repair difference clears both numerical loss margins only because both arms are at zero. Always keeping would preserve every working start and repair just as many faults.
+
+\begin{table*}[!tb]
+\centering
+\caption{Outcomes on ten projects. P and R give percent preserved and repaired per 20 expected starts of each type for Masked and per 100 for Raw. Gains are Raw minus Masked in points. E is expected percent correct over 200 replies for each evidence format. Post gives both request probabilities. Told gives successes out of 40 binding requests per start type. All rows include delivery failures under the guard.}\label{tab:delivered}
+\footnotesize\setlength{\tabcolsep}{2.1pt}\renewcommand{\arraystretch}{1.13}
+\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}llrrrrrrrrrrr@{}}
+\toprule
+\textbf{Model} & \textbf{Reply} & \textbf{Mask P} & \textbf{Mask R} & \textbf{Raw P} & \textbf{Raw R} & \textbf{P gain} & \textbf{R gain} & \textbf{Raw E} & \textbf{Count E} & \textbf{Post E} & \textbf{Told P} & \textbf{Told R} \\
+\midrule
+Qwen3 & Pair & 82.5 & 17.5 & 84.8 & 16.8 & +2.3 & \ensuremath{-}0.7 & 50.80 & 49.80 & 56.20 & 36 & 23 \\
+Qwen3 & One & 80.0 & 20.0 & 77.4 & 23.4 & \ensuremath{-}2.6 & +3.4 & 50.40 & 49.50 & 56.20 & 34 & 22 \\
+Qwen3 & Edit & 72.5 & 0.0 & 67.6 & 0.0 & \ensuremath{-}4.9 & 0.0 & 33.80 & 38.75 & 36.20 & 32 & 0 \\
+\midrule
+Granite & Pair & 95.0 & 5.0 & 95.0 & 5.0 & 0.0 & 0.0 & 50.00 & 50.00 & 53.10 & 39 & 5 \\
+Granite & One & 90.0 & 10.0 & 90.0 & 10.0 & 0.0 & 0.0 & 50.00 & 50.00 & 53.40 & 39 & 9 \\
+Granite & Edit & 85.0 & 0.0 & 85.0 & 0.0 & 0.0 & 0.0 & 42.50 & 42.50 & 42.50 & 34 & 0 \\
+\bottomrule
+\end{tabular*}
+\end{table*}
+
+\textbf{One project accounts for the entire difference.} In Python-Markdown the guard rejected two of four Masked submissions and retained the installation. Among 20 Raw submissions it rejected just one. Its working probability was 0.1. All admitted replacements on that project failed both behaviors. Thus fallback alone preserved 1 of 2 expected working starts with Masked and 0.1 of 10 with Raw. The 49-point gap there becomes 4.9 across ten projects and 5.44 with equal owner weights. Omitting that project removes the difference. Strict preservation for Qwen3 is 67.5\% in both views.
+
+\textbf{Following the display.} As Raw agreements rose from one to nine, Qwen3 selected the producer in 20 then 22 of 40 contexts with Pair and 19 then 20 with One. Edit delivered it in 13 then 13. This meets the attenuation prediction by two decisions. Granite showed no change in any interface, which counts against it. No model showed a net change from four to six. This small menu response leaves little to lose in editing. The large historical contrast arose under other tasks and configurations.
+
+\textbf{Explicit requests.} Of 40 orders to change, Qwen3 selected the requested mode 23 times in Pair and 22 times in One. Granite did so five and nine times. Neither delivered a repair in Edit. Across all evidence formats, all 1,440 Edit responses parsed. Three said KEEP. The splice rule rejected 63. Of the other 1,374, 842 reproduced the installed excerpt after insertion. Another 233 changed bytes while keeping the executable syntax after excluding documentation. The other 299 failed both contracts. No delivered edit produced the alternative even on the displayed call.
 
 \subsection{File format can determine the outcome}
 
@@ -334,7 +365,7 @@ Words & Fenced & 0/8 & 7/8 & 6/8 \\
 \end{tabular*}
 \end{table}
 
-A failed explicit-request control makes failure on hidden requests ambiguous. We retain Coder as a diagnostic. Granite passed the words control with a fenced file but fell one short of the six-repair threshold with a letter. Qwen3 passed both. We reserve the selected common file interface for the matched editing pilot.
+Qwen3 cleared the six-repair threshold under both fenced instructions. Granite fell one short with a letter. We retained both and used this common interface. The development successes show that delivery was possible on shorter tasks. Their failure to carry over makes it difficult to attribute the upstream result to interpreting histories.
 
 \subsection{What a default change requires}
 
@@ -344,6 +375,22 @@ Without the parameter name, a tool tried each Boolean or base change and require
 
 To measure the scope of this control, we held out the ten function names. Across the same packages we found 861 other top-level definitions after excluding private-looking names and paths and overload declarations. With only required positional arguments supplied, the tool offered one edit for 60 functions and several for 19. Even among the 125 definitions with Boolean defaults, it supported only 79. These counts measure where the tool can propose a change. We do not know which changes a client would want.
 
+\subsection{How much of the request reaches the implementer?}
+
+After observing the zero repairs, we asked whether a better parser, veto or rewrite could rescue these answers. Start with the 40 pairs of client confirmations. Within each pair only one character changes. One order asks for the installed behavior. The other asks for its opposite. The entire Edit reply, including formatting and any rejected text, was identical in 36 pairs for Qwen3 and all 40 for Granite. In nine and one of those pairs respectively, replacing the confirmation by a question mark elicited a different reply. Thus sensitivity to the presence of an order can coexist with complete insensitivity to its content within a pair.
+
+Suppose a downstream implementer sees the reply and the fixed part of each prompt. It has no other access to the varying character, call order or metadata. Allow a separate lookup per context, trained even on these scored replies, and perfect implementation. With $c$ identical pairs out of $n$, it can satisfy at most $2n-c$ orders. Each identical pair permits one success and each distinct pair two. The bound is sharp by assigning both distinct replies correctly. Requiring at least $k$ preservations leaves at most $\min(n,2n-c-k)$ repairs. Randomizing cannot improve the expected total.
+
+\begin{figure*}[!tb]
+\centering
+\includegraphics[width=\linewidth]{figures/handoff.pdf}
+\caption{Binding client requests on ten Python projects. Each pair differs in one letter. Squares show deployed Edit outcomes. An implementer with only that reply and the common prompt cannot cross the diagonal, even with perfect implementation. Circles use the separate One choice and a default-changing tool. Triangles use the client letter directly with that tool. Coordinates give preservation and repair counts. Post hoc comparison.}\label{fig:handoff}
+\end{figure*}
+
+For comparison, we used the actual One choice to request a switch and applied the tool only where exactly one default change qualified. Neither the designated parameter nor the client letter went to the tool. Qwen3 with the tool preserved 34 and repaired 16. Granite preserved 39 and repaired six. At those preservation counts, even the ideal implementer given Edit replies could repair at most ten and one respectively (Fig.~\ref{fig:handoff}). The total advantage survives removing any one owner. Sending the binding letter directly to the same tool does better still. It preserves 40 and repairs 30.
+
+For a hidden request, group histories within each context and view by exact reply. Hide the varying evidence from the implementer. In each group the larger of the two target masses is attainable by lookup and is an upper bound. With Posterior, One plus the tool succeeds in expectation on 54.3\% and 52.4\% of 200 assignments, above the respective Edit reply bounds of 52.1\% and 50\%. With Raw the comparison reverses for Qwen3 (50.4\% versus 51.4\%) and ties for Granite (50\%). The bound applies to the observed replies. An incidental space can make two texts distinguishable. A controller with the original evidence can ignore the replies altogether.
+
 \subsection{When a third release fits the example}
 
 In the Pydantic case the display for \texttt{XMLParser} reads \texttt{xml\_parser}. Among our two versions it identifies 2.6.4. We later installed the function from 2.8.0 into both pilot revisions. It produced the same display and passed all 71 selected project tests, including the 35 calling it. Its digit rule still made it disagree with 2.6.4 on 11 of the 37 client calls. It also failed 14 calls for 2.5.3. In the later 2.8.1 test file, one of 24 direct cases detects the difference from 2.8.0.
@@ -351,6 +398,8 @@ In the Pydantic case the display for \texttt{XMLParser} reads \texttt{xml\_parse
 Adding that third behavior can reverse the recommendation. Assume equal priors and a runner that honors a request with probability 0.4 and otherwise chooses uniformly among the remaining behaviors. With two behaviors the display favors 2.5.3 by 0.6 to 0.4. With three the probabilities in release order are 0.30, 0.35 and 0.35. It is worth checking which programs could have run before counting how often a runner complied.
 
 \subsection{When the project and client tests disagree}
+
+In Python-Markdown the upstream criterion alone identifies the alternative in 60 model responses. All 60 raise an exception on the displayed string \texttt{"None"}. The alternative reference already fails an upstream test for Boolean parsing. An edit that fails the same test can still be compatible with that reference by our rule. Conversely, 36 rejected responses in more-itertools repeat one partial import. If we retain the original imports and take just the function, it implements the opposite default on 29 of 29 calls. It also reverses the meaning of a flag, failing 16 of 34 explicit calls and the selected project test. We ran this recovery separately and kept the original grades.
 
 For an additional control, we inserted each of two published functions into both releases of Django, packaging, Rich and tabulate. We chose short text transformations with unchanged parameter shapes. The other published body failed a selected project test in six of eight installations. Of 42 revision and test pairs, 38 called the function and nine distinguished the implementations. In Rich the only calling test in each release rejects the other version. Preserving every old test would reject the intended migration. Excusing that failure leaves no calling test in this selection. We therefore also checked 37 inputs per project. All 296 typed returns matched expectations, with the two releases differing on 90 of the 148 inputs.
 
@@ -366,13 +415,13 @@ PROBE uses variants that survive the original suite to design tests for generate
 
 On the single visible call 93 of 100 survived. Even the combined requirements left 21 across nine functions. Both Pydantic references turn \texttt{phase2go} into \texttt{phase\_2go}. Inserting a separator between the digit and the next letter produces \texttt{phase\_2\_go} and passes the original checks on both versions. The selected upstream tests did add value. They caught loss of decimal integer precision in Jinja and counting bytes in a slug length check that the input suites missed.
 
-We constructed another 68 disjoint calls. Both references produced the predicted values on all 136 runs. Thirteen of those inputs suffice to expose the 21 surviving faults. This minimal subset was chosen to catch them. Its performance on those faults supplies no estimate of the error rate in model submissions. The primary tests stay fixed. A sensitivity analysis can add the thirteen and then the entire pool without giving previously rejected edits a second chance.
+We constructed another 68 disjoint calls. Both references produced the predicted values on all 136 runs. Thirteen of those inputs suffice to expose the 21 surviving faults. This minimal subset was chosen to catch them. We also added the full set to the accepted pilot files for their respective functions. All 502 Qwen3 and 576 Granite responses that passed a full contract under strict grading still passed. Many repeat the original code. This check gives no population error rate.
 
 For two release changes we counted compatible rules. Minimizing total input length for sequence coverage has a precedent in finite-state testing \cite{chander2011test}. Allow Pydantic to insert an underscore between letters or digits using their character classes and the class that follows. Three classes for each neighbor and five for the lookahead give 45 binary choices. Even with source tests, 12 remain free. Two new names totaling 24 characters cover those 12, including two that require distinct endings. Click's 37 direct calls leave six ways to stop and truncate help text within a second family. All six pass the required source tests in both versions. Identifying each published rule takes two more calls. Distinguishing all six takes three. The supplement gives the families, lower bounds and executable alternatives. Other programs can still pass.
 
 \section{Implications and limits}
 
-The first practical question is whether an example is binding. If the user supplied an expected result, evaluate it as part of the requirement. If a tool simply displayed a run, record who chose the program and by what procedure. A reliable execution alone gives no calibrated value for $q$. A question about the intended mode can resolve what a second copy of the same output leaves open. Clarification benchmarks and selective prediction already distinguish asking or withholding a decision from acting directly \cite{fang26clarify,geifman17}. A deployment study also needs to charge the costs of delay and of a failed implementation.
+The first practical question is whether the example is binding. Keep a client's explicit instruction available to the tool that applies the change. If the only evidence is an execution trace, record how the program was selected. A truthful display alone gives no calibrated value for $q$. To evaluate a handoff between systems, reverse the requested behavior with everything else held fixed. Check whether the downstream system can distinguish the resulting messages before crediting it with the ability to act. Clarification and selective prediction already separate asking or withholding from acting \cite{fang26clarify,geifman17}. A deployment study also needs to charge for delay and failed implementation.
 
 \textbf{Internal validity.} In the historical study, selection after screening, reused examples, changing producers and separate time blocks all narrow the interpretation. The same-display comparison addresses one of those problems. Dropping any single interface or the largest original configuration contrast still leaves positive original contrasts for at least two settings on every retained interface. Dropping all retrospective analyses removes the large same-display comparison. The small initial panel remains.
 
@@ -384,7 +433,7 @@ The first practical question is whether an example is binding. If the user suppl
 
 \section{Conclusion}
 
-The history of a true execution changed selection sharply in three historical configurations and hardly at all in the fourth after rematching. Reading any three columns plus a display dictionary sufficed for the large endpoint contrast. Before crediting an agent with a useful repair, hold the display fixed, test a history where limited evidence can fail, and check separately what the delivered change repairs and what it breaks.
+A runner's history can justify opposite decisions on the same truthful display. Large changes in menu choices survived historical rematching but could be reproduced using three positions and a dictionary. In the ten-project pilot the history failed to protect working starts and both editors repaired zero faults. Even opposite client orders often produced identical files. Preserving the order itself, testing the change and accounting for working starts each address a different failure.
 
 \section{Data availability}
 

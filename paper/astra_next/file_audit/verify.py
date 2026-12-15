@@ -304,7 +304,7 @@ def integration(u, s, source):
     return dict(passes=passes, module=row['module'], status='ok', failed_tests=len(failed(row))), key
 
 
-def audit():
+def audit(details_out=None):
     assert len(cases) == 10 and controls.keys().isdisjoint(receipts['tests'])
     assert len(pins) == len(trees) == 12
     for pin in pins:
@@ -378,6 +378,9 @@ def audit():
                 counts['stay_mass'] += w * (side == s)
                 counts['change_mass'] += (10-w) * (side == 1-s)
         assert opportunities == {1: 280, -1: 280, 0: 160}
+        if details_out is not None:
+            details_out[model] = dict(kinds=kinds, same_before_splice=raw_same, by_project=projects,
+                                      denied=denied, outcomes=scores)
         print(model, dict(sorted(kinds.items())), 'raw same', raw_same, 'denied block counts', sorted(denied.values()))
         print('delivered joint matches by project', dict(sorted(projects.items())))
         fields = 'start switch neither stay_hit change_hit tie_valid stay_mass change_mass'.split()
@@ -393,8 +396,16 @@ def audit():
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--grades', action='store_true', help='Also compare derived edit records with grades at the end')
+    parser.add_argument('--write', action='store_true', help='Write the independent counts once')
     args = parser.parse_args()
-    derived = audit()
+    counts = {}
+    derived = audit(counts)
+    target = Path(__file__).with_name('counts.json')
+    body = (j(counts)+'\n').encode()
+    if args.write:
+        with target.open('xb') as f:
+            f.write(body)
+    assert target.read_bytes() == body, 'unexpected edit totals'
     if args.grades:
         saved = load('transfer/grades.json.gz')['profiles']
         grades = {(m, row['trial_id']): row for m, rows in saved.items() for row in rows if row['mode'] == 'edit'}

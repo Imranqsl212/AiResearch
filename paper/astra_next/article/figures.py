@@ -54,6 +54,10 @@ class Figure:
         self.c.setLineWidth(thickness)
         self.c.line(x,self.h-y,u,self.h-v)
 
+    @staticmethod
+    def text_width(text,size,bold=False):
+        return pdfmetrics.stringWidth(text,"Bold" if bold else "Text",size)
+
     def text(self,x,y,s,size=9,color=INK,bold=False,align="left",*,limit=None):
         font = "Bold" if bold else "Text"
         string = str(s)
@@ -242,6 +246,10 @@ def build():
     decision()
     effects()
     retention()
+    from .pilot import draw
+    draw(Figure('delivery',WIDTH,233),json.loads((ROOT/'transfer/results.json').read_bytes()))
+    from .handoff import draw as paired
+    paired(Figure('handoff',WIDTH,228),json.loads((ROOT/'mailbox_control/results.json').read_bytes()))
     faults()
 
 

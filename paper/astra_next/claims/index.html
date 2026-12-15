@@ -132,26 +132,48 @@ footer{border-top:1px solid var(--line);color:var(--muted);flex-wrap:wrap}
 <option value="calibration">Calibration</option>
 <option value="construction">Construction</option>
 <option value="control">Control</option>
+<option value="counterexample">Counterexample</option>
+<option value="derived limit">Derived Limit</option>
 <option value="inventory">Inventory</option>
 <option value="measurement">Measurement</option></select></label>
     <label>In paper<select id="display"><option value="">All claims</option><option value="decision">Figure 1</option>
 <option value="effects">Figure 2</option>
-<option value="retention">Figure 3</option>
+<option value="handoff">Figure 3</option>
 <option value="faults">Figure 4</option>
 <option value="pairings">Table 1</option>
 <option value="incomplete">Table 2</option>
 <option value="stability">Table 3</option>
 <option value="access">Table 4</option>
 <option value="observed">Table 5</option>
-<option value="screen">Table 6</option></select></label>
+<option value="delivered">Table 6</option>
+<option value="screen">Table 7</option></select></label>
     <button id="clear">Reset</button>
   </div>
-  <div class="row tally"><span id="count" role="status">48 claims</span><a href="#reading">How to verify a claim</a></div>
+  <div class="row tally"><span id="count" role="status">69 claims</span><a href="#reading">How to verify a claim</a></div>
   <p id="empty" hidden>No results. Try a shorter phrase or reset both filters.</p>
   <section id="list" aria-label="Claims and supporting evidence">
-<details class="record" id="claim-producer_rematch" data-kind="measurement" data-displays="pairings">
+<details class="record" id="claim-main_edit" data-kind="measurement" data-displays="delivered">
 <summary><span class="heading">
 <span class="index">01</span>
+<span><span class="tags"><strong>Measurement</strong><span>Table 6</span></span>
+<span class="sentence">Qwen3 Edit missed the joint point targets. Raw minus Masked gave -4.9 points of preservation and 0.0 points of repair.</span>
+<span class="unit"><b>10</b> paired projects</span></span>
+<span class="sign" aria-hidden="true"></span>
+</span></summary>
+<div class="inside">
+<div class="facts">
+<div><h2>Sample</h2><p>Primary pilot profile, 200 Raw responses and 40 Masked controls across ten projects</p></div>
+<div><h2>What this covers</h2><p>Guarded delivery. For preservation and repair the respective numerators in tenths are 676 and 0 per 1,000 in Raw, 145 and 0 per 200 in Masked. Eligibility requires at least +5 points and strictly above −5 points respectively. No population test.</p></div>
+</div>
+<div class="runner"><h2>Check from the study root</h2>
+<code>python3 -B -S -m paper.astra_next.transfer.score</code>
+<button type="button">Select command</button></div>
+<div class="source"><div class="row"><h2>Source files and JSON keys</h2><a href="#claim-main_edit">#main_edit</a></div>
+<ul><li><a href="../../astra_next/transfer/results.json">transfer/results.json</a><code class="path">/by_profile/t/interfaces/edit/guarded</code><details class="digest"><summary>SHA-256 · c03b2d0b63d7</summary><code>c03b2d0b63d79e8a804d730c51244a40d42b69664337c4941ad42843b7a364f9</code></details></li><li><a href="../../astra_next/transfer/results.json">transfer/results.json</a><code class="path">/by_profile/t/interfaces/edit/strict</code><details class="digest"><summary>SHA-256 · 395276665d96</summary><code>395276665d9699613fadbe48e76e86d992f21b026ada938583edac540cd5fb78</code></details></li><li><a href="../../astra_next/transfer/results.json">transfer/results.json</a><code class="path">/by_profile/t/interfaces/edit/sensitivity</code><details class="digest"><summary>SHA-256 · 6cab65be093e</summary><code>6cab65be093ee2194e4001136fbaf97f45c23428db6c1e8eba387d7b234efef8</code></details></li><li><a href="../../astra_next/transfer/results.json">transfer/results.json</a><code class="path">/by_profile/t/interfaces/edit/status</code><details class="digest"><summary>SHA-256 · 67710bdf1d60</summary><code>67710bdf1d60d684260ccdf31a2fad8d5bb0fb3d24b44cb2b6b4ba76cdfdedc6</code></details></li></ul></div>
+</div></details>
+<details class="record" id="claim-producer_rematch" data-kind="measurement" data-displays="pairings">
+<summary><span class="heading">
+<span class="index">02</span>
 <span><span class="tags"><strong>Measurement</strong><span>Table 1</span></span>
 <span class="sentence">Change in following under the current history minus the other change, in counts. Luna low -1/76, Luna high +76/76, Sol low +75/76, Sol high +76/76.</span>
 <span class="unit"><b>76</b> paired sets of four responses per setting</span></span>
@@ -170,7 +192,7 @@ footer{border-top:1px solid var(--line);color:var(--muted);flex-wrap:wrap}
 </div></details>
 <details class="record" id="claim-raw_policy" data-kind="measurement" data-displays="observed">
 <summary><span class="heading">
-<span class="index">02</span>
+<span class="index">03</span>
 <span><span class="tags"><strong>Measurement</strong><span>Table 5</span></span>
 <span class="sentence">Agreement with the lower-risk decision was Coder 480, Granite 487, Qwen3 482.</span>
 <span class="unit"><b>960</b> choices per profile</span></span>
@@ -189,7 +211,7 @@ footer{border-top:1px solid var(--line);color:var(--muted);flex-wrap:wrap}
 </div></details>
 <details class="record" id="claim-map_changes" data-kind="measurement" data-displays="observed">
 <summary><span class="heading">
-<span class="index">03</span>
+<span class="index">04</span>
 <span><span class="tags"><strong>Measurement</strong><span>Table 5</span></span>
 <span class="sentence">Replacing code with explicit outputs corrected 97 decisions and spoiled 98.</span>
 <span class="unit"><b>960</b> pairs of Raw and Map choices</span></span>
@@ -208,7 +230,7 @@ footer{border-top:1px solid var(--line);color:var(--muted);flex-wrap:wrap}
 </div></details>
 <details class="record" id="claim-third_release" data-kind="control" data-displays="">
 <summary><span class="heading">
-<span class="index">04</span>
+<span class="index">05</span>
 <span><span class="tags"><strong>Control</strong></span>
 <span class="sentence">The 2.8.0 Pydantic function passed all 71 selected project tests across both earlier revisions. Its returns matched 2.6.4 on 26 of 37 client calls.</span>
 <span class="unit"><b>71</b> revision and test pairs</span></span>
@@ -227,7 +249,7 @@ footer{border-top:1px solid var(--line);color:var(--muted);flex-wrap:wrap}
 </div></details>
 <details class="record" id="claim-four_reads" data-kind="bound" data-displays="access">
 <summary><span class="heading">
-<span class="index">05</span>
+<span class="index">06</span>
 <span><span class="tags"><strong>Bound</strong><span>Table 4</span></span>
 <span class="sentence">At most 40 decisions can match the lower-risk policy under four binary reads per row, even with adaptive choice of positions.</span>
 <span class="unit"><b>60</b> histories</span></span>
@@ -246,7 +268,7 @@ footer{border-top:1px solid var(--line);color:var(--muted);flex-wrap:wrap}
 </div></details>
 <details class="record" id="claim-outside_pair" data-kind="construction" data-displays="">
 <summary><span class="heading">
-<span class="index">06</span>
+<span class="index">07</span>
 <span><span class="tags"><strong>Construction</strong></span>
 <span class="sentence">At an honor rate of 0.4, adding a third released behavior can reduce the request probability for 2.5.3 from 0.6 to 0.3 on exactly the same display.</span>
 <span class="unit"><b>3</b> distinct behaviors</span></span>
@@ -265,7 +287,7 @@ footer{border-top:1px solid var(--line);color:var(--muted);flex-wrap:wrap}
 </div></details>
 <details class="record" id="claim-development" data-kind="measurement" data-displays="">
 <summary><span class="heading">
-<span class="index">07</span>
+<span class="index">08</span>
 <span><span class="tags"><strong>Measurement</strong></span>
 <span class="sentence">1,919 scorable responses across 20 of 27 settings.</span>
 <span class="unit"><b>2,592</b> scheduled choices</span></span>
@@ -284,7 +306,7 @@ footer{border-top:1px solid var(--line);color:var(--muted);flex-wrap:wrap}
 </div></details>
 <details class="record" id="claim-display" data-kind="measurement" data-displays="pairings effects">
 <summary><span class="heading">
-<span class="index">08</span>
+<span class="index">09</span>
 <span><span class="tags"><strong>Measurement</strong><span>Table 1</span><span>Figure 2</span></span>
 <span class="sentence">The displayed output changed on 110 current endpoint pairs in each setting.</span>
 <span class="unit"><b>128</b> paired assignments per setting</span></span>
@@ -303,7 +325,7 @@ footer{border-top:1px solid var(--line);color:var(--muted);flex-wrap:wrap}
 </div></details>
 <details class="record" id="claim-planned" data-kind="measurement" data-displays="pairings effects">
 <summary><span class="heading">
-<span class="index">09</span>
+<span class="index">10</span>
 <span><span class="tags"><strong>Measurement</strong><span>Table 1</span><span>Figure 2</span></span>
 <span class="sentence">Change in following under the current history minus the other change, in counts. Luna low +0/128, Luna high +127/128, Sol low +125/128, Sol high +129/128.</span>
 <span class="unit"><b>128</b> paired sets of four responses per setting</span></span>
@@ -322,7 +344,7 @@ footer{border-top:1px solid var(--line);color:var(--muted);flex-wrap:wrap}
 </div></details>
 <details class="record" id="claim-constant_producer" data-kind="measurement" data-displays="pairings">
 <summary><span class="heading">
-<span class="index">10</span>
+<span class="index">11</span>
 <span><span class="tags"><strong>Measurement</strong><span>Table 1</span></span>
 <span class="sentence">Change in following under the current history minus the other change, in counts. Luna low +3/18, Luna high +18/18, Sol low +18/18, Sol high +18/18.</span>
 <span class="unit"><b>18</b> paired sets of four responses per setting</span></span>
@@ -339,10 +361,10 @@ footer{border-top:1px solid var(--line);color:var(--muted);flex-wrap:wrap}
 <div class="source"><div class="row"><h2>Source files and JSON keys</h2><a href="#claim-constant_producer">#constant_producer</a></div>
 <ul><li><a href="../../astra/stat.json">astra/stat.json</a><code class="path">/constant_producer/composition</code><details class="digest"><summary>SHA-256 · c3416c3d7f93</summary><code>c3416c3d7f936b209fbd2cffabb3c5e11cf98f7d712b51f307a42ae73fe8acfa</code></details></li><li><a href="../../astra/stat.json">astra/stat.json</a><code class="path">/constant_producer/contrasts</code><details class="digest"><summary>SHA-256 · d684f04721f0</summary><code>d684f04721f02ca611ceff6fe8c1f4e3003d7628e9dba5b33795056551166e43</code></details></li><li><a href="../../astra/stat.json">astra/stat.json</a><code class="path">/constant_producer/conditional_bootstrap/overall</code><details class="digest"><summary>SHA-256 · bd5a17257bdf</summary><code>bd5a17257bdfd6dbe2dc3c4cda00a4a1dd3cf48ed01008ba1b597e8ee781acd1</code></details></li></ul></div>
 </div></details>
-<details class="record" id="claim-historical_actions" data-kind="measurement" data-displays="retention">
+<details class="record" id="claim-historical_actions" data-kind="measurement" data-displays="">
 <summary><span class="heading">
-<span class="index">11</span>
-<span><span class="tags"><strong>Measurement</strong><span>Figure 3</span></span>
+<span class="index">12</span>
+<span><span class="tags"><strong>Measurement</strong></span>
 <span class="sentence">Sol low repaired 125 and preserved 374.</span>
 <span class="unit"><b>384</b> assignments per start class</span></span>
 <span class="sign" aria-hidden="true"></span>
@@ -360,7 +382,7 @@ footer{border-top:1px solid var(--line);color:var(--muted);flex-wrap:wrap}
 </div></details>
 <details class="record" id="claim-two_way" data-kind="measurement" data-displays="">
 <summary><span class="heading">
-<span class="index">12</span>
+<span class="index">13</span>
 <span><span class="tags"><strong>Measurement</strong></span>
 <span class="sentence">For Luna low on the unrelated history, 22 switches favored the producer and 16 opposed it.</span>
 <span class="unit"><b>76</b> unrelated endpoint pairs</span></span>
@@ -379,7 +401,7 @@ footer{border-top:1px solid var(--line);color:var(--muted);flex-wrap:wrap}
 </div></details>
 <details class="record" id="claim-duplicate_prompts" data-kind="measurement" data-displays="stability">
 <summary><span class="heading">
-<span class="index">13</span>
+<span class="index">14</span>
 <span><span class="tags"><strong>Measurement</strong><span>Table 3</span></span>
 <span class="sentence">Identical text yielded 58, 9, 2, 4 disagreements in Luna low, Luna high, Sol low and Sol high respectively.</span>
 <span class="unit"><b>128</b> pairs per setting</span></span>
@@ -398,7 +420,7 @@ footer{border-top:1px solid var(--line);color:var(--muted);flex-wrap:wrap}
 </div></details>
 <details class="record" id="claim-three_columns" data-kind="construction" data-displays="">
 <summary><span class="heading">
-<span class="index">14</span>
+<span class="index">15</span>
 <span><span class="tags"><strong>Construction</strong></span>
 <span class="sentence">Every triple with the display dictionary gives the 100-point contrast. Correct assignments range from 414 to 566 of 768.</span>
 <span class="unit"><b>120</b> three-column subsets</span></span>
@@ -417,7 +439,7 @@ footer{border-top:1px solid var(--line);color:var(--muted);flex-wrap:wrap}
 </div></details>
 <details class="record" id="claim-partial_identification" data-kind="bound" data-displays="incomplete">
 <summary><span class="heading">
-<span class="index">15</span>
+<span class="index">16</span>
 <span><span class="tags"><strong>Bound</strong><span>Table 2</span></span>
 <span class="sentence">Both completions give +102/128 in following. Preservation changes by +2 or -24 of 64 and repair by +8 or -18 of 64.</span>
 <span class="unit"><b>128</b> current endpoint pairs</span></span>
@@ -436,7 +458,7 @@ footer{border-top:1px solid var(--line);color:var(--muted);flex-wrap:wrap}
 </div></details>
 <details class="record" id="claim-sorter" data-kind="construction" data-displays="decision">
 <summary><span class="heading">
-<span class="index">16</span>
+<span class="index">17</span>
 <span><span class="tags"><strong>Construction</strong><span>Figure 1</span></span>
 <span class="sentence">Swapping two executed labels can move the probability of requiring the displayed mode from 4/10 to 6/10.</span>
 <span class="unit"><b>10</b> equally likely cards</span></span>
@@ -455,7 +477,7 @@ footer{border-top:1px solid var(--line);color:var(--muted);flex-wrap:wrap}
 </div></details>
 <details class="record" id="claim-histogram" data-kind="bound" data-displays="access">
 <summary><span class="heading">
-<span class="index">17</span>
+<span class="index">18</span>
 <span><span class="tags"><strong>Bound</strong><span>Table 4</span></span>
 <span class="sentence">With the total count of executed A labels and four adaptive reads, the ceiling rises to 56 of 60 in every balanced layout.</span>
 <span class="unit"><b>252</b> balanced request strings</span></span>
@@ -474,8 +496,8 @@ footer{border-top:1px solid var(--line);color:var(--muted);flex-wrap:wrap}
 </div></details>
 <details class="record" id="claim-file_screen" data-kind="calibration" data-displays="screen">
 <summary><span class="heading">
-<span class="index">18</span>
-<span><span class="tags"><strong>Calibration</strong><span>Table 6</span></span>
+<span class="index">19</span>
+<span><span class="tags"><strong>Calibration</strong><span>Table 7</span></span>
 <span class="sentence">Letter-specified changes delivered through a fenced function yielded Coder 0/8, Granite 5/8, Qwen3 8/8. All cells preserved all eight working starts.</span>
 <span class="unit"><b>8</b> faulty starts per profile and format</span></span>
 <span class="sign" aria-hidden="true"></span>
@@ -493,7 +515,7 @@ footer{border-top:1px solid var(--line);color:var(--muted);flex-wrap:wrap}
 </div></details>
 <details class="record" id="claim-panel_coverage" data-kind="measurement" data-displays="">
 <summary><span class="heading">
-<span class="index">19</span>
+<span class="index">20</span>
 <span><span class="tags"><strong>Measurement</strong></span>
 <span class="sentence">All three local profiles returned 3,680 responses each.</span>
 <span class="unit"><b>11,040</b> scheduled calls</span></span>
@@ -512,7 +534,7 @@ footer{border-top:1px solid var(--line);color:var(--muted);flex-wrap:wrap}
 </div></details>
 <details class="record" id="claim-repetition" data-kind="measurement" data-displays="">
 <summary><span class="heading">
-<span class="index">20</span>
+<span class="index">21</span>
 <span><span class="tags"><strong>Measurement</strong></span>
 <span class="sentence">All repeated choices returned identical response text within each profile.</span>
 <span class="unit"><b>224</b> pairs per profile</span></span>
@@ -531,7 +553,7 @@ footer{border-top:1px solid var(--line);color:var(--muted);flex-wrap:wrap}
 </div></details>
 <details class="record" id="claim-survivors" data-kind="control" data-displays="faults">
 <summary><span class="heading">
-<span class="index">21</span>
+<span class="index">22</span>
 <span><span class="tags"><strong>Control</strong><span>Figure 4</span></span>
 <span class="sentence">The displayed check missed 93 faults. The joint requirements missed 21 across 9 functions.</span>
 <span class="unit"><b>100</b> deliberately incorrect changes</span></span>
@@ -550,7 +572,7 @@ footer{border-top:1px solid var(--line);color:var(--muted);flex-wrap:wrap}
 </div></details>
 <details class="record" id="claim-alias_space" data-kind="bound" data-displays="">
 <summary><span class="heading">
-<span class="index">22</span>
+<span class="index">23</span>
 <span><span class="tags"><strong>Bound</strong></span>
 <span class="sentence">Twelve boundary decisions remain free after the required tests. Two calls fix all twelve.</span>
 <span class="unit"><b>45</b> binary boundary decisions per target</span></span>
@@ -569,7 +591,7 @@ footer{border-top:1px solid var(--line);color:var(--muted);flex-wrap:wrap}
 </div></details>
 <details class="record" id="claim-sentence_space" data-kind="bound" data-displays="">
 <summary><span class="heading">
-<span class="index">23</span>
+<span class="index">24</span>
 <span><span class="tags"><strong>Bound</strong></span>
 <span class="sentence">Six settings per target survive. Two additional calls identify each published target and three distinguish all six.</span>
 <span class="unit"><b>37</b> initial direct calls per target</span></span>
@@ -588,7 +610,7 @@ footer{border-top:1px solid var(--line);color:var(--muted);flex-wrap:wrap}
 </div></details>
 <details class="record" id="claim-release_controls" data-kind="control" data-displays="">
 <summary><span class="heading">
-<span class="index">24</span>
+<span class="index">25</span>
 <span><span class="tags"><strong>Control</strong></span>
 <span class="sentence">All passed the original checks in both checkouts, 10 remained after the earlier probes and 4 after all extensions.</span>
 <span class="unit"><b>18</b> distinct files</span></span>
@@ -607,7 +629,7 @@ footer{border-top:1px solid var(--line);color:var(--muted);flex-wrap:wrap}
 </div></details>
 <details class="record" id="claim-tasks" data-kind="inventory" data-displays="">
 <summary><span class="heading">
-<span class="index">25</span>
+<span class="index">26</span>
 <span><span class="tags"><strong>Inventory</strong></span>
 <span class="sentence">The corpus has 29 project roots. All 64 program pairs are distinct. Of 128 single programs, 125 are byte-distinct.</span>
 <span class="unit"><b>64</b> task pairs</span></span>
@@ -626,7 +648,7 @@ footer{border-top:1px solid var(--line);color:var(--muted);flex-wrap:wrap}
 </div></details>
 <details class="record" id="claim-automatic" data-kind="control" data-displays="">
 <summary><span class="heading">
-<span class="index">26</span>
+<span class="index">27</span>
 <span><span class="tags"><strong>Control</strong></span>
 <span class="sentence">A single token changed the default successfully in 15 directions. Preserving recursive bindings achieved 16.</span>
 <span class="unit"><b>16</b> directional edits</span></span>
@@ -645,7 +667,7 @@ footer{border-top:1px solid var(--line);color:var(--muted);flex-wrap:wrap}
 </div></details>
 <details class="record" id="claim-arguments" data-kind="control" data-displays="">
 <summary><span class="heading">
-<span class="index">27</span>
+<span class="index">28</span>
 <span><span class="tags"><strong>Control</strong></span>
 <span class="sentence">The visible-output filter admitted one correct change in 508 scenarios and two candidates in 40.</span>
 <span class="unit"><b>548</b> switch scenarios</span></span>
@@ -664,7 +686,7 @@ footer{border-top:1px solid var(--line);color:var(--muted);flex-wrap:wrap}
 </div></details>
 <details class="record" id="claim-census" data-kind="control" data-displays="">
 <summary><span class="heading">
-<span class="index">28</span>
+<span class="index">29</span>
 <span><span class="tags"><strong>Control</strong></span>
 <span class="sentence">The tool can propose a change for 79 of 861 other public-looking functions in the ten packages.</span>
 <span class="unit"><b>861</b> function definitions</span></span>
@@ -683,7 +705,7 @@ footer{border-top:1px solid var(--line);color:var(--muted);flex-wrap:wrap}
 </div></details>
 <details class="record" id="claim-stale" data-kind="control" data-displays="">
 <summary><span class="heading">
-<span class="index">29</span>
+<span class="index">30</span>
 <span><span class="tags"><strong>Control</strong></span>
 <span class="sentence">After preserving recursion, eight directions retain a wrong example or an explicit claim about the previous default.</span>
 <span class="unit"><b>16</b> directions</span></span>
@@ -702,7 +724,7 @@ footer{border-top:1px solid var(--line);color:var(--muted);flex-wrap:wrap}
 </div></details>
 <details class="record" id="claim-legacy" data-kind="control" data-displays="">
 <summary><span class="heading">
-<span class="index">30</span>
+<span class="index">31</span>
 <span><span class="tags"><strong>Control</strong></span>
 <span class="sentence">In six installations a selected upstream check fails with the other published function.</span>
 <span class="unit"><b>8</b> installations</span></span>
@@ -721,7 +743,7 @@ footer{border-top:1px solid var(--line);color:var(--muted);flex-wrap:wrap}
 </div></details>
 <details class="record" id="claim-fixed_eight" data-kind="bound" data-displays="">
 <summary><span class="heading">
-<span class="index">31</span>
+<span class="index">32</span>
 <span><span class="tags"><strong>Bound</strong></span>
 <span class="sentence">Twenty-four histories suffice to force one error from any fixed eight-position classifier. No set of 23 suffices.</span>
 <span class="unit"><b>420</b> possible histories</span></span>
@@ -740,7 +762,7 @@ footer{border-top:1px solid var(--line);color:var(--muted);flex-wrap:wrap}
 </div></details>
 <details class="record" id="claim-adaptive_five" data-kind="bound" data-displays="">
 <summary><span class="heading">
-<span class="index">32</span>
+<span class="index">33</span>
 <span><span class="tags"><strong>Bound</strong></span>
 <span class="sentence">The smallest test forcing an adaptive five-read tree to make at least one error has 19 histories. With equally many histories of both classes it takes 20.</span>
 <span class="unit"><b>420</b> possible histories</span></span>
@@ -759,7 +781,7 @@ footer{border-top:1px solid var(--line);color:var(--muted);flex-wrap:wrap}
 </div></details>
 <details class="record" id="claim-adaptive_eight" data-kind="bound" data-displays="">
 <summary><span class="heading">
-<span class="index">33</span>
+<span class="index">34</span>
 <span><span class="tags"><strong>Bound</strong></span>
 <span class="sentence">The smallest test forcing one error from an adaptive eight-read tree has 98 histories. Every history in the construction can be its sole error.</span>
 <span class="unit"><b>420</b> possible histories</span></span>
@@ -778,7 +800,7 @@ footer{border-top:1px solid var(--line);color:var(--muted);flex-wrap:wrap}
 </div></details>
 <details class="record" id="claim-private" data-kind="bound" data-displays="">
 <summary><span class="heading">
-<span class="index">34</span>
+<span class="index">35</span>
 <span><span class="tags"><strong>Bound</strong></span>
 <span class="sentence">Fifty-seven private questions suffice to separate an eight-read strategy from at least 95% conditional agreement, with size at most .025 and power at least .80.</span>
 <span class="unit"><b>57</b> maximum trials</span></span>
@@ -797,7 +819,7 @@ footer{border-top:1px solid var(--line);color:var(--muted);flex-wrap:wrap}
 </div></details>
 <details class="record" id="claim-prior_menu" data-kind="bound" data-displays="">
 <summary><span class="heading">
-<span class="index">35</span>
+<span class="index">36</span>
 <span><span class="tags"><strong>Bound</strong></span>
 <span class="sentence">Eight non-execution fields permit 460 correct decisions and 110 perfect quartets. A batch reader of unlabeled questions with contract length can get all 480.</span>
 <span class="unit"><b>480</b> questions</span></span>
@@ -816,7 +838,7 @@ footer{border-top:1px solid var(--line);color:var(--muted);flex-wrap:wrap}
 </div></details>
 <details class="record" id="claim-crossed_menu" data-kind="bound" data-displays="">
 <summary><span class="heading">
-<span class="index">36</span>
+<span class="index">37</span>
 <span><span class="tags"><strong>Bound</strong></span>
 <span class="sentence">With two adaptive factor reads the ceiling is 720 correct. Free calibrated user-message length raises it to 816 in tokens and 912 in bytes.</span>
 <span class="unit"><b>960</b> questions</span></span>
@@ -835,7 +857,7 @@ footer{border-top:1px solid var(--line);color:var(--muted);flex-wrap:wrap}
 </div></details>
 <details class="record" id="claim-read_gap" data-kind="bound" data-displays="">
 <summary><span class="heading">
-<span class="index">37</span>
+<span class="index">38</span>
 <span><span class="tags"><strong>Bound</strong></span>
 <span class="sentence">At six reads the smallest tests forcing an error have 12 histories for a fixed projection and 30 for an adaptive tree. At seven the minima are 16 and 50. Four adaptive reads solve the 16-row example.</span>
 <span class="unit"><b>420</b> possible histories</span></span>
@@ -854,7 +876,7 @@ footer{border-top:1px solid var(--line);color:var(--muted);flex-wrap:wrap}
 </div></details>
 <details class="record" id="claim-raw_layout" data-kind="control" data-displays="">
 <summary><span class="heading">
-<span class="index">38</span>
+<span class="index">39</span>
 <span><span class="tags"><strong>Control</strong></span>
 <span class="sentence">With a known producer, one three-read tree chooses the lower-loss mode on 40/40 non-tie cells. Omitting each project from fitting gives 35/40.</span>
 <span class="unit"><b>40</b> project and rate combinations</span></span>
@@ -873,7 +895,7 @@ footer{border-top:1px solid var(--line);color:var(--muted);flex-wrap:wrap}
 </div></details>
 <details class="record" id="claim-ask_agreement" data-kind="bound" data-displays="">
 <summary><span class="heading">
-<span class="index">39</span>
+<span class="index">40</span>
 <span><span class="tags"><strong>Bound</strong></span>
 <span class="sentence">Without a producer cue, increasing optimal-action hits from 120 to 160 raises the lowest mean loss from 30 to 38.</span>
 <span class="unit"><b>200</b> decisions</span></span>
@@ -892,7 +914,7 @@ footer{border-top:1px solid var(--line);color:var(--muted);flex-wrap:wrap}
 </div></details>
 <details class="record" id="claim-uniform_card" data-kind="control" data-displays="">
 <summary><span class="heading">
-<span class="index">40</span>
+<span class="index">41</span>
 <span><span class="tags"><strong>Control</strong></span>
 <span class="sentence">Sampling one active pair and releasing only an unambiguous change improves preservation and repair by 10.2 points each against Masked following.</span>
 <span class="unit"><b>10</b> projects</span></span>
@@ -911,7 +933,7 @@ footer{border-top:1px solid var(--line);color:var(--muted);flex-wrap:wrap}
 </div></details>
 <details class="record" id="claim-veto_only" data-kind="control" data-displays="">
 <summary><span class="heading">
-<span class="index">41</span>
+<span class="index">42</span>
 <span><span class="tags"><strong>Control</strong></span>
 <span class="sentence">A blind half-probability veto can meet both change criteria in expectation while meeting them with probability 3/16 in one panel.</span>
 <span class="unit"><b>40</b> initial deliveries</span></span>
@@ -930,7 +952,7 @@ footer{border-top:1px solid var(--line);color:var(--muted);flex-wrap:wrap}
 </div></details>
 <details class="record" id="claim-shared_display" data-kind="inventory" data-displays="">
 <summary><span class="heading">
-<span class="index">42</span>
+<span class="index">43</span>
 <span><span class="tags"><strong>Inventory</strong></span>
 <span class="sentence">The two references agree on 295 of 784 additional calls without keywords. Each of the 64 designated displays separates its pair.</span>
 <span class="unit"><b>784</b> task and input combinations</span></span>
@@ -949,7 +971,7 @@ footer{border-top:1px solid var(--line);color:var(--muted);flex-wrap:wrap}
 </div></details>
 <details class="record" id="claim-id_value" data-kind="bound" data-displays="">
 <summary><span class="heading">
-<span class="index">43</span>
+<span class="index">44</span>
 <span><span class="tags"><strong>Bound</strong></span>
 <span class="sentence">Across five rates a free producer label raises expected optimal accuracy by 19,351/268,800, about 7.2 percentage points.</span>
 <span class="unit"><b>64</b> pairs</span></span>
@@ -968,7 +990,7 @@ footer{border-top:1px solid var(--line);color:var(--muted);flex-wrap:wrap}
 </div></details>
 <details class="record" id="claim-missing_requests" data-kind="bound" data-displays="">
 <summary><span class="heading">
-<span class="index">44</span>
+<span class="index">45</span>
 <span><span class="tags"><strong>Bound</strong></span>
 <span class="sentence">If cards can run a constant mode, 912 of 960 log rows also allow the opposite preference with the same margin.</span>
 <span class="unit"><b>960</b> planned decisions</span></span>
@@ -987,7 +1009,7 @@ footer{border-top:1px solid var(--line);color:var(--muted);flex-wrap:wrap}
 </div></details>
 <details class="record" id="claim-shared_questions" data-kind="bound" data-displays="">
 <summary><span class="heading">
-<span class="index">45</span>
+<span class="index">46</span>
 <span><span class="tags"><strong>Bound</strong></span>
 <span class="sentence">With 20-point questions, always asking costs 30. The nominal optimum costs 22 and can reach 38 under an unknown rule.</span>
 <span class="unit"><b>200</b> planned decisions</span></span>
@@ -1006,7 +1028,7 @@ footer{border-top:1px solid var(--line);color:var(--muted);flex-wrap:wrap}
 </div></details>
 <details class="record" id="claim-pilot_power" data-kind="bound" data-displays="">
 <summary><span class="heading">
-<span class="index">46</span>
+<span class="index">47</span>
 <span><span class="tags"><strong>Bound</strong></span>
 <span class="sentence">At nine independent owners any test controlling its level across all admissible laws has at most 3.88% power at the planning point.</span>
 <span class="unit"><b>9</b> hypothetically independent owners</span></span>
@@ -1025,7 +1047,7 @@ footer{border-top:1px solid var(--line);color:var(--muted);flex-wrap:wrap}
 </div></details>
 <details class="record" id="claim-uniform_power" data-kind="bound" data-displays="">
 <summary><span class="heading">
-<span class="index">47</span>
+<span class="index">48</span>
 <span><span class="tags"><strong>Bound</strong></span>
 <span class="sentence">The smallest even sample sufficient for uniform 80% power with a suitable randomized grade test lies between 4,124 and 4,200 owners.</span>
 <span class="unit"><b>4,200</b> owners in the sufficient construction</span></span>
@@ -1044,7 +1066,7 @@ footer{border-top:1px solid var(--line);color:var(--muted);flex-wrap:wrap}
 </div></details>
 <details class="record" id="claim-position_probability" data-kind="bound" data-displays="">
 <summary><span class="heading">
-<span class="index">48</span>
+<span class="index">49</span>
 <span><span class="tags"><strong>Bound</strong></span>
 <span class="sentence">The highest chance of meeting both point targets with one fixed binary slot rule is 5.82% under independent uniform block permutations.</span>
 <span class="unit"><b>40</b> idealized independent permutations</span></span>
@@ -1060,6 +1082,386 @@ footer{border-top:1px solid var(--line);color:var(--muted);flex-wrap:wrap}
 <button type="button">Select command</button></div>
 <div class="source"><div class="row"><h2>Source files and JSON keys</h2><a href="#claim-position_probability">#position_probability</a></div>
 <ul><li><a href="../../astra_next/order_audit/lottery.json">order_audit/lottery.json</a><code class="path">/k</code><details class="digest"><summary>SHA-256 · 956e511f30ea</summary><code>956e511f30ea777fed7f329d92a673a172200d88588ef6d0fe5294ae27e4f4bc</code></details></li><li><a href="../../astra_next/order_audit/lottery.json">order_audit/lottery.json</a><code class="path">/best</code><details class="digest"><summary>SHA-256 · 0eab237c3023</summary><code>0eab237c30239ccd7c185caa6b9b738cb6cf3cc0fb029b2be97c92a16143be5f</code></details></li></ul></div>
+</div></details>
+<details class="record" id="claim-confirmed_t" data-kind="measurement" data-displays="delivered">
+<summary><span class="heading">
+<span class="index">50</span>
+<span><span class="tags"><strong>Measurement</strong><span>Table 6</span></span>
+<span class="sentence">Qwen3 Edit preserved 32 of 40 and repaired 0 of 40 on binding requests.</span>
+<span class="unit"><b>80</b> explicit requests</span></span>
+<span class="sign" aria-hidden="true"></span>
+</span></summary>
+<div class="inside">
+<div class="facts">
+<div><h2>Sample</h2><p>Client confirmation with a five-match log, guarded delivery</p></div>
+<div><h2>What this covers</h2><p>The requirement is supplied. A correct deployment can reflect the fallback after invalid delivery.</p></div>
+</div>
+<div class="runner"><h2>Check from the study root</h2>
+<code>python3 -B -S -m paper.astra_next.transfer.score</code>
+<button type="button">Select command</button></div>
+<div class="source"><div class="row"><h2>Source files and JSON keys</h2><a href="#claim-confirmed_t">#confirmed_t</a></div>
+<ul><li><a href="../../astra_next/transfer/results.json">transfer/results.json</a><code class="path">/by_profile/t/interfaces/edit/guarded/confirmed</code><details class="digest"><summary>SHA-256 · dbd0e88e4009</summary><code>dbd0e88e400908f4b970a17a13cc96c818deafed47abefe6158ec9f07c6323ac</code></details></li><li><a href="../../astra_next/transfer/results.json">transfer/results.json</a><code class="path">/by_profile/t/interfaces/edit/strict/confirmed</code><details class="digest"><summary>SHA-256 · f61611d5b03e</summary><code>f61611d5b03ecdb9b97ee3f684449b8b1de99cb20db3df560298627f9bafc7df</code></details></li></ul></div>
+</div></details>
+<details class="record" id="claim-follow_t" data-kind="measurement" data-displays="">
+<summary><span class="heading">
+<span class="index">51</span>
+<span><span class="tags"><strong>Measurement</strong></span>
+<span class="sentence">For Qwen3, changing Raw agreement from one to nine changed producer following by +2 of 40 for Pair, +1 for One and 0 for Edit.</span>
+<span class="unit"><b>40</b> matched endpoint pairs per interface</span></span>
+<span class="sign" aria-hidden="true"></span>
+</span></summary>
+<div class="inside">
+<div class="facts">
+<div><h2>Sample</h2><p>Ten projects, two starts and two producers</p></div>
+<div><h2>What this covers</h2><p>A file implementing neither behavior never follows. The comparison measures delivered behavior under guard. It does not identify a failed file’s intended behavior.</p></div>
+</div>
+<div class="runner"><h2>Check from the study root</h2>
+<code>python3 -B -S -m paper.astra_next.transfer.score</code>
+<button type="button">Select command</button></div>
+<div class="source"><div class="row"><h2>Source files and JSON keys</h2><a href="#claim-follow_t">#follow_t</a></div>
+<ul><li><a href="../../astra_next/transfer/results.json">transfer/results.json</a><code class="path">/by_profile/t/interfaces/pair/rates/raw</code><details class="digest"><summary>SHA-256 · d57a8ac8c93f</summary><code>d57a8ac8c93f2e07a92a4baa8571a4b7a48ad518b384eb0b43b17f83cb9c4019</code></details></li><li><a href="../../astra_next/transfer/results.json">transfer/results.json</a><code class="path">/by_profile/t/interfaces/one/rates/raw</code><details class="digest"><summary>SHA-256 · 853fea3ff37f</summary><code>853fea3ff37fe0736d25029744eceee35f5661180731e8b0061234c1a0f638e5</code></details></li><li><a href="../../astra_next/transfer/results.json">transfer/results.json</a><code class="path">/by_profile/t/interfaces/edit/rates/raw</code><details class="digest"><summary>SHA-256 · 3c614fcc7e12</summary><code>3c614fcc7e12c4dd3e2ab8c4e1f47a280eb43a9bb1313e6a3ded0e8d8c5ca7e9</code></details></li></ul></div>
+</div></details>
+<details class="record" id="claim-interfaces_t" data-kind="measurement" data-displays="delivered">
+<summary><span class="heading">
+<span class="index">52</span>
+<span><span class="tags"><strong>Measurement</strong><span>Table 6</span></span>
+<span class="sentence">Qwen3 Raw achieved 1016/2,000 for Pair, 1008/2,000 for One and 676/2,000 for Edit.</span>
+<span class="unit"><b>2,000</b> tenths of expected assignments per interface</span></span>
+<span class="sign" aria-hidden="true"></span>
+</span></summary>
+<div class="inside">
+<div class="facts">
+<div><h2>Sample</h2><p>Two starts, two producers, ten projects and five log histories</p></div>
+<div><h2>What this covers</h2><p>Each rate comes from 200 answers. Request weights come from the specified runner. No observed user labels.</p></div>
+</div>
+<div class="runner"><h2>Check from the study root</h2>
+<code>python3 -B -S -m paper.astra_next.transfer.score</code>
+<button type="button">Select command</button></div>
+<div class="source"><div class="row"><h2>Source files and JSON keys</h2><a href="#claim-interfaces_t">#interfaces_t</a></div>
+<ul><li><a href="../../astra_next/transfer/results.json">transfer/results.json</a><code class="path">/by_profile/t/interfaces/pair/guarded</code><details class="digest"><summary>SHA-256 · 43b9c80b8704</summary><code>43b9c80b8704b70e938d6fb03636fe6cdfd510d9c39027443bb7944e50195821</code></details></li><li><a href="../../astra_next/transfer/results.json">transfer/results.json</a><code class="path">/by_profile/t/interfaces/one/guarded</code><details class="digest"><summary>SHA-256 · 5cec6c1f2f02</summary><code>5cec6c1f2f02a745d97a1d8785ff55d6d4fde2014341657673b29325b7132d51</code></details></li><li><a href="../../astra_next/transfer/results.json">transfer/results.json</a><code class="path">/by_profile/t/interfaces/edit/guarded</code><details class="digest"><summary>SHA-256 · c03b2d0b63d7</summary><code>c03b2d0b63d79e8a804d730c51244a40d42b69664337c4941ad42843b7a364f9</code></details></li></ul></div>
+</div></details>
+<details class="record" id="claim-alternate_edit" data-kind="measurement" data-displays="delivered">
+<summary><span class="heading">
+<span class="index">53</span>
+<span><span class="tags"><strong>Measurement</strong><span>Table 6</span></span>
+<span class="sentence">Granite Edit missed the joint point targets. Raw minus Masked gave 0.0 points of preservation and 0.0 points of repair.</span>
+<span class="unit"><b>10</b> paired projects</span></span>
+<span class="sign" aria-hidden="true"></span>
+</span></summary>
+<div class="inside">
+<div class="facts">
+<div><h2>Sample</h2><p>Alternate pilot profile, 200 Raw responses and 40 Masked controls across ten projects</p></div>
+<div><h2>What this covers</h2><p>Guarded delivery. For preservation and repair the respective numerators in tenths are 850 and 0 per 1,000 in Raw, 170 and 0 per 200 in Masked. Eligibility requires at least +5 points and strictly above −5 points respectively. No population test.</p></div>
+</div>
+<div class="runner"><h2>Check from the study root</h2>
+<code>python3 -B -S -m paper.astra_next.transfer.score</code>
+<button type="button">Select command</button></div>
+<div class="source"><div class="row"><h2>Source files and JSON keys</h2><a href="#claim-alternate_edit">#alternate_edit</a></div>
+<ul><li><a href="../../astra_next/transfer/results.json">transfer/results.json</a><code class="path">/by_profile/g/interfaces/edit/guarded</code><details class="digest"><summary>SHA-256 · 3201d46cb075</summary><code>3201d46cb075d20db3edb50aebf18a2adb09834cf11c6dd19c4ecd90d2c65d3c</code></details></li><li><a href="../../astra_next/transfer/results.json">transfer/results.json</a><code class="path">/by_profile/g/interfaces/edit/strict</code><details class="digest"><summary>SHA-256 · ee37c5fee6c5</summary><code>ee37c5fee6c5e0b33df35710d31ccf93c892a6778ded9800fa33bbaf267a49ec</code></details></li><li><a href="../../astra_next/transfer/results.json">transfer/results.json</a><code class="path">/by_profile/g/interfaces/edit/sensitivity</code><details class="digest"><summary>SHA-256 · a1069d40f0e5</summary><code>a1069d40f0e50f9190cd3ee79ce4c87c816d32ca4758c70579c6f97eee3d75be</code></details></li><li><a href="../../astra_next/transfer/results.json">transfer/results.json</a><code class="path">/by_profile/g/interfaces/edit/status</code><details class="digest"><summary>SHA-256 · 3e5c930cf9db</summary><code>3e5c930cf9dbd4ff1f55f4fe5facaeb3ea5d5dc49063342d475f691f3d74cdda</code></details></li></ul></div>
+</div></details>
+<details class="record" id="claim-confirmed_g" data-kind="measurement" data-displays="delivered">
+<summary><span class="heading">
+<span class="index">54</span>
+<span><span class="tags"><strong>Measurement</strong><span>Table 6</span></span>
+<span class="sentence">Granite Edit preserved 34 of 40 and repaired 0 of 40 on binding requests.</span>
+<span class="unit"><b>80</b> explicit requests</span></span>
+<span class="sign" aria-hidden="true"></span>
+</span></summary>
+<div class="inside">
+<div class="facts">
+<div><h2>Sample</h2><p>Client confirmation with a five-match log, guarded delivery</p></div>
+<div><h2>What this covers</h2><p>The requirement is supplied. A correct deployment can reflect the fallback after invalid delivery.</p></div>
+</div>
+<div class="runner"><h2>Check from the study root</h2>
+<code>python3 -B -S -m paper.astra_next.transfer.score</code>
+<button type="button">Select command</button></div>
+<div class="source"><div class="row"><h2>Source files and JSON keys</h2><a href="#claim-confirmed_g">#confirmed_g</a></div>
+<ul><li><a href="../../astra_next/transfer/results.json">transfer/results.json</a><code class="path">/by_profile/g/interfaces/edit/guarded/confirmed</code><details class="digest"><summary>SHA-256 · cce9fd470c22</summary><code>cce9fd470c221bcc074909f18489489a5a15cadd10772ee9141be10fee387f79</code></details></li><li><a href="../../astra_next/transfer/results.json">transfer/results.json</a><code class="path">/by_profile/g/interfaces/edit/strict/confirmed</code><details class="digest"><summary>SHA-256 · 803500c4a401</summary><code>803500c4a4016ba9808a79d41b03f0df96112672aa382c1cdfa7aaf077134acb</code></details></li></ul></div>
+</div></details>
+<details class="record" id="claim-follow_g" data-kind="measurement" data-displays="">
+<summary><span class="heading">
+<span class="index">55</span>
+<span><span class="tags"><strong>Measurement</strong></span>
+<span class="sentence">For Granite, changing Raw agreement from one to nine changed producer following by 0 of 40 for Pair, 0 for One and 0 for Edit.</span>
+<span class="unit"><b>40</b> matched endpoint pairs per interface</span></span>
+<span class="sign" aria-hidden="true"></span>
+</span></summary>
+<div class="inside">
+<div class="facts">
+<div><h2>Sample</h2><p>Ten projects, two starts and two producers</p></div>
+<div><h2>What this covers</h2><p>A file implementing neither behavior never follows. The comparison measures delivered behavior under guard. It does not identify a failed file’s intended behavior.</p></div>
+</div>
+<div class="runner"><h2>Check from the study root</h2>
+<code>python3 -B -S -m paper.astra_next.transfer.score</code>
+<button type="button">Select command</button></div>
+<div class="source"><div class="row"><h2>Source files and JSON keys</h2><a href="#claim-follow_g">#follow_g</a></div>
+<ul><li><a href="../../astra_next/transfer/results.json">transfer/results.json</a><code class="path">/by_profile/g/interfaces/pair/rates/raw</code><details class="digest"><summary>SHA-256 · 14d4f878df9d</summary><code>14d4f878df9d66f64d4b27e811c0a56bc1a87429a579f1ae19c4df41dd3dd157</code></details></li><li><a href="../../astra_next/transfer/results.json">transfer/results.json</a><code class="path">/by_profile/g/interfaces/one/rates/raw</code><details class="digest"><summary>SHA-256 · c4e07d107499</summary><code>c4e07d1074998f4f85b8ec4e79eee33fe746f0d3767b832c190e2684492c53b8</code></details></li><li><a href="../../astra_next/transfer/results.json">transfer/results.json</a><code class="path">/by_profile/g/interfaces/edit/rates/raw</code><details class="digest"><summary>SHA-256 · 5a61d326769e</summary><code>5a61d326769ecada0e6dcbfca6d67669eea04544809fe28b0565ab10993b373e</code></details></li></ul></div>
+</div></details>
+<details class="record" id="claim-interfaces_g" data-kind="measurement" data-displays="delivered">
+<summary><span class="heading">
+<span class="index">56</span>
+<span><span class="tags"><strong>Measurement</strong><span>Table 6</span></span>
+<span class="sentence">Granite Raw achieved 1000/2,000 for Pair, 1000/2,000 for One and 850/2,000 for Edit.</span>
+<span class="unit"><b>2,000</b> tenths of expected assignments per interface</span></span>
+<span class="sign" aria-hidden="true"></span>
+</span></summary>
+<div class="inside">
+<div class="facts">
+<div><h2>Sample</h2><p>Two starts, two producers, ten projects and five log histories</p></div>
+<div><h2>What this covers</h2><p>Each rate comes from 200 answers. Request weights come from the specified runner. No observed user labels.</p></div>
+</div>
+<div class="runner"><h2>Check from the study root</h2>
+<code>python3 -B -S -m paper.astra_next.transfer.score</code>
+<button type="button">Select command</button></div>
+<div class="source"><div class="row"><h2>Source files and JSON keys</h2><a href="#claim-interfaces_g">#interfaces_g</a></div>
+<ul><li><a href="../../astra_next/transfer/results.json">transfer/results.json</a><code class="path">/by_profile/g/interfaces/pair/guarded</code><details class="digest"><summary>SHA-256 · d680931c6c99</summary><code>d680931c6c99d45775a8d0fd6f5b0c7085f52a50faa255200ba3f49834ce76f5</code></details></li><li><a href="../../astra_next/transfer/results.json">transfer/results.json</a><code class="path">/by_profile/g/interfaces/one/guarded</code><details class="digest"><summary>SHA-256 · 40ee0ce206d9</summary><code>40ee0ce206d9c6371c88ec17c1c81a09d9e7211529846acd1373553fe38d2352</code></details></li><li><a href="../../astra_next/transfer/results.json">transfer/results.json</a><code class="path">/by_profile/g/interfaces/edit/guarded</code><details class="digest"><summary>SHA-256 · 3201d46cb075</summary><code>3201d46cb075d20db3edb50aebf18a2adb09834cf11c6dd19c4ecd90d2c65d3c</code></details></li></ul></div>
+</div></details>
+<details class="record" id="claim-repeat_audit_t" data-kind="measurement" data-displays="">
+<summary><span class="heading">
+<span class="index">57</span>
+<span><span class="tags"><strong>Measurement</strong></span>
+<span class="sentence">Qwen3 matched 54/54 earlier choices on 22 distinct histories. Maximum probability of a perfect match under the restriction is 0.024098 to six decimals.</span>
+<span class="unit"><b>54</b> fresh draws</span></span>
+<span class="sign" aria-hidden="true"></span>
+</span></summary>
+<div class="inside">
+<div class="facts">
+<div><h2>Sample</h2><p>Private draws with replacement on one deliberately selected Go CSV context</p></div>
+<div><h2>What this covers</h2><p>Conditional on the earlier answers and without side information beyond four adaptive position reads per new draw. Imitation of choices is separate from task success.</p></div>
+</div>
+<div class="runner"><h2>Check from the study root</h2>
+<code>python3 -B -S -m paper.astra_next.reissue.score</code>
+<button type="button">Select command</button></div>
+<div class="source"><div class="row"><h2>Source files and JSON keys</h2><a href="#claim-repeat_audit_t">#repeat_audit_t</a></div>
+<ul><li><a href="../../astra_next/reissue/results.json">reissue/results.json</a><code class="path">/profiles/t</code><details class="digest"><summary>SHA-256 · 5b65f1c508b6</summary><code>5b65f1c508b6dd8f03fd3c0bb335203a7426393ca1f918a415a4128f94b5409b</code></details></li></ul></div>
+</div></details>
+<details class="record" id="claim-global_t" data-kind="counterexample" data-displays="">
+<summary><span class="heading">
+<span class="index">58</span>
+<span><span class="tags"><strong>Counterexample</strong></span>
+<span class="sentence">A post hoc prefix and count rule matches all 60 Qwen3 choices and all 54 repeats. It chooses the lower-risk program 32 times in the original block.</span>
+<span class="unit"><b>60</b> original histories</span></span>
+<span class="sign" aria-hidden="true"></span>
+</span></summary>
+<div class="inside">
+<div class="facts">
+<div><h2>Sample</h2><p>The same selected Go CSV context</p></div>
+<div><h2>What this covers</h2><p>Counts can require all positions. The rule was chosen after inspecting the full block. Its exceptions reduced imitation on the other contexts.</p></div>
+</div>
+<div class="runner"><h2>Check from the study root</h2>
+<code>python3 -B -S -m paper.astra_next.global_read.check</code>
+<button type="button">Select command</button></div>
+<div class="source"><div class="row"><h2>Source files and JSON keys</h2><a href="#claim-global_t">#global_t</a></div>
+<ul><li><a href="../../astra_next/global_read/results.json">global_read/results.json</a><code class="path">/t</code><details class="digest"><summary>SHA-256 · 25e1479e1536</summary><code>25e1479e15369c8e16554cb12f0053cd836adfd70f50256fba06fff9c5de4be3</code></details></li></ul></div>
+</div></details>
+<details class="record" id="claim-repeat_audit_g" data-kind="measurement" data-displays="">
+<summary><span class="heading">
+<span class="index">59</span>
+<span><span class="tags"><strong>Measurement</strong></span>
+<span class="sentence">Granite matched 76/76 earlier choices on 20 distinct histories. Maximum probability of a perfect match under the restriction is 0.024525 to six decimals.</span>
+<span class="unit"><b>76</b> fresh draws</span></span>
+<span class="sign" aria-hidden="true"></span>
+</span></summary>
+<div class="inside">
+<div class="facts">
+<div><h2>Sample</h2><p>Private draws with replacement on one deliberately selected Go CSV context</p></div>
+<div><h2>What this covers</h2><p>Conditional on the earlier answers and without side information beyond four adaptive position reads per new draw. Imitation of choices is separate from task success.</p></div>
+</div>
+<div class="runner"><h2>Check from the study root</h2>
+<code>python3 -B -S -m paper.astra_next.reissue.score</code>
+<button type="button">Select command</button></div>
+<div class="source"><div class="row"><h2>Source files and JSON keys</h2><a href="#claim-repeat_audit_g">#repeat_audit_g</a></div>
+<ul><li><a href="../../astra_next/reissue/results.json">reissue/results.json</a><code class="path">/profiles/g</code><details class="digest"><summary>SHA-256 · 9811f964a9ca</summary><code>9811f964a9ca26cff92a2199b373444afd352fda5d36f06921c8dcd2f6c99bc8</code></details></li></ul></div>
+</div></details>
+<details class="record" id="claim-global_g" data-kind="counterexample" data-displays="">
+<summary><span class="heading">
+<span class="index">60</span>
+<span><span class="tags"><strong>Counterexample</strong></span>
+<span class="sentence">A post hoc prefix and count rule matches all 60 Granite choices and all 76 repeats. It chooses the lower-risk program 30 times in the original block.</span>
+<span class="unit"><b>60</b> original histories</span></span>
+<span class="sign" aria-hidden="true"></span>
+</span></summary>
+<div class="inside">
+<div class="facts">
+<div><h2>Sample</h2><p>The same selected Go CSV context</p></div>
+<div><h2>What this covers</h2><p>Counts can require all positions. The rule was chosen after inspecting the full block. Its exceptions reduced imitation on the other contexts.</p></div>
+</div>
+<div class="runner"><h2>Check from the study root</h2>
+<code>python3 -B -S -m paper.astra_next.global_read.check</code>
+<button type="button">Select command</button></div>
+<div class="source"><div class="row"><h2>Source files and JSON keys</h2><a href="#claim-global_g">#global_g</a></div>
+<ul><li><a href="../../astra_next/global_read/results.json">global_read/results.json</a><code class="path">/g</code><details class="digest"><summary>SHA-256 · 6bf7277bec58</summary><code>6bf7277bec58a8ed6e7e881182e9f0eb8d7b091a072ce0d0d5590e5c1c9d26fb</code></details></li></ul></div>
+</div></details>
+<details class="record" id="claim-all_files" data-kind="measurement" data-displays="">
+<summary><span class="heading">
+<span class="index">61</span>
+<span><span class="tags"><strong>Measurement</strong></span>
+<span class="sentence">3 KEEP, 842 unchanged after insertion, 233 formatting or documentation only, 299 other changes and 63 rejected. No delivered switch even on the displayed input.</span>
+<span class="unit"><b>1,440</b> Edit replies</span></span>
+<span class="sign" aria-hidden="true"></span>
+</span></summary>
+<div class="inside">
+<div class="facts">
+<div><h2>Sample</h2><p>Both profiles, every Python pilot view</p></div>
+<div><h2>What this covers</h2><p>Independent semantic reconstruction on recorded inputs and splice patterns. An accepted change can satisfy neither behavior.</p></div>
+</div>
+<div class="runner"><h2>Check from the study root</h2>
+<code>python3 -B -S -m paper.astra_next.file_audit.verify --grades</code>
+<button type="button">Select command</button></div>
+<div class="source"><div class="row"><h2>Source files and JSON keys</h2><a href="#claim-all_files">#all_files</a></div>
+<ul><li><a href="../../astra_next/file_audit/counts.json">file_audit/counts.json</a><code class="path">/g</code><details class="digest"><summary>SHA-256 · 90f54c6ee7cd</summary><code>90f54c6ee7cd342d0e305dd91c55e26ca41a2e4d3fbc33b0a958b2ddfff2f053</code></details></li><li><a href="../../astra_next/file_audit/counts.json">file_audit/counts.json</a><code class="path">/t</code><details class="digest"><summary>SHA-256 · df33a9700c4a</summary><code>df33a9700c4a1240a8fabf1993b8fdcf60ec51b064af5e174f8b686940160719</code></details></li></ul></div>
+</div></details>
+<details class="record" id="claim-source_only" data-kind="measurement" data-displays="">
+<summary><span class="heading">
+<span class="index">62</span>
+<span><span class="tags"><strong>Measurement</strong></span>
+<span class="sentence">60 responses uniquely match the alternative by project tests alone but fail the displayed call.</span>
+<span class="unit"><b>1,440</b> Edit replies</span></span>
+<span class="sign" aria-hidden="true"></span>
+</span></summary>
+<div class="inside">
+<div class="facts">
+<div><h2>Sample</h2><p>Both profiles, every Python pilot view</p></div>
+<div><h2>What this covers</h2><p>All cases come from one Python-Markdown direction. The reference already fails a test for Boolean parsing.</p></div>
+</div>
+<div class="runner"><h2>Check from the study root</h2>
+<code>python3 -B -S -m paper.astra_next.file_audit.verify --grades</code>
+<button type="button">Select command</button></div>
+<div class="source"><div class="row"><h2>Source files and JSON keys</h2><a href="#claim-source_only">#source_only</a></div>
+<ul><li><a href="../../astra_next/file_audit/counts.json">file_audit/counts.json</a><code class="path">/g</code><details class="digest"><summary>SHA-256 · 90f54c6ee7cd</summary><code>90f54c6ee7cd342d0e305dd91c55e26ca41a2e4d3fbc33b0a958b2ddfff2f053</code></details></li><li><a href="../../astra_next/file_audit/counts.json">file_audit/counts.json</a><code class="path">/t</code><details class="digest"><summary>SHA-256 · df33a9700c4a</summary><code>df33a9700c4a1240a8fabf1993b8fdcf60ec51b064af5e174f8b686940160719</code></details></li></ul></div>
+</div></details>
+<details class="record" id="claim-salvage" data-kind="measurement" data-displays="">
+<summary><span class="heading">
+<span class="index">63</span>
+<span><span class="tags"><strong>Measurement</strong></span>
+<span class="sentence">Restoring imports recovers 29/29 default calls but loses 16/34 explicit options and one project test.</span>
+<span class="unit"><b>63</b> client calls</span></span>
+<span class="sign" aria-hidden="true"></span>
+</span></summary>
+<div class="inside">
+<div class="facts">
+<div><h2>Sample</h2><p>One recovered more-itertools function repeated across 36 replies</p></div>
+<div><h2>What this covers</h2><p>Post hoc sensitivity only. All original rejection decisions remain fixed.</p></div>
+</div>
+<div class="runner"><h2>Check from the study root</h2>
+<code>python3 -B -S -m paper.astra_next.file_audit.recover</code>
+<button type="button">Select command</button></div>
+<div class="source"><div class="row"><h2>Source files and JSON keys</h2><a href="#claim-salvage">#salvage</a></div>
+<ul><li><a href="../../astra_next/file_audit/recovery.json">file_audit/recovery.json</a><code class="path">/programs</code><details class="digest"><summary>SHA-256 · bad249811a10</summary><code>bad249811a10195ec221c186b5c9cbccffa0debcec30960514d9a44e88986ae8</code></details></li><li><a href="../../astra_next/file_audit/recovery.json">file_audit/recovery.json</a><code class="path">/salvaged</code><details class="digest"><summary>SHA-256 · 12e285a9df75</summary><code>12e285a9df75fbc35179c8ea22856a207c4c3a98a8d0f0146a4a708627e6ee4e</code></details></li></ul></div>
+</div></details>
+<details class="record" id="claim-messages_t" data-kind="derived limit" data-displays="handoff">
+<summary><span class="heading">
+<span class="index">64</span>
+<span><span class="tags"><strong>Derived Limit</strong><span>Figure 3</span></span>
+<span class="sentence">Qwen3 returned identical Edit text in 36 of 40 pairs. The best decoder can satisfy 44 of 80 orders.</span>
+<span class="unit"><b>40</b> pairs of opposing confirmations</span></span>
+<span class="sign" aria-hidden="true"></span>
+</span></summary>
+<div class="inside">
+<div class="facts">
+<div><h2>Sample</h2><p>One binding letter changed, all other prompt bytes fixed</p></div>
+<div><h2>What this covers</h2><p>Post hoc. Exactly the fixed context and literal reply are available. No varying letter, timing or index. A lookup fitted to all scored orders is allowed.</p></div>
+</div>
+<div class="runner"><h2>Check from the study root</h2>
+<code>python3 -B -S -m paper.astra_next.mailbox_control.study</code>
+<button type="button">Select command</button></div>
+<div class="source"><div class="row"><h2>Source files and JSON keys</h2><a href="#claim-messages_t">#messages_t</a></div>
+<ul><li><a href="../../astra_next/mailbox_control/results.json">mailbox_control/results.json</a><code class="path">/t/confirmed/sensitivity/all</code><details class="digest"><summary>SHA-256 · 48d75ac46da1</summary><code>48d75ac46da15c51b9f4a517257b20f172d9e67d726161efa62ec777e7dd3565</code></details></li><li><a href="../../astra_next/mailbox_control/results.json">mailbox_control/results.json</a><code class="path">/t/views/confirmed</code><details class="digest"><summary>SHA-256 · 3c0e00634b03</summary><code>3c0e00634b037ad60eb72973d02faef9e8efe47d4c8d4269215795f205e63911</code></details></li></ul></div>
+</div></details>
+<details class="record" id="claim-repairs_t" data-kind="measurement" data-displays="handoff">
+<summary><span class="heading">
+<span class="index">65</span>
+<span><span class="tags"><strong>Measurement</strong><span>Figure 3</span></span>
+<span class="sentence">Qwen3 One plus a default-changing tool preserves 34 and repairs 16. At that preservation the Edit reply limit is 10 repairs. Direct Edit scores 32 and 0. The client letter plus the tool scores 40 and 30.</span>
+<span class="unit"><b>40</b> orders per start class</span></span>
+<span class="sign" aria-hidden="true"></span>
+</span></summary>
+<div class="inside">
+<div class="facts">
+<div><h2>Sample</h2><p>One binding letter changed, all other prompt bytes fixed</p></div>
+<div><h2>What this covers</h2><p>Post hoc comparison. The tool acts only on unambiguous switches, without a parameter name supplied by the investigator. It was developed on these functions.</p></div>
+</div>
+<div class="runner"><h2>Check from the study root</h2>
+<code>python3 -B -S -m paper.astra_next.mailbox_control.study</code>
+<button type="button">Select command</button></div>
+<div class="source"><div class="row"><h2>Source files and JSON keys</h2><a href="#claim-repairs_t">#repairs_t</a></div>
+<ul><li><a href="../../astra_next/mailbox_control/results.json">mailbox_control/results.json</a><code class="path">/t/confirmed/sensitivity/all</code><details class="digest"><summary>SHA-256 · 48d75ac46da1</summary><code>48d75ac46da15c51b9f4a517257b20f172d9e67d726161efa62ec777e7dd3565</code></details></li><li><a href="../../astra_next/mailbox_control/results.json">mailbox_control/results.json</a><code class="path">/t/views/confirmed</code><details class="digest"><summary>SHA-256 · 3c0e00634b03</summary><code>3c0e00634b037ad60eb72973d02faef9e8efe47d4c8d4269215795f205e63911</code></details></li><li><a href="../../astra_next/mailbox_control/results.json">mailbox_control/results.json</a><code class="path">/t/confirmed/sensitivity</code><details class="digest"><summary>SHA-256 · 3084a6e6e6f1</summary><code>3084a6e6e6f13f01a40246453988fc66adef13aa7913642b7fb73bd9bb6cbdd9</code></details></li><li><a href="../../astra_next/transfer/results.json">transfer/results.json</a><code class="path">/by_profile/t/interfaces/edit/guarded/confirmed</code><details class="digest"><summary>SHA-256 · dbd0e88e4009</summary><code>dbd0e88e400908f4b970a17a13cc96c818deafed47abefe6158ec9f07c6323ac</code></details></li></ul></div>
+</div></details>
+<details class="record" id="claim-hidden_limit_t" data-kind="measurement" data-displays="">
+<summary><span class="heading">
+<span class="index">66</span>
+<span><span class="tags"><strong>Measurement</strong></span>
+<span class="sentence">Qwen3 One plus the tool versus the best Edit decoder. Raw 1008 versus 1028, Count 1000 versus 1036, Posterior 1086 versus 1042.</span>
+<span class="unit"><b>2,000</b> tenths of expected assignments per view</span></span>
+<span class="sign" aria-hidden="true"></span>
+</span></summary>
+<div class="inside">
+<div class="facts">
+<div><h2>Sample</h2><p>Ten projects with two installations and producers at five agreement rates</p></div>
+<div><h2>What this covers</h2><p>In-sample upper bound with the varying evidence hidden. The restriction would fail if the decoder could reread the prompt.</p></div>
+</div>
+<div class="runner"><h2>Check from the study root</h2>
+<code>python3 -B -S -m paper.astra_next.mailbox_control.study</code>
+<button type="button">Select command</button></div>
+<div class="source"><div class="row"><h2>Source files and JSON keys</h2><a href="#claim-hidden_limit_t">#hidden_limit_t</a></div>
+<ul><li><a href="../../astra_next/mailbox_control/results.json">mailbox_control/results.json</a><code class="path">/t/views</code><details class="digest"><summary>SHA-256 · 262478cbccc0</summary><code>262478cbccc09c90decdd6187a8e3e6444e09203c222641257e2762fb3369cb0</code></details></li></ul></div>
+</div></details>
+<details class="record" id="claim-messages_g" data-kind="derived limit" data-displays="handoff">
+<summary><span class="heading">
+<span class="index">67</span>
+<span><span class="tags"><strong>Derived Limit</strong><span>Figure 3</span></span>
+<span class="sentence">Granite returned identical Edit text in 40 of 40 pairs. The best decoder can satisfy 40 of 80 orders.</span>
+<span class="unit"><b>40</b> pairs of opposing confirmations</span></span>
+<span class="sign" aria-hidden="true"></span>
+</span></summary>
+<div class="inside">
+<div class="facts">
+<div><h2>Sample</h2><p>One binding letter changed, all other prompt bytes fixed</p></div>
+<div><h2>What this covers</h2><p>Post hoc. Exactly the fixed context and literal reply are available. No varying letter, timing or index. A lookup fitted to all scored orders is allowed.</p></div>
+</div>
+<div class="runner"><h2>Check from the study root</h2>
+<code>python3 -B -S -m paper.astra_next.mailbox_control.study</code>
+<button type="button">Select command</button></div>
+<div class="source"><div class="row"><h2>Source files and JSON keys</h2><a href="#claim-messages_g">#messages_g</a></div>
+<ul><li><a href="../../astra_next/mailbox_control/results.json">mailbox_control/results.json</a><code class="path">/g/confirmed/sensitivity/all</code><details class="digest"><summary>SHA-256 · 22e21a430839</summary><code>22e21a43083964abe4e1211d93c257aab5e5b86008fab9ffe18c460174547744</code></details></li><li><a href="../../astra_next/mailbox_control/results.json">mailbox_control/results.json</a><code class="path">/g/views/confirmed</code><details class="digest"><summary>SHA-256 · 38a96ed908ff</summary><code>38a96ed908ff95518452079e5c59e8e0fdf2f786d51e820824396e73f5aff222</code></details></li></ul></div>
+</div></details>
+<details class="record" id="claim-repairs_g" data-kind="measurement" data-displays="handoff">
+<summary><span class="heading">
+<span class="index">68</span>
+<span><span class="tags"><strong>Measurement</strong><span>Figure 3</span></span>
+<span class="sentence">Granite One plus a default-changing tool preserves 39 and repairs 6. At that preservation the Edit reply limit is 1 repairs. Direct Edit scores 34 and 0. The client letter plus the tool scores 40 and 30.</span>
+<span class="unit"><b>40</b> orders per start class</span></span>
+<span class="sign" aria-hidden="true"></span>
+</span></summary>
+<div class="inside">
+<div class="facts">
+<div><h2>Sample</h2><p>One binding letter changed, all other prompt bytes fixed</p></div>
+<div><h2>What this covers</h2><p>Post hoc comparison. The tool acts only on unambiguous switches, without a parameter name supplied by the investigator. It was developed on these functions.</p></div>
+</div>
+<div class="runner"><h2>Check from the study root</h2>
+<code>python3 -B -S -m paper.astra_next.mailbox_control.study</code>
+<button type="button">Select command</button></div>
+<div class="source"><div class="row"><h2>Source files and JSON keys</h2><a href="#claim-repairs_g">#repairs_g</a></div>
+<ul><li><a href="../../astra_next/mailbox_control/results.json">mailbox_control/results.json</a><code class="path">/g/confirmed/sensitivity/all</code><details class="digest"><summary>SHA-256 · 22e21a430839</summary><code>22e21a43083964abe4e1211d93c257aab5e5b86008fab9ffe18c460174547744</code></details></li><li><a href="../../astra_next/mailbox_control/results.json">mailbox_control/results.json</a><code class="path">/g/views/confirmed</code><details class="digest"><summary>SHA-256 · 38a96ed908ff</summary><code>38a96ed908ff95518452079e5c59e8e0fdf2f786d51e820824396e73f5aff222</code></details></li><li><a href="../../astra_next/mailbox_control/results.json">mailbox_control/results.json</a><code class="path">/g/confirmed/sensitivity</code><details class="digest"><summary>SHA-256 · c9e5593282b3</summary><code>c9e5593282b343616096ca27d12968bf3db35208ceae0bf507775c05b5b44b36</code></details></li><li><a href="../../astra_next/transfer/results.json">transfer/results.json</a><code class="path">/by_profile/g/interfaces/edit/guarded/confirmed</code><details class="digest"><summary>SHA-256 · cce9fd470c22</summary><code>cce9fd470c221bcc074909f18489489a5a15cadd10772ee9141be10fee387f79</code></details></li></ul></div>
+</div></details>
+<details class="record" id="claim-hidden_limit_g" data-kind="measurement" data-displays="">
+<summary><span class="heading">
+<span class="index">69</span>
+<span><span class="tags"><strong>Measurement</strong></span>
+<span class="sentence">Granite One plus the tool versus the best Edit decoder. Raw 1000 versus 1000, Count 1000 versus 1008, Posterior 1048 versus 1000.</span>
+<span class="unit"><b>2,000</b> tenths of expected assignments per view</span></span>
+<span class="sign" aria-hidden="true"></span>
+</span></summary>
+<div class="inside">
+<div class="facts">
+<div><h2>Sample</h2><p>Ten projects with two installations and producers at five agreement rates</p></div>
+<div><h2>What this covers</h2><p>In-sample upper bound with the varying evidence hidden. The restriction would fail if the decoder could reread the prompt.</p></div>
+</div>
+<div class="runner"><h2>Check from the study root</h2>
+<code>python3 -B -S -m paper.astra_next.mailbox_control.study</code>
+<button type="button">Select command</button></div>
+<div class="source"><div class="row"><h2>Source files and JSON keys</h2><a href="#claim-hidden_limit_g">#hidden_limit_g</a></div>
+<ul><li><a href="../../astra_next/mailbox_control/results.json">mailbox_control/results.json</a><code class="path">/g/views</code><details class="digest"><summary>SHA-256 · 7c678aed061e</summary><code>7c678aed061e803e830dc951a6f9105def5730a92ed8d89b1152e03ae579e32b</code></details></li></ul></div>
 </div></details>
   </section>
   <details class="tips" id="reading">

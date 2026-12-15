@@ -10,7 +10,7 @@ DIR = Path(__file__).resolve().parent
 FIGURES = {
     "decision": (True, "The same sorter and the same true display. Each history lists one use of each card by the active runner. A dark square is a match to the request above it. Only two letters change places. The preferred program reverses under equal prior odds, a fresh uniform draw and equal costs. This is a constructed illustration."),
     "effects": (True, "Original V2 change in following the producer by task and requested configuration. Each estimate uses 32 sets from 16 histories. Lines show conditional 95% percentile intervals from the paired history resampling. A line can collapse onto the point. The displayed value can change in this analysis."),
-    "retention": (True, "V2 behavior on 384 faulty and 384 working starts per row. A correct selection installs a supplied program. Copy selects the producer. Invert selects its opposite. Majority follows the producer above five matches, inverts below five and keeps on a tie."),
+    "handoff": (True, "Binding client requests on ten Python projects. Each pair differs in one letter. Squares show deployed Edit outcomes. An implementer with only that reply and the common prompt cannot cross the diagonal, even with perfect implementation. Circles use the separate One choice and a default-changing tool. Triangles use the client letter directly with that tool. Coordinates give preservation and repair counts. Post hoc comparison."),
     "faults": (False, "Number of deliberately faulty functions still accepted as successive checks are added. The 100 edits were designed with access to the original tests. The last two layers catch 25 and two further faults respectively.")
 }
 EQUATIONS = {
@@ -116,6 +116,12 @@ def observed():
     return table("Decisions agreeing with the lower-risk program out of 960 per presentation. Raw shows code and logs. Map replaces code with outputs. Flags gives match indicators with code. Up and Down count decisions corrected and spoiled by substituting Map for Raw. Flat counts contexts with one unchanged Raw decision across 60 histories, out of 16.",rows,"readout/panel.json",pad=2.6)
 
 
+def delivered():
+    from .pilot import summary
+    cells, _ = summary(load("transfer/results.json"))
+    return table("Outcomes on ten projects. P and R give percent preserved and repaired per 20 expected starts of each type for Masked and per 100 for Raw. Gains are Raw minus Masked in points. E is expected percent correct over 200 replies for each evidence format. Post gives both request probabilities. Told gives successes out of 40 binding requests per start type. All rows include delivery failures under the guard.",cells,"transfer/results.json",wide=True,pad=2.1,left=2,separators=(4,))
+
+
 def tables():
     return {"pairings":old(),"screen":screen(),"access":history(),"stability":stability(),
-            "observed":observed(),"incomplete":incomplete()}
+            "observed":observed(),"incomplete":incomplete(),"delivered":delivered()}

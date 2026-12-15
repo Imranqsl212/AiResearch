@@ -243,7 +243,8 @@ def panel(verbose=False):
 def reissued(verbose=False):
     """Two implementations of the selected-history second measurement."""
     child('reissue.score',verbose=verbose)
-    child('global_read/check.py',script=True,verbose=verbose)
+    check(json.loads(child('global_read/check.py',script=True,verbose=verbose)) ==
+          json.loads((ROOT/'global_read/results.json').read_bytes()),'global reader results')
     alt = json.loads(child('reissue_check/audit.py','--sealed',script=True,verbose=verbose))
     report = json.loads((ROOT/'reissue/results.json').read_bytes())['profiles']
     labels = dict(received='n',valid='valid',distinct_histories='distinct',matches='same_action',

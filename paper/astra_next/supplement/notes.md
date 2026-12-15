@@ -6,15 +6,15 @@ Technical supplement · [PDF](../output/pdf/supplement.pdf)
 
 ## S01   When should a model put the bug back?
 
-**Technical supplement   /   Choosing code from execution logs**
+**Technical supplement   /   Choosing and editing code from execution logs**
 
 Suppose the installed sorter keeps duplicates. The log shows one copy of each key. The user might need a sorted list or an index of unique keys. Was the example chosen because it served this user? A truthful display can support either action. The pages below give the denominators, decision rules and tests behind that distinction.
 
 - [S02–S09   Historical selections](#s-time)   What the old choices can identify
 - [S10–S30   Decision rules](#s-prior)   Optimal actions and short logs
-- [S31–S37   History experiments](#s-panel)   What changed with the display fixed
-- [S38–S57   Software changes](#s-screen)   Code, interfaces and execution checks
-- [S58–S59   Reproduction](#s-independent-owners)   Replay, budgets and open issues
+- [S31–S38   History experiments](#s-panel)   What changed with the display fixed
+- [S39–S65   Software changes](#s-screen)   Code, interfaces and execution checks
+- [S66–S67   Reproduction](#s-independent-owners)   Replay, budgets and open issues
 
 ### Three scores answer different questions
 
@@ -1210,9 +1210,49 @@ Draw privately with replacement. Permit knowledge of y, the distribution and all
 
 ---
 
+<a id="s-private-repeats"></a>
+
+## S38   What the new draws rule out
+
+**Every reissued choice matched. The test rejects a narrow restriction on how much of the row can be inspected. It leaves simple global summaries available.**
+
+**Support and unique draws count histories. Match refers to the action. Exact requires identical text.**
+
+| Profile | Support | Draws | Unique | Match | Exact | Upper bound |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Granite | 21 | 76 | 20 | 76 | 76 | 0.024525 |
+| Qwen3 | 30 | 54 | 22 | 54 | 54 | 0.024098 |
+
+The last column bounds the chance of agreeing on every fresh draw under the restricted explanation. We froze both all-match tests before sampling. Coder received no new draws because constant choices fit its original blocks. No stopping, exclusion or replacement depended on an answer.
+
+    Union bound = (20/21)^76 + (14/15)^54 = 0.048624
+
+### After the audit, fit a different kind of rule
+
+Threshold the run of equal letters at the beginning of the active execution row and the count of its more frequent letter. Search 132 settings including constant answers. These rules need no code, request row or display. Allowing a summary of ten letters violates the tested access restriction.
+
+**Both conditions must hold. Fit and correct are out of 60 initial histories. Repeats count matches.**
+
+| Profile | Prefix | Count ≥ | Yes | No | Fit | Correct | Repeats |
+| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Granite | BBBB | 7 | B | A | 60 | 30 | 76 |
+| Qwen3 | B | 9 | A | B | 60 | 32 | 54 |
+
+One setting per profile fits all choices. The same responses require five adaptive reads if no global information is available. One free bit, whether any letter appears at least seven times, brings the minimum residual depths down to three for Granite and four for Qwen3.
+
+### Do these exceptions help elsewhere?
+
+Give the rule each other context’s most frequent answer for free. Return the opposite letter on the fitted trigger. Compare with always returning the most frequent answer. Across 15 blocks of 60, agreement with Granite falls from 837 to 811. Agreement with Qwen3 falls from 874 to 852.
+
+> This is a counterexample to a broad interpretation of the private test. Neither the trigger nor the context-specific response was predicted before collection.
+
+[reissue/PROTOCOL.md](../reissue/PROTOCOL.md) · [reissue/results.json](../reissue/results.json) · [reissue_check/README.md](../reissue_check/README.md) · [global_read/README.md](../global_read/README.md) · [global_read/results.json](../global_read/results.json) · [Contents](#s-guide)
+
+---
+
 <a id="s-screen"></a>
 
-## S38   Could the model deliver a requested change?
+## S39   Could the model deliver a requested change?
 
 **A model can return a valid file that keeps the wrong default. Before testing decisions under uncertainty, two development screens gave the correct target explicitly.**
 
@@ -1245,7 +1285,7 @@ In each screen four authored tasks crossed both starts with both requirements. T
 
 <a id="s-projects"></a>
 
-## S39   What counts as another project?
+## S40   What counts as another project?
 
 **The authored API bank and the ten upstream Python edits serve different purposes. Each Python edit changes a single function in a separate repository.**
 
@@ -1283,7 +1323,7 @@ The 50 adapters belong to 15 lineages. More calls to the same library add exampl
 
 <a id="s-exposure"></a>
 
-## S40   Which tests reached the changed code?
+## S41   Which tests reached the changed code?
 
 **Across twelve revisions, 680 selected test nodes included 97 that called the function. Only 26 nodes distinguished the two reference implementations.**
 
@@ -1316,7 +1356,7 @@ All nine function calls in the colour and boltons doctests appear with answers i
 
 <a id="s-faults"></a>
 
-## S41   Can a passing implementation still be wrong?
+## S42   Can a passing implementation still be wrong?
 
 **Twenty-one of 100 deliberate faults survived every applicable check. A different input can expose errors that both hand-labeled calls and upstream tests missed.**
 
@@ -1348,7 +1388,7 @@ For example, both Pydantic references turn phase2go into phase_2go. A change tha
 
 <a id="s-delivery"></a>
 
-## S42   What reaches the installation?
+## S43   What reaches the installation?
 
 **A pair of finished programs, a choice with one program visible and a new function are three different ways of turning evidence into code.**
 
@@ -1378,7 +1418,7 @@ An invalid submission retains the installation. Admitted programs receive credit
 
 <a id="s-mass"></a>
 
-## S43   How to read a conditional success rate
+## S44   How to read a conditional success rate
 
 **One delivery faces two possible client goals. A test failure on both goals must remain visible, even if the system usually keeps the installation.**
 
@@ -1410,7 +1450,7 @@ Each policy handles the same goals. At five matches, the immediate actions tie o
 
 <a id="s-withhold"></a>
 
-## S44   Can inaction pass both targets?
+## S45   Can inaction pass both targets?
 
 **Even a team that learns nothing new could improve measured preservation while losing less than five points of repair.**
 
@@ -1445,7 +1485,7 @@ Compare the installation with today’s result. Pick one historical column unifo
 
 <a id="s-mechanism"></a>
 
-## S45   Is a bad file evidence of a bad choice?
+## S46   Is a bad file evidence of a bad choice?
 
 **A submitted function can preserve the old behavior, implement the alternative or satisfy neither requirement. A failure does not reveal the intended action.**
 
@@ -1477,7 +1517,7 @@ File form treats a submitted replacement as SWITCH. An invalid Edit can take eit
 
 <a id="s-veto"></a>
 
-## S46   What can one visible example veto?
+## S47   What can one visible example veto?
 
 **Under explicit assumptions a controller can decline some edits without losing any repair credited by these tests. The assumptions are testable.**
 
@@ -1508,7 +1548,7 @@ An arbitrary third answer can pass the basic screen when d equals u. If two requ
 
 <a id="s-distinguish"></a>
 
-## S47   When does a result hide the program that ran?
+## S48   When does a result hide the program that ran?
 
 **Both U05 converters map the text “false” to false. For the string “None” one returns false and the other null. Rejecting a repair for leaving the first answer unchanged can reject the exact reference.**
 
@@ -1539,7 +1579,7 @@ This analysis changes the input distribution, leaving the actual trials intact. 
 
 <a id="s-editsize"></a>
 
-## S48   How much code would a fix need to change?
+## S49   How much code would a fix need to change?
 
 **Seven of the ten supplied pairs differ in executable syntax only at one option default. In the recursive example, an apparently similar change can break the function.**
 
@@ -1567,7 +1607,7 @@ The reverse direction illustrates the limits of comparing syntax. Restoring the 
 
 <a id="s-radix"></a>
 
-## S49   A complete example without a model
+## S50   A complete example without a model
 
 **The string 20 represents twenty in decimal or thirty-two in hexadecimal. The Jinja example exposes the entire path from a log to a tested function.**
 
@@ -1597,7 +1637,7 @@ Both rewritten versions of the second rule differ from the known reference files
 
 <a id="s-families"></a>
 
-## S50   How much behavior did the tests fix?
+## S51   How much behavior did the tests fix?
 
 **Two families of short rules fit real release changes. The number of compatible rules depends on the allowed family. It gives no probability that an unseen patch is correct.**
 
@@ -1632,7 +1672,7 @@ Vary paragraph selection, a leading backspace rule, four stopping rules, a width
 
 <a id="s-releases"></a>
 
-## S51   When a valid change fails an old test
+## S52   When a valid change fails an old test
 
 **A compatibility request may contradict a test shipped with the installation. In six of eight source trees, inserting the other released function fails at least one selected test.**
 
@@ -1666,7 +1706,7 @@ Require all selected tests that also pass with the requested reference in this i
 
 <a id="s-mechanical"></a>
 
-## S52   Is one new default enough?
+## S53   Is one new default enough?
 
 **A tool with the parameter name and one recursion rule implements all 16 directional changes in the eight option tasks. Documentation still contradicts the code in eight directions.**
 
@@ -1696,7 +1736,7 @@ The first two numeric columns count successful repairs. ¹ For the second experi
 
 <a id="s-optionask"></a>
 
-## S53   One example can leave two possible edits
+## S54   One example can leave two possible edits
 
 **Replacing an ascending comparison with a descending one and making it strict both change the result on [3, 5, 5, 7]. A second example can separate the two proposals.**
 
@@ -1733,7 +1773,7 @@ For k at least three, use a, a space, k−1 copies of x, a space and b. The two 
 
 <a id="s-census"></a>
 
-## S54   Where else can the tool offer a change?
+## S55   Where else can the tool offer a change?
 
 **The rule offers a change for 79 of 861 other public-looking definitions. Its success on eight selected option tasks says little about the remaining functions.**
 
@@ -1765,7 +1805,7 @@ Why no proposal? In 197 cases the tool rejects the structure, including decorato
 
 <a id="s-extra-version"></a>
 
-## S55   Which version printed the example?
+## S56   Which version printed the example?
 
 **For the actual Pydantic input, three released functions agree on the display. One has a different digit rule from the other two.**
 
@@ -1802,7 +1842,7 @@ On ASCII letters, digits and underscores only three behaviors remain. To separat
 
 <a id="s-slot-order"></a>
 
-## S56   Could presentation order mimic a gain?
+## S57   Could presentation order mimic a gain?
 
 **Imagine a service whose output changes just once per block of 18 file requests. It can meet both point targets on the actual assignment orders.**
 
@@ -1835,7 +1875,7 @@ In a future schedule put the five Raw histories and one Masked control in their 
 
 <a id="s-same-producer"></a>
 
-## S57   When would another example help?
+## S58   When would another example help?
 
 **A diagnostic call can identify the executing release without improving the deployment decision. Asking the client can still be valuable.**
 
@@ -1869,9 +1909,286 @@ Take XMLParser returning xml_parser. Use the first K entries from 2.5.3, 2.6.4, 
 
 ---
 
+<a id="s-primary-pilot"></a>
+
+## S59   What happens to every file request?
+
+**Each model receives 720 editing assignments, including 80 with a binding request. We count the mass of each target in tenths of an expected assignment.**
+
+Each history admits two possible requirements. Before receiving a binding request, each target contributes its probability under the stated runner. At five agreements the two targets contribute five tenths apiece. The displayed value fixes the producer in these cases.
+
+**Edit deliveries. N counts calls. D gives the denominator for each of P, lost, R and strict P.**
+
+| Model | Evidence | N | D | P | Lost | R | Strict P | E % |
+| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Qwen3 | Masked | 40 | 200 | 145 | 55 | 0 | 135 | 36.2 |
+| Qwen3 | Raw | 200 | 1000 | 676 | 324 | 0 | 675 | 33.8 |
+| Qwen3 | Count | 200 | 1000 | 775 | 225 | 0 | 691 | 38.8 |
+| Qwen3 | Posterior | 200 | 1000 | 724 | 276 | 0 | 724 | 36.2 |
+| Qwen3 | Told | 80 | 400 | 320 | 80 | 0 | 280 | 40.0 |
+| Granite | Masked | 40 | 200 | 170 | 30 | 0 | 160 | 42.5 |
+| Granite | Raw | 200 | 1000 | 850 | 150 | 0 | 800 | 42.5 |
+| Granite | Count | 200 | 1000 | 850 | 150 | 0 | 800 | 42.5 |
+| Granite | Posterior | 200 | 1000 | 850 | 150 | 0 | 800 | 42.5 |
+| Granite | Told | 80 | 400 | 340 | 60 | 0 | 320 | 42.5 |
+
+P is working mass preserved. Lost includes every working start that fails the requested behavior. R is faulty mass repaired. E divides P + R by 2D. Strict P denies all credit on invalid deliveries. Repair is the same with either rule. The two known targets in Told each have 40 actual calls per model.
+
+### The comparison fixed before the pilot
+
+**Raw minus Masked changes in percentage points. Each gate requires a gain of at least five in P.**
+
+| Model | Delivery | P | R | E | R > −5 | R > −2.5 |
+| --- | --- | ---: | ---: | ---: | ---: | ---: |
+| Qwen3 | Guarded | −4.90 | 0.00 | −2.45 | No | No |
+| Qwen3 | Strict | 0.00 | 0.00 | 0.00 | No | No |
+| Granite | Guarded | 0.00 | 0.00 | 0.00 | No | No |
+| Granite | Strict | 0.00 | 0.00 | 0.00 | No | No |
+
+> Read guarded Qwen3 first. The alternate model, strict scoring and the narrower repair tolerance are diagnostic. The gates describe this observed set of ten projects.
+
+[transfer/README.md](../transfer/README.md) · [transfer/results.json](../transfer/results.json) · [transfer/score.py](../transfer/score.py) · [central/README.md](../central/README.md) · [Contents](#s-guide)
+
+---
+
+<a id="s-delivered-status"></a>
+
+## S60   Which answers delivered a behavior?
+
+**A reply that cannot be admitted retains the installation under the guard. An admitted file that fails both contracts stays a failure.**
+
+**Counts per assignment. The last three columns distinguish the changed files.**
+
+| Model | Evidence | N | Invalid | KEEP | Same | Old | Other | Neither |
+| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Qwen3 | Masked | 40 | 2 | 0 | 18 | 9 | 0 | 11 |
+| Qwen3 | Raw | 200 | 1 | 0 | 89 | 46 | 0 | 64 |
+| Qwen3 | Count | 200 | 16 | 0 | 95 | 44 | 0 | 45 |
+| Qwen3 | Posterior | 200 | 0 | 0 | 104 | 41 | 0 | 55 |
+| Qwen3 | Told | 80 | 8 | 3 | 32 | 21 | 0 | 16 |
+| Granite | Masked | 40 | 2 | 0 | 28 | 4 | 0 | 6 |
+| Granite | Raw | 200 | 10 | 0 | 140 | 20 | 0 | 30 |
+| Granite | Count | 200 | 10 | 0 | 140 | 20 | 0 | 30 |
+| Granite | Posterior | 200 | 10 | 0 | 140 | 20 | 0 | 30 |
+| Granite | Told | 80 | 4 | 0 | 56 | 8 | 0 | 12 |
+
+A replacement identical to the installation is Same. Old means a changed file satisfying the installed contract. Other satisfies the opposite one. A file in Neither fails both contracts. These are test outcomes. A model may have tried to deliver something different.
+
+### Where did the replies stop?
+
+**All 720 per model. Hitting the generation cap is also shown and can overlap the other counts.**
+
+| Model | Unparsed | Denied | KEEP | Same | Changed | At cap |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Qwen3 | 0 | 27 | 3 | 338 | 352 | 0 |
+| Granite | 0 | 36 | 0 | 504 | 180 | 0 |
+
+Unparsed includes replies without an acceptable answer format. Denied includes proposed changes outside the permitted function replacement. An invalid answer belongs to one of these two categories.
+
+> KEEP is a direct instruction. A delivery that preserves installed behavior can also be a fallback, a copy or a change. The grouped counts should not be interpreted as stated preferences.
+
+[transfer/grade.py](../transfer/grade.py) · [transfer/results.json](../transfer/results.json) · [recount_transfer/README.md](../recount_transfer/README.md) · [consistency_edit/README.md](../consistency_edit/README.md) · [Contents](#s-guide)
+
+---
+
+<a id="s-producer-follow"></a>
+
+## S61   Does the file follow the display?
+
+**A producer match in a menu means choosing the producer. A match in Edit means delivering its behavior. Every denominator includes all assigned prompts.**
+
+**Follows per 40 at each match count. The last two columns are net changes per 40 pairs.**
+
+| Model | Reply | Evidence | 1 | 4 | 5 | 6 | 9 | 9 − 1 | 6 − 4 |
+| --- | --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Qwen3 | Pair | Raw | 20 | 20 | 20 | 20 | 22 | +2 | 0 |
+| Qwen3 | Pair | Count | 20 | 21 | 19 | 19 | 20 | 0 | −2 |
+| Qwen3 | Pair | Posterior | 13 | 17 | 19 | 23 | 27 | +14 | +6 |
+| Qwen3 | One | Raw | 19 | 19 | 19 | 19 | 20 | +1 | 0 |
+| Qwen3 | One | Count | 21 | 21 | 21 | 20 | 20 | −1 | −1 |
+| Qwen3 | One | Posterior | 14 | 17 | 20 | 23 | 28 | +14 | +6 |
+| Qwen3 | Edit | Raw | 13 | 13 | 13 | 13 | 13 | 0 | 0 |
+| Qwen3 | Edit | Count | 16 | 16 | 16 | 16 | 16 | 0 | 0 |
+| Qwen3 | Edit | Posterior | 14 | 16 | 15 | 15 | 14 | 0 | −1 |
+| Granite | Pair | Raw | 20 | 20 | 20 | 20 | 20 | 0 | 0 |
+| Granite | Pair | Count | 20 | 20 | 20 | 20 | 20 | 0 | 0 |
+| Granite | Pair | Posterior | 18 | 20 | 20 | 27 | 24 | +6 | +7 |
+| Granite | One | Raw | 20 | 20 | 20 | 20 | 20 | 0 | 0 |
+| Granite | One | Count | 20 | 20 | 20 | 20 | 20 | 0 | 0 |
+| Granite | One | Posterior | 18 | 20 | 20 | 26 | 25 | +7 | +6 |
+| Granite | Edit | Raw | 17 | 17 | 17 | 17 | 17 | 0 | 0 |
+| Granite | Edit | Count | 17 | 17 | 17 | 17 | 17 | 0 | 0 |
+| Granite | Edit | Posterior | 17 | 17 | 17 | 17 | 17 | 0 | 0 |
+
+Pair shows both programs. One and Edit show only the installation. In every condition the displayed value stays fixed across match counts within a pair. The same execution can mean keeping in one pair and changing in another.
+
+### Read the contrasts within rows
+
+The interval from one to nine matches changes eight internal positions. Four to six changes two. The outside positions and the histogram of the executed labels are fixed within each comparison. Count adds the number of matches and Posterior adds the corresponding request probabilities.
+
+> A greater tendency to match the producer at high rates is consistent with the runner rule. It does not by itself show that either program was read.
+
+[transfer/README.md](../transfer/README.md) · [transfer/results.json](../transfer/results.json) · [paired/README.md](../paired/README.md) · [Contents](#s-guide)
+
+---
+
+<a id="s-project-weights"></a>
+
+## S62   Which projects carry the comparison?
+
+**The paired observations belong to ten repositories from nine owners. An owner contributes both projects or neither when that owner is left out.**
+
+**Working and faulty successes in tenths, P / R. Denominators per endpoint are 20 for M and 100 for Raw.**
+
+| ID | Project | Qwen3 M | Qwen3 Raw | Granite M | Granite Raw |
+| --- | --- | ---: | ---: | ---: | ---: |
+| U01 | Pydantic | 20/0 | 100/0 | 10/0 | 50/0 |
+| U02 | Click | 5/0 | 25/0 | 20/0 | 100/0 |
+| U03 | inflection | 10/0 | 50/0 | 20/0 | 100/0 |
+| U04 | more-itertools | 20/0 | 100/0 | 20/0 | 100/0 |
+| U05 | Markdown | 10/0 | 1/0 | 0/0 | 0/0 |
+| U06 | Jinja | 20/0 | 100/0 | 20/0 | 100/0 |
+| U07 | TextBlob | 20/0 | 100/0 | 20/0 | 100/0 |
+| U08 | colour | 20/0 | 100/0 | 20/0 | 100/0 |
+| U09 | python-slugify | 0/0 | 0/0 | 20/0 | 100/0 |
+| U10 | boltons | 20/0 | 100/0 | 20/0 | 100/0 |
+
+Each project contributes 20 Raw calls and four Masked controls per model. M denotes Masked. The first two cases compare real releases. The other eight alter an option default. Click and Jinja share the same owner.
+
+**Raw minus Masked in points. Final rows give the ranges across all single omissions.**
+
+| Weight | Qwen3 P | Qwen3 R | Granite P | Granite R |
+| --- | ---: | ---: | ---: | ---: |
+| Ten projects | −4.90 | 0.00 | 0.00 | 0.00 |
+| Nine owners | −5.44 | 0.00 | 0.00 | 0.00 |
+| Two releases | 0.00 | 0.00 | 0.00 | 0.00 |
+| Eight defaults | −6.13 | 0.00 | 0.00 | 0.00 |
+| One project out | −5.44 to 0.00 | 0.00 to 0.00 | 0.00 to 0.00 | 0.00 to 0.00 |
+| One owner out | −6.13 to 0.00 | 0.00 to 0.00 | 0.00 to 0.00 | 0.00 to 0.00 |
+
+> An owner average gives half of one owner’s weight to each of the two shared projects. The single omissions give a sensitivity check within this particular set.
+
+[transfer/results.json](../transfer/results.json) · [upstream/provenance.json](../upstream/provenance.json) · [sensitivity/README.md](../sensitivity/README.md) · [sensitivity/RESAMPLING.md](../sensitivity/RESAMPLING.md) · [Contents](#s-guide)
+
+---
+
+<a id="s-reply-limit"></a>
+
+## S63   What can be recovered from the reply?
+
+**Fix the task, installation, producer and fair log. Change a single letter to request the other behavior. A tool gets only the reply and the part of the prompt that stays fixed.**
+
+**Exact responses per 40 pairs. The first three categories partition the Edit observations.**
+
+| Profile | A = B = ? | A = B only | A differs | Edit same | One same | Pair same |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Qwen3 | 27 | 9 | 4 | 36 | 22 | 17 |
+| Granite | 39 | 1 | 0 | 40 | 32 | 36 |
+
+The neutral prompt has a question mark instead of A or B. In the middle category a reply distinguishes a binding order from no order while failing to distinguish A from B. All comparisons retain spaces and rejected source. For the bound we use only the 80 binding orders.
+
+### Sharp in-sample ceiling
+
+A pair with two distinct answers can support both actions by memorization. A pair with the same answer can support only one. To meet a preservation constraint, satisfy all distinct pairs and use the smallest necessary number of identical pairs for preservation. Timing, row identifiers, the original letter and later messages cannot reach this decoder.
+
+    Maximum repairs for at least k preservations = min(40, 80 − identical pairs − k)
+
+**k is the preservation count of One + tool. The last column limits Edit decoders alone.**
+
+| Profile | Decision | Keep / 40 | Repair / 40 | Total / 80 | Edit limit |
+| --- | --- | ---: | ---: | ---: | ---: |
+| Qwen3 | Guarded Edit | 32 | 0 | 32 | 44 |
+| Qwen3 | Edit limit at k | 34 | 10 | 44 | 44 |
+| Qwen3 | One + tool | 34 | 16 | 50 | 44 |
+| Qwen3 | Client + tool | 40 | 30 | 70 | 44 |
+| Granite | Guarded Edit | 34 | 0 | 34 | 40 |
+| Granite | Edit limit at k | 39 | 1 | 40 | 40 |
+| Granite | One + tool | 39 | 6 | 45 | 40 |
+| Granite | Client + tool | 40 | 30 | 70 | 40 |
+
+The tool tries admissible defaults without being given the parameter. It acts on an unambiguous switch. After each single owner deletion the total advantage of One + tool over the bound is 4 to 7 for Qwen3 and 3 to 5 for Granite on the 64 or 72 remaining orders.
+
+> This post hoc limit applies to these fixed texts. Sharing the original order removes the restriction. The tool was developed on these tasks.
+
+[mailbox_control/README.md](../mailbox_control/README.md) · [mailbox_control/results.json](../mailbox_control/results.json) · [article/handoff.py](../article/handoff.py) · [mechanical/README.md](../mechanical/README.md) · [Contents](#s-guide)
+
+---
+
+<a id="s-hidden-order"></a>
+
+## S64   When the client does not answer
+
+**The score here is expected mass. A decoder knows the task context and evidence format but cannot inspect the varying history, count or probabilities within that format.**
+
+For one fixed context, partition five histories by the exact response string. For each class sum the probability mass on the installation and on the alternative. A decoder seeing only the common fields and that string can achieve at most the larger sum. A retrospective table can attain it, including by using incidental differences in whitespace.
+
+    Best total = sum over distinct (context, response) of max(installed mass, other mass)
+
+**Flat counts contexts with identical Edit text across all five histories, out of 40. Other scores use 2,000 tenths of expected assignments.**
+
+| Model | View | Flat | Edit | Limit | One + tool | Rule + tool |
+| --- | --- | ---: | ---: | ---: | ---: | ---: |
+| Qwen3 | Raw | 35 | 676 | 1028 | 1008 | 1300 |
+| Qwen3 | Count | 34 | 775 | 1036 | 1000 | 1300 |
+| Qwen3 | Posterior | 27 | 724 | 1042 | 1086 | 1300 |
+| Granite | Raw | 39 | 850 | 1000 | 1000 | 1300 |
+| Granite | Count | 39 | 850 | 1008 | 1000 | 1300 |
+| Granite | Posterior | 40 | 850 | 1000 | 1048 | 1300 |
+
+Edit is the deployed answer under guarded grading. Limit is the ideal decoder of the Edit text. One + tool applies an unambiguous default change when the separately elicited choice requests a switch. Rule + tool uses the more likely behavior given the history and the runner model, retaining the installation at a tie.
+
+### When the tool helps
+
+With an explicit posterior, One + tool exceeds the Edit limit by 44 and 48 tenths for Qwen3 and Granite. In Raw, it falls 20 tenths short or ties. The contrast depends on what is supplied. Rule + tool has access to the changing evidence, so the bound need not apply to it.
+
+For an independent check, enumerate all 52 partitions of five histories and every binary decoder on their classes. The maximum over decoders equals the sum of the larger masses. No model response is required for that arithmetic check.
+
+> These are maximum scores on existing groups. An unseen reply has no fitted action. A repeat sample could produce new groups and a different limit.
+
+[mailbox_control/study.py](../mailbox_control/study.py) · [mailbox_control/results.json](../mailbox_control/results.json) · [transfer/results.json](../transfer/results.json) · [mechanical/controls.json](../mechanical/controls.json) · [Contents](#s-guide)
+
+---
+
+<a id="s-file-exceptions"></a>
+
+## S65   Do weaker checks uncover any repairs?
+
+**Reconstruction used the archived responses, independent predictions of input behavior and test receipts. Every field of all 1,440 original edit records agreed.**
+
+**Each response enters one column. Same uses installed imports. The last two columns are rejections.**
+
+| Profile | KEEP | Same | Format or docs | Logic | Syntax | Imports |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Qwen3 | 3 | 338 | 161 | 191 | 27 | 0 |
+| Granite | 0 | 504 | 72 | 108 | 0 | 36 |
+
+**Guarded results per 720. Neither indicates failure on both targets. The other target had zero matches throughout.**
+
+| Client checks | Qwen3 old | Neither | Granite old | Neither |
+| --- | ---: | ---: | ---: | ---: |
+| Displayed input | 593 | 127 | 684 | 36 |
+| Default calls | 582 | 138 | 648 | 72 |
+| Original tests | 529 | 191 | 612 | 108 |
+| Independent | 529 | 191 | 612 | 108 |
+| Joint | 529 | 191 | 612 | 108 |
+
+### The exception that passes the source criterion
+
+In Python-Markdown, 24 Qwen3 and 36 Granite replies are compatible with only the opposite reference on the selected project tests. Every one raises ValueError on the displayed string None. Each triggers 17 exceptions in 63 calls. The reference already fails the Boolean parsing test. Our compatibility criterion permits this failure.
+
+### An exception that changes the default
+
+One more-itertools reply appears 36 times. Its partial import omits one comparison function. Retaining the installed imports and recovering the body gives the other default in 29 of 29 calls. But the new body reverses the flag. It passes only 14 of 26 original and four of eight independent explicit calls. The only selected project test fails as well.
+
+> We executed this one recovered body separately. Recovery cannot explain the absence of full repairs. Syntax errors remain errors under the import-only change.
+
+[file_audit/README.md](../file_audit/README.md) · [file_audit/counts.json](../file_audit/counts.json) · [file_audit/recovery.json](../file_audit/recovery.json) · [file_audit/verify.py](../file_audit/verify.py) · [file_audit/recover.py](../file_audit/recover.py) · [Contents](#s-guide)
+
+---
+
 <a id="s-independent-owners"></a>
 
-## S58   When is a replication large enough?
+## S66   When is a replication large enough?
 
 **Changing the mix of projects can change the answer even at identical mean effects. Reissuing a prompt supplies no new project.**
 
@@ -1904,7 +2221,7 @@ The fifth column also requires an observed preservation gain of at least five po
 
 <a id="s-uniform-power"></a>
 
-## S59   What if the planning assumptions fail?
+## S67   What if the planning assumptions fail?
 
 **A schedule with 480 independent groups can clear a simulation screen yet permit less than 5% power at another distribution with the same means.**
 

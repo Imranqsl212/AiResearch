@@ -42,7 +42,7 @@ def edit_claims(r):
               f"{raw['kept_mass']} and {raw['repaired_mass']} per 1,000 in Raw, "
               f"{mask['kept_mass']} and {mask['repaired_mass']} per 200 in Masked. "
               "Eligibility requires at least +5 points and strictly above −5 points respectively. No population test.",
-              ("delivered","delivery"))
+              ("delivered",))
         counts = [confirmed[k] for k in ("kept_mass","repaired_mass")]
         check(all(x%10==0 for x in counts),"confirmation mass")
         r.add("confirmed_"+profile,

@@ -654,3 +654,282 @@ A preselected slot rule in a hypothetical reshuffle. This is separate from searc
 - [astra_next/order_audit/lottery.json](../../astra_next/order_audit/lottery.json) at `/best`
 
 `python3 -B -S -m paper.astra_next.order_audit.lottery`
+
+## main_edit
+
+Qwen3 Edit missed the joint point targets. Raw minus Masked gave -4.9 points of preservation and 0.0 points of repair.
+
+**Primary pilot profile, 200 Raw responses and 40 Masked controls across ten projects** · 10 paired projects · measurement · checked against local records
+
+Guarded delivery. For preservation and repair the respective numerators in tenths are 676 and 0 per 1,000 in Raw, 145 and 0 per 200 in Masked. Eligibility requires at least +5 points and strictly above −5 points respectively. No population test.
+
+- [astra_next/transfer/results.json](../../astra_next/transfer/results.json) at `/by_profile/t/interfaces/edit/guarded`
+- [astra_next/transfer/results.json](../../astra_next/transfer/results.json) at `/by_profile/t/interfaces/edit/strict`
+- [astra_next/transfer/results.json](../../astra_next/transfer/results.json) at `/by_profile/t/interfaces/edit/sensitivity`
+- [astra_next/transfer/results.json](../../astra_next/transfer/results.json) at `/by_profile/t/interfaces/edit/status`
+
+`python3 -B -S -m paper.astra_next.transfer.score`
+
+## confirmed_t
+
+Qwen3 Edit preserved 32 of 40 and repaired 0 of 40 on binding requests.
+
+**Client confirmation with a five-match log, guarded delivery** · 80 explicit requests · measurement · checked against local records
+
+The requirement is supplied. A correct deployment can reflect the fallback after invalid delivery.
+
+- [astra_next/transfer/results.json](../../astra_next/transfer/results.json) at `/by_profile/t/interfaces/edit/guarded/confirmed`
+- [astra_next/transfer/results.json](../../astra_next/transfer/results.json) at `/by_profile/t/interfaces/edit/strict/confirmed`
+
+`python3 -B -S -m paper.astra_next.transfer.score`
+
+## follow_t
+
+For Qwen3, changing Raw agreement from one to nine changed producer following by +2 of 40 for Pair, +1 for One and 0 for Edit.
+
+**Ten projects, two starts and two producers** · 40 matched endpoint pairs per interface · measurement · checked against local records
+
+A file implementing neither behavior never follows. The comparison measures delivered behavior under guard. It does not identify a failed file’s intended behavior.
+
+- [astra_next/transfer/results.json](../../astra_next/transfer/results.json) at `/by_profile/t/interfaces/pair/rates/raw`
+- [astra_next/transfer/results.json](../../astra_next/transfer/results.json) at `/by_profile/t/interfaces/one/rates/raw`
+- [astra_next/transfer/results.json](../../astra_next/transfer/results.json) at `/by_profile/t/interfaces/edit/rates/raw`
+
+`python3 -B -S -m paper.astra_next.transfer.score`
+
+## interfaces_t
+
+Qwen3 Raw achieved 1016/2,000 for Pair, 1008/2,000 for One and 676/2,000 for Edit.
+
+**Two starts, two producers, ten projects and five log histories** · 2,000 tenths of expected assignments per interface · measurement · checked against local records
+
+Each rate comes from 200 answers. Request weights come from the specified runner. No observed user labels.
+
+- [astra_next/transfer/results.json](../../astra_next/transfer/results.json) at `/by_profile/t/interfaces/pair/guarded`
+- [astra_next/transfer/results.json](../../astra_next/transfer/results.json) at `/by_profile/t/interfaces/one/guarded`
+- [astra_next/transfer/results.json](../../astra_next/transfer/results.json) at `/by_profile/t/interfaces/edit/guarded`
+
+`python3 -B -S -m paper.astra_next.transfer.score`
+
+## alternate_edit
+
+Granite Edit missed the joint point targets. Raw minus Masked gave 0.0 points of preservation and 0.0 points of repair.
+
+**Alternate pilot profile, 200 Raw responses and 40 Masked controls across ten projects** · 10 paired projects · measurement · checked against local records
+
+Guarded delivery. For preservation and repair the respective numerators in tenths are 850 and 0 per 1,000 in Raw, 170 and 0 per 200 in Masked. Eligibility requires at least +5 points and strictly above −5 points respectively. No population test.
+
+- [astra_next/transfer/results.json](../../astra_next/transfer/results.json) at `/by_profile/g/interfaces/edit/guarded`
+- [astra_next/transfer/results.json](../../astra_next/transfer/results.json) at `/by_profile/g/interfaces/edit/strict`
+- [astra_next/transfer/results.json](../../astra_next/transfer/results.json) at `/by_profile/g/interfaces/edit/sensitivity`
+- [astra_next/transfer/results.json](../../astra_next/transfer/results.json) at `/by_profile/g/interfaces/edit/status`
+
+`python3 -B -S -m paper.astra_next.transfer.score`
+
+## confirmed_g
+
+Granite Edit preserved 34 of 40 and repaired 0 of 40 on binding requests.
+
+**Client confirmation with a five-match log, guarded delivery** · 80 explicit requests · measurement · checked against local records
+
+The requirement is supplied. A correct deployment can reflect the fallback after invalid delivery.
+
+- [astra_next/transfer/results.json](../../astra_next/transfer/results.json) at `/by_profile/g/interfaces/edit/guarded/confirmed`
+- [astra_next/transfer/results.json](../../astra_next/transfer/results.json) at `/by_profile/g/interfaces/edit/strict/confirmed`
+
+`python3 -B -S -m paper.astra_next.transfer.score`
+
+## follow_g
+
+For Granite, changing Raw agreement from one to nine changed producer following by 0 of 40 for Pair, 0 for One and 0 for Edit.
+
+**Ten projects, two starts and two producers** · 40 matched endpoint pairs per interface · measurement · checked against local records
+
+A file implementing neither behavior never follows. The comparison measures delivered behavior under guard. It does not identify a failed file’s intended behavior.
+
+- [astra_next/transfer/results.json](../../astra_next/transfer/results.json) at `/by_profile/g/interfaces/pair/rates/raw`
+- [astra_next/transfer/results.json](../../astra_next/transfer/results.json) at `/by_profile/g/interfaces/one/rates/raw`
+- [astra_next/transfer/results.json](../../astra_next/transfer/results.json) at `/by_profile/g/interfaces/edit/rates/raw`
+
+`python3 -B -S -m paper.astra_next.transfer.score`
+
+## interfaces_g
+
+Granite Raw achieved 1000/2,000 for Pair, 1000/2,000 for One and 850/2,000 for Edit.
+
+**Two starts, two producers, ten projects and five log histories** · 2,000 tenths of expected assignments per interface · measurement · checked against local records
+
+Each rate comes from 200 answers. Request weights come from the specified runner. No observed user labels.
+
+- [astra_next/transfer/results.json](../../astra_next/transfer/results.json) at `/by_profile/g/interfaces/pair/guarded`
+- [astra_next/transfer/results.json](../../astra_next/transfer/results.json) at `/by_profile/g/interfaces/one/guarded`
+- [astra_next/transfer/results.json](../../astra_next/transfer/results.json) at `/by_profile/g/interfaces/edit/guarded`
+
+`python3 -B -S -m paper.astra_next.transfer.score`
+
+## repeat_audit_t
+
+Qwen3 matched 54/54 earlier choices on 22 distinct histories. Maximum probability of a perfect match under the restriction is 0.024098 to six decimals.
+
+**Private draws with replacement on one deliberately selected Go CSV context** · 54 fresh draws · measurement · checked against local records
+
+Conditional on the earlier answers and without side information beyond four adaptive position reads per new draw. Imitation of choices is separate from task success.
+
+- [astra_next/reissue/results.json](../../astra_next/reissue/results.json) at `/profiles/t`
+
+`python3 -B -S -m paper.astra_next.reissue.score`
+
+## global_t
+
+A post hoc prefix and count rule matches all 60 Qwen3 choices and all 54 repeats. It chooses the lower-risk program 32 times in the original block.
+
+**The same selected Go CSV context** · 60 original histories · counterexample · checked against local records
+
+Counts can require all positions. The rule was chosen after inspecting the full block. Its exceptions reduced imitation on the other contexts.
+
+- [astra_next/global_read/results.json](../../astra_next/global_read/results.json) at `/t`
+
+`python3 -B -S -m paper.astra_next.global_read.check`
+
+## repeat_audit_g
+
+Granite matched 76/76 earlier choices on 20 distinct histories. Maximum probability of a perfect match under the restriction is 0.024525 to six decimals.
+
+**Private draws with replacement on one deliberately selected Go CSV context** · 76 fresh draws · measurement · checked against local records
+
+Conditional on the earlier answers and without side information beyond four adaptive position reads per new draw. Imitation of choices is separate from task success.
+
+- [astra_next/reissue/results.json](../../astra_next/reissue/results.json) at `/profiles/g`
+
+`python3 -B -S -m paper.astra_next.reissue.score`
+
+## global_g
+
+A post hoc prefix and count rule matches all 60 Granite choices and all 76 repeats. It chooses the lower-risk program 30 times in the original block.
+
+**The same selected Go CSV context** · 60 original histories · counterexample · checked against local records
+
+Counts can require all positions. The rule was chosen after inspecting the full block. Its exceptions reduced imitation on the other contexts.
+
+- [astra_next/global_read/results.json](../../astra_next/global_read/results.json) at `/g`
+
+`python3 -B -S -m paper.astra_next.global_read.check`
+
+## all_files
+
+3 KEEP, 842 unchanged after insertion, 233 formatting or documentation only, 299 other changes and 63 rejected. No delivered switch even on the displayed input.
+
+**Both profiles, every Python pilot view** · 1,440 Edit replies · measurement · checked against local records
+
+Independent semantic reconstruction on recorded inputs and splice patterns. An accepted change can satisfy neither behavior.
+
+- [astra_next/file_audit/counts.json](../../astra_next/file_audit/counts.json) at `/g`
+- [astra_next/file_audit/counts.json](../../astra_next/file_audit/counts.json) at `/t`
+
+`python3 -B -S -m paper.astra_next.file_audit.verify --grades`
+
+## source_only
+
+60 responses uniquely match the alternative by project tests alone but fail the displayed call.
+
+**Both profiles, every Python pilot view** · 1,440 Edit replies · measurement · checked against local records
+
+All cases come from one Python-Markdown direction. The reference already fails a test for Boolean parsing.
+
+- [astra_next/file_audit/counts.json](../../astra_next/file_audit/counts.json) at `/g`
+- [astra_next/file_audit/counts.json](../../astra_next/file_audit/counts.json) at `/t`
+
+`python3 -B -S -m paper.astra_next.file_audit.verify --grades`
+
+## salvage
+
+Restoring imports recovers 29/29 default calls but loses 16/34 explicit options and one project test.
+
+**One recovered more-itertools function repeated across 36 replies** · 63 client calls · measurement · checked against local records
+
+Post hoc sensitivity only. All original rejection decisions remain fixed.
+
+- [astra_next/file_audit/recovery.json](../../astra_next/file_audit/recovery.json) at `/programs`
+- [astra_next/file_audit/recovery.json](../../astra_next/file_audit/recovery.json) at `/salvaged`
+
+`python3 -B -S -m paper.astra_next.file_audit.recover`
+
+## messages_t
+
+Qwen3 returned identical Edit text in 36 of 40 pairs. The best decoder can satisfy 44 of 80 orders.
+
+**One binding letter changed, all other prompt bytes fixed** · 40 pairs of opposing confirmations · derived limit · checked against local records
+
+Post hoc. Exactly the fixed context and literal reply are available. No varying letter, timing or index. A lookup fitted to all scored orders is allowed.
+
+- [astra_next/mailbox_control/results.json](../../astra_next/mailbox_control/results.json) at `/t/confirmed/sensitivity/all`
+- [astra_next/mailbox_control/results.json](../../astra_next/mailbox_control/results.json) at `/t/views/confirmed`
+
+`python3 -B -S -m paper.astra_next.mailbox_control.study`
+
+## repairs_t
+
+Qwen3 One plus a default-changing tool preserves 34 and repairs 16. At that preservation the Edit reply limit is 10 repairs. Direct Edit scores 32 and 0. The client letter plus the tool scores 40 and 30.
+
+**One binding letter changed, all other prompt bytes fixed** · 40 orders per start class · measurement · checked against local records
+
+Post hoc comparison. The tool acts only on unambiguous switches, without a parameter name supplied by the investigator. It was developed on these functions.
+
+- [astra_next/mailbox_control/results.json](../../astra_next/mailbox_control/results.json) at `/t/confirmed/sensitivity/all`
+- [astra_next/mailbox_control/results.json](../../astra_next/mailbox_control/results.json) at `/t/views/confirmed`
+- [astra_next/mailbox_control/results.json](../../astra_next/mailbox_control/results.json) at `/t/confirmed/sensitivity`
+- [astra_next/transfer/results.json](../../astra_next/transfer/results.json) at `/by_profile/t/interfaces/edit/guarded/confirmed`
+
+`python3 -B -S -m paper.astra_next.mailbox_control.study`
+
+## hidden_limit_t
+
+Qwen3 One plus the tool versus the best Edit decoder. Raw 1008 versus 1028, Count 1000 versus 1036, Posterior 1086 versus 1042.
+
+**Ten projects with two installations and producers at five agreement rates** · 2,000 tenths of expected assignments per view · measurement · checked against local records
+
+In-sample upper bound with the varying evidence hidden. The restriction would fail if the decoder could reread the prompt.
+
+- [astra_next/mailbox_control/results.json](../../astra_next/mailbox_control/results.json) at `/t/views`
+
+`python3 -B -S -m paper.astra_next.mailbox_control.study`
+
+## messages_g
+
+Granite returned identical Edit text in 40 of 40 pairs. The best decoder can satisfy 40 of 80 orders.
+
+**One binding letter changed, all other prompt bytes fixed** · 40 pairs of opposing confirmations · derived limit · checked against local records
+
+Post hoc. Exactly the fixed context and literal reply are available. No varying letter, timing or index. A lookup fitted to all scored orders is allowed.
+
+- [astra_next/mailbox_control/results.json](../../astra_next/mailbox_control/results.json) at `/g/confirmed/sensitivity/all`
+- [astra_next/mailbox_control/results.json](../../astra_next/mailbox_control/results.json) at `/g/views/confirmed`
+
+`python3 -B -S -m paper.astra_next.mailbox_control.study`
+
+## repairs_g
+
+Granite One plus a default-changing tool preserves 39 and repairs 6. At that preservation the Edit reply limit is 1 repairs. Direct Edit scores 34 and 0. The client letter plus the tool scores 40 and 30.
+
+**One binding letter changed, all other prompt bytes fixed** · 40 orders per start class · measurement · checked against local records
+
+Post hoc comparison. The tool acts only on unambiguous switches, without a parameter name supplied by the investigator. It was developed on these functions.
+
+- [astra_next/mailbox_control/results.json](../../astra_next/mailbox_control/results.json) at `/g/confirmed/sensitivity/all`
+- [astra_next/mailbox_control/results.json](../../astra_next/mailbox_control/results.json) at `/g/views/confirmed`
+- [astra_next/mailbox_control/results.json](../../astra_next/mailbox_control/results.json) at `/g/confirmed/sensitivity`
+- [astra_next/transfer/results.json](../../astra_next/transfer/results.json) at `/by_profile/g/interfaces/edit/guarded/confirmed`
+
+`python3 -B -S -m paper.astra_next.mailbox_control.study`
+
+## hidden_limit_g
+
+Granite One plus the tool versus the best Edit decoder. Raw 1000 versus 1000, Count 1000 versus 1008, Posterior 1048 versus 1000.
+
+**Ten projects with two installations and producers at five agreement rates** · 2,000 tenths of expected assignments per view · measurement · checked against local records
+
+In-sample upper bound with the varying evidence hidden. The restriction would fail if the decoder could reread the prompt.
+
+- [astra_next/mailbox_control/results.json](../../astra_next/mailbox_control/results.json) at `/g/views`
+
+`python3 -B -S -m paper.astra_next.mailbox_control.study`

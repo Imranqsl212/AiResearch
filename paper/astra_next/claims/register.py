@@ -92,7 +92,7 @@ def history(r):
     check(s["repair"][1]==s["preservation"][1]==384,"outcome balance")
     r.add("historical_actions",f"Sol low repaired {s['repair'][0]} and preserved {s['preservation'][0]}.",
           "V2 menus, all assigned conditions",384,"assignments per start class",PAST,[k],
-          "Both executable programs were supplied. These are selections.",("retention",))
+          "Both executable programs were supplied. These are selections.")
     grid = b+"producer_rematch/movements"
     m = r.get(grid)["Luna_low"]["other"]["all"]
     r.add("two_way",f"For Luna low on the unrelated history, {m['toward']} switches favored the producer and {m['away']} opposed it.",

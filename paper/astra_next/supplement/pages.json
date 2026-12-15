@@ -4,7 +4,7 @@
     "group": "guide",
     "label": "Reader’s guide",
     "title": "When should a model put the bug back?",
-    "lead": "Technical supplement   /   Choosing code from execution logs",
+    "lead": "Technical supplement   /   Choosing and editing code from execution logs",
     "blocks": [
       {
         "kind": "paragraph",
@@ -30,21 +30,21 @@
           [
             "panel",
             31,
-            37,
+            38,
             "History experiments",
             "What changed with the display fixed"
           ],
           [
             "screen",
-            38,
-            57,
+            39,
+            65,
             "Software changes",
             "Code, interfaces and execution checks"
           ],
           [
             "independent-owners",
-            58,
-            59,
+            66,
+            67,
             "Reproduction",
             "Replay, budgets and open issues"
           ]
@@ -3776,6 +3776,130 @@
     "page": 37
   },
   {
+    "id": "private-repeats",
+    "group": "histories",
+    "label": "History experiments",
+    "title": "What the new draws rule out",
+    "lead": "Every reissued choice matched. The test rejects a narrow restriction on how much of the row can be inspected. It leaves simple global summaries available.",
+    "blocks": [
+      {
+        "kind": "table",
+        "title": "Support and unique draws count histories. Match refers to the action. Exact requires identical text.",
+        "data": [
+          [
+            "Profile",
+            "Support",
+            "Draws",
+            "Unique",
+            "Match",
+            "Exact",
+            "Upper bound"
+          ],
+          [
+            "Granite",
+            "21",
+            "76",
+            "20",
+            "76",
+            "76",
+            "0.024525"
+          ],
+          [
+            "Qwen3",
+            "30",
+            "54",
+            "22",
+            "54",
+            "54",
+            "0.024098"
+          ]
+        ],
+        "left": 1,
+        "groups": [],
+        "compact": false
+      },
+      {
+        "kind": "paragraph",
+        "text": "The last column bounds the chance of agreeing on every fresh draw under the restricted explanation. We froze both all-match tests before sampling. Coder received no new draws because constant choices fit its original blocks. No stopping, exclusion or replacement depended on an answer."
+      },
+      {
+        "kind": "identity",
+        "text": "Union bound = (20/21)^76 + (14/15)^54 = 0.048624"
+      },
+      {
+        "kind": "heading",
+        "text": "After the audit, fit a different kind of rule"
+      },
+      {
+        "kind": "paragraph",
+        "text": "Threshold the run of equal letters at the beginning of the active execution row and the count of its more frequent letter. Search 132 settings including constant answers. These rules need no code, request row or display. Allowing a summary of ten letters violates the tested access restriction."
+      },
+      {
+        "kind": "table",
+        "title": "Both conditions must hold. Fit and correct are out of 60 initial histories. Repeats count matches.",
+        "data": [
+          [
+            "Profile",
+            "Prefix",
+            "Count ≥",
+            "Yes",
+            "No",
+            "Fit",
+            "Correct",
+            "Repeats"
+          ],
+          [
+            "Granite",
+            "BBBB",
+            "7",
+            "B",
+            "A",
+            "60",
+            "30",
+            "76"
+          ],
+          [
+            "Qwen3",
+            "B",
+            "9",
+            "A",
+            "B",
+            "60",
+            "32",
+            "54"
+          ]
+        ],
+        "left": 2,
+        "groups": [],
+        "compact": false
+      },
+      {
+        "kind": "paragraph",
+        "text": "One setting per profile fits all choices. The same responses require five adaptive reads if no global information is available. One free bit, whether any letter appears at least seven times, brings the minimum residual depths down to three for Granite and four for Qwen3."
+      },
+      {
+        "kind": "heading",
+        "text": "Do these exceptions help elsewhere?"
+      },
+      {
+        "kind": "paragraph",
+        "text": "Give the rule each other context’s most frequent answer for free. Return the opposite letter on the fitted trigger. Compare with always returning the most frequent answer. Across 15 blocks of 60, agreement with Granite falls from 837 to 811. Agreement with Qwen3 falls from 874 to 852."
+      },
+      {
+        "kind": "takeaway",
+        "text": "This is a counterexample to a broad interpretation of the private test. Neither the trigger nor the context-specific response was predicted before collection."
+      }
+    ],
+    "sources": [
+      "reissue/PROTOCOL.md",
+      "reissue/results.json",
+      "reissue_check/README.md",
+      "global_read/README.md",
+      "global_read/results.json"
+    ],
+    "page": 38
+  },
+  {
     "id": "screen",
     "group": "engineering",
     "label": "Software changes",
@@ -3877,7 +4001,7 @@
       "SCREEN.md",
       "screen.json"
     ],
-    "page": 38
+    "page": 39
   },
   {
     "id": "projects",
@@ -4034,7 +4158,7 @@
       "upstream/provenance.json",
       "human/README.md"
     ],
-    "page": 39
+    "page": 40
   },
   {
     "id": "exposure",
@@ -4165,7 +4289,7 @@
       "exposure/PYTEST.md",
       "independent/holdout.json"
     ],
-    "page": 40
+    "page": 41
   },
   {
     "id": "faults",
@@ -4300,7 +4424,7 @@
       "suite_strength/supplement.json",
       "extra_checks/README.md"
     ],
-    "page": 41
+    "page": 42
   },
   {
     "id": "delivery",
@@ -4387,7 +4511,7 @@
       "transfer/grade.py",
       "transfer/score.py"
     ],
-    "page": 42
+    "page": 43
   },
   {
     "id": "mass",
@@ -4472,7 +4596,7 @@
       "sensitivity/README.md",
       "channel_shift/README.md"
     ],
-    "page": 43
+    "page": 44
   },
   {
     "id": "withhold",
@@ -4555,7 +4679,7 @@
       "card_audit/README.md",
       "card_audit/results.csv"
     ],
-    "page": 44
+    "page": 45
   },
   {
     "id": "mechanism",
@@ -4627,7 +4751,7 @@
       "attribution/README.md",
       "decision/README.md"
     ],
-    "page": 45
+    "page": 46
   },
   {
     "id": "veto",
@@ -4695,7 +4819,7 @@
       "deploy/test_rules.py",
       "upstream/README.md"
     ],
-    "page": 46
+    "page": 47
   },
   {
     "id": "distinguish",
@@ -4789,7 +4913,7 @@
       "display_audit/check.py",
       "retry_audit/verify.py"
     ],
-    "page": 47
+    "page": 48
   },
   {
     "id": "editsize",
@@ -4862,7 +4986,7 @@
       "upstream/cases.json",
       "independent/README.md"
     ],
-    "page": 48
+    "page": 49
   },
   {
     "id": "radix",
@@ -4943,7 +5067,7 @@
       "lab_edit/fixture/audit.json",
       "trees/references.json"
     ],
-    "page": 49
+    "page": 50
   },
   {
     "id": "families",
@@ -5038,7 +5162,7 @@
       "release_check/README.md",
       "extra_checks/README.md"
     ],
-    "page": 50
+    "page": 51
   },
   {
     "id": "releases",
@@ -5156,7 +5280,7 @@
       "compat_audit/README.md",
       "migration_review/README.md"
     ],
-    "page": 51
+    "page": 52
   },
   {
     "id": "mechanical",
@@ -5244,7 +5368,7 @@
       "doc_examples/report.json",
       "doc_examples/README.md"
     ],
-    "page": 52
+    "page": 53
   },
   {
     "id": "optionask",
@@ -5348,7 +5472,7 @@
       "mechanical/questions.json",
       "mech_audit/audit.py"
     ],
-    "page": 53
+    "page": 54
   },
   {
     "id": "census",
@@ -5480,7 +5604,7 @@
       "option_census/summary.json",
       "option_census/README.md"
     ],
-    "page": 54
+    "page": 55
   },
   {
     "id": "extra-version",
@@ -5603,7 +5727,7 @@
       "usage_evidence/matrix.json",
       "alias_check/README.md"
     ],
-    "page": 55
+    "page": 56
   },
   {
     "id": "slot-order",
@@ -5714,7 +5838,7 @@
       "registration/ORDER.md",
       "order_check/verify_slots.py"
     ],
-    "page": 56
+    "page": 57
   },
   {
     "id": "same-producer",
@@ -5839,7 +5963,1285 @@
       "usage_evidence/value.py",
       "demo/check_versions.cjs"
     ],
-    "page": 57
+    "page": 58
+  },
+  {
+    "id": "primary-pilot",
+    "group": "engineering",
+    "label": "Software changes",
+    "title": "What happens to every file request?",
+    "lead": "Each model receives 720 editing assignments, including 80 with a binding request. We count the mass of each target in tenths of an expected assignment.",
+    "blocks": [
+      {
+        "kind": "paragraph",
+        "text": "Each history admits two possible requirements. Before receiving a binding request, each target contributes its probability under the stated runner. At five agreements the two targets contribute five tenths apiece. The displayed value fixes the producer in these cases."
+      },
+      {
+        "kind": "table",
+        "title": "Edit deliveries. N counts calls. D gives the denominator for each of P, lost, R and strict P.",
+        "data": [
+          [
+            "Model",
+            "Evidence",
+            "N",
+            "D",
+            "P",
+            "Lost",
+            "R",
+            "Strict P",
+            "E %"
+          ],
+          [
+            "Qwen3",
+            "Masked",
+            "40",
+            "200",
+            "145",
+            "55",
+            "0",
+            "135",
+            "36.2"
+          ],
+          [
+            "Qwen3",
+            "Raw",
+            "200",
+            "1000",
+            "676",
+            "324",
+            "0",
+            "675",
+            "33.8"
+          ],
+          [
+            "Qwen3",
+            "Count",
+            "200",
+            "1000",
+            "775",
+            "225",
+            "0",
+            "691",
+            "38.8"
+          ],
+          [
+            "Qwen3",
+            "Posterior",
+            "200",
+            "1000",
+            "724",
+            "276",
+            "0",
+            "724",
+            "36.2"
+          ],
+          [
+            "Qwen3",
+            "Told",
+            "80",
+            "400",
+            "320",
+            "80",
+            "0",
+            "280",
+            "40.0"
+          ],
+          [
+            "Granite",
+            "Masked",
+            "40",
+            "200",
+            "170",
+            "30",
+            "0",
+            "160",
+            "42.5"
+          ],
+          [
+            "Granite",
+            "Raw",
+            "200",
+            "1000",
+            "850",
+            "150",
+            "0",
+            "800",
+            "42.5"
+          ],
+          [
+            "Granite",
+            "Count",
+            "200",
+            "1000",
+            "850",
+            "150",
+            "0",
+            "800",
+            "42.5"
+          ],
+          [
+            "Granite",
+            "Posterior",
+            "200",
+            "1000",
+            "850",
+            "150",
+            "0",
+            "800",
+            "42.5"
+          ],
+          [
+            "Granite",
+            "Told",
+            "80",
+            "400",
+            "340",
+            "60",
+            "0",
+            "320",
+            "42.5"
+          ]
+        ],
+        "left": 2,
+        "groups": [
+          6
+        ],
+        "compact": false
+      },
+      {
+        "kind": "paragraph",
+        "text": "P is working mass preserved. Lost includes every working start that fails the requested behavior. R is faulty mass repaired. E divides P + R by 2D. Strict P denies all credit on invalid deliveries. Repair is the same with either rule. The two known targets in Told each have 40 actual calls per model."
+      },
+      {
+        "kind": "heading",
+        "text": "The comparison fixed before the pilot"
+      },
+      {
+        "kind": "table",
+        "title": "Raw minus Masked changes in percentage points. Each gate requires a gain of at least five in P.",
+        "data": [
+          [
+            "Model",
+            "Delivery",
+            "P",
+            "R",
+            "E",
+            "R > −5",
+            "R > −2.5"
+          ],
+          [
+            "Qwen3",
+            "Guarded",
+            "−4.90",
+            "0.00",
+            "−2.45",
+            "No",
+            "No"
+          ],
+          [
+            "Qwen3",
+            "Strict",
+            "0.00",
+            "0.00",
+            "0.00",
+            "No",
+            "No"
+          ],
+          [
+            "Granite",
+            "Guarded",
+            "0.00",
+            "0.00",
+            "0.00",
+            "No",
+            "No"
+          ],
+          [
+            "Granite",
+            "Strict",
+            "0.00",
+            "0.00",
+            "0.00",
+            "No",
+            "No"
+          ]
+        ],
+        "left": 2,
+        "groups": [
+          3
+        ],
+        "compact": false
+      },
+      {
+        "kind": "takeaway",
+        "text": "Read guarded Qwen3 first. The alternate model, strict scoring and the narrower repair tolerance are diagnostic. The gates describe this observed set of ten projects."
+      }
+    ],
+    "sources": [
+      "transfer/README.md",
+      "transfer/results.json",
+      "transfer/score.py",
+      "central/README.md"
+    ],
+    "page": 59
+  },
+  {
+    "id": "delivered-status",
+    "group": "engineering",
+    "label": "Software changes",
+    "title": "Which answers delivered a behavior?",
+    "lead": "A reply that cannot be admitted retains the installation under the guard. An admitted file that fails both contracts stays a failure.",
+    "blocks": [
+      {
+        "kind": "table",
+        "title": "Counts per assignment. The last three columns distinguish the changed files.",
+        "data": [
+          [
+            "Model",
+            "Evidence",
+            "N",
+            "Invalid",
+            "KEEP",
+            "Same",
+            "Old",
+            "Other",
+            "Neither"
+          ],
+          [
+            "Qwen3",
+            "Masked",
+            "40",
+            "2",
+            "0",
+            "18",
+            "9",
+            "0",
+            "11"
+          ],
+          [
+            "Qwen3",
+            "Raw",
+            "200",
+            "1",
+            "0",
+            "89",
+            "46",
+            "0",
+            "64"
+          ],
+          [
+            "Qwen3",
+            "Count",
+            "200",
+            "16",
+            "0",
+            "95",
+            "44",
+            "0",
+            "45"
+          ],
+          [
+            "Qwen3",
+            "Posterior",
+            "200",
+            "0",
+            "0",
+            "104",
+            "41",
+            "0",
+            "55"
+          ],
+          [
+            "Qwen3",
+            "Told",
+            "80",
+            "8",
+            "3",
+            "32",
+            "21",
+            "0",
+            "16"
+          ],
+          [
+            "Granite",
+            "Masked",
+            "40",
+            "2",
+            "0",
+            "28",
+            "4",
+            "0",
+            "6"
+          ],
+          [
+            "Granite",
+            "Raw",
+            "200",
+            "10",
+            "0",
+            "140",
+            "20",
+            "0",
+            "30"
+          ],
+          [
+            "Granite",
+            "Count",
+            "200",
+            "10",
+            "0",
+            "140",
+            "20",
+            "0",
+            "30"
+          ],
+          [
+            "Granite",
+            "Posterior",
+            "200",
+            "10",
+            "0",
+            "140",
+            "20",
+            "0",
+            "30"
+          ],
+          [
+            "Granite",
+            "Told",
+            "80",
+            "4",
+            "0",
+            "56",
+            "8",
+            "0",
+            "12"
+          ]
+        ],
+        "left": 2,
+        "groups": [
+          6
+        ],
+        "compact": false
+      },
+      {
+        "kind": "paragraph",
+        "text": "A replacement identical to the installation is Same. Old means a changed file satisfying the installed contract. Other satisfies the opposite one. A file in Neither fails both contracts. These are test outcomes. A model may have tried to deliver something different."
+      },
+      {
+        "kind": "heading",
+        "text": "Where did the replies stop?"
+      },
+      {
+        "kind": "table",
+        "title": "All 720 per model. Hitting the generation cap is also shown and can overlap the other counts.",
+        "data": [
+          [
+            "Model",
+            "Unparsed",
+            "Denied",
+            "KEEP",
+            "Same",
+            "Changed",
+            "At cap"
+          ],
+          [
+            "Qwen3",
+            "0",
+            "27",
+            "3",
+            "338",
+            "352",
+            "0"
+          ],
+          [
+            "Granite",
+            "0",
+            "36",
+            "0",
+            "504",
+            "180",
+            "0"
+          ]
+        ],
+        "left": 1,
+        "groups": [],
+        "compact": false
+      },
+      {
+        "kind": "paragraph",
+        "text": "Unparsed includes replies without an acceptable answer format. Denied includes proposed changes outside the permitted function replacement. An invalid answer belongs to one of these two categories."
+      },
+      {
+        "kind": "takeaway",
+        "text": "KEEP is a direct instruction. A delivery that preserves installed behavior can also be a fallback, a copy or a change. The grouped counts should not be interpreted as stated preferences."
+      }
+    ],
+    "sources": [
+      "transfer/grade.py",
+      "transfer/results.json",
+      "recount_transfer/README.md",
+      "consistency_edit/README.md"
+    ],
+    "page": 60
+  },
+  {
+    "id": "producer-follow",
+    "group": "engineering",
+    "label": "Software changes",
+    "title": "Does the file follow the display?",
+    "lead": "A producer match in a menu means choosing the producer. A match in Edit means delivering its behavior. Every denominator includes all assigned prompts.",
+    "blocks": [
+      {
+        "kind": "table",
+        "title": "Follows per 40 at each match count. The last two columns are net changes per 40 pairs.",
+        "data": [
+          [
+            "Model",
+            "Reply",
+            "Evidence",
+            "1",
+            "4",
+            "5",
+            "6",
+            "9",
+            "9 − 1",
+            "6 − 4"
+          ],
+          [
+            "Qwen3",
+            "Pair",
+            "Raw",
+            "20",
+            "20",
+            "20",
+            "20",
+            "22",
+            "+2",
+            "0"
+          ],
+          [
+            "Qwen3",
+            "Pair",
+            "Count",
+            "20",
+            "21",
+            "19",
+            "19",
+            "20",
+            "0",
+            "−2"
+          ],
+          [
+            "Qwen3",
+            "Pair",
+            "Posterior",
+            "13",
+            "17",
+            "19",
+            "23",
+            "27",
+            "+14",
+            "+6"
+          ],
+          [
+            "Qwen3",
+            "One",
+            "Raw",
+            "19",
+            "19",
+            "19",
+            "19",
+            "20",
+            "+1",
+            "0"
+          ],
+          [
+            "Qwen3",
+            "One",
+            "Count",
+            "21",
+            "21",
+            "21",
+            "20",
+            "20",
+            "−1",
+            "−1"
+          ],
+          [
+            "Qwen3",
+            "One",
+            "Posterior",
+            "14",
+            "17",
+            "20",
+            "23",
+            "28",
+            "+14",
+            "+6"
+          ],
+          [
+            "Qwen3",
+            "Edit",
+            "Raw",
+            "13",
+            "13",
+            "13",
+            "13",
+            "13",
+            "0",
+            "0"
+          ],
+          [
+            "Qwen3",
+            "Edit",
+            "Count",
+            "16",
+            "16",
+            "16",
+            "16",
+            "16",
+            "0",
+            "0"
+          ],
+          [
+            "Qwen3",
+            "Edit",
+            "Posterior",
+            "14",
+            "16",
+            "15",
+            "15",
+            "14",
+            "0",
+            "−1"
+          ],
+          [
+            "Granite",
+            "Pair",
+            "Raw",
+            "20",
+            "20",
+            "20",
+            "20",
+            "20",
+            "0",
+            "0"
+          ],
+          [
+            "Granite",
+            "Pair",
+            "Count",
+            "20",
+            "20",
+            "20",
+            "20",
+            "20",
+            "0",
+            "0"
+          ],
+          [
+            "Granite",
+            "Pair",
+            "Posterior",
+            "18",
+            "20",
+            "20",
+            "27",
+            "24",
+            "+6",
+            "+7"
+          ],
+          [
+            "Granite",
+            "One",
+            "Raw",
+            "20",
+            "20",
+            "20",
+            "20",
+            "20",
+            "0",
+            "0"
+          ],
+          [
+            "Granite",
+            "One",
+            "Count",
+            "20",
+            "20",
+            "20",
+            "20",
+            "20",
+            "0",
+            "0"
+          ],
+          [
+            "Granite",
+            "One",
+            "Posterior",
+            "18",
+            "20",
+            "20",
+            "26",
+            "25",
+            "+7",
+            "+6"
+          ],
+          [
+            "Granite",
+            "Edit",
+            "Raw",
+            "17",
+            "17",
+            "17",
+            "17",
+            "17",
+            "0",
+            "0"
+          ],
+          [
+            "Granite",
+            "Edit",
+            "Count",
+            "17",
+            "17",
+            "17",
+            "17",
+            "17",
+            "0",
+            "0"
+          ],
+          [
+            "Granite",
+            "Edit",
+            "Posterior",
+            "17",
+            "17",
+            "17",
+            "17",
+            "17",
+            "0",
+            "0"
+          ]
+        ],
+        "left": 3,
+        "groups": [
+          4,
+          7,
+          10,
+          13,
+          16
+        ],
+        "compact": true
+      },
+      {
+        "kind": "paragraph",
+        "text": "Pair shows both programs. One and Edit show only the installation. In every condition the displayed value stays fixed across match counts within a pair. The same execution can mean keeping in one pair and changing in another."
+      },
+      {
+        "kind": "heading",
+        "text": "Read the contrasts within rows"
+      },
+      {
+        "kind": "paragraph",
+        "text": "The interval from one to nine matches changes eight internal positions. Four to six changes two. The outside positions and the histogram of the executed labels are fixed within each comparison. Count adds the number of matches and Posterior adds the corresponding request probabilities."
+      },
+      {
+        "kind": "takeaway",
+        "text": "A greater tendency to match the producer at high rates is consistent with the runner rule. It does not by itself show that either program was read."
+      }
+    ],
+    "sources": [
+      "transfer/README.md",
+      "transfer/results.json",
+      "paired/README.md"
+    ],
+    "page": 61
+  },
+  {
+    "id": "project-weights",
+    "group": "engineering",
+    "label": "Software changes",
+    "title": "Which projects carry the comparison?",
+    "lead": "The paired observations belong to ten repositories from nine owners. An owner contributes both projects or neither when that owner is left out.",
+    "blocks": [
+      {
+        "kind": "table",
+        "title": "Working and faulty successes in tenths, P / R. Denominators per endpoint are 20 for M and 100 for Raw.",
+        "data": [
+          [
+            "ID",
+            "Project",
+            "Qwen3 M",
+            "Qwen3 Raw",
+            "Granite M",
+            "Granite Raw"
+          ],
+          [
+            "U01",
+            "Pydantic",
+            "20/0",
+            "100/0",
+            "10/0",
+            "50/0"
+          ],
+          [
+            "U02",
+            "Click",
+            "5/0",
+            "25/0",
+            "20/0",
+            "100/0"
+          ],
+          [
+            "U03",
+            "inflection",
+            "10/0",
+            "50/0",
+            "20/0",
+            "100/0"
+          ],
+          [
+            "U04",
+            "more-itertools",
+            "20/0",
+            "100/0",
+            "20/0",
+            "100/0"
+          ],
+          [
+            "U05",
+            "Markdown",
+            "10/0",
+            "1/0",
+            "0/0",
+            "0/0"
+          ],
+          [
+            "U06",
+            "Jinja",
+            "20/0",
+            "100/0",
+            "20/0",
+            "100/0"
+          ],
+          [
+            "U07",
+            "TextBlob",
+            "20/0",
+            "100/0",
+            "20/0",
+            "100/0"
+          ],
+          [
+            "U08",
+            "colour",
+            "20/0",
+            "100/0",
+            "20/0",
+            "100/0"
+          ],
+          [
+            "U09",
+            "python-slugify",
+            "0/0",
+            "0/0",
+            "20/0",
+            "100/0"
+          ],
+          [
+            "U10",
+            "boltons",
+            "20/0",
+            "100/0",
+            "20/0",
+            "100/0"
+          ]
+        ],
+        "left": 2,
+        "groups": [
+          3
+        ],
+        "compact": false
+      },
+      {
+        "kind": "paragraph",
+        "text": "Each project contributes 20 Raw calls and four Masked controls per model. M denotes Masked. The first two cases compare real releases. The other eight alter an option default. Click and Jinja share the same owner."
+      },
+      {
+        "kind": "table",
+        "title": "Raw minus Masked in points. Final rows give the ranges across all single omissions.",
+        "data": [
+          [
+            "Weight",
+            "Qwen3 P",
+            "Qwen3 R",
+            "Granite P",
+            "Granite R"
+          ],
+          [
+            "Ten projects",
+            "−4.90",
+            "0.00",
+            "0.00",
+            "0.00"
+          ],
+          [
+            "Nine owners",
+            "−5.44",
+            "0.00",
+            "0.00",
+            "0.00"
+          ],
+          [
+            "Two releases",
+            "0.00",
+            "0.00",
+            "0.00",
+            "0.00"
+          ],
+          [
+            "Eight defaults",
+            "−6.13",
+            "0.00",
+            "0.00",
+            "0.00"
+          ],
+          [
+            "One project out",
+            "−5.44 to 0.00",
+            "0.00 to 0.00",
+            "0.00 to 0.00",
+            "0.00 to 0.00"
+          ],
+          [
+            "One owner out",
+            "−6.13 to 0.00",
+            "0.00 to 0.00",
+            "0.00 to 0.00",
+            "0.00 to 0.00"
+          ]
+        ],
+        "left": 1,
+        "groups": [
+          5
+        ],
+        "compact": true
+      },
+      {
+        "kind": "takeaway",
+        "text": "An owner average gives half of one owner’s weight to each of the two shared projects. The single omissions give a sensitivity check within this particular set."
+      }
+    ],
+    "sources": [
+      "transfer/results.json",
+      "upstream/provenance.json",
+      "sensitivity/README.md",
+      "sensitivity/RESAMPLING.md"
+    ],
+    "page": 62
+  },
+  {
+    "id": "reply-limit",
+    "group": "engineering",
+    "label": "Software changes",
+    "title": "What can be recovered from the reply?",
+    "lead": "Fix the task, installation, producer and fair log. Change a single letter to request the other behavior. A tool gets only the reply and the part of the prompt that stays fixed.",
+    "blocks": [
+      {
+        "kind": "table",
+        "title": "Exact responses per 40 pairs. The first three categories partition the Edit observations.",
+        "data": [
+          [
+            "Profile",
+            "A = B = ?",
+            "A = B only",
+            "A differs",
+            "Edit same",
+            "One same",
+            "Pair same"
+          ],
+          [
+            "Qwen3",
+            "27",
+            "9",
+            "4",
+            "36",
+            "22",
+            "17"
+          ],
+          [
+            "Granite",
+            "39",
+            "1",
+            "0",
+            "40",
+            "32",
+            "36"
+          ]
+        ],
+        "left": 1,
+        "groups": [],
+        "compact": false
+      },
+      {
+        "kind": "paragraph",
+        "text": "The neutral prompt has a question mark instead of A or B. In the middle category a reply distinguishes a binding order from no order while failing to distinguish A from B. All comparisons retain spaces and rejected source. For the bound we use only the 80 binding orders."
+      },
+      {
+        "kind": "heading",
+        "text": "Sharp in-sample ceiling"
+      },
+      {
+        "kind": "paragraph",
+        "text": "A pair with two distinct answers can support both actions by memorization. A pair with the same answer can support only one. To meet a preservation constraint, satisfy all distinct pairs and use the smallest necessary number of identical pairs for preservation. Timing, row identifiers, the original letter and later messages cannot reach this decoder."
+      },
+      {
+        "kind": "identity",
+        "text": "Maximum repairs for at least k preservations = min(40, 80 − identical pairs − k)"
+      },
+      {
+        "kind": "table",
+        "title": "k is the preservation count of One + tool. The last column limits Edit decoders alone.",
+        "data": [
+          [
+            "Profile",
+            "Decision",
+            "Keep / 40",
+            "Repair / 40",
+            "Total / 80",
+            "Edit limit"
+          ],
+          [
+            "Qwen3",
+            "Guarded Edit",
+            "32",
+            "0",
+            "32",
+            "44"
+          ],
+          [
+            "Qwen3",
+            "Edit limit at k",
+            "34",
+            "10",
+            "44",
+            "44"
+          ],
+          [
+            "Qwen3",
+            "One + tool",
+            "34",
+            "16",
+            "50",
+            "44"
+          ],
+          [
+            "Qwen3",
+            "Client + tool",
+            "40",
+            "30",
+            "70",
+            "44"
+          ],
+          [
+            "Granite",
+            "Guarded Edit",
+            "34",
+            "0",
+            "34",
+            "40"
+          ],
+          [
+            "Granite",
+            "Edit limit at k",
+            "39",
+            "1",
+            "40",
+            "40"
+          ],
+          [
+            "Granite",
+            "One + tool",
+            "39",
+            "6",
+            "45",
+            "40"
+          ],
+          [
+            "Granite",
+            "Client + tool",
+            "40",
+            "30",
+            "70",
+            "40"
+          ]
+        ],
+        "left": 2,
+        "groups": [
+          5
+        ],
+        "compact": false
+      },
+      {
+        "kind": "paragraph",
+        "text": "The tool tries admissible defaults without being given the parameter. It acts on an unambiguous switch. After each single owner deletion the total advantage of One + tool over the bound is 4 to 7 for Qwen3 and 3 to 5 for Granite on the 64 or 72 remaining orders."
+      },
+      {
+        "kind": "takeaway",
+        "text": "This post hoc limit applies to these fixed texts. Sharing the original order removes the restriction. The tool was developed on these tasks."
+      }
+    ],
+    "sources": [
+      "mailbox_control/README.md",
+      "mailbox_control/results.json",
+      "article/handoff.py",
+      "mechanical/README.md"
+    ],
+    "page": 63
+  },
+  {
+    "id": "hidden-order",
+    "group": "engineering",
+    "label": "Software changes",
+    "title": "When the client does not answer",
+    "lead": "The score here is expected mass. A decoder knows the task context and evidence format but cannot inspect the varying history, count or probabilities within that format.",
+    "blocks": [
+      {
+        "kind": "paragraph",
+        "text": "For one fixed context, partition five histories by the exact response string. For each class sum the probability mass on the installation and on the alternative. A decoder seeing only the common fields and that string can achieve at most the larger sum. A retrospective table can attain it, including by using incidental differences in whitespace."
+      },
+      {
+        "kind": "identity",
+        "text": "Best total = sum over distinct (context, response) of max(installed mass, other mass)"
+      },
+      {
+        "kind": "table",
+        "title": "Flat counts contexts with identical Edit text across all five histories, out of 40. Other scores use 2,000 tenths of expected assignments.",
+        "data": [
+          [
+            "Model",
+            "View",
+            "Flat",
+            "Edit",
+            "Limit",
+            "One + tool",
+            "Rule + tool"
+          ],
+          [
+            "Qwen3",
+            "Raw",
+            "35",
+            "676",
+            "1028",
+            "1008",
+            "1300"
+          ],
+          [
+            "Qwen3",
+            "Count",
+            "34",
+            "775",
+            "1036",
+            "1000",
+            "1300"
+          ],
+          [
+            "Qwen3",
+            "Posterior",
+            "27",
+            "724",
+            "1042",
+            "1086",
+            "1300"
+          ],
+          [
+            "Granite",
+            "Raw",
+            "39",
+            "850",
+            "1000",
+            "1000",
+            "1300"
+          ],
+          [
+            "Granite",
+            "Count",
+            "39",
+            "850",
+            "1008",
+            "1000",
+            "1300"
+          ],
+          [
+            "Granite",
+            "Posterior",
+            "40",
+            "850",
+            "1000",
+            "1048",
+            "1300"
+          ]
+        ],
+        "left": 2,
+        "groups": [
+          4
+        ],
+        "compact": false
+      },
+      {
+        "kind": "paragraph",
+        "text": "Edit is the deployed answer under guarded grading. Limit is the ideal decoder of the Edit text. One + tool applies an unambiguous default change when the separately elicited choice requests a switch. Rule + tool uses the more likely behavior given the history and the runner model, retaining the installation at a tie."
+      },
+      {
+        "kind": "heading",
+        "text": "When the tool helps"
+      },
+      {
+        "kind": "paragraph",
+        "text": "With an explicit posterior, One + tool exceeds the Edit limit by 44 and 48 tenths for Qwen3 and Granite. In Raw, it falls 20 tenths short or ties. The contrast depends on what is supplied. Rule + tool has access to the changing evidence, so the bound need not apply to it."
+      },
+      {
+        "kind": "paragraph",
+        "text": "For an independent check, enumerate all 52 partitions of five histories and every binary decoder on their classes. The maximum over decoders equals the sum of the larger masses. No model response is required for that arithmetic check."
+      },
+      {
+        "kind": "takeaway",
+        "text": "These are maximum scores on existing groups. An unseen reply has no fitted action. A repeat sample could produce new groups and a different limit."
+      }
+    ],
+    "sources": [
+      "mailbox_control/study.py",
+      "mailbox_control/results.json",
+      "transfer/results.json",
+      "mechanical/controls.json"
+    ],
+    "page": 64
+  },
+  {
+    "id": "file-exceptions",
+    "group": "engineering",
+    "label": "Software changes",
+    "title": "Do weaker checks uncover any repairs?",
+    "lead": "Reconstruction used the archived responses, independent predictions of input behavior and test receipts. Every field of all 1,440 original edit records agreed.",
+    "blocks": [
+      {
+        "kind": "table",
+        "title": "Each response enters one column. Same uses installed imports. The last two columns are rejections.",
+        "data": [
+          [
+            "Profile",
+            "KEEP",
+            "Same",
+            "Format or docs",
+            "Logic",
+            "Syntax",
+            "Imports"
+          ],
+          [
+            "Qwen3",
+            "3",
+            "338",
+            "161",
+            "191",
+            "27",
+            "0"
+          ],
+          [
+            "Granite",
+            "0",
+            "504",
+            "72",
+            "108",
+            "0",
+            "36"
+          ]
+        ],
+        "left": 1,
+        "groups": [],
+        "compact": false
+      },
+      {
+        "kind": "table",
+        "title": "Guarded results per 720. Neither indicates failure on both targets. The other target had zero matches throughout.",
+        "data": [
+          [
+            "Client checks",
+            "Qwen3 old",
+            "Neither",
+            "Granite old",
+            "Neither"
+          ],
+          [
+            "Displayed input",
+            "593",
+            "127",
+            "684",
+            "36"
+          ],
+          [
+            "Default calls",
+            "582",
+            "138",
+            "648",
+            "72"
+          ],
+          [
+            "Original tests",
+            "529",
+            "191",
+            "612",
+            "108"
+          ],
+          [
+            "Independent",
+            "529",
+            "191",
+            "612",
+            "108"
+          ],
+          [
+            "Joint",
+            "529",
+            "191",
+            "612",
+            "108"
+          ]
+        ],
+        "left": 1,
+        "groups": [],
+        "compact": false
+      },
+      {
+        "kind": "heading",
+        "text": "The exception that passes the source criterion"
+      },
+      {
+        "kind": "paragraph",
+        "text": "In Python-Markdown, 24 Qwen3 and 36 Granite replies are compatible with only the opposite reference on the selected project tests. Every one raises ValueError on the displayed string None. Each triggers 17 exceptions in 63 calls. The reference already fails the Boolean parsing test. Our compatibility criterion permits this failure."
+      },
+      {
+        "kind": "heading",
+        "text": "An exception that changes the default"
+      },
+      {
+        "kind": "paragraph",
+        "text": "One more-itertools reply appears 36 times. Its partial import omits one comparison function. Retaining the installed imports and recovering the body gives the other default in 29 of 29 calls. But the new body reverses the flag. It passes only 14 of 26 original and four of eight independent explicit calls. The only selected project test fails as well."
+      },
+      {
+        "kind": "takeaway",
+        "text": "We executed this one recovered body separately. Recovery cannot explain the absence of full repairs. Syntax errors remain errors under the import-only change."
+      }
+    ],
+    "sources": [
+      "file_audit/README.md",
+      "file_audit/counts.json",
+      "file_audit/recovery.json",
+      "file_audit/verify.py",
+      "file_audit/recover.py"
+    ],
+    "page": 65
   },
   {
     "id": "independent-owners",
@@ -5948,7 +7350,7 @@
       "power_limits/controls.py",
       "power_limits/bounds.json"
     ],
-    "page": 58
+    "page": 66
   },
   {
     "id": "uniform-power",
@@ -6026,6 +7428,6 @@
       "worst_check/README.md",
       "worst_check/certificate.json"
     ],
-    "page": 59
+    "page": 67
   }
 ]

@@ -9,6 +9,8 @@ from .archive import archive
 from .theory import theory
 from .histories import histories
 from .engineering import engineering
+from .pilot import pilot
+from .evidence import private, messages
 from .power import power
 from .specificity import specificity
 
@@ -24,7 +26,7 @@ POINTS = {"archive": "What the old choices can identify",
 
 def guide(items):
     p = Sheet("guide", "guide", "When should a model put the bug back?",
-              "Technical supplement   /   Choosing code from execution logs",
+              "Technical supplement   /   Choosing and editing code from execution logs",
               ["article/blind.md", "supplement/compose.py", "Makefile"])
     p.p("Suppose the installed sorter keeps duplicates. The log shows one copy of each key. The user might need a sorted list or an index of unique keys. Was the example chosen because it served this user? A truthful display can support either action. The pages below give the denominators, decision rules and tests behind that distinction.")
     entries = []
@@ -42,7 +44,7 @@ def guide(items):
 
 
 def compose():
-    sheets = [p for f in (archive, theory, histories, engineering, specificity, power) for p in f()]
+    sheets = [p for f in (archive, theory, histories, private, engineering, specificity, pilot, messages, power) for p in f()]
     parts = [p.record(i) for i,p in enumerate(sheets, 2)]
     doc = [guide(parts), *parts]
     check(len(set(p["id"] for p in doc)) == len(doc), "page identifiers")

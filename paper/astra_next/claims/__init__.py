@@ -1,11 +1,13 @@
 """Evidence behind article displays, with denominators and precise scope."""
 from ..record import check
+from .replacements import edit_claims
+from .downstream import challenge, files, delivery
 from .register import Registry, history, limits, empirical, grading, tools
 
 
 def catalog():
     r = Registry()
-    for section in (history, limits, empirical, grading, tools):
+    for section in (history, limits, empirical, grading, tools, edit_claims, challenge, files, delivery):
         section(r)
     return r.items
 
