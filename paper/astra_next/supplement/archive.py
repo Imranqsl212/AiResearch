@@ -5,13 +5,19 @@ from .schema import Sheet, read
 
 def archive():
     old = tables()
+    ledger = read("../astra/audit.json")["v1"]
+    hist = read("../astra/stat.json")
     a = read("anchors/results.json")["settings"]
     p = Sheet("time", "archive", "Which settings did the archive select?",
               "The follow-up deliberately returned to one unusual configuration. Its four settings occupied disjoint time blocks.",
               ["../astra/audit.json", "../astra/stat.json", "../astra/supplement.md", "../astra/discrepancies.md"])
     p.h("8 December 2026   /   Development and selection")
     p.p("The first screen, V1, assigned 96 choices to each of 27 settings. Seven lost all 672 opportunities. One further reply was invalid. Of 2,592 assignments, 1,919 yielded choices. Nineteen of 20 settings with scores exceeded 68 percentage points on the runner contrast. Luna low scored −6.25 points. Its selection for follow-up was informed by those results.")
-    p.p("The ledger has 2,598 rows including 663 skips. Adding positive attempt indices gives 1,935, including retries. Counting each skipped row as an attempt would conflate planned work with dispatch. The earlier supplement lists every setting, including those unavailable.")
+    skipped = ledger["explicit_zero_attempts"]
+    recorded = ledger["planned"] - skipped
+    total = ledger["attempt_field_sum"]
+    legacy = ledger["legacy_attempt_fallback"]
+    p.p(f"The {ledger['planned']:,} final rows include {skipped} skips with zero attempts. On the other {recorded:,} rows, {total-recorded} retry increments bring the sum of attempt indices to {total:,}. The old fallback counted each skip once, producing {legacy:,}. These fields cannot authenticate dispatch. The earlier supplement lists every setting.")
     p.table("V2 service blocks on 8 December 2026",
             ["Setting", "First UTC", "Last UTC", "Attempts", "Median reasoning tokens"], old["clock"][1:])
     p.p("Times truncate to seconds. The 3,072 final responses split evenly across blocks. Three Luna-low entries carry attempt 2. The amendment describes failures before dispatch, which a final-response file alone cannot verify. Replacing failed rows defeated an early progress check based on row count. The correction used status and attempt.")
@@ -24,12 +30,51 @@ def archive():
               ["../astra/stat.json", "../astra/sensitivity.json", "../astra/earlier.json", "../astra/lab/results.json"])
     p.table("Original V2 assignments per setting or rule",
             old["outcomes"][0], old["outcomes"][1:], groups=(5,))
-    p.p("Repair and preservation condition on faulty and working starts. Correct adds both. The last column integrates over a fresh uniform card and equally likely requests given the displayed producer. Realized draws were shared across conditions. On the realized sample, always inverting beats always copying by 100 of 768 selections. Both rules have the same 50% expected score.")
+    counts = [hist["realized_cards"]["overall"][f"current{q}"]["agree_histories"] for q in (10,50,90)]
+    p.p("Repair and preservation condition on faulty and working starts. Correct adds both. Deck assumes equal request odds given the start before the display. Holding each observed action fixed, credit following by q and inverting by 1−q. This cannot recover choices on unshown messages.")
+    p.p(f"At one, five and nine matches, the producer met the request in {counts[0]}, {counts[1]} and {counts[2]} of 64 histories. Always inverting beats always copying by 100 of 768 observed decisions. Both have the same 50% Deck score.")
     p.h("Counting reversals")
     p.p("Among 76 matched four-condition sets, the numbers of changed programs on the current and other histories were 37 and 38 for Luna low, 72 and 14 for Luna high, 76 and 3 for Sol low, and 76 and 0 for Sol high. In the Luna-high control, five switches favored the producer and nine opposed it. Net movement can hide two-way traffic.")
     p.h("Resampling unit")
     p.p("Restart seed 20261213 for each pairing. Within each API and assignment-pattern stratum, sample the retained histories with replacement at the observed size. Move both assignments, all conditions and all settings together. Use interpolated 2.5th and 97.5th percentiles of 20,000 draws. A singleton stratum has no resampling variation. Empty strata add no observations.")
     p.call("The intervals condition on task selection, retained histories and settings. Missing comparisons need a separate analysis. A collapsed interval can result from zero empirical variation on this particular support.")
+    yield p
+
+    p = Sheet("selection", "archive", "Which histories enter the comparison?",
+              "A comparison can hold the display fixed without using the same mix of assignments. These checks concern the archived V2 settings.",
+              ["../astra/stat.json", "../astra/manuscript.md", "../astra/supplement.md"])
+    p.p("V2 paired two requests within a history. Each received a start. The set of cards producing a match at the low rate lay inside the larger set at the high rate. Only two of ten positions kept the producer fixed. In all nine retained histories with fixed requests, the producer opposed the request at both extremes.")
+    rows = []
+    for label, key in (("Original", "planned"), ("Fix request", "constant_producer"), ("Rematch", "producer_rematch")):
+        rule = hist["selection"][key]
+        c = hist[key]["composition"]
+        rows.append([label, f"{rule['probability']:.1f}", f"{rule['expected_histories']:.1f}",
+                     c["histories"], c["same_start_histories"], *[c["by_task"][task] for task in
+                     ("configparser", "decimal", "statistics", "textwrap")]])
+    p.table("Historical inclusion per history and realized composition",
+            ["Rule", "Pr.", "Expected", "Kept", "Same", "Config", "Decimal", "Stats", "Text"], rows)
+    p.p("Same counts histories with the same start for both requests. Those histories always supply both producers once the requests can be rematched. Others still need one of the two positions. Half the original histories are of each kind. API columns give counts in configparser, decimal, statistics and textwrap. The original design fixed four histories per API and assignment pattern.")
+    p.eq("Pr(retain on rematch) = 0.5 × 1 + 0.5 × 0.2 = 0.6")
+    p.table("Setting differences in the runner contrast with 95% resampling intervals",
+            old["effects"][0], old["effects"][1:])
+    p.p("D subtracts the change in following under the other history from that under the current history. Each change compares nine matches with one. Subtract the low setting from high within alias. The last line subtracts the Sol difference from the Luna difference. All units are percentage points. Resampling uses the strata on the preceding sheet.")
+    p.call("An outcome-blind rule can still select histories with different starts, displays and incentives. Neither table isolates reasoning effort from time.")
+    yield p
+
+    e = read("../astra/earlier.json")
+    q, cap, m = e["quix"], e["captions"], e["matplotlib"]
+    p = Sheet("earlier", "archive", "What did the earlier patch checks establish?",
+              "Three bounded observations motivated opposing targets, matched explanations and additional tests. These tasks are outside the new local panel.",
+              ["../astra/earlier.json", "../astra/manuscript.md", "../astra/earlier.py"])
+    p.h("QuixBugs   /   A specified target at a known location")
+    p.p("Four defects concerned sorting, prefix sums, parentheses and knapsack capacity. Each received an authored alternative requirement. A block pairs the same requested alias and starting code under the two rules. With both rules described, each series satisfied both requirements on 10 of 16 blocks. Astra accounted for eight and Luna for two.")
+    p.p(f"Across the two series, {q['both_described_windows']} blocks succeeded twice. In the second, including prompts without the rule descriptions, {q['second_successes']} of 64 generated expressions met their assigned target. All {q['second_successes']} passed expanded checks on {q['distinct_extra_inputs']:,} additional task and input pairs. They reduce to {q['second_task_AST']} distinct task-specific syntax trees. These data cannot measure transfer from a log to a freely located change.")
+    p.h("Captions   /   Incomplete coverage")
+    p.p(f"Only {cap['missing']['OK']} of {cap['first_plan']} planned assignments returned in the first wave. The other {cap['missing']['UNSTARTED']} never started. In a repeated wave the choices followed both displayed values on eight of eight blocks for an unnamed producer and two of eight with a named producer. When told that selection was uninformative, choices did so on zero of eight. The explanation also changed the message length.")
+    p.h("Matplotlib   /   A counterexample to the maintainer test")
+    p.p("An edit kept the inverted limits [8, 2] for ticks 3 and 7. It also kept those limits for 0 and 10, clipping both ticks. The maintainer test rejected the original defect but accepted the edit.")
+    p.p(f"The edit failed {m['held'][0]} of {m['held'][1]} extra cases, or {m['unordered'][0]} of {m['unordered'][1]} after collapsing tick permutations. For min and max expressions over four finite endpoints with unequal old limits, {m['order_types']} weak orders suffice. With the ascending branch fixed, {m['order_passes']} of 24 repeats passed every order and {m['with_counterexample']} had a counterexample.")
+    p.call("The replay checked saved observations and order certificates. It did not rebuild the historical graphics environment. This example gives no project failure rate.")
     yield p
 
     p = Sheet("coverage", "archive", "What would unasked messages change?",

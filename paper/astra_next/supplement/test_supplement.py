@@ -37,6 +37,27 @@ class SupplementTests(TestCase):
                     pages.append(n)
         self.assertEqual(ix[1:],pages)
 
+    def test_archive_counts(self):
+        v = read("../astra/audit.json")["v1"]
+        skipped = sum(n for k,n in v["statuses"].items() if k.endswith("_skipped"))
+        self.assertEqual(skipped, v["explicit_zero_attempts"])
+        self.assertEqual(v["planned"],sum(v["statuses"].values()))
+        self.assertEqual(v["planned"] - skipped,1929)
+        self.assertEqual(v["attempt_field_sum"],1929+6)
+        self.assertEqual(v["legacy_attempt_fallback"],v["attempt_field_sum"] + skipped)
+        self.assertIn("2,592 final rows include 663 skips", self.markdown)
+        self.assertIn("6 retry increments bring the sum of attempt indices to 1,935", self.markdown)
+        self.assertIn("producing 2,598", self.markdown)
+        h = read("../astra/stat.json")
+        curves = [h["realized_cards"]["overall"][f"current{q}"]["agree_histories"] for q in (10,50,90)]
+        self.assertEqual(curves,[0,28,55])
+        self.assertIn("0, 28 and 55 of 64 histories", self.markdown)
+        self.assertIn("equal request odds given the start before the display", self.markdown)
+        for row,n,same in zip(self.table("selection"),(64,9,38),(32,3,32)):
+            self.assertEqual(sum(map(int,row[5:])),n)
+            self.assertEqual(list(map(int,row[3:5])),[n,same])
+            self.assertAlmostEqual(float(row[1])*64,float(row[2]))
+
     def test_pairing(self):
         for x,y in zip(self.table("panel"),self.table("contexts")):
             self.assertEqual(x[:2], y[:2])

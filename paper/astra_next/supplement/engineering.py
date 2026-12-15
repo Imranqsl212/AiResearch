@@ -197,3 +197,29 @@ def engineering():
     p.eq("python3 -B -S -m paper.astra_next.lab_edit check")
     p.call("This command verifies both exports, the two toy rules and the separate refactor against saved checks. It sends no requests. The full export gives a lab all 2,160 assignments for one new profile, including 720 opportunities to edit.")
     yield p
+
+    p = Sheet("families", "engineering", "How much behavior did the tests fix?",
+              "Two families of short rules fit real release changes. The number of compatible rules depends on the allowed family. It gives no probability that an unseen patch is correct.",
+              ["version_space/README.md", "version_space/design.json", "release_check/README.md",
+               "extra_checks/README.md"])
+    d = read("version_space/design.json")
+    family = d["design"]
+    p.h("U01   /   Pydantic names")
+    p.p("Keep all ASCII letters, digits and underscores in order, lowering case. Decide whether to insert a separator between each adjacent alphanumeric pair. Use the classes of the pair and the next character, allowing underscore or end for the last class. Every visited decision is readable from the labeled input and output. Each unseen bit is free.")
+    rules = family["alias"][0]["rules"]
+    p.table("Pydantic tables remaining for either target, 45 binary decisions",
+            ["Displayed", "First 13", "First 37", "With source", "Also five", "Add pair"],
+            [[f"{rules[k]:,}" for k in ("shown", "first13", "standalone", "required", "augmented", "completed")]])
+    p.p("The source tests add two decisions. The earlier five probes add three. The pair Aa_A7aA_7A_7B and 8bc9i4n_53g suffices even without the five. Separate endings are needed for a digit before a final uppercase or lowercase letter. A shortest path and an independent counting bound give the same minimum total length of 24.")
+    p.h("U02   /   Click help strings")
+    p.p("Vary paragraph selection, a leading backspace rule, four stopping rules, a width and a separate prefix budget. After 37 direct checks both releases admit widths 45 through 47 with either of two period rules. A sentence ending in three dots distinguishes the rules if another word follows. The earlier six inputs include this case. A sentence of length 46 then identifies the published width.")
+    def remaining(x):
+        return [x["first13"],*[len(x[k]) for k in ("standalone", "augmented", "completed")]]
+    p.table("Click settings remaining at the default length",
+            ["Target", "First 13", "First 37", "Also six", "Also width test"],
+            [[label, *remaining(x)] for label, x in zip(["Older","Newer"],family["help"])])
+    runs = d["executions"]
+    survivors = [x for x in runs if not x["failed_extra"]]
+    both = sum(all(x["new_probes"]) for x in survivors)
+    p.call(f"All {len(runs)} authored implementations passed the original suite in both checkouts. Earlier probes kept {len(survivors)}. Three new inputs left the {both} intended implementations. The alternatives were chosen to expose gaps. These are controls written by the study team.")
+    yield p

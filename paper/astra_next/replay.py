@@ -116,6 +116,8 @@ def plans(verbose=False):
         child(module,verbose=verbose)
     child('upstream/verify.py','--check',script=True,verbose=verbose)
     child('js_evidence/audit.py',script=True,verbose=verbose)
+    child('version_space.controls',verbose=verbose)
+    child('release_check/verify.py',script=True,verbose=verbose)
     child('js_compat.score','--check-design',verbose=verbose)
     child('related_update/verify.py',script=True,verbose=verbose)
     child('first_two/verify.py',script=True,verbose=verbose)
@@ -206,7 +208,9 @@ def results(verbose=False):
     reissued(verbose)
     print('Program outcomes and auxiliary measurements',flush=True)
     for name,flags in [('transfer.grade',()),('transfer.score',()),('extra_checks.study',('transfer',)),
+                       ('version_space.replay',('transfer',)),
                        ('deploy.study',()),('clarify.score',()),('extra_checks.study',('clarify',)),
+                       ('version_space.replay',('clarify',)),
                        ('deploy.study',('--tickets',)),('forecast.study',()),('priors.replay',()),
                        ('balanced_history.study',()),('shortcuts.study',('cycle',)),
                        ('js_transfer.grade',()),('js_transfer.score',()),('js_compat.score',()),

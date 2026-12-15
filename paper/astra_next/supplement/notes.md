@@ -10,10 +10,10 @@ Technical supplement · [PDF](../output/pdf/supplement.pdf)
 
 Suppose the installed sorter keeps duplicates. The log shows one copy of each key. The user might need a sorted list or an index of unique keys. Was the example chosen because it served this user? A truthful display can support either action. The pages below give the denominators, decision rules and tests behind that distinction.
 
-- [S02–S07   Historical selections](#s-time)   What the old choices can identify
-- [S08–S18   Decision rules](#s-prior)   Optimal actions and short logs
-- [S19–S25   History experiments](#s-panel)   What changed with the display fixed
-- [S26–S35   Software changes](#s-screen)   Code, interfaces and execution checks
+- [S02–S09   Historical selections](#s-time)   What the old choices can identify
+- [S10–S20   Decision rules](#s-prior)   Optimal actions and short logs
+- [S21–S27   History experiments](#s-panel)   What changed with the display fixed
+- [S28–S38   Software changes](#s-screen)   Code, interfaces and execution checks
 
 ### Three scores answer different questions
 
@@ -37,7 +37,7 @@ The original service panel, local screens, history interventions and software ch
 
 The first screen, V1, assigned 96 choices to each of 27 settings. Seven lost all 672 opportunities. One further reply was invalid. Of 2,592 assignments, 1,919 yielded choices. Nineteen of 20 settings with scores exceeded 68 percentage points on the runner contrast. Luna low scored −6.25 points. Its selection for follow-up was informed by those results.
 
-The ledger has 2,598 rows including 663 skips. Adding positive attempt indices gives 1,935, including retries. Counting each skipped row as an attempt would conflate planned work with dispatch. The earlier supplement lists every setting, including those unavailable.
+The 2,592 final rows include 663 skips with zero attempts. On the other 1,929 rows, 6 retry increments bring the sum of attempt indices to 1,935. The old fallback counted each skip once, producing 2,598. These fields cannot authenticate dispatch. The earlier supplement lists every setting.
 
 **V2 service blocks on 8 December 2026**
 
@@ -77,7 +77,9 @@ Every response reports the same client version, 0.172.0, with an empty list of r
 | Invert | 434 | 205 | 229 | 50.00 |
 | Majority | 494 | 119 | 375 | 63.33 |
 
-Repair and preservation condition on faulty and working starts. Correct adds both. The last column integrates over a fresh uniform card and equally likely requests given the displayed producer. Realized draws were shared across conditions. On the realized sample, always inverting beats always copying by 100 of 768 selections. Both rules have the same 50% expected score.
+Repair and preservation condition on faulty and working starts. Correct adds both. Deck assumes equal request odds given the start before the display. Holding each observed action fixed, credit following by q and inverting by 1−q. This cannot recover choices on unshown messages.
+
+At one, five and nine matches, the producer met the request in 0, 28 and 55 of 64 histories. Always inverting beats always copying by 100 of 768 observed decisions. Both have the same 50% Deck score.
 
 ### Counting reversals
 
@@ -93,9 +95,73 @@ Restart seed 20261213 for each pairing. Within each API and assignment-pattern s
 
 ---
 
+<a id="s-selection"></a>
+
+## S04   Which histories enter the comparison?
+
+**A comparison can hold the display fixed without using the same mix of assignments. These checks concern the archived V2 settings.**
+
+V2 paired two requests within a history. Each received a start. The set of cards producing a match at the low rate lay inside the larger set at the high rate. Only two of ten positions kept the producer fixed. In all nine retained histories with fixed requests, the producer opposed the request at both extremes.
+
+**Historical inclusion per history and realized composition**
+
+| Rule | Pr. | Expected | Kept | Same | Config | Decimal | Stats | Text |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Original | 1.0 | 64.0 | 64 | 32 | 16 | 16 | 16 | 16 |
+| Fix request | 0.2 | 12.8 | 9 | 3 | 3 | 1 | 4 | 1 |
+| Rematch | 0.6 | 38.4 | 38 | 32 | 10 | 8 | 11 | 9 |
+
+Same counts histories with the same start for both requests. Those histories always supply both producers once the requests can be rematched. Others still need one of the two positions. Half the original histories are of each kind. API columns give counts in configparser, decimal, statistics and textwrap. The original design fixed four histories per API and assignment pattern.
+
+    Pr(retain on rematch) = 0.5 × 1 + 0.5 × 0.2 = 0.6
+
+**Setting differences in the runner contrast with 95% resampling intervals**
+
+| Contrast | Original D (pp) | Fixed display D (pp) |
+| --- | ---: | ---: |
+| Luna high - low | +99.2 [+84.4, +114.1] | +101.3 [+81.6, +121.1] |
+| Sol high - low | +3.1 [0.0, +6.2] | +1.3 [-2.6, +5.3] |
+| Luna - Sol changes | +96.1 [+81.2, +110.9] | +100.0 [+80.3, +119.7] |
+
+D subtracts the change in following under the other history from that under the current history. Each change compares nine matches with one. Subtract the low setting from high within alias. The last line subtracts the Sol difference from the Luna difference. All units are percentage points. Resampling uses the strata on the preceding sheet.
+
+> An outcome-blind rule can still select histories with different starts, displays and incentives. Neither table isolates reasoning effort from time.
+
+[../astra/stat.json](../../astra/stat.json) · [../astra/manuscript.md](../../astra/manuscript.md) · [../astra/supplement.md](../../astra/supplement.md) · [Contents](#s-guide)
+
+---
+
+<a id="s-earlier"></a>
+
+## S05   What did the earlier patch checks establish?
+
+**Three bounded observations motivated opposing targets, matched explanations and additional tests. These tasks are outside the new local panel.**
+
+### QuixBugs   /   A specified target at a known location
+
+Four defects concerned sorting, prefix sums, parentheses and knapsack capacity. Each received an authored alternative requirement. A block pairs the same requested alias and starting code under the two rules. With both rules described, each series satisfied both requirements on 10 of 16 blocks. Astra accounted for eight and Luna for two.
+
+Across the two series, 9 blocks succeeded twice. In the second, including prompts without the rule descriptions, 52 of 64 generated expressions met their assigned target. All 52 passed expanded checks on 15,962 additional task and input pairs. They reduce to 10 distinct task-specific syntax trees. These data cannot measure transfer from a log to a freely located change.
+
+### Captions   /   Incomplete coverage
+
+Only 56 of 448 planned assignments returned in the first wave. The other 392 never started. In a repeated wave the choices followed both displayed values on eight of eight blocks for an unnamed producer and two of eight with a named producer. When told that selection was uninformative, choices did so on zero of eight. The explanation also changed the message length.
+
+### Matplotlib   /   A counterexample to the maintainer test
+
+An edit kept the inverted limits [8, 2] for ticks 3 and 7. It also kept those limits for 0 and 10, clipping both ticks. The maintainer test rejected the original defect but accepted the edit.
+
+The edit failed 34 of 96 extra cases, or 17 of 60 after collapsing tick permutations. For min and max expressions over four finite endpoints with unequal old limits, 62 weak orders suffice. With the ascending branch fixed, 11 of 24 repeats passed every order and 13 had a counterexample.
+
+> The replay checked saved observations and order certificates. It did not rebuild the historical graphics environment. This example gives no project failure rate.
+
+[../astra/earlier.json](../../astra/earlier.json) · [../astra/manuscript.md](../../astra/manuscript.md) · [../astra/earlier.py](../../astra/earlier.py) · [Contents](#s-guide)
+
+---
+
 <a id="s-coverage"></a>
 
-## S04   What would unasked messages change?
+## S06   What would unasked messages change?
 
 **The 3,072 historical decisions have complete receipts. The gaps below arise when we demand a comparison on a common display that the original plan did not always supply.**
 
@@ -127,7 +193,7 @@ The union has 76 complete quartets, 52 triples and 52 singletons. Its 38 histori
 
 <a id="s-actions"></a>
 
-## S05   Why following can rise as repair falls
+## S07   Why following can rise as repair falls
 
 **Keep the 128 fair displays and their underlying customer requests. Two completions can fit the same historical choices and leave the change in following unchanged.**
 
@@ -158,7 +224,7 @@ Follow is the C9 minus C1 change. Keep and Fix are changes in satisfying a worki
 
 <a id="s-budgets"></a>
 
-## S06   How strong is the repeat assumption?
+## S08   How strong is the repeat assumption?
 
 **Allow up to b different actions on the 58 identical messages reused across hidden requests. A budget of 58 makes all 110 slot-level gaps unrestricted.**
 
@@ -193,7 +259,7 @@ Reject unequal parity and subtotals outside the unrestricted ranges. For each su
 
 <a id="s-stops"></a>
 
-## S07   Did a shorter deadline reverse the result?
+## S09   Did a shorter deadline reverse the result?
 
 **An earlier Qwen3 4B experiment recorded two checkpoints during one announced three-decision allowance. It never varied that allowance.**
 
@@ -228,7 +294,7 @@ The sign of the difference changed. Yet in zero of 14 pairs did the only success
 
 <a id="s-prior"></a>
 
-## S08   What did a truthful display tell us?
+## S10   What did a truthful display tell us?
 
 **If A is installed and the log is from A, it can still be best to replace A. Changing the cost of a regression can reverse that choice again.**
 
@@ -259,7 +325,7 @@ For a stable Bernoulli process with a Beta(a,b) prior, multiply its density by t
 
 <a id="s-attempt"></a>
 
-## S09   Is a change worth attempting?
+## S11   Is a change worth attempting?
 
 **A selector can prefer the alternative while an editor facing the same evidence should keep the installation.**
 
@@ -290,7 +356,7 @@ A perfect reply is available with probability a independently of need. A reply a
 
 <a id="s-timeout"></a>
 
-## S10   What if a timeout forces KEEP?
+## S12   What if a timeout forces KEEP?
 
 **Clarification can lose the chance to repair. In this experiment silence leaves the installation in place even if an immediate change would have been preferable.**
 
@@ -321,7 +387,7 @@ An oracle that knows the file’s behavior, but not the request, can gain v = ma
 
 <a id="s-regret"></a>
 
-## S11   One implementation, many decisions
+## S13   One implementation, many decisions
 
 **A single requested change is reused under different histories and deadlines. The same hidden file cannot simultaneously succeed for one prompt and fail for another.**
 
@@ -349,7 +415,7 @@ Let t be the last slope taken, zero when V = 0. Maximizing z−m pointwise uses 
 
 <a id="s-positions"></a>
 
-## S12   How many entries would suffice?
+## S14   How many entries would suffice?
 
 **Use a binary word with one bit per execution. A bit records whether the requested and executed labels agree. A word has either four or six ones.**
 
@@ -380,7 +446,7 @@ For each row, six entries support the correct policy action. A uniformly drawn t
 
 <a id="s-minimum"></a>
 
-## S13   Why the 60 rows are enough and necessary
+## S15   Why the 60 rows are enough and necessary
 
 **The minimum concerns a one-third error rate for the whole class of four-query rules. Six prompts already suffice to force one mistake by every fixed four-position rule.**
 
@@ -412,7 +478,7 @@ Represent every row by its four minority positions. For total mass N, every trip
 
 <a id="s-balanced"></a>
 
-## S14   What if the label histogram is fixed?
+## S16   What if the label histogram is fixed?
 
 **Reading the number of executed A labels costs no individual queries in this alternative test. The count stays five on every row.**
 
@@ -442,7 +508,7 @@ A mixed set uses both groups. Its selected B indices can be the shifted compleme
 
 <a id="s-price"></a>
 
-## S15   Four reads per log or four on average?
+## S17   Four reads per log or four on average?
 
 **A policy can save its budget on easy histories. Allowing six queries on some paths changes the achievable score at the same mean cost.**
 
@@ -473,7 +539,7 @@ An integer hit count cannot exceed 52. Mix the 232-read tree with weight 15/17 a
 
 <a id="s-size"></a>
 
-## S16   How small can a decisive test be?
+## S18   How small can a decisive test be?
 
 **At five reads, requiring equal numbers of equally weighted histories doubles the smallest test against adaptive rules.**
 
@@ -506,7 +572,7 @@ On any given history there are six positions that vote for the correct policy. R
 
 <a id="s-adaptive"></a>
 
-## S17   Five reads, two kinds of shortcut
+## S19   Five reads, two kinds of shortcut
 
 **On one balanced test, choosing positions based on earlier answers prevents 14 mistakes even though every fixed set of five does equally well.**
 
@@ -537,7 +603,7 @@ Let p(B) be the fraction of the mass of B assigned to four matches. After seeing
 
 <a id="s-average"></a>
 
-## S18   If a reader can save time on easy rows
+## S20   If a reader can save time on easy rows
 
 **With a budget of four reads on average, only uniform sampling of all 420 histories forces the maximum error against randomized policies.**
 
@@ -570,7 +636,7 @@ If two high histories related by a single exchange have unequal probability, som
 
 <a id="s-panel"></a>
 
-## S19   How much did a closer call change?
+## S21   How much did a closer call change?
 
 **A 60-row test held the display fixed. Even the highest agreement in any one of the 144 model, prompt and context combinations was 36 of 60.**
 
@@ -604,7 +670,7 @@ A policy match has .6 probability of satisfying the request. A mismatch has .4. 
 
 <a id="s-contexts"></a>
 
-## S20   Where did the seven extra matches come from?
+## S22   Where did the seven extra matches come from?
 
 **Granite exceeded the within-context constant policy by seven decisions on Raw. Three tasks contributed positively and one negatively.**
 
@@ -642,7 +708,7 @@ Each four-match log has a six-match partner that reverses every executed label. 
 
 <a id="s-producer"></a>
 
-## S21   What if the producer is easy to see?
+## S23   What if the producer is easy to see?
 
 **With the output dictionary, Qwen3 identified the producer on 16 of 16 direct questions. Its 195 changed decisions all moved toward that producer.**
 
@@ -680,7 +746,7 @@ Toward and Away refer to following the display. Corrected and Spoiled track the 
 
 <a id="s-swap"></a>
 
-## S22   What if only two letters move?
+## S24   What if only two letters move?
 
 **The same 960 Raw responses per profile also allow a narrower check. Exchange two different executed labels, keeping the total number of each letter fixed.**
 
@@ -710,7 +776,7 @@ Disjoint uses Fix pairs without the run restriction. A maximum matching selects 
 
 <a id="s-fitting"></a>
 
-## S23   Which simple rules fit the responses?
+## S25   Which simple rules fit the responses?
 
 **A feature can predict what a model chose and still fail to identify the better action. Here the labels for fitting are the model’s own Raw choices.**
 
@@ -747,7 +813,7 @@ Let X contain all agreements and R the positions requesting A. With five of each
 
 <a id="s-repeats"></a>
 
-## S24   Can exact repeats hide variation?
+## S26   Can exact repeats hide variation?
 
 **Every profile repeated the same text in 224 out of 224 comparisons. Only 64 pairs per profile came from the 960 primary Raw choices.**
 
@@ -784,7 +850,7 @@ On each repeated row none of the four columns flips the result. On every other r
 
 <a id="s-game"></a>
 
-## S25   Where should a repeat audit look?
+## S27   Where should a repeat audit look?
 
 **Once the original answers are fixed, a future sample can test whether a randomized four-position rule could keep producing those same choices.**
 
@@ -812,7 +878,7 @@ Draw privately with replacement. Permit knowledge of y, the distribution and all
 
 <a id="s-screen"></a>
 
-## S26   Could the model deliver a requested change?
+## S28   Could the model deliver a requested change?
 
 **A model can return a valid file that keeps the wrong default. Before testing decisions under uncertainty, two development screens gave the correct target explicitly.**
 
@@ -845,7 +911,7 @@ In each screen four authored tasks crossed both starts with both requirements. T
 
 <a id="s-projects"></a>
 
-## S27   What counts as another project?
+## S29   What counts as another project?
 
 **The authored API bank and the ten upstream Python edits serve different purposes. Each Python edit changes a single function in a separate repository.**
 
@@ -883,7 +949,7 @@ The 50 adapters belong to 15 lineages. More calls to the same library add exampl
 
 <a id="s-exposure"></a>
 
-## S28   Which tests reached the changed code?
+## S30   Which tests reached the changed code?
 
 **Across twelve revisions, 680 selected test nodes included 97 that called the function. Only 26 nodes distinguished the two reference implementations.**
 
@@ -916,7 +982,7 @@ All nine function calls in the colour and boltons doctests appear with answers i
 
 <a id="s-faults"></a>
 
-## S29   Can a passing implementation still be wrong?
+## S31   Can a passing implementation still be wrong?
 
 **Twenty-one of 100 deliberate faults survived every applicable check. A different input can expose errors that both hand-labeled calls and upstream tests missed.**
 
@@ -948,7 +1014,7 @@ For example, both Pydantic references turn phase2go into phase_2go. A change tha
 
 <a id="s-delivery"></a>
 
-## S30   What reaches the installation?
+## S32   What reaches the installation?
 
 **A pair of finished programs, a choice with one program visible and a new function are three different ways of turning evidence into code.**
 
@@ -978,7 +1044,7 @@ An invalid submission retains the installation. Admitted programs receive credit
 
 <a id="s-mass"></a>
 
-## S31   How to read a conditional success rate
+## S33   How to read a conditional success rate
 
 **One delivery faces two possible client goals. A test failure on both goals must remain visible, even if the system usually keeps the installation.**
 
@@ -1010,7 +1076,7 @@ Each policy handles the same goals. At five matches, the immediate actions tie o
 
 <a id="s-mechanism"></a>
 
-## S32   Is a bad file evidence of a bad choice?
+## S34   Is a bad file evidence of a bad choice?
 
 **A submitted function can preserve the old behavior, implement the alternative or satisfy neither requirement. A failure does not reveal the intended action.**
 
@@ -1042,7 +1108,7 @@ File form treats a submitted replacement as SWITCH. An invalid Edit can take eit
 
 <a id="s-veto"></a>
 
-## S33   What can one visible example veto?
+## S35   What can one visible example veto?
 
 **Under explicit assumptions a controller can decline some edits without losing any repair credited by these tests. The assumptions are testable.**
 
@@ -1073,7 +1139,7 @@ An arbitrary third answer can pass the basic screen when d equals u. If two requ
 
 <a id="s-editsize"></a>
 
-## S34   How much code would a fix need to change?
+## S36   How much code would a fix need to change?
 
 **Seven of the ten supplied pairs differ in executable syntax only at one option default. In the recursive example, an apparently similar change can break the function.**
 
@@ -1101,7 +1167,7 @@ The reverse direction illustrates the limits of comparing syntax. Restoring the 
 
 <a id="s-radix"></a>
 
-## S35   A complete example without a model
+## S37   A complete example without a model
 
 **The string 20 represents twenty in decimal or thirty-two in hexadecimal. The Jinja example exposes the entire path from a log to a tested function.**
 
@@ -1126,3 +1192,38 @@ Both rewritten versions of the second rule differ from the known reference files
 > This command verifies both exports, the two toy rules and the separate refactor against saved checks. It sends no requests. The full export gives a lab all 2,160 assignments for one new profile, including 720 opportunities to edit.
 
 [lab_edit/README.md](../lab_edit/README.md) · [lab_edit/adapter.py](../lab_edit/adapter.py) · [lab_edit/fixture/audit.json](../lab_edit/fixture/audit.json) · [trees/references.json](../trees/references.json) · [Contents](#s-guide)
+
+---
+
+<a id="s-families"></a>
+
+## S38   How much behavior did the tests fix?
+
+**Two families of short rules fit real release changes. The number of compatible rules depends on the allowed family. It gives no probability that an unseen patch is correct.**
+
+### U01   /   Pydantic names
+
+Keep all ASCII letters, digits and underscores in order, lowering case. Decide whether to insert a separator between each adjacent alphanumeric pair. Use the classes of the pair and the next character, allowing underscore or end for the last class. Every visited decision is readable from the labeled input and output. Each unseen bit is free.
+
+**Pydantic tables remaining for either target, 45 binary decisions**
+
+| Displayed | First 13 | First 37 | With source | Also five | Add pair |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| 1,099,511,627,776 | 67,108,864 | 16,384 | 4,096 | 512 | 1 |
+
+The source tests add two decisions. The earlier five probes add three. The pair Aa_A7aA_7A_7B and 8bc9i4n_53g suffices even without the five. Separate endings are needed for a digit before a final uppercase or lowercase letter. A shortest path and an independent counting bound give the same minimum total length of 24.
+
+### U02   /   Click help strings
+
+Vary paragraph selection, a leading backspace rule, four stopping rules, a width and a separate prefix budget. After 37 direct checks both releases admit widths 45 through 47 with either of two period rules. A sentence ending in three dots distinguishes the rules if another word follows. The earlier six inputs include this case. A sentence of length 46 then identifies the published width.
+
+**Click settings remaining at the default length**
+
+| Target | First 13 | First 37 | Also six | Also width test |
+| --- | ---: | ---: | ---: | ---: |
+| Older | 22 | 6 | 3 | 1 |
+| Newer | 48 | 6 | 3 | 1 |
+
+> All 18 authored implementations passed the original suite in both checkouts. Earlier probes kept 10. Three new inputs left the 4 intended implementations. The alternatives were chosen to expose gaps. These are controls written by the study team.
+
+[version_space/README.md](../version_space/README.md) · [version_space/design.json](../version_space/design.json) · [release_check/README.md](../release_check/README.md) · [extra_checks/README.md](../extra_checks/README.md) · [Contents](#s-guide)

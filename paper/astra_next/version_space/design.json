@@ -1,0 +1,759 @@
+{
+  "counts": {
+    "distinct_insertions": 36,
+    "new_file_input_pairs": 798,
+    "new_tree_runs": 36,
+    "reference_pairs_used": 0
+  },
+  "design": {
+    "alias": [
+      {
+        "gaps": {
+          "augmented": [
+            "DDL",
+            "DL$",
+            "DLD",
+            "DLU",
+            "DL_",
+            "DU_",
+            "LU_",
+            "UDL",
+            "UL_"
+          ],
+          "completed": [],
+          "first13": [
+            "DD$",
+            "DDD",
+            "DDL",
+            "DDU",
+            "DD_",
+            "DL$",
+            "DLD",
+            "DLL",
+            "DLU",
+            "DL_",
+            "DU$",
+            "DU_",
+            "LDD",
+            "LDL",
+            "LD_",
+            "LU$",
+            "LUD",
+            "LU_",
+            "UDD",
+            "UDL",
+            "UD_",
+            "UL$",
+            "ULD",
+            "ULU",
+            "UL_",
+            "UU_"
+          ],
+          "required": [
+            "DDL",
+            "DL$",
+            "DLD",
+            "DLL",
+            "DLU",
+            "DL_",
+            "DU$",
+            "DU_",
+            "LDL",
+            "LU_",
+            "UDL",
+            "UL_"
+          ],
+          "shown": [
+            "DD$",
+            "DDD",
+            "DDL",
+            "DDU",
+            "DD_",
+            "DL$",
+            "DLD",
+            "DLL",
+            "DLU",
+            "DL_",
+            "DU$",
+            "DUD",
+            "DUL",
+            "DUU",
+            "DU_",
+            "LD$",
+            "LDD",
+            "LDL",
+            "LDU",
+            "LD_",
+            "LLD",
+            "LLU",
+            "LL_",
+            "LU$",
+            "LUD",
+            "LUL",
+            "LUU",
+            "LU_",
+            "UD$",
+            "UDD",
+            "UDL",
+            "UDU",
+            "UD_",
+            "UL$",
+            "ULD",
+            "ULU",
+            "UL_",
+            "UU$",
+            "UUD",
+            "UU_"
+          ],
+          "standalone": [
+            "DDL",
+            "DL$",
+            "DLD",
+            "DLL",
+            "DLU",
+            "DL_",
+            "DU$",
+            "DU_",
+            "LDL",
+            "LD_",
+            "LU_",
+            "UDL",
+            "ULU",
+            "UL_"
+          ]
+        },
+        "required_calls": 34,
+        "rules": {
+          "augmented": 512,
+          "completed": 1,
+          "first13": 67108864,
+          "required": 4096,
+          "shown": 1099511627776,
+          "standalone": 16384
+        }
+      },
+      {
+        "gaps": {
+          "augmented": [
+            "DDL",
+            "DL$",
+            "DLD",
+            "DLU",
+            "DL_",
+            "DU_",
+            "LU_",
+            "UDL",
+            "UL_"
+          ],
+          "completed": [],
+          "first13": [
+            "DD$",
+            "DDD",
+            "DDL",
+            "DDU",
+            "DD_",
+            "DL$",
+            "DLD",
+            "DLL",
+            "DLU",
+            "DL_",
+            "DU$",
+            "DU_",
+            "LDD",
+            "LDL",
+            "LD_",
+            "LU$",
+            "LUD",
+            "LU_",
+            "UDD",
+            "UDL",
+            "UD_",
+            "UL$",
+            "ULD",
+            "ULU",
+            "UL_",
+            "UU_"
+          ],
+          "required": [
+            "DDL",
+            "DL$",
+            "DLD",
+            "DLL",
+            "DLU",
+            "DL_",
+            "DU$",
+            "DU_",
+            "LDL",
+            "LU_",
+            "UDL",
+            "UL_"
+          ],
+          "shown": [
+            "DD$",
+            "DDD",
+            "DDL",
+            "DDU",
+            "DD_",
+            "DL$",
+            "DLD",
+            "DLL",
+            "DLU",
+            "DL_",
+            "DU$",
+            "DUD",
+            "DUL",
+            "DUU",
+            "DU_",
+            "LD$",
+            "LDD",
+            "LDL",
+            "LDU",
+            "LD_",
+            "LLD",
+            "LLU",
+            "LL_",
+            "LU$",
+            "LUD",
+            "LUL",
+            "LUU",
+            "LU_",
+            "UD$",
+            "UDD",
+            "UDL",
+            "UDU",
+            "UD_",
+            "UL$",
+            "ULD",
+            "ULU",
+            "UL_",
+            "UU$",
+            "UUD",
+            "UU_"
+          ],
+          "standalone": [
+            "DDL",
+            "DL$",
+            "DLD",
+            "DLL",
+            "DLU",
+            "DL_",
+            "DU$",
+            "DU_",
+            "LDL",
+            "LD_",
+            "LU_",
+            "UDL",
+            "ULU",
+            "UL_"
+          ]
+        },
+        "required_calls": 35,
+        "rules": {
+          "augmented": 512,
+          "completed": 1,
+          "first13": 67108864,
+          "required": 4096,
+          "shown": 1099511627776,
+          "standalone": 16384
+        }
+      }
+    ],
+    "help": [
+      {
+        "augmented": [
+          [
+            0,
+            0,
+            1,
+            45,
+            45
+          ],
+          [
+            0,
+            0,
+            1,
+            46,
+            45
+          ],
+          [
+            0,
+            0,
+            1,
+            47,
+            45
+          ]
+        ],
+        "completed": [
+          [
+            0,
+            0,
+            1,
+            45,
+            45
+          ]
+        ],
+        "first13": 22,
+        "standalone": [
+          [
+            0,
+            0,
+            1,
+            45,
+            45
+          ],
+          [
+            0,
+            0,
+            1,
+            46,
+            45
+          ],
+          [
+            0,
+            0,
+            1,
+            47,
+            45
+          ],
+          [
+            0,
+            0,
+            2,
+            45,
+            45
+          ],
+          [
+            0,
+            0,
+            2,
+            46,
+            45
+          ],
+          [
+            0,
+            0,
+            2,
+            47,
+            45
+          ]
+        ],
+        "with_length_only": [
+          [
+            0,
+            0,
+            1,
+            45,
+            45
+          ],
+          [
+            0,
+            0,
+            2,
+            45,
+            45
+          ]
+        ]
+      },
+      {
+        "augmented": [
+          [
+            1,
+            1,
+            1,
+            45,
+            42
+          ],
+          [
+            1,
+            1,
+            1,
+            46,
+            42
+          ],
+          [
+            1,
+            1,
+            1,
+            47,
+            42
+          ]
+        ],
+        "completed": [
+          [
+            1,
+            1,
+            1,
+            45,
+            42
+          ]
+        ],
+        "first13": 48,
+        "standalone": [
+          [
+            1,
+            1,
+            1,
+            45,
+            42
+          ],
+          [
+            1,
+            1,
+            1,
+            46,
+            42
+          ],
+          [
+            1,
+            1,
+            1,
+            47,
+            42
+          ],
+          [
+            1,
+            1,
+            2,
+            45,
+            42
+          ],
+          [
+            1,
+            1,
+            2,
+            46,
+            42
+          ],
+          [
+            1,
+            1,
+            2,
+            47,
+            42
+          ]
+        ],
+        "with_length_only": [
+          [
+            1,
+            1,
+            1,
+            45,
+            42
+          ],
+          [
+            1,
+            1,
+            2,
+            45,
+            42
+          ]
+        ]
+      }
+    ],
+    "probes": {
+      "U01": [
+        {
+          "input": "Aa_A7aA_7A_7B",
+          "outputs": [
+            "aa_a_7a_a_7_a_7_b",
+            "aa_a7a_a_7_a_7_b"
+          ]
+        },
+        {
+          "input": "8bc9i4n_53g",
+          "outputs": [
+            "8bc_9i_4n_53g",
+            "8bc_9i_4n_53g"
+          ]
+        }
+      ],
+      "U02": [
+        {
+          "input": "Show an overview of the selected data sources.",
+          "outputs": [
+            "Show an overview of the selected data...",
+            "Show an overview of the selected data..."
+          ]
+        }
+      ]
+    }
+  },
+  "executions": [
+    {
+      "failed_extra": [],
+      "name": "exact",
+      "new_probes": [
+        true,
+        true
+      ],
+      "source": "7e48a1c3ab453e10102ddeb9cdc97f5b9e1b07f9d1b853475dfefb78f730e061",
+      "target": 0,
+      "tree": [
+        true,
+        true
+      ],
+      "uid": "U01"
+    },
+    {
+      "failed_extra": [
+        "digit_capital",
+        "digit_lower"
+      ],
+      "name": "required",
+      "new_probes": [
+        false,
+        false
+      ],
+      "source": "0c3510230fdd2a9ca62959411a5744686b4a4be596dbece0268c81601acc1c01",
+      "target": 0,
+      "tree": [
+        true,
+        true
+      ],
+      "uid": "U01"
+    },
+    {
+      "failed_extra": [],
+      "name": "augmented",
+      "new_probes": [
+        false,
+        false
+      ],
+      "source": "0c9eae591c4bd22f1cdafe9f73ba9f064491055088e54356258d327b2cfcdde3",
+      "target": 0,
+      "tree": [
+        true,
+        true
+      ],
+      "uid": "U01"
+    },
+    {
+      "failed_extra": [],
+      "name": "0-0-1-45-45",
+      "new_probes": [
+        true
+      ],
+      "source": "ac0fb64a4b4ba7837681cdc9865c59f36ac71adde865b1b17b4feba1cf8c77ad",
+      "target": 0,
+      "tree": [
+        true,
+        true
+      ],
+      "uid": "U02"
+    },
+    {
+      "failed_extra": [],
+      "name": "0-0-1-46-45",
+      "new_probes": [
+        false
+      ],
+      "source": "94654fcf6bc3b8a5d2fba92cf1f9b0f0abeb32ee9dd70eba5ef37662ab21eab5",
+      "target": 0,
+      "tree": [
+        true,
+        true
+      ],
+      "uid": "U02"
+    },
+    {
+      "failed_extra": [],
+      "name": "0-0-1-47-45",
+      "new_probes": [
+        false
+      ],
+      "source": "fe69a28ea253ea985bb40ea66ef8b6117c17717b732af51517df17b2c9f9482b",
+      "target": 0,
+      "tree": [
+        true,
+        true
+      ],
+      "uid": "U02"
+    },
+    {
+      "failed_extra": [
+        "ellipsis"
+      ],
+      "name": "0-0-2-45-45",
+      "new_probes": [
+        true
+      ],
+      "source": "ca19e85f53b4d9499118c1f3790556eaf2bbc27d948f2e14ae510d147d61e3b3",
+      "target": 0,
+      "tree": [
+        true,
+        true
+      ],
+      "uid": "U02"
+    },
+    {
+      "failed_extra": [
+        "ellipsis"
+      ],
+      "name": "0-0-2-46-45",
+      "new_probes": [
+        false
+      ],
+      "source": "c45496e88bbf5cd576c921872236bb596c2676ab0a8794c9c1f730e092035a46",
+      "target": 0,
+      "tree": [
+        true,
+        true
+      ],
+      "uid": "U02"
+    },
+    {
+      "failed_extra": [
+        "ellipsis"
+      ],
+      "name": "0-0-2-47-45",
+      "new_probes": [
+        false
+      ],
+      "source": "e469907556fe11d471c18deabd353a5a0936a0507b197b6c52c75e9946d54121",
+      "target": 0,
+      "tree": [
+        true,
+        true
+      ],
+      "uid": "U02"
+    },
+    {
+      "failed_extra": [],
+      "name": "exact",
+      "new_probes": [
+        true,
+        true
+      ],
+      "source": "39f9b79752de1997b9033327339975bb6d91c31b453eef68575a15982db10a25",
+      "target": 1,
+      "tree": [
+        true,
+        true
+      ],
+      "uid": "U01"
+    },
+    {
+      "failed_extra": [
+        "digit_capital",
+        "digit_lower"
+      ],
+      "name": "required",
+      "new_probes": [
+        false,
+        false
+      ],
+      "source": "6963688e818345d885495324a8aa24457598ba44fde6a84c7b8b342962923799",
+      "target": 1,
+      "tree": [
+        true,
+        true
+      ],
+      "uid": "U01"
+    },
+    {
+      "failed_extra": [],
+      "name": "augmented",
+      "new_probes": [
+        false,
+        false
+      ],
+      "source": "18916e57196fdb4029ce17a91c90d38f9e28aa6a6476805cbdcd598b80a037ae",
+      "target": 1,
+      "tree": [
+        true,
+        true
+      ],
+      "uid": "U01"
+    },
+    {
+      "failed_extra": [],
+      "name": "1-1-1-45-42",
+      "new_probes": [
+        true
+      ],
+      "source": "29b8f1493d08e25d6ad6220e3bd0b62f92d43194306126f0abc958bc0c7e7157",
+      "target": 1,
+      "tree": [
+        true,
+        true
+      ],
+      "uid": "U02"
+    },
+    {
+      "failed_extra": [],
+      "name": "1-1-1-46-42",
+      "new_probes": [
+        false
+      ],
+      "source": "d2ee14e9435319a83a1d9724dfd041c32942576c9873794701079341a1320ecf",
+      "target": 1,
+      "tree": [
+        true,
+        true
+      ],
+      "uid": "U02"
+    },
+    {
+      "failed_extra": [],
+      "name": "1-1-1-47-42",
+      "new_probes": [
+        false
+      ],
+      "source": "396ca83833b49edb22564c39d5cde7f529b3497094d0b2a9fd582f2fce126b5d",
+      "target": 1,
+      "tree": [
+        true,
+        true
+      ],
+      "uid": "U02"
+    },
+    {
+      "failed_extra": [
+        "ellipsis"
+      ],
+      "name": "1-1-2-45-42",
+      "new_probes": [
+        true
+      ],
+      "source": "7b980e946fa9a8604e1af4d266fc617258a55e0b60c594e66a923c243fa8deda",
+      "target": 1,
+      "tree": [
+        true,
+        true
+      ],
+      "uid": "U02"
+    },
+    {
+      "failed_extra": [
+        "ellipsis"
+      ],
+      "name": "1-1-2-46-42",
+      "new_probes": [
+        false
+      ],
+      "source": "d197e51ef97625129d20a8463044607ffd1e12ab6060ee1d823c6e08874234d0",
+      "target": 1,
+      "tree": [
+        true,
+        true
+      ],
+      "uid": "U02"
+    },
+    {
+      "failed_extra": [
+        "ellipsis"
+      ],
+      "name": "1-1-2-47-42",
+      "new_probes": [
+        false
+      ],
+      "source": "15df378f6f00de0f2c49cf33334ea718668e15439ba803e0798ea2de00d0099b",
+      "target": 1,
+      "tree": [
+        true,
+        true
+      ],
+      "uid": "U02"
+    }
+  ]
+}

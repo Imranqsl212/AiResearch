@@ -46,7 +46,7 @@ For both targets, test the displayed call, twelve other default calls, explicit 
 
 This combines client-specific tests and selected project behavior. The 680 revision and test pairs cover twelve revisions. Profiling showed that 97 reach the function. Of those, 71 pass for both reference implementations. Only 26 distinguish the two. Tests that do not call the function can catch collateral failures. Passing these suites leaves room for unintended behavior @c(qi15,ye21). We designed five semantic faults per function and applied each to both targets to find concrete gaps.
 
-Nine of the 97 calling tests are also documentation examples in the displayed source of two projects. Four of those nine distinguish versions. We therefore report a sensitivity analysis omitting both projects. Static reconstruction of 65 other test cases found no complete call and answer matching an example. We could not reconstruct every indirect invocation. The source and its public tests may also be familiar from training.
+Nine of the 97 calling tests are documentation examples visible in two projects. Four distinguish versions. We therefore report a sensitivity analysis omitting both projects. We reconstructed 65 argument, option and return triples from 60 of the 88 remaining test nodes. None matched a displayed example. The other 28 nodes are unresolved, and the source and its public tests may be familiar from training.
 
 ### The same decision with three deliverables
 
@@ -155,6 +155,8 @@ For every project we created changes such as dropping an explicit option, mishan
 On the single visible call 93 of 100 survived. Even the combined requirements left 21 across nine functions. Both Pydantic references turn ~phase2go~ into ~phase_2go~. Inserting a separator between the digit and the next letter produces ~phase_2_go~ and passes the original checks on both versions. The selected upstream tests did add value. They caught loss of decimal integer precision in Jinja and counting bytes in a slug length check that the input suites missed.
 
 We constructed another 68 disjoint calls. Both references produced the predicted values on all 136 runs. Thirteen of those inputs suffice to expose the 21 surviving faults. This minimal subset was chosen to catch them. Its performance on those faults supplies no estimate of the error rate in model submissions. The primary tests stay fixed. A sensitivity analysis can add the thirteen and then the entire pool without giving previously rejected edits a second chance.
+
+For the two actual release changes we also counted compatible rules. Suppose Pydantic can insert an underscore between letters or digits using their character classes and the class that follows. Three classes for each neighbor and five for the lookahead give 45 binary choices. Even with source tests, 12 remain free. Two new names totaling 24 characters cover those 12, including two that require distinct endings. Click's 37 direct calls leave six ways to stop and truncate help text within a second family. All six pass the required source tests in both versions. An existing ellipsis example and one new 46-character sentence identify each published rule. The supplement gives the families, lower bounds and executable alternatives. Other programs can still pass.
 
 ## Implications and limits
 

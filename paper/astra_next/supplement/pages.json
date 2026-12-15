@@ -16,28 +16,28 @@
           [
             "time",
             2,
-            7,
+            9,
             "Historical selections",
             "What the old choices can identify"
           ],
           [
             "prior",
-            8,
-            18,
+            10,
+            20,
             "Decision rules",
             "Optimal actions and short logs"
           ],
           [
             "panel",
-            19,
-            25,
+            21,
+            27,
             "History experiments",
             "What changed with the display fixed"
           ],
           [
             "screen",
-            26,
-            35,
+            28,
+            38,
             "Software changes",
             "Code, interfaces and execution checks"
           ]
@@ -84,7 +84,7 @@
       },
       {
         "kind": "paragraph",
-        "text": "The ledger has 2,598 rows including 663 skips. Adding positive attempt indices gives 1,935, including retries. Counting each skipped row as an attempt would conflate planned work with dispatch. The earlier supplement lists every setting, including those unavailable."
+        "text": "The 2,592 final rows include 663 skips with zero attempts. On the other 1,929 rows, 6 retry increments bring the sum of attempt indices to 1,935. The old fallback counted each skip once, producing 2,598. These fields cannot authenticate dispatch. The earlier supplement lists every setting."
       },
       {
         "kind": "table",
@@ -234,7 +234,11 @@
       },
       {
         "kind": "paragraph",
-        "text": "Repair and preservation condition on faulty and working starts. Correct adds both. The last column integrates over a fresh uniform card and equally likely requests given the displayed producer. Realized draws were shared across conditions. On the realized sample, always inverting beats always copying by 100 of 768 selections. Both rules have the same 50% expected score."
+        "text": "Repair and preservation condition on faulty and working starts. Correct adds both. Deck assumes equal request odds given the start before the display. Holding each observed action fixed, credit following by q and inverting by 1−q. This cannot recover choices on unshown messages."
+      },
+      {
+        "kind": "paragraph",
+        "text": "At one, five and nine matches, the producer met the request in 0, 28 and 55 of 64 histories. Always inverting beats always copying by 100 of 768 observed decisions. Both have the same 50% Deck score."
       },
       {
         "kind": "heading",
@@ -264,6 +268,174 @@
       "../astra/lab/results.json"
     ],
     "page": 3
+  },
+  {
+    "id": "selection",
+    "group": "archive",
+    "label": "Historical selections",
+    "title": "Which histories enter the comparison?",
+    "lead": "A comparison can hold the display fixed without using the same mix of assignments. These checks concern the archived V2 settings.",
+    "blocks": [
+      {
+        "kind": "paragraph",
+        "text": "V2 paired two requests within a history. Each received a start. The set of cards producing a match at the low rate lay inside the larger set at the high rate. Only two of ten positions kept the producer fixed. In all nine retained histories with fixed requests, the producer opposed the request at both extremes."
+      },
+      {
+        "kind": "table",
+        "title": "Historical inclusion per history and realized composition",
+        "data": [
+          [
+            "Rule",
+            "Pr.",
+            "Expected",
+            "Kept",
+            "Same",
+            "Config",
+            "Decimal",
+            "Stats",
+            "Text"
+          ],
+          [
+            "Original",
+            "1.0",
+            "64.0",
+            "64",
+            "32",
+            "16",
+            "16",
+            "16",
+            "16"
+          ],
+          [
+            "Fix request",
+            "0.2",
+            "12.8",
+            "9",
+            "3",
+            "3",
+            "1",
+            "4",
+            "1"
+          ],
+          [
+            "Rematch",
+            "0.6",
+            "38.4",
+            "38",
+            "32",
+            "10",
+            "8",
+            "11",
+            "9"
+          ]
+        ],
+        "left": 1,
+        "groups": [],
+        "compact": false
+      },
+      {
+        "kind": "paragraph",
+        "text": "Same counts histories with the same start for both requests. Those histories always supply both producers once the requests can be rematched. Others still need one of the two positions. Half the original histories are of each kind. API columns give counts in configparser, decimal, statistics and textwrap. The original design fixed four histories per API and assignment pattern."
+      },
+      {
+        "kind": "identity",
+        "text": "Pr(retain on rematch) = 0.5 × 1 + 0.5 × 0.2 = 0.6"
+      },
+      {
+        "kind": "table",
+        "title": "Setting differences in the runner contrast with 95% resampling intervals",
+        "data": [
+          [
+            "Contrast",
+            "Original D (pp)",
+            "Fixed display D (pp)"
+          ],
+          [
+            "Luna high - low",
+            "+99.2 [+84.4, +114.1]",
+            "+101.3 [+81.6, +121.1]"
+          ],
+          [
+            "Sol high - low",
+            "+3.1 [0.0, +6.2]",
+            "+1.3 [-2.6, +5.3]"
+          ],
+          [
+            "Luna - Sol changes",
+            "+96.1 [+81.2, +110.9]",
+            "+100.0 [+80.3, +119.7]"
+          ]
+        ],
+        "left": 1,
+        "groups": [],
+        "compact": false
+      },
+      {
+        "kind": "paragraph",
+        "text": "D subtracts the change in following under the other history from that under the current history. Each change compares nine matches with one. Subtract the low setting from high within alias. The last line subtracts the Sol difference from the Luna difference. All units are percentage points. Resampling uses the strata on the preceding sheet."
+      },
+      {
+        "kind": "takeaway",
+        "text": "An outcome-blind rule can still select histories with different starts, displays and incentives. Neither table isolates reasoning effort from time."
+      }
+    ],
+    "sources": [
+      "../astra/stat.json",
+      "../astra/manuscript.md",
+      "../astra/supplement.md"
+    ],
+    "page": 4
+  },
+  {
+    "id": "earlier",
+    "group": "archive",
+    "label": "Historical selections",
+    "title": "What did the earlier patch checks establish?",
+    "lead": "Three bounded observations motivated opposing targets, matched explanations and additional tests. These tasks are outside the new local panel.",
+    "blocks": [
+      {
+        "kind": "heading",
+        "text": "QuixBugs   /   A specified target at a known location"
+      },
+      {
+        "kind": "paragraph",
+        "text": "Four defects concerned sorting, prefix sums, parentheses and knapsack capacity. Each received an authored alternative requirement. A block pairs the same requested alias and starting code under the two rules. With both rules described, each series satisfied both requirements on 10 of 16 blocks. Astra accounted for eight and Luna for two."
+      },
+      {
+        "kind": "paragraph",
+        "text": "Across the two series, 9 blocks succeeded twice. In the second, including prompts without the rule descriptions, 52 of 64 generated expressions met their assigned target. All 52 passed expanded checks on 15,962 additional task and input pairs. They reduce to 10 distinct task-specific syntax trees. These data cannot measure transfer from a log to a freely located change."
+      },
+      {
+        "kind": "heading",
+        "text": "Captions   /   Incomplete coverage"
+      },
+      {
+        "kind": "paragraph",
+        "text": "Only 56 of 448 planned assignments returned in the first wave. The other 392 never started. In a repeated wave the choices followed both displayed values on eight of eight blocks for an unnamed producer and two of eight with a named producer. When told that selection was uninformative, choices did so on zero of eight. The explanation also changed the message length."
+      },
+      {
+        "kind": "heading",
+        "text": "Matplotlib   /   A counterexample to the maintainer test"
+      },
+      {
+        "kind": "paragraph",
+        "text": "An edit kept the inverted limits [8, 2] for ticks 3 and 7. It also kept those limits for 0 and 10, clipping both ticks. The maintainer test rejected the original defect but accepted the edit."
+      },
+      {
+        "kind": "paragraph",
+        "text": "The edit failed 34 of 96 extra cases, or 17 of 60 after collapsing tick permutations. For min and max expressions over four finite endpoints with unequal old limits, 62 weak orders suffice. With the ascending branch fixed, 11 of 24 repeats passed every order and 13 had a counterexample."
+      },
+      {
+        "kind": "takeaway",
+        "text": "The replay checked saved observations and order certificates. It did not rebuild the historical graphics environment. This example gives no project failure rate."
+      }
+    ],
+    "sources": [
+      "../astra/earlier.json",
+      "../astra/manuscript.md",
+      "../astra/earlier.py"
+    ],
+    "page": 5
   },
   {
     "id": "coverage",
@@ -392,7 +564,7 @@
       "anchor_audit/audit.py",
       "slot_audit/check.py"
     ],
-    "page": 4
+    "page": 6
   },
   {
     "id": "actions",
@@ -518,7 +690,7 @@
       "slot_audit/bounds.csv",
       "anchors/study.py"
     ],
-    "page": 5
+    "page": 7
   },
   {
     "id": "budgets",
@@ -625,7 +797,7 @@
       "slot_audit/check.py",
       "anchor_audit/readout.md"
     ],
-    "page": 6
+    "page": 8
   },
   {
     "id": "stops",
@@ -731,7 +903,7 @@
       "cohort/results.json",
       "cohort/recount.py"
     ],
-    "page": 7
+    "page": 9
   },
   {
     "id": "prior",
@@ -810,7 +982,7 @@
       "decision/verify.py",
       "priors/PROTOCOL.md"
     ],
-    "page": 8
+    "page": 10
   },
   {
     "id": "attempt",
@@ -898,7 +1070,7 @@
       "decision/reference.json",
       "decision/test_decision.py"
     ],
-    "page": 9
+    "page": 11
   },
   {
     "id": "timeout",
@@ -972,7 +1144,7 @@
       "query_value/rules.py",
       "query_audit/verify.py"
     ],
-    "page": 10
+    "page": 12
   },
   {
     "id": "regret",
@@ -1024,7 +1196,7 @@
       "query_audit/README.md",
       "query_audit/verify.py"
     ],
-    "page": 11
+    "page": 13
   },
   {
     "id": "positions",
@@ -1142,7 +1314,7 @@
       "identification/certificates.json",
       "proof_review/check.py"
     ],
-    "page": 12
+    "page": 14
   },
   {
     "id": "minimum",
@@ -1227,7 +1399,7 @@
       "related/design.md",
       "proof_review/check.py"
     ],
-    "page": 13
+    "page": 15
   },
   {
     "id": "balanced",
@@ -1304,7 +1476,7 @@
       "balanced_history/test_schedules.py",
       "proof_review/README.md"
     ],
-    "page": 14
+    "page": 16
   },
   {
     "id": "price",
@@ -1393,7 +1565,7 @@
       "stopping/frontiers.json",
       "stopping/verify.py"
     ],
-    "page": 15
+    "page": 17
   },
   {
     "id": "size",
@@ -1515,7 +1687,7 @@
       "depth_check/README.md",
       "seven/README.md"
     ],
-    "page": 16
+    "page": 18
   },
   {
     "id": "adaptive",
@@ -1605,7 +1777,7 @@
       "related_update/five.md",
       "demo/index.html"
     ],
-    "page": 17
+    "page": 19
   },
   {
     "id": "average",
@@ -1680,7 +1852,7 @@
       "stopping/tables.md",
       "related_update/README.md"
     ],
-    "page": 18
+    "page": 20
   },
   {
     "id": "panel",
@@ -1838,7 +2010,7 @@
       "readout/panel.json",
       "recount_panel/results.json"
     ],
-    "page": 19
+    "page": 21
   },
   {
     "id": "contexts",
@@ -2029,7 +2201,7 @@
       "panel_score.py",
       "PANEL.md"
     ],
-    "page": 20
+    "page": 22
   },
   {
     "id": "producer",
@@ -2227,7 +2399,7 @@
       "readout/panel.py",
       "readout/panel.json"
     ],
-    "page": 21
+    "page": 23
   },
   {
     "id": "swap",
@@ -2321,7 +2493,7 @@
       "transpositions/results.json",
       "transposition_audit/verify.py"
     ],
-    "page": 22
+    "page": 24
   },
   {
     "id": "fitting",
@@ -2451,7 +2623,7 @@
       "shortcuts/panel.json",
       "shortcuts/verify.py"
     ],
-    "page": 23
+    "page": 25
   },
   {
     "id": "repeats",
@@ -2564,7 +2736,7 @@
       "noise_floor/construct.py",
       "noise_floor/certificates.json"
     ],
-    "page": 24
+    "page": 26
   },
   {
     "id": "game",
@@ -2637,7 +2809,7 @@
       "reissue/PROTOCOL.md",
       "reissue/design.py"
     ],
-    "page": 25
+    "page": 27
   },
   {
     "id": "screen",
@@ -2741,7 +2913,7 @@
       "SCREEN.md",
       "screen.json"
     ],
-    "page": 26
+    "page": 28
   },
   {
     "id": "projects",
@@ -2898,7 +3070,7 @@
       "upstream/provenance.json",
       "human/README.md"
     ],
-    "page": 27
+    "page": 29
   },
   {
     "id": "exposure",
@@ -3029,7 +3201,7 @@
       "exposure/PYTEST.md",
       "independent/holdout.json"
     ],
-    "page": 28
+    "page": 30
   },
   {
     "id": "faults",
@@ -3164,7 +3336,7 @@
       "suite_strength/supplement.json",
       "extra_checks/README.md"
     ],
-    "page": 29
+    "page": 31
   },
   {
     "id": "delivery",
@@ -3251,7 +3423,7 @@
       "transfer/grade.py",
       "transfer/score.py"
     ],
-    "page": 30
+    "page": 32
   },
   {
     "id": "mass",
@@ -3336,7 +3508,7 @@
       "sensitivity/README.md",
       "channel_shift/README.md"
     ],
-    "page": 31
+    "page": 33
   },
   {
     "id": "mechanism",
@@ -3408,7 +3580,7 @@
       "attribution/README.md",
       "decision/README.md"
     ],
-    "page": 32
+    "page": 34
   },
   {
     "id": "veto",
@@ -3476,7 +3648,7 @@
       "deploy/test_rules.py",
       "upstream/README.md"
     ],
-    "page": 33
+    "page": 35
   },
   {
     "id": "editsize",
@@ -3549,7 +3721,7 @@
       "upstream/cases.json",
       "independent/README.md"
     ],
-    "page": 34
+    "page": 36
   },
   {
     "id": "radix",
@@ -3630,6 +3802,101 @@
       "lab_edit/fixture/audit.json",
       "trees/references.json"
     ],
-    "page": 35
+    "page": 37
+  },
+  {
+    "id": "families",
+    "group": "engineering",
+    "label": "Software changes",
+    "title": "How much behavior did the tests fix?",
+    "lead": "Two families of short rules fit real release changes. The number of compatible rules depends on the allowed family. It gives no probability that an unseen patch is correct.",
+    "blocks": [
+      {
+        "kind": "heading",
+        "text": "U01   /   Pydantic names"
+      },
+      {
+        "kind": "paragraph",
+        "text": "Keep all ASCII letters, digits and underscores in order, lowering case. Decide whether to insert a separator between each adjacent alphanumeric pair. Use the classes of the pair and the next character, allowing underscore or end for the last class. Every visited decision is readable from the labeled input and output. Each unseen bit is free."
+      },
+      {
+        "kind": "table",
+        "title": "Pydantic tables remaining for either target, 45 binary decisions",
+        "data": [
+          [
+            "Displayed",
+            "First 13",
+            "First 37",
+            "With source",
+            "Also five",
+            "Add pair"
+          ],
+          [
+            "1,099,511,627,776",
+            "67,108,864",
+            "16,384",
+            "4,096",
+            "512",
+            "1"
+          ]
+        ],
+        "left": 1,
+        "groups": [],
+        "compact": false
+      },
+      {
+        "kind": "paragraph",
+        "text": "The source tests add two decisions. The earlier five probes add three. The pair Aa_A7aA_7A_7B and 8bc9i4n_53g suffices even without the five. Separate endings are needed for a digit before a final uppercase or lowercase letter. A shortest path and an independent counting bound give the same minimum total length of 24."
+      },
+      {
+        "kind": "heading",
+        "text": "U02   /   Click help strings"
+      },
+      {
+        "kind": "paragraph",
+        "text": "Vary paragraph selection, a leading backspace rule, four stopping rules, a width and a separate prefix budget. After 37 direct checks both releases admit widths 45 through 47 with either of two period rules. A sentence ending in three dots distinguishes the rules if another word follows. The earlier six inputs include this case. A sentence of length 46 then identifies the published width."
+      },
+      {
+        "kind": "table",
+        "title": "Click settings remaining at the default length",
+        "data": [
+          [
+            "Target",
+            "First 13",
+            "First 37",
+            "Also six",
+            "Also width test"
+          ],
+          [
+            "Older",
+            "22",
+            "6",
+            "3",
+            "1"
+          ],
+          [
+            "Newer",
+            "48",
+            "6",
+            "3",
+            "1"
+          ]
+        ],
+        "left": 1,
+        "groups": [],
+        "compact": false
+      },
+      {
+        "kind": "takeaway",
+        "text": "All 18 authored implementations passed the original suite in both checkouts. Earlier probes kept 10. Three new inputs left the 4 intended implementations. The alternatives were chosen to expose gaps. These are controls written by the study team."
+      }
+    ],
+    "sources": [
+      "version_space/README.md",
+      "version_space/design.json",
+      "release_check/README.md",
+      "extra_checks/README.md"
+    ],
+    "page": 38
   }
 ]

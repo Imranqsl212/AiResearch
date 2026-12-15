@@ -39,6 +39,8 @@ Cross both installed modes with both producers of the displayed output. In each 
 | Confirmations | 8J | 9,216J |
 | Total | 32J | 36,864J |
 
+For example, the [planning calculation](../planning/README.md) at 480 independent owners would imply 11,520 primary calls and 3,840 confirmations. The resulting cap is 17,694,720 generated tokens across 15,360 calls. This illustration sets neither the roster size nor a spending commitment.
+
 Use a 4,096-token context and a 1,152-token generation cap. Stop at completion or the first frozen resource or time limit. Pause on infrastructure failure. Resume only untouched requests under the same freeze and deadline. Never retry an uncertain send, replace an answer, extend the horizon or stop for efficacy. Log interruptions and deviations. A changed model, material flaw, broken blinding or linked owners discovered after lock precludes confirmation under this protocol.
 
 Apply the [transfer grading rules](../transfer/README.md) with the displayed witness, 12 hidden defaults, 26 explicit-option calls where applicable, 24 independently labeled calls and all selected reference-passing source tests. Archive raw responses and separate delivery and grade receipts for independent replay. Keep the roster key and tests with a custodian. Limit collection staff to request execution and operational status. Mask view and order from graders, using opaque identifiers. Withhold outcome summaries from the study team through closure, grade sealing and independent reconciliation. Document any access incidents. Release deidentified materials as permissions allow.
