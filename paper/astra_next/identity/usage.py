@@ -14,7 +14,7 @@ PINS = HERE/"rosters.sha256"
 FINAL = HERE/"final.json"
 ANCHOR="159b346da2e6e82f59f5778a0a9bbdacb559c2b026974ff8400067e67e11d363"
 SERIES = Series(design,"identity","identity",ANCHOR,812,2048,"pivots","pivot",
-                  17266,17196,3786112,"loss_bounds",("identity/results.json",))
+                  17266,17196,3786112,"loss_bounds",("identity/results.json","identity/prices.json"))
 NAMES = SERIES.names
 PATHS = SERIES.paths
 audit_totals = SERIES.audit_totals
