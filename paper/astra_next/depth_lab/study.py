@@ -9,10 +9,10 @@ from ..lab.adapter import check, encode, sha
 from . import design
 
 
-def _bundle(depth, balanced, equal, task, start, producer):
+def _bundle(depth, balanced, equal, task, start, producer, once=False):
     check(task in panel.TASKS and all(type(v) is int and v in (0, 1) for v in (start, producer)),
           "unknown panel context")
-    info = design.describe(depth, balanced, equal)
+    info = design.describe(depth, balanced, equal, once)
     ctx = panel.context(panel.TASKS.index(task), start, producer)
     key, lines = {}, {}
     for bits, weight in design.histories(info["schedule"]):
@@ -27,13 +27,16 @@ def _bundle(depth, balanced, equal, task, start, producer):
         key[uid] = (weight, q if ctx["labels"][producer] == "A" else 10 - q)
     data = b"".join(lines[uid] for uid in sorted(lines))
     selection = (depth, balanced, equal, task, start, producer)
+    if once:
+        selection += (True,)
+        info.update(objective='one adaptive error under uniform weights')
     manifest = dict(format="astra-depth-v1", count=len(key), selection_sha256=sha(encode(selection)),
                     requests_sha256=sha(data), design_sha256=sha(encode(key)))
     return manifest, data, key, info, dict(task=task, start=start, producer=producer)
 
 
-def export(directory, depth, *, balanced=False, equal=False, task="totals", start=0, producer=0):
-    manifest, data, *_ = _bundle(depth, balanced, equal, task, start, producer)
+def export(directory, depth, *, balanced=False, equal=False, task="totals", start=0, producer=0, once=False):
+    manifest, data, *_ = _bundle(depth, balanced, equal, task, start, producer, once)
     directory = Path(directory)
     directory.mkdir(parents=True, exist_ok=False)
     adapter.write(directory / "requests.jsonl", data)
@@ -46,7 +49,8 @@ def _verified(directory):
     # here without changing that allowlist or exporting the answer key.
     raw = (directory / "manifest.json").read_bytes()
     token = adapter.read_object(raw).get("selection_sha256")
-    for selection in product(range(1, 9), (False, True), (False, True), panel.TASKS, (0, 1), (0, 1)):
+    for raw_selection in product(range(1, 9), (False, True), (False, True), panel.TASKS, (0, 1), (0, 1), (False, True)):
+        selection = raw_selection if raw_selection[-1] else raw_selection[:-1]
         if sha(encode(selection)) == token:
             bundle = _bundle(*selection)
             check(raw == encode(bundle[0]), "changed manifest")

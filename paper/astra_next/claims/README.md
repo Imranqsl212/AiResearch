@@ -390,6 +390,19 @@ Use the exhaustive target for the lower bound. Standard replay checks only the w
 
 `python3 -B -S -m paper.astra_next.replay --design`
 
+## adaptive_five
+
+The smallest test forcing an adaptive five-read tree to make at least one error has 19 histories. With equally many histories of both classes it takes 20.
+
+**Ten positions with exactly four or six matches and constant side information** · 420 possible histories · bound · checked against local records
+
+Single deterministic tree and a hard query cap. The minimum uses two finite verifiers plus shared restrictions in the written proofs.
+
+- [astra_next/depth_lab/compact.json](../../astra_next/depth_lab/compact.json) at `/small-5`
+- [astra_next/depth_lab/compact.json](../../astra_next/depth_lab/compact.json) at `/even-5`
+
+`python3 -B -S -m paper.astra_next.replay --design`
+
 ## adaptive_eight
 
 The smallest test forcing one error from an adaptive eight-read tree has 98 histories. Every history in the construction can be its sole error.

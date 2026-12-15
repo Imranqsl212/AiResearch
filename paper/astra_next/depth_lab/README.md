@@ -13,6 +13,8 @@ python3 -B -S -m paper.astra_next.depth_lab score "$work/demo"
 
 The toy keeps the installed program. It matches the policy on **154 of 308** distinct prompts. Under the specified weights that is **210 of 420** against an exact adaptive ceiling of **310 of 420**. The 112 histories shared by the two mixture components count twice in the score. Each gets one prompt.
 
+For a shorter test of whether **any** error is unavoidable, use the [one-error option](compact.md). Its scores answer a different question from the table below.
+
 ## Choose a block
 
 Use `export DEPTH DIRECTORY` with depth 1–8 and a fresh directory. Add `--balanced` for equal **probability mass** on four and six agreements, `--equal` for equal weight per prompt, or both. Without either flag the design minimizes the number of prompts without these restrictions.

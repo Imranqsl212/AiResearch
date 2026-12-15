@@ -8,12 +8,12 @@ A history is a ten-bit word. Its label indicates whether its weight is four or s
 | 2 | **4** | **4** | 1 + 3 |
 | 3 | **7** | **7** | 1 + 6 |
 | 4 | **10** | **10** | 5 + 5 |
-| 5 | 15 | 20 | 10 + 10 |
+| 5 | **19** | **19** | 6 + 13 |
 | 6 | 19 | 30 | 15 + 15 |
 | 7 | 33 | 50 | 25 + 25 |
 | 8 | **98** | **98** | 49 + 49 |
 
-The minima at depths five through seven remain open here. At eight reads, the [fixed-position minimum](../eight_min/README.md) is 24. Allowing adaptivity increases the exact requirement to 98 even though the latter construction is balanced. Nine bits always suffice since a gap of two cannot be hidden by one bit. These are support-size statements for a single forced mistake. They measure neither a model's behavior nor a worst-case error rate.
+The [five-read construction and proof](../adaptive_middle/README.md) and its [independent audit](../middle_audit/README.md) sharpen the earlier bounds of 15 and 20. With balance, the 20-row construction below is optimal by parity. See also the [short export](../depth_lab/compact.md). The table retains conservative bounds at six and seven. At eight reads, the [fixed-position minimum](../eight_min/README.md) is 24. Allowing adaptivity increases the exact requirement to 98 even though the latter construction is balanced. Nine bits always suffice since a gap of two cannot be hidden by one bit. These are support-size statements for a single forced mistake. They measure neither a model's behavior nor a worst-case error rate.
 
 ## Verification
 
@@ -26,7 +26,7 @@ python3 -I -B -S paper/astra_next/adaptive_once/middle.py
 python3 -I -B -S paper/astra_next/adaptive_once/audit.py
 ~~~
 
-[The witness check](witness.py) directly minimizes perfect classification depth over all splitting columns at each surviving set. It confirms exact depth $d+1$ for each listed construction. The [eight-read exclusion](eight.md) and [intermediate bounds](middle.md) give the reductions and reproducible finite checks. The hand proofs below do not depend on the search used to find examples.
+[The witness check](witness.py) directly minimizes perfect classification depth over all splitting columns at each surviving set. It confirms exact depth $d+1$ for each original construction, including the balanced set of 20 at depth five. The [eight-read exclusion](eight.md) and [intermediate bounds](middle.md) give the reductions and reproducible finite checks. The hand proofs below do not depend on the search used to find examples.
 
 The [additional audit](audit.py) compares the hole rule to direct decision trees on all 32,768 five-bit supports for weights one and three. It also checks every selected child of the small seven-bit catalog and retests the compressed count tables by scanning both label budgets. This shares the count inequalities and the six-bit enumeration with the lower-bound checker.
 

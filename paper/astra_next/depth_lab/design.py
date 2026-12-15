@@ -40,6 +40,10 @@ def _small(blocks, masses):
 @cache
 def histories(schedule):
     """One (ten-bit word, integer mass) per distinct prompt, before panel permutation."""
+    if schedule.startswith(('even-', 'small-')):
+        from .compact import words
+        prefix, depth=schedule.split('-')
+        return tuple((format(w, '010b')[::-1],1) for w in words(int(depth),prefix=='even'))
     if schedule in ("half30", "quad60"):
         return tuple((r["bits"], 1) for r in score.schedules()[schedule])
     if schedule in ("bit210", "mix308", "full420"):
@@ -71,8 +75,12 @@ def majority(depth):
     return Fraction(correct, comb(10, k))
 
 
-def describe(depth, balanced=False, equal=False):
+def describe(depth, balanced=False, equal=False, once=False):
     schedule = name(depth, balanced, equal)
+    check(type(once) is bool, 'one-error switch must be boolean')
+    if once:
+        from .compact import identifier
+        schedule = identifier(depth,balanced)
     rows = histories(schedule)
     check(len(dict(rows)) == len(rows) and all(
         len(x) == 10 and set(x) == {"0", "1"} and x.count("1") in (4, 6)
@@ -82,7 +90,10 @@ def describe(depth, balanced=False, equal=False):
     check(not balanced or 2 * low == mass, "unequal class probabilities")
     check(not equal or len({w for _, w in rows}) == 1, "unequal weights")
     ceiling = mass - _errors(rows)[depth]
-    check(Fraction(ceiling, mass) == majority(depth), "schedule misses the sharp bound")
+    if once:
+        check(ceiling == mass-1 and mass == len(rows), "incorrect single-error schedule")
+    else:
+        check(Fraction(ceiling, mass) == majority(depth), "schedule misses the sharp bound")
     return dict(depth=depth, schedule=schedule, balanced_required=balanced, equal_required=equal,
                 prompts=len(rows), mass=mass, low_mass=low, high_mass=mass - low,
                 adaptive_ceiling_mass=ceiling)

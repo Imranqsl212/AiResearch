@@ -23,21 +23,21 @@
           [
             "prior",
             10,
-            24,
+            25,
             "Decision rules",
             "Optimal actions and short logs"
           ],
           [
             "panel",
-            25,
-            31,
+            26,
+            32,
             "History experiments",
             "What changed with the display fixed"
           ],
           [
             "screen",
-            32,
-            46,
+            33,
+            47,
             "Software changes",
             "Code, interfaces and execution checks"
           ]
@@ -2130,6 +2130,87 @@
     "page": 23
   },
   {
+    "id": "small",
+    "group": "theory",
+    "label": "Decision rules",
+    "title": "A short public test for five reads",
+    "lead": "Nineteen histories force one mistake from any one deterministic tree reading at most five positions per history. A balanced test needs twenty. Both results assume all other fields are fixed.",
+    "blocks": [
+      {
+        "kind": "heading",
+        "text": "Why two triangles?"
+      },
+      {
+        "kind": "paragraph",
+        "text": "Split six positions into two triangles and give the vertices within each triangle distinct colors from the other four positions. A high center has ones at all six vertices. Removing the two ends of each edge gives six lows. Also include a high for each vertex by moving it to its color. For each edge, add to its low the two positions outside the triangles not used as the colors of its ends."
+      },
+      {
+        "kind": "paragraph",
+        "text": "To separate the center from the lows, its path must touch every edge. This needs four vertex reads. Take an edge first touched by the last of those reads. Its low still needs two disjoint checks. One distinguishes the high at the vertex just read. The other distinguishes the high for the edge. Neither check uses one of those four reads."
+      },
+      {
+        "kind": "table",
+        "title": "Distinct histories and maximum agreement at five reads",
+        "data": [
+          [
+            "Design",
+            "Four matches",
+            "Six matches",
+            "Total",
+            "Best tree"
+          ],
+          [
+            "Smallest",
+            "6",
+            "13",
+            "19",
+            "18/19"
+          ],
+          [
+            "Balanced",
+            "10",
+            "10",
+            "20",
+            "19/20"
+          ],
+          [
+            "Largest error rate",
+            "84",
+            "126",
+            "210",
+            "155/210"
+          ],
+          [
+            "All histories",
+            "210",
+            "210",
+            "420",
+            "310/420"
+          ]
+        ],
+        "left": 1,
+        "groups": [],
+        "compact": true
+      },
+      {
+        "kind": "paragraph",
+        "text": "The lower bound excludes 18 rows by restricting the answer to each possible first read. A finite check reduces the last case to 60 graphs and 21 choices per graph. A second audit uses a matching inequality on labeled graphs. The two routes use some of the same small restrictions. Parity then requires at least 20 for balance."
+      },
+      {
+        "kind": "takeaway",
+        "text": "Any one row of the balanced test can be the only error. Selecting that row at random gives 95% agreement on each individual history. A perfect observed run does not exclude randomized readers. The next page changes how the test is sampled."
+      }
+    ],
+    "sources": [
+      "depth_lab/compact.md",
+      "depth_lab/compact.json",
+      "adaptive_middle/README.md",
+      "middle_audit/README.md",
+      "related_update/obstructions.md"
+    ],
+    "page": 24
+  },
+  {
     "id": "private",
     "group": "theory",
     "label": "Decision rules",
@@ -2217,7 +2298,7 @@
       "challenge/bounds.json",
       "challenge_audit/README.md"
     ],
-    "page": 24
+    "page": 25
   },
   {
     "id": "panel",
@@ -2375,7 +2456,7 @@
       "readout/panel.json",
       "recount_panel/results.json"
     ],
-    "page": 25
+    "page": 26
   },
   {
     "id": "contexts",
@@ -2566,7 +2647,7 @@
       "panel_score.py",
       "PANEL.md"
     ],
-    "page": 26
+    "page": 27
   },
   {
     "id": "producer",
@@ -2764,7 +2845,7 @@
       "readout/panel.py",
       "readout/panel.json"
     ],
-    "page": 27
+    "page": 28
   },
   {
     "id": "swap",
@@ -2858,7 +2939,7 @@
       "transpositions/results.json",
       "transposition_audit/verify.py"
     ],
-    "page": 28
+    "page": 29
   },
   {
     "id": "fitting",
@@ -2988,7 +3069,7 @@
       "shortcuts/panel.json",
       "shortcuts/verify.py"
     ],
-    "page": 29
+    "page": 30
   },
   {
     "id": "repeats",
@@ -3101,7 +3182,7 @@
       "noise_floor/construct.py",
       "noise_floor/certificates.json"
     ],
-    "page": 30
+    "page": 31
   },
   {
     "id": "game",
@@ -3174,7 +3255,7 @@
       "reissue/PROTOCOL.md",
       "reissue/design.py"
     ],
-    "page": 31
+    "page": 32
   },
   {
     "id": "screen",
@@ -3278,7 +3359,7 @@
       "SCREEN.md",
       "screen.json"
     ],
-    "page": 32
+    "page": 33
   },
   {
     "id": "projects",
@@ -3435,7 +3516,7 @@
       "upstream/provenance.json",
       "human/README.md"
     ],
-    "page": 33
+    "page": 34
   },
   {
     "id": "exposure",
@@ -3566,7 +3647,7 @@
       "exposure/PYTEST.md",
       "independent/holdout.json"
     ],
-    "page": 34
+    "page": 35
   },
   {
     "id": "faults",
@@ -3701,7 +3782,7 @@
       "suite_strength/supplement.json",
       "extra_checks/README.md"
     ],
-    "page": 35
+    "page": 36
   },
   {
     "id": "delivery",
@@ -3788,7 +3869,7 @@
       "transfer/grade.py",
       "transfer/score.py"
     ],
-    "page": 36
+    "page": 37
   },
   {
     "id": "mass",
@@ -3873,7 +3954,7 @@
       "sensitivity/README.md",
       "channel_shift/README.md"
     ],
-    "page": 37
+    "page": 38
   },
   {
     "id": "mechanism",
@@ -3945,7 +4026,7 @@
       "attribution/README.md",
       "decision/README.md"
     ],
-    "page": 38
+    "page": 39
   },
   {
     "id": "veto",
@@ -4013,7 +4094,7 @@
       "deploy/test_rules.py",
       "upstream/README.md"
     ],
-    "page": 39
+    "page": 40
   },
   {
     "id": "editsize",
@@ -4086,7 +4167,7 @@
       "upstream/cases.json",
       "independent/README.md"
     ],
-    "page": 40
+    "page": 41
   },
   {
     "id": "radix",
@@ -4167,7 +4248,7 @@
       "lab_edit/fixture/audit.json",
       "trees/references.json"
     ],
-    "page": 41
+    "page": 42
   },
   {
     "id": "families",
@@ -4262,7 +4343,7 @@
       "release_check/README.md",
       "extra_checks/README.md"
     ],
-    "page": 42
+    "page": 43
   },
   {
     "id": "releases",
@@ -4380,7 +4461,7 @@
       "compat_audit/README.md",
       "migration_review/README.md"
     ],
-    "page": 43
+    "page": 44
   },
   {
     "id": "mechanical",
@@ -4468,7 +4549,7 @@
       "doc_examples/report.json",
       "doc_examples/README.md"
     ],
-    "page": 44
+    "page": 45
   },
   {
     "id": "optionask",
@@ -4572,7 +4653,7 @@
       "mechanical/questions.json",
       "mech_audit/audit.py"
     ],
-    "page": 45
+    "page": 46
   },
   {
     "id": "census",
@@ -4704,6 +4785,6 @@
       "option_census/summary.json",
       "option_census/README.md"
     ],
-    "page": 46
+    "page": 47
   }
 ]

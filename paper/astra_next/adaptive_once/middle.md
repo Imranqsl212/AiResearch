@@ -1,6 +1,6 @@
 # Partial lower bounds at depths five through seven
 
-The [constructions](README.md#constructions) use 20, 30 and 50 histories. Here we give lower bounds of **15, 19 and 33**, respectively. These gaps remain open. The exact depth-eight proof does not depend on these intermediate results.
+The [constructions](README.md#constructions) use 20, 30 and 50 histories. Here we give lower bounds of **15, 19 and 33**, respectively. These are intermediate bounds. The [five-query analysis](../adaptive_middle/README.md) closes the first gap at 19. The exact depth-eight proof does not depend on these intermediate results.
 
 Use the [same parameters](eight.md#recursion) $n=a+b+2$ for a restriction of the ten-bit problem. We always have $a,b\le4$. The center consists of answers preserving hardness for the remaining budget. Marks are differences from that center.
 

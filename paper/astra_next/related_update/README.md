@@ -1,6 +1,6 @@
 # Prior work on optimal history tests
 
-15 December 2026 · [Earlier design comparisons](../related/design.md) · [Earlier search](../related/search.md) · [Additional references](sources.bib) · [Five-read result and check](five.md)
+15 December 2026 · [Earlier design comparisons](../related/design.md) · [Earlier search](../related/search.md) · [Additional references](sources.bib) · [One error and strong specifying sets](obstructions.md) · [Five-read result and check](five.md)
 
 Fix a target vector $y$ on a finite list of histories and let $H$ contain the prediction vectors of allowed trees with all other context fixed. The auditor chooses a distribution $w$ on histories. The best guaranteed mismatch probability is
 

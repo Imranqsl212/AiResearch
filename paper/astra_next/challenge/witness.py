@@ -13,7 +13,8 @@ from .design import ALPHA
 OUT = Path(__file__).with_name("supports.json")
 
 
-def audit(words):
+def audit(words,depth=8):
+    check(type(depth) is int and 0<=depth<=9,'budget')
     words=tuple(sorted(words))
     n=len(words)
     check(len(set(words))==n and all(0<=x<1024 and x.bit_count() in (4,6) for x in words),
@@ -60,11 +61,11 @@ def audit(words):
             leaves=[visit(s,0) for s in partitions.values()]
             loss=sum(u for u,_ in leaves)
             best=min(best,loss)
-            if d==8 and loss==1:
+            if d==depth and loss==1:
                 fixed_soles |= sum(v for _,v in leaves)
         fixed.append(best)
     adaptive=[visit(all_rows,d)[0] for d in range(10)]+[0]
-    sole=visit(all_rows,8)[1]
+    sole=visit(all_rows,depth)[1]
     visit.cache_clear()
     def calls(loss):
         if loss==0:
@@ -78,7 +79,7 @@ def audit(words):
                 words=[format(x,"010b") for x in words],
                 fixed=fixed,adaptive=adaptive,
                 fixed_sole=fixed_soles.bit_count(),adaptive_sole=sole.bit_count(),
-                fixed_perfect_calls=calls(fixed[8]),adaptive_perfect_calls=calls(adaptive[8]))
+                fixed_perfect_calls=calls(fixed[depth]),adaptive_perfect_calls=calls(adaptive[depth]))
 
 
 def maxima():

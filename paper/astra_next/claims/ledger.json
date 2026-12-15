@@ -28,6 +28,30 @@
     "status": "checked against local records",
     "unit": "possible histories"
   },
+  "adaptive_five": {
+    "claim": "The smallest test forcing an adaptive five-read tree to make at least one error has 19 histories. With equally many histories of both classes it takes 20.",
+    "command": "python3 -B -S -m paper.astra_next.replay --design",
+    "denominator": 420,
+    "display": [],
+    "evidence": [
+      {
+        "key": "/small-5",
+        "output": "paper/astra_next/depth_lab/compact.json",
+        "sha256": "3d41a12e38c07e53bc5e3375d827cf01e184cd862a76c6cbd095a5abcef4b856"
+      },
+      {
+        "key": "/even-5",
+        "output": "paper/astra_next/depth_lab/compact.json",
+        "sha256": "556578a3513e196ce07870d3bb926d268790372db7a18772aec7de8b8ee9cbfd"
+      }
+    ],
+    "id": "adaptive_five",
+    "kind": "bound",
+    "sample": "Ten positions with exactly four or six matches and constant side information",
+    "scope": "Single deterministic tree and a hard query cap. The minimum uses two finite verifiers plus shared restrictions in the written proofs.",
+    "status": "checked against local records",
+    "unit": "possible histories"
+  },
   "alias_space": {
     "claim": "Twelve boundary decisions remain free after the required tests. Two calls fix all twelve.",
     "command": "python3 -B -S -m paper.astra_next.replay --design",

@@ -1,6 +1,6 @@
 """Worked examples and small certificates for the analytical benchmarks."""
 from fractions import Fraction
-from ..depth_lab.design import table as sharp_designs
+from ..depth_lab.design import table as sharp_designs, describe as sharp_block
 from .schema import Sheet, read
 
 
@@ -239,6 +239,27 @@ def theory():
             [[r["size"],r["low"],r["high"],r["fixed"][8],r["adaptive"][8]]
              for r in (data["fixed"],data["adaptive"],data["full"])],compact=True)
     p.call("Delete a row from a smallest test. Some reader now fits all remaining rows, so it fails only on the deleted row when restored. Choosing the deleted row uniformly gives a randomized reader with 97/98 success on every row of the adaptive construction. Even a 95% score cannot rule it out.")
+    yield p
+
+    blocks=read("depth_lab/compact.json")
+    p = Sheet("small", "theory", "A short public test for five reads",
+              "Nineteen histories force one mistake from any one deterministic tree reading at most five positions per history. A balanced test needs twenty. Both results assume all other fields are fixed.",
+              ["depth_lab/compact.md","depth_lab/compact.json","adaptive_middle/README.md",
+               "middle_audit/README.md","related_update/obstructions.md"])
+    p.h("Why two triangles?")
+    p.p("Split six positions into two triangles and give the vertices within each triangle distinct colors from the other four positions. A high center has ones at all six vertices. Removing the two ends of each edge gives six lows. Also include a high for each vertex by moving it to its color. For each edge, add to its low the two positions outside the triangles not used as the colors of its ends.")
+    p.p("To separate the center from the lows, its path must touch every edge. This needs four vertex reads. Take an edge first touched by the last of those reads. Its low still needs two disjoint checks. One distinguishes the high at the vertex just read. The other distinguishes the high for the edge. Neither check uses one of those four reads.")
+    five=sharp_block(5,equal=True)
+    compact_five=dict(low=five["low_mass"],high=five["high_mass"],size=five["prompts"],
+                      adaptive={5:five["mass"]-five["adaptive_ceiling_mass"]})
+    p.table("Distinct histories and maximum agreement at five reads",
+            ["Design","Four matches","Six matches","Total","Best tree"],
+            [[name,r["low"],r["high"],r["size"],str(r["size"]-r["adaptive"][5])+"/"+str(r["size"])]
+             for name,r in (("Smallest",blocks["small-5"]),("Balanced",blocks["even-5"]),
+                            ("Largest error rate",compact_five),
+                            ("All histories",read("challenge/supports.json")["full"]))],compact=True)
+    p.p("The lower bound excludes 18 rows by restricting the answer to each possible first read. A finite check reduces the last case to 60 graphs and 21 choices per graph. A second audit uses a matching inequality on labeled graphs. The two routes use some of the same small restrictions. Parity then requires at least 20 for balance.")
+    p.call("Any one row of the balanced test can be the only error. Selecting that row at random gives 95% agreement on each individual history. A perfect observed run does not exclude randomized readers. The next page changes how the test is sampled.")
     yield p
 
     p = Sheet("private", "theory", "A shorter test with a statistical guarantee",

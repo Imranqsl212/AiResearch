@@ -138,6 +138,9 @@ def plans(verbose=False):
     for proof in ('witness','critical','middle','audit'):
         child('adaptive_once/'+proof+'.py',script=True,verbose=verbose)
     child('adaptive_verify/verify.py',script=True,verbose=verbose)
+    child('adaptive_middle/verify.py',script=True,verbose=verbose)
+    child('middle_audit/audit.py',script=True,verbose=verbose)
+    child('depth_lab.compact',verbose=verbose)
     child('forecast_value.study',verbose=verbose)
     child('price_audit/audit.py',script=True,verbose=verbose)
     child('challenge',verbose=verbose)

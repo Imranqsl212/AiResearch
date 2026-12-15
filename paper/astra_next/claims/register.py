@@ -313,6 +313,16 @@ def tools(r):
           [src+"independent",src+"plain",src+"sha256"],
           "Use the exhaustive target for the lower bound. Standard replay checks only the witness and terminal cases.",
           kind="bound")
+    src = "depth_lab/compact.json#/"
+    a,b = (r.get(src+k) for k in ("small-5","even-5"))
+    check((a["low"],a["high"],b["low"],b["high"])==(6,13,10,10) and
+          all(x["adaptive_sole"]==x["size"] and x["adaptive"][5:7]==[1,0] for x in (a,b)),
+          "five-query witnesses")
+    r.add("adaptive_five","The smallest test forcing an adaptive five-read tree to make at least one error has 19 histories. With equally many histories of both classes it takes 20.",
+          "Ten positions with exactly four or six matches and constant side information",420,"possible histories",DESIGN,
+          [src+"small-5",src+"even-5"],
+          "Single deterministic tree and a hard query cap. The minimum uses two finite verifiers plus shared restrictions in the written proofs.",
+          kind="bound")
     src = "challenge/supports.json#/"
     a = r.get(src+"adaptive")
     check(a["low"]==a["high"]==49 and a["adaptive_sole"]==98 and a["adaptive"][8:10]==[1,0]

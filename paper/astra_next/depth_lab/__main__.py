@@ -17,6 +17,7 @@ def main():
     export.add_argument("directory", type=Path)
     export.add_argument("--balanced", action="store_true", help="require equal class mass")
     export.add_argument("--equal", action="store_true", help="require equal prompt weights")
+    export.add_argument("--one-error", action="store_true", help="use a short uniform block forcing one mistake")
     export.add_argument("--task", choices=panel.TASKS, default="totals", help="primary program pair")
     export.add_argument("--start", type=int, choices=(0, 1), default=0, help="installed program index")
     export.add_argument("--producer", type=int, choices=(0, 1), default=0, help="output program index")
@@ -35,7 +36,7 @@ def main():
             result = design.table()
         elif args.action == "export":
             result = study.export(args.directory, args.depth, balanced=args.balanced,
-                                  equal=args.equal, task=args.task, start=args.start, producer=args.producer)
+                                  equal=args.equal, once=args.one_error, task=args.task, start=args.start, producer=args.producer)
         elif args.action == "demo":
             result = study.collect(args.directory, "keep-installed-v1", adapter.baseline)
         elif args.action == "seal":
