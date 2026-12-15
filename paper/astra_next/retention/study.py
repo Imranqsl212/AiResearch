@@ -63,6 +63,14 @@ def panel(rows,uids):
     return dict(projects=sorted(uids),observed=tally,mask_controls=base)
 
 
+def verify_aggregate(truth, row):
+    # The primary scorer counts valid replies. This reader counts invalid ones.
+    left = (truth["rows"], truth["rows"]-truth["valid"], truth["working_mass"],
+            truth["faulty_mass"], truth["kept_mass"], truth["repaired_mass"])
+    right = tuple(row[k] for k in ("rows","invalid","working","faulty","kept_mass","repaired_mass"))
+    check(left == right, "original grade discrepancy")
+
+
 def measured():
     from ..consistency_edit.__main__ import Inputs,transfer
     from ..transfer.score import aggregate as original,corpus
@@ -86,10 +94,7 @@ def measured():
             result=panel(rows,subset)
             for k,row in result["observed"].items():
                 truth=original([v for v in rows if v["view"]==k and v["uid"] in subset])
-                names=("rows","invalid","working_mass","faulty_mass","kept_mass","repaired_mass")
-                local=("rows","invalid","working","faulty","kept_mass","repaired_mass")
-                check([truth[field] for field in names]==[row[field] for field in local],
-                      "original grade discrepancy")
+                verify_aggregate(truth,row)
             out[profile][label]=result
     return dict(profiles=out,sha256_uncompressed=reader.hashes)
 

@@ -59,3 +59,7 @@ python3 -I -B -S paper/astra_next/card_audit/verify.py
 ~~~
 
 The first command compares the [control data](controls.json) to the public assignments, existing service grades and independent counts. It makes no model calls. After both transfer ledgers close and independent grading finishes, pass --sealed to replay the separate model comparisons. Use --write once for initial generation. The offline verifier checks all assignment keys, fallback labels and integer masses before publishing a comparison.
+
+## Execution note
+
+The first attempt to reconcile this secondary report stopped because it requested an invalid-response field from a primary score that stores the number of valid deliveries. The secondary reader now compares its direct count of invalid deliveries with total minus valid in the original score. Both readers check the same target masses. The [regression test](test_controls.py) uses 39 valid answers in 40 and checks that altering any of the six input counts is detected. No response, grade, endpoint or threshold changed. The controller replay then agreed on the full set and every project and owner omission.

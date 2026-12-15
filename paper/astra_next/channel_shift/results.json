@@ -1,0 +1,281 @@
+{
+  "profiles": {
+    "g": {
+      "by_matches": {
+        "1": {
+          "keep_other": 17,
+          "keep_same": 17,
+          "repair_other": 0,
+          "repair_same": 0
+        },
+        "4": {
+          "keep_other": 17,
+          "keep_same": 17,
+          "repair_other": 0,
+          "repair_same": 0
+        },
+        "5": {
+          "keep_other": 17,
+          "keep_same": 17,
+          "repair_other": 0,
+          "repair_same": 0
+        },
+        "6": {
+          "keep_other": 17,
+          "keep_same": 17,
+          "repair_other": 0,
+          "repair_same": 0
+        },
+        "9": {
+          "keep_other": 17,
+          "keep_same": 17,
+          "repair_other": 0,
+          "repair_same": 0
+        }
+      },
+      "chance_path_slope": [
+        "0",
+        "0"
+      ],
+      "corners": [
+        {
+          "q6_q9": [
+            "1/2",
+            "1/2"
+          ],
+          "raw": [
+            "17/20",
+            "0"
+          ],
+          "raw_minus_masked": [
+            "0",
+            "0"
+          ]
+        },
+        {
+          "q6_q9": [
+            "1/2",
+            "1"
+          ],
+          "raw": [
+            "17/20",
+            "0"
+          ],
+          "raw_minus_masked": [
+            "0",
+            "0"
+          ]
+        },
+        {
+          "q6_q9": [
+            "1",
+            "1"
+          ],
+          "raw": [
+            "17/20",
+            "0"
+          ],
+          "raw_minus_masked": [
+            "0",
+            "0"
+          ]
+        }
+      ],
+      "criteria": {
+        "1/20": {
+          "all_pass": false,
+          "chance_path_pass": null,
+          "nearest_status_change": null,
+          "nominal_pass": false,
+          "pass_closure_vertices": [],
+          "possible": false
+        },
+        "1/40": {
+          "all_pass": false,
+          "chance_path_pass": null,
+          "nearest_status_change": null,
+          "nominal_pass": false,
+          "pass_closure_vertices": [],
+          "possible": false
+        }
+      },
+      "masked": [
+        "17/20",
+        "0"
+      ],
+      "masked_calls": 40,
+      "masked_invalid": 2,
+      "masked_mass_per_endpoint": 20,
+      "nominal": {
+        "q6_q9": [
+          "3/5",
+          "9/10"
+        ],
+        "raw": [
+          "17/20",
+          "0"
+        ],
+        "raw_minus_masked": [
+          "0",
+          "0"
+        ]
+      },
+      "raw_calls": 200,
+      "raw_invalid": 10,
+      "raw_mass_per_endpoint": 100,
+      "raw_minus_masked": {
+        "preservation": {
+          "intercept": "0",
+          "q6": "0",
+          "q9": "0"
+        },
+        "repair": {
+          "intercept": "0",
+          "q6": "0",
+          "q9": "0"
+        }
+      }
+    },
+    "t": {
+      "by_matches": {
+        "1": {
+          "keep_other": 14,
+          "keep_same": 13,
+          "repair_other": 0,
+          "repair_same": 0
+        },
+        "4": {
+          "keep_other": 14,
+          "keep_same": 13,
+          "repair_other": 0,
+          "repair_same": 0
+        },
+        "5": {
+          "keep_other": 14,
+          "keep_same": 13,
+          "repair_other": 0,
+          "repair_same": 0
+        },
+        "6": {
+          "keep_other": 14,
+          "keep_same": 13,
+          "repair_other": 0,
+          "repair_same": 0
+        },
+        "9": {
+          "keep_other": 15,
+          "keep_same": 13,
+          "repair_other": 0,
+          "repair_same": 0
+        }
+      },
+      "chance_path_slope": [
+        "1/250",
+        "0"
+      ],
+      "corners": [
+        {
+          "q6_q9": [
+            "1/2",
+            "1/2"
+          ],
+          "raw": [
+            "17/25",
+            "0"
+          ],
+          "raw_minus_masked": [
+            "-9/200",
+            "0"
+          ]
+        },
+        {
+          "q6_q9": [
+            "1/2",
+            "1"
+          ],
+          "raw": [
+            "27/40",
+            "0"
+          ],
+          "raw_minus_masked": [
+            "-1/20",
+            "0"
+          ]
+        },
+        {
+          "q6_q9": [
+            "1",
+            "1"
+          ],
+          "raw": [
+            "27/40",
+            "0"
+          ],
+          "raw_minus_masked": [
+            "-1/20",
+            "0"
+          ]
+        }
+      ],
+      "criteria": {
+        "1/20": {
+          "all_pass": false,
+          "chance_path_pass": null,
+          "nearest_status_change": null,
+          "nominal_pass": false,
+          "pass_closure_vertices": [],
+          "possible": false
+        },
+        "1/40": {
+          "all_pass": false,
+          "chance_path_pass": null,
+          "nearest_status_change": null,
+          "nominal_pass": false,
+          "pass_closure_vertices": [],
+          "possible": false
+        }
+      },
+      "masked": [
+        "29/40",
+        "0"
+      ],
+      "masked_calls": 40,
+      "masked_invalid": 2,
+      "masked_mass_per_endpoint": 20,
+      "nominal": {
+        "q6_q9": [
+          "3/5",
+          "9/10"
+        ],
+        "raw": [
+          "169/250",
+          "0"
+        ],
+        "raw_minus_masked": [
+          "-49/1000",
+          "0"
+        ]
+      },
+      "raw_calls": 200,
+      "raw_invalid": 1,
+      "raw_mass_per_endpoint": 100,
+      "raw_minus_masked": {
+        "preservation": {
+          "intercept": "-1/25",
+          "q6": "0",
+          "q9": "-1/100"
+        },
+        "repair": {
+          "intercept": "0",
+          "q6": "0",
+          "q9": "0"
+        }
+      }
+    }
+  },
+  "seal_sha256": {
+    "g": "edc6f7c0109d63f917f271458db23714fec064cd731a29953d32c35b36ecc7b7",
+    "t": "133488380339513c7a038c34e44da7607a297596066ea5823ecbac3759d7edee"
+  },
+  "transfer_score_sha256": "05eee9adcf34300c5ec408efe11e260be833c684964608b152b19898b49b4a93"
+}

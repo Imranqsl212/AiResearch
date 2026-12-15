@@ -1,0 +1,233 @@
+{
+  "grade_sha256_uncompressed": "46fd69e0b7d6a9b4f7cdfed9e50a456aa419b3cab82ee65a388443fc33db54c6",
+  "profiles": {
+    "g": {
+      "delta": [
+        "0",
+        "0"
+      ],
+      "masked": [
+        "17/20",
+        "0"
+      ],
+      "raw_linked": [
+        "17/20",
+        "0"
+      ],
+      "raw_unrelated": [
+        "17/20",
+        "0"
+      ],
+      "scenarios": {
+        "common": {
+          "slopes": [
+            {
+              "mass": "1",
+              "preservation": "0",
+              "repair": "0"
+            }
+          ],
+          "targets": {
+            "five": {
+              "guaranteed": [],
+              "max_min_slack": "-1/20",
+              "possible": null,
+              "preservation_weight": "1"
+            },
+            "positive": {
+              "guaranteed": [],
+              "max_min_slack": "0",
+              "possible": null,
+              "preservation_weight": "0"
+            },
+            "tight": {
+              "guaranteed": [],
+              "max_min_slack": "-1/20",
+              "possible": null,
+              "preservation_weight": "1"
+            }
+          }
+        },
+        "count_pair": {
+          "slopes": [
+            {
+              "mass": "1",
+              "preservation": "0",
+              "repair": "0"
+            }
+          ],
+          "targets": {
+            "five": {
+              "guaranteed": [],
+              "max_min_slack": "-1/20",
+              "possible": null,
+              "preservation_weight": "1"
+            },
+            "positive": {
+              "guaranteed": [],
+              "max_min_slack": "0",
+              "possible": null,
+              "preservation_weight": "0"
+            },
+            "tight": {
+              "guaranteed": [],
+              "max_min_slack": "-1/20",
+              "possible": null,
+              "preservation_weight": "1"
+            }
+          }
+        },
+        "project_start_pair": {
+          "slopes": [
+            {
+              "mass": "1",
+              "preservation": "0",
+              "repair": "0"
+            }
+          ],
+          "targets": {
+            "five": {
+              "guaranteed": [],
+              "max_min_slack": "-1/20",
+              "possible": null,
+              "preservation_weight": "1"
+            },
+            "positive": {
+              "guaranteed": [],
+              "max_min_slack": "0",
+              "possible": null,
+              "preservation_weight": "0"
+            },
+            "tight": {
+              "guaranteed": [],
+              "max_min_slack": "-1/20",
+              "possible": null,
+              "preservation_weight": "1"
+            }
+          }
+        }
+      }
+    },
+    "t": {
+      "delta": [
+        "-49/1000",
+        "0"
+      ],
+      "masked": [
+        "29/40",
+        "0"
+      ],
+      "raw_linked": [
+        "169/250",
+        "0"
+      ],
+      "raw_unrelated": [
+        "17/25",
+        "0"
+      ],
+      "scenarios": {
+        "common": {
+          "slopes": [
+            {
+              "mass": "1",
+              "preservation": "1/250",
+              "repair": "0"
+            }
+          ],
+          "targets": {
+            "five": {
+              "guaranteed": [],
+              "max_min_slack": "-19/200",
+              "possible": null,
+              "preservation_weight": "1"
+            },
+            "positive": {
+              "guaranteed": [],
+              "max_min_slack": "-9/200",
+              "possible": null,
+              "preservation_weight": "1"
+            },
+            "tight": {
+              "guaranteed": [],
+              "max_min_slack": "-19/200",
+              "possible": null,
+              "preservation_weight": "1"
+            }
+          }
+        },
+        "count_pair": {
+          "slopes": [
+            {
+              "mass": "3/5",
+              "preservation": "0",
+              "repair": "0"
+            },
+            {
+              "mass": "2/5",
+              "preservation": "1/100",
+              "repair": "0"
+            }
+          ],
+          "targets": {
+            "five": {
+              "guaranteed": [],
+              "max_min_slack": "-19/200",
+              "possible": null,
+              "preservation_weight": "1"
+            },
+            "positive": {
+              "guaranteed": [],
+              "max_min_slack": "-9/200",
+              "possible": null,
+              "preservation_weight": "1"
+            },
+            "tight": {
+              "guaranteed": [],
+              "max_min_slack": "-19/200",
+              "possible": null,
+              "preservation_weight": "1"
+            }
+          }
+        },
+        "project_start_pair": {
+          "slopes": [
+            {
+              "mass": "49/50",
+              "preservation": "0",
+              "repair": "0"
+            },
+            {
+              "mass": "1/50",
+              "preservation": "1/5",
+              "repair": "0"
+            }
+          ],
+          "targets": {
+            "five": {
+              "guaranteed": [],
+              "max_min_slack": "-19/200",
+              "possible": null,
+              "preservation_weight": "1"
+            },
+            "positive": {
+              "guaranteed": [],
+              "max_min_slack": "-9/200",
+              "possible": null,
+              "preservation_weight": "1"
+            },
+            "tight": {
+              "guaranteed": [],
+              "max_min_slack": "-19/200",
+              "possible": null,
+              "preservation_weight": "1"
+            }
+          }
+        }
+      }
+    }
+  },
+  "seal_sha256": {
+    "g": "edc6f7c0109d63f917f271458db23714fec064cd731a29953d32c35b36ecc7b7",
+    "t": "133488380339513c7a038c34e44da7607a297596066ea5823ecbac3759d7edee"
+  }
+}

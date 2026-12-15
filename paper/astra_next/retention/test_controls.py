@@ -27,6 +27,18 @@ def synthetic():
 
 
 class Controls(unittest.TestCase):
+    def test_invalid_complement(self):
+        from ..transfer.score import aggregate
+        rows = [dict(x,kind="change" if x["valid"] else "invalid")
+                for x in synthetic()[0] if x["view"]=="masked"]
+        reference = aggregate(rows)
+        other = study.aggregate(rows)
+        self.assertEqual((reference["rows"],reference["valid"],other["invalid"]),(40,39,1))
+        study.verify_aggregate(reference,other)
+        for key in ("rows","valid","working_mass","faulty_mass","kept_mass","repaired_mass"):
+            with self.assertRaisesRegex(ValueError,"original grade discrepancy"):
+                study.verify_aggregate({**reference,key:reference[key]+1},other)
+
     def test_example(self):
         data=example()
         self.assertEqual(data["example"]["target"]["repair"],

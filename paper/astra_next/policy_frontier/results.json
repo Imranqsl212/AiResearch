@@ -1,0 +1,1374 @@
+{
+  "g": {
+    "count": {
+      "available": {
+        "1": {
+          "actual": 0,
+          "all": 40,
+          "changed": 10,
+          "eligible": 0
+        },
+        "4": {
+          "actual": 0,
+          "all": 40,
+          "changed": 10,
+          "eligible": 0
+        },
+        "5": {
+          "actual": 0,
+          "all": 40,
+          "changed": 10,
+          "eligible": 0
+        },
+        "6": {
+          "actual": 0,
+          "all": 40,
+          "changed": 10,
+          "eligible": 0
+        },
+        "9": {
+          "actual": 0,
+          "all": 40,
+          "changed": 10,
+          "eligible": 0
+        }
+      },
+      "comparisons": {
+        "match": {
+          "actual_at_visible_cap": {
+            "cost": 0,
+            "lottery": "0",
+            "repair": 0
+          },
+          "cap": "150",
+          "feasible_floor": true,
+          "lost": {
+            "budget_uncertainty": 0,
+            "failed_screen": 232,
+            "other_failures": 0,
+            "outside_change": 290,
+            "release_order": 0
+          },
+          "oracle": {
+            "actual": {
+              "cost": 0,
+              "lottery": "0",
+              "repair": 0
+            },
+            "all": {
+              "cost": 148,
+              "lottery": "525",
+              "repair": 522
+            },
+            "changed": {
+              "cost": 148,
+              "lottery": "700/3",
+              "repair": 232
+            },
+            "eligible": {
+              "cost": 0,
+              "lottery": "0",
+              "repair": 0
+            }
+          },
+          "public": {
+            "cap": "100",
+            "certified": true,
+            "cost": 0,
+            "delta_preservation": "3/20",
+            "delta_repair": "0",
+            "max_tie": 0,
+            "mean_tie": "0",
+            "meets_gain": true,
+            "min_tie": 0,
+            "preservation": "1",
+            "releases": 0,
+            "repair": 0,
+            "repair_rate": "0"
+          },
+          "targets": {
+            "loss_below_2_5": {
+              "minimum_new": 0,
+              "veto_lottery_meets": true,
+              "whole": {
+                "actual": true,
+                "all": true,
+                "changed": true,
+                "eligible": true
+              }
+            },
+            "loss_below_five": {
+              "minimum_new": 0,
+              "veto_lottery_meets": true,
+              "whole": {
+                "actual": true,
+                "all": true,
+                "changed": true,
+                "eligible": true
+              }
+            },
+            "match": {
+              "minimum_new": 0,
+              "veto_lottery_meets": true,
+              "whole": {
+                "actual": true,
+                "all": true,
+                "changed": true,
+                "eligible": true
+              }
+            }
+          }
+        },
+        "plus_five": {
+          "actual_at_visible_cap": {
+            "cost": 0,
+            "lottery": "0",
+            "repair": 0
+          },
+          "cap": "100",
+          "feasible_floor": true,
+          "lost": {
+            "budget_uncertainty": 0,
+            "failed_screen": 200,
+            "other_failures": 0,
+            "outside_change": 250,
+            "release_order": 0
+          },
+          "oracle": {
+            "actual": {
+              "cost": 0,
+              "lottery": "0",
+              "repair": 0
+            },
+            "all": {
+              "cost": 100,
+              "lottery": "450",
+              "repair": 450
+            },
+            "changed": {
+              "cost": 100,
+              "lottery": "200",
+              "repair": 200
+            },
+            "eligible": {
+              "cost": 0,
+              "lottery": "0",
+              "repair": 0
+            }
+          },
+          "public": {
+            "cap": "50",
+            "certified": true,
+            "cost": 0,
+            "delta_preservation": "3/20",
+            "delta_repair": "0",
+            "max_tie": 0,
+            "mean_tie": "0",
+            "meets_gain": true,
+            "min_tie": 0,
+            "preservation": "1",
+            "releases": 0,
+            "repair": 0,
+            "repair_rate": "0"
+          },
+          "targets": {
+            "loss_below_2_5": {
+              "minimum_new": 0,
+              "veto_lottery_meets": true,
+              "whole": {
+                "actual": true,
+                "all": true,
+                "changed": true,
+                "eligible": true
+              }
+            },
+            "loss_below_five": {
+              "minimum_new": 0,
+              "veto_lottery_meets": true,
+              "whole": {
+                "actual": true,
+                "all": true,
+                "changed": true,
+                "eligible": true
+              }
+            },
+            "match": {
+              "minimum_new": 0,
+              "veto_lottery_meets": true,
+              "whole": {
+                "actual": true,
+                "all": true,
+                "changed": true,
+                "eligible": true
+              }
+            }
+          }
+        }
+      },
+      "delivery": {
+        "cost": 150,
+        "eligible_cost": 0,
+        "mass": 1000,
+        "n": 200,
+        "repair": 0,
+        "visible_harm": 100
+      },
+      "frontier": [
+        [
+          0,
+          0
+        ]
+      ],
+      "masked": {
+        "cost": 30,
+        "eligible_cost": 0,
+        "mass": 200,
+        "n": 40,
+        "repair": 0,
+        "visible_harm": 20
+      }
+    },
+    "posterior": {
+      "available": {
+        "1": {
+          "actual": 0,
+          "all": 40,
+          "changed": 10,
+          "eligible": 0
+        },
+        "4": {
+          "actual": 0,
+          "all": 40,
+          "changed": 10,
+          "eligible": 0
+        },
+        "5": {
+          "actual": 0,
+          "all": 40,
+          "changed": 10,
+          "eligible": 0
+        },
+        "6": {
+          "actual": 0,
+          "all": 40,
+          "changed": 10,
+          "eligible": 0
+        },
+        "9": {
+          "actual": 0,
+          "all": 40,
+          "changed": 10,
+          "eligible": 0
+        }
+      },
+      "comparisons": {
+        "match": {
+          "actual_at_visible_cap": {
+            "cost": 0,
+            "lottery": "0",
+            "repair": 0
+          },
+          "cap": "150",
+          "feasible_floor": true,
+          "lost": {
+            "budget_uncertainty": 0,
+            "failed_screen": 232,
+            "other_failures": 0,
+            "outside_change": 290,
+            "release_order": 0
+          },
+          "oracle": {
+            "actual": {
+              "cost": 0,
+              "lottery": "0",
+              "repair": 0
+            },
+            "all": {
+              "cost": 148,
+              "lottery": "525",
+              "repair": 522
+            },
+            "changed": {
+              "cost": 148,
+              "lottery": "700/3",
+              "repair": 232
+            },
+            "eligible": {
+              "cost": 0,
+              "lottery": "0",
+              "repair": 0
+            }
+          },
+          "public": {
+            "cap": "100",
+            "certified": true,
+            "cost": 0,
+            "delta_preservation": "3/20",
+            "delta_repair": "0",
+            "max_tie": 0,
+            "mean_tie": "0",
+            "meets_gain": true,
+            "min_tie": 0,
+            "preservation": "1",
+            "releases": 0,
+            "repair": 0,
+            "repair_rate": "0"
+          },
+          "targets": {
+            "loss_below_2_5": {
+              "minimum_new": 0,
+              "veto_lottery_meets": true,
+              "whole": {
+                "actual": true,
+                "all": true,
+                "changed": true,
+                "eligible": true
+              }
+            },
+            "loss_below_five": {
+              "minimum_new": 0,
+              "veto_lottery_meets": true,
+              "whole": {
+                "actual": true,
+                "all": true,
+                "changed": true,
+                "eligible": true
+              }
+            },
+            "match": {
+              "minimum_new": 0,
+              "veto_lottery_meets": true,
+              "whole": {
+                "actual": true,
+                "all": true,
+                "changed": true,
+                "eligible": true
+              }
+            }
+          }
+        },
+        "plus_five": {
+          "actual_at_visible_cap": {
+            "cost": 0,
+            "lottery": "0",
+            "repair": 0
+          },
+          "cap": "100",
+          "feasible_floor": true,
+          "lost": {
+            "budget_uncertainty": 0,
+            "failed_screen": 200,
+            "other_failures": 0,
+            "outside_change": 250,
+            "release_order": 0
+          },
+          "oracle": {
+            "actual": {
+              "cost": 0,
+              "lottery": "0",
+              "repair": 0
+            },
+            "all": {
+              "cost": 100,
+              "lottery": "450",
+              "repair": 450
+            },
+            "changed": {
+              "cost": 100,
+              "lottery": "200",
+              "repair": 200
+            },
+            "eligible": {
+              "cost": 0,
+              "lottery": "0",
+              "repair": 0
+            }
+          },
+          "public": {
+            "cap": "50",
+            "certified": true,
+            "cost": 0,
+            "delta_preservation": "3/20",
+            "delta_repair": "0",
+            "max_tie": 0,
+            "mean_tie": "0",
+            "meets_gain": true,
+            "min_tie": 0,
+            "preservation": "1",
+            "releases": 0,
+            "repair": 0,
+            "repair_rate": "0"
+          },
+          "targets": {
+            "loss_below_2_5": {
+              "minimum_new": 0,
+              "veto_lottery_meets": true,
+              "whole": {
+                "actual": true,
+                "all": true,
+                "changed": true,
+                "eligible": true
+              }
+            },
+            "loss_below_five": {
+              "minimum_new": 0,
+              "veto_lottery_meets": true,
+              "whole": {
+                "actual": true,
+                "all": true,
+                "changed": true,
+                "eligible": true
+              }
+            },
+            "match": {
+              "minimum_new": 0,
+              "veto_lottery_meets": true,
+              "whole": {
+                "actual": true,
+                "all": true,
+                "changed": true,
+                "eligible": true
+              }
+            }
+          }
+        }
+      },
+      "delivery": {
+        "cost": 150,
+        "eligible_cost": 0,
+        "mass": 1000,
+        "n": 200,
+        "repair": 0,
+        "visible_harm": 100
+      },
+      "frontier": [
+        [
+          0,
+          0
+        ]
+      ],
+      "masked": {
+        "cost": 30,
+        "eligible_cost": 0,
+        "mass": 200,
+        "n": 40,
+        "repair": 0,
+        "visible_harm": 20
+      }
+    },
+    "raw": {
+      "available": {
+        "1": {
+          "actual": 0,
+          "all": 40,
+          "changed": 10,
+          "eligible": 0
+        },
+        "4": {
+          "actual": 0,
+          "all": 40,
+          "changed": 10,
+          "eligible": 0
+        },
+        "5": {
+          "actual": 0,
+          "all": 40,
+          "changed": 10,
+          "eligible": 0
+        },
+        "6": {
+          "actual": 0,
+          "all": 40,
+          "changed": 10,
+          "eligible": 0
+        },
+        "9": {
+          "actual": 0,
+          "all": 40,
+          "changed": 10,
+          "eligible": 0
+        }
+      },
+      "comparisons": {
+        "match": {
+          "actual_at_visible_cap": {
+            "cost": 0,
+            "lottery": "0",
+            "repair": 0
+          },
+          "cap": "150",
+          "feasible_floor": true,
+          "lost": {
+            "budget_uncertainty": 0,
+            "failed_screen": 232,
+            "other_failures": 0,
+            "outside_change": 290,
+            "release_order": 0
+          },
+          "oracle": {
+            "actual": {
+              "cost": 0,
+              "lottery": "0",
+              "repair": 0
+            },
+            "all": {
+              "cost": 148,
+              "lottery": "525",
+              "repair": 522
+            },
+            "changed": {
+              "cost": 148,
+              "lottery": "700/3",
+              "repair": 232
+            },
+            "eligible": {
+              "cost": 0,
+              "lottery": "0",
+              "repair": 0
+            }
+          },
+          "public": {
+            "cap": "100",
+            "certified": true,
+            "cost": 0,
+            "delta_preservation": "3/20",
+            "delta_repair": "0",
+            "max_tie": 0,
+            "mean_tie": "0",
+            "meets_gain": true,
+            "min_tie": 0,
+            "preservation": "1",
+            "releases": 0,
+            "repair": 0,
+            "repair_rate": "0"
+          },
+          "targets": {
+            "loss_below_2_5": {
+              "minimum_new": 0,
+              "veto_lottery_meets": true,
+              "whole": {
+                "actual": true,
+                "all": true,
+                "changed": true,
+                "eligible": true
+              }
+            },
+            "loss_below_five": {
+              "minimum_new": 0,
+              "veto_lottery_meets": true,
+              "whole": {
+                "actual": true,
+                "all": true,
+                "changed": true,
+                "eligible": true
+              }
+            },
+            "match": {
+              "minimum_new": 0,
+              "veto_lottery_meets": true,
+              "whole": {
+                "actual": true,
+                "all": true,
+                "changed": true,
+                "eligible": true
+              }
+            }
+          }
+        },
+        "plus_five": {
+          "actual_at_visible_cap": {
+            "cost": 0,
+            "lottery": "0",
+            "repair": 0
+          },
+          "cap": "100",
+          "feasible_floor": true,
+          "lost": {
+            "budget_uncertainty": 0,
+            "failed_screen": 200,
+            "other_failures": 0,
+            "outside_change": 250,
+            "release_order": 0
+          },
+          "oracle": {
+            "actual": {
+              "cost": 0,
+              "lottery": "0",
+              "repair": 0
+            },
+            "all": {
+              "cost": 100,
+              "lottery": "450",
+              "repair": 450
+            },
+            "changed": {
+              "cost": 100,
+              "lottery": "200",
+              "repair": 200
+            },
+            "eligible": {
+              "cost": 0,
+              "lottery": "0",
+              "repair": 0
+            }
+          },
+          "public": {
+            "cap": "50",
+            "certified": true,
+            "cost": 0,
+            "delta_preservation": "3/20",
+            "delta_repair": "0",
+            "max_tie": 0,
+            "mean_tie": "0",
+            "meets_gain": true,
+            "min_tie": 0,
+            "preservation": "1",
+            "releases": 0,
+            "repair": 0,
+            "repair_rate": "0"
+          },
+          "targets": {
+            "loss_below_2_5": {
+              "minimum_new": 0,
+              "veto_lottery_meets": true,
+              "whole": {
+                "actual": true,
+                "all": true,
+                "changed": true,
+                "eligible": true
+              }
+            },
+            "loss_below_five": {
+              "minimum_new": 0,
+              "veto_lottery_meets": true,
+              "whole": {
+                "actual": true,
+                "all": true,
+                "changed": true,
+                "eligible": true
+              }
+            },
+            "match": {
+              "minimum_new": 0,
+              "veto_lottery_meets": true,
+              "whole": {
+                "actual": true,
+                "all": true,
+                "changed": true,
+                "eligible": true
+              }
+            }
+          }
+        }
+      },
+      "delivery": {
+        "cost": 150,
+        "eligible_cost": 0,
+        "mass": 1000,
+        "n": 200,
+        "repair": 0,
+        "visible_harm": 100
+      },
+      "frontier": [
+        [
+          0,
+          0
+        ]
+      ],
+      "masked": {
+        "cost": 30,
+        "eligible_cost": 0,
+        "mass": 200,
+        "n": 40,
+        "repair": 0,
+        "visible_harm": 20
+      }
+    }
+  },
+  "t": {
+    "count": {
+      "available": {
+        "1": {
+          "actual": 0,
+          "all": 40,
+          "changed": 18,
+          "eligible": 0
+        },
+        "4": {
+          "actual": 0,
+          "all": 40,
+          "changed": 18,
+          "eligible": 0
+        },
+        "5": {
+          "actual": 0,
+          "all": 40,
+          "changed": 18,
+          "eligible": 0
+        },
+        "6": {
+          "actual": 0,
+          "all": 40,
+          "changed": 18,
+          "eligible": 0
+        },
+        "9": {
+          "actual": 0,
+          "all": 40,
+          "changed": 17,
+          "eligible": 0
+        }
+      },
+      "comparisons": {
+        "match": {
+          "actual_at_visible_cap": {
+            "cost": 0,
+            "lottery": "0",
+            "repair": 0
+          },
+          "cap": "275",
+          "feasible_floor": true,
+          "lost": {
+            "budget_uncertainty": 0,
+            "failed_screen": 415,
+            "other_failures": 0,
+            "outside_change": 260,
+            "release_order": 0
+          },
+          "oracle": {
+            "actual": {
+              "cost": 0,
+              "lottery": "0",
+              "repair": 0
+            },
+            "all": {
+              "cost": 275,
+              "lottery": "675",
+              "repair": 675
+            },
+            "changed": {
+              "cost": 275,
+              "lottery": "415",
+              "repair": 415
+            },
+            "eligible": {
+              "cost": 0,
+              "lottery": "0",
+              "repair": 0
+            }
+          },
+          "public": {
+            "cap": "275",
+            "certified": true,
+            "cost": 0,
+            "delta_preservation": "11/40",
+            "delta_repair": "0",
+            "max_tie": 0,
+            "mean_tie": "0",
+            "meets_gain": true,
+            "min_tie": 0,
+            "preservation": "1",
+            "releases": 0,
+            "repair": 0,
+            "repair_rate": "0"
+          },
+          "targets": {
+            "loss_below_2_5": {
+              "minimum_new": 0,
+              "veto_lottery_meets": true,
+              "whole": {
+                "actual": true,
+                "all": true,
+                "changed": true,
+                "eligible": true
+              }
+            },
+            "loss_below_five": {
+              "minimum_new": 0,
+              "veto_lottery_meets": true,
+              "whole": {
+                "actual": true,
+                "all": true,
+                "changed": true,
+                "eligible": true
+              }
+            },
+            "match": {
+              "minimum_new": 0,
+              "veto_lottery_meets": true,
+              "whole": {
+                "actual": true,
+                "all": true,
+                "changed": true,
+                "eligible": true
+              }
+            }
+          }
+        },
+        "plus_five": {
+          "actual_at_visible_cap": {
+            "cost": 0,
+            "lottery": "0",
+            "repair": 0
+          },
+          "cap": "225",
+          "feasible_floor": true,
+          "lost": {
+            "budget_uncertainty": 0,
+            "failed_screen": 379,
+            "other_failures": 0,
+            "outside_change": 246,
+            "release_order": 0
+          },
+          "oracle": {
+            "actual": {
+              "cost": 0,
+              "lottery": "0",
+              "repair": 0
+            },
+            "all": {
+              "cost": 225,
+              "lottery": "625",
+              "repair": 625
+            },
+            "changed": {
+              "cost": 221,
+              "lottery": "1145/3",
+              "repair": 379
+            },
+            "eligible": {
+              "cost": 0,
+              "lottery": "0",
+              "repair": 0
+            }
+          },
+          "public": {
+            "cap": "225",
+            "certified": true,
+            "cost": 0,
+            "delta_preservation": "11/40",
+            "delta_repair": "0",
+            "max_tie": 0,
+            "mean_tie": "0",
+            "meets_gain": true,
+            "min_tie": 0,
+            "preservation": "1",
+            "releases": 0,
+            "repair": 0,
+            "repair_rate": "0"
+          },
+          "targets": {
+            "loss_below_2_5": {
+              "minimum_new": 0,
+              "veto_lottery_meets": true,
+              "whole": {
+                "actual": true,
+                "all": true,
+                "changed": true,
+                "eligible": true
+              }
+            },
+            "loss_below_five": {
+              "minimum_new": 0,
+              "veto_lottery_meets": true,
+              "whole": {
+                "actual": true,
+                "all": true,
+                "changed": true,
+                "eligible": true
+              }
+            },
+            "match": {
+              "minimum_new": 0,
+              "veto_lottery_meets": true,
+              "whole": {
+                "actual": true,
+                "all": true,
+                "changed": true,
+                "eligible": true
+              }
+            }
+          }
+        }
+      },
+      "delivery": {
+        "cost": 225,
+        "eligible_cost": 0,
+        "mass": 1000,
+        "n": 200,
+        "repair": 0,
+        "visible_harm": 200
+      },
+      "frontier": [
+        [
+          0,
+          0
+        ]
+      ],
+      "masked": {
+        "cost": 55,
+        "eligible_cost": 0,
+        "mass": 200,
+        "n": 40,
+        "repair": 0,
+        "visible_harm": 55
+      }
+    },
+    "posterior": {
+      "available": {
+        "1": {
+          "actual": 0,
+          "all": 40,
+          "changed": 20,
+          "eligible": 0
+        },
+        "4": {
+          "actual": 0,
+          "all": 40,
+          "changed": 19,
+          "eligible": 0
+        },
+        "5": {
+          "actual": 0,
+          "all": 40,
+          "changed": 19,
+          "eligible": 0
+        },
+        "6": {
+          "actual": 0,
+          "all": 40,
+          "changed": 18,
+          "eligible": 0
+        },
+        "9": {
+          "actual": 0,
+          "all": 40,
+          "changed": 20,
+          "eligible": 0
+        }
+      },
+      "comparisons": {
+        "match": {
+          "actual_at_visible_cap": {
+            "cost": 0,
+            "lottery": "0",
+            "repair": 0
+          },
+          "cap": "275",
+          "feasible_floor": true,
+          "lost": {
+            "budget_uncertainty": 0,
+            "failed_screen": 439,
+            "other_failures": 0,
+            "outside_change": 236,
+            "release_order": 0
+          },
+          "oracle": {
+            "actual": {
+              "cost": 0,
+              "lottery": "0",
+              "repair": 0
+            },
+            "all": {
+              "cost": 275,
+              "lottery": "675",
+              "repair": 675
+            },
+            "changed": {
+              "cost": 271,
+              "lottery": "1325/3",
+              "repair": 439
+            },
+            "eligible": {
+              "cost": 0,
+              "lottery": "0",
+              "repair": 0
+            }
+          },
+          "public": {
+            "cap": "275",
+            "certified": true,
+            "cost": 0,
+            "delta_preservation": "11/40",
+            "delta_repair": "0",
+            "max_tie": 0,
+            "mean_tie": "0",
+            "meets_gain": true,
+            "min_tie": 0,
+            "preservation": "1",
+            "releases": 0,
+            "repair": 0,
+            "repair_rate": "0"
+          },
+          "targets": {
+            "loss_below_2_5": {
+              "minimum_new": 0,
+              "veto_lottery_meets": true,
+              "whole": {
+                "actual": true,
+                "all": true,
+                "changed": true,
+                "eligible": true
+              }
+            },
+            "loss_below_five": {
+              "minimum_new": 0,
+              "veto_lottery_meets": true,
+              "whole": {
+                "actual": true,
+                "all": true,
+                "changed": true,
+                "eligible": true
+              }
+            },
+            "match": {
+              "minimum_new": 0,
+              "veto_lottery_meets": true,
+              "whole": {
+                "actual": true,
+                "all": true,
+                "changed": true,
+                "eligible": true
+              }
+            }
+          }
+        },
+        "plus_five": {
+          "actual_at_visible_cap": {
+            "cost": 0,
+            "lottery": "0",
+            "repair": 0
+          },
+          "cap": "225",
+          "feasible_floor": true,
+          "lost": {
+            "budget_uncertainty": 0,
+            "failed_screen": 407,
+            "other_failures": 0,
+            "outside_change": 218,
+            "release_order": 0
+          },
+          "oracle": {
+            "actual": {
+              "cost": 0,
+              "lottery": "0",
+              "repair": 0
+            },
+            "all": {
+              "cost": 225,
+              "lottery": "625",
+              "repair": 625
+            },
+            "changed": {
+              "cost": 223,
+              "lottery": "1225/3",
+              "repair": 407
+            },
+            "eligible": {
+              "cost": 0,
+              "lottery": "0",
+              "repair": 0
+            }
+          },
+          "public": {
+            "cap": "225",
+            "certified": true,
+            "cost": 0,
+            "delta_preservation": "11/40",
+            "delta_repair": "0",
+            "max_tie": 0,
+            "mean_tie": "0",
+            "meets_gain": true,
+            "min_tie": 0,
+            "preservation": "1",
+            "releases": 0,
+            "repair": 0,
+            "repair_rate": "0"
+          },
+          "targets": {
+            "loss_below_2_5": {
+              "minimum_new": 0,
+              "veto_lottery_meets": true,
+              "whole": {
+                "actual": true,
+                "all": true,
+                "changed": true,
+                "eligible": true
+              }
+            },
+            "loss_below_five": {
+              "minimum_new": 0,
+              "veto_lottery_meets": true,
+              "whole": {
+                "actual": true,
+                "all": true,
+                "changed": true,
+                "eligible": true
+              }
+            },
+            "match": {
+              "minimum_new": 0,
+              "veto_lottery_meets": true,
+              "whole": {
+                "actual": true,
+                "all": true,
+                "changed": true,
+                "eligible": true
+              }
+            }
+          }
+        }
+      },
+      "delivery": {
+        "cost": 276,
+        "eligible_cost": 0,
+        "mass": 1000,
+        "n": 200,
+        "repair": 0,
+        "visible_harm": 260
+      },
+      "frontier": [
+        [
+          0,
+          0
+        ]
+      ],
+      "masked": {
+        "cost": 55,
+        "eligible_cost": 0,
+        "mass": 200,
+        "n": 40,
+        "repair": 0,
+        "visible_harm": 55
+      }
+    },
+    "raw": {
+      "available": {
+        "1": {
+          "actual": 0,
+          "all": 40,
+          "changed": 23,
+          "eligible": 0
+        },
+        "4": {
+          "actual": 0,
+          "all": 40,
+          "changed": 22,
+          "eligible": 0
+        },
+        "5": {
+          "actual": 0,
+          "all": 40,
+          "changed": 22,
+          "eligible": 0
+        },
+        "6": {
+          "actual": 0,
+          "all": 40,
+          "changed": 22,
+          "eligible": 0
+        },
+        "9": {
+          "actual": 0,
+          "all": 40,
+          "changed": 21,
+          "eligible": 0
+        }
+      },
+      "comparisons": {
+        "match": {
+          "actual_at_visible_cap": {
+            "cost": 0,
+            "lottery": "0",
+            "repair": 0
+          },
+          "cap": "275",
+          "feasible_floor": true,
+          "lost": {
+            "budget_uncertainty": 0,
+            "failed_screen": 467,
+            "other_failures": 0,
+            "outside_change": 208,
+            "release_order": 0
+          },
+          "oracle": {
+            "actual": {
+              "cost": 0,
+              "lottery": "0",
+              "repair": 0
+            },
+            "all": {
+              "cost": 275,
+              "lottery": "675",
+              "repair": 675
+            },
+            "changed": {
+              "cost": 273,
+              "lottery": "1405/3",
+              "repair": 467
+            },
+            "eligible": {
+              "cost": 0,
+              "lottery": "0",
+              "repair": 0
+            }
+          },
+          "public": {
+            "cap": "275",
+            "certified": true,
+            "cost": 0,
+            "delta_preservation": "11/40",
+            "delta_repair": "0",
+            "max_tie": 0,
+            "mean_tie": "0",
+            "meets_gain": true,
+            "min_tie": 0,
+            "preservation": "1",
+            "releases": 0,
+            "repair": 0,
+            "repair_rate": "0"
+          },
+          "targets": {
+            "loss_below_2_5": {
+              "minimum_new": 0,
+              "veto_lottery_meets": true,
+              "whole": {
+                "actual": true,
+                "all": true,
+                "changed": true,
+                "eligible": true
+              }
+            },
+            "loss_below_five": {
+              "minimum_new": 0,
+              "veto_lottery_meets": true,
+              "whole": {
+                "actual": true,
+                "all": true,
+                "changed": true,
+                "eligible": true
+              }
+            },
+            "match": {
+              "minimum_new": 0,
+              "veto_lottery_meets": true,
+              "whole": {
+                "actual": true,
+                "all": true,
+                "changed": true,
+                "eligible": true
+              }
+            }
+          }
+        },
+        "plus_five": {
+          "actual_at_visible_cap": {
+            "cost": 0,
+            "lottery": "0",
+            "repair": 0
+          },
+          "cap": "225",
+          "feasible_floor": true,
+          "lost": {
+            "budget_uncertainty": 0,
+            "failed_screen": 435,
+            "other_failures": 0,
+            "outside_change": 190,
+            "release_order": 0
+          },
+          "oracle": {
+            "actual": {
+              "cost": 0,
+              "lottery": "0",
+              "repair": 0
+            },
+            "all": {
+              "cost": 225,
+              "lottery": "625",
+              "repair": 625
+            },
+            "changed": {
+              "cost": 225,
+              "lottery": "435",
+              "repair": 435
+            },
+            "eligible": {
+              "cost": 0,
+              "lottery": "0",
+              "repair": 0
+            }
+          },
+          "public": {
+            "cap": "225",
+            "certified": true,
+            "cost": 0,
+            "delta_preservation": "11/40",
+            "delta_repair": "0",
+            "max_tie": 0,
+            "mean_tie": "0",
+            "meets_gain": true,
+            "min_tie": 0,
+            "preservation": "1",
+            "releases": 0,
+            "repair": 0,
+            "repair_rate": "0"
+          },
+          "targets": {
+            "loss_below_2_5": {
+              "minimum_new": 0,
+              "veto_lottery_meets": true,
+              "whole": {
+                "actual": true,
+                "all": true,
+                "changed": true,
+                "eligible": true
+              }
+            },
+            "loss_below_five": {
+              "minimum_new": 0,
+              "veto_lottery_meets": true,
+              "whole": {
+                "actual": true,
+                "all": true,
+                "changed": true,
+                "eligible": true
+              }
+            },
+            "match": {
+              "minimum_new": 0,
+              "veto_lottery_meets": true,
+              "whole": {
+                "actual": true,
+                "all": true,
+                "changed": true,
+                "eligible": true
+              }
+            }
+          }
+        }
+      },
+      "delivery": {
+        "cost": 324,
+        "eligible_cost": 0,
+        "mass": 1000,
+        "n": 200,
+        "repair": 0,
+        "visible_harm": 320
+      },
+      "frontier": [
+        [
+          0,
+          0
+        ]
+      ],
+      "masked": {
+        "cost": 55,
+        "eligible_cost": 0,
+        "mass": 200,
+        "n": 40,
+        "repair": 0,
+        "visible_harm": 55
+      }
+    }
+  }
+}
