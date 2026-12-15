@@ -189,6 +189,7 @@ def plans(verbose=False):
     child('rows_check','--plans',verbose=verbose)
     child('compact_design.feasible',verbose=verbose)
     child('compact.usage','--plans',verbose=verbose)
+    child('compact_check','--plans',verbose=verbose)
     child('identity.reconcile',verbose=verbose)
     child('identity.price',verbose=verbose)
     child('identity_audit/check.py',script=True,verbose=verbose)
@@ -362,6 +363,8 @@ def results(verbose=False):
         child('full_rows/verify_shape.py',script=True,verbose=verbose)
     if states['compact'] != 'absent':
         child('compact.score',verbose=verbose)
+        if states['compact']=='complete':
+            child('compact_check','--sealed',verbose=verbose)
     article(verbose)
 
 
