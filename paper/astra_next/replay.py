@@ -184,6 +184,7 @@ def plans(verbose=False):
     child('pivots.menu',verbose=verbose)
     child('identity.usage','--plans',verbose=verbose)
     child('wording.usage','--plans',verbose=verbose)
+    child('wording_audit.audit',verbose=verbose)
     child('identity.reconcile',verbose=verbose)
     child('identity.price',verbose=verbose)
     child('identity_audit/check.py',script=True,verbose=verbose)
@@ -348,6 +349,7 @@ def results(verbose=False):
         child('identity.price','--sealed',verbose=verbose)
     if states['wording'] != 'absent':
         child('wording.score',verbose=verbose)
+        child('wording_audit.audit','--sealed',verbose=verbose)
     article(verbose)
 
 

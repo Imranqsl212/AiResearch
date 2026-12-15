@@ -4,6 +4,8 @@ We fixed a [new local diagnostic](PROTOCOL.md) after the Python editing pilot an
 
 The [generator](design.py) builds two rosters of 320 requests. It checks the ordering of treatments, the counts in each position and equality with all 40 original implementation orders. Read the three bits of each cell as target in words, replacement required and explicit permission to change defaults. Zero means the clause remains as in the original order. Every cell has 20 orders per start class, with repeats across cells on the same ten projects.
 
+The [independent reconstruction](../wording_audit/README.md) checks all 960 one-clause comparisons and 80 earlier ticket matches. The absence of a displayed example means no additional client example. Four installed docstrings contain examples, covering 128 of the 320 prompts per profile. Position is balanced overall. It is not balanced after splitting the working and change orders.
+
 ## Without any new outcomes
 
 ~~~sh
