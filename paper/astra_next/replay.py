@@ -87,6 +87,10 @@ def article(verbose=False):
 def calibration(verbose=False):
     for name in ('calibration_score','screen_score'):
         child(name,verbose=verbose)
+    alternate = child('recount_edges','--screens',verbose=verbose)
+    check(json.loads(alternate)==json.loads((ROOT/'recount_edges/screens.json').read_bytes()),
+          'independent technical screen counts')
+    child('integrity.agreement','--screens',verbose=verbose)
 
 
 def plans(verbose=False):
@@ -96,14 +100,14 @@ def plans(verbose=False):
     for module in ('corpus','distribution.check','transfer.references','trees.check','module_scope.context',
                    'identification.decks','identification.certify','identification.v2','related.check_design',
                    'balanced_history.schedules','proof_review.check','decision.reference','decision.figure',
-                   'decision.verify','shortcuts.features','suite_strength.audit'):
+                   'decision.verify','shortcuts.features','suite_strength.audit','exposure'):
         child(module,verbose=verbose)
     child('upstream/verify.py','--check',script=True,verbose=verbose)
     child('independent/verify.py','--check',script=True,verbose=verbose)
     child('human/review.py','--check',script=True,verbose=verbose)
     child('recount_panel/recount.py','--plans-only',script=True,verbose=verbose)
     child('recount_transfer/recount.py','--plans-only',script=True,verbose=verbose)
-    for name in ('recount_aux','recount_other'):
+    for name in ('recount_aux','recount_other','recount_edges'):
         child(name,'--preflight',verbose=verbose)
     calibration(verbose)
 
@@ -115,6 +119,7 @@ def panel(verbose=False):
     child('recount_panel/recount.py','--sealed','--compare','paper/astra_next/recount_panel/results.json',
           script=True,verbose=verbose)
     child('shortcuts.study','panel',verbose=verbose)
+    child('integrity.agreement',verbose=verbose)
 
 
 def results(verbose=False):
@@ -134,6 +139,8 @@ def results(verbose=False):
         child(name,*flags,verbose=verbose)
     checks = [
         ('attribution.study',('--sealed',),'attribution/results.json'),
+        ('sensitivity',('paper/astra_next/transfer/results.json','--json'),'sensitivity/results.json'),
+        ('sensitivity.exposure',('--json',),'sensitivity/subsets.json'),
         ('recount_aux',('--sealed',),'recount_aux/results.json'),
         ('recount_other',('--sealed',),'recount_other/results.json'),
         ('recount_transfer/recount.py',(),'recount_transfer/counts.json')]

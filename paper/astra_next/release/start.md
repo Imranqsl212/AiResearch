@@ -1,0 +1,30 @@
+# When Should a Model Put the Bug Back?
+
+An execution log describes what ran. When should that change a working program?
+
+[Read the paper](paper/astra_next/output/pdf/@edition.pdf) · [View the text](paper/astra_next/article/@edition.md) · [Inspect the LaTeX](paper/astra_next/article/@edition.tex) · [Try the decision](paper/astra_next/demo/index.html)
+
+@notice
+
+## Check the evidence
+
+Use an empty directory so the manifest can check every file. On a machine with Python 3.11 or later, extract the ZIP, change to the directory containing SHA256SUMS and run
+
+~~~sh
+python3 -B -S -m paper.astra_next.replay@flag
+~~~
+
+@verification
+
+The offline path needs no service account, network, package installation or model. It reads saved execution records for model submissions. For a brief check use --quick. For design certificates use --design. To exercise all regression tests use --tests. Extra historical replay and simulation are available in a complete copy with --full. Leave the distributed copy intact and write any new results elsewhere. The files prevent unnoticed changes only in conjunction with a trusted external digest. They do not authenticate a model provider or an independent registration date.
+
+## Trace a claim
+
+- [Table sources, captions and cells](paper/astra_next/article/index.json) identify tables by meaning. [Rendering instructions](paper/astra_next/article/README.md) cover the separate dependency stack.
+- [Request integrity](paper/astra_next/integrity/README.md) records the assignment totals and corruption tests. [Frozen budgets](paper/astra_next/usage/plans.md) distinguish planned counts from delivered results.
+- [Historical review](paper/astra/REVIEW.md) reconstructs the earlier choice experiment. The two complete technical screens have their own [first](paper/astra_next/CALIBRATION.md) and [second](paper/astra_next/SCREEN.md) reports.
+- [Choice](paper/astra_next/PANEL.md), [function replacement](paper/astra_next/transfer/README.md) and [one clarification](paper/astra_next/clarify/README.md) have separate protocols. The [location study](paper/astra_next/module_scope/README.md) is conditional. The [panel recount](paper/astra_next/recount_panel/README.md) and [transfer recount](paper/astra_next/recount_transfer/README.md) give independent implementations.
+- [Reference projects](paper/astra_next/upstream/README.md), [test selection](paper/astra_next/trees/README.md), [deliberately faulty implementations](paper/astra_next/suite_strength/README.md) and [attribution](paper/astra_next/distribution/README.md) describe the role of upstream material. Large source checkouts and weights are omitted.
+- [Local model adapter](paper/astra_next/lab/README.md) shows how to export the same prompts into a separate workspace. [Economic model](paper/astra_next/decision/README.md), [future study planning](paper/astra_next/planning/README.md) and [related work](paper/astra_next/related/README.md) separate assumptions from observations.
+
+This is a local review copy. No external distribution rights, human review or venue acceptance are claimed. Earlier public versions can be identifiable from the research question, figures, citations and numerical results.

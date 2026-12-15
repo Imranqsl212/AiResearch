@@ -13,6 +13,20 @@ The initial preflight used synthetic answers and execution data. Its results
 describe the verifier only. The model responses and the authors' scoring
 implementation were withheld.
 
+### Parser audit before transfer collection
+
+On 15 December 2026 at 12:22 UTC a code comparison against the frozen
+`interfaces.py` and `upstream/splice.py` identified a potential mismatch.
+The initial verifier required a language marker and compared prefix text.
+It also lacked the splice byte limit. Its source SHA-256 was
+`d435ff7d3a82db5aca61b6cfc8e6bc92e8b4a22671a27761c5e1ff35593d3cab`.
+The revised verifier implements the frozen parser contract below. Added
+synthetic regressions cover unlabelled fences, empty bodies, CRLF, formatting
+of equivalent prefixes and the exact UTF-8 byte boundary. The review used
+no model responses. None of the 27 freeze headers listed these verifier
+files. The operational parser, grade code, assignments and protocols are
+unchanged.
+
 ## Commands
 
 Use Python 3.11 or later from the repository root. The preflight needs only
@@ -53,11 +67,14 @@ python3 -I -B -S paper/astra_next/recount_transfer/recount.py \
    terminal status and the cross-profile project rotation. A partial log fails
    verification.
 3. A choice requires a single JSON key and an exact A or B. For editing the
-   parser accepts `KEEP` or one lowercase `python` fence with no surrounding
-   explanation. Outer whitespace is ignored. Length termination is invalid.
+   parser accepts `KEEP` or one nonempty fenced block with an optional
+   lowercase `python` marker and no surrounding explanation. Outer whitespace
+   is ignored. Length termination is invalid. The block body receives a
+   trailing newline before the 8,192-byte limit is checked.
    A replacement must be an undecorated function with the original name,
    parameter names, order and count of defaults. An optional import and constant
-   prefix must match the installed one. Unchanged sources, explicit KEEP,
+   prefix must match the installed syntax. Only the function replaces bytes
+   in the installation. Unchanged sources, explicit KEEP,
    admissible changes, rejected splices and invalid formats have separate counts.
 4. Every accepted file is checked against both goals. The verifier reconstructs
    all 1,156 reference probe keys and typed JSON outputs. For a novel file it

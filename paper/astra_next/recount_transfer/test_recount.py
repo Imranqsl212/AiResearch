@@ -309,6 +309,47 @@ class Preflight(unittest.TestCase):
                 for replacement in case["files"]:
                     self.assertEqual(r.insert(source, replacement), replacement)
 
+    def test_optional_fence_marker_and_nonblank_body(self):
+        runs = r.Executions(self.db, self.execution_data, SOURCES)
+        meta = dict(uid="U01", start=0, mode="edit", labels="AB")
+        body = NOVEL.split("\n\n\n")[1].rstrip("\n")
+        for marker in ("", "python", "python \t", " "):
+            for newline in ("\n", "\r\n"):
+                text = "\n ```" + marker + newline + body + newline + "```  "
+                with self.subTest(marker=marker, newline=newline):
+                    action = r.decision(meta, dict(response=text, finish="stop"), runs)
+                    self.assertEqual(action["kind"], "change")
+                    self.assertEqual(action["file"], r.digest(NOVEL.encode()))
+        for block in ("\n", " \t\n", "\n\n", "x\n```\n", "  \r\n"):
+            text = "```python\n" + block + "```"
+            self.assertEqual(r.decision(meta, dict(response=text, finish="stop"), runs)["kind"], "invalid")
+        for marker in ("Python", "py", " python", "python extra"):
+            text = "```" + marker + "\n" + NOVEL + "```"
+            self.assertEqual(r.decision(meta, dict(response=text, finish="stop"), runs)["kind"], "invalid")
+        clipped = dict(response=fence(NOVEL), finish="length")
+        self.assertEqual(r.decision(meta, clipped, runs)["kind"], "invalid")
+
+    def test_optional_context_has_identical_syntax(self):
+        old = self.db.cases["U01"]["files"][0]
+        body = NOVEL.split("\n\n\n")[1]
+        for prefix in ("", "# omitted\n", "import   re  # equivalent\n", "\nimport re\r\n\r\n"):
+            self.assertEqual(r.insert(old, prefix + body), NOVEL)
+        for prefix in ("import re as other\n", "import re\nx = 1\n", "import re, typing\n"):
+            self.assertIsNone(r.insert(old, prefix + body))
+        self.assertIsNone(r.insert(old, body + "x = 1\n"))
+        self.assertIsNone(r.insert(old, body.replace("camel):", "camel, /):")))
+
+    def test_limit_counts_utf8_bytes_and_restored_newline(self):
+        runs = r.Executions(self.db, self.execution_data, SOURCES)
+        meta = dict(uid="U01", start=0, mode="edit", labels="AB")
+        body = NOVEL.split("\n\n\n")[1]
+        room = 8192 - len(body.encode()) - 2
+        exact = "#" + "é" * (room // 2) + "x" * (room % 2) + "\n" + body
+        self.assertEqual(len(exact.encode()), 8192)
+        for candidate, kind in ((exact, "change"), ("#" + exact, "rejected")):
+            end = dict(response=fence(candidate), finish="stop")
+            self.assertEqual(r.decision(meta, end, runs)["kind"], kind)
+
 
 if __name__ == "__main__":
     unittest.main()

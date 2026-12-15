@@ -1,0 +1,248 @@
+"""Build deterministic, local review copies from a bounded repository inventory."""
+import argparse
+from io import BytesIO
+from pathlib import Path, PurePosixPath
+import re
+import subprocess
+import sys
+import tempfile
+import zipfile
+import zlib
+
+from PIL import Image
+from pypdf import PdfReader
+
+from ..record import ROOT, check, digest
+from ..integrity.check import rosters
+
+BASE = ROOT.parents[1]
+HERE = ROOT/'release'
+BUNDLES = ROOT/'output/bundles'
+FOLDER = ROOT.relative_to(BASE).as_posix()
+PREVIOUS = {
+    "anonymous":"0c3e3ee4bde890c96083028e3b6cae5639274579afa901b73741d82db558e447",
+    "authors":"6a61a4484cfde0cfd7bd9db723d164575277c5e682213c09f501e19fef49607f",
+}
+ALLOWED = set("py md json jsonl gz txt pdf tex src html cjs mjs js cc png svg in csv bib sha256".split())
+OMIT = {"release","review","press","talk","letters","private","submission"}
+NAMED = {"article/authors.txt","article/study.tex","article/study.md","output/pdf/study.pdf"}
+PATHS = re.compile(r"(?<![a-zA-Z])(?:/Users/[^ \t\n'\x22\]/]+/|/home/[^ \t\n'\x22\]/]+/|/private/(?:tmp|var)/[^ \n'\x22]+|[A-Z]:\\Users\\|file://[^/ ]*/\w)",re.I)
+ADDRESS = re.compile(r"[\w.+-]+@[\w.-]+\.[A-Za-z]{2,}\b")
+BLIND = re.compile(r"(?i)Zakirov|Iosifova|Kramich|Imranqsl212|AiResearch\b|imranmzakirov|Nuriya I|Nuriia I|Imran Z|Anna Kram")
+STAMP = (2026,12,15,0,0,0)
+
+
+def filename(name):
+    p = PurePosixPath(name)
+    check(bool(p.parts) and not p.is_absolute() and p.as_posix()==name
+          and all(not s.startswith('.') for s in p.parts) and '\\' not in name and ':' not in name
+          and '\n' not in name and '\r' not in name and '\0' not in name, 'unexpected member '+name)
+    check(not set(p.parts).intersection(('__pycache__','node_modules','venv')), 'local state')
+    check(p.name in {'Makefile','SHA256SUMS','CITATION.cff'} or p.suffix[1:] in ALLOWED, 'file type '+name)
+
+
+def text_data(key,raw):
+    check(not zipfile.is_zipfile(BytesIO(raw)), 'nested archive '+key)
+    if key.endswith('.gz'):
+        check(raw[:3]==b'\x1f\x8b\x08' and raw[3]==0, 'unexpected gzip flags '+key)
+        decoder = zlib.decompressobj(31)
+        data = decoder.decompress(raw)
+        check(decoder.eof and not decoder.unused_data and not decoder.unconsumed_tail, 'nested gzip '+key)
+        check(key.endswith(('.json.gz','.jsonl.gz')), 'unrecognized compressed document')
+        return data.decode('utf-8')
+    if key.endswith('.png'):
+        with Image.open(BytesIO(raw)) as image:
+            check(image.format=='PNG' and image.n_frames==1, 'unexpected image')
+            text = str(image.info)
+            image.verify()
+        return text
+    if key.endswith('.pdf'):
+        pdf = PdfReader(BytesIO(raw))
+        check(not pdf.is_encrypted and not pdf.attachments, 'unexpected PDF attachment')
+        pieces = [str(pdf.metadata),str(pdf.outline),str(pdf.xmp_metadata)]
+        root = pdf.trailer['/Root']
+        action = root.get('/OpenAction')
+        fit = (isinstance(action,list) and len(action)==2 and action[1]=='/Fit'
+               and action[0]==pdf.pages[0].indirect_reference)
+        check((action is None or fit) and '/AA' not in root, 'PDF action '+key)
+        if '/Metadata' in root:
+            pieces.append(root['/Metadata'].get_data().decode('utf-8','replace'))
+        for page in pdf.pages:
+            pieces.append(page.extract_text())
+            for obj in page.annotations or []:
+                ann = obj.get_object()
+                act = ann.get('/A',{})
+                pieces += [str(ann.get(k,'')) for k in ('/Contents','/T','/Subj','/NM')]
+                if act:
+                    act = act.get_object() if hasattr(act,'get_object') else act
+                    check(str(act.get('/S','')) in ('/GoTo','/URI'), 'active annotation '+key)
+                    if '/URI' in act:
+                        link = str(act['/URI'])
+                        check(link.startswith(('http://','https://')), 'external link type')
+                        pieces.append(link)
+        return '\n'.join(pieces)
+    return raw.decode('utf-8')
+
+
+def audit(files, blind):
+    check(len(files)==len({k.casefold() for k in files}), 'case collision')
+    for name,data in files.items():
+        filename(name)
+        text = name+'\n'+text_data(name,data)
+        folded = text.casefold()
+        for label,pattern in [('machine path',PATHS),('mail address',ADDRESS),('byline',BLIND)]:
+            if pattern is ADDRESS and '@' not in text:
+                continue
+            if pattern is PATHS and not any(part in folded for part in ('/users/','/home/','/private/',':\\users\\','file://')):
+                continue
+            if pattern is BLIND and not blind:
+                continue
+            match = pattern.search(text)
+            check(not match, f"inspect {label} in {name}")
+    if blind:
+        check(not any(FOLDER+'/'+k in files for k in NAMED),'named files in blind review')
+    else:
+        check(all(FOLDER+'/'+k in files for k in NAMED),'missing named sources')
+    for name in ('article/blind.tex','article/blind.md','output/pdf/blind.pdf','article/article.bib'):
+        check(FOLDER+'/'+name in files,'missing document '+name)
+
+
+def sums(files):
+    return ''.join(digest(data)+'  '+key+'\n' for key,data in sorted(files.items())).encode()
+
+
+def previous(label):
+    data = (ROOT.parent/'astra/dist'/(label+'.zip')).read_bytes()
+    check(digest(data)==PREVIOUS[label],'historical packet changed')
+    with zipfile.ZipFile(BytesIO(data)) as z:
+        files = {k:z.read(k) for k in z.namelist()}
+        check(len(files)==len(z.namelist()),'historical member duplication')
+    recorded = files.pop('SHA256SUMS')
+    check(recorded==sums(files),'previous hashes')
+    files['paper/astra/REVIEW.md'] = files.pop('README.md')
+    return files
+
+
+def study(label,preview):
+    blind = label=='anonymous'
+    included = previous(label)
+    check(not preview or not (ROOT/'output/bundles/preview').exists(), 'preview inside release')
+    # The Git index supplies only a path allowlist. No repository metadata enters a packet.
+    paths = subprocess.check_output(['git','ls-files','-z','--',FOLDER],cwd=BASE)
+    for key in paths.decode().split('\0'):
+        if not key:
+            continue
+        rel = PurePosixPath(key).relative_to(FOLDER)
+        top = rel.parts[0]
+        if top in OMIT or (top=='output' and rel.parts[1]!='pdf'):
+            continue
+        if top=='runs' and len(rel.parts)>2 and rel.parts[2] not in (
+                'plan.jsonl.gz','freeze.json','events.jsonl.gz','seal.json'):
+            raise ValueError('non-archival run file')
+        if preview and top=='runs' and rel.parts[1].split('_')[0] not in ('cal','screen') and rel.name in ('seal.json','events.jsonl.gz'):
+            continue
+        if rel.name in ('.gitignore','.gitattributes') or blind and rel.as_posix() in NAMED:
+            continue
+        src = BASE/key
+        check(src.resolve().is_relative_to(ROOT) and not src.is_symlink() and src.is_file(),'source '+key)
+        content = src.read_bytes()
+        if blind and rel.as_posix()=='article/README.md':
+            content = content.replace(b'(study.md)',b'(blind.md)').replace(b'(study.tex)',b'(blind.tex)')
+        check(key not in included,'duplicate member')
+        included[key] = content
+    if not blind:
+        included["CITATION.cff"] = (BASE/"CITATION.cff").read_bytes()
+    notice = ("**Development copy.** Contains the complete interface screens and the locked plans. "
+              "The later model collections are omitted from the preview." if preview else
+              "**Local review edition.** The supplementary methods and results are in the "
+              "[supplement](paper/astra_next/output/pdf/supplement.pdf).")
+    verification = ("This development check tests the controls and table sources. The complete-results "
+                    "command requires closed experiments." if preview else
+                    "This checks every file and replays the measurements from the archived responses. "
+                    "The final tables and the recorded counts must agree.")
+    start = (HERE/'start.md').read_text().replace('@notice',notice).replace('@verification',verification)
+    included['README.md'] = start.replace('@edition','blind' if blind else 'study').replace(
+        '@flag',' --quick' if preview else '').encode()
+    for key in rosters():
+        for member in ('plan.jsonl.gz','freeze.json') if preview else ('plan.jsonl.gz','freeze.json','events.jsonl.gz','seal.json'):
+            check(FOLDER+'/runs/'+key+'/'+member in included, 'missing run artifact '+key+'/'+member)
+    if not preview:
+        check(FOLDER+'/output/pdf/supplement.pdf' in included,'missing supplement')
+    audit(included,blind)
+    included['SHA256SUMS'] = sums(included)
+    return included
+
+
+def encode(files):
+    stream = BytesIO()
+    with zipfile.ZipFile(stream,'w') as z:
+        for key,raw in sorted(files.items()):
+            entry = zipfile.ZipInfo(key,STAMP)
+            entry.create_system = 3
+            entry.external_attr = 0o100644 << 16
+            z.writestr(entry,raw,compress_type=zipfile.ZIP_DEFLATED,compresslevel=9)
+    return stream.getvalue()
+
+
+def verify(data,blind,preview,again=True):
+    with zipfile.ZipFile(BytesIO(data)) as z:
+        names = z.namelist()
+        check(names==sorted(set(names)) and not z.comment,'duplicate or noncanonical packet')
+        files = {}
+        for e in z.infolist():
+            filename(e.filename)
+            check(not e.comment and not e.extra and e.date_time==STAMP and e.external_attr>>16==0o100644,
+                  'metadata '+e.filename)
+            files[e.filename] = z.read(e)
+        check(files.pop('SHA256SUMS')==sums(files),'wrong review checksum')
+        if again:
+            audit(files,blind)
+        with tempfile.TemporaryDirectory() as tmp:
+            z.extractall(tmp)
+            env={"LC_ALL":"C","PYTHONNOUSERSITE":"1","PYTHONUTF8":"1","PYTHONHASHSEED":"123"}
+            args=[sys.executable,'-B','-S','-m','paper.astra_next.replay']
+            if preview:
+                args.append('--quick')
+            subprocess.run(args,cwd=tmp,check=True,env=env)
+            if preview:
+                subprocess.run(args[:-1]+['--design'],cwd=tmp,check=True,env=env)
+            subprocess.run([sys.executable,'-B','-S','-m','paper.astra.replay'],cwd=tmp,check=True,env=env)
+    return len(names)
+
+
+def main():
+    p = argparse.ArgumentParser(description=__doc__)
+    p.add_argument('--preview',type=Path,help='Private destination for a design-only build')
+    p.add_argument('--verify',action='store_true',help='Verify delivered archives and compare to checkout')
+    p.add_argument('--edition',choices=('authors','anonymous'))
+    args = p.parse_args()
+    preview = args.preview is not None
+    destination = args.preview.resolve() if preview else BUNDLES
+    check(not preview or not destination.is_relative_to(ROOT),'keep interim proofs private')
+    directory = destination
+    directory.mkdir(exist_ok=True,parents=True)
+    ledger = {}
+    for label in ([args.edition] if args.edition else ('anonymous','authors')):
+        target = directory/(label+'.zip')
+        files = study(label,preview)
+        generated = encode(files)
+        data = target.read_bytes() if args.verify else generated
+        check(data==generated,'delivered packet differs from assembled contents')
+        count = verify(data,label=='anonymous',preview,again=args.verify)
+        if not args.verify:
+            with tempfile.NamedTemporaryFile(dir=directory,delete=False) as tmp:
+                tmp.write(data)
+            Path(tmp.name).replace(target)
+            check(data==target.read_bytes(),'write mismatch')
+        ledger[target.name] = digest(data)
+        print(target.name,count,len(data),ledger[target.name],flush=True)
+    if not args.edition:
+        manifest = directory/'SHA256SUMS'
+        content = ''.join(d+'  '+n+'\n' for n,d in sorted(ledger.items()))
+        if not args.verify:
+            manifest.write_text(content)
+        check(manifest.read_text()==content,'release digest mismatch')
+
+
+if __name__=='__main__':
+    main()

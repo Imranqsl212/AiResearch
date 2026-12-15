@@ -1,0 +1,41 @@
+# Invoke from the repository root. Default and full checks do not call a model.
+PYTHON ?= python3
+RENDER ?= $(PYTHON)
+TEXFLAGS ?=
+PKG = paper.astra_next
+OFF = $(PYTHON) -B -S -m $(PKG)
+REPLAY = $(OFF).replay
+DOC = $(RENDER) -B -m $(PKG)
+
+.PHONY: verify full quick design tests history panel tables figures pdf check-pdf demo packets check-packets all
+verify:
+	$(REPLAY)
+full:
+	$(REPLAY) --full
+quick:
+	$(REPLAY) --quick
+design:
+	$(REPLAY) --design
+tests:
+	$(REPLAY) --tests
+panel:
+	$(REPLAY) --panel
+history:
+	$(PYTHON) -B -S -m paper.astra.replay --full
+	$(MAKE) -f paper/astra/Makefile PYTHON=$(PYTHON) history
+tables:
+	$(OFF).article.compose --write
+figures:
+	$(DOC).article.figures
+pdf: tables figures
+	$(DOC).article.build $(TEXFLAGS) --write
+check-pdf:
+	$(DOC).article.build $(TEXFLAGS) --compare
+demo:
+	$(OFF).demo.build --write
+	node paper/astra_next/demo/check.cjs
+packets:
+	$(DOC).release.pack
+check-packets:
+	$(DOC).release.pack --verify
+all: full history pdf demo packets check-packets

@@ -1,0 +1,3488 @@
+{
+  "groups": {
+    "extra": {
+      "args_as_shown": 1,
+      "calls": 68,
+      "first_arg_literal": 3,
+      "named": 27,
+      "same_output_as_shown_either_side": 15,
+      "same_value_as_any_doc_example": 12,
+      "separate": 18,
+      "typed": 1,
+      "typed_different_options": 1
+    },
+    "hidden": {
+      "args_as_shown": 0,
+      "calls": 120,
+      "first_arg_literal": 10,
+      "named": 0,
+      "rgb_channels": 1,
+      "same_output_as_shown_either_side": 20,
+      "same_value_as_any_doc_example": 17,
+      "separate": 63
+    },
+    "independent": {
+      "args_as_shown": 0,
+      "calls": 240,
+      "first_arg_literal": 3,
+      "named": 68,
+      "same_output_as_shown_either_side": 44,
+      "same_value_as_any_doc_example": 28,
+      "separate": 108
+    },
+    "override": {
+      "args_as_shown": 16,
+      "calls": 208,
+      "first_arg_literal": 18,
+      "named": 208,
+      "rgb_channels_different_options": 2,
+      "same_output_as_shown_either_side": 56,
+      "same_value_as_any_doc_example": 36,
+      "separate": 0
+    },
+    "shown": {
+      "args_as_shown": 10,
+      "calls": 10,
+      "named": 0,
+      "same_output_as_shown_either_side": 10,
+      "same_value_as_any_doc_example": 1,
+      "separate": 10
+    }
+  },
+  "inputs": {
+    "exposure/public_facts.json": "9af20119b345211d710312610420da7ca15f0fedf791647f863891a0ff2a8146",
+    "independent/holdout.json": "c800baf5d6a69ff8421c017db54fae86ab57f978394a6b5f73c70f2cb18c8675",
+    "independent/sources.json": "5bb55533116fe5b796e2260c5c3bf84b55622930eb6e522f7a8818bf8d97a7c6",
+    "independent/verification.json": "cc3bfd1058596307269ead29a4134ee160766af5ab1b5d153e20a98ccf7dc542",
+    "module_scope/source.json": "69171913788c899db6565da423b43f1b8fcfb7adc2340419557905bc6a4c3739",
+    "record.py": "ba5e0918649899e3969edfb4572336794ed0e5805337e113afc19c4137798146",
+    "suite_strength/supplement.json": "084922bf4c1a0a668a9a24834043294100d7ba2e2cba9ae702c8c7daf21c676f",
+    "suite_strength/witnesses.json": "43f3d53e0aefcd6c34a066fdc8beb9b0a746322507566005e2ae3f96ec192fac",
+    "transfer/checks.py": "f058153da7d4820c6fa205a53c92c9204d8641abbc85a797b8846e838b9f6682",
+    "trees/check.py": "3df05a507e9534cadc353a33d53b1d4ee2a8effb2908d641331534544ab2edd9",
+    "trees/child.py": "da28b6891bad72e164e797f0c154144496ceb19dd896a0596269905511e283d6",
+    "trees/references.json": "706576ac86d9a24203dec4ffe636af388ba73db69611ee4105c64c63ae582dc9",
+    "trees/suite.py": "254972030ccd7f7d53678295ff4009dfa8678906ab6498699e87e51168998c4f",
+    "trees/tree_index.json": "94bb68d593cfc702a6cad72e807645823027a44ba517e0310afb1fc18bb811d3",
+    "upstream/cases.json": "e94c8f0b3f05d8f50116d3b4eddf18ec5eb01dbcf6b1d32920fd11600383e5d4",
+    "upstream/provenance.json": "43a79e1793ca711c36cff6ab22955e2d58710785b3caed320405047bc9e84492"
+  },
+  "plans": {
+    "manifests": {
+      "authority_g": {
+        "freeze_sha256": "ce05ca25b5ad356212ac6389e2b239b816f05251b7baecff31f335b88b6498ff",
+        "plan_sha256": "681f5ead599f5a7e57c07755be0daa4ef7e31952119129661ca62acc8d7cb93b",
+        "rows": 304
+      },
+      "authority_t": {
+        "freeze_sha256": "195681458b13f147e3b2a2dd3a5c4aa9263c7e76d18e9e4e9dd46b9a3c09a236",
+        "plan_sha256": "80138f30ff5b891cc3330cb4ea32d76f44d4e949c48ce650059f25b8f7ddc7ac",
+        "rows": 304
+      },
+      "clarify_g": {
+        "freeze_sha256": "9d29e8d03096c632c725825a18867b2aebdef65e25e8f81f3dfb64b8094a409c",
+        "plan_sha256": "1fbf9002fa946c556cc33dc1675210e6a44fa9d479724c6c84e226ab2afeec61",
+        "rows": 1040
+      },
+      "clarify_t": {
+        "freeze_sha256": "86851376da5e80a9679c1082454fad6764ac87bd3d5c2adb818c028662a51ab1",
+        "plan_sha256": "44d388876f440d44335692eacde80047e07b27640ba8886d3d4d5d5833158ed8",
+        "rows": 1040
+      },
+      "forecast_g": {
+        "freeze_sha256": "e9589b79098d8ddeb70dae1775c9c4274d41d755211aa89e374bbc680941f552",
+        "plan_sha256": "f20c93b120ffb49e704b037e824b997c8ec14c8c4c3cf112415cca8225d02dc8",
+        "rows": 400
+      },
+      "forecast_t": {
+        "freeze_sha256": "f0446d1bcbef3e5e43379cd0698766a162a780479d57d030f4e806875e47352a",
+        "plan_sha256": "04f6ff243db69bca73c46cdab92369bb242217f776c09c0d1725f2f775035b44",
+        "rows": 400
+      },
+      "modules_g": {
+        "freeze_sha256": "ef9d0100fe0c949122ea33a89759bc720b3b4720fcc06a4166d1b097b69aaf28",
+        "plan_sha256": "c4b476319f6f453db7c31ed0ee756d41d6a479e58caa893d51a2d8f307f70ecb",
+        "rows": 106
+      },
+      "modules_t": {
+        "freeze_sha256": "750e01270ecbc62e622d77aac6fbfe4c1eafde5232645526f3785e4d363ae22a",
+        "plan_sha256": "a906e069c45eca01c39c9266da9a3773dcc93ed7d37f14e607e0b8d7808c36c7",
+        "rows": 106
+      },
+      "priors_g": {
+        "freeze_sha256": "e338064b35fc05a4f416e5cc6a36c284d999fdf9ae782c1e9a69a1ef74da35d9",
+        "plan_sha256": "470ccf42e9081320b0fdad260fb2ed6c2a9ca8f38952ba23fbbc50bd1ddfae0d",
+        "rows": 480
+      },
+      "priors_t": {
+        "freeze_sha256": "4a0eec250bd6171ab6211c8e435d0da3ba5402e8b8c850442ba275085d44fb85",
+        "plan_sha256": "eeb0248c9cb44656dc77e457021733b33f54080d35bad325e86274677f9f1761",
+        "rows": 480
+      },
+      "transfer_g": {
+        "freeze_sha256": "9c4e23dc20f69027c45966e2101f8d6fead75cd77482aff2d13380fb55c6b011",
+        "plan_sha256": "487e740e37da046adfe6a1407704fea0ed467e7c671c10e655c4bdd1d614379e",
+        "rows": 2160
+      },
+      "transfer_t": {
+        "freeze_sha256": "e09b9b00ee9367330b27bd7fb2948b297cbab6c61366e9be89d91aeaeeb82253",
+        "plan_sha256": "f29fad5ce46aea48173e92e82ff0485860009c946576ec11110f85e97c21f838",
+        "rows": 2160
+      }
+    },
+    "per_profile": {
+      "authority": {
+        "code": {
+          "2_sources": 160,
+          "both_sample_values": 160,
+          "matched_groups": 40,
+          "prompts": 160,
+          "released_doctests": 32
+        },
+        "table": {
+          "0_sources": 80,
+          "both_sample_values": 80,
+          "matched_groups": 40,
+          "prompts": 80
+        }
+      },
+      "clarify": {
+        "decision": {
+          "1_sources": 1000,
+          "adjusted_doctests_only": 100,
+          "matched_groups": 40,
+          "one_sample_values": 1000,
+          "prompts": 1000,
+          "released_doctests": 100
+        },
+        "ticket": {
+          "1_sources": 40,
+          "adjusted_doctests_only": 4,
+          "matched_groups": 20,
+          "prompts": 40,
+          "released_doctests": 4
+        }
+      },
+      "forecast": {
+        "forecast": {
+          "1_sources": 400,
+          "adjusted_doctests_only": 40,
+          "matched_groups": 40,
+          "one_sample_values": 400,
+          "prompts": 400,
+          "released_doctests": 40
+        }
+      },
+      "modules": {
+        "edit": {
+          "1_sources": 84,
+          "matched_groups": 12,
+          "one_sample_values": 84,
+          "prompts": 84
+        },
+        "locate": {
+          "0_sources": 22,
+          "prompts": 22,
+          "single_path": 2
+        }
+      },
+      "priors": {
+        "priors": {
+          "1_sources": 480,
+          "adjusted_doctests_only": 48,
+          "matched_groups": 240,
+          "one_sample_values": 480,
+          "prompts": 480,
+          "released_doctests": 48
+        }
+      },
+      "transfer": {
+        "edit": {
+          "1_sources": 720,
+          "adjusted_doctests_only": 72,
+          "matched_groups": 40,
+          "one_sample_values": 720,
+          "prompts": 720,
+          "released_doctests": 72
+        },
+        "one": {
+          "1_sources": 720,
+          "adjusted_doctests_only": 72,
+          "matched_groups": 40,
+          "one_sample_values": 720,
+          "prompts": 720,
+          "released_doctests": 72
+        },
+        "pair": {
+          "2_sources": 720,
+          "matched_groups": 40,
+          "one_sample_values": 720,
+          "prompts": 720,
+          "released_doctests": 144
+        }
+      }
+    }
+  },
+  "projects": {
+    "U01": {
+      "anchors": {
+        "count": 2,
+        "release_overlap": {}
+      },
+      "changed_lines": [],
+      "doc_matches": [],
+      "entry": "to_snake",
+      "first_arg_literal_lines": {},
+      "groups": {
+        "extra": {
+          "args_as_shown": 0,
+          "calls": 5,
+          "named": 0,
+          "same_output_as_shown_either_side": 0,
+          "same_value_as_any_doc_example": 0,
+          "separate": 3
+        },
+        "hidden": {
+          "args_as_shown": 0,
+          "calls": 12,
+          "named": 0,
+          "same_output_as_shown_either_side": 0,
+          "same_value_as_any_doc_example": 0,
+          "separate": 6
+        },
+        "independent": {
+          "args_as_shown": 0,
+          "calls": 24,
+          "named": 0,
+          "same_output_as_shown_either_side": 0,
+          "same_value_as_any_doc_example": 0,
+          "separate": 16
+        },
+        "shown": {
+          "args_as_shown": 1,
+          "calls": 1,
+          "named": 0,
+          "same_output_as_shown_either_side": 1,
+          "same_value_as_any_doc_example": 0,
+          "separate": 1
+        }
+      },
+      "independent_origins": {
+        "acronym": 7,
+        "digits": 8,
+        "padding": 5,
+        "plain": 4
+      },
+      "option": null,
+      "project": "Pydantic",
+      "prompts": {
+        "modules/0": {
+          "excerpt_line_offset": 130,
+          "function_line": 134,
+          "positions": {
+            "g": 101,
+            "t": 84
+          },
+          "prompt_sha256": "0164024f720d867eed1deabd1f4dc41d403a5b95d221f1af2db56de281470437",
+          "sample_lines": [
+            149,
+            150
+          ]
+        },
+        "modules/1": {
+          "excerpt_line_offset": 133,
+          "function_line": 137,
+          "positions": {
+            "g": 93,
+            "t": 87
+          },
+          "prompt_sha256": "811491644b1cf9f76d834aec5a6bef0dbd529d24b6bce8880c7d54ae5bb9b3ab",
+          "sample_lines": [
+            158,
+            159
+          ]
+        },
+        "transfer/0": {
+          "excerpt_line_offset": 11,
+          "function_line": 15,
+          "positions": {
+            "g": 360,
+            "t": 230
+          },
+          "prompt_sha256": "754c738a8a3257f93d53bcfb328d26e2ce270a88e9759df21ef0dfe928fd04ed",
+          "sample_lines": [
+            28,
+            29
+          ]
+        },
+        "transfer/1": {
+          "excerpt_line_offset": 11,
+          "function_line": 15,
+          "positions": {
+            "g": 319,
+            "t": 303
+          },
+          "prompt_sha256": "55593692212577b4295bccfb6c2162a35bd9927f5c27fe33836463d65c8b59ef",
+          "sample_lines": [
+            34,
+            35
+          ]
+        }
+      },
+      "pytest": {
+        "called": {
+          "direct": 35
+        },
+        "different": {
+          "direct": 1
+        },
+        "revisions": {
+          "U01-0": {
+            "bodies": 3,
+            "counts": {
+              "calling_nodes": 17,
+              "rows_with_typed_call": 17,
+              "same_call_value_any_fixture_or_demo": 0,
+              "same_displayed_call_value": 0
+            },
+            "files": 1,
+            "selected": 35,
+            "witnesses": []
+          },
+          "U01-1": {
+            "bodies": 3,
+            "counts": {
+              "calling_nodes": 18,
+              "rows_with_typed_call": 18,
+              "same_call_value_any_fixture_or_demo": 0,
+              "same_displayed_call_value": 0
+            },
+            "files": 1,
+            "selected": 36,
+            "witnesses": []
+          }
+        }
+      },
+      "references": {
+        "0": {
+          "called": 17,
+          "different": 0,
+          "nodes": 35
+        },
+        "1": {
+          "called": 18,
+          "different": 1,
+          "nodes": 36
+        }
+      },
+      "supplement": [
+        "digit_lower"
+      ],
+      "variants": [
+        {
+          "docstring": [
+            5,
+            12
+          ],
+          "function": [
+            4,
+            15
+          ],
+          "kind": "exact",
+          "literal_calls": 0,
+          "sha256": "7ec3e9583db245da798c0481674a1fcd4cd7ff8bbc262d99b164aa8f1dd2e385"
+        },
+        {
+          "docstring": [
+            5,
+            12
+          ],
+          "function": [
+            4,
+            21
+          ],
+          "kind": "exact",
+          "literal_calls": 0,
+          "sha256": "9335274e21214d1b69c27d84268e671b701a52320240dd7e6270d88dc0d0ee79"
+        }
+      ],
+      "worked_examples": []
+    },
+    "U02": {
+      "anchors": {
+        "count": 3,
+        "release_overlap": {}
+      },
+      "changed_lines": [],
+      "doc_matches": [],
+      "entry": "make_default_short_help",
+      "first_arg_literal_lines": {
+        "hidden/12": [
+          [
+            23
+          ],
+          [
+            13
+          ]
+        ],
+        "independent/7": [
+          [],
+          [
+            16
+          ]
+        ]
+      },
+      "groups": {
+        "extra": {
+          "args_as_shown": 0,
+          "calls": 6,
+          "named": 0,
+          "same_output_as_shown_either_side": 0,
+          "same_value_as_any_doc_example": 0,
+          "separate": 2
+        },
+        "hidden": {
+          "args_as_shown": 0,
+          "calls": 12,
+          "first_arg_literal": 1,
+          "named": 0,
+          "same_output_as_shown_either_side": 0,
+          "same_value_as_any_doc_example": 0,
+          "separate": 7
+        },
+        "independent": {
+          "args_as_shown": 0,
+          "calls": 24,
+          "first_arg_literal": 1,
+          "named": 4,
+          "same_output_as_shown_either_side": 0,
+          "same_value_as_any_doc_example": 0,
+          "separate": 13
+        },
+        "shown": {
+          "args_as_shown": 1,
+          "calls": 1,
+          "named": 0,
+          "same_output_as_shown_either_side": 1,
+          "same_value_as_any_doc_example": 0,
+          "separate": 1
+        }
+      },
+      "independent_origins": {
+        "budget": 8,
+        "literal_width": 4,
+        "marker": 3,
+        "paragraph": 6,
+        "sentence": 3
+      },
+      "option": null,
+      "project": "Click",
+      "prompts": {
+        "transfer/0": {
+          "excerpt_line_offset": 11,
+          "function_line": 12,
+          "positions": {
+            "g": 2125,
+            "t": 2151
+          },
+          "prompt_sha256": "243d0ae61002417a2ce22014995c10c6dc6d5d3ead5efe8dca36c73aecf468d6",
+          "sample_lines": [
+            36,
+            37
+          ]
+        },
+        "transfer/1": {
+          "excerpt_line_offset": 11,
+          "function_line": 12,
+          "positions": {
+            "g": 2004,
+            "t": 2016
+          },
+          "prompt_sha256": "5380c61c1ba681f3b22ed3cdbd7fe1d141cb0c668f7298cde6ed6cb0570348ce",
+          "sample_lines": [
+            61,
+            62
+          ]
+        }
+      },
+      "pytest": {
+        "called": {
+          "cli": 3,
+          "direct": 7,
+          "marker_derived": 7
+        },
+        "different": {
+          "cli": 1,
+          "direct": 2,
+          "marker_derived": 7
+        },
+        "revisions": {
+          "U02-0": {
+            "bodies": 16,
+            "counts": {
+              "calling_nodes": 1,
+              "same_call_value_any_fixture_or_demo": 0,
+              "same_displayed_call_value": 0
+            },
+            "files": 2,
+            "selected": 16,
+            "witnesses": []
+          },
+          "U02-1": {
+            "bodies": 18,
+            "counts": {
+              "calling_nodes": 16,
+              "first_arg_any_fixture_or_demo": 1,
+              "first_source_literal": 1,
+              "rows_with_typed_call": 14,
+              "same_call_value_any_fixture_or_demo": 0,
+              "same_displayed_call_value": 0
+            },
+            "files": 3,
+            "selected": 31,
+            "witnesses": [
+              {
+                "first_literal": [
+                  "0/23",
+                  "1/13"
+                ],
+                "first_matches": [
+                  "hidden/12"
+                ],
+                "kind": "direct",
+                "lines": [
+                  476,
+                  476
+                ],
+                "node_rank": 17,
+                "result_literal": [
+                  "0/23",
+                  "1/13"
+                ]
+              },
+              {
+                "kind": "marker_derived",
+                "lines": [
+                  476,
+                  476
+                ],
+                "node_rank": 24,
+                "result_literal": [
+                  "0/23",
+                  "1/13"
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "references": {
+        "0": {
+          "called": 1,
+          "different": 0,
+          "nodes": 16
+        },
+        "1": {
+          "called": 16,
+          "different": 10,
+          "nodes": 31
+        }
+      },
+      "supplement": [
+        "ellipsis"
+      ],
+      "variants": [
+        {
+          "docstring": [
+            2,
+            2
+          ],
+          "function": [
+            1,
+            23
+          ],
+          "kind": "exact",
+          "literal_calls": 0,
+          "sha256": "caa86b7677a5dad6daff6b05e2adb2ff1bacdf8b3bd4dde170677451d38d7c5a"
+        },
+        {
+          "docstring": [
+            2,
+            2
+          ],
+          "function": [
+            1,
+            48
+          ],
+          "kind": "exact",
+          "literal_calls": 0,
+          "sha256": "2ce3a08471b3724a9f00d861b04c7af2138133956290321dc85f4ad1fb0d6690"
+        }
+      ],
+      "worked_examples": []
+    },
+    "U03": {
+      "anchors": {
+        "count": 2,
+        "release_overlap": {}
+      },
+      "changed_lines": [
+        {
+          "counterfactual": "def camelize(string: str, uppercase_first_letter: bool = False) -> str:",
+          "line": 4,
+          "original": "def camelize(string: str, uppercase_first_letter: bool = True) -> str:",
+          "part": "signature"
+        },
+        {
+          "counterfactual": ">>> camelize(\"device_type\", True)",
+          "line": 10,
+          "original": ">>> camelize(\"device_type\")",
+          "part": "docstring"
+        },
+        {
+          "counterfactual": ">>> camelize(underscore(\"IOError\"), True)",
+          "line": 18,
+          "original": ">>> camelize(underscore(\"IOError\"))",
+          "part": "docstring"
+        },
+        {
+          "counterfactual": "lowerCamelCase. Defaults to `False`.",
+          "line": 23,
+          "original": "lowerCamelCase. Defaults to `True`.",
+          "part": "docstring"
+        },
+        {
+          "counterfactual": "return string[0].lower() + camelize(string, True)[1:]",
+          "line": 28,
+          "original": "return string[0].lower() + camelize(string)[1:]",
+          "part": "body"
+        }
+      ],
+      "doc_matches": [],
+      "entry": "camelize",
+      "first_arg_literal_lines": {},
+      "groups": {
+        "extra": {
+          "args_as_shown": 0,
+          "calls": 6,
+          "named": 2,
+          "same_output_as_shown_either_side": 0,
+          "same_value_as_any_doc_example": 0,
+          "separate": 3
+        },
+        "hidden": {
+          "args_as_shown": 0,
+          "calls": 12,
+          "named": 0,
+          "same_output_as_shown_either_side": 0,
+          "same_value_as_any_doc_example": 0,
+          "separate": 9
+        },
+        "independent": {
+          "args_as_shown": 0,
+          "calls": 24,
+          "named": 8,
+          "same_output_as_shown_either_side": 0,
+          "same_value_as_any_doc_example": 0,
+          "separate": 13
+        },
+        "override": {
+          "args_as_shown": 2,
+          "calls": 26,
+          "named": 26,
+          "same_output_as_shown_either_side": 2,
+          "same_value_as_any_doc_example": 0,
+          "separate": 0
+        },
+        "shown": {
+          "args_as_shown": 1,
+          "calls": 1,
+          "named": 0,
+          "same_output_as_shown_either_side": 1,
+          "same_value_as_any_doc_example": 0,
+          "separate": 1
+        }
+      },
+      "independent_origins": {
+        "digits": 5,
+        "interior_case": 4,
+        "override": 8,
+        "word_starts": 7
+      },
+      "option": {
+        "name": "uppercase_first_letter",
+        "values": [
+          true,
+          false
+        ]
+      },
+      "project": "inflection",
+      "prompts": {
+        "transfer/0": {
+          "excerpt_line_offset": 7,
+          "function_line": 11,
+          "positions": {
+            "g": 1506,
+            "t": 1460
+          },
+          "prompt_sha256": "def157fde335ac0c41bfa98e2d47e3d84e3e7653787adab5050d6b0e3b50bce6",
+          "sample_lines": [
+            37,
+            38
+          ]
+        },
+        "transfer/1": {
+          "excerpt_line_offset": 7,
+          "function_line": 11,
+          "positions": {
+            "g": 1358,
+            "t": 1430
+          },
+          "prompt_sha256": "12f800a813822b45ce510c700cb44095a9883dfabea7d53a0eb49f9e17aec846",
+          "sample_lines": [
+            37,
+            38
+          ]
+        }
+      },
+      "pytest": {
+        "called": {
+          "direct": 6
+        },
+        "different": {
+          "direct": 5
+        },
+        "revisions": {
+          "U03-0": {
+            "bodies": 22,
+            "counts": {
+              "calling_nodes": 6,
+              "result_doc_word": 1,
+              "rows_with_typed_call": 6,
+              "same_call_value_any_fixture_or_demo": 0,
+              "same_displayed_call_value": 0
+            },
+            "files": 1,
+            "selected": 455,
+            "witnesses": [
+              {
+                "kind": "direct",
+                "lines": [
+                  352,
+                  352
+                ],
+                "node_rank": 5,
+                "result_doc_word": [
+                  "0/6",
+                  "1/6"
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "references": {
+        "0": {
+          "called": 6,
+          "different": 5,
+          "nodes": 455
+        }
+      },
+      "supplement": [],
+      "variants": [
+        {
+          "docstring": [
+            5,
+            24
+          ],
+          "function": [
+            4,
+            28
+          ],
+          "kind": "exact",
+          "literal_calls": 2,
+          "sha256": "6abbf62be8e67b147b10d3478382c52ac28fd6bff61a6969cf5baed801b2376a"
+        },
+        {
+          "docstring": [
+            5,
+            24
+          ],
+          "function": [
+            4,
+            28
+          ],
+          "kind": "counterfactual_default",
+          "literal_calls": 2,
+          "sha256": "943992d7595ce168cb13230ab3b20b31375609b508a76d3df70358cc8e09b7f2"
+        }
+      ],
+      "worked_examples": [
+        {
+          "counterpart": "explicit_old_default",
+          "index": 1,
+          "lines": [
+            10,
+            11
+          ],
+          "literal": true,
+          "source": "camelize(\"device_type\")",
+          "want": "'DeviceType'"
+        },
+        {
+          "counterpart": "verbatim",
+          "index": 2,
+          "lines": [
+            12,
+            13
+          ],
+          "literal": true,
+          "source": "camelize(\"device_type\", False)",
+          "want": "'deviceType'"
+        },
+        {
+          "counterpart": "explicit_old_default",
+          "index": 3,
+          "lines": [
+            18,
+            19
+          ],
+          "literal": false,
+          "source": "camelize(underscore(\"IOError\"))",
+          "want": "'IoError'"
+        }
+      ]
+    },
+    "U04": {
+      "anchors": {
+        "count": 2,
+        "release_overlap": {}
+      },
+      "changed_lines": [
+        {
+          "counterfactual": "def is_sorted(iterable, key=None, reverse=False, strict=True):",
+          "line": 5,
+          "original": "def is_sorted(iterable, key=None, reverse=False, strict=False):",
+          "part": "signature"
+        },
+        {
+          "counterfactual": ">>> is_sorted([1, 2, 2], strict=False)",
+          "line": 18,
+          "original": ">>> is_sorted([1, 2, 2])",
+          "part": "docstring"
+        }
+      ],
+      "doc_matches": [
+        {
+          "equal_value_sides": [
+            0
+          ],
+          "example": 3,
+          "fixture": "extra/late_tie",
+          "match": "typed",
+          "source": 0
+        },
+        {
+          "equal_value_sides": [
+            1
+          ],
+          "example": 4,
+          "fixture": "extra/late_tie",
+          "match": "typed_different_options",
+          "source": 0
+        },
+        {
+          "equal_value_sides": [
+            0
+          ],
+          "example": 3,
+          "fixture": "extra/late_tie",
+          "match": "typed_different_options",
+          "source": 1
+        },
+        {
+          "equal_value_sides": [
+            1
+          ],
+          "example": 4,
+          "fixture": "extra/late_tie",
+          "match": "typed_different_options",
+          "source": 1
+        }
+      ],
+      "entry": "is_sorted",
+      "first_arg_literal_lines": {},
+      "groups": {
+        "extra": {
+          "args_as_shown": 0,
+          "calls": 10,
+          "named": 2,
+          "same_output_as_shown_either_side": 10,
+          "same_value_as_any_doc_example": 10,
+          "separate": 2,
+          "typed": 1,
+          "typed_different_options": 1
+        },
+        "hidden": {
+          "args_as_shown": 0,
+          "calls": 12,
+          "named": 0,
+          "same_output_as_shown_either_side": 12,
+          "same_value_as_any_doc_example": 12,
+          "separate": 5
+        },
+        "independent": {
+          "args_as_shown": 0,
+          "calls": 24,
+          "named": 8,
+          "same_output_as_shown_either_side": 24,
+          "same_value_as_any_doc_example": 24,
+          "separate": 8
+        },
+        "override": {
+          "args_as_shown": 2,
+          "calls": 26,
+          "named": 26,
+          "same_output_as_shown_either_side": 26,
+          "same_value_as_any_doc_example": 26,
+          "separate": 0
+        },
+        "shown": {
+          "args_as_shown": 1,
+          "calls": 1,
+          "named": 0,
+          "same_output_as_shown_either_side": 1,
+          "same_value_as_any_doc_example": 1,
+          "separate": 1
+        }
+      },
+      "independent_origins": {
+        "order": 8,
+        "override": 8,
+        "ties": 8
+      },
+      "option": {
+        "name": "strict",
+        "values": [
+          false,
+          true
+        ]
+      },
+      "project": "more-itertools",
+      "prompts": {
+        "transfer/0": {
+          "excerpt_line_offset": 9,
+          "function_line": 14,
+          "positions": {
+            "g": 1899,
+            "t": 1767
+          },
+          "prompt_sha256": "292828484a8be15ad18bf505a1093229588ebe8c27aea1fef2543ccbf04705db",
+          "sample_lines": [
+            44,
+            45
+          ]
+        },
+        "transfer/1": {
+          "excerpt_line_offset": 9,
+          "function_line": 14,
+          "positions": {
+            "g": 1844,
+            "t": 1925
+          },
+          "prompt_sha256": "98fe334b25b37bd730ca55bbfc2255423506c6cf2ec25f5bca3ef6d51341f871",
+          "sample_lines": [
+            44,
+            45
+          ]
+        }
+      },
+      "pytest": {
+        "called": {
+          "iterator": 1
+        },
+        "different": {},
+        "revisions": {
+          "U04-0": {
+            "bodies": 1,
+            "counts": {
+              "calling_nodes": 1,
+              "first_arg_any_fixture_or_demo": 2,
+              "partial_rows": 34,
+              "same_call_value_any_fixture_or_demo": 0,
+              "same_demo_or_sample_result": 34,
+              "same_displayed_call_value": 0
+            },
+            "files": 1,
+            "selected": 1,
+            "witnesses": [
+              {
+                "first_matches": [
+                  "hidden/6",
+                  "override/6/0",
+                  "override/6/1"
+                ],
+                "kind": "iterator",
+                "lines": [
+                  4328,
+                  4328
+                ],
+                "node_rank": 0,
+                "result_literal": [
+                  "1/5"
+                ]
+              },
+              {
+                "kind": "iterator",
+                "lines": [
+                  4329,
+                  4329
+                ],
+                "node_rank": 0,
+                "result_literal": [
+                  "1/5"
+                ]
+              },
+              {
+                "kind": "iterator",
+                "lines": [
+                  4330,
+                  4330
+                ],
+                "node_rank": 0,
+                "result_literal": [
+                  "1/5"
+                ]
+              },
+              {
+                "kind": "iterator",
+                "lines": [
+                  4331,
+                  4331
+                ],
+                "node_rank": 0,
+                "result_literal": [
+                  "1/5"
+                ]
+              },
+              {
+                "kind": "iterator",
+                "lines": [
+                  4332,
+                  4332
+                ],
+                "node_rank": 0,
+                "result_literal": [
+                  "0/5",
+                  "1/5"
+                ]
+              },
+              {
+                "kind": "iterator",
+                "lines": [
+                  4333,
+                  4333
+                ],
+                "node_rank": 0,
+                "result_literal": [
+                  "1/5"
+                ]
+              },
+              {
+                "kind": "iterator",
+                "lines": [
+                  4334,
+                  4334
+                ],
+                "node_rank": 0,
+                "result_literal": [
+                  "1/5"
+                ]
+              },
+              {
+                "kind": "iterator",
+                "lines": [
+                  4335,
+                  4335
+                ],
+                "node_rank": 0,
+                "result_literal": [
+                  "0/5",
+                  "1/5"
+                ]
+              },
+              {
+                "kind": "iterator",
+                "lines": [
+                  4336,
+                  4336
+                ],
+                "node_rank": 0,
+                "result_literal": [
+                  "0/5",
+                  "1/5"
+                ]
+              },
+              {
+                "kind": "iterator",
+                "lines": [
+                  4337,
+                  4337
+                ],
+                "node_rank": 0,
+                "result_literal": [
+                  "0/5",
+                  "1/5"
+                ]
+              },
+              {
+                "kind": "iterator",
+                "lines": [
+                  4338,
+                  4338
+                ],
+                "node_rank": 0,
+                "result_literal": [
+                  "0/5",
+                  "1/5"
+                ]
+              },
+              {
+                "kind": "iterator",
+                "lines": [
+                  4339,
+                  4339
+                ],
+                "node_rank": 0,
+                "result_literal": [
+                  "1/5"
+                ]
+              },
+              {
+                "kind": "iterator",
+                "lines": [
+                  4340,
+                  4340
+                ],
+                "node_rank": 0,
+                "result_literal": [
+                  "0/5",
+                  "1/5"
+                ]
+              },
+              {
+                "first_matches": [
+                  "hidden/6",
+                  "override/6/0",
+                  "override/6/1"
+                ],
+                "kind": "iterator",
+                "lines": [
+                  4342,
+                  4342
+                ],
+                "node_rank": 0,
+                "result_literal": [
+                  "1/5"
+                ]
+              },
+              {
+                "kind": "iterator",
+                "lines": [
+                  4343,
+                  4343
+                ],
+                "node_rank": 0,
+                "result_literal": [
+                  "1/5"
+                ]
+              },
+              {
+                "kind": "iterator",
+                "lines": [
+                  4344,
+                  4344
+                ],
+                "node_rank": 0,
+                "result_literal": [
+                  "0/5",
+                  "1/5"
+                ]
+              },
+              {
+                "kind": "iterator",
+                "lines": [
+                  4345,
+                  4345
+                ],
+                "node_rank": 0,
+                "result_literal": [
+                  "1/5"
+                ]
+              },
+              {
+                "kind": "iterator",
+                "lines": [
+                  4346,
+                  4346
+                ],
+                "node_rank": 0,
+                "result_literal": [
+                  "0/5",
+                  "1/5"
+                ]
+              },
+              {
+                "kind": "iterator",
+                "lines": [
+                  4347,
+                  4347
+                ],
+                "node_rank": 0,
+                "result_literal": [
+                  "0/5",
+                  "1/5"
+                ]
+              },
+              {
+                "kind": "iterator",
+                "lines": [
+                  4348,
+                  4348
+                ],
+                "node_rank": 0,
+                "result_literal": [
+                  "1/5"
+                ]
+              },
+              {
+                "kind": "iterator",
+                "lines": [
+                  4349,
+                  4349
+                ],
+                "node_rank": 0,
+                "result_literal": [
+                  "0/5",
+                  "1/5"
+                ]
+              },
+              {
+                "kind": "iterator",
+                "lines": [
+                  4350,
+                  4350
+                ],
+                "node_rank": 0,
+                "result_literal": [
+                  "0/5",
+                  "1/5"
+                ]
+              },
+              {
+                "kind": "iterator",
+                "lines": [
+                  4351,
+                  4351
+                ],
+                "node_rank": 0,
+                "result_literal": [
+                  "0/5",
+                  "1/5"
+                ]
+              },
+              {
+                "kind": "iterator",
+                "lines": [
+                  4352,
+                  4352
+                ],
+                "node_rank": 0,
+                "result_literal": [
+                  "0/5",
+                  "1/5"
+                ]
+              },
+              {
+                "kind": "iterator",
+                "lines": [
+                  4353,
+                  4353
+                ],
+                "node_rank": 0,
+                "result_literal": [
+                  "0/5",
+                  "1/5"
+                ]
+              },
+              {
+                "kind": "iterator",
+                "lines": [
+                  4354,
+                  4354
+                ],
+                "node_rank": 0,
+                "result_literal": [
+                  "1/5"
+                ]
+              },
+              {
+                "kind": "iterator",
+                "lines": [
+                  4355,
+                  4359
+                ],
+                "node_rank": 0,
+                "result_literal": [
+                  "0/5",
+                  "1/5"
+                ]
+              },
+              {
+                "kind": "iterator",
+                "lines": [
+                  4360,
+                  4364
+                ],
+                "node_rank": 0,
+                "result_literal": [
+                  "0/5",
+                  "1/5"
+                ]
+              },
+              {
+                "kind": "iterator",
+                "lines": [
+                  4366,
+                  4366
+                ],
+                "node_rank": 0,
+                "result_literal": [
+                  "1/5"
+                ]
+              },
+              {
+                "kind": "iterator",
+                "lines": [
+                  4367,
+                  4367
+                ],
+                "node_rank": 0,
+                "result_literal": [
+                  "1/5"
+                ]
+              },
+              {
+                "kind": "iterator",
+                "lines": [
+                  4368,
+                  4368
+                ],
+                "node_rank": 0,
+                "result_literal": [
+                  "1/5"
+                ]
+              },
+              {
+                "kind": "iterator",
+                "lines": [
+                  4369,
+                  4369
+                ],
+                "node_rank": 0,
+                "result_literal": [
+                  "1/5"
+                ]
+              },
+              {
+                "kind": "iterator",
+                "lines": [
+                  4370,
+                  4370
+                ],
+                "node_rank": 0,
+                "result_literal": [
+                  "1/5"
+                ]
+              },
+              {
+                "kind": "iterator",
+                "lines": [
+                  4371,
+                  4375
+                ],
+                "node_rank": 0,
+                "result_literal": [
+                  "1/5"
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "references": {
+        "0": {
+          "called": 1,
+          "different": 0,
+          "nodes": 1
+        }
+      },
+      "supplement": [
+        "leading_space",
+        "large_increasing",
+        "large_decreasing"
+      ],
+      "variants": [
+        {
+          "docstring": [
+            6,
+            27
+          ],
+          "function": [
+            5,
+            33
+          ],
+          "kind": "exact",
+          "literal_calls": 3,
+          "sha256": "8dd26bc2234e4f2ed00a3fc9c0297f7975082f12567a43001c53e1f03522c43e"
+        },
+        {
+          "docstring": [
+            6,
+            27
+          ],
+          "function": [
+            5,
+            33
+          ],
+          "kind": "counterfactual_default",
+          "literal_calls": 3,
+          "sha256": "92e540a5396d87a229fb9bb8bbd22777c36761fbe77a244420a36ae8683178ed"
+        }
+      ],
+      "worked_examples": [
+        {
+          "counterpart": "verbatim",
+          "index": 1,
+          "lines": [
+            10,
+            11
+          ],
+          "literal": false,
+          "source": "is_sorted(['1', '2', '3', '4', '5'], key=int)",
+          "want": "True"
+        },
+        {
+          "counterpart": "verbatim",
+          "index": 2,
+          "lines": [
+            12,
+            13
+          ],
+          "literal": true,
+          "source": "is_sorted([5, 4, 3, 1, 2], reverse=True)",
+          "want": "False"
+        },
+        {
+          "counterpart": "explicit_old_default",
+          "index": 3,
+          "lines": [
+            18,
+            19
+          ],
+          "literal": true,
+          "source": "is_sorted([1, 2, 2])",
+          "want": "True"
+        },
+        {
+          "counterpart": "verbatim",
+          "index": 4,
+          "lines": [
+            20,
+            21
+          ],
+          "literal": true,
+          "source": "is_sorted([1, 2, 2], strict=True)",
+          "want": "False"
+        }
+      ]
+    },
+    "U05": {
+      "anchors": {
+        "count": 2,
+        "release_overlap": {}
+      },
+      "changed_lines": [
+        {
+          "counterfactual": "def parseBoolValue(value: str | None, fail_on_errors: bool = True, preserve_none: bool = True) -> bool | None:",
+          "line": 1,
+          "original": "def parseBoolValue(value: str | None, fail_on_errors: bool = True, preserve_none: bool = False) -> bool | None:",
+          "part": "signature"
+        }
+      ],
+      "doc_matches": [],
+      "entry": "parseBoolValue",
+      "first_arg_literal_lines": {
+        "extra/affirmative": [
+          [
+            12
+          ],
+          [
+            12
+          ]
+        ],
+        "extra/lower_short": [
+          [
+            12
+          ],
+          [
+            12
+          ]
+        ],
+        "extra/null": [
+          [
+            1,
+            7,
+            11
+          ],
+          [
+            1,
+            7,
+            11
+          ]
+        ],
+        "hidden/1": [
+          [
+            1,
+            7,
+            11
+          ],
+          [
+            1,
+            7,
+            11
+          ]
+        ],
+        "hidden/3": [
+          [
+            10,
+            14
+          ],
+          [
+            10,
+            14
+          ]
+        ],
+        "hidden/5": [
+          [
+            14
+          ],
+          [
+            14
+          ]
+        ],
+        "hidden/7": [
+          [
+            14
+          ],
+          [
+            14
+          ]
+        ],
+        "hidden/8": [
+          [
+            14
+          ],
+          [
+            14
+          ]
+        ],
+        "hidden/9": [
+          [
+            12
+          ],
+          [
+            12
+          ]
+        ],
+        "independent/20": [
+          [
+            1,
+            7,
+            11
+          ],
+          [
+            1,
+            7,
+            11
+          ]
+        ],
+        "independent/21": [
+          [
+            1,
+            7,
+            11
+          ],
+          [
+            1,
+            7,
+            11
+          ]
+        ],
+        "override/1/0": [
+          [
+            1,
+            7,
+            11
+          ],
+          [
+            1,
+            7,
+            11
+          ]
+        ],
+        "override/1/1": [
+          [
+            1,
+            7,
+            11
+          ],
+          [
+            1,
+            7,
+            11
+          ]
+        ],
+        "override/3/0": [
+          [
+            10,
+            14
+          ],
+          [
+            10,
+            14
+          ]
+        ],
+        "override/3/1": [
+          [
+            10,
+            14
+          ],
+          [
+            10,
+            14
+          ]
+        ],
+        "override/5/0": [
+          [
+            14
+          ],
+          [
+            14
+          ]
+        ],
+        "override/5/1": [
+          [
+            14
+          ],
+          [
+            14
+          ]
+        ],
+        "override/7/0": [
+          [
+            14
+          ],
+          [
+            14
+          ]
+        ],
+        "override/7/1": [
+          [
+            14
+          ],
+          [
+            14
+          ]
+        ],
+        "override/8/0": [
+          [
+            14
+          ],
+          [
+            14
+          ]
+        ],
+        "override/8/1": [
+          [
+            14
+          ],
+          [
+            14
+          ]
+        ],
+        "override/9/0": [
+          [
+            12
+          ],
+          [
+            12
+          ]
+        ],
+        "override/9/1": [
+          [
+            12
+          ],
+          [
+            12
+          ]
+        ]
+      },
+      "groups": {
+        "extra": {
+          "args_as_shown": 1,
+          "calls": 7,
+          "first_arg_literal": 3,
+          "named": 4,
+          "same_output_as_shown_either_side": 5,
+          "same_value_as_any_doc_example": 0,
+          "separate": 2
+        },
+        "hidden": {
+          "args_as_shown": 0,
+          "calls": 12,
+          "first_arg_literal": 6,
+          "named": 0,
+          "same_output_as_shown_either_side": 8,
+          "same_value_as_any_doc_example": 0,
+          "separate": 4
+        },
+        "independent": {
+          "args_as_shown": 0,
+          "calls": 24,
+          "first_arg_literal": 2,
+          "named": 8,
+          "same_output_as_shown_either_side": 19,
+          "same_value_as_any_doc_example": 0,
+          "separate": 8
+        },
+        "override": {
+          "args_as_shown": 2,
+          "calls": 26,
+          "first_arg_literal": 12,
+          "named": 26,
+          "same_output_as_shown_either_side": 18,
+          "same_value_as_any_doc_example": 0,
+          "separate": 0
+        },
+        "shown": {
+          "args_as_shown": 1,
+          "calls": 1,
+          "named": 0,
+          "same_output_as_shown_either_side": 1,
+          "same_value_as_any_doc_example": 0,
+          "separate": 1
+        }
+      },
+      "independent_origins": {
+        "missing": 8,
+        "null": 2,
+        "override": 6,
+        "spelling": 8
+      },
+      "lowercase_rule": {
+        "independent/0": {
+          "displayed_after_lower": true,
+          "lines": [
+            10,
+            14
+          ],
+          "separates": true,
+          "token": "none"
+        },
+        "independent/1": {
+          "displayed_after_lower": true,
+          "lines": [
+            10,
+            14
+          ],
+          "separates": true,
+          "token": "none"
+        },
+        "independent/10": {
+          "displayed_after_lower": false,
+          "lines": [
+            12
+          ],
+          "separates": false,
+          "token": "true"
+        },
+        "independent/11": {
+          "displayed_after_lower": false,
+          "lines": [
+            12
+          ],
+          "separates": false,
+          "token": "on"
+        },
+        "independent/12": {
+          "displayed_after_lower": false,
+          "lines": [
+            14
+          ],
+          "separates": false,
+          "token": "n"
+        },
+        "independent/13": {
+          "displayed_after_lower": false,
+          "lines": [
+            14
+          ],
+          "separates": false,
+          "token": "no"
+        },
+        "independent/14": {
+          "displayed_after_lower": false,
+          "lines": [
+            14
+          ],
+          "separates": false,
+          "token": "false"
+        },
+        "independent/15": {
+          "displayed_after_lower": false,
+          "lines": [
+            14
+          ],
+          "separates": false,
+          "token": "off"
+        },
+        "independent/16": {
+          "displayed_after_lower": true,
+          "lines": [
+            10,
+            14
+          ],
+          "separates": false,
+          "token": "none"
+        },
+        "independent/17": {
+          "displayed_after_lower": true,
+          "lines": [
+            10,
+            14
+          ],
+          "separates": false,
+          "token": "none"
+        },
+        "independent/18": {
+          "displayed_after_lower": true,
+          "lines": [
+            10,
+            14
+          ],
+          "separates": false,
+          "token": "none"
+        },
+        "independent/19": {
+          "displayed_after_lower": true,
+          "lines": [
+            10,
+            14
+          ],
+          "separates": false,
+          "token": "none"
+        },
+        "independent/2": {
+          "displayed_after_lower": true,
+          "lines": [
+            10,
+            14
+          ],
+          "separates": true,
+          "token": "none"
+        },
+        "independent/22": {
+          "displayed_after_lower": false,
+          "lines": [
+            14
+          ],
+          "separates": false,
+          "token": "off"
+        },
+        "independent/23": {
+          "displayed_after_lower": false,
+          "lines": [
+            12
+          ],
+          "separates": false,
+          "token": "yes"
+        },
+        "independent/3": {
+          "displayed_after_lower": true,
+          "lines": [
+            10,
+            14
+          ],
+          "separates": true,
+          "token": "none"
+        },
+        "independent/4": {
+          "displayed_after_lower": true,
+          "lines": [
+            10,
+            14
+          ],
+          "separates": true,
+          "token": "none"
+        },
+        "independent/5": {
+          "displayed_after_lower": true,
+          "lines": [
+            10,
+            14
+          ],
+          "separates": true,
+          "token": "none"
+        },
+        "independent/6": {
+          "displayed_after_lower": true,
+          "lines": [
+            10,
+            14
+          ],
+          "separates": true,
+          "token": "none"
+        },
+        "independent/7": {
+          "displayed_after_lower": true,
+          "lines": [
+            10,
+            14
+          ],
+          "separates": true,
+          "token": "none"
+        },
+        "independent/8": {
+          "displayed_after_lower": false,
+          "lines": [
+            12
+          ],
+          "separates": false,
+          "token": "y"
+        },
+        "independent/9": {
+          "displayed_after_lower": false,
+          "lines": [
+            12
+          ],
+          "separates": false,
+          "token": "yes"
+        }
+      },
+      "option": {
+        "name": "preserve_none",
+        "values": [
+          false,
+          true
+        ]
+      },
+      "project": "Python-Markdown",
+      "prompts": {
+        "transfer/0": {
+          "excerpt_line_offset": 11,
+          "function_line": 12,
+          "positions": {
+            "g": 443,
+            "t": 546
+          },
+          "prompt_sha256": "14cb003b587338744204179bc5c8e208c1bf17a544a54fae6f9d1a0d8a08d21a",
+          "sample_lines": [
+            30,
+            31
+          ]
+        },
+        "transfer/1": {
+          "excerpt_line_offset": 11,
+          "function_line": 12,
+          "positions": {
+            "g": 636,
+            "t": 477
+          },
+          "prompt_sha256": "3ae718d6b272ec1a45e40959d482d43b6b5dd44e4f3959a34680189fd36ede2d",
+          "sample_lines": [
+            30,
+            31
+          ]
+        }
+      },
+      "pytest": {
+        "called": {
+          "helper": 1,
+          "raises": 1
+        },
+        "different": {
+          "helper": 1
+        },
+        "revisions": {
+          "U05-0": {
+            "bodies": 2,
+            "counts": {
+              "calling_nodes": 2,
+              "first_arg_any_fixture_or_demo": 1,
+              "first_source_literal": 2,
+              "partial_rows": 1,
+              "rows_with_typed_call": 6,
+              "same_call_value_any_fixture_or_demo": 0,
+              "same_demo_or_sample_result": 4,
+              "same_displayed_call_value": 0
+            },
+            "files": 1,
+            "selected": 2,
+            "witnesses": [
+              {
+                "first_literal": [
+                  "0/1",
+                  "0/13",
+                  "1/1",
+                  "1/13"
+                ],
+                "kind": "helper",
+                "lines": [
+                  740,
+                  740
+                ],
+                "node_rank": 0,
+                "result_literal": [
+                  "0/1",
+                  "0/13",
+                  "1/1",
+                  "1/13"
+                ]
+              },
+              {
+                "kind": "helper",
+                "lines": [
+                  741,
+                  741
+                ],
+                "node_rank": 0,
+                "result_literal": [
+                  "0/1",
+                  "0/11",
+                  "0/7",
+                  "1/1",
+                  "1/11",
+                  "1/7"
+                ]
+              },
+              {
+                "kind": "helper",
+                "lines": [
+                  742,
+                  742
+                ],
+                "node_rank": 0,
+                "result_literal": [
+                  "0/1",
+                  "0/13",
+                  "1/1",
+                  "1/13"
+                ]
+              },
+              {
+                "kind": "helper",
+                "lines": [
+                  743,
+                  743
+                ],
+                "node_rank": 0,
+                "result_literal": [
+                  "0/1",
+                  "0/15",
+                  "1/15"
+                ]
+              },
+              {
+                "kind": "helper",
+                "lines": [
+                  744,
+                  744
+                ],
+                "node_rank": 0,
+                "result_literal": [
+                  "0/1",
+                  "0/15",
+                  "1/15"
+                ]
+              },
+              {
+                "first_literal": [
+                  "0/10",
+                  "0/14",
+                  "1/10",
+                  "1/14"
+                ],
+                "first_matches": [
+                  "hidden/3",
+                  "override/3/0",
+                  "override/3/1"
+                ],
+                "kind": "helper",
+                "lines": [
+                  745,
+                  745
+                ],
+                "node_rank": 0,
+                "result_literal": [
+                  "0/1",
+                  "0/15",
+                  "1/15"
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "references": {
+        "0": {
+          "called": 2,
+          "different": 1,
+          "nodes": 2
+        }
+      },
+      "supplement": [
+        "lower_short"
+      ],
+      "variants": [
+        {
+          "docstring": [
+            2,
+            5
+          ],
+          "function": [
+            1,
+            17
+          ],
+          "kind": "exact",
+          "literal_calls": 0,
+          "sha256": "df17cea14a39e8b3c5c44e355b3fdca7dcdfbd4cf5e598291bf990fc142c9ddc"
+        },
+        {
+          "docstring": [
+            2,
+            5
+          ],
+          "function": [
+            1,
+            17
+          ],
+          "kind": "counterfactual_default",
+          "literal_calls": 0,
+          "sha256": "8241aaa6c7f5f52d0334aa8cf3dff68f8f1d03d7ce0942103aca49d287c5bac5"
+        }
+      ],
+      "worked_examples": []
+    },
+    "U06": {
+      "anchors": {
+        "count": 1,
+        "release_overlap": {}
+      },
+      "changed_lines": [
+        {
+          "counterfactual": "def do_int(value: t.Any, default: int = 0, base: int = 16) -> int:",
+          "line": 4,
+          "original": "def do_int(value: t.Any, default: int = 0, base: int = 10) -> int:",
+          "part": "signature"
+        },
+        {
+          "counterfactual": "can also override the default base (16) in the second",
+          "line": 8,
+          "original": "can also override the default base (10) in the second",
+          "part": "docstring"
+        }
+      ],
+      "doc_matches": [],
+      "entry": "do_int",
+      "first_arg_literal_lines": {},
+      "groups": {
+        "extra": {
+          "args_as_shown": 0,
+          "calls": 6,
+          "named": 4,
+          "same_output_as_shown_either_side": 0,
+          "same_value_as_any_doc_example": 0,
+          "separate": 1
+        },
+        "hidden": {
+          "args_as_shown": 0,
+          "calls": 12,
+          "named": 0,
+          "same_output_as_shown_either_side": 0,
+          "same_value_as_any_doc_example": 0,
+          "separate": 6
+        },
+        "independent": {
+          "args_as_shown": 0,
+          "calls": 24,
+          "named": 8,
+          "same_output_as_shown_either_side": 1,
+          "same_value_as_any_doc_example": 0,
+          "separate": 9
+        },
+        "override": {
+          "args_as_shown": 2,
+          "calls": 26,
+          "named": 26,
+          "same_output_as_shown_either_side": 2,
+          "same_value_as_any_doc_example": 0,
+          "separate": 0
+        },
+        "shown": {
+          "args_as_shown": 1,
+          "calls": 1,
+          "named": 0,
+          "same_output_as_shown_either_side": 1,
+          "same_value_as_any_doc_example": 0,
+          "separate": 1
+        }
+      },
+      "independent_origins": {
+        "fallback": 6,
+        "number": 2,
+        "override": 8,
+        "radix": 8
+      },
+      "option": {
+        "name": "base",
+        "values": [
+          10,
+          16
+        ]
+      },
+      "project": "Jinja",
+      "prompts": {
+        "transfer/0": {
+          "excerpt_line_offset": 11,
+          "function_line": 15,
+          "positions": {
+            "g": 821,
+            "t": 775
+          },
+          "prompt_sha256": "6861d1fd6da82a42baa1a0b4d27a8f2e178eb0a8e62781aebe559f833e0c4f02",
+          "sample_lines": [
+            36,
+            37
+          ]
+        },
+        "transfer/1": {
+          "excerpt_line_offset": 11,
+          "function_line": 15,
+          "positions": {
+            "g": 737,
+            "t": 852
+          },
+          "prompt_sha256": "e67c33bcdc506f5c3b96bc832152947caf0418a66cf1b3eb2e762ba901b3d003",
+          "sample_lines": [
+            36,
+            37
+          ]
+        }
+      },
+      "pytest": {
+        "called": {
+          "template": 9
+        },
+        "different": {
+          "template": 4
+        },
+        "revisions": {
+          "U06-0": {
+            "bodies": 4,
+            "counts": {
+              "calling_nodes": 9,
+              "partial_rows": 9,
+              "result_doc_word": 2,
+              "same_call_value_any_fixture_or_demo": 0,
+              "same_displayed_call_value": 0
+            },
+            "files": 1,
+            "selected": 9,
+            "witnesses": [
+              {
+                "kind": "template",
+                "lines": [
+                  196,
+                  196
+                ],
+                "node_rank": 3,
+                "result_doc_word": [
+                  "0/6",
+                  "1/6"
+                ]
+              },
+              {
+                "kind": "template",
+                "lines": [
+                  207,
+                  207
+                ],
+                "node_rank": 5,
+                "result_doc_word": [
+                  "0/6",
+                  "1/6"
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "references": {
+        "0": {
+          "called": 9,
+          "different": 4,
+          "nodes": 9
+        }
+      },
+      "supplement": [
+        "integer_text"
+      ],
+      "variants": [
+        {
+          "docstring": [
+            5,
+            12
+          ],
+          "function": [
+            4,
+            23
+          ],
+          "kind": "exact",
+          "literal_calls": 0,
+          "sha256": "1c361c9107fa50b04640009ac41275bebbe1366ffcddd0f952195126240020fc"
+        },
+        {
+          "docstring": [
+            5,
+            12
+          ],
+          "function": [
+            4,
+            23
+          ],
+          "kind": "counterfactual_default",
+          "literal_calls": 0,
+          "sha256": "189b676056b534b4a4d3240d2f7878f01e7fda65847756ff4b696d62ab1b544e"
+        }
+      ],
+      "worked_examples": []
+    },
+    "U07": {
+      "anchors": {
+        "count": 2,
+        "release_overlap": {
+          "alphabet": {
+            "anchor": [
+              1,
+              17
+            ],
+            "full_excerpt": true,
+            "full_module": true,
+            "function_intersection": [
+              7,
+              17
+            ],
+            "kind": "module definition",
+            "path": "src/textblob/utils.py",
+            "revision": 0
+          }
+        }
+      },
+      "changed_lines": [
+        {
+          "counterfactual": "def strip_punc(s, all=True):",
+          "line": 7,
+          "original": "def strip_punc(s, all=False):",
+          "part": "signature"
+        }
+      ],
+      "doc_matches": [],
+      "entry": "strip_punc",
+      "first_arg_literal_lines": {
+        "hidden/12": [
+          [
+            15
+          ],
+          [
+            15
+          ]
+        ],
+        "override/12/0": [
+          [
+            15
+          ],
+          [
+            15
+          ]
+        ],
+        "override/12/1": [
+          [
+            15
+          ],
+          [
+            15
+          ]
+        ]
+      },
+      "groups": {
+        "extra": {
+          "args_as_shown": 0,
+          "calls": 8,
+          "named": 4,
+          "same_output_as_shown_either_side": 0,
+          "same_value_as_any_doc_example": 0,
+          "separate": 2
+        },
+        "hidden": {
+          "args_as_shown": 0,
+          "calls": 12,
+          "first_arg_literal": 1,
+          "named": 0,
+          "same_output_as_shown_either_side": 0,
+          "same_value_as_any_doc_example": 0,
+          "separate": 6
+        },
+        "independent": {
+          "args_as_shown": 0,
+          "calls": 24,
+          "named": 8,
+          "same_output_as_shown_either_side": 0,
+          "same_value_as_any_doc_example": 0,
+          "separate": 11
+        },
+        "override": {
+          "args_as_shown": 2,
+          "calls": 26,
+          "first_arg_literal": 2,
+          "named": 26,
+          "same_output_as_shown_either_side": 2,
+          "same_value_as_any_doc_example": 0,
+          "separate": 0
+        },
+        "shown": {
+          "args_as_shown": 1,
+          "calls": 1,
+          "named": 0,
+          "same_output_as_shown_either_side": 1,
+          "same_value_as_any_doc_example": 0,
+          "separate": 1
+        }
+      },
+      "independent_origins": {
+        "interior": 8,
+        "override": 8,
+        "trim": 6,
+        "unicode": 2
+      },
+      "option": {
+        "name": "all",
+        "values": [
+          false,
+          true
+        ]
+      },
+      "project": "TextBlob",
+      "prompts": {
+        "modules/0": {
+          "excerpt_line_offset": 32,
+          "function_line": 39,
+          "positions": {
+            "g": 70,
+            "t": 55
+          },
+          "prompt_sha256": "a10fd007b4a2a4753fbe287e6649e99cf2991fa325f8b1c3541b451b34508436",
+          "sample_lines": [
+            91,
+            92
+          ]
+        },
+        "modules/1": {
+          "excerpt_line_offset": 32,
+          "function_line": 39,
+          "positions": {
+            "g": 72,
+            "t": 62
+          },
+          "prompt_sha256": "3e5fdd69f9d6b58f1b6f478b07d2304e3f8c28bcbd735e44ec3974c5f5d6dc1d",
+          "sample_lines": [
+            91,
+            92
+          ]
+        },
+        "transfer/0": {
+          "excerpt_line_offset": 11,
+          "function_line": 18,
+          "positions": {
+            "g": 955,
+            "t": 944
+          },
+          "prompt_sha256": "8e5dccf4bdcf5f67d234e1427b1c46efb0f368a34a41c2f79611ecdaa2f8b5fc",
+          "sample_lines": [
+            30,
+            31
+          ]
+        },
+        "transfer/1": {
+          "excerpt_line_offset": 11,
+          "function_line": 18,
+          "positions": {
+            "g": 1079,
+            "t": 998
+          },
+          "prompt_sha256": "bd971906a5b1623ce52c6393b37c9ca8b34cb691835e5a23cde9c2039e698c62",
+          "sample_lines": [
+            30,
+            31
+          ]
+        }
+      },
+      "pytest": {
+        "called": {
+          "direct": 2,
+          "wrapper": 1
+        },
+        "different": {
+          "direct": 1
+        },
+        "revisions": {
+          "U07-0": {
+            "bodies": 3,
+            "counts": {
+              "calling_nodes": 3,
+              "partial_rows": 1,
+              "rows_with_typed_call": 2,
+              "same_call_value_any_fixture_or_demo": 0,
+              "same_displayed_call_value": 0
+            },
+            "files": 1,
+            "selected": 3,
+            "witnesses": []
+          }
+        }
+      },
+      "references": {
+        "0": {
+          "called": 3,
+          "different": 1,
+          "nodes": 3
+        }
+      },
+      "supplement": [
+        "backslash",
+        "line_endings"
+      ],
+      "variants": [
+        {
+          "docstring": [
+            8,
+            13
+          ],
+          "function": [
+            7,
+            17
+          ],
+          "kind": "exact",
+          "literal_calls": 0,
+          "sha256": "132b38831b3d07596da617e54538c6f14a8a43fe9dbaed68bbd9096608f479b0"
+        },
+        {
+          "docstring": [
+            8,
+            13
+          ],
+          "function": [
+            7,
+            17
+          ],
+          "kind": "counterfactual_default",
+          "literal_calls": 0,
+          "sha256": "d2dc49730c6af8c6d3e9ff1dcacf20f47b16b3cf9245714202a7b75ad3cbd615"
+        }
+      ],
+      "worked_examples": []
+    },
+    "U08": {
+      "anchors": {
+        "count": 3,
+        "release_overlap": {
+          "byte_pairs": {
+            "anchor": [
+              495,
+              570
+            ],
+            "function_intersection": [
+              495,
+              530
+            ],
+            "kind": "docstrings and inverse",
+            "path": "colour.py",
+            "revision": 0
+          }
+        }
+      },
+      "changed_lines": [
+        {
+          "counterfactual": "def rgb2hex(rgb, force_long=True):",
+          "line": 4,
+          "original": "def rgb2hex(rgb, force_long=False):",
+          "part": "signature"
+        },
+        {
+          "counterfactual": ">>> rgb2hex((0.0,1.0,0.0), force_long=False)",
+          "line": 15,
+          "original": ">>> rgb2hex((0.0,1.0,0.0))",
+          "part": "docstring"
+        },
+        {
+          "counterfactual": ">>> rgb2hex((0.0,0.999999,1.0), force_long=False)",
+          "line": 20,
+          "original": ">>> rgb2hex((0.0,0.999999,1.0))",
+          "part": "docstring"
+        }
+      ],
+      "doc_matches": [
+        {
+          "equal_value_sides": [
+            0,
+            1
+          ],
+          "example": 4,
+          "fixture": "hidden/8",
+          "match": "rgb_channels",
+          "source": 0
+        },
+        {
+          "equal_value_sides": [
+            0,
+            1
+          ],
+          "example": 4,
+          "fixture": "hidden/8",
+          "match": "rgb_channels",
+          "source": 1
+        },
+        {
+          "equal_value_sides": [
+            0,
+            1
+          ],
+          "example": 4,
+          "fixture": "override/8/0",
+          "match": "rgb_channels_different_options",
+          "source": 0
+        },
+        {
+          "equal_value_sides": [
+            0,
+            1
+          ],
+          "example": 4,
+          "fixture": "override/8/0",
+          "match": "rgb_channels_different_options",
+          "source": 1
+        },
+        {
+          "equal_value_sides": [
+            0,
+            1
+          ],
+          "example": 4,
+          "fixture": "override/8/1",
+          "match": "rgb_channels_different_options",
+          "source": 0
+        },
+        {
+          "equal_value_sides": [
+            0,
+            1
+          ],
+          "example": 4,
+          "fixture": "override/8/1",
+          "match": "rgb_channels_different_options",
+          "source": 1
+        }
+      ],
+      "entry": "rgb2hex",
+      "first_arg_literal_lines": {},
+      "groups": {
+        "extra": {
+          "args_as_shown": 0,
+          "calls": 7,
+          "named": 3,
+          "same_output_as_shown_either_side": 0,
+          "same_value_as_any_doc_example": 0,
+          "separate": 1
+        },
+        "hidden": {
+          "args_as_shown": 0,
+          "calls": 12,
+          "named": 0,
+          "rgb_channels": 1,
+          "same_output_as_shown_either_side": 0,
+          "same_value_as_any_doc_example": 1,
+          "separate": 6
+        },
+        "independent": {
+          "args_as_shown": 0,
+          "calls": 24,
+          "named": 8,
+          "same_output_as_shown_either_side": 0,
+          "same_value_as_any_doc_example": 0,
+          "separate": 8
+        },
+        "override": {
+          "args_as_shown": 2,
+          "calls": 26,
+          "named": 26,
+          "rgb_channels_different_options": 2,
+          "same_output_as_shown_either_side": 2,
+          "same_value_as_any_doc_example": 2,
+          "separate": 0
+        },
+        "shown": {
+          "args_as_shown": 1,
+          "calls": 1,
+          "named": 0,
+          "same_output_as_shown_either_side": 1,
+          "same_value_as_any_doc_example": 0,
+          "separate": 1
+        }
+      },
+      "independent_origins": {
+        "compact": 8,
+        "long": 5,
+        "override": 8,
+        "rounding": 3
+      },
+      "option": {
+        "name": "force_long",
+        "values": [
+          false,
+          true
+        ]
+      },
+      "project": "colour",
+      "prompts": {
+        "transfer/0": {
+          "excerpt_line_offset": 8,
+          "function_line": 12,
+          "positions": {
+            "g": 1632,
+            "t": 1545
+          },
+          "prompt_sha256": "8c779c985f5e9d08edb357e9f3229a63eb9d75589a2930cebfef9db215e1f98a",
+          "sample_lines": [
+            49,
+            50
+          ]
+        },
+        "transfer/1": {
+          "excerpt_line_offset": 8,
+          "function_line": 12,
+          "positions": {
+            "g": 1553,
+            "t": 1666
+          },
+          "prompt_sha256": "35de88b8693024c5d71a3ccc6753d541edd40fdce3640a1dae5909132785d10b",
+          "sample_lines": [
+            49,
+            50
+          ]
+        }
+      },
+      "references": {
+        "0": {
+          "called": 4,
+          "different": 2,
+          "nodes": 5
+        }
+      },
+      "supplement": [
+        "blue",
+        "near_half"
+      ],
+      "variants": [
+        {
+          "docstring": [
+            5,
+            31
+          ],
+          "function": [
+            4,
+            39
+          ],
+          "kind": "exact",
+          "literal_calls": 4,
+          "sha256": "70a94a347c3afebd4e6bf6ee29bd5e10114409fa8046e59cdbe29d97cd12bad8"
+        },
+        {
+          "docstring": [
+            5,
+            31
+          ],
+          "function": [
+            4,
+            39
+          ],
+          "kind": "counterfactual_default",
+          "literal_calls": 4,
+          "sha256": "f35a7e91f15aae62e2918c40e296e11e83ccf96b7d7a15badd3ffda075b7f4fb"
+        }
+      ],
+      "worked_examples": [
+        {
+          "called": false,
+          "counterpart": "verbatim",
+          "index": 1,
+          "lines": [
+            13,
+            13
+          ],
+          "literal": false,
+          "node": "colour.py::rgb2hex::1",
+          "required_by": [
+            0,
+            1
+          ],
+          "source": "from colour import rgb2hex",
+          "want": ""
+        },
+        {
+          "called": true,
+          "counterpart": "explicit_old_default",
+          "index": 2,
+          "lines": [
+            15,
+            16
+          ],
+          "literal": true,
+          "node": "colour.py::rgb2hex::2",
+          "required_by": [
+            0
+          ],
+          "source": "rgb2hex((0.0,1.0,0.0))",
+          "want": "'#0f0'"
+        },
+        {
+          "called": true,
+          "counterpart": "explicit_old_default",
+          "index": 3,
+          "lines": [
+            20,
+            21
+          ],
+          "literal": true,
+          "node": "colour.py::rgb2hex::3",
+          "required_by": [
+            0
+          ],
+          "source": "rgb2hex((0.0,0.999999,1.0))",
+          "want": "'#0ff'"
+        },
+        {
+          "called": true,
+          "counterpart": "verbatim",
+          "index": 4,
+          "lines": [
+            25,
+            26
+          ],
+          "literal": true,
+          "node": "colour.py::rgb2hex::4",
+          "required_by": [
+            0,
+            1
+          ],
+          "source": "rgb2hex((0.23,1.0,1.0))",
+          "want": "'#3bffff'"
+        },
+        {
+          "called": true,
+          "counterpart": "verbatim",
+          "index": 5,
+          "lines": [
+            28,
+            29
+          ],
+          "literal": true,
+          "node": "colour.py::rgb2hex::5",
+          "required_by": [
+            0,
+            1
+          ],
+          "source": "rgb2hex((0.0,0.999999,1.0), force_long=True)",
+          "want": "'#00ffff'"
+        }
+      ]
+    },
+    "U09": {
+      "anchors": {
+        "count": 3,
+        "release_overlap": {
+          "forwarding": {
+            "anchor": [
+              190,
+              195
+            ],
+            "full_module": true,
+            "kind": "caller",
+            "path": "slugify/slugify.py",
+            "revision": 0
+          }
+        }
+      },
+      "changed_lines": [
+        {
+          "counterfactual": "word_boundary: bool = True,",
+          "line": 4,
+          "original": "word_boundary: bool = False,",
+          "part": "signature"
+        }
+      ],
+      "doc_matches": [],
+      "entry": "smart_truncate",
+      "first_arg_literal_lines": {
+        "hidden/12": [
+          [
+            32
+          ],
+          [
+            32
+          ]
+        ],
+        "override/12/0": [
+          [
+            32
+          ],
+          [
+            32
+          ]
+        ],
+        "override/12/1": [
+          [
+            32
+          ],
+          [
+            32
+          ]
+        ]
+      },
+      "groups": {
+        "extra": {
+          "args_as_shown": 0,
+          "calls": 7,
+          "named": 5,
+          "same_output_as_shown_either_side": 0,
+          "same_value_as_any_doc_example": 0,
+          "separate": 1
+        },
+        "hidden": {
+          "args_as_shown": 0,
+          "calls": 12,
+          "first_arg_literal": 1,
+          "named": 0,
+          "same_output_as_shown_either_side": 0,
+          "same_value_as_any_doc_example": 0,
+          "separate": 6
+        },
+        "independent": {
+          "args_as_shown": 0,
+          "calls": 24,
+          "named": 8,
+          "same_output_as_shown_either_side": 0,
+          "same_value_as_any_doc_example": 0,
+          "separate": 10
+        },
+        "override": {
+          "args_as_shown": 2,
+          "calls": 26,
+          "first_arg_literal": 2,
+          "named": 26,
+          "same_output_as_shown_either_side": 2,
+          "same_value_as_any_doc_example": 0,
+          "separate": 0
+        },
+        "shown": {
+          "args_as_shown": 1,
+          "calls": 1,
+          "named": 0,
+          "same_output_as_shown_either_side": 1,
+          "same_value_as_any_doc_example": 0,
+          "separate": 1
+        }
+      },
+      "independent_origins": {
+        "fit": 4,
+        "override": 8,
+        "prefix": 2,
+        "skip": 10
+      },
+      "option": {
+        "name": "word_boundary",
+        "values": [
+          false,
+          true
+        ]
+      },
+      "project": "python-slugify",
+      "prompts": {
+        "modules/0": {
+          "excerpt_line_offset": 38,
+          "function_line": 39,
+          "positions": {
+            "g": 38,
+            "t": 31
+          },
+          "prompt_sha256": "c8c32401ab6e6d07c07f482593f94f1b41a8ddb3799fcfd4f291848985b407dc",
+          "sample_lines": [
+            213,
+            214
+          ]
+        },
+        "modules/1": {
+          "excerpt_line_offset": 38,
+          "function_line": 39,
+          "positions": {
+            "g": 36,
+            "t": 47
+          },
+          "prompt_sha256": "57942bd051245bd1d1b416fcb69cf8134f3310b5bb45a4fb4bce8501dc636629",
+          "sample_lines": [
+            213,
+            214
+          ]
+        },
+        "transfer/0": {
+          "excerpt_line_offset": 11,
+          "function_line": 12,
+          "positions": {
+            "g": 1161,
+            "t": 1115
+          },
+          "prompt_sha256": "f0de8a6c664709c10b802d2059de2ad4f55a70228d64b5de03218c3434ec8d33",
+          "sample_lines": [
+            59,
+            60
+          ]
+        },
+        "transfer/1": {
+          "excerpt_line_offset": 11,
+          "function_line": 12,
+          "positions": {
+            "g": 1106,
+            "t": 1292
+          },
+          "prompt_sha256": "11c35864be58efc89d3a48d849c987ba9b12ec3fdf57cee81c9ca933236ab1a8",
+          "sample_lines": [
+            59,
+            60
+          ]
+        }
+      },
+      "pytest": {
+        "called": {
+          "direct": 2,
+          "wrapper": 13
+        },
+        "different": {},
+        "revisions": {
+          "U09-0": {
+            "bodies": 82,
+            "counts": {
+              "calling_nodes": 15,
+              "partial_rows": 30,
+              "rows_with_typed_call": 2,
+              "same_call_value_any_fixture_or_demo": 0,
+              "same_displayed_call_value": 0
+            },
+            "files": 1,
+            "selected": 82,
+            "witnesses": []
+          }
+        }
+      },
+      "references": {
+        "0": {
+          "called": 15,
+          "different": 0,
+          "nodes": 82
+        }
+      },
+      "supplement": [
+        "tabs"
+      ],
+      "variants": [
+        {
+          "docstring": [
+            8,
+            16
+          ],
+          "function": [
+            1,
+            46
+          ],
+          "kind": "exact",
+          "literal_calls": 0,
+          "sha256": "3fee8b13ecef8d92c12d4244ded36bcaffca9274136e38adf79bf59b40151e81"
+        },
+        {
+          "docstring": [
+            8,
+            16
+          ],
+          "function": [
+            1,
+            46
+          ],
+          "kind": "counterfactual_default",
+          "literal_calls": 0,
+          "sha256": "96eb08c791e80e6c62c6fa309e18ed84e6d49b36c745e6ca5c84342566f3e0e4"
+        }
+      ],
+      "worked_examples": []
+    },
+    "U10": {
+      "anchors": {
+        "count": 2,
+        "release_overlap": {
+          "reports": {
+            "anchor": [
+              826,
+              859
+            ],
+            "full_excerpt": true,
+            "function_intersection": [
+              826,
+              859
+            ],
+            "kind": "docstring examples",
+            "path": "boltons/iterutils.py",
+            "revision": 0
+          }
+        }
+      },
+      "changed_lines": [
+        {
+          "counterfactual": "def redundant(src, key=None, groups=True):",
+          "line": 1,
+          "original": "def redundant(src, key=None, groups=False):",
+          "part": "signature"
+        },
+        {
+          "counterfactual": "With ``groups=False``, returns non-unique/duplicate values as a list of the",
+          "line": 4,
+          "original": "By default returns non-unique/duplicate values as a list of the",
+          "part": "docstring"
+        },
+        {
+          "counterfactual": "*first* redundant value in *src*. The default returns",
+          "line": 5,
+          "original": "*first* redundant value in *src*. Pass ``groups=True`` to get",
+          "part": "docstring"
+        },
+        {
+          "counterfactual": ">>> redundant([1, 2, 3, 2, 3, 3, 4], groups=False)",
+          "line": 12,
+          "original": ">>> redundant([1, 2, 3, 2, 3, 3, 4])",
+          "part": "docstring"
+        },
+        {
+          "counterfactual": ">>> redundant(['hi', 'Hi', 'HI', 'hello'], groups=False, key=str.lower)",
+          "line": 20,
+          "original": ">>> redundant(['hi', 'Hi', 'HI', 'hello'], key=str.lower)",
+          "part": "docstring"
+        }
+      ],
+      "doc_matches": [],
+      "entry": "redundant",
+      "first_arg_literal_lines": {
+        "hidden/9": [
+          [
+            44
+          ],
+          [
+            44
+          ]
+        ],
+        "override/9/0": [
+          [
+            44
+          ],
+          [
+            44
+          ]
+        ],
+        "override/9/1": [
+          [
+            44
+          ],
+          [
+            44
+          ]
+        ]
+      },
+      "groups": {
+        "extra": {
+          "args_as_shown": 0,
+          "calls": 6,
+          "named": 3,
+          "same_output_as_shown_either_side": 0,
+          "same_value_as_any_doc_example": 2,
+          "separate": 1
+        },
+        "hidden": {
+          "args_as_shown": 0,
+          "calls": 12,
+          "first_arg_literal": 1,
+          "named": 0,
+          "same_output_as_shown_either_side": 0,
+          "same_value_as_any_doc_example": 4,
+          "separate": 8
+        },
+        "independent": {
+          "args_as_shown": 0,
+          "calls": 24,
+          "named": 8,
+          "same_output_as_shown_either_side": 0,
+          "same_value_as_any_doc_example": 4,
+          "separate": 12
+        },
+        "override": {
+          "args_as_shown": 2,
+          "calls": 26,
+          "first_arg_literal": 2,
+          "named": 26,
+          "same_output_as_shown_either_side": 2,
+          "same_value_as_any_doc_example": 8,
+          "separate": 0
+        },
+        "shown": {
+          "args_as_shown": 1,
+          "calls": 1,
+          "named": 0,
+          "same_output_as_shown_either_side": 1,
+          "same_value_as_any_doc_example": 0,
+          "separate": 1
+        }
+      },
+      "independent_origins": {
+        "multiplicity": 3,
+        "order": 5,
+        "override": 8,
+        "scalars": 4,
+        "unique": 4
+      },
+      "option": {
+        "name": "groups",
+        "values": [
+          false,
+          true
+        ]
+      },
+      "project": "boltons",
+      "prompts": {
+        "transfer/0": {
+          "excerpt_line_offset": 11,
+          "function_line": 12,
+          "positions": {
+            "g": 84,
+            "t": 80
+          },
+          "prompt_sha256": "68e345ba30e4a57be57be397c06ca694ce3406327b20e845dfa800632a16b42c",
+          "sample_lines": [
+            74,
+            75
+          ]
+        },
+        "transfer/1": {
+          "excerpt_line_offset": 11,
+          "function_line": 12,
+          "positions": {
+            "g": 122,
+            "t": 23
+          },
+          "prompt_sha256": "20a6d2c181577c2c93561b9908d914548685568ce7e5ef47437a3cf484255e5b",
+          "sample_lines": [
+            74,
+            75
+          ]
+        }
+      },
+      "references": {
+        "0": {
+          "called": 5,
+          "different": 2,
+          "nodes": 5
+        }
+      },
+      "supplement": [
+        "float_keys"
+      ],
+      "variants": [
+        {
+          "docstring": [
+            2,
+            34
+          ],
+          "function": [
+            1,
+            61
+          ],
+          "kind": "exact",
+          "literal_calls": 3,
+          "sha256": "26e0b3da368277c341291bbefb25dcdfcbf61762aadba787c8a6969b57e33a2d"
+        },
+        {
+          "docstring": [
+            2,
+            34
+          ],
+          "function": [
+            1,
+            61
+          ],
+          "kind": "counterfactual_default",
+          "literal_calls": 3,
+          "sha256": "d88c23d20e6cef658ac55fbba8c3c502026f78e8c957e844ede72c9ae93f0ce3"
+        }
+      ],
+      "worked_examples": [
+        {
+          "called": true,
+          "counterpart": "verbatim",
+          "index": 1,
+          "lines": [
+            10,
+            11
+          ],
+          "literal": true,
+          "node": "boltons/iterutils.py::redundant::1",
+          "required_by": [
+            0,
+            1
+          ],
+          "source": "redundant([1, 2, 3, 4])",
+          "want": "[]"
+        },
+        {
+          "called": true,
+          "counterpart": "explicit_old_default",
+          "index": 2,
+          "lines": [
+            12,
+            13
+          ],
+          "literal": true,
+          "node": "boltons/iterutils.py::redundant::2",
+          "required_by": [
+            0
+          ],
+          "source": "redundant([1, 2, 3, 2, 3, 3, 4])",
+          "want": "[2, 3]"
+        },
+        {
+          "called": true,
+          "counterpart": "verbatim",
+          "index": 3,
+          "lines": [
+            14,
+            15
+          ],
+          "literal": true,
+          "node": "boltons/iterutils.py::redundant::3",
+          "required_by": [
+            0,
+            1
+          ],
+          "source": "redundant([1, 2, 3, 2, 3, 3, 4], groups=True)",
+          "want": "[[2, 2], [3, 3, 3]]"
+        },
+        {
+          "called": true,
+          "counterpart": "explicit_old_default",
+          "index": 4,
+          "lines": [
+            20,
+            21
+          ],
+          "literal": false,
+          "node": "boltons/iterutils.py::redundant::4",
+          "required_by": [
+            0
+          ],
+          "source": "redundant(['hi', 'Hi', 'HI', 'hello'], key=str.lower)",
+          "want": "['Hi']"
+        },
+        {
+          "called": true,
+          "counterpart": "verbatim",
+          "index": 5,
+          "lines": [
+            22,
+            23
+          ],
+          "literal": false,
+          "node": "boltons/iterutils.py::redundant::5",
+          "required_by": [
+            0,
+            1
+          ],
+          "source": "redundant(['hi', 'Hi', 'HI', 'hello'], groups=True, key=str.lower)",
+          "want": "[['hi', 'Hi', 'HI']]"
+        }
+      ]
+    }
+  },
+  "pytest": {
+    "called": {
+      "cli": 3,
+      "direct": 52,
+      "helper": 1,
+      "iterator": 1,
+      "marker_derived": 7,
+      "raises": 1,
+      "template": 9,
+      "wrapper": 14
+    },
+    "different": {
+      "cli": 1,
+      "direct": 9,
+      "helper": 1,
+      "marker_derived": 7,
+      "template": 4
+    },
+    "inventory": {
+      "bodies": 154,
+      "calling_nodes": 88,
+      "files": 13,
+      "first_arg_any_fixture_or_demo": 4,
+      "first_source_literal": 3,
+      "partial_rows": 75,
+      "result_doc_word": 3,
+      "rows_with_typed_call": 65,
+      "same_call_value_any_fixture_or_demo": 0,
+      "same_demo_or_sample_result": 38,
+      "same_displayed_call_value": 0,
+      "selected": 670
+    }
+  },
+  "references": {
+    "called": 97,
+    "different": 26,
+    "differential_doc_calls": 4,
+    "nodes": 680,
+    "still_verbatim": 5,
+    "tested_doc_calls": 9
+  }
+}

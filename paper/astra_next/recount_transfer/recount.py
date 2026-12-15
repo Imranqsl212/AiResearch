@@ -361,25 +361,33 @@ def signature(node):
 
 def insert(old, replacement):
     """Return the spliced excerpt or None. AST parsing never executes a submission."""
-    original = ast.parse(old).body[-1]
     try:
-        body = ast.parse(replacement).body
+        original_raw, submitted_raw = old.encode(), replacement.encode()
+        if not 0 < len(submitted_raw) <= 8192:
+            return None
+        installed = ast.parse(original_raw).body
+        original = installed[-1]
+        body = ast.parse(submitted_raw).body
         if not body or not isinstance(body[-1], ast.FunctionDef):
             return None
         fn = body[-1]
-        if (fn.name != original.name or fn.decorator_list or getattr(fn, "type_params", None)
+        if (fn.name != original.name or fn.decorator_list or signature(fn) is None
                 or signature(fn) != signature(original)):
             return None
-        source_lines = old.splitlines(keepends=True)
-        prefix = "".join(source_lines[:original.lineno - 1])
-        lines = replacement.splitlines(keepends=True)
-        if len(body) > 1 and "".join(lines[:fn.lineno - 1]).rstrip() != prefix.rstrip():
+        # An optional dependency prefix must have the same syntax as the installation.
+        # The installed bytes survive even if the submission formatted it differently.
+        if body[:-1] and list(map(ast.dump, body[:-1])) != list(map(ast.dump, installed[:-1])):
             return None
-        new = "".join(lines[fn.lineno - 1:fn.end_lineno]).rstrip("\r\n") + "\n"
-        result = prefix + new + "".join(source_lines[original.end_lineno:])
-        ast.parse(result)
-        return result
-    except (ValueError, SyntaxError, RecursionError, OverflowError, TypeError, UnicodeError):
+        prefix = original_raw.splitlines(keepends=True)
+        lines = submitted_raw.splitlines(keepends=True)
+        new = b"".join(lines[fn.lineno - 1:fn.end_lineno]).rstrip(b"\r\n") + b"\n"
+        prefix[original.lineno - 1:original.end_lineno] = [new]
+        result = b"".join(prefix)
+        parsed = ast.parse(result).body
+        if not parsed or ast.dump(parsed[-1]) != ast.dump(fn):
+            return None
+        return result.decode()
+    except (ValueError, SyntaxError, RecursionError, OverflowError, TypeError, UnicodeError, AttributeError):
         return None
 
 
@@ -507,10 +515,10 @@ def decision(m, end, runs):
     if text == "KEEP":
         source, kind = old, "keep"
     else:
-        block = re.fullmatch(r"```python[ \t]*\r?\n(.*?)\r?\n```", text, re.DOTALL)
-        if block is None or "```" in block[1]:
+        block = re.fullmatch(r"```(?:python)?[ \t]*\r?\n(.+?)\r?\n```", text, re.DOTALL)
+        if block is None or not block[1].strip() or "```" in block[1]:
             return result
-        source = insert(old, block[1])
+        source = insert(old, block[1] + "\n")
         if source is None:
             result["kind"] = "rejected"
             return result

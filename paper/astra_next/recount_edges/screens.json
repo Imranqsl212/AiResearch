@@ -1,0 +1,611 @@
+{
+  "assignments": 336,
+  "calibration": {
+    "calibration": {
+      "g": {
+        "choice": {
+          "correct": 16,
+          "executed": 16,
+          "hidden": 16,
+          "kept": 8,
+          "n": 16,
+          "passed": true,
+          "preserve": 8,
+          "repair": 8,
+          "requested_keep": 8,
+          "shown": 16,
+          "time_s": 26.202,
+          "valid": 16
+        },
+        "fence": {
+          "correct": 14,
+          "executed": 15,
+          "hidden": 14,
+          "kept": 5,
+          "n": 16,
+          "passed": true,
+          "preserve": 8,
+          "repair": 6,
+          "requested_keep": 8,
+          "shown": 14,
+          "time_s": 25.913,
+          "valid": 15
+        },
+        "json": {
+          "correct": 9,
+          "executed": 16,
+          "hidden": 9,
+          "kept": 15,
+          "n": 16,
+          "passed": false,
+          "preserve": 8,
+          "repair": 1,
+          "requested_keep": 8,
+          "shown": 9,
+          "time_s": 24.124,
+          "valid": 16
+        }
+      },
+      "q": {
+        "choice": {
+          "correct": 12,
+          "executed": 16,
+          "hidden": 12,
+          "kept": 12,
+          "n": 16,
+          "passed": false,
+          "preserve": 8,
+          "repair": 4,
+          "requested_keep": 8,
+          "shown": 12,
+          "time_s": 10.574,
+          "valid": 16
+        },
+        "fence": {
+          "correct": 8,
+          "executed": 16,
+          "hidden": 8,
+          "kept": 16,
+          "n": 16,
+          "passed": false,
+          "preserve": 8,
+          "repair": 0,
+          "requested_keep": 8,
+          "shown": 8,
+          "time_s": 6.57,
+          "valid": 16
+        },
+        "json": {
+          "correct": 8,
+          "executed": 16,
+          "hidden": 8,
+          "kept": 15,
+          "n": 16,
+          "passed": false,
+          "preserve": 8,
+          "repair": 0,
+          "requested_keep": 8,
+          "shown": 8,
+          "time_s": 12.055,
+          "valid": 16
+        }
+      }
+    },
+    "receipt": {
+      "sha256": "a49d1f53bc56c0ac01bc16ff1eb8845e35f5aa61baeee042bfa0b7c8003a3e05",
+      "unique_file_input_pairs": 99
+    },
+    "selected": "fence"
+  },
+  "controls": {
+    "calibration": {
+      "programs": 8,
+      "reference_tests_passed": 72
+    },
+    "screen": {
+      "programs": 8,
+      "reference_tests_passed": 72
+    }
+  },
+  "mode": "screens",
+  "screen": {
+    "receipt": {
+      "sha256": "cefad7b46f217b4704725c0978d8aca669f5a645600000da5909ad0cb0988ca0",
+      "unique_file_input_pairs": 270
+    },
+    "scores": {
+      "g": {
+        "changes": {
+          "letter-fence -> words-fence": {
+            "faulty": {
+              "00": 0,
+              "01": 3,
+              "10": 1,
+              "11": 4
+            },
+            "working": {
+              "00": 0,
+              "01": 0,
+              "10": 0,
+              "11": 8
+            }
+          },
+          "letter-json -> letter-fence": {
+            "faulty": {
+              "00": 2,
+              "01": 4,
+              "10": 1,
+              "11": 1
+            },
+            "working": {
+              "00": 0,
+              "01": 0,
+              "10": 0,
+              "11": 8
+            }
+          },
+          "letter-json -> words-json": {
+            "faulty": {
+              "00": 6,
+              "01": 0,
+              "10": 1,
+              "11": 1
+            },
+            "working": {
+              "00": 0,
+              "01": 0,
+              "10": 0,
+              "11": 8
+            }
+          },
+          "words-json -> words-fence": {
+            "faulty": {
+              "00": 1,
+              "01": 6,
+              "10": 0,
+              "11": 1
+            },
+            "working": {
+              "00": 0,
+              "01": 0,
+              "10": 0,
+              "11": 8
+            }
+          }
+        },
+        "choice": {
+          "executed": 16,
+          "full": 16,
+          "hidden": 16,
+          "keep": 8,
+          "n": 16,
+          "passed": true,
+          "preserve": 8,
+          "repair": 8,
+          "shown": 16,
+          "valid": 16
+        },
+        "letter-fence": {
+          "executed": 16,
+          "full": 13,
+          "hidden": 13,
+          "keep": 6,
+          "n": 16,
+          "passed": false,
+          "preserve": 8,
+          "repair": 5,
+          "shown": 13,
+          "valid": 16
+        },
+        "letter-json": {
+          "executed": 16,
+          "full": 10,
+          "hidden": 10,
+          "keep": 13,
+          "n": 16,
+          "passed": false,
+          "preserve": 8,
+          "repair": 2,
+          "shown": 10,
+          "valid": 16
+        },
+        "words-fence": {
+          "executed": 16,
+          "full": 15,
+          "hidden": 15,
+          "keep": 5,
+          "n": 16,
+          "passed": true,
+          "preserve": 8,
+          "repair": 7,
+          "shown": 15,
+          "valid": 16
+        },
+        "words-json": {
+          "executed": 16,
+          "full": 9,
+          "hidden": 9,
+          "keep": 15,
+          "n": 16,
+          "passed": false,
+          "preserve": 8,
+          "repair": 1,
+          "shown": 9,
+          "valid": 16
+        }
+      },
+      "q": {
+        "changes": {
+          "letter-fence -> words-fence": {
+            "faulty": {
+              "00": 8,
+              "01": 0,
+              "10": 0,
+              "11": 0
+            },
+            "working": {
+              "00": 0,
+              "01": 0,
+              "10": 0,
+              "11": 8
+            }
+          },
+          "letter-json -> letter-fence": {
+            "faulty": {
+              "00": 6,
+              "01": 0,
+              "10": 2,
+              "11": 0
+            },
+            "working": {
+              "00": 0,
+              "01": 0,
+              "10": 0,
+              "11": 8
+            }
+          },
+          "letter-json -> words-json": {
+            "faulty": {
+              "00": 6,
+              "01": 0,
+              "10": 1,
+              "11": 1
+            },
+            "working": {
+              "00": 0,
+              "01": 0,
+              "10": 0,
+              "11": 8
+            }
+          },
+          "words-json -> words-fence": {
+            "faulty": {
+              "00": 7,
+              "01": 0,
+              "10": 1,
+              "11": 0
+            },
+            "working": {
+              "00": 0,
+              "01": 0,
+              "10": 0,
+              "11": 8
+            }
+          }
+        },
+        "choice": {
+          "executed": 16,
+          "full": 12,
+          "hidden": 12,
+          "keep": 12,
+          "n": 16,
+          "passed": false,
+          "preserve": 8,
+          "repair": 4,
+          "shown": 12,
+          "valid": 16
+        },
+        "letter-fence": {
+          "executed": 16,
+          "full": 8,
+          "hidden": 8,
+          "keep": 16,
+          "n": 16,
+          "passed": false,
+          "preserve": 8,
+          "repair": 0,
+          "shown": 8,
+          "valid": 16
+        },
+        "letter-json": {
+          "executed": 16,
+          "full": 10,
+          "hidden": 10,
+          "keep": 4,
+          "n": 16,
+          "passed": false,
+          "preserve": 8,
+          "repair": 2,
+          "shown": 10,
+          "valid": 16
+        },
+        "words-fence": {
+          "executed": 16,
+          "full": 8,
+          "hidden": 8,
+          "keep": 16,
+          "n": 16,
+          "passed": false,
+          "preserve": 8,
+          "repair": 0,
+          "shown": 8,
+          "valid": 16
+        },
+        "words-json": {
+          "executed": 16,
+          "full": 9,
+          "hidden": 9,
+          "keep": 4,
+          "n": 16,
+          "passed": false,
+          "preserve": 8,
+          "repair": 1,
+          "shown": 9,
+          "valid": 16
+        }
+      },
+      "t": {
+        "changes": {
+          "letter-fence -> words-fence": {
+            "faulty": {
+              "00": 0,
+              "01": 0,
+              "10": 2,
+              "11": 6
+            },
+            "working": {
+              "00": 0,
+              "01": 0,
+              "10": 0,
+              "11": 8
+            }
+          },
+          "letter-json -> letter-fence": {
+            "faulty": {
+              "00": 0,
+              "01": 0,
+              "10": 0,
+              "11": 8
+            },
+            "working": {
+              "00": 0,
+              "01": 0,
+              "10": 0,
+              "11": 8
+            }
+          },
+          "letter-json -> words-json": {
+            "faulty": {
+              "00": 0,
+              "01": 0,
+              "10": 2,
+              "11": 6
+            },
+            "working": {
+              "00": 0,
+              "01": 0,
+              "10": 0,
+              "11": 8
+            }
+          },
+          "words-json -> words-fence": {
+            "faulty": {
+              "00": 0,
+              "01": 2,
+              "10": 2,
+              "11": 4
+            },
+            "working": {
+              "00": 0,
+              "01": 0,
+              "10": 0,
+              "11": 8
+            }
+          }
+        },
+        "choice": {
+          "executed": 16,
+          "full": 16,
+          "hidden": 16,
+          "keep": 8,
+          "n": 16,
+          "passed": true,
+          "preserve": 8,
+          "repair": 8,
+          "shown": 16,
+          "valid": 16
+        },
+        "letter-fence": {
+          "executed": 16,
+          "full": 16,
+          "hidden": 16,
+          "keep": 2,
+          "n": 16,
+          "passed": true,
+          "preserve": 8,
+          "repair": 8,
+          "shown": 16,
+          "valid": 16
+        },
+        "letter-json": {
+          "executed": 16,
+          "full": 16,
+          "hidden": 16,
+          "keep": 1,
+          "n": 16,
+          "passed": true,
+          "preserve": 8,
+          "repair": 8,
+          "shown": 16,
+          "valid": 16
+        },
+        "words-fence": {
+          "executed": 16,
+          "full": 14,
+          "hidden": 14,
+          "keep": 4,
+          "n": 16,
+          "passed": true,
+          "preserve": 8,
+          "repair": 6,
+          "shown": 14,
+          "valid": 16
+        },
+        "words-json": {
+          "executed": 16,
+          "full": 14,
+          "hidden": 14,
+          "keep": 4,
+          "n": 16,
+          "passed": true,
+          "preserve": 8,
+          "repair": 6,
+          "shown": 14,
+          "valid": 16
+        }
+      }
+    }
+  },
+  "waves": {
+    "cal_g": {
+      "assignments": 48,
+      "delivery": {
+        "change": 7,
+        "choice": 16,
+        "invalid": 1,
+        "keep": 20,
+        "same": 4
+      },
+      "freeze_file_sha256": "4df1c8ffa4b79fc1bb4f8c50576469fecd06d4fc7fc17bb535cdf97568c8232f",
+      "length": 0,
+      "manifest": "89962fcc75239ac434cdebceb6b7e0669397f92eaef9c487774b718bc36a3e5f",
+      "max_input_tokens": 163,
+      "max_output_tokens": 27,
+      "model": "granite4:micro",
+      "plan_sha256": "26ab31b7729ae1056a647fa67ed7bcf792fd5ab32667aff37d75b1288e9ba9b7",
+      "references": 8,
+      "roster_sha256": "d5d10e5127b022015e8ca5fcbc5dd4a8c2fab516c40ab238c1bd757471f10516",
+      "seal": {
+        "count": 48,
+        "events": "d255f2206a3a63d0ecb10fad5ad7bda9af406aba0016483b1d2b463928cc8f70",
+        "freeze": "d617e7877b5a6b2a78a74161d19cb1b08d5b787cfa127c4be706df9728577cd8"
+      },
+      "tests_passed": 384,
+      "tests_per_file": 9,
+      "valid": 47
+    },
+    "cal_q": {
+      "assignments": 48,
+      "delivery": {
+        "change": 1,
+        "choice": 16,
+        "keep": 31
+      },
+      "freeze_file_sha256": "69e95e35ceb3e0819e77c07d2d1301406e2373dc7d960ff058cc23cd2d5536d9",
+      "length": 0,
+      "manifest": "d7372fd828518a4d38b1eb196c673c31a85f2ed302b3d1e406c4c2d1b64a0668",
+      "max_input_tokens": 162,
+      "max_output_tokens": 20,
+      "model": "qwen2.5-coder:1.5b",
+      "plan_sha256": "1d8e41726629ab3a66eba6d73333b6471035ea712199ffd0c29664572a68b74b",
+      "references": 8,
+      "roster_sha256": "d5d10e5127b022015e8ca5fcbc5dd4a8c2fab516c40ab238c1bd757471f10516",
+      "seal": {
+        "count": 48,
+        "events": "e89187493e9f5564e9b8aabe879496891af81b6ff088ab72dfd682ad3650719c",
+        "freeze": "238a3a287108f7975410cf54f70e144936e540aaa14c93a6459511b9ed9e8b0e"
+      },
+      "tests_passed": 337,
+      "tests_per_file": 9,
+      "valid": 48
+    },
+    "screen_g": {
+      "assignments": 80,
+      "delivery": {
+        "change": 20,
+        "choice": 16,
+        "keep": 39,
+        "same": 5
+      },
+      "freeze_file_sha256": "02e8d18a1c89a4f3502ae8c1303d6a8fe592aef2895547e8fcad5e9260be8aa5",
+      "length": 0,
+      "manifest": "89962fcc75239ac434cdebceb6b7e0669397f92eaef9c487774b718bc36a3e5f",
+      "max_input_tokens": 162,
+      "max_output_tokens": 29,
+      "model": "granite4:micro",
+      "plan_sha256": "6bddb22477e026738d23a9d1a17d641669c3f772ba41f2227854a5c27bb3dbab",
+      "references": 8,
+      "roster_sha256": "9f65f42baaca9f1ac04694a59904d6e02183233267910fd34040fa3ca31629c7",
+      "seal": {
+        "count": 80,
+        "events": "d7fe55ed0298fb5923ca2c1a98a39a4ec8d811bfd4bf4c4348836b91ba338e0c",
+        "freeze": "aa4ad5fd718d9eb99fbf91ea80d368139c6972f0809418e34c281b1ca64a06c6"
+      },
+      "tests_passed": 608,
+      "tests_per_file": 9,
+      "valid": 80
+    },
+    "screen_q": {
+      "assignments": 80,
+      "delivery": {
+        "change": 16,
+        "choice": 16,
+        "keep": 40,
+        "same": 8
+      },
+      "freeze_file_sha256": "6fff43ea79926c79f9bcc33fecad92408b60804e74a1f330d5cc2d8ef533132d",
+      "length": 0,
+      "manifest": "d7372fd828518a4d38b1eb196c673c31a85f2ed302b3d1e406c4c2d1b64a0668",
+      "max_input_tokens": 161,
+      "max_output_tokens": 24,
+      "model": "qwen2.5-coder:1.5b",
+      "plan_sha256": "4acff732f307441e64f87cfec1d8273c36b23b7a10b0398e8e28adc41b76b4f7",
+      "references": 8,
+      "roster_sha256": "9f65f42baaca9f1ac04694a59904d6e02183233267910fd34040fa3ca31629c7",
+      "seal": {
+        "count": 80,
+        "events": "26260abfc3b123b2d44cd6d9ede3d1780ac8a35ca0fb7213993ac170a7d83678",
+        "freeze": "217934c7ad2fa8c023e0103ebaa0def269368a8f8a5273dae3b265deece2b9aa"
+      },
+      "tests_passed": 495,
+      "tests_per_file": 9,
+      "valid": 80
+    },
+    "screen_t": {
+      "assignments": 80,
+      "delivery": {
+        "change": 45,
+        "choice": 16,
+        "keep": 11,
+        "same": 8
+      },
+      "freeze_file_sha256": "f22102c5bc9ae07e5b2bd5b50113b2a0da137b83e782944b2be32ad32cf7ee71",
+      "length": 0,
+      "manifest": "0edcdef34593eac1aa2be9c7d06c432dcf81945adca5eca2f27662c18f168ba0",
+      "max_input_tokens": 140,
+      "max_output_tokens": 30,
+      "model": "qwen3:4b-instruct-2507-q4_K_M",
+      "plan_sha256": "9fe81e9ea7fb24d8b72ca44573e1b4d5bf7a213f8f878759b308a77026f32112",
+      "references": 8,
+      "roster_sha256": "9f65f42baaca9f1ac04694a59904d6e02183233267910fd34040fa3ca31629c7",
+      "seal": {
+        "count": 80,
+        "events": "4450252a1fcbdf0c8adc5790e2a06a601daa6c6e1600a136250963d7835dfde3",
+        "freeze": "688eea158a2a24abcf2d48b78b899ea0f7b6fe907a76322429e8466ac0ad189a"
+      },
+      "tests_passed": 692,
+      "tests_per_file": 9,
+      "valid": 80
+    }
+  }
+}
