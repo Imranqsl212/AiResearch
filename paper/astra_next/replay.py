@@ -117,6 +117,7 @@ def plans(verbose=False):
     child('human/review.py','--check',script=True,verbose=verbose)
     child('lab_more','check',verbose=verbose)
     child('transpositions.study','--design',verbose=verbose)
+    child('transposition_audit/verify.py',script=True,verbose=verbose)
     child('query_audit/verify.py',script=True,verbose=verbose)
     child('planning_audit/verify.py','--check',script=True,verbose=verbose)
     child('recount_panel/recount.py','--plans-only',script=True,verbose=verbose)
@@ -134,6 +135,7 @@ def panel(verbose=False):
           script=True,verbose=verbose)
     child('shortcuts.study','panel',verbose=verbose)
     child('transpositions.study',verbose=verbose)
+    child('transposition_audit/verify.py','--sealed',script=True,verbose=verbose)
     child('integrity.agreement',verbose=verbose)
 
 
