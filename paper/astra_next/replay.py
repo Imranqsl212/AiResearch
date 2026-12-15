@@ -242,6 +242,7 @@ def panel(verbose=False):
 def reissued(verbose=False):
     """Two implementations of the selected-history second measurement."""
     child('reissue.score',verbose=verbose)
+    child('global_read/check.py',script=True,verbose=verbose)
     alt = json.loads(child('reissue_check/audit.py','--sealed',script=True,verbose=verbose))
     report = json.loads((ROOT/'reissue/results.json').read_bytes())['profiles']
     labels = dict(received='n',valid='valid',distinct_histories='distinct',matches='same_action',
@@ -311,6 +312,7 @@ def results(verbose=False):
     child('paired',verbose=verbose)
     child('file_audit/verify.py','--grades',script=True,verbose=verbose)
     child('file_audit.recover',verbose=verbose)
+    child('mailbox_control.study',verbose=verbose)
     if states["modules"] == "complete":
         child('module_scope.score',verbose=verbose)
         ledger('recount_edges',('--modules',),'recount_edges/modules.json','recount_edges/modules.jsonl.gz',verbose)
