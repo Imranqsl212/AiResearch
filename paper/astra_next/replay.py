@@ -309,6 +309,8 @@ def results(verbose=False):
     check(mix==json.loads(child('mix_check/verify.py','--sealed',script=True,verbose=verbose)),
           'paired owner resampling')
     child('paired',verbose=verbose)
+    child('file_audit/verify.py','--grades',script=True,verbose=verbose)
+    child('file_audit.recover',verbose=verbose)
     if states["modules"] == "complete":
         child('module_scope.score',verbose=verbose)
         ledger('recount_edges',('--modules',),'recount_edges/modules.json','recount_edges/modules.jsonl.gz',verbose)
