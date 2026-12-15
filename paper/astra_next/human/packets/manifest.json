@@ -1,0 +1,43 @@
+{
+  "calls_per_reader": {
+    "additional_named": 68,
+    "additional_separating": 108,
+    "additional_shared": 64,
+    "hidden_separating": 63,
+    "hidden_shared": 57,
+    "visible": 10
+  },
+  "files_sha256": {
+    "audit/r1/README.md": "d1f1b261cc4770a1910969067532a4f2eb5b0d693271833f477ae27ad8e53844",
+    "audit/r1/r1-calls.csv": "1126cf8fe6ce04d2d19cd3a467062dde3e2c4e0e4a6d071a3a27c169090d8bd9",
+    "audit/r1/r1.csv": "13b49ac1936cfb2312c3fb779ecf780204045531618fe151d0d9a275c6b55fcc",
+    "audit/r2/README.md": "9211f1d3f76e9c205be4fff5745d5d850fa1daf019ff62318432085c4cf4e809",
+    "audit/r2/r2-calls.csv": "d422fc8570da205b27bd6f41db14e8275a311623626a23dea6f9e56b12f4887e",
+    "audit/r2/r2.csv": "62f3a8a16674bf5c40ea8c0f285282b5365c3a9cc739bffc5ff950342b47e758",
+    "blind/r1/README.md": "fa65808857b1394e039cdc9c1f9fe10fad2772f7e484e6ca00fe30493f2bf8ec",
+    "blind/r1/r1.csv": "141c1b3a52fdb4d47713d436a83657f7f967d2c4020e421c3756df0ee515b40e",
+    "blind/r2/README.md": "58fd0386ebbf67023a3f551e6ee4aa36a341241f7087e276234088aba17cb5cd",
+    "blind/r2/r2.csv": "2ad7df224c250949f11f425837d7fdcc16b70b64bfbaa18f0a78e4766ac3f4d1",
+    "decisions.csv": "6a4864a4d652768ae60e9716b5f20c33a3a90a402dbc0ecf780532b93d73bcf1",
+    "incidents.csv": "f9ebd0c4a2a61b511b7c80eced86c092823a6d0eed27f0a95f6b2f310001ebf3",
+    "key.csv": "ebd77c09174677a96d6407d24da2b47581387a3cee9de6e3523a35a95ed1dc77"
+  },
+  "inputs_sha256": {
+    "independent/holdout.json": "c800baf5d6a69ff8421c017db54fae86ab57f978394a6b5f73c70f2cb18c8675",
+    "independent/sources.json": "5bb55533116fe5b796e2260c5c3bf84b55622930eb6e522f7a8818bf8d97a7c6",
+    "upstream/cases.json": "e94c8f0b3f05d8f50116d3b4eddf18ec5eb01dbcf6b1d32920fd11600383e5d4",
+    "upstream/provenance.json": "43a79e1793ca711c36cff6ab22955e2d58710785b3caed320405047bc9e84492"
+  },
+  "output_labels_per_reader": 740,
+  "procedure_sha256": {
+    "README.md": "0cbf7b07d50ee5e2a05729c9281b196d0979b4c5dec97c95bb97aaeafdfb7a6f",
+    "audit.md": "dddbfb273412a3c858ab7d4733b866a8bfb5138d497767bc4e261ba21a270084",
+    "blind.md": "2c5610907e1b9b5597daa1f8d0cdf55ac3eabf10ada5fbd8a56b8f493d4bf046",
+    "review.py": "55b7303fac14f552a522a12896008f4d2e547b7e271d3eefda1218c2de7632b7"
+  },
+  "readers": 2,
+  "requirements_per_reader": 20,
+  "seed": "astra-python-human-v1",
+  "status": "pending",
+  "tasks": 10
+}
