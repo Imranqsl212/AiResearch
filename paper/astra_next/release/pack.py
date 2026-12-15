@@ -136,7 +136,7 @@ def study(label,preview):
         top = rel.parts[0]
         if top in OMIT or (top=='output' and rel.parts[1]!='pdf'):
             continue
-        if top in ('bridge','reissue') and rel.parts[1]=='rosters' and rel.name=='events.jsonl':
+        if top in ('bridge','reissue','migrations') and rel.parts[1]=='rosters' and rel.name=='events.jsonl':
             continue
         if top=='runs' and len(rel.parts)>2 and rel.parts[2] not in (
                 'plan.jsonl.gz','freeze.json','events.jsonl.gz','seal.json'):
