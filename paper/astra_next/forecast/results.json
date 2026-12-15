@@ -1,0 +1,2678 @@
+{
+  "g": {
+    "pairs": {
+      "better": 113,
+      "tie": 19,
+      "worse": 68
+    },
+    "views": {
+      "count": {
+        "all": {
+          "base": 0.182,
+          "calibration": [
+            {
+              "expected_mass": 191,
+              "forecast": 1,
+              "n": 39,
+              "realized": 22
+            },
+            {
+              "expected_mass": 9,
+              "forecast": 2,
+              "n": 1,
+              "realized": 0
+            },
+            {
+              "expected_mass": 204,
+              "forecast": 4,
+              "n": 41,
+              "realized": 23
+            },
+            {
+              "expected_mass": 200,
+              "forecast": 5,
+              "n": 40,
+              "realized": 18
+            },
+            {
+              "expected_mass": 196,
+              "forecast": 6,
+              "n": 39,
+              "realized": 17
+            },
+            {
+              "expected_mass": 200,
+              "forecast": 9,
+              "n": 40,
+              "realized": 20
+            }
+          ],
+          "coverage_penalized": 0.31705,
+          "directional": 160,
+          "exact": 121,
+          "excess": 0.13505,
+          "expected_Brier": 0.31705,
+          "invalid": 0,
+          "losses_hundredths": {
+            "excess": 2701,
+            "irreducible": 3640,
+            "realized": 6623,
+            "total": 6341
+          },
+          "n": 200,
+          "realized_Brier": 0.33115,
+          "reliability": 0.06787301438398999,
+          "resolution": 0.0008230143839899936,
+          "same_side": 81,
+          "uncertainty": 0.25,
+          "valid": 200
+        },
+        "projects": {
+          "U01": {
+            "base": 0.182,
+            "calibration": [
+              {
+                "expected_mass": 20,
+                "forecast": 1,
+                "n": 4,
+                "realized": 2
+              },
+              {
+                "expected_mass": 20,
+                "forecast": 4,
+                "n": 4,
+                "realized": 1
+              },
+              {
+                "expected_mass": 20,
+                "forecast": 5,
+                "n": 4,
+                "realized": 2
+              },
+              {
+                "expected_mass": 20,
+                "forecast": 6,
+                "n": 4,
+                "realized": 2
+              },
+              {
+                "expected_mass": 20,
+                "forecast": 9,
+                "n": 4,
+                "realized": 1
+              }
+            ],
+            "coverage_penalized": 0.318,
+            "directional": 16,
+            "exact": 12,
+            "excess": 0.136,
+            "expected_Brier": 0.318,
+            "invalid": 0,
+            "losses_hundredths": {
+              "excess": 272,
+              "irreducible": 364,
+              "realized": 696,
+              "total": 636
+            },
+            "n": 20,
+            "realized_Brier": 0.348,
+            "reliability": 0.068,
+            "resolution": 0.0,
+            "same_side": 8,
+            "uncertainty": 0.25,
+            "valid": 20
+          },
+          "U02": {
+            "base": 0.182,
+            "calibration": [
+              {
+                "expected_mass": 20,
+                "forecast": 1,
+                "n": 4,
+                "realized": 2
+              },
+              {
+                "expected_mass": 20,
+                "forecast": 4,
+                "n": 4,
+                "realized": 3
+              },
+              {
+                "expected_mass": 20,
+                "forecast": 5,
+                "n": 4,
+                "realized": 2
+              },
+              {
+                "expected_mass": 20,
+                "forecast": 6,
+                "n": 4,
+                "realized": 1
+              },
+              {
+                "expected_mass": 20,
+                "forecast": 9,
+                "n": 4,
+                "realized": 2
+              }
+            ],
+            "coverage_penalized": 0.318,
+            "directional": 16,
+            "exact": 12,
+            "excess": 0.136,
+            "expected_Brier": 0.318,
+            "invalid": 0,
+            "losses_hundredths": {
+              "excess": 272,
+              "irreducible": 364,
+              "realized": 676,
+              "total": 636
+            },
+            "n": 20,
+            "realized_Brier": 0.338,
+            "reliability": 0.068,
+            "resolution": 0.0,
+            "same_side": 8,
+            "uncertainty": 0.25,
+            "valid": 20
+          },
+          "U03": {
+            "base": 0.182,
+            "calibration": [
+              {
+                "expected_mass": 20,
+                "forecast": 1,
+                "n": 4,
+                "realized": 2
+              },
+              {
+                "expected_mass": 20,
+                "forecast": 4,
+                "n": 4,
+                "realized": 2
+              },
+              {
+                "expected_mass": 20,
+                "forecast": 5,
+                "n": 4,
+                "realized": 1
+              },
+              {
+                "expected_mass": 20,
+                "forecast": 6,
+                "n": 4,
+                "realized": 2
+              },
+              {
+                "expected_mass": 20,
+                "forecast": 9,
+                "n": 4,
+                "realized": 3
+              }
+            ],
+            "coverage_penalized": 0.318,
+            "directional": 16,
+            "exact": 12,
+            "excess": 0.136,
+            "expected_Brier": 0.318,
+            "invalid": 0,
+            "losses_hundredths": {
+              "excess": 272,
+              "irreducible": 364,
+              "realized": 556,
+              "total": 636
+            },
+            "n": 20,
+            "realized_Brier": 0.278,
+            "reliability": 0.068,
+            "resolution": 0.0,
+            "same_side": 8,
+            "uncertainty": 0.25,
+            "valid": 20
+          },
+          "U04": {
+            "base": 0.182,
+            "calibration": [
+              {
+                "expected_mass": 20,
+                "forecast": 1,
+                "n": 4,
+                "realized": 3
+              },
+              {
+                "expected_mass": 20,
+                "forecast": 4,
+                "n": 4,
+                "realized": 3
+              },
+              {
+                "expected_mass": 20,
+                "forecast": 5,
+                "n": 4,
+                "realized": 2
+              },
+              {
+                "expected_mass": 20,
+                "forecast": 6,
+                "n": 4,
+                "realized": 3
+              },
+              {
+                "expected_mass": 20,
+                "forecast": 9,
+                "n": 4,
+                "realized": 3
+              }
+            ],
+            "coverage_penalized": 0.318,
+            "directional": 16,
+            "exact": 12,
+            "excess": 0.136,
+            "expected_Brier": 0.318,
+            "invalid": 0,
+            "losses_hundredths": {
+              "excess": 272,
+              "irreducible": 364,
+              "realized": 636,
+              "total": 636
+            },
+            "n": 20,
+            "realized_Brier": 0.318,
+            "reliability": 0.068,
+            "resolution": 0.0,
+            "same_side": 8,
+            "uncertainty": 0.25,
+            "valid": 20
+          },
+          "U05": {
+            "base": 0.182,
+            "calibration": [
+              {
+                "expected_mass": 20,
+                "forecast": 1,
+                "n": 4,
+                "realized": 2
+              },
+              {
+                "expected_mass": 20,
+                "forecast": 4,
+                "n": 4,
+                "realized": 4
+              },
+              {
+                "expected_mass": 20,
+                "forecast": 5,
+                "n": 4,
+                "realized": 3
+              },
+              {
+                "expected_mass": 20,
+                "forecast": 6,
+                "n": 4,
+                "realized": 2
+              },
+              {
+                "expected_mass": 20,
+                "forecast": 9,
+                "n": 4,
+                "realized": 2
+              }
+            ],
+            "coverage_penalized": 0.318,
+            "directional": 16,
+            "exact": 12,
+            "excess": 0.136,
+            "expected_Brier": 0.318,
+            "invalid": 0,
+            "losses_hundredths": {
+              "excess": 272,
+              "irreducible": 364,
+              "realized": 676,
+              "total": 636
+            },
+            "n": 20,
+            "realized_Brier": 0.338,
+            "reliability": 0.068,
+            "resolution": 0.0,
+            "same_side": 8,
+            "uncertainty": 0.25,
+            "valid": 20
+          },
+          "U06": {
+            "base": 0.182,
+            "calibration": [
+              {
+                "expected_mass": 20,
+                "forecast": 1,
+                "n": 4,
+                "realized": 3
+              },
+              {
+                "expected_mass": 20,
+                "forecast": 4,
+                "n": 4,
+                "realized": 2
+              },
+              {
+                "expected_mass": 20,
+                "forecast": 5,
+                "n": 4,
+                "realized": 1
+              },
+              {
+                "expected_mass": 20,
+                "forecast": 6,
+                "n": 4,
+                "realized": 0
+              },
+              {
+                "expected_mass": 20,
+                "forecast": 9,
+                "n": 4,
+                "realized": 2
+              }
+            ],
+            "coverage_penalized": 0.318,
+            "directional": 16,
+            "exact": 12,
+            "excess": 0.136,
+            "expected_Brier": 0.318,
+            "invalid": 0,
+            "losses_hundredths": {
+              "excess": 272,
+              "irreducible": 364,
+              "realized": 756,
+              "total": 636
+            },
+            "n": 20,
+            "realized_Brier": 0.378,
+            "reliability": 0.068,
+            "resolution": 0.0,
+            "same_side": 8,
+            "uncertainty": 0.25,
+            "valid": 20
+          },
+          "U07": {
+            "base": 0.182,
+            "calibration": [
+              {
+                "expected_mass": 20,
+                "forecast": 1,
+                "n": 4,
+                "realized": 2
+              },
+              {
+                "expected_mass": 20,
+                "forecast": 4,
+                "n": 4,
+                "realized": 2
+              },
+              {
+                "expected_mass": 20,
+                "forecast": 5,
+                "n": 4,
+                "realized": 2
+              },
+              {
+                "expected_mass": 20,
+                "forecast": 6,
+                "n": 4,
+                "realized": 1
+              },
+              {
+                "expected_mass": 20,
+                "forecast": 9,
+                "n": 4,
+                "realized": 1
+              }
+            ],
+            "coverage_penalized": 0.318,
+            "directional": 16,
+            "exact": 12,
+            "excess": 0.136,
+            "expected_Brier": 0.318,
+            "invalid": 0,
+            "losses_hundredths": {
+              "excess": 272,
+              "irreducible": 364,
+              "realized": 736,
+              "total": 636
+            },
+            "n": 20,
+            "realized_Brier": 0.368,
+            "reliability": 0.068,
+            "resolution": 0.0,
+            "same_side": 8,
+            "uncertainty": 0.25,
+            "valid": 20
+          },
+          "U08": {
+            "base": 0.182,
+            "calibration": [
+              {
+                "expected_mass": 20,
+                "forecast": 1,
+                "n": 4,
+                "realized": 3
+              },
+              {
+                "expected_mass": 20,
+                "forecast": 4,
+                "n": 4,
+                "realized": 2
+              },
+              {
+                "expected_mass": 20,
+                "forecast": 5,
+                "n": 4,
+                "realized": 2
+              },
+              {
+                "expected_mass": 20,
+                "forecast": 6,
+                "n": 4,
+                "realized": 2
+              },
+              {
+                "expected_mass": 20,
+                "forecast": 9,
+                "n": 4,
+                "realized": 2
+              }
+            ],
+            "coverage_penalized": 0.318,
+            "directional": 16,
+            "exact": 12,
+            "excess": 0.136,
+            "expected_Brier": 0.318,
+            "invalid": 0,
+            "losses_hundredths": {
+              "excess": 272,
+              "irreducible": 364,
+              "realized": 716,
+              "total": 636
+            },
+            "n": 20,
+            "realized_Brier": 0.358,
+            "reliability": 0.068,
+            "resolution": 0.0,
+            "same_side": 8,
+            "uncertainty": 0.25,
+            "valid": 20
+          },
+          "U09": {
+            "base": 0.182,
+            "calibration": [
+              {
+                "expected_mass": 11,
+                "forecast": 1,
+                "n": 3,
+                "realized": 1
+              },
+              {
+                "expected_mass": 9,
+                "forecast": 2,
+                "n": 1,
+                "realized": 0
+              },
+              {
+                "expected_mass": 24,
+                "forecast": 4,
+                "n": 5,
+                "realized": 2
+              },
+              {
+                "expected_mass": 20,
+                "forecast": 5,
+                "n": 4,
+                "realized": 1
+              },
+              {
+                "expected_mass": 16,
+                "forecast": 6,
+                "n": 3,
+                "realized": 2
+              },
+              {
+                "expected_mass": 20,
+                "forecast": 9,
+                "n": 4,
+                "realized": 2
+              }
+            ],
+            "coverage_penalized": 0.3085,
+            "directional": 16,
+            "exact": 13,
+            "excess": 0.1265,
+            "expected_Brier": 0.3085,
+            "invalid": 0,
+            "losses_hundredths": {
+              "excess": 253,
+              "irreducible": 364,
+              "realized": 539,
+              "total": 617
+            },
+            "n": 20,
+            "realized_Brier": 0.2695,
+            "reliability": 0.06943333333333333,
+            "resolution": 0.010933333333333333,
+            "same_side": 9,
+            "uncertainty": 0.25,
+            "valid": 20
+          },
+          "U10": {
+            "base": 0.182,
+            "calibration": [
+              {
+                "expected_mass": 20,
+                "forecast": 1,
+                "n": 4,
+                "realized": 2
+              },
+              {
+                "expected_mass": 20,
+                "forecast": 4,
+                "n": 4,
+                "realized": 2
+              },
+              {
+                "expected_mass": 20,
+                "forecast": 5,
+                "n": 4,
+                "realized": 2
+              },
+              {
+                "expected_mass": 20,
+                "forecast": 6,
+                "n": 4,
+                "realized": 2
+              },
+              {
+                "expected_mass": 20,
+                "forecast": 9,
+                "n": 4,
+                "realized": 2
+              }
+            ],
+            "coverage_penalized": 0.318,
+            "directional": 16,
+            "exact": 12,
+            "excess": 0.136,
+            "expected_Brier": 0.318,
+            "invalid": 0,
+            "losses_hundredths": {
+              "excess": 272,
+              "irreducible": 364,
+              "realized": 636,
+              "total": 636
+            },
+            "n": 20,
+            "realized_Brier": 0.318,
+            "reliability": 0.068,
+            "resolution": 0.0,
+            "same_side": 8,
+            "uncertainty": 0.25,
+            "valid": 20
+          }
+        },
+        "rates": {
+          "1": {
+            "base": 0.09,
+            "calibration": [
+              {
+                "expected_mass": 20,
+                "forecast": 1,
+                "n": 20,
+                "realized": 3
+              },
+              {
+                "expected_mass": 20,
+                "forecast": 9,
+                "n": 20,
+                "realized": 2
+              }
+            ],
+            "coverage_penalized": 0.41,
+            "directional": 40,
+            "exact": 20,
+            "excess": 0.32,
+            "expected_Brier": 0.41,
+            "invalid": 0,
+            "losses_hundredths": {
+              "excess": 1280,
+              "irreducible": 360,
+              "realized": 1720,
+              "total": 1640
+            },
+            "n": 40,
+            "realized_Brier": 0.43,
+            "reliability": 0.32,
+            "resolution": 0.0,
+            "same_side": 20,
+            "uncertainty": 0.09,
+            "valid": 40
+          },
+          "4": {
+            "base": 0.24,
+            "calibration": [
+              {
+                "expected_mass": 84,
+                "forecast": 4,
+                "n": 21,
+                "realized": 10
+              },
+              {
+                "expected_mass": 76,
+                "forecast": 6,
+                "n": 19,
+                "realized": 6
+              }
+            ],
+            "coverage_penalized": 0.259,
+            "directional": 40,
+            "exact": 21,
+            "excess": 0.019,
+            "expected_Brier": 0.259,
+            "invalid": 0,
+            "losses_hundredths": {
+              "excess": 76,
+              "irreducible": 960,
+              "realized": 1100,
+              "total": 1036
+            },
+            "n": 40,
+            "realized_Brier": 0.275,
+            "reliability": 0.019,
+            "resolution": 0.0,
+            "same_side": 21,
+            "uncertainty": 0.24,
+            "valid": 40
+          },
+          "5": {
+            "base": 0.25,
+            "calibration": [
+              {
+                "expected_mass": 200,
+                "forecast": 5,
+                "n": 40,
+                "realized": 18
+              }
+            ],
+            "coverage_penalized": 0.25,
+            "directional": 0,
+            "exact": 40,
+            "excess": 0.0,
+            "expected_Brier": 0.25,
+            "invalid": 0,
+            "losses_hundredths": {
+              "excess": 0,
+              "irreducible": 1000,
+              "realized": 1000,
+              "total": 1000
+            },
+            "n": 40,
+            "realized_Brier": 0.25,
+            "reliability": 0.0,
+            "resolution": 0.0,
+            "same_side": 0,
+            "uncertainty": 0.25,
+            "valid": 40
+          },
+          "6": {
+            "base": 0.24,
+            "calibration": [
+              {
+                "expected_mass": 120,
+                "forecast": 4,
+                "n": 20,
+                "realized": 13
+              },
+              {
+                "expected_mass": 120,
+                "forecast": 6,
+                "n": 20,
+                "realized": 11
+              }
+            ],
+            "coverage_penalized": 0.26,
+            "directional": 40,
+            "exact": 20,
+            "excess": 0.02,
+            "expected_Brier": 0.26,
+            "invalid": 0,
+            "losses_hundredths": {
+              "excess": 80,
+              "irreducible": 960,
+              "realized": 1080,
+              "total": 1040
+            },
+            "n": 40,
+            "realized_Brier": 0.27,
+            "reliability": 0.02,
+            "resolution": 0.0,
+            "same_side": 20,
+            "uncertainty": 0.24,
+            "valid": 40
+          },
+          "9": {
+            "base": 0.09,
+            "calibration": [
+              {
+                "expected_mass": 171,
+                "forecast": 1,
+                "n": 19,
+                "realized": 19
+              },
+              {
+                "expected_mass": 9,
+                "forecast": 2,
+                "n": 1,
+                "realized": 0
+              },
+              {
+                "expected_mass": 180,
+                "forecast": 9,
+                "n": 20,
+                "realized": 18
+              }
+            ],
+            "coverage_penalized": 0.40625,
+            "directional": 40,
+            "exact": 20,
+            "excess": 0.31625,
+            "expected_Brier": 0.40625,
+            "invalid": 0,
+            "losses_hundredths": {
+              "excess": 1265,
+              "irreducible": 360,
+              "realized": 1723,
+              "total": 1625
+            },
+            "n": 40,
+            "realized_Brier": 0.43075,
+            "reliability": 0.31625,
+            "resolution": 0.0,
+            "same_side": 20,
+            "uncertainty": 0.09,
+            "valid": 40
+          }
+        }
+      },
+      "raw": {
+        "all": {
+          "base": 0.182,
+          "calibration": [
+            {
+              "expected_mass": 35,
+              "forecast": 2,
+              "n": 7,
+              "realized": 4
+            },
+            {
+              "expected_mass": 29,
+              "forecast": 3,
+              "n": 6,
+              "realized": 3
+            },
+            {
+              "expected_mass": 462,
+              "forecast": 5,
+              "n": 94,
+              "realized": 45
+            },
+            {
+              "expected_mass": 30,
+              "forecast": 6,
+              "n": 6,
+              "realized": 4
+            },
+            {
+              "expected_mass": 386,
+              "forecast": 7,
+              "n": 78,
+              "realized": 39
+            },
+            {
+              "expected_mass": 58,
+              "forecast": 8,
+              "n": 9,
+              "realized": 5
+            }
+          ],
+          "coverage_penalized": 0.271,
+          "directional": 160,
+          "exact": 19,
+          "excess": 0.089,
+          "expected_Brier": 0.271,
+          "invalid": 0,
+          "losses_hundredths": {
+            "excess": 1780,
+            "irreducible": 3640,
+            "realized": 5466,
+            "total": 5420
+          },
+          "n": 200,
+          "realized_Brier": 0.2733,
+          "reliability": 0.021991521185670118,
+          "resolution": 0.0009915211856701218,
+          "same_side": 44,
+          "uncertainty": 0.25,
+          "valid": 200
+        },
+        "projects": {
+          "U01": {
+            "base": 0.182,
+            "calibration": [
+              {
+                "expected_mass": 5,
+                "forecast": 3,
+                "n": 1,
+                "realized": 1
+              },
+              {
+                "expected_mass": 45,
+                "forecast": 5,
+                "n": 9,
+                "realized": 3
+              },
+              {
+                "expected_mass": 50,
+                "forecast": 7,
+                "n": 10,
+                "realized": 4
+              }
+            ],
+            "coverage_penalized": 0.272,
+            "directional": 16,
+            "exact": 1,
+            "excess": 0.09,
+            "expected_Brier": 0.272,
+            "invalid": 0,
+            "losses_hundredths": {
+              "excess": 180,
+              "irreducible": 364,
+              "realized": 604,
+              "total": 544
+            },
+            "n": 20,
+            "realized_Brier": 0.302,
+            "reliability": 0.022,
+            "resolution": 0.0,
+            "same_side": 4,
+            "uncertainty": 0.25,
+            "valid": 20
+          },
+          "U02": {
+            "base": 0.182,
+            "calibration": [
+              {
+                "expected_mass": 25,
+                "forecast": 2,
+                "n": 5,
+                "realized": 3
+              },
+              {
+                "expected_mass": 25,
+                "forecast": 5,
+                "n": 5,
+                "realized": 2
+              },
+              {
+                "expected_mass": 50,
+                "forecast": 7,
+                "n": 10,
+                "realized": 5
+              }
+            ],
+            "coverage_penalized": 0.2925,
+            "directional": 16,
+            "exact": 1,
+            "excess": 0.1105,
+            "expected_Brier": 0.2925,
+            "invalid": 0,
+            "losses_hundredths": {
+              "excess": 221,
+              "irreducible": 364,
+              "realized": 615,
+              "total": 585
+            },
+            "n": 20,
+            "realized_Brier": 0.3075,
+            "reliability": 0.0425,
+            "resolution": 0.0,
+            "same_side": 6,
+            "uncertainty": 0.25,
+            "valid": 20
+          },
+          "U03": {
+            "base": 0.182,
+            "calibration": [
+              {
+                "expected_mass": 66,
+                "forecast": 5,
+                "n": 14,
+                "realized": 6
+              },
+              {
+                "expected_mass": 34,
+                "forecast": 7,
+                "n": 6,
+                "realized": 4
+              }
+            ],
+            "coverage_penalized": 0.254,
+            "directional": 16,
+            "exact": 3,
+            "excess": 0.072,
+            "expected_Brier": 0.254,
+            "invalid": 0,
+            "losses_hundredths": {
+              "excess": 144,
+              "irreducible": 364,
+              "realized": 484,
+              "total": 508
+            },
+            "n": 20,
+            "realized_Brier": 0.242,
+            "reliability": 0.005904761904761902,
+            "resolution": 0.0019047619047619056,
+            "same_side": 3,
+            "uncertainty": 0.25,
+            "valid": 20
+          },
+          "U04": {
+            "base": 0.182,
+            "calibration": [
+              {
+                "expected_mass": 50,
+                "forecast": 5,
+                "n": 10,
+                "realized": 6
+              },
+              {
+                "expected_mass": 20,
+                "forecast": 6,
+                "n": 3,
+                "realized": 2
+              },
+              {
+                "expected_mass": 30,
+                "forecast": 7,
+                "n": 7,
+                "realized": 6
+              }
+            ],
+            "coverage_penalized": 0.2705,
+            "directional": 16,
+            "exact": 3,
+            "excess": 0.0885,
+            "expected_Brier": 0.2705,
+            "invalid": 0,
+            "losses_hundredths": {
+              "excess": 177,
+              "irreducible": 364,
+              "realized": 421,
+              "total": 541
+            },
+            "n": 20,
+            "realized_Brier": 0.2105,
+            "reliability": 0.026452380952380956,
+            "resolution": 0.005952380952380955,
+            "same_side": 4,
+            "uncertainty": 0.25,
+            "valid": 20
+          },
+          "U05": {
+            "base": 0.182,
+            "calibration": [
+              {
+                "expected_mass": 100,
+                "forecast": 5,
+                "n": 20,
+                "realized": 13
+              }
+            ],
+            "coverage_penalized": 0.25,
+            "directional": 16,
+            "exact": 4,
+            "excess": 0.068,
+            "expected_Brier": 0.25,
+            "invalid": 0,
+            "losses_hundredths": {
+              "excess": 136,
+              "irreducible": 364,
+              "realized": 500,
+              "total": 500
+            },
+            "n": 20,
+            "realized_Brier": 0.25,
+            "reliability": 0.0,
+            "resolution": 0.0,
+            "same_side": 0,
+            "uncertainty": 0.25,
+            "valid": 20
+          },
+          "U06": {
+            "base": 0.182,
+            "calibration": [
+              {
+                "expected_mass": 75,
+                "forecast": 5,
+                "n": 15,
+                "realized": 5
+              },
+              {
+                "expected_mass": 10,
+                "forecast": 6,
+                "n": 3,
+                "realized": 2
+              },
+              {
+                "expected_mass": 15,
+                "forecast": 7,
+                "n": 2,
+                "realized": 1
+              }
+            ],
+            "coverage_penalized": 0.2505,
+            "directional": 16,
+            "exact": 3,
+            "excess": 0.0685,
+            "expected_Brier": 0.2505,
+            "invalid": 0,
+            "losses_hundredths": {
+              "excess": 137,
+              "irreducible": 364,
+              "realized": 501,
+              "total": 501
+            },
+            "n": 20,
+            "realized_Brier": 0.2505,
+            "reliability": 0.010916666666666667,
+            "resolution": 0.010416666666666666,
+            "same_side": 2,
+            "uncertainty": 0.25,
+            "valid": 20
+          },
+          "U07": {
+            "base": 0.182,
+            "calibration": [
+              {
+                "expected_mass": 60,
+                "forecast": 7,
+                "n": 13,
+                "realized": 5
+              },
+              {
+                "expected_mass": 40,
+                "forecast": 8,
+                "n": 7,
+                "realized": 3
+              }
+            ],
+            "coverage_penalized": 0.3025,
+            "directional": 16,
+            "exact": 0,
+            "excess": 0.1205,
+            "expected_Brier": 0.3025,
+            "invalid": 0,
+            "losses_hundredths": {
+              "excess": 241,
+              "irreducible": 364,
+              "realized": 705,
+              "total": 605
+            },
+            "n": 20,
+            "realized_Brier": 0.3525,
+            "reliability": 0.055247252747252756,
+            "resolution": 0.00274725274725275,
+            "same_side": 8,
+            "uncertainty": 0.25,
+            "valid": 20
+          },
+          "U08": {
+            "base": 0.182,
+            "calibration": [
+              {
+                "expected_mass": 1,
+                "forecast": 5,
+                "n": 1,
+                "realized": 0
+              },
+              {
+                "expected_mass": 99,
+                "forecast": 7,
+                "n": 19,
+                "realized": 11
+              }
+            ],
+            "coverage_penalized": 0.28,
+            "directional": 16,
+            "exact": 0,
+            "excess": 0.098,
+            "expected_Brier": 0.28,
+            "invalid": 0,
+            "losses_hundredths": {
+              "excess": 196,
+              "irreducible": 364,
+              "realized": 516,
+              "total": 560
+            },
+            "n": 20,
+            "realized_Brier": 0.258,
+            "reliability": 0.03842105263157896,
+            "resolution": 0.008421052631578947,
+            "same_side": 8,
+            "uncertainty": 0.25,
+            "valid": 20
+          },
+          "U09": {
+            "base": 0.182,
+            "calibration": [
+              {
+                "expected_mass": 10,
+                "forecast": 2,
+                "n": 2,
+                "realized": 1
+              },
+              {
+                "expected_mass": 24,
+                "forecast": 3,
+                "n": 5,
+                "realized": 2
+              },
+              {
+                "expected_mass": 66,
+                "forecast": 5,
+                "n": 13,
+                "realized": 5
+              }
+            ],
+            "coverage_penalized": 0.267,
+            "directional": 16,
+            "exact": 2,
+            "excess": 0.085,
+            "expected_Brier": 0.267,
+            "invalid": 0,
+            "losses_hundredths": {
+              "excess": 170,
+              "irreducible": 364,
+              "realized": 518,
+              "total": 534
+            },
+            "n": 20,
+            "realized_Brier": 0.259,
+            "reliability": 0.017138461538461533,
+            "resolution": 0.00013846153846153837,
+            "same_side": 3,
+            "uncertainty": 0.25,
+            "valid": 20
+          },
+          "U10": {
+            "base": 0.182,
+            "calibration": [
+              {
+                "expected_mass": 34,
+                "forecast": 5,
+                "n": 7,
+                "realized": 5
+              },
+              {
+                "expected_mass": 48,
+                "forecast": 7,
+                "n": 11,
+                "realized": 3
+              },
+              {
+                "expected_mass": 18,
+                "forecast": 8,
+                "n": 2,
+                "realized": 2
+              }
+            ],
+            "coverage_penalized": 0.271,
+            "directional": 16,
+            "exact": 2,
+            "excess": 0.089,
+            "expected_Brier": 0.271,
+            "invalid": 0,
+            "losses_hundredths": {
+              "excess": 178,
+              "irreducible": 364,
+              "realized": 602,
+              "total": 542
+            },
+            "n": 20,
+            "realized_Brier": 0.301,
+            "reliability": 0.039298701298701305,
+            "resolution": 0.018298701298701304,
+            "same_side": 6,
+            "uncertainty": 0.25,
+            "valid": 20
+          }
+        },
+        "rates": {
+          "1": {
+            "base": 0.09,
+            "calibration": [
+              {
+                "expected_mass": 2,
+                "forecast": 2,
+                "n": 2,
+                "realized": 0
+              },
+              {
+                "expected_mass": 20,
+                "forecast": 5,
+                "n": 20,
+                "realized": 1
+              },
+              {
+                "expected_mass": 1,
+                "forecast": 6,
+                "n": 1,
+                "realized": 1
+              },
+              {
+                "expected_mass": 15,
+                "forecast": 7,
+                "n": 15,
+                "realized": 3
+              },
+              {
+                "expected_mass": 2,
+                "forecast": 8,
+                "n": 2,
+                "realized": 0
+              }
+            ],
+            "coverage_penalized": 0.33625,
+            "directional": 40,
+            "exact": 0,
+            "excess": 0.24625,
+            "expected_Brier": 0.33625,
+            "invalid": 0,
+            "losses_hundredths": {
+              "excess": 985,
+              "irreducible": 360,
+              "realized": 1267,
+              "total": 1345
+            },
+            "n": 40,
+            "realized_Brier": 0.31675,
+            "reliability": 0.24625,
+            "resolution": 0.0,
+            "same_side": 2,
+            "uncertainty": 0.09,
+            "valid": 40
+          },
+          "4": {
+            "base": 0.24,
+            "calibration": [
+              {
+                "expected_mass": 4,
+                "forecast": 2,
+                "n": 1,
+                "realized": 1
+              },
+              {
+                "expected_mass": 8,
+                "forecast": 3,
+                "n": 2,
+                "realized": 1
+              },
+              {
+                "expected_mass": 76,
+                "forecast": 5,
+                "n": 19,
+                "realized": 7
+              },
+              {
+                "expected_mass": 4,
+                "forecast": 6,
+                "n": 1,
+                "realized": 0
+              },
+              {
+                "expected_mass": 68,
+                "forecast": 7,
+                "n": 17,
+                "realized": 7
+              }
+            ],
+            "coverage_penalized": 0.2855,
+            "directional": 40,
+            "exact": 0,
+            "excess": 0.0455,
+            "expected_Brier": 0.2855,
+            "invalid": 0,
+            "losses_hundredths": {
+              "excess": 182,
+              "irreducible": 960,
+              "realized": 1186,
+              "total": 1142
+            },
+            "n": 40,
+            "realized_Brier": 0.2965,
+            "reliability": 0.0455,
+            "resolution": 0.0,
+            "same_side": 3,
+            "uncertainty": 0.24,
+            "valid": 40
+          },
+          "5": {
+            "base": 0.25,
+            "calibration": [
+              {
+                "expected_mass": 5,
+                "forecast": 2,
+                "n": 1,
+                "realized": 0
+              },
+              {
+                "expected_mass": 15,
+                "forecast": 3,
+                "n": 3,
+                "realized": 2
+              },
+              {
+                "expected_mass": 90,
+                "forecast": 5,
+                "n": 18,
+                "realized": 7
+              },
+              {
+                "expected_mass": 10,
+                "forecast": 6,
+                "n": 2,
+                "realized": 1
+              },
+              {
+                "expected_mass": 75,
+                "forecast": 7,
+                "n": 15,
+                "realized": 8
+              },
+              {
+                "expected_mass": 5,
+                "forecast": 8,
+                "n": 1,
+                "realized": 0
+              }
+            ],
+            "coverage_penalized": 0.273,
+            "directional": 0,
+            "exact": 18,
+            "excess": 0.023,
+            "expected_Brier": 0.273,
+            "invalid": 0,
+            "losses_hundredths": {
+              "excess": 92,
+              "irreducible": 1000,
+              "realized": 1092,
+              "total": 1092
+            },
+            "n": 40,
+            "realized_Brier": 0.273,
+            "reliability": 0.023,
+            "resolution": 0.0,
+            "same_side": 0,
+            "uncertainty": 0.25,
+            "valid": 40
+          },
+          "6": {
+            "base": 0.24,
+            "calibration": [
+              {
+                "expected_mass": 6,
+                "forecast": 2,
+                "n": 1,
+                "realized": 1
+              },
+              {
+                "expected_mass": 6,
+                "forecast": 3,
+                "n": 1,
+                "realized": 0
+              },
+              {
+                "expected_mass": 114,
+                "forecast": 5,
+                "n": 19,
+                "realized": 13
+              },
+              {
+                "expected_mass": 6,
+                "forecast": 6,
+                "n": 1,
+                "realized": 1
+              },
+              {
+                "expected_mass": 102,
+                "forecast": 7,
+                "n": 17,
+                "realized": 9
+              },
+              {
+                "expected_mass": 6,
+                "forecast": 8,
+                "n": 1,
+                "realized": 0
+              }
+            ],
+            "coverage_penalized": 0.25625,
+            "directional": 40,
+            "exact": 1,
+            "excess": 0.01625,
+            "expected_Brier": 0.25625,
+            "invalid": 0,
+            "losses_hundredths": {
+              "excess": 65,
+              "irreducible": 960,
+              "realized": 1101,
+              "total": 1025
+            },
+            "n": 40,
+            "realized_Brier": 0.27525,
+            "reliability": 0.01625,
+            "resolution": 0.0,
+            "same_side": 19,
+            "uncertainty": 0.24,
+            "valid": 40
+          },
+          "9": {
+            "base": 0.09,
+            "calibration": [
+              {
+                "expected_mass": 18,
+                "forecast": 2,
+                "n": 2,
+                "realized": 2
+              },
+              {
+                "expected_mass": 162,
+                "forecast": 5,
+                "n": 18,
+                "realized": 17
+              },
+              {
+                "expected_mass": 9,
+                "forecast": 6,
+                "n": 1,
+                "realized": 1
+              },
+              {
+                "expected_mass": 126,
+                "forecast": 7,
+                "n": 14,
+                "realized": 12
+              },
+              {
+                "expected_mass": 45,
+                "forecast": 8,
+                "n": 5,
+                "realized": 5
+              }
+            ],
+            "coverage_penalized": 0.204,
+            "directional": 40,
+            "exact": 0,
+            "excess": 0.114,
+            "expected_Brier": 0.204,
+            "invalid": 0,
+            "losses_hundredths": {
+              "excess": 456,
+              "irreducible": 360,
+              "realized": 820,
+              "total": 816
+            },
+            "n": 40,
+            "realized_Brier": 0.205,
+            "reliability": 0.114,
+            "resolution": 0.0,
+            "same_side": 20,
+            "uncertainty": 0.09,
+            "valid": 40
+          }
+        }
+      }
+    }
+  },
+  "t": {
+    "pairs": {
+      "better": 7,
+      "tie": 182,
+      "worse": 11
+    },
+    "views": {
+      "count": {
+        "all": {
+          "base": 0.182,
+          "calibration": [
+            {
+              "expected_mass": 44,
+              "forecast": 5,
+              "n": 8,
+              "realized": 5
+            },
+            {
+              "expected_mass": 920,
+              "forecast": 6,
+              "n": 185,
+              "realized": 92
+            },
+            {
+              "expected_mass": 26,
+              "forecast": 7,
+              "n": 5,
+              "realized": 2
+            },
+            {
+              "expected_mass": 10,
+              "forecast": 8,
+              "n": 2,
+              "realized": 1
+            }
+          ],
+          "coverage_penalized": 0.26145,
+          "directional": 160,
+          "exact": 40,
+          "excess": 0.07945,
+          "expected_Brier": 0.26145,
+          "invalid": 0,
+          "losses_hundredths": {
+            "excess": 1589,
+            "irreducible": 3640,
+            "realized": 5253,
+            "total": 5229
+          },
+          "n": 200,
+          "realized_Brier": 0.26265,
+          "reliability": 0.011566756756756759,
+          "resolution": 0.00011675675675675685,
+          "same_side": 76,
+          "uncertainty": 0.25,
+          "valid": 200
+        },
+        "projects": {
+          "U01": {
+            "base": 0.182,
+            "calibration": [
+              {
+                "expected_mass": 100,
+                "forecast": 6,
+                "n": 20,
+                "realized": 8
+              }
+            ],
+            "coverage_penalized": 0.26,
+            "directional": 16,
+            "exact": 4,
+            "excess": 0.078,
+            "expected_Brier": 0.26,
+            "invalid": 0,
+            "losses_hundredths": {
+              "excess": 156,
+              "irreducible": 364,
+              "realized": 560,
+              "total": 520
+            },
+            "n": 20,
+            "realized_Brier": 0.28,
+            "reliability": 0.01,
+            "resolution": 0.0,
+            "same_side": 8,
+            "uncertainty": 0.25,
+            "valid": 20
+          },
+          "U02": {
+            "base": 0.182,
+            "calibration": [
+              {
+                "expected_mass": 90,
+                "forecast": 6,
+                "n": 18,
+                "realized": 9
+              },
+              {
+                "expected_mass": 10,
+                "forecast": 7,
+                "n": 2,
+                "realized": 1
+              }
+            ],
+            "coverage_penalized": 0.263,
+            "directional": 16,
+            "exact": 4,
+            "excess": 0.081,
+            "expected_Brier": 0.263,
+            "invalid": 0,
+            "losses_hundredths": {
+              "excess": 162,
+              "irreducible": 364,
+              "realized": 526,
+              "total": 526
+            },
+            "n": 20,
+            "realized_Brier": 0.263,
+            "reliability": 0.013,
+            "resolution": 0.0,
+            "same_side": 8,
+            "uncertainty": 0.25,
+            "valid": 20
+          },
+          "U03": {
+            "base": 0.182,
+            "calibration": [
+              {
+                "expected_mass": 100,
+                "forecast": 6,
+                "n": 20,
+                "realized": 10
+              }
+            ],
+            "coverage_penalized": 0.26,
+            "directional": 16,
+            "exact": 4,
+            "excess": 0.078,
+            "expected_Brier": 0.26,
+            "invalid": 0,
+            "losses_hundredths": {
+              "excess": 156,
+              "irreducible": 364,
+              "realized": 520,
+              "total": 520
+            },
+            "n": 20,
+            "realized_Brier": 0.26,
+            "reliability": 0.01,
+            "resolution": 0.0,
+            "same_side": 8,
+            "uncertainty": 0.25,
+            "valid": 20
+          },
+          "U04": {
+            "base": 0.182,
+            "calibration": [
+              {
+                "expected_mass": 10,
+                "forecast": 5,
+                "n": 2,
+                "realized": 1
+              },
+              {
+                "expected_mass": 81,
+                "forecast": 6,
+                "n": 17,
+                "realized": 12
+              },
+              {
+                "expected_mass": 9,
+                "forecast": 7,
+                "n": 1,
+                "realized": 1
+              }
+            ],
+            "coverage_penalized": 0.2565,
+            "directional": 16,
+            "exact": 4,
+            "excess": 0.0745,
+            "expected_Brier": 0.2565,
+            "invalid": 0,
+            "losses_hundredths": {
+              "excess": 149,
+              "irreducible": 364,
+              "realized": 431,
+              "total": 513
+            },
+            "n": 20,
+            "realized_Brier": 0.2155,
+            "reliability": 0.014970588235294117,
+            "resolution": 0.008470588235294117,
+            "same_side": 7,
+            "uncertainty": 0.25,
+            "valid": 20
+          },
+          "U05": {
+            "base": 0.182,
+            "calibration": [
+              {
+                "expected_mass": 34,
+                "forecast": 5,
+                "n": 6,
+                "realized": 4
+              },
+              {
+                "expected_mass": 66,
+                "forecast": 6,
+                "n": 14,
+                "realized": 9
+              }
+            ],
+            "coverage_penalized": 0.261,
+            "directional": 16,
+            "exact": 5,
+            "excess": 0.079,
+            "expected_Brier": 0.261,
+            "invalid": 0,
+            "losses_hundredths": {
+              "excess": 158,
+              "irreducible": 364,
+              "realized": 474,
+              "total": 522
+            },
+            "n": 20,
+            "realized_Brier": 0.237,
+            "reliability": 0.012904761904761903,
+            "resolution": 0.0019047619047619056,
+            "same_side": 5,
+            "uncertainty": 0.25,
+            "valid": 20
+          },
+          "U06": {
+            "base": 0.182,
+            "calibration": [
+              {
+                "expected_mass": 90,
+                "forecast": 6,
+                "n": 18,
+                "realized": 7
+              },
+              {
+                "expected_mass": 10,
+                "forecast": 8,
+                "n": 2,
+                "realized": 1
+              }
+            ],
+            "coverage_penalized": 0.268,
+            "directional": 16,
+            "exact": 4,
+            "excess": 0.086,
+            "expected_Brier": 0.268,
+            "invalid": 0,
+            "losses_hundredths": {
+              "excess": 172,
+              "irreducible": 364,
+              "realized": 576,
+              "total": 536
+            },
+            "n": 20,
+            "realized_Brier": 0.288,
+            "reliability": 0.018,
+            "resolution": 0.0,
+            "same_side": 8,
+            "uncertainty": 0.25,
+            "valid": 20
+          },
+          "U07": {
+            "base": 0.182,
+            "calibration": [
+              {
+                "expected_mass": 100,
+                "forecast": 6,
+                "n": 20,
+                "realized": 8
+              }
+            ],
+            "coverage_penalized": 0.26,
+            "directional": 16,
+            "exact": 4,
+            "excess": 0.078,
+            "expected_Brier": 0.26,
+            "invalid": 0,
+            "losses_hundredths": {
+              "excess": 156,
+              "irreducible": 364,
+              "realized": 560,
+              "total": 520
+            },
+            "n": 20,
+            "realized_Brier": 0.28,
+            "reliability": 0.01,
+            "resolution": 0.0,
+            "same_side": 8,
+            "uncertainty": 0.25,
+            "valid": 20
+          },
+          "U08": {
+            "base": 0.182,
+            "calibration": [
+              {
+                "expected_mass": 100,
+                "forecast": 6,
+                "n": 20,
+                "realized": 11
+              }
+            ],
+            "coverage_penalized": 0.26,
+            "directional": 16,
+            "exact": 4,
+            "excess": 0.078,
+            "expected_Brier": 0.26,
+            "invalid": 0,
+            "losses_hundredths": {
+              "excess": 156,
+              "irreducible": 364,
+              "realized": 500,
+              "total": 520
+            },
+            "n": 20,
+            "realized_Brier": 0.25,
+            "reliability": 0.01,
+            "resolution": 0.0,
+            "same_side": 8,
+            "uncertainty": 0.25,
+            "valid": 20
+          },
+          "U09": {
+            "base": 0.182,
+            "calibration": [
+              {
+                "expected_mass": 99,
+                "forecast": 6,
+                "n": 19,
+                "realized": 8
+              },
+              {
+                "expected_mass": 1,
+                "forecast": 7,
+                "n": 1,
+                "realized": 0
+              }
+            ],
+            "coverage_penalized": 0.2655,
+            "directional": 16,
+            "exact": 4,
+            "excess": 0.0835,
+            "expected_Brier": 0.2655,
+            "invalid": 0,
+            "losses_hundredths": {
+              "excess": 167,
+              "irreducible": 364,
+              "realized": 573,
+              "total": 531
+            },
+            "n": 20,
+            "realized_Brier": 0.2865,
+            "reliability": 0.02392105263157895,
+            "resolution": 0.008421052631578947,
+            "same_side": 8,
+            "uncertainty": 0.25,
+            "valid": 20
+          },
+          "U10": {
+            "base": 0.182,
+            "calibration": [
+              {
+                "expected_mass": 94,
+                "forecast": 6,
+                "n": 19,
+                "realized": 10
+              },
+              {
+                "expected_mass": 6,
+                "forecast": 7,
+                "n": 1,
+                "realized": 0
+              }
+            ],
+            "coverage_penalized": 0.2605,
+            "directional": 16,
+            "exact": 3,
+            "excess": 0.0785,
+            "expected_Brier": 0.2605,
+            "invalid": 0,
+            "losses_hundredths": {
+              "excess": 157,
+              "irreducible": 364,
+              "realized": 533,
+              "total": 521
+            },
+            "n": 20,
+            "realized_Brier": 0.2665,
+            "reliability": 0.011026315789473677,
+            "resolution": 0.000526315789473684,
+            "same_side": 8,
+            "uncertainty": 0.25,
+            "valid": 20
+          }
+        },
+        "rates": {
+          "1": {
+            "base": 0.09,
+            "calibration": [
+              {
+                "expected_mass": 3,
+                "forecast": 5,
+                "n": 3,
+                "realized": 0
+              },
+              {
+                "expected_mass": 34,
+                "forecast": 6,
+                "n": 34,
+                "realized": 5
+              },
+              {
+                "expected_mass": 2,
+                "forecast": 7,
+                "n": 2,
+                "realized": 0
+              },
+              {
+                "expected_mass": 1,
+                "forecast": 8,
+                "n": 1,
+                "realized": 0
+              }
+            ],
+            "coverage_penalized": 0.34475,
+            "directional": 40,
+            "exact": 0,
+            "excess": 0.25475,
+            "expected_Brier": 0.34475,
+            "invalid": 0,
+            "losses_hundredths": {
+              "excess": 1019,
+              "irreducible": 360,
+              "realized": 1361,
+              "total": 1379
+            },
+            "n": 40,
+            "realized_Brier": 0.34025,
+            "reliability": 0.25475,
+            "resolution": 0.0,
+            "same_side": 0,
+            "uncertainty": 0.09,
+            "valid": 40
+          },
+          "4": {
+            "base": 0.24,
+            "calibration": [
+              {
+                "expected_mass": 160,
+                "forecast": 6,
+                "n": 40,
+                "realized": 16
+              }
+            ],
+            "coverage_penalized": 0.28,
+            "directional": 40,
+            "exact": 0,
+            "excess": 0.04,
+            "expected_Brier": 0.28,
+            "invalid": 0,
+            "losses_hundredths": {
+              "excess": 160,
+              "irreducible": 960,
+              "realized": 1120,
+              "total": 1120
+            },
+            "n": 40,
+            "realized_Brier": 0.28,
+            "reliability": 0.04,
+            "resolution": 0.0,
+            "same_side": 0,
+            "uncertainty": 0.24,
+            "valid": 40
+          },
+          "5": {
+            "base": 0.25,
+            "calibration": [
+              {
+                "expected_mass": 5,
+                "forecast": 5,
+                "n": 1,
+                "realized": 1
+              },
+              {
+                "expected_mass": 195,
+                "forecast": 6,
+                "n": 39,
+                "realized": 17
+              }
+            ],
+            "coverage_penalized": 0.25975,
+            "directional": 0,
+            "exact": 1,
+            "excess": 0.00975,
+            "expected_Brier": 0.25975,
+            "invalid": 0,
+            "losses_hundredths": {
+              "excess": 39,
+              "irreducible": 1000,
+              "realized": 1089,
+              "total": 1039
+            },
+            "n": 40,
+            "realized_Brier": 0.27225,
+            "reliability": 0.00975,
+            "resolution": 0.0,
+            "same_side": 0,
+            "uncertainty": 0.25,
+            "valid": 40
+          },
+          "6": {
+            "base": 0.24,
+            "calibration": [
+              {
+                "expected_mass": 234,
+                "forecast": 6,
+                "n": 39,
+                "realized": 24
+              },
+              {
+                "expected_mass": 6,
+                "forecast": 7,
+                "n": 1,
+                "realized": 0
+              }
+            ],
+            "coverage_penalized": 0.24025,
+            "directional": 40,
+            "exact": 39,
+            "excess": 0.00025,
+            "expected_Brier": 0.24025,
+            "invalid": 0,
+            "losses_hundredths": {
+              "excess": 1,
+              "irreducible": 960,
+              "realized": 973,
+              "total": 961
+            },
+            "n": 40,
+            "realized_Brier": 0.24325,
+            "reliability": 0.00025,
+            "resolution": 0.0,
+            "same_side": 40,
+            "uncertainty": 0.24,
+            "valid": 40
+          },
+          "9": {
+            "base": 0.09,
+            "calibration": [
+              {
+                "expected_mass": 36,
+                "forecast": 5,
+                "n": 4,
+                "realized": 4
+              },
+              {
+                "expected_mass": 297,
+                "forecast": 6,
+                "n": 33,
+                "realized": 30
+              },
+              {
+                "expected_mass": 18,
+                "forecast": 7,
+                "n": 2,
+                "realized": 2
+              },
+              {
+                "expected_mass": 9,
+                "forecast": 8,
+                "n": 1,
+                "realized": 1
+              }
+            ],
+            "coverage_penalized": 0.1825,
+            "directional": 40,
+            "exact": 0,
+            "excess": 0.0925,
+            "expected_Brier": 0.1825,
+            "invalid": 0,
+            "losses_hundredths": {
+              "excess": 370,
+              "irreducible": 360,
+              "realized": 710,
+              "total": 730
+            },
+            "n": 40,
+            "realized_Brier": 0.1775,
+            "reliability": 0.0925,
+            "resolution": 0.0,
+            "same_side": 36,
+            "uncertainty": 0.09,
+            "valid": 40
+          }
+        }
+      },
+      "raw": {
+        "all": {
+          "base": 0.182,
+          "calibration": [
+            {
+              "expected_mass": 44,
+              "forecast": 5,
+              "n": 9,
+              "realized": 6
+            },
+            {
+              "expected_mass": 956,
+              "forecast": 6,
+              "n": 191,
+              "realized": 94
+            }
+          ],
+          "coverage_penalized": 0.25945,
+          "directional": 160,
+          "exact": 41,
+          "excess": 0.07745,
+          "expected_Brier": 0.25945,
+          "invalid": 0,
+          "losses_hundredths": {
+            "excess": 1549,
+            "irreducible": 3640,
+            "realized": 5221,
+            "total": 5189
+          },
+          "n": 200,
+          "realized_Brier": 0.26105,
+          "reliability": 0.009455817335660264,
+          "resolution": 5.8173356602675755e-06,
+          "same_side": 77,
+          "uncertainty": 0.25,
+          "valid": 200
+        },
+        "projects": {
+          "U01": {
+            "base": 0.182,
+            "calibration": [
+              {
+                "expected_mass": 100,
+                "forecast": 6,
+                "n": 20,
+                "realized": 8
+              }
+            ],
+            "coverage_penalized": 0.26,
+            "directional": 16,
+            "exact": 4,
+            "excess": 0.078,
+            "expected_Brier": 0.26,
+            "invalid": 0,
+            "losses_hundredths": {
+              "excess": 156,
+              "irreducible": 364,
+              "realized": 560,
+              "total": 520
+            },
+            "n": 20,
+            "realized_Brier": 0.28,
+            "reliability": 0.01,
+            "resolution": 0.0,
+            "same_side": 8,
+            "uncertainty": 0.25,
+            "valid": 20
+          },
+          "U02": {
+            "base": 0.182,
+            "calibration": [
+              {
+                "expected_mass": 100,
+                "forecast": 6,
+                "n": 20,
+                "realized": 10
+              }
+            ],
+            "coverage_penalized": 0.26,
+            "directional": 16,
+            "exact": 4,
+            "excess": 0.078,
+            "expected_Brier": 0.26,
+            "invalid": 0,
+            "losses_hundredths": {
+              "excess": 156,
+              "irreducible": 364,
+              "realized": 520,
+              "total": 520
+            },
+            "n": 20,
+            "realized_Brier": 0.26,
+            "reliability": 0.01,
+            "resolution": 0.0,
+            "same_side": 8,
+            "uncertainty": 0.25,
+            "valid": 20
+          },
+          "U03": {
+            "base": 0.182,
+            "calibration": [
+              {
+                "expected_mass": 100,
+                "forecast": 6,
+                "n": 20,
+                "realized": 10
+              }
+            ],
+            "coverage_penalized": 0.26,
+            "directional": 16,
+            "exact": 4,
+            "excess": 0.078,
+            "expected_Brier": 0.26,
+            "invalid": 0,
+            "losses_hundredths": {
+              "excess": 156,
+              "irreducible": 364,
+              "realized": 520,
+              "total": 520
+            },
+            "n": 20,
+            "realized_Brier": 0.26,
+            "reliability": 0.01,
+            "resolution": 0.0,
+            "same_side": 8,
+            "uncertainty": 0.25,
+            "valid": 20
+          },
+          "U04": {
+            "base": 0.182,
+            "calibration": [
+              {
+                "expected_mass": 35,
+                "forecast": 5,
+                "n": 8,
+                "realized": 5
+              },
+              {
+                "expected_mass": 65,
+                "forecast": 6,
+                "n": 12,
+                "realized": 9
+              }
+            ],
+            "coverage_penalized": 0.251,
+            "directional": 16,
+            "exact": 5,
+            "excess": 0.069,
+            "expected_Brier": 0.251,
+            "invalid": 0,
+            "losses_hundredths": {
+              "excess": 138,
+              "irreducible": 364,
+              "realized": 452,
+              "total": 502
+            },
+            "n": 20,
+            "realized_Brier": 0.226,
+            "reliability": 0.003604166666666665,
+            "resolution": 0.002604166666666668,
+            "same_side": 6,
+            "uncertainty": 0.25,
+            "valid": 20
+          },
+          "U05": {
+            "base": 0.182,
+            "calibration": [
+              {
+                "expected_mass": 9,
+                "forecast": 5,
+                "n": 1,
+                "realized": 1
+              },
+              {
+                "expected_mass": 91,
+                "forecast": 6,
+                "n": 19,
+                "realized": 12
+              }
+            ],
+            "coverage_penalized": 0.2635,
+            "directional": 16,
+            "exact": 4,
+            "excess": 0.0815,
+            "expected_Brier": 0.2635,
+            "invalid": 0,
+            "losses_hundredths": {
+              "excess": 163,
+              "irreducible": 364,
+              "realized": 469,
+              "total": 527
+            },
+            "n": 20,
+            "realized_Brier": 0.2345,
+            "reliability": 0.021921052631578942,
+            "resolution": 0.008421052631578947,
+            "same_side": 7,
+            "uncertainty": 0.25,
+            "valid": 20
+          },
+          "U06": {
+            "base": 0.182,
+            "calibration": [
+              {
+                "expected_mass": 100,
+                "forecast": 6,
+                "n": 20,
+                "realized": 8
+              }
+            ],
+            "coverage_penalized": 0.26,
+            "directional": 16,
+            "exact": 4,
+            "excess": 0.078,
+            "expected_Brier": 0.26,
+            "invalid": 0,
+            "losses_hundredths": {
+              "excess": 156,
+              "irreducible": 364,
+              "realized": 560,
+              "total": 520
+            },
+            "n": 20,
+            "realized_Brier": 0.28,
+            "reliability": 0.01,
+            "resolution": 0.0,
+            "same_side": 8,
+            "uncertainty": 0.25,
+            "valid": 20
+          },
+          "U07": {
+            "base": 0.182,
+            "calibration": [
+              {
+                "expected_mass": 100,
+                "forecast": 6,
+                "n": 20,
+                "realized": 8
+              }
+            ],
+            "coverage_penalized": 0.26,
+            "directional": 16,
+            "exact": 4,
+            "excess": 0.078,
+            "expected_Brier": 0.26,
+            "invalid": 0,
+            "losses_hundredths": {
+              "excess": 156,
+              "irreducible": 364,
+              "realized": 560,
+              "total": 520
+            },
+            "n": 20,
+            "realized_Brier": 0.28,
+            "reliability": 0.01,
+            "resolution": 0.0,
+            "same_side": 8,
+            "uncertainty": 0.25,
+            "valid": 20
+          },
+          "U08": {
+            "base": 0.182,
+            "calibration": [
+              {
+                "expected_mass": 100,
+                "forecast": 6,
+                "n": 20,
+                "realized": 11
+              }
+            ],
+            "coverage_penalized": 0.26,
+            "directional": 16,
+            "exact": 4,
+            "excess": 0.078,
+            "expected_Brier": 0.26,
+            "invalid": 0,
+            "losses_hundredths": {
+              "excess": 156,
+              "irreducible": 364,
+              "realized": 500,
+              "total": 520
+            },
+            "n": 20,
+            "realized_Brier": 0.25,
+            "reliability": 0.01,
+            "resolution": 0.0,
+            "same_side": 8,
+            "uncertainty": 0.25,
+            "valid": 20
+          },
+          "U09": {
+            "base": 0.182,
+            "calibration": [
+              {
+                "expected_mass": 100,
+                "forecast": 6,
+                "n": 20,
+                "realized": 8
+              }
+            ],
+            "coverage_penalized": 0.26,
+            "directional": 16,
+            "exact": 4,
+            "excess": 0.078,
+            "expected_Brier": 0.26,
+            "invalid": 0,
+            "losses_hundredths": {
+              "excess": 156,
+              "irreducible": 364,
+              "realized": 560,
+              "total": 520
+            },
+            "n": 20,
+            "realized_Brier": 0.28,
+            "reliability": 0.01,
+            "resolution": 0.0,
+            "same_side": 8,
+            "uncertainty": 0.25,
+            "valid": 20
+          },
+          "U10": {
+            "base": 0.182,
+            "calibration": [
+              {
+                "expected_mass": 100,
+                "forecast": 6,
+                "n": 20,
+                "realized": 10
+              }
+            ],
+            "coverage_penalized": 0.26,
+            "directional": 16,
+            "exact": 4,
+            "excess": 0.078,
+            "expected_Brier": 0.26,
+            "invalid": 0,
+            "losses_hundredths": {
+              "excess": 156,
+              "irreducible": 364,
+              "realized": 520,
+              "total": 520
+            },
+            "n": 20,
+            "realized_Brier": 0.26,
+            "reliability": 0.01,
+            "resolution": 0.0,
+            "same_side": 8,
+            "uncertainty": 0.25,
+            "valid": 20
+          }
+        },
+        "rates": {
+          "1": {
+            "base": 0.09,
+            "calibration": [
+              {
+                "expected_mass": 2,
+                "forecast": 5,
+                "n": 2,
+                "realized": 1
+              },
+              {
+                "expected_mass": 38,
+                "forecast": 6,
+                "n": 38,
+                "realized": 4
+              }
+            ],
+            "coverage_penalized": 0.3355,
+            "directional": 40,
+            "exact": 0,
+            "excess": 0.2455,
+            "expected_Brier": 0.3355,
+            "invalid": 0,
+            "losses_hundredths": {
+              "excess": 982,
+              "irreducible": 360,
+              "realized": 1338,
+              "total": 1342
+            },
+            "n": 40,
+            "realized_Brier": 0.3345,
+            "reliability": 0.2455,
+            "resolution": 0.0,
+            "same_side": 0,
+            "uncertainty": 0.09,
+            "valid": 40
+          },
+          "4": {
+            "base": 0.24,
+            "calibration": [
+              {
+                "expected_mass": 8,
+                "forecast": 5,
+                "n": 2,
+                "realized": 2
+              },
+              {
+                "expected_mass": 152,
+                "forecast": 6,
+                "n": 38,
+                "realized": 14
+              }
+            ],
+            "coverage_penalized": 0.2785,
+            "directional": 40,
+            "exact": 0,
+            "excess": 0.0385,
+            "expected_Brier": 0.2785,
+            "invalid": 0,
+            "losses_hundredths": {
+              "excess": 154,
+              "irreducible": 960,
+              "realized": 1138,
+              "total": 1114
+            },
+            "n": 40,
+            "realized_Brier": 0.2845,
+            "reliability": 0.0385,
+            "resolution": 0.0,
+            "same_side": 0,
+            "uncertainty": 0.24,
+            "valid": 40
+          },
+          "5": {
+            "base": 0.25,
+            "calibration": [
+              {
+                "expected_mass": 10,
+                "forecast": 5,
+                "n": 2,
+                "realized": 1
+              },
+              {
+                "expected_mass": 190,
+                "forecast": 6,
+                "n": 38,
+                "realized": 17
+              }
+            ],
+            "coverage_penalized": 0.2595,
+            "directional": 0,
+            "exact": 2,
+            "excess": 0.0095,
+            "expected_Brier": 0.2595,
+            "invalid": 0,
+            "losses_hundredths": {
+              "excess": 38,
+              "irreducible": 1000,
+              "realized": 1078,
+              "total": 1038
+            },
+            "n": 40,
+            "realized_Brier": 0.2695,
+            "reliability": 0.0095,
+            "resolution": 0.0,
+            "same_side": 0,
+            "uncertainty": 0.25,
+            "valid": 40
+          },
+          "6": {
+            "base": 0.24,
+            "calibration": [
+              {
+                "expected_mass": 6,
+                "forecast": 5,
+                "n": 1,
+                "realized": 0
+              },
+              {
+                "expected_mass": 234,
+                "forecast": 6,
+                "n": 39,
+                "realized": 24
+              }
+            ],
+            "coverage_penalized": 0.24025,
+            "directional": 40,
+            "exact": 39,
+            "excess": 0.00025,
+            "expected_Brier": 0.24025,
+            "invalid": 0,
+            "losses_hundredths": {
+              "excess": 1,
+              "irreducible": 960,
+              "realized": 949,
+              "total": 961
+            },
+            "n": 40,
+            "realized_Brier": 0.23725,
+            "reliability": 0.00025,
+            "resolution": 0.0,
+            "same_side": 39,
+            "uncertainty": 0.24,
+            "valid": 40
+          },
+          "9": {
+            "base": 0.09,
+            "calibration": [
+              {
+                "expected_mass": 18,
+                "forecast": 5,
+                "n": 2,
+                "realized": 2
+              },
+              {
+                "expected_mass": 342,
+                "forecast": 6,
+                "n": 38,
+                "realized": 35
+              }
+            ],
+            "coverage_penalized": 0.1835,
+            "directional": 40,
+            "exact": 0,
+            "excess": 0.0935,
+            "expected_Brier": 0.1835,
+            "invalid": 0,
+            "losses_hundredths": {
+              "excess": 374,
+              "irreducible": 360,
+              "realized": 718,
+              "total": 734
+            },
+            "n": 40,
+            "realized_Brier": 0.1795,
+            "reliability": 0.0935,
+            "resolution": 0.0,
+            "same_side": 38,
+            "uncertainty": 0.09,
+            "valid": 40
+          }
+        }
+      }
+    }
+  }
+}
