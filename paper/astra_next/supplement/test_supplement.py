@@ -76,6 +76,11 @@ class SupplementTests(TestCase):
         self.assertEqual(self.table("depths")[6],["7","16","16","50","50","4"])
         self.assertEqual(self.table("depths")[5],["6","12","12","30","30","4"])
 
+    def test_action_costs(self):
+        self.assertEqual([row[1:] for row in self.table("asking")[:2]],
+                         [["120","200","30"],["160","120","38"]])
+        self.assertEqual(self.table("withhold")[2][1:],["62.5 / 37.5","72.7 / 47.7"])
+
     def test_price_cues(self):
         self.assertEqual([row[1:] for row in self.table("pricecue")],
                          [["460","720"],["480","720"],["480","960"]])

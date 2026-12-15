@@ -1,5 +1,6 @@
 """Case composition and checks on the software side."""
 from collections import defaultdict
+from fractions import Fraction as F
 
 from ..corpus import load
 from ..record import check, dump
@@ -126,6 +127,30 @@ def engineering():
     p.p("Each policy handles the same goals. At five matches, the immediate actions tie on success. Resolving the tie one way or the other moves preservation and repair by 20 percentage points in opposite directions. A success rate alone hides this choice.")
     p.h("What would count as useful?")
     p.call("Compare Qwen3 Raw and Masked under guarded Edit. Require a preservation gain of at least five points and a repair drop smaller than five. Show absolute repair and a 2.5-point sensitivity margin. These exploratory cutoffs lack user validation. A constant KEEP policy cannot improve preservation between views.")
+    yield p
+
+    ctr=read("retention/controls.json")
+    p = Sheet("withhold", "engineering", "Can inaction pass both targets?",
+              "Even a team that learns nothing new could improve measured preservation while losing less than five points of repair.",
+              ["retention/README.md","retention/controls.json","retention_audit/README.md",
+               "card_audit/README.md","card_audit/results.csv"])
+    p.h("A hypothetical service")
+    p.p("Of 40 deliveries without history, 36 preserve the installation, three implement the alternative and one meets neither requirement. Preservation is 90% and repair is 7.5%. Each proposal sees equal mass on the two possible requests. Withhold each proposal independently with probability one half and otherwise release it.")
+    v=ctr["synthetic"]["example"]
+    p.p("In expectation, preservation rises to 95% and repair falls to 3.75%. Both change criteria pass. In any single draw, passing requires withholding the failed file and exactly one repair. The probability is "+v["grid"]["1/2"]["margins"]["1/20"]["draw_meets"]+". The stricter 2.5-point repair margin rules that out.")
+    p.eq("Preservation increases by v(1−s) and repair decreases by vr.")
+    p.p("Here v is a common veto probability and s and r are initial preservation and repair. At a gain of at least five points and a loss strictly below five, a solution exists just when s ≤ .95 and s+r < 1. Compare at the same preservation and give absolute repair.")
+    p.h("A real transformation and a scripted decision")
+    p.p("Compare the installation with today’s result. Pick one historical column uniformly. On a match deploy the producer. Otherwise deploy the other mode. The draw is independent of the client’s card. Without history, follow the producer.")
+    data=ctr["policies"]["all"]
+    def service_pair(row):
+        return " / ".join(f"{100*float(F(row[k])):g}" for k in ("preservation","repair"))
+    p.table("Preservation / repair in percent over ten projects, 40 Masked or 200 Raw assignments",
+            ["Executor","No history","One random card"],
+            [[label,service_pair(data[key]["masked_follow"]),service_pair(data[key]["raw_uniform"])]
+             for key,label in (("ideal","Ideal switch"),("named","Named option"),
+                               ("one","Only unique change"),("literal","Literal only"))])
+    p.call("With match probability q the ideal switch succeeds with probability q²+(1−q)². Even the unique-change tool gains 10.2 points on each metric. On the two release projects it never switches. These are scripted expectations using tested files.")
     yield p
 
     p = Sheet("mechanism", "engineering", "Is a bad file evidence of a bad choice?",

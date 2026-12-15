@@ -480,3 +480,53 @@ The proof uses written reductions and finite searches. Run the exhaustive target
 - [astra_next/fixed_short/certificate.json](../../astra_next/fixed_short/certificate.json) at `/orbits_sha256`
 
 `python3 -B -S -m paper.astra_next.replay --design`
+
+## raw_layout
+
+With a known producer, one three-read tree chooses the lower-loss mode on 40/40 non-tie cells. Omitting each project from fitting gives 35/40.
+
+**Fixed active histories of the Python plans** · 40 project and rate combinations · control · checked against local records
+
+Fitted after inspecting layouts. Assumes a perfect executor and gives no evidence of the procedure used by any model.
+
+- [astra_next/shortcuts/menus.json](../../astra_next/shortcuts/menus.json) at `/transfer`
+
+`python3 -B -S -m paper.astra_next.shortcuts.menus`
+
+## ask_agreement
+
+Without a producer cue, increasing optimal-action hits from 120 to 160 raises the lowest mean loss from 30 to 38.
+
+**Open questions per profile, equally weighted producer pairs** · 200 decisions · bound · checked against local records
+
+A comparison of scripted policies. The actual action shuffle can provide an additional cue.
+
+- [astra_next/shortcuts/menus.json](../../astra_next/shortcuts/menus.json) at `/clarification`
+
+`python3 -B -S -m paper.astra_next.shortcuts.menus`
+
+## uniform_card
+
+Sampling one active pair and releasing only an unambiguous change improves preservation and repair by 10.2 points each against Masked following.
+
+**Ten projects, 200 Raw and 40 Masked assignments per profile** · 10 projects · control · checked against local records
+
+Scripted expectation. Independent reader and client draws. The automatic executor declines on two releases and was designed with access to these tasks.
+
+- [astra_next/retention/controls.json](../../astra_next/retention/controls.json) at `/policies/all/one`
+- [astra_next/retention/controls.json](../../astra_next/retention/controls.json) at `/policies/release/one`
+- [astra_next/retention/controls.json](../../astra_next/retention/controls.json) at `/policies/option/one`
+
+`python3 -B -S -m paper.astra_next.retention.study`
+
+## veto_only
+
+A blind half-probability veto can meet both change criteria in expectation while meeting them with probability 3/16 in one panel.
+
+**Hypothetical 36 installed, 3 alternative and 1 neither** · 40 initial deliveries · control · checked against local records
+
+One independent coin per equally weighted context. This example uses no model replies.
+
+- [astra_next/retention/controls.json](../../astra_next/retention/controls.json) at `/synthetic/example`
+
+`python3 -B -S -m paper.astra_next.retention.study`

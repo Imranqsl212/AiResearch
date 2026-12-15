@@ -161,6 +161,10 @@ def plans(verbose=False):
     child('compat_audit/controls.py',script=True,verbose=verbose)
     child('migration_usage','--plans',verbose=verbose)
     child('common_bits/verify.py',script=True,verbose=verbose)
+    child('shortcuts.menus',verbose=verbose)
+    child('retention_audit/verify.py',script=True,verbose=verbose)
+    child('card_audit/verify.py',script=True,verbose=verbose)
+    child('retention.study',verbose=verbose)
     child('pivots.leakage',verbose=verbose)
     child('pivots.usage','--plans',verbose=verbose)
     child('pivots.length',verbose=verbose)
@@ -284,6 +288,7 @@ def results(verbose=False):
     child('consistency_other','--compare',ROOT/'consistency_other/results.json',verbose=verbose)
     child('query_value.study',verbose=verbose)
     child('policy_frontier.study','--sealed',verbose=verbose)
+    child('retention.study','--sealed',verbose=verbose)
     child('edit_shape.study','--sealed',verbose=verbose)
     child('mechanical.policies','--sealed',verbose=verbose)
     with tempfile.TemporaryDirectory() as tmp:

@@ -99,6 +99,27 @@ def theory():
     yield p
 
     data = read("identification/certificates.json")["schedules"]
+    d=read("shortcuts/menus.json")
+    p = Sheet("asking", "theory", "More agreement, higher loss",
+              "A rule can pick the exact optimal action more often and still cost the client more. The fixed clarification questions give a concrete example.",
+              ["ask_fields/README.md","ask_fields/printed.py","shortcuts/menus.json",
+               "common_bits/README.md","clarify/README.md"])
+    p.h("First decide when to ask")
+    p.p("The Open panel withholds probabilities. The 200 questions per profile include five match rates per context. Number positions from one. On the selected layouts, compare the active requests and executions at 3, 8 and 9. Ask if the three agreement bits are mixed. Otherwise use a direct choice. This always gets the timing of ASK right.")
+    p.p("Now hide the producer and any cue to its identity, including response order. At four, five and six matches, ASK is optimal. At one and nine matches, the two possible producers need opposite actions. Guessing earns half credit on these pairs at mean cost 50. Asking earns no optimal-action credit but costs only 30.")
+    cases=d["clarification"]["per_profile"]["open"]
+    p.table("Scripted Open choices, each policy applied to 200 questions",
+            ["Information or rule","Optimal","Asked","Mean loss"],
+            [[label,cases[key]["correct"],cases[key]["ask"],f'{float(Fraction(cases[key]["mean_loss"])):g}']
+             for key,label in (("always","Always ask"),("fixed","Three bits, guess A"),
+                               ("hand","Add order and runner"),("swap","Swap the two orders"),
+                               ("batch","See the rest of the menu"))])
+    p.p("Without a producer cue, achieving 160 correct requires guessing on all 80 extremes. No policy reaching this score can do better than 38 mean loss. The action shuffle varies with producer. A fitted shortcut uses this variation. The last rule needs peer questions that individual respondents never see.")
+    p.h("The edit menus have their own shortcut")
+    p.p("With the producer known, a single three-read tree on the Python layouts chooses the better mode in all 40 project and rate cells away from ties. Even a perfect implementation then satisfies only 30 of 40 requests in expectation. Refit while excluding each project and it misses five cells. Under uniformly permuted interior ranks, majority on three fixed positions beats this fitted tree.")
+    p.call("Under the same reshuffle a match-only reader needs six positions to get every ASK decision right. A three-read reader gets at most 25/28 in expectation. These calculations concern the assignments alone.")
+    yield p
+
     p = Sheet("positions", "theory", "How many entries would suffice?",
               "Use a binary word with one bit per execution. A bit records whether the requested and executed labels agree. A word has either four or six ones.",
               ["identification/README.md", "identification/decks.json", "identification/certificates.json", "proof_review/check.py"])

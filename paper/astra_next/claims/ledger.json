@@ -95,6 +95,25 @@
     "status": "checked against local records",
     "unit": "switch scenarios"
   },
+  "ask_agreement": {
+    "claim": "Without a producer cue, increasing optimal-action hits from 120 to 160 raises the lowest mean loss from 30 to 38.",
+    "command": "python3 -B -S -m paper.astra_next.shortcuts.menus",
+    "denominator": 200,
+    "display": [],
+    "evidence": [
+      {
+        "key": "/clarification",
+        "output": "paper/astra_next/shortcuts/menus.json",
+        "sha256": "5982b0a7df6c3ac814d3d3d358f5def482a6790cde20192c46f73b1f7d0d4cd4"
+      }
+    ],
+    "id": "ask_agreement",
+    "kind": "bound",
+    "sample": "Open questions per profile, equally weighted producer pairs",
+    "scope": "A comparison of scripted policies. The actual action shuffle can provide an additional cue.",
+    "status": "checked against local records",
+    "unit": "decisions"
+  },
   "automatic": {
     "claim": "A single token changed the default successfully in 15 directions. Preserving recursive bindings achieved 16.",
     "command": "python3 -B -S -m paper.astra_next.mechanical.control",
@@ -614,6 +633,25 @@
     "status": "checked against local records",
     "unit": "paired sets of four responses per setting"
   },
+  "raw_layout": {
+    "claim": "With a known producer, one three-read tree chooses the lower-loss mode on 40/40 non-tie cells. Omitting each project from fitting gives 35/40.",
+    "command": "python3 -B -S -m paper.astra_next.shortcuts.menus",
+    "denominator": 40,
+    "display": [],
+    "evidence": [
+      {
+        "key": "/transfer",
+        "output": "paper/astra_next/shortcuts/menus.json",
+        "sha256": "00755531f30f356448f87c72d59d8c311ffa15157386a65489ab8f7b7d382eb1"
+      }
+    ],
+    "id": "raw_layout",
+    "kind": "control",
+    "sample": "Fixed active histories of the Python plans",
+    "scope": "Fitted after inspecting layouts. Assumes a perfect executor and gives no evidence of the procedure used by any model.",
+    "status": "checked against local records",
+    "unit": "project and rate combinations"
+  },
   "raw_policy": {
     "claim": "Agreement with the lower-risk decision was Coder 480, Granite 487, Qwen3 482.",
     "command": "python3 -B -S -m paper.astra_next.replay --panel",
@@ -953,5 +991,53 @@
     "scope": "The signed count can be small even when many individual choices change.",
     "status": "checked against local records",
     "unit": "unrelated endpoint pairs"
+  },
+  "uniform_card": {
+    "claim": "Sampling one active pair and releasing only an unambiguous change improves preservation and repair by 10.2 points each against Masked following.",
+    "command": "python3 -B -S -m paper.astra_next.retention.study",
+    "denominator": 10,
+    "display": [],
+    "evidence": [
+      {
+        "key": "/policies/all/one",
+        "output": "paper/astra_next/retention/controls.json",
+        "sha256": "1e377ea85130fd728a27a3eca3f1cc753528e4d1430a86313b038f4294e3fa27"
+      },
+      {
+        "key": "/policies/release/one",
+        "output": "paper/astra_next/retention/controls.json",
+        "sha256": "28068441ac8bde7c6c9fd53e570dcb457dfab806cd9226d219970ea90412fa14"
+      },
+      {
+        "key": "/policies/option/one",
+        "output": "paper/astra_next/retention/controls.json",
+        "sha256": "50c4ce343a967285e67effb14cec5155fc361b9f1b79d9524dd7a5f86efa1ceb"
+      }
+    ],
+    "id": "uniform_card",
+    "kind": "control",
+    "sample": "Ten projects, 200 Raw and 40 Masked assignments per profile",
+    "scope": "Scripted expectation. Independent reader and client draws. The automatic executor declines on two releases and was designed with access to these tasks.",
+    "status": "checked against local records",
+    "unit": "projects"
+  },
+  "veto_only": {
+    "claim": "A blind half-probability veto can meet both change criteria in expectation while meeting them with probability 3/16 in one panel.",
+    "command": "python3 -B -S -m paper.astra_next.retention.study",
+    "denominator": 40,
+    "display": [],
+    "evidence": [
+      {
+        "key": "/synthetic/example",
+        "output": "paper/astra_next/retention/controls.json",
+        "sha256": "9cf90bd25e08d9f38f58471930752457db9d4a073e3fcd619872fa8dd392cb89"
+      }
+    ],
+    "id": "veto_only",
+    "kind": "control",
+    "sample": "Hypothetical 36 installed, 3 alternative and 1 neither",
+    "scope": "One independent coin per equally weighted context. This example uses no model replies.",
+    "status": "checked against local records",
+    "unit": "initial deliveries"
   }
 }
