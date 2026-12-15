@@ -1,6 +1,10 @@
-# All planned collections
+# Study schedules and subsequent diagnostics
 
-The study has 37 rosters. The largest possible total across the independent launch conditions is **39,038 assignments with 3,786,112 output tokens**. Individual model limits sum to 4,576 Coder, 17,266 Granite and 17,196 Qwen3 assignments. These figures reserve capacity. Only received records count as measured use.
+The [instruction diagnostic](../wording/PROTOCOL.md) was designed after observing the Python edit results. Including its two rosters, the combined maximum is 39,678 assignments and 4,523,392 generated tokens. The [combined verification command](../wording/README.md) includes the accounting below and the conditional diagnostic. None of the original deadlines or allocations change.
+
+## First 37 rosters
+
+The initial program has 37 rosters. The largest possible total across the independent launch conditions is **39,038 assignments with 3,786,112 output tokens**. Individual model limits sum to 4,576 Coder, 17,266 Granite and 17,196 Qwen3 assignments. These figures reserve capacity. Only received records count as measured use.
 
 | Series | Rosters | Assigned | Token ceiling | Earliest prerequisite for a conditional launch |
 |---|---:|---:|---:|---|
@@ -14,7 +18,7 @@ The study has 37 rosters. The largest possible total across the independent laun
 
 The first pivot assignment must start before 06:50 UTC on 16 December 2026. Remaining starts must precede 08:35. The identity launch deadline is 07:25 and its last starts must precede 08:30. All cutoffs use the local study clock in UTC. Any response may finish later. No outcome can bring a study forward or replace an assignment.
 
-## Verify the whole chain
+## Verify the first 37 rosters
 
 ~~~sh
 python3 -B -S -m paper.astra_next.identity.usage

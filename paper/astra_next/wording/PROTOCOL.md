@@ -1,0 +1,37 @@
+# When a client names the target, what keeps an edit from working?
+
+**Conditional diagnostic, 15 December 2026 UTC.** We designed this after observing no delivered switches in 1,440 [Python edits](../transfer/README.md). The development screens were also known. The [question service](../clarify/README.md) was running. No answer or score from that service or its implementation orders had been inspected when we fixed this design. This is a locally recorded, post-hoc explanation check on the same ten functions. It cannot replace the original measurement, supply new projects or confirm a population effect.
+
+## Falsifier
+
+If writing a function for these tasks is beyond a profile under all of the formulations here, even an explicit behavioral order without a KEEP response and with permission to alter defaults will produce no joint repairs. One correct delivery refutes that absolute claim for its direction. A repair caused by a formatting accident is distinguishable from a failed attempt by the existing tests only within their coverage. The strongest alternative is that one confusing instruction suppresses changes, or that two instructions interact. To see where each matters we retain every combination. Also check what happens when the installation already works. A result conditional on attempted changes could hide damage.
+
+The primary description for **Qwen3 4B Instruct 2507** is the number of full repairs across the 20 required changes in cell 111 and the paired gains and losses over cell 000. Report preservation on 20 requests to keep the behavior alongside it. Granite 4.0 Micro receives the identical interventions and is reported separately whatever the outcome. Neither profile may be substituted. No model or project sampling inference, significance tests or selection of a best cell. All follow-ups here are exploratory.
+
+## Factorial intervention
+
+Start from each of the 40 implementation orders in [the earlier schedule](../clarify/plan.py) per profile. These orders specify one mode without a log, displayed example, question process or test feedback. The text before the order is fixed, including the two public contracts, mode labels, installed mode, paths and installed excerpt. No alternative source, parameter hint from an investigator, patch example or hidden result is supplied. Three bits in this fixed order control the final instruction.
+
+| Bit | 0 | 1 |
+|---|---|---|
+| Target | Name the required letter | Repeat the required behavior in full |
+| Response | Permit KEEP when the installed code works | Request the complete replacement even on a working start |
+| Parameters | Keep public parameters and support explicit options | Preserve names, order and optionality, permit changed defaults and still honor explicit options |
+
+The last factor clarifies what counts as a permitted modification. The second changes the possible response as well as the text. Wording, length, salience and recency can all matter. The prompt never states that the implementation needs a change. Cell 000 exactly repeats a request in the question study. It supplies a same-message drift check, not another independent observation. All seven remaining prompts differ from that earlier prompt. Compare the two 000 observations by response text and delivered behavior. Keep this comparison separate from the contemporaneous contrasts.
+
+## Schedule and capacity
+
+One direction is a project and installed version. Within each direction test the two requested behaviors. For each profile assign all eight instructions once per order. Execute the projects in a seeded order with profiles interleaved, each first on five projects. Each profile issues four blocks of eight per project. The order of the four target and start combinations is seeded. A balanced eight-treatment Williams square rotated across 40 blocks gives each cell five appearances in each position and five immediate precedences of each other cell within blocks. Cell labels and rows are permuted by seeded hashes. This balances position overall. It cannot remove all service, time and prompt interactions within subsets.
+
+Local frozen weights, temperature zero, seed 20261215, one fresh user message, no tools, one worker, no paid services. A 4,096-token context allows 1,152 generated tokens per message. Two rosters add at most 640 dispatches and 737,280 output tokens to the prior 37-roster ceilings, giving 39,678 dispatches and 4,523,392 tokens across these 39 schedules. The previous editing run averaged about 17–20 seconds per edit. At that rate this adds 3.0–3.6 hours. Longer completions may exhaust the window. The additional local time available after the prior launch windows motivated this size and the inclusion of working starts. No existing deadline changes.
+
+Wait for the entire [previous chain](../disposition/series.md) to resolve and verify, including full required archives, final disposition of optional studies and zero unresolved sends. Do not start or score a subset in response to earlier answers. Start before 09:30 UTC on 16 December 2026. Stop after all assignments or before issuing another request at 14:15 UTC on the same date, whichever comes first. No resends, extensions or substitutions. An outstanding request may finish. An unresolved attempt stops dispatch. Preserve the exact prefix. No outcome-dependent stopping. No inspection before both profiles close or a final cutoff.
+
+## Endpoints
+
+Use the original parser, splice rule, client tests including explicit options, independently prepared tests and source tests without changes. The outcome is the delivered behavior, which may satisfy neither mode. A malformed, truncated or inadmissible answer leaves the installation under guarded delivery and gets no credit under strict delivery. A literal KEEP when prohibited counts as invalid for this new instruction. It still leaves the installation in place under the guard. Retain the underlying score and show prohibited KEEP separately. Count requested changes and working starts separately. Keep rejects, KEEP, byte-identical code, changed code serving the installed mode, changed code serving the other mode and changes serving neither. Record response limits, physical dispatches, token totals and elapsed time.
+
+For both start classes report all cell counts, guarded and strict. Display paired improvements, losses and unchanged successes and failures for 000 to 111, all twelve one-bit changes, and each factor averaged uniformly over the other four settings. Retain every two-factor difference of differences at both levels of the remaining factor and the three-factor difference. Use integer counts within a common denominator. Include each project, deletion of any project, and three predeclared strata. The seven ordinary default cases contribute 14 orders per start class per cell. The recursive default U03 contributes two and the two version changes U01–U02 contribute four. A contrast between these strata can reflect any difference in their programs.
+
+If either roster is incomplete, bound each count between observed successes and observed successes plus missing assignments. Limit paired counts to observed pairs, report missing counts and bound differences without imputing a zero to an unsent request. Do not interpret a complete-factor contrast for an incomplete design. If nothing was issued, record absence. All interpretations are conditional on these tasks, short prompts, weights, service and grader.
