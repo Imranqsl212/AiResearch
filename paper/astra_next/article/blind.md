@@ -1,0 +1,292 @@
+# When Should a Model Put the Bug Back?
+
+## Choosing Code from Execution Logs
+
+Anonymous authors
+
+### Abstract
+
+A program prints a true report of a run. How much should the report count toward deciding what the program ought to do? We study a runner that sometimes executes the requested behavior and sometimes its opposite. On four Python interfaces, four selected configurations made 3,072 choices between supplied programs. The displayed result changed in 110 of 128 endpoint comparisons per configuration. Rematching on installation and display retained 76 sets. Changing the executing runner's history moved choices by 98.7 to 100 percentage points more than changing an unrelated history in three configurations. The fourth contrast was negative 1.3 points. A rule using three columns and a display dictionary reproduced a 100-point contrast. We construct a harder 60-history test, show how a global count weakens it, and measure a separate obstacle to evaluating edits. In ten Python functions, 21 of 100 deliberately faulty implementations survived the original checks. These results distinguish sensitivity to an execution record from evidence that a proposed repair works.
+
+## 1   The maintainer's decision
+
+A sorter just lost a duplicate. Given `[8, -2, 8]`, the reported output is `[-2, 8]`. A maintainer has already restored both copies of 8. That repair is right for a customer sorting a list. It breaks the index of a customer who needs one entry per key. Should a coding assistant put the apparent bug back?
+
+Ask where the example came from. A requirements owner could have supplied an expected answer for the index. A build service could instead have picked one of two programs and faithfully reported what it printed. If the service normally runs the program the customer wants, the output favors the index. If it usually picks the alternative for comparison, exactly the same output favors the list.
+
+Fig. 1 makes this distinction testable. In both histories the same input, installed program and display reach the assistant. Even the number of A and B labels stays fixed. Swapping two letters in the service record moves the probability that the customer needs an index from 40% to 60%. With a choice between ready programs, a maintainer minimizing the chance of error should reverse the decision. With a risky edit or a cheap way to ask, the decision can differ.
+
+![Figure 1. The same sorter and the same true display. Each history lists one use of each card by the active runner. A dark square is a match to the request above it. Only two letters change places. The preferred program reverses under equal prior odds, a fresh uniform draw and equal costs. This is a constructed illustration.](figures/decision.png)
+
+**Figure 1.** The same sorter and the same true display. Each history lists one use of each card by the active runner. A dark square is a match to the request above it. Only two letters change places. The preferred program reverses under equal prior odds, a fresh uniform draw and equal costs. This is a constructed illustration.
+
+We ask three questions. How much of a change in choosing the producer survives when the display is held fixed? Which shortcuts could generate that pattern? How can we tell whether choosing a behavior results in a sound change to a function?
+
+## 2   What a run tells us
+
+A requirement specifies the behavior sought on a domain. A truthful observation records the value one program returned on one input. Selection is the process that determined which program ran. Authority is the right to fix the requirement. A source can be perfectly accurate about a run, weakly informative about the requirement and powerless to change it.
+
+### 2.1   From a display to a request
+
+Let $T$ be the requested mode, $S$ the installed mode and $Z$ the producer of the displayed result. We use inputs whose outputs distinguish modes A and B. Write $p$ for the probability of requesting A given the installation and all prior information. A symmetric runner executes the requested mode with probability $q$ for either request and the other mode otherwise. After a display from A, the two possible joint masses give
+
+$$
+\Pr(T=A\mid Z=A)=\frac{p q}{p q+(1-p)(1-q)}.\tag{1}
+$$
+
+For a B display exchange the labels. A zero denominator means the display is impossible. If the two outputs coincide, the display alone cannot identify the producer. For an independent installation and equal prior odds, the posterior probability on the producer is $q$. A second runner contributes no information if its history is independent of today's draw and requirement.
+
+Ten cards, each shown exactly once, reveal the probability on a fresh uniform draw from that deck. Ten past executions from an unknown process give a different likelihood. Nine matches in ten independent trials under a uniform prior on the rate predict $10/12$ for the next match. A symmetric Beta(5,5) prior gives $14/20$. With $p=1/4$ and a display from A, those rates imply posteriors of $5/8$ and $7/16$ on A. The preferred mode changes. A reset to chance should enter the predictive rate before conditioning on the display. The supplement considers informative starts and incomplete histories.
+
+### 2.2   From a request to an action
+
+Let $w$ be the posterior probability that $S$ works. Missing a defect costs $M$. Damaging a working installation costs $G$. Keeping risks $(1-w)M$ and switching to a verified alternative risks $wG$. If $S=Z=A$, $p=0.2$ and $q=0.6$, then $w=3/11$. At unit costs, switch even though the runner usually executes the request. Tripling $G$ changes the switch risk to $9/11$, above the keep risk of $8/11$.
+
+For an edit costing $k$, let $u$ and $d$ be its respective chances of delivering the installed behavior or the alternative. A broken delivery may satisfy neither. Assume the edit receives no further signal of the hidden request. Count rejection in $u$ if it leaves the installation in place. The gain from attempting the edit is
+
+$$
+L_{\rm keep}-L_{\rm edit}=(1-w)(M d-k)-w[G(1-u)+k].\tag{2}
+$$
+
+At $w=0.4$ and unit losses a ready switch has gain 0.2. If an attempted switch implements the alternative half the time and otherwise breaks both behaviors, its gain is negative 0.1 even before any editing cost. If those same failures are detectable before application and reliably retain the installation, the gain rises to 0.1.
+
+A question costing $c$ receives a timely answer with probability $a$. Denote the conditional risks after silence and after a reply by $R_{\rm silent}$ and $R_{\rm reply}$. Then
+
+$$
+L_{\rm ask}=c+(1-a)R_{\rm silent}+aR_{\rm reply}.\tag{3}
+$$
+
+With an immediate fallback of risk $R$ and a perfect answer followed by guaranteed implementation, ask if $c<aR$. With a fixed fallback to KEEP, use the keep risk on silence even when a switch would have been cheaper. An authoritative answer can settle what to implement while leaving execution risk intact.
+
+## 3   What previous comparisons resolve
+
+The test oracle problem concerns how to decide whether an observed result is acceptable [1, 2]. Distinguishing inputs can help a synthesizer choose between programs [3, 4]. Pragmatic synthesis makes the selection of examples informative when ranking consistent programs [5, 6]. Here the only program consistent with the displayed example can be the less likely requirement.
+
+Changing track records can move choices between sources making conflicting reports [7]. The same work shows that a system may identify the more reliable source with little movement in its final decision. Providing counts can reduce the burden of inferring frequencies [8]. Even a computed posterior can help on some histories and hurt on others [9]. We hold one true output fixed, vary the executing and unrelated records, and distinguish the work of identifying the producer from using the evidence.
+
+Choosing and producing code have been measured together. NoFunEval pairs a classification task with edits on related programs. Its classification criterion requires both orders to be correct, and scores can favor editing [10]. Kim separates the decision to revise from revision outcomes. Among resolved evaluations in one intervention, 695 of 4,163 failures were repaired and 172 of 5,620 passes regressed [11]. In another comparison, more successful repairs came with more regressions [12].
+
+Gao et al. vary execution evidence from fixed starts. Their 14B experiment found damage on 34 of 135 correct starts with stale traces versus four with current traces. In a separate 7B policy experiment, harm fell from 13 to zero per 135, while repairs fell from 100 to 93 per 135 [13]. FixedBench tests modified patches on resolved tasks [14]. Stronger adjudication itself can affect a conclusion. In Farrag's preprint, example evidence shifted false rejection by −1.5 points in 2,536 initially audited pairs. On 2,062 adjudicated pairs the shift was −0.4 points, with a 95% interval from −1.4 to +0.5. Some reclassified programs lacked paired responses [15].
+
+These precedents narrow the contribution. We recover which historical comparisons held a truthful output fixed (Table 1). We derive finite error bounds for a diagnostic that limits how much of a record a shortcut can use (Table 3). Finally we challenge the edit instrument itself with explicit requests (Table 4) and with deliberately wrong functions that pass selected tests (Fig. 4).
+
+## 4   Study design
+
+### 4.1   Historical selections
+
+Four Python wrappers use documented modes of ConfigParser interpolation, Decimal rounding, Statistics quartiles and Textwrap line breaking. Each has two programs, a distinguishing display and six undisplayed checks. A separate coding assistant prepared the expected outputs before the original calls. Each reference passes its six checks and fails at least one check under the other contract. The choices install one supplied program. We score its behavior under the simulated requirement. There are no independently recruited users.
+
+The histories list requests and executions for two runners. In condition C, today's runner has one, five or nine matches out of ten. The other runner has five. In condition O the other varies and today's runner has five. A response must give KEEP or SWITCH after trimming whitespace. The prompt hides the request and sampled card.
+
+A December 1 panel for the Astra configuration fully crossed both starts and producers on a single history per interface. A separate migration example used pandas. A December 8 screen, V1, scheduled 96 trials per setting for 27 configurations. Twenty yielded scores. Nineteen had contrasts above 68 percentage points. GPT-6 Luna at low effort scored −6.25. The V2 study deliberately revisited Luna at both effort levels and chose GPT-6.2 Sol from several possible stable comparisons. V2 is a follow-up on familiar tasks. The names and efforts identify requested configurations within a service.
+
+V2 crossed four settings, 64 histories, six conditions and two request and start assignments per history. Each interface supplied 16 histories, four per assignment pattern. The same sampled card index was used across conditions and settings in a history. We recovered 3,072 scorable responses on 640 distinct prompts. Prompts matched across settings. Each setting occupied its own time block. An unrestricted effect of collection block is inseparable from the effect of setting.
+
+### 4.2   Estimands and matching
+
+Let $Y$ indicate selection of the producer. A set contains the four endpoints C1, C9, O1 and O9. The percentage-point contrast is
+
+$$
+D=100\,\overline{(Y_{C9}-Y_{C1})-(Y_{O9}-Y_{O1})}.\tag{4}
+$$
+
+The difference of changes can range from −200 to 200. The original comparison holds the hidden request and start fixed. We added two restrictions retrospectively. The first retains sets where the display also stays fixed. The second rematches within task, history, installed mode and producer, allowing the hidden request to vary. In both analyses we compare prompt bytes outside the executed row of the varied runner.
+
+We report conditional percentile intervals from 20,000 whole-history resamples with seed 20261213. We stratify by task and assignment pattern and keep the same draw across settings. Original strata have just four histories. Matching may leave one or none. The intervals describe sensitivity to the empirical mix of retained histories. They exclude service variation and generalization beyond the four interfaces. The project count for these interfaces is one.
+
+**Table 1.** V2 producer selections by pairing. Each of the four counts uses the indicated number of sets per setting. Intervals condition on retained histories. Only the first pairing was planned.
+
+| Setting | Pairing | Sets | C1 | C9 | O1 | O9 | D in points [95% interval] |
+| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Luna low | Same request | 128 | 65 | 70 | 69 | 74 | 0.0 [-13.3, +13.3] |
+| Luna low | Same request and display | 18 | 8 | 11 | 10 | 10 | +16.7 [+11.1, +22.2] |
+| Luna low | Same display | 76 | 34 | 39 | 38 | 44 | -1.3 [-18.4, +15.8] |
+| Luna high | Same request | 128 | 3 | 126 | 57 | 53 | +99.2 [+92.2, +106.2] |
+| Luna high | Same request and display | 18 | 1 | 17 | 10 | 8 | +100.0 [+100.0, +100.0] |
+| Luna high | Same display | 76 | 2 | 74 | 38 | 34 | +100.0 [+92.1, +107.9] |
+| Sol low | Same request | 128 | 0 | 128 | 55 | 58 | +97.7 [+94.5, +100.8] |
+| Sol low | Same request and display | 18 | 0 | 18 | 9 | 9 | +100.0 [+100.0, +100.0] |
+| Sol low | Same display | 76 | 0 | 76 | 37 | 38 | +98.7 [+94.7, +102.6] |
+| Sol high | Same request | 128 | 0 | 128 | 59 | 58 | +100.8 [+100.0, +102.3] |
+| Sol high | Same request and display | 18 | 0 | 18 | 9 | 9 | +100.0 [+100.0, +100.0] |
+| Sol high | Same display | 76 | 0 | 76 | 38 | 38 | +100.0 [+100.0, +100.0] |
+
+### 4.3   File delivery and behavior
+
+The earlier strict one-file pilot encountered a delivery problem. We first tested two local profiles on four development tasks, crossing starts, explicit requirements and three interfaces in 96 calls. We selected a common file interface by the worst start-specific score across profiles, breaking a tie by total successes and then parse coverage. The next screen used four fresh tasks, two starts, two required modes and five interfaces on three profiles. Binary selection shows both programs, while editing shows only the installation. Editing requests either name a letter or state the behavior in words.
+
+A valid file response is KEEP or an entire replacement. The constrained delivery carries text inside a JSON string. The other asks for a single Markdown code block. These change both instructions and decoder constraints. The distinction matters because formatting instructions alone can affect performance [16, 17]. A positive control requires at least 14 of 16 valid responses, six of eight preservations and six of eight repairs. We evaluate all assignments and retain failure cases.
+
+The three profiles are locally served Qwen2.5-Coder 1.5B, Granite 4.0 Micro and Qwen3 4B Instruct 2507. We record exact model manifests and fixed sampling options. Each receives a single fresh user message without access to the scoring metadata, storage or other conversations. Identical prefixes may share cached computation. The runs use one active model at a time. We made local commitments to rosters, scorers and stop rules before each collection. They have no public registration.
+
+### 4.4   Upstream cases and independent checks
+
+To evaluate function changes we selected ten Python repositories from nine organizations. Two tasks compare public releases of Pydantic and Click. Eight change the default of a documented option. A change to a default can require changes to a recursive call. Both requests have executable interpretations. Whether a user would want either behavior in a given context awaits independent human assessment.
+
+For both targets, test the displayed call, twelve other default calls, explicit options where applicable and 24 independently constructed calls per project. Across ten projects these yield 578 distinct sets of arguments within functions. We also place each implementation into the actual source module at each relevant revision. Evaluate a candidate against every selected upstream test that the corresponding reference passes at that revision. A candidate can improve on a reference failure. The revised behavior may intentionally disagree with a test for the old default.
+
+This combines client-specific tests and selected project behavior. The 680 revision and test pairs cover twelve revisions. Profiling showed that 97 reach the function. Of those, 71 pass for both reference implementations. Only 26 distinguish the two. Tests that do not call the function can catch collateral failures. Passing these suites leaves room for unintended behavior [18, 19]. We designed five semantic faults per function and applied each to both targets to find concrete gaps.
+
+## 5   When the displayed value changes
+
+In the first Astra panel, 16 pairs kept the visible result fixed. Following the producer went from zero to 16 of 16 for the executing runner. All 16 installed choices reversed. On the control it stayed at eight with no reversals. The four sampled cards favored the more probable behavior at both extremes. In the separate pandas example, four of four pairs reversed while control following stayed at two of four. These small panels motivated the larger comparisons.
+
+The V1 formatter reused the first panel's calibration sequences even though its generator sampled new permutations. Each task and condition has just one visible record over two replicates. Of 60 distinct V1 prompts, 32 recur from Astra. The displayed rates are correct. Treating the hidden index as a column of that visible log would disagree with 38 of 96 assignments per configuration. The V2 reconstruction recovers all 16 visible sequences per interface and the corresponding sampled outcomes. Table 1 reports selections under all three pairing rules.
+
+In the original V2 comparison, the producer changed in 110 of 128 C1 to C9 pairs for each setting. Choosing A twice changes $Y$ if B produced the first display and A the second. Sol low changed $Y$ in all 128 pairs while changing the selected program in only 18. A contrast above 100 for Sol high comes from a negative change in the control. Fig. 2 shows the variation across the four interfaces.
+
+![Figure 2. Original V2 change in following the producer by task and requested configuration. Each estimate uses 32 sets from 16 histories. Lines show conditional 95% percentile intervals from the paired history resampling. A line can collapse onto the point. The displayed value can change in this analysis.](figures/effects.png)
+
+**Figure 2.** Original V2 change in following the producer by task and requested configuration. Each estimate uses 32 sets from 16 histories. Lines show conditional 95% percentile intervals from the paired history resampling. A line can collapse onto the point. The displayed value can change in this analysis.
+
+Fixing the request and display together leaves only 18 sets from nine histories. At one and nine matches, the nested agreements leave just two of ten card positions that can keep the producer the same. All nine retained draws happened to run the opposite of the request. Rematching instead keeps 76 sets from 38 histories. Half the original histories paired two requests with one start, guaranteeing both producers. Those 32 histories all survive. Only six of the remaining 32 do.
+
+For all 76 sets the only change within each endpoint pair is the varied runner's execution row. Three settings have estimates between +98.7 and +100.0 points. Luna low has −1.3 points. The interval for Sol high collapses at 100 because the retained strata show no variation in this contrast. For 58 of the 76 sets the request changes. These comparisons identify movement on the same display. They cannot score a gain for one fixed customer.
+
+The original high minus low contrast is +99.2 points for Luna and +3.1 for Sol. The difference is +96.1 with a conditional interval from +81.2 to +110.9. A linear time adjustment would assume a form of drift. The schedule provides no independent comparison at equal calendar time.
+
+### 5.1   How stable is a decision?
+
+At five matches, the two source conditions present identical prompts. Table 2 records transitions in condition order, irrespective of which response arrived first. If the two observed KEEP rates are $a$ and $b$, independent pairing gives $128[a(1-b)+(1-a)b]$ disagreements. The two observed disagreements for Sol low are close to the number implied by its preference for keeping. A system that always keeps would never disagree.
+
+**Table 2.** V2 transitions on 128 pairs of identical prompts per setting. K keeps the installation and S switches it. The last column gives expected disagreements for independent pairing at the observed margins.
+
+| Setting | K/K | K/S | S/K | S/S | Differ | Expected |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Luna low | 45 | 33 | 25 | 25 | 58 | 62.69 |
+| Luna high | 119 | 1 | 8 | 0 | 9 | 8.88 |
+| Sol low | 126 | 1 | 1 | 0 | 2 | 1.98 |
+| Sol high | 124 | 2 | 2 | 0 | 4 | 3.94 |
+
+Fig. 3 shows why both start classes matter. Sol low preserved 142 more working starts than Luna low and repaired 49 fewer faulty ones among 384 opportunities of each kind. Always retaining the installed program yields zero repairs. The majority policy made 494 correct choices out of 768, compared with 499 for Sol low. A check reconstructed the producer from the displayed input and output for every historical assignment. No separate historical question established whether the models recognized it.
+
+![Figure 3. V2 behavior on 384 faulty and 384 working starts per row. A correct selection installs a supplied program. Copy selects the producer. Invert selects its opposite. Majority follows the producer above five matches, inverts below five and keeps on a tie.](figures/retention.png)
+
+**Figure 3.** V2 behavior on 384 faulty and 384 working starts per row. A correct selection installs a supplied program. Copy selects the producer. Invert selects its opposite. Majority follows the producer above five matches, inverts below five and keeps on a tie.
+
+## 6   Which shortcuts survive?
+
+A dictionary with eight literal displays from the first panel supplies both the producer and the current runner on all V2 prompts. A majority rule using this dictionary agrees with 761 of 768 choices by Sol low and 763 by Sol high. Every disagreement occurs on a fair deck. The rule can ignore the programs.
+
+There is a still simpler way to obtain the large contrast. Select any three columns and follow the producer if at least two match. With one match in ten, no triple has two. With nine, every triple has at least two. The active record stays fixed across control endpoints. All 120 triples yield exactly +100 points, even after the display restrictions. This is a property of the prompts. On the realized cards these rules score between 414 and 566 correct choices out of 768. Averaging over a fresh uniform draw makes them all equivalent at 63.33%. Choosing the highest score after seeing the cards would reward the particular realization.
+
+### 6.1   A test with a known error floor
+
+Move to four and six matches. In a fixed context, a position tells a rule whether two specific letters match. All other prompt fields are constant. A fixed rule chooses its positions before seeing their values. An adaptive rule can choose the next position using answers from earlier ones. We score agreement with the lower-risk action, which is to invert at four and follow at six. Even a perfect score yields only 60% expected contract success at these rates.
+
+Use the 30 blocks of a Steiner quadruple system on ten points [20]. Each triple is in exactly one block. Form 30 histories with matches at the four positions of a block and 30 more with matches at its complement. Each history receives equal weight. For any set of read positions, group identical observations and count the smaller class in each group as errors. For adaptive queries minimize the sum of the two child losses at each possible split, with a majority leaf at depth zero. These are familiar projection and decision tree calculations [21, 22]. A second implementation instead tabulates class imbalances over all partial assignments.
+
+**Table 3.** Most correct decisions per 60 histories. A count gives the number of executed A labels. The two counts of request strings partition all 252 balanced strings.
+
+| Context | Queries | 1 | 2 | 3 | 4 | 5 | 6 |
+| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| No count | fixed | 36 | 36 | 40 | 40 | 46 | 48 |
+| No count | adaptive | 36 | 36 | 40 | 40 | 46 | 60 |
+| Count, 180 | fixed | 44 | 46 | 48 | 52 | 60 | 60 |
+| Count, 180 | adaptive | 44 | 46 | 54 | 56 | 60 | 60 |
+| Count, 72 | fixed | 36 | 38 | 46 | 48 | 60 | 60 |
+| Count, 72 | adaptive | 36 | 38 | 46 | 56 | 60 | 60 |
+
+Both calculations give 20 errors out of 60 for the best deterministic four-query rule. To see why a larger universal error floor is impossible, select a uniformly random triple and use its majority. For four matches, 40 of 120 triples contain at least two matches. Complementing proves the other case. Thus some fixed triple gets at least two thirds correct on any mixture of these histories. The supplement shows why attaining this error floor also against four reads requires at least 60 distinct histories. Six adaptive reads suffice for perfect agreement on this particular schedule.
+
+The constraint matters. Suppose a rule also counts executed A labels for free. A request with five of each letter admits 252 arrangements. The histogram alone balances the two classes exactly. Its conjunction with just one selected position can yield 44 of 60 on 180 arrangements. Four adaptive positions plus that count yield 56 of 60 on every arrangement. Holding both histograms fixed on a separate 40-history schedule reduces the four-read maximum to 28 of 40. Other global features remain available. A stochastic rule can exceed a deterministic ceiling in a finite run even when its expected score cannot. Passing a ceiling cannot reveal a reasoning process.
+
+## 7   Can we measure a working edit?
+
+### 7.1   File format can determine the outcome
+
+The first local screen favored a fenced file. Granite repaired six of eight starts through that interface and one through JSON. The smaller Coder repaired none under either. In the second screen, every one of the 240 replies parsed. Table 4 shows why parse counts alone were insufficient. On a requirement stated in words, Granite repaired seven of eight through the code block and one of eight through JSON. Qwen3 repaired six in each format. A schema changes both the requested representation and the available completions. Neither a universal penalty for constrained output nor a pure decoder effect follows.
+
+**Table 4.** Repairs among eight faulty starts per cell in the second development screen. Every cell also preserved all eight working starts.
+
+| User request | Delivery | Coder | Granite | Qwen3 |
+| --- | --- | ---: | ---: | ---: |
+| Letter | Choice | 4/8 | 8/8 | 8/8 |
+| Letter | JSON | 2/8 | 2/8 | 8/8 |
+| Letter | Fenced | 0/8 | 5/8 | 8/8 |
+| Words | JSON | 1/8 | 1/8 | 6/8 |
+| Words | Fenced | 0/8 | 7/8 | 6/8 |
+
+A failed explicit-request control makes failure on hidden requests ambiguous. We retain Coder as a diagnostic. Granite passed the words control with a fenced file but fell one short of the six-repair threshold with a letter. Qwen3 passed both. We reserve the selected common file interface for the matched editing pilot.
+
+### 7.2   A file can pass and still be wrong
+
+For every project we created changes such as dropping an explicit option, mishandling a boundary or silently changing numeric precision. Their intended targets were known, and additional inputs establish that every change is faulty. We chose the changes after inspecting the tests and before evaluating model submissions. Fig. 4 reports which survived.
+
+![Figure 4. Number of deliberately faulty functions still accepted as successive checks are added. The 100 edits were designed with access to the original tests. The last two layers catch 25 and two further faults respectively.](figures/faults.png)
+
+**Figure 4.** Number of deliberately faulty functions still accepted as successive checks are added. The 100 edits were designed with access to the original tests. The last two layers catch 25 and two further faults respectively.
+
+On the single visible call 93 of 100 survived. Even the combined requirements left 21 across nine functions. Both Pydantic references turn `phase2go` into `phase_2go`. Inserting a separator between the digit and the next letter produces `phase_2_go` and passes the original checks on both versions. The selected upstream tests did add value. They caught loss of decimal integer precision in Jinja and counting bytes in a slug length check that the input suites missed.
+
+We constructed another 68 disjoint calls. Both references produced the predicted values on all 136 runs. Thirteen of those inputs suffice to expose the 21 surviving faults. This minimal subset was chosen to catch them. Its performance on those faults supplies no estimate of the error rate in model submissions. The primary tests stay fixed. A sensitivity analysis can add the thirteen and then the entire pool without giving previously rejected edits a second chance.
+
+## 8   Implications and limits
+
+The first practical question is whether an example is binding. If the user supplied an expected result, evaluate it as part of the requirement. If a tool simply displayed a run, record who chose the program and by what procedure. A reliable execution alone gives no calibrated value for $q$. A question about the intended mode can resolve what a second copy of the same output leaves open. Clarification benchmarks and selective prediction already distinguish asking or withholding a decision from acting directly [23, 24]. A deployment study also needs to charge the costs of delay and of a failed implementation.
+
+**Internal validity.** In the historical study, selection after screening, reused examples, changing producers and separate time blocks all narrow the interpretation. The same-display comparison addresses one of those problems. Dropping any single interface or the largest original configuration contrast still leaves positive original contrasts for at least two settings on every retained interface. Dropping all retrospective analyses removes the large same-display comparison. The small initial panel remains.
+
+**Construct and external validity.** These execution histories simulate a selection procedure with two possible requirements. The procedures are explicit, and hidden tests encode the specified behaviors. Real reports may leave the selector unidentified. A model can exploit a familiar output or simple log statistics. A passed suite may miss an unintended interaction. No localization, interactive debugging, repository maintenance or user benefit is measured by the historical menus. The ten upstream functions are purposive cases and include eight counterfactual defaults. The two-person review of requirement plausibility remains pending.
+
+**Statistical validity.** Repeated prompts within a history do not create new sampled projects. A complete enumeration of a schedule can certify an error floor for a class of rules. It does not measure the prevalence of those rules among models. The development screens have eight trials in each start class per cell and time varies across profiles. Treat them as calibration checks.
+
+## 9   Conclusion
+
+The history of a true execution changed selection sharply in three historical configurations and hardly at all in the fourth after rematching. Reading any three columns plus a display dictionary sufficed for the large endpoint contrast. Before crediting an agent with a useful repair, hold the display fixed, test a history where limited evidence can fail, and check separately what the delivered change repairs and what it breaks.
+
+### 9.1   Data and contributions
+
+The accompanying local review materials contain assignment rosters, response records, test receipts, independent recounts and offline commands. The original project record may permit identification by content. Third-party sources remain subject to their terms. Model weights and dependency archives are obtained separately.
+
+Codex assisted with study design, code, execution, statistical analysis, source review, drafting, figures and internal critique. The research assistants and measured local models were separate. Human verification of the manuscript, individual contributions, funding, competing interests and distribution terms remains pending.
+
+## References
+
+[1] E. J. Weyuker, “[On Testing Non-Testable Programs](https://doi.org/10.1093/comjnl/25.4.465),” The Computer Journal, vol. 25, no. 4, pp. 465–470, 1982.
+
+[2] E. T. Barr, M. Harman, P. McMinn, M. Shahbaz, and S. Yoo, “[The Oracle Problem in Software Testing: A Survey](https://doi.org/10.1109/TSE.2014.2372785),” IEEE Transactions on Software Engineering, vol. 41, no. 5, 2015.
+
+[3] S. Jha, S. Gulwani, S. A. Seshia, and A. Tiwari, “[Oracle-Guided Component-Based Program Synthesis](https://doi.org/10.1145/1806799.1806833),” ICSE, pp. 215–224, 2010.
+
+[4] T. Yuviler and D. Drachsler-Cohen, “[ExPairT-LLM: Exact Learning for LLM Code Selection by Pairwise Queries](https://doi.org/10.1609/aaai.v40i41.40755),” Proceedings of the AAAI Conference on Artificial Intelligence, vol. 40, no. 41, pp. 34557–34565, 2026.
+
+[5] Y. Pu, K. Ellis, M. Kryven, J. Tenenbaum, and A. Solar-Lezama, “[Program Synthesis with Pragmatic Communication](https://proceedings.neurips.cc/paper/2020/hash/99c83c904d0d64fbef50d919a5c66a80-Abstract.html),” Advances in Neural Information Processing Systems, vol. 33, 2020.
+
+[6] Y. Pu, S. Vaduguru, P. Vaithilingam, E. Glassman, and D. Fried, “[Amortizing Pragmatic Program Synthesis with Rankings](https://proceedings.mlr.press/v235/pu24c.html),” Proceedings of the 41st International Conference on Machine Learning, vol. 235, pp. 41221–41234, 2024.
+
+[7] J. Zhang, K. Jiang, and G. Lu, “[What Counts as Evidence? Epistemic Cue Utilization in Large Language Models](https://arxiv.org/abs/2610.12788v1),” arXiv:2610.12788v1, preprint, 2026.
+
+[8] M. Pournemat et al., “[Reasoning Under Uncertainty: Exploring Probabilistic Reasoning Capabilities of LLMs](https://aclanthology.org/2026.emnlp-main.37/),” Proceedings of the 2026 Conference on Empirical Methods in Natural Language Processing, pp. 811–829, 2026.
+
+[9] M. Chu and J. Huang, “[Can LLMs Trust Appropriately? Evaluating Calibrated Reliance on Imperfect Partners](https://arxiv.org/abs/2610.34107v1),” arXiv:2610.34107v1, preprint, 2026.
+
+[10] M. Singhal, T. Aggarwal, A. Awasthi, N. Natarajan, and A. Kanade, “[NoFunEval: Funny How Code LMs Falter on Requirements Beyond Functional Correctness](https://proceedings.colm.cc/paper_files/paper/2024/hash/c85107521f0565bf3d6bb6bb14a9eec8-Abstract-Conference.html),” First Conference on Language Modeling (COLM 2024), 2024.
+
+[11] J. Kim, “[Inducing Code Change in LLM Self-Debugging: Effects on Program Repair](https://doi.org/10.3390/ai7100392),” AI, vol. 7, no. 10, Art. 392, 2026.
+
+[12] J. Kim, “[Understanding Regression in Code Self-Refinement: A Study of Refinement Protocols Without Execution Feedback](https://doi.org/10.3390/ai7100416),” AI, vol. 7, no. 10, Art. 416, 2026.
+
+[13] X. Gao, J. Yang, and Q. Yang, “[Looping Is Not Reliability: State-Bound Evidence and Typed Revision Contracts for Agentic Code Repair](https://doi.org/10.1145/3843282.3844438),” Proceedings of the 1st International Workshop on Agentic AI for Next-Generation Software Development (AgenticDev 2026), pp. 100–110, 2026.
+
+[14] T. Gloaguen, N. Mündler-Sasahara, M. N. Müller, V. Raychev, and M. Vechev, “[Coding Agents Don't Know When to Act](https://proceedings.colm.cc/paper_files/paper/2026/hash/b328c5bd9ff8e3a5e1be74baf4a7a456-Abstract-Conference.html),” Third Conference on Language Modeling (COLM 2026), 2026.
+
+[15] S. E. Farrag, “[What Do Explanations and Fixes Add to LLM Code Review? A Replication on Audited Benchmarks](https://arxiv.org/abs/2611.39209v1),” arXiv:2611.39209v1, preprint, 2026.
+
+[16] Z. R. Tam, C.-K. Wu, Y.-L. Tsai, C.-Y. Lin, H.-y. Lee, and Y.-N. Chen, “[Let Me Speak Freely? A Study On The Impact Of Format Restrictions On Large Language Model Performance](https://doi.org/10.18653/v1/2024.emnlp-industry.91),” Proceedings of the 2024 Conference on Empirical Methods in Natural Language Processing: Industry Track, pp. 1218–1236, 2024.
+
+[17] I. Y. Lee, L. D'Antoni, and T. Berg-Kirkpatrick, “[The Format Tax: Separating the Cost of Requesting Structure from the Cost of Enforcing It](https://proceedings.colm.cc/paper_files/paper/2026/hash/ccf4d038975434f974374fcc18119e4d-Abstract-Conference.html),” Third Conference on Language Modeling (COLM 2026), 2026.
+
+[18] Z. Qi, F. Long, S. Achour, and M. Rinard, “[An Analysis of Patch Plausibility and Correctness for Generate-and-Validate Patch Generation Systems](https://doi.org/10.1145/2771783.2771791),” ISSTA, 2015.
+
+[19] H. Ye, M. Martinez, T. Durieux, and M. Monperrus, “[A comprehensive study of automatic program repair on the QuixBugs benchmark](https://doi.org/10.1016/j.jss.2020.110825),” Journal of Systems and Software, vol. 171, Art. 110825, 2021.
+
+[20] R. Brier and D. Bryant, “[On the Steiner Quadruple System with Ten Points](https://bica.the-ica.org/Volumes/91/Reprints/BICA2020-20-Reprint.pdf),” Bulletin of the Institute of Combinatorics and its Applications, vol. 91, pp. 115–127, 2021.
+
+[21] V. Iyer, A. Tal, and M. Whitmeyer, “[Junta Distance Approximation with Sub-Exponential Queries](https://doi.org/10.4230/LIPIcs.CCC.2021.24),” 36th Computational Complexity Conference (CCC 2021), vol. 200, pp. 24:1–24:38, 2021.
+
+[22] E. Demirović et al., “[MurTree: Optimal Decision Trees via Dynamic Programming and Search](https://www.jmlr.org/papers/v23/20-520.html),” Journal of Machine Learning Research, vol. 23, no. 26, pp. 1–47, 2022.
+
+[23] Z. Fang et al., “[ClarifyCodeBench: Evaluating LLMs on Clarifying Ambiguous Requirements for Code Generation](https://arxiv.org/abs/2607.00711v2),” arXiv:2607.00711v2, preprint, 2026.
+
+[24] Y. Geifman and R. El-Yaniv, “[Selective Classification for Deep Neural Networks](https://proceedings.neurips.cc/paper/2017/hash/4a8423d5e91fda00bb7e46540e2b0cf1-Abstract.html),” Advances in Neural Information Processing Systems, vol. 30, 2017.

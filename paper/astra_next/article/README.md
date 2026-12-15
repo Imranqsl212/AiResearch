@@ -1,0 +1,40 @@
+# Making and checking the paper
+
+[Article](study.md) · [Editable LaTeX](study.tex) · [Blind text](blind.md) · [Blind LaTeX](blind.tex) · [Bibliography](article.bib) · [Semantic table and figure map](index.json)
+
+The two Markdown and two LaTeX exports share [opening paragraphs](opening.md.in), [remaining sections](source.md.in), [typed table cells and captions](values.py) and two bibliographies. Use these inputs to make revisions. The byline uses the order and spellings in the project's citation record. A blinded package omits the named exports and byline. Use `--blind-only` with compose and build there.
+
+### Reproduce table cells without TeX
+
+From the checkout or private review root with Python 3.11 or later, use
+
+~~~sh
+python3 -B -S -m paper.astra_next.article.compose
+~~~
+
+Add `--write` to regenerate text outputs. This command uses the saved numerical products. Their separate receipt replays validate those products. The composition check fails if a reference is missing or unused, or a generated Markdown, LaTeX, bibliography or table record differs.
+
+### Typesetting
+
+The reference render used Python 3.12, the pinned packages in the earlier [requirements](../../astra/requirements.txt), ReportLab for vector figures, Tectonic 0.16.9, IEEEtran 1.8b in Computer Society journal mode and a fixed creation epoch. This is a working draft. Check the publisher's current template and rules before submission. Distribution of the embedded chart font is subject to the [Vera notice](VERA-NOTICE.txt).
+
+~~~sh
+python -B -m paper.astra_next.article.figures
+python -B -m paper.astra_next.article.build
+~~~
+
+The second command validates both delivered PDFs without invoking TeX. It checks the PDF byline, embedded fonts, external reference links and the actual table cells extracted from each page. Add `--write` to rebuild in the [output folder](../output/pdf/). Add `--compare` instead for an exact-byte rebuild check in a matching environment. Builds request cached resources only. Initial acquisition, when needed, separately opts into Tectonic's public resources with `--fetch --write`. A different TeX distribution can change pagination.
+
+An offline option uses the exact [400 cached resources](TEX-FILES.sha256). The named bundle ID was 6ffe055852f8faf66c0acbe1a7fb27f87b869a90bad1204f3bf4d9683f597c7c. Obtain the files separately. Set RESOURCE_DIR to the populated flat directory within the Tectonic data cache and WORK to a new private working directory. No fonts or TeX distribution are supplied as a cache.
+
+~~~sh
+python -B -S -m paper.astra_next.article.bundle "$RESOURCE_DIR" "$WORK/deps.zip"
+python -B -m paper.astra_next.article.build --bundle "$WORK/deps.zip" --compare
+~~~
+
+For visual inspection, rasterize with Poppler. Check the actual size, equation spacing, page breaks, captions and figure contrast. The data audit cannot detect every visual issue.
+
+~~~sh
+pdftoppm -scale-to 1460 -png paper/astra_next/output/pdf/study.pdf "$WORK/page"
+pdftoppm -scale-to 900 -gray -png paper/astra_next/output/pdf/blind.pdf "$WORK/small"
+~~~

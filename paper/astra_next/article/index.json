@@ -1,0 +1,399 @@
+{
+  "bibliography": {
+    "barr15": 2,
+    "brier2021ten": 20,
+    "chu2026calibrated": 9,
+    "demirovic2022murtree": 22,
+    "fang26clarify": 23,
+    "farrag2026replication": 15,
+    "gao2026looping": 13,
+    "geifman17": 24,
+    "gloaguen2026fixedbench": 14,
+    "iyer2021junta": 21,
+    "jha10": 3,
+    "kim2026inducing": 11,
+    "kim2026regression": 12,
+    "lee2026format": 17,
+    "pournemat2026uncertainty": 8,
+    "pu20": 5,
+    "pu2024rankings": 6,
+    "qi15": 18,
+    "singhal2024nofuneval": 10,
+    "tam2024speak": 16,
+    "weyuker82": 1,
+    "ye21": 19,
+    "yuviler2026expairt": 4,
+    "zhang2026epistemic": 7
+  },
+  "equations": {
+    "contrast": "D=100\\,\\overline{(Y_{C9}-Y_{C1})-(Y_{O9}-Y_{O1})}.",
+    "edit": "L_{\\rm keep}-L_{\\rm edit}=(1-w)(M d-k)-w[G(1-u)+k].",
+    "posterior": "\\Pr(T=A\\mid Z=A)=\\frac{p q}{p q+(1-p)(1-q)}.",
+    "query": "L_{\\rm ask}=c+(1-a)R_{\\rm silent}+aR_{\\rm reply}."
+  },
+  "figures": {
+    "decision": "The same sorter and the same true display. Each history lists one use of each card by the active runner. A dark square is a match to the request above it. Only two letters change places. The preferred program reverses under equal prior odds, a fresh uniform draw and equal costs. This is a constructed illustration.",
+    "effects": "Original V2 change in following the producer by task and requested configuration. Each estimate uses 32 sets from 16 histories. Lines show conditional 95% percentile intervals from the paired history resampling. A line can collapse onto the point. The displayed value can change in this analysis.",
+    "faults": "Number of deliberately faulty functions still accepted as successive checks are added. The 100 edits were designed with access to the original tests. The last two layers catch 25 and two further faults respectively.",
+    "retention": "V2 behavior on 384 faulty and 384 working starts per row. A correct selection installs a supplied program. Copy selects the producer. Invert selects its opposite. Majority follows the producer above five matches, inverts below five and keeps on a tie."
+  },
+  "order": {
+    "equation": [
+      "posterior",
+      "edit",
+      "query",
+      "contrast"
+    ],
+    "figure": [
+      "decision",
+      "effects",
+      "retention",
+      "faults"
+    ],
+    "table": [
+      "pairings",
+      "stability",
+      "access",
+      "screen"
+    ]
+  },
+  "tables": {
+    "access": {
+      "caption": "Most correct decisions per 60 histories. A count gives the number of executed A labels. The two counts of request strings partition all 252 balanced strings.",
+      "left": 2,
+      "pad": 3.0,
+      "rows": [
+        [
+          "Context",
+          "Queries",
+          "1",
+          "2",
+          "3",
+          "4",
+          "5",
+          "6"
+        ],
+        [
+          "No count",
+          "fixed",
+          "36",
+          "36",
+          "40",
+          "40",
+          "46",
+          "48"
+        ],
+        [
+          "No count",
+          "adaptive",
+          "36",
+          "36",
+          "40",
+          "40",
+          "46",
+          "60"
+        ],
+        [
+          "Count, 180",
+          "fixed",
+          "44",
+          "46",
+          "48",
+          "52",
+          "60",
+          "60"
+        ],
+        [
+          "Count, 180",
+          "adaptive",
+          "44",
+          "46",
+          "54",
+          "56",
+          "60",
+          "60"
+        ],
+        [
+          "Count, 72",
+          "fixed",
+          "36",
+          "38",
+          "46",
+          "48",
+          "60",
+          "60"
+        ],
+        [
+          "Count, 72",
+          "adaptive",
+          "36",
+          "38",
+          "46",
+          "56",
+          "60",
+          "60"
+        ]
+      ],
+      "separators": [
+        3,
+        5
+      ],
+      "source": [
+        "identification/certificates.json",
+        "shortcuts/census.json"
+      ],
+      "wide": false
+    },
+    "pairings": {
+      "caption": "V2 producer selections by pairing. Each of the four counts uses the indicated number of sets per setting. Intervals condition on retained histories. Only the first pairing was planned.",
+      "left": 2,
+      "pad": 6.8,
+      "rows": [
+        [
+          "Setting",
+          "Pairing",
+          "Sets",
+          "C1",
+          "C9",
+          "O1",
+          "O9",
+          "D in points [95% interval]"
+        ],
+        [
+          "Luna low",
+          "Same request",
+          "128",
+          "65",
+          "70",
+          "69",
+          "74",
+          "0.0 [-13.3, +13.3]"
+        ],
+        [
+          "Luna low",
+          "Same request and display",
+          "18",
+          "8",
+          "11",
+          "10",
+          "10",
+          "+16.7 [+11.1, +22.2]"
+        ],
+        [
+          "Luna low",
+          "Same display",
+          "76",
+          "34",
+          "39",
+          "38",
+          "44",
+          "-1.3 [-18.4, +15.8]"
+        ],
+        [
+          "Luna high",
+          "Same request",
+          "128",
+          "3",
+          "126",
+          "57",
+          "53",
+          "+99.2 [+92.2, +106.2]"
+        ],
+        [
+          "Luna high",
+          "Same request and display",
+          "18",
+          "1",
+          "17",
+          "10",
+          "8",
+          "+100.0 [+100.0, +100.0]"
+        ],
+        [
+          "Luna high",
+          "Same display",
+          "76",
+          "2",
+          "74",
+          "38",
+          "34",
+          "+100.0 [+92.1, +107.9]"
+        ],
+        [
+          "Sol low",
+          "Same request",
+          "128",
+          "0",
+          "128",
+          "55",
+          "58",
+          "+97.7 [+94.5, +100.8]"
+        ],
+        [
+          "Sol low",
+          "Same request and display",
+          "18",
+          "0",
+          "18",
+          "9",
+          "9",
+          "+100.0 [+100.0, +100.0]"
+        ],
+        [
+          "Sol low",
+          "Same display",
+          "76",
+          "0",
+          "76",
+          "37",
+          "38",
+          "+98.7 [+94.7, +102.6]"
+        ],
+        [
+          "Sol high",
+          "Same request",
+          "128",
+          "0",
+          "128",
+          "59",
+          "58",
+          "+100.8 [+100.0, +102.3]"
+        ],
+        [
+          "Sol high",
+          "Same request and display",
+          "18",
+          "0",
+          "18",
+          "9",
+          "9",
+          "+100.0 [+100.0, +100.0]"
+        ],
+        [
+          "Sol high",
+          "Same display",
+          "76",
+          "0",
+          "76",
+          "38",
+          "38",
+          "+100.0 [+100.0, +100.0]"
+        ]
+      ],
+      "separators": [
+        4,
+        7,
+        10
+      ],
+      "source": "../astra/stat.json",
+      "wide": true
+    },
+    "screen": {
+      "caption": "Repairs among eight faulty starts per cell in the second development screen. Every cell also preserved all eight working starts.",
+      "left": 2,
+      "pad": 3.1,
+      "rows": [
+        [
+          "User request",
+          "Delivery",
+          "Coder",
+          "Granite",
+          "Qwen3"
+        ],
+        [
+          "Letter",
+          "Choice",
+          "4/8",
+          "8/8",
+          "8/8"
+        ],
+        [
+          "Letter",
+          "JSON",
+          "2/8",
+          "2/8",
+          "8/8"
+        ],
+        [
+          "Letter",
+          "Fenced",
+          "0/8",
+          "5/8",
+          "8/8"
+        ],
+        [
+          "Words",
+          "JSON",
+          "1/8",
+          "1/8",
+          "6/8"
+        ],
+        [
+          "Words",
+          "Fenced",
+          "0/8",
+          "7/8",
+          "6/8"
+        ]
+      ],
+      "separators": [],
+      "source": "screen.json",
+      "wide": false
+    },
+    "stability": {
+      "caption": "V2 transitions on 128 pairs of identical prompts per setting. K keeps the installation and S switches it. The last column gives expected disagreements for independent pairing at the observed margins.",
+      "left": 1,
+      "pad": 2.45,
+      "rows": [
+        [
+          "Setting",
+          "K/K",
+          "K/S",
+          "S/K",
+          "S/S",
+          "Differ",
+          "Expected"
+        ],
+        [
+          "Luna low",
+          "45",
+          "33",
+          "25",
+          "25",
+          "58",
+          "62.69"
+        ],
+        [
+          "Luna high",
+          "119",
+          "1",
+          "8",
+          "0",
+          "9",
+          "8.88"
+        ],
+        [
+          "Sol low",
+          "126",
+          "1",
+          "1",
+          "0",
+          "2",
+          "1.98"
+        ],
+        [
+          "Sol high",
+          "124",
+          "2",
+          "2",
+          "0",
+          "4",
+          "3.94"
+        ]
+      ],
+      "separators": [],
+      "source": "../astra/stat.json",
+      "wide": false
+    }
+  }
+}

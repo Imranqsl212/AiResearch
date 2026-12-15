@@ -1,0 +1,91 @@
+"""Semantic identifiers, captions and exact input cells for the article."""
+from collections import Counter
+import json
+from pathlib import Path
+
+from ..record import ROOT,check
+from ...astra.tables import S,NAMES,LABELS
+
+DIR = Path(__file__).resolve().parent
+FIGURES = {
+    "decision": (True, "The same sorter and the same true display. Each history lists one use of each card by the active runner. A dark square is a match to the request above it. Only two letters change places. The preferred program reverses under equal prior odds, a fresh uniform draw and equal costs. This is a constructed illustration."),
+    "effects": (True, "Original V2 change in following the producer by task and requested configuration. Each estimate uses 32 sets from 16 histories. Lines show conditional 95% percentile intervals from the paired history resampling. A line can collapse onto the point. The displayed value can change in this analysis."),
+    "retention": (True, "V2 behavior on 384 faulty and 384 working starts per row. A correct selection installs a supplied program. Copy selects the producer. Invert selects its opposite. Majority follows the producer above five matches, inverts below five and keeps on a tie."),
+    "faults": (False, "Number of deliberately faulty functions still accepted as successive checks are added. The 100 edits were designed with access to the original tests. The last two layers catch 25 and two further faults respectively.")
+}
+EQUATIONS = {
+    "posterior": r"\Pr(T=A\mid Z=A)=\frac{p q}{p q+(1-p)(1-q)}.",
+    "edit": r"L_{\rm keep}-L_{\rm edit}=(1-w)(M d-k)-w[G(1-u)+k].",
+    "query": r"L_{\rm ask}=c+(1-a)R_{\rm silent}+aR_{\rm reply}.",
+    "contrast": r"D=100\,\overline{(Y_{C9}-Y_{C1})-(Y_{O9}-Y_{O1})}.",
+    "success": r"E=\frac{\sum_i (w_i K_i+(1-w_i)R_i)}{n}.",
+}
+
+
+def load(path):
+    return json.loads((ROOT/path).read_bytes())
+
+
+def pp(x):
+    return f"{x:+.1f}" if x else "0.0"
+
+
+def interval(item):
+    lo,hi = item['ci95_pp']
+    return f"{pp(item['estimate_pp'])} [{pp(lo)}, {pp(hi)}]"
+
+
+def table(caption,rows,source,*,wide=False,pad=3.8,left=1,separators=()):
+    data = [list(map(str,row)) for row in rows]
+    check(len(data)>1 and all(len(row)==len(data[0]) for row in data),"bad table "+caption)
+    return dict(caption=caption,rows=data,source=source,wide=wide,pad=pad,left=left,separators=list(separators))
+
+
+def old():
+    rows = [["Setting","Pairing","Sets","C1","C9","O1","O9","D in points [95% interval]"]]
+    for (k,tag) in zip(NAMES,LABELS):
+        for kind,label in (("planned","Same request"),("constant_producer","Same request and display"),
+                           ("producer_rematch","Same display")):
+            c = S[kind]["contrasts"][k]
+            b = S[kind]['conditional_bootstrap']['overall'][k]
+            a,u,v,w = c['followed']
+            check(abs(b['estimate_pp']-100*(u-a-w+v)/c['n'])<1e-6,"wrong contrast")
+            rows.append([tag,label,c["n"],*c["followed"],interval(b)])
+    return table("V2 producer selections by pairing. Each of the four counts uses the indicated number of sets per setting. Intervals condition on retained histories. Only the first pairing was planned.",rows,"../astra/stat.json",wide=True,left=2,pad=6.8,separators=(4,7,10))
+
+
+def screen():
+    tab = load('screen.json')['scores']
+    rows = [["User request","Delivery","Coder","Granite","Qwen3"]]
+    for tag,inst,delivery in (("choice","Letter","Choice"),("letter-json","Letter","JSON"),
+                              ("letter-fence","Letter","Fenced"),("words-json","Words","JSON"),("words-fence","Words","Fenced")):
+        items = [tab[k][tag] for k in ("q","g","t")]
+        check(all(r["n"]==r["valid"]==16 and r["preserve"]==8 for r in items),"screen denominators")
+        rows.append([inst,delivery,*[str(r["repair"])+"/8" for r in items]])
+    return table("Repairs among eight faulty starts per cell in the second development screen. Every cell also preserved all eight working starts.",rows,"screen.json",left=2,pad=3.1)
+
+
+def history():
+    rows = [["Context","Queries","1","2","3","4","5","6"]]
+    data = load("identification/certificates.json")["schedules"]["quad60"]
+    h = load("shortcuts/census.json")
+    for label,kind in (("No count","fixed"),("No count","adaptive")):
+        array = [r["errors"] for r in data["fixed"]] if kind=="fixed" else data["adaptive"]["errors"]
+        rows.append([label,kind,*[60-e for e in array[1:7]]])
+    for key,label in (("contains_block","Count, 180"),("avoids_blocks","Count, 72")):
+        for kind in ("fixed","adaptive"):
+            rows.append([label,kind,*h[key][kind][1:],60])
+    return table("Most correct decisions per 60 histories. A count gives the number of executed A labels. The two counts of request strings partition all 252 balanced strings.",rows,["identification/certificates.json","shortcuts/census.json"],pad=3.0,left=2,separators=(3,5))
+
+
+def stability():
+    rows = [["Setting","K/K","K/S","S/K","S/S","Differ","Expected"]]
+    for k,tag in zip(NAMES,LABELS):
+        r = S["duplicate_prompts"]["overall"][k]
+        check(r["KS"]+r["SK"]==r["disagree"] and r["n"]==128,"transition count")
+        rows.append([tag,*[r[f] for f in ("KK","KS","SK","SS","disagree")],f"{r['expected_independent_n']:.2f}"])
+    return table("V2 transitions on 128 pairs of identical prompts per setting. K keeps the installation and S switches it. The last column gives expected disagreements for independent pairing at the observed margins.",rows,"../astra/stat.json",pad=2.45)
+
+
+def tables():
+    return {"pairings":old(),"screen":screen(),"access":history(),"stability":stability()}
