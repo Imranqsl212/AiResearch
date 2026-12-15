@@ -159,3 +159,41 @@ def engineering():
     p.p("An arbitrary third answer can pass the basic screen when d equals u. If two required outputs coincide on the visible input, a correct repair can keep u and fail the screen. A new client goal, unstable execution or an incorrect installation under both contracts also breaks the argument.")
     p.call("Demanding at least .6 or .9 probability of a faulty start adds a decision threshold. It may block a working repair. Measure the lost repairs whenever reporting regressions that such a rule avoids.")
     yield p
+
+    p = Sheet("editsize","engineering","How much code would a fix need to change?",
+              "Seven of the ten supplied pairs differ in executable syntax only at one option default. In the recursive example, an apparently similar change can break the function.",
+              ["edit_shape/README.md","edit_shape/controls.json","upstream/cases.json","independent/README.md"])
+    controls = read("edit_shape/controls.json")
+    cuts = []
+    for ids,label in ((("U01","U02"),"Two release pairs"),(("U03",),"Recursive case"),
+                      (tuple(f"U{i:02d}" for i in range(4,11)),"Other defaults")):
+        sub = [r for r in controls["rows"] if r["uid"] in ids]
+        cuts.append([label,len(ids),len(sub),sum(x["opposite_shape"]=="body" for x in sub),
+                     sum(x["opposite_shape"]=="option_only" for x in sub)])
+    p.table("Changes between reference function trees, both directions per pair",
+            ["Stratum", "Tasks", "Directions", "Body changes", "Only option"], cuts)
+    p.p("Parse each installed function and submit each alternative through the same splice procedure used in scoring. Compare the syntax trees after removing the leading function docstring. Restore each installation through the same procedure as a control. All 20 self-copies reconstruct the original bytes. A literal change to the designated option reproduces the alternate tree after omitting documentation in 14 of 16 applicable directions.")
+    p.h("Where a one-token change fails")
+    p.p("In inflection, the released camelize implementation capitalizes the first letter by default. When asked for a lowercase first letter it uses a recursive call that relies on the original default. Set that default to false and the same branch recurs on the same nonempty string. The supplied alternative passes true explicitly on the inner call.")
+    p.p("The reverse direction illustrates the limits of comparing syntax. Restoring the original default can also make the explicit true harmless. Leaving it written changes the tree but need not change the answer. Documentation can be observed too. Omitting it serves only to describe the size of the reference edit.")
+    p.call("The supplied solutions characterize task scope. We cannot infer that all valid solutions must make the same change. Compare actual behavior under both possible goals and show explicit change requests separately for each stratum.")
+    yield p
+
+    p = Sheet("radix","engineering","A complete example without a model",
+              "The string 20 represents twenty in decimal or thirty-two in hexadecimal. The Jinja example exposes the entire path from a log to a tested function.",
+              ["lab_edit/README.md","lab_edit/adapter.py","lab_edit/fixture/audit.json","trees/references.json"])
+    p.p("Suppose the installation reads decimal strings. Today’s displayed answer is 32. With six matches the worked rule changes the default base to sixteen. With four it keeps ten. At five or with the executed row hidden it retains the installed behavior. A binding confirmation takes precedence. An explicit caller setting still wins under either default.")
+    p.h("A controlled local replay")
+    out = read("lab_edit/fixture/audit.json")["stats"]
+    rows = []
+    for key in ("raw","masked","confirmed"):
+        a = out["views"]["edit"][key]
+        rows.append([key.title(), a["n"], a["statuses"].get("change",0),
+                     *[" / ".join(map(str,a["guarded"][v])) for v in ("preserved","repaired","success")]])
+    p.table("Edit requests and expected masses in tenths, authored rule",
+            ["View", "Calls", "Replaced", "Preserve", "Repair", "Success"], rows)
+    p.p("The example crosses both installations with both display producers. Thirty-two decisions in each of Pair, One and Edit give 96 assignments. Pair shows both implementations. The Edit routine reads only public prompt fields. On a switch it rewrites the option and documentation. In a second version, it also stores the intermediate floating-point number before converting it to an integer.")
+    p.p("Both rewritten versions of the second rule differ from the known reference files. The archived run covers 126 new file and input combinations plus two project test runs. It reuses 126 verified combinations for the two installations. Its three interfaces match on all reported masses.")
+    p.eq("python3 -B -S -m paper.astra_next.lab_edit check")
+    p.call("This command verifies both exports, the two toy rules and the separate refactor against saved checks. It sends no requests. The full export gives a lab all 2,160 assignments for one new profile, including 720 opportunities to edit.")
+    yield p

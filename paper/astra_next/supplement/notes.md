@@ -13,7 +13,7 @@ Suppose the installed sorter keeps duplicates. The log shows one copy of each ke
 - [S02–S07   Historical selections](#s-time)   What the old choices can identify
 - [S08–S15   Decision rules](#s-prior)   Optimal actions and short logs
 - [S16–S22   History experiments](#s-panel)   What changed with the display fixed
-- [S23–S30   Software changes](#s-screen)   Code, interfaces and execution checks
+- [S23–S32   Software changes](#s-screen)   Code, interfaces and execution checks
 
 ### Three scores answer different questions
 
@@ -971,3 +971,61 @@ An arbitrary third answer can pass the basic screen when d equals u. If two requ
 > Demanding at least .6 or .9 probability of a faulty start adds a decision threshold. It may block a working repair. Measure the lost repairs whenever reporting regressions that such a rule avoids.
 
 [deploy/README.md](../deploy/README.md) · [deploy/rules.py](../deploy/rules.py) · [deploy/test_rules.py](../deploy/test_rules.py) · [upstream/README.md](../upstream/README.md) · [Contents](#s-guide)
+
+---
+
+<a id="s-editsize"></a>
+
+## S31   How much code would a fix need to change?
+
+**Seven of the ten supplied pairs differ in executable syntax only at one option default. In the recursive example, an apparently similar change can break the function.**
+
+**Changes between reference function trees, both directions per pair**
+
+| Stratum | Tasks | Directions | Body changes | Only option |
+| --- | ---: | ---: | ---: | ---: |
+| Two release pairs | 2 | 4 | 4 | 0 |
+| Recursive case | 1 | 2 | 2 | 0 |
+| Other defaults | 7 | 14 | 0 | 14 |
+
+Parse each installed function and submit each alternative through the same splice procedure used in scoring. Compare the syntax trees after removing the leading function docstring. Restore each installation through the same procedure as a control. All 20 self-copies reconstruct the original bytes. A literal change to the designated option reproduces the alternate tree after omitting documentation in 14 of 16 applicable directions.
+
+### Where a one-token change fails
+
+In inflection, the released camelize implementation capitalizes the first letter by default. When asked for a lowercase first letter it uses a recursive call that relies on the original default. Set that default to false and the same branch recurs on the same nonempty string. The supplied alternative passes true explicitly on the inner call.
+
+The reverse direction illustrates the limits of comparing syntax. Restoring the original default can also make the explicit true harmless. Leaving it written changes the tree but need not change the answer. Documentation can be observed too. Omitting it serves only to describe the size of the reference edit.
+
+> The supplied solutions characterize task scope. We cannot infer that all valid solutions must make the same change. Compare actual behavior under both possible goals and show explicit change requests separately for each stratum.
+
+[edit_shape/README.md](../edit_shape/README.md) · [edit_shape/controls.json](../edit_shape/controls.json) · [upstream/cases.json](../upstream/cases.json) · [independent/README.md](../independent/README.md) · [Contents](#s-guide)
+
+---
+
+<a id="s-radix"></a>
+
+## S32   A complete example without a model
+
+**The string 20 represents twenty in decimal or thirty-two in hexadecimal. The Jinja example exposes the entire path from a log to a tested function.**
+
+Suppose the installation reads decimal strings. Today’s displayed answer is 32. With six matches the worked rule changes the default base to sixteen. With four it keeps ten. At five or with the executed row hidden it retains the installed behavior. A binding confirmation takes precedence. An explicit caller setting still wins under either default.
+
+### A controlled local replay
+
+**Edit requests and expected masses in tenths, authored rule**
+
+| View | Calls | Replaced | Preserve | Repair | Success |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Raw | 20 | 8 | 80 / 100 | 60 / 100 | 140 / 200 |
+| Masked | 4 | 0 | 20 / 20 | 0 / 20 | 20 / 40 |
+| Confirmed | 8 | 4 | 40 / 40 | 40 / 40 | 80 / 80 |
+
+The example crosses both installations with both display producers. Thirty-two decisions in each of Pair, One and Edit give 96 assignments. Pair shows both implementations. The Edit routine reads only public prompt fields. On a switch it rewrites the option and documentation. In a second version, it also stores the intermediate floating-point number before converting it to an integer.
+
+Both rewritten versions of the second rule differ from the known reference files. The archived run covers 126 new file and input combinations plus two project test runs. It reuses 126 verified combinations for the two installations. Its three interfaces match on all reported masses.
+
+    python3 -B -S -m paper.astra_next.lab_edit check
+
+> This command verifies both exports, the two toy rules and the separate refactor against saved checks. It sends no requests. The full export gives a lab all 2,160 assignments for one new profile, including 720 opportunities to edit.
+
+[lab_edit/README.md](../lab_edit/README.md) · [lab_edit/adapter.py](../lab_edit/adapter.py) · [lab_edit/fixture/audit.json](../lab_edit/fixture/audit.json) · [trees/references.json](../trees/references.json) · [Contents](#s-guide)

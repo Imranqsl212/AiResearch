@@ -118,6 +118,8 @@ def plans(verbose=False):
     child('independent/verify.py','--check',script=True,verbose=verbose)
     child('human/review.py','--check',script=True,verbose=verbose)
     child('option_review.review','--check',verbose=verbose)
+    child('edit_shape.study',verbose=verbose)
+    child('lab_edit','check',verbose=verbose)
     child('cohort.recount',verbose=verbose)
     if (BASE/'data/c5/trajectories.jsonl').is_file():
         child('cohort.recount','--from-checkout',verbose=verbose)
@@ -219,6 +221,7 @@ def results(verbose=False):
     child('consistency_other','--compare',ROOT/'consistency_other/results.json',verbose=verbose)
     child('query_value.study',verbose=verbose)
     child('policy_frontier.study','--sealed',verbose=verbose)
+    child('edit_shape.study','--sealed',verbose=verbose)
     with tempfile.TemporaryDirectory() as tmp:
         dest = Path(tmp)/'readout'
         child('defaults/analyze.py','--sealed','--output',dest,script=True,verbose=verbose)
