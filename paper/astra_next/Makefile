@@ -29,14 +29,17 @@ tables:
 	$(OFF).article.compose --write
 	$(OFF).claims --write
 	$(OFF).supplement.compose --write
+	$(OFF).fieldguide.sheet --write
 figures:
 	$(DOC).article.figures
 pdf: tables figures
 	$(DOC).article.build $(TEXFLAGS) --write
 	$(DOC).supplement.render --write
+	$(DOC).fieldguide.render --write
 check-pdf:
 	$(DOC).article.build $(TEXFLAGS) --compare
 	$(DOC).supplement.render
+	$(DOC).fieldguide.render
 demo:
 	$(OFF).demo.examples --write
 	$(OFF).demo.build --write

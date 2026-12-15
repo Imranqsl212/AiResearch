@@ -83,6 +83,7 @@ def article(verbose=False):
     flags = () if (ROOT/'article/authors.txt').is_file() else ('--blind-only',)
     child('anchors.study',verbose=verbose)
     child('demo.build',verbose=verbose)
+    child('fieldguide.sheet',verbose=verbose)
     child('article.compose',*flags,verbose=verbose)
     child('supplement.compose',verbose=verbose)
     child('claims',verbose=verbose)

@@ -9,6 +9,19 @@ const script=page.split('<script id="calculation">')[1].split("</script>")[0];
 const calculate=vm.runInNewContext(script+"\ncalculate",Object.create(null));
 const data=JSON.parse(page.split('id="data">')[1].split("</script>")[0]);
 {
+  const guide=JSON.parse(fs.readFileSync(path.join(__dirname,"..","fieldguide","values.json"),"utf8"));
+  const presets=vm.runInNewContext("("+page.split("const presets=")[1].split(";")[0]+")",Object.create(null));
+  const defaults={runner:"Iris",prior:50,damage:100,miss:100,delivery:100,arrival:80,failure:"break",regime:"deck"};
+  for(const [i,key] of ["four","six","ask","risk"].entries()){
+    const args={...defaults,...presets[key]};
+    const {loss,winners,denominator}=calculate({...args,n:args.iris});
+    assert.equal(winners.length,1);
+    assert.deepEqual(guide.rows[i],[args.iris+"/10",args.delivery+"%",String(args.fee),
+      ...["KEEP","SWITCH","ASK"].map(k=>String(loss[k]/denominator)),winners[0]]);
+  }
+  console.log("All four worked decisions agree with the one-page guide.");
+}
+{
   const code=page.split('<script id="question-calculation">')[1].split("</script>")[0];
   const fit=vm.runInNewContext(code+"\nmatchingVersions",Object.create(null));
   const book=JSON.parse(fs.readFileSync(path.join(__dirname,"..","mechanical","questions.json"),"utf8"));

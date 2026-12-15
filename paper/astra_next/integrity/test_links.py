@@ -25,7 +25,7 @@ class ReviewLinks(unittest.TestCase):
     def test_stale(self):
         for link in ("guide/note.md#the-guides","guide/out.html#none","entry.py#L0",
                      "entry.py#L1-L4","entry.py#L2-L1","guide/#item","missing.py",
-                     "Guide/note.md","../entry.py","%2ffolder","//host/foo","file:///example"):
+                     "Guide/note.md","../entry.py","%2ffolder","//host/foo","file:note.md"):
             with self.subTest(link=link), self.assertRaises(ValueError):
                 self.check_link(link)
 
