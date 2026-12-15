@@ -6,7 +6,7 @@ Imran Zakirov, Nuriya Iosifova, Anna Kramich
 
 ### Abstract
 
-A program prints a true report of a run. How much should the report count toward deciding what the program ought to do? We study a runner that sometimes executes the requested behavior and sometimes its opposite. On four Python interfaces, four selected configurations made 3,072 choices between supplied programs. The displayed result changed in 110 of 128 endpoint comparisons per configuration. Rematching on installation and display retained 76 sets. Changing the executing runner's history moved choices by 98.7 to 100 percentage points more than changing an unrelated history in three configurations. The fourth contrast was negative 1.3 points. A rule using three columns and a display dictionary reproduced a 100-point contrast. We construct a harder 60-history test, show how a global count weakens it, and measure a separate obstacle to evaluating edits. In ten Python functions, 21 of 100 deliberately faulty implementations survived the original checks. These results distinguish sensitivity to an execution record from evidence that a proposed repair works.
+A program can report a run truthfully and still point to the wrong requirement. We study when a coding assistant should follow the output of a program selected by a fallible runner. In 3,072 historical choices on four Python interfaces, the displayed result changed in 110 of 128 endpoint comparisons per configuration. Rematching on installation and display retained 76 sets. Changing the executing runner's history moved choices by 98.7 to 100 percentage points more than changing an unrelated history in three configurations. The fourth contrast was negative 1.3 points. A rule using three columns and a display dictionary reproduced a 100-point contrast. We construct a harder test with a sharp bound for rules reading four positions. Three different local models agreed with the lower-risk choice in 480, 487 and 482 of 960 decisions. On one model, replacing code with known outputs corrected 97 decisions and spoiled 98. These experiments show how to separate recognizing a program's behavior from deciding whether a customer needs it.
 
 ## 1   The maintainer's decision
 
@@ -70,7 +70,7 @@ Gao et al. vary execution evidence from fixed starts. Their 14B experiment found
 
 Clarification already has a decision-theoretic treatment [16]. Code studies test generated programs after clarification [17], vary how a question describes the draft [18] and train under interaction budgets [19]. We fix the question. A client can specify the requested behavior exactly. By preparing the same change order for use under different decisions, we can measure what an answer is worth when implementation itself can fail.
 
-Our contributions are three comparisons. We recover which historical contrasts held the output fixed (Table 1). We construct a fixed-display experiment with a provable limit for rules that inspect only part of a record (Table 3). We then link the decision to the behavior of a delivered function, testing the delivery format (Table 4), the strength of the tests (Fig. 4) and the cost of seeking clarification.
+Our contributions are three comparisons. We recover which historical contrasts held the output fixed (Table 1). We construct a fixed-display experiment with a provable limit for rules that inspect only part of a record (Table 3) and test it on three local models (Table 4). We then link the decision to the behavior of a delivered function, testing the delivery format (Table 5), the strength of the tests (Fig. 4) and the cost of seeking clarification.
 
 ## 4   Study design
 
@@ -219,13 +219,31 @@ Both calculations give 20 errors out of 60 for the best deterministic four-query
 
 The constraint matters. Suppose a rule also counts executed A labels for free. A request with five of each letter admits 252 arrangements. The histogram alone balances the two classes exactly. Its conjunction with just one selected position can yield 44 of 60 on 180 arrangements. Four adaptive positions plus that count yield 56 of 60 on every arrangement. Holding both histograms fixed on a separate 40-history schedule reduces the four-read maximum to 28 of 40. Other global features remain available. A stochastic rule can exceed a deterministic ceiling in a finite run even when its expected score cannot. Passing a ceiling cannot reveal a reasoning process.
 
+### 6.2   Which program gets chosen near a tie?
+
+All 11,040 replies parsed. With code and raw logs, Coder, Granite and Qwen3 chose the lower-risk program on 480, 487 and 482 of 960 decisions (Table 4). A rule that ignores the varying row gets 480. The best four-position rule gets 640. Integrating over the two possible requests gives 50.00%, 50.15% and 50.04% expected success, against 60% for the optimal decision. No context exceeded 36 of 60. Omitting any one task leaves 360, 363–368 and 358–364 agreements out of 720, respectively.
+
+**Table 4.** Decisions agreeing with the lower-risk program out of 960 per presentation. Raw shows code and logs. Map replaces code with outputs. Flags gives match indicators with code. Up and Down count decisions corrected and spoiled by substituting Map for Raw. Flat counts contexts with one unchanged Raw decision across 60 histories, out of 16.
+
+| Model | Raw | Map | Flags | Up | Down | Flat |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Coder | 480 | 481 | 484 | 65 | 64 | 16 |
+| Granite | 487 | 477 | 480 | 114 | 124 | 8 |
+| Qwen3 | 482 | 481 | 480 | 97 | 98 | 13 |
+
+Pair each four-match row with its six-match complement. A constant choice gets one of the two decisions right. A change from inversion to following gets both right. The reverse change gets both wrong. Granite made 35 changes in the desired direction and 28 in reverse among 480 pairs. Qwen3 made 15 and 13. Coder never changed within a context. All three repeated the same choice on all 224 exact repeat pairs per profile. These few directionally useful changes would be easy to miss in an analysis of repetition alone.
+
+**Making the producer explicit.** Asked which program generated the output, the profiles identified it in 8, 9 and 8 of 16 contexts with code, and 13, 15 and 16 with a dictionary. Better recognition did little for the main decision. In a retrospective pairing of Raw and Map, all 195 changed Qwen3 answers moved toward the displayed producer. This corrected 97 decisions at six matches and spoiled 98 at four. The substitution changed length and wording as well as the information needed to identify the producer.
+
+**Swapping two letters.** A secondary analysis defined during collection before inspecting answers compares 800 pairs differing only by a transposition of two execution letters. In 172 pairs the ends and the counts of each adjacent letter pair also stay fixed. Among these, Coder, Granite and Qwen3 reversed in the preferred direction 0, 3 and 1 times, with no reverse losses. The pairs share endpoints. Among all maximum selections of 152 endpoint-disjoint pairs, the gains are 0, 1 to 2 and 1. These are comparisons on existing histories. Model, task, signal strength and delivery all differ from V2.
+
 ## 7   Can we measure a working edit?
 
 ### 7.1   File format can determine the outcome
 
-The first local screen favored a fenced file. Granite repaired six of eight starts through that interface and one through JSON. The smaller Coder repaired none under either. In the second screen, every one of the 240 replies parsed. Table 4 shows why parse counts alone were insufficient. On a requirement stated in words, Granite repaired seven of eight through the code block and one of eight through JSON. Qwen3 repaired six in each format. A schema changes both the requested representation and the available completions. Neither a universal penalty for constrained output nor a pure decoder effect follows.
+The first local screen favored a fenced file. Granite repaired six of eight starts through that interface and one through JSON. The smaller Coder repaired none under either. In the second screen, every one of the 240 replies parsed. Table 5 shows why parse counts alone were insufficient. On a requirement stated in words, Granite repaired seven of eight through the code block and one of eight through JSON. Qwen3 repaired six in each format. A schema changes both the requested representation and the available completions. Neither a universal penalty for constrained output nor a pure decoder effect follows.
 
-**Table 4.** Repairs among eight faulty starts per cell in the second development screen. Every cell also preserved all eight working starts.
+**Table 5.** Repairs among eight faulty starts per cell in the second development screen. Every cell also preserved all eight working starts.
 
 | User request | Delivery | Coder | Granite | Qwen3 |
 | --- | --- | ---: | ---: | ---: |

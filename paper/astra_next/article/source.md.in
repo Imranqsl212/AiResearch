@@ -106,6 +106,18 @@ Both calculations give 20 errors out of 60 for the best deterministic four-query
 
 The constraint matters. Suppose a rule also counts executed A labels for free. A request with five of each letter admits 252 arrangements. The histogram alone balances the two classes exactly. Its conjunction with just one selected position can yield 44 of 60 on 180 arrangements. Four adaptive positions plus that count yield 56 of 60 on every arrangement. Holding both histograms fixed on a separate 40-history schedule reduces the four-read maximum to 28 of 40. Other global features remain available. A stochastic rule can exceed a deterministic ceiling in a finite run even when its expected score cannot. Passing a ceiling cannot reveal a reasoning process.
 
+### Which program gets chosen near a tie?
+
+All 11,040 replies parsed. With code and raw logs, Coder, Granite and Qwen3 chose the lower-risk program on 480, 487 and 482 of 960 decisions (@t(observed)). A rule that ignores the varying row gets 480. The best four-position rule gets 640. Integrating over the two possible requests gives 50.00%, 50.15% and 50.04% expected success, against 60% for the optimal decision. No context exceeded 36 of 60. Omitting any one task leaves 360, 363–368 and 358–364 agreements out of 720, respectively.
+
+!table observed
+
+Pair each four-match row with its six-match complement. A constant choice gets one of the two decisions right. A change from inversion to following gets both right. The reverse change gets both wrong. Granite made 35 changes in the desired direction and 28 in reverse among 480 pairs. Qwen3 made 15 and 13. Coder never changed within a context. All three repeated the same choice on all 224 exact repeat pairs per profile. These few directionally useful changes would be easy to miss in an analysis of repetition alone.
+
+**Making the producer explicit.** Asked which program generated the output, the profiles identified it in 8, 9 and 8 of 16 contexts with code, and 13, 15 and 16 with a dictionary. Better recognition did little for the main decision. In a retrospective pairing of Raw and Map, all 195 changed Qwen3 answers moved toward the displayed producer. This corrected 97 decisions at six matches and spoiled 98 at four. The substitution changed length and wording as well as the information needed to identify the producer.
+
+**Swapping two letters.** A secondary analysis defined during collection before inspecting answers compares 800 pairs differing only by a transposition of two execution letters. In 172 pairs the ends and the counts of each adjacent letter pair also stay fixed. Among these, Coder, Granite and Qwen3 reversed in the preferred direction 0, 3 and 1 times, with no reverse losses. The pairs share endpoints. Among all maximum selections of 152 endpoint-disjoint pairs, the gains are 0, 1 to 2 and 1. These are comparisons on existing histories. Model, task, signal strength and delivery all differ from V2.
+
 ## Can we measure a working edit?
 
 ### File format can determine the outcome

@@ -87,5 +87,17 @@ def stability():
     return table("V2 transitions on 128 pairs of identical prompts per setting. K keeps the installation and S switches it. The last column gives expected disagreements for independent pairing at the observed margins.",rows,"../astra/stat.json",pad=2.45)
 
 
+def observed():
+    summary = load("readout/panel.json")
+    rows = [["Model","Raw","Map","Flags","Up","Down","Flat"]]
+    for k, model in (("q","Coder"),("g","Granite"),("t","Qwen3")):
+        scores = summary[k]["views"]
+        moves = summary[k]["matched"]["map"]
+        a,b,c = [scores[x]["agree"] for x in ("code","map","flags")]
+        check(moves["n"] == 960 and a + moves["up"] - moves["down"] == b, "map shifts")
+        rows.append([model, a,b,c,moves["up"],moves["down"],scores["code"]["constant"]])
+    return table("Decisions agreeing with the lower-risk program out of 960 per presentation. Raw shows code and logs. Map replaces code with outputs. Flags gives match indicators with code. Up and Down count decisions corrected and spoiled by substituting Map for Raw. Flat counts contexts with one unchanged Raw decision across 60 histories, out of 16.",rows,"readout/panel.json",pad=2.6)
+
+
 def tables():
-    return {"pairings":old(),"screen":screen(),"access":history(),"stability":stability()}
+    return {"pairings":old(),"screen":screen(),"access":history(),"stability":stability(),"observed":observed()}

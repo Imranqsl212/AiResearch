@@ -140,6 +140,7 @@ def panel(verbose=False):
     child('transpositions.study',verbose=verbose)
     child('transposition_audit/verify.py','--sealed',script=True,verbose=verbose)
     child('integrity.agreement',verbose=verbose)
+    child('readout.panel',verbose=verbose)
 
 
 def power(verbose=False):

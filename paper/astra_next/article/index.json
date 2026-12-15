@@ -59,6 +59,7 @@
       "pairings",
       "stability",
       "access",
+      "observed",
       "screen"
     ]
   },
@@ -147,6 +148,52 @@
         "identification/certificates.json",
         "shortcuts/census.json"
       ],
+      "wide": false
+    },
+    "observed": {
+      "caption": "Decisions agreeing with the lower-risk program out of 960 per presentation. Raw shows code and logs. Map replaces code with outputs. Flags gives match indicators with code. Up and Down count decisions corrected and spoiled by substituting Map for Raw. Flat counts contexts with one unchanged Raw decision across 60 histories, out of 16.",
+      "left": 1,
+      "pad": 2.6,
+      "rows": [
+        [
+          "Model",
+          "Raw",
+          "Map",
+          "Flags",
+          "Up",
+          "Down",
+          "Flat"
+        ],
+        [
+          "Coder",
+          "480",
+          "481",
+          "484",
+          "65",
+          "64",
+          "16"
+        ],
+        [
+          "Granite",
+          "487",
+          "477",
+          "480",
+          "114",
+          "124",
+          "8"
+        ],
+        [
+          "Qwen3",
+          "482",
+          "481",
+          "480",
+          "97",
+          "98",
+          "13"
+        ]
+      ],
+      "separators": [],
+      "source": "readout/panel.json",
       "wide": false
     },
     "pairings": {
