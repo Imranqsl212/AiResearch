@@ -1,30 +1,32 @@
 # Study schedules and subsequent diagnostics
 
-The local schedule has **45 rosters**. If every conditional series runs, the ceilings across these disjoint assignments are **44,428 calls and 4,906,304 generated tokens**. The ceilings by profile are 4,576 Coder, 19,961 Granite and 19,891 Qwen3 calls. No limit was increased on an existing roster. A reservation says nothing about which calls have finished.
+The local schedule has **47 rosters**. If every conditional series runs, the ceilings across these disjoint assignments are **45,708 calls and 4,947,264 generated tokens**. The ceilings by profile are 4,576 Coder, 20,601 Granite and 20,531 Qwen3 calls. No limit was increased on an existing roster. A reservation says nothing about which calls have finished.
 
-## Three follow-ups to the Python edits and the history panel
+## Follow-ups to the Python edits, histories and clarification choices
 
 | Series | Rosters | New calls | New output cap | Total calls through this series | Start before | Stop before |
 |---|---:|---:|---:|---:|---|---|
 | [Wording](../wording/PROTOCOL.md) | 2 | 640 | 737,280 | 39,678 | 09:30 | 14:15 |
 | [Complete histories](../full_rows/PROTOCOL.md) | 2 | 4,094 | 131,008 | 43,772 | 14:50 | 17:05 |
 | [Literal patches](../compact/PROTOCOL.md) | 4 | 656 | 251,904 | 44,428 | 17:15 | 18:55 |
+| [Action order](../menu_order/PROTOCOL.md) | 2 | 1,280 | 40,960 | 45,708 | 17:40 | 19:10 |
 
-All times are UTC on 16 December 2026. Start applies to the first assignment and stop applies to every new dispatch. A reply may finish later. The last series starts with 16 toy transports. Both toy archives must close before the remaining 640 edits. Transport completion alone decides readiness. No model answer receives a retry for accuracy.
+All times are UTC on 16 December 2026. Start applies to the first assignment and stop applies to every new dispatch. A reply may finish later. The literal-patch series starts with 16 toy transports. Both toy archives must close before the remaining 640 edits. Transport completion alone decides readiness. No model answer receives a retry for accuracy.
 
 These additional designs were motivated by observations on the earlier studies. The tests use fresh replies to fixed prompts but reuse familiar tasks. They are local exploratory tests. None is a public registration, a test on independent projects or a substitute for the [confirmation plan](../registration/README.md).
 
-Each series may start only after its predecessor ledger closes with zero unresolved requests. That includes a documented absence or shortfall without an ambiguous send. The [wording ledger](../wording/usage.py) extends the 37-roster account. Next come the [complete history ledger](../full_rows/usage.py) and [compact edit ledger](../compact/usage.py). Each one checks its predecessor and all new delivery records, including the interleaved order across the two profiles. The last ledger contains the cumulative totals. Do not sum successive ledgers.
+Each series may start only after its predecessor ledger closes with zero unresolved requests. That includes a documented absence or shortfall without an ambiguous send. The [wording ledger](../wording/usage.py) extends the 37-roster account. Next come the [complete history ledger](../full_rows/usage.py) followed by the [compact edit ledger](../compact/usage.py) and [action order ledger](../menu_order/usage.py). Each one checks its predecessor and all new delivery records, including the interleaved order across the two profiles. The last ledger contains the cumulative totals. Do not sum successive ledgers.
 
-Run the following offline after all studies have settled. To check the designs before then, append `--plans` to each of the three module commands.
+Run the following offline after all studies have settled. To check the designs before then, append `--plans` to each module command.
 
 ~~~sh
 python3 -B -S -m paper.astra_next.wording.usage
 python3 -B -S -m paper.astra_next.full_rows.usage
 python3 -B -S -m paper.astra_next.compact.usage
+python3 -B -S -m paper.astra_next.menu_order.usage
 ~~~
 
-For initial production, add `--write` once per series after closure, then finish that series' grading and replay before settlement of the next one. Each ledger with a partial schedule distinguishes missing assignments from rejected responses. Only completed C35 schedules receive complete cube estimates. For instructions and literal edits a partial schedule permits endpoint bounds.
+For initial production, add `--write` once per series after closure, then finish that series' grading and replay before settlement of the next one. Each ledger with a partial schedule distinguishes missing assignments from rejected responses. Only completed C35 schedules receive complete cube estimates. For instructions, literal edits and action order, a partial schedule permits endpoint bounds.
 
 ## First 37 rosters
 
