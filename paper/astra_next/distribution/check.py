@@ -11,7 +11,7 @@ import zipfile
 
 
 ROOT = Path(__file__).resolve().parents[1]
-INVENTORY = "9c55223a316edb0de87acd55cc47db2e6f4c27d397a443ccea34661ca7c356fa"
+INVENTORY = "9c7329b72be4776d550d0c6d44813464fa35278c59ba1aedb47c0d5c43acc372"
 
 
 def require(ok, label):
@@ -246,6 +246,21 @@ def runtimes(data):
             "model identity")
 
 
+def migrations(data):
+    page = (ROOT / "distribution/NOTICES.md").read_text(encoding="utf-8")
+    records = load("migrations/spec.json")
+    require([r["id"] for r in records] == ["M01", "M02", "M03", "M04"], "migration census")
+    for r in records:
+        uid = r["id"]
+        notice = f"migrations/notices/{uid}.txt"
+        text = (ROOT / notice).read_bytes() + (b"\n" if uid == "M03" else b"")
+        require(f"[{r['terms']}](../{notice})" in page and len(r["versions"]) == 2, uid)
+        for entry in r["versions"]:
+            url = f"https://github.com/{r['repo']}/blob/{entry['revision']}/{r['license']}"
+            require(url in page and sha(text) == entry["license_sha256"], "migration terms "+uid)
+    data["additional_pairs"] = records
+
+
 def audit(args):
     check_file(ROOT / "distribution/inventory.json", INVENTORY)
     data = load("distribution/inventory.json")
@@ -255,6 +270,7 @@ def audit(args):
         for path, digest in load(receipt)["sha256"].items():
             check_file((ROOT / receipt).parent / path, digest)
     excerpts(data, args.archives)
+    migrations(data)
     adapters(data)
     npm(data, args.npm_cache)
     go_java(data, args.jars, args.go_archive)
@@ -280,6 +296,7 @@ def main():
         print(json.dumps(data, sort_keys=True, indent=2))
     else:
         print("Checked 10 Python notices, 12 releases, 20 variants and 22 evidence references.")
+        print("Checked 4 further notices against license digests for 8 releases.")
         print("Checked 6 Python and 44 cross-language adapters, 31 npm packages, 7 JARs, "
               "Go, 18 wheel pins and 3 model identities.")
         optional = [k.replace("_", "-") for k, v in vars(args).items() if isinstance(v, Path)]

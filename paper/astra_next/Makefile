@@ -7,7 +7,7 @@ OFF = $(PYTHON) -B -S -m $(PKG)
 REPLAY = $(OFF).replay
 DOC = $(RENDER) -B -m $(PKG)
 
-.PHONY: verify full quick design tests history panel tables figures pdf check-pdf demo packets check-packets all
+.PHONY: verify full quick design tests history panel tables figures pdf check-pdf demo packets check-packets exhaustive all
 verify:
 	$(REPLAY)
 full:
@@ -18,6 +18,8 @@ design:
 	$(REPLAY) --design
 tests:
 	$(REPLAY) --tests
+exhaustive:
+	$(PYTHON) -I -B -S paper/astra_next/eight_audit/certificate.py --exhaustive
 panel:
 	$(REPLAY) --panel
 history:

@@ -11,9 +11,9 @@ Technical supplement · [PDF](../output/pdf/supplement.pdf)
 Suppose the installed sorter keeps duplicates. The log shows one copy of each key. The user might need a sorted list or an index of unique keys. Was the example chosen because it served this user? A truthful display can support either action. The pages below give the denominators, decision rules and tests behind that distinction.
 
 - [S02–S09   Historical selections](#s-time)   What the old choices can identify
-- [S10–S21   Decision rules](#s-prior)   Optimal actions and short logs
-- [S22–S28   History experiments](#s-panel)   What changed with the display fixed
-- [S29–S39   Software changes](#s-screen)   Code, interfaces and execution checks
+- [S10–S22   Decision rules](#s-prior)   Optimal actions and short logs
+- [S23–S29   History experiments](#s-panel)   What changed with the display fixed
+- [S30–S41   Software changes](#s-screen)   Code, interfaces and execution checks
 
 ### Three scores answer different questions
 
@@ -667,9 +667,40 @@ If two high histories related by a single exchange have unequal probability, som
 
 ---
 
+<a id="s-eight"></a>
+
+## S22   A 24-row test for a single error
+
+**How many logs can exclude every fixed eight-position rule if all answers agree with the count policy? Twenty-four suffice. With 23, at least one such rule predicts every label.**
+
+### A collision for every pair of omitted positions
+
+Use ten bits with four or six ones. Record each low row by the four locations of its ones and each high row by the four locations of its zeros. Two opposite rows look identical outside two positions precisely when their four-sets are disjoint and leave those two positions uncovered. In the balanced witness 44 omissions give one such collision. Omitting 3 and 4 gives two. These indices start at zero.
+
+### Why one fewer cannot work
+
+Pad a smaller candidate to 23 distinct rows. Some position occurs in at least ten of their four-sets, since the total incidence is 92. Set this pivot aside. At most 13 sets avoid it. The nine omitted pairs that include the pivot require nine edges between rows in this base. Each edge changes a different bit on the remaining nine positions. A cycle must change every bit an even number of times. The edges form a forest with at least ten vertices.
+
+**Base descriptions in the independent enumeration**
+
+| Vertices | Examined | After greedy bound | Final checks |
+| --- | ---: | ---: | ---: |
+| 10 | 65 | 0 | 0 |
+| 11 | 13,194 | 3 | 0 |
+| 12 | 3,859,714 | 2,521 | 4 |
+| 13 | 369,368,966 | 328,702 | 13 |
+
+Every other omitted pair requires one base word and one extra word. Each possible extra word covers a set of these 36 pairs. Two implementations excluded every cover within the remaining budget. The second checks its last 17 descriptions again by conditioning on one pair. The shared reduction and the full enumeration are computer-assisted.
+
+> A fixed choice of eight positions can still score 23/24. Five adaptive reads can solve it perfectly. Forcing the maximum error of one sixth at eight reads takes all 420 rows.
+
+[eight_min/README.md](../eight_min/README.md) · [eight_min/witness.py](../eight_min/witness.py) · [eight_audit/README.md](../eight_audit/README.md) · [eight_audit/certificate.json](../eight_audit/certificate.json) · [eight_audit/certificate.py](../eight_audit/certificate.py) · [Contents](#s-guide)
+
+---
+
 <a id="s-panel"></a>
 
-## S22   How much did a closer call change?
+## S23   How much did a closer call change?
 
 **A 60-row test held the display fixed. Even the highest agreement in any one of the 144 model, prompt and context combinations was 36 of 60.**
 
@@ -703,7 +734,7 @@ A policy match has .6 probability of satisfying the request. A mismatch has .4. 
 
 <a id="s-contexts"></a>
 
-## S23   Where did the seven extra matches come from?
+## S24   Where did the seven extra matches come from?
 
 **Granite exceeded the within-context constant policy by seven decisions on Raw. Three tasks contributed positively and one negatively.**
 
@@ -741,7 +772,7 @@ Each four-match log has a six-match partner that reverses every executed label. 
 
 <a id="s-producer"></a>
 
-## S24   What if the producer is easy to see?
+## S25   What if the producer is easy to see?
 
 **With the output dictionary, Qwen3 identified the producer on 16 of 16 direct questions. Its 195 changed decisions all moved toward that producer.**
 
@@ -779,7 +810,7 @@ Toward and Away refer to following the display. Corrected and Spoiled track the 
 
 <a id="s-swap"></a>
 
-## S25   What if only two letters move?
+## S26   What if only two letters move?
 
 **The same 960 Raw responses per profile also allow a narrower check. Exchange two different executed labels, keeping the total number of each letter fixed.**
 
@@ -809,7 +840,7 @@ Disjoint uses Fix pairs without the run restriction. A maximum matching selects 
 
 <a id="s-fitting"></a>
 
-## S26   Which simple rules fit the responses?
+## S27   Which simple rules fit the responses?
 
 **A feature can predict what a model chose and still fail to identify the better action. Here the labels for fitting are the model’s own Raw choices.**
 
@@ -846,7 +877,7 @@ Let X contain all agreements and R the positions requesting A. With five of each
 
 <a id="s-repeats"></a>
 
-## S27   Can exact repeats hide variation?
+## S28   Can exact repeats hide variation?
 
 **Every profile repeated the same text in 224 out of 224 comparisons. Only 64 pairs per profile came from the 960 primary Raw choices.**
 
@@ -883,7 +914,7 @@ On each repeated row none of the four columns flips the result. On every other r
 
 <a id="s-game"></a>
 
-## S28   Where should a repeat audit look?
+## S29   Where should a repeat audit look?
 
 **Once the original answers are fixed, a future sample can test whether a randomized four-position rule could keep producing those same choices.**
 
@@ -911,7 +942,7 @@ Draw privately with replacement. Permit knowledge of y, the distribution and all
 
 <a id="s-screen"></a>
 
-## S29   Could the model deliver a requested change?
+## S30   Could the model deliver a requested change?
 
 **A model can return a valid file that keeps the wrong default. Before testing decisions under uncertainty, two development screens gave the correct target explicitly.**
 
@@ -944,7 +975,7 @@ In each screen four authored tasks crossed both starts with both requirements. T
 
 <a id="s-projects"></a>
 
-## S30   What counts as another project?
+## S31   What counts as another project?
 
 **The authored API bank and the ten upstream Python edits serve different purposes. Each Python edit changes a single function in a separate repository.**
 
@@ -982,7 +1013,7 @@ The 50 adapters belong to 15 lineages. More calls to the same library add exampl
 
 <a id="s-exposure"></a>
 
-## S31   Which tests reached the changed code?
+## S32   Which tests reached the changed code?
 
 **Across twelve revisions, 680 selected test nodes included 97 that called the function. Only 26 nodes distinguished the two reference implementations.**
 
@@ -1015,7 +1046,7 @@ All nine function calls in the colour and boltons doctests appear with answers i
 
 <a id="s-faults"></a>
 
-## S32   Can a passing implementation still be wrong?
+## S33   Can a passing implementation still be wrong?
 
 **Twenty-one of 100 deliberate faults survived every applicable check. A different input can expose errors that both hand-labeled calls and upstream tests missed.**
 
@@ -1047,7 +1078,7 @@ For example, both Pydantic references turn phase2go into phase_2go. A change tha
 
 <a id="s-delivery"></a>
 
-## S33   What reaches the installation?
+## S34   What reaches the installation?
 
 **A pair of finished programs, a choice with one program visible and a new function are three different ways of turning evidence into code.**
 
@@ -1077,7 +1108,7 @@ An invalid submission retains the installation. Admitted programs receive credit
 
 <a id="s-mass"></a>
 
-## S34   How to read a conditional success rate
+## S35   How to read a conditional success rate
 
 **One delivery faces two possible client goals. A test failure on both goals must remain visible, even if the system usually keeps the installation.**
 
@@ -1109,7 +1140,7 @@ Each policy handles the same goals. At five matches, the immediate actions tie o
 
 <a id="s-mechanism"></a>
 
-## S35   Is a bad file evidence of a bad choice?
+## S36   Is a bad file evidence of a bad choice?
 
 **A submitted function can preserve the old behavior, implement the alternative or satisfy neither requirement. A failure does not reveal the intended action.**
 
@@ -1141,7 +1172,7 @@ File form treats a submitted replacement as SWITCH. An invalid Edit can take eit
 
 <a id="s-veto"></a>
 
-## S36   What can one visible example veto?
+## S37   What can one visible example veto?
 
 **Under explicit assumptions a controller can decline some edits without losing any repair credited by these tests. The assumptions are testable.**
 
@@ -1172,7 +1203,7 @@ An arbitrary third answer can pass the basic screen when d equals u. If two requ
 
 <a id="s-editsize"></a>
 
-## S37   How much code would a fix need to change?
+## S38   How much code would a fix need to change?
 
 **Seven of the ten supplied pairs differ in executable syntax only at one option default. In the recursive example, an apparently similar change can break the function.**
 
@@ -1200,7 +1231,7 @@ The reverse direction illustrates the limits of comparing syntax. Restoring the 
 
 <a id="s-radix"></a>
 
-## S38   A complete example without a model
+## S39   A complete example without a model
 
 **The string 20 represents twenty in decimal or thirty-two in hexadecimal. The Jinja example exposes the entire path from a log to a tested function.**
 
@@ -1230,7 +1261,7 @@ Both rewritten versions of the second rule differ from the known reference files
 
 <a id="s-families"></a>
 
-## S39   How much behavior did the tests fix?
+## S40   How much behavior did the tests fix?
 
 **Two families of short rules fit real release changes. The number of compatible rules depends on the allowed family. It gives no probability that an unseen patch is correct.**
 
@@ -1260,3 +1291,37 @@ Vary paragraph selection, a leading backspace rule, four stopping rules, a width
 > All 18 authored implementations passed the original suite in both checkouts. Earlier probes kept 10. Three new inputs left the 4 intended implementations. The alternatives were chosen to expose gaps. These are controls written by the study team.
 
 [version_space/README.md](../version_space/README.md) · [version_space/design.json](../version_space/design.json) · [release_check/README.md](../release_check/README.md) · [extra_checks/README.md](../extra_checks/README.md) · [Contents](#s-guide)
+
+---
+
+<a id="s-releases"></a>
+
+## S41   When a valid change fails an old test
+
+**A compatibility request may contradict a test shipped with the installation. In six of eight source trees, inserting the other released function fails at least one selected test.**
+
+For each pair we kept the module, its other definitions and the installed tests fixed. We evaluated both published bodies in each installation. All eight original combinations passed. The other eight change just the function. These controls use public software and do not involve a model.
+
+**Selected checks within each installed revision**
+
+| Installation | Checks | Called | Pass both¹ | Differ |
+| --- | ---: | ---: | ---: | ---: |
+| Django 3.1 | 7 | 7 | 7 | 0 |
+| Django 3.2 | 7 | 7 | 6 | 1 |
+| packaging 23.0 | 1 | 1 | 1 | 0 |
+| packaging 23.1 | 3 | 3 | 1 | 2 |
+| Rich 4.0.0 | 3 | 1 | 0 | 1 |
+| Rich 5.0.0 | 3 | 1 | 0 | 1 |
+| tabulate 0.8.8 | 10 | 10 | 7 | 3 |
+| tabulate 0.8.9 | 8 | 8 | 7 | 1 |
+| All | 42 | 38 | 29 | 9 |
+
+¹ Pass both counts tests that call the function and pass with both bodies. In Rich the four noncalling neighbors pass in both versions. Its one calling test in each release rejects the other behavior. Therefore the installed checks alone impose no further constraint on the target in either cross-release edit.
+
+### The joint rule
+
+Require all selected tests that also pass with the requested reference in this installation. In addition require the displayed call and 36 hidden calls to match the target. The two versions differ on 90 of the 148 inputs across tasks. All 296 typed reference results agree with separate expectations. We also record what happens if every installed test has to pass.
+
+> These four pairs form a separate pilot. Each uses a short transformation on strings. The selected tests cannot certify a whole release. A two-reader package is ready for independent human assessment. No human ratings have been collected.
+
+[migrations/PROTOCOL.md](../migrations/PROTOCOL.md) · [migration_scout/README.md](../migration_scout/README.md) · [compat_tree/bindings.json](../compat_tree/bindings.json) · [compat_audit/README.md](../compat_audit/README.md) · [migration_review/README.md](../migration_review/README.md) · [Contents](#s-guide)

@@ -223,3 +223,24 @@ def engineering():
     both = sum(all(x["new_probes"]) for x in survivors)
     p.call(f"All {len(runs)} authored implementations passed the original suite in both checkouts. Earlier probes kept {len(survivors)}. Three new inputs left the {both} intended implementations. The alternatives were chosen to expose gaps. These are controls written by the study team.")
     yield p
+
+    p = Sheet("releases","engineering","When a valid change fails an old test",
+              "A compatibility request may contradict a test shipped with the installation. In six of eight source trees, inserting the other released function fails at least one selected test.",
+              ["migrations/PROTOCOL.md","migration_scout/README.md","compat_tree/bindings.json",
+               "compat_audit/README.md","migration_review/README.md"])
+    p.p("For each pair we kept the module, its other definitions and the installed tests fixed. We evaluated both published bodies in each installation. All eight original combinations passed. The other eight change just the function. These controls use public software and do not involve a model.")
+    result = read("compat_tree/bindings.json")["summary"]
+    r, total = result["by_revision"], result["counts"]
+    names = ["Django","packaging","Rich","tabulate"]
+    tasks = read("migrations/spec.json")
+    cols = ("nodes","called","both_called_passed","different")
+    data = [[name+" "+v["tag"].lstrip("v"),*[r[t["id"]+"-"+str(j)][k] for k in cols]]
+            for t,name in zip(tasks,names,strict=True) for j,v in enumerate(t["versions"])]
+    p.table("Selected checks within each installed revision",
+            ["Installation","Checks","Called","Pass both¹","Differ"],
+            data+[["All",*[total[k] for k in cols]]],groups=(9,),compact=True)
+    p.p("¹ Pass both counts tests that call the function and pass with both bodies. In Rich the four noncalling neighbors pass in both versions. Its one calling test in each release rejects the other behavior. Therefore the installed checks alone impose no further constraint on the target in either cross-release edit.")
+    p.h("The joint rule")
+    p.p("Require all selected tests that also pass with the requested reference in this installation. In addition require the displayed call and 36 hidden calls to match the target. The two versions differ on 90 of the 148 inputs across tasks. All 296 typed reference results agree with separate expectations. We also record what happens if every installed test has to pass.")
+    p.call("These four pairs form a separate pilot. Each uses a short transformation on strings. The selected tests cannot certify a whole release. A two-reader package is ready for independent human assessment. No human ratings have been collected.")
+    yield p

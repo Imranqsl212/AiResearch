@@ -133,6 +133,14 @@ def plans(verbose=False):
     child('depth_lab','table',verbose=verbose)
     child('independent/verify.py','--check',script=True,verbose=verbose)
     child('human/review.py','--check',script=True,verbose=verbose)
+    child('migration_review/review.py','--check',script=True,verbose=verbose)
+    for module in ('migrations.sources','migrations.execution','compat_checks.verify','compat_tree.suite',
+                   'migrations.design','compat_audit.roster'):
+        child(module,verbose=verbose)
+    child('compat_audit/controls.py',script=True,verbose=verbose)
+    child('migration_usage','--plans',verbose=verbose)
+    child('eight_min/witness.py',script=True,verbose=verbose)
+    child('eight_audit/certificate.py',script=True,verbose=verbose)
     child('option_review.review','--check',verbose=verbose)
     child('edit_shape.study',verbose=verbose)
     child('lab_edit','check',verbose=verbose)
@@ -203,7 +211,7 @@ def power(verbose=False):
 
 
 def results(verbose=False):
-    from .disposition import verify
+    from .migration_usage import verify
     states = verify()
     print('Audited conditional studies',states,flush=True)
     calibration(verbose)
@@ -253,6 +261,9 @@ def results(verbose=False):
     if states["bridge"] == "complete":
         child('bridge.score',verbose=verbose)
         child('bridge_audit/audit.py','--sealed',script=True,verbose=verbose)
+    if states["migrations"] == "complete":
+        child('migrations.score',verbose=verbose)
+        child('compat_audit.recount',verbose=verbose)
     article(verbose)
 
 

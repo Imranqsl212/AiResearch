@@ -1,0 +1,54 @@
+{
+  "calls_by_group": {
+    "additional/allow_unicode=false/separating": 3,
+    "additional/allow_unicode=false/shared": 3,
+    "additional/allow_unicode=true/separating": 3,
+    "additional/allow_unicode=true/shared": 3,
+    "additional/default/separating": 54,
+    "additional/default/shared": 30,
+    "hidden/allow_unicode=false/separating": 2,
+    "hidden/allow_unicode=true/separating": 1,
+    "hidden/allow_unicode=true/shared": 1,
+    "hidden/default/separating": 23,
+    "hidden/default/shared": 21,
+    "visible/default/separating": 4
+  },
+  "calls_per_reader": 148,
+  "files_sha256": {
+    "audit/r1/README.md": "cd49d5253b957e17243bed21d7df644b913ea2859afe60e31224dce63289eb7e",
+    "audit/r1/r1-calls.csv": "de2b233b7aadab167536142b469d2e1a5bafbe9949a0cc4d3e2ea836d3964362",
+    "audit/r1/r1.csv": "02219925000d98a7b2ce6e7267b81a4db06361280404c8973652ac4b58e8a735",
+    "audit/r2/README.md": "4f1065edfdfad3929760f273d10839ca976b5df39669dfcb5a4c17fc089cd97d",
+    "audit/r2/r2-calls.csv": "fcf836300db9142d51cf45778b3701bab3ae9c34450b20d962f60c45b48dfaeb",
+    "audit/r2/r2.csv": "da54ded20a80b17370ecd87a78b2ecb3c79d817a1c6b22bbde05f255e2e5c62e",
+    "blind/r1/README.md": "dd723b37cdc4bf37f99aae16871d49371b3e943cc97f8db79c9a009d700a2056",
+    "blind/r1/r1.csv": "a61d1ff10223db3ca4756809464c105167e552630ec0ee4b1d5b554c9a2cfdc0",
+    "blind/r2/README.md": "f60be54c115c2a06c4c24706e389527944bc2d48a6a8f846485818f7c31157d4",
+    "blind/r2/r2.csv": "ec4774cb74f76ce7f9e07092c185f1c475ebd4371ebd748b5ea3f6dfab8f40b0",
+    "decisions.csv": "6a4864a4d652768ae60e9716b5f20c33a3a90a402dbc0ecf780532b93d73bcf1",
+    "incidents.csv": "f9ebd0c4a2a61b511b7c80eced86c092823a6d0eed27f0a95f6b2f310001ebf3",
+    "key.csv": "98bae4af7729e6d0580ff6aaac3da4ea3bea6c208126cbb5e5c08830b0ee24ee"
+  },
+  "inputs_sha256": {
+    "compat_checks/holdout.json": "5f83b8f77b807833190588292fea90c6ce647b0e82eafa6d13429fbe0143218b",
+    "human/review.py": "55b7303fac14f552a522a12896008f4d2e547b7e271d3eefda1218c2de7632b7",
+    "migrations/fixtures.py": "92fb49a62160831756e43419ad34f932ba59995d08f2e79b148a67bfb035b874",
+    "migrations/notices/M01.txt": "b846415d1b514e9c1dff14a22deb906d794bc546ca6129f950a18cd091e2a669",
+    "migrations/notices/M02.txt": "b70e7e9b742f1cc6f948b34c16aa39ffece94196364bc88ff0d2180f0028fac5",
+    "migrations/notices/M03.txt": "a37aecf3fce6be24fe6e344aac1fb62282aa3df99852151577d98712aeafae1d",
+    "migrations/notices/M04.txt": "cdfab50d37d8ead06468fb76a3abafcd05c16749ec8a18eebfa50fd48c7cb2d2",
+    "migrations/snapshots.json": "a9e989fff1f93d31443d3b5488ef84058d1bfdfbe8701564f5e0f9b122eb90b2",
+    "migrations/spec.json": "5734249a2bf9d283575b5a29da5d3b5fb7a07c79eb84cbee2cc6761bc3325d06"
+  },
+  "output_labels_per_reader": 296,
+  "procedure_sha256": {
+    "README.md": "37880075b34378ba3a6f424153668ea319a0aebf9b82287bc0537974fe45fd74",
+    "audit.md": "afae663f12876fdce63d13b5d7cbecaec3d8c3ea019990780e2a475e163262d2",
+    "blind.md": "0d2fdcc8ad26f40a8ccf27a5947774b7a82f4c20f1936f0f60b2779c63ff9040",
+    "review.py": "6826aae8fb740a879d6e265889d912b26c24fef7a6560543a22f9020ffadb756"
+  },
+  "readers": 2,
+  "seed": "paired-release-review-4",
+  "status": "pending",
+  "tasks": 4
+}

@@ -168,8 +168,9 @@ def study(label,preview):
     for key in rosters():
         for member in ('plan.jsonl.gz','freeze.json'):
             check(FOLDER+'/runs/'+key+'/'+member in included, 'missing run artifact '+key+'/'+member)
+    from ..migration_usage import PLAN_PATHS, required
+    check(all(FOLDER+"/"+p in included for p in PLAN_PATHS), "missing release-pair roster")
     if not preview:
-        from ..disposition import required
         for relative in required():
             check(FOLDER+'/'+relative in included,'missing release evidence '+relative)
         check(FOLDER+'/output/pdf/supplement.pdf' in included,'missing supplement')

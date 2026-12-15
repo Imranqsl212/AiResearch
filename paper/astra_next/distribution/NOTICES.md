@@ -32,3 +32,12 @@ Copyright 2004 Manfred Stienstra (the original version)
 * U03 explicitly selects the uppercase branch during recursion. U10 carries the original contributor wording in its non-endorsement clause. The license labels above are short identifiers. Use the project texts for the exact conditions.
 * The [TextBlob NOTICE](https://github.com/sloria/TextBlob/blob/146eed9dd59f948392770bd573ef705e5141114c/NOTICE) addresses vendorized NLTK and Pattern material. U07 isolates a helper using only Python's `re` and `string`. U09 isolates `smart_truncate` without the [module's transliteration imports](https://github.com/un33k/python-slugify/blob/f85f9488520148d5f6899b5639199882b605e30a/slugify/slugify.py#L8-L11). Leave full repositories and dependencies outside the archive.
 * For general background see the Open Source Initiative texts for [MIT](https://opensource.org/license/mit), [BSD 2-Clause](https://opensource.org/license/bsd-2-clause) and [BSD 3-Clause](https://opensource.org/license/bsd-3-clause). These links supplement the ten retained notices.
+
+## Additional released pairs
+
+These excerpts are also in the [four migration tasks](../migrations/PROTOCOL.md). Keep these notices with the code in each review edition. The packaging excerpt uses its BSD option. All eight source and license hashes are in [the manifest](../migrations/spec.json).
+
+* M01 django/django · [3.1](https://github.com/django/django/blob/ec5bc3a991bf6f2b9afe9b1b4068e4a1e62001c2/LICENSE), [3.2](https://github.com/django/django/blob/b6475d7d7940f3ce575e0b0f2d83e517f899b4cf/LICENSE) · [BSD-3-Clause](../migrations/notices/M01.txt)
+* M02 pypa/packaging · [23.0](https://github.com/pypa/packaging/blob/e3f218269c0f2fd2aff228b310d7f474a3ffd487/LICENSE.BSD), [23.1](https://github.com/pypa/packaging/blob/d563917280d65a6ce2e622bd3d07438e1ee259f3/LICENSE.BSD) · [BSD-2-Clause](../migrations/notices/M02.txt)
+* M03 Textualize/rich · [v4.0.0](https://github.com/Textualize/rich/blob/e7849495bba31d9320e17c23f24d50f6e3447486/LICENSE), [v5.0.0](https://github.com/Textualize/rich/blob/1ffbd443774cbc4bf9ddd968aef7c03322f33cf0/LICENSE) · [MIT](../migrations/notices/M03.txt)
+* M04 astanin/python-tabulate · [v0.8.8](https://github.com/astanin/python-tabulate/blob/3b3ff4c9c68af2ca10c80d4c972b05252ab6aad4/LICENSE), [v0.8.9](https://github.com/astanin/python-tabulate/blob/ee9daa24d46896d565d3d1262fb59627a0610d0b/LICENSE) · [MIT](../migrations/notices/M04.txt)

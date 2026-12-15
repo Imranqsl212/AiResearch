@@ -12,6 +12,10 @@ channel_shift.test_shift
 claims.test_register
 clarify.test_query
 cohort.test_cohort
+compat_audit.test_controls
+compat_audit.test_recount
+compat_checks.test_checks
+compat_tree.test_suite
 consistency_aux.test_consistency
 consistency_edit.test_agreement
 consistency_other.test_compare
@@ -36,6 +40,9 @@ js_transfer.test_js_transfer
 lab.test_lab
 lab_edit.test_lab_edit
 lab_more.test_lab_more
+migration_review.test_review
+migration_usage.test_migration_usage
+migrations.test_migrations
 module_scope.test_modules
 noise_floor.test_noise
 option_review.test_options
@@ -63,6 +70,7 @@ source_shift.test_shift
 stopping.test_stopping
 suite_strength.test_suite_strength
 supplement.test_supplement
+test_migration_alignment
 test_panel
 test_screen
 test_session

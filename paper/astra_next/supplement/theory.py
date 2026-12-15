@@ -204,3 +204,20 @@ def theory():
     p.p("If two high histories related by a single exchange have unequal probability, some permutation gives both this prefix and charges the heavier one. Switch the read to charge the lighter one. Use the savings to mix in a little perfect classification. That strictly improves the score.")
     p.call("Equal probabilities must therefore propagate through all high histories and likewise through all low histories. A separate argument using the tie after the first read forces the two classes to have equal mass at this budget.")
     yield p
+
+    p = Sheet("eight", "theory", "A 24-row test for a single error",
+              "How many logs can exclude every fixed eight-position rule if all answers agree with the count policy? Twenty-four suffice. With 23, at least one such rule predicts every label.",
+              ["eight_min/README.md","eight_min/witness.py","eight_audit/README.md",
+               "eight_audit/certificate.json","eight_audit/certificate.py"])
+    p.h("A collision for every pair of omitted positions")
+    p.p("Use ten bits with four or six ones. Record each low row by the four locations of its ones and each high row by the four locations of its zeros. Two opposite rows look identical outside two positions precisely when their four-sets are disjoint and leave those two positions uncovered. In the balanced witness 44 omissions give one such collision. Omitting 3 and 4 gives two. These indices start at zero.")
+    p.h("Why one fewer cannot work")
+    p.p("Pad a smaller candidate to 23 distinct rows. Some position occurs in at least ten of their four-sets, since the total incidence is 92. Set this pivot aside. At most 13 sets avoid it. The nine omitted pairs that include the pivot require nine edges between rows in this base. Each edge changes a different bit on the remaining nine positions. A cycle must change every bit an even number of times. The edges form a forest with at least ten vertices.")
+    data = read("eight_audit/certificate.json")["independent"]
+    rows = [[int(x) for x in s.split()] for s in data if s[0].isdigit()]
+    p.table("Base descriptions in the independent enumeration",
+            ["Vertices","Examined","After greedy bound","Final checks"],
+            [[r[0],*[f"{z:,}" for z in r[1:]]] for r in rows])
+    p.p("Every other omitted pair requires one base word and one extra word. Each possible extra word covers a set of these 36 pairs. Two implementations excluded every cover within the remaining budget. The second checks its last 17 descriptions again by conditioning on one pair. The shared reduction and the full enumeration are computer-assisted.")
+    p.call("A fixed choice of eight positions can still score 23/24. Five adaptive reads can solve it perfectly. Forcing the maximum error of one sixth at eight reads takes all 420 rows.")
+    yield p
