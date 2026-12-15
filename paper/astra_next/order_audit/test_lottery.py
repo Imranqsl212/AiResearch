@@ -34,3 +34,17 @@ class Allocation(unittest.TestCase):
     def test_fortieth(self):
         for k in [1,17]:
             self.assertEqual(small(k,40),dict(distribution(k,40)))
+
+    def test_alternate_counts(self):
+        from pathlib import Path
+        import csv
+        import json
+        root = Path(__file__).resolve().parents[1]
+        raw = json.loads((root/"order_audit/lottery.json").read_bytes())
+        text = (root/"lottery_audit/ordinal_counts.tsv").read_text()
+        ledger = list(csv.DictReader(text.splitlines(),delimiter="\t"))
+        self.assertEqual([int(x["k"]) for x in ledger],list(range(19)))
+        for item in ledger:
+            entry = raw["k"][item["k"]]
+            self.assertEqual([entry[k] for k in ("total","standard","tighter")],
+                             [int(item[k]) for k in ("denominator","count_y_gt_minus50","count_y_gt_minus25")])

@@ -302,6 +302,7 @@ def results(verbose=False):
         check(json.loads(content)==json.loads((ROOT/output).read_bytes()),'independent replay drift '+name)
     ledger('recount_transfer/recount.py',(),'recount_transfer/counts.json','recount_transfer/ledger.jsonl.gz',verbose)
     child('consistency_edit','transfer','--check',ROOT/'consistency_edit/transfer.json',verbose=verbose)
+    child('central.derive',verbose=verbose)
     child('paired',verbose=verbose)
     if states["modules"] == "complete":
         child('module_scope.score',verbose=verbose)

@@ -7,9 +7,11 @@ OFF = $(PYTHON) -B -S -m $(PKG)
 REPLAY = $(OFF).replay
 DOC = $(RENDER) -B -m $(PKG)
 
-.PHONY: verify full quick design tests history panel tables figures pdf check-pdf demo inspect packets check-packets exhaustive all
+.PHONY: central verify full quick design tests history panel tables figures pdf check-pdf demo inspect packets check-packets exhaustive all
 verify:
 	$(REPLAY)
+central:
+	$(OFF).central.derive
 full:
 	$(REPLAY) --full
 quick:

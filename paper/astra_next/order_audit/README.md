@@ -53,7 +53,7 @@ One block has 18 choose k equiprobable sets of presentations assigned S. For the
 
 Raw minus Masked preservation and repair numerators are 5d+c and −5d+c, in thousandths after summing over all blocks. Reversing the producer relationship merely permutes the five Raw weights. Convolve the one-block counts 40 times. Sum weights where the preservation numerator is at least 50 and the repair numerator strictly exceeds −50 or −25. Denominators equal (18 choose k) to the 40th power. Replacing S by D negates both numerators and exchanges k with 18−k.
 
-The [exact table](lottery.json) includes integer event counts and denominators. The [calculator](lottery.py) packs coefficients with enough space to prevent carries. [Tests](test_lottery.py) use direct convolution on smaller cases and at both extremes with 40 blocks.
+The [exact table](lottery.json) includes integer event counts and denominators. The [calculator](lottery.py) packs coefficients with enough space to prevent carries. The [independent check](../lottery_audit/ORDINAL.md) uses a finite Fourier sum and Chinese remaindering. It agrees on all 38 event counts. [Tests](test_lottery.py) use direct convolution on smaller cases and at both extremes with 40 blocks.
 
 ~~~sh
 python3 -I -B -S paper/astra_next/order_audit/lottery.py
