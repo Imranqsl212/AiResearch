@@ -25,3 +25,13 @@ python3 -B -S -m paper.astra_next.replay --panel
 ~~~
 
 The second command requires the sealed panel. These checks detect differences between the two programs. Both depend on the same local service records and archived execution outputs.
+
+## Reading the review copy
+
+The packet builder checks inline relative Markdown links against the case-sensitive file list of each edition. This includes images linked from Markdown, simple heading names, explicit section identifiers and line references. The check ignores ordinary web and mail destinations and does not test a hosting site's rendering. It accepts folder links. Test the actual local ZIP files by passing one or both paths.
+
+~~~sh
+python3 -I -B -S paper/astra_next/integrity/links.py paper/astra_next/output/bundles/anonymous.zip paper/astra_next/output/bundles/authors.zip
+~~~
+
+The historical review ZIP omitted a browser-test receipt named by its demonstration guide. Both new editions add that previously tracked [receipt](../../astra/demo/browser-test.txt) under its original relative path. Its SHA-256 starts with 1f7b0064909f. The historical archives and files remain unchanged.

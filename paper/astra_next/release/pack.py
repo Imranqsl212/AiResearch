@@ -14,6 +14,7 @@ from pypdf import PdfReader
 
 from ..record import ROOT, check, digest
 from ..integrity.check import rosters
+from ..integrity.links import inspect_links
 
 BASE = ROOT.parents[1]
 HERE = ROOT/'release'
@@ -85,6 +86,8 @@ def text_data(key,raw):
 
 
 def audit(files, blind):
+    count,fragments = inspect_links(files,files.__getitem__)
+    print("Local Markdown destinations",count,"including",fragments,"fragments",flush=True)
     check(len(files)==len({k.casefold() for k in files}), 'case collision')
     for name,data in files.items():
         filename(name)
@@ -120,6 +123,13 @@ def previous(label):
     recorded = files.pop('SHA256SUMS')
     check(recorded==sums(files),'previous hashes')
     files['paper/astra/REVIEW.md'] = files.pop('README.md')
+    # The earlier README linked this small receipt, omitted from that ZIP.
+    # Supply its tracked copy without modifying any earlier member.
+    path = 'paper/astra/demo/browser-test.txt'
+    data = (BASE/path).read_bytes()
+    check(path not in files and digest(data)=='1f7b0064909f3dc1748626a256f398f81afcc0b8cbba3edacecdd094b0c6de2f',
+          'historical browser test receipt')
+    files[path] = data
     return files
 
 
