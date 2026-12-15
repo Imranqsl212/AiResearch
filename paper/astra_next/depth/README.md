@@ -12,7 +12,7 @@ The designer wants to force the best rule to make as many mistakes as possible. 
 
 Each entry is a sharp minimum support. Weights are positive on that support. Balance means equal total probability on four and six. On one balanced 210-row test below, every lookup on five fixed positions makes at least 55 mistakes. Changing the positions according to earlier answers cuts the number to **41**.
 
-These finite design results follow the local history panel. None of the additional histories represents a new model observation. A full prompt also makes other features available.
+These finite design results follow the local history panel. None of the additional histories represents a new model observation. A full prompt also makes other features available. [Inspect the rules](../demo/index.html#limits) on the same history. A [second derivation](../depth_check/README.md) characterizes every optimal adaptive distribution at depth five and shows that both smallest examples are unique up to permutation and complementation.
 
 ## The common error and the first lower bounds
 

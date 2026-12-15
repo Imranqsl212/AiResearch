@@ -144,6 +144,31 @@ const {pathToFileURL}=require("node:url");
     await page.selectOption("#case",{index:1});
     await page.locator("#derive summary").click();
     console.log("Keyboard, evidence swap, irrelevance, price, prior, delivery, timing and archive passed");
+    const pathIndex=()=>page.locator("#path-id").inputValue();
+    assert.match(await text("path-totals"),/155 .* 210 correct/);
+    assert.match(await text("path-totals"),/169 .* 210 correct/);
+    assert.deepEqual(await page.locator("#paths .path-answer").allTextContents().then(a=>a.map(s=>s.split(" · ")[1])),["miss","correct"]);
+    const initial=await pathIndex();
+    await page.locator("#path-change").focus();
+    await page.keyboard.press("Enter");
+    assert.notEqual(await pathIndex(),initial);
+    for(const deck of ["cycle40","quad60","full420","bit210","fixed210"]){
+      await page.selectOption("#deck",deck);
+      await page.selectOption("#path-id","0");
+      await page.locator("#prev-word").click();
+      assert.equal(Number(await pathIndex())+1,Number(deck.match(/\d+/)[0]));
+      await page.locator("#next-word").click();
+      assert.equal(await pathIndex(),"0");
+      for(const k of ["3","4","6","7","8","5"]){
+        await page.selectOption("#budget",k);
+        assert.equal(await pathIndex(),"0");
+        assert.equal(await page.locator("#paths .path-cells").count(),2);
+        assert.equal(await page.locator("#paths .path-cells").first().locator(".read").count(),Number(k));
+        assert((await page.locator("#paths .path-cells").last().locator(".read").count())<=Number(k));
+      }
+    }
+    await page.selectOption("#path-id",initial);
+    console.log("All 30 history and budget settings, keyboard and wraparound passed");
     const options=await page.locator("#series option").count();
     for(const width of [1440,1100,1024,961,820,801,768,541,540,390,360,320]){
       await page.setViewportSize({width,height:900});
@@ -165,6 +190,7 @@ const {pathToFileURL}=require("node:url");
       }
       if([1440,820,390,320].includes(width))await shots(page,"review-"+width);
       if(process.env.SHOTS&&[1440,390].includes(width))await page.locator("#inspection").screenshot({path:path.join(process.env.SHOTS,"pair-"+width+".png")});
+      if(process.env.SHOTS&&[1440,390].includes(width))await page.locator("#limits").screenshot({path:path.join(process.env.SHOTS,"limits-"+width+".png")});
     }
     console.log("All datasets fit from 320 to 1440 px including breakpoint pairs");
     await page.locator("#reset").click();
@@ -179,6 +205,8 @@ const {pathToFileURL}=require("node:url");
     assert.match(await mobile.locator("#conclusion").innerText(),/KEEP/);
     await mobile.locator("#next").tap();
     assert.equal(await mobile.locator("#pair").inputValue(),"1");
+    await mobile.locator("#path-change").tap();
+    assert.notEqual(await mobile.locator("#path-id").inputValue(),initial);
     await shots(mobile,"touch");
     assert.deepEqual(issues,[]);
     console.log("Touch and reset passed, no browser errors or external requests. Chromium",browser.version());

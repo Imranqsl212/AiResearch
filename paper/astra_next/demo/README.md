@@ -14,7 +14,13 @@ These are analytic illustrations of one specified fallback on timeout. Other pol
 
 Under **What models chose**, compare V2 with the local decision, copying and output-map tables. V2 and the local models differ on many dimensions. These are separate studies. The local [matched report](../readout/panel.md) gives the complete counts.
 
-The final section covers every primary decision in the local fixed-display panel and both representation controls. Choose the task, installed mode and producer, then change the material shown. Select any of 50 two-letter swaps or 30 full flips per context. The arrows advance one pair. When available, **Show a changed choice** steps through pairs in this context on which at least one model switched answers. The fraction above the user messages reports how often that happened. Pairs can reuse answers. The three models receive the same texts. Open the disclosure to compare their two literal questions. The model replies are shown as parsed A/B choices. The cost sliders do not apply here.
+**What changes after two letters trade places?** covers every primary decision in the local fixed-display panel and both representation controls. Choose the task, installed mode and producer, then change the material shown. Select any of 50 two-letter swaps or 30 full flips per context. The arrows advance one pair. When available, **Show a changed choice** steps through pairs in this context on which at least one model switched answers. The fraction above the user messages reports how often that happened. Pairs can reuse answers. The three models receive the same texts. Open the disclosure to compare their two literal questions. The model replies are shown as parsed A/B choices. The cost sliders do not apply here.
+
+## How useful is each read?
+
+Under **Which positions would you read?**, start with the balanced 210 histories, a limit of five reads and history 3. The fixed rule looks at columns 1 through 5. Six of the seven rows that still fit have six matches. The adaptive rule sees the same first three answers, then reads columns 9 and 10. Now six of the seven remaining rows have four matches. The second rule gets this case right. Across the test, the scores are 155 and 169 correct.
+
+Try changing the budget while keeping the same history, then move to the 60-row local design. With four reads neither rule can exceed 40 correct. At six the adaptive rule gets all 60. The two 210-row designs show why the size of a test alone tells you little about the best shortcut. See the [design proof](../depth/README.md). Scores compare idealized rules. Both see only a limited set of positions. A language model can see all ten at once.
 
 ## Check the file
 
@@ -26,7 +32,7 @@ node paper/astra_next/demo/check.cjs
 node paper/astra_next/demo/test.cjs
 ~~~
 
-The full release also supports two checks against the original receipts. Both cover all 8,640 choices and 2,880 user messages.
+The second command also checks 11,280 decision paths across five designs and six read limits. The full release supports two checks against the original receipts. Both cover all 8,640 choices and 2,880 user messages.
 
 ~~~sh
 python3 -B -S -m paper.astra_next.demo.examples

@@ -2,6 +2,7 @@
 import argparse
 import json
 from pathlib import Path
+from .paths import plans
 
 HERE = Path(__file__).resolve().parent
 INDEX = HERE / "index.html"
@@ -93,6 +94,7 @@ def panel():
 
 def payload():
     return {"example": example(), "series": archive()+panel(),
+            "limits": plans(),
             "observations": json.loads((HERE/"choices.json").read_bytes())}
 
 

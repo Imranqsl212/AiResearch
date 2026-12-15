@@ -8,6 +8,64 @@ const page=fs.readFileSync(path.join(__dirname,"index.html"),"utf8");
 const script=page.split('<script id="calculation">')[1].split("</script>")[0];
 const calculate=vm.runInNewContext(script+"\ncalculate",Object.create(null));
 const data=JSON.parse(page.split('id="data">')[1].split("</script>")[0]);
+{
+  const code=page.split('<script id="tree-calculation">')[1].split("</script>")[0];
+  const compareReads=vm.runInNewContext(code+"\ncompareReads",Object.create(null));
+  const theoretical={
+    fixed210:[[140,140],[146,152],[155,169],[168,188],[178,208],[192,210]],
+    full420:[[280,280],[280,280],[310,310],[310,310],[350,350],[350,350]],
+    bit210:[[140,140],[155,155],[155,155],[175,175],[175,175],[210,210]],
+    quad60:[[40,40],[40,40],[46,46],[48,60],[54,60],[58,60]],
+    cycle40:[[28,28],[28,28],[40,40],[40,40],[40,40],[40,40]]
+  };
+  assert.deepEqual(Object.keys(data.limits).sort(),Object.keys(theoretical).sort());
+  let traces=0;
+  for(const [name,levels] of Object.entries(theoretical)){
+    const test=data.limits[name];
+    assert.equal(new Set(test.rows).size,Number(name.match(/\d+/)[0]));
+    for(const [offset,hits] of levels.entries()){
+      const k=offset+3,{results,diff}=compareReads(test,k);
+      const observed=[0,0],different=[];
+      const path=new Map();
+      for(const [index,r] of results.entries()){
+        assert.equal(r.word,test.rows[index]);
+        assert.match(r.word,/^[01]{10}$/);
+        assert.equal(r.goal,[...r.word].reduce((n,x)=>n+Number(x),0));
+        assert([4,6].includes(r.goal));
+        for(const [j,rule] of r.rules.entries()){
+          const {columns,guess}=rule;
+          assert(columns.length<=k&&columns.length===new Set(columns).size);
+          if(j===0)assert.equal(columns.join(),results[0].rules[0].columns.join());
+          let answers="";
+          for(const c of columns){
+            assert(Number.isInteger(c)&&c>=0&&c<10);
+            if(j===1){
+              if(path.has(answers))assert.equal(path.get(answers),c);
+              path.set(answers,c);
+            }
+            answers+=r.word[c];
+          }
+          if(j===1){
+            if(path.has(answers))assert.equal(path.get(answers),null);
+            path.set(answers,null);
+          }
+          const compatible=results.filter(q=>columns.every(c=>q.word[c]===r.word[c]));
+          const low=compatible.filter(q=>q.goal===4).length;
+          assert.equal(rule.four,low);
+          assert.equal(rule.six,compatible.length-low);
+          assert.equal(guess,2*low>=compatible.length?4:6);
+          observed[j]+=Number(guess===r.goal);
+          traces++;
+        }
+        if(r.rules[0].guess!==r.rules[1].guess)different.push(index);
+      }
+      assert.deepEqual(observed,hits);
+      assert.deepEqual([...diff],different);
+    }
+  }
+  assert.equal(traces,11280);
+  console.log("Reconstructed",traces,"fixed and adaptive paths, including each decision and tie.");
+}
 for(const [n,word] of data.example.runs.entries()){
   assert.equal(word.length,10);
   assert.equal([...word].filter((x,i)=>x===data.example.request[i]).length,n);
