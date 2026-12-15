@@ -167,6 +167,12 @@ def plans(verbose=False):
     child('shortcuts.menus',verbose=verbose)
     child('retention_audit/verify.py',script=True,verbose=verbose)
     child('card_audit/verify.py',script=True,verbose=verbose)
+    child('card_check/check.py',script=True,verbose=verbose)
+    shared = child('coupled_check/verify.py',script=True,verbose=verbose)
+    check(json.loads(shared)==json.loads((ROOT/'coupled_check/results.json').read_bytes()),
+          'independent shared completions')
+    child('card_law.study',verbose=verbose)
+    child('card_law.report',verbose=verbose)
     child('retention.study',verbose=verbose)
     child('pivots.leakage',verbose=verbose)
     child('pivots.usage','--plans',verbose=verbose)
@@ -264,7 +270,7 @@ def results(verbose=False):
                        ('version_space.replay',('transfer',)),
                        ('deploy.study',()),('clarify.score',()),('extra_checks.study',('clarify',)),
                        ('version_space.replay',('clarify',)),
-                       ('deploy.study',('--tickets',)),('forecast.study',()),
+                       ('deploy.study',('--tickets',)),('card_law.report',('--sealed',)),('forecast.study',()),
                        ('forecast_value.study',('--sealed',)),('forecast_value.paired',()),
                        ('priors.replay',()),
                        ('balanced_history.study',()),('shortcuts.study',('cycle',)),

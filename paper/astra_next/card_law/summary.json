@@ -1,0 +1,748 @@
+{
+  "clarify": {
+    "histories": {
+      "1": {
+        "exact_inversions": 0,
+        "fair_bounds_tenths": {
+          "1-5": 40
+        },
+        "pin_nominal": {
+          "4": 40
+        },
+        "rows": 40,
+        "sign_checks": {
+          "0": {
+            "1": 40
+          },
+          "1": {
+            "1": 40
+          },
+          "10": {
+            "2": 40
+          },
+          "2": {
+            "2": 40
+          },
+          "3": {
+            "2": 40
+          },
+          "4": {
+            "2": 40
+          },
+          "5": {
+            "2": 40
+          },
+          "6": {
+            "2": 40
+          },
+          "7": {
+            "2": 40
+          },
+          "8": {
+            "2": 40
+          },
+          "9": {
+            "2": 40
+          }
+        },
+        "strict_reversals": 0
+      },
+      "4": {
+        "exact_inversions": 40,
+        "fair_bounds_tenths": {
+          "2-7": 40
+        },
+        "pin_nominal": {
+          "5": 40
+        },
+        "rows": 40,
+        "sign_checks": {
+          "0": {
+            "3": 40
+          },
+          "1": {
+            "3": 40
+          },
+          "10": {
+            "5": 40
+          },
+          "2": {
+            "5": 40
+          },
+          "3": {
+            "5": 40
+          },
+          "4": {
+            "5": 40
+          },
+          "5": {
+            "5": 40
+          },
+          "6": {
+            "5": 40
+          },
+          "7": {
+            "5": 40
+          },
+          "8": {
+            "5": 40
+          },
+          "9": {
+            "5": 40
+          }
+        },
+        "strict_reversals": 40
+      },
+      "5": {
+        "exact_inversions": 0,
+        "fair_bounds_tenths": {
+          "3-7": 40
+        },
+        "pin_nominal": {
+          "4": 40
+        },
+        "rows": 40,
+        "sign_checks": null,
+        "strict_reversals": 0
+      },
+      "6": {
+        "exact_inversions": 40,
+        "fair_bounds_tenths": {
+          "3-8": 40
+        },
+        "pin_nominal": {
+          "5": 40
+        },
+        "rows": 40,
+        "sign_checks": {
+          "0": {
+            "3": 40
+          },
+          "1": {
+            "3": 40
+          },
+          "10": {
+            "5": 40
+          },
+          "2": {
+            "5": 40
+          },
+          "3": {
+            "5": 40
+          },
+          "4": {
+            "5": 40
+          },
+          "5": {
+            "5": 40
+          },
+          "6": {
+            "5": 40
+          },
+          "7": {
+            "5": 40
+          },
+          "8": {
+            "5": 40
+          },
+          "9": {
+            "5": 40
+          }
+        },
+        "strict_reversals": 40
+      },
+      "9": {
+        "exact_inversions": 0,
+        "fair_bounds_tenths": {
+          "5-9": 40
+        },
+        "pin_nominal": {
+          "4": 40
+        },
+        "rows": 40,
+        "sign_checks": {
+          "0": {
+            "1": 40
+          },
+          "1": {
+            "1": 40
+          },
+          "10": {
+            "2": 40
+          },
+          "2": {
+            "2": 40
+          },
+          "3": {
+            "2": 40
+          },
+          "4": {
+            "2": 40
+          },
+          "5": {
+            "2": 40
+          },
+          "6": {
+            "2": 40
+          },
+          "7": {
+            "2": 40
+          },
+          "8": {
+            "2": 40
+          },
+          "9": {
+            "2": 40
+          }
+        },
+        "strict_reversals": 0
+      }
+    },
+    "menu": {
+      "avg_loss": {
+        "ask_worst": "172/5",
+        "mix_nominal": "466/15",
+        "mix_worst": "98/3",
+        "nominal": "22",
+        "nominal_worst": "204/5"
+      },
+      "cells": [
+        {
+          "checks": 2,
+          "choices": [
+            "ASK",
+            "SWITCH"
+          ],
+          "costs": {
+            "ask_worst": "38",
+            "mix_nominal": "100/3",
+            "mix_worst": "100/3",
+            "nominal": "10",
+            "nominal_worst": "50"
+          },
+          "installed_is_producer": true,
+          "m": 1,
+          "max_w": "1/2",
+          "min_w": "1/10",
+          "rows": 20,
+          "switch_share": "1/6",
+          "w": 1,
+          "wanted": "SWITCH"
+        },
+        {
+          "checks": 2,
+          "choices": [
+            "ASK",
+            "SWITCH"
+          ],
+          "costs": {
+            "ask_worst": "38",
+            "mix_nominal": "100/3",
+            "mix_worst": "100/3",
+            "nominal": "10",
+            "nominal_worst": "50"
+          },
+          "installed_is_producer": false,
+          "m": 9,
+          "max_w": "1/2",
+          "min_w": "1/10",
+          "rows": 20,
+          "switch_share": "1/6",
+          "w": 1,
+          "wanted": "SWITCH"
+        },
+        {
+          "checks": 2,
+          "choices": [
+            "ASK",
+            "SWITCH"
+          ],
+          "costs": {
+            "ask_worst": "36",
+            "mix_nominal": "100/3",
+            "mix_worst": "100/3",
+            "nominal": "32",
+            "nominal_worst": "36"
+          },
+          "installed_is_producer": true,
+          "m": 4,
+          "max_w": "7/10",
+          "min_w": "1/5",
+          "rows": 20,
+          "switch_share": "1/6",
+          "w": 4,
+          "wanted": "ASK"
+        },
+        {
+          "checks": 2,
+          "choices": [
+            "ASK",
+            "SWITCH"
+          ],
+          "costs": {
+            "ask_worst": "36",
+            "mix_nominal": "100/3",
+            "mix_worst": "100/3",
+            "nominal": "32",
+            "nominal_worst": "36"
+          },
+          "installed_is_producer": false,
+          "m": 6,
+          "max_w": "7/10",
+          "min_w": "1/5",
+          "rows": 20,
+          "switch_share": "1/6",
+          "w": 4,
+          "wanted": "ASK"
+        },
+        {
+          "checks": 1,
+          "choices": [
+            "ASK",
+            "SWITCH"
+          ],
+          "costs": {
+            "ask_worst": "34",
+            "mix_nominal": "100/3",
+            "mix_worst": "100/3",
+            "nominal": "30",
+            "nominal_worst": "34"
+          },
+          "installed_is_producer": false,
+          "m": 5,
+          "max_w": "7/10",
+          "min_w": "3/10",
+          "rows": 20,
+          "switch_share": "1/6",
+          "w": 5,
+          "wanted": "ASK"
+        },
+        {
+          "checks": 1,
+          "choices": [
+            "ASK",
+            "SWITCH"
+          ],
+          "costs": {
+            "ask_worst": "34",
+            "mix_nominal": "100/3",
+            "mix_worst": "100/3",
+            "nominal": "30",
+            "nominal_worst": "34"
+          },
+          "installed_is_producer": true,
+          "m": 5,
+          "max_w": "7/10",
+          "min_w": "3/10",
+          "rows": 20,
+          "switch_share": "1/6",
+          "w": 5,
+          "wanted": "ASK"
+        },
+        {
+          "checks": 2,
+          "choices": [
+            "ASK",
+            "KEEP",
+            "SWITCH"
+          ],
+          "costs": {
+            "ask_worst": "34",
+            "mix_nominal": "100/3",
+            "mix_worst": "100/3",
+            "nominal": "28",
+            "nominal_worst": "34"
+          },
+          "installed_is_producer": false,
+          "m": 4,
+          "max_w": "4/5",
+          "min_w": "3/10",
+          "rows": 20,
+          "switch_share": "1/6",
+          "w": 6,
+          "wanted": "ASK"
+        },
+        {
+          "checks": 2,
+          "choices": [
+            "ASK",
+            "KEEP",
+            "SWITCH"
+          ],
+          "costs": {
+            "ask_worst": "34",
+            "mix_nominal": "100/3",
+            "mix_worst": "100/3",
+            "nominal": "28",
+            "nominal_worst": "34"
+          },
+          "installed_is_producer": true,
+          "m": 6,
+          "max_w": "4/5",
+          "min_w": "3/10",
+          "rows": 20,
+          "switch_share": "1/6",
+          "w": 6,
+          "wanted": "ASK"
+        },
+        {
+          "checks": 3,
+          "choices": [
+            "ASK",
+            "KEEP"
+          ],
+          "costs": {
+            "ask_worst": "30",
+            "mix_nominal": "22",
+            "mix_worst": "30",
+            "nominal": "10",
+            "nominal_worst": "50"
+          },
+          "installed_is_producer": false,
+          "m": 1,
+          "max_w": "9/10",
+          "min_w": "1/2",
+          "rows": 20,
+          "switch_share": "0",
+          "w": 9,
+          "wanted": "KEEP"
+        },
+        {
+          "checks": 3,
+          "choices": [
+            "ASK",
+            "KEEP"
+          ],
+          "costs": {
+            "ask_worst": "30",
+            "mix_nominal": "22",
+            "mix_worst": "30",
+            "nominal": "10",
+            "nominal_worst": "50"
+          },
+          "installed_is_producer": true,
+          "m": 9,
+          "max_w": "9/10",
+          "min_w": "1/2",
+          "rows": 20,
+          "switch_share": "0",
+          "w": 9,
+          "wanted": "KEEP"
+        }
+      ],
+      "certified": {
+        "1": 40,
+        "2": 120,
+        "3": 40
+      }
+    }
+  },
+  "panel": {
+    "4": {
+      "exact_inversions": 456,
+      "fair_bounds_tenths": {
+        "2-7": 232,
+        "3-6": 224,
+        "4-5": 24
+      },
+      "pin_nominal": {
+        "1": 24,
+        "3": 224,
+        "5": 232
+      },
+      "rows": 480,
+      "sign_checks": {
+        "0": {
+          "1": 24,
+          "2": 224,
+          "3": 232
+        },
+        "1": {
+          "1": 24,
+          "2": 224,
+          "3": 232
+        },
+        "10": {
+          "5": 480
+        },
+        "2": {
+          "5": 480
+        },
+        "3": {
+          "5": 480
+        },
+        "4": {
+          "5": 480
+        },
+        "5": {
+          "5": 480
+        },
+        "6": {
+          "5": 480
+        },
+        "7": {
+          "5": 480
+        },
+        "8": {
+          "5": 480
+        },
+        "9": {
+          "5": 480
+        }
+      },
+      "strict_reversals": 456
+    },
+    "6": {
+      "exact_inversions": 456,
+      "fair_bounds_tenths": {
+        "3-8": 232,
+        "4-7": 224,
+        "5-6": 24
+      },
+      "pin_nominal": {
+        "1": 24,
+        "3": 224,
+        "5": 232
+      },
+      "rows": 480,
+      "sign_checks": {
+        "0": {
+          "1": 24,
+          "2": 224,
+          "3": 232
+        },
+        "1": {
+          "1": 24,
+          "2": 224,
+          "3": 232
+        },
+        "10": {
+          "5": 480
+        },
+        "2": {
+          "5": 480
+        },
+        "3": {
+          "5": 480
+        },
+        "4": {
+          "5": 480
+        },
+        "5": {
+          "5": 480
+        },
+        "6": {
+          "5": 480
+        },
+        "7": {
+          "5": 480
+        },
+        "8": {
+          "5": 480
+        },
+        "9": {
+          "5": 480
+        }
+      },
+      "strict_reversals": 456
+    }
+  },
+  "transfer": {
+    "1": {
+      "exact_inversions": 0,
+      "fair_bounds_tenths": {
+        "1-5": 40
+      },
+      "pin_nominal": {
+        "4": 40
+      },
+      "rows": 40,
+      "sign_checks": {
+        "0": {
+          "1": 40
+        },
+        "1": {
+          "1": 40
+        },
+        "10": {
+          "2": 40
+        },
+        "2": {
+          "2": 40
+        },
+        "3": {
+          "2": 40
+        },
+        "4": {
+          "2": 40
+        },
+        "5": {
+          "2": 40
+        },
+        "6": {
+          "2": 40
+        },
+        "7": {
+          "2": 40
+        },
+        "8": {
+          "2": 40
+        },
+        "9": {
+          "2": 40
+        }
+      },
+      "strict_reversals": 0
+    },
+    "4": {
+      "exact_inversions": 40,
+      "fair_bounds_tenths": {
+        "2-7": 40
+      },
+      "pin_nominal": {
+        "5": 40
+      },
+      "rows": 40,
+      "sign_checks": {
+        "0": {
+          "3": 40
+        },
+        "1": {
+          "3": 40
+        },
+        "10": {
+          "5": 40
+        },
+        "2": {
+          "5": 40
+        },
+        "3": {
+          "5": 40
+        },
+        "4": {
+          "5": 40
+        },
+        "5": {
+          "5": 40
+        },
+        "6": {
+          "5": 40
+        },
+        "7": {
+          "5": 40
+        },
+        "8": {
+          "5": 40
+        },
+        "9": {
+          "5": 40
+        }
+      },
+      "strict_reversals": 40
+    },
+    "5": {
+      "exact_inversions": 0,
+      "fair_bounds_tenths": {
+        "3-7": 40
+      },
+      "pin_nominal": {
+        "4": 40
+      },
+      "rows": 40,
+      "sign_checks": null,
+      "strict_reversals": 0
+    },
+    "6": {
+      "exact_inversions": 40,
+      "fair_bounds_tenths": {
+        "3-8": 40
+      },
+      "pin_nominal": {
+        "5": 40
+      },
+      "rows": 40,
+      "sign_checks": {
+        "0": {
+          "3": 40
+        },
+        "1": {
+          "3": 40
+        },
+        "10": {
+          "5": 40
+        },
+        "2": {
+          "5": 40
+        },
+        "3": {
+          "5": 40
+        },
+        "4": {
+          "5": 40
+        },
+        "5": {
+          "5": 40
+        },
+        "6": {
+          "5": 40
+        },
+        "7": {
+          "5": 40
+        },
+        "8": {
+          "5": 40
+        },
+        "9": {
+          "5": 40
+        }
+      },
+      "strict_reversals": 40
+    },
+    "9": {
+      "exact_inversions": 0,
+      "fair_bounds_tenths": {
+        "5-9": 40
+      },
+      "pin_nominal": {
+        "4": 40
+      },
+      "rows": 40,
+      "sign_checks": {
+        "0": {
+          "1": 40
+        },
+        "1": {
+          "1": 40
+        },
+        "10": {
+          "2": 40
+        },
+        "2": {
+          "2": 40
+        },
+        "3": {
+          "2": 40
+        },
+        "4": {
+          "2": 40
+        },
+        "5": {
+          "2": 40
+        },
+        "6": {
+          "2": 40
+        },
+        "7": {
+          "2": 40
+        },
+        "8": {
+          "2": 40
+        },
+        "9": {
+          "2": 40
+        }
+      },
+      "strict_reversals": 0
+    }
+  }
+}
