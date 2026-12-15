@@ -336,6 +336,19 @@ The rule ignores language that may disambiguate the candidates. The inputs also 
 
 `python3 -B -S -m paper.astra_next.mechanical.control`
 
+## census
+
+The tool can propose a change for 79 of 861 other public-looking functions in the ten packages.
+
+**Direct definitions after excluding the ten selected names, private names and paths, and overloads** · 861 function definitions · control · checked against local records
+
+A static check of the selected packages with no optional arguments supplied. No client need or repair outcome is observed.
+
+- [astra_next/option_census/summary.json](../../astra_next/option_census/summary.json) at `/frames/primary`
+- [astra_next/option_census/summary.json](../../astra_next/option_census/summary.json) at `/frames/alternate`
+
+`python3 -B -S -m paper.astra_next.option_census.census`
+
 ## stale
 
 After preserving recursion, eight directions retain a wrong example or an explicit claim about the previous default.

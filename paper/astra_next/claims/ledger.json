@@ -66,6 +66,30 @@
     "status": "checked against local records",
     "unit": "directional edits"
   },
+  "census": {
+    "claim": "The tool can propose a change for 79 of 861 other public-looking functions in the ten packages.",
+    "command": "python3 -B -S -m paper.astra_next.option_census.census",
+    "denominator": 861,
+    "display": [],
+    "evidence": [
+      {
+        "key": "/frames/primary",
+        "output": "paper/astra_next/option_census/summary.json",
+        "sha256": "f86b3f1931665f124ee10f22cfdefd00a5327c53d055438c363fe4cbcd1d8072"
+      },
+      {
+        "key": "/frames/alternate",
+        "output": "paper/astra_next/option_census/summary.json",
+        "sha256": "4826642650f94528e64117f62f8b4160e4b19f57ff650c2cd0a8f6394b1cdce2"
+      }
+    ],
+    "id": "census",
+    "kind": "control",
+    "sample": "Direct definitions after excluding the ten selected names, private names and paths, and overloads",
+    "scope": "A static check of the selected packages with no optional arguments supplied. No client need or repair outcome is observed.",
+    "status": "checked against local records",
+    "unit": "function definitions"
+  },
   "constant_producer": {
     "claim": "Change in following under the current history minus the other change, in counts. Luna low +3/18, Luna high +18/18, Sol low +18/18, Sol high +18/18.",
     "command": "python3 -B -S -m paper.astra.replay",

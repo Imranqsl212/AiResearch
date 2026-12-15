@@ -273,6 +273,20 @@ def tools(r):
           548,"switch scenarios",RUN+"mechanical.control",[key,src+"rows"],
           "The rule ignores language that may disambiguate the candidates. The inputs also contribute to grading.",
           kind="control")
+    src = "option_census/summary.json#/frames/"
+    c = r.get(src+"primary")
+    p = c["public"]["preserve"]
+    check(c["public"]["denominator"]==861 and p["one"]==60 and p["multiple"]==19
+          and p["any"]==79 and p["boolean_proposals"]==108 and p["integer_proposals"]==0 and
+          c["public_boolean"]["denominator"]==125 and c["public_boolean"]["preserve"]["any"]==79
+          and r.get(src+"alternate/public")["denominator"]==863 and
+          r.get(src+"alternate/public")["preserve"]["any"]==79,"other functions")
+    r.add("census","The tool can propose a change for 79 of 861 other public-looking functions in the ten packages.",
+          "Direct definitions after excluding the ten selected names, private names and paths, and overloads",
+          861,"function definitions",RUN+"option_census.census",
+          [src+"primary",src+"alternate"],
+          "A static check of the selected packages with no optional arguments supplied. No client need or repair outcome is observed.",
+          kind="control")
     src = "doc_examples/report.json#/summary/"
     d = r.get(src+"all")
     check(d["coverage"]["directions"]==16 and d["coverage"]["no_calls_or_default_claim"]==6 and

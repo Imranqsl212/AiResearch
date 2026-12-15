@@ -13,7 +13,7 @@ Suppose the installed sorter keeps duplicates. The log shows one copy of each ke
 - [S02–S09   Historical selections](#s-time)   What the old choices can identify
 - [S10–S22   Decision rules](#s-prior)   Optimal actions and short logs
 - [S23–S29   History experiments](#s-panel)   What changed with the display fixed
-- [S30–S43   Software changes](#s-screen)   Code, interfaces and execution checks
+- [S30–S44   Software changes](#s-screen)   Code, interfaces and execution checks
 
 ### Three scores answer different questions
 
@@ -1392,3 +1392,35 @@ For k at least three, use a, a space, k−1 copies of x, a space and b. The two 
 > The filter retained two candidates on 40 of 548 presentations. They returned the same value on 30. In ten, today’s display came from the installation and both changes altered it. These checks use 30 new program executions. Client replies are hypothetical.
 
 [mechanical/QUESTIONS.md](../mechanical/QUESTIONS.md) · [mechanical/probes.py](../mechanical/probes.py) · [mechanical/questions.json](../mechanical/questions.json) · [mech_audit/audit.py](../mech_audit/audit.py) · [Contents](#s-guide)
+
+---
+
+<a id="s-census"></a>
+
+## S44   Where else can the tool offer a change?
+
+**The rule offers a change for 79 of 861 other public-looking definitions. Its success on eight selected option tasks says little about the remaining functions.**
+
+Take the first pinned release for each project. Scan the package files and keep direct, top-level definitions. Exclude the ten studied names, 246 definitions in private-looking modules, 121 with private-looking names and 33 overloads. Use only the required positional arguments.
+
+**Number of candidate changes per definition**
+
+| Package | Total | None | One | Several | Any |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Pydantic | 273 | 267 | 5 | 1 | 2.2% |
+| Click | 53 | 38 | 8 | 7 | 28.3% |
+| inflection | 11 | 11 | 0 | 0 | 0.0% |
+| more-itertools | 140 | 131 | 8 | 1 | 6.4% |
+| Python-Markdown | 50 | 49 | 1 | 0 | 2.0% |
+| Jinja | 145 | 134 | 7 | 4 | 7.6% |
+| TextBlob | 26 | 23 | 3 | 0 | 11.5% |
+| colour | 9 | 8 | 1 | 0 | 11.1% |
+| python-slugify | 2 | 1 | 0 | 1 | 50.0% |
+| boltons | 152 | 120 | 27 | 5 | 21.1% |
+| All | 861 | 782 | 60 | 19 | 9.2% |
+
+Why no proposal? In 197 cases the tool rejects the structure, including decorators and keyword-only arguments. Another 585 lack a qualifying default. All 108 proposed changes flip a Boolean. Two implementations independently checked the source counts without executing the packages.
+
+> Among definitions with Boolean defaults, 79 of 125 qualify. Replacing Pydantic and Click with their later releases gives 79 of 863 overall. Pooling all definitions gives a 9.18% rate in the primary sample. Averaging the ten project rates gives 14.02%, weighing two definitions in python-slugify as heavily as 273 in Pydantic. Neither percentage measures demand for edits.
+
+[option_census/SCOPE.md](../option_census/SCOPE.md) · [option_census/summary.json](../option_census/summary.json) · [option_census/README.md](../option_census/README.md) · [Contents](#s-guide)

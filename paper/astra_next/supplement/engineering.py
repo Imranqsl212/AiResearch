@@ -290,3 +290,21 @@ def engineering():
     p.p("For k at least three, use a, a space, k−1 copies of x, a space and b. The two word policies differ only when a word is rejected and a later one still fits. A first rejection at the beginning makes Stop equal Clip. Otherwise the rejected word puts the input over k. Another separator and word require at least k+3 characters. The construction attains this bound.")
     p.call("The filter retained two candidates on 40 of 548 presentations. They returned the same value on 30. In ten, today’s display came from the installation and both changes altered it. These checks use 30 new program executions. Client replies are hypothetical.")
     yield p
+
+    p = Sheet("census","engineering","Where else can the tool offer a change?",
+              "The rule offers a change for 79 of 861 other public-looking definitions. Its success on eight selected option tasks says little about the remaining functions.",
+              ["option_census/SCOPE.md","option_census/summary.json","option_census/README.md"])
+    p.p("Take the first pinned release for each project. Scan the package files and keep direct, top-level definitions. Exclude the ten studied names, 246 definitions in private-looking modules, 121 with private-looking names and 33 overloads. Use only the required positional arguments.")
+    census = read("option_census/summary.json")
+    main = census["frames"]["primary"]
+    names = ("Pydantic","Click","inflection","more-itertools","Python-Markdown","Jinja","TextBlob","colour","python-slugify","boltons")
+    def entry(name,item):
+        a = item["public"]
+        r = a["preserve"]
+        return [name,a["denominator"],r["zero"],r["one"],r["multiple"],f'{100*r["any"]/a["denominator"]:.1f}%']
+    rows = [entry(name,census["projects"][key]) for name,key in zip(names,main["releases"],strict=True)]
+    p.table("Number of candidate changes per definition",
+            ["Package","Total","None","One","Several","Any"],rows+[entry("All",main)],compact=True)
+    p.p("Why no proposal? In 197 cases the tool rejects the structure, including decorators and keyword-only arguments. Another 585 lack a qualifying default. All 108 proposed changes flip a Boolean. Two implementations independently checked the source counts without executing the packages.")
+    p.call("Among definitions with Boolean defaults, 79 of 125 qualify. Replacing Pydantic and Click with their later releases gives 79 of 863 overall. Pooling all definitions gives a 9.18% rate in the primary sample. Averaging the ten project rates gives 14.02%, weighing two definitions in python-slugify as heavily as 273 in Pydantic. Neither percentage measures demand for edits.")
+    yield p

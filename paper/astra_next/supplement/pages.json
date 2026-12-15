@@ -37,7 +37,7 @@
           [
             "screen",
             30,
-            43,
+            44,
             "Software changes",
             "Code, interfaces and execution checks"
           ]
@@ -4382,5 +4382,137 @@
       "mech_audit/audit.py"
     ],
     "page": 43
+  },
+  {
+    "id": "census",
+    "group": "engineering",
+    "label": "Software changes",
+    "title": "Where else can the tool offer a change?",
+    "lead": "The rule offers a change for 79 of 861 other public-looking definitions. Its success on eight selected option tasks says little about the remaining functions.",
+    "blocks": [
+      {
+        "kind": "paragraph",
+        "text": "Take the first pinned release for each project. Scan the package files and keep direct, top-level definitions. Exclude the ten studied names, 246 definitions in private-looking modules, 121 with private-looking names and 33 overloads. Use only the required positional arguments."
+      },
+      {
+        "kind": "table",
+        "title": "Number of candidate changes per definition",
+        "data": [
+          [
+            "Package",
+            "Total",
+            "None",
+            "One",
+            "Several",
+            "Any"
+          ],
+          [
+            "Pydantic",
+            "273",
+            "267",
+            "5",
+            "1",
+            "2.2%"
+          ],
+          [
+            "Click",
+            "53",
+            "38",
+            "8",
+            "7",
+            "28.3%"
+          ],
+          [
+            "inflection",
+            "11",
+            "11",
+            "0",
+            "0",
+            "0.0%"
+          ],
+          [
+            "more-itertools",
+            "140",
+            "131",
+            "8",
+            "1",
+            "6.4%"
+          ],
+          [
+            "Python-Markdown",
+            "50",
+            "49",
+            "1",
+            "0",
+            "2.0%"
+          ],
+          [
+            "Jinja",
+            "145",
+            "134",
+            "7",
+            "4",
+            "7.6%"
+          ],
+          [
+            "TextBlob",
+            "26",
+            "23",
+            "3",
+            "0",
+            "11.5%"
+          ],
+          [
+            "colour",
+            "9",
+            "8",
+            "1",
+            "0",
+            "11.1%"
+          ],
+          [
+            "python-slugify",
+            "2",
+            "1",
+            "0",
+            "1",
+            "50.0%"
+          ],
+          [
+            "boltons",
+            "152",
+            "120",
+            "27",
+            "5",
+            "21.1%"
+          ],
+          [
+            "All",
+            "861",
+            "782",
+            "60",
+            "19",
+            "9.2%"
+          ]
+        ],
+        "left": 1,
+        "groups": [],
+        "compact": true
+      },
+      {
+        "kind": "paragraph",
+        "text": "Why no proposal? In 197 cases the tool rejects the structure, including decorators and keyword-only arguments. Another 585 lack a qualifying default. All 108 proposed changes flip a Boolean. Two implementations independently checked the source counts without executing the packages."
+      },
+      {
+        "kind": "takeaway",
+        "text": "Among definitions with Boolean defaults, 79 of 125 qualify. Replacing Pydantic and Click with their later releases gives 79 of 863 overall. Pooling all definitions gives a 9.18% rate in the primary sample. Averaging the ten project rates gives 14.02%, weighing two definitions in python-slugify as heavily as 273 in Pydantic. Neither percentage measures demand for edits."
+      }
+    ],
+    "sources": [
+      "option_census/SCOPE.md",
+      "option_census/summary.json",
+      "option_census/README.md"
+    ],
+    "page": 44
   }
 ]
