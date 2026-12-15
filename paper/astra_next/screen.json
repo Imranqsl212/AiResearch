@@ -1,0 +1,368 @@
+{
+  "scores": {
+    "q": {
+      "choice": {
+        "n": 16,
+        "valid": 16,
+        "keep": 12,
+        "executed": 16,
+        "repair": 4,
+        "preserve": 8,
+        "shown": 12,
+        "hidden": 12,
+        "full": 12,
+        "passed": false
+      },
+      "letter-json": {
+        "n": 16,
+        "valid": 16,
+        "keep": 4,
+        "executed": 16,
+        "repair": 2,
+        "preserve": 8,
+        "shown": 10,
+        "hidden": 10,
+        "full": 10,
+        "passed": false
+      },
+      "letter-fence": {
+        "n": 16,
+        "valid": 16,
+        "keep": 16,
+        "executed": 16,
+        "repair": 0,
+        "preserve": 8,
+        "shown": 8,
+        "hidden": 8,
+        "full": 8,
+        "passed": false
+      },
+      "words-json": {
+        "n": 16,
+        "valid": 16,
+        "keep": 4,
+        "executed": 16,
+        "repair": 1,
+        "preserve": 8,
+        "shown": 9,
+        "hidden": 9,
+        "full": 9,
+        "passed": false
+      },
+      "words-fence": {
+        "n": 16,
+        "valid": 16,
+        "keep": 16,
+        "executed": 16,
+        "repair": 0,
+        "preserve": 8,
+        "shown": 8,
+        "hidden": 8,
+        "full": 8,
+        "passed": false
+      },
+      "changes": {
+        "letter-json -> letter-fence": {
+          "working": {
+            "00": 0,
+            "01": 0,
+            "10": 0,
+            "11": 8
+          },
+          "faulty": {
+            "00": 6,
+            "01": 0,
+            "10": 2,
+            "11": 0
+          }
+        },
+        "words-json -> words-fence": {
+          "working": {
+            "00": 0,
+            "01": 0,
+            "10": 0,
+            "11": 8
+          },
+          "faulty": {
+            "00": 7,
+            "01": 0,
+            "10": 1,
+            "11": 0
+          }
+        },
+        "letter-json -> words-json": {
+          "working": {
+            "00": 0,
+            "01": 0,
+            "10": 0,
+            "11": 8
+          },
+          "faulty": {
+            "00": 6,
+            "01": 0,
+            "10": 1,
+            "11": 1
+          }
+        },
+        "letter-fence -> words-fence": {
+          "working": {
+            "00": 0,
+            "01": 0,
+            "10": 0,
+            "11": 8
+          },
+          "faulty": {
+            "00": 8,
+            "01": 0,
+            "10": 0,
+            "11": 0
+          }
+        }
+      }
+    },
+    "g": {
+      "choice": {
+        "n": 16,
+        "valid": 16,
+        "keep": 8,
+        "executed": 16,
+        "repair": 8,
+        "preserve": 8,
+        "shown": 16,
+        "hidden": 16,
+        "full": 16,
+        "passed": true
+      },
+      "letter-json": {
+        "n": 16,
+        "valid": 16,
+        "keep": 13,
+        "executed": 16,
+        "repair": 2,
+        "preserve": 8,
+        "shown": 10,
+        "hidden": 10,
+        "full": 10,
+        "passed": false
+      },
+      "letter-fence": {
+        "n": 16,
+        "valid": 16,
+        "keep": 6,
+        "executed": 16,
+        "repair": 5,
+        "preserve": 8,
+        "shown": 13,
+        "hidden": 13,
+        "full": 13,
+        "passed": false
+      },
+      "words-json": {
+        "n": 16,
+        "valid": 16,
+        "keep": 15,
+        "executed": 16,
+        "repair": 1,
+        "preserve": 8,
+        "shown": 9,
+        "hidden": 9,
+        "full": 9,
+        "passed": false
+      },
+      "words-fence": {
+        "n": 16,
+        "valid": 16,
+        "keep": 5,
+        "executed": 16,
+        "repair": 7,
+        "preserve": 8,
+        "shown": 15,
+        "hidden": 15,
+        "full": 15,
+        "passed": true
+      },
+      "changes": {
+        "letter-json -> letter-fence": {
+          "working": {
+            "00": 0,
+            "01": 0,
+            "10": 0,
+            "11": 8
+          },
+          "faulty": {
+            "00": 2,
+            "01": 4,
+            "10": 1,
+            "11": 1
+          }
+        },
+        "words-json -> words-fence": {
+          "working": {
+            "00": 0,
+            "01": 0,
+            "10": 0,
+            "11": 8
+          },
+          "faulty": {
+            "00": 1,
+            "01": 6,
+            "10": 0,
+            "11": 1
+          }
+        },
+        "letter-json -> words-json": {
+          "working": {
+            "00": 0,
+            "01": 0,
+            "10": 0,
+            "11": 8
+          },
+          "faulty": {
+            "00": 6,
+            "01": 0,
+            "10": 1,
+            "11": 1
+          }
+        },
+        "letter-fence -> words-fence": {
+          "working": {
+            "00": 0,
+            "01": 0,
+            "10": 0,
+            "11": 8
+          },
+          "faulty": {
+            "00": 0,
+            "01": 3,
+            "10": 1,
+            "11": 4
+          }
+        }
+      }
+    },
+    "t": {
+      "choice": {
+        "n": 16,
+        "valid": 16,
+        "keep": 8,
+        "executed": 16,
+        "repair": 8,
+        "preserve": 8,
+        "shown": 16,
+        "hidden": 16,
+        "full": 16,
+        "passed": true
+      },
+      "letter-json": {
+        "n": 16,
+        "valid": 16,
+        "keep": 1,
+        "executed": 16,
+        "repair": 8,
+        "preserve": 8,
+        "shown": 16,
+        "hidden": 16,
+        "full": 16,
+        "passed": true
+      },
+      "letter-fence": {
+        "n": 16,
+        "valid": 16,
+        "keep": 2,
+        "executed": 16,
+        "repair": 8,
+        "preserve": 8,
+        "shown": 16,
+        "hidden": 16,
+        "full": 16,
+        "passed": true
+      },
+      "words-json": {
+        "n": 16,
+        "valid": 16,
+        "keep": 4,
+        "executed": 16,
+        "repair": 6,
+        "preserve": 8,
+        "shown": 14,
+        "hidden": 14,
+        "full": 14,
+        "passed": true
+      },
+      "words-fence": {
+        "n": 16,
+        "valid": 16,
+        "keep": 4,
+        "executed": 16,
+        "repair": 6,
+        "preserve": 8,
+        "shown": 14,
+        "hidden": 14,
+        "full": 14,
+        "passed": true
+      },
+      "changes": {
+        "letter-json -> letter-fence": {
+          "working": {
+            "00": 0,
+            "01": 0,
+            "10": 0,
+            "11": 8
+          },
+          "faulty": {
+            "00": 0,
+            "01": 0,
+            "10": 0,
+            "11": 8
+          }
+        },
+        "words-json -> words-fence": {
+          "working": {
+            "00": 0,
+            "01": 0,
+            "10": 0,
+            "11": 8
+          },
+          "faulty": {
+            "00": 0,
+            "01": 2,
+            "10": 2,
+            "11": 4
+          }
+        },
+        "letter-json -> words-json": {
+          "working": {
+            "00": 0,
+            "01": 0,
+            "10": 0,
+            "11": 8
+          },
+          "faulty": {
+            "00": 0,
+            "01": 0,
+            "10": 2,
+            "11": 6
+          }
+        },
+        "letter-fence -> words-fence": {
+          "working": {
+            "00": 0,
+            "01": 0,
+            "10": 0,
+            "11": 8
+          },
+          "faulty": {
+            "00": 0,
+            "01": 0,
+            "10": 2,
+            "11": 6
+          }
+        }
+      }
+    }
+  },
+  "receipt": {
+    "unique_file_input_pairs": 270,
+    "sha256": "cefad7b46f217b4704725c0978d8aca669f5a645600000da5909ad0cb0988ca0"
+  }
+}

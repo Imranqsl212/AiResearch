@@ -1,0 +1,479 @@
+[
+  {
+    "id": "emit",
+    "project": "CPython",
+    "language": "Python",
+    "source": "https://docs.python.org/3.12/library/json.html",
+    "license": "PSF-2.0",
+    "version": "3.12",
+    "contracts": [
+      "sort object keys",
+      "preserve insertion order"
+    ],
+    "files": [
+      "import json\ndef transform(x):\n    return json.dumps(x, sort_keys=True)\n",
+      "import json\ndef transform(x):\n    return json.dumps(x, sort_keys=False)\n"
+    ],
+    "examples": [
+      {
+        "input": {
+          "z": 3,
+          "a": 2
+        },
+        "outputs": [
+          "{\"a\": 2, \"z\": 3}",
+          "{\"z\": 3, \"a\": 2}"
+        ]
+      },
+      {
+        "input": {
+          "b": 1,
+          "A": 0
+        },
+        "outputs": [
+          "{\"A\": 0, \"b\": 1}",
+          "{\"b\": 1, \"A\": 0}"
+        ]
+      },
+      {
+        "input": {},
+        "outputs": [
+          "{}",
+          "{}"
+        ]
+      },
+      {
+        "input": {
+          "two": 2,
+          "one": 1
+        },
+        "outputs": [
+          "{\"one\": 1, \"two\": 2}",
+          "{\"two\": 2, \"one\": 1}"
+        ]
+      },
+      {
+        "input": {
+          "a": {
+            "q": 1,
+            "k": 2
+          }
+        },
+        "outputs": [
+          "{\"a\": {\"k\": 2, \"q\": 1}}",
+          "{\"a\": {\"q\": 1, \"k\": 2}}"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "totals",
+    "project": "CPython",
+    "language": "Python",
+    "source": "https://docs.python.org/3.12/library/itertools.html",
+    "license": "PSF-2.0",
+    "version": "3.12",
+    "contracts": [
+      "include opening zero",
+      "include only accumulated values"
+    ],
+    "files": [
+      "from itertools import accumulate\ndef transform(x):\n    return list(accumulate(x, initial=0))\n",
+      "from itertools import accumulate\ndef transform(x):\n    return list(accumulate(x, initial=None))\n"
+    ],
+    "examples": [
+      {
+        "input": [
+          2,
+          -1
+        ],
+        "outputs": [
+          [
+            0,
+            2,
+            1
+          ],
+          [
+            2,
+            1
+          ]
+        ]
+      },
+      {
+        "input": [],
+        "outputs": [
+          [
+            0
+          ],
+          []
+        ]
+      },
+      {
+        "input": [
+          -7
+        ],
+        "outputs": [
+          [
+            0,
+            -7
+          ],
+          [
+            -7
+          ]
+        ]
+      },
+      {
+        "input": [
+          0,
+          0
+        ],
+        "outputs": [
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ]
+        ]
+      },
+      {
+        "input": [
+          3,
+          4,
+          -8
+        ],
+        "outputs": [
+          [
+            0,
+            3,
+            7,
+            -1
+          ],
+          [
+            3,
+            7,
+            -1
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "id": "row",
+    "project": "CPython",
+    "language": "Python",
+    "source": "https://docs.python.org/3.12/library/csv.html",
+    "license": "PSF-2.0",
+    "version": "3.12",
+    "contracts": [
+      "quote every field",
+      "quote only where needed"
+    ],
+    "files": [
+      "import csv, io\ndef transform(x):\n    buf = io.StringIO()\n    csv.writer(buf, quoting=csv.QUOTE_ALL).writerow(x)\n    return buf.getvalue()\n",
+      "import csv, io\ndef transform(x):\n    buf = io.StringIO()\n    csv.writer(buf, quoting=csv.QUOTE_MINIMAL).writerow(x)\n    return buf.getvalue()\n"
+    ],
+    "examples": [
+      {
+        "input": [
+          "a",
+          "b"
+        ],
+        "outputs": [
+          "\"a\",\"b\"\r\n",
+          "a,b\r\n"
+        ]
+      },
+      {
+        "input": [
+          "a,b",
+          "x"
+        ],
+        "outputs": [
+          "\"a,b\",\"x\"\r\n",
+          "\"a,b\",x\r\n"
+        ]
+      },
+      {
+        "input": [
+          ""
+        ],
+        "outputs": [
+          "\"\"\r\n",
+          "\"\"\r\n"
+        ]
+      },
+      {
+        "input": [
+          "a\"b",
+          "c"
+        ],
+        "outputs": [
+          "\"a\"\"b\",\"c\"\r\n",
+          "\"a\"\"b\",c\r\n"
+        ]
+      },
+      {
+        "input": [
+          "",
+          "x"
+        ],
+        "outputs": [
+          "\"\",\"x\"\r\n",
+          ",x\r\n"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "count",
+    "project": "SQLite",
+    "language": "Python",
+    "source": "https://sqlite.org/lang_aggfunc.html",
+    "license": "public domain dedication",
+    "version": "3.53.1 tested",
+    "contracts": [
+      "count distinct non-null values",
+      "count all non-null occurrences"
+    ],
+    "files": [
+      "import sqlite3\ndef transform(x):\n    db = sqlite3.connect(':memory:')\n    db.execute('create table t(v)')\n    db.executemany('insert into t values (?)', [(i,) for i in x])\n    return db.execute('select count(distinct v) from t').fetchone()[0]\n",
+      "import sqlite3\ndef transform(x):\n    db = sqlite3.connect(':memory:')\n    db.execute('create table t(v)')\n    db.executemany('insert into t values (?)', [(i,) for i in x])\n    return db.execute('select count(v) from t').fetchone()[0]\n"
+    ],
+    "examples": [
+      {
+        "input": [
+          4,
+          4,
+          1
+        ],
+        "outputs": [
+          2,
+          3
+        ]
+      },
+      {
+        "input": [
+          null,
+          0,
+          0
+        ],
+        "outputs": [
+          1,
+          2
+        ]
+      },
+      {
+        "input": [],
+        "outputs": [
+          0,
+          0
+        ]
+      },
+      {
+        "input": [
+          1,
+          null,
+          -1
+        ],
+        "outputs": [
+          2,
+          2
+        ]
+      },
+      {
+        "input": [
+          8,
+          8,
+          8,
+          8
+        ],
+        "outputs": [
+          1,
+          4
+        ]
+      }
+    ]
+  },
+  {
+    "id": "middle",
+    "project": "NumPy",
+    "language": "Python",
+    "source": "https://numpy.org/doc/2.3/reference/generated/numpy.quantile.html",
+    "license": "BSD-3-Clause core",
+    "version": "2.3",
+    "contracts": [
+      "use lower middle",
+      "use higher middle"
+    ],
+    "files": [
+      "import numpy as np\ndef transform(x):\n    return int(np.quantile(x, 0.5, method='lower'))\n",
+      "import numpy as np\ndef transform(x):\n    return int(np.quantile(x, 0.5, method='higher'))\n"
+    ],
+    "examples": [
+      {
+        "input": [
+          1,
+          5
+        ],
+        "outputs": [
+          1,
+          5
+        ]
+      },
+      {
+        "input": [
+          3,
+          4,
+          8,
+          0
+        ],
+        "outputs": [
+          3,
+          4
+        ]
+      },
+      {
+        "input": [
+          2
+        ],
+        "outputs": [
+          2,
+          2
+        ]
+      },
+      {
+        "input": [
+          -2,
+          -1
+        ],
+        "outputs": [
+          -2,
+          -1
+        ]
+      },
+      {
+        "input": [
+          1,
+          1,
+          1,
+          2
+        ],
+        "outputs": [
+          1,
+          1
+        ]
+      }
+    ]
+  },
+  {
+    "id": "ranks",
+    "project": "pandas",
+    "language": "Python",
+    "source": "https://pandas.pydata.org/pandas-docs/version/2.2.3/reference/api/pandas.Series.rank.html",
+    "license": "BSD-3-Clause",
+    "version": "2.2.3",
+    "contracts": [
+      "dense ascending ranks",
+      "minimum ascending ranks with gaps"
+    ],
+    "files": [
+      "import pandas as pd\ndef transform(x):\n    return pd.Series(x).rank(method='dense').tolist()\n",
+      "import pandas as pd\ndef transform(x):\n    return pd.Series(x).rank(method='min').tolist()\n"
+    ],
+    "examples": [
+      {
+        "input": [
+          1,
+          1,
+          3
+        ],
+        "outputs": [
+          [
+            1.0,
+            1.0,
+            2.0
+          ],
+          [
+            1.0,
+            1.0,
+            3.0
+          ]
+        ]
+      },
+      {
+        "input": [
+          3,
+          1,
+          1
+        ],
+        "outputs": [
+          [
+            2.0,
+            1.0,
+            1.0
+          ],
+          [
+            3.0,
+            1.0,
+            1.0
+          ]
+        ]
+      },
+      {
+        "input": [
+          0
+        ],
+        "outputs": [
+          [
+            1.0
+          ],
+          [
+            1.0
+          ]
+        ]
+      },
+      {
+        "input": [
+          -1,
+          0,
+          0,
+          6
+        ],
+        "outputs": [
+          [
+            1.0,
+            2.0,
+            2.0,
+            3.0
+          ],
+          [
+            1.0,
+            2.0,
+            2.0,
+            4.0
+          ]
+        ]
+      },
+      {
+        "input": [
+          5,
+          5
+        ],
+        "outputs": [
+          [
+            1.0,
+            1.0
+          ],
+          [
+            1.0,
+            1.0
+          ]
+        ]
+      }
+    ]
+  }
+]

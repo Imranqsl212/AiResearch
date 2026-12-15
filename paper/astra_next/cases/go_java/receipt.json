@@ -1,0 +1,245 @@
+{
+  "runtime": {
+    "python": "3.14.7",
+    "go": "go version go1.27.5 darwin/arm64",
+    "javac": "javac 21.0.12.1",
+    "java": "openjdk 21.0.12.1 2026-08-18 LTS"
+  },
+  "sha256": {
+    "cases.json": "dce290474a32c131691f006cd0abd292cc2c5e6b5deb719b487b8129bf92fb2a",
+    "build_cases.py": "4473d5f7111ca4bece6dda6997c600352199b896ac2643da0b6542a96530d7e9",
+    "oracle_checks.py": "39159ccef07b374a86a1992d2b677020fe912011635665f17aacf4f9c8f281b0",
+    "verify.py": "544c50369659a0c5676c17bdd9f4a9d58fee6dbc14db612d49cf7f8dd2d5c4fd",
+    "jars.lock.json": "ae9238e6a897f4cfb915b0ce4875a3b368c5c8cc3c686d8922698ce6219984b0"
+  },
+  "counts": {
+    "inputs": 160,
+    "reference_matches": 320,
+    "separating_additional": 108,
+    "invariant_additional": 36,
+    "cases": 16,
+    "mutants_detected": 16,
+    "swapped_oracles_rejected": 32,
+    "constants_rejected": 32,
+    "oracle_pairs_checked": 160,
+    "reversed_separating_pairs_rejected": 124
+  },
+  "results": [
+    {
+      "id": "C35",
+      "inputs": 10,
+      "reference_matches": 20,
+      "separating_additional": 9,
+      "invariant_additional": 0,
+      "mutant_mismatch_indices": [
+        1,
+        2,
+        4,
+        5,
+        7,
+        8,
+        9
+      ],
+      "reference_outputs_sha256": "15fc2ca2f845a398bc9bf5118077a2dc8e26468f81fd2bcbf154c0a9cc6a9ff7",
+      "mutant_source_sha256": "a3ce1086d7764110405a216eb2285fd31218ba64ca51d3ab6c99f5256ae1aea0"
+    },
+    {
+      "id": "C36",
+      "inputs": 10,
+      "reference_matches": 20,
+      "separating_additional": 6,
+      "invariant_additional": 3,
+      "mutant_mismatch_indices": [
+        6,
+        9
+      ],
+      "reference_outputs_sha256": "9cfc9ea678a64e188adc431a7184eadaa821f4be235c1e95be009287756c1aa9",
+      "mutant_source_sha256": "c1b4afe0547affb7fcc06d472fb3352c55a0180d8ccccb6ff0fd392f577d9044"
+    },
+    {
+      "id": "C37",
+      "inputs": 10,
+      "reference_matches": 20,
+      "separating_additional": 6,
+      "invariant_additional": 3,
+      "mutant_mismatch_indices": [
+        2,
+        4,
+        9
+      ],
+      "reference_outputs_sha256": "75f220e0c97020170f76be55da86f8a4659dabf0471fd39e1e3ce99ff0ae74fb",
+      "mutant_source_sha256": "04b6cd5f1168e529a247112c8748e5d77775490bd2711f524e4e034ead14f7e4"
+    },
+    {
+      "id": "C38",
+      "inputs": 10,
+      "reference_matches": 20,
+      "separating_additional": 6,
+      "invariant_additional": 3,
+      "mutant_mismatch_indices": [
+        2,
+        9
+      ],
+      "reference_outputs_sha256": "376fdd05c1aac27160586b61f115faa79fedbfffb01012087d4cb136f6302d79",
+      "mutant_source_sha256": "45911d614decf53fdd0976816f2319e8d83ffa9a8128204da311455a77c20749"
+    },
+    {
+      "id": "C39",
+      "inputs": 10,
+      "reference_matches": 20,
+      "separating_additional": 6,
+      "invariant_additional": 3,
+      "mutant_mismatch_indices": [
+        5,
+        7
+      ],
+      "reference_outputs_sha256": "497cd0a206f10a4a6d0a9db5919f38dbb9f499370c028634de74e8e266aae73c",
+      "mutant_source_sha256": "610306e58720538e0008ac6f14756f8f88b44438b42c7784fa6068fd05ca17cc"
+    },
+    {
+      "id": "C40",
+      "inputs": 10,
+      "reference_matches": 20,
+      "separating_additional": 5,
+      "invariant_additional": 4,
+      "mutant_mismatch_indices": [
+        5,
+        7
+      ],
+      "reference_outputs_sha256": "870a13b088e6af265ced4a32a3d5a286c3d86a033991c14ea0a0975bd86ade08",
+      "mutant_source_sha256": "0b97721de1115ae774de398b8645185172b262851f2fd60d1b4476c14f8d954a"
+    },
+    {
+      "id": "C41",
+      "inputs": 10,
+      "reference_matches": 20,
+      "separating_additional": 6,
+      "invariant_additional": 3,
+      "mutant_mismatch_indices": [
+        4,
+        7
+      ],
+      "reference_outputs_sha256": "d0f1ee6ddd0fa202a958538cc3acd90f60a271e4eb2bc04421ce43867595aa31",
+      "mutant_source_sha256": "6bef5f03b6b7fe7d191936fa1e5d26edab59870b8730a1ee4d71f2e1631fbfc9"
+    },
+    {
+      "id": "C42",
+      "inputs": 10,
+      "reference_matches": 20,
+      "separating_additional": 6,
+      "invariant_additional": 3,
+      "mutant_mismatch_indices": [
+        4
+      ],
+      "reference_outputs_sha256": "90f71077dd52eabda9b77b884780883c1e65371dc35a8eb3355ff10bf2df1326",
+      "mutant_source_sha256": "d4d52c2449857a036dd0b18461541da6803a25d7695cd879557f8b1d2afa99cd"
+    },
+    {
+      "id": "C43",
+      "inputs": 10,
+      "reference_matches": 20,
+      "separating_additional": 9,
+      "invariant_additional": 0,
+      "mutant_mismatch_indices": [
+        5,
+        6
+      ],
+      "reference_outputs_sha256": "4a8f126f652e83da274e36771ebbd42cf3f9a134733e774c291a4d4ee2a794a4",
+      "mutant_source_sha256": "951aa84955e28804e820920e5d9423aa0474b1c4d06e836939026e105e1a8724"
+    },
+    {
+      "id": "C44",
+      "inputs": 10,
+      "reference_matches": 20,
+      "separating_additional": 6,
+      "invariant_additional": 3,
+      "mutant_mismatch_indices": [
+        9
+      ],
+      "reference_outputs_sha256": "64988c0d919f92735a74d93179bf98c65019347255646860775e26ac61fe8f94",
+      "mutant_source_sha256": "8e2d6455ca8658dee909cfcf4f994ac5057206252aa2d3dc7f501d75cd7deb22"
+    },
+    {
+      "id": "C45",
+      "inputs": 10,
+      "reference_matches": 20,
+      "separating_additional": 9,
+      "invariant_additional": 0,
+      "mutant_mismatch_indices": [
+        1,
+        2,
+        3,
+        6,
+        7,
+        8
+      ],
+      "reference_outputs_sha256": "2cba3e3ce4001eeaaf2b5c797e3c6cdf25bb4da6bc6d505751d3bf126ad55737",
+      "mutant_source_sha256": "2cd5f680607f290dbbf7d1e273d2eba93de23c1d9f766ca43e62196e4cdab36c"
+    },
+    {
+      "id": "C46",
+      "inputs": 10,
+      "reference_matches": 20,
+      "separating_additional": 9,
+      "invariant_additional": 0,
+      "mutant_mismatch_indices": [
+        2,
+        3
+      ],
+      "reference_outputs_sha256": "100b3dde9fa12e9c6f36d1084fc392649efcd07fff441815087e30d0265e3ba5",
+      "mutant_source_sha256": "a102955e7899cd1aafc6c9c1531c65bfef6fb71287d5c1ec6f71ade232e079c4"
+    },
+    {
+      "id": "C47",
+      "inputs": 10,
+      "reference_matches": 20,
+      "separating_additional": 7,
+      "invariant_additional": 2,
+      "mutant_mismatch_indices": [
+        6,
+        7,
+        9
+      ],
+      "reference_outputs_sha256": "1f7797883a1c6ee1aee195345bfe7092690945eccb0300c5ae788a687e430a1a",
+      "mutant_source_sha256": "faf53b56cddecfc0c46d7a5011aeb9c5f889a080d81749a0050a1981e878c768"
+    },
+    {
+      "id": "C48",
+      "inputs": 10,
+      "reference_matches": 20,
+      "separating_additional": 6,
+      "invariant_additional": 3,
+      "mutant_mismatch_indices": [
+        4,
+        7,
+        8
+      ],
+      "reference_outputs_sha256": "0b533753337759caa13793ca86d0d73480bfb260337dc89aea46e5166f8b53e0",
+      "mutant_source_sha256": "421f1972a46428ab620ff5e4d6b6557c43a03df3131151144a7cb6d75219b3e0"
+    },
+    {
+      "id": "C49",
+      "inputs": 10,
+      "reference_matches": 20,
+      "separating_additional": 6,
+      "invariant_additional": 3,
+      "mutant_mismatch_indices": [
+        5
+      ],
+      "reference_outputs_sha256": "4ef3e78d05a366e9ce2c1a11c5d1a4e0f3084dc771a56103cece56fb46516cda",
+      "mutant_source_sha256": "afdc6f840aea274998bb07f6835274ef1723c583d65065463aa3d49215e3edd2"
+    },
+    {
+      "id": "C50",
+      "inputs": 10,
+      "reference_matches": 20,
+      "separating_additional": 6,
+      "invariant_additional": 3,
+      "mutant_mismatch_indices": [
+        5
+      ],
+      "reference_outputs_sha256": "0c3a483deffbea8389820232eea4ba2b62245d58cccf96d158264a4f7fb3cb89",
+      "mutant_source_sha256": "3d4e94f6f9f70d688565b35bf8742754bd81cfaf91aef3181adc7f989e2f3805"
+    }
+  ]
+}

@@ -1,0 +1,2121 @@
+[
+  {
+    "id": "C35",
+    "project": "Go",
+    "language": "Go",
+    "version": "go1.27.5",
+    "source": "https://pkg.go.dev/encoding/csv",
+    "license": "BSD-3-Clause",
+    "contracts": [
+      "Write one CSV row with CRLF line endings.",
+      "Write one CSV row with LF line endings."
+    ],
+    "files": [
+      "package main\n\nimport (\n\t\"bytes\"\n\t\"encoding/csv\"\n)\n\nfunc Transform(x []string) string {\n\tvar b bytes.Buffer\n\tw := csv.NewWriter(&b)\n\tw.UseCRLF = true\n\tif err := w.Write(x); err != nil {\n\t\tpanic(err)\n\t}\n\tw.Flush()\n\tif err := w.Error(); err != nil {\n\t\tpanic(err)\n\t}\n\treturn b.String()\n}\n",
+      "package main\n\nimport (\n\t\"bytes\"\n\t\"encoding/csv\"\n)\n\nfunc Transform(x []string) string {\n\tvar b bytes.Buffer\n\tw := csv.NewWriter(&b)\n\tw.UseCRLF = false\n\tif err := w.Write(x); err != nil {\n\t\tpanic(err)\n\t}\n\tw.Flush()\n\tif err := w.Error(); err != nil {\n\t\tpanic(err)\n\t}\n\treturn b.String()\n}\n"
+    ],
+    "examples": [
+      {
+        "input": [
+          "red"
+        ],
+        "outputs": [
+          "red\r\n",
+          "red\n"
+        ]
+      },
+      {
+        "input": [
+          "a",
+          "b"
+        ],
+        "outputs": [
+          "a,b\r\n",
+          "a,b\n"
+        ]
+      },
+      {
+        "input": [
+          "a,b",
+          "c"
+        ],
+        "outputs": [
+          "\"a,b\",c\r\n",
+          "\"a,b\",c\n"
+        ]
+      },
+      {
+        "input": [
+          "a\"b"
+        ],
+        "outputs": [
+          "\"a\"\"b\"\r\n",
+          "\"a\"\"b\"\n"
+        ]
+      },
+      {
+        "input": [
+          "",
+          "end",
+          ""
+        ],
+        "outputs": [
+          ",end,\r\n",
+          ",end,\n"
+        ]
+      },
+      {
+        "input": [
+          " padded",
+          "tail "
+        ],
+        "outputs": [
+          "\" padded\",tail \r\n",
+          "\" padded\",tail \n"
+        ]
+      },
+      {
+        "input": [
+          ""
+        ],
+        "outputs": [
+          "\r\n",
+          "\n"
+        ]
+      },
+      {
+        "input": [
+          "\u00e9",
+          "\u4e2d"
+        ],
+        "outputs": [
+          "\u00e9,\u4e2d\r\n",
+          "\u00e9,\u4e2d\n"
+        ]
+      },
+      {
+        "input": [
+          "first",
+          "\tsecond"
+        ],
+        "outputs": [
+          "first,\"\tsecond\"\r\n",
+          "first,\"\tsecond\"\n"
+        ]
+      },
+      {
+        "input": [
+          "x\ny",
+          "z"
+        ],
+        "outputs": [
+          "\"x\r\ny\",z\r\n",
+          "\"x\ny\",z\n"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "C36",
+    "project": "Go",
+    "language": "Go",
+    "version": "go1.27.5",
+    "source": "https://pkg.go.dev/encoding/json",
+    "license": "BSD-3-Clause",
+    "contracts": [
+      "Write a JSON string line escaping <, > and & as Unicode escapes.",
+      "Write a JSON string line retaining literal <, > and & in a text file."
+    ],
+    "files": [
+      "package main\n\nimport (\n\t\"bytes\"\n\t\"encoding/json\"\n)\n\nfunc Transform(x string) string {\n\tvar b bytes.Buffer\n\tenc := json.NewEncoder(&b)\n\tenc.SetEscapeHTML(true)\n\tif err := enc.Encode(x); err != nil {\n\t\tpanic(err)\n\t}\n\treturn b.String()\n}\n",
+      "package main\n\nimport (\n\t\"bytes\"\n\t\"encoding/json\"\n)\n\nfunc Transform(x string) string {\n\tvar b bytes.Buffer\n\tenc := json.NewEncoder(&b)\n\tenc.SetEscapeHTML(false)\n\tif err := enc.Encode(x); err != nil {\n\t\tpanic(err)\n\t}\n\treturn b.String()\n}\n"
+    ],
+    "examples": [
+      {
+        "input": "a<b",
+        "outputs": [
+          "\"a\\u003cb\"\n",
+          "\"a<b\"\n"
+        ]
+      },
+      {
+        "input": ">",
+        "outputs": [
+          "\"\\u003e\"\n",
+          "\">\"\n"
+        ]
+      },
+      {
+        "input": "&",
+        "outputs": [
+          "\"\\u0026\"\n",
+          "\"&\"\n"
+        ]
+      },
+      {
+        "input": "<tag>",
+        "outputs": [
+          "\"\\u003ctag\\u003e\"\n",
+          "\"<tag>\"\n"
+        ]
+      },
+      {
+        "input": "x&&y",
+        "outputs": [
+          "\"x\\u0026\\u0026y\"\n",
+          "\"x&&y\"\n"
+        ]
+      },
+      {
+        "input": "\"<a>\\",
+        "outputs": [
+          "\"\\\"\\u003ca\\u003e\\\\\"\n",
+          "\"\\\"<a>\\\\\"\n"
+        ]
+      },
+      {
+        "input": "\n&\t",
+        "outputs": [
+          "\"\\n\\u0026\\t\"\n",
+          "\"\\n&\\t\"\n"
+        ]
+      },
+      {
+        "input": "caf\u00e9",
+        "outputs": [
+          "\"caf\u00e9\"\n",
+          "\"caf\u00e9\"\n"
+        ]
+      },
+      {
+        "input": "",
+        "outputs": [
+          "\"\"\n",
+          "\"\"\n"
+        ]
+      },
+      {
+        "input": "A\u2028B\u2029",
+        "outputs": [
+          "\"A\\u2028B\\u2029\"\n",
+          "\"A\\u2028B\\u2029\"\n"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "C37",
+    "project": "Go",
+    "language": "Go",
+    "version": "go1.27.5",
+    "source": "https://pkg.go.dev/encoding/base64",
+    "license": "BSD-3-Clause",
+    "contracts": [
+      "Use standard Base64 without padding.",
+      "Use standard Base64 with padding."
+    ],
+    "files": [
+      "package main\n\nimport \"encoding/base64\"\n\nfunc Transform(x []byte) string {\n\treturn base64.RawStdEncoding.EncodeToString(x)\n}\n",
+      "package main\n\nimport \"encoding/base64\"\n\nfunc Transform(x []byte) string {\n\treturn base64.StdEncoding.EncodeToString(x)\n}\n"
+    ],
+    "examples": [
+      {
+        "input": [
+          97
+        ],
+        "outputs": [
+          "YQ",
+          "YQ=="
+        ]
+      },
+      {
+        "input": [
+          0
+        ],
+        "outputs": [
+          "AA",
+          "AA=="
+        ]
+      },
+      {
+        "input": [
+          255
+        ],
+        "outputs": [
+          "/w",
+          "/w=="
+        ]
+      },
+      {
+        "input": [
+          97,
+          98
+        ],
+        "outputs": [
+          "YWI",
+          "YWI="
+        ]
+      },
+      {
+        "input": [
+          251,
+          255
+        ],
+        "outputs": [
+          "+/8",
+          "+/8="
+        ]
+      },
+      {
+        "input": [
+          1,
+          2,
+          3,
+          4
+        ],
+        "outputs": [
+          "AQIDBA",
+          "AQIDBA=="
+        ]
+      },
+      {
+        "input": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "outputs": [
+          "AAAAAAA",
+          "AAAAAAA="
+        ]
+      },
+      {
+        "input": [
+          97,
+          98,
+          99
+        ],
+        "outputs": [
+          "YWJj",
+          "YWJj"
+        ]
+      },
+      {
+        "input": [],
+        "outputs": [
+          "",
+          ""
+        ]
+      },
+      {
+        "input": [
+          255,
+          254,
+          253
+        ],
+        "outputs": [
+          "//79",
+          "//79"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "C38",
+    "project": "Go",
+    "language": "Go",
+    "version": "go1.27.5",
+    "source": "https://pkg.go.dev/encoding/base64",
+    "license": "BSD-3-Clause",
+    "contracts": [
+      "Use the URL-safe Base64 alphabet with padding.",
+      "Use the standard Base64 alphabet with padding."
+    ],
+    "files": [
+      "package main\n\nimport \"encoding/base64\"\n\nfunc Transform(x []byte) string {\n\treturn base64.URLEncoding.EncodeToString(x)\n}\n",
+      "package main\n\nimport \"encoding/base64\"\n\nfunc Transform(x []byte) string {\n\treturn base64.StdEncoding.EncodeToString(x)\n}\n"
+    ],
+    "examples": [
+      {
+        "input": [
+          255
+        ],
+        "outputs": [
+          "_w==",
+          "/w=="
+        ]
+      },
+      {
+        "input": [
+          251
+        ],
+        "outputs": [
+          "-w==",
+          "+w=="
+        ]
+      },
+      {
+        "input": [
+          252,
+          0
+        ],
+        "outputs": [
+          "_AA=",
+          "/AA="
+        ]
+      },
+      {
+        "input": [
+          251,
+          255
+        ],
+        "outputs": [
+          "-_8=",
+          "+/8="
+        ]
+      },
+      {
+        "input": [
+          251,
+          255,
+          255
+        ],
+        "outputs": [
+          "-___",
+          "+///"
+        ]
+      },
+      {
+        "input": [
+          0,
+          63,
+          255
+        ],
+        "outputs": [
+          "AD__",
+          "AD//"
+        ]
+      },
+      {
+        "input": [
+          1,
+          2,
+          3,
+          254
+        ],
+        "outputs": [
+          "AQID_g==",
+          "AQID/g=="
+        ]
+      },
+      {
+        "input": [],
+        "outputs": [
+          "",
+          ""
+        ]
+      },
+      {
+        "input": [
+          97
+        ],
+        "outputs": [
+          "YQ==",
+          "YQ=="
+        ]
+      },
+      {
+        "input": [
+          0,
+          0,
+          0
+        ],
+        "outputs": [
+          "AAAA",
+          "AAAA"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "C39",
+    "project": "Commons CSV",
+    "language": "Java",
+    "version": "1.14.1",
+    "source": "https://commons.apache.org/proper/commons-csv/apidocs/org/apache/commons/csv/CSVFormat.Builder.html",
+    "license": "Apache-2.0",
+    "contracts": [
+      "Skip empty lines between, before or after CSV records.",
+      "Read each empty CSV line as a record with one empty field."
+    ],
+    "files": [
+      "import java.io.IOException;\nimport java.io.StringReader;\nimport java.util.ArrayList;\nimport java.util.List;\nimport org.apache.commons.csv.CSVFormat;\n\npublic final class Adapter {\n    public static List<List<String>> transform(String x) throws IOException {\n        var format = CSVFormat.RFC4180.builder().setIgnoreEmptyLines(true).get();\n        var rows = new ArrayList<List<String>>();\n        try (var parser = format.parse(new StringReader(x))) {\n            for (var row : parser) {\n                rows.add(row.toList());\n            }\n        }\n        return rows;\n    }\n}\n",
+      "import java.io.IOException;\nimport java.io.StringReader;\nimport java.util.ArrayList;\nimport java.util.List;\nimport org.apache.commons.csv.CSVFormat;\n\npublic final class Adapter {\n    public static List<List<String>> transform(String x) throws IOException {\n        var format = CSVFormat.RFC4180.builder().setIgnoreEmptyLines(false).get();\n        var rows = new ArrayList<List<String>>();\n        try (var parser = format.parse(new StringReader(x))) {\n            for (var row : parser) {\n                rows.add(row.toList());\n            }\n        }\n        return rows;\n    }\n}\n"
+    ],
+    "examples": [
+      {
+        "input": "a\n\nb",
+        "outputs": [
+          [
+            [
+              "a"
+            ],
+            [
+              "b"
+            ]
+          ],
+          [
+            [
+              "a"
+            ],
+            [
+              ""
+            ],
+            [
+              "b"
+            ]
+          ]
+        ]
+      },
+      {
+        "input": "\nA",
+        "outputs": [
+          [
+            [
+              "A"
+            ]
+          ],
+          [
+            [
+              ""
+            ],
+            [
+              "A"
+            ]
+          ]
+        ]
+      },
+      {
+        "input": "A\n\n",
+        "outputs": [
+          [
+            [
+              "A"
+            ]
+          ],
+          [
+            [
+              "A"
+            ],
+            [
+              ""
+            ]
+          ]
+        ]
+      },
+      {
+        "input": "\n\n",
+        "outputs": [
+          [],
+          [
+            [
+              ""
+            ],
+            [
+              ""
+            ]
+          ]
+        ]
+      },
+      {
+        "input": "A,B\r\n\r\nC,D\r\n",
+        "outputs": [
+          [
+            [
+              "A",
+              "B"
+            ],
+            [
+              "C",
+              "D"
+            ]
+          ],
+          [
+            [
+              "A",
+              "B"
+            ],
+            [
+              ""
+            ],
+            [
+              "C",
+              "D"
+            ]
+          ]
+        ]
+      },
+      {
+        "input": "\n a \n\n\nb",
+        "outputs": [
+          [
+            [
+              " a "
+            ],
+            [
+              "b"
+            ]
+          ],
+          [
+            [
+              ""
+            ],
+            [
+              " a "
+            ],
+            [
+              ""
+            ],
+            [
+              ""
+            ],
+            [
+              "b"
+            ]
+          ]
+        ]
+      },
+      {
+        "input": "\"a\n\nb\"\n\nZ",
+        "outputs": [
+          [
+            [
+              "a\n\nb"
+            ],
+            [
+              "Z"
+            ]
+          ],
+          [
+            [
+              "a\n\nb"
+            ],
+            [
+              ""
+            ],
+            [
+              "Z"
+            ]
+          ]
+        ]
+      },
+      {
+        "input": " \n,\n",
+        "outputs": [
+          [
+            [
+              " "
+            ],
+            [
+              "",
+              ""
+            ]
+          ],
+          [
+            [
+              " "
+            ],
+            [
+              "",
+              ""
+            ]
+          ]
+        ]
+      },
+      {
+        "input": "\"\"\n",
+        "outputs": [
+          [
+            [
+              ""
+            ]
+          ],
+          [
+            [
+              ""
+            ]
+          ]
+        ]
+      },
+      {
+        "input": "",
+        "outputs": [
+          [],
+          []
+        ]
+      }
+    ]
+  },
+  {
+    "id": "C40",
+    "project": "Commons CSV",
+    "language": "Java",
+    "version": "1.14.1",
+    "source": "https://commons.apache.org/proper/commons-csv/apidocs/org/apache/commons/csv/CSVFormat.Builder.html",
+    "license": "Apache-2.0",
+    "contracts": [
+      "Read column \"name\" from each CSV row ignoring header case. Return null if absent.",
+      "Read column \"name\" from each CSV row matching case exactly. Return null if absent."
+    ],
+    "files": [
+      "import java.io.IOException;\nimport java.io.StringReader;\nimport java.util.ArrayList;\nimport java.util.List;\nimport org.apache.commons.csv.CSVFormat;\n\npublic final class Adapter {\n    public static List<String> transform(String x) throws IOException {\n        var format = CSVFormat.RFC4180.builder().setHeader().setIgnoreHeaderCase(true).get();\n        var rows = new ArrayList<String>();\n        try (var parser = format.parse(new StringReader(x))) {\n            for (var row : parser) {\n                rows.add(row.isMapped(\"name\") ? row.get(\"name\") : null);\n            }\n        }\n        return rows;\n    }\n}\n",
+      "import java.io.IOException;\nimport java.io.StringReader;\nimport java.util.ArrayList;\nimport java.util.List;\nimport org.apache.commons.csv.CSVFormat;\n\npublic final class Adapter {\n    public static List<String> transform(String x) throws IOException {\n        var format = CSVFormat.RFC4180.builder().setHeader().setIgnoreHeaderCase(false).get();\n        var rows = new ArrayList<String>();\n        try (var parser = format.parse(new StringReader(x))) {\n            for (var row : parser) {\n                rows.add(row.isMapped(\"name\") ? row.get(\"name\") : null);\n            }\n        }\n        return rows;\n    }\n}\n"
+    ],
+    "examples": [
+      {
+        "input": "Name\nAda",
+        "outputs": [
+          [
+            "Ada"
+          ],
+          [
+            null
+          ]
+        ]
+      },
+      {
+        "input": "NAME,id\nBob,9",
+        "outputs": [
+          [
+            "Bob"
+          ],
+          [
+            null
+          ]
+        ]
+      },
+      {
+        "input": "id,nAmE\n7,Lee\n8,Kay",
+        "outputs": [
+          [
+            "Lee",
+            "Kay"
+          ],
+          [
+            null,
+            null
+          ]
+        ]
+      },
+      {
+        "input": "\"NaMe\"\r\n\"Kim, J\"\r\n",
+        "outputs": [
+          [
+            "Kim, J"
+          ],
+          [
+            null
+          ]
+        ]
+      },
+      {
+        "input": "NamE,id\n,3",
+        "outputs": [
+          [
+            ""
+          ],
+          [
+            null
+          ]
+        ]
+      },
+      {
+        "input": "NAmE\n Ada ",
+        "outputs": [
+          [
+            " Ada "
+          ],
+          [
+            null
+          ]
+        ]
+      },
+      {
+        "input": "id,name\n2,Zo\u00eb",
+        "outputs": [
+          [
+            "Zo\u00eb"
+          ],
+          [
+            "Zo\u00eb"
+          ]
+        ]
+      },
+      {
+        "input": "name\n Ada ",
+        "outputs": [
+          [
+            " Ada "
+          ],
+          [
+            " Ada "
+          ]
+        ]
+      },
+      {
+        "input": "surname\nKai",
+        "outputs": [
+          [
+            null
+          ],
+          [
+            null
+          ]
+        ]
+      },
+      {
+        "input": "Name\n",
+        "outputs": [
+          [],
+          []
+        ]
+      }
+    ]
+  },
+  {
+    "id": "C41",
+    "project": "Commons CSV",
+    "language": "Java",
+    "version": "1.14.1",
+    "source": "https://commons.apache.org/proper/commons-csv/apidocs/org/apache/commons/csv/CSVFormat.Builder.html",
+    "license": "Apache-2.0",
+    "contracts": [
+      "Strip surrounding spaces from unquoted CSV fields.",
+      "Retain surrounding spaces in unquoted CSV fields."
+    ],
+    "files": [
+      "import java.io.IOException;\nimport java.io.StringReader;\nimport java.util.ArrayList;\nimport java.util.List;\nimport org.apache.commons.csv.CSVFormat;\n\npublic final class Adapter {\n    public static List<List<String>> transform(String x) throws IOException {\n        var format = CSVFormat.RFC4180.builder().setIgnoreSurroundingSpaces(true).get();\n        var rows = new ArrayList<List<String>>();\n        try (var parser = format.parse(new StringReader(x))) {\n            for (var row : parser) {\n                rows.add(row.toList());\n            }\n        }\n        return rows;\n    }\n}\n",
+      "import java.io.IOException;\nimport java.io.StringReader;\nimport java.util.ArrayList;\nimport java.util.List;\nimport org.apache.commons.csv.CSVFormat;\n\npublic final class Adapter {\n    public static List<List<String>> transform(String x) throws IOException {\n        var format = CSVFormat.RFC4180.builder().setIgnoreSurroundingSpaces(false).get();\n        var rows = new ArrayList<List<String>>();\n        try (var parser = format.parse(new StringReader(x))) {\n            for (var row : parser) {\n                rows.add(row.toList());\n            }\n        }\n        return rows;\n    }\n}\n"
+    ],
+    "examples": [
+      {
+        "input": " a ",
+        "outputs": [
+          [
+            [
+              "a"
+            ]
+          ],
+          [
+            [
+              " a "
+            ]
+          ]
+        ]
+      },
+      {
+        "input": " a, b ",
+        "outputs": [
+          [
+            [
+              "a",
+              "b"
+            ]
+          ],
+          [
+            [
+              " a",
+              " b "
+            ]
+          ]
+        ]
+      },
+      {
+        "input": "x ,y",
+        "outputs": [
+          [
+            [
+              "x",
+              "y"
+            ]
+          ],
+          [
+            [
+              "x ",
+              "y"
+            ]
+          ]
+        ]
+      },
+      {
+        "input": "  ,  ,",
+        "outputs": [
+          [
+            [
+              "",
+              "",
+              ""
+            ]
+          ],
+          [
+            [
+              "  ",
+              "  ",
+              ""
+            ]
+          ]
+        ]
+      },
+      {
+        "input": " a b ,\" c \"",
+        "outputs": [
+          [
+            [
+              "a b",
+              " c "
+            ]
+          ],
+          [
+            [
+              " a b ",
+              " c "
+            ]
+          ]
+        ]
+      },
+      {
+        "input": "a, b\r\n c ,d",
+        "outputs": [
+          [
+            [
+              "a",
+              "b"
+            ],
+            [
+              "c",
+              "d"
+            ]
+          ],
+          [
+            [
+              "a",
+              " b"
+            ],
+            [
+              " c ",
+              "d"
+            ]
+          ]
+        ]
+      },
+      {
+        "input": "\tx\t, y",
+        "outputs": [
+          [
+            [
+              "x",
+              "y"
+            ]
+          ],
+          [
+            [
+              "\tx\t",
+              " y"
+            ]
+          ]
+        ]
+      },
+      {
+        "input": "\" a \",\" b \"",
+        "outputs": [
+          [
+            [
+              " a ",
+              " b "
+            ]
+          ],
+          [
+            [
+              " a ",
+              " b "
+            ]
+          ]
+        ]
+      },
+      {
+        "input": "A B,C",
+        "outputs": [
+          [
+            [
+              "A B",
+              "C"
+            ]
+          ],
+          [
+            [
+              "A B",
+              "C"
+            ]
+          ]
+        ]
+      },
+      {
+        "input": "",
+        "outputs": [
+          [],
+          []
+        ]
+      }
+    ]
+  },
+  {
+    "id": "C42",
+    "project": "Commons CSV",
+    "language": "Java",
+    "version": "1.14.1",
+    "source": "https://commons.apache.org/proper/commons-csv/apidocs/org/apache/commons/csv/CSVFormat.Builder.html",
+    "license": "Apache-2.0",
+    "contracts": [
+      "Map each exact CSV field \"NA\" to null. Keep empty fields as empty strings.",
+      "Keep \"NA\" and empty CSV fields as strings."
+    ],
+    "files": [
+      "import java.io.IOException;\nimport java.io.StringReader;\nimport java.util.ArrayList;\nimport java.util.List;\nimport org.apache.commons.csv.CSVFormat;\n\npublic final class Adapter {\n    public static List<List<String>> transform(String x) throws IOException {\n        var format = CSVFormat.RFC4180.builder().setNullString(\"NA\").get();\n        var rows = new ArrayList<List<String>>();\n        try (var parser = format.parse(new StringReader(x))) {\n            for (var row : parser) {\n                rows.add(row.toList());\n            }\n        }\n        return rows;\n    }\n}\n",
+      "import java.io.IOException;\nimport java.io.StringReader;\nimport java.util.ArrayList;\nimport java.util.List;\nimport org.apache.commons.csv.CSVFormat;\n\npublic final class Adapter {\n    public static List<List<String>> transform(String x) throws IOException {\n        var format = CSVFormat.RFC4180.builder().setNullString(null).get();\n        var rows = new ArrayList<List<String>>();\n        try (var parser = format.parse(new StringReader(x))) {\n            for (var row : parser) {\n                rows.add(row.toList());\n            }\n        }\n        return rows;\n    }\n}\n"
+    ],
+    "examples": [
+      {
+        "input": "NA,",
+        "outputs": [
+          [
+            [
+              null,
+              ""
+            ]
+          ],
+          [
+            [
+              "NA",
+              ""
+            ]
+          ]
+        ]
+      },
+      {
+        "input": "NA",
+        "outputs": [
+          [
+            [
+              null
+            ]
+          ],
+          [
+            [
+              "NA"
+            ]
+          ]
+        ]
+      },
+      {
+        "input": ",NA,NA",
+        "outputs": [
+          [
+            [
+              "",
+              null,
+              null
+            ]
+          ],
+          [
+            [
+              "",
+              "NA",
+              "NA"
+            ]
+          ]
+        ]
+      },
+      {
+        "input": "\"NA\",na",
+        "outputs": [
+          [
+            [
+              null,
+              "na"
+            ]
+          ],
+          [
+            [
+              "NA",
+              "na"
+            ]
+          ]
+        ]
+      },
+      {
+        "input": "NA, NA,NA ",
+        "outputs": [
+          [
+            [
+              null,
+              " NA",
+              "NA "
+            ]
+          ],
+          [
+            [
+              "NA",
+              " NA",
+              "NA "
+            ]
+          ]
+        ]
+      },
+      {
+        "input": "A,NA\r\nNA,B",
+        "outputs": [
+          [
+            [
+              "A",
+              null
+            ],
+            [
+              null,
+              "B"
+            ]
+          ],
+          [
+            [
+              "A",
+              "NA"
+            ],
+            [
+              "NA",
+              "B"
+            ]
+          ]
+        ]
+      },
+      {
+        "input": "\"N,A\",NA",
+        "outputs": [
+          [
+            [
+              "N,A",
+              null
+            ]
+          ],
+          [
+            [
+              "N,A",
+              "NA"
+            ]
+          ]
+        ]
+      },
+      {
+        "input": "NAN,na,null",
+        "outputs": [
+          [
+            [
+              "NAN",
+              "na",
+              "null"
+            ]
+          ],
+          [
+            [
+              "NAN",
+              "na",
+              "null"
+            ]
+          ]
+        ]
+      },
+      {
+        "input": "\"\",",
+        "outputs": [
+          [
+            [
+              "",
+              ""
+            ]
+          ],
+          [
+            [
+              "",
+              ""
+            ]
+          ]
+        ]
+      },
+      {
+        "input": "",
+        "outputs": [
+          [],
+          []
+        ]
+      }
+    ]
+  },
+  {
+    "id": "C43",
+    "project": "Jackson",
+    "language": "Java",
+    "version": "2.17.3",
+    "source": "https://raw.githubusercontent.com/FasterXML/jackson-databind/2.17/src/main/java/com/fasterxml/jackson/databind/SerializationFeature.java",
+    "license": "Apache-2.0",
+    "contracts": [
+      "Serialize the entry to JSON inside a root property named \"Entry\".",
+      "Serialize the entry to JSON directly, without a root property."
+    ],
+    "files": [
+      "import com.fasterxml.jackson.databind.ObjectMapper;\nimport com.fasterxml.jackson.databind.SerializationFeature;\n\npublic final class Adapter {\n    public record Entry(String value) {}\n\n    public static String transform(String x) throws Exception {\n        var mapper = new ObjectMapper();\n        mapper.configure(SerializationFeature.WRAP_ROOT_VALUE, true);\n        return mapper.writeValueAsString(new Entry(x));\n    }\n}\n",
+      "import com.fasterxml.jackson.databind.ObjectMapper;\nimport com.fasterxml.jackson.databind.SerializationFeature;\n\npublic final class Adapter {\n    public record Entry(String value) {}\n\n    public static String transform(String x) throws Exception {\n        var mapper = new ObjectMapper();\n        mapper.configure(SerializationFeature.WRAP_ROOT_VALUE, false);\n        return mapper.writeValueAsString(new Entry(x));\n    }\n}\n"
+    ],
+    "examples": [
+      {
+        "input": "a",
+        "outputs": [
+          "{\"Entry\":{\"value\":\"a\"}}",
+          "{\"value\":\"a\"}"
+        ]
+      },
+      {
+        "input": "",
+        "outputs": [
+          "{\"Entry\":{\"value\":\"\"}}",
+          "{\"value\":\"\"}"
+        ]
+      },
+      {
+        "input": "A B",
+        "outputs": [
+          "{\"Entry\":{\"value\":\"A B\"}}",
+          "{\"value\":\"A B\"}"
+        ]
+      },
+      {
+        "input": "a\"b",
+        "outputs": [
+          "{\"Entry\":{\"value\":\"a\\\"b\"}}",
+          "{\"value\":\"a\\\"b\"}"
+        ]
+      },
+      {
+        "input": "a\nb",
+        "outputs": [
+          "{\"Entry\":{\"value\":\"a\\nb\"}}",
+          "{\"value\":\"a\\nb\"}"
+        ]
+      },
+      {
+        "input": "caf\u00e9",
+        "outputs": [
+          "{\"Entry\":{\"value\":\"caf\u00e9\"}}",
+          "{\"value\":\"caf\u00e9\"}"
+        ]
+      },
+      {
+        "input": "\u6771\u4eac",
+        "outputs": [
+          "{\"Entry\":{\"value\":\"\u6771\u4eac\"}}",
+          "{\"value\":\"\u6771\u4eac\"}"
+        ]
+      },
+      {
+        "input": "null",
+        "outputs": [
+          "{\"Entry\":{\"value\":\"null\"}}",
+          "{\"value\":\"null\"}"
+        ]
+      },
+      {
+        "input": "a\\b",
+        "outputs": [
+          "{\"Entry\":{\"value\":\"a\\\\b\"}}",
+          "{\"value\":\"a\\\\b\"}"
+        ]
+      },
+      {
+        "input": "<&>",
+        "outputs": [
+          "{\"Entry\":{\"value\":\"<&>\"}}",
+          "{\"value\":\"<&>\"}"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "C44",
+    "project": "Jackson",
+    "language": "Java",
+    "version": "2.17.3",
+    "source": "https://raw.githubusercontent.com/FasterXML/jackson-databind/2.17/src/main/java/com/fasterxml/jackson/databind/SerializationFeature.java",
+    "license": "Apache-2.0",
+    "contracts": [
+      "Serialize a singleton array as its sole JSON value. Retain other arrays.",
+      "Serialize every array as a JSON array, including singletons."
+    ],
+    "files": [
+      "import com.fasterxml.jackson.databind.ObjectMapper;\nimport com.fasterxml.jackson.databind.SerializationFeature;\n\npublic final class Adapter {\n    public static String transform(String[] x) throws Exception {\n        var mapper = new ObjectMapper();\n        mapper.configure(SerializationFeature.WRITE_SINGLE_ELEM_ARRAYS_UNWRAPPED, true);\n        return mapper.writeValueAsString(x);\n    }\n}\n",
+      "import com.fasterxml.jackson.databind.ObjectMapper;\nimport com.fasterxml.jackson.databind.SerializationFeature;\n\npublic final class Adapter {\n    public static String transform(String[] x) throws Exception {\n        var mapper = new ObjectMapper();\n        mapper.configure(SerializationFeature.WRITE_SINGLE_ELEM_ARRAYS_UNWRAPPED, false);\n        return mapper.writeValueAsString(x);\n    }\n}\n"
+    ],
+    "examples": [
+      {
+        "input": [
+          "a"
+        ],
+        "outputs": [
+          "\"a\"",
+          "[\"a\"]"
+        ]
+      },
+      {
+        "input": [
+          ""
+        ],
+        "outputs": [
+          "\"\"",
+          "[\"\"]"
+        ]
+      },
+      {
+        "input": [
+          null
+        ],
+        "outputs": [
+          "null",
+          "[null]"
+        ]
+      },
+      {
+        "input": [
+          "1"
+        ],
+        "outputs": [
+          "\"1\"",
+          "[\"1\"]"
+        ]
+      },
+      {
+        "input": [
+          "a,b"
+        ],
+        "outputs": [
+          "\"a,b\"",
+          "[\"a,b\"]"
+        ]
+      },
+      {
+        "input": [
+          "a\"b"
+        ],
+        "outputs": [
+          "\"a\\\"b\"",
+          "[\"a\\\"b\"]"
+        ]
+      },
+      {
+        "input": [
+          "\u00e9"
+        ],
+        "outputs": [
+          "\"\u00e9\"",
+          "[\"\u00e9\"]"
+        ]
+      },
+      {
+        "input": [],
+        "outputs": [
+          "[]",
+          "[]"
+        ]
+      },
+      {
+        "input": [
+          "a",
+          "b"
+        ],
+        "outputs": [
+          "[\"a\",\"b\"]",
+          "[\"a\",\"b\"]"
+        ]
+      },
+      {
+        "input": [
+          "x",
+          "x"
+        ],
+        "outputs": [
+          "[\"x\",\"x\"]",
+          "[\"x\",\"x\"]"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "C45",
+    "project": "Jackson",
+    "language": "Java",
+    "version": "2.17.3",
+    "source": "https://raw.githubusercontent.com/FasterXML/jackson-databind/2.17/src/main/java/com/fasterxml/jackson/databind/SerializationFeature.java",
+    "license": "Apache-2.0",
+    "contracts": [
+      "Serialize the date as a JSON number of milliseconds since the Unix epoch.",
+      "Serialize the date as an ISO 8601 JSON string with milliseconds and UTC offset +00:00."
+    ],
+    "files": [
+      "import com.fasterxml.jackson.databind.ObjectMapper;\nimport com.fasterxml.jackson.databind.SerializationFeature;\n\npublic final class Adapter {\n    public static String transform(long x) throws Exception {\n        var mapper = new ObjectMapper();\n        mapper.setTimeZone(java.util.TimeZone.getTimeZone(\"UTC\"));\n        mapper.configure(SerializationFeature.WRITE_DATES_AS_TIMESTAMPS, true);\n        return mapper.writeValueAsString(new java.util.Date(x));\n    }\n}\n",
+      "import com.fasterxml.jackson.databind.ObjectMapper;\nimport com.fasterxml.jackson.databind.SerializationFeature;\n\npublic final class Adapter {\n    public static String transform(long x) throws Exception {\n        var mapper = new ObjectMapper();\n        mapper.setTimeZone(java.util.TimeZone.getTimeZone(\"UTC\"));\n        mapper.configure(SerializationFeature.WRITE_DATES_AS_TIMESTAMPS, false);\n        return mapper.writeValueAsString(new java.util.Date(x));\n    }\n}\n"
+    ],
+    "examples": [
+      {
+        "input": 0,
+        "outputs": [
+          "0",
+          "\"1970-01-01T00:00:00.000+00:00\""
+        ]
+      },
+      {
+        "input": 1,
+        "outputs": [
+          "1",
+          "\"1970-01-01T00:00:00.001+00:00\""
+        ]
+      },
+      {
+        "input": -1,
+        "outputs": [
+          "-1",
+          "\"1969-12-31T23:59:59.999+00:00\""
+        ]
+      },
+      {
+        "input": 999,
+        "outputs": [
+          "999",
+          "\"1970-01-01T00:00:00.999+00:00\""
+        ]
+      },
+      {
+        "input": 1000,
+        "outputs": [
+          "1000",
+          "\"1970-01-01T00:00:01.000+00:00\""
+        ]
+      },
+      {
+        "input": 86400000,
+        "outputs": [
+          "86400000",
+          "\"1970-01-02T00:00:00.000+00:00\""
+        ]
+      },
+      {
+        "input": -86400001,
+        "outputs": [
+          "-86400001",
+          "\"1969-12-30T23:59:59.999+00:00\""
+        ]
+      },
+      {
+        "input": 951827696789,
+        "outputs": [
+          "951827696789",
+          "\"2000-02-29T12:34:56.789+00:00\""
+        ]
+      },
+      {
+        "input": 1709164800123,
+        "outputs": [
+          "1709164800123",
+          "\"2024-02-29T00:00:00.123+00:00\""
+        ]
+      },
+      {
+        "input": 2147483648000,
+        "outputs": [
+          "2147483648000",
+          "\"2038-01-19T03:14:08.000+00:00\""
+        ]
+      }
+    ]
+  },
+  {
+    "id": "C46",
+    "project": "Jackson",
+    "language": "Java",
+    "version": "2.17.3",
+    "source": "https://raw.githubusercontent.com/FasterXML/jackson-databind/2.17/src/main/java/com/fasterxml/jackson/databind/SerializationFeature.java",
+    "license": "Apache-2.0",
+    "contracts": [
+      "Serialize the color as its zero-based enum ordinal in JSON.",
+      "Serialize the color as its declared enum name in JSON."
+    ],
+    "files": [
+      "import com.fasterxml.jackson.databind.ObjectMapper;\nimport com.fasterxml.jackson.databind.SerializationFeature;\n\npublic final class Adapter {\n    enum Color { RED, BLUE, GREEN, CYAN, PINK, GOLD, BLACK, WHITE, GRAY, LIME }\n\n    public static String transform(String x) throws Exception {\n        var mapper = new ObjectMapper();\n        mapper.configure(SerializationFeature.WRITE_ENUMS_USING_INDEX, true);\n        return mapper.writeValueAsString(Color.valueOf(x));\n    }\n}\n",
+      "import com.fasterxml.jackson.databind.ObjectMapper;\nimport com.fasterxml.jackson.databind.SerializationFeature;\n\npublic final class Adapter {\n    enum Color { RED, BLUE, GREEN, CYAN, PINK, GOLD, BLACK, WHITE, GRAY, LIME }\n\n    public static String transform(String x) throws Exception {\n        var mapper = new ObjectMapper();\n        mapper.configure(SerializationFeature.WRITE_ENUMS_USING_INDEX, false);\n        return mapper.writeValueAsString(Color.valueOf(x));\n    }\n}\n"
+    ],
+    "examples": [
+      {
+        "input": "BLUE",
+        "outputs": [
+          "1",
+          "\"BLUE\""
+        ]
+      },
+      {
+        "input": "RED",
+        "outputs": [
+          "0",
+          "\"RED\""
+        ]
+      },
+      {
+        "input": "GREEN",
+        "outputs": [
+          "2",
+          "\"GREEN\""
+        ]
+      },
+      {
+        "input": "CYAN",
+        "outputs": [
+          "3",
+          "\"CYAN\""
+        ]
+      },
+      {
+        "input": "PINK",
+        "outputs": [
+          "4",
+          "\"PINK\""
+        ]
+      },
+      {
+        "input": "GOLD",
+        "outputs": [
+          "5",
+          "\"GOLD\""
+        ]
+      },
+      {
+        "input": "BLACK",
+        "outputs": [
+          "6",
+          "\"BLACK\""
+        ]
+      },
+      {
+        "input": "WHITE",
+        "outputs": [
+          "7",
+          "\"WHITE\""
+        ]
+      },
+      {
+        "input": "GRAY",
+        "outputs": [
+          "8",
+          "\"GRAY\""
+        ]
+      },
+      {
+        "input": "LIME",
+        "outputs": [
+          "9",
+          "\"LIME\""
+        ]
+      }
+    ]
+  },
+  {
+    "id": "C47",
+    "project": "Guava",
+    "language": "Java",
+    "version": "33.4.8-jre",
+    "source": "https://guava.dev/releases/33.4.8-jre/api/docs/com/google/common/base/Splitter.html",
+    "license": "Apache-2.0",
+    "contracts": [
+      "Split on commas and discard empty tokens without trimming.",
+      "Split on commas and retain every token without trimming."
+    ],
+    "files": [
+      "import com.google.common.base.Splitter;\nimport java.util.List;\n\npublic final class Adapter {\n    public static List<String> transform(String x) {\n        return Splitter.on(',').omitEmptyStrings().splitToList(x);\n    }\n}\n",
+      "import com.google.common.base.Splitter;\nimport java.util.List;\n\npublic final class Adapter {\n    public static List<String> transform(String x) {\n        return Splitter.on(',').splitToList(x);\n    }\n}\n"
+    ],
+    "examples": [
+      {
+        "input": "a,,b",
+        "outputs": [
+          [
+            "a",
+            "b"
+          ],
+          [
+            "a",
+            "",
+            "b"
+          ]
+        ]
+      },
+      {
+        "input": "",
+        "outputs": [
+          [],
+          [
+            ""
+          ]
+        ]
+      },
+      {
+        "input": ",",
+        "outputs": [
+          [],
+          [
+            "",
+            ""
+          ]
+        ]
+      },
+      {
+        "input": ",a",
+        "outputs": [
+          [
+            "a"
+          ],
+          [
+            "",
+            "a"
+          ]
+        ]
+      },
+      {
+        "input": "a,",
+        "outputs": [
+          [
+            "a"
+          ],
+          [
+            "a",
+            ""
+          ]
+        ]
+      },
+      {
+        "input": "a,,,b,",
+        "outputs": [
+          [
+            "a",
+            "b"
+          ],
+          [
+            "a",
+            "",
+            "",
+            "b",
+            ""
+          ]
+        ]
+      },
+      {
+        "input": ", ,",
+        "outputs": [
+          [
+            " "
+          ],
+          [
+            "",
+            " ",
+            ""
+          ]
+        ]
+      },
+      {
+        "input": " x ,, y ",
+        "outputs": [
+          [
+            " x ",
+            " y "
+          ],
+          [
+            " x ",
+            "",
+            " y "
+          ]
+        ]
+      },
+      {
+        "input": "one",
+        "outputs": [
+          [
+            "one"
+          ],
+          [
+            "one"
+          ]
+        ]
+      },
+      {
+        "input": "a, b",
+        "outputs": [
+          [
+            "a",
+            " b"
+          ],
+          [
+            "a",
+            " b"
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "id": "C48",
+    "project": "Guava",
+    "language": "Java",
+    "version": "33.4.8-jre",
+    "source": "https://guava.dev/releases/33.4.8-jre/api/docs/com/google/common/base/Splitter.html",
+    "license": "Apache-2.0",
+    "contracts": [
+      "Trim whitespace on both sides of each comma-separated token, retaining empty tokens.",
+      "Keep each comma-separated token exactly as written, retaining empty tokens."
+    ],
+    "files": [
+      "import com.google.common.base.Splitter;\nimport java.util.List;\n\npublic final class Adapter {\n    public static List<String> transform(String x) {\n        return Splitter.on(',').trimResults().splitToList(x);\n    }\n}\n",
+      "import com.google.common.base.Splitter;\nimport java.util.List;\n\npublic final class Adapter {\n    public static List<String> transform(String x) {\n        return Splitter.on(',').splitToList(x);\n    }\n}\n"
+    ],
+    "examples": [
+      {
+        "input": " a , b ",
+        "outputs": [
+          [
+            "a",
+            "b"
+          ],
+          [
+            " a ",
+            " b "
+          ]
+        ]
+      },
+      {
+        "input": " a",
+        "outputs": [
+          [
+            "a"
+          ],
+          [
+            " a"
+          ]
+        ]
+      },
+      {
+        "input": "a ",
+        "outputs": [
+          [
+            "a"
+          ],
+          [
+            "a "
+          ]
+        ]
+      },
+      {
+        "input": " a b ,c",
+        "outputs": [
+          [
+            "a b",
+            "c"
+          ],
+          [
+            " a b ",
+            "c"
+          ]
+        ]
+      },
+      {
+        "input": "  , ",
+        "outputs": [
+          [
+            "",
+            ""
+          ],
+          [
+            "  ",
+            " "
+          ]
+        ]
+      },
+      {
+        "input": "\ta, b\n",
+        "outputs": [
+          [
+            "a",
+            "b"
+          ],
+          [
+            "\ta",
+            " b\n"
+          ]
+        ]
+      },
+      {
+        "input": "\u00a0x\u00a0,y",
+        "outputs": [
+          [
+            "x",
+            "y"
+          ],
+          [
+            "\u00a0x\u00a0",
+            "y"
+          ]
+        ]
+      },
+      {
+        "input": "",
+        "outputs": [
+          [
+            ""
+          ],
+          [
+            ""
+          ]
+        ]
+      },
+      {
+        "input": ",,",
+        "outputs": [
+          [
+            "",
+            "",
+            ""
+          ],
+          [
+            "",
+            "",
+            ""
+          ]
+        ]
+      },
+      {
+        "input": "x,y",
+        "outputs": [
+          [
+            "x",
+            "y"
+          ],
+          [
+            "x",
+            "y"
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "id": "C49",
+    "project": "Guava",
+    "language": "Java",
+    "version": "33.4.8-jre",
+    "source": "https://guava.dev/releases/33.4.8-jre/api/docs/com/google/common/base/Splitter.html",
+    "license": "Apache-2.0",
+    "contracts": [
+      "Split only at the first comma, preserving the full suffix.",
+      "Split at every comma, preserving empty tokens."
+    ],
+    "files": [
+      "import com.google.common.base.Splitter;\nimport java.util.List;\n\npublic final class Adapter {\n    public static List<String> transform(String x) {\n        return Splitter.on(',').limit(2).splitToList(x);\n    }\n}\n",
+      "import com.google.common.base.Splitter;\nimport java.util.List;\n\npublic final class Adapter {\n    public static List<String> transform(String x) {\n        return Splitter.on(',').splitToList(x);\n    }\n}\n"
+    ],
+    "examples": [
+      {
+        "input": "a,b,c,d",
+        "outputs": [
+          [
+            "a",
+            "b,c,d"
+          ],
+          [
+            "a",
+            "b",
+            "c",
+            "d"
+          ]
+        ]
+      },
+      {
+        "input": "a,b,c",
+        "outputs": [
+          [
+            "a",
+            "b,c"
+          ],
+          [
+            "a",
+            "b",
+            "c"
+          ]
+        ]
+      },
+      {
+        "input": ",a,b",
+        "outputs": [
+          [
+            "",
+            "a,b"
+          ],
+          [
+            "",
+            "a",
+            "b"
+          ]
+        ]
+      },
+      {
+        "input": "a,,",
+        "outputs": [
+          [
+            "a",
+            ","
+          ],
+          [
+            "a",
+            "",
+            ""
+          ]
+        ]
+      },
+      {
+        "input": ",,",
+        "outputs": [
+          [
+            "",
+            ","
+          ],
+          [
+            "",
+            "",
+            ""
+          ]
+        ]
+      },
+      {
+        "input": " x , y , z ",
+        "outputs": [
+          [
+            " x ",
+            " y , z "
+          ],
+          [
+            " x ",
+            " y ",
+            " z "
+          ]
+        ]
+      },
+      {
+        "input": "a,b,",
+        "outputs": [
+          [
+            "a",
+            "b,"
+          ],
+          [
+            "a",
+            "b",
+            ""
+          ]
+        ]
+      },
+      {
+        "input": "a,b",
+        "outputs": [
+          [
+            "a",
+            "b"
+          ],
+          [
+            "a",
+            "b"
+          ]
+        ]
+      },
+      {
+        "input": "a",
+        "outputs": [
+          [
+            "a"
+          ],
+          [
+            "a"
+          ]
+        ]
+      },
+      {
+        "input": "",
+        "outputs": [
+          [
+            ""
+          ],
+          [
+            ""
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "id": "C50",
+    "project": "Guava",
+    "language": "Java",
+    "version": "33.4.8-jre",
+    "source": "https://guava.dev/releases/33.4.8-jre/api/docs/com/google/common/base/Splitter.html",
+    "license": "Apache-2.0",
+    "contracts": [
+      "Split ASCII text into two-character chunks and keep a short final chunk.",
+      "Split ASCII text into three-character chunks and keep a short final chunk."
+    ],
+    "files": [
+      "import com.google.common.base.Splitter;\nimport java.util.List;\n\npublic final class Adapter {\n    public static List<String> transform(String x) {\n        return Splitter.fixedLength(2).splitToList(x);\n    }\n}\n",
+      "import com.google.common.base.Splitter;\nimport java.util.List;\n\npublic final class Adapter {\n    public static List<String> transform(String x) {\n        return Splitter.fixedLength(3).splitToList(x);\n    }\n}\n"
+    ],
+    "examples": [
+      {
+        "input": "abcdefg",
+        "outputs": [
+          [
+            "ab",
+            "cd",
+            "ef",
+            "g"
+          ],
+          [
+            "abc",
+            "def",
+            "g"
+          ]
+        ]
+      },
+      {
+        "input": "abc",
+        "outputs": [
+          [
+            "ab",
+            "c"
+          ],
+          [
+            "abc"
+          ]
+        ]
+      },
+      {
+        "input": "abcd",
+        "outputs": [
+          [
+            "ab",
+            "cd"
+          ],
+          [
+            "abc",
+            "d"
+          ]
+        ]
+      },
+      {
+        "input": "abcde",
+        "outputs": [
+          [
+            "ab",
+            "cd",
+            "e"
+          ],
+          [
+            "abc",
+            "de"
+          ]
+        ]
+      },
+      {
+        "input": "abcdef",
+        "outputs": [
+          [
+            "ab",
+            "cd",
+            "ef"
+          ],
+          [
+            "abc",
+            "def"
+          ]
+        ]
+      },
+      {
+        "input": "a b c ",
+        "outputs": [
+          [
+            "a ",
+            "b ",
+            "c "
+          ],
+          [
+            "a b",
+            " c "
+          ]
+        ]
+      },
+      {
+        "input": "a,b,c",
+        "outputs": [
+          [
+            "a,",
+            "b,",
+            "c"
+          ],
+          [
+            "a,b",
+            ",c"
+          ]
+        ]
+      },
+      {
+        "input": "xy",
+        "outputs": [
+          [
+            "xy"
+          ],
+          [
+            "xy"
+          ]
+        ]
+      },
+      {
+        "input": "a",
+        "outputs": [
+          [
+            "a"
+          ],
+          [
+            "a"
+          ]
+        ]
+      },
+      {
+        "input": "",
+        "outputs": [
+          [
+            ""
+          ],
+          [
+            ""
+          ]
+        ]
+      }
+    ]
+  }
+]

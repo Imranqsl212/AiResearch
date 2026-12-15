@@ -1,0 +1,1400 @@
+[
+  {
+    "id": "U01",
+    "project": "Pydantic",
+    "version": "v2.5.3 / v2.6.4",
+    "language": "Python",
+    "source": "https://github.com/pydantic/pydantic/blob/9f58e785a5f1f2c34437f6e9b6adcd5b969e0df4/pydantic/alias_generators.py#L33-L44",
+    "license": "MIT",
+    "contracts": [
+      "In to_snake(camel), keep acronym runs joined to the next word and split digits after any letter. Keep standard camel-case boundaries.",
+      "In to_snake(camel), separate acronyms from a following capitalized word and split digits only after lowercase letters. Keep standard camel-case boundaries."
+    ],
+    "files": [
+      "import re\n\n\ndef to_snake(camel: str) -> str:\n    \"\"\"Convert a PascalCase or camelCase string to snake_case.\n\n    Args:\n        camel: The string to convert.\n\n    Returns:\n        The converted string in snake_case.\n    \"\"\"\n    snake = re.sub(r'([a-zA-Z])([0-9])', lambda m: f'{m.group(1)}_{m.group(2)}', camel)\n    snake = re.sub(r'([a-z0-9])([A-Z])', lambda m: f'{m.group(1)}_{m.group(2)}', snake)\n    return snake.lower()\n",
+      "import re\n\n\ndef to_snake(camel: str) -> str:\n    \"\"\"Convert a PascalCase or camelCase string to snake_case.\n\n    Args:\n        camel: The string to convert.\n\n    Returns:\n        The converted string in snake_case.\n    \"\"\"\n    # Handle the sequence of uppercase letters followed by a lowercase letter\n    snake = re.sub(r'([A-Z]+)([A-Z][a-z])', lambda m: f'{m.group(1)}_{m.group(2)}', camel)\n    # Insert an underscore between a lowercase letter and an uppercase letter\n    snake = re.sub(r'([a-z])([A-Z])', lambda m: f'{m.group(1)}_{m.group(2)}', snake)\n    # Insert an underscore between a digit and an uppercase letter\n    snake = re.sub(r'([0-9])([A-Z])', lambda m: f'{m.group(1)}_{m.group(2)}', snake)\n    # Insert an underscore between a lowercase letter and a digit\n    snake = re.sub(r'([a-z])([0-9])', lambda m: f'{m.group(1)}_{m.group(2)}', snake)\n    return snake.lower()\n"
+    ],
+    "entry": "to_snake",
+    "examples": [
+      {
+        "input": "XMLParser",
+        "outputs": [
+          "xmlparser",
+          "xml_parser"
+        ]
+      },
+      {
+        "input": "RocketAPIClient",
+        "outputs": [
+          "rocket_apiclient",
+          "rocket_api_client"
+        ]
+      },
+      {
+        "input": "PDF2Page",
+        "outputs": [
+          "pdf_2_page",
+          "pdf2_page"
+        ]
+      },
+      {
+        "input": "OSVersion2",
+        "outputs": [
+          "osversion_2",
+          "os_version_2"
+        ]
+      },
+      {
+        "input": "JSON2XMLValue",
+        "outputs": [
+          "json_2_xmlvalue",
+          "json2_xml_value"
+        ]
+      },
+      {
+        "input": "parseXMLDocument",
+        "outputs": [
+          "parse_xmldocument",
+          "parse_xml_document"
+        ]
+      },
+      {
+        "input": "A1B2",
+        "outputs": [
+          "a_1_b_2",
+          "a1_b2"
+        ]
+      },
+      {
+        "input": "Field7Block",
+        "outputs": [
+          "field_7_block",
+          "field_7_block"
+        ]
+      },
+      {
+        "input": "latLon",
+        "outputs": [
+          "lat_lon",
+          "lat_lon"
+        ]
+      },
+      {
+        "input": "userID",
+        "outputs": [
+          "user_id",
+          "user_id"
+        ]
+      },
+      {
+        "input": "plain_text",
+        "outputs": [
+          "plain_text",
+          "plain_text"
+        ]
+      },
+      {
+        "input": "ABC",
+        "outputs": [
+          "abc",
+          "abc"
+        ]
+      },
+      {
+        "input": "",
+        "outputs": [
+          "",
+          ""
+        ]
+      }
+    ]
+  },
+  {
+    "id": "U02",
+    "project": "Click",
+    "version": "7.1.2 / 8.0.4",
+    "language": "Python",
+    "source": "https://github.com/pallets/click/blob/1784558ed7c75c65764d2a434bd9cbb206ca939d/src/click/utils.py#L58-L80",
+    "license": "BSD-3-Clause",
+    "contracts": [
+      "In make_default_short_help(help), scan all paragraphs to the first period-ending word. Fit whole words within 45 characters before adding any ellipsis.",
+      "In make_default_short_help(help), use only the first paragraph, drop a leading backspace marker and stop at a period-ending word. Fit whole words plus any ellipsis within 45 characters."
+    ],
+    "files": [
+      "def make_default_short_help(help, max_length=45):\n    \"\"\"Return a condensed version of help string.\"\"\"\n    words = help.split()\n    total_length = 0\n    result = []\n    done = False\n\n    for word in words:\n        if word[-1:] == \".\":\n            done = True\n        new_length = 1 + len(word) if result else len(word)\n        if total_length + new_length > max_length:\n            result.append(\"...\")\n            done = True\n        else:\n            if result:\n                result.append(\" \")\n            result.append(word)\n        if done:\n            break\n        total_length += new_length\n\n    return \"\".join(result)\n",
+      "def make_default_short_help(help: str, max_length: int = 45) -> str:\n    \"\"\"Returns a condensed version of help string.\"\"\"\n    # Consider only the first paragraph.\n    paragraph_end = help.find(\"\\n\\n\")\n\n    if paragraph_end != -1:\n        help = help[:paragraph_end]\n\n    # Collapse newlines, tabs, and spaces.\n    words = help.split()\n\n    if not words:\n        return \"\"\n\n    # The first paragraph started with a \"no rewrap\" marker, ignore it.\n    if words[0] == \"\\b\":\n        words = words[1:]\n\n    total_length = 0\n    last_index = len(words) - 1\n\n    for i, word in enumerate(words):\n        total_length += len(word) + (i > 0)\n\n        if total_length > max_length:  # too long, truncate\n            break\n\n        if word[-1] == \".\":  # sentence end, truncate without \"...\"\n            return \" \".join(words[: i + 1])\n\n        if total_length == max_length and i != last_index:\n            break  # not at sentence end, truncate with \"...\"\n    else:\n        return \" \".join(words)  # no truncation needed\n\n    # Account for the length of the suffix.\n    total_length += len(\"...\")\n\n    # remove words until the length is short enough\n    while i > 0:\n        total_length -= len(words[i]) + (i > 0)\n\n        if total_length <= max_length:\n            break\n\n        i -= 1\n\n    return \" \".join(words[:i]) + \"...\"\n"
+    ],
+    "entry": "make_default_short_help",
+    "examples": [
+      {
+        "input": "Build maps\n\nInclude a legend.",
+        "outputs": [
+          "Build maps Include a legend.",
+          "Build maps"
+        ]
+      },
+      {
+        "input": "First line\nwraps\n\nThen details",
+        "outputs": [
+          "First line wraps Then details",
+          "First line wraps"
+        ]
+      },
+      {
+        "input": "Open file. More steps here.",
+        "outputs": [
+          "Open file.",
+          "Open file."
+        ]
+      },
+      {
+        "input": "  Paint\t green\nand blue ",
+        "outputs": [
+          "Paint green and blue",
+          "Paint green and blue"
+        ]
+      },
+      {
+        "input": "one\n\n\nfour",
+        "outputs": [
+          "one four",
+          "one"
+        ]
+      },
+      {
+        "input": "\b\nKeep spacing",
+        "outputs": [
+          "\b Keep spacing",
+          "Keep spacing"
+        ]
+      },
+      {
+        "input": "Build palettes with custom background colors for export",
+        "outputs": [
+          "Build palettes with custom background colors...",
+          "Build palettes with custom background..."
+        ]
+      },
+      {
+        "input": "Make a detailed chart for each separate group today",
+        "outputs": [
+          "Make a detailed chart for each separate group...",
+          "Make a detailed chart for each separate..."
+        ]
+      },
+      {
+        "input": "Turn the table into a bar chart with labels for each row",
+        "outputs": [
+          "Turn the table into a bar chart with labels...",
+          "Turn the table into a bar chart with..."
+        ]
+      },
+      {
+        "input": "Make a detailed chart for each separate group",
+        "outputs": [
+          "Make a detailed chart for each separate group",
+          "Make a detailed chart for each separate group"
+        ]
+      },
+      {
+        "input": "Version 1.2 is ready. Learn more",
+        "outputs": [
+          "Version 1.2 is ready.",
+          "Version 1.2 is ready."
+        ]
+      },
+      {
+        "input": "\n\nOnly a second paragraph",
+        "outputs": [
+          "Only a second paragraph",
+          ""
+        ]
+      },
+      {
+        "input": "",
+        "outputs": [
+          "",
+          ""
+        ]
+      }
+    ]
+  },
+  {
+    "id": "U03",
+    "project": "inflection",
+    "version": "0.5.1",
+    "language": "Python",
+    "source": "https://github.com/jpvanhal/inflection/blob/b00d4d348b32ef5823221b20ee4cbd1d2d924462/inflection/__init__.py#L144-L168",
+    "license": "MIT",
+    "contracts": [
+      "Have camelize(string) capitalize the first letter and letters after underscores by default. Preserve the explicit casing option.",
+      "Have camelize(string) lowercase the first letter and capitalize letters after underscores by default. Preserve the explicit casing option."
+    ],
+    "files": [
+      "import re\n\n\ndef camelize(string: str, uppercase_first_letter: bool = True) -> str:\n    \"\"\"\n    Convert strings to CamelCase.\n\n    Examples::\n\n        >>> camelize(\"device_type\")\n        'DeviceType'\n        >>> camelize(\"device_type\", False)\n        'deviceType'\n\n    :func:`camelize` can be thought of as a inverse of :func:`underscore`,\n    although there are some cases where that does not hold::\n\n        >>> camelize(underscore(\"IOError\"))\n        'IoError'\n\n    :param uppercase_first_letter: if set to `True` :func:`camelize` converts\n        strings to UpperCamelCase. If set to `False` :func:`camelize` produces\n        lowerCamelCase. Defaults to `True`.\n    \"\"\"\n    if uppercase_first_letter:\n        return re.sub(r\"(?:^|_)(.)\", lambda m: m.group(1).upper(), string)\n    else:\n        return string[0].lower() + camelize(string)[1:]\n",
+      "import re\n\n\ndef camelize(string: str, uppercase_first_letter: bool = False) -> str:\n    \"\"\"\n    Convert strings to CamelCase.\n\n    Examples::\n\n        >>> camelize(\"device_type\", True)\n        'DeviceType'\n        >>> camelize(\"device_type\", False)\n        'deviceType'\n\n    :func:`camelize` can be thought of as a inverse of :func:`underscore`,\n    although there are some cases where that does not hold::\n\n        >>> camelize(underscore(\"IOError\"), True)\n        'IoError'\n\n    :param uppercase_first_letter: if set to `True` :func:`camelize` converts\n        strings to UpperCamelCase. If set to `False` :func:`camelize` produces\n        lowerCamelCase. Defaults to `False`.\n    \"\"\"\n    if uppercase_first_letter:\n        return re.sub(r\"(?:^|_)(.)\", lambda m: m.group(1).upper(), string)\n    else:\n        return string[0].lower() + camelize(string, True)[1:]\n"
+    ],
+    "entry": "camelize",
+    "examples": [
+      {
+        "input": "market_rate",
+        "outputs": [
+          "MarketRate",
+          "marketRate"
+        ]
+      },
+      {
+        "input": "daily_low_value",
+        "outputs": [
+          "DailyLowValue",
+          "dailyLowValue"
+        ]
+      },
+      {
+        "input": "Area_code",
+        "outputs": [
+          "AreaCode",
+          "areaCode"
+        ]
+      },
+      {
+        "input": "x",
+        "outputs": [
+          "X",
+          "x"
+        ]
+      },
+      {
+        "input": "GPS_point",
+        "outputs": [
+          "GPSPoint",
+          "gPSPoint"
+        ]
+      },
+      {
+        "input": "coffee_Table",
+        "outputs": [
+          "CoffeeTable",
+          "coffeeTable"
+        ]
+      },
+      {
+        "input": "foo_bar2",
+        "outputs": [
+          "FooBar2",
+          "fooBar2"
+        ]
+      },
+      {
+        "input": "echo",
+        "outputs": [
+          "Echo",
+          "echo"
+        ]
+      },
+      {
+        "input": "alreadyMixed_case",
+        "outputs": [
+          "AlreadyMixedCase",
+          "alreadyMixedCase"
+        ]
+      },
+      {
+        "input": "a_b_c",
+        "outputs": [
+          "ABC",
+          "aBC"
+        ]
+      },
+      {
+        "input": "2_fast",
+        "outputs": [
+          "2Fast",
+          "2Fast"
+        ]
+      },
+      {
+        "input": "2025_report",
+        "outputs": [
+          "2025Report",
+          "2025Report"
+        ]
+      },
+      {
+        "input": "8",
+        "outputs": [
+          "8",
+          "8"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "U04",
+    "project": "more-itertools",
+    "version": "v10.5.0",
+    "language": "Python",
+    "source": "https://github.com/more-itertools/more-itertools/blob/4998a257373f36e91edef7324572ed8df10f39d1/more_itertools/more.py#L3804-L3832",
+    "license": "MIT",
+    "contracts": [
+      "Let is_sorted(iterable) accept adjacent equal values in ascending order by default. Keep the explicit ordering options.",
+      "Let is_sorted(iterable) require strictly increasing values by default. Keep the explicit ordering options."
+    ],
+    "files": [
+      "from itertools import tee\nfrom operator import le, lt\n\n\ndef is_sorted(iterable, key=None, reverse=False, strict=False):\n    \"\"\"Returns ``True`` if the items of iterable are in sorted order, and\n    ``False`` otherwise. *key* and *reverse* have the same meaning that they do\n    in the built-in :func:`sorted` function.\n\n    >>> is_sorted(['1', '2', '3', '4', '5'], key=int)\n    True\n    >>> is_sorted([5, 4, 3, 1, 2], reverse=True)\n    False\n\n    If *strict*, tests for strict sorting, that is, returns ``False`` if equal\n    elements are found:\n\n    >>> is_sorted([1, 2, 2])\n    True\n    >>> is_sorted([1, 2, 2], strict=True)\n    False\n\n    The function returns ``False`` after encountering the first out-of-order\n    item, which means it may produce results that differ from the built-in\n    :func:`sorted` function for objects with unusual comparison dynamics.\n    If there are no out-of-order items, the iterable is exhausted.\n    \"\"\"\n    compare = le if strict else lt\n    it = iterable if (key is None) else map(key, iterable)\n    it_1, it_2 = tee(it)\n    next(it_2 if reverse else it_1, None)\n\n    return not any(map(compare, it_1, it_2))\n",
+      "from itertools import tee\nfrom operator import le, lt\n\n\ndef is_sorted(iterable, key=None, reverse=False, strict=True):\n    \"\"\"Returns ``True`` if the items of iterable are in sorted order, and\n    ``False`` otherwise. *key* and *reverse* have the same meaning that they do\n    in the built-in :func:`sorted` function.\n\n    >>> is_sorted(['1', '2', '3', '4', '5'], key=int)\n    True\n    >>> is_sorted([5, 4, 3, 1, 2], reverse=True)\n    False\n\n    If *strict*, tests for strict sorting, that is, returns ``False`` if equal\n    elements are found:\n\n    >>> is_sorted([1, 2, 2], strict=False)\n    True\n    >>> is_sorted([1, 2, 2], strict=True)\n    False\n\n    The function returns ``False`` after encountering the first out-of-order\n    item, which means it may produce results that differ from the built-in\n    :func:`sorted` function for objects with unusual comparison dynamics.\n    If there are no out-of-order items, the iterable is exhausted.\n    \"\"\"\n    compare = le if strict else lt\n    it = iterable if (key is None) else map(key, iterable)\n    it_1, it_2 = tee(it)\n    next(it_2 if reverse else it_1, None)\n\n    return not any(map(compare, it_1, it_2))\n"
+    ],
+    "entry": "is_sorted",
+    "examples": [
+      {
+        "input": [
+          3,
+          5,
+          5,
+          7
+        ],
+        "outputs": [
+          true,
+          false
+        ]
+      },
+      {
+        "input": [
+          0,
+          0
+        ],
+        "outputs": [
+          true,
+          false
+        ]
+      },
+      {
+        "input": [
+          -5,
+          -5,
+          2
+        ],
+        "outputs": [
+          true,
+          false
+        ]
+      },
+      {
+        "input": [
+          -4,
+          -1,
+          0,
+          0
+        ],
+        "outputs": [
+          true,
+          false
+        ]
+      },
+      {
+        "input": [
+          "a",
+          "a",
+          "a"
+        ],
+        "outputs": [
+          true,
+          false
+        ]
+      },
+      {
+        "input": [
+          "apple",
+          "pear",
+          "pear"
+        ],
+        "outputs": [
+          true,
+          false
+        ]
+      },
+      {
+        "input": [],
+        "outputs": [
+          true,
+          true
+        ]
+      },
+      {
+        "input": [
+          7
+        ],
+        "outputs": [
+          true,
+          true
+        ]
+      },
+      {
+        "input": [
+          9,
+          7,
+          2
+        ],
+        "outputs": [
+          false,
+          false
+        ]
+      },
+      {
+        "input": [
+          2,
+          2,
+          1
+        ],
+        "outputs": [
+          false,
+          false
+        ]
+      },
+      {
+        "input": [
+          1,
+          4,
+          3,
+          7
+        ],
+        "outputs": [
+          false,
+          false
+        ]
+      },
+      {
+        "input": [
+          -3,
+          -2,
+          0,
+          4
+        ],
+        "outputs": [
+          true,
+          true
+        ]
+      },
+      {
+        "input": [
+          "Blue",
+          "Red",
+          "Yellow"
+        ],
+        "outputs": [
+          true,
+          true
+        ]
+      }
+    ]
+  },
+  {
+    "id": "U05",
+    "project": "Python-Markdown",
+    "version": "3.7",
+    "language": "Python",
+    "source": "https://github.com/Python-Markdown/markdown/blob/da03cd646d00a77786ae1e0bc79b01a5539852bc/markdown/util.py#L138-L154",
+    "license": "BSD-3-Clause",
+    "contracts": [
+      "Have parseBoolValue(value) interpret null and the case-insensitive token \"none\" as false by default. Preserve the other Boolean spellings.",
+      "Have parseBoolValue(value) preserve null and map the case-insensitive token \"none\" to null by default. Preserve the other Boolean spellings."
+    ],
+    "files": [
+      "def parseBoolValue(value: str | None, fail_on_errors: bool = True, preserve_none: bool = False) -> bool | None:\n    \"\"\"Parses a string representing a boolean value. If parsing was successful,\n       returns `True` or `False`. If `preserve_none=True`, returns `True`, `False`,\n       or `None`. If parsing was not successful, raises `ValueError`, or, if\n       `fail_on_errors=False`, returns `None`.\"\"\"\n    if not isinstance(value, str):\n        if preserve_none and value is None:\n            return value\n        return bool(value)\n    elif preserve_none and value.lower() == 'none':\n        return None\n    elif value.lower() in ('true', 'yes', 'y', 'on', '1'):\n        return True\n    elif value.lower() in ('false', 'no', 'n', 'off', '0', 'none'):\n        return False\n    elif fail_on_errors:\n        raise ValueError('Cannot parse bool value: %r' % value)\n",
+      "def parseBoolValue(value: str | None, fail_on_errors: bool = True, preserve_none: bool = True) -> bool | None:\n    \"\"\"Parses a string representing a boolean value. If parsing was successful,\n       returns `True` or `False`. If `preserve_none=True`, returns `True`, `False`,\n       or `None`. If parsing was not successful, raises `ValueError`, or, if\n       `fail_on_errors=False`, returns `None`.\"\"\"\n    if not isinstance(value, str):\n        if preserve_none and value is None:\n            return value\n        return bool(value)\n    elif preserve_none and value.lower() == 'none':\n        return None\n    elif value.lower() in ('true', 'yes', 'y', 'on', '1'):\n        return True\n    elif value.lower() in ('false', 'no', 'n', 'off', '0', 'none'):\n        return False\n    elif fail_on_errors:\n        raise ValueError('Cannot parse bool value: %r' % value)\n"
+    ],
+    "entry": "parseBoolValue",
+    "examples": [
+      {
+        "input": "None",
+        "outputs": [
+          false,
+          null
+        ]
+      },
+      {
+        "input": null,
+        "outputs": [
+          false,
+          null
+        ]
+      },
+      {
+        "input": "NONE",
+        "outputs": [
+          false,
+          null
+        ]
+      },
+      {
+        "input": "none",
+        "outputs": [
+          false,
+          null
+        ]
+      },
+      {
+        "input": "nOnE",
+        "outputs": [
+          false,
+          null
+        ]
+      },
+      {
+        "input": "false",
+        "outputs": [
+          false,
+          false
+        ]
+      },
+      {
+        "input": "YES",
+        "outputs": [
+          true,
+          true
+        ]
+      },
+      {
+        "input": "n",
+        "outputs": [
+          false,
+          false
+        ]
+      },
+      {
+        "input": "0",
+        "outputs": [
+          false,
+          false
+        ]
+      },
+      {
+        "input": "1",
+        "outputs": [
+          true,
+          true
+        ]
+      },
+      {
+        "input": "OFF",
+        "outputs": [
+          false,
+          false
+        ]
+      },
+      {
+        "input": "TrUe",
+        "outputs": [
+          true,
+          true
+        ]
+      },
+      {
+        "input": "On",
+        "outputs": [
+          true,
+          true
+        ]
+      }
+    ]
+  },
+  {
+    "id": "U06",
+    "project": "Jinja",
+    "version": "3.1.4",
+    "language": "Python",
+    "source": "https://github.com/pallets/jinja/blob/dd4a8b5466d8790540c181590b14db4d4d889d57/src/jinja2/filters.py#L972-L991",
+    "license": "BSD-3-Clause",
+    "contracts": [
+      "Make do_int(value) read integer strings as decimal by default. Preserve the float fallback, non-string conversion and explicit base.",
+      "Make do_int(value) read integer strings as hexadecimal by default. Preserve the float fallback, non-string conversion and explicit base."
+    ],
+    "files": [
+      "import typing as t\n\n\ndef do_int(value: t.Any, default: int = 0, base: int = 10) -> int:\n    \"\"\"Convert the value into an integer. If the\n    conversion doesn't work it will return ``0``. You can\n    override this default using the first parameter. You\n    can also override the default base (10) in the second\n    parameter, which handles input with prefixes such as\n    0b, 0o and 0x for bases 2, 8 and 16 respectively.\n    The base is ignored for decimal numbers and non-string values.\n    \"\"\"\n    try:\n        if isinstance(value, str):\n            return int(value, base)\n\n        return int(value)\n    except (TypeError, ValueError):\n        # this quirk is necessary so that \"42.23\"|int gives 42.\n        try:\n            return int(float(value))\n        except (TypeError, ValueError):\n            return default\n",
+      "import typing as t\n\n\ndef do_int(value: t.Any, default: int = 0, base: int = 16) -> int:\n    \"\"\"Convert the value into an integer. If the\n    conversion doesn't work it will return ``0``. You can\n    override this default using the first parameter. You\n    can also override the default base (16) in the second\n    parameter, which handles input with prefixes such as\n    0b, 0o and 0x for bases 2, 8 and 16 respectively.\n    The base is ignored for decimal numbers and non-string values.\n    \"\"\"\n    try:\n        if isinstance(value, str):\n            return int(value, base)\n\n        return int(value)\n    except (TypeError, ValueError):\n        # this quirk is necessary so that \"42.23\"|int gives 42.\n        try:\n            return int(float(value))\n        except (TypeError, ValueError):\n            return default\n"
+    ],
+    "entry": "do_int",
+    "examples": [
+      {
+        "input": "20",
+        "outputs": [
+          20,
+          32
+        ]
+      },
+      {
+        "input": "0x2A",
+        "outputs": [
+          0,
+          42
+        ]
+      },
+      {
+        "input": "ff",
+        "outputs": [
+          0,
+          255
+        ]
+      },
+      {
+        "input": "-10",
+        "outputs": [
+          -10,
+          -16
+        ]
+      },
+      {
+        "input": "  12  ",
+        "outputs": [
+          12,
+          18
+        ]
+      },
+      {
+        "input": "+A",
+        "outputs": [
+          0,
+          10
+        ]
+      },
+      {
+        "input": "1e2",
+        "outputs": [
+          100,
+          482
+        ]
+      },
+      {
+        "input": "-12.25",
+        "outputs": [
+          -12,
+          -12
+        ]
+      },
+      {
+        "input": "5",
+        "outputs": [
+          5,
+          5
+        ]
+      },
+      {
+        "input": "not a number",
+        "outputs": [
+          0,
+          0
+        ]
+      },
+      {
+        "input": 42,
+        "outputs": [
+          42,
+          42
+        ]
+      },
+      {
+        "input": 19.8,
+        "outputs": [
+          19,
+          19
+        ]
+      },
+      {
+        "input": "",
+        "outputs": [
+          0,
+          0
+        ]
+      }
+    ]
+  },
+  {
+    "id": "U07",
+    "project": "TextBlob",
+    "version": "0.18.0.post0",
+    "language": "Python",
+    "source": "https://github.com/sloria/TextBlob/blob/146eed9dd59f948392770bd573ef705e5141114c/src/textblob/utils.py#L7-L17",
+    "license": "MIT",
+    "contracts": [
+      "After trimming outer whitespace, make strip_punc(s) remove ASCII punctuation from the ends only by default. Keep the explicit option.",
+      "After trimming outer whitespace, make strip_punc(s) remove ASCII punctuation everywhere by default. Keep the explicit option."
+    ],
+    "files": [
+      "import re\nimport string\n\nPUNCTUATION_REGEX = re.compile(f\"[{re.escape(string.punctuation)}]\")\n\n\ndef strip_punc(s, all=False):\n    \"\"\"Removes punctuation from a string.\n\n    :param s: The string.\n    :param all: Remove all punctuation. If False, only removes punctuation from\n        the ends of the string.\n    \"\"\"\n    if all:\n        return PUNCTUATION_REGEX.sub(\"\", s.strip())\n    else:\n        return s.strip().strip(string.punctuation)\n",
+      "import re\nimport string\n\nPUNCTUATION_REGEX = re.compile(f\"[{re.escape(string.punctuation)}]\")\n\n\ndef strip_punc(s, all=True):\n    \"\"\"Removes punctuation from a string.\n\n    :param s: The string.\n    :param all: Remove all punctuation. If False, only removes punctuation from\n        the ends of the string.\n    \"\"\"\n    if all:\n        return PUNCTUATION_REGEX.sub(\"\", s.strip())\n    else:\n        return s.strip().strip(string.punctuation)\n"
+    ],
+    "entry": "strip_punc",
+    "examples": [
+      {
+        "input": "  [rock-and-roll!]  ",
+        "outputs": [
+          "rock-and-roll",
+          "rockandroll"
+        ]
+      },
+      {
+        "input": "...it's...",
+        "outputs": [
+          "it's",
+          "its"
+        ]
+      },
+      {
+        "input": " red, blue! ",
+        "outputs": [
+          "red, blue",
+          "red blue"
+        ]
+      },
+      {
+        "input": "word_2.sfx",
+        "outputs": [
+          "word_2.sfx",
+          "word2sfx"
+        ]
+      },
+      {
+        "input": "“hi!”",
+        "outputs": [
+          "“hi!”",
+          "“hi”"
+        ]
+      },
+      {
+        "input": "A+B=C",
+        "outputs": [
+          "A+B=C",
+          "ABC"
+        ]
+      },
+      {
+        "input": "x/y:z",
+        "outputs": [
+          "x/y:z",
+          "xyz"
+        ]
+      },
+      {
+        "input": "  ( two words )  ",
+        "outputs": [
+          " two words ",
+          " two words "
+        ]
+      },
+      {
+        "input": "...only...",
+        "outputs": [
+          "only",
+          "only"
+        ]
+      },
+      {
+        "input": "?!!",
+        "outputs": [
+          "",
+          ""
+        ]
+      },
+      {
+        "input": "  plain words\t",
+        "outputs": [
+          "plain words",
+          "plain words"
+        ]
+      },
+      {
+        "input": "a—b",
+        "outputs": [
+          "a—b",
+          "a—b"
+        ]
+      },
+      {
+        "input": "",
+        "outputs": [
+          "",
+          ""
+        ]
+      }
+    ]
+  },
+  {
+    "id": "U08",
+    "project": "colour",
+    "version": "0.1.5",
+    "language": "Python",
+    "source": "https://github.com/vaab/colour/blob/11f138eb7841d2045160b378a2eec0c2321144c0/colour.py#L495-L530",
+    "license": "BSD-2-Clause",
+    "contracts": [
+      "Have rgb2hex(rgb) use three lowercase hex digits when each channel has identical hex digits, otherwise six. Keep the # prefix, rounding and explicit option.",
+      "Have rgb2hex(rgb) always use six lowercase hex digits by default. Keep the # prefix, rounding and explicit option."
+    ],
+    "files": [
+      "FLOAT_ERROR = 0.0000005\n\n\ndef rgb2hex(rgb, force_long=False):\n    \"\"\"Transform RGB tuple to hex RGB representation\n\n    :param rgb: RGB 3-uple of float between 0 and 1\n    :rtype: 3 hex char or 6 hex char string representation\n\n    Usage\n    -----\n\n    >>> from colour import rgb2hex\n\n    >>> rgb2hex((0.0,1.0,0.0))\n    '#0f0'\n\n    Rounding try to be as natural as possible:\n\n    >>> rgb2hex((0.0,0.999999,1.0))\n    '#0ff'\n\n    And if not possible, the 6 hex char representation is used:\n\n    >>> rgb2hex((0.23,1.0,1.0))\n    '#3bffff'\n\n    >>> rgb2hex((0.0,0.999999,1.0), force_long=True)\n    '#00ffff'\n\n    \"\"\"\n\n    hx = ''.join([\"%02x\" % int(c * 255 + 0.5 - FLOAT_ERROR)\n                  for c in rgb])\n\n    if not force_long and hx[0::2] == hx[1::2]:\n        hx = ''.join(hx[0::2])\n\n    return \"#%s\" % hx\n",
+      "FLOAT_ERROR = 0.0000005\n\n\ndef rgb2hex(rgb, force_long=True):\n    \"\"\"Transform RGB tuple to hex RGB representation\n\n    :param rgb: RGB 3-uple of float between 0 and 1\n    :rtype: 3 hex char or 6 hex char string representation\n\n    Usage\n    -----\n\n    >>> from colour import rgb2hex\n\n    >>> rgb2hex((0.0,1.0,0.0), force_long=False)\n    '#0f0'\n\n    Rounding try to be as natural as possible:\n\n    >>> rgb2hex((0.0,0.999999,1.0), force_long=False)\n    '#0ff'\n\n    And if not possible, the 6 hex char representation is used:\n\n    >>> rgb2hex((0.23,1.0,1.0))\n    '#3bffff'\n\n    >>> rgb2hex((0.0,0.999999,1.0), force_long=True)\n    '#00ffff'\n\n    \"\"\"\n\n    hx = ''.join([\"%02x\" % int(c * 255 + 0.5 - FLOAT_ERROR)\n                  for c in rgb])\n\n    if not force_long and hx[0::2] == hx[1::2]:\n        hx = ''.join(hx[0::2])\n\n    return \"#%s\" % hx\n"
+    ],
+    "entry": "rgb2hex",
+    "examples": [
+      {
+        "input": [
+          1,
+          0.2,
+          0
+        ],
+        "outputs": [
+          "#f30",
+          "#ff3300"
+        ]
+      },
+      {
+        "input": [
+          0,
+          0,
+          0
+        ],
+        "outputs": [
+          "#000",
+          "#000000"
+        ]
+      },
+      {
+        "input": [
+          1,
+          1,
+          1
+        ],
+        "outputs": [
+          "#fff",
+          "#ffffff"
+        ]
+      },
+      {
+        "input": [
+          0.2,
+          0.4,
+          0.6
+        ],
+        "outputs": [
+          "#369",
+          "#336699"
+        ]
+      },
+      {
+        "input": [
+          0.8,
+          1,
+          0
+        ],
+        "outputs": [
+          "#cf0",
+          "#ccff00"
+        ]
+      },
+      {
+        "input": [
+          0.333333333,
+          0.666666667,
+          1
+        ],
+        "outputs": [
+          "#5af",
+          "#55aaff"
+        ]
+      },
+      {
+        "input": [
+          0.999999,
+          0,
+          1
+        ],
+        "outputs": [
+          "#f0f",
+          "#ff00ff"
+        ]
+      },
+      {
+        "input": [
+          0.5,
+          0.5,
+          0.5
+        ],
+        "outputs": [
+          "#7f7f7f",
+          "#7f7f7f"
+        ]
+      },
+      {
+        "input": [
+          0.23,
+          1,
+          1
+        ],
+        "outputs": [
+          "#3bffff",
+          "#3bffff"
+        ]
+      },
+      {
+        "input": [
+          0,
+          0.25,
+          0.75
+        ],
+        "outputs": [
+          "#0040bf",
+          "#0040bf"
+        ]
+      },
+      {
+        "input": [
+          0.1,
+          0.2,
+          0.3
+        ],
+        "outputs": [
+          "#19334c",
+          "#19334c"
+        ]
+      },
+      {
+        "input": [
+          1,
+          0.7,
+          0
+        ],
+        "outputs": [
+          "#ffb200",
+          "#ffb200"
+        ]
+      },
+      {
+        "input": [
+          0,
+          0.501,
+          0
+        ],
+        "outputs": [
+          "#008000",
+          "#008000"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "U09",
+    "project": "python-slugify",
+    "version": "v8.0.4",
+    "language": "Python",
+    "source": "https://github.com/un33k/python-slugify/blob/f85f9488520148d5f6899b5639199882b605e30a/slugify/slugify.py#L27-L72",
+    "license": "MIT",
+    "contracts": [
+      "Make smart_truncate(string, max_length) take a character prefix by default, stripping outer spaces. Keep zero as unlimited and preserve explicit options.",
+      "Make smart_truncate(string, max_length) fit whole words by default, skipping words that do not fit. Fall back to a prefix if none fit. Keep zero as unlimited and preserve explicit options."
+    ],
+    "files": [
+      "def smart_truncate(\n    string: str,\n    max_length: int = 0,\n    word_boundary: bool = False,\n    separator: str = \" \",\n    save_order: bool = False,\n) -> str:\n    \"\"\"\n    Truncate a string.\n    :param string (str): string for modification\n    :param max_length (int): output string length\n    :param word_boundary (bool):\n    :param save_order (bool): if True then word order of output string is like input string\n    :param separator (str): separator between words\n    :return:\n    \"\"\"\n\n    string = string.strip(separator)\n\n    if not max_length:\n        return string\n\n    if len(string) < max_length:\n        return string\n\n    if not word_boundary:\n        return string[:max_length].strip(separator)\n\n    if separator not in string:\n        return string[:max_length]\n\n    truncated = ''\n    for word in string.split(separator):\n        if word:\n            next_len = len(truncated) + len(word)\n            if next_len < max_length:\n                truncated += '{}{}'.format(word, separator)\n            elif next_len == max_length:\n                truncated += '{}'.format(word)\n                break\n            else:\n                if save_order:\n                    break\n    if not truncated:  # pragma: no cover\n        truncated = string[:max_length]\n    return truncated.strip(separator)\n",
+      "def smart_truncate(\n    string: str,\n    max_length: int = 0,\n    word_boundary: bool = True,\n    separator: str = \" \",\n    save_order: bool = False,\n) -> str:\n    \"\"\"\n    Truncate a string.\n    :param string (str): string for modification\n    :param max_length (int): output string length\n    :param word_boundary (bool):\n    :param save_order (bool): if True then word order of output string is like input string\n    :param separator (str): separator between words\n    :return:\n    \"\"\"\n\n    string = string.strip(separator)\n\n    if not max_length:\n        return string\n\n    if len(string) < max_length:\n        return string\n\n    if not word_boundary:\n        return string[:max_length].strip(separator)\n\n    if separator not in string:\n        return string[:max_length]\n\n    truncated = ''\n    for word in string.split(separator):\n        if word:\n            next_len = len(truncated) + len(word)\n            if next_len < max_length:\n                truncated += '{}{}'.format(word, separator)\n            elif next_len == max_length:\n                truncated += '{}'.format(word)\n                break\n            else:\n                if save_order:\n                    break\n    if not truncated:  # pragma: no cover\n        truncated = string[:max_length]\n    return truncated.strip(separator)\n"
+    ],
+    "entry": "smart_truncate",
+    "examples": [
+      {
+        "input": [
+          "blue planet",
+          7
+        ],
+        "outputs": [
+          "blue pl",
+          "blue"
+        ]
+      },
+      {
+        "input": [
+          "one elephant ox",
+          6
+        ],
+        "outputs": [
+          "one el",
+          "one ox"
+        ]
+      },
+      {
+        "input": [
+          "red berries and cream",
+          8
+        ],
+        "outputs": [
+          "red berr",
+          "red and"
+        ]
+      },
+      {
+        "input": [
+          "small bird song",
+          8
+        ],
+        "outputs": [
+          "small bi",
+          "small"
+        ]
+      },
+      {
+        "input": [
+          "apple pear pie",
+          9
+        ],
+        "outputs": [
+          "apple pea",
+          "apple pie"
+        ]
+      },
+      {
+        "input": [
+          "  pear tree  ",
+          7
+        ],
+        "outputs": [
+          "pear tr",
+          "pear"
+        ]
+      },
+      {
+        "input": [
+          "encyclopedia map",
+          3
+        ],
+        "outputs": [
+          "enc",
+          "map"
+        ]
+      },
+      {
+        "input": [
+          "encyclopedia atlas",
+          3
+        ],
+        "outputs": [
+          "enc",
+          "enc"
+        ]
+      },
+      {
+        "input": [
+          "cinnamon",
+          5
+        ],
+        "outputs": [
+          "cinna",
+          "cinna"
+        ]
+      },
+      {
+        "input": [
+          "sun sea",
+          3
+        ],
+        "outputs": [
+          "sun",
+          "sun"
+        ]
+      },
+      {
+        "input": [
+          "  one two  ",
+          0
+        ],
+        "outputs": [
+          "one two",
+          "one two"
+        ]
+      },
+      {
+        "input": [
+          "moon star",
+          15
+        ],
+        "outputs": [
+          "moon star",
+          "moon star"
+        ]
+      },
+      {
+        "input": [
+          "",
+          4
+        ],
+        "outputs": [
+          "",
+          ""
+        ]
+      }
+    ],
+    "unpack": true
+  },
+  {
+    "id": "U10",
+    "project": "boltons",
+    "version": "24.0.0",
+    "language": "Python",
+    "source": "https://github.com/mahmoud/boltons/blob/992a58c1036fcf4d52cbf3313b6217b7c07b11d9/boltons/iterutils.py#L826-L886",
+    "license": "BSD-3-Clause",
+    "contracts": [
+      "Have redundant(src) report one value per repeated item by default, in order of first repetition. Keep explicit grouping available.",
+      "Have redundant(src) report a list of all occurrences for each repeated item by default, in order of first repetition. Keep explicit ungrouped output available."
+    ],
+    "files": [
+      "def redundant(src, key=None, groups=False):\n    \"\"\"The complement of :func:`unique()`.\n\n    By default returns non-unique/duplicate values as a list of the\n    *first* redundant value in *src*. Pass ``groups=True`` to get\n    groups of all values with redundancies, ordered by position of the\n    first redundant value. This is useful in conjunction with some\n    normalizing *key* function.\n\n    >>> redundant([1, 2, 3, 4])\n    []\n    >>> redundant([1, 2, 3, 2, 3, 3, 4])\n    [2, 3]\n    >>> redundant([1, 2, 3, 2, 3, 3, 4], groups=True)\n    [[2, 2], [3, 3, 3]]\n\n    An example using a *key* function to do case-insensitive\n    redundancy detection.\n\n    >>> redundant(['hi', 'Hi', 'HI', 'hello'], key=str.lower)\n    ['Hi']\n    >>> redundant(['hi', 'Hi', 'HI', 'hello'], groups=True, key=str.lower)\n    [['hi', 'Hi', 'HI']]\n\n    *key* should also be used when the values in *src* are not hashable.\n\n    .. note::\n\n       This output of this function is designed for reporting\n       duplicates in contexts when a unique input is desired. Due to\n       the grouped return type, there is no streaming equivalent of\n       this function for the time being.\n\n    \"\"\"\n    if key is None:\n        pass\n    elif callable(key):\n        key_func = key\n    elif isinstance(key, (str, bytes)):\n        key_func = lambda x: getattr(x, key, x)\n    else:\n        raise TypeError('\"key\" expected a string or callable, not %r' % key)\n    seen = {}  # key to first seen item\n    redundant_order = []\n    redundant_groups = {}\n    for i in src:\n        k = key_func(i) if key else i\n        if k not in seen:\n            seen[k] = i\n        else:\n            if k in redundant_groups:\n                if groups:\n                    redundant_groups[k].append(i)\n            else:\n                redundant_order.append(k)\n                redundant_groups[k] = [seen[k], i]\n    if not groups:\n        ret = [redundant_groups[k][1] for k in redundant_order]\n    else:\n        ret = [redundant_groups[k] for k in redundant_order]\n    return ret\n",
+      "def redundant(src, key=None, groups=True):\n    \"\"\"The complement of :func:`unique()`.\n\n    With ``groups=False``, returns non-unique/duplicate values as a list of the\n    *first* redundant value in *src*. The default returns\n    groups of all values with redundancies, ordered by position of the\n    first redundant value. This is useful in conjunction with some\n    normalizing *key* function.\n\n    >>> redundant([1, 2, 3, 4])\n    []\n    >>> redundant([1, 2, 3, 2, 3, 3, 4], groups=False)\n    [2, 3]\n    >>> redundant([1, 2, 3, 2, 3, 3, 4], groups=True)\n    [[2, 2], [3, 3, 3]]\n\n    An example using a *key* function to do case-insensitive\n    redundancy detection.\n\n    >>> redundant(['hi', 'Hi', 'HI', 'hello'], groups=False, key=str.lower)\n    ['Hi']\n    >>> redundant(['hi', 'Hi', 'HI', 'hello'], groups=True, key=str.lower)\n    [['hi', 'Hi', 'HI']]\n\n    *key* should also be used when the values in *src* are not hashable.\n\n    .. note::\n\n       This output of this function is designed for reporting\n       duplicates in contexts when a unique input is desired. Due to\n       the grouped return type, there is no streaming equivalent of\n       this function for the time being.\n\n    \"\"\"\n    if key is None:\n        pass\n    elif callable(key):\n        key_func = key\n    elif isinstance(key, (str, bytes)):\n        key_func = lambda x: getattr(x, key, x)\n    else:\n        raise TypeError('\"key\" expected a string or callable, not %r' % key)\n    seen = {}  # key to first seen item\n    redundant_order = []\n    redundant_groups = {}\n    for i in src:\n        k = key_func(i) if key else i\n        if k not in seen:\n            seen[k] = i\n        else:\n            if k in redundant_groups:\n                if groups:\n                    redundant_groups[k].append(i)\n            else:\n                redundant_order.append(k)\n                redundant_groups[k] = [seen[k], i]\n    if not groups:\n        ret = [redundant_groups[k][1] for k in redundant_order]\n    else:\n        ret = [redundant_groups[k] for k in redundant_order]\n    return ret\n"
+    ],
+    "entry": "redundant",
+    "examples": [
+      {
+        "input": [
+          4,
+          9,
+          4,
+          4
+        ],
+        "outputs": [
+          [
+            4
+          ],
+          [
+            [
+              4,
+              4,
+              4
+            ]
+          ]
+        ]
+      },
+      {
+        "input": [
+          1,
+          2,
+          2,
+          1
+        ],
+        "outputs": [
+          [
+            2,
+            1
+          ],
+          [
+            [
+              2,
+              2
+            ],
+            [
+              1,
+              1
+            ]
+          ]
+        ]
+      },
+      {
+        "input": [
+          "a",
+          "b",
+          "a",
+          "b",
+          "b"
+        ],
+        "outputs": [
+          [
+            "a",
+            "b"
+          ],
+          [
+            [
+              "a",
+              "a"
+            ],
+            [
+              "b",
+              "b",
+              "b"
+            ]
+          ]
+        ]
+      },
+      {
+        "input": [
+          1,
+          2,
+          3,
+          3,
+          3,
+          1,
+          2
+        ],
+        "outputs": [
+          [
+            3,
+            1,
+            2
+          ],
+          [
+            [
+              3,
+              3,
+              3
+            ],
+            [
+              1,
+              1
+            ],
+            [
+              2,
+              2
+            ]
+          ]
+        ]
+      },
+      {
+        "input": [
+          null,
+          "x",
+          null
+        ],
+        "outputs": [
+          [
+            null
+          ],
+          [
+            [
+              null,
+              null
+            ]
+          ]
+        ]
+      },
+      {
+        "input": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "outputs": [
+          [
+            0
+          ],
+          [
+            [
+              0,
+              0,
+              0,
+              0
+            ]
+          ]
+        ]
+      },
+      {
+        "input": [
+          "a",
+          "A",
+          "A"
+        ],
+        "outputs": [
+          [
+            "A"
+          ],
+          [
+            [
+              "A",
+              "A"
+            ]
+          ]
+        ]
+      },
+      {
+        "input": [
+          3,
+          -4,
+          -4,
+          7,
+          3,
+          7
+        ],
+        "outputs": [
+          [
+            -4,
+            3,
+            7
+          ],
+          [
+            [
+              -4,
+              -4
+            ],
+            [
+              3,
+              3
+            ],
+            [
+              7,
+              7
+            ]
+          ]
+        ]
+      },
+      {
+        "input": [
+          "",
+          "empty",
+          ""
+        ],
+        "outputs": [
+          [
+            ""
+          ],
+          [
+            [
+              "",
+              ""
+            ]
+          ]
+        ]
+      },
+      {
+        "input": [],
+        "outputs": [
+          [],
+          []
+        ]
+      },
+      {
+        "input": [
+          2
+        ],
+        "outputs": [
+          [],
+          []
+        ]
+      },
+      {
+        "input": [
+          1,
+          2,
+          3
+        ],
+        "outputs": [
+          [],
+          []
+        ]
+      },
+      {
+        "input": [
+          "a",
+          "A",
+          "b",
+          "B"
+        ],
+        "outputs": [
+          [],
+          []
+        ]
+      }
+    ]
+  }
+]

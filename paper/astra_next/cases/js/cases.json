@@ -1,0 +1,730 @@
+[
+  {
+    "id": "C07",
+    "project": "Papa Parse",
+    "language": "JS",
+    "version": "5.4.1",
+    "source": "https://www.papaparse.com/docs",
+    "license": "MIT",
+    "contracts": [
+      "Use the first CSV row as field names and return an object per following row.",
+      "Return every CSV row, including the first, as an array of strings."
+    ],
+    "files": [
+      "import Papa from \"papaparse\";\n\nexport async function transform(x) {\n  return Papa.parse(x, { delimiter: \",\", header: true }).data;\n}\n",
+      "import Papa from \"papaparse\";\n\nexport async function transform(x) {\n  return Papa.parse(x, { delimiter: \",\", header: false }).data;\n}\n"
+    ],
+    "examples": [
+      {"input": "bin,qty\nK,7", "outputs": [[{"bin": "K", "qty": "7"}], [["bin", "qty"], ["K", "7"]]]},
+      {"input": "tag\nfern\nmoss", "outputs": [[{"tag": "fern"}, {"tag": "moss"}], [["tag"], ["fern"], ["moss"]]]},
+      {"input": "unit,zone", "outputs": [[], [["unit", "zone"]]]},
+      {"input": "town,fee\r\n\"Rome, IT\",4", "outputs": [[{"town": "Rome, IT", "fee": "4"}], [["town", "fee"], ["Rome, IT", "4"]]]},
+      {"input": "a,b\n,ok\nx,", "outputs": [[{"a": "", "b": "ok"}, {"a": "x", "b": ""}], [["a", "b"], ["", "ok"], ["x", ""]]]},
+      {"input": "\"part id\",size\nB,XL", "outputs": [[{"part id": "B", "size": "XL"}], [["part id", "size"], ["B", "XL"]]]},
+      {"input": "name,ready\nZoë,false", "outputs": [[{"name": "Zoë", "ready": "false"}], [["name", "ready"], ["Zoë", "false"]]]},
+      {"input": "", "outputs": [[], []]}
+    ]
+  },
+  {
+    "id": "C08",
+    "project": "Papa Parse",
+    "language": "JS",
+    "version": "5.4.1",
+    "source": "https://www.papaparse.com/docs",
+    "license": "MIT",
+    "contracts": [
+      "Use dynamic CSV typing for booleans, numbers and empty cells.",
+      "Return every CSV field as a string."
+    ],
+    "files": [
+      "import Papa from \"papaparse\";\n\nexport async function transform(x) {\n  return Papa.parse(x, { delimiter: \",\", dynamicTyping: true }).data;\n}\n",
+      "import Papa from \"papaparse\";\n\nexport async function transform(x) {\n  return Papa.parse(x, { delimiter: \",\", dynamicTyping: false }).data;\n}\n"
+    ],
+    "examples": [
+      {"input": "false,ink", "outputs": [[[false, "ink"]], [["false", "ink"]]]},
+      {"input": "TRUE,FALSE", "outputs": [[[true, false]], [["TRUE", "FALSE"]]]},
+      {"input": "\"true\",5", "outputs": [[[true, 5]], [["true", "5"]]]},
+      {"input": "open,\nclosed,false", "outputs": [[["open", null], ["closed", false]], [["open", ""], ["closed", "false"]]]},
+      {"input": "-3.5,0", "outputs": [[[-3.5, 0]], [["-3.5", "0"]]]},
+      {"input": "True,mixed", "outputs": [[["True", "mixed"]], [["True", "mixed"]]]},
+      {"input": "\"oak,elm\",twig", "outputs": [[["oak,elm", "twig"]], [["oak,elm", "twig"]]]},
+      {"input": "true\nfalse", "outputs": [[[true], [false]], [["true"], ["false"]]]}
+    ]
+  },
+  {
+    "id": "C09",
+    "project": "Papa Parse",
+    "language": "JS",
+    "version": "5.4.1",
+    "source": "https://www.papaparse.com/docs",
+    "license": "MIT",
+    "contracts": [
+      "Skip CSV lines that start with an unquoted hash sign.",
+      "Treat a leading hash sign as ordinary CSV data."
+    ],
+    "files": [
+      "import Papa from \"papaparse\";\n\nexport async function transform(x) {\n  return Papa.parse(x, { delimiter: \",\", comments: \"#\" }).data;\n}\n",
+      "import Papa from \"papaparse\";\n\nexport async function transform(x) {\n  return Papa.parse(x, { delimiter: \",\", comments: false }).data;\n}\n"
+    ],
+    "examples": [
+      {"input": "#old\na,8", "outputs": [[["a", "8"]], [["#old"], ["a", "8"]]]},
+      {"input": "east\n#west\nsouth", "outputs": [[["east"], ["south"]], [["east"], ["#west"], ["south"]]]},
+      {"input": "#a,b\r\n#c\r\nd,e", "outputs": [[["d", "e"]], [["#a", "b"], ["#c"], ["d", "e"]]]},
+      {"input": "#\n\"#ok\",yes", "outputs": [[["#ok", "yes"]], [["#"], ["#ok", "yes"]]]},
+      {"input": "#meta\n\"up\n#down\",ok", "outputs": [[["up\n#down", "ok"]], [["#meta"], ["up\n#down", "ok"]]]},
+      {"input": "a,#b", "outputs": [[["a", "#b"]], [["a", "#b"]]]},
+      {"input": " #note\ndata", "outputs": [[[" #note"], ["data"]], [[" #note"], ["data"]]]},
+      {"input": "\"#tag\",oat", "outputs": [[["#tag", "oat"]], [["#tag", "oat"]]]}
+    ]
+  },
+  {
+    "id": "C10",
+    "project": "Papa Parse",
+    "language": "JS",
+    "version": "5.4.1",
+    "source": "https://www.papaparse.com/docs",
+    "license": "MIT",
+    "contracts": [
+      "Omit CSV records containing only one empty field.",
+      "Keep empty CSV records as one empty string each."
+    ],
+    "files": [
+      "import Papa from \"papaparse\";\n\nexport async function transform(x) {\n  return Papa.parse(x, { delimiter: \",\", skipEmptyLines: true }).data;\n}\n",
+      "import Papa from \"papaparse\";\n\nexport async function transform(x) {\n  return Papa.parse(x, { delimiter: \",\", skipEmptyLines: false }).data;\n}\n"
+    ],
+    "examples": [
+      {"input": "red\n\nblue", "outputs": [[["red"], ["blue"]], [["red"], [""], ["blue"]]]},
+      {"input": "\nseat,5", "outputs": [[["seat", "5"]], [[""], ["seat", "5"]]]},
+      {"input": "end\n", "outputs": [[["end"]], [["end"], [""]]]},
+      {"input": "x\r\n\r\n\r\ny", "outputs": [[["x"], ["y"]], [["x"], [""], [""], ["y"]]]},
+      {"input": "\"\"\nnext", "outputs": [[["next"]], [[""], ["next"]]]},
+      {"input": "x\n  \ny", "outputs": [[["x"], ["  "], ["y"]], [["x"], ["  "], ["y"]]]},
+      {"input": ",\n,", "outputs": [[["", ""], ["", ""]], [["", ""], ["", ""]]]},
+      {"input": "\"one\n\ntwo\",3", "outputs": [[["one\n\ntwo", "3"]], [["one\n\ntwo", "3"]]]}
+    ]
+  },
+  {
+    "id": "C11",
+    "project": "Prettier",
+    "language": "JS",
+    "version": "3.5.3",
+    "source": "https://prettier.io/docs/options",
+    "license": "MIT",
+    "contracts": [
+      "Format JavaScript with statement-ending semicolons.",
+      "Omit optional semicolons while guarding against unintended line continuations."
+    ],
+    "files": [
+      "import prettier from \"prettier\";\n\nexport async function transform(x) {\n  return prettier.format(x, { parser: \"babel\", semi: true });\n}\n",
+      "import prettier from \"prettier\";\n\nexport async function transform(x) {\n  return prettier.format(x, { parser: \"babel\", semi: false });\n}\n"
+    ],
+    "examples": [
+      {"input": "let rate=4", "outputs": ["let rate = 4;\n", "let rate = 4\n"]},
+      {"input": "send(2);", "outputs": ["send(2);\n", "send(2)\n"]},
+      {"input": "let a=0;a++", "outputs": ["let a = 0;\na++;\n", "let a = 0\na++\n"]},
+      {"input": "function six(){return 6}", "outputs": ["function six() {\n  return 6;\n}\n", "function six() {\n  return 6\n}\n"]},
+      {"input": "load();[n].map(f)", "outputs": ["load();\n[n].map(f);\n", "load()\n;[n].map(f)\n"]},
+      {"input": "const sep=\";\"", "outputs": ["const sep = \";\";\n", "const sep = \";\"\n"]},
+      {"input": "class Row{}", "outputs": ["class Row {}\n", "class Row {}\n"]},
+      {"input": "// a note", "outputs": ["// a note\n", "// a note\n"]}
+    ]
+  },
+  {
+    "id": "C12",
+    "project": "Prettier",
+    "language": "JS",
+    "version": "3.5.3",
+    "source": "https://prettier.io/docs/options",
+    "license": "MIT",
+    "contracts": [
+      "Space the braces around nonempty inline objects, destructuring lists and named exports.",
+      "Omit spaces inside the braces of inline objects, destructuring lists and named exports."
+    ],
+    "files": [
+      "import prettier from \"prettier\";\n\nexport async function transform(x) {\n  return prettier.format(x, { parser: \"babel\", bracketSpacing: true });\n}\n",
+      "import prettier from \"prettier\";\n\nexport async function transform(x) {\n  return prettier.format(x, { parser: \"babel\", bracketSpacing: false });\n}\n"
+    ],
+    "examples": [
+      {"input": "let p={r:3}", "outputs": ["let p = { r: 3 };\n", "let p = {r: 3};\n"]},
+      {"input": "push({x,y})", "outputs": ["push({ x, y });\n", "push({x, y});\n"]},
+      {"input": "const {a,b}=item", "outputs": ["const { a, b } = item;\n", "const {a, b} = item;\n"]},
+      {"input": "let a={m:{n:1}}", "outputs": ["let a = { m: { n: 1 } };\n", "let a = {m: {n: 1}};\n"]},
+      {"input": "const t=[{a:2}]", "outputs": ["const t = [{ a: 2 }];\n", "const t = [{a: 2}];\n"]},
+      {"input": "export {foo,bar}", "outputs": ["export { foo, bar };\n", "export {foo, bar};\n"]},
+      {"input": "const v={}", "outputs": ["const v = {};\n", "const v = {};\n"]},
+      {"input": "function fn(){}", "outputs": ["function fn() {}\n", "function fn() {}\n"]}
+    ]
+  },
+  {
+    "id": "C13",
+    "project": "Prettier",
+    "language": "JS",
+    "version": "3.5.3",
+    "source": "https://prettier.io/docs/options",
+    "license": "MIT",
+    "contracts": [
+      "Wrap even a single simple arrow parameter in parentheses.",
+      "Drop arrow parameter parentheses wherever optional."
+    ],
+    "files": [
+      "import prettier from \"prettier\";\n\nexport async function transform(x) {\n  return prettier.format(x, { parser: \"babel\", arrowParens: \"always\" });\n}\n",
+      "import prettier from \"prettier\";\n\nexport async function transform(x) {\n  return prettier.format(x, { parser: \"babel\", arrowParens: \"avoid\" });\n}\n"
+    ],
+    "examples": [
+      {"input": "n=>n+2", "outputs": ["(n) => n + 2;\n", "n => n + 2;\n"]},
+      {"input": "let f=(k)=>k*k", "outputs": ["let f = (k) => k * k;\n", "let f = k => k * k;\n"]},
+      {"input": "xs.map(v=>v.id)", "outputs": ["xs.map((v) => v.id);\n", "xs.map(v => v.id);\n"]},
+      {"input": "a=>b=>a-b", "outputs": ["(a) => (b) => a - b;\n", "a => b => a - b;\n"]},
+      {"input": "async (t)=>load(t)", "outputs": ["async (t) => load(t);\n", "async t => load(t);\n"]},
+      {"input": "(a,b)=>a+b", "outputs": ["(a, b) => a + b;\n", "(a, b) => a + b;\n"]},
+      {"input": "({row})=>row", "outputs": ["({ row }) => row;\n", "({ row }) => row;\n"]},
+      {"input": "()=>1", "outputs": ["() => 1;\n", "() => 1;\n"]}
+    ]
+  },
+  {
+    "id": "C14",
+    "project": "Prettier",
+    "language": "JS",
+    "version": "3.5.3",
+    "source": "https://prettier.io/docs/options",
+    "license": "MIT",
+    "contracts": [
+      "At print width 20, add trailing commas in all eligible multiline JavaScript lists.",
+      "At print width 20, omit trailing commas in JavaScript lists."
+    ],
+    "files": [
+      "import prettier from \"prettier\";\n\nexport async function transform(x) {\n  return prettier.format(x, { parser: \"babel\", printWidth: 20, trailingComma: \"all\" });\n}\n",
+      "import prettier from \"prettier\";\n\nexport async function transform(x) {\n  return prettier.format(x, { parser: \"babel\", printWidth: 20, trailingComma: \"none\" });\n}\n"
+    ],
+    "examples": [
+      {"input": "pack(firstPart,lastPart)", "outputs": ["pack(\n  firstPart,\n  lastPart,\n);\n", "pack(\n  firstPart,\n  lastPart\n);\n"]},
+      {"input": "const a=[north,south]", "outputs": ["const a = [\n  north,\n  south,\n];\n", "const a = [\n  north,\n  south\n];\n"]},
+      {"input": "let t={first:1,last:2}", "outputs": ["let t = {\n  first: 1,\n  last: 2,\n};\n", "let t = {\n  first: 1,\n  last: 2\n};\n"]},
+      {"input": "function mix(large,small){}", "outputs": ["function mix(\n  large,\n  small,\n) {}\n", "function mix(\n  large,\n  small\n) {}\n"]},
+      {"input": "join(one,two,three,four)", "outputs": ["join(\n  one,\n  two,\n  three,\n  four,\n);\n", "join(\n  one,\n  two,\n  three,\n  four\n);\n"]},
+      {"input": "add(a,b,)", "outputs": ["add(a, b);\n", "add(a, b);\n"]},
+      {"input": "const x=[1,2,]", "outputs": ["const x = [1, 2];\n", "const x = [1, 2];\n"]},
+      {"input": "f()", "outputs": ["f();\n", "f();\n"]}
+    ]
+  },
+  {
+    "id": "C15",
+    "project": "js-yaml",
+    "language": "JS",
+    "version": "4.1.0",
+    "source": "https://raw.githubusercontent.com/nodeca/js-yaml/4.1.0/README.md",
+    "license": "MIT",
+    "contracts": [
+      "Build a YAML mapping from ordered key-value pairs and sort its keys alphabetically.",
+      "Build a YAML mapping from ordered key-value pairs and preserve their order."
+    ],
+    "files": [
+      "import yaml from \"js-yaml\";\n\nexport async function transform(x) {\n  return yaml.dump(Object.fromEntries(x), { sortKeys: true });\n}\n",
+      "import yaml from \"js-yaml\";\n\nexport async function transform(x) {\n  return yaml.dump(Object.fromEntries(x), { sortKeys: false });\n}\n"
+    ],
+    "examples": [
+      {"input": [["pear", 2], ["lime", 5]], "outputs": ["lime: 5\npear: 2\n", "pear: 2\nlime: 5\n"]},
+      {"input": [["oak", 1], ["elm", 0], ["fir", 3]], "outputs": ["elm: 0\nfir: 3\noak: 1\n", "oak: 1\nelm: 0\nfir: 3\n"]},
+      {"input": [["day", "sun"], ["cloud", true]], "outputs": ["cloud: true\nday: sun\n", "day: sun\ncloud: true\n"]},
+      {"input": [["key2", 2], ["key10", 10]], "outputs": ["key10: 10\nkey2: 2\n", "key2: 2\nkey10: 10\n"]},
+      {"input": [["lime", null], ["Lime", 0]], "outputs": ["Lime: 0\nlime: null\n", "lime: null\nLime: 0\n"]},
+      {"input": [["a", 1], ["b", 2]], "outputs": ["a: 1\nb: 2\n", "a: 1\nb: 2\n"]},
+      {"input": [["price", 3.5]], "outputs": ["price: 3.5\n", "price: 3.5\n"]},
+      {"input": [], "outputs": ["{}\n", "{}\n"]}
+    ]
+  },
+  {
+    "id": "C16",
+    "project": "js-yaml",
+    "language": "JS",
+    "version": "4.1.0",
+    "source": "https://raw.githubusercontent.com/nodeca/js-yaml/4.1.0/README.md",
+    "license": "MIT",
+    "contracts": [
+      "Dump the scalar as YAML with wrapping at width 18 where possible.",
+      "Dump the scalar as YAML with line wrapping disabled."
+    ],
+    "files": [
+      "import yaml from \"js-yaml\";\n\nexport async function transform(x) {\n  return yaml.dump(x, { lineWidth: 18 });\n}\n",
+      "import yaml from \"js-yaml\";\n\nexport async function transform(x) {\n  return yaml.dump(x, { lineWidth: -1 });\n}\n"
+    ],
+    "examples": [
+      {"input": "soft amber lantern glows", "outputs": [">-\n  soft amber lantern\n  glows\n", "soft amber lantern glows\n"]},
+      {"input": "garden beds need water", "outputs": [">-\n  garden beds need\n  water\n", "garden beds need water\n"]},
+      {"input": "an extra long path ahead", "outputs": [">-\n  an extra long path\n  ahead\n", "an extra long path ahead\n"]},
+      {"input": "one two three four five six seven eight nine", "outputs": [">-\n  one two three four\n  five six seven\n  eight nine\n", "one two three four five six seven eight nine\n"]},
+      {"input": "yellow green coral blue", "outputs": [">-\n  yellow green coral\n  blue\n", "yellow green coral blue\n"]},
+      {"input": "soft amber lantern", "outputs": ["soft amber lantern\n", "soft amber lantern\n"]},
+      {"input": "small boat", "outputs": ["small boat\n", "small boat\n"]},
+      {"input": "ice tea toast jam", "outputs": ["ice tea toast jam\n", "ice tea toast jam\n"]}
+    ]
+  },
+  {
+    "id": "C17",
+    "project": "js-yaml",
+    "language": "JS",
+    "version": "4.1.0",
+    "source": "https://raw.githubusercontent.com/nodeca/js-yaml/4.1.0/README.md",
+    "license": "MIT",
+    "contracts": [
+      "Dump two copies of the same input in a YAML sequence, repeating shared objects in full.",
+      "Dump the same input twice in a YAML sequence using an anchor and alias for shared objects."
+    ],
+    "files": [
+      "import yaml from \"js-yaml\";\n\nexport async function transform(x) {\n  return yaml.dump([x, x], { noRefs: true });\n}\n",
+      "import yaml from \"js-yaml\";\n\nexport async function transform(x) {\n  return yaml.dump([x, x], { noRefs: false });\n}\n"
+    ],
+    "examples": [
+      {"input": {"qty": 4}, "outputs": ["- qty: 4\n- qty: 4\n", "- &ref_0\n  qty: 4\n- *ref_0\n"]},
+      {"input": {"color": "red", "open": true}, "outputs": ["- color: red\n  open: true\n- color: red\n  open: true\n", "- &ref_0\n  color: red\n  open: true\n- *ref_0\n"]},
+      {"input": ["tea", "milk"], "outputs": ["- - tea\n  - milk\n- - tea\n  - milk\n", "- &ref_0\n  - tea\n  - milk\n- *ref_0\n"]},
+      {"input": {}, "outputs": ["- {}\n- {}\n", "- &ref_0 {}\n- *ref_0\n"]},
+      {"input": [], "outputs": ["- []\n- []\n", "- &ref_0 []\n- *ref_0\n"]},
+      {"input": "copper", "outputs": ["- copper\n- copper\n", "- copper\n- copper\n"]},
+      {"input": 0, "outputs": ["- 0\n- 0\n", "- 0\n- 0\n"]},
+      {"input": null, "outputs": ["- null\n- null\n", "- null\n- null\n"]}
+    ]
+  },
+  {
+    "id": "C18",
+    "project": "js-yaml",
+    "language": "JS",
+    "version": "4.1.0",
+    "source": "https://raw.githubusercontent.com/nodeca/js-yaml/4.1.0/README.md",
+    "license": "MIT",
+    "contracts": [
+      "Force quotes around YAML string values, leaving keys and numbers alone.",
+      "Use plain YAML string values wherever ordinary dumping allows them."
+    ],
+    "files": [
+      "import yaml from \"js-yaml\";\n\nexport async function transform(x) {\n  return yaml.dump(x, { forceQuotes: true });\n}\n",
+      "import yaml from \"js-yaml\";\n\nexport async function transform(x) {\n  return yaml.dump(x, { forceQuotes: false });\n}\n"
+    ],
+    "examples": [
+      {"input": "cobalt", "outputs": ["'cobalt'\n", "cobalt\n"]},
+      {"input": {"unit": "kg"}, "outputs": ["unit: 'kg'\n", "unit: kg\n"]},
+      {"input": ["hi", 5, "tea"], "outputs": ["- 'hi'\n- 5\n- 'tea'\n", "- hi\n- 5\n- tea\n"]},
+      {"input": "blue sky", "outputs": ["'blue sky'\n", "blue sky\n"]},
+      {"input": "we're", "outputs": ["'we''re'\n", "we're\n"]},
+      {"input": "true", "outputs": ["'true'\n", "'true'\n"]},
+      {"input": "", "outputs": ["''\n", "''\n"]},
+      {"input": 42, "outputs": ["42\n", "42\n"]}
+    ]
+  },
+  {
+    "id": "C19",
+    "project": "markdown-it",
+    "language": "JS",
+    "version": "14.1.0",
+    "source": "https://raw.githubusercontent.com/markdown-it/markdown-it/14.1.0/README.md",
+    "license": "MIT",
+    "contracts": [
+      "Render soft Markdown line breaks as HTML break elements.",
+      "Leave soft line breaks in Markdown paragraphs as literal newlines."
+    ],
+    "files": [
+      "import MarkdownIt from \"markdown-it\";\n\nexport async function transform(x) {\n  return new MarkdownIt({ breaks: true }).render(x);\n}\n",
+      "import MarkdownIt from \"markdown-it\";\n\nexport async function transform(x) {\n  return new MarkdownIt({ breaks: false }).render(x);\n}\n"
+    ],
+    "examples": [
+      {"input": "dawn\ndusk", "outputs": ["<p>dawn<br>\ndusk</p>\n", "<p>dawn\ndusk</p>\n"]},
+      {"input": "a\nb\nc", "outputs": ["<p>a<br>\nb<br>\nc</p>\n", "<p>a\nb\nc</p>\n"]},
+      {"input": "*red*\r\nblue", "outputs": ["<p><em>red</em><br>\nblue</p>\n", "<p><em>red</em>\nblue</p>\n"]},
+      {"input": "> kite\n> tail", "outputs": ["<blockquote>\n<p>kite<br>\ntail</p>\n</blockquote>\n", "<blockquote>\n<p>kite\ntail</p>\n</blockquote>\n"]},
+      {"input": "a & b\nc", "outputs": ["<p>a &amp; b<br>\nc</p>\n", "<p>a &amp; b\nc</p>\n"]},
+      {"input": "one  \ntwo", "outputs": ["<p>one<br>\ntwo</p>\n", "<p>one<br>\ntwo</p>\n"]},
+      {"input": "one\n\ntwo", "outputs": ["<p>one</p>\n<p>two</p>\n", "<p>one</p>\n<p>two</p>\n"]},
+      {"input": "single", "outputs": ["<p>single</p>\n", "<p>single</p>\n"]}
+    ]
+  },
+  {
+    "id": "C20",
+    "project": "markdown-it",
+    "language": "JS",
+    "version": "14.1.0",
+    "source": "https://raw.githubusercontent.com/markdown-it/markdown-it/14.1.0/README.md",
+    "license": "MIT",
+    "contracts": [
+      "Convert plain URLs in Markdown text into links.",
+      "Keep plain URLs as text unless Markdown already marks them as links."
+    ],
+    "files": [
+      "import MarkdownIt from \"markdown-it\";\n\nexport async function transform(x) {\n  return new MarkdownIt({ linkify: true }).render(x);\n}\n",
+      "import MarkdownIt from \"markdown-it\";\n\nexport async function transform(x) {\n  return new MarkdownIt({ linkify: false }).render(x);\n}\n"
+    ],
+    "examples": [
+      {"input": "example.com", "outputs": ["<p><a href=\"http://example.com\">example.com</a></p>\n", "<p>example.com</p>\n"]},
+      {"input": "See https://example.org/map.", "outputs": ["<p>See <a href=\"https://example.org/map\">https://example.org/map</a>.</p>\n", "<p>See https://example.org/map.</p>\n"]},
+      {"input": "*example.net*", "outputs": ["<p><em><a href=\"http://example.net\">example.net</a></em></p>\n", "<p><em>example.net</em></p>\n"]},
+      {"input": "http://example.com/a?x=1&z=2", "outputs": ["<p><a href=\"http://example.com/a?x=1&amp;z=2\">http://example.com/a?x=1&amp;z=2</a></p>\n", "<p>http://example.com/a?x=1&amp;z=2</p>\n"]},
+      {"input": "(example.org/faq)", "outputs": ["<p>(<a href=\"http://example.org/faq\">example.org/faq</a>)</p>\n", "<p>(example.org/faq)</p>\n"]},
+      {"input": "[site](https://example.net)", "outputs": ["<p><a href=\"https://example.net\">site</a></p>\n", "<p><a href=\"https://example.net\">site</a></p>\n"]},
+      {"input": "<https://example.com>", "outputs": ["<p><a href=\"https://example.com\">https://example.com</a></p>\n", "<p><a href=\"https://example.com\">https://example.com</a></p>\n"]},
+      {"input": "`example.org`", "outputs": ["<p><code>example.org</code></p>\n", "<p><code>example.org</code></p>\n"]}
+    ]
+  },
+  {
+    "id": "C21",
+    "project": "markdown-it",
+    "language": "JS",
+    "version": "14.1.0",
+    "source": "https://raw.githubusercontent.com/markdown-it/markdown-it/14.1.0/README.md",
+    "license": "MIT",
+    "contracts": [
+      "Apply Markdown typography substitutions to eligible text punctuation.",
+      "Keep text punctuation literal while still escaping HTML."
+    ],
+    "files": [
+      "import MarkdownIt from \"markdown-it\";\n\nexport async function transform(x) {\n  return new MarkdownIt({ typographer: true }).render(x);\n}\n",
+      "import MarkdownIt from \"markdown-it\";\n\nexport async function transform(x) {\n  return new MarkdownIt({ typographer: false }).render(x);\n}\n"
+    ],
+    "examples": [
+      {"input": "Wait...", "outputs": ["<p>Wait…</p>\n", "<p>Wait...</p>\n"]},
+      {"input": "\"mint\"", "outputs": ["<p>“mint”</p>\n", "<p>&quot;mint&quot;</p>\n"]},
+      {"input": "salt -- pepper", "outputs": ["<p>salt – pepper</p>\n", "<p>salt -- pepper</p>\n"]},
+      {"input": "(c) flora", "outputs": ["<p>© flora</p>\n", "<p>(c) flora</p>\n"]},
+      {"input": "*Ready...*", "outputs": ["<p><em>Ready…</em></p>\n", "<p><em>Ready...</em></p>\n"]},
+      {"input": "`...`", "outputs": ["<p><code>...</code></p>\n", "<p><code>...</code></p>\n"]},
+      {"input": "A & B", "outputs": ["<p>A &amp; B</p>\n", "<p>A &amp; B</p>\n"]},
+      {"input": "Done.", "outputs": ["<p>Done.</p>\n", "<p>Done.</p>\n"]}
+    ]
+  },
+  {
+    "id": "C22",
+    "project": "markdown-it",
+    "language": "JS",
+    "version": "14.1.0",
+    "source": "https://raw.githubusercontent.com/markdown-it/markdown-it/14.1.0/README.md",
+    "license": "MIT",
+    "contracts": [
+      "Use XHTML-style self-closing syntax for empty tags in rendered Markdown.",
+      "Use HTML syntax without a closing slash for empty tags."
+    ],
+    "files": [
+      "import MarkdownIt from \"markdown-it\";\n\nexport async function transform(x) {\n  return new MarkdownIt({ xhtmlOut: true }).render(x);\n}\n",
+      "import MarkdownIt from \"markdown-it\";\n\nexport async function transform(x) {\n  return new MarkdownIt({ xhtmlOut: false }).render(x);\n}\n"
+    ],
+    "examples": [
+      {"input": "***", "outputs": ["<hr />\n", "<hr>\n"]},
+      {"input": "a  \nb", "outputs": ["<p>a<br />\nb</p>\n", "<p>a<br>\nb</p>\n"]},
+      {"input": "![leaf](leaf.png)", "outputs": ["<p><img src=\"leaf.png\" alt=\"leaf\" /></p>\n", "<p><img src=\"leaf.png\" alt=\"leaf\"></p>\n"]},
+      {"input": "title\n\n---", "outputs": ["<p>title</p>\n<hr />\n", "<p>title</p>\n<hr>\n"]},
+      {"input": "left\\\nright", "outputs": ["<p>left<br />\nright</p>\n", "<p>left<br>\nright</p>\n"]},
+      {"input": "left\nright", "outputs": ["<p>left\nright</p>\n", "<p>left\nright</p>\n"]},
+      {"input": "**ink**", "outputs": ["<p><strong>ink</strong></p>\n", "<p><strong>ink</strong></p>\n"]},
+      {"input": "<hr>", "outputs": ["<p>&lt;hr&gt;</p>\n", "<p>&lt;hr&gt;</p>\n"]}
+    ]
+  },
+  {
+    "id": "C23",
+    "project": "qs",
+    "language": "JS",
+    "version": "6.14.0",
+    "source": "https://raw.githubusercontent.com/ljharb/qs/v6.14.0/README.md",
+    "license": "BSD-3-Clause",
+    "contracts": [
+      "Serialize each array item under the same repeated query field.",
+      "Serialize each array item with a zero-based bracketed index."
+    ],
+    "files": [
+      "import qs from \"qs\";\n\nexport async function transform(x) {\n  return qs.stringify(x, { arrayFormat: \"repeat\" });\n}\n",
+      "import qs from \"qs\";\n\nexport async function transform(x) {\n  return qs.stringify(x, { arrayFormat: \"indices\" });\n}\n"
+    ],
+    "examples": [
+      {"input": {"hue": ["red", "tan"]}, "outputs": ["hue=red&hue=tan", "hue%5B0%5D=red&hue%5B1%5D=tan"]},
+      {"input": {"n": [7]}, "outputs": ["n=7", "n%5B0%5D=7"]},
+      {"input": {"a": ["", "+", "a b"]}, "outputs": ["a=&a=%2B&a=a%20b", "a%5B0%5D=&a%5B1%5D=%2B&a%5B2%5D=a%20b"]},
+      {"input": {"set": [true, false]}, "outputs": ["set=true&set=false", "set%5B0%5D=true&set%5B1%5D=false"]},
+      {"input": {"box": {"x": [1, 2]}}, "outputs": ["box%5Bx%5D=1&box%5Bx%5D=2", "box%5Bx%5D%5B0%5D=1&box%5Bx%5D%5B1%5D=2"]},
+      {"input": {"v": "a&b"}, "outputs": ["v=a%26b", "v=a%26b"]},
+      {"input": {"f": []}, "outputs": ["", ""]},
+      {"input": {"n": null}, "outputs": ["n=", "n="]}
+    ]
+  },
+  {
+    "id": "C24",
+    "project": "qs",
+    "language": "JS",
+    "version": "6.14.0",
+    "source": "https://raw.githubusercontent.com/ljharb/qs/v6.14.0/README.md",
+    "license": "BSD-3-Clause",
+    "contracts": [
+      "Join nested query field names with dots.",
+      "Enclose nested query field names in percent-encoded brackets."
+    ],
+    "files": [
+      "import qs from \"qs\";\n\nexport async function transform(x) {\n  return qs.stringify(x, { allowDots: true });\n}\n",
+      "import qs from \"qs\";\n\nexport async function transform(x) {\n  return qs.stringify(x, { allowDots: false });\n}\n"
+    ],
+    "examples": [
+      {"input": {"pet": {"id": 7}}, "outputs": ["pet.id=7", "pet%5Bid%5D=7"]},
+      {"input": {"a": {"b": {"c": 0}}}, "outputs": ["a.b.c=0", "a%5Bb%5D%5Bc%5D=0"]},
+      {"input": {"box": {"a": "up", "b": "low"}}, "outputs": ["box.a=up&box.b=low", "box%5Ba%5D=up&box%5Bb%5D=low"]},
+      {"input": {"tag": {"full name": "A B"}}, "outputs": ["tag.full%20name=A%20B", "tag%5Bfull%20name%5D=A%20B"]},
+      {"input": {"k": {"ok": null}}, "outputs": ["k.ok=", "k%5Bok%5D="]},
+      {"input": {"key": "x=y"}, "outputs": ["key=x%3Dy", "key=x%3Dy"]},
+      {"input": {"dot.name": 1}, "outputs": ["dot.name=1", "dot.name=1"]},
+      {"input": {"group": {}}, "outputs": ["", ""]}
+    ]
+  },
+  {
+    "id": "C25",
+    "project": "qs",
+    "language": "JS",
+    "version": "6.14.0",
+    "source": "https://raw.githubusercontent.com/ljharb/qs/v6.14.0/README.md",
+    "license": "BSD-3-Clause",
+    "contracts": [
+      "Omit query fields whose value is null.",
+      "Keep null query fields with an equals sign and no value."
+    ],
+    "files": [
+      "import qs from \"qs\";\n\nexport async function transform(x) {\n  return qs.stringify(x, { skipNulls: true });\n}\n",
+      "import qs from \"qs\";\n\nexport async function transform(x) {\n  return qs.stringify(x, { skipNulls: false });\n}\n"
+    ],
+    "examples": [
+      {"input": {"age": null, "id": 5}, "outputs": ["id=5", "age=&id=5"]},
+      {"input": {"q": null}, "outputs": ["", "q="]},
+      {"input": {"a": null, "b": "", "c": null}, "outputs": ["b=", "a=&b=&c="]},
+      {"input": {"meta": {"tag": null}, "x": false}, "outputs": ["x=false", "meta%5Btag%5D=&x=false"]},
+      {"input": {"ids": [null, 7]}, "outputs": ["ids%5B1%5D=7", "ids%5B0%5D=&ids%5B1%5D=7"]},
+      {"input": {"term": ""}, "outputs": ["term=", "term="]},
+      {"input": {"a": 0, "b": "null"}, "outputs": ["a=0&b=null", "a=0&b=null"]},
+      {"input": {}, "outputs": ["", ""]}
+    ]
+  },
+  {
+    "id": "C26",
+    "project": "qs",
+    "language": "JS",
+    "version": "6.14.0",
+    "source": "https://raw.githubusercontent.com/ljharb/qs/v6.14.0/README.md",
+    "license": "BSD-3-Clause",
+    "contracts": [
+      "Render null query values as bare keys while keeping an equals sign for empty strings.",
+      "Render null and empty strings alike as keys followed by an equals sign."
+    ],
+    "files": [
+      "import qs from \"qs\";\n\nexport async function transform(x) {\n  return qs.stringify(x, { strictNullHandling: true });\n}\n",
+      "import qs from \"qs\";\n\nexport async function transform(x) {\n  return qs.stringify(x, { strictNullHandling: false });\n}\n"
+    ],
+    "examples": [
+      {"input": {"city": null, "zip": ""}, "outputs": ["city&zip=", "city=&zip="]},
+      {"input": {"ready": null}, "outputs": ["ready", "ready="]},
+      {"input": {"a b": null, "c": null}, "outputs": ["a%20b&c", "a%20b=&c="]},
+      {"input": {"o": {"k": null}}, "outputs": ["o%5Bk%5D", "o%5Bk%5D="]},
+      {"input": {"x": [null, 0]}, "outputs": ["x%5B0%5D&x%5B1%5D=0", "x%5B0%5D=&x%5B1%5D=0"]},
+      {"input": {"q": ""}, "outputs": ["q=", "q="]},
+      {"input": {"k": "null"}, "outputs": ["k=null", "k=null"]},
+      {"input": {"a": false, "z": "="}, "outputs": ["a=false&z=%3D", "a=false&z=%3D"]}
+    ]
+  },
+  {
+    "id": "C27",
+    "project": "yargs-parser",
+    "language": "JS",
+    "version": "22.0.0",
+    "source": "https://raw.githubusercontent.com/yargs/yargs-parser/main/README.md",
+    "license": "ISC",
+    "contracts": [
+      "Parse option tokens and add camelCase aliases for dashed names.",
+      "Parse option tokens with dashed names only, without camelCase aliases."
+    ],
+    "files": [
+      "import parse from \"yargs-parser\";\n\nexport async function transform(x) {\n  return parse(x, { configuration: { \"camel-case-expansion\": true } });\n}\n",
+      "import parse from \"yargs-parser\";\n\nexport async function transform(x) {\n  return parse(x, { configuration: { \"camel-case-expansion\": false } });\n}\n"
+    ],
+    "examples": [
+      {"input": ["--show-grid"], "outputs": [{"_": [], "show-grid": true, "showGrid": true}, {"_": [], "show-grid": true}]},
+      {"input": ["--page-size", "12"], "outputs": [{"_": [], "page-size": 12, "pageSize": 12}, {"_": [], "page-size": 12}]},
+      {"input": ["--log-file=local"], "outputs": [{"_": [], "log-file": "local", "logFile": "local"}, {"_": [], "log-file": "local"}]},
+      {"input": ["--save-as-text"], "outputs": [{"_": [], "save-as-text": true, "saveAsText": true}, {"_": [], "save-as-text": true}]},
+      {"input": ["go", "--max-age=0"], "outputs": [{"_": ["go"], "max-age": 0, "maxAge": 0}, {"_": ["go"], "max-age": 0}]},
+      {"input": ["--quiet"], "outputs": [{"_": [], "quiet": true}, {"_": [], "quiet": true}]},
+      {"input": ["--fastMode", "yes"], "outputs": [{"_": [], "fastMode": "yes"}, {"_": [], "fastMode": "yes"}]},
+      {"input": ["one-two"], "outputs": [{"_": ["one-two"]}, {"_": ["one-two"]}]}
+    ]
+  },
+  {
+    "id": "C28",
+    "project": "yargs-parser",
+    "language": "JS",
+    "version": "22.0.0",
+    "source": "https://raw.githubusercontent.com/yargs/yargs-parser/main/README.md",
+    "license": "ISC",
+    "contracts": [
+      "Expand dotted option names into nested objects.",
+      "Keep a dotted option name as one literal key."
+    ],
+    "files": [
+      "import parse from \"yargs-parser\";\n\nexport async function transform(x) {\n  return parse(x, { configuration: { \"dot-notation\": true } });\n}\n",
+      "import parse from \"yargs-parser\";\n\nexport async function transform(x) {\n  return parse(x, { configuration: { \"dot-notation\": false } });\n}\n"
+    ],
+    "examples": [
+      {"input": ["--map.zoom", "3"], "outputs": [{"_": [], "map": {"zoom": 3}}, {"_": [], "map.zoom": 3}]},
+      {"input": ["--ui.dark"], "outputs": [{"_": [], "ui": {"dark": true}}, {"_": [], "ui.dark": true}]},
+      {"input": ["--a.b.c=hot"], "outputs": [{"_": [], "a": {"b": {"c": "hot"}}}, {"_": [], "a.b.c": "hot"}]},
+      {"input": ["--v.x=2", "--v.y=1"], "outputs": [{"_": [], "v": {"x": 2, "y": 1}}, {"_": [], "v.x": 2, "v.y": 1}]},
+      {"input": ["run", "--box.id=0"], "outputs": [{"_": ["run"], "box": {"id": 0}}, {"_": ["run"], "box.id": 0}]},
+      {"input": ["--factor=2.5"], "outputs": [{"_": [], "factor": 2.5}, {"_": [], "factor": 2.5}]},
+      {"input": ["--file", "a.txt"], "outputs": [{"_": [], "file": "a.txt"}, {"_": [], "file": "a.txt"}]},
+      {"input": ["report.md"], "outputs": [{"_": ["report.md"]}, {"_": ["report.md"]}]}
+    ]
+  },
+  {
+    "id": "C29",
+    "project": "yargs-parser",
+    "language": "JS",
+    "version": "22.0.0",
+    "source": "https://raw.githubusercontent.com/yargs/yargs-parser/main/README.md",
+    "license": "ISC",
+    "contracts": [
+      "Convert numeric option values to JavaScript numbers.",
+      "Preserve numeric option values as strings."
+    ],
+    "files": [
+      "import parse from \"yargs-parser\";\n\nexport async function transform(x) {\n  return parse(x, { configuration: { \"parse-numbers\": true } });\n}\n",
+      "import parse from \"yargs-parser\";\n\nexport async function transform(x) {\n  return parse(x, { configuration: { \"parse-numbers\": false } });\n}\n"
+    ],
+    "examples": [
+      {"input": ["--rows", "42"], "outputs": [{"_": [], "rows": 42}, {"_": [], "rows": "42"}]},
+      {"input": ["--scale=1.5"], "outputs": [{"_": [], "scale": 1.5}, {"_": [], "scale": "1.5"}]},
+      {"input": ["--delta=-7"], "outputs": [{"_": [], "delta": -7}, {"_": [], "delta": "-7"}]},
+      {"input": ["--n=0"], "outputs": [{"_": [], "n": 0}, {"_": [], "n": "0"}]},
+      {"input": ["--id", "7", "--id", "8"], "outputs": [{"_": [], "id": [7, 8]}, {"_": [], "id": ["7", "8"]}]},
+      {"input": ["--id", "x3"], "outputs": [{"_": [], "id": "x3"}, {"_": [], "id": "x3"}]},
+      {"input": ["--flag"], "outputs": [{"_": [], "flag": true}, {"_": [], "flag": true}]},
+      {"input": ["--word", "false"], "outputs": [{"_": [], "word": "false"}, {"_": [], "word": "false"}]}
+    ]
+  },
+  {
+    "id": "C30",
+    "project": "yargs-parser",
+    "language": "JS",
+    "version": "22.0.0",
+    "source": "https://raw.githubusercontent.com/yargs/yargs-parser/main/README.md",
+    "license": "ISC",
+    "contracts": [
+      "Parse --no- flags as false under the unprefixed name.",
+      "Keep the no- prefix in the name of a standalone flag and set it to true."
+    ],
+    "files": [
+      "import parse from \"yargs-parser\";\n\nexport async function transform(x) {\n  return parse(x, { configuration: { \"camel-case-expansion\": false, \"boolean-negation\": true } });\n}\n",
+      "import parse from \"yargs-parser\";\n\nexport async function transform(x) {\n  return parse(x, { configuration: { \"camel-case-expansion\": false, \"boolean-negation\": false } });\n}\n"
+    ],
+    "examples": [
+      {"input": ["--no-wrap"], "outputs": [{"_": [], "wrap": false}, {"_": [], "no-wrap": true}]},
+      {"input": ["--no-color", "--quiet"], "outputs": [{"_": [], "color": false, "quiet": true}, {"_": [], "no-color": true, "quiet": true}]},
+      {"input": ["--no-x", "--no-y"], "outputs": [{"_": [], "x": false, "y": false}, {"_": [], "no-x": true, "no-y": true}]},
+      {"input": ["draw", "--no-grid"], "outputs": [{"_": ["draw"], "grid": false}, {"_": ["draw"], "no-grid": true}]},
+      {"input": ["--no-save-log"], "outputs": [{"_": [], "save-log": false}, {"_": [], "no-save-log": true}]},
+      {"input": ["--notify"], "outputs": [{"_": [], "notify": true}, {"_": [], "notify": true}]},
+      {"input": ["--keep-name"], "outputs": [{"_": [], "keep-name": true}, {"_": [], "keep-name": true}]},
+      {"input": ["no-retry"], "outputs": [{"_": ["no-retry"]}, {"_": ["no-retry"]}]}
+    ]
+  },
+  {
+    "id": "C31",
+    "project": "node-semver",
+    "language": "JS",
+    "version": "7.7.2",
+    "source": "https://raw.githubusercontent.com/npm/node-semver/v7.7.2/README.md",
+    "license": "ISC",
+    "contracts": [
+      "Coerce the rightmost usable version tuple and return its normalized version or null.",
+      "Coerce the leftmost usable version tuple and return its normalized version or null."
+    ],
+    "files": [
+      "import semver from \"semver\";\n\nexport async function transform(x) {\n  return semver.coerce(x, { rtl: true })?.version ?? null;\n}\n",
+      "import semver from \"semver\";\n\nexport async function transform(x) {\n  return semver.coerce(x, { rtl: false })?.version ?? null;\n}\n"
+    ],
+    "examples": [
+      {"input": "v3.4.5.6", "outputs": ["4.5.6", "3.4.5"]},
+      {"input": "from 2 to 8", "outputs": ["8.0.0", "2.0.0"]},
+      {"input": "rev 4.1 next 6.8", "outputs": ["6.8.0", "4.1.0"]},
+      {"input": "0.1.2.3.4", "outputs": ["2.3.4", "0.1.2"]},
+      {"input": "2.9.1 / 3.0.4", "outputs": ["3.0.4", "2.9.1"]},
+      {"input": "v6", "outputs": ["6.0.0", "6.0.0"]},
+      {"input": "tag 7.2.1", "outputs": ["7.2.1", "7.2.1"]},
+      {"input": "missing", "outputs": [null, null]}
+    ]
+  },
+  {
+    "id": "C32",
+    "project": "node-semver",
+    "language": "JS",
+    "version": "7.7.2",
+    "source": "https://raw.githubusercontent.com/npm/node-semver/v7.7.2/README.md",
+    "license": "ISC",
+    "contracts": [
+      "Return the coerced version with prerelease labels preserved and build metadata omitted, or null.",
+      "Return the coerced version without prerelease labels or build metadata, or null."
+    ],
+    "files": [
+      "import semver from \"semver\";\n\nexport async function transform(x) {\n  return semver.coerce(x, { includePrerelease: true })?.version ?? null;\n}\n",
+      "import semver from \"semver\";\n\nexport async function transform(x) {\n  return semver.coerce(x, { includePrerelease: false })?.version ?? null;\n}\n"
+    ],
+    "examples": [
+      {"input": "v2.4.0-rc.3", "outputs": ["2.4.0-rc.3", "2.4.0"]},
+      {"input": "5.0.1-dev", "outputs": ["5.0.1-dev", "5.0.1"]},
+      {"input": "tag 1.7.2-beta.10+web", "outputs": ["1.7.2-beta.10", "1.7.2"]},
+      {"input": "9.1.0-4", "outputs": ["9.1.0-4", "9.1.0"]},
+      {"input": "0.3.5-pre-test", "outputs": ["0.3.5-pre-test", "0.3.5"]},
+      {"input": "2.1.4+arm", "outputs": ["2.1.4", "2.1.4"]},
+      {"input": "7.2", "outputs": ["7.2.0", "7.2.0"]},
+      {"input": "none", "outputs": [null, null]}
+    ]
+  },
+  {
+    "id": "C33",
+    "project": "node-semver",
+    "language": "JS",
+    "version": "7.7.2",
+    "source": "https://raw.githubusercontent.com/npm/node-semver/v7.7.2/README.md",
+    "license": "ISC",
+    "contracts": [
+      "Compare two versions, breaking precedence ties by build identifiers. Return -1, 0 or 1.",
+      "Compare two versions by precedence alone, ignoring build identifiers. Return -1, 0 or 1."
+    ],
+    "files": [
+      "import semver from \"semver\";\n\nexport async function transform(x) {\n  return semver.compareBuild(x[0], x[1]);\n}\n",
+      "import semver from \"semver\";\n\nexport async function transform(x) {\n  return semver.compare(x[0], x[1]);\n}\n"
+    ],
+    "examples": [
+      {"input": ["2.0.0+web", "2.0.0+app"], "outputs": [1, 0]},
+      {"input": ["3.2.1+2", "3.2.1+10"], "outputs": [-1, 0]},
+      {"input": ["1.0.0", "1.0.0+ci"], "outputs": [-1, 0]},
+      {"input": ["1.5.0-rc.1+run.7", "1.5.0-rc.1+run.3"], "outputs": [1, 0]},
+      {"input": ["0.9.0+log", "0.9.0+log.1"], "outputs": [-1, 0]},
+      {"input": ["2.1.0+a", "2.0.9+z"], "outputs": [1, 1]},
+      {"input": ["1.0.0-rc.2+x", "1.0.0+a"], "outputs": [-1, -1]},
+      {"input": ["4.0.1+n", "4.0.1+n"], "outputs": [0, 0]}
+    ]
+  },
+  {
+    "id": "C34",
+    "project": "node-semver",
+    "language": "JS",
+    "version": "7.7.2",
+    "source": "https://raw.githubusercontent.com/npm/node-semver/v7.7.2/README.md",
+    "license": "ISC",
+    "contracts": [
+      "Test whether a version satisfies a range with prereleases included in the comparison.",
+      "Test whether a version satisfies a range using the default prerelease restrictions."
+    ],
+    "files": [
+      "import semver from \"semver\";\n\nexport async function transform(x) {\n  return semver.satisfies(x[0], x[1], { includePrerelease: true });\n}\n",
+      "import semver from \"semver\";\n\nexport async function transform(x) {\n  return semver.satisfies(x[0], x[1], { includePrerelease: false });\n}\n"
+    ],
+    "examples": [
+      {"input": ["2.4.0-rc.1", ">=2.0.0"], "outputs": [true, false]},
+      {"input": ["1.1.0-beta", ">=1.0.0 <2.0.0"], "outputs": [true, false]},
+      {"input": ["3.2.1-alpha", ">3.2.0"], "outputs": [true, false]},
+      {"input": ["0.2.0-pre", "<0.2.0"], "outputs": [true, false]},
+      {"input": ["2.0.0-dev", "*"], "outputs": [true, false]},
+      {"input": ["1.4.0-beta", ">=1.4.0"], "outputs": [false, false]},
+      {"input": ["1.4.0-beta.2", ">=1.4.0-beta.1"], "outputs": [true, true]},
+      {"input": ["1.2.8", "^1.2.0"], "outputs": [true, true]}
+    ]
+  }
+]

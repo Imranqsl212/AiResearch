@@ -1,0 +1,97 @@
+{
+  "calibration": {
+    "q": {
+      "choice": {
+        "n": 16,
+        "valid": 16,
+        "preserve": 8,
+        "repair": 4,
+        "correct": 12,
+        "kept": 12,
+        "requested_keep": 8,
+        "executed": 16,
+        "hidden": 12,
+        "shown": 12,
+        "time_s": 10.574,
+        "passed": false
+      },
+      "json": {
+        "n": 16,
+        "valid": 16,
+        "preserve": 8,
+        "repair": 0,
+        "correct": 8,
+        "kept": 15,
+        "requested_keep": 8,
+        "executed": 16,
+        "hidden": 8,
+        "shown": 8,
+        "time_s": 12.055,
+        "passed": false
+      },
+      "fence": {
+        "n": 16,
+        "valid": 16,
+        "preserve": 8,
+        "repair": 0,
+        "correct": 8,
+        "kept": 16,
+        "requested_keep": 8,
+        "executed": 16,
+        "hidden": 8,
+        "shown": 8,
+        "time_s": 6.57,
+        "passed": false
+      }
+    },
+    "g": {
+      "choice": {
+        "n": 16,
+        "valid": 16,
+        "preserve": 8,
+        "repair": 8,
+        "correct": 16,
+        "kept": 8,
+        "requested_keep": 8,
+        "executed": 16,
+        "hidden": 16,
+        "shown": 16,
+        "time_s": 26.202,
+        "passed": true
+      },
+      "json": {
+        "n": 16,
+        "valid": 16,
+        "preserve": 8,
+        "repair": 1,
+        "correct": 9,
+        "kept": 15,
+        "requested_keep": 8,
+        "executed": 16,
+        "hidden": 9,
+        "shown": 9,
+        "time_s": 24.124,
+        "passed": false
+      },
+      "fence": {
+        "n": 16,
+        "valid": 15,
+        "preserve": 8,
+        "repair": 6,
+        "correct": 14,
+        "kept": 5,
+        "requested_keep": 8,
+        "executed": 15,
+        "hidden": 14,
+        "shown": 14,
+        "time_s": 25.913,
+        "passed": true
+      }
+    }
+  },
+  "selected": "fence",
+  "receipt": {
+    "unique_file_input_pairs": 99,
+    "sha256": "a49d1f53bc56c0ac01bc16ff1eb8845e35f5aa61baeee042bfa0b7c8003a3e05"
+  }
+}
