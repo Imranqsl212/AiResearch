@@ -430,3 +430,22 @@ def tools(r):
           "Equally weighted tasks with a random additional input, five match rates",64,"pairs",
           RUN+"observability.study",[x+"/unit","observability/counts.json#/rates"],
           "Assumes known return maps, equal priors, symmetric errors, no question option and inputs independent of the runner and request.",kind="bound")
+    x="card_law/summary.json#/panel"
+    y="card_law/design.json#"
+    panel=r.get(x)
+    check(sum(row["rows"] for row in panel.values())==960
+          and all(d["exact_inversions"]==d["strict_reversals"]==456 for d in panel.values()),
+          "constant card counterexample")
+    r.add("missing_requests","If cards can run a constant mode, 912 of 960 log rows also allow the opposite preference with the same margin.",
+          "Code with raw histories per profile",960,"planned decisions",RUN+"card_law.report",
+          [x,"card_check/evidence.json#/classes"],
+          "Stress test with an exactly fair producer marginal. The actual prompt excludes constant cards.",kind="bound")
+    design=r.get(y+"/ideal_corners")
+    check(design==[["30","30"],["122/5","34"],["22","38"]]
+          and design[::-1]==r.get("coupled_check/results.json#/shared/frontier")
+          and [r.get(y+"/"+k) for k in ("shared_probes","pin_probes","separate_probes")]==[140,220,400],
+          "shared policy corners")
+    r.add("shared_questions","With 20-point questions, always asking costs 30. The nominal optimum costs 22 and can reach 38 under an unknown rule.",
+          "50 logs, each shared across both starts and both displayed modes",200,"planned decisions",
+          RUN+"card_law.report",[y+"/ideal_corners",y+"/shared_by_count","coupled_check/results.json#/shared"],
+          "Perfect deployment. Fair marginal, deterministic cards and one completion per project and rate. No model responses.",kind="bound")

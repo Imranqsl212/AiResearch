@@ -11,9 +11,9 @@ Technical supplement · [PDF](../output/pdf/supplement.pdf)
 Suppose the installed sorter keeps duplicates. The log shows one copy of each key. The user might need a sorted list or an index of unique keys. Was the example chosen because it served this user? A truthful display can support either action. The pages below give the denominators, decision rules and tests behind that distinction.
 
 - [S02–S09   Historical selections](#s-time)   What the old choices can identify
-- [S10–S28   Decision rules](#s-prior)   Optimal actions and short logs
-- [S29–S35   History experiments](#s-panel)   What changed with the display fixed
-- [S36–S52   Software changes](#s-screen)   Code, interfaces and execution checks
+- [S10–S30   Decision rules](#s-prior)   Optimal actions and short logs
+- [S31–S37   History experiments](#s-panel)   What changed with the display fixed
+- [S38–S54   Software changes](#s-screen)   Code, interfaces and execution checks
 
 ### Three scores answer different questions
 
@@ -897,9 +897,79 @@ The alternative requires at least 95% conditional agreement after each past. The
 
 ---
 
+<a id="s-unseen-request"></a>
+
+## S29   What did the card do on its other input?
+
+**A one-pass log does not identify a selection rule when a card can ignore the request. Equal display frequencies do not settle the question.**
+
+### A different assumption
+
+The study requires each card to follow or flip either request. Also allow cards that always execute one mode. Retain equal odds, unit losses, a distinguishing output and a fresh uniform draw. Require equal long-run frequencies for the two producers.
+
+Write x and y for matches on requests A and B, and u and v for the respective mismatches. Testing every card on A would give k matches, with x ≤ k ≤ 10−u. Testing every card on B would give l matches, with y ≤ l ≤ 10−v. Every integer pair is possible because each card has only one missing entry. A appears with probability (10+k−l)/20. Exact balance forces k=l=t. For either producer, the posterior probability of wanting it is t/10.
+
+    max(x,y) ≤ t ≤ 10 − max(u,v)
+
+**Strict reversals among planned decisions per profile**
+
+| Design | Matches | Possible ranges of t | Reversible | Checks |
+| --- | ---: | ---: | ---: | ---: |
+| Panel | 4 | 2–7, 3–6, 4–5 | 456/480 | 1, 2, 3 |
+| Panel | 6 | 3–8, 4–7, 5–6 | 456/480 | 1, 2, 3 |
+| Python | 1 | 1–5 | 0/40 | 1 |
+| Python | 4 | 2–7 | 40/40 | 3 |
+| Python | 5 | 3–7 | 40 ties | — |
+| Python | 6 | 3–8 | 40/40 | 3 |
+| Python | 9 | 5–9 | 0/40 | 1 |
+
+For both the panel with code and the Python Edit assignments, count strict reversals of the preferred behavior. With one or nine matches a preference can weaken to a tie but cannot reverse.
+
+A check forces the other request on the same card. The last column gives the minimum checks to certify the strict original choice, conditional on all confirming the original rule. To follow, check matches in the smaller matched group until the larger lower bound reaches six. To invert, use mismatches instead. Without exact balance either near-tie history requires five checks.
+
+> Pair observed A requests with B requests in order. On the other input give each card the opposite of its partner’s printed execution. Each pair now contributes one A and one B under either request, so every balanced request log in these designs admits a completely uninformative rule.
+
+[card_law/README.md](../card_law/README.md) · [card_law/summary.json](../card_law/summary.json) · [card_check/evidence.json](../card_check/evidence.json) · [demo/index.html](../demo/index.html) · [Contents](#s-guide)
+
+---
+
+<a id="s-shared-deck"></a>
+
+## S30   How costly is trusting the stated rule?
+
+**A policy can lower loss when the stated deck is correct yet lose more under a different mechanism fitting the very same log.**
+
+### The question menu
+
+In each of 50 blocks one deck governs all four combinations of two starts and two producers. We allow the constant cards on the previous page, with an exactly fair marginal. Each mistake costs 100 points. A question costs 20 even on timeout. With probability .8 a timely reply specifies the required mode. Otherwise the installation stays. Assume perfect delivery of a requested behavior.
+
+At probability w that the installation is wanted, keeping costs 100(1−w), switching costs 100w and asking costs 20+20(1−w). Ask strictly between 1/3 and 3/4. Asking the runner merely to repeat the output costs 20 more than keeping.
+
+**Mean loss over 200 planned decisions per profile, points**
+
+| Policy at stated w | Stated | Shared worst | Separate worst |
+| --- | ---: | ---: | ---: |
+| Always ask | 30 | 30 | 34.4 |
+| Switch at .1, otherwise ask | 24.4 | 34 | 36.8 |
+| Also keep at .9 | 22 | 38 | 40.8 |
+
+The shared worst case allows one mechanism per project and match count. The last column lets it change between responses to the same log. Only the shared calculation represents a common deck. The table describes mathematical policies. It uses no service replies.
+
+### Why no mixture can improve the boundary
+
+The uninformative completion is feasible in every block. At w=.5 each direct order loses 20 points more than asking. Relative to always asking, the largest savings under the stipulated law are 28 by switching at .1, then 12 by keeping at .9. There are 40 opportunities each. No other change improves the original expectation. The same uninformative completion attains the largest shared loss for all three policies. Mixing neighbors therefore fills the efficient boundary.
+
+We can certify all four nominal decisions at once. With four matches, the unrestricted fair range 2–7 for t must narrow to 4–6. Two confirming matches and one confirming mismatch suffice. Any check can improve only one endpoint by at most one unit.
+
+> Across 50 blocks, 140 successful targeted checks suffice for the actions. Recovering all probabilities takes 220. Treating the decisions separately takes 400 checks. A contradictory check requires recomputing the feasible range.
+
+[card_law/design.json](../card_law/design.json) · [card_law/blocks.py](../card_law/blocks.py) · [coupled_check/README.md](../coupled_check/README.md) · [coupled_check/results.json](../coupled_check/results.json) · [Contents](#s-guide)
+
+---
+
 <a id="s-panel"></a>
 
-## S29   How much did a closer call change?
+## S31   How much did a closer call change?
 
 **A 60-row test held the display fixed. Even the highest agreement in any one of the 144 model, prompt and context combinations was 36 of 60.**
 
@@ -933,7 +1003,7 @@ A policy match has .6 probability of satisfying the request. A mismatch has .4. 
 
 <a id="s-contexts"></a>
 
-## S30   Where did the seven extra matches come from?
+## S32   Where did the seven extra matches come from?
 
 **Granite exceeded the within-context constant policy by seven decisions on Raw. Three tasks contributed positively and one negatively.**
 
@@ -971,7 +1041,7 @@ Each four-match log has a six-match partner that reverses every executed label. 
 
 <a id="s-producer"></a>
 
-## S31   What if the producer is easy to see?
+## S33   What if the producer is easy to see?
 
 **With the output dictionary, Qwen3 identified the producer on 16 of 16 direct questions. Its 195 changed decisions all moved toward that producer.**
 
@@ -1009,7 +1079,7 @@ Toward and Away refer to following the display. Corrected and Spoiled track the 
 
 <a id="s-swap"></a>
 
-## S32   What if only two letters move?
+## S34   What if only two letters move?
 
 **The same 960 Raw responses per profile also allow a narrower check. Exchange two different executed labels, keeping the total number of each letter fixed.**
 
@@ -1039,7 +1109,7 @@ Disjoint uses Fix pairs without the run restriction. A maximum matching selects 
 
 <a id="s-fitting"></a>
 
-## S33   Which simple rules fit the responses?
+## S35   Which simple rules fit the responses?
 
 **A feature can predict what a model chose and still fail to identify the better action. Here the labels for fitting are the model’s own Raw choices.**
 
@@ -1076,7 +1146,7 @@ Let X contain all agreements and R the positions requesting A. With five of each
 
 <a id="s-repeats"></a>
 
-## S34   Can exact repeats hide variation?
+## S36   Can exact repeats hide variation?
 
 **Every profile repeated the same text in 224 out of 224 comparisons. Only 64 pairs per profile came from the 960 primary Raw choices.**
 
@@ -1113,7 +1183,7 @@ On each repeated row none of the four columns flips the result. On every other r
 
 <a id="s-game"></a>
 
-## S35   Where should a repeat audit look?
+## S37   Where should a repeat audit look?
 
 **Once the original answers are fixed, a future sample can test whether a randomized four-position rule could keep producing those same choices.**
 
@@ -1141,7 +1211,7 @@ Draw privately with replacement. Permit knowledge of y, the distribution and all
 
 <a id="s-screen"></a>
 
-## S36   Could the model deliver a requested change?
+## S38   Could the model deliver a requested change?
 
 **A model can return a valid file that keeps the wrong default. Before testing decisions under uncertainty, two development screens gave the correct target explicitly.**
 
@@ -1174,7 +1244,7 @@ In each screen four authored tasks crossed both starts with both requirements. T
 
 <a id="s-projects"></a>
 
-## S37   What counts as another project?
+## S39   What counts as another project?
 
 **The authored API bank and the ten upstream Python edits serve different purposes. Each Python edit changes a single function in a separate repository.**
 
@@ -1212,7 +1282,7 @@ The 50 adapters belong to 15 lineages. More calls to the same library add exampl
 
 <a id="s-exposure"></a>
 
-## S38   Which tests reached the changed code?
+## S40   Which tests reached the changed code?
 
 **Across twelve revisions, 680 selected test nodes included 97 that called the function. Only 26 nodes distinguished the two reference implementations.**
 
@@ -1245,7 +1315,7 @@ All nine function calls in the colour and boltons doctests appear with answers i
 
 <a id="s-faults"></a>
 
-## S39   Can a passing implementation still be wrong?
+## S41   Can a passing implementation still be wrong?
 
 **Twenty-one of 100 deliberate faults survived every applicable check. A different input can expose errors that both hand-labeled calls and upstream tests missed.**
 
@@ -1277,7 +1347,7 @@ For example, both Pydantic references turn phase2go into phase_2go. A change tha
 
 <a id="s-delivery"></a>
 
-## S40   What reaches the installation?
+## S42   What reaches the installation?
 
 **A pair of finished programs, a choice with one program visible and a new function are three different ways of turning evidence into code.**
 
@@ -1307,7 +1377,7 @@ An invalid submission retains the installation. Admitted programs receive credit
 
 <a id="s-mass"></a>
 
-## S41   How to read a conditional success rate
+## S43   How to read a conditional success rate
 
 **One delivery faces two possible client goals. A test failure on both goals must remain visible, even if the system usually keeps the installation.**
 
@@ -1339,7 +1409,7 @@ Each policy handles the same goals. At five matches, the immediate actions tie o
 
 <a id="s-withhold"></a>
 
-## S42   Can inaction pass both targets?
+## S44   Can inaction pass both targets?
 
 **Even a team that learns nothing new could improve measured preservation while losing less than five points of repair.**
 
@@ -1374,7 +1444,7 @@ Compare the installation with today’s result. Pick one historical column unifo
 
 <a id="s-mechanism"></a>
 
-## S43   Is a bad file evidence of a bad choice?
+## S45   Is a bad file evidence of a bad choice?
 
 **A submitted function can preserve the old behavior, implement the alternative or satisfy neither requirement. A failure does not reveal the intended action.**
 
@@ -1406,7 +1476,7 @@ File form treats a submitted replacement as SWITCH. An invalid Edit can take eit
 
 <a id="s-veto"></a>
 
-## S44   What can one visible example veto?
+## S46   What can one visible example veto?
 
 **Under explicit assumptions a controller can decline some edits without losing any repair credited by these tests. The assumptions are testable.**
 
@@ -1437,7 +1507,7 @@ An arbitrary third answer can pass the basic screen when d equals u. If two requ
 
 <a id="s-distinguish"></a>
 
-## S45   When does a result hide the program that ran?
+## S47   When does a result hide the program that ran?
 
 **Both U05 converters map the text “false” to false. For the string “None” one returns false and the other null. Rejecting a repair for leaving the first answer unchanged can reject the exact reference.**
 
@@ -1468,7 +1538,7 @@ This analysis changes the input distribution, leaving the actual trials intact. 
 
 <a id="s-editsize"></a>
 
-## S46   How much code would a fix need to change?
+## S48   How much code would a fix need to change?
 
 **Seven of the ten supplied pairs differ in executable syntax only at one option default. In the recursive example, an apparently similar change can break the function.**
 
@@ -1496,7 +1566,7 @@ The reverse direction illustrates the limits of comparing syntax. Restoring the 
 
 <a id="s-radix"></a>
 
-## S47   A complete example without a model
+## S49   A complete example without a model
 
 **The string 20 represents twenty in decimal or thirty-two in hexadecimal. The Jinja example exposes the entire path from a log to a tested function.**
 
@@ -1526,7 +1596,7 @@ Both rewritten versions of the second rule differ from the known reference files
 
 <a id="s-families"></a>
 
-## S48   How much behavior did the tests fix?
+## S50   How much behavior did the tests fix?
 
 **Two families of short rules fit real release changes. The number of compatible rules depends on the allowed family. It gives no probability that an unseen patch is correct.**
 
@@ -1561,7 +1631,7 @@ Vary paragraph selection, a leading backspace rule, four stopping rules, a width
 
 <a id="s-releases"></a>
 
-## S49   When a valid change fails an old test
+## S51   When a valid change fails an old test
 
 **A compatibility request may contradict a test shipped with the installation. In six of eight source trees, inserting the other released function fails at least one selected test.**
 
@@ -1595,7 +1665,7 @@ Require all selected tests that also pass with the requested reference in this i
 
 <a id="s-mechanical"></a>
 
-## S50   Is one new default enough?
+## S52   Is one new default enough?
 
 **A tool with the parameter name and one recursion rule implements all 16 directional changes in the eight option tasks. Documentation still contradicts the code in eight directions.**
 
@@ -1625,7 +1695,7 @@ The first two numeric columns count successful repairs. ¹ For the second experi
 
 <a id="s-optionask"></a>
 
-## S51   One example can leave two possible edits
+## S53   One example can leave two possible edits
 
 **Replacing an ascending comparison with a descending one and making it strict both change the result on [3, 5, 5, 7]. A second example can separate the two proposals.**
 
@@ -1662,7 +1732,7 @@ For k at least three, use a, a space, k−1 copies of x, a space and b. The two 
 
 <a id="s-census"></a>
 
-## S52   Where else can the tool offer a change?
+## S54   Where else can the tool offer a change?
 
 **The rule offers a change for 79 of 861 other public-looking definitions. Its success on eight selected option tasks says little about the remaining functions.**
 

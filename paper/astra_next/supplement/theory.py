@@ -345,3 +345,49 @@ def theory():
     p.p("The alternative requires at least 95% conditional agreement after each past. The rejection event increases with successes. Coupling each score to an independent uniform draw bounds the probability by the binomial calculation at each boundary. With no extra coins the listed horizons are minimal for ordered binary scores, size at most 2.5% and power at least 80%. At eight reads a rule using just the final count needs 59 trials.")
     p.call("Marginal rates cannot substitute for conditional rates. Make five errors at uniformly chosen positions in 57% of sequences and none in the rest. Each of the 57 positions is right with probability .95. Only 43% of sequences pass. The guarantee also fails if unread positions are available through a free tally.")
     yield p
+
+    law = read("card_law/summary.json")
+    p = Sheet("unseen-request", "theory", "What did the card do on its other input?",
+              "A one-pass log does not identify a selection rule when a card can ignore the request. Equal display frequencies do not settle the question.",
+              ["card_law/README.md", "card_law/summary.json", "card_check/evidence.json", "demo/index.html"])
+    p.h("A different assumption")
+    p.p("The study requires each card to follow or flip either request. Also allow cards that always execute one mode. Retain equal odds, unit losses, a distinguishing output and a fresh uniform draw. Require equal long-run frequencies for the two producers.")
+    p.p("Write x and y for matches on requests A and B, and u and v for the respective mismatches. Testing every card on A would give k matches, with x ≤ k ≤ 10−u. Testing every card on B would give l matches, with y ≤ l ≤ 10−v. Every integer pair is possible because each card has only one missing entry. A appears with probability (10+k−l)/20. Exact balance forces k=l=t. For either producer, the posterior probability of wanting it is t/10.")
+    p.eq("max(x,y) ≤ t ≤ 10 − max(u,v)")
+    tab = []
+    for label,key in (("Panel","panel"),("Python","transfer")):
+        for m,d in sorted(law[key].items()):
+            values = ", ".join(x.replace("-","–") for x in d["fair_bounds_tenths"])
+            checks = "—" if m=="5" else ", ".join(d["sign_checks"]["0"])
+            reverse = "40 ties" if m=="5" else f"{d['strict_reversals']}/{d['rows']}"
+            tab.append([label,m,values,reverse,checks])
+    p.table("Strict reversals among planned decisions per profile",
+            ["Design","Matches","Possible ranges of t","Reversible","Checks"], tab,groups=(3,))
+
+    p.p("For both the panel with code and the Python Edit assignments, count strict reversals of the preferred behavior. With one or nine matches a preference can weaken to a tie but cannot reverse.")
+    p.p("A check forces the other request on the same card. The last column gives the minimum checks to certify the strict original choice, conditional on all confirming the original rule. To follow, check matches in the smaller matched group until the larger lower bound reaches six. To invert, use mismatches instead. Without exact balance either near-tie history requires five checks.")
+    p.call("Pair observed A requests with B requests in order. On the other input give each card the opposite of its partner’s printed execution. Each pair now contributes one A and one B under either request, so every balanced request log in these designs admits a completely uninformative rule.")
+    yield p
+
+    design = read("card_law/design.json")
+    joint = read("coupled_check/results.json")["shared"]
+    p = Sheet("shared-deck", "theory", "How costly is trusting the stated rule?",
+              "A policy can lower loss when the stated deck is correct yet lose more under a different mechanism fitting the very same log.",
+              ["card_law/design.json", "card_law/blocks.py", "coupled_check/README.md", "coupled_check/results.json"])
+    p.h("The question menu")
+    p.p("In each of 50 blocks one deck governs all four combinations of two starts and two producers. We allow the constant cards on the previous page, with an exactly fair marginal. Each mistake costs 100 points. A question costs 20 even on timeout. With probability .8 a timely reply specifies the required mode. Otherwise the installation stays. Assume perfect delivery of a requested behavior.")
+    p.p("At probability w that the installation is wanted, keeping costs 100(1−w), switching costs 100w and asking costs 20+20(1−w). Ask strictly between 1/3 and 3/4. Asking the runner merely to repeat the output costs 20 more than keeping.")
+
+    names = {"ask":"Always ask", "switch_or_ask":"Switch at .1, otherwise ask",
+             "nominal":"Also keep at .9"}
+    p.table("Mean loss over 200 planned decisions per profile, points",
+            ["Policy at stated w","Stated","Shared worst","Separate worst"],
+            [[title,*[f"{float(Fraction(joint['policies'][k][z])):g}"
+                       for z in ("nominal","joint_worst","separate_row_worst")]]
+             for k,title in names.items()])
+    p.p("The shared worst case allows one mechanism per project and match count. The last column lets it change between responses to the same log. Only the shared calculation represents a common deck. The table describes mathematical policies. It uses no service replies.")
+    p.h("Why no mixture can improve the boundary")
+    p.p("The uninformative completion is feasible in every block. At w=.5 each direct order loses 20 points more than asking. Relative to always asking, the largest savings under the stipulated law are 28 by switching at .1, then 12 by keeping at .9. There are 40 opportunities each. No other change improves the original expectation. The same uninformative completion attains the largest shared loss for all three policies. Mixing neighbors therefore fills the efficient boundary.")
+    p.p("We can certify all four nominal decisions at once. With four matches, the unrestricted fair range 2–7 for t must narrow to 4–6. Two confirming matches and one confirming mismatch suffice. Any check can improve only one endpoint by at most one unit.")
+    p.call(f"Across 50 blocks, {design['shared_probes']} successful targeted checks suffice for the actions. Recovering all probabilities takes {design['pin_probes']}. Treating the decisions separately takes {design['separate_probes']} checks. A contradictory check requires recomputing the feasible range.")
+    yield p

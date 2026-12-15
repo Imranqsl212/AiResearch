@@ -556,3 +556,30 @@ Assumes known return maps, equal priors, symmetric errors, no question option an
 - [astra_next/observability/counts.json](../../astra_next/observability/counts.json) at `/rates`
 
 `python3 -B -S -m paper.astra_next.observability.study`
+
+## missing_requests
+
+If cards can run a constant mode, 912 of 960 log rows also allow the opposite preference with the same margin.
+
+**Code with raw histories per profile** · 960 planned decisions · bound · checked against local records
+
+Stress test with an exactly fair producer marginal. The actual prompt excludes constant cards.
+
+- [astra_next/card_law/summary.json](../../astra_next/card_law/summary.json) at `/panel`
+- [astra_next/card_check/evidence.json](../../astra_next/card_check/evidence.json) at `/classes`
+
+`python3 -B -S -m paper.astra_next.card_law.report`
+
+## shared_questions
+
+With 20-point questions, always asking costs 30. The nominal optimum costs 22 and can reach 38 under an unknown rule.
+
+**50 logs, each shared across both starts and both displayed modes** · 200 planned decisions · bound · checked against local records
+
+Perfect deployment. Fair marginal, deterministic cards and one completion per project and rate. No model responses.
+
+- [astra_next/card_law/design.json](../../astra_next/card_law/design.json) at `/ideal_corners`
+- [astra_next/card_law/design.json](../../astra_next/card_law/design.json) at `/shared_by_count`
+- [astra_next/coupled_check/results.json](../../astra_next/coupled_check/results.json) at `/shared`
+
+`python3 -B -S -m paper.astra_next.card_law.report`

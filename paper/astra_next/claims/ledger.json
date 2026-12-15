@@ -481,6 +481,30 @@
     "status": "checked against local records",
     "unit": "pairs of Raw and Map choices"
   },
+  "missing_requests": {
+    "claim": "If cards can run a constant mode, 912 of 960 log rows also allow the opposite preference with the same margin.",
+    "command": "python3 -B -S -m paper.astra_next.card_law.report",
+    "denominator": 960,
+    "display": [],
+    "evidence": [
+      {
+        "key": "/panel",
+        "output": "paper/astra_next/card_law/summary.json",
+        "sha256": "d20cfb0fd1b0a11550da7490d2f0378289dec792163401b2b08f911cd64f3d98"
+      },
+      {
+        "key": "/classes",
+        "output": "paper/astra_next/card_check/evidence.json",
+        "sha256": "13a674042d4a1df45755a42decd055f14bdb0a600e41d1c17cdbf548f586e134"
+      }
+    ],
+    "id": "missing_requests",
+    "kind": "bound",
+    "sample": "Code with raw histories per profile",
+    "scope": "Stress test with an exactly fair producer marginal. The actual prompt excludes constant cards.",
+    "status": "checked against local records",
+    "unit": "planned decisions"
+  },
   "panel_coverage": {
     "claim": "All three local profiles returned 3,680 responses each.",
     "command": "python3 -B -S -m paper.astra_next.replay --panel",
@@ -886,6 +910,35 @@
     "scope": "Selected reference calls. Some use identical inputs across tasks. No operational frequency or model success claim.",
     "status": "checked against local records",
     "unit": "task and input combinations"
+  },
+  "shared_questions": {
+    "claim": "With 20-point questions, always asking costs 30. The nominal optimum costs 22 and can reach 38 under an unknown rule.",
+    "command": "python3 -B -S -m paper.astra_next.card_law.report",
+    "denominator": 200,
+    "display": [],
+    "evidence": [
+      {
+        "key": "/ideal_corners",
+        "output": "paper/astra_next/card_law/design.json",
+        "sha256": "ce93e733e59dadf28da7542732e99abfb2c5629fe3a74c7e765a517321c1d1ab"
+      },
+      {
+        "key": "/shared_by_count",
+        "output": "paper/astra_next/card_law/design.json",
+        "sha256": "2f8f57c8f6bd24c683724897f466423fa304fbc7bf18017583bac62deee13adc"
+      },
+      {
+        "key": "/shared",
+        "output": "paper/astra_next/coupled_check/results.json",
+        "sha256": "6222173ceb96e6c9f372fb06bf65e4790da3bd8fd6d27242163860acda31a790"
+      }
+    ],
+    "id": "shared_questions",
+    "kind": "bound",
+    "sample": "50 logs, each shared across both starts and both displayed modes",
+    "scope": "Perfect deployment. Fair marginal, deterministic cards and one completion per project and rate. No model responses.",
+    "status": "checked against local records",
+    "unit": "planned decisions"
   },
   "sorter": {
     "claim": "Swapping two executed labels can move the probability of requiring the displayed mode from 4/10 to 6/10.",

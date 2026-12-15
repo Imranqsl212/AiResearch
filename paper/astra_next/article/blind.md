@@ -36,7 +36,9 @@ $$
 
 For a B display exchange the labels. A zero denominator means the display is impossible. If the two outputs coincide, the display alone cannot identify the producer. For an independent installation and equal prior odds, the posterior probability on the producer is $q$. A second runner contributes no information if its history is independent of today's draw and requirement.
 
-Ten cards, each shown exactly once, reveal the probability on a fresh uniform draw from that deck. Ten past executions from an unknown process give a different likelihood. Nine matches in ten independent trials under a uniform prior on the rate predict $10/12$ for the next match. A symmetric Beta(5,5) prior gives $14/20$. With $p=1/4$ and a display from A, those rates imply posteriors of $5/8$ and $7/16$ on A. The preferred mode changes. A reset to chance should enter the predictive rate before conditioning on the display. The supplement considers informative starts and incomplete histories.
+Each card in our experiment either honors both requests or flips both. A single observation per card determines the rate for a fresh uniform draw. Allow a card to execute one mode regardless of the request and that argument fails. Even if A and B are equally common in new displays, the same log can support opposite decisions. The supplement gives sharp bounds and shows which cards to test on the other request.
+
+Ten past executions from an unknown process give a different likelihood. Nine matches in ten independent trials under a uniform prior on the rate predict $10/12$ for the next match. A symmetric Beta(5,5) prior gives $14/20$. With $p=1/4$ and a display from A, those rates imply posteriors of $5/8$ and $7/16$ on A. The preferred mode changes. A reset to chance should enter the predictive rate before conditioning on the display. The supplement considers informative starts and incomplete histories.
 
 ### 2.2   From a request to an action
 
