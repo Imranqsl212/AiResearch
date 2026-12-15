@@ -33,6 +33,8 @@ PY
 
 [Quick checks](replay.py) use both interface screens. The [external lab](lab/README.md) generates new study IDs from public inputs for a different model. Their order and IDs differ from the archived calls. Use [additional suites](lab_more/README.md) for clarification, probability forecasts and prior or cost changes. Export a new directory. Do not expose the research checkout to an evaluated model.
 
+The [trial viewer](explorer/README.md) can reconstruct any Python transfer assignment and its matched One, Pair and Edit calls from a complete copy. Use its 24-digit trial search for an individual observation.
+
 ## Reading the main contrasts
 
 - **Panel** compares a four-match to a six-match history. The minimum-risk choice inverts at four and follows at six. Policy agreement counts correct directional choices over 960 per view. Expected success instead integrates each delivered mode over the unobserved request. The [transposition subsets](transpositions/README.md) reuse the same prompts. Do not add their edge counts to the observation count.

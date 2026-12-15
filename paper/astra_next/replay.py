@@ -232,7 +232,8 @@ def results(verbose=False):
     if states["reissue"] == "complete":
         reissued(verbose)
     print('Program outcomes and auxiliary measurements',flush=True)
-    for name,flags in [('transfer.grade',()),('transfer.score',()),('extra_checks.study',('transfer',)),
+    for name,flags in [('transfer.grade',()),('transfer.score',()),('explorer.build',()),
+                       ('extra_checks.study',('transfer',)),
                        ('version_space.replay',('transfer',)),
                        ('deploy.study',()),('clarify.score',()),('extra_checks.study',('clarify',)),
                        ('version_space.replay',('clarify',)),
