@@ -186,6 +186,7 @@ def plans(verbose=False):
     child('wording.usage','--plans',verbose=verbose)
     child('wording_audit.audit',verbose=verbose)
     child('full_rows.usage','--plans',verbose=verbose)
+    child('rows_check','--plans',verbose=verbose)
     child('identity.reconcile',verbose=verbose)
     child('identity.price',verbose=verbose)
     child('identity_audit/check.py',script=True,verbose=verbose)
@@ -354,6 +355,7 @@ def results(verbose=False):
         child('wording_audit.audit','--sealed',verbose=verbose)
     if states['full_rows'] == 'complete':
         child('full_rows.score',verbose=verbose)
+        child('rows_check','--sealed',verbose=verbose)
         child('full_rows.shape',verbose=verbose)
         child('full_rows/verify_shape.py',script=True,verbose=verbose)
     article(verbose)
