@@ -132,6 +132,7 @@ def plans(verbose=False):
     child('retry_audit/verify.py',script=True,verbose=verbose)
     child('release_check/verify.py',script=True,verbose=verbose)
     child('js_compat.score','--check-design',verbose=verbose)
+    child('ninth_check/verify.py','--self-test',script=True,verbose=verbose)
     child('related_update/verify.py',script=True,verbose=verbose)
     child('first_two/verify.py',script=True,verbose=verbose)
     child('depth/design.py',script=True,verbose=verbose)
@@ -307,6 +308,7 @@ def results(verbose=False):
                        ('js_transfer.grade',()),('js_transfer.score',()),('js_compat.score',()),
                        ('crossed.score',())]:
         child(name,*flags,verbose=verbose)
+    child('ninth_check/verify.py','--sealed',script=True,verbose=verbose)
     checks = [
         ('attribution.study',('--sealed',),'attribution/results.json'),
         ('alignment.study',('--sealed',),'alignment/results.json'),
