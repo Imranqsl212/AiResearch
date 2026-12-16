@@ -8,6 +8,8 @@ The [subsequent comparison of implementation orders and reply information](hando
 
 The [question and deployment comparison](asking.md) connects clarification for software, decision theory and a replay with equal expected switch orders. It separates the precollection question budget from the later order comparison.
 
+The [compatibility comparison](compatibility.md) examines release changes, intent, downstream breakage and the effect of added tests on previously accepted edits. It includes a counterexample with three Pydantic releases.
+
 Five prior results especially constrain the paper.
 
 * [Singhal et al.](https://arxiv.org/html/2401.15963v3) already compared choosing between snippets and editing the corresponding code. Sometimes editing scored higher. Their classification score required success in both orders.
