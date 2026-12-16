@@ -59,3 +59,7 @@ The [new checks](../referee_checks/README.md) rebuild the retrospective partitio
 * **Other answers.** The reader agreed on all eight distinctions above, including the limits of the free-patch evidence and the fact that checking archived receipts cannot authenticate collection.
 
 After the final reader's copy we changed these two parts of the manuscript, their derived exports and regression tests, and the two documentation notices about identification from public sources. The archived trials and grades did not change. No further reviewers were selected. The adverse verdict remains part of the record.
+
+## Cross-version verification
+
+A subsequent full replay on CPython 3.12.2 found a difference in two simulated mean half-widths at the ninth decimal place. All printed entries, rejection counts and empirical results agreed. The [planning note](../planning/README.md#numerical-reproducibility) documents the input precision, the independent Student probability check and the replay fix. Both full JSON products then reproduced their original SHA-256 values on that interpreter. Only the planning code, regression test and documentation changed inside the two review archives in this step, in addition to the checksums. The original reports, manuscript and supplement remained identical.

@@ -1,5 +1,6 @@
 """Synthetic-only tests. The transfer aggregate is arithmetic on fabricated labels."""
 from copy import deepcopy
+from decimal import Decimal as D, localcontext
 from hashlib import sha256
 from itertools import product
 import json
@@ -233,6 +234,36 @@ class StudyDesign(unittest.TestCase):
         self.assertAlmostEqual(power.mc(10000, 20000)["mcse"], .5/sqrt(20000))
         self.assertGreater(power.mc(0, 20000)["wilson95"][1], 0.)
         self.assertLess(power.mc(20000, 20000)["wilson95"][0], 1.)
+
+    def test_archived_inputs_against_student_probability(self):
+        # Independent of the cosine recurrence and libm. Put z=t/sqrt(df+t²)
+        # and integrate the binomial series for (1-z²)**((df-2)/2) from 0 to z.
+        self.assertEqual(tuple(power.DESIGN_CRITICAL),power.SIZES)
+        with localcontext() as context:
+            context.prec = 60
+            pi = D("3.14159265358979323846264338327950288419716939937510582097494")
+            for n in power.SIZES:
+                df = n-1
+                t = D.from_float(power.critical(n))
+                z = t/(D(df)+t*t).sqrt()
+                # For odd df, start with the Cauchy normalizer and step by two.
+                self.assertEqual(df%2,1)
+                scale = 1/pi
+                for d in range(1,df,2):
+                    scale *= D(d+1)/d
+                term = total = z
+                for j in range(1,110):
+                    term *= (D(j)-D(df)/2)*z*z/j
+                    total += term/(2*j+1)
+                self.assertLess(abs(term),D("1e-50"))
+                self.assertLess(abs(D(".5")+scale*total-D(".975")),D("2e-13"),n)
+
+    def test_corrupt_critical_input(self):
+        power.critical.cache_clear()
+        with patch.dict(power.DESIGN_CRITICAL,{120:1.98}):
+            with self.assertRaisesRegex(ValueError,"critical value"):
+                power.critical(120)
+        self.assertEqual(power.critical(120),1.980099876456832)
 
     def test_component_against_exact_binomial(self):
         n, runs = 24, 5000

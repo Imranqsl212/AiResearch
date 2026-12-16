@@ -18,6 +18,12 @@ The [registration draft](../registration/README.md) adds eight binding confirmat
 
 Before collecting the 10-project pilot, a synthetic counterexample prompted a stronger integrity check on the summary reader. A retained mass of 100 tenths leaves no room for even one repaired tenth. Each project's raw pair must now belong to the exact set of 6,989 feasible integer pairs. Two implementations enumerate this support independently. The model prompts, scoring, weighting and simulations remain unchanged.
 
+## Numerical reproducibility
+
+We preserve the fifteen Student critical values used for the original simulated reports. The original cosine integral on CPython 3.14.7 used a difference of log gamma values. At 120 owners, CPython 3.12.2 on the same machine produced 1.9800998764570863 in place of 1.980099876456832. This shifted both nested-flip mean half-widths from 3.901436576 to 3.901436577 points at nine decimals. All simulated counts and printed table entries agreed. The full JSON digests correctly flagged the discrepancy.
+
+The reader now checks each original input against the same integral with a central binomial coefficient in place of log gamma subtraction. The largest absolute quantile difference observed across the fifteen sizes was below 0.000000000002. An independent decimal series integrates the Student density after changing variables and tests the implied probability. The simulation still requires an exact match to the archived report, including the JSON digest. The seeds, sizes, effect shifts and original reports are unchanged.
+
 ## Reproduce the calculations offline
 
 Run from the repository root with Python 3.11 or newer. Only the standard library is needed. The tests pass synthetic labels to the existing scoring arithmetic. The planner imports no grader, opens no journals and makes no service requests.
