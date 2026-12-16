@@ -1,0 +1,93 @@
+Can a Model Infer a Requested Default? Paired Tests on 60 Python Packages
+Dataset reader for the named research companion
+Local draft. Confirm the responsible contact before submission.
+
+DESCRIPTION
+
+The study contrasts following a ticket with inferring a client's preferred
+default from a displayed binding and a stated sampling process. Use these
+records to reconstruct the paired counts, bound what a downstream tool can
+recover from the reply and check the outcomes of file choices. The migration
+experiment uses a deterministic rule. No model was tested on its new inputs.
+
+SIZE AND IDENTITY
+
+File  study.zip
+Size  8.521 MB for delivery (8521020 bytes)
+Expanded size  8.462 MB in 385 files including SHA256SUMS
+SHA-256  9fa2c849ec6c763d6a78209d42db14b3023766c38f7e0a8c4c34566bfc72cdbe
+
+The archive stores its members without further compression. Some underlying
+ledgers use gzip. Sizes use decimal megabytes. Two PDFs inside the ZIP are
+copies of the paper and the separate supplementary guide. There is also a
+small self-contained letter experiment in the archive.
+
+PLATFORM AND ENVIRONMENT
+
+Use a UTF-8 filesystem and standard CPython 3.11. The recorded offline check
+used CPython 3.11.18 on Apple silicon with macOS 15.1.1. The verification
+program requires no third-party modules, model files, service account, TeX
+installation or network. A PDF viewer and a browser are optional. Execution
+of the historical libraries is a separate operation on pinned environments.
+
+COMPONENTS
+
+README.md                                  Entry point and command guide
+SHA256SUMS                                 SHA-256 of each other member
+paper/astra_tse/output/                    Manuscript, supplement and short check
+paper/astra_tse/text/                      Source, figures and claim register
+paper/astra_tse/analysis/                  Paired comparisons and assumptions
+paper/astra_tse/checks/                    Independent calculations and tests
+paper/astra_tse/results/                   Summary files and individual decisions
+paper/astra_tse/replay/                    Separate interpreter checks
+paper/astra_tse/holdout/                   File decisions and further calls
+paper/astra_tse/test_usage/                Static evidence from package tests
+paper/astra_tse/demo/                      Local decision exercise
+paper/astra_tse/distribution/              Archive identifiers and instructions
+paper/astra_next/ and paper/astra/         Bounded historical evidence
+
+SETUP
+
+1. Obtain the named ZIP and a trusted digest. Verify the digest before use.
+   In the download directory a portable command to display it is
+
+   python3.11 -I -B -S -c "import hashlib;print(hashlib.sha256(open('study.zip','rb').read()).hexdigest())"
+
+2. Extract to a new folder. Preserve all paths and work from its root.
+
+   python3.11 -I -B -S -m zipfile -e study.zip study
+   cd study
+
+3. Inspect the local README and scripts. Use a clean environment with no
+   PYTHONPATH overrides. Leave interpreter assertions enabled.
+
+RUN
+
+1. For a single worked example and then the two complete letter series use
+
+   python3.11 -I -B -S paper/astra_tse/output/headline.zip --site R027 --prompts
+   python3.11 -I -B -S paper/astra_tse/output/headline.zip
+
+2. For the full offline reconstruction with tests use
+
+   python3.11 -B -S -m paper.astra_tse.verify
+
+3. For optional inspection open paper/astra_tse/demo/index.html locally or
+   consult the supplement. See paper/astra_tse/distribution/SOURCES.md for
+   retrieval of the separate source distributions. Do not run model replies.
+
+OUTPUT
+
+The short reader reconstructs all four explicit orders at 50/60 installations
+and all four optimal inferences at 0/60 for Qwen3 4B with letter replies.
+Of 120 opposing inference pairs, 6 were right twice, 7 wrong twice and 107
+gave identical replies. The full check starts with the manifest and runs
+records, tables, estimates, independent calculations, article and tests. A
+successful run prints 'Offline verification complete' and exits with status
+zero. Results are already saved. There is no fresh collection in this check.
+The authors selected the headline comparison after observing the outcomes.
+
+CONTACT
+
+Pending author confirmation. Insert the approved contact name and address
+from the separate author sheet before supplying this file to the journal.

@@ -1,5 +1,7 @@
 # Research status — 5 October 2026 (dated snapshot)
 
+For the 17 December 2026 article on requested defaults, see the [journal edition](paper/astra_tse/README.md) and its [assessment](paper/astra_tse/author/DECISION.md). The historical decision below applies to a separate design.
+
 This record preserves the 5 October research assessment. For the current
 repository overview and manuscript status, use [README.md](README.md) and the
 [main release gate](docs/MAIN_RELEASE_GATE_MATRIX_20261005.md). The later

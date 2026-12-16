@@ -1,0 +1,40 @@
+{
+  "status": "Local metadata proposal. No deposit or DOI. Confirm reuse terms before upload.",
+  "resourceType": "Research software and accompanying study records",
+  "title": "Can a Model Infer a Requested Default? Paired Tests on 60 Python Packages",
+  "creators": [
+    {
+      "givenName": "Imran",
+      "familyName": "Zakirov"
+    },
+    {
+      "givenName": "Nuriya",
+      "familyName": "Iosifova"
+    },
+    {
+      "givenName": "Anna",
+      "familyName": "Kramich"
+    }
+  ],
+  "language": "en",
+  "subjects": [
+    "API evolution",
+    "test oracles",
+    "code generation",
+    "software maintenance",
+    "empirical software engineering"
+  ],
+  "description": "A trace can show what a client wants or what went wrong. Can an assistant infer a requested default? We paired opposite orders under both labelings of two defaults in 60 Python packages. Without an order, changing the sampling probabilities made the same displayed value favor opposite requests. In a retrospective comparison, Qwen3 4B with letter replies followed all four orders at 50 of 60 installations and made all four optimal inferences at 0 of 60. When B denoted the displayed value and A was optimal, it chose A on 50 of 60 orders and 0 of 60 inferences. Across 120 opposing inference pairs, it reversed correctly in 6, reversed incorrectly in 7 and repeated its answer in 107. A fitted lookup given single replies and fixed context could recover only one complete success. Ministral 3 3B always chose B with letters. Neither task required code comprehension. Separately, a deterministic rule used caller results in 7 packages. Under an assumed sampling law, expected mismatch on new inputs fell from 25% to 15%. Only 14 of 56 comparisons required different files for opposite requests. In that subset mismatch fell from 50% to 10%. No model saw these caller results.",
+  "repository": "https://github.com/Imranqsl212/AiResearch",
+  "scope": "The public repository may describe an earlier edition. Supply the exact deposited revision.",
+  "relatedEarlierCommit": "7f2add772386d7574539f4e7be00d926339ef4be",
+  "file": {
+    "filename": "study.zip",
+    "bytes": 8521020,
+    "members": 385,
+    "expandedBytes": 8462190,
+    "sha256": "9fa2c849ec6c763d6a78209d42db14b3023766c38f7e0a8c4c34566bfc72cdbe"
+  },
+  "authorReview": "../author/CONFIRMATIONS.md",
+  "rightsInventory": "RIGHTS.md"
+}

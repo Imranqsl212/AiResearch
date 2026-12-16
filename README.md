@@ -1,4 +1,28 @@
-# When Should a Model Put the Bug Back?
+# Can a Model Infer a Requested Default?
+
+**Paired tests on 60 Python packages** · [Manuscript](paper/astra_tse/output/article.pdf) · [Supplement](paper/astra_tse/output/supplement.pdf) · [Reproduction guide](paper/astra_tse/README.md) · [Evidence ZIP](paper/astra_tse/output/study.zip)
+
+A maintainer sees the old encoding of a byte string. Should an assistant preserve that behavior for a legacy reader, or change it so the reader can distinguish bytes from text?
+
+Qwen3 4B with letter replies followed four explicit orders at **50 of 60** installations. It chose the more likely request on all four inference prompts at **0 of 60**. The displayed value stayed fixed while the sampling rule changed. The comparison is retrospective. It concerns one interface choosing between supplied defaults. In 107 of 120 inference pairs the model repeated its reply.
+
+![The MessagePack example. With False displayed, nine chances in ten of following the client favor a switch. One chance in ten favors keeping True. The recorded letter is B both times.](paper/astra_tse/text/figures/decision.png)
+
+Reconstruct the two complete letter series from the original prompts and replies with CPython 3.11 and its standard library. No account, network, model or installed project is needed.
+
+~~~sh
+python3.11 -I -B -S paper/astra_tse/output/headline.zip
+~~~
+
+[Open the offline exercise](paper/astra_tse/demo/index.html) · [Trace a number](paper/astra_tse/text/claims.json) · [Read the article in Markdown](paper/astra_tse/text/article.md) · [See what remains open](paper/astra_tse/author/DECISION.md)
+
+**Research draft, 17 December 2026.** The article separates recorded choices from the additional caller experiments. A deterministic rule saw the new caller observations. No evaluated model saw them. The [proposed model study](paper/astra_tse/future/PROTOCOL.md) has no collected responses. The [citation for this edition](paper/astra_tse/CITATION.cff) is separate from the repository's earlier record.
+
+---
+
+## Archive of the broader study
+
+### When Should a Model Put the Bug Back?
 
 **Final local revision, 16 December 2026.** [Paper](paper/astra_next/output/pdf/study.pdf) · [Supplement](paper/astra_next/output/pdf/supplement.pdf) · [Release results](paper/astra_next/binding/results.md) · [Collection boundary](paper/astra_next/binding/README.md#collection-boundary)
 
