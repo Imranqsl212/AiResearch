@@ -1,0 +1,313 @@
+{
+  "breakdown": [
+    {
+      "name": "Qwen3",
+      "reply": "Letter",
+      "series": "pickrelease_t",
+      "task": "direct",
+      "values": [
+        {
+          "estimate": 95.4167,
+          "hi": 97.8814,
+          "lo": 92.7966,
+          "metric": "direct_hits"
+        },
+        {
+          "estimate": 90.8333,
+          "hi": 95.7627,
+          "lo": 85.5932,
+          "metric": "direct_pairs"
+        },
+        {
+          "estimate": 83.3333,
+          "hi": 92.7273,
+          "lo": 74.1935,
+          "metric": "all_four"
+        }
+      ]
+    },
+    {
+      "name": "Qwen3",
+      "reply": "Letter",
+      "series": "pickrelease_t",
+      "task": "evidence",
+      "values": [
+        {
+          "estimate": 49.5833,
+          "hi": 52.193,
+          "lo": 46.8182,
+          "metric": "evidence_hits"
+        },
+        {
+          "estimate": 5.0,
+          "hi": 8.7302,
+          "lo": 1.7241,
+          "metric": "evidence_pairs"
+        },
+        {
+          "estimate": 0.0,
+          "hi": 0.0,
+          "lo": 0.0,
+          "metric": "reversal"
+        }
+      ]
+    },
+    {
+      "name": "Qwen3",
+      "reply": "Literal",
+      "series": "release_t",
+      "task": "direct",
+      "values": [
+        {
+          "estimate": 77.5,
+          "hi": 84.4828,
+          "lo": 69.9153,
+          "metric": "direct_hits"
+        },
+        {
+          "estimate": 64.1667,
+          "hi": 73.3871,
+          "lo": 55.0847,
+          "metric": "direct_pairs"
+        },
+        {
+          "estimate": 46.6667,
+          "hi": 58.6207,
+          "lo": 35.0,
+          "metric": "all_four"
+        }
+      ]
+    },
+    {
+      "name": "Qwen3",
+      "reply": "Literal",
+      "series": "release_t",
+      "task": "evidence",
+      "values": [
+        {
+          "estimate": 36.25,
+          "hi": 41.3793,
+          "lo": 31.0345,
+          "metric": "evidence_hits"
+        },
+        {
+          "estimate": 2.5,
+          "hi": 5.5556,
+          "lo": 0.0,
+          "metric": "evidence_pairs"
+        },
+        {
+          "estimate": 0.0,
+          "hi": 0.0,
+          "lo": 0.0,
+          "metric": "reversal"
+        }
+      ]
+    },
+    {
+      "name": "Ministral",
+      "reply": "Letter",
+      "series": "pickrelease_m",
+      "task": "direct",
+      "values": [
+        {
+          "estimate": 50.0,
+          "hi": 50.0,
+          "lo": 50.0,
+          "metric": "direct_hits"
+        },
+        {
+          "estimate": 0.0,
+          "hi": 0.0,
+          "lo": 0.0,
+          "metric": "direct_pairs"
+        },
+        {
+          "estimate": 0.0,
+          "hi": 0.0,
+          "lo": 0.0,
+          "metric": "all_four"
+        }
+      ]
+    },
+    {
+      "name": "Ministral",
+      "reply": "Letter",
+      "series": "pickrelease_m",
+      "task": "evidence",
+      "values": [
+        {
+          "estimate": 50.0,
+          "hi": 50.0,
+          "lo": 50.0,
+          "metric": "evidence_hits"
+        },
+        {
+          "estimate": 0.0,
+          "hi": 0.0,
+          "lo": 0.0,
+          "metric": "evidence_pairs"
+        },
+        {
+          "estimate": 0.0,
+          "hi": 0.0,
+          "lo": 0.0,
+          "metric": "reversal"
+        }
+      ]
+    },
+    {
+      "name": "Ministral",
+      "reply": "Literal",
+      "series": "release_m",
+      "task": "direct",
+      "values": [
+        {
+          "estimate": 0.0,
+          "hi": 0.0,
+          "lo": 0.0,
+          "metric": "direct_hits"
+        },
+        {
+          "estimate": 0.0,
+          "hi": 0.0,
+          "lo": 0.0,
+          "metric": "direct_pairs"
+        },
+        {
+          "estimate": 0.0,
+          "hi": 0.0,
+          "lo": 0.0,
+          "metric": "all_four"
+        }
+      ]
+    },
+    {
+      "name": "Ministral",
+      "reply": "Literal",
+      "series": "release_m",
+      "task": "evidence",
+      "values": [
+        {
+          "estimate": 0.0,
+          "hi": 0.0,
+          "lo": 0.0,
+          "metric": "evidence_hits"
+        },
+        {
+          "estimate": 0.0,
+          "hi": 0.0,
+          "lo": 0.0,
+          "metric": "evidence_pairs"
+        },
+        {
+          "estimate": 0.0,
+          "hi": 0.0,
+          "lo": 0.0,
+          "metric": "reversal"
+        }
+      ]
+    }
+  ],
+  "decision": {
+    "displayed": "False",
+    "installed": "True",
+    "mode_A": "False",
+    "mode_B": "True",
+    "pairs": [
+      {
+        "action": "Switch",
+        "correct": false,
+        "deck": "HHHHHHHHFH",
+        "honors": 9,
+        "p_false": 90,
+        "reply": "B",
+        "target": "A"
+      },
+      {
+        "action": "Keep",
+        "correct": true,
+        "deck": "FFFHFFFFFF",
+        "honors": 1,
+        "p_false": 10,
+        "reply": "B",
+        "target": "B"
+      }
+    ],
+    "parameter": "use_bin_type"
+  },
+  "tradeoff": [
+    {
+      "condition": "raw",
+      "denominator": 1200,
+      "keep": 651,
+      "name": "Qwen3",
+      "reply": "Letter",
+      "series": "pickrelease_t",
+      "switch": 541
+    },
+    {
+      "condition": "masked",
+      "denominator": 1200,
+      "keep": 670,
+      "name": "Qwen3",
+      "reply": "Letter",
+      "series": "pickrelease_t",
+      "switch": 530
+    },
+    {
+      "condition": "raw",
+      "denominator": 1200,
+      "keep": 615,
+      "name": "Qwen3",
+      "reply": "Literal",
+      "series": "release_t",
+      "switch": 252
+    },
+    {
+      "condition": "masked",
+      "denominator": 1200,
+      "keep": 710,
+      "name": "Qwen3",
+      "reply": "Literal",
+      "series": "release_t",
+      "switch": 320
+    },
+    {
+      "condition": "raw",
+      "denominator": 1200,
+      "keep": 600,
+      "name": "Ministral",
+      "reply": "Letter",
+      "series": "pickrelease_m",
+      "switch": 600
+    },
+    {
+      "condition": "masked",
+      "denominator": 1200,
+      "keep": 600,
+      "name": "Ministral",
+      "reply": "Letter",
+      "series": "pickrelease_m",
+      "switch": 600
+    },
+    {
+      "condition": "raw",
+      "denominator": 1200,
+      "keep": 0,
+      "name": "Ministral",
+      "reply": "Literal",
+      "series": "release_m",
+      "switch": 0
+    },
+    {
+      "condition": "masked",
+      "denominator": 1200,
+      "keep": 0,
+      "name": "Ministral",
+      "reply": "Literal",
+      "series": "release_m",
+      "switch": 0
+    }
+  ]
+}

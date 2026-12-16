@@ -1,6 +1,6 @@
 # Author confirmation sheet
 
-**When Should a Coding Assistant Change a Default? Paired Tests on 60 Python Packages**
+**Can a Model Infer a Requested Default? Paired Tests on 60 Python Packages**
 
 Private working copy for the three named authors. Keep completed copies outside any shared archive. The proposed names and order follow [CITATION.cff](../../../CITATION.cff). Every blank field remains open. A blank answer never means “none.” This sheet grants no permission to submit or publish.
 

@@ -10,7 +10,7 @@ Let $h$ be the fraction of H cards. With equally likely requests the likelihood 
 
 @equation posterior
 
-With nine H cards, choose the display. With one, choose its complement. The optimal action agrees with the unobserved request with probability 0.9 in either case. A controller that always follows the display is optimal on exactly half of these prompts. Averaged over the two regimes, its expected agreement is 0.5. If the cards are hidden, the equally weighted mixture gives the two modes equal mass. We make one such masked query per labeling.
+By [[eq:posterior]], the best choice with nine H cards is the displayed value. With one H card it is the alternative. The optimal choice agrees with the unobserved request with probability 0.9 in either case. A controller that always follows the display is optimal on exactly half of these prompts. Averaged over the two regimes, its expected agreement is 0.5. If the cards are hidden, the equally weighted mixture gives the two modes equal mass. We make one such masked query per labeling.
 
 We score the decision under the stipulated distribution conditional on the displayed binding. We did not sample clients, run a hidden service or observe an individual latent ticket. Each display occurs with probability one half under either regime. Holding it fixed across a pair isolates the change in what the observation favors. Changing the deck also changes the surface form and possibly the number of input tokens.
 

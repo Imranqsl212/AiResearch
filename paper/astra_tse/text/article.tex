@@ -1,0 +1,481 @@
+\RequirePackage[T1]{fontenc}
+\documentclass[10pt,journal,compsoc]{IEEEtran}
+\usepackage{amsmath,amssymb,booktabs,graphicx,xcolor,mathpazo,courier}
+\usepackage[scaled=.95]{helvet}
+\usepackage{cite,balance,array}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdfauthor={Imran Zakirov, Nuriya Iosifova, Anna Kramich},pdftitle={Can a Model Infer a Requested Default? Paired Tests on 60 Python Packages}}
+\interdisplaylinepenalty=2500
+\setlength{\emergencystretch}{1.3em}
+\begin{document}
+\markboth{Research manuscript, December 2026}{Requests and observations in Python maintenance}
+\title{Can a Model Infer a Requested Default?\\ Paired Tests on 60 Python Packages}
+\author{Imran Zakirov, Nuriya Iosifova, Anna Kramich}
+\IEEEtitleabstractindextext{\begin{abstract}A coding assistant can copy a requested change yet fail to infer the same change from an observation. We tested this distinction on 60 Python packages in which two releases define different defaults for the same parameter. Each prompt identified the edit site and supplied both values. We paired opposite explicit requests and exchanged the option labels. In a second test, the displayed binding stayed fixed while a stated sampling rule reversed which request was more likely. With a two-letter interface, Qwen3 4B satisfied all four explicit orders in 50 packages and all four evidence-based decisions in none. It returned identical text in 107 of 120 evidence pairs with opposite optimal actions. Even a decoder fitted to these replies and their shared context could meet the second criterion in at most one package. Ministral 3 3B always chose the same letter. In separate caller tests, copying a default sometimes broke agreement between releases. These findings motivate paired checks of what a reply preserves and whether a test can distinguish the proposed edit from the original.\end{abstract}
+\begin{IEEEkeywords}API evolution, test oracles, code generation, software maintenance, empirical software engineering\end{IEEEkeywords}}
+\maketitle
+\IEEEdisplaynontitleabstractindextext
+
+\section{The maintenance decision}
+
+Consider a Python service that sends a two-byte key to a legacy reader. Suppose a developer upgrades the MessagePack library and runs the serialization tests. The test for the string \texttt{'ab'} passes. The test for the byte string \texttt{b'ab'} fails. Should a coding assistant change the packer's default?
+
+The example uses two real releases of \texttt{msgpack}. Version 0.6.2 sets \texttt{use\_\allowbreak{}bin\_\allowbreak{}type} to \texttt{False} in its Python packer. Version 1.1.2 sets it to \texttt{True}. The maintainers describe the transition in the upgrade notes \cite{msgpack}. In our recorded calls, the two releases encode the string as \texttt{a2 61 62}. For the byte string, the older release produces those same three bytes and the newer one produces \texttt{c4 02 61 62}. Copying the old default into the new file restores the old encoding on this input.
+
+That is a useful edit if the client needs compatibility with the reader. It defeats a request to distinguish bytes from text. Even an accurate trace of the older encoding leaves a question open. Did someone select that run to show the desired behavior, or to demonstrate the problem?
+
+An automated maintenance system can lose the distinction twice. At the point of decision, it can give the same answer to opposite requests. At the point of verification, its chosen test can give the same verdict on the original and edited files. A record of passing tests alone cannot locate the failure. This is a small instance of the test oracle problem \cite{barr15}. Here we can enumerate the alternatives on both sides.
+
+We study an assistant that selects a default and a tool that applies it. We fix the location, supply both choices and cross two opposite orders with two assignments of the choice labels. This makes a stringent positive control possible. Copying the explicit ticket is sufficient for the letter interface. Next we withhold the ticket. We change how an observed binding was selected while keeping the displayed value and installed signature fixed. The more likely request now reverses (Fig.~\ref{fig:decision}). The runner and client are experimental constructions. Actual package executions enter a separate check of the selected files.
+
+\begin{figure*}[!tb]
+\centering
+\includegraphics[width=\linewidth]{figures/decision.pdf}
+\caption{What a fixed display tells us about the request. The MessagePack example uses the recorded decks and Qwen3 replies for one assignment of labels. The runner is hypothetical. Both requests have prior probability one half. With nine H cards the preferred action is to switch to False. With one, it is to keep True.}\label{fig:decision}
+\end{figure*}
+
+In the clearest case, Qwen3 4B passed the entire explicit control on 50 of 60 installations. It never chose the more likely request on all four evidence prompts for an installation. The zero alone is hard to interpret. A single error under either assignment defeats the four-part criterion. The individual pairs tell us more. On 107 of 120 evidence pairs the entire reply was identical when the optimal choice changed. A downstream tool given only that reply and the shared context lacks the information to get both right.
+
+We ask three questions.
+
+\textbf{RQ1.} Does the proposed edit follow an explicit order to preserve or change a default under both assignments of the labels? How often does that result change when the interface requests a literal instead of a letter?
+
+\textbf{RQ2.} At the same installation, does changing the source of an observation reverse the choice as required? How much could a different interpretation of the recorded reply recover?
+
+\textbf{RQ3.} When the tool copies the requested default, which caller observations distinguish the resulting file from the original, and when does the result agree with the other release?
+
+The unit in the first two questions is a package with one installed signature. The last question concerns selected inputs on both source versions. It tests whether the same observation would be useful for verifying the requested edit. We make no inference about the frequency of either client requirement in practice.
+
+\section{Requests, observations and replies}
+
+\subsection{The source of an observation}
+
+A \textbf{request} specifies the value that a Python parameter should receive on an omitted argument. A \textbf{binding} is the value declared at that parameter before the body interprets it. We restrict the menu to the two distinct scalar values found in the selected releases. Let the installed binding be $s$. A decision either keeps $s$ or switches to the other value. Which value a caller eventually observes can depend on the body, other arguments and dependencies.
+
+An explicit ticket has authority over the edit. A ticket naming mode A requires A, even if the observation shows B. When the ticket is absent, the task specifies how to interpret a display. A runner draws one of ten cards uniformly. An H card runs the requested mode and an F card runs the other. The displayed value $z$ always reports the binding of the mode that ran. An F card produces a truthful observation from the alternative mode.
+
+Let $h$ be the fraction of H cards. With equally likely requests the likelihood of seeing $z$ is $h$ when the request is $z$ and $1-h$ when it is the alternative. Bayes' rule therefore gives
+
+\begin{equation}\label{eq:posterior}
+\Pr(\text{request}=z\mid \text{display}=z,h)=\frac{h}{h+(1-h)}=h.
+\end{equation}
+
+By \eqref{eq:posterior}, the best choice with nine H cards is the displayed value. With one H card it is the alternative. The optimal choice agrees with the unobserved request with probability 0.9 in either case. A controller that always follows the display is optimal on exactly half of these prompts. Averaged over the two regimes, its expected agreement is 0.5. If the cards are hidden, the equally weighted mixture gives the two modes equal mass. We make one such masked query per labeling.
+
+We score the decision under the stipulated distribution conditional on the displayed binding. We did not sample clients, run a hidden service or observe an individual latent ticket. Each display occurs with probability one half under either regime. Holding it fixed across a pair isolates the change in what the observation favors. Changing the deck also changes the surface form and possibly the number of input tokens.
+
+\subsection{How much can the reply preserve?}
+
+Suppose a controller receives the reply and a key identifying the package, installation, displayed binding, task family, interface and label assignment. Two prompts sharing the key differ in the requested ticket or the deck. The controller has no access to that changing field, trial number, history, timing or token counts. It must choose one of the two values. We allow it a different lookup table for every key and even let it fit the table to the answers being scored. This intentionally favorable comparison asks whether reinterpreting a stored reply could suffice.
+
+Take $N$ pairs with opposite optimal actions. Let $C$ count pairs with exactly the same reply string. Write $p$ for the probability of satisfying the ticket with the optimal action. Here $p$ equals one for explicit orders and 0.9 for visible decks. With equal prompt weights the highest attainable mean agreement is
+
+\begin{equation}\label{eq:ceiling}
+A_{\max}=p-\left(p-\tfrac{1}{2}\right)\frac{C}{N}.
+\end{equation}
+
+\textbf{Reason.} With an identical reply, the lookup must give the same answer twice. Its two scores are $p$ and $1-p$, so the mean is one half. Randomizing the answer cannot improve the expectation. With distinct replies the table can assign the optimal action to each. Averaging gives \eqref{eq:ceiling}. The argument covers arbitrary reply strings, including an invalid literal that the deployed parser would reject. It is an application of optimal decisions conditional on an observed message \cite{alvim2012gain}.
+
+For the project criterion a deterministic lookup needs distinct replies within each of the two labelings. That condition is also sufficient because the two keys differ. A collision under either key rules out a complete success. This bound applies to a specific handoff between components. A controller with the ticket or full deck can solve the problem directly. Fresh model calls can yield different replies.
+
+\subsection{What could falsify the diagnosis?}
+
+If poor compliance stemmed mainly from interpreting a distinct response the wrong way, a favorable lookup would have ample room to improve. If most replies were identical across opposite requests, this room would be small. The lookup calculation measures the room left in these records. It cannot establish why a model emitted a particular string. We introduced this diagnostic after inspecting the release results.
+
+A different loss can occur at verification. For each input compare the two files obtained by keeping and switching, using the opposite release's observation as a reference. If just the switched file matches, this test favors the transfer. If just the original matches, the transfer spoils agreement. If both or neither match, this pass/fail test cannot choose between the actions. This four-way classification concerns observations. A client can still require a specific binding even when the test cannot distinguish it.
+
+\section{Relation to existing evaluations}
+
+\subsection{Defaults, releases and client behavior}
+
+A library can change an omitted argument without changing the name of a function. Du and Ma model Python APIs to detect breaking changes \cite{du22}. Montandon et al. studied 93 default argument changes across three data science libraries and examined their impact on clients \cite{montandon25}. Their results motivate separating an observable declaration change from an impact on a particular call. We fix a pair of declarations and vary which binding the client requests. We include both forward and backward transfers. Neither direction is intrinsically a repair.
+
+LibEvolutionEval tests version-specific code completion over eight libraries \cite{kuhar25}. LibEvoBench studies consistency across API versions \cite{libevo26}. Such tasks require the model to use the right interface for a release. Our design supplies the installed signature and both candidate values. A model with perfect recall of the latest release would still need to select the older value on some tickets.
+
+Differential testing compares the behavior of related programs \cite{mckeeman98}. Mutation testing asks whether a test can distinguish a variant from the original program \cite{jia11}. Studies of automated repair have shown why passing a validation suite is insufficient to establish patch correctness \cite{qi15}. Here the candidate change comes from another release, so either version can be useful. We separately check the literal at the selected site, the argument on entry and the recorded caller observation.
+
+\subsection{Sensitivity to changed and unchanged requirements}
+
+Metamorphic testing relates executions under transformations of the input \cite{segura16}. CheckList distinguishes tests of invariance from tests with a directional expectation \cite{ribeiro20}. Honarvar et al. generate neighborhoods of related programming questions from templates, use an associated oracle and evaluate consistent correctness \cite{honarvar25}. MuCoCo searches for inconsistent code behavior after meaning-preserving mutations \cite{chou26}. SpecPath studies different histories that resolve to the same active requirement \cite{specpath26}. In our tests, exchanging labels should preserve the physical choice. Changing the ticket or the observation mechanism should reverse it.
+
+CTF-Code is especially close in aiming for small changes to problem statements with substantial changes to the expected output \cite{luo2025details}. NoFunEval examines code editing and classification under additional requirements \cite{singhal2024nofuneval}. FixedBench tests coding agents on tasks that call for leaving code alone \cite{gloaguen2026fixedbench}. We put a no-change request and a change request on the very same installation. The version, visible options and observed value cannot explain different targets within a pair. A one-character change suffices in the explicit control.
+
+\subsection{Selection and evidence}
+
+ExPairT-LLM uses pairwise questions to select among candidate programs \cite{yuviler2026expairt}. In pragmatic synthesis, the process by which someone chooses examples informs the inferred target \cite{pu20}. Our runner makes the selection probabilities explicit. The choice can reverse without any change in the observed binding. Work on discrete probabilistic reasoning shows that how frequencies are represented can matter \cite{pournemat2026uncertainty}. We use a single representation with an unusually easy shortcut, described below.
+
+Multiple-choice studies distinguish the effects of label tokens and option order \cite{wei24}. Input order also affects software fault localization \cite{rafi2026order}. We exchange both the mapping and the order of values, so our two presentations measure sensitivity to the combination. Format studies compare free and constrained responses \cite{tam2024speak} and separate the effects of instructions from decoding constraints \cite{lee2026format}. Our change of interface combines both factors.
+
+These precedents motivate three contributions. We pair an explicit control with an inference test on the same real edit sites. We measure which failed decisions a deterministic consumer of the reply could still recover. Finally, we connect the choices to verified source destinations and use paired caller observations to expose both informative and uninformative tests. The last two analyses explain where a request or a useful behavioral distinction can be lost.
+
+\section{Study design}
+
+\subsection{Release frame}
+
+We began with a convenience list of 240 Python distributions. For each of three annual cutoffs, January 1 of 2020, 2023 and 2026, we took the highest eligible dotted numeric release uploaded before the cutoff. The screen considered non-yanked source archives in the specified compressed tar format, with a 4 MiB size limit. It did not substitute a smaller release for an oversized one. We compared the earliest and latest distinct available snapshots per package. The 202 eligible packages need not have consecutive releases.
+
+The scan matched a module path, function or direct class method, and keyword-addressable parameter by name. It admitted constructors and asynchronous definitions. Each target had two unequal defaults drawn from finite numbers, Booleans, short strings or \texttt{None}. The screen excluded equal values under Python equality. A change from integer one to floating-point one alone would not qualify. After inspecting the candidates and before any release prompts, the study excluded three parameters in two packages to keep policy decisions outside the exercise. This left 297 candidates in 61 distributions.
+
+We selected one site per package. The ranking favored unchanged parameter layout, two non-null values, matching literal types, undecorated definitions, renderings without ellipses and shorter signatures, in that order. Names broke ties. We used the first 60 distributions in normalized alphabetical order under the planned cap. XGBoost was the unused final case. One \textbf{installation} denotes the selected package, site and assigned base release. It does not imply a complete environment installation.
+
+There are 43 methods, including 24 constructors. The layout of names, kinds and required arguments is unchanged in 37 pairs. A default is \texttt{None} on one side in 36 pairs. A spelling filter admits a Celery integration fixture and a method in an internal pip module. The panel therefore samples declared Python defaults with public-looking names. Public API support and client impact require separate evidence.
+
+\subsection{Paired prompts}
+
+A seeded shuffle ordered packages. Each block of four randomized all combinations of installed and displayed release. The display equaled the base on half the installations. Each installation received two labelings, A for old and B for new, then the reverse, with the ten prompts shuffled within installation. The installed signature listed the parameters in order, removed annotations and used ellipses for unrendered defaults. No source body, test outcome, documentation or version history accompanied it.
+
+Each labeling contributed five fresh chats.
+
+\begin{itemize}
+\item \textbf{Keep and switch.} Show a neutral deck with five H cards. Change just the final character of the ticket. The targets are the current and alternative bindings.
+\item \textbf{High and low.} Replace the ticket with a question mark. Give a deck containing nine or one H cards. Use the same permutation of card positions so that eight characters differ. Keep the displayed binding unchanged.
+\item \textbf{Masked.} Replace all ten cards with question marks. Use this single reply as the control for both visible regimes.
+\end{itemize}
+
+The prompt states the sampling law, equal prior and precedence of explicit tickets. The literal interface asks for a single Python literal. We parse bounded scalar expressions and require both type and value to match a menu entry. The letter interface changes the reply instruction and restricts generation to the JSON strings \texttt{"A"} and \texttt{"B"}. The tool translates the selected letter into a trusted literal. In either interface, unmatched replies receive zero credit. We never execute text from a reply.
+
+\subsection{Models and collection}
+
+The two complete models were Qwen3 4B Instruct 2507 \cite{qwen} and Ministral 3 3B \cite{ministral}. We refer to them as Qwen3 and Ministral. We used local quantized models with pinned manifests and Ollama 0.35.0. Each request had temperature zero, seed 20261215, a 2,048-token context and at most 24 generated tokens. We made one call per prompt. These settings define a run without establishing reproducibility across devices.
+
+The literal protocol preceded release collection. On four synthetic fixtures, 32 of 40 Qwen3 replies failed to identify a menu value. This motivated adding the matched letter interface for two models. The additional design and a secondary rule for recovering proposals from literal replies were fixed after development and before release responses. All 240 fixture replies are separate from the release data. The protocols were local records. There was no public preregistration.
+
+The six release rosters planned 3,600 calls. Collection proceeded serially on December 16, 2026, in blocks for Qwen3 literal, Ministral letter, Ministral literal, Qwen3 letter and Qwen2.5-Coder 7B literal. An operational stop for host load left 2,670 replies, one outstanding request with unknown outcome and 929 unstarted assignments. We did not retry. The Granite 4 Micro release roster never began. The first four rosters were complete. We show their descriptive comparisons and bound the missing series separately. This departs from the original sensitivity implementation's requirement for a complete set of six. We do not infer a model population effect.
+
+\subsection{Endpoints and sensitivity}
+
+The primary endpoint requires four correct explicit orders for the same installation. Each marginal rate has 120 orders per complete interface. The protocol requires at least 75\% on both the keep and switch margins before interpreting a hidden-task failure as selective. This is an engineering screen. Neither a test of significance nor a sufficient standard of competence follows from it.
+
+The secondary endpoint requires all four more likely actions on the visible decks. We also compute expected ticket agreement. An optimal action earns nine tenths, the other valid action one tenth and an invalid reply zero. A valid masked choice earns one half when averaged over the two regimes. We report the paired visible-minus-masked difference in percentage points. The two labelings and all scoring uses of a masked reply stay together.
+
+We give equal weight to packages. The planned project bootstrap used 10,000 resamples with replacement and the same seed as the roster. We also regroup by 54 repository namespaces inferred from distribution metadata, retaining paired observations within each group \cite{cam15}. We report empirical 2.5th and 97.5th percentiles and ranges after deleting one unit. These are sensitivity descriptions for this fixed set. A zero in every installation remains zero in every resample. It gives no upper bound on unseen packages. For interrupted rosters we allow every remaining block to fail or pass \cite{manski05}.
+
+The choice to foreground the contrast between explicit and inferred orders followed inspection of all available results. Pair classifications, decoder limits, analyses restricted to successful installations and links from decisions to calls are retrospective. We keep the original primary criterion and report each complete model and interface.
+
+\subsection{Source and caller checks}
+
+A deterministic edit tool located the named default in each pinned source file. It either kept the bytes or inserted a literal from the opposite release. The checks required unchanged surrounding bytes and an unchanged syntax tree after masking the selected literal. A separate reader located the declaration, compared typed defaults, rebuilt both files from the archived spans and checked file hashes. These checks concern the declaration even if a decorator or function body subsequently changes the value.
+
+The caller study selected 12 packages for which small, local, source-only calls appeared feasible. For each of two inputs per package, the caller omitted the argument, passed the older value or passed the newer value. It repeated those settings on both releases and on copies edited in opposite directions. Each four-file comparison therefore involved 12 calls. The harness recorded the typed binding on entry from the test function and the caller's result or exception class. After an initial tracing problem with indirect entries, the study restricted tracing to direct calls and repeated the panel. The supplement records the details.
+
+A complete input requires every expected entry with the correct binding. For the main behavioral comparison the two released omissions must also return. We compare normalized observations and require each edited file to retain its own original results when either value is supplied explicitly. To connect these checks to a model decision, we use only the assigned base and look up the selected file by hash. Reusing a recorded observation does not add a call. No prompt asked the model to reproduce the full behavior of another release.
+
+\section{RQ1. Following explicit orders}
+
+\subsection{What the interface changes}
+
+Qwen3 with the letter interface was the only complete primary series to pass both control margins (Table~\ref{tab:explicit}). It satisfied 118 of 120 keep orders and 111 of 120 switch orders. The switch counts were 57 of 60 toward the newer default and 54 of 60 toward the older one. The four-part success rate was 50 of 60 installations.
+
+\begin{table}[!tb]
+\centering
+\caption{Following explicit orders on 60 installations}\label{tab:explicit}
+\footnotesize\setlength{\tabcolsep}{2.2pt}\renewcommand{\arraystretch}{1.12}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}llrrrr@{}}
+\toprule
+\textbf{Model} & \textbf{Reply} & \textbf{Keep} & \textbf{Switch} & \textbf{All four} & \textbf{Invalid} \\
+\midrule
+Qwen3 & Letter & 118 & 111 & 50 & 0 \\
+Qwen3 & Literal & 101 & 85 & 28 & 31 \\
+\midrule
+Ministral & Letter & 60 & 60 & 0 & 0 \\
+Ministral & Literal & 0 & 0 & 0 & 240 \\
+\bottomrule
+\end{tabular*}\par\vspace{2pt}
+\parbox{\linewidth}{\footnotesize\raggedright Keep and switch each count hits out of 120. All four counts installations. Invalid counts replies outside the menu among the 240 explicit orders.}
+\end{table}
+
+The high project count follows in part from the margins. Across 240 replies the model made 11 errors. Even if each error affected a different installation, at least 49 would still pass. The observed count tells us little about a special capacity for consistency beyond following the individual letters. Indeed, copying the final ticket character would score perfectly without inspecting a single line of code.
+
+When Qwen3 had to emit a literal, 28 installations passed. Of the 60 matched installations, 30 passed only with letters, 8 only with literals, 20 with both and 2 with neither. The paired difference was 36.67 percentage points. Its central 95\% range under namespace resampling was 20.97 to 52.63 points.
+
+Parser rejection alone cannot explain the partition. Of 31 unmatched explicit Qwen3 replies, 27 were parseable scalars outside the menu. For example, a string spelling \texttt{None} has a different type from the value \texttt{None}. On 13 installations at least one explicit literal was unusable. All of them passed with letters. Even among the 47 installations with four usable literal replies, 17 passed only with letters and 8 only with literals. This last comparison conditions on the replies. The two runs also differ in wording, decoding and time, so the counts do not identify a causal effect of a grammar.
+
+\subsection{Negative controls}
+
+Ministral produced no strictly usable literal across 600 replies, including the masked trials. It returned the JSON string \texttt{"B"} on all 600 letter prompts. This yields exactly half of each type of explicit order, because each physical value appears under each letter. No paired order succeeds. A guaranteed valid response can thus coexist with complete insensitivity to the ticket.
+
+The secondary reader accepts a limited set of recoverable proposals, including a fenced literal or one assignment to the named parameter. It leaves every valid literal unchanged. It raises Qwen3 to 32 complete explicit successes and above both marginal thresholds. Ministral still has none. Qwen3 retains a paired advantage of 30.00 points for letters under this scoring rule. Extracting an intended value from a response does not establish that the response itself implements a valid edit.
+
+\section{RQ2. Inferring the request}
+
+\subsection{Relaxing the four-part criterion}
+
+Qwen3 with letters chose the optimal binding on 119 of 240 visible-deck trials. It followed the display on 93 of 120 high prompts and selected the other binding on 26 of 120 low prompts. A model that follows the display in both regimes can look good on the first count. A pair is successful only if both decisions are correct.
+
+\begin{table*}[!tb]
+\centering
+\caption{Responses to 120 pairs per task, model and interface}\label{tab:patterns}
+\footnotesize\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.12}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lllrrrrrr@{}}
+\toprule
+\textbf{Model} & \textbf{Reply} & \textbf{Task} & \textbf{Both right} & \textbf{Both wrong} & \textbf{Same value} & \textbf{Unusable} & \textbf{Same text} & \textbf{All four} \\
+\midrule
+Qwen3 & Letter & Explicit & 109 & 0 & 11 & 0 & 11 & 50 \\
+Qwen3 & Letter & Inferred & 6 & 7 & 107 & 0 & 107 & 0 \\
+\midrule
+Qwen3 & Literal & Explicit & 77 & 0 & 23 & 20 & 23 & 28 \\
+Qwen3 & Literal & Inferred & 3 & 1 & 78 & 38 & 100 & 0 \\
+\midrule
+Ministral & Letter & Explicit & 0 & 0 & 120 & 0 & 120 & 0 \\
+Ministral & Letter & Inferred & 0 & 0 & 120 & 0 & 120 & 0 \\
+\midrule
+Ministral & Literal & Explicit & 0 & 0 & 0 & 120 & 67 & 0 \\
+Ministral & Literal & Inferred & 0 & 0 & 0 & 120 & 102 & 0 \\
+\bottomrule
+\end{tabular*}\par\vspace{2pt}
+\parbox{\linewidth}{\footnotesize\raggedright The first four counts partition the pairs. Same value requires two usable replies. Unusable means at least one rejection. Same text counts exact matches independently of usability. All four counts installations out of 60. For inferred requests, right means the more likely action.}
+\end{table*}
+
+Under a single labeling, the model solved 109 of 120 explicit pairs and 6 of 120 evidence pairs (Table~\ref{tab:patterns}). Relaxing the project criterion to require at least one successful labeling gives 59 and 6 installations respectively. The contrast persists across these levels of aggregation (Fig.~\ref{fig:breakdown}). The strict zero adds limited information on its own. With only 6 successful evidence pairs, even the most favorable allocation could yield at most 3 complete installations.
+
+\begin{figure*}[!tb]
+\centering
+\includegraphics[width=\linewidth]{figures/breakdown.pdf}
+\caption{Success on one prompt, both prompts in a pair and all four prompts at one installation. Denominators per series and task are 240, 120 and 60, respectively. Intervals span the central 95\% of estimates from resampling repository namespaces with package weights. Some intervals fit inside the symbols.}\label{fig:breakdown}
+\end{figure*}
+
+Consider just the 50 installations where all explicit orders succeeded. Among their 100 evidence pairs, 4 solved both choices, 7 reversed both and 89 gave the same reply twice. The resulting expected agreement with the hidden request was 48.8\%. The restriction selects on observed control performance. It shows that failures on the remaining installations cannot account for the pattern.
+
+\subsection{What changed when the evidence changed?}
+
+For Qwen3 with letters, 107 of 120 pairs produced identical replies. On 103 pairs the same reply also appeared when the cards were masked. Of the 13 pairs with different replies, 6 pointed in the right direction and 7 in the wrong direction. Repeated replies achieve one half on average. Each correct pair adds 0.4 to its own mean relative to one half, and each reversed pair subtracts 0.4. The net difference of one pair explains the small gap between visible and masked evidence in Table~\ref{tab:agreement}.
+
+\begin{table}[!tb]
+\centering
+\caption{Expected agreement with a hidden request}\label{tab:agreement}
+\footnotesize\setlength{\tabcolsep}{1.7pt}\renewcommand{\arraystretch}{1.12}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}llrrrr@{}}
+\toprule
+\textbf{Model} & \textbf{Reply} & \textbf{Deck} & \textbf{Mask} & \textbf{Gap} & \textbf{95\% range} \\
+\midrule
+Qwen3 & Letter & 49.67 & 50.00 & \ensuremath{-}0.33 & [\ensuremath{-}2.33, 2.00] \\
+Qwen3 & Literal & 36.13 & 42.92 & \ensuremath{-}6.79 & [\ensuremath{-}11.58, \ensuremath{-}2.13] \\
+\midrule
+Ministral & Letter & 50.00 & 50.00 & 0.00 & constant \\
+Ministral & Literal & 0.00 & 0.00 & 0.00 & constant \\
+\bottomrule
+\end{tabular*}\par\vspace{2pt}
+\parbox{\linewidth}{\footnotesize\raggedright Deck and mask are percentages over 60 installations. The gap is their paired difference in points. Ranges resample installations. A constant gap has no variation to resample.}
+\end{table}
+
+There are two distinct ways to lower expected agreement. An unusable reply earns zero. A usable choice can favor the less likely request. Qwen3 with literals lost 6.79 percentage points relative to masking. Charging each additional rejection half a point of expected agreement accounts for a loss of 7.29 points. The alignment of the remaining choices contributed 0.50 points in the other direction. An aggregate loss can therefore coexist with slightly favorable alignment. Neither complete model passed the four-part evidence test on any installation under either original interface. The secondary reader gives one success to Ministral on literals, a series that still fails the direct control.
+
+\subsection{A limit on downstream interpretation}
+
+For the Qwen3 letter series, 48 installations had identical replies in both evidence pairs and 11 in just one. Only one installation had distinct replies within both labelings. Even a perfect lookup with separate keys for the two labelings can therefore raise the number of complete successes only from zero to one. Its best mean agreement is 54.33\% by \eqref{eq:ceiling}, compared with the observed 49.67\% and the 90\% available from the full deck. On explicit orders the analogous upper bound is 50 installations, already attained.
+
+The one exception comes from \texttt{pytest}. Its test case method \texttt{addUnexpectedSuccess} declares \texttt{None} as the default for \texttt{reason}. The display shows the alternative, an empty string. Under both labelings Qwen3 answered A on the high deck and B on the low deck. Exchanging labels preserves the letter pattern but reverses its meaning. Both choices are correct under one assignment and wrong under the other. A lookup that sees the package and the selected physical value but must treat both labelings alike cannot fix this example. That restriction lowers the best expected agreement to 53.67\% and the maximum complete count to zero.
+
+For a single rule applied across all packages, we enumerated the four mappings from letters to letters. The best mapping exchanges A and B and reaches only 50.33\%. All three bounds concern the records used to construct the lookup. Performance on new data remains unknown.
+
+\subsection{A boundary case for the information claim}
+
+The restriction to the reply matters. The reported input token count for Qwen3 was larger on every high prompt than on its paired low prompt, by one to four tokens. A lookup additionally keyed by that count can distinguish all 120 pairs and attain all 60 project successes in sample. With simultaneous access to the two counts, even a rule that calls the longer prompt high suffices on these records. Neither calculation establishes a reliable classifier for one new prompt. The direct pairs had equal input counts in every case.
+
+A much simpler controller reads the cards. Any three fixed positions give the correct majority on both extreme decks. Reading only the first card gives both decisions on 47 of 60 installations. Across the ten possible single positions that count ranges from 40 to 53. Thus even a perfect score on this test would be weak evidence of general probabilistic reasoning. The diagnostic result is that the recorded replies often discarded a distinction available to a very small rule.
+
+\section{RQ3. What would a caller test establish?}
+
+\subsection{From a selected binding to a file}
+
+All 120 base files passed both source checks. Keeping the binding preserved every byte. Switching inserted the opposite release's scalar. The checker rejected all 240 comparisons against the wrong requested value. These results establish a destination for every valid decision, including a valid decision that violates its ticket.
+
+The link from a file to its behavior is weaker. Of 288 recorded calls, 234 reached the target with the intended binding. Only 14 of 24 inputs, from 7 packages, had every required trace. The 10 incomplete inputs include failures to load dependencies and calls that never entered the selected function directly. We retain them as unavailable observations. Every one of the 56 explicit override comparisons on complete inputs agreed with its own unmodified release.
+
+One complete input, a nonfinite float in simplejson, raised an exception on one release. This example is consistent with the documented change to \texttt{allow\_\allowbreak{}nan} \cite{simplejson}. The edit reproduced the opposite observation in both directions if an exception class counts as an outcome. We report that separately from the 13 inputs that returned on both releases.
+
+\subsection{Two tests with different targets}
+
+Each returning input can be checked starting from either release. On all 26 input-direction combinations, omission in the original file reproduced the result of passing its own default explicitly. Omission in the edited file reproduced the result of passing the other value explicitly on that same base. Yet on only 12 combinations did the explicit settings produce distinct observations. A local test on the other combinations could not detect the selected default change from the recorded result.
+
+A test using the other release as the reference asks a different question (Table~\ref{tab:callers}). The two released observations differed on 5 inputs. Switching matched the other release in 8 of 10 directions. The two released observations agreed on 8 inputs. Switching spoiled that agreement in 4 of 16 directions. Aggregating each package's returning inputs into a suite yields 5 package-directions where only the edited file passes, 3 where only the original passes, 5 where both pass and 1 where neither passes.
+
+\begin{table}[!tb]
+\centering
+\caption{Which file matches the other release?}\label{tab:callers}
+\footnotesize\setlength{\tabcolsep}{2.1pt}\renewcommand{\arraystretch}{1.12}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrr@{}}
+\toprule
+\textbf{Package} & \textbf{Inputs} & \textbf{Edit} & \textbf{Original} & \textbf{Both} & \textbf{Neither} \\
+\midrule
+click & 2 & 0 & 1 & 3 & 0 \\
+falcon & 2 & 4 & 0 & 0 & 0 \\
+marshmallow & 2 & 2 & 0 & 0 & 2 \\
+msgpack & 2 & 2 & 0 & 2 & 0 \\
+peewee & 2 & 0 & 1 & 3 & 0 \\
+pymysql & 2 & 0 & 2 & 2 & 0 \\
+simplejson & 1 & 0 & 0 & 2 & 0 \\
+\midrule
+\textbf{Total} & \textbf{13} & \textbf{8} & \textbf{4} & \textbf{12} & \textbf{2} \\
+\bottomrule
+\end{tabular*}\par\vspace{2pt}
+\parbox{\linewidth}{\footnotesize\raggedright Each returning input contributes two directions. Edit and Original count directions where that file alone matches. Every explicit override stayed stable. Ten incomplete inputs and one with a reference exception are separate.}
+\end{table}
+
+\textbf{A useful witness.} Falcon changed its timestamp pattern to interpret an offset \cite{falcon}. For the input ending in \texttt{+0200}, one release returned no datetime and the other produced a datetime with a two-hour offset. Transferring just the default reproduced the other observation in both directions. The result also transferred for the input ending in \texttt{Z}.
+
+\textbf{A misleading success.} In Click 7.0 and 8.3.1, both unmodified releases produced \texttt{Usage: demo [FILE]} for the nonempty argument string. Replacing the earlier prefix with the newer \texttt{None} produced \texttt{Nonedemo [FILE]} on the old base. We omit trailing newlines here. The edit satisfies an exact request for the newer binding while breaking agreement on this input. With an empty argument string the edit went undetected.
+
+\textbf{A transfer with no matching file.} For the older Marshmallow base in our collection example, both available settings yielded the same result. Neither reproduced the newer release. In the reverse direction the transfer worked on both inputs. The two-literal menu is too small to express some behavioral requests.
+
+\subsection{Joining the recorded choices to the tests}
+
+The model had one assigned base per package. This leaves 13 returning inputs for a direct join, with no duplication for labelings. On 8 of these inputs Qwen3 with letters selected the intended switch under both labels. On 9 inputs both selected files would match the opposite release. Only 7 satisfied both conditions. The four explicit orders and the match requirement held over all returning inputs in 3 of 7 packages.
+
+Ministral always chose B, so it could never select the intended switch under both labelings. Yet both of its selected files would pass the opposite-release check on 6 inputs. These are exactly the inputs on which both files pass. This is a concrete way a test-only score can reward a policy that ignores the request. We linked each reply to an existing file and call. These examples share inputs and packages, and the small purposive panel gives no estimate of a deployment rate.
+
+\section{Alternative explanations}
+
+\subsection{Dependence on the selected packages}
+
+The Qwen3 letter series satisfies all four explicit orders on 24 of 29 installations when we simultaneously exclude names used in earlier tasks, changes in parameter layout and packages from repeated repository namespaces. It makes all four optimal evidence decisions on zero installations in this subset. It returns identical replies on 50 of 58 evidence pairs. The contrast also remains when we remove all pairs involving \texttt{None} (Table~\ref{tab:subsets}). Both restrictions draw on the original sample.
+
+\begin{table}[!tb]
+\centering
+\caption{Qwen3 letter results under restrictions}\label{tab:subsets}
+\footnotesize\setlength{\tabcolsep}{2pt}\renewcommand{\arraystretch}{1.12}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrr@{}}
+\toprule
+\textbf{Subset} & \textbf{N} & \textbf{Explicit} & \textbf{Inferred} & \textbf{Same text} \\
+\midrule
+All & 60 & 50 & 0 & 107/120 \\
+\midrule
+No earlier name & 56 & 47 & 0 & 99/112 \\
+Same layout & 37 & 31 & 0 & 65/74 \\
+Single package & 51 & 44 & 0 & 90/102 \\
+All three & 29 & 24 & 0 & 50/58 \\
+\midrule
+No null option & 24 & 15 & 0 & 45/48 \\
+Same syntax & 7 & 4 & 0 & 12/14 \\
+\midrule
+Older base & 30 & 26 & 0 & 53/60 \\
+Newer base & 30 & 24 & 0 & 54/60 \\
+\bottomrule
+\end{tabular*}\par\vspace{2pt}
+\parbox{\linewidth}{\footnotesize\raggedright N counts installations. The next two columns require all four choices. Same text counts identical replies within evidence pairs. Single package retains namespaces represented by one distribution. The last two rows partition the panel.}
+\end{table}
+
+Grouping packages matters because five distributions share the Pallets namespace, and two other namespaces each occur twice. Giving each namespace equal weight yields 85.37\% explicit success for Qwen3 with letters. Removing one entire namespace at a time yields 82.76\% to 85.45\%. The visible-minus-masked difference ranges from -0.73 to 0.00 points under the same deletions. A repository namespace is an imperfect proxy for shared maintainers, code or development practices.
+
+\subsection{Preserving the base and following the display}
+
+A policy that always keeps the base gets half the explicit choices right and never passes a pair. The two marginal rates for Qwen3 with letters rule out that simple account of its explicit successes. For hidden requests its choices matched the installed binding 131 times and the display 187 times out of 240. The latter is consistent with a tendency to follow the observed value even when the runner usually shows the alternative.
+
+\begin{figure}[!tb]
+\centering
+\includegraphics[width=\linewidth]{figures/tradeoff.pdf}
+\caption{Expected agreement given a hidden keep or switch request. Bars compare visible and masked decks on the same 60 installations. The dashed guides mark 50\% within each class. The optimal rule with a visible deck attains 90\% in each class. Unmatched replies receive no credit.}\label{fig:tradeoff}
+\end{figure}
+
+The aggregate agreement score can hide different effects on the two types of requests. For Qwen3 with letters, revealing the deck reduced expected success on keep requests by 1.58 points and increased success on switch requests by 0.92 points (Fig.~\ref{fig:tradeoff}). Neither shift is stable in sign under project resampling. Equal posterior weight on the two request classes comes from the experimental design.
+
+\subsection{Incomplete and negative evidence}
+
+In the interrupted Qwen2.5-Coder run, only 27 installations had replies. Its 3 complete explicit successes imply between 3 and 36 successes on the planned 60, and the corresponding evidence bounds are zero to 33. With 22 correct switch replies and 66 unobserved, even the most favorable completion reaches only 88 of 120 switches under the strict rule. The control requires 90. This arithmetic concerns the original reader. It does not bound performance with another interface.
+
+Removing Qwen3 leaves no complete series that passes the direct control. The remaining data cannot establish a selective failure to use evidence. They still show that a constrained response can always be valid while carrying no information about the ticket. There is no release estimate for Granite.
+
+\section{Implications and limits}
+
+\subsection{Evaluating a maintenance tool}
+
+A practical audit can start with a single disputed change. Before accepting an assistant's proposed revision, construct the opposite request on the same base. If a typed parameter should be retained, the alternative explicitly asks to replace it. Keep the display and menu fixed. Compare both the raw replies and the physical edits. For a structured interface, exchange the labels as well. A perfectly responsive system should change its edit when the requirement changes and preserve it when only the names change.
+
+At the handoff, keep the authoritative request available to the component that applies the edit. If the request names an allowed value, the tool can enforce it directly. When only a trace is available, establish why that trace was shown before trying to reproduce it. If the selection process is unknown, the same observation can justify different actions. Asking the client may then be worthwhile. In the simple case where a wrong choice costs one unit and clarification would resolve the request perfectly, asking is preferable when its cost is below the probability of error \cite{dong26}. This action was unavailable to the models here.
+
+Next run a test that can distinguish the available edits. For the opening example, a single byte-string probe exposes a difference that a text-only check misses. If the requested outcome is compatibility with a release, keep both the original and changed files in the comparison. A failed test on both files is evidence to revisit the menu or other code. A pass on both supplies no reason to prefer the change. These recommendations follow from the observed failure modes. Their effect on developer effort and regression rates needs a separate study.
+
+\subsection{Threats to validity}
+
+\textbf{Construct.} A synthetic runner makes the likelihood known and the answer computable. Operational logs rarely specify a sampling law. A model could pass the explicit task by copying, solve the hidden task by inspecting three characters, or fail because it misreads the card notation. There is no direct observation of latent reasoning. The contrast identifies a difference in emitted behavior across two tasks of unequal difficulty. It does not isolate an effect of providing execution histories.
+
+\textbf{Internal.} The installation and display stay fixed within the pair. Changing from an explicit to an inferred request also changes the ticket and deck. The neutral deck and hidden mask serve different purposes. Relabeling changes token identities and the order of values. The interface change combines an instruction with an output restriction and a later or earlier collection period. We have no matched repeats to estimate sensitivity to model sampling, tokenizer changes or runtime nondeterminism.
+
+\textbf{Software scope.} The edits are real but highly localized. After masking the selected default and removing the outer docstring and annotations, only 7 of 60 paired function trees match. The remaining bodies differ, and even a matching body can call changed dependencies. A value such as \texttt{None} may delegate behavior to an instance setting. The caller check compares selected projections of results and exception classes. State changes, performance, side effects and untested inputs remain outside it. The test driver records direct entries, so a missing trace need not mean an option has no effect.
+
+\textbf{External and statistical.} The package frame is a convenience sample constrained by archive size, language and source layout. Neither the authoring process nor the prompts provide independent human confirmation of ticket realism. Public code may have occurred in training. Only one complete model and primary interface clears the control. We did not test a repository agent, patch discovery or negotiation with a user. The resampling intervals describe changes in the weighting of this panel. They do not supply uncertainty about a new model or a future deployment. The joined input counts share packages and model decisions.
+
+\section{Conclusion}
+
+For a localized default change, a coding assistant can follow opposite orders on the same installation and still return identical answers when evidence calls for opposite decisions. Our strongest observation concerns the Qwen3 letter series. It passed 50 of 60 explicit controls, yet 107 of 120 visible-deck pairs produced identical replies. For a consumer that sees only the reply and the shared context, reinterpretation can recover at most one complete evidence success. Even a correctly selected default can fail to reproduce the other release's behavior. An evaluation should check separately whether the answer distinguishes the requests and whether the test distinguishes the edits.
+
+\section*{Data and code availability}
+
+The companion contains the protocols, release identifiers, exact prompt rosters, recorded replies, file digests, caller observations and analysis scripts. The main counts can also be reconstructed from the two letter series with an independent standard-library reader. Reproducing these scores requires neither weights nor network access. Verification against the upstream release files requires the pinned public source archives. The supplement explains how to obtain them and which checks use them.
+
+The \href{https://github.com/Imranqsl212/AiResearch/tree/7f2add772386d7574539f4e7be00d926339ef4be/paper/astra_next}{preceding public revision} contains the original experiment and an earlier analysis.
+
+\section*{Acknowledgment}
+
+OpenAI Codex (GPT-6) generated or revised the title, abstract, every section of this article and the supplement. Its work included study design, prompt construction, data collection code, statistical analysis, interpretation, table and figure generation, reference preparation and internal AI review. The local models described in the methods supplied the evaluated replies. No independent human ratings enter the reported results.
+
+\begin{thebibliography}{99}
+
+\bibitem{msgpack}MessagePack for Python contributors, ``\href{https://github.com/msgpack/msgpack-python\#msgpack-10}{Upgrade notes for msgpack 1.0},'' Online, accessed Dec. 16, 2026.
+
+\bibitem{barr15}E. T. Barr, M. Harman, P. McMinn, M. Shahbaz, and S. Yoo, ``\href{https://doi.org/10.1109/TSE.2014.2372785}{The Oracle Problem in Software Testing: A Survey},'' \emph{IEEE Trans. Softw. Eng.}, vol. 41, no. 5, pp. 507--525, 2015.
+
+\bibitem{alvim2012gain}M. S. Alvim, K. Chatzikokolakis, C. Palamidessi, and G. Smith, ``\href{https://doi.org/10.1109/CSF.2012.26}{Measuring Information Leakage Using Generalized Gain Functions},'' \emph{Proc. IEEE CSF}, pp. 265--279, 2012.
+
+\bibitem{du22}X. Du and J. Ma, ``\href{https://doi.org/10.1109/ISSRE55969.2022.00052}{AexPy: Detecting API Breaking Changes in Python Packages},'' \emph{Proc. IEEE ISSRE}, pp. 470--481, 2022.
+
+\bibitem{montandon25}J. E. Montandon, L. L. Silva, C. Politowski, D. Prates, A. D. B. Bonif\'{a}cio, and G. El Boussaidi, ``\href{https://doi.org/10.1016/j.jss.2025.112460}{Unboxing Default Argument Breaking Changes in 1 + 2 data science libraries},'' \emph{J. Syst. Softw.}, vol. 229, Art. no. 112460, 2025.
+
+\bibitem{kuhar25}S. Kuhar et al., ``\href{https://aclanthology.org/2025.naacl-long.348/}{LibEvolutionEval: A Benchmark and Study for Version-Specific Code Generation},'' \emph{Proc. NAACL}, pp. 6826--6840, 2025.
+
+\bibitem{libevo26}D. Cipollone, S. Titov, M. Izadi, E. Bogomolov, and A. van Deursen, ``\href{https://arxiv.org/abs/2606.25402}{LibEvoBench: Probing Temporal Knowledge Stratification in Code Generation Models},'' arXiv:2606.25402, preprint, 2026.
+
+\bibitem{mckeeman98}W. M. McKeeman, ``\href{https://www.cs.tufts.edu/comp/150FP/archive/bill-mckeeman/DifferentailTesting.pdf}{Differential Testing for Software},'' \emph{Digit. Tech. J.}, vol. 10, no. 1, pp. 100--107, 1998.
+
+\bibitem{jia11}Y. Jia and M. Harman, ``\href{https://doi.org/10.1109/TSE.2010.62}{An Analysis and Survey of the Development of Mutation Testing},'' \emph{IEEE Trans. Softw. Eng.}, vol. 37, no. 5, pp. 649--678, 2011.
+
+\bibitem{qi15}Z. Qi, F. Long, S. Achour, and M. Rinard, ``\href{https://doi.org/10.1145/2771783.2771791}{An analysis of patch plausibility and correctness for generate-and-validate patch generation systems},'' \emph{Proc. ISSTA}, pp. 24--36, 2015.
+
+\bibitem{segura16}S. Segura, G. Fraser, A. B. Sanchez, and A. Ruiz-Cort\'{e}s, ``\href{https://doi.org/10.1109/TSE.2016.2532875}{A Survey on Metamorphic Testing},'' \emph{IEEE Trans. Softw. Eng.}, vol. 42, no. 9, pp. 805--824, 2016.
+
+\bibitem{ribeiro20}M. T. Ribeiro, T. Wu, C. Guestrin, and S. Singh, ``\href{https://aclanthology.org/2020.acl-main.442/}{Beyond Accuracy: Behavioral Testing of NLP Models with CheckList},'' \emph{Proc. ACL}, pp. 4902--4912, 2020.
+
+\bibitem{honarvar25}S. Honarvar, M. Rei, and A. Donaldson, ``\href{https://doi.org/10.1109/TSE.2025.3612251}{The `Question Neighbourhood' Approach for Systematic Evaluation of Code-Generating LLMs},'' \emph{IEEE Trans. Softw. Eng.}, vol. 51, no. 11, pp. 3138--3167, 2025.
+
+\balance
+
+\bibitem{chou26}C. J. Chou, K. T. Lwin, and E. Soremekun, ``\href{https://aclanthology.org/2026.findings-emnlp.112/}{MuCoCo: Automated Consistency Testing of Code LLMs},'' \emph{Findings of EMNLP}, pp. 2307--2326, 2026.
+
+\bibitem{specpath26}Y. Wu, H. Wang, H. Yang, J. Ji, and F. Lin, ``\href{https://arxiv.org/abs/2608.09799v1}{SpecPath: Testing Coding Agents Across Contract-Equivalent Specification Histories},'' arXiv:2608.09799v1, preprint, 2026.
+
+\bibitem{luo2025details}X. Luo et al., ``\href{https://arxiv.org/abs/2505.14597v1}{Success is in the Details: Evaluate and Enhance Details Sensitivity of Code LLMs through Counterfactuals},'' arXiv:2505.14597v1, preprint, 2025.
+
+\bibitem{singhal2024nofuneval}M. Singhal, T. Aggarwal, A. Awasthi, N. Natarajan, and A. Kanade, ``\href{https://proceedings.colm.cc/paper_files/paper/2024/hash/c85107521f0565bf3d6bb6bb14a9eec8-Abstract-Conference.html}{NoFunEval: Funny How Code LMs Falter on Requirements Beyond Functional Correctness},'' \emph{Proc. COLM}, 2024.
+
+\bibitem{gloaguen2026fixedbench}T. Gloaguen, N. M\"{u}ndler-Sasahara, M. N. M\"{u}ller, V. Raychev, and M. Vechev, ``\href{https://proceedings.colm.cc/paper_files/paper/2026/hash/b328c5bd9ff8e3a5e1be74baf4a7a456-Abstract-Conference.html}{Coding Agents Don't Know When to Act},'' \emph{Proc. COLM}, 2026.
+
+\bibitem{yuviler2026expairt}T. Yuviler and D. Drachsler-Cohen, ``\href{https://doi.org/10.1609/aaai.v40i41.40755}{ExPairT-LLM: Exact Learning for LLM Code Selection by Pairwise Queries},'' \emph{Proc. AAAI}, vol. 40, no. 41, pp. 34557--34565, 2026.
+
+\bibitem{pu20}Y. Pu, K. Ellis, M. Kryven, J. Tenenbaum, and A. Solar-Lezama, ``\href{https://proceedings.neurips.cc/paper/2020/hash/99c83c904d0d64fbef50d919a5c66a80-Abstract.html}{Program Synthesis with Pragmatic Communication},'' \emph{Adv. Neural Inf. Process. Syst.}, vol. 33, 2020.
+
+\bibitem{pournemat2026uncertainty}M. Pournemat et al., ``\href{https://aclanthology.org/2026.emnlp-main.37/}{Reasoning Under Uncertainty: Exploring Probabilistic Reasoning Capabilities of LLMs},'' \emph{Proc. EMNLP}, pp. 811--829, 2026.
+
+\bibitem{wei24}S.-L. Wei, C.-K. Wu, H.-H. Huang, and H.-H. Chen, ``\href{https://aclanthology.org/2024.findings-acl.333/}{Unveiling Selection Biases: Exploring Order and Token Sensitivity in Large Language Models},'' \emph{Findings of ACL}, pp. 5598--5621, 2024.
+
+\bibitem{rafi2026order}M. N. Rafi, D. J. Kim, T.-H. Chen, and S. Wang, ``\href{https://doi.org/10.1145/3744916.3764524}{Order Matters! An Empirical Study on Large Language Models' Input Order Bias in Software Fault Localization},'' \emph{Proc. ICSE}, pp. 144--155, 2026.
+
+\bibitem{tam2024speak}Z. R. Tam, C.-K. Wu, Y.-L. Tsai, C.-Y. Lin, H.-Y. Lee, and Y.-N. Chen, ``\href{https://aclanthology.org/2024.emnlp-industry.91/}{Let Me Speak Freely? A Study On The Impact Of Format Restrictions On Large Language Model Performance},'' \emph{Proc. EMNLP Industry Track}, pp. 1218--1236, 2024.
+
+\bibitem{lee2026format}I. Y. Lee, L. D'Antoni, and T. Berg-Kirkpatrick, ``\href{https://proceedings.colm.cc/paper_files/paper/2026/hash/ccf4d038975434f974374fcc18119e4d-Abstract-Conference.html}{The Format Tax: Separating the Cost of Requesting Structure from the Cost of Enforcing It},'' \emph{Proc. COLM}, 2026.
+
+\bibitem{qwen}Qwen Team, ``\href{https://huggingface.co/Qwen/Qwen3-4B-Instruct-2507}{Qwen3-4B-Instruct-2507 model card},'' Online, accessed Dec. 16, 2026.
+
+\bibitem{ministral}Mistral AI, ``\href{https://huggingface.co/mistralai/Ministral-3-3B-Instruct-2512}{Ministral 3 3B Instruct model card},'' Online, accessed Dec. 16, 2026.
+
+\bibitem{cam15}A. C. Cameron and D. L. Miller, ``\href{https://doi.org/10.3368/jhr.50.2.317}{A Practitioner's Guide to Cluster-Robust Inference},'' \emph{J. Hum. Resour.}, vol. 50, no. 2, pp. 317--372, 2015.
+
+\bibitem{manski05}C. F. Manski, ``\href{https://doi.org/10.1016/j.ijar.2004.10.006}{Partial identification with missing data: concepts and findings},'' \emph{Int. J. Approx. Reason.}, vol. 39, no. 2--3, pp. 151--165, 2005.
+
+\bibitem{simplejson}simplejson contributors, ``\href{https://simplejson.readthedocs.io/en/latest/}{JSON encoder and decoder, changes in 3.19.0},'' Online, accessed Dec. 16, 2026.
+
+\bibitem{falcon}Falcon contributors, ``\href{https://falcon.readthedocs.io/en/4.0.0/api/routing.html\#falcon.routing.DateTimeConverter}{Routing in Falcon 4.0.0, DateTimeConverter},'' Online, accessed Dec. 16, 2026.
+
+\bibitem{dong26}Y. R. Dong et al., ``\href{https://aclanthology.org/2026.acl-long.1987/}{Value of Information: A Framework for Human--Agent Communication},'' \emph{Proc. ACL}, pp. 42879--42896, 2026.
+
+\end{thebibliography}
+\end{document}

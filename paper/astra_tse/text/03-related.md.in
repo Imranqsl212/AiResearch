@@ -6,7 +6,7 @@ A library can change an omitted argument without changing the name of a function
 
 LibEvolutionEval tests version-specific code completion over eight libraries [@kuhar25]. LibEvoBench studies consistency across API versions [@libevo26]. Such tasks require the model to use the right interface for a release. Our design supplies the installed signature and both candidate values. A model with perfect recall of the latest release would still need to select the older value on some tickets.
 
-Comparing executions of related programs follows the logic of differential testing [@mckeeman98]. Mutation testing asks whether tests can distinguish a variant from its progenitor [@jia11]. Studies of automated repair have shown why passing a validation suite is insufficient to establish patch correctness [@qi15]. Here the candidate change comes from another release, so either version can be useful. We separately check the literal at the selected site, the argument on entry and the recorded caller observation.
+Differential testing compares the behavior of related programs [@mckeeman98]. Mutation testing asks whether a test can distinguish a variant from the original program [@jia11]. Studies of automated repair have shown why passing a validation suite is insufficient to establish patch correctness [@qi15]. Here the candidate change comes from another release, so either version can be useful. We separately check the literal at the selected site, the argument on entry and the recorded caller observation.
 
 ### Sensitivity to changed and unchanged requirements
 

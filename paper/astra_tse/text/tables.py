@@ -1,0 +1,131 @@
+"""Units, labels and values for each artifact used by the article."""
+from collections import Counter, defaultdict
+
+from .measures import I, M, Q, R, S, load, require, show
+
+SERIES = {
+    Q: ("Qwen3", "Letter", "structured_t"),
+    "release_t": ("Qwen3", "Literal", "strict_t"),
+    M: ("Ministral", "Letter", "structured_m"),
+    "release_m": ("Ministral", "Literal", "strict_m"),
+}
+TASKS = {"direct": "Explicit", "evidence": "Inferred"}
+
+
+def tab(caption, columns, rows, left, sources, note, *, wide=False, rules=(), pad=2.2):
+    body = [[str(v) for v in row] for row in rows]
+    require(rows and all(len(r) == len(columns) for r in body), caption)
+    return dict(caption=caption, columns=columns, rows=body, left=left,
+                sources=sources, note=note, wide=wide, rules=list(rules), pad=pad)
+
+
+def sensitivity(s, limits, name):
+    rate, masked = s["raw_mass_pp"], s["mask_mass_pp"]
+    interval = limits[name]["gain"]["project"]
+    require(round(s["difference_pp"], 4) == interval["estimate"], "paired change")
+    lo, hi = interval["percentiles"]
+    bounds = f"[{show(lo)}, {show(hi)}]" if lo != hi else "constant"
+    return [show(rate), show(masked), show(s["difference_pp"]), bounds]
+
+
+def models(summary, limits):
+    controls, trials, gain = [], [], []
+    for code, (name, reply, label) in SERIES.items():
+        all_rows = summary["profiles"][code]["all"]
+        d, e = all_rows["direct"], all_rows["evidence"]
+        require(d["projects"] == e["projects"] == 60 and d["pairs"] == e["pairs"] == 120,
+                "complete series")
+        controls.append([name, reply, d["first"], d["second"], d["passed"], d["invalid_answers"]])
+        for task, kind in TASKS.items():
+            r = all_rows[task]
+            trials.append([name, reply, kind, r["both"], r["opposite"], r["same"], r["invalid"],
+                           r["exact"], r["passed"]])
+        gain.append([name, reply, *sensitivity(e, limits, label)])
+    return dict(
+        explicit=tab("Following explicit orders on 60 installations",
+            ["Model", "Reply", "Keep", "Switch", "All four", "Invalid"], controls, 2,
+            [S+"#profiles.*.all.direct"],
+            "Keep and switch each count hits out of 120. All four counts installations. "
+            "Invalid counts replies outside the menu among the 240 explicit orders.", rules=(2,)),
+        patterns=tab("Responses to 120 pairs per task, model and interface",
+            ["Model", "Reply", "Task", "Both right", "Both wrong", "Same value", "Unusable",
+             "Same text", "All four"], trials, 3, [S+"#profiles.*.all"],
+            "The first four counts partition the pairs. Same value requires two usable replies. "
+            "Unusable means at least one rejection. Same text counts exact matches independently of "
+            "usability. All four counts installations out of 60. For inferred requests, right means "
+            "the more likely action.", wide=True, rules=(2, 4, 6), pad=3),
+        agreement=tab("Expected agreement with a hidden request",
+            ["Model", "Reply", "Deck", "Mask", "Gap", "95% range"], gain, 2,
+            [S+"#profiles.*.all.evidence", I+"#*.gain.project"],
+            "Deck and mask are percentages over 60 installations. The gap is their paired difference "
+            "in points. Ranges resample installations. A constant gap has no variation to resample.",
+            rules=(2,), pad=1.7))
+
+
+def callers(summary):
+    directions = load("callers.csv")
+    counts = defaultdict(Counter)
+    fields = ("switch_only", "keep_only", "both", "neither")
+    for row in directions:
+        if row["status"] in ("different", "same"):
+            key = row["release_test"]
+            require(key in fields, "unknown comparison")
+            counts[row["project"]][key] += 1
+    total = sum(counts.values(), Counter())
+    require(all(total[k] == summary["callers"]["outcomes"][k] for k in fields), "caller sums")
+    rows = []
+    for name, cells in [*sorted(counts.items()), ("Total", total)]:
+        require(sum(cells.values()) % 2 == 0, "unpaired inputs")
+        rows.append([name, sum(cells.values())//2, *(cells[k] for k in fields)])
+    return tab("Which file matches the other release?",
+        ["Package", "Inputs", "Edit", "Original", "Both", "Neither"], rows, 1,
+        ["callers.csv#project,status,release_test", S+"#callers.outcomes"],
+        "Each returning input contributes two directions. Edit and Original count directions where "
+        "that file alone matches. Every explicit override stayed stable. Ten incomplete inputs "
+        "and one with a reference exception are separate.", rules=(len(counts),), pad=2.1)
+
+
+def restrictions():
+    data = load(R)
+    keys = {"all": "All", "no_overlap": "No earlier name", "same_layout": "Same layout",
+            "singletons": "Single package", "combined": "All three",
+            "without_none": "No null option", "matched_tree": "Same syntax",
+            "old_base": "Older base", "new_base": "Newer base"}
+    rows = []
+    for key, label in keys.items():
+        sub = data[key]["series"][Q]
+        n = sub["n"]
+        rows.append([label, n, sub["direct"], sub["evidence"], f"{sub['exact']}/{2*n}"])
+    return tab("Qwen3 letter results under restrictions",
+        ["Subset", "N", "Explicit", "Inferred", "Same text"], rows, 1,
+        [R+"#*.series.pickrelease_t"],
+        "N counts installations. The next two columns require all four choices. Same text counts "
+        "identical replies within evidence pairs. Single package retains namespaces represented by "
+        "one distribution. The last two rows partition the panel.", rules=(1, 5, 7), pad=2)
+
+
+def tables():
+    summary = load(S)
+    return dict(models(summary, load(I)), callers=callers(summary), subsets=restrictions())
+
+
+FIGURES = {
+    "decision": dict(wide=True,
+        caption=("What a fixed display tells us about the request. The MessagePack example uses "
+                 "the recorded decks and Qwen3 replies for one assignment of labels. The runner "
+                 "is hypothetical. Both requests have prior probability one half. With nine H "
+                 "cards the preferred action is to switch to False. With one, it is to keep True."),
+        sources=["installations.csv#R027", "pairs.csv#pickrelease_t.R027.old"]),
+    "breakdown": dict(wide=True,
+        caption=("Success on one prompt, both prompts in a pair and all four prompts at one "
+                 "installation. Denominators per series and task are 240, 120 and 60, respectively. "
+                 "Intervals span the central 95% of estimates from resampling repository namespaces "
+                 "with package weights. Some intervals fit inside the symbols."),
+        sources=[I+"#*.{direct_hits,evidence_hits,direct_pairs,evidence_pairs,all_four,reversal}.namespace"]),
+    "tradeoff": dict(wide=False,
+        caption=("Expected agreement given a hidden keep or switch request. Bars compare visible "
+                 "and masked decks on the same 60 installations. The dashed guides mark 50% within "
+                 "each class. The optimal rule with a visible deck attains 90% in each class. "
+                 "Unmatched replies receive no credit."),
+        sources=[S+"#diagnostics.*.weighted"]),
+}

@@ -1,0 +1,246 @@
+"""Bind each numerical statement to a stable name and a verifiable record."""
+import csv
+from decimal import Decimal, ROUND_HALF_UP
+import json
+from pathlib import Path
+
+HERE = Path(__file__).resolve().parent
+ROOT = HERE.parent
+RESULTS = ROOT / "results"
+S = "summary.json"
+I = "resampling.json"
+R = "subsets.json"
+Q = "pickrelease_t"
+M = "pickrelease_m"
+LIT = "release_t"
+
+
+def require(ok, why):
+    if not ok:
+        raise ValueError(why)
+
+
+def show(x, digits=2):
+    number = Decimal(str(x)).quantize(Decimal(1).scaleb(-digits), rounding=ROUND_HALF_UP)
+    return f"{number:.{digits}f}"
+
+
+def load(name):
+    path = RESULTS / name
+    if name.endswith(".csv"):
+        with path.open(encoding="utf-8", newline="") as handle:
+            return list(csv.DictReader(handle))
+    return json.loads(path.read_bytes())
+
+
+class Ledger:
+    def __init__(self):
+        self.sources = {name: load(name) for name in (S, I, R, "installations.csv", "callers.csv")}
+        self.items = {}
+
+    def get(self, filename, path):
+        node = self.sources[filename]
+        for key in path.split("."):
+            node = node[int(key)] if isinstance(node, list) else node[key]
+        return node
+
+    def add(self, name, amount, unit, locator, base=None, fmt=None, rule="identity"):
+        require(name not in self.items, "duplicate id " + name)
+        if base is not None:
+            require(base > 0 and 0 <= amount <= base, "bad denominator " + name)
+        if fmt == "one":
+            require(amount == 1, "singular number")
+        display = {"one": "one"}.get(fmt)
+        if display is None:
+            display = (show(amount, fmt) if isinstance(fmt, int) else
+                       format(amount, ",") if fmt == "commas" else str(amount))
+        self.items[name] = dict(value=amount, unit=unit, denominator=base, display=display,
+                                source=locator, operation=rule)
+
+    def bind(self, prefix, unit, keys, base=None, filename=S, fmt=None):
+        for name, field in keys.items():
+            path = ".".join(filter(None, (prefix, field)))
+            value = self.get(filename, path)
+            self.add(name, value, unit, f"{filename}#{path}", base, fmt)
+
+
+def population(book):
+    s = book.sources[S]
+    bind, add = book.bind, book.add
+    bind("frame", "distributions", dict(frame="frame", pair_frame="pairs",
+                                        eligible="eligible", n="n"))
+    bind("frame", "selected sites", {k: k for k in ("layout", "none", "tree", "methods",
+                                                  "constructors")}, s["frame"]["n"])
+    bind("frame", "candidate parameters", dict(candidates="candidates"))
+    bind("frame", "repository namespaces", dict(namespaces="namespaces"))
+    bind("frame", "MiB per archive", dict(cap="cap"))
+    for name, prefix in (("click", "click"), ("msgpack", "msg")):
+        data = [r for r in book.sources["installations.csv"] if r["project"] == name]
+        require(len(data) == 1, "version keys")
+        for side in ("old", "new"):
+            field = side + "_version"
+            add(prefix + "_" + side, data[0][field], "version", f"installations.csv#{name}.{field}")
+    catalog = s["inventory"]
+    release = [k for k in catalog if "release" in k]
+    dev = [k for k in catalog if "dev" in k]
+    require(len(release) == len(dev) == 6 and len(set(dev + release)) == 12, "rosters")
+    for code, field in (("planned", "planned"), ("observed", "responses"), ("unstarted", "unstarted")):
+        add(code, sum(catalog[k][field] for k in release), "release trials",
+            S + "#inventory.*release*." + field, fmt="commas", rule="sum by roster")
+    add("dev", sum(catalog[k]["responses"] for k in dev), "development trials",
+        S + "#inventory.*dev*.responses", rule="sum by roster")
+    bind("inventory.dev_t.fixtures", "development trials", dict(dev_t="unmatched"),
+         catalog["dev_t"]["responses"])
+    bind("inventory." + Q, "trials per complete series", dict(series_n="planned"))
+    bind("inventory." + Q, "version", dict(ollama="runtime"))
+    bind("inventory." + Q + ".options", "tokens", dict(limit="num_predict", ctx="num_ctx"),
+         fmt="commas")
+    bind("", "seed", dict(seed="seed"))
+    bind("", "bootstrap samples", dict(draws="draws"), fmt="commas")
+
+
+def explicit(book):
+    bind, add = book.bind, book.add
+    d = "profiles." + Q + ".all.direct"
+    p = "diagnostics." + Q
+    a = "interfaces.pickrelease_t_vs_release_t.direct"
+    n, count = book.get(S, d+".projects"), book.get(S, d+".pairs")
+    bind(d, "opposite-order pairs", dict(pairs="pairs"))
+    add("direct_n", 2*count, "prompts per task", S+"#"+d+".pairs", rule="two prompts in each pair")
+    bind(d, "orders", dict(q_keep="first", q_change="second", d_both="both"), count)
+    add("q_errors", 2*count-book.get(S, d+".hits"), "orders", S+"#"+d, 2*count,
+        rule="2 * pairs - hits")
+    bind(d, "installations", dict(q_pass="passed"), n)
+    bind(p, "installations", dict(q_forced="from_margins.0", d_any="projects.direct.at_least_one"), n)
+    bind(p+".by_start", "orders per direction", dict(direction_n="old_to_new.orders"))
+    k = book.items["direction_n"]["value"]
+    bind(p+".by_start", "switch orders", dict(switch_forward="old_to_new.change",
+                                               switch_back="new_to_old.change"), k)
+    bind("profiles", "installations", dict(q_literal="release_t.all.direct.passed",
+        q_recovered="release_t_read.all.direct.passed"), n)
+    bind(a+".all", "installations", dict(gain="gain", loss="loss", both_interfaces="both",
+                                         neither_interface="neither"), n)
+    for key, name in (("invalid_blocks", "some_unusable"), ("usable_blocks", "all_usable")):
+        value = sum(book.get(S, a+"."+name).values())
+        add(key, value, "installations", S+"#"+a+"."+name, n, rule="sum four cells")
+    bind(a+".all_usable", "installations", dict(usable_gains="gain"),
+         book.items["usable_blocks"]["value"])
+    bind("profiles.release_t.all.direct", "literal replies", dict(d_invalid="invalid_answers"), 2*count)
+    bind("errors.release_t.direct", "unmatched literal replies", dict(d_other="other_scalar.n"),
+         book.items["d_invalid"]["value"])
+    bind("structured_t-minus-strict_t.all_four.namespace", "percentage points",
+         dict(interface_delta="estimate", interface_lo="percentiles.0", interface_hi="percentiles.1"),
+         filename=I, fmt=2)
+    bind("structured_t-minus-recovered_t.all_four.namespace", "percentage points",
+         dict(secondary_delta="estimate"), filename=I, fmt=2)
+
+
+def evidence(book):
+    e = "profiles." + Q + ".all.evidence"
+    sub = "profiles." + Q + ".given_direct.evidence"
+    n, count = book.get(S, e+".projects"), book.get(S, e+".pairs")
+    bind, add = book.bind, book.add
+    bind(e, "prompt decisions", dict(h_hits="hits", h_preserves="preserves", h_follows="follows"),
+         2*count)
+    bind(e, "prompts per deck condition", dict(h_high="first", h_low="second"), count)
+    bind(e, "evidence pairs", dict(h_both="both", h_wrong="opposite", h_equal="exact",
+                                   h_mask="same_text_mask"), count)
+    add("h_disagree", count-book.get(S, e+".exact"), "evidence pairs", S+"#"+e, count,
+        rule="pairs - exact")
+    bind(e, "installations", dict(collision_one="one_collision", collision_two="two_collisions"), n)
+    bind(e, "installations", dict(sole="no_collision"), n, fmt="one")
+    bind(e, "percent expected agreement", dict(oracle_mean="ceiling_mass_pp", raw_mean="raw_mass_pp"),
+         fmt=2)
+    bind("diagnostics.pickrelease_t.projects.evidence", "installations",
+         dict(h_any="at_least_one", h_pack_max="from_pairs.1"), n)
+    bind(sub, "evidence pairs in the explicit pass subset", dict(conditional_n="pairs"))
+    bind(sub, "evidence pairs in the explicit pass subset", dict(conditional_both="both",
+        conditional_wrong="opposite", conditional_same="same"), book.get(S, sub+".pairs"))
+    bind(sub, "percent expected agreement", dict(conditional_mean="raw_mass_pp"), fmt=1)
+    prefix = "profiles.release_t.all.evidence"
+    for key, field in (("coverage_loss", "coverage_pp"), ("strict_loss", "difference_pp")):
+        add(key, -book.get(S, prefix+"."+field), "percentage points lost",
+            S+"#"+prefix+"."+field, fmt=2, rule="negated signed difference")
+    bind(prefix, "percentage points", dict(alignment_gain="alignment_pp"), fmt=2)
+    bind("decoder.pickrelease_t.evidence.maps", "percent expected agreement",
+         dict(physical_mean="value.mean", global_mean="BA.mean"), fmt=2)
+    bind("cards.1", "installations",
+         dict(first_card="first.both", single_min="both_range.0", single_max="both_range.1"), n)
+
+
+def execution(book):
+    bind, add = book.bind, book.add
+    traces = book.sources["callers.csv"]
+    paired = {(r["project"], r["probe"]) for r in traces}
+    require(len(traces) == len(paired)*2, "duplicated call directions")
+    add("caller_packages", len({p for p, _ in paired}), "packages", "callers.csv#project",
+        rule="distinct")
+    add("input_n", len(paired), "inputs", "callers.csv#project,probe", rule="distinct pairs")
+    bind("callers.controls", "base files", dict(source_n="members"))
+    bind("callers.controls", "negative source controls", dict(negative_controls="wrong_literal_rejected"))
+    bind("callers.coverage", "calls", dict(calls="calls"))
+    coverage = book.sources[S]["callers"]["coverage"]
+    require(coverage["calls"] % len(paired) == 0, "calls per input")
+    add("cells", coverage["calls"]//len(paired), "calls per input", S+"#callers.coverage.calls",
+        rule="divide by distinct input count")
+    bind("callers.coverage", "calls", dict(traced="traced"), coverage["calls"])
+    bind("callers.coverage", "override comparisons", dict(stable="stable_overrides"),
+         coverage["tested_overrides"])
+    for name in ("different", "same", "incomplete"):
+        bind("callers.coverage", "inputs", {name: name}, len(paired))
+    add("complete_inputs", len(paired)-coverage["incomplete"], "inputs", S+"#callers.coverage",
+        len(paired), rule="inputs - incomplete")
+    bind("callers.outcomes", "input-direction combinations",
+         dict(directions="n", same_n="same", different_n="different"))
+    bind("callers.outcomes", "input-direction combinations", dict(local_distinct="override_distinct"),
+         book.get(S, "callers.outcomes.n"))
+    bind("callers.coverage", "input-direction combinations", dict(different_success="different_matches"),
+         coverage["different"]*2)
+    add("spoiled", 2*coverage["same"]-coverage["same_matches"], "input-direction combinations",
+        S+"#callers.coverage", 2*coverage["same"], rule="2 * same - same_matches")
+    bind("callers.outcomes", "package-directions", dict(suite_keep="unit_keep_only",
+         suite_switch="unit_switch_only", suite_both="unit_both", suite_neither="unit_neither"),
+         book.get(S, "callers.outcomes.package_directions"))
+    prefix = "joined.pickrelease_t"
+    bind(prefix, "returning inputs", dict(returning="returning_inputs"))
+    bind(prefix, "packages with a returning input", dict(working_packages="packages"))
+    bind(prefix, "packages with a returning input", dict(join_packages="packages_all_direct_match"),
+         book.get(S, prefix+".packages"))
+    total = book.get(S, prefix+".returning_inputs")
+    bind(prefix, "returning inputs", dict(join_intended="both_change", join_equivalent="both_match",
+                                          join_both="intended_match"), total)
+    bind("joined.pickrelease_m", "returning inputs", dict(min_match="both_match"), total)
+
+
+def composition(book):
+    bind, add = book.bind, book.add
+    n = book.get(S, "frame.n")
+    key = "combined.series.pickrelease_t"
+    bind(key, "installations", dict(restricted="n"), filename=R)
+    reduced = book.get(R, key+".n")
+    bind(key, "installations", dict(restricted_pass="direct"), reduced, filename=R)
+    add("restricted_pairs", 2*reduced, "evidence pairs", R+"#"+key+".n", rule="2 * installations")
+    bind(key, "evidence pairs", dict(restricted_equal="exact"), 2*reduced, filename=R)
+    bind("structured_t.all_four", "percent", dict(group_mean="equal_namespace.estimate",
+         group_low="namespace.leave_one_out.0", group_high="namespace.leave_one_out.1"),
+         filename=I, fmt=2)
+    bind("structured_t.gain.namespace", "percentage points",
+         dict(gap_low="leave_one_out.0", gap_high="leave_one_out.1"), filename=I, fmt=2)
+    add("preserve_loss", -book.get(I, "structured_t.preserve_change.project.estimate"),
+        "percentage points lost", I+"#structured_t.preserve_change.project.estimate", fmt=2,
+        rule="negated signed difference")
+    bind("structured_t.switch_change.project", "percentage points", dict(change_gain="estimate"),
+         filename=I, fmt=2)
+    bind("partial.release_c", "installations", dict(partial_n="completed", partial_missing="missing",
+        partial_direct="direct.0", partial_upper="direct.1"), n)
+    bind("partial.release_c", "switch orders", dict(partial_switch="change.0", partial_cap="change.1"), 2*n)
+    add("partial_remaining", 2*book.get(S, "partial.release_c.missing"), "orders",
+        S+"#partial.release_c.missing", 2*n, rule="two switch orders per missing installation")
+    add("gate_n", (2*n*3+3)//4, "orders", S+"#frame.n", 2*n, rule="ceil(0.75 * 2 * n)")
+
+
+def facts():
+    book = Ledger()
+    for fill in (population, explicit, evidence, execution, composition):
+        fill(book)
+    return book.items

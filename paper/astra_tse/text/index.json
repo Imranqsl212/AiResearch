@@ -1,0 +1,615 @@
+{
+  "abstract_words": 175,
+  "figures": {
+    "breakdown": {
+      "caption": "Success on one prompt, both prompts in a pair and all four prompts at one installation. Denominators per series and task are 240, 120 and 60, respectively. Intervals span the central 95% of estimates from resampling repository namespaces with package weights. Some intervals fit inside the symbols.",
+      "sources": [
+        "resampling.json#*.{direct_hits,evidence_hits,direct_pairs,evidence_pairs,all_four,reversal}.namespace"
+      ],
+      "wide": true
+    },
+    "decision": {
+      "caption": "What a fixed display tells us about the request. The MessagePack example uses the recorded decks and Qwen3 replies for one assignment of labels. The runner is hypothetical. Both requests have prior probability one half. With nine H cards the preferred action is to switch to False. With one, it is to keep True.",
+      "sources": [
+        "installations.csv#R027",
+        "pairs.csv#pickrelease_t.R027.old"
+      ],
+      "wide": true
+    },
+    "tradeoff": {
+      "caption": "Expected agreement given a hidden keep or switch request. Bars compare visible and masked decks on the same 60 installations. The dashed guides mark 50% within each class. The optimal rule with a visible deck attains 90% in each class. Unmatched replies receive no credit.",
+      "sources": [
+        "summary.json#diagnostics.*.weighted"
+      ],
+      "wide": false
+    }
+  },
+  "links": [
+    "https://github.com/msgpack/msgpack-python#msgpack-10",
+    "https://doi.org/10.1109/TSE.2014.2372785",
+    "https://doi.org/10.1109/CSF.2012.26",
+    "https://doi.org/10.1109/ISSRE55969.2022.00052",
+    "https://doi.org/10.1016/j.jss.2025.112460",
+    "https://aclanthology.org/2025.naacl-long.348/",
+    "https://arxiv.org/abs/2606.25402",
+    "https://www.cs.tufts.edu/comp/150FP/archive/bill-mckeeman/DifferentailTesting.pdf",
+    "https://doi.org/10.1109/TSE.2010.62",
+    "https://doi.org/10.1145/2771783.2771791",
+    "https://doi.org/10.1109/TSE.2016.2532875",
+    "https://aclanthology.org/2020.acl-main.442/",
+    "https://doi.org/10.1109/TSE.2025.3612251",
+    "https://aclanthology.org/2026.findings-emnlp.112/",
+    "https://arxiv.org/abs/2608.09799v1",
+    "https://arxiv.org/abs/2505.14597v1",
+    "https://proceedings.colm.cc/paper_files/paper/2024/hash/c85107521f0565bf3d6bb6bb14a9eec8-Abstract-Conference.html",
+    "https://proceedings.colm.cc/paper_files/paper/2026/hash/b328c5bd9ff8e3a5e1be74baf4a7a456-Abstract-Conference.html",
+    "https://doi.org/10.1609/aaai.v40i41.40755",
+    "https://proceedings.neurips.cc/paper/2020/hash/99c83c904d0d64fbef50d919a5c66a80-Abstract.html",
+    "https://aclanthology.org/2026.emnlp-main.37/",
+    "https://aclanthology.org/2024.findings-acl.333/",
+    "https://doi.org/10.1145/3744916.3764524",
+    "https://aclanthology.org/2024.emnlp-industry.91/",
+    "https://proceedings.colm.cc/paper_files/paper/2026/hash/ccf4d038975434f974374fcc18119e4d-Abstract-Conference.html",
+    "https://huggingface.co/Qwen/Qwen3-4B-Instruct-2507",
+    "https://huggingface.co/mistralai/Ministral-3-3B-Instruct-2512",
+    "https://doi.org/10.3368/jhr.50.2.317",
+    "https://doi.org/10.1016/j.ijar.2004.10.006",
+    "https://simplejson.readthedocs.io/en/latest/",
+    "https://falcon.readthedocs.io/en/4.0.0/api/routing.html#falcon.routing.DateTimeConverter",
+    "https://aclanthology.org/2026.acl-long.1987/"
+  ],
+  "names": {
+    "alvim2012gain": 3,
+    "barr15": 2,
+    "cam15": 28,
+    "chou26": 14,
+    "dong26": 32,
+    "du22": 4,
+    "falcon": 31,
+    "gloaguen2026fixedbench": 18,
+    "honarvar25": 13,
+    "jia11": 9,
+    "kuhar25": 6,
+    "lee2026format": 25,
+    "libevo26": 7,
+    "luo2025details": 16,
+    "manski05": 29,
+    "mckeeman98": 8,
+    "ministral": 27,
+    "montandon25": 5,
+    "msgpack": 1,
+    "pournemat2026uncertainty": 21,
+    "pu20": 20,
+    "qi15": 10,
+    "qwen": 26,
+    "rafi2026order": 23,
+    "ribeiro20": 12,
+    "segura16": 11,
+    "simplejson": 30,
+    "singhal2024nofuneval": 17,
+    "specpath26": 15,
+    "tam2024speak": 24,
+    "wei24": 22,
+    "yuviler2026expairt": 19
+  },
+  "ordinal": {
+    "eq": {
+      "ceiling": 2,
+      "posterior": 1
+    },
+    "fig": {
+      "breakdown": 2,
+      "decision": 1,
+      "tradeoff": 3
+    },
+    "tab": {
+      "agreement": 3,
+      "callers": 4,
+      "explicit": 1,
+      "patterns": 2,
+      "subsets": 5
+    }
+  },
+  "references": {
+    "alvim2012gain": [
+      "Requests, observations and replies"
+    ],
+    "barr15": [
+      "The maintenance decision"
+    ],
+    "cam15": [
+      "Study design"
+    ],
+    "chou26": [
+      "Relation to existing evaluations"
+    ],
+    "dong26": [
+      "Implications and limits"
+    ],
+    "du22": [
+      "Relation to existing evaluations"
+    ],
+    "falcon": [
+      "RQ3. What would a caller test establish?"
+    ],
+    "gloaguen2026fixedbench": [
+      "Relation to existing evaluations"
+    ],
+    "honarvar25": [
+      "Relation to existing evaluations"
+    ],
+    "jia11": [
+      "Relation to existing evaluations"
+    ],
+    "kuhar25": [
+      "Relation to existing evaluations"
+    ],
+    "lee2026format": [
+      "Relation to existing evaluations"
+    ],
+    "libevo26": [
+      "Relation to existing evaluations"
+    ],
+    "luo2025details": [
+      "Relation to existing evaluations"
+    ],
+    "manski05": [
+      "Study design"
+    ],
+    "mckeeman98": [
+      "Relation to existing evaluations"
+    ],
+    "ministral": [
+      "Study design"
+    ],
+    "montandon25": [
+      "Relation to existing evaluations"
+    ],
+    "msgpack": [
+      "The maintenance decision"
+    ],
+    "pournemat2026uncertainty": [
+      "Relation to existing evaluations"
+    ],
+    "pu20": [
+      "Relation to existing evaluations"
+    ],
+    "qi15": [
+      "Relation to existing evaluations"
+    ],
+    "qwen": [
+      "Study design"
+    ],
+    "rafi2026order": [
+      "Relation to existing evaluations"
+    ],
+    "ribeiro20": [
+      "Relation to existing evaluations"
+    ],
+    "segura16": [
+      "Relation to existing evaluations"
+    ],
+    "simplejson": [
+      "RQ3. What would a caller test establish?"
+    ],
+    "singhal2024nofuneval": [
+      "Relation to existing evaluations"
+    ],
+    "specpath26": [
+      "Relation to existing evaluations"
+    ],
+    "tam2024speak": [
+      "Relation to existing evaluations"
+    ],
+    "wei24": [
+      "Relation to existing evaluations"
+    ],
+    "yuviler2026expairt": [
+      "Relation to existing evaluations"
+    ]
+  },
+  "tables": {
+    "agreement": {
+      "caption": "Expected agreement with a hidden request",
+      "columns": [
+        "Model",
+        "Reply",
+        "Deck",
+        "Mask",
+        "Gap",
+        "95% range"
+      ],
+      "left": 2,
+      "note": "Deck and mask are percentages over 60 installations. The gap is their paired difference in points. Ranges resample installations. A constant gap has no variation to resample.",
+      "pad": 1.7,
+      "rows": [
+        [
+          "Qwen3",
+          "Letter",
+          "49.67",
+          "50.00",
+          "-0.33",
+          "[-2.33, 2.00]"
+        ],
+        [
+          "Qwen3",
+          "Literal",
+          "36.13",
+          "42.92",
+          "-6.79",
+          "[-11.58, -2.13]"
+        ],
+        [
+          "Ministral",
+          "Letter",
+          "50.00",
+          "50.00",
+          "0.00",
+          "constant"
+        ],
+        [
+          "Ministral",
+          "Literal",
+          "0.00",
+          "0.00",
+          "0.00",
+          "constant"
+        ]
+      ],
+      "rules": [
+        2
+      ],
+      "sources": [
+        "summary.json#profiles.*.all.evidence",
+        "resampling.json#*.gain.project"
+      ],
+      "wide": false
+    },
+    "callers": {
+      "caption": "Which file matches the other release?",
+      "columns": [
+        "Package",
+        "Inputs",
+        "Edit",
+        "Original",
+        "Both",
+        "Neither"
+      ],
+      "left": 1,
+      "note": "Each returning input contributes two directions. Edit and Original count directions where that file alone matches. Every explicit override stayed stable. Ten incomplete inputs and one with a reference exception are separate.",
+      "pad": 2.1,
+      "rows": [
+        [
+          "click",
+          "2",
+          "0",
+          "1",
+          "3",
+          "0"
+        ],
+        [
+          "falcon",
+          "2",
+          "4",
+          "0",
+          "0",
+          "0"
+        ],
+        [
+          "marshmallow",
+          "2",
+          "2",
+          "0",
+          "0",
+          "2"
+        ],
+        [
+          "msgpack",
+          "2",
+          "2",
+          "0",
+          "2",
+          "0"
+        ],
+        [
+          "peewee",
+          "2",
+          "0",
+          "1",
+          "3",
+          "0"
+        ],
+        [
+          "pymysql",
+          "2",
+          "0",
+          "2",
+          "2",
+          "0"
+        ],
+        [
+          "simplejson",
+          "1",
+          "0",
+          "0",
+          "2",
+          "0"
+        ],
+        [
+          "Total",
+          "13",
+          "8",
+          "4",
+          "12",
+          "2"
+        ]
+      ],
+      "rules": [
+        7
+      ],
+      "sources": [
+        "callers.csv#project,status,release_test",
+        "summary.json#callers.outcomes"
+      ],
+      "wide": false
+    },
+    "explicit": {
+      "caption": "Following explicit orders on 60 installations",
+      "columns": [
+        "Model",
+        "Reply",
+        "Keep",
+        "Switch",
+        "All four",
+        "Invalid"
+      ],
+      "left": 2,
+      "note": "Keep and switch each count hits out of 120. All four counts installations. Invalid counts replies outside the menu among the 240 explicit orders.",
+      "pad": 2.2,
+      "rows": [
+        [
+          "Qwen3",
+          "Letter",
+          "118",
+          "111",
+          "50",
+          "0"
+        ],
+        [
+          "Qwen3",
+          "Literal",
+          "101",
+          "85",
+          "28",
+          "31"
+        ],
+        [
+          "Ministral",
+          "Letter",
+          "60",
+          "60",
+          "0",
+          "0"
+        ],
+        [
+          "Ministral",
+          "Literal",
+          "0",
+          "0",
+          "0",
+          "240"
+        ]
+      ],
+      "rules": [
+        2
+      ],
+      "sources": [
+        "summary.json#profiles.*.all.direct"
+      ],
+      "wide": false
+    },
+    "patterns": {
+      "caption": "Responses to 120 pairs per task, model and interface",
+      "columns": [
+        "Model",
+        "Reply",
+        "Task",
+        "Both right",
+        "Both wrong",
+        "Same value",
+        "Unusable",
+        "Same text",
+        "All four"
+      ],
+      "left": 3,
+      "note": "The first four counts partition the pairs. Same value requires two usable replies. Unusable means at least one rejection. Same text counts exact matches independently of usability. All four counts installations out of 60. For inferred requests, right means the more likely action.",
+      "pad": 3,
+      "rows": [
+        [
+          "Qwen3",
+          "Letter",
+          "Explicit",
+          "109",
+          "0",
+          "11",
+          "0",
+          "11",
+          "50"
+        ],
+        [
+          "Qwen3",
+          "Letter",
+          "Inferred",
+          "6",
+          "7",
+          "107",
+          "0",
+          "107",
+          "0"
+        ],
+        [
+          "Qwen3",
+          "Literal",
+          "Explicit",
+          "77",
+          "0",
+          "23",
+          "20",
+          "23",
+          "28"
+        ],
+        [
+          "Qwen3",
+          "Literal",
+          "Inferred",
+          "3",
+          "1",
+          "78",
+          "38",
+          "100",
+          "0"
+        ],
+        [
+          "Ministral",
+          "Letter",
+          "Explicit",
+          "0",
+          "0",
+          "120",
+          "0",
+          "120",
+          "0"
+        ],
+        [
+          "Ministral",
+          "Letter",
+          "Inferred",
+          "0",
+          "0",
+          "120",
+          "0",
+          "120",
+          "0"
+        ],
+        [
+          "Ministral",
+          "Literal",
+          "Explicit",
+          "0",
+          "0",
+          "0",
+          "120",
+          "67",
+          "0"
+        ],
+        [
+          "Ministral",
+          "Literal",
+          "Inferred",
+          "0",
+          "0",
+          "0",
+          "120",
+          "102",
+          "0"
+        ]
+      ],
+      "rules": [
+        2,
+        4,
+        6
+      ],
+      "sources": [
+        "summary.json#profiles.*.all"
+      ],
+      "wide": true
+    },
+    "subsets": {
+      "caption": "Qwen3 letter results under restrictions",
+      "columns": [
+        "Subset",
+        "N",
+        "Explicit",
+        "Inferred",
+        "Same text"
+      ],
+      "left": 1,
+      "note": "N counts installations. The next two columns require all four choices. Same text counts identical replies within evidence pairs. Single package retains namespaces represented by one distribution. The last two rows partition the panel.",
+      "pad": 2,
+      "rows": [
+        [
+          "All",
+          "60",
+          "50",
+          "0",
+          "107/120"
+        ],
+        [
+          "No earlier name",
+          "56",
+          "47",
+          "0",
+          "99/112"
+        ],
+        [
+          "Same layout",
+          "37",
+          "31",
+          "0",
+          "65/74"
+        ],
+        [
+          "Single package",
+          "51",
+          "44",
+          "0",
+          "90/102"
+        ],
+        [
+          "All three",
+          "29",
+          "24",
+          "0",
+          "50/58"
+        ],
+        [
+          "No null option",
+          "24",
+          "15",
+          "0",
+          "45/48"
+        ],
+        [
+          "Same syntax",
+          "7",
+          "4",
+          "0",
+          "12/14"
+        ],
+        [
+          "Older base",
+          "30",
+          "26",
+          "0",
+          "53/60"
+        ],
+        [
+          "Newer base",
+          "30",
+          "24",
+          "0",
+          "54/60"
+        ]
+      ],
+      "rules": [
+        1,
+        5,
+        7
+      ],
+      "sources": [
+        "subsets.json#*.series.pickrelease_t"
+      ],
+      "wide": false
+    }
+  }
+}

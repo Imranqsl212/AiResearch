@@ -1,6 +1,6 @@
 ## The maintenance decision
 
-A Python service sends a two-byte key to a legacy reader. A developer upgrades the MessagePack library and runs the serialization tests. The test for the string `'ab'` passes. The test for the byte string `b'ab'` fails. Should a coding assistant change the packer's default?
+Consider a Python service that sends a two-byte key to a legacy reader. Suppose a developer upgrades the MessagePack library and runs the serialization tests. The test for the string `'ab'` passes. The test for the byte string `b'ab'` fails. Should a coding assistant change the packer's default?
 
 The example uses two real releases of `msgpack`. Version {{msg_old}} sets `use_bin_type` to `False` in its Python packer. Version {{msg_new}} sets it to `True`. The maintainers describe the transition in the upgrade notes [@msgpack]. In our recorded calls, the two releases encode the string as `a2 61 62`. For the byte string, the older release produces those same three bytes and the newer one produces `c4 02 61 62`. Copying the old default into the new file restores the old encoding on this input.
 

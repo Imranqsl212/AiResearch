@@ -5,7 +5,7 @@ from io import StringIO
 from itertools import product
 import json
 
-from . import archive, callers, decoders, diagnostics, pairs, sampling
+from . import archive, callers, decoders, diagnostics, frame as screening, pairs, sampling
 from .archive import EDITION, SIDS, check
 
 TARGET = EDITION / "results"
@@ -18,7 +18,8 @@ def csv_bytes(rows):
     writer = csv.DictWriter(dest, keys, lineterminator="\n")
     writer.writeheader()
     for row in rows:
-        writer.writerow({k: int(x) if isinstance(x, bool) else x for k, x in row.items()})
+        writer.writerow({k: int(x) if isinstance(x, bool) else json.dumps(x) if isinstance(x, list)
+                         else x for k, x in row.items()})
     return dest.getvalue().encode("utf-8")
 
 
@@ -113,7 +114,10 @@ def compute():
     limits = sampling.estimate(frame, waves, reports)
     tables = {key: {k: v for k, v in data.items() if k != "rows"}
               for key, data in reports.items()}
-    estimates = dict(inventory=inventory, profiles=tables, diagnostics=audit, partial=bounds,
+    estimates = dict(frame=screening.audit(frame), inventory=inventory, profiles=tables,
+                     diagnostics=audit, errors=diagnostics.rejections(waves), partial=bounds,
+                     coder_secondary=pairs.panel(waves[archive.PARTIAL], True)["all"],
+                     seed=sampling.SEED, draws=sampling.DRAWS,
                      interfaces=transition, cards=baselines, decoder=readers,
                      callers={k: traces[k] for k in ("controls", "coverage", "outcomes", "assigned")},
                      joined={k: v["totals"] for k, v in traces["selected"].items()})

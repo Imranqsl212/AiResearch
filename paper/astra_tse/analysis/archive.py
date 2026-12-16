@@ -122,7 +122,7 @@ def development(pairs, reference):
         if arm in ("keep", "change"):
             k = case, flip, arm
             check(k not in answers, "duplicate development order")
-            answers[k] = answer.value == m["start"] ^ int(arm == "change")
+            answers[k] = answer.value == (m["start"] ^ int(arm == "change"))
             totals[arm] += answers[k]
             collisions[k] = answer.raw
     for case in cases:
@@ -150,6 +150,8 @@ def load():
         check(models.setdefault(wave[-1], fingerprint) == fingerprint, "model changed")
         dev = wave in NONRELEASE
         check(header["count"] == len(roster) == (40 if dev else 600), "wrong size")
+        settings = dict(num_ctx=2048, num_predict=24, seed=20261215, temperature=0)
+        check(all(row["options"] == settings for row in roster), "different sampling options")
         if wave == PARTIAL:
             pairs = prefixed(folder, header, roster)
         elif wave == EMPTY:
@@ -166,6 +168,7 @@ def load():
         inventory[wave] = dict(planned=len(roster), responses=len(pairs), unresolved=unresolved,
             unstarted=len(roster)-len(pairs)-unresolved, profile=header["model"],
             manifest=header["manifest"], frozen=header["frozen_utc"], runtime=header["ollama"],
+            options=settings,
             first=elapsed[0]["started_utc"] if elapsed else None,
             last=elapsed[-1]["finished_utc"] if elapsed else None,
             length=sum(e["finish"] == "length" for e in elapsed),

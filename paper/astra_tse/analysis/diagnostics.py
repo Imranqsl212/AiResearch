@@ -2,7 +2,7 @@
 from collections import Counter
 from itertools import combinations, product
 
-from .archive import COMPLETE, EMPTY, INVALID, PARTIAL, SIDS, check, read
+from .archive import EMPTY, INVALID, PARTIAL, SIDS, check, plan, read
 from .pairs import ARMS, panel, reconcile, summarize, value
 
 LABELS = ("pickrelease_t", "pickrelease_m")
@@ -17,6 +17,39 @@ def all_reports(waves):
         tables[name + "_read"] = panel(waves[name], secondary=True)
     reconcile(tables)
     return tables
+
+
+def rejected_as(reply):
+    if reply.value != INVALID:
+        return "matched"
+    if plan.scalar(reply.raw) is not None:
+        return "other_scalar"
+    if reply.raw.strip() in ("A", "B"):
+        return "letter"
+    if reply.raw.strip().startswith("```"):
+        return "fence_start"
+    return "other_form"
+
+
+def rejections(waves):
+    """Count mutually exclusive surface categories before applying the secondary reader."""
+    out = {}
+    for series, blocks in waves.items():
+        if series in LABELS:
+            continue
+        groups = {}
+        for task, arms in {**ARMS, "mask": ("mask",)}.items():
+            cells = {}
+            replies = [r for b in blocks.values() for (_, arm), r in b.answers.items() if arm in arms]
+            for r in replies:
+                item = cells.setdefault(rejected_as(r), Counter(n=0, recovered=0, length=0))
+                item["n"] += 1
+                item["recovered"] += r.value == INVALID and r.recovered != INVALID
+                item["length"] += r.end == "length"
+            check(sum(c["n"] for c in cells.values()) == len(arms)*2*len(blocks), "reply partition")
+            groups[task] = cells
+        out[series] = groups
+    return out
 
 
 def check_cards(block):
