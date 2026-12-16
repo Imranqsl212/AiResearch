@@ -56,7 +56,11 @@ class Limits(TestCase):
 
     def test_joint_bracket(self):
         d = report()
-        self.assertEqual(d["even_minimum_range"],[4124,4200])
+        self.assertEqual(d["simple_bracket"],[4124,4200])
+        self.assertEqual(d["even_minimum_range"],[4126,4126])
+        self.assertEqual(d["sharp"]["preceding_ceiling"],"0.799998799624894407")
+        self.assertEqual(d["sharp"]["power_lower"],"0.800006612811")
+        self.assertEqual(d["sharp"]["level_upper"],"0.024999573482")
         self.assertLess(F(d["overlap"]["power_upper"]),F(4,5))
         self.assertGreater(F(d["achievable"]["joint_lower"]),F(4,5))
         self.assertLess(point(71),F(4,5))
@@ -108,3 +112,26 @@ class Limits(TestCase):
                 q = F(9,19)**j*F(10,19)**(n-j)
                 r = F(10,19)**j*F(9,19)**(n-j)
                 self.assertTrue((q+r)*paired_ceiling(n)*20>=F(1,2)**n)
+
+    def test_integer_rectangle(self):
+        from .sharp import masses, verify, LAWS as sharp_laws
+        self.assertEqual(verify()[0],["1/20","0"])
+        for row in sharp_laws:
+            for n in (1,4,9,14):
+                unit = 3*sum(row)
+                x,y,z = (3*k for k in row)
+                for left,right in ((0,0),(0,n//2),(n//2,n//2),(n,n)):
+                    expected = [comb(n,a)*comb(n-a,c)*x**a*z**c*y**(n-a-c)
+                                for c in range(n-right+1) for a in range(left,right+1)]
+                    self.assertEqual(list(masses(n,row,unit,(left,right),(0,n-right))),expected)
+
+    def test_vertex_mixture(self):
+        from .geometry import decompose, VERTICES
+        for p in VERTICES:
+            self.assertEqual([v for v,k in decompose(p)],[p])
+        for p in ((5,0),(70,70),(0,0),(-75,100)):
+            for i in (0,1):
+                self.assertEqual(sum(k*(v[i]-p[i]) for v,k in decompose(p)),0)
+        for p in ((100,100),(-100,-1),(0.3,0)):
+            with self.assertRaises(ValueError):
+                decompose(p)

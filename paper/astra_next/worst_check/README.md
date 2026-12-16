@@ -22,6 +22,8 @@ F to every primary cell except for a single K at raw rate 5 in one context.
 This legal constant vector yields $(0.05,0)$ and zero sample variance, so the
 draft rule has zero power at this law for every $J$.
 
+The [sharper obstruction](../triple/README.md) and [sufficient test](../owner_limit/README.md) now identify 4,126 as the minimum. The calculations here verify the earlier bracket independently.
+
 ## A three-vector obstruction
 
 Each string gives the grades at raw rates 1, 4, 5, 6 and 9 followed by masked,

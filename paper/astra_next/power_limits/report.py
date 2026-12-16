@@ -61,6 +61,30 @@ def grade():
     return rows
 
 
+def sharp_bounds():
+    def read(path):
+        return json.loads((HERE.parent/path).read_bytes())
+    a = read("power_limits/integer.json")
+    b = read("triple/certificate.json")
+    c = read("owner_limit/certificate.json")
+    d = read("power_limits/geometry.json")
+    low,high = map(F,a["upper_expression"])
+    l,h = map(F,b["necessity"]["dual_interval"])
+    check(a["n"]==b["necessity"]["n"]==4125 and l<=low<=high<=h<GOAL,
+          "independent obstructions")
+    check(a["means"]==b["necessity"]["means"] and
+          [[F(i,sum(row)) for i in row] for row in a["laws"]]==
+          [list(map(F,row)) for row in b["necessity"]["laws"]],"law mismatch")
+    check(d["scores"]==29459 and [v["effects"] for v in d["vertices"]]==b["vertices"],
+          "attainable hull")
+    size = max(map(F,[c["low_variance"],c["null_clipped"],*c["null_far"],*c["null_grid"].values()]))
+    power = F(c["joint_power"])
+    check(len(c["failure_vertices"])==6 and 1-max(map(F,c["failure_vertices"]))>=power>=GOAL
+          and size<F(1,40) and a["n"]+1==c["n"]==4126,"sufficient test")
+    return dict(minimum=c["n"],preceding_ceiling=a["upper_expression"][1],
+                level_upper=grid(size,True),power_lower=grid(power),score_pairs=d["scores"])
+
+
 def report():
     small = {str(n):grid(point(n),True) for n in [9,10,20,24,29,30,48,70,71,72,96]}
     check(point(71)<GOAL<=point(72),"point bound")
@@ -75,13 +99,14 @@ def report():
     gap = {str(n):grid(component(n)[2],True) for n in (3136,3137,3138)}
     check(component(3137)[2]<GOAL<=component(3138)[2],"one endpoint")
     two={str(j):grid(paired_ceiling(j),True) for j in [10,24,30,48,72,96,288,480]}
-    return dict(first_possible=feasible(grade()),point_ceiling=small,one_component=gap,
+    sharp = sharp_bounds()
+    return dict(sharp=sharp,first_possible=feasible(grade()),point_ceiling=small,one_component=gap,
                 paired_ceiling=two,paired_480=grid(joint480(),True),witnesses=grade(),overlap=raw,
                 laws={a:{"probabilities":list(map(str,v)),"means":list(map(str,means(v)))}
                       for a,v in zip("PQR",LAWS)},
-                achievable=hi,comparison=lo,even_minimum_range=[l,h],
+                achievable=hi,comparison=lo,simple_bracket=[l,h],even_minimum_range=[sharp["minimum"]]*2,
                 design=[dict(owners=j,primary=j*24,confirmations=j*8,calls=j*32,
-                             maximum_generated_tokens=j*32*1152) for j in [72,l,h]])
+                             maximum_generated_tokens=j*32*1152) for j in [72,l,sharp["minimum"],h]])
 
 
 if __name__=="__main__":
@@ -93,5 +118,5 @@ if __name__=="__main__":
     if parser.parse_args().write:
         path.write_text(s)
     check(path.read_text()==s,"power certificate drift")
-    print("Even owner count for a uniform 80% guarantee lies in",summary["even_minimum_range"])
+    print("Uniform 80% power for complete grade laws",summary["sharp"])
     print("Partial rejection lower bounds",summary["achievable"])

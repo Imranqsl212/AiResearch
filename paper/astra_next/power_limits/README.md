@@ -15,7 +15,7 @@ Use complete paired grades from J independent owner groups. Each owner contribut
 | Can the proposed rule ever pass? | 12 | First even size with any passing grade record. |
 | Can some uniformly valid test have 80% power for even one favorable law at these means? | 72 | First even size, allowing randomization. The witness exploits constant effects. |
 | When does the simulation first clear its 80% screen for the proposed test? | 480 | Only the [specified set of synthetic scenarios](../planning/README.md) for the primary target. |
-| How many guarantee 80% for every admissible law with a suitably chosen test? | 4,124–4,200 | The minimum even size is in this interval. We have not identified it exactly. |
+| How many guarantee 80% for every admissible law with a suitably chosen test? | **4,126** | Exact minimum for randomized tests in the complete-grade problem. |
 | Does this last guarantee hold for the draft test? | Never | It requires positive sample variance. One admissible law is constant. |
 
 These results allow arbitrary independent probability laws on all grade vectors admitted by the scoring scheme. A null can change an entire owner's record, including all tasks or repeated attempts jointly. The proofs do not require two real projects that attain every extreme grade. They stress what can be proved from score constraints alone. If substantive evidence rules out such laws or a fully specified finite frame fixes sampling probabilities, this class can be too broad. Conversely, the independent-owner calculations need a different argument under cross-owner dependence.
@@ -83,9 +83,15 @@ Reject a component above k, and at k with probability γ. Determine γ using exa
 Use the [exact rational cut](bernoulli.py), never the printed γ, for the proof. Require both components to reject. If either null holds, joint rejection has probability at most .025. Summing the two failure bounds gives joint power above .8001826806. This does not require independent endpoints. The proof applies to average means at least as favorable as the planning values. It does not promise 80% power arbitrarily close to either null.
 
 
+## Closing the gap
+
+Moving the third record to (.8,.6) sharpens the [impossibility result](../triple/README.md). For 4,125 owners there is an admissible law for which even a randomized test has power below .799999. The [exact integer sum](integer.json) and a [second calculation](../triple/certificate.json) agree. The next size admits a randomized test on the actual score polygon. A [separate proof](../owner_limit/README.md) bounds size by .024999573482 and joint power from below by .800006612811, allowing different owner laws and dependent endpoints. Thus **4,126** is the minimum. The simpler binomial construction above remains useful when only the two score ranges are known.
+
+The [numerical verifier](../owner_limit/verify.py) checks the directed bounds used in the argument. The analytic implications, including [Fourier inversion and lattice errors](../owner_limit/fourier.md), require reading the proof. The quoted decimals give bounds for specific constructions. They do not identify the optimal rejection probabilities.
+
 ## Implications for a replication
 
-At 4,200 independent groups, keeping the proposed schedule would use 100,800 primary edits and 33,600 confirmations, with a combined generation cap of 154,828,800 tokens. This is **not a proposed run**. The accounting just translates the existence proof into the units used elsewhere. Collecting 4,200 calls on a handful of reused projects would not implement it.
+At 4,126 independent groups, keeping the proposed schedule would use 99,024 primary edits and 33,008 confirmations, with a combined generation cap of 152,100,864 tokens. This is **not a proposed run**. The accounting just translates the existence proof into the units used elsewhere. Collecting 4,126 calls on a handful of reused projects would not implement it.
 
 An independent laboratory can instead specify a narrower population, justify a planning distribution for grades and report the chance of success under that distribution with explicit tail checks. The 480-group planning screen illustrates this conditional approach. If there are only a few independent groups, report their individual effects, the sensitivity to removing any one of them and the limits of the sampling frame. Do not sell a pilot as a powered confirmation.
 
@@ -94,10 +100,14 @@ An independent laboratory can instead specify a narrower population, justify a p
 Run from the checkout or review root with Python 3.11+.
 
 ~~~sh
+python3 -B -S -m paper.astra_next.power_limits.geometry
+python3 -B -S -m paper.astra_next.power_limits.sharp
+python3 -I -B -S paper/astra_next/triple/verify.py | cmp - paper/astra_next/triple/certificate.json
+python3 -I -B -S paper/astra_next/owner_limit/verify.py | cmp - paper/astra_next/owner_limit/certificate.json
 python3 -B -S -m paper.astra_next.power_limits.report
 python3 -I -B -S paper/astra_next/floor_check/verify.py | cmp - paper/astra_next/floor_check/records.json
 python3 -I -B -S paper/astra_next/worst_check/verify.py | cmp - paper/astra_next/worst_check/certificate.json
 python3 -B -S -m unittest paper.astra_next.power_limits.test_limits
 ~~~
 
-The first independent calculation supplies additional lower bounds by simpler pairs of nulls. The second checks the strongest three-state obstruction and the candidate randomized upper bound. All use exact arithmetic or directed integer bounds. No fitted model, network access or simulated owner sample enters these certificates.
+The first independent calculation supplies additional lower bounds by simpler pairs of nulls. The second checks the initial three-state obstruction and the binomial upper bound. The triple and owner_limit directories contain the sharper results. All use exact arithmetic or directed integer bounds. No fitted model, network access or simulated owner sample enters these certificates.

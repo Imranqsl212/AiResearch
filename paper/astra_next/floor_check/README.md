@@ -14,7 +14,7 @@ Y mean ≤ −.05. The planning alternative has means (.05, 0).
 | Every identically distributed alternative, using both null components | 3,998 |
 | Every independent alternative, allowing different laws across owners | **4,046** |
 
-The last three counts are lower bounds. A [separate three-state construction](../power_limits/README.md) strengthens both joint lower bounds to 4,124. See the [other independent calculation](../worst_check/README.md) for the check of that result. Crossing a bound does not establish
+The [final result](../owner_limit/README.md) identifies the uniform minimum of 4,126. The last three counts here are lower bounds. A [separate three-state construction](../power_limits/README.md) strengthens both joint lower bounds to 4,124. See the [other independent calculation](../worst_check/README.md) for the check of that result. Crossing a bound does not establish
 power for the complete null family or for the draft decision. At 4,046 owners
 the schedule would require 97,104 primary calls and 32,368 confirmations,
 with a cap of 149,151,744 generated tokens. These numbers imply no proposed
