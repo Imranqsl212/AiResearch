@@ -19,7 +19,7 @@ def markdown(data):
     lines = [
         "# Does the choice of decoder change the finding?",
         "",
-        f"All six sealed rosters cover the same {n} installations in {full['namespaces']} "
+        f"All four complete release rosters cover the same {n} installations in {full['namespaces']} "
         "source namespaces. One project contributes ten replies to each roster. The strict and "
         "recovered rows reuse the same text. Structured rows use a separate generation with "
         "constrained output and a literal lookup. See the [methods](README.md) and "
@@ -71,7 +71,7 @@ def markdown(data):
         "| First minus second | Test | Gain | Loss | Both | Neither | Net [95%] | Δ gap |",
         "|---|---|---:|---:|---:|---:|---:|---:|",
     ]
-    for a, b in comparisons():
+    for a, b in comparisons(profiles):
         key = a + "-minus-" + b
         d = full["contrasts"][key]
         for criterion, title in (("all_four", "Four"), ("reversal", "Reversal")):

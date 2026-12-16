@@ -2389,3 +2389,113 @@ Syntax only. No observations measure selection performance for in-family changes
 - [astra_next/release_defaults/counts.json](../../astra_next/release_defaults/counts.json) at `/archives`
 
 `python3 -B -S -m paper.astra_next.release_defaults.report`
+
+## binding_stop
+
+Collection stopped after 2670/3600 release replies. Coder can have between 3 and 36 complete successes out of 60.
+
+**Administrative stop with one unresolved start** · 3,600 release assignments · measurement · checked against local records
+
+No extrapolation from the first 27 installations. Granite has no release estimate.
+
+- [astra_next/binding/closure.json](../../astra_next/binding/closure.json) at `/release`
+- [astra_next/binding/closure.json](../../astra_next/binding/closure.json) at `/release_c/bounds_min_max_total/both_labels`
+
+`python3 -B -S -m paper.astra_next.binding.closure`
+
+## binding_caller
+
+On 5 inputs with distinct released returns, a default swap reproduced the other return in 8/10 directions. On 8 inputs with matching returns it broke agreement in 4/16 directions.
+
+**Twelve selected source packages and two calls each** · 24 inputs · measurement · checked against local records
+
+Ten inputs missed a direct target call and one raised a reference exception. Two directions share one input.
+
+- [astra_next/runtime_pairs/results.json](../../astra_next/runtime_pairs/results.json) at `/counts`
+- [astra_next/runtime_pairs/results.json](../../astra_next/runtime_pairs/results.json) at `/outcomes`
+
+`python3 -B -S -m paper.astra_next.runtime_pairs.score`
+
+## paired_caller_t
+
+Qwen3 served both observed orders in 3/28 JavaScript installations. In Python it served both orders under both displays on 8/20 with One and 0/20 with Edit.
+
+**Post hoc comparison of paired installations** · 28 JavaScript installations · measurement · checked against local records
+
+Opposite JavaScript orders change the displayed output too. Python explicitly crosses both.
+
+- [astra_next/paired_audit/results.json](../../astra_next/paired_audit/results.json) at `/t/js_transfer/edit`
+- [astra_next/paired_audit/results.json](../../astra_next/paired_audit/results.json) at `/t/transfer/one`
+- [astra_next/paired_audit/results.json](../../astra_next/paired_audit/results.json) at `/t/transfer/edit`
+
+`python3 -B -S -m paper.astra_next.paired_audit`
+
+## paired_caller_g
+
+Granite served both observed orders in 1/28 JavaScript installations. In Python it served both orders under both displays on 3/20 with One and 0/20 with Edit.
+
+**Post hoc comparison of paired installations** · 28 JavaScript installations · measurement · checked against local records
+
+Opposite JavaScript orders change the displayed output too. Python explicitly crosses both.
+
+- [astra_next/paired_audit/results.json](../../astra_next/paired_audit/results.json) at `/g/js_transfer/edit`
+- [astra_next/paired_audit/results.json](../../astra_next/paired_audit/results.json) at `/g/transfer/one`
+- [astra_next/paired_audit/results.json](../../astra_next/paired_audit/results.json) at `/g/transfer/edit`
+
+`python3 -B -S -m paper.astra_next.paired_audit`
+
+## binding_release_t
+
+Qwen3 Literal satisfied all four direct orders in 28/60 installations. Keep 101/120 and change 85/120. Both implicit reversals succeeded in 0/60. The average expected accuracy change was -6.8 points.
+
+**One installed declaration per distribution, both labelings** · 60 distributions · measurement · checked against local records
+
+Typed default only. Two literals are supplied. Inference scores include malformed answers. The comparison changes the output grammar and instructions.
+
+- [astra_next/binding/results.json](../../astra_next/binding/results.json) at `/release_t`
+- [astra_next/binding/diagnostics.json](../../astra_next/binding/diagnostics.json) at `/waves/release_t`
+- [astra_next/binding_sensitivity/results.json](../../astra_next/binding_sensitivity/results.json) at `/subsets/all/profiles/strict_t`
+
+`python3 -B -S -m paper.astra_next.binding.check`
+
+## binding_pickrelease_t
+
+Qwen3 Switch satisfied all four direct orders in 50/60 installations. Keep 118/120 and change 111/120. Both implicit reversals succeeded in 0/60. The average expected accuracy change was -0.3 points.
+
+**One installed declaration per distribution, both labelings** · 60 distributions · measurement · checked against local records
+
+Typed default only. Two literals are supplied. Inference scores include malformed answers. The comparison changes the output grammar and instructions.
+
+- [astra_next/binding/results.json](../../astra_next/binding/results.json) at `/pickrelease_t`
+- [astra_next/binding/diagnostics.json](../../astra_next/binding/diagnostics.json) at `/waves/pickrelease_t`
+- [astra_next/binding_sensitivity/results.json](../../astra_next/binding_sensitivity/results.json) at `/subsets/all/profiles/structured_t`
+
+`python3 -B -S -m paper.astra_next.binding.check`
+
+## binding_release_m
+
+Ministral Literal satisfied all four direct orders in 0/60 installations. Keep 0/120 and change 0/120. Both implicit reversals succeeded in 0/60. The average expected accuracy change was +0.0 points.
+
+**One installed declaration per distribution, both labelings** · 60 distributions · measurement · checked against local records
+
+Typed default only. Two literals are supplied. Inference scores include malformed answers. The comparison changes the output grammar and instructions.
+
+- [astra_next/binding/results.json](../../astra_next/binding/results.json) at `/release_m`
+- [astra_next/binding/diagnostics.json](../../astra_next/binding/diagnostics.json) at `/waves/release_m`
+- [astra_next/binding_sensitivity/results.json](../../astra_next/binding_sensitivity/results.json) at `/subsets/all/profiles/strict_m`
+
+`python3 -B -S -m paper.astra_next.binding.check`
+
+## binding_pickrelease_m
+
+Ministral Switch satisfied all four direct orders in 0/60 installations. Keep 60/120 and change 60/120. Both implicit reversals succeeded in 0/60. The average expected accuracy change was +0.0 points.
+
+**One installed declaration per distribution, both labelings** · 60 distributions · measurement · checked against local records
+
+Typed default only. Two literals are supplied. Inference scores include malformed answers. The comparison changes the output grammar and instructions.
+
+- [astra_next/binding/results.json](../../astra_next/binding/results.json) at `/pickrelease_m`
+- [astra_next/binding/diagnostics.json](../../astra_next/binding/diagnostics.json) at `/waves/pickrelease_m`
+- [astra_next/binding_sensitivity/results.json](../../astra_next/binding_sensitivity/results.json) at `/subsets/all/profiles/structured_m`
+
+`python3 -B -S -m paper.astra_next.binding.check`

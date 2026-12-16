@@ -134,6 +134,20 @@ class Checks(unittest.TestCase):
             with self.assertRaises(ValueError, msg=reason):
                 a.process(cases, bad, 40)
 
+    def test_closed_scope(self):
+        cases, waves = fixtures()
+        matched = {k:waves[k] for k in a.CLOSED}
+        report = a.process(cases, matched, 40, closed=True)
+        self.assertEqual(len(report['subsets']['all']['contrasts']), 6)
+        self.assertEqual(len(report['rows']), 6)
+        with self.assertRaises(ValueError):
+            a.process(cases, matched, 40)
+        with self.assertRaises(ValueError):
+            a.process(cases, waves, 40, closed=True)
+        matched.pop('release_t')
+        with self.assertRaises(ValueError):
+            a.process(cases, matched, 40, closed=True)
+
     def test_skip_all_when_seals_absent(self):
         with TemporaryDirectory() as path, patch.object(plan, "RUNS", Path(path)), \
                 patch.object(a, "finished") as log:

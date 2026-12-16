@@ -148,10 +148,11 @@ footer{border-top:1px solid var(--line);color:var(--muted);flex-wrap:wrap}
 <option value="observed">Table 5</option>
 <option value="delivered">Table 6</option>
 <option value="screen">Table 7</option>
-<option value="fees">Table 8</option></select></label>
+<option value="fees">Table 8</option>
+<option value="bindings">Table 9</option></select></label>
     <button id="clear">Reset</button>
   </div>
-  <div class="row tally"><span id="count" role="status">175 claims</span><a href="#reading">How to verify a claim</a></div>
+  <div class="row tally"><span id="count" role="status">183 claims</span><a href="#reading">How to verify a claim</a></div>
   <p id="empty" hidden>No results. Try a shorter phrase or reset both filters.</p>
   <section id="list" aria-label="Claims and supporting evidence">
 <details class="record" id="claim-main_edit" data-kind="measurement" data-displays="delivered">
@@ -3478,6 +3479,158 @@ footer{border-top:1px solid var(--line);color:var(--muted);flex-wrap:wrap}
 <button type="button">Select command</button></div>
 <div class="source"><div class="row"><h2>Source files and JSON keys</h2><a href="#claim-released_scope">#released_scope</a></div>
 <ul><li><a href="../../astra_next/release_defaults/counts.json">release_defaults/counts.json</a><code class="path">/metrics</code><details class="digest"><summary>SHA-256 · f9a589ca04c9</summary><code>f9a589ca04c93905581556c8667ee465c03d80923476da9749ee86a8afb52116</code></details></li><li><a href="../../astra_next/release_defaults/counts.json">release_defaults/counts.json</a><code class="path">/counts</code><details class="digest"><summary>SHA-256 · 12fc2265edd7</summary><code>12fc2265edd7636ab7141903b748511969a7d2f41486e2e54713c3ea977467a9</code></details></li><li><a href="../../astra_next/release_defaults/counts.json">release_defaults/counts.json</a><code class="path">/intervals</code><details class="digest"><summary>SHA-256 · b2f70713af00</summary><code>b2f70713af002afeaaad49f026426fd0d3eb6af21a154cf968ae4f1cf1bf149d</code></details></li><li><a href="../../astra_next/release_defaults/counts.json">release_defaults/counts.json</a><code class="path">/archives</code><details class="digest"><summary>SHA-256 · 114bd151f8fb</summary><code>114bd151f8fb0c58642d2170da4ae7d7c57977260ac2cc8905306cab6b2acabc</code></details></li></ul></div>
+</div></details>
+<details class="record" id="claim-binding_stop" data-kind="measurement" data-displays="">
+<summary><span class="heading">
+<span class="index">176</span>
+<span><span class="tags"><strong>Measurement</strong></span>
+<span class="sentence">Collection stopped after 2670/3600 release replies. Coder can have between 3 and 36 complete successes out of 60.</span>
+<span class="unit"><b>3,600</b> release assignments</span></span>
+<span class="sign" aria-hidden="true"></span>
+</span></summary>
+<div class="inside">
+<div class="facts">
+<div><h2>Sample</h2><p>Administrative stop with one unresolved start</p></div>
+<div><h2>What this covers</h2><p>No extrapolation from the first 27 installations. Granite has no release estimate.</p></div>
+</div>
+<div class="runner"><h2>Check from the study root</h2>
+<code>python3 -B -S -m paper.astra_next.binding.closure</code>
+<button type="button">Select command</button></div>
+<div class="source"><div class="row"><h2>Source files and JSON keys</h2><a href="#claim-binding_stop">#binding_stop</a></div>
+<ul><li><a href="../../astra_next/binding/closure.json">binding/closure.json</a><code class="path">/release</code><details class="digest"><summary>SHA-256 · e1ad66218d02</summary><code>e1ad66218d0243aebdb7e60c0c22986b920e60141510e00190f2a5e8260cb6dd</code></details></li><li><a href="../../astra_next/binding/closure.json">binding/closure.json</a><code class="path">/release_c/bounds_min_max_total/both_labels</code><details class="digest"><summary>SHA-256 · abd7050ca8a8</summary><code>abd7050ca8a88563a5cf4b57a257e39daf63de025788cc4c952867d728ba86c4</code></details></li></ul></div>
+</div></details>
+<details class="record" id="claim-binding_caller" data-kind="measurement" data-displays="">
+<summary><span class="heading">
+<span class="index">177</span>
+<span><span class="tags"><strong>Measurement</strong></span>
+<span class="sentence">On 5 inputs with distinct released returns, a default swap reproduced the other return in 8/10 directions. On 8 inputs with matching returns it broke agreement in 4/16 directions.</span>
+<span class="unit"><b>24</b> inputs</span></span>
+<span class="sign" aria-hidden="true"></span>
+</span></summary>
+<div class="inside">
+<div class="facts">
+<div><h2>Sample</h2><p>Twelve selected source packages and two calls each</p></div>
+<div><h2>What this covers</h2><p>Ten inputs missed a direct target call and one raised a reference exception. Two directions share one input.</p></div>
+</div>
+<div class="runner"><h2>Check from the study root</h2>
+<code>python3 -B -S -m paper.astra_next.runtime_pairs.score</code>
+<button type="button">Select command</button></div>
+<div class="source"><div class="row"><h2>Source files and JSON keys</h2><a href="#claim-binding_caller">#binding_caller</a></div>
+<ul><li><a href="../../astra_next/runtime_pairs/results.json">runtime_pairs/results.json</a><code class="path">/counts</code><details class="digest"><summary>SHA-256 · 4b5f96fba05f</summary><code>4b5f96fba05fa5a9dd4d0c57c7709e8ee03f077e7b635f1ede419d3d29a569ae</code></details></li><li><a href="../../astra_next/runtime_pairs/results.json">runtime_pairs/results.json</a><code class="path">/outcomes</code><details class="digest"><summary>SHA-256 · d0b2027d7a8f</summary><code>d0b2027d7a8fbdcf0b01af821eec1c7596d03b4b8effea3c7f64b323e0e5bf6f</code></details></li></ul></div>
+</div></details>
+<details class="record" id="claim-paired_caller_t" data-kind="measurement" data-displays="">
+<summary><span class="heading">
+<span class="index">178</span>
+<span><span class="tags"><strong>Measurement</strong></span>
+<span class="sentence">Qwen3 served both observed orders in 3/28 JavaScript installations. In Python it served both orders under both displays on 8/20 with One and 0/20 with Edit.</span>
+<span class="unit"><b>28</b> JavaScript installations</span></span>
+<span class="sign" aria-hidden="true"></span>
+</span></summary>
+<div class="inside">
+<div class="facts">
+<div><h2>Sample</h2><p>Post hoc comparison of paired installations</p></div>
+<div><h2>What this covers</h2><p>Opposite JavaScript orders change the displayed output too. Python explicitly crosses both.</p></div>
+</div>
+<div class="runner"><h2>Check from the study root</h2>
+<code>python3 -B -S -m paper.astra_next.paired_audit</code>
+<button type="button">Select command</button></div>
+<div class="source"><div class="row"><h2>Source files and JSON keys</h2><a href="#claim-paired_caller_t">#paired_caller_t</a></div>
+<ul><li><a href="../../astra_next/paired_audit/results.json">paired_audit/results.json</a><code class="path">/t/js_transfer/edit</code><details class="digest"><summary>SHA-256 · 3d5acb7ce4dc</summary><code>3d5acb7ce4dce0da28037084f805416f7c339c4d39d11ff767c273245c2e04ef</code></details></li><li><a href="../../astra_next/paired_audit/results.json">paired_audit/results.json</a><code class="path">/t/transfer/one</code><details class="digest"><summary>SHA-256 · 51b3421ba770</summary><code>51b3421ba770d2ff3865c7549f5312941620e789d195c98af155bd15759248e3</code></details></li><li><a href="../../astra_next/paired_audit/results.json">paired_audit/results.json</a><code class="path">/t/transfer/edit</code><details class="digest"><summary>SHA-256 · c0f3619e2f53</summary><code>c0f3619e2f53868dbbce36cbd67a877db0374090e7a9c5a7645cd6a87408d647</code></details></li></ul></div>
+</div></details>
+<details class="record" id="claim-paired_caller_g" data-kind="measurement" data-displays="">
+<summary><span class="heading">
+<span class="index">179</span>
+<span><span class="tags"><strong>Measurement</strong></span>
+<span class="sentence">Granite served both observed orders in 1/28 JavaScript installations. In Python it served both orders under both displays on 3/20 with One and 0/20 with Edit.</span>
+<span class="unit"><b>28</b> JavaScript installations</span></span>
+<span class="sign" aria-hidden="true"></span>
+</span></summary>
+<div class="inside">
+<div class="facts">
+<div><h2>Sample</h2><p>Post hoc comparison of paired installations</p></div>
+<div><h2>What this covers</h2><p>Opposite JavaScript orders change the displayed output too. Python explicitly crosses both.</p></div>
+</div>
+<div class="runner"><h2>Check from the study root</h2>
+<code>python3 -B -S -m paper.astra_next.paired_audit</code>
+<button type="button">Select command</button></div>
+<div class="source"><div class="row"><h2>Source files and JSON keys</h2><a href="#claim-paired_caller_g">#paired_caller_g</a></div>
+<ul><li><a href="../../astra_next/paired_audit/results.json">paired_audit/results.json</a><code class="path">/g/js_transfer/edit</code><details class="digest"><summary>SHA-256 · 6ff78641ccdc</summary><code>6ff78641ccdc00564badcf1cd38235f59790f985ae011f9948553f2caf3a7309</code></details></li><li><a href="../../astra_next/paired_audit/results.json">paired_audit/results.json</a><code class="path">/g/transfer/one</code><details class="digest"><summary>SHA-256 · fc59b156d4e9</summary><code>fc59b156d4e957f23148b8696ada5aea0c15bcb066c5d327edbdd0a0438513cc</code></details></li><li><a href="../../astra_next/paired_audit/results.json">paired_audit/results.json</a><code class="path">/g/transfer/edit</code><details class="digest"><summary>SHA-256 · c0bb9e7811ad</summary><code>c0bb9e7811ad9ad8c173f649f062a9ec810c236b453c577673801cefd83a2375</code></details></li></ul></div>
+</div></details>
+<details class="record" id="claim-binding_release_t" data-kind="measurement" data-displays="bindings">
+<summary><span class="heading">
+<span class="index">180</span>
+<span><span class="tags"><strong>Measurement</strong><span>Table 9</span></span>
+<span class="sentence">Qwen3 Literal satisfied all four direct orders in 28/60 installations. Keep 101/120 and change 85/120. Both implicit reversals succeeded in 0/60. The average expected accuracy change was -6.8 points.</span>
+<span class="unit"><b>60</b> distributions</span></span>
+<span class="sign" aria-hidden="true"></span>
+</span></summary>
+<div class="inside">
+<div class="facts">
+<div><h2>Sample</h2><p>One installed declaration per distribution, both labelings</p></div>
+<div><h2>What this covers</h2><p>Typed default only. Two literals are supplied. Inference scores include malformed answers. The comparison changes the output grammar and instructions.</p></div>
+</div>
+<div class="runner"><h2>Check from the study root</h2>
+<code>python3 -B -S -m paper.astra_next.binding.check</code>
+<button type="button">Select command</button></div>
+<div class="source"><div class="row"><h2>Source files and JSON keys</h2><a href="#claim-binding_release_t">#binding_release_t</a></div>
+<ul><li><a href="../../astra_next/binding/results.json">binding/results.json</a><code class="path">/release_t</code><details class="digest"><summary>SHA-256 · 5f5dec81bef6</summary><code>5f5dec81bef632e2f1f9103fe2ebffd2b3d2f12bbf67821409566ea851bf5c9c</code></details></li><li><a href="../../astra_next/binding/diagnostics.json">binding/diagnostics.json</a><code class="path">/waves/release_t</code><details class="digest"><summary>SHA-256 · 00d02983efdc</summary><code>00d02983efdca14b042549fcc42d1e54f8de3048326dcef472e5e0379fcdce41</code></details></li><li><a href="../../astra_next/binding_sensitivity/results.json">binding_sensitivity/results.json</a><code class="path">/subsets/all/profiles/strict_t</code><details class="digest"><summary>SHA-256 · c6da7c14555a</summary><code>c6da7c14555adc7ac26697fbc65af9a4fc1ab2eab5aaa59bf7813e6f8d698598</code></details></li></ul></div>
+</div></details>
+<details class="record" id="claim-binding_pickrelease_t" data-kind="measurement" data-displays="bindings">
+<summary><span class="heading">
+<span class="index">181</span>
+<span><span class="tags"><strong>Measurement</strong><span>Table 9</span></span>
+<span class="sentence">Qwen3 Switch satisfied all four direct orders in 50/60 installations. Keep 118/120 and change 111/120. Both implicit reversals succeeded in 0/60. The average expected accuracy change was -0.3 points.</span>
+<span class="unit"><b>60</b> distributions</span></span>
+<span class="sign" aria-hidden="true"></span>
+</span></summary>
+<div class="inside">
+<div class="facts">
+<div><h2>Sample</h2><p>One installed declaration per distribution, both labelings</p></div>
+<div><h2>What this covers</h2><p>Typed default only. Two literals are supplied. Inference scores include malformed answers. The comparison changes the output grammar and instructions.</p></div>
+</div>
+<div class="runner"><h2>Check from the study root</h2>
+<code>python3 -B -S -m paper.astra_next.binding.check</code>
+<button type="button">Select command</button></div>
+<div class="source"><div class="row"><h2>Source files and JSON keys</h2><a href="#claim-binding_pickrelease_t">#binding_pickrelease_t</a></div>
+<ul><li><a href="../../astra_next/binding/results.json">binding/results.json</a><code class="path">/pickrelease_t</code><details class="digest"><summary>SHA-256 · 6dadc48ba255</summary><code>6dadc48ba255f7d3c45a6714912cd6f6f55452502f2d943a777cff9366a01ceb</code></details></li><li><a href="../../astra_next/binding/diagnostics.json">binding/diagnostics.json</a><code class="path">/waves/pickrelease_t</code><details class="digest"><summary>SHA-256 · 0cc0a52a1dc5</summary><code>0cc0a52a1dc58c06d32d857a1a19abc606d4a98148dac1d7d5db2fc66293d5b9</code></details></li><li><a href="../../astra_next/binding_sensitivity/results.json">binding_sensitivity/results.json</a><code class="path">/subsets/all/profiles/structured_t</code><details class="digest"><summary>SHA-256 · ab001a44b26b</summary><code>ab001a44b26b99daabc23581c2d70bd79f9148c70822de54db1be94080caef7b</code></details></li></ul></div>
+</div></details>
+<details class="record" id="claim-binding_release_m" data-kind="measurement" data-displays="bindings">
+<summary><span class="heading">
+<span class="index">182</span>
+<span><span class="tags"><strong>Measurement</strong><span>Table 9</span></span>
+<span class="sentence">Ministral Literal satisfied all four direct orders in 0/60 installations. Keep 0/120 and change 0/120. Both implicit reversals succeeded in 0/60. The average expected accuracy change was +0.0 points.</span>
+<span class="unit"><b>60</b> distributions</span></span>
+<span class="sign" aria-hidden="true"></span>
+</span></summary>
+<div class="inside">
+<div class="facts">
+<div><h2>Sample</h2><p>One installed declaration per distribution, both labelings</p></div>
+<div><h2>What this covers</h2><p>Typed default only. Two literals are supplied. Inference scores include malformed answers. The comparison changes the output grammar and instructions.</p></div>
+</div>
+<div class="runner"><h2>Check from the study root</h2>
+<code>python3 -B -S -m paper.astra_next.binding.check</code>
+<button type="button">Select command</button></div>
+<div class="source"><div class="row"><h2>Source files and JSON keys</h2><a href="#claim-binding_release_m">#binding_release_m</a></div>
+<ul><li><a href="../../astra_next/binding/results.json">binding/results.json</a><code class="path">/release_m</code><details class="digest"><summary>SHA-256 · f54a9d0c2dd5</summary><code>f54a9d0c2dd581754446494f2f75a2f0df5ff7fd015a020910d88c4b9496a850</code></details></li><li><a href="../../astra_next/binding/diagnostics.json">binding/diagnostics.json</a><code class="path">/waves/release_m</code><details class="digest"><summary>SHA-256 · b6c761ed0a57</summary><code>b6c761ed0a57ed05edb71faae9a1df9f39432f3496d4c79ce7b660eaef9bd563</code></details></li><li><a href="../../astra_next/binding_sensitivity/results.json">binding_sensitivity/results.json</a><code class="path">/subsets/all/profiles/strict_m</code><details class="digest"><summary>SHA-256 · 429f4d902594</summary><code>429f4d902594416a82086a6486ef3374adaa5a6ad628c967383e9e13baa56d74</code></details></li></ul></div>
+</div></details>
+<details class="record" id="claim-binding_pickrelease_m" data-kind="measurement" data-displays="bindings">
+<summary><span class="heading">
+<span class="index">183</span>
+<span><span class="tags"><strong>Measurement</strong><span>Table 9</span></span>
+<span class="sentence">Ministral Switch satisfied all four direct orders in 0/60 installations. Keep 60/120 and change 60/120. Both implicit reversals succeeded in 0/60. The average expected accuracy change was +0.0 points.</span>
+<span class="unit"><b>60</b> distributions</span></span>
+<span class="sign" aria-hidden="true"></span>
+</span></summary>
+<div class="inside">
+<div class="facts">
+<div><h2>Sample</h2><p>One installed declaration per distribution, both labelings</p></div>
+<div><h2>What this covers</h2><p>Typed default only. Two literals are supplied. Inference scores include malformed answers. The comparison changes the output grammar and instructions.</p></div>
+</div>
+<div class="runner"><h2>Check from the study root</h2>
+<code>python3 -B -S -m paper.astra_next.binding.check</code>
+<button type="button">Select command</button></div>
+<div class="source"><div class="row"><h2>Source files and JSON keys</h2><a href="#claim-binding_pickrelease_m">#binding_pickrelease_m</a></div>
+<ul><li><a href="../../astra_next/binding/results.json">binding/results.json</a><code class="path">/pickrelease_m</code><details class="digest"><summary>SHA-256 · ce8ea885e1f2</summary><code>ce8ea885e1f2ceec4732d6c7bca551efb055ee55390dd1623e00a45f7098e1f2</code></details></li><li><a href="../../astra_next/binding/diagnostics.json">binding/diagnostics.json</a><code class="path">/waves/pickrelease_m</code><details class="digest"><summary>SHA-256 · 06e8033528e2</summary><code>06e8033528e22e10bb9e2fabaf9ea5eb6e546e312c705f367347dba501603667</code></details></li><li><a href="../../astra_next/binding_sensitivity/results.json">binding_sensitivity/results.json</a><code class="path">/subsets/all/profiles/structured_m</code><details class="digest"><summary>SHA-256 · ad8959f48d9a</summary><code>ad8959f48d9ad1a0ee74ec74c11920d713701ec244e03a67b35499b6ee32fb6b</code></details></li></ul></div>
 </div></details>
   </section>
   <details class="tips" id="reading">

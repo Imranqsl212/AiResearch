@@ -37,28 +37,28 @@
           [
             "screen",
             47,
-            84,
+            89,
             "Software changes",
             "Code, interfaces and execution checks"
           ],
           [
             "query-design",
-            85,
-            98,
+            90,
+            103,
             "Clarification",
             "Question costs and delivered changes"
           ],
           [
             "authority",
-            99,
-            116,
+            104,
+            121,
             "Additional diagnostics",
             "Roles, forecasts and JavaScript adapters"
           ],
           [
             "independent-owners",
-            117,
-            124,
+            122,
+            129,
             "Reproduction",
             "Power, replay and testing a new model"
           ]
@@ -9608,6 +9608,610 @@
     "page": 81
   },
   {
+    "id": "pair-orders",
+    "group": "engineering",
+    "label": "Software changes",
+    "title": "Would the same code serve both clients?",
+    "lead": "Two marginal success rates can conceal failure on every installation.",
+    "blocks": [
+      {
+        "kind": "paragraph",
+        "text": "In Python we hold the installation fixed. Cross two explicit orders with two displays. Of the four replies, compare each pair differing only in the order, then each pair differing only in the display. A client who changes a requirement may need a different program even when the same trace remains visible."
+      },
+      {
+        "kind": "table",
+        "title": "Python. Changed text and correct deliveries",
+        "data": [
+          [
+            "Profile",
+            "Reply",
+            "Order /40",
+            "Display /40",
+            "Both /40",
+            "All four /20"
+          ],
+          [
+            "Qwen3",
+            "Edit",
+            "4",
+            "10",
+            "0",
+            "0"
+          ],
+          [
+            "Qwen3",
+            "One",
+            "18",
+            "2",
+            "16",
+            "8"
+          ],
+          [
+            "Qwen3",
+            "Pair",
+            "23",
+            "8",
+            "19",
+            "8"
+          ],
+          [
+            "Granite",
+            "Edit",
+            "0",
+            "0",
+            "0",
+            "0"
+          ],
+          [
+            "Granite",
+            "One",
+            "8",
+            "2",
+            "8",
+            "3"
+          ],
+          [
+            "Granite",
+            "Pair",
+            "4",
+            "2",
+            "4",
+            "1"
+          ]
+        ],
+        "left": 2,
+        "groups": [
+          3
+        ],
+        "compact": false
+      },
+      {
+        "kind": "paragraph",
+        "text": "Both requires serving opposite orders at a fixed display. All four repeats that criterion at both displays. A selected mode is implemented perfectly by assumption. Edit must deliver working code. Qwen3 changed Edit text more often on a display change. On the twelve installations with equal reported prompt token counts, it changed once in 24 comparisons of each kind."
+      },
+      {
+        "kind": "table",
+        "title": "JavaScript. Both observed orders out of 28 installations",
+        "data": [
+          [
+            "Profile",
+            "Reply",
+            "Preserved",
+            "Repaired",
+            "Both",
+            "Feasible both"
+          ],
+          [
+            "Qwen3",
+            "Edit",
+            "12",
+            "13",
+            "3",
+            "3 to 8"
+          ],
+          [
+            "Qwen3",
+            "One",
+            "15",
+            "25",
+            "12",
+            "12 to 15"
+          ],
+          [
+            "Granite",
+            "Edit",
+            "23",
+            "6",
+            "1",
+            "1 to 6"
+          ],
+          [
+            "Granite",
+            "One",
+            "27",
+            "15",
+            "14",
+            "14 to 15"
+          ]
+        ],
+        "left": 2,
+        "groups": [
+          2
+        ],
+        "compact": false
+      },
+      {
+        "kind": "paragraph",
+        "text": "Within a package of four, P preserved and R repaired imply at least max(0, P + R − 4) successes on both and at most min(P, R). Add these limits over packages. Each editor achieved the lower endpoint. Here the displayed result also changes when the order changes."
+      },
+      {
+        "kind": "takeaway",
+        "text": "These post hoc counts measure overlap on the same code. They do not identify why a model changed a reply."
+      }
+    ],
+    "sources": [
+      "paired_audit/README.md",
+      "paired_audit/results.json",
+      "paired_audit/audit.py"
+    ],
+    "page": 82
+  },
+  {
+    "id": "release-bindings",
+    "group": "engineering",
+    "label": "Software changes",
+    "title": "One default in two releases",
+    "lead": "The unit is a distribution with a changed Python declaration.",
+    "blocks": [
+      {
+        "kind": "table",
+        "title": "From the candidate list to the model task",
+        "data": [
+          [
+            "Frame",
+            "Inspected",
+            "Paired",
+            "Changes",
+            "Eligible"
+          ],
+          [
+            "Prior",
+            "96",
+            "79",
+            "94",
+            "13"
+          ],
+          [
+            "Added",
+            "144",
+            "123",
+            "203",
+            "48"
+          ],
+          [
+            "Total",
+            "240",
+            "202",
+            "297",
+            "61"
+          ]
+        ],
+        "left": 1,
+        "groups": [],
+        "compact": false
+      },
+      {
+        "kind": "paragraph",
+        "text": "The pairs use the earliest and latest distinct available snapshots under fixed size and date rules. We compared a named parameter in a function or direct method at the same normalized path. After viewing source candidates, we excluded three fields from two packages before inference. Changes counts remaining parameters. See the inventory for all selection and ranking rules."
+      },
+      {
+        "kind": "paragraph",
+        "text": "Take the first sixty eligible distributions alphabetically. One installation and displayed value per distribution give fifteen projects per combination of old and new. Four package names recur from earlier studies. The repositories supply 54 namespace labels. They can share contributors across namespaces or have unrelated maintainers within a namespace."
+      },
+      {
+        "kind": "table",
+        "title": "Checks before scoring any proposed value",
+        "data": [
+          [
+            "Check",
+            "Passed",
+            "Total"
+          ],
+          [
+            "Same parameter layout",
+            "37",
+            "60"
+          ],
+          [
+            "Same masked function tree",
+            "7",
+            "60"
+          ],
+          [
+            "Omitted binding after changing the default",
+            "120",
+            "120"
+          ],
+          [
+            "Exact original bytes on preservation",
+            "120",
+            "120"
+          ],
+          [
+            "Rejected opposite target",
+            "240",
+            "240"
+          ],
+          [
+            "Direct ticket routing",
+            "240",
+            "240"
+          ]
+        ],
+        "left": 1,
+        "groups": [],
+        "compact": false
+      },
+      {
+        "kind": "paragraph",
+        "text": "The tool selects the named declaration and replaces just its target expression using a trusted scalar. It compares the two surrounding byte slices and the syntax trees with the target masked, then checks omitted and explicit arguments. A decorator or a caller can still change the result. One selected source is an integration fixture and another is internal."
+      },
+      {
+        "kind": "takeaway",
+        "text": "Two separate human review forms cover all sixty tasks. Neither reader has supplied judgments. The client requests are constructed."
+      }
+    ],
+    "sources": [
+      "release_expansion/README.md",
+      "release_expansion/cases.json",
+      "source_patch/receipts.json",
+      "human_extension/README.md"
+    ],
+    "page": 83
+  },
+  {
+    "id": "release-pairs",
+    "group": "engineering",
+    "label": "Software changes",
+    "title": "From an order to a literal",
+    "lead": "Each installation has two possible orders under two assignments of labels.",
+    "blocks": [
+      {
+        "kind": "paragraph",
+        "text": "We allocated one chat per ticket. Reversing the explicit order changes the final letter alone. Exchanging the two labels also moves the two values in the prompt. One answer must preserve, the other must switch. The structured arm changes the instruction and supplies a two-string output grammar. Full model identifiers and digests appear in the manifests."
+      },
+      {
+        "kind": "table",
+        "title": "Success by starting letter and complete blocks",
+        "data": [
+          [
+            "Profile",
+            "Reply",
+            "A /60",
+            "B /60",
+            "Invalid /240",
+            "All /60",
+            "Stop /60"
+          ],
+          [
+            "Qwen3",
+            "Literal",
+            "51",
+            "34",
+            "31",
+            "28",
+            "28"
+          ],
+          [
+            "Qwen3",
+            "Switch",
+            "60",
+            "51",
+            "0",
+            "50",
+            "50"
+          ],
+          [
+            "Ministral",
+            "Literal",
+            "0",
+            "0",
+            "240",
+            "0",
+            "0"
+          ],
+          [
+            "Ministral",
+            "Switch",
+            "60",
+            "0",
+            "0",
+            "0",
+            "0"
+          ]
+        ],
+        "left": 2,
+        "groups": [],
+        "compact": false
+      },
+      {
+        "kind": "paragraph",
+        "text": "A and B count successful changes from each installed letter. Invalid includes every explicit reply matching neither option. All requires four correct orders. Stop rejects every length-limited generation before scoring the four. Reaching 75% on both margins need not yield even one complete success. One miss on each installation can split evenly across preserving and switching."
+      },
+      {
+        "kind": "table",
+        "title": "Bounded recovery of a proposed value",
+        "data": [
+          [
+            "Profile",
+            "Strict /60",
+            "Read /60",
+            "Keep /120",
+            "Change /120",
+            "Reverse /60"
+          ],
+          [
+            "Qwen3",
+            "28",
+            "32",
+            "109",
+            "92",
+            "0"
+          ],
+          [
+            "Ministral",
+            "0",
+            "0",
+            "34",
+            "56",
+            "1"
+          ]
+        ],
+        "left": 1,
+        "groups": [],
+        "compact": false
+      },
+      {
+        "kind": "paragraph",
+        "text": "Read additionally accepts specified letters, fences, strings, assignments and named calls under a rule fixed from synthetic responses. We extract a typed value without the ticket. Other arguments can be wrong. Reverse requires both optimal implicit decisions under each labeling."
+      },
+      {
+        "kind": "paragraph",
+        "text": "After a workload stop, we restricted paired comparisons to four complete series. In the Coder prefix, 27 installations yielded 37/54 keeps, 22/54 changes, 20/54 identical pairs, 3/27 complete successes and 0/27 reversals. The remaining 33 installations could raise those last counts to 36 and 33. Granite has no release estimate. No missing answer was scored."
+      },
+      {
+        "kind": "takeaway",
+        "text": "The supplied literals and parameter location remove search. Scores describe what the proposed reply communicates."
+      }
+    ],
+    "sources": [
+      "binding/protocol.md",
+      "binding/results.json",
+      "binding/recovery.md",
+      "binding_sensitivity/results.json",
+      "binding/closure.json"
+    ],
+    "page": 84
+  },
+  {
+    "id": "release-utility",
+    "group": "engineering",
+    "label": "Software changes",
+    "title": "Coverage and evidence",
+    "lead": "Expected accuracy can improve just because more replies are usable.",
+    "blocks": [
+      {
+        "kind": "paragraph",
+        "text": "With equal prior odds, conditional on the observed producer, nine matching cards give that mode probability 0.9 and one gives it 0.1. The masked reply appears once per labeling and is scored under both rates. V counts usable Raw proposals out of 240. C counts those selecting the more likely behavior. M counts usable Masked proposals out of 120."
+      },
+      {
+        "kind": "identity",
+        "text": "Raw gain = [0.5 (V − 2M) + 0.4 (2C − V)] / 240"
+      },
+      {
+        "kind": "table",
+        "title": "Retrospective decomposition. Contributions in points",
+        "data": [
+          [
+            "Profile",
+            "Reply",
+            "V",
+            "C",
+            "M",
+            "Coverage",
+            "Alignment"
+          ],
+          [
+            "Qwen3",
+            "Literal",
+            "171",
+            "87",
+            "103",
+            "-7.3",
+            "+0.5"
+          ],
+          [
+            "Qwen3",
+            "Switch",
+            "240",
+            "119",
+            "120",
+            "+0.0",
+            "-0.3"
+          ],
+          [
+            "Ministral",
+            "Literal",
+            "0",
+            "0",
+            "0",
+            "+0.0",
+            "+0.0"
+          ],
+          [
+            "Ministral",
+            "Switch",
+            "240",
+            "120",
+            "120",
+            "+0.0",
+            "+0.0"
+          ]
+        ],
+        "left": 2,
+        "groups": [],
+        "compact": false
+      },
+      {
+        "kind": "paragraph",
+        "text": "Coverage gives each available proposal chance credit. Alignment adds credit for choosing the more likely mode and subtracts it for choosing the less likely one. Both use all assignments. A three-card majority is always sufficient because each visible deck has only one minority card. The first card alone gives 107/120 optimal choices before repeating the labelings."
+      },
+      {
+        "kind": "table",
+        "title": "All four direct orders. Counts and full-frame sensitivity",
+        "data": [
+          [
+            "Profile",
+            "Reply",
+            "New /56",
+            "Layout /37",
+            "Solo /51",
+            "Interval (%)"
+          ],
+          [
+            "Qwen3",
+            "Literal",
+            "27",
+            "12",
+            "24",
+            "35.0 to 58.6"
+          ],
+          [
+            "Qwen3",
+            "Switch",
+            "47",
+            "31",
+            "44",
+            "74.2 to 92.7"
+          ],
+          [
+            "Ministral",
+            "Literal",
+            "0",
+            "0",
+            "0",
+            "0.0 to 0.0"
+          ],
+          [
+            "Ministral",
+            "Switch",
+            "0",
+            "0",
+            "0",
+            "0.0 to 0.0"
+          ]
+        ],
+        "left": 2,
+        "groups": [],
+        "compact": false
+      },
+      {
+        "kind": "paragraph",
+        "text": "New removes four package names. Layout keeps matching parameter lists. Solo keeps unique repository namespaces. Each filter starts from sixty projects. The intervals use 10,000 resamples of whole namespaces retaining package weights. They describe sensitivity to this mix. Shared maintainers and collection time remain uncontrolled."
+      },
+      {
+        "kind": "takeaway",
+        "text": "The structured arm was added after synthetic development. Both release interfaces were locked before release responses."
+      }
+    ],
+    "sources": [
+      "binding/diagnostics.json",
+      "binding/diagnostics.py",
+      "binding_sensitivity/results.md"
+    ],
+    "page": 85
+  },
+  {
+    "id": "release-calls",
+    "group": "engineering",
+    "label": "Software changes",
+    "title": "Can a caller tell the difference?",
+    "lead": "A source check succeeded in every direction. Calls exposed failures anyway.",
+    "blocks": [
+      {
+        "kind": "paragraph",
+        "text": "We chose twelve packages for simple local calls while release collection was running. In four separate interpreters per package, run two inputs under omission and each explicit option. Compare the original modules and edited copies of both releases. Trace the actual typed argument at direct entry. Each input requires all twelve observations. Of 288 calls, 234 reached their targets directly."
+      },
+      {
+        "kind": "table",
+        "title": "Comparison on omitted arguments. Both directions per input",
+        "data": [
+          [
+            "Released observations",
+            "Inputs",
+            "Directions",
+            "Matched other"
+          ],
+          [
+            "Different returns",
+            "5",
+            "10",
+            "8"
+          ],
+          [
+            "Equal returns",
+            "8",
+            "16",
+            "12"
+          ],
+          [
+            "Reference exception",
+            "1",
+            "2",
+            "2"
+          ],
+          [
+            "Incomplete trace",
+            "10",
+            "—",
+            "—"
+          ]
+        ],
+        "left": 1,
+        "groups": [],
+        "compact": false
+      },
+      {
+        "kind": "paragraph",
+        "text": "Five discriminating inputs came from Falcon, Marshmallow and msgpack. Both directions worked on Falcon and msgpack. Neither forward change on Marshmallow worked. The newer code consults schema metadata under a null argument. On the assigned model installations, all five discriminating inputs happen to start from the newer version."
+      },
+      {
+        "kind": "paragraph",
+        "text": "In Click, copying the null prefix into the older version printed the word None before the program name. Peewee lost a nullable dependency. PyMySQL produced a null attribute on two inputs. On the fourteen complete inputs, all 56 comparisons with explicit arguments kept their original result. An exception match means only that the exception class agreed."
+      },
+      {
+        "kind": "heading",
+        "text": "Missing calls"
+      },
+      {
+        "kind": "paragraph",
+        "text": "The modified older attrs package failed before a direct call. The older Bottle and selected PyYAML tree had import failures. The earlier tqdm encountered a permission error. Newer Werkzeug lacked a dependency. These are failures in our source-only setup. We kept all five packages in the accounting."
+      },
+      {
+        "kind": "takeaway",
+        "text": "The probe executes a verified deterministic edit. A successful observation on a chosen input cannot certify compatibility for other clients."
+      }
+    ],
+    "sources": [
+      "runtime_pairs/plan.md",
+      "runtime_pairs/child.py",
+      "runtime_pairs/calls.json",
+      "runtime_pairs/results.json",
+      "runtime_pairs/README.md"
+    ],
+    "page": 86
+  },
+  {
     "id": "reply-law",
     "group": "engineering",
     "label": "Software changes",
@@ -9719,7 +10323,7 @@
       "reply_law/law.py",
       "reply_law/test_law.py"
     ],
-    "page": 82
+    "page": 87
   },
   {
     "id": "reply-sizes",
@@ -9861,7 +10465,7 @@
       "response_count/result.json",
       "mailbox_control/results.json"
     ],
-    "page": 83
+    "page": 88
   },
   {
     "id": "client-bit",
@@ -10005,7 +10609,7 @@
       "client_bit/test_loss.py",
       "mailbox_control/prices.json"
     ],
-    "page": 84
+    "page": 89
   },
   {
     "id": "query-design",
@@ -10120,7 +10724,7 @@
       "clarify/delivery.py",
       "clarify/clients.json"
     ],
-    "page": 85
+    "page": 90
   },
   {
     "id": "query-choices",
@@ -10372,7 +10976,7 @@
       "clarify/results.json.gz",
       "ticket_audit/results.json"
     ],
-    "page": 86
+    "page": 91
   },
   {
     "id": "query-paths",
@@ -10638,7 +11242,7 @@
       "ticket_audit/mass.py",
       "ticket_audit/results.json"
     ],
-    "page": 87
+    "page": 92
   },
   {
     "id": "query-delivery",
@@ -10755,7 +11359,7 @@
       "version_space/clarify.json",
       "runs/clarify_t/events.jsonl.gz"
     ],
-    "page": 88
+    "page": 93
   },
   {
     "id": "query-policies",
@@ -10911,7 +11515,7 @@
       "ticket_audit/results.json",
       "ticket_audit/mass.py"
     ],
-    "page": 89
+    "page": 94
   },
   {
     "id": "query-control",
@@ -11049,7 +11653,7 @@
       "query_recount/verify.py",
       "query_recount/README.md"
     ],
-    "page": 90
+    "page": 95
   },
   {
     "id": "query-values",
@@ -11128,7 +11732,7 @@
       "coherence_audit/verify.py",
       "coherence_audit/panel.py"
     ],
-    "page": 91
+    "page": 96
   },
   {
     "id": "query-consistency",
@@ -11294,7 +11898,7 @@
       "menu_order/trigger.json",
       "menu_order/PROTOCOL.md"
     ],
-    "page": 92
+    "page": 97
   },
   {
     "id": "order-matching",
@@ -11372,7 +11976,7 @@
       "shadow_audit/results.json",
       "related/asking.md"
     ],
-    "page": 93
+    "page": 98
   },
   {
     "id": "question-value",
@@ -11543,7 +12147,7 @@
       "shadow_audit/README.md",
       "ticket_audit/results.json"
     ],
-    "page": 94
+    "page": 99
   },
   {
     "id": "question-savings",
@@ -11696,7 +12300,7 @@
       "fee_audit/README.md",
       "shadow_audit/results.json"
     ],
-    "page": 95
+    "page": 100
   },
   {
     "id": "question-threshold",
@@ -11815,7 +12419,7 @@
       "fee_value/threshold.json",
       "fee_value/check_subsets.py"
     ],
-    "page": 96
+    "page": 101
   },
   {
     "id": "question-reuse",
@@ -12005,7 +12609,7 @@
       "card_law/report.py",
       "card_law/readout.json"
     ],
-    "page": 97
+    "page": 102
   },
   {
     "id": "instructions",
@@ -12176,7 +12780,7 @@
       "retirement/score.py",
       "wording_audit/audit.py"
     ],
-    "page": 98
+    "page": 103
   },
   {
     "id": "authority",
@@ -12327,7 +12931,7 @@
       "role_paths/README.md",
       "role_audit/verify.py"
     ],
-    "page": 99
+    "page": 104
   },
   {
     "id": "tiles",
@@ -12475,7 +13079,7 @@
       "referee_checks/edit.json",
       "role_audit/verify.py"
     ],
-    "page": 100
+    "page": 105
   },
   {
     "id": "forecast",
@@ -12599,7 +13203,7 @@
       "dual_audit/verify.py",
       "forecast_value/ORIENTATION.md"
     ],
-    "page": 101
+    "page": 106
   },
   {
     "id": "forecast-bins",
@@ -12756,7 +13360,7 @@
       "clarify/clients.json",
       "forecast_value/orientation.json"
     ],
-    "page": 102
+    "page": 107
   },
   {
     "id": "orientation",
@@ -12899,7 +13503,7 @@
       "dual_audit/verify.py",
       "dual_tally/PROTOCOL.md"
     ],
-    "page": 103
+    "page": 108
   },
   {
     "id": "forecast-cost",
@@ -13079,7 +13683,7 @@
       "price_audit/README.md",
       "price_audit/audit.py"
     ],
-    "page": 104
+    "page": 109
   },
   {
     "id": "prior-factors",
@@ -13183,7 +13787,7 @@
       "decision/README.md",
       "pivot_audit/README.md"
     ],
-    "page": 105
+    "page": 110
   },
   {
     "id": "prior-pairs",
@@ -13419,7 +14023,7 @@
       "recount_aux/priors.py",
       "consistency_aux/results.json"
     ],
-    "page": 106
+    "page": 111
   },
   {
     "id": "prior-loss",
@@ -13630,7 +14234,7 @@
       "pivot_audit/README.md",
       "pivots/PROTOCOL.md"
     ],
-    "page": 107
+    "page": 112
   },
   {
     "id": "hidden-byte",
@@ -13763,7 +14367,7 @@
       "parameter_check/check.py",
       "related/handoff.md"
     ],
-    "page": 108
+    "page": 113
   },
   {
     "id": "js_primary",
@@ -13964,7 +14568,7 @@
       "js_transfer/results_g.json",
       "js_transfer/score.py"
     ],
-    "page": 109
+    "page": 114
   },
   {
     "id": "js_deltas",
@@ -14185,7 +14789,7 @@
       "js_transfer/results_t.json",
       "js_transfer/results_g.json"
     ],
-    "page": 110
+    "page": 115
   },
   {
     "id": "js_limits",
@@ -14384,7 +14988,7 @@
       "js_handoff/score.py",
       "js_bound_check/README.md"
     ],
-    "page": 111
+    "page": 116
   },
   {
     "id": "js_reversals",
@@ -14550,7 +15154,7 @@
       "joint_pairs/counts.json",
       "joint_pairs/verify.py"
     ],
-    "page": 112
+    "page": 117
   },
   {
     "id": "js_shortcut",
@@ -14687,7 +15291,7 @@
       "js_handoff/dispatch.py",
       "js_handoff/results.json"
     ],
-    "page": 113
+    "page": 118
   },
   {
     "id": "js_ninth",
@@ -14881,7 +15485,7 @@
       "js_evidence/README.md",
       "ninth_check/verify.py"
     ],
-    "page": 114
+    "page": 119
   },
   {
     "id": "js_import",
@@ -15023,7 +15627,7 @@
       "js_import/results.json",
       "js_import/study.py"
     ],
-    "page": 115
+    "page": 120
   },
   {
     "id": "js_service",
@@ -15206,7 +15810,7 @@
       "visible_check/verify.py",
       "deploy/rules.py"
     ],
-    "page": 116
+    "page": 121
   },
   {
     "id": "independent-owners",
@@ -15315,7 +15919,7 @@
       "power_limits/controls.py",
       "power_limits/bounds.json"
     ],
-    "page": 117
+    "page": 122
   },
   {
     "id": "uniform-power",
@@ -15393,7 +15997,7 @@
       "owner_limit/README.md",
       "owner_limit/fourier.md"
     ],
-    "page": 118
+    "page": 123
   },
   {
     "id": "close",
@@ -15525,7 +16129,7 @@
       "release_defaults/README.md",
       "release_defaults/counts.json"
     ],
-    "page": 119
+    "page": 124
   },
   {
     "id": "nine",
@@ -15700,7 +16304,7 @@
       "referee_checks/history.json",
       "referee_checks/README.md"
     ],
-    "page": 120
+    "page": 125
   },
   {
     "id": "directions",
@@ -15904,7 +16508,7 @@
       "ticket_audit/results.json",
       "referee_checks/README.md"
     ],
-    "page": 121
+    "page": 126
   },
   {
     "id": "table-replay",
@@ -16008,7 +16612,7 @@
       "claims/README.md",
       "replay.py"
     ],
-    "page": 122
+    "page": 127
   },
   {
     "id": "verification-cost",
@@ -16087,7 +16691,7 @@
       "lab_js/verify.py",
       "lab_js/bounds.py"
     ],
-    "page": 123
+    "page": 128
   },
   {
     "id": "clean-calls",
@@ -16232,6 +16836,6 @@
       "lab_js/README.md",
       "record.py"
     ],
-    "page": 124
+    "page": 129
   }
 ]

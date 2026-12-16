@@ -1,4 +1,4 @@
-"""Build or verify the two local sensitivity reports after all six release runs close."""
+"""Build or verify the two local sensitivity reports after collection stops."""
 import argparse
 import json
 
@@ -19,7 +19,7 @@ def main():
         if args.write:
             dest.write_bytes(text.encode())
         check(dest.read_bytes() == text.encode(), "Stale sensitivity report " + name)
-    print("Verified 6 sealed rosters, 60 projects, 54 namespace labels and 8 paired contrasts.")
+    print("Verified 4 sealed rosters, 60 projects, 54 namespace labels and 6 paired contrasts.")
 
 
 if __name__ == "__main__":

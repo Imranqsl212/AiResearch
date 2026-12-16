@@ -14,6 +14,7 @@ from .switch import RUNS, validate
 
 
 def launch(cache, wave, cap):
+    check(not (RUNS.parent/'closure.json').exists(), 'Collection closed. Do not restart.')
     path = (RUNS/wave).resolve()
     check(path.parent == RUNS, 'invalid path')
     h, _ = validate(path)

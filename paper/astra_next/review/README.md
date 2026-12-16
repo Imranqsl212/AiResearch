@@ -1,5 +1,7 @@
 # Internal AI review and disposition
 
+**Scope of review.** The reports below concern the preceding manuscript. A separate internal AI review of the extension flagged a control that could pass despite failure on every installation, and a shortcut that uses just three history cards. The current article reports the four-order criterion, the shortcut, all completed interfaces and bounds for missing outcomes. The final counting review excluded the interrupted roster from paired comparisons. No external reviewer has rated the new cases. See the [closure record](../binding/closure.json) and [forms](../human_extension/README.md).
+
 16 December 2026 · [Revised paper](../article/study.md) · [Supplement](../supplement/notes.md) · [Recorded checks](../referee_checks/README.md)
 
 Five AI readers examined one byline-free candidate in separate contexts. They covered software engineering, machine learning, statistics, reproducibility and the fictional authority task. Each received the same packet and questions. They were asked to work from that packet alone, to look for reasons for rejection and to choose their own verdict. A sixth reader received the revised study in a fresh context without earlier reports or responses. The filesystem was shared. Instructions and context separation cannot guarantee isolation. Prior public material may reveal authorship. None of this constitutes human peer review, an editorial decision, a signature or independent data collection.

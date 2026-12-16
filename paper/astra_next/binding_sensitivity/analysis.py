@@ -163,12 +163,13 @@ def contrast(first, second, ids):
     return summary
 
 
-def comparisons():
+def comparisons(profiles=None):
     for model in ("m", "t"):
         for variant in ("strict", "recovered"):
             yield "structured_" + model, variant + "_" + model
     for model in ("c", "g", "m", "t"):
-        yield "recovered_" + model, "strict_" + model
+        if profiles is None or "strict_" + model in profiles:
+            yield "recovered_" + model, "strict_" + model
 
 
 def blocks(groups, draws):
@@ -208,7 +209,7 @@ def uncertainty(cases, profiles, draws):
     project = blocks({uid:[uid] for uid in ordered}, draws)
     out = {}
     values = {name: {uid: endpoint(row) for uid, row in rows.items()} for name, rows in profiles.items()}
-    for a, b in comparisons():
+    for a, b in comparisons(profiles):
         values[a+"-minus-"+b] = {
             uid: {k: values[a][uid][k]-values[b][uid][k] for k in ENDPOINTS} for uid in ordered}
     for label, data in values.items():
@@ -220,11 +221,15 @@ def uncertainty(cases, profiles, draws):
     return out
 
 
-def process(cases, waves, draws=RESAMPLES):
-    check(set(waves) == set(WAVES), "Need all six release blocks")
+CLOSED = tuple(w for w in WAVES if w[-1] in "mt")
+
+
+def process(cases, waves, draws=RESAMPLES, *, closed=False):
+    expected = CLOSED if closed else WAVES
+    check(set(waves) == set(expected), "Incomplete release blocks")
     profiles, starts, manifests = {}, {}, {}
     matched = None
-    for name in WAVES:
+    for name in expected:
         h, pairs = waves[name]
         structured = name.startswith("pick")
         model = name[-1]
@@ -246,7 +251,7 @@ def process(cases, waves, draws=RESAMPLES):
         for uid, block in groups.items():
             for kind, counts in project(cases[uid], block, structured).items():
                 profiles.setdefault(kind + "_" + model, {})[uid] = counts
-    check(len(profiles) == 10, "Missing grading rule")
+    check(len(profiles) == (6 if closed else 10), "Missing grading rule")
     views = {}
     for label, ids in subsets(cases).items():
         check(ids, "Empty sensitivity subset")
@@ -254,7 +259,7 @@ def process(cases, waves, draws=RESAMPLES):
                             projects=ids,
                             profiles={name: aggregate(rows, ids, starts) for name, rows in profiles.items()},
                             contrasts={a+"-minus-"+b: contrast(profiles[a], profiles[b], ids)
-                                       for a, b in comparisons()})
+                                       for a, b in comparisons(profiles)})
     catalog = {i: dict(project=c["project"], owner=c["owner"], same_shape=c["same_shape"],
                         overlap=c["project"] in OVERLAP, start=starts[i]) for i, c in cases.items()}
     return dict(projects=catalog, manifests=manifests, rows=profiles, subsets=views, seed=SEED,
@@ -262,16 +267,17 @@ def process(cases, waves, draws=RESAMPLES):
 
 
 def load_release():
-    """Refuse to open outcome data, including partial logs, until the whole series is sealed."""
-    paths = [plan.RUNS / name for name in WAVES]
+    """Use the four matched release panels after administrative closure."""
+    check((plan.HERE / "closure.json").exists(), "Missing closure record")
+    paths = [plan.RUNS / name for name in CLOSED]
     check(all((p / "seal.json").is_file() and (p / "events.jsonl.gz").is_file() for p in paths),
-          "All six release rosters must be sealed before any response analysis")
+          "All four matched release rosters must be sealed before any response analysis")
     cases = design()
     for path in paths:
         h, _ = switch.validate(path)
         check(h["count"] == 600, "Wrong release roster length")
     waves = {p.name: finished(p) for p in paths}
-    report = process(cases, waves)
+    report = process(cases, waves, closed=True)
     report["sources"] = PINS
     report["receipt_hashes"] = {p.name: digest((p / "seal.json").read_bytes()) for p in paths}
     return report

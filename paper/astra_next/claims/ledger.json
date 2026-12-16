@@ -356,6 +356,178 @@
     "status": "checked against local records",
     "unit": "directional edits"
   },
+  "binding_caller": {
+    "claim": "On 5 inputs with distinct released returns, a default swap reproduced the other return in 8/10 directions. On 8 inputs with matching returns it broke agreement in 4/16 directions.",
+    "command": "python3 -B -S -m paper.astra_next.runtime_pairs.score",
+    "denominator": 24,
+    "display": [],
+    "evidence": [
+      {
+        "key": "/counts",
+        "output": "paper/astra_next/runtime_pairs/results.json",
+        "sha256": "4b5f96fba05fa5a9dd4d0c57c7709e8ee03f077e7b635f1ede419d3d29a569ae"
+      },
+      {
+        "key": "/outcomes",
+        "output": "paper/astra_next/runtime_pairs/results.json",
+        "sha256": "d0b2027d7a8fbdcf0b01af821eec1c7596d03b4b8effea3c7f64b323e0e5bf6f"
+      }
+    ],
+    "id": "binding_caller",
+    "kind": "measurement",
+    "sample": "Twelve selected source packages and two calls each",
+    "scope": "Ten inputs missed a direct target call and one raised a reference exception. Two directions share one input.",
+    "status": "checked against local records",
+    "unit": "inputs"
+  },
+  "binding_pickrelease_m": {
+    "claim": "Ministral Switch satisfied all four direct orders in 0/60 installations. Keep 60/120 and change 60/120. Both implicit reversals succeeded in 0/60. The average expected accuracy change was +0.0 points.",
+    "command": "python3 -B -S -m paper.astra_next.binding.check",
+    "denominator": 60,
+    "display": [
+      "bindings"
+    ],
+    "evidence": [
+      {
+        "key": "/pickrelease_m",
+        "output": "paper/astra_next/binding/results.json",
+        "sha256": "ce8ea885e1f2ceec4732d6c7bca551efb055ee55390dd1623e00a45f7098e1f2"
+      },
+      {
+        "key": "/waves/pickrelease_m",
+        "output": "paper/astra_next/binding/diagnostics.json",
+        "sha256": "06e8033528e22e10bb9e2fabaf9ea5eb6e546e312c705f367347dba501603667"
+      },
+      {
+        "key": "/subsets/all/profiles/structured_m",
+        "output": "paper/astra_next/binding_sensitivity/results.json",
+        "sha256": "ad8959f48d9ad1a0ee74ec74c11920d713701ec244e03a67b35499b6ee32fb6b"
+      }
+    ],
+    "id": "binding_pickrelease_m",
+    "kind": "measurement",
+    "sample": "One installed declaration per distribution, both labelings",
+    "scope": "Typed default only. Two literals are supplied. Inference scores include malformed answers. The comparison changes the output grammar and instructions.",
+    "status": "checked against local records",
+    "unit": "distributions"
+  },
+  "binding_pickrelease_t": {
+    "claim": "Qwen3 Switch satisfied all four direct orders in 50/60 installations. Keep 118/120 and change 111/120. Both implicit reversals succeeded in 0/60. The average expected accuracy change was -0.3 points.",
+    "command": "python3 -B -S -m paper.astra_next.binding.check",
+    "denominator": 60,
+    "display": [
+      "bindings"
+    ],
+    "evidence": [
+      {
+        "key": "/pickrelease_t",
+        "output": "paper/astra_next/binding/results.json",
+        "sha256": "6dadc48ba255f7d3c45a6714912cd6f6f55452502f2d943a777cff9366a01ceb"
+      },
+      {
+        "key": "/waves/pickrelease_t",
+        "output": "paper/astra_next/binding/diagnostics.json",
+        "sha256": "0cc0a52a1dc58c06d32d857a1a19abc606d4a98148dac1d7d5db2fc66293d5b9"
+      },
+      {
+        "key": "/subsets/all/profiles/structured_t",
+        "output": "paper/astra_next/binding_sensitivity/results.json",
+        "sha256": "ab001a44b26b99daabc23581c2d70bd79f9148c70822de54db1be94080caef7b"
+      }
+    ],
+    "id": "binding_pickrelease_t",
+    "kind": "measurement",
+    "sample": "One installed declaration per distribution, both labelings",
+    "scope": "Typed default only. Two literals are supplied. Inference scores include malformed answers. The comparison changes the output grammar and instructions.",
+    "status": "checked against local records",
+    "unit": "distributions"
+  },
+  "binding_release_m": {
+    "claim": "Ministral Literal satisfied all four direct orders in 0/60 installations. Keep 0/120 and change 0/120. Both implicit reversals succeeded in 0/60. The average expected accuracy change was +0.0 points.",
+    "command": "python3 -B -S -m paper.astra_next.binding.check",
+    "denominator": 60,
+    "display": [
+      "bindings"
+    ],
+    "evidence": [
+      {
+        "key": "/release_m",
+        "output": "paper/astra_next/binding/results.json",
+        "sha256": "f54a9d0c2dd581754446494f2f75a2f0df5ff7fd015a020910d88c4b9496a850"
+      },
+      {
+        "key": "/waves/release_m",
+        "output": "paper/astra_next/binding/diagnostics.json",
+        "sha256": "b6c761ed0a57ed05edb71faae9a1df9f39432f3496d4c79ce7b660eaef9bd563"
+      },
+      {
+        "key": "/subsets/all/profiles/strict_m",
+        "output": "paper/astra_next/binding_sensitivity/results.json",
+        "sha256": "429f4d902594416a82086a6486ef3374adaa5a6ad628c967383e9e13baa56d74"
+      }
+    ],
+    "id": "binding_release_m",
+    "kind": "measurement",
+    "sample": "One installed declaration per distribution, both labelings",
+    "scope": "Typed default only. Two literals are supplied. Inference scores include malformed answers. The comparison changes the output grammar and instructions.",
+    "status": "checked against local records",
+    "unit": "distributions"
+  },
+  "binding_release_t": {
+    "claim": "Qwen3 Literal satisfied all four direct orders in 28/60 installations. Keep 101/120 and change 85/120. Both implicit reversals succeeded in 0/60. The average expected accuracy change was -6.8 points.",
+    "command": "python3 -B -S -m paper.astra_next.binding.check",
+    "denominator": 60,
+    "display": [
+      "bindings"
+    ],
+    "evidence": [
+      {
+        "key": "/release_t",
+        "output": "paper/astra_next/binding/results.json",
+        "sha256": "5f5dec81bef632e2f1f9103fe2ebffd2b3d2f12bbf67821409566ea851bf5c9c"
+      },
+      {
+        "key": "/waves/release_t",
+        "output": "paper/astra_next/binding/diagnostics.json",
+        "sha256": "00d02983efdca14b042549fcc42d1e54f8de3048326dcef472e5e0379fcdce41"
+      },
+      {
+        "key": "/subsets/all/profiles/strict_t",
+        "output": "paper/astra_next/binding_sensitivity/results.json",
+        "sha256": "c6da7c14555adc7ac26697fbc65af9a4fc1ab2eab5aaa59bf7813e6f8d698598"
+      }
+    ],
+    "id": "binding_release_t",
+    "kind": "measurement",
+    "sample": "One installed declaration per distribution, both labelings",
+    "scope": "Typed default only. Two literals are supplied. Inference scores include malformed answers. The comparison changes the output grammar and instructions.",
+    "status": "checked against local records",
+    "unit": "distributions"
+  },
+  "binding_stop": {
+    "claim": "Collection stopped after 2670/3600 release replies. Coder can have between 3 and 36 complete successes out of 60.",
+    "command": "python3 -B -S -m paper.astra_next.binding.closure",
+    "denominator": 3600,
+    "display": [],
+    "evidence": [
+      {
+        "key": "/release",
+        "output": "paper/astra_next/binding/closure.json",
+        "sha256": "e1ad66218d0243aebdb7e60c0c22986b920e60141510e00190f2a5e8260cb6dd"
+      },
+      {
+        "key": "/release_c/bounds_min_max_total/both_labels",
+        "output": "paper/astra_next/binding/closure.json",
+        "sha256": "abd7050ca8a88563a5cf4b57a257e39daf63de025788cc4c952867d728ba86c4"
+      }
+    ],
+    "id": "binding_stop",
+    "kind": "measurement",
+    "sample": "Administrative stop with one unresolved start",
+    "scope": "No extrapolation from the first 27 installations. Granite has no release estimate.",
+    "status": "checked against local records",
+    "unit": "release assignments"
+  },
   "caller_net_g": {
     "claim": "With opposite records, Granite reversed correctly on 27 pairs and incorrectly on 29. The net is -2 per 256. With agreeing records it switched on 48 pairs.",
     "command": "python3 -B -S -m paper.astra_next.crossed.score",
@@ -2824,6 +2996,64 @@
     "scope": "Hypothetical service on ASCII letters, digits and underscores. No caller preferences estimated.",
     "status": "checked against local records",
     "unit": "distinct behaviors"
+  },
+  "paired_caller_g": {
+    "claim": "Granite served both observed orders in 1/28 JavaScript installations. In Python it served both orders under both displays on 3/20 with One and 0/20 with Edit.",
+    "command": "python3 -B -S -m paper.astra_next.paired_audit",
+    "denominator": 28,
+    "display": [],
+    "evidence": [
+      {
+        "key": "/g/js_transfer/edit",
+        "output": "paper/astra_next/paired_audit/results.json",
+        "sha256": "6ff78641ccdc00564badcf1cd38235f59790f985ae011f9948553f2caf3a7309"
+      },
+      {
+        "key": "/g/transfer/one",
+        "output": "paper/astra_next/paired_audit/results.json",
+        "sha256": "fc59b156d4e957f23148b8696ada5aea0c15bcb066c5d327edbdd0a0438513cc"
+      },
+      {
+        "key": "/g/transfer/edit",
+        "output": "paper/astra_next/paired_audit/results.json",
+        "sha256": "c0bb9e7811ad9ad8c173f649f062a9ec810c236b453c577673801cefd83a2375"
+      }
+    ],
+    "id": "paired_caller_g",
+    "kind": "measurement",
+    "sample": "Post hoc comparison of paired installations",
+    "scope": "Opposite JavaScript orders change the displayed output too. Python explicitly crosses both.",
+    "status": "checked against local records",
+    "unit": "JavaScript installations"
+  },
+  "paired_caller_t": {
+    "claim": "Qwen3 served both observed orders in 3/28 JavaScript installations. In Python it served both orders under both displays on 8/20 with One and 0/20 with Edit.",
+    "command": "python3 -B -S -m paper.astra_next.paired_audit",
+    "denominator": 28,
+    "display": [],
+    "evidence": [
+      {
+        "key": "/t/js_transfer/edit",
+        "output": "paper/astra_next/paired_audit/results.json",
+        "sha256": "3d5acb7ce4dce0da28037084f805416f7c339c4d39d11ff767c273245c2e04ef"
+      },
+      {
+        "key": "/t/transfer/one",
+        "output": "paper/astra_next/paired_audit/results.json",
+        "sha256": "51b3421ba770d2ff3865c7549f5312941620e789d195c98af155bd15759248e3"
+      },
+      {
+        "key": "/t/transfer/edit",
+        "output": "paper/astra_next/paired_audit/results.json",
+        "sha256": "c0f3619e2f53868dbbce36cbd67a877db0374090e7a9c5a7645cd6a87408d647"
+      }
+    ],
+    "id": "paired_caller_t",
+    "kind": "measurement",
+    "sample": "Post hoc comparison of paired installations",
+    "scope": "Opposite JavaScript orders change the displayed output too. Python explicitly crosses both.",
+    "status": "checked against local records",
+    "unit": "JavaScript installations"
   },
   "panel_coverage": {
     "claim": "All three local profiles returned 3,680 responses each.",

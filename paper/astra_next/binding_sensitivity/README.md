@@ -1,6 +1,6 @@
 # Sensitivity checks for one-literal edits
 
-This offline analysis uses the [literal design](../binding/protocol.md), [structured switch](../binding/switch.md) and [bounded recovery rule](../binding/recovery.md). It never dispatches prompts. The archive must contain all six sealed release rosters before any response file is opened. An interruption blocks the whole comparison. Do not substitute a smaller set of successful calls.
+This offline analysis uses the [literal design](../binding/protocol.md), [structured switch](../binding/switch.md) and [bounded recovery rule](../binding/recovery.md). It never dispatches prompts. The original analysis required all six sealed rosters. After a workload stop, we changed the reporting rule to describe the four complete rosters covering both interfaces for Qwen3 and Ministral. All their assigned calls are included. The [closure record](../binding/closure.json) preserves the interrupted Coder prefix separately and records no Granite release replies. We withhold inference about missing runs.
 
 ## Reproduce
 

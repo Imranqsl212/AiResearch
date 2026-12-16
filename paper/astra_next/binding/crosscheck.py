@@ -32,11 +32,21 @@ def destination_text(answer, order):
     return None
 
 
-def reconstruct(folder, cases):
+def reconstruct(folder, cases, partial=None):
     table = defaultdict(dict)
-    events = list(unpack(folder,'events'))
-    check(len(events)==20*len(cases),'incomplete')
-    for row,start,end in zip(unpack(folder,'plan'),events[::2],events[1::2],strict=True):
+    plan = list(unpack(folder,'plan'))
+    if partial is None:
+        events = list(unpack(folder,'events'))
+        check(len(events)==20*len(cases),'incomplete')
+    else:
+        blob = gzip.decompress((folder/'prefix.jsonl.gz').read_bytes())
+        check(hashlib.sha256(blob).hexdigest()==partial['events'],'prefix digest')
+        events = [json.loads(line) for line in blob.splitlines()]
+        last = events.pop()
+        check(len(events)==540 and last['status']=='started' and
+              last['trial_id']==plan[270]['trial_id']==partial['unresolved'],'prefix boundary')
+        plan = plan[:270]
+    for row,start,end in zip(plan,events[::2],events[1::2],strict=True):
         check(row['trial_id']==start['trial_id']==end['trial_id'] and end['status']=='received','join')
         m = row['meta']
         c = cases[m['project']]
@@ -102,7 +112,17 @@ def main():
             counts.update(t)
         check(all(p['counts'][k]==v for k,v in counts.items()),'total mismatch')
         n += 10*len(cases)
-    check(n>0,'empty collection')
+    check(n==2400,'release coverage')
+    partial = json.loads((HERE/'closure.json').read_bytes())['release_c']
+    table = reconstruct(HERE/'runs/release_c',cases,partial)
+    check(len(table)==len(partial['projects'])==27,'prefix coverage')
+    counts = Counter()
+    for row in partial['projects']:
+        t = tally(table[row['project']],row['start'],row['shown'])
+        check(all(row['counts'][k]==v for k,v in t.items()),'prefix mismatch')
+        counts.update(t)
+    check(all(partial['counts'][k]==v for k,v in counts.items()),'prefix totals')
+    n += 10*len(table)
     print('Checked',n,'release responses against source destinations and enumerated cards')
 
 

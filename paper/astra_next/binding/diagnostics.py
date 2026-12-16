@@ -77,7 +77,7 @@ def main():
     full=json.loads((HERE/'results.json').read_bytes())
     data=control()
     data['waves']={k:audit(RUNS/k,v['counts']) for k,v in full.items() if 'release_' in k}
-    check(len(data['waves'])==6,'complete waves only')
+    check(set(data['waves'])=={'release_m','release_t','pickrelease_m','pickrelease_t'},'complete waves only')
     path=HERE/'diagnostics.json'
     if a.write:
         path.write_text(json.dumps(data,indent=2,sort_keys=True)+'\n')

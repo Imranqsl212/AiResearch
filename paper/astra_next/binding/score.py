@@ -98,7 +98,7 @@ def record(path):
 
 def markdown(runs):
     lines=['# Do opposite orders survive the edit?', '',
-           'Local exploratory collection. Read the [plan](protocol.md), [release pairs](../release_expansion/README.md) and [project rows](results.json). The model grader measures default bindings only.', '',
+           'Collection stopped for host workload concerns. The tables cover four complete release rosters and six development rosters. The [separate prefix and missingness account](closure.json) records 270 more receipts, one unresolved start and 929 unstarted assignments. Read the [plan](protocol.md), [release pairs](../release_expansion/README.md) and [project rows](results.json). The model grader measures default bindings only.', '',
            '## Explicit orders', '',
            'Both requires preserving and switching under one labeling. All four requires both under each labeling. Collision is an exact response match between opposite orders, even when invalid. Unmatched counts responses that denote neither candidate across all prompts. The gate requires at least 75% on both Keep and Switch.', '',
            '| Wave | Keep | Switch | Both | All four | Collision | Unmatched | Gate |',
@@ -147,8 +147,9 @@ if __name__ == '__main__':
     p=argparse.ArgumentParser()
     p.add_argument('--write',action='store_true')
     a=p.parse_args()
-    runs = {f.name:record(f) for f in sorted(RUNS.iterdir()) if f.is_dir() and not f.name.startswith('.')}
-    check(runs,'no profiles')
+    runs = {f.name:record(f) for f in sorted(RUNS.iterdir()) if (f/'seal.json').is_file()}
+    from .closure import COMPLETE, DEV
+    check(runs.keys()==COMPLETE|DEV,'closed roster inventory')
     for k,v in runs.items():
         if k.startswith('release_'):
             check(runs['dev_'+k[-1]]['manifest']==v['manifest'],'pilot mismatch')

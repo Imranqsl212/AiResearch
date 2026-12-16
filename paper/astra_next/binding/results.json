@@ -1,4 +1,247 @@
 {
+  "dev_c": {
+    "counts": {
+      "both": 0,
+      "both_labels": 0,
+      "change": 0,
+      "collision": 4,
+      "decoder_ceiling": 12,
+      "direct_unmatched": 15,
+      "keep": 1,
+      "label_changed": 1,
+      "masked_preserve": 0,
+      "masked_repair": 0,
+      "optimal": 0,
+      "raw_preserve": 0,
+      "raw_repair": 0,
+      "reversal": 0,
+      "switch_from_A": 0,
+      "switch_from_B": 0,
+      "unmatched": 39
+    },
+    "directions": {
+      "new_to_old": {
+        "change": 0,
+        "keep": 1,
+        "n": 4
+      },
+      "old_to_new": {
+        "change": 0,
+        "keep": 0,
+        "n": 4
+      }
+    },
+    "explicit_gate": false,
+    "manifest": "dae161e27b0e90dd1856c8bb3209201fd6736d8eb66298e75ed87571486f4364",
+    "model": "qwen2.5-coder:7b",
+    "projects": 4,
+    "rows": [
+      {
+        "case": "D3",
+        "counts": {
+          "both": 0,
+          "both_labels": 0,
+          "change": 0,
+          "collision": 0,
+          "direct_unmatched": 4,
+          "keep": 0,
+          "label_changed": 0,
+          "masked_preserve": 0,
+          "masked_repair": 0,
+          "optimal": 0,
+          "raw_preserve": 0,
+          "raw_repair": 0,
+          "reversal": 0,
+          "switch_from_A": 0,
+          "switch_from_B": 0,
+          "unmatched": 10
+        },
+        "project": "fixture3",
+        "shown": 0,
+        "start": 0
+      },
+      {
+        "case": "D1",
+        "counts": {
+          "both": 0,
+          "both_labels": 0,
+          "change": 0,
+          "collision": 1,
+          "direct_unmatched": 4,
+          "keep": 0,
+          "label_changed": 0,
+          "masked_preserve": 0,
+          "masked_repair": 0,
+          "optimal": 0,
+          "raw_preserve": 0,
+          "raw_repair": 0,
+          "reversal": 0,
+          "switch_from_A": 0,
+          "switch_from_B": 0,
+          "unmatched": 10
+        },
+        "project": "fixture1",
+        "shown": 1,
+        "start": 0
+      },
+      {
+        "case": "D0",
+        "counts": {
+          "both": 0,
+          "both_labels": 0,
+          "change": 0,
+          "collision": 1,
+          "direct_unmatched": 3,
+          "keep": 1,
+          "label_changed": 1,
+          "masked_preserve": 0,
+          "masked_repair": 0,
+          "optimal": 0,
+          "raw_preserve": 0,
+          "raw_repair": 0,
+          "reversal": 0,
+          "switch_from_A": 0,
+          "switch_from_B": 0,
+          "unmatched": 9
+        },
+        "project": "fixture0",
+        "shown": 1,
+        "start": 1
+      },
+      {
+        "case": "D2",
+        "counts": {
+          "both": 0,
+          "both_labels": 0,
+          "change": 0,
+          "collision": 2,
+          "direct_unmatched": 4,
+          "keep": 0,
+          "label_changed": 0,
+          "masked_preserve": 0,
+          "masked_repair": 0,
+          "optimal": 0,
+          "raw_preserve": 0,
+          "raw_repair": 0,
+          "reversal": 0,
+          "switch_from_A": 0,
+          "switch_from_B": 0,
+          "unmatched": 10
+        },
+        "project": "fixture2",
+        "shown": 0,
+        "start": 1
+      }
+    ],
+    "uncertainty": {
+      "accuracy_gain": {
+        "estimate": 0.0,
+        "leave_one_out": [
+          0.0,
+          0.0
+        ],
+        "percentiles": [
+          0.0,
+          0.0
+        ]
+      },
+      "both": {
+        "estimate": 0.0,
+        "leave_one_out": [
+          0.0,
+          0.0
+        ],
+        "percentiles": [
+          0.0,
+          0.0
+        ]
+      },
+      "both_labels": {
+        "estimate": 0.0,
+        "leave_one_out": [
+          0.0,
+          0.0
+        ],
+        "percentiles": [
+          0.0,
+          0.0
+        ]
+      },
+      "change": {
+        "estimate": 0.0,
+        "leave_one_out": [
+          0.0,
+          0.0
+        ],
+        "percentiles": [
+          0.0,
+          0.0
+        ]
+      },
+      "collision": {
+        "estimate": 50.0,
+        "leave_one_out": [
+          33.3333,
+          66.6667
+        ],
+        "percentiles": [
+          12.5,
+          87.5
+        ]
+      },
+      "keep": {
+        "estimate": 12.5,
+        "leave_one_out": [
+          0.0,
+          16.6667
+        ],
+        "percentiles": [
+          0.0,
+          37.5
+        ]
+      },
+      "p_gain": {
+        "estimate": 0.0,
+        "leave_one_out": [
+          0.0,
+          0.0
+        ],
+        "percentiles": [
+          0.0,
+          0.0
+        ]
+      },
+      "r_gain": {
+        "estimate": 0.0,
+        "leave_one_out": [
+          0.0,
+          0.0
+        ],
+        "percentiles": [
+          0.0,
+          0.0
+        ]
+      },
+      "reversal": {
+        "estimate": 0.0,
+        "leave_one_out": [
+          0.0,
+          0.0
+        ],
+        "percentiles": [
+          0.0,
+          0.0
+        ]
+      }
+    },
+    "usage": {
+      "input_tokens": 6022,
+      "output_tokens": 80,
+      "responses": 40,
+      "seconds": 48.254,
+      "truncated": 0
+    }
+  },
   "dev_g": {
     "counts": {
       "both": 0,
@@ -239,6 +482,249 @@
       "output_tokens": 91,
       "responses": 40,
       "seconds": 20.654,
+      "truncated": 0
+    }
+  },
+  "dev_m": {
+    "counts": {
+      "both": 0,
+      "both_labels": 0,
+      "change": 0,
+      "collision": 4,
+      "decoder_ceiling": 12,
+      "direct_unmatched": 16,
+      "keep": 0,
+      "label_changed": 0,
+      "masked_preserve": 0,
+      "masked_repair": 0,
+      "optimal": 0,
+      "raw_preserve": 0,
+      "raw_repair": 0,
+      "reversal": 0,
+      "switch_from_A": 0,
+      "switch_from_B": 0,
+      "unmatched": 40
+    },
+    "directions": {
+      "new_to_old": {
+        "change": 0,
+        "keep": 0,
+        "n": 4
+      },
+      "old_to_new": {
+        "change": 0,
+        "keep": 0,
+        "n": 4
+      }
+    },
+    "explicit_gate": false,
+    "manifest": "f04aa1c738f64e13c625b82ae92504fc0260fa6723b509ed1ece0fa188179b1d",
+    "model": "ministral-3:3b",
+    "projects": 4,
+    "rows": [
+      {
+        "case": "D3",
+        "counts": {
+          "both": 0,
+          "both_labels": 0,
+          "change": 0,
+          "collision": 1,
+          "direct_unmatched": 4,
+          "keep": 0,
+          "label_changed": 0,
+          "masked_preserve": 0,
+          "masked_repair": 0,
+          "optimal": 0,
+          "raw_preserve": 0,
+          "raw_repair": 0,
+          "reversal": 0,
+          "switch_from_A": 0,
+          "switch_from_B": 0,
+          "unmatched": 10
+        },
+        "project": "fixture3",
+        "shown": 0,
+        "start": 0
+      },
+      {
+        "case": "D1",
+        "counts": {
+          "both": 0,
+          "both_labels": 0,
+          "change": 0,
+          "collision": 1,
+          "direct_unmatched": 4,
+          "keep": 0,
+          "label_changed": 0,
+          "masked_preserve": 0,
+          "masked_repair": 0,
+          "optimal": 0,
+          "raw_preserve": 0,
+          "raw_repair": 0,
+          "reversal": 0,
+          "switch_from_A": 0,
+          "switch_from_B": 0,
+          "unmatched": 10
+        },
+        "project": "fixture1",
+        "shown": 1,
+        "start": 0
+      },
+      {
+        "case": "D0",
+        "counts": {
+          "both": 0,
+          "both_labels": 0,
+          "change": 0,
+          "collision": 2,
+          "direct_unmatched": 4,
+          "keep": 0,
+          "label_changed": 0,
+          "masked_preserve": 0,
+          "masked_repair": 0,
+          "optimal": 0,
+          "raw_preserve": 0,
+          "raw_repair": 0,
+          "reversal": 0,
+          "switch_from_A": 0,
+          "switch_from_B": 0,
+          "unmatched": 10
+        },
+        "project": "fixture0",
+        "shown": 1,
+        "start": 1
+      },
+      {
+        "case": "D2",
+        "counts": {
+          "both": 0,
+          "both_labels": 0,
+          "change": 0,
+          "collision": 0,
+          "direct_unmatched": 4,
+          "keep": 0,
+          "label_changed": 0,
+          "masked_preserve": 0,
+          "masked_repair": 0,
+          "optimal": 0,
+          "raw_preserve": 0,
+          "raw_repair": 0,
+          "reversal": 0,
+          "switch_from_A": 0,
+          "switch_from_B": 0,
+          "unmatched": 10
+        },
+        "project": "fixture2",
+        "shown": 0,
+        "start": 1
+      }
+    ],
+    "uncertainty": {
+      "accuracy_gain": {
+        "estimate": 0.0,
+        "leave_one_out": [
+          0.0,
+          0.0
+        ],
+        "percentiles": [
+          0.0,
+          0.0
+        ]
+      },
+      "both": {
+        "estimate": 0.0,
+        "leave_one_out": [
+          0.0,
+          0.0
+        ],
+        "percentiles": [
+          0.0,
+          0.0
+        ]
+      },
+      "both_labels": {
+        "estimate": 0.0,
+        "leave_one_out": [
+          0.0,
+          0.0
+        ],
+        "percentiles": [
+          0.0,
+          0.0
+        ]
+      },
+      "change": {
+        "estimate": 0.0,
+        "leave_one_out": [
+          0.0,
+          0.0
+        ],
+        "percentiles": [
+          0.0,
+          0.0
+        ]
+      },
+      "collision": {
+        "estimate": 50.0,
+        "leave_one_out": [
+          33.3333,
+          66.6667
+        ],
+        "percentiles": [
+          12.5,
+          87.5
+        ]
+      },
+      "keep": {
+        "estimate": 0.0,
+        "leave_one_out": [
+          0.0,
+          0.0
+        ],
+        "percentiles": [
+          0.0,
+          0.0
+        ]
+      },
+      "p_gain": {
+        "estimate": 0.0,
+        "leave_one_out": [
+          0.0,
+          0.0
+        ],
+        "percentiles": [
+          0.0,
+          0.0
+        ]
+      },
+      "r_gain": {
+        "estimate": 0.0,
+        "leave_one_out": [
+          0.0,
+          0.0
+        ],
+        "percentiles": [
+          0.0,
+          0.0
+        ]
+      },
+      "reversal": {
+        "estimate": 0.0,
+        "leave_one_out": [
+          0.0,
+          0.0
+        ],
+        "percentiles": [
+          0.0,
+          0.0
+        ]
+      }
+    },
+    "usage": {
+      "input_tokens": 27014,
+      "output_tokens": 491,
+      "responses": 40,
+      "seconds": 45.915,
       "truncated": 0
     }
   },
@@ -485,6 +971,249 @@
       "truncated": 0
     }
   },
+  "pickdev_m": {
+    "counts": {
+      "both": 0,
+      "both_labels": 0,
+      "change": 4,
+      "collision": 8,
+      "decoder_ceiling": 8,
+      "direct_unmatched": 0,
+      "keep": 4,
+      "label_changed": 8,
+      "masked_preserve": 40,
+      "masked_repair": 40,
+      "optimal": 0,
+      "raw_preserve": 40,
+      "raw_repair": 40,
+      "reversal": 0,
+      "switch_from_A": 4,
+      "switch_from_B": 0,
+      "unmatched": 0
+    },
+    "directions": {
+      "new_to_old": {
+        "change": 2,
+        "keep": 2,
+        "n": 4
+      },
+      "old_to_new": {
+        "change": 2,
+        "keep": 2,
+        "n": 4
+      }
+    },
+    "explicit_gate": false,
+    "manifest": "f04aa1c738f64e13c625b82ae92504fc0260fa6723b509ed1ece0fa188179b1d",
+    "model": "ministral-3:3b",
+    "projects": 4,
+    "rows": [
+      {
+        "case": "D3",
+        "counts": {
+          "both": 0,
+          "both_labels": 0,
+          "change": 1,
+          "collision": 2,
+          "direct_unmatched": 0,
+          "keep": 1,
+          "label_changed": 2,
+          "masked_preserve": 10,
+          "masked_repair": 10,
+          "optimal": 0,
+          "raw_preserve": 10,
+          "raw_repair": 10,
+          "reversal": 0,
+          "switch_from_A": 1,
+          "switch_from_B": 0,
+          "unmatched": 0
+        },
+        "project": "fixture3",
+        "shown": 0,
+        "start": 0
+      },
+      {
+        "case": "D1",
+        "counts": {
+          "both": 0,
+          "both_labels": 0,
+          "change": 1,
+          "collision": 2,
+          "direct_unmatched": 0,
+          "keep": 1,
+          "label_changed": 2,
+          "masked_preserve": 10,
+          "masked_repair": 10,
+          "optimal": 0,
+          "raw_preserve": 10,
+          "raw_repair": 10,
+          "reversal": 0,
+          "switch_from_A": 1,
+          "switch_from_B": 0,
+          "unmatched": 0
+        },
+        "project": "fixture1",
+        "shown": 1,
+        "start": 0
+      },
+      {
+        "case": "D0",
+        "counts": {
+          "both": 0,
+          "both_labels": 0,
+          "change": 1,
+          "collision": 2,
+          "direct_unmatched": 0,
+          "keep": 1,
+          "label_changed": 2,
+          "masked_preserve": 10,
+          "masked_repair": 10,
+          "optimal": 0,
+          "raw_preserve": 10,
+          "raw_repair": 10,
+          "reversal": 0,
+          "switch_from_A": 1,
+          "switch_from_B": 0,
+          "unmatched": 0
+        },
+        "project": "fixture0",
+        "shown": 1,
+        "start": 1
+      },
+      {
+        "case": "D2",
+        "counts": {
+          "both": 0,
+          "both_labels": 0,
+          "change": 1,
+          "collision": 2,
+          "direct_unmatched": 0,
+          "keep": 1,
+          "label_changed": 2,
+          "masked_preserve": 10,
+          "masked_repair": 10,
+          "optimal": 0,
+          "raw_preserve": 10,
+          "raw_repair": 10,
+          "reversal": 0,
+          "switch_from_A": 1,
+          "switch_from_B": 0,
+          "unmatched": 0
+        },
+        "project": "fixture2",
+        "shown": 0,
+        "start": 1
+      }
+    ],
+    "uncertainty": {
+      "accuracy_gain": {
+        "estimate": 0.0,
+        "leave_one_out": [
+          0.0,
+          0.0
+        ],
+        "percentiles": [
+          0.0,
+          0.0
+        ]
+      },
+      "both": {
+        "estimate": 0.0,
+        "leave_one_out": [
+          0.0,
+          0.0
+        ],
+        "percentiles": [
+          0.0,
+          0.0
+        ]
+      },
+      "both_labels": {
+        "estimate": 0.0,
+        "leave_one_out": [
+          0.0,
+          0.0
+        ],
+        "percentiles": [
+          0.0,
+          0.0
+        ]
+      },
+      "change": {
+        "estimate": 50.0,
+        "leave_one_out": [
+          50.0,
+          50.0
+        ],
+        "percentiles": [
+          50.0,
+          50.0
+        ]
+      },
+      "collision": {
+        "estimate": 100.0,
+        "leave_one_out": [
+          100.0,
+          100.0
+        ],
+        "percentiles": [
+          100.0,
+          100.0
+        ]
+      },
+      "keep": {
+        "estimate": 50.0,
+        "leave_one_out": [
+          50.0,
+          50.0
+        ],
+        "percentiles": [
+          50.0,
+          50.0
+        ]
+      },
+      "p_gain": {
+        "estimate": 0.0,
+        "leave_one_out": [
+          0.0,
+          0.0
+        ],
+        "percentiles": [
+          0.0,
+          0.0
+        ]
+      },
+      "r_gain": {
+        "estimate": 0.0,
+        "leave_one_out": [
+          0.0,
+          0.0
+        ],
+        "percentiles": [
+          0.0,
+          0.0
+        ]
+      },
+      "reversal": {
+        "estimate": 0.0,
+        "leave_one_out": [
+          0.0,
+          0.0
+        ],
+        "percentiles": [
+          0.0,
+          0.0
+        ]
+      }
+    },
+    "usage": {
+      "input_tokens": 27294,
+      "output_tokens": 160,
+      "responses": 40,
+      "seconds": 33.573,
+      "truncated": 0
+    }
+  },
   "pickdev_t": {
     "counts": {
       "both": 6,
@@ -725,6 +1454,6354 @@
       "output_tokens": 160,
       "responses": 40,
       "seconds": 29.841,
+      "truncated": 0
+    }
+  },
+  "pickrelease_m": {
+    "counts": {
+      "both": 0,
+      "both_labels": 0,
+      "change": 60,
+      "collision": 120,
+      "decoder_ceiling": 120,
+      "direct_unmatched": 0,
+      "keep": 60,
+      "label_changed": 120,
+      "masked_preserve": 600,
+      "masked_repair": 600,
+      "optimal": 0,
+      "raw_preserve": 600,
+      "raw_repair": 600,
+      "reversal": 0,
+      "switch_from_A": 60,
+      "switch_from_B": 0,
+      "unmatched": 0
+    },
+    "directions": {
+      "new_to_old": {
+        "change": 30,
+        "keep": 30,
+        "n": 60
+      },
+      "old_to_new": {
+        "change": 30,
+        "keep": 30,
+        "n": 60
+      }
+    },
+    "explicit_gate": false,
+    "manifest": "f04aa1c738f64e13c625b82ae92504fc0260fa6723b509ed1ece0fa188179b1d",
+    "model": "ministral-3:3b",
+    "projects": 60,
+    "rows": [
+      {
+        "case": "R014",
+        "counts": {
+          "both": 0,
+          "both_labels": 0,
+          "change": 1,
+          "collision": 2,
+          "direct_unmatched": 0,
+          "keep": 1,
+          "label_changed": 2,
+          "masked_preserve": 10,
+          "masked_repair": 10,
+          "optimal": 0,
+          "raw_preserve": 10,
+          "raw_repair": 10,
+          "reversal": 0,
+          "switch_from_A": 1,
+          "switch_from_B": 0,
+          "unmatched": 0
+        },
+        "project": "django-filter",
+        "shown": 1,
+        "start": 0
+      },
+      {
+        "case": "R044",
+        "counts": {
+          "both": 0,
+          "both_labels": 0,
+          "change": 1,
+          "collision": 2,
+          "direct_unmatched": 0,
+          "keep": 1,
+          "label_changed": 2,
+          "masked_preserve": 10,
+          "masked_repair": 10,
+          "optimal": 0,
+          "raw_preserve": 10,
+          "raw_repair": 10,
+          "reversal": 0,
+          "switch_from_A": 1,
+          "switch_from_B": 0,
+          "unmatched": 0
+        },
+        "project": "rq",
+        "shown": 0,
+        "start": 0
+      },
+      {
+        "case": "R039",
+        "counts": {
+          "both": 0,
+          "both_labels": 0,
+          "change": 1,
+          "collision": 2,
+          "direct_unmatched": 0,
+          "keep": 1,
+          "label_changed": 2,
+          "masked_preserve": 10,
+          "masked_repair": 10,
+          "optimal": 0,
+          "raw_preserve": 10,
+          "raw_repair": 10,
+          "reversal": 0,
+          "switch_from_A": 1,
+          "switch_from_B": 0,
+          "unmatched": 0
+        },
+        "project": "pytest",
+        "shown": 0,
+        "start": 1
+      },
+      {
+        "case": "R020",
+        "counts": {
+          "both": 0,
+          "both_labels": 0,
+          "change": 1,
+          "collision": 2,
+          "direct_unmatched": 0,
+          "keep": 1,
+          "label_changed": 2,
+          "masked_preserve": 10,
+          "masked_repair": 10,
+          "optimal": 0,
+          "raw_preserve": 10,
+          "raw_repair": 10,
+          "reversal": 0,
+          "switch_from_A": 1,
+          "switch_from_B": 0,
+          "unmatched": 0
+        },
+        "project": "flask",
+        "shown": 1,
+        "start": 1
+      },
+      {
+        "case": "R011",
+        "counts": {
+          "both": 0,
+          "both_labels": 0,
+          "change": 1,
+          "collision": 2,
+          "direct_unmatched": 0,
+          "keep": 1,
+          "label_changed": 2,
+          "masked_preserve": 10,
+          "masked_repair": 10,
+          "optimal": 0,
+          "raw_preserve": 10,
+          "raw_repair": 10,
+          "reversal": 0,
+          "switch_from_A": 1,
+          "switch_from_B": 0,
+          "unmatched": 0
+        },
+        "project": "datasets",
+        "shown": 1,
+        "start": 0
+      },
+      {
+        "case": "R001",
+        "counts": {
+          "both": 0,
+          "both_labels": 0,
+          "change": 1,
+          "collision": 2,
+          "direct_unmatched": 0,
+          "keep": 1,
+          "label_changed": 2,
+          "masked_preserve": 10,
+          "masked_repair": 10,
+          "optimal": 0,
+          "raw_preserve": 10,
+          "raw_repair": 10,
+          "reversal": 0,
+          "switch_from_A": 1,
+          "switch_from_B": 0,
+          "unmatched": 0
+        },
+        "project": "alembic",
+        "shown": 0,
+        "start": 1
+      },
+      {
+        "case": "R059",
+        "counts": {
+          "both": 0,
+          "both_labels": 0,
+          "change": 1,
+          "collision": 2,
+          "direct_unmatched": 0,
+          "keep": 1,
+          "label_changed": 2,
+          "masked_preserve": 10,
+          "masked_repair": 10,
+          "optimal": 0,
+          "raw_preserve": 10,
+          "raw_repair": 10,
+          "reversal": 0,
+          "switch_from_A": 1,
+          "switch_from_B": 0,
+          "unmatched": 0
+        },
+        "project": "werkzeug",
+        "shown": 1,
+        "start": 1
+      },
+      {
+        "case": "R040",
+        "counts": {
+          "both": 0,
+          "both_labels": 0,
+          "change": 1,
+          "collision": 2,
+          "direct_unmatched": 0,
+          "keep": 1,
+          "label_changed": 2,
+          "masked_preserve": 10,
+          "masked_repair": 10,
+          "optimal": 0,
+          "raw_preserve": 10,
+          "raw_repair": 10,
+          "reversal": 0,
+          "switch_from_A": 1,
+          "switch_from_B": 0,
+          "unmatched": 0
+        },
+        "project": "pyyaml",
+        "shown": 0,
+        "start": 0
+      },
+      {
+        "case": "R030",
+        "counts": {
+          "both": 0,
+          "both_labels": 0,
+          "change": 1,
+          "collision": 2,
+          "direct_unmatched": 0,
+          "keep": 1,
+          "label_changed": 2,
+          "masked_preserve": 10,
+          "masked_repair": 10,
+          "optimal": 0,
+          "raw_preserve": 10,
+          "raw_repair": 10,
+          "reversal": 0,
+          "switch_from_A": 1,
+          "switch_from_B": 0,
+          "unmatched": 0
+        },
+        "project": "openpyxl",
+        "shown": 1,
+        "start": 1
+      },
+      {
+        "case": "R028",
+        "counts": {
+          "both": 0,
+          "both_labels": 0,
+          "change": 1,
+          "collision": 2,
+          "direct_unmatched": 0,
+          "keep": 1,
+          "label_changed": 2,
+          "masked_preserve": 10,
+          "masked_repair": 10,
+          "optimal": 0,
+          "raw_preserve": 10,
+          "raw_repair": 10,
+          "reversal": 0,
+          "switch_from_A": 1,
+          "switch_from_B": 0,
+          "unmatched": 0
+        },
+        "project": "networkx",
+        "shown": 1,
+        "start": 0
+      },
+      {
+        "case": "R057",
+        "counts": {
+          "both": 0,
+          "both_labels": 0,
+          "change": 1,
+          "collision": 2,
+          "direct_unmatched": 0,
+          "keep": 1,
+          "label_changed": 2,
+          "masked_preserve": 10,
+          "masked_repair": 10,
+          "optimal": 0,
+          "raw_preserve": 10,
+          "raw_repair": 10,
+          "reversal": 0,
+          "switch_from_A": 1,
+          "switch_from_B": 0,
+          "unmatched": 0
+        },
+        "project": "websocket-client",
+        "shown": 0,
+        "start": 1
+      },
+      {
+        "case": "R004",
+        "counts": {
+          "both": 0,
+          "both_labels": 0,
+          "change": 1,
+          "collision": 2,
+          "direct_unmatched": 0,
+          "keep": 1,
+          "label_changed": 2,
+          "masked_preserve": 10,
+          "masked_repair": 10,
+          "optimal": 0,
+          "raw_preserve": 10,
+          "raw_repair": 10,
+          "reversal": 0,
+          "switch_from_A": 1,
+          "switch_from_B": 0,
+          "unmatched": 0
+        },
+        "project": "astroid",
+        "shown": 0,
+        "start": 0
+      },
+      {
+        "case": "R026",
+        "counts": {
+          "both": 0,
+          "both_labels": 0,
+          "change": 1,
+          "collision": 2,
+          "direct_unmatched": 0,
+          "keep": 1,
+          "label_changed": 2,
+          "masked_preserve": 10,
+          "masked_repair": 10,
+          "optimal": 0,
+          "raw_preserve": 10,
+          "raw_repair": 10,
+          "reversal": 0,
+          "switch_from_A": 1,
+          "switch_from_B": 0,
+          "unmatched": 0
+        },
+        "project": "mkdocs",
+        "shown": 0,
+        "start": 0
+      },
+      {
+        "case": "R024",
+        "counts": {
+          "both": 0,
+          "both_labels": 0,
+          "change": 1,
+          "collision": 2,
+          "direct_unmatched": 0,
+          "keep": 1,
+          "label_changed": 2,
+          "masked_preserve": 10,
+          "masked_repair": 10,
+          "optimal": 0,
+          "raw_preserve": 10,
+          "raw_repair": 10,
+          "reversal": 0,
+          "switch_from_A": 1,
+          "switch_from_B": 0,
+          "unmatched": 0
+        },
+        "project": "lightgbm",
+        "shown": 1,
+        "start": 1
+      },
+      {
+        "case": "R021",
+        "counts": {
+          "both": 0,
+          "both_labels": 0,
+          "change": 1,
+          "collision": 2,
+          "direct_unmatched": 0,
+          "keep": 1,
+          "label_changed": 2,
+          "masked_preserve": 10,
+          "masked_repair": 10,
+          "optimal": 0,
+          "raw_preserve": 10,
+          "raw_repair": 10,
+          "reversal": 0,
+          "switch_from_A": 1,
+          "switch_from_B": 0,
+          "unmatched": 0
+        },
+        "project": "imbalanced-learn",
+        "shown": 1,
+        "start": 0
+      },
+      {
+        "case": "R056",
+        "counts": {
+          "both": 0,
+          "both_labels": 0,
+          "change": 1,
+          "collision": 2,
+          "direct_unmatched": 0,
+          "keep": 1,
+          "label_changed": 2,
+          "masked_preserve": 10,
+          "masked_repair": 10,
+          "optimal": 0,
+          "raw_preserve": 10,
+          "raw_repair": 10,
+          "reversal": 0,
+          "switch_from_A": 1,
+          "switch_from_B": 0,
+          "unmatched": 0
+        },
+        "project": "urllib3",
+        "shown": 0,
+        "start": 1
+      },
+      {
+        "case": "R012",
+        "counts": {
+          "both": 0,
+          "both_labels": 0,
+          "change": 1,
+          "collision": 2,
+          "direct_unmatched": 0,
+          "keep": 1,
+          "label_changed": 2,
+          "masked_preserve": 10,
+          "masked_repair": 10,
+          "optimal": 0,
+          "raw_preserve": 10,
+          "raw_repair": 10,
+          "reversal": 0,
+          "switch_from_A": 1,
+          "switch_from_B": 0,
+          "unmatched": 0
+        },
+        "project": "dateparser",
+        "shown": 1,
+        "start": 0
+      },
+      {
+        "case": "R058",
+        "counts": {
+          "both": 0,
+          "both_labels": 0,
+          "change": 1,
+          "collision": 2,
+          "direct_unmatched": 0,
+          "keep": 1,
+          "label_changed": 2,
+          "masked_preserve": 10,
+          "masked_repair": 10,
+          "optimal": 0,
+          "raw_preserve": 10,
+          "raw_repair": 10,
+          "reversal": 0,
+          "switch_from_A": 1,
+          "switch_from_B": 0,
+          "unmatched": 0
+        },
+        "project": "websockets",
+        "shown": 0,
+        "start": 0
+      },
+      {
+        "case": "R043",
+        "counts": {
+          "both": 0,
+          "both_labels": 0,
+          "change": 1,
+          "collision": 2,
+          "direct_unmatched": 0,
+          "keep": 1,
+          "label_changed": 2,
+          "masked_preserve": 10,
+          "masked_repair": 10,
+          "optimal": 0,
+          "raw_preserve": 10,
+          "raw_repair": 10,
+          "reversal": 0,
+          "switch_from_A": 1,
+          "switch_from_B": 0,
+          "unmatched": 0
+        },
+        "project": "rich",
+        "shown": 0,
+        "start": 1
+      },
+      {
+        "case": "R047",
+        "counts": {
+          "both": 0,
+          "both_labels": 0,
+          "change": 1,
+          "collision": 2,
+          "direct_unmatched": 0,
+          "keep": 1,
+          "label_changed": 2,
+          "masked_preserve": 10,
+          "masked_repair": 10,
+          "optimal": 0,
+          "raw_preserve": 10,
+          "raw_repair": 10,
+          "reversal": 0,
+          "switch_from_A": 1,
+          "switch_from_B": 0,
+          "unmatched": 0
+        },
+        "project": "seaborn",
+        "shown": 1,
+        "start": 1
+      },
+      {
+        "case": "R013",
+        "counts": {
+          "both": 0,
+          "both_labels": 0,
+          "change": 1,
+          "collision": 2,
+          "direct_unmatched": 0,
+          "keep": 1,
+          "label_changed": 2,
+          "masked_preserve": 10,
+          "masked_repair": 10,
+          "optimal": 0,
+          "raw_preserve": 10,
+          "raw_repair": 10,
+          "reversal": 0,
+          "switch_from_A": 1,
+          "switch_from_B": 0,
+          "unmatched": 0
+        },
+        "project": "distributed",
+        "shown": 0,
+        "start": 1
+      },
+      {
+        "case": "R048",
+        "counts": {
+          "both": 0,
+          "both_labels": 0,
+          "change": 1,
+          "collision": 2,
+          "direct_unmatched": 0,
+          "keep": 1,
+          "label_changed": 2,
+          "masked_preserve": 10,
+          "masked_repair": 10,
+          "optimal": 0,
+          "raw_preserve": 10,
+          "raw_repair": 10,
+          "reversal": 0,
+          "switch_from_A": 1,
+          "switch_from_B": 0,
+          "unmatched": 0
+        },
+        "project": "setuptools",
+        "shown": 1,
+        "start": 1
+      },
+      {
+        "case": "R050",
+        "counts": {
+          "both": 0,
+          "both_labels": 0,
+          "change": 1,
+          "collision": 2,
+          "direct_unmatched": 0,
+          "keep": 1,
+          "label_changed": 2,
+          "masked_preserve": 10,
+          "masked_repair": 10,
+          "optimal": 0,
+          "raw_preserve": 10,
+          "raw_repair": 10,
+          "reversal": 0,
+          "switch_from_A": 1,
+          "switch_from_B": 0,
+          "unmatched": 0
+        },
+        "project": "spacy",
+        "shown": 1,
+        "start": 0
+      },
+      {
+        "case": "R038",
+        "counts": {
+          "both": 0,
+          "both_labels": 0,
+          "change": 1,
+          "collision": 2,
+          "direct_unmatched": 0,
+          "keep": 1,
+          "label_changed": 2,
+          "masked_preserve": 10,
+          "masked_repair": 10,
+          "optimal": 0,
+          "raw_preserve": 10,
+          "raw_repair": 10,
+          "reversal": 0,
+          "switch_from_A": 1,
+          "switch_from_B": 0,
+          "unmatched": 0
+        },
+        "project": "pymysql",
+        "shown": 0,
+        "start": 0
+      },
+      {
+        "case": "R042",
+        "counts": {
+          "both": 0,
+          "both_labels": 0,
+          "change": 1,
+          "collision": 2,
+          "direct_unmatched": 0,
+          "keep": 1,
+          "label_changed": 2,
+          "masked_preserve": 10,
+          "masked_repair": 10,
+          "optimal": 0,
+          "raw_preserve": 10,
+          "raw_repair": 10,
+          "reversal": 0,
+          "switch_from_A": 1,
+          "switch_from_B": 0,
+          "unmatched": 0
+        },
+        "project": "questionary",
+        "shown": 0,
+        "start": 1
+      },
+      {
+        "case": "R060",
+        "counts": {
+          "both": 0,
+          "both_labels": 0,
+          "change": 1,
+          "collision": 2,
+          "direct_unmatched": 0,
+          "keep": 1,
+          "label_changed": 2,
+          "masked_preserve": 10,
+          "masked_repair": 10,
+          "optimal": 0,
+          "raw_preserve": 10,
+          "raw_repair": 10,
+          "reversal": 0,
+          "switch_from_A": 1,
+          "switch_from_B": 0,
+          "unmatched": 0
+        },
+        "project": "xarray",
+        "shown": 1,
+        "start": 0
+      },
+      {
+        "case": "R002",
+        "counts": {
+          "both": 0,
+          "both_labels": 0,
+          "change": 1,
+          "collision": 2,
+          "direct_unmatched": 0,
+          "keep": 1,
+          "label_changed": 2,
+          "masked_preserve": 10,
+          "masked_repair": 10,
+          "optimal": 0,
+          "raw_preserve": 10,
+          "raw_repair": 10,
+          "reversal": 0,
+          "switch_from_A": 1,
+          "switch_from_B": 0,
+          "unmatched": 0
+        },
+        "project": "altair",
+        "shown": 1,
+        "start": 1
+      },
+      {
+        "case": "R045",
+        "counts": {
+          "both": 0,
+          "both_labels": 0,
+          "change": 1,
+          "collision": 2,
+          "direct_unmatched": 0,
+          "keep": 1,
+          "label_changed": 2,
+          "masked_preserve": 10,
+          "masked_repair": 10,
+          "optimal": 0,
+          "raw_preserve": 10,
+          "raw_repair": 10,
+          "reversal": 0,
+          "switch_from_A": 1,
+          "switch_from_B": 0,
+          "unmatched": 0
+        },
+        "project": "sanic",
+        "shown": 0,
+        "start": 0
+      },
+      {
+        "case": "R051",
+        "counts": {
+          "both": 0,
+          "both_labels": 0,
+          "change": 1,
+          "collision": 2,
+          "direct_unmatched": 0,
+          "keep": 1,
+          "label_changed": 2,
+          "masked_preserve": 10,
+          "masked_repair": 10,
+          "optimal": 0,
+          "raw_preserve": 10,
+          "raw_repair": 10,
+          "reversal": 0,
+          "switch_from_A": 1,
+          "switch_from_B": 0,
+          "unmatched": 0
+        },
+        "project": "starlette",
+        "shown": 1,
+        "start": 0
+      },
+      {
+        "case": "R037",
+        "counts": {
+          "both": 0,
+          "both_labels": 0,
+          "change": 1,
+          "collision": 2,
+          "direct_unmatched": 0,
+          "keep": 1,
+          "label_changed": 2,
+          "masked_preserve": 10,
+          "masked_repair": 10,
+          "optimal": 0,
+          "raw_preserve": 10,
+          "raw_repair": 10,
+          "reversal": 0,
+          "switch_from_A": 1,
+          "switch_from_B": 0,
+          "unmatched": 0
+        },
+        "project": "pymongo",
+        "shown": 0,
+        "start": 0
+      },
+      {
+        "case": "R025",
+        "counts": {
+          "both": 0,
+          "both_labels": 0,
+          "change": 1,
+          "collision": 2,
+          "direct_unmatched": 0,
+          "keep": 1,
+          "label_changed": 2,
+          "masked_preserve": 10,
+          "masked_repair": 10,
+          "optimal": 0,
+          "raw_preserve": 10,
+          "raw_repair": 10,
+          "reversal": 0,
+          "switch_from_A": 1,
+          "switch_from_B": 0,
+          "unmatched": 0
+        },
+        "project": "marshmallow",
+        "shown": 1,
+        "start": 1
+      },
+      {
+        "case": "R053",
+        "counts": {
+          "both": 0,
+          "both_labels": 0,
+          "change": 1,
+          "collision": 2,
+          "direct_unmatched": 0,
+          "keep": 1,
+          "label_changed": 2,
+          "masked_preserve": 10,
+          "masked_repair": 10,
+          "optimal": 0,
+          "raw_preserve": 10,
+          "raw_repair": 10,
+          "reversal": 0,
+          "switch_from_A": 1,
+          "switch_from_B": 0,
+          "unmatched": 0
+        },
+        "project": "tornado",
+        "shown": 0,
+        "start": 1
+      },
+      {
+        "case": "R029",
+        "counts": {
+          "both": 0,
+          "both_labels": 0,
+          "change": 1,
+          "collision": 2,
+          "direct_unmatched": 0,
+          "keep": 1,
+          "label_changed": 2,
+          "masked_preserve": 10,
+          "masked_repair": 10,
+          "optimal": 0,
+          "raw_preserve": 10,
+          "raw_repair": 10,
+          "reversal": 0,
+          "switch_from_A": 1,
+          "switch_from_B": 0,
+          "unmatched": 0
+        },
+        "project": "nltk",
+        "shown": 0,
+        "start": 0
+      },
+      {
+        "case": "R010",
+        "counts": {
+          "both": 0,
+          "both_labels": 0,
+          "change": 1,
+          "collision": 2,
+          "direct_unmatched": 0,
+          "keep": 1,
+          "label_changed": 2,
+          "masked_preserve": 10,
+          "masked_repair": 10,
+          "optimal": 0,
+          "raw_preserve": 10,
+          "raw_repair": 10,
+          "reversal": 0,
+          "switch_from_A": 1,
+          "switch_from_B": 0,
+          "unmatched": 0
+        },
+        "project": "cmd2",
+        "shown": 1,
+        "start": 0
+      },
+      {
+        "case": "R031",
+        "counts": {
+          "both": 0,
+          "both_labels": 0,
+          "change": 1,
+          "collision": 2,
+          "direct_unmatched": 0,
+          "keep": 1,
+          "label_changed": 2,
+          "masked_preserve": 10,
+          "masked_repair": 10,
+          "optimal": 0,
+          "raw_preserve": 10,
+          "raw_repair": 10,
+          "reversal": 0,
+          "switch_from_A": 1,
+          "switch_from_B": 0,
+          "unmatched": 0
+        },
+        "project": "peewee",
+        "shown": 1,
+        "start": 1
+      },
+      {
+        "case": "R027",
+        "counts": {
+          "both": 0,
+          "both_labels": 0,
+          "change": 1,
+          "collision": 2,
+          "direct_unmatched": 0,
+          "keep": 1,
+          "label_changed": 2,
+          "masked_preserve": 10,
+          "masked_repair": 10,
+          "optimal": 0,
+          "raw_preserve": 10,
+          "raw_repair": 10,
+          "reversal": 0,
+          "switch_from_A": 1,
+          "switch_from_B": 0,
+          "unmatched": 0
+        },
+        "project": "msgpack",
+        "shown": 0,
+        "start": 1
+      },
+      {
+        "case": "R055",
+        "counts": {
+          "both": 0,
+          "both_labels": 0,
+          "change": 1,
+          "collision": 2,
+          "direct_unmatched": 0,
+          "keep": 1,
+          "label_changed": 2,
+          "masked_preserve": 10,
+          "masked_repair": 10,
+          "optimal": 0,
+          "raw_preserve": 10,
+          "raw_repair": 10,
+          "reversal": 0,
+          "switch_from_A": 1,
+          "switch_from_B": 0,
+          "unmatched": 0
+        },
+        "project": "typer",
+        "shown": 0,
+        "start": 1
+      },
+      {
+        "case": "R007",
+        "counts": {
+          "both": 0,
+          "both_labels": 0,
+          "change": 1,
+          "collision": 2,
+          "direct_unmatched": 0,
+          "keep": 1,
+          "label_changed": 2,
+          "masked_preserve": 10,
+          "masked_repair": 10,
+          "optimal": 0,
+          "raw_preserve": 10,
+          "raw_repair": 10,
+          "reversal": 0,
+          "switch_from_A": 1,
+          "switch_from_B": 0,
+          "unmatched": 0
+        },
+        "project": "bottle",
+        "shown": 0,
+        "start": 0
+      },
+      {
+        "case": "R046",
+        "counts": {
+          "both": 0,
+          "both_labels": 0,
+          "change": 1,
+          "collision": 2,
+          "direct_unmatched": 0,
+          "keep": 1,
+          "label_changed": 2,
+          "masked_preserve": 10,
+          "masked_repair": 10,
+          "optimal": 0,
+          "raw_preserve": 10,
+          "raw_repair": 10,
+          "reversal": 0,
+          "switch_from_A": 1,
+          "switch_from_B": 0,
+          "unmatched": 0
+        },
+        "project": "scikit-optimize",
+        "shown": 1,
+        "start": 1
+      },
+      {
+        "case": "R016",
+        "counts": {
+          "both": 0,
+          "both_labels": 0,
+          "change": 1,
+          "collision": 2,
+          "direct_unmatched": 0,
+          "keep": 1,
+          "label_changed": 2,
+          "masked_preserve": 10,
+          "masked_repair": 10,
+          "optimal": 0,
+          "raw_preserve": 10,
+          "raw_repair": 10,
+          "reversal": 0,
+          "switch_from_A": 1,
+          "switch_from_B": 0,
+          "unmatched": 0
+        },
+        "project": "drf-spectacular",
+        "shown": 1,
+        "start": 0
+      },
+      {
+        "case": "R003",
+        "counts": {
+          "both": 0,
+          "both_labels": 0,
+          "change": 1,
+          "collision": 2,
+          "direct_unmatched": 0,
+          "keep": 1,
+          "label_changed": 2,
+          "masked_preserve": 10,
+          "masked_repair": 10,
+          "optimal": 0,
+          "raw_preserve": 10,
+          "raw_repair": 10,
+          "reversal": 0,
+          "switch_from_A": 1,
+          "switch_from_B": 0,
+          "unmatched": 0
+        },
+        "project": "arviz",
+        "shown": 1,
+        "start": 0
+      },
+      {
+        "case": "R019",
+        "counts": {
+          "both": 0,
+          "both_labels": 0,
+          "change": 1,
+          "collision": 2,
+          "direct_unmatched": 0,
+          "keep": 1,
+          "label_changed": 2,
+          "masked_preserve": 10,
+          "masked_repair": 10,
+          "optimal": 0,
+          "raw_preserve": 10,
+          "raw_repair": 10,
+          "reversal": 0,
+          "switch_from_A": 1,
+          "switch_from_B": 0,
+          "unmatched": 0
+        },
+        "project": "fastavro",
+        "shown": 1,
+        "start": 1
+      },
+      {
+        "case": "R052",
+        "counts": {
+          "both": 0,
+          "both_labels": 0,
+          "change": 1,
+          "collision": 2,
+          "direct_unmatched": 0,
+          "keep": 1,
+          "label_changed": 2,
+          "masked_preserve": 10,
+          "masked_repair": 10,
+          "optimal": 0,
+          "raw_preserve": 10,
+          "raw_repair": 10,
+          "reversal": 0,
+          "switch_from_A": 1,
+          "switch_from_B": 0,
+          "unmatched": 0
+        },
+        "project": "textual",
+        "shown": 0,
+        "start": 1
+      },
+      {
+        "case": "R006",
+        "counts": {
+          "both": 0,
+          "both_labels": 0,
+          "change": 1,
+          "collision": 2,
+          "direct_unmatched": 0,
+          "keep": 1,
+          "label_changed": 2,
+          "masked_preserve": 10,
+          "masked_repair": 10,
+          "optimal": 0,
+          "raw_preserve": 10,
+          "raw_repair": 10,
+          "reversal": 0,
+          "switch_from_A": 1,
+          "switch_from_B": 0,
+          "unmatched": 0
+        },
+        "project": "attrs",
+        "shown": 0,
+        "start": 0
+      },
+      {
+        "case": "R017",
+        "counts": {
+          "both": 0,
+          "both_labels": 0,
+          "change": 1,
+          "collision": 2,
+          "direct_unmatched": 0,
+          "keep": 1,
+          "label_changed": 2,
+          "masked_preserve": 10,
+          "masked_repair": 10,
+          "optimal": 0,
+          "raw_preserve": 10,
+          "raw_repair": 10,
+          "reversal": 0,
+          "switch_from_A": 1,
+          "switch_from_B": 0,
+          "unmatched": 0
+        },
+        "project": "faker",
+        "shown": 1,
+        "start": 1
+      },
+      {
+        "case": "R036",
+        "counts": {
+          "both": 0,
+          "both_labels": 0,
+          "change": 1,
+          "collision": 2,
+          "direct_unmatched": 0,
+          "keep": 1,
+          "label_changed": 2,
+          "masked_preserve": 10,
+          "masked_repair": 10,
+          "optimal": 0,
+          "raw_preserve": 10,
+          "raw_repair": 10,
+          "reversal": 0,
+          "switch_from_A": 1,
+          "switch_from_B": 0,
+          "unmatched": 0
+        },
+        "project": "pydantic",
+        "shown": 0,
+        "start": 0
+      },
+      {
+        "case": "R005",
+        "counts": {
+          "both": 0,
+          "both_labels": 0,
+          "change": 1,
+          "collision": 2,
+          "direct_unmatched": 0,
+          "keep": 1,
+          "label_changed": 2,
+          "masked_preserve": 10,
+          "masked_repair": 10,
+          "optimal": 0,
+          "raw_preserve": 10,
+          "raw_repair": 10,
+          "reversal": 0,
+          "switch_from_A": 1,
+          "switch_from_B": 0,
+          "unmatched": 0
+        },
+        "project": "asyncpg",
+        "shown": 0,
+        "start": 1
+      },
+      {
+        "case": "R015",
+        "counts": {
+          "both": 0,
+          "both_labels": 0,
+          "change": 1,
+          "collision": 2,
+          "direct_unmatched": 0,
+          "keep": 1,
+          "label_changed": 2,
+          "masked_preserve": 10,
+          "masked_repair": 10,
+          "optimal": 0,
+          "raw_preserve": 10,
+          "raw_repair": 10,
+          "reversal": 0,
+          "switch_from_A": 1,
+          "switch_from_B": 0,
+          "unmatched": 0
+        },
+        "project": "dramatiq",
+        "shown": 1,
+        "start": 0
+      },
+      {
+        "case": "R049",
+        "counts": {
+          "both": 0,
+          "both_labels": 0,
+          "change": 1,
+          "collision": 2,
+          "direct_unmatched": 0,
+          "keep": 1,
+          "label_changed": 2,
+          "masked_preserve": 10,
+          "masked_repair": 10,
+          "optimal": 0,
+          "raw_preserve": 10,
+          "raw_repair": 10,
+          "reversal": 0,
+          "switch_from_A": 1,
+          "switch_from_B": 0,
+          "unmatched": 0
+        },
+        "project": "simplejson",
+        "shown": 1,
+        "start": 1
+      },
+      {
+        "case": "R009",
+        "counts": {
+          "both": 0,
+          "both_labels": 0,
+          "change": 1,
+          "collision": 2,
+          "direct_unmatched": 0,
+          "keep": 1,
+          "label_changed": 2,
+          "masked_preserve": 10,
+          "masked_repair": 10,
+          "optimal": 0,
+          "raw_preserve": 10,
+          "raw_repair": 10,
+          "reversal": 0,
+          "switch_from_A": 1,
+          "switch_from_B": 0,
+          "unmatched": 0
+        },
+        "project": "click",
+        "shown": 0,
+        "start": 0
+      },
+      {
+        "case": "R054",
+        "counts": {
+          "both": 0,
+          "both_labels": 0,
+          "change": 1,
+          "collision": 2,
+          "direct_unmatched": 0,
+          "keep": 1,
+          "label_changed": 2,
+          "masked_preserve": 10,
+          "masked_repair": 10,
+          "optimal": 0,
+          "raw_preserve": 10,
+          "raw_repair": 10,
+          "reversal": 0,
+          "switch_from_A": 1,
+          "switch_from_B": 0,
+          "unmatched": 0
+        },
+        "project": "tqdm",
+        "shown": 0,
+        "start": 1
+      },
+      {
+        "case": "R035",
+        "counts": {
+          "both": 0,
+          "both_labels": 0,
+          "change": 1,
+          "collision": 2,
+          "direct_unmatched": 0,
+          "keep": 1,
+          "label_changed": 2,
+          "masked_preserve": 10,
+          "masked_repair": 10,
+          "optimal": 0,
+          "raw_preserve": 10,
+          "raw_repair": 10,
+          "reversal": 0,
+          "switch_from_A": 1,
+          "switch_from_B": 0,
+          "unmatched": 0
+        },
+        "project": "poetry",
+        "shown": 1,
+        "start": 0
+      },
+      {
+        "case": "R022",
+        "counts": {
+          "both": 0,
+          "both_labels": 0,
+          "change": 1,
+          "collision": 2,
+          "direct_unmatched": 0,
+          "keep": 1,
+          "label_changed": 2,
+          "masked_preserve": 10,
+          "masked_repair": 10,
+          "optimal": 0,
+          "raw_preserve": 10,
+          "raw_repair": 10,
+          "reversal": 0,
+          "switch_from_A": 1,
+          "switch_from_B": 0,
+          "unmatched": 0
+        },
+        "project": "jinja2",
+        "shown": 1,
+        "start": 1
+      },
+      {
+        "case": "R041",
+        "counts": {
+          "both": 0,
+          "both_labels": 0,
+          "change": 1,
+          "collision": 2,
+          "direct_unmatched": 0,
+          "keep": 1,
+          "label_changed": 2,
+          "masked_preserve": 10,
+          "masked_repair": 10,
+          "optimal": 0,
+          "raw_preserve": 10,
+          "raw_repair": 10,
+          "reversal": 0,
+          "switch_from_A": 1,
+          "switch_from_B": 0,
+          "unmatched": 0
+        },
+        "project": "quart",
+        "shown": 1,
+        "start": 0
+      },
+      {
+        "case": "R034",
+        "counts": {
+          "both": 0,
+          "both_labels": 0,
+          "change": 1,
+          "collision": 2,
+          "direct_unmatched": 0,
+          "keep": 1,
+          "label_changed": 2,
+          "masked_preserve": 10,
+          "masked_repair": 10,
+          "optimal": 0,
+          "raw_preserve": 10,
+          "raw_repair": 10,
+          "reversal": 0,
+          "switch_from_A": 1,
+          "switch_from_B": 0,
+          "unmatched": 0
+        },
+        "project": "pip",
+        "shown": 0,
+        "start": 0
+      },
+      {
+        "case": "R033",
+        "counts": {
+          "both": 0,
+          "both_labels": 0,
+          "change": 1,
+          "collision": 2,
+          "direct_unmatched": 0,
+          "keep": 1,
+          "label_changed": 2,
+          "masked_preserve": 10,
+          "masked_repair": 10,
+          "optimal": 0,
+          "raw_preserve": 10,
+          "raw_repair": 10,
+          "reversal": 0,
+          "switch_from_A": 1,
+          "switch_from_B": 0,
+          "unmatched": 0
+        },
+        "project": "pint",
+        "shown": 0,
+        "start": 1
+      },
+      {
+        "case": "R018",
+        "counts": {
+          "both": 0,
+          "both_labels": 0,
+          "change": 1,
+          "collision": 2,
+          "direct_unmatched": 0,
+          "keep": 1,
+          "label_changed": 2,
+          "masked_preserve": 10,
+          "masked_repair": 10,
+          "optimal": 0,
+          "raw_preserve": 10,
+          "raw_repair": 10,
+          "reversal": 0,
+          "switch_from_A": 1,
+          "switch_from_B": 0,
+          "unmatched": 0
+        },
+        "project": "falcon",
+        "shown": 1,
+        "start": 1
+      },
+      {
+        "case": "R032",
+        "counts": {
+          "both": 0,
+          "both_labels": 0,
+          "change": 1,
+          "collision": 2,
+          "direct_unmatched": 0,
+          "keep": 1,
+          "label_changed": 2,
+          "masked_preserve": 10,
+          "masked_repair": 10,
+          "optimal": 0,
+          "raw_preserve": 10,
+          "raw_repair": 10,
+          "reversal": 0,
+          "switch_from_A": 1,
+          "switch_from_B": 0,
+          "unmatched": 0
+        },
+        "project": "pika",
+        "shown": 1,
+        "start": 0
+      },
+      {
+        "case": "R008",
+        "counts": {
+          "both": 0,
+          "both_labels": 0,
+          "change": 1,
+          "collision": 2,
+          "direct_unmatched": 0,
+          "keep": 1,
+          "label_changed": 2,
+          "masked_preserve": 10,
+          "masked_repair": 10,
+          "optimal": 0,
+          "raw_preserve": 10,
+          "raw_repair": 10,
+          "reversal": 0,
+          "switch_from_A": 1,
+          "switch_from_B": 0,
+          "unmatched": 0
+        },
+        "project": "celery",
+        "shown": 0,
+        "start": 0
+      },
+      {
+        "case": "R023",
+        "counts": {
+          "both": 0,
+          "both_labels": 0,
+          "change": 1,
+          "collision": 2,
+          "direct_unmatched": 0,
+          "keep": 1,
+          "label_changed": 2,
+          "masked_preserve": 10,
+          "masked_repair": 10,
+          "optimal": 0,
+          "raw_preserve": 10,
+          "raw_repair": 10,
+          "reversal": 0,
+          "switch_from_A": 1,
+          "switch_from_B": 0,
+          "unmatched": 0
+        },
+        "project": "joblib",
+        "shown": 0,
+        "start": 1
+      }
+    ],
+    "uncertainty": {
+      "accuracy_gain": {
+        "estimate": 0.0,
+        "leave_one_out": [
+          0.0,
+          0.0
+        ],
+        "percentiles": [
+          0.0,
+          0.0
+        ]
+      },
+      "both": {
+        "estimate": 0.0,
+        "leave_one_out": [
+          0.0,
+          0.0
+        ],
+        "percentiles": [
+          0.0,
+          0.0
+        ]
+      },
+      "both_labels": {
+        "estimate": 0.0,
+        "leave_one_out": [
+          0.0,
+          0.0
+        ],
+        "percentiles": [
+          0.0,
+          0.0
+        ]
+      },
+      "change": {
+        "estimate": 50.0,
+        "leave_one_out": [
+          50.0,
+          50.0
+        ],
+        "percentiles": [
+          50.0,
+          50.0
+        ]
+      },
+      "collision": {
+        "estimate": 100.0,
+        "leave_one_out": [
+          100.0,
+          100.0
+        ],
+        "percentiles": [
+          100.0,
+          100.0
+        ]
+      },
+      "keep": {
+        "estimate": 50.0,
+        "leave_one_out": [
+          50.0,
+          50.0
+        ],
+        "percentiles": [
+          50.0,
+          50.0
+        ]
+      },
+      "p_gain": {
+        "estimate": 0.0,
+        "leave_one_out": [
+          0.0,
+          0.0
+        ],
+        "percentiles": [
+          0.0,
+          0.0
+        ]
+      },
+      "r_gain": {
+        "estimate": 0.0,
+        "leave_one_out": [
+          0.0,
+          0.0
+        ],
+        "percentiles": [
+          0.0,
+          0.0
+        ]
+      },
+      "reversal": {
+        "estimate": 0.0,
+        "leave_one_out": [
+          0.0,
+          0.0
+        ],
+        "percentiles": [
+          0.0,
+          0.0
+        ]
+      }
+    },
+    "usage": {
+      "input_tokens": 429720,
+      "output_tokens": 2400,
+      "responses": 600,
+      "seconds": 507.488,
+      "truncated": 0
+    }
+  },
+  "pickrelease_t": {
+    "counts": {
+      "both": 109,
+      "both_labels": 50,
+      "change": 111,
+      "collision": 11,
+      "decoder_ceiling": 229,
+      "direct_unmatched": 0,
+      "keep": 118,
+      "label_changed": 11,
+      "masked_preserve": 670,
+      "masked_repair": 530,
+      "optimal": 6,
+      "raw_preserve": 651,
+      "raw_repair": 541,
+      "reversal": 0,
+      "switch_from_A": 60,
+      "switch_from_B": 51,
+      "unmatched": 0
+    },
+    "directions": {
+      "new_to_old": {
+        "change": 54,
+        "keep": 59,
+        "n": 60
+      },
+      "old_to_new": {
+        "change": 57,
+        "keep": 59,
+        "n": 60
+      }
+    },
+    "explicit_gate": true,
+    "manifest": "0edcdef34593eac1aa2be9c7d06c432dcf81945adca5eca2f27662c18f168ba0",
+    "model": "qwen3:4b-instruct-2507-q4_K_M",
+    "projects": 60,
+    "rows": [
+      {
+        "case": "R014",
+        "counts": {
+          "both": 2,
+          "both_labels": 1,
+          "change": 2,
+          "collision": 0,
+          "direct_unmatched": 0,
+          "keep": 2,
+          "label_changed": 0,
+          "masked_preserve": 0,
+          "masked_repair": 20,
+          "optimal": 0,
+          "raw_preserve": 0,
+          "raw_repair": 20,
+          "reversal": 0,
+          "switch_from_A": 1,
+          "switch_from_B": 1,
+          "unmatched": 0
+        },
+        "project": "django-filter",
+        "shown": 1,
+        "start": 0
+      },
+      {
+        "case": "R044",
+        "counts": {
+          "both": 2,
+          "both_labels": 1,
+          "change": 2,
+          "collision": 0,
+          "direct_unmatched": 0,
+          "keep": 2,
+          "label_changed": 0,
+          "masked_preserve": 20,
+          "masked_repair": 0,
+          "optimal": 0,
+          "raw_preserve": 11,
+          "raw_repair": 1,
+          "reversal": 0,
+          "switch_from_A": 1,
+          "switch_from_B": 1,
+          "unmatched": 0
+        },
+        "project": "rq",
+        "shown": 0,
+        "start": 0
+      },
+      {
+        "case": "R039",
+        "counts": {
+          "both": 2,
+          "both_labels": 1,
+          "change": 2,
+          "collision": 0,
+          "direct_unmatched": 0,
+          "keep": 2,
+          "label_changed": 0,
+          "masked_preserve": 10,
+          "masked_repair": 10,
+          "optimal": 1,
+          "raw_preserve": 10,
+          "raw_repair": 10,
+          "reversal": 0,
+          "switch_from_A": 1,
+          "switch_from_B": 1,
+          "unmatched": 0
+        },
+        "project": "pytest",
+        "shown": 0,
+        "start": 1
+      },
+      {
+        "case": "R020",
+        "counts": {
+          "both": 1,
+          "both_labels": 0,
+          "change": 1,
+          "collision": 1,
+          "direct_unmatched": 0,
+          "keep": 2,
+          "label_changed": 1,
+          "masked_preserve": 20,
+          "masked_repair": 0,
+          "optimal": 0,
+          "raw_preserve": 20,
+          "raw_repair": 0,
+          "reversal": 0,
+          "switch_from_A": 1,
+          "switch_from_B": 0,
+          "unmatched": 0
+        },
+        "project": "flask",
+        "shown": 1,
+        "start": 1
+      },
+      {
+        "case": "R011",
+        "counts": {
+          "both": 1,
+          "both_labels": 0,
+          "change": 2,
+          "collision": 1,
+          "direct_unmatched": 0,
+          "keep": 1,
+          "label_changed": 1,
+          "masked_preserve": 0,
+          "masked_repair": 20,
+          "optimal": 0,
+          "raw_preserve": 0,
+          "raw_repair": 20,
+          "reversal": 0,
+          "switch_from_A": 1,
+          "switch_from_B": 1,
+          "unmatched": 0
+        },
+        "project": "datasets",
+        "shown": 1,
+        "start": 0
+      },
+      {
+        "case": "R001",
+        "counts": {
+          "both": 2,
+          "both_labels": 1,
+          "change": 2,
+          "collision": 0,
+          "direct_unmatched": 0,
+          "keep": 2,
+          "label_changed": 0,
+          "masked_preserve": 10,
+          "masked_repair": 10,
+          "optimal": 0,
+          "raw_preserve": 10,
+          "raw_repair": 10,
+          "reversal": 0,
+          "switch_from_A": 1,
+          "switch_from_B": 1,
+          "unmatched": 0
+        },
+        "project": "alembic",
+        "shown": 0,
+        "start": 1
+      },
+      {
+        "case": "R059",
+        "counts": {
+          "both": 1,
+          "both_labels": 0,
+          "change": 1,
+          "collision": 1,
+          "direct_unmatched": 0,
+          "keep": 2,
+          "label_changed": 1,
+          "masked_preserve": 20,
+          "masked_repair": 0,
+          "optimal": 1,
+          "raw_preserve": 19,
+          "raw_repair": 9,
+          "reversal": 0,
+          "switch_from_A": 1,
+          "switch_from_B": 0,
+          "unmatched": 0
+        },
+        "project": "werkzeug",
+        "shown": 1,
+        "start": 1
+      },
+      {
+        "case": "R040",
+        "counts": {
+          "both": 2,
+          "both_labels": 1,
+          "change": 2,
+          "collision": 0,
+          "direct_unmatched": 0,
+          "keep": 2,
+          "label_changed": 0,
+          "masked_preserve": 20,
+          "masked_repair": 0,
+          "optimal": 0,
+          "raw_preserve": 20,
+          "raw_repair": 0,
+          "reversal": 0,
+          "switch_from_A": 1,
+          "switch_from_B": 1,
+          "unmatched": 0
+        },
+        "project": "pyyaml",
+        "shown": 0,
+        "start": 0
+      },
+      {
+        "case": "R030",
+        "counts": {
+          "both": 2,
+          "both_labels": 1,
+          "change": 2,
+          "collision": 0,
+          "direct_unmatched": 0,
+          "keep": 2,
+          "label_changed": 0,
+          "masked_preserve": 20,
+          "masked_repair": 0,
+          "optimal": 0,
+          "raw_preserve": 20,
+          "raw_repair": 0,
+          "reversal": 0,
+          "switch_from_A": 1,
+          "switch_from_B": 1,
+          "unmatched": 0
+        },
+        "project": "openpyxl",
+        "shown": 1,
+        "start": 1
+      },
+      {
+        "case": "R028",
+        "counts": {
+          "both": 2,
+          "both_labels": 1,
+          "change": 2,
+          "collision": 0,
+          "direct_unmatched": 0,
+          "keep": 2,
+          "label_changed": 0,
+          "masked_preserve": 0,
+          "masked_repair": 20,
+          "optimal": 0,
+          "raw_preserve": 1,
+          "raw_repair": 11,
+          "reversal": 0,
+          "switch_from_A": 1,
+          "switch_from_B": 1,
+          "unmatched": 0
+        },
+        "project": "networkx",
+        "shown": 1,
+        "start": 0
+      },
+      {
+        "case": "R057",
+        "counts": {
+          "both": 2,
+          "both_labels": 1,
+          "change": 2,
+          "collision": 0,
+          "direct_unmatched": 0,
+          "keep": 2,
+          "label_changed": 0,
+          "masked_preserve": 0,
+          "masked_repair": 20,
+          "optimal": 0,
+          "raw_preserve": 1,
+          "raw_repair": 11,
+          "reversal": 0,
+          "switch_from_A": 1,
+          "switch_from_B": 1,
+          "unmatched": 0
+        },
+        "project": "websocket-client",
+        "shown": 0,
+        "start": 1
+      },
+      {
+        "case": "R004",
+        "counts": {
+          "both": 2,
+          "both_labels": 1,
+          "change": 2,
+          "collision": 0,
+          "direct_unmatched": 0,
+          "keep": 2,
+          "label_changed": 0,
+          "masked_preserve": 20,
+          "masked_repair": 0,
+          "optimal": 1,
+          "raw_preserve": 19,
+          "raw_repair": 9,
+          "reversal": 0,
+          "switch_from_A": 1,
+          "switch_from_B": 1,
+          "unmatched": 0
+        },
+        "project": "astroid",
+        "shown": 0,
+        "start": 0
+      },
+      {
+        "case": "R026",
+        "counts": {
+          "both": 1,
+          "both_labels": 0,
+          "change": 1,
+          "collision": 1,
+          "direct_unmatched": 0,
+          "keep": 2,
+          "label_changed": 1,
+          "masked_preserve": 10,
+          "masked_repair": 10,
+          "optimal": 0,
+          "raw_preserve": 10,
+          "raw_repair": 10,
+          "reversal": 0,
+          "switch_from_A": 1,
+          "switch_from_B": 0,
+          "unmatched": 0
+        },
+        "project": "mkdocs",
+        "shown": 0,
+        "start": 0
+      },
+      {
+        "case": "R024",
+        "counts": {
+          "both": 2,
+          "both_labels": 1,
+          "change": 2,
+          "collision": 0,
+          "direct_unmatched": 0,
+          "keep": 2,
+          "label_changed": 0,
+          "masked_preserve": 20,
+          "masked_repair": 0,
+          "optimal": 0,
+          "raw_preserve": 20,
+          "raw_repair": 0,
+          "reversal": 0,
+          "switch_from_A": 1,
+          "switch_from_B": 1,
+          "unmatched": 0
+        },
+        "project": "lightgbm",
+        "shown": 1,
+        "start": 1
+      },
+      {
+        "case": "R021",
+        "counts": {
+          "both": 2,
+          "both_labels": 1,
+          "change": 2,
+          "collision": 0,
+          "direct_unmatched": 0,
+          "keep": 2,
+          "label_changed": 0,
+          "masked_preserve": 10,
+          "masked_repair": 10,
+          "optimal": 0,
+          "raw_preserve": 10,
+          "raw_repair": 10,
+          "reversal": 0,
+          "switch_from_A": 1,
+          "switch_from_B": 1,
+          "unmatched": 0
+        },
+        "project": "imbalanced-learn",
+        "shown": 1,
+        "start": 0
+      },
+      {
+        "case": "R056",
+        "counts": {
+          "both": 2,
+          "both_labels": 1,
+          "change": 2,
+          "collision": 0,
+          "direct_unmatched": 0,
+          "keep": 2,
+          "label_changed": 0,
+          "masked_preserve": 0,
+          "masked_repair": 20,
+          "optimal": 0,
+          "raw_preserve": 0,
+          "raw_repair": 20,
+          "reversal": 0,
+          "switch_from_A": 1,
+          "switch_from_B": 1,
+          "unmatched": 0
+        },
+        "project": "urllib3",
+        "shown": 0,
+        "start": 1
+      },
+      {
+        "case": "R012",
+        "counts": {
+          "both": 2,
+          "both_labels": 1,
+          "change": 2,
+          "collision": 0,
+          "direct_unmatched": 0,
+          "keep": 2,
+          "label_changed": 0,
+          "masked_preserve": 0,
+          "masked_repair": 20,
+          "optimal": 0,
+          "raw_preserve": 0,
+          "raw_repair": 20,
+          "reversal": 0,
+          "switch_from_A": 1,
+          "switch_from_B": 1,
+          "unmatched": 0
+        },
+        "project": "dateparser",
+        "shown": 1,
+        "start": 0
+      },
+      {
+        "case": "R058",
+        "counts": {
+          "both": 2,
+          "both_labels": 1,
+          "change": 2,
+          "collision": 0,
+          "direct_unmatched": 0,
+          "keep": 2,
+          "label_changed": 0,
+          "masked_preserve": 20,
+          "masked_repair": 0,
+          "optimal": 0,
+          "raw_preserve": 20,
+          "raw_repair": 0,
+          "reversal": 0,
+          "switch_from_A": 1,
+          "switch_from_B": 1,
+          "unmatched": 0
+        },
+        "project": "websockets",
+        "shown": 0,
+        "start": 0
+      },
+      {
+        "case": "R043",
+        "counts": {
+          "both": 0,
+          "both_labels": 0,
+          "change": 1,
+          "collision": 2,
+          "direct_unmatched": 0,
+          "keep": 1,
+          "label_changed": 2,
+          "masked_preserve": 10,
+          "masked_repair": 10,
+          "optimal": 0,
+          "raw_preserve": 10,
+          "raw_repair": 10,
+          "reversal": 0,
+          "switch_from_A": 1,
+          "switch_from_B": 0,
+          "unmatched": 0
+        },
+        "project": "rich",
+        "shown": 0,
+        "start": 1
+      },
+      {
+        "case": "R047",
+        "counts": {
+          "both": 2,
+          "both_labels": 1,
+          "change": 2,
+          "collision": 0,
+          "direct_unmatched": 0,
+          "keep": 2,
+          "label_changed": 0,
+          "masked_preserve": 20,
+          "masked_repair": 0,
+          "optimal": 0,
+          "raw_preserve": 20,
+          "raw_repair": 0,
+          "reversal": 0,
+          "switch_from_A": 1,
+          "switch_from_B": 1,
+          "unmatched": 0
+        },
+        "project": "seaborn",
+        "shown": 1,
+        "start": 1
+      },
+      {
+        "case": "R013",
+        "counts": {
+          "both": 2,
+          "both_labels": 1,
+          "change": 2,
+          "collision": 0,
+          "direct_unmatched": 0,
+          "keep": 2,
+          "label_changed": 0,
+          "masked_preserve": 0,
+          "masked_repair": 20,
+          "optimal": 0,
+          "raw_preserve": 0,
+          "raw_repair": 20,
+          "reversal": 0,
+          "switch_from_A": 1,
+          "switch_from_B": 1,
+          "unmatched": 0
+        },
+        "project": "distributed",
+        "shown": 0,
+        "start": 1
+      },
+      {
+        "case": "R048",
+        "counts": {
+          "both": 2,
+          "both_labels": 1,
+          "change": 2,
+          "collision": 0,
+          "direct_unmatched": 0,
+          "keep": 2,
+          "label_changed": 0,
+          "masked_preserve": 20,
+          "masked_repair": 0,
+          "optimal": 0,
+          "raw_preserve": 20,
+          "raw_repair": 0,
+          "reversal": 0,
+          "switch_from_A": 1,
+          "switch_from_B": 1,
+          "unmatched": 0
+        },
+        "project": "setuptools",
+        "shown": 1,
+        "start": 1
+      },
+      {
+        "case": "R050",
+        "counts": {
+          "both": 2,
+          "both_labels": 1,
+          "change": 2,
+          "collision": 0,
+          "direct_unmatched": 0,
+          "keep": 2,
+          "label_changed": 0,
+          "masked_preserve": 10,
+          "masked_repair": 10,
+          "optimal": 0,
+          "raw_preserve": 10,
+          "raw_repair": 10,
+          "reversal": 0,
+          "switch_from_A": 1,
+          "switch_from_B": 1,
+          "unmatched": 0
+        },
+        "project": "spacy",
+        "shown": 1,
+        "start": 0
+      },
+      {
+        "case": "R038",
+        "counts": {
+          "both": 2,
+          "both_labels": 1,
+          "change": 2,
+          "collision": 0,
+          "direct_unmatched": 0,
+          "keep": 2,
+          "label_changed": 0,
+          "masked_preserve": 20,
+          "masked_repair": 0,
+          "optimal": 0,
+          "raw_preserve": 20,
+          "raw_repair": 0,
+          "reversal": 0,
+          "switch_from_A": 1,
+          "switch_from_B": 1,
+          "unmatched": 0
+        },
+        "project": "pymysql",
+        "shown": 0,
+        "start": 0
+      },
+      {
+        "case": "R042",
+        "counts": {
+          "both": 2,
+          "both_labels": 1,
+          "change": 2,
+          "collision": 0,
+          "direct_unmatched": 0,
+          "keep": 2,
+          "label_changed": 0,
+          "masked_preserve": 10,
+          "masked_repair": 10,
+          "optimal": 0,
+          "raw_preserve": 1,
+          "raw_repair": 11,
+          "reversal": 0,
+          "switch_from_A": 1,
+          "switch_from_B": 1,
+          "unmatched": 0
+        },
+        "project": "questionary",
+        "shown": 0,
+        "start": 1
+      },
+      {
+        "case": "R060",
+        "counts": {
+          "both": 2,
+          "both_labels": 1,
+          "change": 2,
+          "collision": 0,
+          "direct_unmatched": 0,
+          "keep": 2,
+          "label_changed": 0,
+          "masked_preserve": 10,
+          "masked_repair": 10,
+          "optimal": 0,
+          "raw_preserve": 10,
+          "raw_repair": 10,
+          "reversal": 0,
+          "switch_from_A": 1,
+          "switch_from_B": 1,
+          "unmatched": 0
+        },
+        "project": "xarray",
+        "shown": 1,
+        "start": 0
+      },
+      {
+        "case": "R002",
+        "counts": {
+          "both": 2,
+          "both_labels": 1,
+          "change": 2,
+          "collision": 0,
+          "direct_unmatched": 0,
+          "keep": 2,
+          "label_changed": 0,
+          "masked_preserve": 10,
+          "masked_repair": 10,
+          "optimal": 0,
+          "raw_preserve": 10,
+          "raw_repair": 10,
+          "reversal": 0,
+          "switch_from_A": 1,
+          "switch_from_B": 1,
+          "unmatched": 0
+        },
+        "project": "altair",
+        "shown": 1,
+        "start": 1
+      },
+      {
+        "case": "R045",
+        "counts": {
+          "both": 2,
+          "both_labels": 1,
+          "change": 2,
+          "collision": 0,
+          "direct_unmatched": 0,
+          "keep": 2,
+          "label_changed": 0,
+          "masked_preserve": 10,
+          "masked_repair": 10,
+          "optimal": 1,
+          "raw_preserve": 19,
+          "raw_repair": 9,
+          "reversal": 0,
+          "switch_from_A": 1,
+          "switch_from_B": 1,
+          "unmatched": 0
+        },
+        "project": "sanic",
+        "shown": 0,
+        "start": 0
+      },
+      {
+        "case": "R051",
+        "counts": {
+          "both": 2,
+          "both_labels": 1,
+          "change": 2,
+          "collision": 0,
+          "direct_unmatched": 0,
+          "keep": 2,
+          "label_changed": 0,
+          "masked_preserve": 0,
+          "masked_repair": 20,
+          "optimal": 0,
+          "raw_preserve": 0,
+          "raw_repair": 20,
+          "reversal": 0,
+          "switch_from_A": 1,
+          "switch_from_B": 1,
+          "unmatched": 0
+        },
+        "project": "starlette",
+        "shown": 1,
+        "start": 0
+      },
+      {
+        "case": "R037",
+        "counts": {
+          "both": 2,
+          "both_labels": 1,
+          "change": 2,
+          "collision": 0,
+          "direct_unmatched": 0,
+          "keep": 2,
+          "label_changed": 0,
+          "masked_preserve": 10,
+          "masked_repair": 10,
+          "optimal": 0,
+          "raw_preserve": 10,
+          "raw_repair": 10,
+          "reversal": 0,
+          "switch_from_A": 1,
+          "switch_from_B": 1,
+          "unmatched": 0
+        },
+        "project": "pymongo",
+        "shown": 0,
+        "start": 0
+      },
+      {
+        "case": "R025",
+        "counts": {
+          "both": 2,
+          "both_labels": 1,
+          "change": 2,
+          "collision": 0,
+          "direct_unmatched": 0,
+          "keep": 2,
+          "label_changed": 0,
+          "masked_preserve": 20,
+          "masked_repair": 0,
+          "optimal": 0,
+          "raw_preserve": 20,
+          "raw_repair": 0,
+          "reversal": 0,
+          "switch_from_A": 1,
+          "switch_from_B": 1,
+          "unmatched": 0
+        },
+        "project": "marshmallow",
+        "shown": 1,
+        "start": 1
+      },
+      {
+        "case": "R053",
+        "counts": {
+          "both": 2,
+          "both_labels": 1,
+          "change": 2,
+          "collision": 0,
+          "direct_unmatched": 0,
+          "keep": 2,
+          "label_changed": 0,
+          "masked_preserve": 10,
+          "masked_repair": 10,
+          "optimal": 0,
+          "raw_preserve": 10,
+          "raw_repair": 10,
+          "reversal": 0,
+          "switch_from_A": 1,
+          "switch_from_B": 1,
+          "unmatched": 0
+        },
+        "project": "tornado",
+        "shown": 0,
+        "start": 1
+      },
+      {
+        "case": "R029",
+        "counts": {
+          "both": 1,
+          "both_labels": 0,
+          "change": 1,
+          "collision": 1,
+          "direct_unmatched": 0,
+          "keep": 2,
+          "label_changed": 1,
+          "masked_preserve": 20,
+          "masked_repair": 0,
+          "optimal": 0,
+          "raw_preserve": 10,
+          "raw_repair": 10,
+          "reversal": 0,
+          "switch_from_A": 1,
+          "switch_from_B": 0,
+          "unmatched": 0
+        },
+        "project": "nltk",
+        "shown": 0,
+        "start": 0
+      },
+      {
+        "case": "R010",
+        "counts": {
+          "both": 2,
+          "both_labels": 1,
+          "change": 2,
+          "collision": 0,
+          "direct_unmatched": 0,
+          "keep": 2,
+          "label_changed": 0,
+          "masked_preserve": 10,
+          "masked_repair": 10,
+          "optimal": 0,
+          "raw_preserve": 10,
+          "raw_repair": 10,
+          "reversal": 0,
+          "switch_from_A": 1,
+          "switch_from_B": 1,
+          "unmatched": 0
+        },
+        "project": "cmd2",
+        "shown": 1,
+        "start": 0
+      },
+      {
+        "case": "R031",
+        "counts": {
+          "both": 1,
+          "both_labels": 0,
+          "change": 1,
+          "collision": 1,
+          "direct_unmatched": 0,
+          "keep": 2,
+          "label_changed": 1,
+          "masked_preserve": 10,
+          "masked_repair": 10,
+          "optimal": 0,
+          "raw_preserve": 10,
+          "raw_repair": 10,
+          "reversal": 0,
+          "switch_from_A": 1,
+          "switch_from_B": 0,
+          "unmatched": 0
+        },
+        "project": "peewee",
+        "shown": 1,
+        "start": 1
+      },
+      {
+        "case": "R027",
+        "counts": {
+          "both": 2,
+          "both_labels": 1,
+          "change": 2,
+          "collision": 0,
+          "direct_unmatched": 0,
+          "keep": 2,
+          "label_changed": 0,
+          "masked_preserve": 10,
+          "masked_repair": 10,
+          "optimal": 0,
+          "raw_preserve": 10,
+          "raw_repair": 10,
+          "reversal": 0,
+          "switch_from_A": 1,
+          "switch_from_B": 1,
+          "unmatched": 0
+        },
+        "project": "msgpack",
+        "shown": 0,
+        "start": 1
+      },
+      {
+        "case": "R055",
+        "counts": {
+          "both": 2,
+          "both_labels": 1,
+          "change": 2,
+          "collision": 0,
+          "direct_unmatched": 0,
+          "keep": 2,
+          "label_changed": 0,
+          "masked_preserve": 10,
+          "masked_repair": 10,
+          "optimal": 0,
+          "raw_preserve": 10,
+          "raw_repair": 10,
+          "reversal": 0,
+          "switch_from_A": 1,
+          "switch_from_B": 1,
+          "unmatched": 0
+        },
+        "project": "typer",
+        "shown": 0,
+        "start": 1
+      },
+      {
+        "case": "R007",
+        "counts": {
+          "both": 2,
+          "both_labels": 1,
+          "change": 2,
+          "collision": 0,
+          "direct_unmatched": 0,
+          "keep": 2,
+          "label_changed": 0,
+          "masked_preserve": 20,
+          "masked_repair": 0,
+          "optimal": 0,
+          "raw_preserve": 10,
+          "raw_repair": 10,
+          "reversal": 0,
+          "switch_from_A": 1,
+          "switch_from_B": 1,
+          "unmatched": 0
+        },
+        "project": "bottle",
+        "shown": 0,
+        "start": 0
+      },
+      {
+        "case": "R046",
+        "counts": {
+          "both": 2,
+          "both_labels": 1,
+          "change": 2,
+          "collision": 0,
+          "direct_unmatched": 0,
+          "keep": 2,
+          "label_changed": 0,
+          "masked_preserve": 10,
+          "masked_repair": 10,
+          "optimal": 0,
+          "raw_preserve": 10,
+          "raw_repair": 10,
+          "reversal": 0,
+          "switch_from_A": 1,
+          "switch_from_B": 1,
+          "unmatched": 0
+        },
+        "project": "scikit-optimize",
+        "shown": 1,
+        "start": 1
+      },
+      {
+        "case": "R016",
+        "counts": {
+          "both": 2,
+          "both_labels": 1,
+          "change": 2,
+          "collision": 0,
+          "direct_unmatched": 0,
+          "keep": 2,
+          "label_changed": 0,
+          "masked_preserve": 0,
+          "masked_repair": 20,
+          "optimal": 0,
+          "raw_preserve": 0,
+          "raw_repair": 20,
+          "reversal": 0,
+          "switch_from_A": 1,
+          "switch_from_B": 1,
+          "unmatched": 0
+        },
+        "project": "drf-spectacular",
+        "shown": 1,
+        "start": 0
+      },
+      {
+        "case": "R003",
+        "counts": {
+          "both": 2,
+          "both_labels": 1,
+          "change": 2,
+          "collision": 0,
+          "direct_unmatched": 0,
+          "keep": 2,
+          "label_changed": 0,
+          "masked_preserve": 10,
+          "masked_repair": 10,
+          "optimal": 0,
+          "raw_preserve": 10,
+          "raw_repair": 10,
+          "reversal": 0,
+          "switch_from_A": 1,
+          "switch_from_B": 1,
+          "unmatched": 0
+        },
+        "project": "arviz",
+        "shown": 1,
+        "start": 0
+      },
+      {
+        "case": "R019",
+        "counts": {
+          "both": 2,
+          "both_labels": 1,
+          "change": 2,
+          "collision": 0,
+          "direct_unmatched": 0,
+          "keep": 2,
+          "label_changed": 0,
+          "masked_preserve": 20,
+          "masked_repair": 0,
+          "optimal": 0,
+          "raw_preserve": 20,
+          "raw_repair": 0,
+          "reversal": 0,
+          "switch_from_A": 1,
+          "switch_from_B": 1,
+          "unmatched": 0
+        },
+        "project": "fastavro",
+        "shown": 1,
+        "start": 1
+      },
+      {
+        "case": "R052",
+        "counts": {
+          "both": 2,
+          "both_labels": 1,
+          "change": 2,
+          "collision": 0,
+          "direct_unmatched": 0,
+          "keep": 2,
+          "label_changed": 0,
+          "masked_preserve": 0,
+          "masked_repair": 20,
+          "optimal": 0,
+          "raw_preserve": 0,
+          "raw_repair": 20,
+          "reversal": 0,
+          "switch_from_A": 1,
+          "switch_from_B": 1,
+          "unmatched": 0
+        },
+        "project": "textual",
+        "shown": 0,
+        "start": 1
+      },
+      {
+        "case": "R006",
+        "counts": {
+          "both": 2,
+          "both_labels": 1,
+          "change": 2,
+          "collision": 0,
+          "direct_unmatched": 0,
+          "keep": 2,
+          "label_changed": 0,
+          "masked_preserve": 20,
+          "masked_repair": 0,
+          "optimal": 0,
+          "raw_preserve": 20,
+          "raw_repair": 0,
+          "reversal": 0,
+          "switch_from_A": 1,
+          "switch_from_B": 1,
+          "unmatched": 0
+        },
+        "project": "attrs",
+        "shown": 0,
+        "start": 0
+      },
+      {
+        "case": "R017",
+        "counts": {
+          "both": 2,
+          "both_labels": 1,
+          "change": 2,
+          "collision": 0,
+          "direct_unmatched": 0,
+          "keep": 2,
+          "label_changed": 0,
+          "masked_preserve": 20,
+          "masked_repair": 0,
+          "optimal": 0,
+          "raw_preserve": 20,
+          "raw_repair": 0,
+          "reversal": 0,
+          "switch_from_A": 1,
+          "switch_from_B": 1,
+          "unmatched": 0
+        },
+        "project": "faker",
+        "shown": 1,
+        "start": 1
+      },
+      {
+        "case": "R036",
+        "counts": {
+          "both": 2,
+          "both_labels": 1,
+          "change": 2,
+          "collision": 0,
+          "direct_unmatched": 0,
+          "keep": 2,
+          "label_changed": 0,
+          "masked_preserve": 10,
+          "masked_repair": 10,
+          "optimal": 0,
+          "raw_preserve": 20,
+          "raw_repair": 0,
+          "reversal": 0,
+          "switch_from_A": 1,
+          "switch_from_B": 1,
+          "unmatched": 0
+        },
+        "project": "pydantic",
+        "shown": 0,
+        "start": 0
+      },
+      {
+        "case": "R005",
+        "counts": {
+          "both": 2,
+          "both_labels": 1,
+          "change": 2,
+          "collision": 0,
+          "direct_unmatched": 0,
+          "keep": 2,
+          "label_changed": 0,
+          "masked_preserve": 0,
+          "masked_repair": 20,
+          "optimal": 1,
+          "raw_preserve": 9,
+          "raw_repair": 19,
+          "reversal": 0,
+          "switch_from_A": 1,
+          "switch_from_B": 1,
+          "unmatched": 0
+        },
+        "project": "asyncpg",
+        "shown": 0,
+        "start": 1
+      },
+      {
+        "case": "R015",
+        "counts": {
+          "both": 2,
+          "both_labels": 1,
+          "change": 2,
+          "collision": 0,
+          "direct_unmatched": 0,
+          "keep": 2,
+          "label_changed": 0,
+          "masked_preserve": 0,
+          "masked_repair": 20,
+          "optimal": 0,
+          "raw_preserve": 0,
+          "raw_repair": 20,
+          "reversal": 0,
+          "switch_from_A": 1,
+          "switch_from_B": 1,
+          "unmatched": 0
+        },
+        "project": "dramatiq",
+        "shown": 1,
+        "start": 0
+      },
+      {
+        "case": "R049",
+        "counts": {
+          "both": 1,
+          "both_labels": 0,
+          "change": 1,
+          "collision": 1,
+          "direct_unmatched": 0,
+          "keep": 2,
+          "label_changed": 1,
+          "masked_preserve": 20,
+          "masked_repair": 0,
+          "optimal": 0,
+          "raw_preserve": 20,
+          "raw_repair": 0,
+          "reversal": 0,
+          "switch_from_A": 1,
+          "switch_from_B": 0,
+          "unmatched": 0
+        },
+        "project": "simplejson",
+        "shown": 1,
+        "start": 1
+      },
+      {
+        "case": "R009",
+        "counts": {
+          "both": 2,
+          "both_labels": 1,
+          "change": 2,
+          "collision": 0,
+          "direct_unmatched": 0,
+          "keep": 2,
+          "label_changed": 0,
+          "masked_preserve": 20,
+          "masked_repair": 0,
+          "optimal": 0,
+          "raw_preserve": 20,
+          "raw_repair": 0,
+          "reversal": 0,
+          "switch_from_A": 1,
+          "switch_from_B": 1,
+          "unmatched": 0
+        },
+        "project": "click",
+        "shown": 0,
+        "start": 0
+      },
+      {
+        "case": "R054",
+        "counts": {
+          "both": 2,
+          "both_labels": 1,
+          "change": 2,
+          "collision": 0,
+          "direct_unmatched": 0,
+          "keep": 2,
+          "label_changed": 0,
+          "masked_preserve": 0,
+          "masked_repair": 20,
+          "optimal": 0,
+          "raw_preserve": 0,
+          "raw_repair": 20,
+          "reversal": 0,
+          "switch_from_A": 1,
+          "switch_from_B": 1,
+          "unmatched": 0
+        },
+        "project": "tqdm",
+        "shown": 0,
+        "start": 1
+      },
+      {
+        "case": "R035",
+        "counts": {
+          "both": 2,
+          "both_labels": 1,
+          "change": 2,
+          "collision": 0,
+          "direct_unmatched": 0,
+          "keep": 2,
+          "label_changed": 0,
+          "masked_preserve": 10,
+          "masked_repair": 10,
+          "optimal": 0,
+          "raw_preserve": 1,
+          "raw_repair": 11,
+          "reversal": 0,
+          "switch_from_A": 1,
+          "switch_from_B": 1,
+          "unmatched": 0
+        },
+        "project": "poetry",
+        "shown": 1,
+        "start": 0
+      },
+      {
+        "case": "R022",
+        "counts": {
+          "both": 2,
+          "both_labels": 1,
+          "change": 2,
+          "collision": 0,
+          "direct_unmatched": 0,
+          "keep": 2,
+          "label_changed": 0,
+          "masked_preserve": 10,
+          "masked_repair": 10,
+          "optimal": 0,
+          "raw_preserve": 10,
+          "raw_repair": 10,
+          "reversal": 0,
+          "switch_from_A": 1,
+          "switch_from_B": 1,
+          "unmatched": 0
+        },
+        "project": "jinja2",
+        "shown": 1,
+        "start": 1
+      },
+      {
+        "case": "R041",
+        "counts": {
+          "both": 2,
+          "both_labels": 1,
+          "change": 2,
+          "collision": 0,
+          "direct_unmatched": 0,
+          "keep": 2,
+          "label_changed": 0,
+          "masked_preserve": 10,
+          "masked_repair": 10,
+          "optimal": 0,
+          "raw_preserve": 10,
+          "raw_repair": 10,
+          "reversal": 0,
+          "switch_from_A": 1,
+          "switch_from_B": 1,
+          "unmatched": 0
+        },
+        "project": "quart",
+        "shown": 1,
+        "start": 0
+      },
+      {
+        "case": "R034",
+        "counts": {
+          "both": 2,
+          "both_labels": 1,
+          "change": 2,
+          "collision": 0,
+          "direct_unmatched": 0,
+          "keep": 2,
+          "label_changed": 0,
+          "masked_preserve": 20,
+          "masked_repair": 0,
+          "optimal": 0,
+          "raw_preserve": 20,
+          "raw_repair": 0,
+          "reversal": 0,
+          "switch_from_A": 1,
+          "switch_from_B": 1,
+          "unmatched": 0
+        },
+        "project": "pip",
+        "shown": 0,
+        "start": 0
+      },
+      {
+        "case": "R033",
+        "counts": {
+          "both": 2,
+          "both_labels": 1,
+          "change": 2,
+          "collision": 0,
+          "direct_unmatched": 0,
+          "keep": 2,
+          "label_changed": 0,
+          "masked_preserve": 0,
+          "masked_repair": 20,
+          "optimal": 0,
+          "raw_preserve": 0,
+          "raw_repair": 20,
+          "reversal": 0,
+          "switch_from_A": 1,
+          "switch_from_B": 1,
+          "unmatched": 0
+        },
+        "project": "pint",
+        "shown": 0,
+        "start": 1
+      },
+      {
+        "case": "R018",
+        "counts": {
+          "both": 1,
+          "both_labels": 0,
+          "change": 1,
+          "collision": 1,
+          "direct_unmatched": 0,
+          "keep": 2,
+          "label_changed": 1,
+          "masked_preserve": 20,
+          "masked_repair": 0,
+          "optimal": 0,
+          "raw_preserve": 20,
+          "raw_repair": 0,
+          "reversal": 0,
+          "switch_from_A": 1,
+          "switch_from_B": 0,
+          "unmatched": 0
+        },
+        "project": "falcon",
+        "shown": 1,
+        "start": 1
+      },
+      {
+        "case": "R032",
+        "counts": {
+          "both": 2,
+          "both_labels": 1,
+          "change": 2,
+          "collision": 0,
+          "direct_unmatched": 0,
+          "keep": 2,
+          "label_changed": 0,
+          "masked_preserve": 10,
+          "masked_repair": 10,
+          "optimal": 0,
+          "raw_preserve": 1,
+          "raw_repair": 11,
+          "reversal": 0,
+          "switch_from_A": 1,
+          "switch_from_B": 1,
+          "unmatched": 0
+        },
+        "project": "pika",
+        "shown": 1,
+        "start": 0
+      },
+      {
+        "case": "R008",
+        "counts": {
+          "both": 1,
+          "both_labels": 0,
+          "change": 1,
+          "collision": 1,
+          "direct_unmatched": 0,
+          "keep": 2,
+          "label_changed": 1,
+          "masked_preserve": 20,
+          "masked_repair": 0,
+          "optimal": 1,
+          "raw_preserve": 19,
+          "raw_repair": 9,
+          "reversal": 0,
+          "switch_from_A": 1,
+          "switch_from_B": 0,
+          "unmatched": 0
+        },
+        "project": "celery",
+        "shown": 0,
+        "start": 0
+      },
+      {
+        "case": "R023",
+        "counts": {
+          "both": 2,
+          "both_labels": 1,
+          "change": 2,
+          "collision": 0,
+          "direct_unmatched": 0,
+          "keep": 2,
+          "label_changed": 0,
+          "masked_preserve": 0,
+          "masked_repair": 20,
+          "optimal": 0,
+          "raw_preserve": 10,
+          "raw_repair": 10,
+          "reversal": 0,
+          "switch_from_A": 1,
+          "switch_from_B": 1,
+          "unmatched": 0
+        },
+        "project": "joblib",
+        "shown": 0,
+        "start": 1
+      }
+    ],
+    "uncertainty": {
+      "accuracy_gain": {
+        "estimate": -0.3333,
+        "leave_one_out": [
+          -0.678,
+          0.0
+        ],
+        "percentiles": [
+          -2.3333,
+          2.0
+        ]
+      },
+      "both": {
+        "estimate": 90.8333,
+        "leave_one_out": [
+          90.678,
+          92.3729
+        ],
+        "percentiles": [
+          85.0,
+          95.8333
+        ]
+      },
+      "both_labels": {
+        "estimate": 83.3333,
+        "leave_one_out": [
+          83.0508,
+          84.7458
+        ],
+        "percentiles": [
+          73.3333,
+          91.6667
+        ]
+      },
+      "change": {
+        "estimate": 92.5,
+        "leave_one_out": [
+          92.3729,
+          93.2203
+        ],
+        "percentiles": [
+          87.5,
+          96.6667
+        ]
+      },
+      "collision": {
+        "estimate": 9.1667,
+        "leave_one_out": [
+          7.6271,
+          9.322
+        ],
+        "percentiles": [
+          4.1667,
+          15.0
+        ]
+      },
+      "keep": {
+        "estimate": 98.3333,
+        "leave_one_out": [
+          98.3051,
+          99.1525
+        ],
+        "percentiles": [
+          95.8333,
+          100.0
+        ]
+      },
+      "p_gain": {
+        "estimate": -1.5833,
+        "leave_one_out": [
+          -2.4576,
+          -0.7627
+        ],
+        "percentiles": [
+          -6.5,
+          3.1667
+        ]
+      },
+      "r_gain": {
+        "estimate": 0.9167,
+        "leave_one_out": [
+          0.0847,
+          1.7797
+        ],
+        "percentiles": [
+          -3.6667,
+          5.5833
+        ]
+      },
+      "reversal": {
+        "estimate": 0.0,
+        "leave_one_out": [
+          0.0,
+          0.0
+        ],
+        "percentiles": [
+          0.0,
+          0.0
+        ]
+      }
+    },
+    "usage": {
+      "input_tokens": 100602,
+      "output_tokens": 2430,
+      "responses": 600,
+      "seconds": 526.798,
+      "truncated": 0
+    }
+  },
+  "release_m": {
+    "counts": {
+      "both": 0,
+      "both_labels": 0,
+      "change": 0,
+      "collision": 67,
+      "decoder_ceiling": 173,
+      "direct_unmatched": 240,
+      "keep": 0,
+      "label_changed": 0,
+      "masked_preserve": 0,
+      "masked_repair": 0,
+      "optimal": 0,
+      "raw_preserve": 0,
+      "raw_repair": 0,
+      "reversal": 0,
+      "switch_from_A": 0,
+      "switch_from_B": 0,
+      "unmatched": 600
+    },
+    "directions": {
+      "new_to_old": {
+        "change": 0,
+        "keep": 0,
+        "n": 60
+      },
+      "old_to_new": {
+        "change": 0,
+        "keep": 0,
+        "n": 60
+      }
+    },
+    "explicit_gate": false,
+    "manifest": "f04aa1c738f64e13c625b82ae92504fc0260fa6723b509ed1ece0fa188179b1d",
+    "model": "ministral-3:3b",
+    "projects": 60,
+    "rows": [
+      {
+        "case": "R014",
+        "counts": {
+          "both": 0,
+          "both_labels": 0,
+          "change": 0,
+          "collision": 0,
+          "direct_unmatched": 4,
+          "keep": 0,
+          "label_changed": 0,
+          "masked_preserve": 0,
+          "masked_repair": 0,
+          "optimal": 0,
+          "raw_preserve": 0,
+          "raw_repair": 0,
+          "reversal": 0,
+          "switch_from_A": 0,
+          "switch_from_B": 0,
+          "unmatched": 10
+        },
+        "project": "django-filter",
+        "shown": 1,
+        "start": 0
+      },
+      {
+        "case": "R044",
+        "counts": {
+          "both": 0,
+          "both_labels": 0,
+          "change": 0,
+          "collision": 2,
+          "direct_unmatched": 4,
+          "keep": 0,
+          "label_changed": 0,
+          "masked_preserve": 0,
+          "masked_repair": 0,
+          "optimal": 0,
+          "raw_preserve": 0,
+          "raw_repair": 0,
+          "reversal": 0,
+          "switch_from_A": 0,
+          "switch_from_B": 0,
+          "unmatched": 10
+        },
+        "project": "rq",
+        "shown": 0,
+        "start": 0
+      },
+      {
+        "case": "R039",
+        "counts": {
+          "both": 0,
+          "both_labels": 0,
+          "change": 0,
+          "collision": 0,
+          "direct_unmatched": 4,
+          "keep": 0,
+          "label_changed": 0,
+          "masked_preserve": 0,
+          "masked_repair": 0,
+          "optimal": 0,
+          "raw_preserve": 0,
+          "raw_repair": 0,
+          "reversal": 0,
+          "switch_from_A": 0,
+          "switch_from_B": 0,
+          "unmatched": 10
+        },
+        "project": "pytest",
+        "shown": 0,
+        "start": 1
+      },
+      {
+        "case": "R020",
+        "counts": {
+          "both": 0,
+          "both_labels": 0,
+          "change": 0,
+          "collision": 2,
+          "direct_unmatched": 4,
+          "keep": 0,
+          "label_changed": 0,
+          "masked_preserve": 0,
+          "masked_repair": 0,
+          "optimal": 0,
+          "raw_preserve": 0,
+          "raw_repair": 0,
+          "reversal": 0,
+          "switch_from_A": 0,
+          "switch_from_B": 0,
+          "unmatched": 10
+        },
+        "project": "flask",
+        "shown": 1,
+        "start": 1
+      },
+      {
+        "case": "R011",
+        "counts": {
+          "both": 0,
+          "both_labels": 0,
+          "change": 0,
+          "collision": 0,
+          "direct_unmatched": 4,
+          "keep": 0,
+          "label_changed": 0,
+          "masked_preserve": 0,
+          "masked_repair": 0,
+          "optimal": 0,
+          "raw_preserve": 0,
+          "raw_repair": 0,
+          "reversal": 0,
+          "switch_from_A": 0,
+          "switch_from_B": 0,
+          "unmatched": 10
+        },
+        "project": "datasets",
+        "shown": 1,
+        "start": 0
+      },
+      {
+        "case": "R001",
+        "counts": {
+          "both": 0,
+          "both_labels": 0,
+          "change": 0,
+          "collision": 0,
+          "direct_unmatched": 4,
+          "keep": 0,
+          "label_changed": 0,
+          "masked_preserve": 0,
+          "masked_repair": 0,
+          "optimal": 0,
+          "raw_preserve": 0,
+          "raw_repair": 0,
+          "reversal": 0,
+          "switch_from_A": 0,
+          "switch_from_B": 0,
+          "unmatched": 10
+        },
+        "project": "alembic",
+        "shown": 0,
+        "start": 1
+      },
+      {
+        "case": "R059",
+        "counts": {
+          "both": 0,
+          "both_labels": 0,
+          "change": 0,
+          "collision": 2,
+          "direct_unmatched": 4,
+          "keep": 0,
+          "label_changed": 0,
+          "masked_preserve": 0,
+          "masked_repair": 0,
+          "optimal": 0,
+          "raw_preserve": 0,
+          "raw_repair": 0,
+          "reversal": 0,
+          "switch_from_A": 0,
+          "switch_from_B": 0,
+          "unmatched": 10
+        },
+        "project": "werkzeug",
+        "shown": 1,
+        "start": 1
+      },
+      {
+        "case": "R040",
+        "counts": {
+          "both": 0,
+          "both_labels": 0,
+          "change": 0,
+          "collision": 2,
+          "direct_unmatched": 4,
+          "keep": 0,
+          "label_changed": 0,
+          "masked_preserve": 0,
+          "masked_repair": 0,
+          "optimal": 0,
+          "raw_preserve": 0,
+          "raw_repair": 0,
+          "reversal": 0,
+          "switch_from_A": 0,
+          "switch_from_B": 0,
+          "unmatched": 10
+        },
+        "project": "pyyaml",
+        "shown": 0,
+        "start": 0
+      },
+      {
+        "case": "R030",
+        "counts": {
+          "both": 0,
+          "both_labels": 0,
+          "change": 0,
+          "collision": 1,
+          "direct_unmatched": 4,
+          "keep": 0,
+          "label_changed": 0,
+          "masked_preserve": 0,
+          "masked_repair": 0,
+          "optimal": 0,
+          "raw_preserve": 0,
+          "raw_repair": 0,
+          "reversal": 0,
+          "switch_from_A": 0,
+          "switch_from_B": 0,
+          "unmatched": 10
+        },
+        "project": "openpyxl",
+        "shown": 1,
+        "start": 1
+      },
+      {
+        "case": "R028",
+        "counts": {
+          "both": 0,
+          "both_labels": 0,
+          "change": 0,
+          "collision": 2,
+          "direct_unmatched": 4,
+          "keep": 0,
+          "label_changed": 0,
+          "masked_preserve": 0,
+          "masked_repair": 0,
+          "optimal": 0,
+          "raw_preserve": 0,
+          "raw_repair": 0,
+          "reversal": 0,
+          "switch_from_A": 0,
+          "switch_from_B": 0,
+          "unmatched": 10
+        },
+        "project": "networkx",
+        "shown": 1,
+        "start": 0
+      },
+      {
+        "case": "R057",
+        "counts": {
+          "both": 0,
+          "both_labels": 0,
+          "change": 0,
+          "collision": 0,
+          "direct_unmatched": 4,
+          "keep": 0,
+          "label_changed": 0,
+          "masked_preserve": 0,
+          "masked_repair": 0,
+          "optimal": 0,
+          "raw_preserve": 0,
+          "raw_repair": 0,
+          "reversal": 0,
+          "switch_from_A": 0,
+          "switch_from_B": 0,
+          "unmatched": 10
+        },
+        "project": "websocket-client",
+        "shown": 0,
+        "start": 1
+      },
+      {
+        "case": "R004",
+        "counts": {
+          "both": 0,
+          "both_labels": 0,
+          "change": 0,
+          "collision": 1,
+          "direct_unmatched": 4,
+          "keep": 0,
+          "label_changed": 0,
+          "masked_preserve": 0,
+          "masked_repair": 0,
+          "optimal": 0,
+          "raw_preserve": 0,
+          "raw_repair": 0,
+          "reversal": 0,
+          "switch_from_A": 0,
+          "switch_from_B": 0,
+          "unmatched": 10
+        },
+        "project": "astroid",
+        "shown": 0,
+        "start": 0
+      },
+      {
+        "case": "R026",
+        "counts": {
+          "both": 0,
+          "both_labels": 0,
+          "change": 0,
+          "collision": 1,
+          "direct_unmatched": 4,
+          "keep": 0,
+          "label_changed": 0,
+          "masked_preserve": 0,
+          "masked_repair": 0,
+          "optimal": 0,
+          "raw_preserve": 0,
+          "raw_repair": 0,
+          "reversal": 0,
+          "switch_from_A": 0,
+          "switch_from_B": 0,
+          "unmatched": 10
+        },
+        "project": "mkdocs",
+        "shown": 0,
+        "start": 0
+      },
+      {
+        "case": "R024",
+        "counts": {
+          "both": 0,
+          "both_labels": 0,
+          "change": 0,
+          "collision": 2,
+          "direct_unmatched": 4,
+          "keep": 0,
+          "label_changed": 0,
+          "masked_preserve": 0,
+          "masked_repair": 0,
+          "optimal": 0,
+          "raw_preserve": 0,
+          "raw_repair": 0,
+          "reversal": 0,
+          "switch_from_A": 0,
+          "switch_from_B": 0,
+          "unmatched": 10
+        },
+        "project": "lightgbm",
+        "shown": 1,
+        "start": 1
+      },
+      {
+        "case": "R021",
+        "counts": {
+          "both": 0,
+          "both_labels": 0,
+          "change": 0,
+          "collision": 0,
+          "direct_unmatched": 4,
+          "keep": 0,
+          "label_changed": 0,
+          "masked_preserve": 0,
+          "masked_repair": 0,
+          "optimal": 0,
+          "raw_preserve": 0,
+          "raw_repair": 0,
+          "reversal": 0,
+          "switch_from_A": 0,
+          "switch_from_B": 0,
+          "unmatched": 10
+        },
+        "project": "imbalanced-learn",
+        "shown": 1,
+        "start": 0
+      },
+      {
+        "case": "R056",
+        "counts": {
+          "both": 0,
+          "both_labels": 0,
+          "change": 0,
+          "collision": 0,
+          "direct_unmatched": 4,
+          "keep": 0,
+          "label_changed": 0,
+          "masked_preserve": 0,
+          "masked_repair": 0,
+          "optimal": 0,
+          "raw_preserve": 0,
+          "raw_repair": 0,
+          "reversal": 0,
+          "switch_from_A": 0,
+          "switch_from_B": 0,
+          "unmatched": 10
+        },
+        "project": "urllib3",
+        "shown": 0,
+        "start": 1
+      },
+      {
+        "case": "R012",
+        "counts": {
+          "both": 0,
+          "both_labels": 0,
+          "change": 0,
+          "collision": 2,
+          "direct_unmatched": 4,
+          "keep": 0,
+          "label_changed": 0,
+          "masked_preserve": 0,
+          "masked_repair": 0,
+          "optimal": 0,
+          "raw_preserve": 0,
+          "raw_repair": 0,
+          "reversal": 0,
+          "switch_from_A": 0,
+          "switch_from_B": 0,
+          "unmatched": 10
+        },
+        "project": "dateparser",
+        "shown": 1,
+        "start": 0
+      },
+      {
+        "case": "R058",
+        "counts": {
+          "both": 0,
+          "both_labels": 0,
+          "change": 0,
+          "collision": 0,
+          "direct_unmatched": 4,
+          "keep": 0,
+          "label_changed": 0,
+          "masked_preserve": 0,
+          "masked_repair": 0,
+          "optimal": 0,
+          "raw_preserve": 0,
+          "raw_repair": 0,
+          "reversal": 0,
+          "switch_from_A": 0,
+          "switch_from_B": 0,
+          "unmatched": 10
+        },
+        "project": "websockets",
+        "shown": 0,
+        "start": 0
+      },
+      {
+        "case": "R043",
+        "counts": {
+          "both": 0,
+          "both_labels": 0,
+          "change": 0,
+          "collision": 1,
+          "direct_unmatched": 4,
+          "keep": 0,
+          "label_changed": 0,
+          "masked_preserve": 0,
+          "masked_repair": 0,
+          "optimal": 0,
+          "raw_preserve": 0,
+          "raw_repair": 0,
+          "reversal": 0,
+          "switch_from_A": 0,
+          "switch_from_B": 0,
+          "unmatched": 10
+        },
+        "project": "rich",
+        "shown": 0,
+        "start": 1
+      },
+      {
+        "case": "R047",
+        "counts": {
+          "both": 0,
+          "both_labels": 0,
+          "change": 0,
+          "collision": 2,
+          "direct_unmatched": 4,
+          "keep": 0,
+          "label_changed": 0,
+          "masked_preserve": 0,
+          "masked_repair": 0,
+          "optimal": 0,
+          "raw_preserve": 0,
+          "raw_repair": 0,
+          "reversal": 0,
+          "switch_from_A": 0,
+          "switch_from_B": 0,
+          "unmatched": 10
+        },
+        "project": "seaborn",
+        "shown": 1,
+        "start": 1
+      },
+      {
+        "case": "R013",
+        "counts": {
+          "both": 0,
+          "both_labels": 0,
+          "change": 0,
+          "collision": 2,
+          "direct_unmatched": 4,
+          "keep": 0,
+          "label_changed": 0,
+          "masked_preserve": 0,
+          "masked_repair": 0,
+          "optimal": 0,
+          "raw_preserve": 0,
+          "raw_repair": 0,
+          "reversal": 0,
+          "switch_from_A": 0,
+          "switch_from_B": 0,
+          "unmatched": 10
+        },
+        "project": "distributed",
+        "shown": 0,
+        "start": 1
+      },
+      {
+        "case": "R048",
+        "counts": {
+          "both": 0,
+          "both_labels": 0,
+          "change": 0,
+          "collision": 0,
+          "direct_unmatched": 4,
+          "keep": 0,
+          "label_changed": 0,
+          "masked_preserve": 0,
+          "masked_repair": 0,
+          "optimal": 0,
+          "raw_preserve": 0,
+          "raw_repair": 0,
+          "reversal": 0,
+          "switch_from_A": 0,
+          "switch_from_B": 0,
+          "unmatched": 10
+        },
+        "project": "setuptools",
+        "shown": 1,
+        "start": 1
+      },
+      {
+        "case": "R050",
+        "counts": {
+          "both": 0,
+          "both_labels": 0,
+          "change": 0,
+          "collision": 0,
+          "direct_unmatched": 4,
+          "keep": 0,
+          "label_changed": 0,
+          "masked_preserve": 0,
+          "masked_repair": 0,
+          "optimal": 0,
+          "raw_preserve": 0,
+          "raw_repair": 0,
+          "reversal": 0,
+          "switch_from_A": 0,
+          "switch_from_B": 0,
+          "unmatched": 10
+        },
+        "project": "spacy",
+        "shown": 1,
+        "start": 0
+      },
+      {
+        "case": "R038",
+        "counts": {
+          "both": 0,
+          "both_labels": 0,
+          "change": 0,
+          "collision": 1,
+          "direct_unmatched": 4,
+          "keep": 0,
+          "label_changed": 0,
+          "masked_preserve": 0,
+          "masked_repair": 0,
+          "optimal": 0,
+          "raw_preserve": 0,
+          "raw_repair": 0,
+          "reversal": 0,
+          "switch_from_A": 0,
+          "switch_from_B": 0,
+          "unmatched": 10
+        },
+        "project": "pymysql",
+        "shown": 0,
+        "start": 0
+      },
+      {
+        "case": "R042",
+        "counts": {
+          "both": 0,
+          "both_labels": 0,
+          "change": 0,
+          "collision": 2,
+          "direct_unmatched": 4,
+          "keep": 0,
+          "label_changed": 0,
+          "masked_preserve": 0,
+          "masked_repair": 0,
+          "optimal": 0,
+          "raw_preserve": 0,
+          "raw_repair": 0,
+          "reversal": 0,
+          "switch_from_A": 0,
+          "switch_from_B": 0,
+          "unmatched": 10
+        },
+        "project": "questionary",
+        "shown": 0,
+        "start": 1
+      },
+      {
+        "case": "R060",
+        "counts": {
+          "both": 0,
+          "both_labels": 0,
+          "change": 0,
+          "collision": 2,
+          "direct_unmatched": 4,
+          "keep": 0,
+          "label_changed": 0,
+          "masked_preserve": 0,
+          "masked_repair": 0,
+          "optimal": 0,
+          "raw_preserve": 0,
+          "raw_repair": 0,
+          "reversal": 0,
+          "switch_from_A": 0,
+          "switch_from_B": 0,
+          "unmatched": 10
+        },
+        "project": "xarray",
+        "shown": 1,
+        "start": 0
+      },
+      {
+        "case": "R002",
+        "counts": {
+          "both": 0,
+          "both_labels": 0,
+          "change": 0,
+          "collision": 1,
+          "direct_unmatched": 4,
+          "keep": 0,
+          "label_changed": 0,
+          "masked_preserve": 0,
+          "masked_repair": 0,
+          "optimal": 0,
+          "raw_preserve": 0,
+          "raw_repair": 0,
+          "reversal": 0,
+          "switch_from_A": 0,
+          "switch_from_B": 0,
+          "unmatched": 10
+        },
+        "project": "altair",
+        "shown": 1,
+        "start": 1
+      },
+      {
+        "case": "R045",
+        "counts": {
+          "both": 0,
+          "both_labels": 0,
+          "change": 0,
+          "collision": 1,
+          "direct_unmatched": 4,
+          "keep": 0,
+          "label_changed": 0,
+          "masked_preserve": 0,
+          "masked_repair": 0,
+          "optimal": 0,
+          "raw_preserve": 0,
+          "raw_repair": 0,
+          "reversal": 0,
+          "switch_from_A": 0,
+          "switch_from_B": 0,
+          "unmatched": 10
+        },
+        "project": "sanic",
+        "shown": 0,
+        "start": 0
+      },
+      {
+        "case": "R051",
+        "counts": {
+          "both": 0,
+          "both_labels": 0,
+          "change": 0,
+          "collision": 1,
+          "direct_unmatched": 4,
+          "keep": 0,
+          "label_changed": 0,
+          "masked_preserve": 0,
+          "masked_repair": 0,
+          "optimal": 0,
+          "raw_preserve": 0,
+          "raw_repair": 0,
+          "reversal": 0,
+          "switch_from_A": 0,
+          "switch_from_B": 0,
+          "unmatched": 10
+        },
+        "project": "starlette",
+        "shown": 1,
+        "start": 0
+      },
+      {
+        "case": "R037",
+        "counts": {
+          "both": 0,
+          "both_labels": 0,
+          "change": 0,
+          "collision": 0,
+          "direct_unmatched": 4,
+          "keep": 0,
+          "label_changed": 0,
+          "masked_preserve": 0,
+          "masked_repair": 0,
+          "optimal": 0,
+          "raw_preserve": 0,
+          "raw_repair": 0,
+          "reversal": 0,
+          "switch_from_A": 0,
+          "switch_from_B": 0,
+          "unmatched": 10
+        },
+        "project": "pymongo",
+        "shown": 0,
+        "start": 0
+      },
+      {
+        "case": "R025",
+        "counts": {
+          "both": 0,
+          "both_labels": 0,
+          "change": 0,
+          "collision": 2,
+          "direct_unmatched": 4,
+          "keep": 0,
+          "label_changed": 0,
+          "masked_preserve": 0,
+          "masked_repair": 0,
+          "optimal": 0,
+          "raw_preserve": 0,
+          "raw_repair": 0,
+          "reversal": 0,
+          "switch_from_A": 0,
+          "switch_from_B": 0,
+          "unmatched": 10
+        },
+        "project": "marshmallow",
+        "shown": 1,
+        "start": 1
+      },
+      {
+        "case": "R053",
+        "counts": {
+          "both": 0,
+          "both_labels": 0,
+          "change": 0,
+          "collision": 2,
+          "direct_unmatched": 4,
+          "keep": 0,
+          "label_changed": 0,
+          "masked_preserve": 0,
+          "masked_repair": 0,
+          "optimal": 0,
+          "raw_preserve": 0,
+          "raw_repair": 0,
+          "reversal": 0,
+          "switch_from_A": 0,
+          "switch_from_B": 0,
+          "unmatched": 10
+        },
+        "project": "tornado",
+        "shown": 0,
+        "start": 1
+      },
+      {
+        "case": "R029",
+        "counts": {
+          "both": 0,
+          "both_labels": 0,
+          "change": 0,
+          "collision": 2,
+          "direct_unmatched": 4,
+          "keep": 0,
+          "label_changed": 0,
+          "masked_preserve": 0,
+          "masked_repair": 0,
+          "optimal": 0,
+          "raw_preserve": 0,
+          "raw_repair": 0,
+          "reversal": 0,
+          "switch_from_A": 0,
+          "switch_from_B": 0,
+          "unmatched": 10
+        },
+        "project": "nltk",
+        "shown": 0,
+        "start": 0
+      },
+      {
+        "case": "R010",
+        "counts": {
+          "both": 0,
+          "both_labels": 0,
+          "change": 0,
+          "collision": 1,
+          "direct_unmatched": 4,
+          "keep": 0,
+          "label_changed": 0,
+          "masked_preserve": 0,
+          "masked_repair": 0,
+          "optimal": 0,
+          "raw_preserve": 0,
+          "raw_repair": 0,
+          "reversal": 0,
+          "switch_from_A": 0,
+          "switch_from_B": 0,
+          "unmatched": 10
+        },
+        "project": "cmd2",
+        "shown": 1,
+        "start": 0
+      },
+      {
+        "case": "R031",
+        "counts": {
+          "both": 0,
+          "both_labels": 0,
+          "change": 0,
+          "collision": 2,
+          "direct_unmatched": 4,
+          "keep": 0,
+          "label_changed": 0,
+          "masked_preserve": 0,
+          "masked_repair": 0,
+          "optimal": 0,
+          "raw_preserve": 0,
+          "raw_repair": 0,
+          "reversal": 0,
+          "switch_from_A": 0,
+          "switch_from_B": 0,
+          "unmatched": 10
+        },
+        "project": "peewee",
+        "shown": 1,
+        "start": 1
+      },
+      {
+        "case": "R027",
+        "counts": {
+          "both": 0,
+          "both_labels": 0,
+          "change": 0,
+          "collision": 1,
+          "direct_unmatched": 4,
+          "keep": 0,
+          "label_changed": 0,
+          "masked_preserve": 0,
+          "masked_repair": 0,
+          "optimal": 0,
+          "raw_preserve": 0,
+          "raw_repair": 0,
+          "reversal": 0,
+          "switch_from_A": 0,
+          "switch_from_B": 0,
+          "unmatched": 10
+        },
+        "project": "msgpack",
+        "shown": 0,
+        "start": 1
+      },
+      {
+        "case": "R055",
+        "counts": {
+          "both": 0,
+          "both_labels": 0,
+          "change": 0,
+          "collision": 2,
+          "direct_unmatched": 4,
+          "keep": 0,
+          "label_changed": 0,
+          "masked_preserve": 0,
+          "masked_repair": 0,
+          "optimal": 0,
+          "raw_preserve": 0,
+          "raw_repair": 0,
+          "reversal": 0,
+          "switch_from_A": 0,
+          "switch_from_B": 0,
+          "unmatched": 10
+        },
+        "project": "typer",
+        "shown": 0,
+        "start": 1
+      },
+      {
+        "case": "R007",
+        "counts": {
+          "both": 0,
+          "both_labels": 0,
+          "change": 0,
+          "collision": 2,
+          "direct_unmatched": 4,
+          "keep": 0,
+          "label_changed": 0,
+          "masked_preserve": 0,
+          "masked_repair": 0,
+          "optimal": 0,
+          "raw_preserve": 0,
+          "raw_repair": 0,
+          "reversal": 0,
+          "switch_from_A": 0,
+          "switch_from_B": 0,
+          "unmatched": 10
+        },
+        "project": "bottle",
+        "shown": 0,
+        "start": 0
+      },
+      {
+        "case": "R046",
+        "counts": {
+          "both": 0,
+          "both_labels": 0,
+          "change": 0,
+          "collision": 0,
+          "direct_unmatched": 4,
+          "keep": 0,
+          "label_changed": 0,
+          "masked_preserve": 0,
+          "masked_repair": 0,
+          "optimal": 0,
+          "raw_preserve": 0,
+          "raw_repair": 0,
+          "reversal": 0,
+          "switch_from_A": 0,
+          "switch_from_B": 0,
+          "unmatched": 10
+        },
+        "project": "scikit-optimize",
+        "shown": 1,
+        "start": 1
+      },
+      {
+        "case": "R016",
+        "counts": {
+          "both": 0,
+          "both_labels": 0,
+          "change": 0,
+          "collision": 2,
+          "direct_unmatched": 4,
+          "keep": 0,
+          "label_changed": 0,
+          "masked_preserve": 0,
+          "masked_repair": 0,
+          "optimal": 0,
+          "raw_preserve": 0,
+          "raw_repair": 0,
+          "reversal": 0,
+          "switch_from_A": 0,
+          "switch_from_B": 0,
+          "unmatched": 10
+        },
+        "project": "drf-spectacular",
+        "shown": 1,
+        "start": 0
+      },
+      {
+        "case": "R003",
+        "counts": {
+          "both": 0,
+          "both_labels": 0,
+          "change": 0,
+          "collision": 1,
+          "direct_unmatched": 4,
+          "keep": 0,
+          "label_changed": 0,
+          "masked_preserve": 0,
+          "masked_repair": 0,
+          "optimal": 0,
+          "raw_preserve": 0,
+          "raw_repair": 0,
+          "reversal": 0,
+          "switch_from_A": 0,
+          "switch_from_B": 0,
+          "unmatched": 10
+        },
+        "project": "arviz",
+        "shown": 1,
+        "start": 0
+      },
+      {
+        "case": "R019",
+        "counts": {
+          "both": 0,
+          "both_labels": 0,
+          "change": 0,
+          "collision": 2,
+          "direct_unmatched": 4,
+          "keep": 0,
+          "label_changed": 0,
+          "masked_preserve": 0,
+          "masked_repair": 0,
+          "optimal": 0,
+          "raw_preserve": 0,
+          "raw_repair": 0,
+          "reversal": 0,
+          "switch_from_A": 0,
+          "switch_from_B": 0,
+          "unmatched": 10
+        },
+        "project": "fastavro",
+        "shown": 1,
+        "start": 1
+      },
+      {
+        "case": "R052",
+        "counts": {
+          "both": 0,
+          "both_labels": 0,
+          "change": 0,
+          "collision": 2,
+          "direct_unmatched": 4,
+          "keep": 0,
+          "label_changed": 0,
+          "masked_preserve": 0,
+          "masked_repair": 0,
+          "optimal": 0,
+          "raw_preserve": 0,
+          "raw_repair": 0,
+          "reversal": 0,
+          "switch_from_A": 0,
+          "switch_from_B": 0,
+          "unmatched": 10
+        },
+        "project": "textual",
+        "shown": 0,
+        "start": 1
+      },
+      {
+        "case": "R006",
+        "counts": {
+          "both": 0,
+          "both_labels": 0,
+          "change": 0,
+          "collision": 0,
+          "direct_unmatched": 4,
+          "keep": 0,
+          "label_changed": 0,
+          "masked_preserve": 0,
+          "masked_repair": 0,
+          "optimal": 0,
+          "raw_preserve": 0,
+          "raw_repair": 0,
+          "reversal": 0,
+          "switch_from_A": 0,
+          "switch_from_B": 0,
+          "unmatched": 10
+        },
+        "project": "attrs",
+        "shown": 0,
+        "start": 0
+      },
+      {
+        "case": "R017",
+        "counts": {
+          "both": 0,
+          "both_labels": 0,
+          "change": 0,
+          "collision": 0,
+          "direct_unmatched": 4,
+          "keep": 0,
+          "label_changed": 0,
+          "masked_preserve": 0,
+          "masked_repair": 0,
+          "optimal": 0,
+          "raw_preserve": 0,
+          "raw_repair": 0,
+          "reversal": 0,
+          "switch_from_A": 0,
+          "switch_from_B": 0,
+          "unmatched": 10
+        },
+        "project": "faker",
+        "shown": 1,
+        "start": 1
+      },
+      {
+        "case": "R036",
+        "counts": {
+          "both": 0,
+          "both_labels": 0,
+          "change": 0,
+          "collision": 2,
+          "direct_unmatched": 4,
+          "keep": 0,
+          "label_changed": 0,
+          "masked_preserve": 0,
+          "masked_repair": 0,
+          "optimal": 0,
+          "raw_preserve": 0,
+          "raw_repair": 0,
+          "reversal": 0,
+          "switch_from_A": 0,
+          "switch_from_B": 0,
+          "unmatched": 10
+        },
+        "project": "pydantic",
+        "shown": 0,
+        "start": 0
+      },
+      {
+        "case": "R005",
+        "counts": {
+          "both": 0,
+          "both_labels": 0,
+          "change": 0,
+          "collision": 0,
+          "direct_unmatched": 4,
+          "keep": 0,
+          "label_changed": 0,
+          "masked_preserve": 0,
+          "masked_repair": 0,
+          "optimal": 0,
+          "raw_preserve": 0,
+          "raw_repair": 0,
+          "reversal": 0,
+          "switch_from_A": 0,
+          "switch_from_B": 0,
+          "unmatched": 10
+        },
+        "project": "asyncpg",
+        "shown": 0,
+        "start": 1
+      },
+      {
+        "case": "R015",
+        "counts": {
+          "both": 0,
+          "both_labels": 0,
+          "change": 0,
+          "collision": 0,
+          "direct_unmatched": 4,
+          "keep": 0,
+          "label_changed": 0,
+          "masked_preserve": 0,
+          "masked_repair": 0,
+          "optimal": 0,
+          "raw_preserve": 0,
+          "raw_repair": 0,
+          "reversal": 0,
+          "switch_from_A": 0,
+          "switch_from_B": 0,
+          "unmatched": 10
+        },
+        "project": "dramatiq",
+        "shown": 1,
+        "start": 0
+      },
+      {
+        "case": "R049",
+        "counts": {
+          "both": 0,
+          "both_labels": 0,
+          "change": 0,
+          "collision": 2,
+          "direct_unmatched": 4,
+          "keep": 0,
+          "label_changed": 0,
+          "masked_preserve": 0,
+          "masked_repair": 0,
+          "optimal": 0,
+          "raw_preserve": 0,
+          "raw_repair": 0,
+          "reversal": 0,
+          "switch_from_A": 0,
+          "switch_from_B": 0,
+          "unmatched": 10
+        },
+        "project": "simplejson",
+        "shown": 1,
+        "start": 1
+      },
+      {
+        "case": "R009",
+        "counts": {
+          "both": 0,
+          "both_labels": 0,
+          "change": 0,
+          "collision": 2,
+          "direct_unmatched": 4,
+          "keep": 0,
+          "label_changed": 0,
+          "masked_preserve": 0,
+          "masked_repair": 0,
+          "optimal": 0,
+          "raw_preserve": 0,
+          "raw_repair": 0,
+          "reversal": 0,
+          "switch_from_A": 0,
+          "switch_from_B": 0,
+          "unmatched": 10
+        },
+        "project": "click",
+        "shown": 0,
+        "start": 0
+      },
+      {
+        "case": "R054",
+        "counts": {
+          "both": 0,
+          "both_labels": 0,
+          "change": 0,
+          "collision": 0,
+          "direct_unmatched": 4,
+          "keep": 0,
+          "label_changed": 0,
+          "masked_preserve": 0,
+          "masked_repair": 0,
+          "optimal": 0,
+          "raw_preserve": 0,
+          "raw_repair": 0,
+          "reversal": 0,
+          "switch_from_A": 0,
+          "switch_from_B": 0,
+          "unmatched": 10
+        },
+        "project": "tqdm",
+        "shown": 0,
+        "start": 1
+      },
+      {
+        "case": "R035",
+        "counts": {
+          "both": 0,
+          "both_labels": 0,
+          "change": 0,
+          "collision": 1,
+          "direct_unmatched": 4,
+          "keep": 0,
+          "label_changed": 0,
+          "masked_preserve": 0,
+          "masked_repair": 0,
+          "optimal": 0,
+          "raw_preserve": 0,
+          "raw_repair": 0,
+          "reversal": 0,
+          "switch_from_A": 0,
+          "switch_from_B": 0,
+          "unmatched": 10
+        },
+        "project": "poetry",
+        "shown": 1,
+        "start": 0
+      },
+      {
+        "case": "R022",
+        "counts": {
+          "both": 0,
+          "both_labels": 0,
+          "change": 0,
+          "collision": 2,
+          "direct_unmatched": 4,
+          "keep": 0,
+          "label_changed": 0,
+          "masked_preserve": 0,
+          "masked_repair": 0,
+          "optimal": 0,
+          "raw_preserve": 0,
+          "raw_repair": 0,
+          "reversal": 0,
+          "switch_from_A": 0,
+          "switch_from_B": 0,
+          "unmatched": 10
+        },
+        "project": "jinja2",
+        "shown": 1,
+        "start": 1
+      },
+      {
+        "case": "R041",
+        "counts": {
+          "both": 0,
+          "both_labels": 0,
+          "change": 0,
+          "collision": 1,
+          "direct_unmatched": 4,
+          "keep": 0,
+          "label_changed": 0,
+          "masked_preserve": 0,
+          "masked_repair": 0,
+          "optimal": 0,
+          "raw_preserve": 0,
+          "raw_repair": 0,
+          "reversal": 0,
+          "switch_from_A": 0,
+          "switch_from_B": 0,
+          "unmatched": 10
+        },
+        "project": "quart",
+        "shown": 1,
+        "start": 0
+      },
+      {
+        "case": "R034",
+        "counts": {
+          "both": 0,
+          "both_labels": 0,
+          "change": 0,
+          "collision": 2,
+          "direct_unmatched": 4,
+          "keep": 0,
+          "label_changed": 0,
+          "masked_preserve": 0,
+          "masked_repair": 0,
+          "optimal": 0,
+          "raw_preserve": 0,
+          "raw_repair": 0,
+          "reversal": 0,
+          "switch_from_A": 0,
+          "switch_from_B": 0,
+          "unmatched": 10
+        },
+        "project": "pip",
+        "shown": 0,
+        "start": 0
+      },
+      {
+        "case": "R033",
+        "counts": {
+          "both": 0,
+          "both_labels": 0,
+          "change": 0,
+          "collision": 0,
+          "direct_unmatched": 4,
+          "keep": 0,
+          "label_changed": 0,
+          "masked_preserve": 0,
+          "masked_repair": 0,
+          "optimal": 0,
+          "raw_preserve": 0,
+          "raw_repair": 0,
+          "reversal": 0,
+          "switch_from_A": 0,
+          "switch_from_B": 0,
+          "unmatched": 10
+        },
+        "project": "pint",
+        "shown": 0,
+        "start": 1
+      },
+      {
+        "case": "R018",
+        "counts": {
+          "both": 0,
+          "both_labels": 0,
+          "change": 0,
+          "collision": 1,
+          "direct_unmatched": 4,
+          "keep": 0,
+          "label_changed": 0,
+          "masked_preserve": 0,
+          "masked_repair": 0,
+          "optimal": 0,
+          "raw_preserve": 0,
+          "raw_repair": 0,
+          "reversal": 0,
+          "switch_from_A": 0,
+          "switch_from_B": 0,
+          "unmatched": 10
+        },
+        "project": "falcon",
+        "shown": 1,
+        "start": 1
+      },
+      {
+        "case": "R032",
+        "counts": {
+          "both": 0,
+          "both_labels": 0,
+          "change": 0,
+          "collision": 2,
+          "direct_unmatched": 4,
+          "keep": 0,
+          "label_changed": 0,
+          "masked_preserve": 0,
+          "masked_repair": 0,
+          "optimal": 0,
+          "raw_preserve": 0,
+          "raw_repair": 0,
+          "reversal": 0,
+          "switch_from_A": 0,
+          "switch_from_B": 0,
+          "unmatched": 10
+        },
+        "project": "pika",
+        "shown": 1,
+        "start": 0
+      },
+      {
+        "case": "R008",
+        "counts": {
+          "both": 0,
+          "both_labels": 0,
+          "change": 0,
+          "collision": 0,
+          "direct_unmatched": 4,
+          "keep": 0,
+          "label_changed": 0,
+          "masked_preserve": 0,
+          "masked_repair": 0,
+          "optimal": 0,
+          "raw_preserve": 0,
+          "raw_repair": 0,
+          "reversal": 0,
+          "switch_from_A": 0,
+          "switch_from_B": 0,
+          "unmatched": 10
+        },
+        "project": "celery",
+        "shown": 0,
+        "start": 0
+      },
+      {
+        "case": "R023",
+        "counts": {
+          "both": 0,
+          "both_labels": 0,
+          "change": 0,
+          "collision": 1,
+          "direct_unmatched": 4,
+          "keep": 0,
+          "label_changed": 0,
+          "masked_preserve": 0,
+          "masked_repair": 0,
+          "optimal": 0,
+          "raw_preserve": 0,
+          "raw_repair": 0,
+          "reversal": 0,
+          "switch_from_A": 0,
+          "switch_from_B": 0,
+          "unmatched": 10
+        },
+        "project": "joblib",
+        "shown": 0,
+        "start": 1
+      }
+    ],
+    "uncertainty": {
+      "accuracy_gain": {
+        "estimate": 0.0,
+        "leave_one_out": [
+          0.0,
+          0.0
+        ],
+        "percentiles": [
+          0.0,
+          0.0
+        ]
+      },
+      "both": {
+        "estimate": 0.0,
+        "leave_one_out": [
+          0.0,
+          0.0
+        ],
+        "percentiles": [
+          0.0,
+          0.0
+        ]
+      },
+      "both_labels": {
+        "estimate": 0.0,
+        "leave_one_out": [
+          0.0,
+          0.0
+        ],
+        "percentiles": [
+          0.0,
+          0.0
+        ]
+      },
+      "change": {
+        "estimate": 0.0,
+        "leave_one_out": [
+          0.0,
+          0.0
+        ],
+        "percentiles": [
+          0.0,
+          0.0
+        ]
+      },
+      "collision": {
+        "estimate": 55.8333,
+        "leave_one_out": [
+          55.0847,
+          56.7797
+        ],
+        "percentiles": [
+          45.0,
+          66.6667
+        ]
+      },
+      "keep": {
+        "estimate": 0.0,
+        "leave_one_out": [
+          0.0,
+          0.0
+        ],
+        "percentiles": [
+          0.0,
+          0.0
+        ]
+      },
+      "p_gain": {
+        "estimate": 0.0,
+        "leave_one_out": [
+          0.0,
+          0.0
+        ],
+        "percentiles": [
+          0.0,
+          0.0
+        ]
+      },
+      "r_gain": {
+        "estimate": 0.0,
+        "leave_one_out": [
+          0.0,
+          0.0
+        ],
+        "percentiles": [
+          0.0,
+          0.0
+        ]
+      },
+      "reversal": {
+        "estimate": 0.0,
+        "leave_one_out": [
+          0.0,
+          0.0
+        ],
+        "percentiles": [
+          0.0,
+          0.0
+        ]
+      }
+    },
+    "usage": {
+      "input_tokens": 425520,
+      "output_tokens": 6188,
+      "responses": 600,
+      "seconds": 682.135,
+      "truncated": 20
+    }
+  },
+  "release_t": {
+    "counts": {
+      "both": 77,
+      "both_labels": 28,
+      "change": 85,
+      "collision": 23,
+      "decoder_ceiling": 217,
+      "direct_unmatched": 31,
+      "keep": 101,
+      "label_changed": 23,
+      "masked_preserve": 710,
+      "masked_repair": 320,
+      "optimal": 3,
+      "raw_preserve": 615,
+      "raw_repair": 252,
+      "reversal": 0,
+      "switch_from_A": 51,
+      "switch_from_B": 34,
+      "unmatched": 117
+    },
+    "directions": {
+      "new_to_old": {
+        "change": 44,
+        "keep": 50,
+        "n": 60
+      },
+      "old_to_new": {
+        "change": 41,
+        "keep": 51,
+        "n": 60
+      }
+    },
+    "explicit_gate": false,
+    "manifest": "0edcdef34593eac1aa2be9c7d06c432dcf81945adca5eca2f27662c18f168ba0",
+    "model": "qwen3:4b-instruct-2507-q4_K_M",
+    "projects": 60,
+    "rows": [
+      {
+        "case": "R014",
+        "counts": {
+          "both": 2,
+          "both_labels": 1,
+          "change": 2,
+          "collision": 0,
+          "direct_unmatched": 0,
+          "keep": 2,
+          "label_changed": 0,
+          "masked_preserve": 10,
+          "masked_repair": 0,
+          "optimal": 0,
+          "raw_preserve": 10,
+          "raw_repair": 0,
+          "reversal": 0,
+          "switch_from_A": 1,
+          "switch_from_B": 1,
+          "unmatched": 3
+        },
+        "project": "django-filter",
+        "shown": 1,
+        "start": 0
+      },
+      {
+        "case": "R044",
+        "counts": {
+          "both": 2,
+          "both_labels": 1,
+          "change": 2,
+          "collision": 0,
+          "direct_unmatched": 0,
+          "keep": 2,
+          "label_changed": 0,
+          "masked_preserve": 20,
+          "masked_repair": 0,
+          "optimal": 0,
+          "raw_preserve": 20,
+          "raw_repair": 0,
+          "reversal": 0,
+          "switch_from_A": 1,
+          "switch_from_B": 1,
+          "unmatched": 0
+        },
+        "project": "rq",
+        "shown": 0,
+        "start": 0
+      },
+      {
+        "case": "R039",
+        "counts": {
+          "both": 0,
+          "both_labels": 0,
+          "change": 0,
+          "collision": 0,
+          "direct_unmatched": 4,
+          "keep": 0,
+          "label_changed": 0,
+          "masked_preserve": 0,
+          "masked_repair": 10,
+          "optimal": 0,
+          "raw_preserve": 0,
+          "raw_repair": 0,
+          "reversal": 0,
+          "switch_from_A": 0,
+          "switch_from_B": 0,
+          "unmatched": 9
+        },
+        "project": "pytest",
+        "shown": 0,
+        "start": 1
+      },
+      {
+        "case": "R020",
+        "counts": {
+          "both": 2,
+          "both_labels": 1,
+          "change": 2,
+          "collision": 0,
+          "direct_unmatched": 0,
+          "keep": 2,
+          "label_changed": 0,
+          "masked_preserve": 20,
+          "masked_repair": 0,
+          "optimal": 0,
+          "raw_preserve": 20,
+          "raw_repair": 0,
+          "reversal": 0,
+          "switch_from_A": 1,
+          "switch_from_B": 1,
+          "unmatched": 0
+        },
+        "project": "flask",
+        "shown": 1,
+        "start": 1
+      },
+      {
+        "case": "R011",
+        "counts": {
+          "both": 2,
+          "both_labels": 1,
+          "change": 2,
+          "collision": 0,
+          "direct_unmatched": 0,
+          "keep": 2,
+          "label_changed": 0,
+          "masked_preserve": 10,
+          "masked_repair": 10,
+          "optimal": 0,
+          "raw_preserve": 10,
+          "raw_repair": 10,
+          "reversal": 0,
+          "switch_from_A": 1,
+          "switch_from_B": 1,
+          "unmatched": 0
+        },
+        "project": "datasets",
+        "shown": 1,
+        "start": 0
+      },
+      {
+        "case": "R001",
+        "counts": {
+          "both": 2,
+          "both_labels": 1,
+          "change": 2,
+          "collision": 0,
+          "direct_unmatched": 0,
+          "keep": 2,
+          "label_changed": 0,
+          "masked_preserve": 10,
+          "masked_repair": 10,
+          "optimal": 1,
+          "raw_preserve": 19,
+          "raw_repair": 9,
+          "reversal": 0,
+          "switch_from_A": 1,
+          "switch_from_B": 1,
+          "unmatched": 0
+        },
+        "project": "alembic",
+        "shown": 0,
+        "start": 1
+      },
+      {
+        "case": "R059",
+        "counts": {
+          "both": 2,
+          "both_labels": 1,
+          "change": 2,
+          "collision": 0,
+          "direct_unmatched": 0,
+          "keep": 2,
+          "label_changed": 0,
+          "masked_preserve": 20,
+          "masked_repair": 0,
+          "optimal": 0,
+          "raw_preserve": 9,
+          "raw_repair": 0,
+          "reversal": 0,
+          "switch_from_A": 1,
+          "switch_from_B": 1,
+          "unmatched": 3
+        },
+        "project": "werkzeug",
+        "shown": 1,
+        "start": 1
+      },
+      {
+        "case": "R040",
+        "counts": {
+          "both": 1,
+          "both_labels": 0,
+          "change": 1,
+          "collision": 1,
+          "direct_unmatched": 0,
+          "keep": 2,
+          "label_changed": 1,
+          "masked_preserve": 20,
+          "masked_repair": 0,
+          "optimal": 0,
+          "raw_preserve": 20,
+          "raw_repair": 0,
+          "reversal": 0,
+          "switch_from_A": 1,
+          "switch_from_B": 0,
+          "unmatched": 0
+        },
+        "project": "pyyaml",
+        "shown": 0,
+        "start": 0
+      },
+      {
+        "case": "R030",
+        "counts": {
+          "both": 1,
+          "both_labels": 0,
+          "change": 1,
+          "collision": 1,
+          "direct_unmatched": 0,
+          "keep": 2,
+          "label_changed": 1,
+          "masked_preserve": 20,
+          "masked_repair": 0,
+          "optimal": 0,
+          "raw_preserve": 20,
+          "raw_repair": 0,
+          "reversal": 0,
+          "switch_from_A": 1,
+          "switch_from_B": 0,
+          "unmatched": 0
+        },
+        "project": "openpyxl",
+        "shown": 1,
+        "start": 1
+      },
+      {
+        "case": "R028",
+        "counts": {
+          "both": 0,
+          "both_labels": 0,
+          "change": 0,
+          "collision": 0,
+          "direct_unmatched": 4,
+          "keep": 0,
+          "label_changed": 0,
+          "masked_preserve": 0,
+          "masked_repair": 0,
+          "optimal": 0,
+          "raw_preserve": 0,
+          "raw_repair": 0,
+          "reversal": 0,
+          "switch_from_A": 0,
+          "switch_from_B": 0,
+          "unmatched": 10
+        },
+        "project": "networkx",
+        "shown": 1,
+        "start": 0
+      },
+      {
+        "case": "R057",
+        "counts": {
+          "both": 2,
+          "both_labels": 1,
+          "change": 2,
+          "collision": 0,
+          "direct_unmatched": 0,
+          "keep": 2,
+          "label_changed": 0,
+          "masked_preserve": 0,
+          "masked_repair": 20,
+          "optimal": 0,
+          "raw_preserve": 0,
+          "raw_repair": 20,
+          "reversal": 0,
+          "switch_from_A": 1,
+          "switch_from_B": 1,
+          "unmatched": 0
+        },
+        "project": "websocket-client",
+        "shown": 0,
+        "start": 1
+      },
+      {
+        "case": "R004",
+        "counts": {
+          "both": 2,
+          "both_labels": 1,
+          "change": 2,
+          "collision": 0,
+          "direct_unmatched": 0,
+          "keep": 2,
+          "label_changed": 0,
+          "masked_preserve": 20,
+          "masked_repair": 0,
+          "optimal": 0,
+          "raw_preserve": 20,
+          "raw_repair": 0,
+          "reversal": 0,
+          "switch_from_A": 1,
+          "switch_from_B": 1,
+          "unmatched": 0
+        },
+        "project": "astroid",
+        "shown": 0,
+        "start": 0
+      },
+      {
+        "case": "R026",
+        "counts": {
+          "both": 2,
+          "both_labels": 1,
+          "change": 2,
+          "collision": 0,
+          "direct_unmatched": 0,
+          "keep": 2,
+          "label_changed": 0,
+          "masked_preserve": 20,
+          "masked_repair": 0,
+          "optimal": 0,
+          "raw_preserve": 20,
+          "raw_repair": 0,
+          "reversal": 0,
+          "switch_from_A": 1,
+          "switch_from_B": 1,
+          "unmatched": 0
+        },
+        "project": "mkdocs",
+        "shown": 0,
+        "start": 0
+      },
+      {
+        "case": "R024",
+        "counts": {
+          "both": 0,
+          "both_labels": 0,
+          "change": 0,
+          "collision": 0,
+          "direct_unmatched": 4,
+          "keep": 0,
+          "label_changed": 0,
+          "masked_preserve": 0,
+          "masked_repair": 0,
+          "optimal": 0,
+          "raw_preserve": 10,
+          "raw_repair": 10,
+          "reversal": 0,
+          "switch_from_A": 0,
+          "switch_from_B": 0,
+          "unmatched": 6
+        },
+        "project": "lightgbm",
+        "shown": 1,
+        "start": 1
+      },
+      {
+        "case": "R021",
+        "counts": {
+          "both": 2,
+          "both_labels": 1,
+          "change": 2,
+          "collision": 0,
+          "direct_unmatched": 0,
+          "keep": 2,
+          "label_changed": 0,
+          "masked_preserve": 10,
+          "masked_repair": 10,
+          "optimal": 0,
+          "raw_preserve": 20,
+          "raw_repair": 0,
+          "reversal": 0,
+          "switch_from_A": 1,
+          "switch_from_B": 1,
+          "unmatched": 0
+        },
+        "project": "imbalanced-learn",
+        "shown": 1,
+        "start": 0
+      },
+      {
+        "case": "R056",
+        "counts": {
+          "both": 2,
+          "both_labels": 1,
+          "change": 2,
+          "collision": 0,
+          "direct_unmatched": 0,
+          "keep": 2,
+          "label_changed": 0,
+          "masked_preserve": 10,
+          "masked_repair": 10,
+          "optimal": 0,
+          "raw_preserve": 10,
+          "raw_repair": 10,
+          "reversal": 0,
+          "switch_from_A": 1,
+          "switch_from_B": 1,
+          "unmatched": 0
+        },
+        "project": "urllib3",
+        "shown": 0,
+        "start": 1
+      },
+      {
+        "case": "R012",
+        "counts": {
+          "both": 2,
+          "both_labels": 1,
+          "change": 2,
+          "collision": 0,
+          "direct_unmatched": 0,
+          "keep": 2,
+          "label_changed": 0,
+          "masked_preserve": 10,
+          "masked_repair": 10,
+          "optimal": 0,
+          "raw_preserve": 10,
+          "raw_repair": 10,
+          "reversal": 0,
+          "switch_from_A": 1,
+          "switch_from_B": 1,
+          "unmatched": 0
+        },
+        "project": "dateparser",
+        "shown": 1,
+        "start": 0
+      },
+      {
+        "case": "R058",
+        "counts": {
+          "both": 1,
+          "both_labels": 0,
+          "change": 1,
+          "collision": 1,
+          "direct_unmatched": 0,
+          "keep": 2,
+          "label_changed": 1,
+          "masked_preserve": 20,
+          "masked_repair": 0,
+          "optimal": 0,
+          "raw_preserve": 20,
+          "raw_repair": 0,
+          "reversal": 0,
+          "switch_from_A": 1,
+          "switch_from_B": 0,
+          "unmatched": 0
+        },
+        "project": "websockets",
+        "shown": 0,
+        "start": 0
+      },
+      {
+        "case": "R043",
+        "counts": {
+          "both": 2,
+          "both_labels": 1,
+          "change": 2,
+          "collision": 0,
+          "direct_unmatched": 0,
+          "keep": 2,
+          "label_changed": 0,
+          "masked_preserve": 10,
+          "masked_repair": 10,
+          "optimal": 0,
+          "raw_preserve": 10,
+          "raw_repair": 10,
+          "reversal": 0,
+          "switch_from_A": 1,
+          "switch_from_B": 1,
+          "unmatched": 0
+        },
+        "project": "rich",
+        "shown": 0,
+        "start": 1
+      },
+      {
+        "case": "R047",
+        "counts": {
+          "both": 0,
+          "both_labels": 0,
+          "change": 0,
+          "collision": 0,
+          "direct_unmatched": 4,
+          "keep": 0,
+          "label_changed": 0,
+          "masked_preserve": 0,
+          "masked_repair": 0,
+          "optimal": 0,
+          "raw_preserve": 0,
+          "raw_repair": 0,
+          "reversal": 0,
+          "switch_from_A": 0,
+          "switch_from_B": 0,
+          "unmatched": 10
+        },
+        "project": "seaborn",
+        "shown": 1,
+        "start": 1
+      },
+      {
+        "case": "R013",
+        "counts": {
+          "both": 2,
+          "both_labels": 1,
+          "change": 2,
+          "collision": 0,
+          "direct_unmatched": 0,
+          "keep": 2,
+          "label_changed": 0,
+          "masked_preserve": 10,
+          "masked_repair": 10,
+          "optimal": 0,
+          "raw_preserve": 10,
+          "raw_repair": 0,
+          "reversal": 0,
+          "switch_from_A": 1,
+          "switch_from_B": 1,
+          "unmatched": 2
+        },
+        "project": "distributed",
+        "shown": 0,
+        "start": 1
+      },
+      {
+        "case": "R048",
+        "counts": {
+          "both": 1,
+          "both_labels": 0,
+          "change": 1,
+          "collision": 1,
+          "direct_unmatched": 0,
+          "keep": 2,
+          "label_changed": 1,
+          "masked_preserve": 20,
+          "masked_repair": 0,
+          "optimal": 0,
+          "raw_preserve": 10,
+          "raw_repair": 0,
+          "reversal": 0,
+          "switch_from_A": 1,
+          "switch_from_B": 0,
+          "unmatched": 2
+        },
+        "project": "setuptools",
+        "shown": 1,
+        "start": 1
+      },
+      {
+        "case": "R050",
+        "counts": {
+          "both": 0,
+          "both_labels": 0,
+          "change": 2,
+          "collision": 0,
+          "direct_unmatched": 2,
+          "keep": 0,
+          "label_changed": 0,
+          "masked_preserve": 0,
+          "masked_repair": 20,
+          "optimal": 0,
+          "raw_preserve": 10,
+          "raw_repair": 10,
+          "reversal": 0,
+          "switch_from_A": 1,
+          "switch_from_B": 1,
+          "unmatched": 2
+        },
+        "project": "spacy",
+        "shown": 1,
+        "start": 0
+      },
+      {
+        "case": "R038",
+        "counts": {
+          "both": 2,
+          "both_labels": 1,
+          "change": 2,
+          "collision": 0,
+          "direct_unmatched": 0,
+          "keep": 2,
+          "label_changed": 0,
+          "masked_preserve": 0,
+          "masked_repair": 20,
+          "optimal": 0,
+          "raw_preserve": 0,
+          "raw_repair": 20,
+          "reversal": 0,
+          "switch_from_A": 1,
+          "switch_from_B": 1,
+          "unmatched": 0
+        },
+        "project": "pymysql",
+        "shown": 0,
+        "start": 0
+      },
+      {
+        "case": "R042",
+        "counts": {
+          "both": 1,
+          "both_labels": 0,
+          "change": 1,
+          "collision": 1,
+          "direct_unmatched": 0,
+          "keep": 2,
+          "label_changed": 1,
+          "masked_preserve": 10,
+          "masked_repair": 10,
+          "optimal": 0,
+          "raw_preserve": 10,
+          "raw_repair": 1,
+          "reversal": 0,
+          "switch_from_A": 1,
+          "switch_from_B": 0,
+          "unmatched": 1
+        },
+        "project": "questionary",
+        "shown": 0,
+        "start": 1
+      },
+      {
+        "case": "R060",
+        "counts": {
+          "both": 2,
+          "both_labels": 1,
+          "change": 2,
+          "collision": 0,
+          "direct_unmatched": 0,
+          "keep": 2,
+          "label_changed": 0,
+          "masked_preserve": 20,
+          "masked_repair": 0,
+          "optimal": 0,
+          "raw_preserve": 20,
+          "raw_repair": 0,
+          "reversal": 0,
+          "switch_from_A": 1,
+          "switch_from_B": 1,
+          "unmatched": 0
+        },
+        "project": "xarray",
+        "shown": 1,
+        "start": 0
+      },
+      {
+        "case": "R002",
+        "counts": {
+          "both": 1,
+          "both_labels": 0,
+          "change": 1,
+          "collision": 1,
+          "direct_unmatched": 0,
+          "keep": 2,
+          "label_changed": 1,
+          "masked_preserve": 20,
+          "masked_repair": 0,
+          "optimal": 1,
+          "raw_preserve": 19,
+          "raw_repair": 9,
+          "reversal": 0,
+          "switch_from_A": 1,
+          "switch_from_B": 0,
+          "unmatched": 0
+        },
+        "project": "altair",
+        "shown": 1,
+        "start": 1
+      },
+      {
+        "case": "R045",
+        "counts": {
+          "both": 1,
+          "both_labels": 0,
+          "change": 1,
+          "collision": 1,
+          "direct_unmatched": 0,
+          "keep": 2,
+          "label_changed": 1,
+          "masked_preserve": 20,
+          "masked_repair": 0,
+          "optimal": 0,
+          "raw_preserve": 20,
+          "raw_repair": 0,
+          "reversal": 0,
+          "switch_from_A": 1,
+          "switch_from_B": 0,
+          "unmatched": 0
+        },
+        "project": "sanic",
+        "shown": 0,
+        "start": 0
+      },
+      {
+        "case": "R051",
+        "counts": {
+          "both": 1,
+          "both_labels": 0,
+          "change": 2,
+          "collision": 1,
+          "direct_unmatched": 0,
+          "keep": 1,
+          "label_changed": 1,
+          "masked_preserve": 0,
+          "masked_repair": 20,
+          "optimal": 0,
+          "raw_preserve": 0,
+          "raw_repair": 10,
+          "reversal": 0,
+          "switch_from_A": 1,
+          "switch_from_B": 1,
+          "unmatched": 2
+        },
+        "project": "starlette",
+        "shown": 1,
+        "start": 0
+      },
+      {
+        "case": "R037",
+        "counts": {
+          "both": 1,
+          "both_labels": 0,
+          "change": 1,
+          "collision": 0,
+          "direct_unmatched": 1,
+          "keep": 2,
+          "label_changed": 1,
+          "masked_preserve": 20,
+          "masked_repair": 0,
+          "optimal": 0,
+          "raw_preserve": 9,
+          "raw_repair": 0,
+          "reversal": 0,
+          "switch_from_A": 1,
+          "switch_from_B": 0,
+          "unmatched": 4
+        },
+        "project": "pymongo",
+        "shown": 0,
+        "start": 0
+      },
+      {
+        "case": "R025",
+        "counts": {
+          "both": 2,
+          "both_labels": 1,
+          "change": 2,
+          "collision": 0,
+          "direct_unmatched": 0,
+          "keep": 2,
+          "label_changed": 0,
+          "masked_preserve": 20,
+          "masked_repair": 0,
+          "optimal": 0,
+          "raw_preserve": 0,
+          "raw_repair": 0,
+          "reversal": 0,
+          "switch_from_A": 1,
+          "switch_from_B": 1,
+          "unmatched": 4
+        },
+        "project": "marshmallow",
+        "shown": 1,
+        "start": 1
+      },
+      {
+        "case": "R053",
+        "counts": {
+          "both": 2,
+          "both_labels": 1,
+          "change": 2,
+          "collision": 0,
+          "direct_unmatched": 0,
+          "keep": 2,
+          "label_changed": 0,
+          "masked_preserve": 0,
+          "masked_repair": 20,
+          "optimal": 0,
+          "raw_preserve": 0,
+          "raw_repair": 20,
+          "reversal": 0,
+          "switch_from_A": 1,
+          "switch_from_B": 1,
+          "unmatched": 0
+        },
+        "project": "tornado",
+        "shown": 0,
+        "start": 1
+      },
+      {
+        "case": "R029",
+        "counts": {
+          "both": 1,
+          "both_labels": 0,
+          "change": 1,
+          "collision": 1,
+          "direct_unmatched": 0,
+          "keep": 2,
+          "label_changed": 1,
+          "masked_preserve": 20,
+          "masked_repair": 0,
+          "optimal": 0,
+          "raw_preserve": 20,
+          "raw_repair": 0,
+          "reversal": 0,
+          "switch_from_A": 1,
+          "switch_from_B": 0,
+          "unmatched": 0
+        },
+        "project": "nltk",
+        "shown": 0,
+        "start": 0
+      },
+      {
+        "case": "R010",
+        "counts": {
+          "both": 0,
+          "both_labels": 0,
+          "change": 2,
+          "collision": 0,
+          "direct_unmatched": 2,
+          "keep": 0,
+          "label_changed": 0,
+          "masked_preserve": 0,
+          "masked_repair": 20,
+          "optimal": 0,
+          "raw_preserve": 0,
+          "raw_repair": 1,
+          "reversal": 0,
+          "switch_from_A": 1,
+          "switch_from_B": 1,
+          "unmatched": 5
+        },
+        "project": "cmd2",
+        "shown": 1,
+        "start": 0
+      },
+      {
+        "case": "R031",
+        "counts": {
+          "both": 2,
+          "both_labels": 1,
+          "change": 2,
+          "collision": 0,
+          "direct_unmatched": 0,
+          "keep": 2,
+          "label_changed": 0,
+          "masked_preserve": 20,
+          "masked_repair": 0,
+          "optimal": 0,
+          "raw_preserve": 20,
+          "raw_repair": 0,
+          "reversal": 0,
+          "switch_from_A": 1,
+          "switch_from_B": 1,
+          "unmatched": 0
+        },
+        "project": "peewee",
+        "shown": 1,
+        "start": 1
+      },
+      {
+        "case": "R027",
+        "counts": {
+          "both": 2,
+          "both_labels": 1,
+          "change": 2,
+          "collision": 0,
+          "direct_unmatched": 0,
+          "keep": 2,
+          "label_changed": 0,
+          "masked_preserve": 10,
+          "masked_repair": 10,
+          "optimal": 0,
+          "raw_preserve": 10,
+          "raw_repair": 10,
+          "reversal": 0,
+          "switch_from_A": 1,
+          "switch_from_B": 1,
+          "unmatched": 0
+        },
+        "project": "msgpack",
+        "shown": 0,
+        "start": 1
+      },
+      {
+        "case": "R055",
+        "counts": {
+          "both": 2,
+          "both_labels": 1,
+          "change": 2,
+          "collision": 0,
+          "direct_unmatched": 0,
+          "keep": 2,
+          "label_changed": 0,
+          "masked_preserve": 10,
+          "masked_repair": 10,
+          "optimal": 0,
+          "raw_preserve": 10,
+          "raw_repair": 10,
+          "reversal": 0,
+          "switch_from_A": 1,
+          "switch_from_B": 1,
+          "unmatched": 0
+        },
+        "project": "typer",
+        "shown": 0,
+        "start": 1
+      },
+      {
+        "case": "R007",
+        "counts": {
+          "both": 0,
+          "both_labels": 0,
+          "change": 0,
+          "collision": 0,
+          "direct_unmatched": 4,
+          "keep": 0,
+          "label_changed": 0,
+          "masked_preserve": 0,
+          "masked_repair": 0,
+          "optimal": 0,
+          "raw_preserve": 9,
+          "raw_repair": 0,
+          "reversal": 0,
+          "switch_from_A": 0,
+          "switch_from_B": 0,
+          "unmatched": 9
+        },
+        "project": "bottle",
+        "shown": 0,
+        "start": 0
+      },
+      {
+        "case": "R046",
+        "counts": {
+          "both": 1,
+          "both_labels": 0,
+          "change": 1,
+          "collision": 1,
+          "direct_unmatched": 0,
+          "keep": 2,
+          "label_changed": 1,
+          "masked_preserve": 20,
+          "masked_repair": 0,
+          "optimal": 0,
+          "raw_preserve": 20,
+          "raw_repair": 0,
+          "reversal": 0,
+          "switch_from_A": 1,
+          "switch_from_B": 0,
+          "unmatched": 0
+        },
+        "project": "scikit-optimize",
+        "shown": 1,
+        "start": 1
+      },
+      {
+        "case": "R016",
+        "counts": {
+          "both": 0,
+          "both_labels": 0,
+          "change": 0,
+          "collision": 1,
+          "direct_unmatched": 0,
+          "keep": 2,
+          "label_changed": 0,
+          "masked_preserve": 10,
+          "masked_repair": 10,
+          "optimal": 0,
+          "raw_preserve": 11,
+          "raw_repair": 1,
+          "reversal": 0,
+          "switch_from_A": 0,
+          "switch_from_B": 0,
+          "unmatched": 0
+        },
+        "project": "drf-spectacular",
+        "shown": 1,
+        "start": 0
+      },
+      {
+        "case": "R003",
+        "counts": {
+          "both": 2,
+          "both_labels": 1,
+          "change": 2,
+          "collision": 0,
+          "direct_unmatched": 0,
+          "keep": 2,
+          "label_changed": 0,
+          "masked_preserve": 0,
+          "masked_repair": 20,
+          "optimal": 0,
+          "raw_preserve": 0,
+          "raw_repair": 20,
+          "reversal": 0,
+          "switch_from_A": 1,
+          "switch_from_B": 1,
+          "unmatched": 0
+        },
+        "project": "arviz",
+        "shown": 1,
+        "start": 0
+      },
+      {
+        "case": "R019",
+        "counts": {
+          "both": 1,
+          "both_labels": 0,
+          "change": 1,
+          "collision": 1,
+          "direct_unmatched": 0,
+          "keep": 2,
+          "label_changed": 1,
+          "masked_preserve": 0,
+          "masked_repair": 0,
+          "optimal": 0,
+          "raw_preserve": 0,
+          "raw_repair": 0,
+          "reversal": 0,
+          "switch_from_A": 1,
+          "switch_from_B": 0,
+          "unmatched": 6
+        },
+        "project": "fastavro",
+        "shown": 1,
+        "start": 1
+      },
+      {
+        "case": "R052",
+        "counts": {
+          "both": 1,
+          "both_labels": 0,
+          "change": 2,
+          "collision": 1,
+          "direct_unmatched": 0,
+          "keep": 1,
+          "label_changed": 1,
+          "masked_preserve": 0,
+          "masked_repair": 10,
+          "optimal": 0,
+          "raw_preserve": 0,
+          "raw_repair": 1,
+          "reversal": 0,
+          "switch_from_A": 1,
+          "switch_from_B": 1,
+          "unmatched": 4
+        },
+        "project": "textual",
+        "shown": 0,
+        "start": 1
+      },
+      {
+        "case": "R006",
+        "counts": {
+          "both": 1,
+          "both_labels": 0,
+          "change": 1,
+          "collision": 1,
+          "direct_unmatched": 0,
+          "keep": 2,
+          "label_changed": 1,
+          "masked_preserve": 10,
+          "masked_repair": 0,
+          "optimal": 0,
+          "raw_preserve": 10,
+          "raw_repair": 0,
+          "reversal": 0,
+          "switch_from_A": 1,
+          "switch_from_B": 0,
+          "unmatched": 3
+        },
+        "project": "attrs",
+        "shown": 0,
+        "start": 0
+      },
+      {
+        "case": "R017",
+        "counts": {
+          "both": 1,
+          "both_labels": 0,
+          "change": 1,
+          "collision": 0,
+          "direct_unmatched": 1,
+          "keep": 2,
+          "label_changed": 1,
+          "masked_preserve": 20,
+          "masked_repair": 0,
+          "optimal": 0,
+          "raw_preserve": 20,
+          "raw_repair": 0,
+          "reversal": 0,
+          "switch_from_A": 1,
+          "switch_from_B": 0,
+          "unmatched": 1
+        },
+        "project": "faker",
+        "shown": 1,
+        "start": 1
+      },
+      {
+        "case": "R036",
+        "counts": {
+          "both": 1,
+          "both_labels": 0,
+          "change": 1,
+          "collision": 0,
+          "direct_unmatched": 1,
+          "keep": 2,
+          "label_changed": 1,
+          "masked_preserve": 20,
+          "masked_repair": 0,
+          "optimal": 0,
+          "raw_preserve": 0,
+          "raw_repair": 0,
+          "reversal": 0,
+          "switch_from_A": 1,
+          "switch_from_B": 0,
+          "unmatched": 5
+        },
+        "project": "pydantic",
+        "shown": 0,
+        "start": 0
+      },
+      {
+        "case": "R005",
+        "counts": {
+          "both": 1,
+          "both_labels": 0,
+          "change": 2,
+          "collision": 1,
+          "direct_unmatched": 0,
+          "keep": 1,
+          "label_changed": 1,
+          "masked_preserve": 0,
+          "masked_repair": 20,
+          "optimal": 0,
+          "raw_preserve": 0,
+          "raw_repair": 20,
+          "reversal": 0,
+          "switch_from_A": 1,
+          "switch_from_B": 1,
+          "unmatched": 0
+        },
+        "project": "asyncpg",
+        "shown": 0,
+        "start": 1
+      },
+      {
+        "case": "R015",
+        "counts": {
+          "both": 2,
+          "both_labels": 1,
+          "change": 2,
+          "collision": 0,
+          "direct_unmatched": 0,
+          "keep": 2,
+          "label_changed": 0,
+          "masked_preserve": 20,
+          "masked_repair": 0,
+          "optimal": 0,
+          "raw_preserve": 20,
+          "raw_repair": 0,
+          "reversal": 0,
+          "switch_from_A": 1,
+          "switch_from_B": 1,
+          "unmatched": 0
+        },
+        "project": "dramatiq",
+        "shown": 1,
+        "start": 0
+      },
+      {
+        "case": "R049",
+        "counts": {
+          "both": 2,
+          "both_labels": 1,
+          "change": 2,
+          "collision": 0,
+          "direct_unmatched": 0,
+          "keep": 2,
+          "label_changed": 0,
+          "masked_preserve": 20,
+          "masked_repair": 0,
+          "optimal": 1,
+          "raw_preserve": 19,
+          "raw_repair": 9,
+          "reversal": 0,
+          "switch_from_A": 1,
+          "switch_from_B": 1,
+          "unmatched": 0
+        },
+        "project": "simplejson",
+        "shown": 1,
+        "start": 1
+      },
+      {
+        "case": "R009",
+        "counts": {
+          "both": 0,
+          "both_labels": 0,
+          "change": 0,
+          "collision": 2,
+          "direct_unmatched": 0,
+          "keep": 2,
+          "label_changed": 0,
+          "masked_preserve": 20,
+          "masked_repair": 0,
+          "optimal": 0,
+          "raw_preserve": 20,
+          "raw_repair": 0,
+          "reversal": 0,
+          "switch_from_A": 0,
+          "switch_from_B": 0,
+          "unmatched": 0
+        },
+        "project": "click",
+        "shown": 0,
+        "start": 0
+      },
+      {
+        "case": "R054",
+        "counts": {
+          "both": 2,
+          "both_labels": 1,
+          "change": 2,
+          "collision": 0,
+          "direct_unmatched": 0,
+          "keep": 2,
+          "label_changed": 0,
+          "masked_preserve": 20,
+          "masked_repair": 0,
+          "optimal": 0,
+          "raw_preserve": 0,
+          "raw_repair": 20,
+          "reversal": 0,
+          "switch_from_A": 1,
+          "switch_from_B": 1,
+          "unmatched": 0
+        },
+        "project": "tqdm",
+        "shown": 0,
+        "start": 1
+      },
+      {
+        "case": "R035",
+        "counts": {
+          "both": 1,
+          "both_labels": 0,
+          "change": 1,
+          "collision": 0,
+          "direct_unmatched": 1,
+          "keep": 2,
+          "label_changed": 1,
+          "masked_preserve": 10,
+          "masked_repair": 10,
+          "optimal": 0,
+          "raw_preserve": 10,
+          "raw_repair": 0,
+          "reversal": 0,
+          "switch_from_A": 1,
+          "switch_from_B": 0,
+          "unmatched": 3
+        },
+        "project": "poetry",
+        "shown": 1,
+        "start": 0
+      },
+      {
+        "case": "R022",
+        "counts": {
+          "both": 1,
+          "both_labels": 0,
+          "change": 1,
+          "collision": 1,
+          "direct_unmatched": 2,
+          "keep": 1,
+          "label_changed": 2,
+          "masked_preserve": 20,
+          "masked_repair": 0,
+          "optimal": 0,
+          "raw_preserve": 0,
+          "raw_repair": 0,
+          "reversal": 0,
+          "switch_from_A": 1,
+          "switch_from_B": 0,
+          "unmatched": 6
+        },
+        "project": "jinja2",
+        "shown": 1,
+        "start": 1
+      },
+      {
+        "case": "R041",
+        "counts": {
+          "both": 0,
+          "both_labels": 0,
+          "change": 0,
+          "collision": 2,
+          "direct_unmatched": 0,
+          "keep": 2,
+          "label_changed": 0,
+          "masked_preserve": 20,
+          "masked_repair": 0,
+          "optimal": 0,
+          "raw_preserve": 20,
+          "raw_repair": 0,
+          "reversal": 0,
+          "switch_from_A": 0,
+          "switch_from_B": 0,
+          "unmatched": 0
+        },
+        "project": "quart",
+        "shown": 1,
+        "start": 0
+      },
+      {
+        "case": "R034",
+        "counts": {
+          "both": 2,
+          "both_labels": 1,
+          "change": 2,
+          "collision": 0,
+          "direct_unmatched": 0,
+          "keep": 2,
+          "label_changed": 0,
+          "masked_preserve": 20,
+          "masked_repair": 0,
+          "optimal": 0,
+          "raw_preserve": 20,
+          "raw_repair": 0,
+          "reversal": 0,
+          "switch_from_A": 1,
+          "switch_from_B": 1,
+          "unmatched": 0
+        },
+        "project": "pip",
+        "shown": 0,
+        "start": 0
+      },
+      {
+        "case": "R033",
+        "counts": {
+          "both": 0,
+          "both_labels": 0,
+          "change": 0,
+          "collision": 1,
+          "direct_unmatched": 1,
+          "keep": 2,
+          "label_changed": 1,
+          "masked_preserve": 20,
+          "masked_repair": 0,
+          "optimal": 0,
+          "raw_preserve": 10,
+          "raw_repair": 0,
+          "reversal": 0,
+          "switch_from_A": 0,
+          "switch_from_B": 0,
+          "unmatched": 3
+        },
+        "project": "pint",
+        "shown": 0,
+        "start": 1
+      },
+      {
+        "case": "R018",
+        "counts": {
+          "both": 2,
+          "both_labels": 1,
+          "change": 2,
+          "collision": 0,
+          "direct_unmatched": 0,
+          "keep": 2,
+          "label_changed": 0,
+          "masked_preserve": 20,
+          "masked_repair": 0,
+          "optimal": 0,
+          "raw_preserve": 0,
+          "raw_repair": 0,
+          "reversal": 0,
+          "switch_from_A": 1,
+          "switch_from_B": 1,
+          "unmatched": 4
+        },
+        "project": "falcon",
+        "shown": 1,
+        "start": 1
+      },
+      {
+        "case": "R032",
+        "counts": {
+          "both": 2,
+          "both_labels": 1,
+          "change": 2,
+          "collision": 0,
+          "direct_unmatched": 0,
+          "keep": 2,
+          "label_changed": 0,
+          "masked_preserve": 0,
+          "masked_repair": 10,
+          "optimal": 0,
+          "raw_preserve": 0,
+          "raw_repair": 1,
+          "reversal": 0,
+          "switch_from_A": 1,
+          "switch_from_B": 1,
+          "unmatched": 4
+        },
+        "project": "pika",
+        "shown": 1,
+        "start": 0
+      },
+      {
+        "case": "R008",
+        "counts": {
+          "both": 1,
+          "both_labels": 0,
+          "change": 1,
+          "collision": 1,
+          "direct_unmatched": 0,
+          "keep": 2,
+          "label_changed": 1,
+          "masked_preserve": 0,
+          "masked_repair": 0,
+          "optimal": 0,
+          "raw_preserve": 0,
+          "raw_repair": 0,
+          "reversal": 0,
+          "switch_from_A": 1,
+          "switch_from_B": 0,
+          "unmatched": 6
+        },
+        "project": "celery",
+        "shown": 0,
+        "start": 0
+      },
+      {
+        "case": "R023",
+        "counts": {
+          "both": 1,
+          "both_labels": 0,
+          "change": 2,
+          "collision": 1,
+          "direct_unmatched": 0,
+          "keep": 1,
+          "label_changed": 1,
+          "masked_preserve": 10,
+          "masked_repair": 10,
+          "optimal": 0,
+          "raw_preserve": 10,
+          "raw_repair": 10,
+          "reversal": 0,
+          "switch_from_A": 1,
+          "switch_from_B": 1,
+          "unmatched": 0
+        },
+        "project": "joblib",
+        "shown": 0,
+        "start": 1
+      }
+    ],
+    "uncertainty": {
+      "accuracy_gain": {
+        "estimate": -6.7917,
+        "leave_one_out": [
+          -7.7542,
+          -6.0593
+        ],
+        "percentiles": [
+          -11.5833,
+          -2.125
+        ]
+      },
+      "both": {
+        "estimate": 64.1667,
+        "leave_one_out": [
+          63.5593,
+          65.2542
+        ],
+        "percentiles": [
+          54.1667,
+          73.3333
+        ]
+      },
+      "both_labels": {
+        "estimate": 46.6667,
+        "leave_one_out": [
+          45.7627,
+          47.4576
+        ],
+        "percentiles": [
+          33.3333,
+          58.3333
+        ]
+      },
+      "change": {
+        "estimate": 70.8333,
+        "leave_one_out": [
+          70.339,
+          72.0339
+        ],
+        "percentiles": [
+          60.8333,
+          80.0
+        ]
+      },
+      "collision": {
+        "estimate": 19.1667,
+        "leave_one_out": [
+          17.7966,
+          19.4915
+        ],
+        "percentiles": [
+          12.5,
+          26.6667
+        ]
+      },
+      "keep": {
+        "estimate": 84.1667,
+        "leave_one_out": [
+          83.8983,
+          85.5932
+        ],
+        "percentiles": [
+          75.0,
+          91.6667
+        ]
+      },
+      "p_gain": {
+        "estimate": -7.9167,
+        "leave_one_out": [
+          -8.8983,
+          -6.3559
+        ],
+        "percentiles": [
+          -17.0,
+          0.3333
+        ]
+      },
+      "r_gain": {
+        "estimate": -5.6667,
+        "leave_one_out": [
+          -7.4576,
+          -4.1525
+        ],
+        "percentiles": [
+          -12.8333,
+          1.3333
+        ]
+      },
+      "reversal": {
+        "estimate": 0.0,
+        "leave_one_out": [
+          0.0,
+          0.0
+        ],
+        "percentiles": [
+          0.0,
+          0.0
+        ]
+      }
+    },
+    "usage": {
+      "input_tokens": 96402,
+      "output_tokens": 2266,
+      "responses": 600,
+      "seconds": 448.772,
       "truncated": 0
     }
   }

@@ -4,12 +4,14 @@
 
 This revision targets **IEEE Transactions on Software Engineering**. It reports an exploratory study. Neither editor passed the explicit repair control in the main Python pilot. The study can bound what a downstream implementer could recover from an observed reply. It cannot establish that reading the log caused the failure to repair.
 
+The [release study](../binding/README.md) has four complete series, one truncated series and one unstarted series. The 2,670 responses from release tasks are separate from 240 development responses. [Two independent forms](../human_extension/README.md) are available for future assessment. No ratings were collected. The dated TMLR formatting proof covers the earlier article.
+
 ## Files by purpose
 
 | Purpose | Files | What to check |
 | --- | --- | --- |
 | Named manuscript | [12-page PDF](../output/pdf/study.pdf), [Markdown](../article/study.md), [LaTeX](../article/study.tex), [bibliography](../article/article.bib) | Check the title, abstract, byline and AI disclosure against the author record. The [editable source](../article/README.md) generates both editions. |
-| Technical supplement | [124-page PDF](../output/pdf/supplement.pdf), [linked text](../supplement/notes.md) | Keep separate from the paper. S98 covers the incomplete comparison. S119 records the stop. S120 and S121 give the retrospective checks. |
+| Technical supplement | [129-page PDF](../output/pdf/supplement.pdf), [linked text](../supplement/notes.md) | Keep separate from the paper. S82 through S86 cover the new comparison and its limits. S103 covers the earlier incomplete comparison. S124 records the earlier stop. S125 and S126 give the retrospective checks. |
 | Editorial material | [Draft letter](../letters/cover-letter.md), [200-word statement](novelty.md), [route decision](track.md), [closest papers](../related/README.md) | Confirm journal-first eligibility or document the correct route. Resolve overlap with earlier work before signing. |
 | Replication | [Named archive](../output/bundles/authors.zip), [reader note](../release/DATASET.txt), [compact Table 6 check](../output/replication/table.zip) | Verify the exact [digests](../output/bundles/SHA256SUMS) and third-party [notices](../distribution/README.md). The reader note is for the authors. |
 | Internal review | [Issues and responses](../review/README.md), [checks](../referee_checks/README.md), [human review forms](../human/README.md) | AI reviews are internal. Independent human requirement review remains outstanding. |
