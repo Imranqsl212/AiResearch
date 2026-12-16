@@ -25,6 +25,17 @@ class Prose(unittest.TestCase):
             with self.subTest(article=name, paragraph=args[0]):
                 numeric((ROOT/"article"/name).read_text(encoding="utf-8"), *args)
 
+    def test_call_exposure(self):
+        stats = read("call_trace/results.json")["groups"]
+        a,b = (stats[k+"_pytest"] for k in ("release","alternate"))
+        for x in a,b:
+            self.assertEqual(x.get("first_visible",0),0)
+            self.assertEqual(x["opaque"],35)
+            self.assertFalse(x.get("opaque_same_first_type",0))
+        self.assertEqual(a["calling"],b["calling"])
+        self.compare("Nine of the 97 calling tests",[a["calling"]+stats["release_doc"]["calling"],
+                     a["calling"],a["events"],b["events"]],["first argument","in type and value"])
+
     def test_printed_examples(self):
         q = read("extra_checks/example_returns.json")["by_wave"]
         t,g = (q["transfer_"+k] for k in "tg")

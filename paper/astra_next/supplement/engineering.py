@@ -56,7 +56,7 @@ def engineering():
 
     p = Sheet("exposure", "engineering", "Which tests reached the changed code?",
               "Across twelve revisions, 680 selected test nodes included 97 that called the function. Only 26 nodes distinguished the two reference implementations.",
-              ["trees/references.json", "exposure/README.md", "exposure/PYTEST.md", "independent/holdout.json"])
+              ["trees/references.json", "exposure/README.md", "exposure/PYTEST.md", "independent/holdout.json", "call_trace/README.md"])
     refs = read("trees/references.json")
     independent = read("independent/holdout.json")
     def different(examples):
@@ -77,7 +77,11 @@ def engineering():
     p.p("H counts separating hidden defaults. I counts separating independent inputs. Plus signs separate revisions in chronological order. Run both candidates in the same tree. A node can call the function repeatedly. Keep every node passed by the reference for the requirement being evaluated, including collateral checks. The change need never reproduce a failure.")
     p.h("Some checks were visible")
     p.p("All nine function calls in the colour and boltons doctests appear with answers in the released excerpts. Four distinguish the targets. In the modified versions four calls specify the old default. The test harness uses the original tests. One colour input also repeats a hidden example’s channels and answer.")
-    p.call("Of 670 pytest nodes, 88 reached the target. For 60 calling nodes we reconstructed 65 argument, option and return triples. None repeated an entire displayed sample or literal doctest. The 28 remaining nodes and semantic overlap limit the claim. Separate sensitivity analyses remove the two doctest projects.")
+    trace = read("call_trace/results.json")
+    pairs = [trace["groups"][k+"_pytest"] for k in ("release","alternate")]
+    check([[a["events"],a["calling"],a["opaque"],a.get("first_visible",0)] for a in pairs]==
+          [[148,88,35,0],[153,88,35,0]] and trace["static"]["found"]==65,"exposure counts")
+    p.call("Of 670 pytest nodes, 88 reached the target. They made 148 calls on the released installation and 153 on the alternative. No first argument matched a displayed sample or literal doctest in type and value. Each run included 34 iterators and one custom object. We did not consume the iterators.")
     yield p
 
     p = Sheet("faults", "engineering", "Can a passing implementation still be wrong?",

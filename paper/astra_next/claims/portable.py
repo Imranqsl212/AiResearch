@@ -159,3 +159,18 @@ def portable(r):
           "Post hoc, 200 Raw and 40 Masked assignments per profile. Fix exact copies, failures and "
           "invalid handling. The strict upper endpoint is +6.9. Dropping Python-Markdown gives "
           "a guarded upper endpoint of +69/900. All repairs stay at zero.",kind="bound")
+    trace = "call_trace/results.json#/"
+    groups = r.get(trace+"groups")
+    p,q = [groups[k+"_pytest"] for k in ("release","alternate")]
+    check([p["events"],q["events"]]==[148,153] and
+          all(z["calling"]==88 and not z.get("first_visible",0) and
+              z["opaque"]==35 and not z.get("opaque_same_first_type",0) for z in (p,q)) and
+          r.get(trace+"static")==dict(expected=65,found=65,nodes=88,with_triple=60),"call tracing")
+    r.add("typed_overlap","No pytest call matched the first argument of a displayed sample or literal "
+          "docstring example in both type and value. Nine separate doctest calls were visible.",
+          "88 calling pytest nodes on the released and alternative functions, 148 and 153 calls",
+          p["events"]+q["events"],"invocations",RUN+"call_trace.reconcile",
+          [trace+k for k in ("groups","static","nonliteral_or_raise","matched","expanded")],
+          "Runtime audit after the static check. The first argument was an iterator or a custom object "
+          "on 35 calls per behavior, distinct in type from the literals. No conclusion on semantic "
+          "similarity, familiarity or all paths through other implementations.")

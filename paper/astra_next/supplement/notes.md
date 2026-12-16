@@ -1504,9 +1504,9 @@ H counts separating hidden defaults. I counts separating independent inputs. Plu
 
 All nine function calls in the colour and boltons doctests appear with answers in the released excerpts. Four distinguish the targets. In the modified versions four calls specify the old default. The test harness uses the original tests. One colour input also repeats a hidden example’s channels and answer.
 
-> Of 670 pytest nodes, 88 reached the target. For 60 calling nodes we reconstructed 65 argument, option and return triples. None repeated an entire displayed sample or literal doctest. The 28 remaining nodes and semantic overlap limit the claim. Separate sensitivity analyses remove the two doctest projects.
+> Of 670 pytest nodes, 88 reached the target. They made 148 calls on the released installation and 153 on the alternative. No first argument matched a displayed sample or literal doctest in type and value. Each run included 34 iterators and one custom object. We did not consume the iterators.
 
-[trees/references.json](../trees/references.json) · [exposure/README.md](../exposure/README.md) · [exposure/PYTEST.md](../exposure/PYTEST.md) · [independent/holdout.json](../independent/holdout.json) · [Contents](#s-guide)
+[trees/references.json](../trees/references.json) · [exposure/README.md](../exposure/README.md) · [exposure/PYTEST.md](../exposure/PYTEST.md) · [independent/holdout.json](../independent/holdout.json) · [call_trace/README.md](../call_trace/README.md) · [Contents](#s-guide)
 
 ---
 

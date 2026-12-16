@@ -1748,3 +1748,19 @@ Post hoc, 200 Raw and 40 Masked assignments per profile. Fix exact copies, failu
 - [astra_next/extra_checks/bounds.json](../../astra_next/extra_checks/bounds.json) at `/omit_owner/guarded/t`
 
 `python3 -B -S -m paper.astra_next.extra_checks.reconcile_bounds`
+
+## typed_overlap
+
+No pytest call matched the first argument of a displayed sample or literal docstring example in both type and value. Nine separate doctest calls were visible.
+
+**88 calling pytest nodes on the released and alternative functions, 148 and 153 calls** · 301 invocations · measurement · checked against local records
+
+Runtime audit after the static check. The first argument was an iterator or a custom object on 35 calls per behavior, distinct in type from the literals. No conclusion on semantic similarity, familiarity or all paths through other implementations.
+
+- [astra_next/call_trace/results.json](../../astra_next/call_trace/results.json) at `/groups`
+- [astra_next/call_trace/results.json](../../astra_next/call_trace/results.json) at `/static`
+- [astra_next/call_trace/results.json](../../astra_next/call_trace/results.json) at `/nonliteral_or_raise`
+- [astra_next/call_trace/results.json](../../astra_next/call_trace/results.json) at `/matched`
+- [astra_next/call_trace/results.json](../../astra_next/call_trace/results.json) at `/expanded`
+
+`python3 -B -S -m paper.astra_next.call_trace.reconcile`

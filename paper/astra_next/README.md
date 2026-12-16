@@ -44,6 +44,10 @@ The two explicit orders differed in one character. In 36/40 Qwen3 pairs and 40/4
 
 A [separate check on reply length](response_count/README.md) finds the same grouping as exact text for every explicit pair. [Passing the client letter](client_bit/README.md) even some of the time changes the attainable limit. A [repeated-service counterexample](reply_law/README.md) shows why the comparison on the recorded answers cannot establish a higher mean score on reruns. A [JavaScript control](js_handoff/README.md) tests what can be achieved on 14 small adapters with no model at all.
 
+### Did the tests repeat a visible example?
+
+Nine documentation calls were visible. [Runtime tracing](call_trace/README.md) recovered all 65 previously reconstructed pytest calls and checked the remaining paths. The 88 pytest nodes reaching the function made 148 calls with the released function and 153 with the alternative. None matched the first argument of a displayed example in both type and value.
+
 ### Does every caller need the change?
 
 A [two-client comparison](optin/README.md) tests the eight Python options with known client labels. Passing a keyword to the new client alone satisfied both clients on all 561 input pairs and kept all 562 selected project tests passing. Changing the global default broke 15 tests. Two deliberately constructed callbacks show how a local setting can be lost.

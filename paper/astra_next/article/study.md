@@ -141,7 +141,7 @@ For each target we test the displayed call, twelve other default calls, applicab
 
 Of 680 test and revision pairs across twelve revisions, profiling identified 97 that call the function. Both references pass 71. The other 26 distinguish them. Tests that skip the function can catch collateral failures. To expose gaps even in combined client and project checks [27, 28], we designed five semantic faults per function and applied each to both targets.
 
-Nine of the 97 calling tests are documentation examples visible in two projects. Four distinguish versions. We therefore report a sensitivity analysis omitting both projects. We reconstructed 65 argument, option and return triples from 60 of the 88 remaining test nodes. None matched a displayed example. The other 28 nodes are unresolved, and the source and its public tests may be familiar from training.
+Nine of the 97 calling tests repeat visible examples. Four distinguish versions. We check sensitivity to excluding both projects. The other 88 tests made 148 calls to released functions and 153 to alternatives. No first argument matched a displayed sample or literal doctest in type and value. Training exposure remains unknown.
 
 ### 4.6   The same decision with three deliverables
 

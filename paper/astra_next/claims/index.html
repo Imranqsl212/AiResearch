@@ -151,7 +151,7 @@ footer{border-top:1px solid var(--line);color:var(--muted);flex-wrap:wrap}
 <option value="fees">Table 8</option></select></label>
     <button id="clear">Reset</button>
   </div>
-  <div class="row tally"><span id="count" role="status">130 claims</span><a href="#reading">How to verify a claim</a></div>
+  <div class="row tally"><span id="count" role="status">131 claims</span><a href="#reading">How to verify a claim</a></div>
   <p id="empty" hidden>No results. Try a shorter phrase or reset both filters.</p>
   <section id="list" aria-label="Claims and supporting evidence">
 <details class="record" id="claim-main_edit" data-kind="measurement" data-displays="delivered">
@@ -2623,6 +2623,25 @@ footer{border-top:1px solid var(--line);color:var(--muted);flex-wrap:wrap}
 <button type="button">Select command</button></div>
 <div class="source"><div class="row"><h2>Source files and JSON keys</h2><a href="#claim-common_grading">#common_grading</a></div>
 <ul><li><a href="../../astra_next/extra_checks/bounds.json">extra_checks/bounds.json</a><code class="path">/files</code><details class="digest"><summary>SHA-256 · 4f88ad44d2a1</summary><code>4f88ad44d2a18ee639a547a73ce2ebfe10a8ecc19af3705b2a7a408ca7c11501</code></details></li><li><a href="../../astra_next/extra_checks/bounds.json">extra_checks/bounds.json</a><code class="path">/full/guarded/t/raw_masked</code><details class="digest"><summary>SHA-256 · a5fa375a7016</summary><code>a5fa375a70164df153b088d65c18de7fcbc5ed0874368871b2e35cedc65bff04</code></details></li><li><a href="../../astra_next/extra_checks/bounds.json">extra_checks/bounds.json</a><code class="path">/full/strict/t/raw_masked</code><details class="digest"><summary>SHA-256 · 669832a0c272</summary><code>669832a0c27241fe39ae28dd5d0efe885193fa79d030d4096f56e42f069a0a10</code></details></li><li><a href="../../astra_next/extra_checks/bounds.json">extra_checks/bounds.json</a><code class="path">/full/guarded/g/raw_masked</code><details class="digest"><summary>SHA-256 · 1af5db031d4c</summary><code>1af5db031d4c4fe1b23023164218181d89f09c0c3671b732cbaaf4d4855b181a</code></details></li><li><a href="../../astra_next/extra_checks/bounds.json">extra_checks/bounds.json</a><code class="path">/omit_owner/guarded/t</code><details class="digest"><summary>SHA-256 · 831abb60f6bf</summary><code>831abb60f6bf1f1025c33b619b705f144dbce0b9b4b4f954bf974213ec569d38</code></details></li></ul></div>
+</div></details>
+<details class="record" id="claim-typed_overlap" data-kind="measurement" data-displays="">
+<summary><span class="heading">
+<span class="index">131</span>
+<span><span class="tags"><strong>Measurement</strong></span>
+<span class="sentence">No pytest call matched the first argument of a displayed sample or literal docstring example in both type and value. Nine separate doctest calls were visible.</span>
+<span class="unit"><b>301</b> invocations</span></span>
+<span class="sign" aria-hidden="true"></span>
+</span></summary>
+<div class="inside">
+<div class="facts">
+<div><h2>Sample</h2><p>88 calling pytest nodes on the released and alternative functions, 148 and 153 calls</p></div>
+<div><h2>What this covers</h2><p>Runtime audit after the static check. The first argument was an iterator or a custom object on 35 calls per behavior, distinct in type from the literals. No conclusion on semantic similarity, familiarity or all paths through other implementations.</p></div>
+</div>
+<div class="runner"><h2>Check from the study root</h2>
+<code>python3 -B -S -m paper.astra_next.call_trace.reconcile</code>
+<button type="button">Select command</button></div>
+<div class="source"><div class="row"><h2>Source files and JSON keys</h2><a href="#claim-typed_overlap">#typed_overlap</a></div>
+<ul><li><a href="../../astra_next/call_trace/results.json">call_trace/results.json</a><code class="path">/groups</code><details class="digest"><summary>SHA-256 · fa57d5e4919a</summary><code>fa57d5e4919ac4bfc8194ebb14aeeb67bceefede7cf8a3694d64e9558a2162fa</code></details></li><li><a href="../../astra_next/call_trace/results.json">call_trace/results.json</a><code class="path">/static</code><details class="digest"><summary>SHA-256 · 2472f2ed95b8</summary><code>2472f2ed95b8d04a7fdbde55b048cc2ad7de5df22befbbf5ca7e7d64181c27ed</code></details></li><li><a href="../../astra_next/call_trace/results.json">call_trace/results.json</a><code class="path">/nonliteral_or_raise</code><details class="digest"><summary>SHA-256 · b423c18c3868</summary><code>b423c18c3868d1dc8b649855056a0eecff7b7bb453baab562785a9de14a9c93e</code></details></li><li><a href="../../astra_next/call_trace/results.json">call_trace/results.json</a><code class="path">/matched</code><details class="digest"><summary>SHA-256 · 935b3385c720</summary><code>935b3385c720d2c58f1c281bc1b446c8ecfd2e3511d7c86f4879e005d170d8f2</code></details></li><li><a href="../../astra_next/call_trace/results.json">call_trace/results.json</a><code class="path">/expanded</code><details class="digest"><summary>SHA-256 · d9dccba5e848</summary><code>d9dccba5e84892e48db4677e900a6ea94cdb1081dfc80858d5fca86de403ddb4</code></details></li></ul></div>
 </div></details>
   </section>
   <details class="tips" id="reading">

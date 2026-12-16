@@ -3256,6 +3256,45 @@
     "status": "checked against local records",
     "unit": "unrelated endpoint pairs"
   },
+  "typed_overlap": {
+    "claim": "No pytest call matched the first argument of a displayed sample or literal docstring example in both type and value. Nine separate doctest calls were visible.",
+    "command": "python3 -B -S -m paper.astra_next.call_trace.reconcile",
+    "denominator": 301,
+    "display": [],
+    "evidence": [
+      {
+        "key": "/groups",
+        "output": "paper/astra_next/call_trace/results.json",
+        "sha256": "fa57d5e4919ac4bfc8194ebb14aeeb67bceefede7cf8a3694d64e9558a2162fa"
+      },
+      {
+        "key": "/static",
+        "output": "paper/astra_next/call_trace/results.json",
+        "sha256": "2472f2ed95b8d04a7fdbde55b048cc2ad7de5df22befbbf5ca7e7d64181c27ed"
+      },
+      {
+        "key": "/nonliteral_or_raise",
+        "output": "paper/astra_next/call_trace/results.json",
+        "sha256": "b423c18c3868d1dc8b649855056a0eecff7b7bb453baab562785a9de14a9c93e"
+      },
+      {
+        "key": "/matched",
+        "output": "paper/astra_next/call_trace/results.json",
+        "sha256": "935b3385c720d2c58f1c281bc1b446c8ecfd2e3511d7c86f4879e005d170d8f2"
+      },
+      {
+        "key": "/expanded",
+        "output": "paper/astra_next/call_trace/results.json",
+        "sha256": "d9dccba5e84892e48db4677e900a6ea94cdb1081dfc80858d5fca86de403ddb4"
+      }
+    ],
+    "id": "typed_overlap",
+    "kind": "measurement",
+    "sample": "88 calling pytest nodes on the released and alternative functions, 148 and 153 calls",
+    "scope": "Runtime audit after the static check. The first argument was an iterator or a custom object on 35 calls per behavior, distinct in type from the literals. No conclusion on semantic similarity, familiarity or all paths through other implementations.",
+    "status": "checked against local records",
+    "unit": "invocations"
+  },
   "unchecked_files_g": {
     "claim": "Granite gained 7.2 expected successes with One. Even the largest compatible Edit gain is 1.2 when the outcomes of 1 unique files on 5 assignments are unknown.",
     "command": "python3 -B -S -m paper.astra_next.lab_js check",
