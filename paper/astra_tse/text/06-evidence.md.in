@@ -16,7 +16,7 @@ Consider just the {{q_pass}} installations where all explicit orders succeeded. 
 
 ### Holding the correct action fixed
 
-Where does a correct explicit choice become a mistake? After seeing the results, we matched each order to the visible deck that favors exactly the same action. The signature, menu, display and optimal letter agree within a match. The ticket and deck differ. An explicit order requires the target with certainty. The visible deck favors it with probability 0.9.
+Where does a correct explicit choice become a mistake? After seeing the results, we matched each order to the visible deck that favors exactly the same action. The signature, menu, display and optimal letter agree within a match. The ticket and deck differ ([[sup:match]]). An explicit order requires the target with certainty. The visible deck favors it with probability 0.9.
 
 @table matched
 
@@ -46,13 +46,13 @@ This result has a simple constraint. Consider $N$ comparisons with two usable an
 
 @equation screen
 
-By [[eq:screen]], the fraction optimal among retained choices can exceed one half only if the original fraction already did. The same identity holds if a tool instead checks for opposite answers on opposite prompts. In that case a rejected comparison repeats one choice. Among the {{h_disagree}} Qwen3 letter pairs retained by this second check on visible evidence, just {{h_both}} have the right orientation. Requiring both checks leaves no complete installation.
+By [[eq:screen]], the fraction optimal among retained choices can exceed one half only if the original fraction already did. The same identity holds if a tool instead checks for opposite answers on opposite prompts. In that case a rejected comparison repeats one choice. Among the {{h_disagree}} Qwen3 letter pairs retained by this second check on visible evidence, just {{h_both}} have the right orientation. No installation passes both checks ([[sup:contrast]]).
 
 Literal replies introduce another reason to abstain. The label check retained {{literal_order_kept}} explicit decisions, with {{literal_order_best}} correct and {{literal_order_wrong}} wrong. All the errors were on switch orders. It retained {{literal_deck_kept}} evidence decisions, of which {{literal_deck_best}} were optimal. Applying [[eq:screen]] to literal replies requires excluding comparisons with an unusable answer first.
 
 ### A limit on downstream interpretation
 
-Beyond the {{collision_two}} installations with identical replies in both evidence pairs, {{collision_one}} had a repeat in just one. Only {{sole}} installation had distinct replies within both labelings. Even a perfect lookup with separate keys for the two labelings can therefore raise the number of complete successes only from zero to one. Its best mean agreement is {{oracle_mean}}% by [[eq:ceiling]], compared with the observed {{raw_mean}}% and the 90% available from the full deck. On explicit orders the analogous upper bound is {{q_pass}} installations, already attained.
+Beyond the {{collision_two}} installations with identical replies in both evidence pairs, {{collision_one}} had a repeat in just one. Only {{sole}} installation had distinct replies within both labelings. Even a perfect lookup with separate keys for the two labelings can therefore raise the number of complete successes only from zero to one. Its best mean agreement is {{oracle_mean}}% by [[eq:ceiling]] ([[sup:mappings]]), compared with the observed {{raw_mean}}% and the 90% available from the full deck. On explicit orders the analogous upper bound is {{q_pass}} installations, already attained.
 
 The one exception comes from `pytest`. Its test case method `addUnexpectedSuccess` declares `None` as the default for `reason`. The display shows the alternative, an empty string. Under both labelings Qwen3 answered A on the high deck and B on the low deck. Exchanging labels preserves the letter pattern but reverses its meaning. Both choices are correct under one assignment and wrong under the other. A lookup that sees the package and the selected physical value but must treat both labelings alike cannot fix this example. That restriction lowers the best expected agreement to {{physical_mean}}% and the maximum complete count to zero.
 

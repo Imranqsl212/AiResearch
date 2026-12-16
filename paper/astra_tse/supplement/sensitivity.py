@@ -52,7 +52,7 @@ def types():
 
 def targets():
     d = result("menus")
-    p = Page("type_targets", SECTION, "Requesting the same value under both labels",
+    p = Page("type-targets", SECTION, "Requesting the same value under both labels",
              "At every installation with None on the menu, one order requests None and one "
              "requests its partner. Presenting each of these under both assignments gives "
              "72 orders per target category. The two presentations share the same installation.", MENUS)

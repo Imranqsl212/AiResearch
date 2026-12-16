@@ -47,7 +47,10 @@ def handle(args, folder, targets, inspect):
 def main():
     args = arguments(__doc__)
     build()
-    handle(args, HERE, {"article": "article", "review": "review"}, check_article)
+    byline = json.loads((HERE/"metadata.json").read_bytes())["authors"]
+    targets = {"article":"article","review":"review"} if byline else {"review":"review"}
+    require(not args.edition or args.edition in targets,"edition absent from this companion")
+    handle(args, HERE, targets, check_article)
 
 
 if __name__ == "__main__":

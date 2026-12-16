@@ -162,6 +162,13 @@ def check_article(name, data, folder=HERE):
     numbered = {int(x.split(".")[-1]) for x in refs if x.startswith("equation.")}
     require(numbered == set(index["ordinal"]["eq"].values()), "equation reference")
     require({x for x in refs if not x.startswith("equation.")} == wanted, "missing links")
+    guide = json.loads((folder.parent/"supplement"/"index.json").read_bytes())
+    for key,info in index["supplement"].items():
+        label = guide["pages"][key]["label"]
+        href = f"[{label}](../supplement/guide.md#{key})"
+        require(info["label"] == label and markdown.count(href) == len(info["sections"])
+                and len(re.findall(label+r"(?![0-9])",text)) >= len(info["sections"]),
+                "supplement pointer " + key)
     check_bibliography(pages, dest, index, markdown, folder)
     figs = panels(index, pdf, folder/"figures")
     for key, obj in figs.items():

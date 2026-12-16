@@ -36,7 +36,7 @@ FORMULAS = {
 }
 TYPES = {"equation": "eq", "table": "tab", "figure": "fig"}
 MARK = re.compile(r"\{\{([a-z0-9_]+)\}\}")
-SPECIAL = re.compile(r"(\[@[\w,]+\]|\[\[(?:fig|tab|eq):[a-z_]+\]\]|\$[^$]+\$|\*\*.+?\*\*|\x60[^\x60]+\x60)")
+SPECIAL = re.compile(r"(\[@[\w,]+\]|\[\[(?:fig|tab|eq|sup):[a-z0-9_-]+\]\]|\$[^$]+\$|\*\*.+?\*\*|\x60[^\x60]+\x60)")
 
 
 def signed_cell(s):
@@ -90,6 +90,8 @@ class Article:
     def __init__(self, blind):
         self.blind = blind
         self.meta = json.loads((HERE / "metadata.json").read_bytes())
+        self.guide = json.loads((HERE.parent/"supplement"/"index.json").read_bytes())["pages"]
+        self.appendices = {}
         self.claims = facts()
         self.data = {"tab": tables(), "fig": FIGURES, "eq": FORMULAS}
         self.ordinal = {tag: {} for tag in self.data}
@@ -143,6 +145,11 @@ class Article:
                     self.mentions[ref].append(self.section)
                 plain = "[" + ", ".join(str(self.cited[r]) for r in ids) + "]"
                 lit = r"\cite{" + ",".join(ids) + "}"
+            elif s.startswith("[[sup:"):
+                key = s[6:-2]
+                label = self.guide[key]["label"]
+                self.appendices.setdefault(key,dict(label=label,sections=[]))["sections"].append(self.section)
+                plain, lit = f"[{label}](../supplement/guide.md#{key})", label
             elif s.startswith("[["):
                 tag, key = s[2:-2].split(":")
                 self.used.add((tag, key))
@@ -228,7 +235,7 @@ class Article:
         tex.append(r"\end{thebibliography}" + "\n" + r"\end{document}")
         index = dict(ordinal=self.ordinal, names=self.cited, links=links, figures=FIGURES,
                      tables=self.data["tab"], abstract_words=len(self.abstract.split()),
-                     references=self.mentions)
+                     references=self.mentions, supplement=self.appendices)
         claims = {k: dict(v, sections=self.calls[k]) for k, v in self.claims.items()}
         return ("\n\n".join(md) + "\n", "\n\n".join(tex) + "\n",
                 "\n\n".join(bib) + "\n", json_text(index), json_text(claims))
@@ -236,7 +243,8 @@ class Article:
 
 def sources():
     data = {}
-    for name in ("article", "review"):
+    byline = json.loads((HERE/"metadata.json").read_bytes())["authors"]
+    for name in (("article", "review") if byline else ("review",)):
         md, tex, bib, idx, measures = Article(name == "review").produce()
         data[name+".md"] = md
         data[name+".tex"] = tex

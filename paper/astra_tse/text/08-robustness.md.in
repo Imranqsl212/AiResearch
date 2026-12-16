@@ -4,7 +4,7 @@
 
 The Qwen3 letter series satisfies all four explicit orders on {{restricted_pass}} of {{restricted}} installations when we simultaneously exclude names used in earlier tasks, changes in parameter layout and packages from repeated repository namespaces. It makes all four optimal evidence decisions on zero installations in this subset. It returns identical replies on {{restricted_equal}} of {{restricted_pairs}} evidence pairs. The contrast persists without `None` in the menu ([[tab:subsets]]).
 
-The apparent advantage of letters over literals is more sensitive. Where `None` was an option, Qwen3 passed {{null_let}} of {{null_n}} explicit controls with letters and {{null_lit}} with literals. Of {{wrong_valid}} usable but incorrect literals across the panel, {{null_wrong}} answered requests for `None`. On the other {{plain_n}} sites, letters trailed literals by one full success ({{plain_let}} versus {{plain_lit}}). Deleting one namespace can reverse this small difference. On individual orders letters still led {{plain_hits}} to {{plain_values}} out of {{plain_total}}. Errors clustered more tightly for literals, with all four orders missed at {{plain_complete_loss}} sites. We examined this split after seeing the results. It cannot isolate a type effect.
+The apparent advantage of letters over literals is more sensitive. Where `None` was an option, Qwen3 passed {{null_let}} of {{null_n}} explicit controls with letters and {{null_lit}} with literals. Of {{wrong_valid}} usable but incorrect literals across the panel, {{null_wrong}} answered requests for `None`. On the other {{plain_n}} sites, letters trailed literals by one full success ({{plain_let}} versus {{plain_lit}}). Deleting one namespace can reverse this small difference. On individual orders letters still led {{plain_hits}} to {{plain_values}} out of {{plain_total}}. Errors clustered more tightly for literals, with all four orders missed at {{plain_complete_loss}} sites. This retrospective split cannot isolate a type effect ([[sup:types]]–[[sup:type-targets]]).
 
 @table subsets
 
@@ -18,7 +18,7 @@ A policy that always keeps the base gets half the explicit choices right and nev
 
 The aggregate agreement score can hide different effects on the two types of requests. For Qwen3 with letters, revealing the deck reduced expected success on keep requests by {{preserve_loss}} points and increased success on switch requests by {{change_gain}} points ([[fig:tradeoff]]). Neither shift is stable in sign under project resampling. Equal total weight on the two request classes comes from the experimental design.
 
-Under the reweighting in [[eq:value]], expected agreement on the saved replies is linear in the keep prior. For Qwen3 letters the visible-minus-masked gap crosses zero at $\pi={{crossing}}$. It is {{prior_rare}} points at a keep prior of 0.2 and {{prior_often}} points at 0.8. The optimal actions with equal error costs remain opposite for every prior strictly between 0.1 and 0.9. Nothing here predicts how the model would respond if told a new prior.
+Under the reweighting in [[eq:value]], expected agreement on the saved replies is linear in the keep prior. For Qwen3 letters the visible-minus-masked gap crosses zero at $\pi={{crossing}}$. It is {{prior_rare}} points at a keep prior of 0.2 and {{prior_often}} points at 0.8. The optimal actions with equal error costs remain opposite for every prior strictly between 0.1 and 0.9. This calculation holds the replies fixed ([[sup:priors]]–[[sup:values]]).
 
 ### Incomplete and negative evidence
 

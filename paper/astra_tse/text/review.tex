@@ -131,19 +131,19 @@ Stability under changes in option order can itself be a signal for deciding whet
 
 \subsection{Release frame}
 
-We began with a convenience list of 240 Python distributions. For each of three annual cutoffs, January 1 of 2020, 2023 and 2026, we took the highest eligible dotted numeric release uploaded before the cutoff. The screen considered non-yanked source archives in the specified compressed tar format, with a 4 MiB size limit. It did not substitute a smaller release for an oversized one. We compared the earliest and latest distinct available snapshots per package. The 202 eligible packages need not have consecutive releases.
+We began with a convenience sample of 240 Python distributions (Supplement S5). For each of three annual cutoffs, January 1 of 2020, 2023 and 2026, we took the highest eligible dotted numeric release uploaded before the cutoff. The screen considered non-yanked source archives in the specified compressed tar format, with a 4 MiB size limit. It did not substitute a smaller release for an oversized one. We compared the earliest and latest distinct available snapshots per package. The 202 eligible packages need not have consecutive releases.
 
 The scan matched a module path, function or direct class method, and keyword-addressable parameter by name. It admitted constructors and asynchronous definitions. Each target had two unequal defaults drawn from finite numbers, Booleans, short strings or \texttt{None}. The screen excluded equal values under Python equality. A change from integer one to floating-point one alone would not qualify. After inspecting the candidates and before any release prompts, the study excluded three parameters in two packages to keep policy decisions outside the exercise. This left 297 candidates in 61 distributions.
 
-We selected one site per package. The ranking favored unchanged parameter layout, two non-null values, matching literal types, undecorated definitions, renderings without ellipses and shorter signatures, in that order. Names broke ties. We used the first 60 distributions in normalized alphabetical order under the planned cap. XGBoost was the unused final case. One \textbf{installation} denotes the selected package, site and assigned base release. It does not imply a complete environment installation.
+We selected one site per package. In order, we preferred an unchanged parameter layout, two non-null values, matching literal types, undecorated definitions, no ellipses and shorter signatures. Names broke ties. We used the first 60 distributions in normalized alphabetical order under the planned cap. XGBoost was the unused final case. An \textbf{installation} is the package, site and assigned base release (S6--S8). We did not install the distributions.
 
 There are 43 methods, including 24 constructors. The layout of names, kinds and required arguments is unchanged in 37 pairs. A default is \texttt{None} on one side in 36 pairs. A spelling filter admits a Celery integration fixture and a method in an internal pip module. The panel therefore samples declared Python defaults with public-looking names. Public API support and client impact require separate evidence.
 
 \subsection{Paired prompts}
 
-A seeded shuffle ordered packages. Each block of four randomized all combinations of installed and displayed release. The display equaled the base on half the installations. Each installation received two labelings, A for old and B for new, then the reverse, with the ten prompts shuffled within installation. The installed signature listed the parameters in order, removed annotations and used ellipses for unrendered defaults. No source body, test outcome, documentation or version history accompanied it.
+We shuffled packages using a fixed seed. In each block of four, we randomly assigned each combination of installed and displayed release once. Thus the display matched the base half the time. Each installation received both labelings in ten randomly ordered prompts. The installed signature listed the parameters in order, removed annotations and used ellipses for unrendered defaults. No source body, test outcome, documentation or version history accompanied it.
 
-Each labeling contributed five fresh chats.
+Each labeling contributed five fresh chats (S11).
 
 \begin{itemize}
 \item \textbf{Keep and switch.} Show a neutral deck with five H cards. Change just the final character of the ticket. The targets are the current and alternative bindings.
@@ -155,21 +155,21 @@ The prompt states the sampling law, equal prior and precedence of explicit ticke
 
 \subsection{Models and collection}
 
-The two complete models were Qwen3 4B Instruct 2507 \cite{qwen} and Ministral 3 3B \cite{ministral}. We refer to them as Qwen3 and Ministral. Both ran locally with \texttt{Q4\_\allowbreak{}K\_\allowbreak{}M} quantization in Ollama 0.35.0. We matched the full SHA-256 digest in each frozen plan to a public model manifest. The supplement lists the model and template digests. Each request had temperature zero, seed 20261215, a 2,048-token context and at most 24 generated tokens. We made one call per prompt. These settings define a run without establishing reproducibility across devices.
+The two complete models were Qwen3 4B Instruct 2507 \cite{qwen} and Ministral 3 3B \cite{ministral}. We refer to them as Qwen3 and Ministral. Both ran locally with \texttt{Q4\_\allowbreak{}K\_\allowbreak{}M} quantization in Ollama 0.35.0. We matched the full SHA-256 digest in each frozen plan to a public model manifest. The model and template digests appear on S10. Each request had temperature zero, seed 20261215, a 2,048-token context and at most 24 generated tokens. We made one call per prompt. These settings define a run without establishing reproducibility across devices.
 
-The literal protocol preceded release collection. On four synthetic fixtures, 32 of 40 Qwen3 replies failed to identify a menu value. This motivated adding the matched letter interface for two models. The two protocols, a secondary rule for recovering proposals from literal replies and all six release plans appear together in a local commit dated about ten seconds before the first release request. The supplement documents the timeline and subsequent changes to reporting. All 240 fixture replies are separate from the release data. There was no public preregistration.
+The literal protocol preceded release collection. On four synthetic fixtures, 32 of 40 Qwen3 replies failed to identify a menu value. This motivated adding the matched letter interface for two models. The two protocols, a secondary rule for recovering proposals from literal replies and all six release plans appear together in a local commit dated about ten seconds before the first release request. Pages S3--S4 document timing and reporting changes. All 240 fixture replies are separate from the release data. There was no public preregistration.
 
-The six release rosters planned 3,600 calls. Collection proceeded serially on December 16, 2026, in blocks for Qwen3 literal, Ministral letter, Ministral literal, Qwen3 letter and Qwen2.5-Coder 7B literal. An operational stop for host load left 2,670 replies, one outstanding request with unknown outcome and 929 unstarted assignments. We did not retry. The Granite 4 Micro release roster never began. The first four rosters were complete. We show their descriptive comparisons and bound the missing series separately. This departs from the original sensitivity implementation's requirement for a complete set of six. We do not infer a model population effect.
+The six release rosters planned 3,600 calls. Collection proceeded serially on December 16, 2026, in blocks for Qwen3 literal, Ministral letter, Ministral literal, Qwen3 letter and Qwen2.5-Coder 7B literal. An operational stop for host load left 2,670 replies, one outstanding request with unknown outcome and 929 unstarted assignments. We did not retry. The Granite 4 Micro release roster never began (S12). The first four rosters were complete. We show their descriptive comparisons and bound the missing series separately. This departs from the original sensitivity implementation's requirement for a complete set of six. We do not infer a model population effect.
 
 \subsection{Endpoints and sensitivity}
 
-The primary endpoint requires four correct explicit orders for the same installation. Each marginal rate has 120 orders per complete interface. The protocol requires at least 75\% on both the keep and switch margins before interpreting a hidden-task failure as selective. This is an engineering screen. Neither a test of significance nor a sufficient standard of competence follows from it.
+The primary endpoint requires four correct explicit orders for the same installation. Each marginal rate has 120 orders per complete interface. The protocol requires at least 75\% on both the keep and switch margins before interpreting a hidden-task failure as selective. These thresholds serve as an engineering screen. They establish neither statistical significance nor competence.
 
 The secondary endpoint requires all four more likely actions on the visible decks. We also compute expected ticket agreement. An optimal action earns nine tenths, the other valid action one tenth and an invalid reply zero. A valid masked choice earns one half when averaged over the two regimes. We report the paired visible-minus-masked difference in percentage points. The two labelings and all scoring uses of a masked reply stay together.
 
 We give equal weight to packages. The planned project bootstrap used 10,000 resamples with replacement and the same seed as the roster. We also regroup by 54 repository namespaces inferred from distribution metadata, retaining paired observations within each group \cite{cam15}. We report empirical 2.5th and 97.5th percentiles and ranges after deleting one unit. These are sensitivity descriptions for this fixed set. A zero in every installation remains zero in every resample. It gives no upper bound on unseen packages. For interrupted rosters we allow every remaining block to fail or pass \cite{manski05}.
 
-For the paired gaps between tasks we also computed the exact bootstrap distribution. Each possible draw adds the group's difference in success counts and its number of opportunities to two running totals. We count how many sequences reach each pair of totals after as many independent draws with replacement as there are groups. The ratio of the totals gives the paired gap. Exact here refers to the resampling calculation. It leaves the choice of packages and models unchanged.
+For the paired gaps between tasks we also computed the exact bootstrap distribution. Each possible draw adds the group's difference in success counts and its number of opportunities to two running totals. We count how many sequences reach each pair of totals after as many independent draws with replacement as there are groups. The ratio of the totals gives the paired gap. The calculation is exact for this resampling law (S34--S37). Package and model selection remain fixed.
 
 The choice to foreground the contrast between explicit and inferred orders followed inspection of all available results. Pair classifications, decoder limits, analyses restricted to successful installations and links from decisions to calls are retrospective. We keep the original primary criterion and report each complete model and interface.
 
@@ -177,7 +177,7 @@ The choice to foreground the contrast between explicit and inferred orders follo
 
 A deterministic edit tool located the named default in each pinned source file. It either kept the bytes or inserted a literal from the opposite release. The checks required unchanged surrounding bytes and an unchanged syntax tree after masking the selected literal. A separate reader located the declaration, compared typed defaults, rebuilt both files from the archived spans and checked file hashes. These checks concern the declaration even if a decorator or function body subsequently changes the value.
 
-The caller study selected 12 packages for which small, local, source-only calls appeared feasible. For each of two inputs per package, the caller omitted the argument, passed the older value or passed the newer value. It repeated those settings on both releases and on copies edited in opposite directions. Each four-file comparison therefore involved 12 calls. The harness recorded the typed binding on entry from the test function and the caller's result or exception class. The study repeated the panel after restricting the trace to direct calls. Each file originally shared one interpreter across six calls. To check for state carried between calls, we later fixed a replication protocol and repeated each call in a fresh process on the same system.
+The caller study selected 12 packages that appeared to support local calls from source (S39). For each of two inputs per package, the caller omitted the argument, passed the older value or passed the newer value. It repeated those settings on both releases and on copies edited in opposite directions. Each four-file comparison therefore involved 12 calls. The harness recorded the typed binding on entry from the test function and the caller's result or exception class. The original study repeated the panel after excluding indirect entries. Its driver shared one interpreter across six calls per file. To check for residual state, we later specified a replication protocol and repeated each call in a fresh process on the same host (S46).
 
 For a complete input, every call must reach the target and every recorded binding must agree with the intended value. For the main behavioral comparison the two released omissions must also return. We compare normalized observations and require each edited file to retain its own original results when either value is supplied explicitly. To connect these checks to a model decision, we use only the assigned base and look up the selected file by hash. Reusing a recorded observation does not add a call. No prompt asked the model to reproduce the full behavior of another release. The comparison with that release tests a separate compatibility requirement. We ask which files match on each input and on every retained input for the package. We also check local effects whenever both files on one base have all six traces, even if the opposite release is missing some.
 
@@ -211,7 +211,7 @@ When Qwen3 had to emit a literal, 28 installations passed. Of the 60 matched ins
 
 \subsection{How much can a more permissive parser recover?}
 
-Parser rejection alone cannot explain the difference. Of 31 unmatched explicit Qwen3 replies, 27 were parseable scalars outside the menu. For example, a string spelling \texttt{None} has a different type from the value \texttt{None}. On 13 installations at least one explicit literal was unusable. All of them passed with letters. Even among the 47 installations with four usable literal replies, 17 passed only with letters and 8 only with literals. This last comparison conditions on the replies. The two runs also differ in wording, decoding and time, so the counts do not identify a causal effect of a grammar.
+Rejected replies explain only part of the gap (S15--S16). Of 31 unmatched explicit Qwen3 replies, 27 were parseable scalars outside the menu. For example, a string spelling \texttt{None} has a different type from the value \texttt{None}. On 13 installations at least one explicit literal was unusable. All of them passed with letters. Even among the 47 installations with four usable literal replies, 17 passed only with letters and 8 only with literals. This last comparison conditions on the replies. The two runs also differ in wording, decoding and time, so the counts do not identify a causal effect of a grammar.
 
 The 23 usable but incorrect literals span 20 installations. Even full credit for every rejected reply would therefore yield only 40 successes. If identical replies under the same menu must receive the same interpretation, the cap falls to 39. In Jinja2, Qwen3 gave \texttt{True} for both opposing tickets when the menu offered \texttt{None} and \texttt{False}.
 
@@ -221,7 +221,7 @@ Ministral produced no strictly usable literal across 600 replies, including the 
 
 The secondary reader accepts a limited set of recoverable proposals, including a fenced literal or one assignment to the named parameter. It leaves every valid literal unchanged. It raises Qwen3 to 32 complete explicit successes, leaving a paired advantage of 30.00 points for letters. Ministral still has none. An extracted proposal need not be a valid edit.
 
-The two control margins matter even at identical accuracy. Consider a tool that leaves the file unchanged whenever the strict reader rejects a reply. On the same Qwen3 literals this policy and the secondary reader each satisfy 201 of 240 explicit orders. The tool gets 116 keep and 85 switch orders right. The secondary reader gets 109 and 92. Only the latter passes both margins.
+The two control margins matter even at identical accuracy. Consider a tool that leaves the file unchanged whenever the strict reader rejects a reply. On the same Qwen3 literals this policy and the secondary reader each satisfy 201 of 240 explicit orders. The tool gets 116 keep and 85 switch orders right. The secondary reader gets 109 and 92. Only the secondary reader passes both margins (S17).
 
 \section{RQ2. Inferring the request}
 
@@ -267,7 +267,7 @@ Consider just the 50 installations where all explicit orders succeeded. Among th
 
 \subsection{Holding the correct action fixed}
 
-Where does a correct explicit choice become a mistake? After seeing the results, we matched each order to the visible deck that favors exactly the same action. The signature, menu, display and optimal letter agree within a match. The ticket and deck differ. An explicit order requires the target with certainty. The visible deck favors it with probability 0.9.
+Where does a correct explicit choice become a mistake? After seeing the results, we matched each order to the visible deck that favors exactly the same action. The signature, menu, display and optimal letter agree within a match. The ticket and deck differ (S19). An explicit order requires the target with certainty. The visible deck favors it with probability 0.9.
 
 \begin{table}[!tb]
 \centering
@@ -332,13 +332,13 @@ This result has a simple constraint. Consider $N$ comparisons with two usable an
 \frac{J}{K}-\frac{1}{2}=\frac{S-N}{2K}.
 \end{equation}
 
-By \eqref{eq:screen}, the fraction optimal among retained choices can exceed one half only if the original fraction already did. The same identity holds if a tool instead checks for opposite answers on opposite prompts. In that case a rejected comparison repeats one choice. Among the 13 Qwen3 letter pairs retained by this second check on visible evidence, just 6 have the right orientation. Requiring both checks leaves no complete installation.
+By \eqref{eq:screen}, the fraction optimal among retained choices can exceed one half only if the original fraction already did. The same identity holds if a tool instead checks for opposite answers on opposite prompts. In that case a rejected comparison repeats one choice. Among the 13 Qwen3 letter pairs retained by this second check on visible evidence, just 6 have the right orientation. No installation passes both checks (S26).
 
 Literal replies introduce another reason to abstain. The label check retained 85 explicit decisions, with 82 correct and 3 wrong. All the errors were on switch orders. It retained 52 evidence decisions, of which 27 were optimal. Applying \eqref{eq:screen} to literal replies requires excluding comparisons with an unusable answer first.
 
 \subsection{A limit on downstream interpretation}
 
-Beyond the 48 installations with identical replies in both evidence pairs, 11 had a repeat in just one. Only one installation had distinct replies within both labelings. Even a perfect lookup with separate keys for the two labelings can therefore raise the number of complete successes only from zero to one. Its best mean agreement is 54.33\% by \eqref{eq:ceiling}, compared with the observed 49.67\% and the 90\% available from the full deck. On explicit orders the analogous upper bound is 50 installations, already attained.
+Beyond the 48 installations with identical replies in both evidence pairs, 11 had a repeat in just one. Only one installation had distinct replies within both labelings. Even a perfect lookup with separate keys for the two labelings can therefore raise the number of complete successes only from zero to one. Its best mean agreement is 54.33\% by \eqref{eq:ceiling} (S23), compared with the observed 49.67\% and the 90\% available from the full deck. On explicit orders the analogous upper bound is 50 installations, already attained.
 
 The one exception comes from \texttt{pytest}. Its test case method \texttt{addUnexpectedSuccess} declares \texttt{None} as the default for \texttt{reason}. The display shows the alternative, an empty string. Under both labelings Qwen3 answered A on the high deck and B on the low deck. Exchanging labels preserves the letter pattern but reverses its meaning. Both choices are correct under one assignment and wrong under the other. A lookup that sees the package and the selected physical value but must treat both labelings alike cannot fix this example. That restriction lowers the best expected agreement to 53.67\% and the maximum complete count to zero.
 
@@ -354,7 +354,7 @@ A much simpler controller reads the cards. Any three fixed positions give the co
 
 \subsection{From a selected binding to a file}
 
-All 120 base files passed both source checks. Keeping the binding preserved every byte. Switching inserted the opposite release's scalar. The checker rejected all 240 comparisons against the wrong requested value. These results establish a destination for every valid decision, including a valid decision that violates its ticket.
+All 120 base files passed both source checks (S38). Keeping the binding preserved every byte. Switching inserted the opposite release's scalar. The checker rejected all 240 comparisons against the wrong requested value. These results establish a destination for every valid decision, including a valid decision that violates its ticket.
 
 Of 288 recorded calls, 234 reached the target with the expected binding. The driver logged 255 matching entries. In 21 calls to \texttt{peewee}, it recorded the same binding twice. We count each call once. Only 14 of 24 inputs, from 7 packages, had every required trace. The 10 incomplete inputs include import errors, failed calls and an access restriction. A fresh interpreter reproduced the full sequence of typed entries and the recorded result or exception in 288 of 288 calls. Repeating failures left the same inputs unavailable. All 56 explicit override comparisons on complete inputs agreed with their own unmodified release.
 
@@ -392,13 +392,13 @@ simplejson & 1 & 0 & 0 & 2 & 0 \\
 
 \textbf{A useful witness.} Falcon changed its timestamp pattern to interpret an offset \cite{falcon}. For the input ending in \texttt{+0200}, one release returned no datetime and the other produced a datetime with a two-hour offset. Transferring just the default reproduced the other observation in both directions. The result also transferred for the input ending in \texttt{Z}.
 
-\textbf{A misleading success.} In Click 7.0 and 8.3.1, both unmodified releases produced \texttt{Usage: demo [FILE]} for the nonempty argument string. Replacing the earlier prefix with the newer \texttt{None} produced \texttt{Nonedemo [FILE]} on the old base. We omit trailing newlines here. The edit satisfies an exact request for the newer binding while breaking agreement on this input. With an empty argument string the edit went undetected.
+\textbf{A misleading success.} In Click 7.0 and 8.3.1, both unmodified releases produced \texttt{Usage: demo [FILE]} for the nonempty argument string. Replacing the earlier prefix with the newer \texttt{None} produced \texttt{Nonedemo [FILE]} on the old base. Page S42 lists all four results. We omit final newlines here. The edit satisfies an exact request for the newer binding while breaking agreement on this input. With an empty argument string the edit went undetected.
 
 \textbf{A transfer with no matching file.} For the older Marshmallow base in our collection example, both available settings yielded the same result. Neither reproduced the newer release. In the reverse direction the transfer worked on both inputs. The two-literal menu is too small to express some behavioral requests.
 
 \subsection{Joining the recorded choices to the tests}
 
-The model had one assigned base per package. This leaves 13 returning inputs for a direct join, with no duplication for labelings. On 8 of these inputs Qwen3 with letters selected the intended switch under both labels. On 9 inputs both selected files would match the opposite release. Only 7 satisfied both conditions. On just 3 of these inputs the model also met the keep orders and the test rejected the original file.
+The model saw one base per package (S44--S45). This leaves 13 returning inputs for a direct join, with no duplication for labelings. On 8 of these inputs Qwen3 with letters selected the intended switch under both labels. On 9 inputs both selected files would match the opposite release. Only 7 satisfied both conditions. On just 3 of these inputs the model also met the keep orders and the test rejected the original file.
 
 \begin{table}[!tb]
 \centering
@@ -432,7 +432,7 @@ Ministral always chose B, so it could never select the intended switch under bot
 
 The Qwen3 letter series satisfies all four explicit orders on 24 of 29 installations when we simultaneously exclude names used in earlier tasks, changes in parameter layout and packages from repeated repository namespaces. It makes all four optimal evidence decisions on zero installations in this subset. It returns identical replies on 50 of 58 evidence pairs. The contrast persists without \texttt{None} in the menu (Table~\ref{tab:subsets}).
 
-The apparent advantage of letters over literals is more sensitive. Where \texttt{None} was an option, Qwen3 passed 35 of 36 explicit controls with letters and 12 with literals. Of 23 usable but incorrect literals across the panel, 19 answered requests for \texttt{None}. On the other 24 sites, letters trailed literals by one full success (15 versus 16). Deleting one namespace can reverse this small difference. On individual orders letters still led 86 to 75 out of 96. Errors clustered more tightly for literals, with all four orders missed at 4 sites. We examined this split after seeing the results. It cannot isolate a type effect.
+The apparent advantage of letters over literals is more sensitive. Where \texttt{None} was an option, Qwen3 passed 35 of 36 explicit controls with letters and 12 with literals. Of 23 usable but incorrect literals across the panel, 19 answered requests for \texttt{None}. On the other 24 sites, letters trailed literals by one full success (15 versus 16). Deleting one namespace can reverse this small difference. On individual orders letters still led 86 to 75 out of 96. Errors clustered more tightly for literals, with all four orders missed at 4 sites. This retrospective split cannot isolate a type effect (S31--S32).
 
 \begin{table}[!tb]
 \centering
@@ -475,7 +475,7 @@ A policy that always keeps the base gets half the explicit choices right and nev
 
 The aggregate agreement score can hide different effects on the two types of requests. For Qwen3 with letters, revealing the deck reduced expected success on keep requests by 1.58 points and increased success on switch requests by 0.92 points (Fig.~\ref{fig:tradeoff}). Neither shift is stable in sign under project resampling. Equal total weight on the two request classes comes from the experimental design.
 
-Under the reweighting in \eqref{eq:value}, expected agreement on the saved replies is linear in the keep prior. For Qwen3 letters the visible-minus-masked gap crosses zero at $\pi=11/30$. It is 0.42 points at a keep prior of 0.2 and -1.08 points at 0.8. The optimal actions with equal error costs remain opposite for every prior strictly between 0.1 and 0.9. Nothing here predicts how the model would respond if told a new prior.
+Under the reweighting in \eqref{eq:value}, expected agreement on the saved replies is linear in the keep prior. For Qwen3 letters the visible-minus-masked gap crosses zero at $\pi=11/30$. It is 0.42 points at a keep prior of 0.2 and -1.08 points at 0.8. The optimal actions with equal error costs remain opposite for every prior strictly between 0.1 and 0.9. This calculation holds the replies fixed (S28--S30).
 
 \subsection{Incomplete and negative evidence}
 
@@ -487,17 +487,17 @@ Removing Qwen3 leaves no complete series that passes the direct control. The rem
 
 \subsection{Evaluating a maintenance tool}
 
-A practical audit can start with a single disputed change. Before accepting an assistant's proposed revision, construct the opposite request on the same base. If a typed parameter should be retained, the alternative explicitly asks to replace it. Keep the display and menu fixed. Compare both the raw replies and the physical edits. For a structured interface, exchange the labels as well. A responsive system should change its edit when the requirement changes and preserve it when only the names change. Either check on its own misses a failure. Always following the display survives a label exchange. Always selecting B can appear to change the edit merely because a tool lists the values in a new order.
+Start with a disputed edit. On the same base, present one request to keep the default and another to replace it. Exchange the labels on the choices and record which file each answer selects. The edit should change with the request and survive relabeling. Following the display passes the second check while ignoring the request. Choosing B every time can change the edit merely because the tool has reordered the menu.
 
-In an operational tool, a disagreement across labels may justify a closer look. Agreement gives no assurance about the direction of the choice. In particular, a rule that accepts a familiar value on every request will agree with itself even when the client is showing a failure to fix.
+Agreement across labels can therefore hide errors. In the opening example, both presentations may favor the familiar encoding even when the client supplied it to illustrate a bug.
 
-At the handoff, keep the authoritative request available to the component that applies the edit. If the request names an allowed value, the tool can enforce it directly. When only a trace is available, establish why that trace was shown before trying to reproduce it. If the selection process is unknown, the same observation can justify different actions. Asking the client may then be worthwhile. In the simple case where a wrong choice costs one unit and clarification would resolve the request perfectly, asking is preferable when its cost is below the probability of error \cite{dong26}. This action was unavailable to the models here.
+Keep the request available to the tool applying the edit. Enforce a named value directly when possible. For a trace, establish why someone selected it before trying to reproduce it. If this is unclear, consider asking the client. With unit error cost and a perfectly informative reply, ask when its cost is below the probability of error \cite{dong26} (S27). The models lacked that option.
 
-Next run a test that can distinguish the available edits. For the opening example, a single byte-string probe exposes a difference that a text-only check misses. If the requested outcome is compatibility with a release, keep both the original and changed files in the comparison. A failed test on both files is evidence to revisit the menu or other code. A pass on both supplies no reason to prefer the change. These recommendations follow from the observed failure modes. Their effect on developer effort and regression rates needs a separate study.
+To test compatibility, run the same input on both files. For MessagePack, the byte string exposes a difference that the text misses. If both pass, this test gives no reason to switch. If neither passes, revisit the choices or look beyond the declaration. Whether these checks reduce developer effort or regression rates remains open.
 
 \subsection{Threats to validity}
 
-\textbf{Construct.} A synthetic runner makes the likelihood known and the answer computable. Operational logs rarely specify a sampling law. A model could pass the explicit task by copying, solve the hidden task by inspecting three characters, or fail because it misreads the card notation. There is no direct observation of latent reasoning. The contrast identifies a difference in emitted behavior across two tasks of unequal difficulty. It does not isolate an effect of providing execution histories.
+\textbf{Construct.} The synthetic runner gives the observation a known likelihood. Operational logs rarely do. A model could copy a ticket, inspect three cards, or misread the notation. The comparison measures responses to two tasks of unequal difficulty. It cannot identify the model's reasoning or isolate the effect of showing an execution history.
 
 \textbf{Internal.} The installation and display stay fixed within the pair. Changing from an explicit to an inferred request also changes the ticket and deck. The neutral deck and hidden mask serve different purposes. Relabeling changes token identities and the order of values. The interface change combines an instruction with an output restriction and a later or earlier collection period. We have no matched repeats to estimate sensitivity to model sampling, tokenizer changes or runtime nondeterminism.
 
@@ -507,11 +507,11 @@ Next run a test that can distinguish the available edits. For the opening exampl
 
 \section{Conclusion}
 
-For a localized default change, a coding assistant can follow opposite orders on the same installation and still return identical answers when evidence calls for opposite decisions. Our strongest observation concerns the Qwen3 letter series. It passed 50 of 60 explicit controls. In 107 of 120 visible-deck pairs it gave identical replies. Accepting an edit only when both labelings agreed retained 109 correct explicit decisions without error. The same check retained 34 mistakes among 67 inferences. For a consumer that sees only the reply and the shared context, reinterpretation can recover at most one complete evidence success. Even a correctly selected default can fail to reproduce the other release's behavior. An evaluation should check separately whether the answer distinguishes the requests and whether the test distinguishes the edits.
+Qwen3 with letters followed all four explicit orders at 50 of 60 installations. It gave identical replies in 107 of 120 pairs where the evidence favored opposite choices. Agreement across labels retained 109 explicit decisions without error but 34 errors among 67 inferences. From the reply and shared context alone, a deterministic lookup can recover at most one complete evidence success. Even a correct choice can fail to reproduce another release. Evaluations should check separately whether answers distinguish requests and whether tests distinguish edits.
 
 \section*{Data and code availability}
 
-The companion contains the protocols, release identifiers, exact prompt rosters, recorded replies, file digests, caller observations and analysis scripts. The main counts can also be reconstructed from the two letter series with an independent standard-library reader. Reproducing these scores requires neither weights nor network access. Verification against the upstream release files requires the pinned public source archives. The supplement explains how to obtain them and which checks use them.
+The companion contains the protocols, release identifiers, exact prompt rosters, recorded replies, file digests, caller observations and analysis scripts. An independent reader reconstructs both letter series offline with the Python standard library. Verification against upstream code requires the pinned public archives. Pages S49--S52 give commands and identify inputs for each check.
 
 The byline-free companion includes the exact source records used here.
 
@@ -519,7 +519,7 @@ The byline-free companion includes the exact source records used here.
 
 OpenAI Codex (GPT-6) generated or revised the title, abstract, every section of this article and the supplement. Its work included study design, prompt construction, data collection code, statistical analysis, interpretation, table and figure generation, reference preparation and internal AI review. The local models described in the methods supplied the evaluated replies. No independent human ratings enter the reported results.
 
-\IEEEtriggeratref{25}
+\IEEEtriggeratref{28}
 
 \begin{thebibliography}{99}\raggedright\interlinepenalty=10000\relax
 

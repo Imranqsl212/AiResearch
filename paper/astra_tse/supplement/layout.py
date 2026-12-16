@@ -84,6 +84,8 @@ class Book:
         self.byline = "Anonymous authors" if anonymous else ", ".join(self.meta["authors"])
         self.title = self.meta["title"] + " | Technical supplement"
         self.number = index_by_key(pages)
+        self.parent = {key:p.key for p in pages for b in p.blocks
+                       if b["kind"]=="links" for key,_ in b["entries"]}
         self.pages = pages
         self.out = BytesIO()
         self.pdf = Canvas(self.out, pagesize=(WIDTH, HEIGHT), initialFontName=BODY,
@@ -173,7 +175,7 @@ class Book:
                 self.label(text, X+48, top+3.5+i*11.3, COL-48, Face(BODY, 8.2, 11.3, GRAY))
         self.label("Paired tests of requested defaults", X, 754, COL-90, Face(BODY, 8.6, 11.4, GRAY))
         self.label("Contents", X+COL-85, 754, 85, Face(STRONG, 8.6, 11.4, TEAL), True)
-        self.jump(self.pages[0].key, X+COL-63, 751, 63, 16)
+        self.jump(self.parent.get(page.key,self.pages[0].key), X+COL-63, 751, 63, 16)
         if not self.preview:
             for i, (left, top, right, bottom, word) in enumerate(self.bounds):
                 for a, b, c, d, other in self.bounds[:i]:
