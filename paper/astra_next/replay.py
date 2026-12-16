@@ -250,6 +250,7 @@ def plans(verbose=False):
     child('planning_audit/verify.py','--check',script=True,verbose=verbose)
     child('power_limits.report',verbose=verbose)
     child('registration.known',verbose=verbose)
+    child('release_calls/selfcheck.py',script=True,verbose=verbose)
     check(child('order_audit.audit',verbose=verbose)==(ROOT/'order_audit/certificate.tsv').read_text(),
           'realized position rules')
     child('order_check/verify_slots.py',script=True,verbose=verbose)
@@ -325,6 +326,9 @@ def results(verbose=False):
     if states["reissue"] == "complete":
         reissued(verbose)
     print('Program outcomes and auxiliary measurements',flush=True)
+    child('release_calls.score',verbose=verbose)
+    child('release_calls.caller',verbose=verbose)
+    child('default_audit/verify.py',script=True,verbose=verbose)
     for name,flags in [('transfer.grade',()),('transfer.score',()),('explorer.build',()),
                        ('extra_checks.study',('transfer',)),
                        ('version_space.replay',('transfer',)),('usage_evidence.deliveries',()),
