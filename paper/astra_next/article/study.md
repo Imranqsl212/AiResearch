@@ -400,9 +400,11 @@ PROBE designs tests from surviving variants [35]. After inspecting tests and bef
 
 Of 100 faulty variants, 93 passed the visible call and 21 across nine functions passed all checks. Both Pydantic releases return `phase_2go` for `phase2go`, yet a rule producing `phase_2_go` passed for both. Project tests caught two faults the input suites missed. A Jinja edit lost integer precision and a slug length check counted bytes.
 
-Both modes passed on each of 68 added inputs. A minimal subset of 13 exposes all 21 faults. All 502 Qwen3 and 576 Granite Edit replies matching either contract still passed. Yet 88 of those Qwen3 replies and no Granite reply introduced errors in documented examples. One describes `[1, −1, 2]` as sorted. In a post hoc check, requiring working examples lowered Qwen3 preservation by 15 points on both Raw and Masked.
+Both modes passed on each of 68 new inputs. Just 13 expose all 21 faults. All 502 Qwen3 and 576 Granite Edit passes survived. Yet 88 of those Qwen3 replies and no Granite reply introduced example errors. One calls `[1, −1, 2]` sorted. Requiring working examples post hoc cost Qwen3 15 points on both Raw and Masked.
 
-The supplement gives short distinguishing tests [36]. Two names totaling 24 characters settle the 12 of 45 binary choices left open in one family of Pydantic rules. Six ways to truncate Click help text survive. Two calls identify either release. Three distinguish all six.
+**Could stricter tests favor Raw?** Let any of the 15 distinct passing non-reference files lose credit, consistently across views and profiles. Keep all other scores fixed. Across all 32,768 such rules the largest Qwen3 preservation gain was 2.0 points guarded and 6.9 strict. No rule changed repair.
+
+Short tests [36] also distinguish competing rules. Two names totaling 24 characters resolve 12 remaining binary choices among 45 in one Pydantic family. Two calls identify either Click release. Three separate all six surviving rules.
 
 ### 7.9   Do the results carry over to JavaScript?
 

@@ -151,7 +151,7 @@ footer{border-top:1px solid var(--line);color:var(--muted);flex-wrap:wrap}
 <option value="fees">Table 8</option></select></label>
     <button id="clear">Reset</button>
   </div>
-  <div class="row tally"><span id="count" role="status">129 claims</span><a href="#reading">How to verify a claim</a></div>
+  <div class="row tally"><span id="count" role="status">130 claims</span><a href="#reading">How to verify a claim</a></div>
   <p id="empty" hidden>No results. Try a shorter phrase or reset both filters.</p>
   <section id="list" aria-label="Claims and supporting evidence">
 <details class="record" id="claim-main_edit" data-kind="measurement" data-displays="delivered">
@@ -2604,6 +2604,25 @@ footer{border-top:1px solid var(--line);color:var(--muted);flex-wrap:wrap}
 <button type="button">Select command</button></div>
 <div class="source"><div class="row"><h2>Source files and JSON keys</h2><a href="#claim-discriminating_inputs">#discriminating_inputs</a></div>
 <ul><li><a href="../../astra_next/optin_audit/controls.json">optin_audit/controls.json</a><code class="path">/two_digit</code><details class="digest"><summary>SHA-256 · 12fa06dca0d9</summary><code>12fa06dca0d9622a20d8ddc05ac7f86b2ea68af7c098c561b5b2f96c3e9a7880</code></details></li><li><a href="../../astra_next/optin/controls.json">optin/controls.json</a><code class="path">/cases/U06/two_digits</code><details class="digest"><summary>SHA-256 · f58e2e9bb48f</summary><code>f58e2e9bb48f01c9aa879ff1a3b7cae802121ce21fc01aaca2040694acb14a8a</code></details></li></ul></div>
+</div></details>
+<details class="record" id="claim-common_grading" data-kind="bound" data-displays="">
+<summary><span class="heading">
+<span class="index">130</span>
+<span><span class="tags"><strong>Bound</strong></span>
+<span class="sentence">No common extra test on an otherwise passing non-reference file gives Qwen3 a five-point guarded preservation gain. Raw minus Masked ranges from −12.7 to +2.0 points, or −8.3 to −2.4 if all bad examples must fail.</span>
+<span class="unit"><b>32,768</b> file rules</span></span>
+<span class="sign" aria-hidden="true"></span>
+</span></summary>
+<div class="inside">
+<div class="facts">
+<div><h2>Sample</h2><p>Guarded Edit in ten Python projects, 15 non-reference files shared across views</p></div>
+<div><h2>What this covers</h2><p>Post hoc, 200 Raw and 40 Masked assignments per profile. Fix exact copies, failures and invalid handling. The strict upper endpoint is +6.9. Dropping Python-Markdown gives a guarded upper endpoint of +69/900. All repairs stay at zero.</p></div>
+</div>
+<div class="runner"><h2>Check from the study root</h2>
+<code>python3 -B -S -m paper.astra_next.extra_checks.reconcile_bounds</code>
+<button type="button">Select command</button></div>
+<div class="source"><div class="row"><h2>Source files and JSON keys</h2><a href="#claim-common_grading">#common_grading</a></div>
+<ul><li><a href="../../astra_next/extra_checks/bounds.json">extra_checks/bounds.json</a><code class="path">/files</code><details class="digest"><summary>SHA-256 · 4f88ad44d2a1</summary><code>4f88ad44d2a18ee639a547a73ce2ebfe10a8ecc19af3705b2a7a408ca7c11501</code></details></li><li><a href="../../astra_next/extra_checks/bounds.json">extra_checks/bounds.json</a><code class="path">/full/guarded/t/raw_masked</code><details class="digest"><summary>SHA-256 · a5fa375a7016</summary><code>a5fa375a70164df153b088d65c18de7fcbc5ed0874368871b2e35cedc65bff04</code></details></li><li><a href="../../astra_next/extra_checks/bounds.json">extra_checks/bounds.json</a><code class="path">/full/strict/t/raw_masked</code><details class="digest"><summary>SHA-256 · 669832a0c272</summary><code>669832a0c27241fe39ae28dd5d0efe885193fa79d030d4096f56e42f069a0a10</code></details></li><li><a href="../../astra_next/extra_checks/bounds.json">extra_checks/bounds.json</a><code class="path">/full/guarded/g/raw_masked</code><details class="digest"><summary>SHA-256 · 1af5db031d4c</summary><code>1af5db031d4c4fe1b23023164218181d89f09c0c3671b732cbaaf4d4855b181a</code></details></li><li><a href="../../astra_next/extra_checks/bounds.json">extra_checks/bounds.json</a><code class="path">/omit_owner/guarded/t</code><details class="digest"><summary>SHA-256 · 831abb60f6bf</summary><code>831abb60f6bf1f1025c33b619b705f144dbce0b9b4b4f954bf974213ec569d38</code></details></li></ul></div>
 </div></details>
   </section>
   <details class="tips" id="reading">

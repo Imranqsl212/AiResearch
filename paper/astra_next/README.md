@@ -22,6 +22,8 @@ Read **Told R** in the One and Edit rows. Pair also shows the alternative file a
 
 **Check the research question.** The prespecified exploratory comparison was Qwen3 editing with visible versus hidden history (Raw and Masked). It missed its preservation target. The explicit orders above are a separate diagnostic. Trace [the units](supplement/notes.md#s-mass), [the two-part criterion](supplement/notes.md#s-primary-pilot), [the limit from repeated replies](supplement/notes.md#s-reply-limit) and [the main claim](claims/README.md#main_edit).
 
+**Could inadequate tests hide the gain?** [Every common rule on the 15 passing non-reference files](extra_checks/BOUNDS.md) gives at most a two-point Qwen3 gain with the guard. The upper bound rises to 6.9 points if every invalid reply fails. Repair stays at zero. This post hoc sensitivity holds the exact references and all original failures fixed.
+
 For a short check of controls and document composition, run the following. The [complete replay](#offline-checks) also verifies the measurement records.
 
 ~~~sh

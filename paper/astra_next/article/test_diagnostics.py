@@ -38,6 +38,17 @@ class Prose(unittest.TestCase):
                                                  1,1,2,15],
                      ["no Granite reply","working examples","both Raw and Masked"])
 
+    def test_extra_rules(self):
+        r = read("extra_checks/bounds.json")
+        n = len(r["files"])
+        upper = []
+        for rule in ("guarded","strict"):
+            x = r["full"][rule]["t"]["raw_masked"]
+            self.assertEqual(x["repair_difference"],0)
+            upper.append(f'{100*x["bounds"]["free"]["max"]["value"]/x["denominator"]:.1f}')
+        self.compare("**Could stricter tests favor Raw?",[n,f"{1<<n:,}",*upper],
+                     ["all other scores fixed","guarded","strict","No rule changed repair"])
+
     def test_options(self):
         data = read("optin/results.json")
         x,p = data["inputs"],data["policies"]

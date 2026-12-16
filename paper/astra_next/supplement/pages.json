@@ -37,28 +37,28 @@
           [
             "screen",
             43,
-            75,
+            76,
             "Software changes",
             "Code, interfaces and execution checks"
           ],
           [
             "query-design",
-            76,
-            88,
+            77,
+            89,
             "Clarification",
             "Question costs and delivered changes"
           ],
           [
             "authority",
-            89,
-            105,
+            90,
+            106,
             "Additional diagnostics",
             "Roles, forecasts and JavaScript adapters"
           ],
           [
             "independent-owners",
-            106,
-            110,
+            107,
+            111,
             "Reproduction",
             "Power, replay and testing a new model"
           ]
@@ -7691,6 +7691,140 @@
     "page": 68
   },
   {
+    "id": "stricter",
+    "group": "engineering",
+    "label": "Software changes",
+    "title": "Could a stricter test give Raw the lead?",
+    "lead": "It can reverse the sign. No common file rule gives Qwen3 a five-point guarded gain on these projects.",
+    "blocks": [
+      {
+        "kind": "paragraph",
+        "text": "Of 1,440 edits, 845 kept the exact file. Another 233 passed with 15 other files. Any of these can lose credit, with one verdict per task, installation and source across profiles and views. Exact copies, failures and invalid deliveries keep their scores. Repair stays at zero."
+      },
+      {
+        "kind": "heading",
+        "text": "A calculation from seven files"
+      },
+      {
+        "kind": "paragraph",
+        "text": "Call a file’s working mass in tenths R for Raw and M for Masked. There are 1,000 tenths at risk in Raw and 200 in Masked. Rejecting that file adds 5M − R to the Raw minus Masked numerator over 1,000. Only seven files have a nonzero effect. Reject all files of one sign to attain each endpoint."
+      },
+      {
+        "kind": "table",
+        "title": "Qwen3 changes from rejecting non-reference files, per 1,000.",
+        "data": [
+          [
+            "Project",
+            "Changes",
+            "Minimum",
+            "Maximum"
+          ],
+          [
+            "more-itertools",
+            "-19, +19",
+            "-19",
+            "19"
+          ],
+          [
+            "colour",
+            "-24, -1, +25",
+            "-25",
+            "25"
+          ],
+          [
+            "boltons",
+            "-34, +25",
+            "-34",
+            "25"
+          ]
+        ],
+        "left": 1,
+        "groups": [],
+        "compact": false
+      },
+      {
+        "kind": "paragraph",
+        "text": "Start at −49 guarded and zero strict. With correct examples required, all files in the first two rows fail and their terms cancel. The last row stays free. That gives the Examples column below. In the last column identical files can lose credit on some trials and retain it on others."
+      },
+      {
+        "kind": "table",
+        "title": "Qwen3 endpoints per 1,000. Divide by ten for percentage points.",
+        "data": [
+          [
+            "Scoring",
+            "Contrast",
+            "File",
+            "Examples",
+            "Trial"
+          ],
+          [
+            "Guarded",
+            "Raw − Masked",
+            "-127 to 20",
+            "-83 to -24",
+            "-283 to 176"
+          ],
+          [
+            "Guarded",
+            "Count − Masked",
+            "-100 to 201",
+            "50 to 101",
+            "-174 to 275"
+          ],
+          [
+            "Guarded",
+            "Posterior − Raw",
+            "-83 to 208",
+            "43 to 132",
+            "-157 to 282"
+          ],
+          [
+            "Strict",
+            "Raw − Masked",
+            "-78 to 69",
+            "-34 to 25",
+            "-234 to 225"
+          ],
+          [
+            "Strict",
+            "Count − Masked",
+            "-134 to 167",
+            "16 to 67",
+            "-208 to 241"
+          ],
+          [
+            "Strict",
+            "Posterior − Raw",
+            "-82 to 209",
+            "44 to 133",
+            "-156 to 283"
+          ]
+        ],
+        "left": 2,
+        "groups": [
+          4
+        ],
+        "compact": true
+      },
+      {
+        "kind": "paragraph",
+        "text": "All Granite contrasts are zero under each of 32,768 common rules checked independently. These post hoc limits allow tests chosen to favor either view."
+      },
+      {
+        "kind": "takeaway",
+        "text": "Omit Python-Markdown and the guarded upper endpoint rises to 69/900. Requiring good examples caps it at 25/900. Other one-owner omissions do no better under guarded scoring."
+      }
+    ],
+    "sources": [
+      "extra_checks/BOUNDS.md",
+      "extra_checks/BOUND.md",
+      "extra_checks/bounds.json",
+      "extra_checks/bounds.py",
+      "extra_checks/enumerate_rules.py"
+    ],
+    "page": 69
+  },
+  {
     "id": "reply-limit",
     "group": "engineering",
     "label": "Software changes",
@@ -7847,7 +7981,7 @@
       "article/handoff.py",
       "mechanical/README.md"
     ],
-    "page": 69
+    "page": 70
   },
   {
     "id": "reply-costs",
@@ -7984,7 +8118,7 @@
       "mailbox_control/prices.json",
       "mailbox_control/test_prices.py"
     ],
-    "page": 70
+    "page": 71
   },
   {
     "id": "hidden-order",
@@ -8102,7 +8236,7 @@
       "transfer/results.json",
       "mechanical/controls.json"
     ],
-    "page": 71
+    "page": 72
   },
   {
     "id": "file-exceptions",
@@ -8226,7 +8360,7 @@
       "file_audit/verify.py",
       "file_audit/recover.py"
     ],
-    "page": 72
+    "page": 73
   },
   {
     "id": "reply-law",
@@ -8340,7 +8474,7 @@
       "reply_law/law.py",
       "reply_law/test_law.py"
     ],
-    "page": 73
+    "page": 74
   },
   {
     "id": "reply-sizes",
@@ -8482,7 +8616,7 @@
       "response_count/result.json",
       "mailbox_control/results.json"
     ],
-    "page": 74
+    "page": 75
   },
   {
     "id": "client-bit",
@@ -8626,7 +8760,7 @@
       "client_bit/test_loss.py",
       "mailbox_control/prices.json"
     ],
-    "page": 75
+    "page": 76
   },
   {
     "id": "query-design",
@@ -8741,7 +8875,7 @@
       "clarify/delivery.py",
       "clarify/clients.json"
     ],
-    "page": 76
+    "page": 77
   },
   {
     "id": "query-choices",
@@ -8993,7 +9127,7 @@
       "clarify/results.json.gz",
       "ticket_audit/results.json"
     ],
-    "page": 77
+    "page": 78
   },
   {
     "id": "query-paths",
@@ -9259,7 +9393,7 @@
       "ticket_audit/mass.py",
       "ticket_audit/results.json"
     ],
-    "page": 78
+    "page": 79
   },
   {
     "id": "query-delivery",
@@ -9376,7 +9510,7 @@
       "version_space/clarify.json",
       "runs/clarify_t/events.jsonl.gz"
     ],
-    "page": 79
+    "page": 80
   },
   {
     "id": "query-policies",
@@ -9532,7 +9666,7 @@
       "ticket_audit/results.json",
       "ticket_audit/mass.py"
     ],
-    "page": 80
+    "page": 81
   },
   {
     "id": "query-control",
@@ -9670,7 +9804,7 @@
       "query_recount/verify.py",
       "query_recount/README.md"
     ],
-    "page": 81
+    "page": 82
   },
   {
     "id": "query-values",
@@ -9749,7 +9883,7 @@
       "coherence_audit/verify.py",
       "coherence_audit/panel.py"
     ],
-    "page": 82
+    "page": 83
   },
   {
     "id": "query-consistency",
@@ -9915,7 +10049,7 @@
       "menu_order/trigger.json",
       "menu_order/PROTOCOL.md"
     ],
-    "page": 83
+    "page": 84
   },
   {
     "id": "order-matching",
@@ -9993,7 +10127,7 @@
       "shadow_audit/results.json",
       "related/asking.md"
     ],
-    "page": 84
+    "page": 85
   },
   {
     "id": "question-value",
@@ -10164,7 +10298,7 @@
       "shadow_audit/README.md",
       "ticket_audit/results.json"
     ],
-    "page": 85
+    "page": 86
   },
   {
     "id": "question-savings",
@@ -10317,7 +10451,7 @@
       "fee_audit/README.md",
       "shadow_audit/results.json"
     ],
-    "page": 86
+    "page": 87
   },
   {
     "id": "question-threshold",
@@ -10436,7 +10570,7 @@
       "fee_value/threshold.json",
       "fee_value/check_subsets.py"
     ],
-    "page": 87
+    "page": 88
   },
   {
     "id": "question-reuse",
@@ -10626,7 +10760,7 @@
       "card_law/report.py",
       "card_law/readout.json"
     ],
-    "page": 88
+    "page": 89
   },
   {
     "id": "authority",
@@ -10777,7 +10911,7 @@
       "role_paths/README.md",
       "role_audit/verify.py"
     ],
-    "page": 89
+    "page": 90
   },
   {
     "id": "tiles",
@@ -10921,7 +11055,7 @@
       "role_paths/results.json",
       "role_audit/verify.py"
     ],
-    "page": 90
+    "page": 91
   },
   {
     "id": "forecast",
@@ -11045,7 +11179,7 @@
       "dual_audit/verify.py",
       "forecast_value/ORIENTATION.md"
     ],
-    "page": 91
+    "page": 92
   },
   {
     "id": "forecast-bins",
@@ -11202,7 +11336,7 @@
       "clarify/clients.json",
       "forecast_value/orientation.json"
     ],
-    "page": 92
+    "page": 93
   },
   {
     "id": "orientation",
@@ -11345,7 +11479,7 @@
       "dual_audit/verify.py",
       "dual_tally/PROTOCOL.md"
     ],
-    "page": 93
+    "page": 94
   },
   {
     "id": "forecast-cost",
@@ -11525,7 +11659,7 @@
       "price_audit/README.md",
       "price_audit/audit.py"
     ],
-    "page": 94
+    "page": 95
   },
   {
     "id": "prior-factors",
@@ -11629,7 +11763,7 @@
       "decision/README.md",
       "pivot_audit/README.md"
     ],
-    "page": 95
+    "page": 96
   },
   {
     "id": "prior-pairs",
@@ -11865,7 +11999,7 @@
       "recount_aux/priors.py",
       "consistency_aux/results.json"
     ],
-    "page": 96
+    "page": 97
   },
   {
     "id": "prior-loss",
@@ -12076,7 +12210,7 @@
       "pivot_audit/README.md",
       "pivots/PROTOCOL.md"
     ],
-    "page": 97
+    "page": 98
   },
   {
     "id": "hidden-byte",
@@ -12209,7 +12343,7 @@
       "parameter_check/check.py",
       "related/handoff.md"
     ],
-    "page": 98
+    "page": 99
   },
   {
     "id": "js_primary",
@@ -12410,7 +12544,7 @@
       "js_transfer/results_g.json",
       "js_transfer/score.py"
     ],
-    "page": 99
+    "page": 100
   },
   {
     "id": "js_deltas",
@@ -12631,7 +12765,7 @@
       "js_transfer/results_t.json",
       "js_transfer/results_g.json"
     ],
-    "page": 100
+    "page": 101
   },
   {
     "id": "js_limits",
@@ -12830,7 +12964,7 @@
       "js_handoff/score.py",
       "js_bound_check/README.md"
     ],
-    "page": 101
+    "page": 102
   },
   {
     "id": "js_reversals",
@@ -12996,7 +13130,7 @@
       "joint_pairs/counts.json",
       "joint_pairs/verify.py"
     ],
-    "page": 102
+    "page": 103
   },
   {
     "id": "js_shortcut",
@@ -13133,7 +13267,7 @@
       "js_handoff/dispatch.py",
       "js_handoff/results.json"
     ],
-    "page": 103
+    "page": 104
   },
   {
     "id": "js_ninth",
@@ -13327,7 +13461,7 @@
       "js_evidence/README.md",
       "ninth_check/verify.py"
     ],
-    "page": 104
+    "page": 105
   },
   {
     "id": "js_import",
@@ -13469,7 +13603,7 @@
       "js_import/results.json",
       "js_import/study.py"
     ],
-    "page": 105
+    "page": 106
   },
   {
     "id": "independent-owners",
@@ -13578,7 +13712,7 @@
       "power_limits/controls.py",
       "power_limits/bounds.json"
     ],
-    "page": 106
+    "page": 107
   },
   {
     "id": "uniform-power",
@@ -13656,7 +13790,7 @@
       "worst_check/README.md",
       "worst_check/certificate.json"
     ],
-    "page": 107
+    "page": 108
   },
   {
     "id": "table-replay",
@@ -13760,7 +13894,7 @@
       "claims/README.md",
       "replay.py"
     ],
-    "page": 108
+    "page": 109
   },
   {
     "id": "verification-cost",
@@ -13839,7 +13973,7 @@
       "lab_js/verify.py",
       "lab_js/bounds.py"
     ],
-    "page": 109
+    "page": 110
   },
   {
     "id": "clean-calls",
@@ -13984,6 +14118,6 @@
       "lab_js/README.md",
       "record.py"
     ],
-    "page": 110
+    "page": 111
   }
 ]

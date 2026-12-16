@@ -308,6 +308,45 @@
     "status": "checked against local records",
     "unit": "situations per offer"
   },
+  "common_grading": {
+    "claim": "No common extra test on an otherwise passing non-reference file gives Qwen3 a five-point guarded preservation gain. Raw minus Masked ranges from −12.7 to +2.0 points, or −8.3 to −2.4 if all bad examples must fail.",
+    "command": "python3 -B -S -m paper.astra_next.extra_checks.reconcile_bounds",
+    "denominator": 32768,
+    "display": [],
+    "evidence": [
+      {
+        "key": "/files",
+        "output": "paper/astra_next/extra_checks/bounds.json",
+        "sha256": "4f88ad44d2a18ee639a547a73ce2ebfe10a8ecc19af3705b2a7a408ca7c11501"
+      },
+      {
+        "key": "/full/guarded/t/raw_masked",
+        "output": "paper/astra_next/extra_checks/bounds.json",
+        "sha256": "a5fa375a70164df153b088d65c18de7fcbc5ed0874368871b2e35cedc65bff04"
+      },
+      {
+        "key": "/full/strict/t/raw_masked",
+        "output": "paper/astra_next/extra_checks/bounds.json",
+        "sha256": "669832a0c27241fe39ae28dd5d0efe885193fa79d030d4096f56e42f069a0a10"
+      },
+      {
+        "key": "/full/guarded/g/raw_masked",
+        "output": "paper/astra_next/extra_checks/bounds.json",
+        "sha256": "1af5db031d4c4fe1b23023164218181d89f09c0c3671b732cbaaf4d4855b181a"
+      },
+      {
+        "key": "/omit_owner/guarded/t",
+        "output": "paper/astra_next/extra_checks/bounds.json",
+        "sha256": "831abb60f6bf1f1025c33b619b705f144dbce0b9b4b4f954bf974213ec569d38"
+      }
+    ],
+    "id": "common_grading",
+    "kind": "bound",
+    "sample": "Guarded Edit in ten Python projects, 15 non-reference files shared across views",
+    "scope": "Post hoc, 200 Raw and 40 Masked assignments per profile. Fix exact copies, failures and invalid handling. The strict upper endpoint is +6.9. Dropping Python-Markdown gives a guarded upper endpoint of +69/900. All repairs stay at zero.",
+    "status": "checked against local records",
+    "unit": "file rules"
+  },
   "confirmed_g": {
     "claim": "Granite Edit preserved 34 of 40 and repaired 0 of 40 on binding requests.",
     "command": "python3 -B -S -m paper.astra_next.transfer.score",

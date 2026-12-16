@@ -1732,3 +1732,19 @@ Finite domain, fixed four implementations. Identifying the implementation alone 
 - [astra_next/optin/controls.json](../../astra_next/optin/controls.json) at `/cases/U06/two_digits`
 
 `python3 -B -S -m paper.astra_next.demo.clients`
+
+## common_grading
+
+No common extra test on an otherwise passing non-reference file gives Qwen3 a five-point guarded preservation gain. Raw minus Masked ranges from −12.7 to +2.0 points, or −8.3 to −2.4 if all bad examples must fail.
+
+**Guarded Edit in ten Python projects, 15 non-reference files shared across views** · 32,768 file rules · bound · checked against local records
+
+Post hoc, 200 Raw and 40 Masked assignments per profile. Fix exact copies, failures and invalid handling. The strict upper endpoint is +6.9. Dropping Python-Markdown gives a guarded upper endpoint of +69/900. All repairs stay at zero.
+
+- [astra_next/extra_checks/bounds.json](../../astra_next/extra_checks/bounds.json) at `/files`
+- [astra_next/extra_checks/bounds.json](../../astra_next/extra_checks/bounds.json) at `/full/guarded/t/raw_masked`
+- [astra_next/extra_checks/bounds.json](../../astra_next/extra_checks/bounds.json) at `/full/strict/t/raw_masked`
+- [astra_next/extra_checks/bounds.json](../../astra_next/extra_checks/bounds.json) at `/full/guarded/g/raw_masked`
+- [astra_next/extra_checks/bounds.json](../../astra_next/extra_checks/bounds.json) at `/omit_owner/guarded/t`
+
+`python3 -B -S -m paper.astra_next.extra_checks.reconcile_bounds`

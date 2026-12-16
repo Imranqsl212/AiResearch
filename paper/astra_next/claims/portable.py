@@ -141,3 +141,21 @@ def portable(r):
           "pairs of distinct strings",RUN+"demo.clients",[k,"optin/controls.json#/cases/U06/two_digits"],
           "Finite domain, fixed four implementations. Identifying the implementation alone does not "
           "identify the intended client behavior.",kind="construction")
+    q = "extra_checks/bounds.json#/"
+    tables = [r.get(q+"full/"+policy+"/t/raw_masked") for policy in ("guarded","strict")]
+    check(all(z["denominator"]==1000 and z["repair_difference"]==0 for z in tables) and
+          [z["bounds"][rule][end]["value"] for z in tables for rule in ("free","examples")
+           for end in ("min","max")]==[-127,20,-83,-24,-78,69,-34,25],"tightened grading")
+    f = r.get(q+"files")
+    check(len(f)==15 and sum(v["examples_fail"] for v in f.values())==9 and
+          sum(sum(v["rows"].values()) for v in f.values())==233,"distinct passing files")
+    r.add("common_grading","No common extra test on an otherwise passing non-reference file "
+          "gives Qwen3 a five-point guarded preservation gain. Raw minus Masked ranges "
+          "from −12.7 to +2.0 points, or −8.3 to −2.4 if all bad examples must fail.",
+          "Guarded Edit in ten Python projects, 15 non-reference files shared across views",
+          1<<len(f),"file rules",RUN+"extra_checks.reconcile_bounds",
+          [q+k for k in ("files","full/guarded/t/raw_masked","full/strict/t/raw_masked",
+                         "full/guarded/g/raw_masked","omit_owner/guarded/t")],
+          "Post hoc, 200 Raw and 40 Masked assignments per profile. Fix exact copies, failures and "
+          "invalid handling. The strict upper endpoint is +6.9. Dropping Python-Markdown gives "
+          "a guarded upper endpoint of +69/900. All repairs stay at zero.",kind="bound")
