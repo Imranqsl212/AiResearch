@@ -122,6 +122,8 @@ def plans(verbose=False):
     child('mech_audit/audit.py',script=True,verbose=verbose)
     child('option_census/census.py',script=True,verbose=verbose)
     child('upstream/verify.py','--check',script=True,verbose=verbose)
+    child('balanced_history.pairing','--design',verbose=verbose)
+    child('exchange_check',verbose=verbose)
     child('js_evidence/audit.py',script=True,verbose=verbose)
     child('version_space.controls',verbose=verbose)
     child('usage_evidence.releases',verbose=verbose)
@@ -307,6 +309,7 @@ def results(verbose=False):
                        ('forecast_value.study',('--sealed',)),('forecast_value.paired',()),
                        ('priors.replay',()),
                        ('balanced_history.study',()),('shortcuts.study',('cycle',)),
+                       ('balanced_history.pairing',()),('exchange_check',('--sealed',)),
                        ('js_transfer.grade',()),('js_transfer.score',()),('js_compat.score',()),
                        ('crossed.score',())]:
         child(name,*flags,verbose=verbose)
