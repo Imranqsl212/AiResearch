@@ -36,3 +36,10 @@ class Controls(TestCase):
             self.assertEqual(raw['meta'],pick['meta'])
             self.assertEqual(raw['prompt'].splitlines()[:-2],pick['prompt'].splitlines()[:-2])
             self.assertEqual(raw['prompt'][-1],pick['prompt'][-1])
+
+    def test_structured_failures(self):
+        from .crosscheck import destination_text
+        choices = ['False','True']
+        for raw in ('A','""','"AB"','"C"','false','0','null','[]'):
+            self.assertIsNone(destination_text(raw,choices))
+        self.assertEqual(destination_text('"B"',choices),'True')

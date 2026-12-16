@@ -20,6 +20,18 @@ def unpack(folder, key):
         yield json.loads(line)
 
 
+def destination_text(answer, order):
+    try:
+        choice = json.loads(answer)
+    except ValueError:
+        return None
+    if choice == 'A':
+        return order[0]
+    if choice == 'B':
+        return order[1]
+    return None
+
+
 def reconstruct(folder, cases):
     table = defaultdict(dict)
     events = list(unpack(folder,'events'))
@@ -39,7 +51,7 @@ def reconstruct(folder, cases):
         ticket = lines[-1].removeprefix('Ticket: ')
         answer = end['response']
         if folder.name.startswith('pick'):
-            answer = order['AB'.index(json.loads(answer))]
+            answer = destination_text(answer,order)
         dest = receipt(c['project'],m['start'],answer)
         observed = -1 if dest is None else dest['target']
         expected = None if ticket=='?' else names.index(order['AB'.index(ticket)])
