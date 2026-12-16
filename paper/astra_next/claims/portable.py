@@ -65,3 +65,50 @@ def portable(r):
           "These project tests called the library directly. Only the two named clients used the adapter. "
           "This new workload neither changes pilot grades nor estimates the cost of updating callers.",
           kind="construction")
+    grid = "independent/boundaries.json#/"
+    earlier,new = [r.get(grid+"totals/"+v) for v in ("existing","grid")]
+    check(earlier==dict(pairs=646,original_refused=1) and
+          new==dict(pairs=12953,original_mismatch=830,original_values=130),"label grid")
+    r.add("label_boundaries","The earlier checker declined one of 646 old input pairs. On additional "
+          "pairs 130 differed numerically and 700 differed only in the spelling of zero. A separate "
+          "calculator matched both pinned functions throughout.",
+          "Ten Python projects, purposive stress inputs",new["pairs"],"additional input pairs",
+          RUN+"independent.boundary",[grid+"totals",grid+"cases/U06/grid",grid+"cases/U10/grid"],
+          "The old labels stand. The additional differences concern a secondary checker. The grid "
+          "was constructed to concentrate boundary cases.")
+    mat = "extra_checks/material.json#/"
+    p = r.get(mat+"totals")
+    check([p[k] for k in ("new_files","grid_pairs","batch_events")]==[22,28064,0] and
+          p["file_types"]==dict(docstring=15,exact=20,same_syntax=3,other_syntax=4),"material")
+    r.add("file_boundaries","All 22 distinct passing files differing from both reference files "
+          "still agreed with their matched mode. Four differed in syntax beyond the docstring.",
+          "Main Python transfer plus implementation tickets, one new grid per exact file",
+          p["grid_pairs"],"file and input pairs",RUN+"extra_checks.material",
+          [mat+"totals",mat+"files",mat+"by_wave",mat+"receipts"],
+          "Repeated deliveries count once. A mode match can be wrong for the intended client. "
+          "The labels compare returned values on finite grids.")
+    ex = "extra_checks/example_returns.json#/"
+    t,g = [r.get(ex+"by_wave/transfer_"+k) for k in "tg"]
+    check([len(t["trials"]),t["accepted"],len(g["trials"]),g["accepted"]]==[88,502,0,576] and
+          r.get(ex+"reference/affected")==0 and r.get(ex+"other/affected")==11,"affected files")
+    r.add("new_examples","New errors in examples affected 88 of 502 Qwen3 and none of 576 Granite "
+          "replies that passed for a Python mode.",
+          "Python transfer, either mode under the strict grade",t["accepted"]+g["accepted"],
+          "accepted deliveries",RUN+"extra_checks.recount_examples --sealed",
+          [ex+"by_wave/transfer_t",ex+"by_wave/transfer_g",ex+"reference",ex+"other"],
+          "Post hoc. Counts include repeats. Unsupported expressions and wrong outputs are separate. "
+          "The printed examples in the submitted files were outside the original criterion.")
+    impact = "extra_checks/impact.json#/"
+    for label,difference in (("guarded",-49),("strict",0)):
+        z = r.get(impact+"transfer_t/"+label)
+        a,b = z["original"],z["both"]
+        check(a["raw_minus_masked_per_thousand"]==b["raw_minus_masked_per_thousand"]==difference
+              and a["raw"]["kept_mass"]-b["raw"]["kept_mass"]==150
+              and a["masked"]["kept_mass"]-b["masked"]["kept_mass"]==30,"sensitivity")
+    r.add("example_sensitivity","Requiring working examples reduces both Qwen3 preservation "
+          "rates by 15 percentage points. The guarded contrast stays at −4.9 points.",
+          "Python transfer Edit, 200 Raw and 40 Masked assignments",240,
+          "assignments",RUN+"extra_checks.impact",
+          [impact+"transfer_t",impact+"transfer_g",ex+"by_wave/transfer_t"],
+          "Post hoc. Raw uses 1,000 tenths of expected working starts and Masked uses 200. "
+          "The original criterion and scores are unchanged.")

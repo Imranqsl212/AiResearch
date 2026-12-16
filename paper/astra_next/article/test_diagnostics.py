@@ -25,6 +25,19 @@ class Prose(unittest.TestCase):
             with self.subTest(article=name, paragraph=args[0]):
                 numeric((ROOT/"article"/name).read_text(encoding="utf-8"), *args)
 
+    def test_printed_examples(self):
+        q = read("extra_checks/example_returns.json")["by_wave"]
+        t,g = (q["transfer_"+k] for k in "tg")
+        self.assertEqual(g["trials"],[])
+        outcomes = read("extra_checks/impact.json")["transfer_t"]
+        for rule, records in outcomes.items():
+            for label in ("raw","masked"):
+                a,b = [records[x][label] for x in ("original","both")]
+                self.assertEqual(100*(a["kept_mass"]-b["kept_mass"]),15*a["working_mass"])
+        self.compare("Both modes passed on each", [68,13,21,t["accepted"],g["accepted"],len(t["trials"]),
+                                                 1,1,2,15],
+                     ["no Granite reply","working examples","both Raw and Masked"])
+
     def test_options(self):
         data = read("optin/results.json")
         x,p = data["inputs"],data["policies"]

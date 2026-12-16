@@ -660,6 +660,69 @@
     "status": "checked against local records",
     "unit": "edit requests"
   },
+  "example_sensitivity": {
+    "claim": "Requiring working examples reduces both Qwen3 preservation rates by 15 percentage points. The guarded contrast stays at −4.9 points.",
+    "command": "python3 -B -S -m paper.astra_next.extra_checks.impact",
+    "denominator": 240,
+    "display": [],
+    "evidence": [
+      {
+        "key": "/transfer_t",
+        "output": "paper/astra_next/extra_checks/impact.json",
+        "sha256": "8643153ed026cc095dca70ef6ecd73ba83e30e193d03a4bce24050eb5a539526"
+      },
+      {
+        "key": "/transfer_g",
+        "output": "paper/astra_next/extra_checks/impact.json",
+        "sha256": "8b5b3da8d0776434de279cf125c4811af6c3205169eae1aeeba7a52f290a29bf"
+      },
+      {
+        "key": "/by_wave/transfer_t",
+        "output": "paper/astra_next/extra_checks/example_returns.json",
+        "sha256": "33a410593c119556399007b58c3186b91d1a15e1181d5120bb4ee478ec975ced"
+      }
+    ],
+    "id": "example_sensitivity",
+    "kind": "measurement",
+    "sample": "Python transfer Edit, 200 Raw and 40 Masked assignments",
+    "scope": "Post hoc. Raw uses 1,000 tenths of expected working starts and Masked uses 200. The original criterion and scores are unchanged.",
+    "status": "checked against local records",
+    "unit": "assignments"
+  },
+  "file_boundaries": {
+    "claim": "All 22 distinct passing files differing from both reference files still agreed with their matched mode. Four differed in syntax beyond the docstring.",
+    "command": "python3 -B -S -m paper.astra_next.extra_checks.material",
+    "denominator": 28064,
+    "display": [],
+    "evidence": [
+      {
+        "key": "/totals",
+        "output": "paper/astra_next/extra_checks/material.json",
+        "sha256": "fbe136174295b76a813f6e710bc071354c41005453ea825c7c511e2e56b75b92"
+      },
+      {
+        "key": "/files",
+        "output": "paper/astra_next/extra_checks/material.json",
+        "sha256": "02b39fc45034ca63256ae75054458b8d65bdf93415487c372f3e32badf416533"
+      },
+      {
+        "key": "/by_wave",
+        "output": "paper/astra_next/extra_checks/material.json",
+        "sha256": "985162ecd57972c7282ab63b2d610f145f1cd7cca5069e19ec8f42b13e3f3b59"
+      },
+      {
+        "key": "/receipts",
+        "output": "paper/astra_next/extra_checks/material.json",
+        "sha256": "2ead7d0b8ceb2a77e0523594e6aa3c60bbe2e6e727d468c4fcd7ed5f16670b1e"
+      }
+    ],
+    "id": "file_boundaries",
+    "kind": "measurement",
+    "sample": "Main Python transfer plus implementation tickets, one new grid per exact file",
+    "scope": "Repeated deliveries count once. A mode match can be wrong for the intended client. The labels compare returned values on finite grids.",
+    "status": "checked against local records",
+    "unit": "file and input pairs"
+  },
   "file_screen": {
     "claim": "Letter-specified changes delivered through a fenced function yielded Coder 0/8, Granite 5/8, Qwen3 8/8. All cells preserved all eight working starts.",
     "command": "python3 -B -S -m paper.astra_next.replay --quick",
@@ -1510,6 +1573,35 @@
     "status": "checked against local records",
     "unit": "requests"
   },
+  "label_boundaries": {
+    "claim": "The earlier checker declined one of 646 old input pairs. On additional pairs 130 differed numerically and 700 differed only in the spelling of zero. A separate calculator matched both pinned functions throughout.",
+    "command": "python3 -B -S -m paper.astra_next.independent.boundary",
+    "denominator": 12953,
+    "display": [],
+    "evidence": [
+      {
+        "key": "/totals",
+        "output": "paper/astra_next/independent/boundaries.json",
+        "sha256": "768f8a3abe763e43a7b7e328323f7ee4127f4e94c095b34a6143a9dafc123bb9"
+      },
+      {
+        "key": "/cases/U06/grid",
+        "output": "paper/astra_next/independent/boundaries.json",
+        "sha256": "1d614c67df045701491ff4580f2ce919d3d73e012aa30d95b3d713849d67de81"
+      },
+      {
+        "key": "/cases/U10/grid",
+        "output": "paper/astra_next/independent/boundaries.json",
+        "sha256": "92928e2264dd1ab2d5d0f5975c3a86b0c3779f2165e746c638825ff8578c612f"
+      }
+    ],
+    "id": "label_boundaries",
+    "kind": "measurement",
+    "sample": "Ten Python projects, purposive stress inputs",
+    "scope": "The old labels stand. The additional differences concern a secondary checker. The grid was constructed to concentrate boundary cases.",
+    "status": "checked against local records",
+    "unit": "additional input pairs"
+  },
   "later_repeats": {
     "claim": "Disagreements on preselected copies numbered Coder 0, Granite 0, Qwen3 0.",
     "command": "python3 -B -S -m paper.astra_next.balanced_history.study",
@@ -1734,6 +1826,40 @@
     "scope": "The proof treats odd group sizes. The program checks finite cases, including all 250 mixed projections for five positions per group.",
     "status": "checked against local records",
     "unit": "rows in the smallest such block"
+  },
+  "new_examples": {
+    "claim": "New errors in examples affected 88 of 502 Qwen3 and none of 576 Granite replies that passed for a Python mode.",
+    "command": "python3 -B -S -m paper.astra_next.extra_checks.recount_examples --sealed",
+    "denominator": 1078,
+    "display": [],
+    "evidence": [
+      {
+        "key": "/by_wave/transfer_t",
+        "output": "paper/astra_next/extra_checks/example_returns.json",
+        "sha256": "33a410593c119556399007b58c3186b91d1a15e1181d5120bb4ee478ec975ced"
+      },
+      {
+        "key": "/by_wave/transfer_g",
+        "output": "paper/astra_next/extra_checks/example_returns.json",
+        "sha256": "a8c4a97777c5b683d3730dd40ca1749067302714e8646704c452afc9e83c8d9c"
+      },
+      {
+        "key": "/reference",
+        "output": "paper/astra_next/extra_checks/example_returns.json",
+        "sha256": "0681dda2580e5ab328daa19f6ff045e25bfa14b6076cebd55174793c16605b59"
+      },
+      {
+        "key": "/other",
+        "output": "paper/astra_next/extra_checks/example_returns.json",
+        "sha256": "98a1999169e60732ef67f0487832d959c9e7b47f57165338ad6733859ea2ab3e"
+      }
+    ],
+    "id": "new_examples",
+    "kind": "measurement",
+    "sample": "Python transfer, either mode under the strict grade",
+    "scope": "Post hoc. Counts include repeats. Unsupported expressions and wrong outputs are separate. The printed examples in the submitted files were outside the original criterion.",
+    "status": "checked against local records",
+    "unit": "accepted deliveries"
   },
   "offers_g": {
     "claim": "At least 347 Granite actions must change for compatibility with a fixed valuation within each situation.",

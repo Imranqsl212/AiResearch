@@ -1646,3 +1646,61 @@ These project tests called the library directly. Only the two named clients used
 - [astra_next/optin/results.json](../../astra_next/optin/results.json) at `/cases`
 
 `python3 -B -S -m paper.astra_next.optin.study`
+
+## label_boundaries
+
+The earlier checker declined one of 646 old input pairs. On additional pairs 130 differed numerically and 700 differed only in the spelling of zero. A separate calculator matched both pinned functions throughout.
+
+**Ten Python projects, purposive stress inputs** · 12,953 additional input pairs · measurement · checked against local records
+
+The old labels stand. The additional differences concern a secondary checker. The grid was constructed to concentrate boundary cases.
+
+- [astra_next/independent/boundaries.json](../../astra_next/independent/boundaries.json) at `/totals`
+- [astra_next/independent/boundaries.json](../../astra_next/independent/boundaries.json) at `/cases/U06/grid`
+- [astra_next/independent/boundaries.json](../../astra_next/independent/boundaries.json) at `/cases/U10/grid`
+
+`python3 -B -S -m paper.astra_next.independent.boundary`
+
+## file_boundaries
+
+All 22 distinct passing files differing from both reference files still agreed with their matched mode. Four differed in syntax beyond the docstring.
+
+**Main Python transfer plus implementation tickets, one new grid per exact file** · 28,064 file and input pairs · measurement · checked against local records
+
+Repeated deliveries count once. A mode match can be wrong for the intended client. The labels compare returned values on finite grids.
+
+- [astra_next/extra_checks/material.json](../../astra_next/extra_checks/material.json) at `/totals`
+- [astra_next/extra_checks/material.json](../../astra_next/extra_checks/material.json) at `/files`
+- [astra_next/extra_checks/material.json](../../astra_next/extra_checks/material.json) at `/by_wave`
+- [astra_next/extra_checks/material.json](../../astra_next/extra_checks/material.json) at `/receipts`
+
+`python3 -B -S -m paper.astra_next.extra_checks.material`
+
+## new_examples
+
+New errors in examples affected 88 of 502 Qwen3 and none of 576 Granite replies that passed for a Python mode.
+
+**Python transfer, either mode under the strict grade** · 1,078 accepted deliveries · measurement · checked against local records
+
+Post hoc. Counts include repeats. Unsupported expressions and wrong outputs are separate. The printed examples in the submitted files were outside the original criterion.
+
+- [astra_next/extra_checks/example_returns.json](../../astra_next/extra_checks/example_returns.json) at `/by_wave/transfer_t`
+- [astra_next/extra_checks/example_returns.json](../../astra_next/extra_checks/example_returns.json) at `/by_wave/transfer_g`
+- [astra_next/extra_checks/example_returns.json](../../astra_next/extra_checks/example_returns.json) at `/reference`
+- [astra_next/extra_checks/example_returns.json](../../astra_next/extra_checks/example_returns.json) at `/other`
+
+`python3 -B -S -m paper.astra_next.extra_checks.recount_examples --sealed`
+
+## example_sensitivity
+
+Requiring working examples reduces both Qwen3 preservation rates by 15 percentage points. The guarded contrast stays at −4.9 points.
+
+**Python transfer Edit, 200 Raw and 40 Masked assignments** · 240 assignments · measurement · checked against local records
+
+Post hoc. Raw uses 1,000 tenths of expected working starts and Masked uses 200. The original criterion and scores are unchanged.
+
+- [astra_next/extra_checks/impact.json](../../astra_next/extra_checks/impact.json) at `/transfer_t`
+- [astra_next/extra_checks/impact.json](../../astra_next/extra_checks/impact.json) at `/transfer_g`
+- [astra_next/extra_checks/example_returns.json](../../astra_next/extra_checks/example_returns.json) at `/by_wave/transfer_t`
+
+`python3 -B -S -m paper.astra_next.extra_checks.impact`

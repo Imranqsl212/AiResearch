@@ -454,11 +454,11 @@ Suppose a runner honors a request with probability 0.4 and otherwise chooses uni
 
 In Python-Markdown 60 responses match the alternative on the selected upstream tests alone but raise on the displayed string \texttt{"None"}. The alternative itself fails an upstream test. Sharing that failure can satisfy this part of our rule. In more-itertools, 36 rejected responses repeat a partial import. Retaining the original imports and taking just the function implements the opposite default on 29 of 29 calls but reverses a flag, failing 16 of 34 explicit calls and the project test. We retained the primary grades.
 
-In a further control, substituting a published function from another release of Django, packaging, Rich or tabulate failed a selected test in six of eight installations. In Rich the only calling test in each release rejects the opposite version. Preserving every old test rejects the intended migration. Excusing the failure leaves no calling test in this selection.
+Substituting a function from another release of Django, packaging, Rich or tabulate broke a test in six of eight installations. In Rich the only calling test in each release rejects the intended migration. Excusing the failure leaves no calling test here.
 
 \subsection{A file can pass and still be wrong}
 
-PROBE uses surviving variants to design tests for generated patches \cite{li2026probe}. After inspecting tests and before grading replies we constructed faults in every project, including option loss, boundary errors and precision changes (Fig.~\ref{fig:faults}). Each has a known target and an additional failing input.
+PROBE designs tests from surviving variants \cite{li2026probe}. After inspecting tests and before grading replies we introduced faults with known counterexamples in every project (Fig.~\ref{fig:faults}).
 
 \begin{figure}[!tb]
 \centering
@@ -466,11 +466,11 @@ PROBE uses surviving variants to design tests for generated patches \cite{li2026
 \caption{Number of deliberately faulty functions still accepted as successive checks are added. The 100 edits were designed with access to the original tests. The last two layers catch 25 and two further faults respectively.}\label{fig:faults}
 \end{figure}
 
-On the single visible call 93 of 100 survived. Even the combined requirements left 21 across nine functions. Both Pydantic references turn \texttt{phase2go} into \texttt{phase\_2go}. Inserting a separator between the digit and the next letter produces \texttt{phase\_2\_go} and passes the original checks on both versions. The selected upstream tests did add value. They caught loss of decimal integer precision in Jinja and counting bytes in a slug length check that the input suites missed.
+Of 100 faulty variants, 93 passed the visible call and 21 across nine functions passed all checks. Both Pydantic releases return \texttt{phase\_2go} for \texttt{phase2go}, yet a rule producing \texttt{phase\_2\_go} passed for both. Project tests caught two faults the input suites missed. A Jinja edit lost integer precision and a slug length check counted bytes.
 
-Both references passed another 68 disjoint calls, 136 runs in all. A minimal subset of 13 chosen to catch the 21 surviving faults exposes them all. Under strict grading all 502 Qwen3 and 576 Granite responses passing a full contract still passed with every extra call for their function. Many repeat the original code.
+Both modes passed on each of 68 added inputs. A minimal subset of 13 exposes all 21 faults. All 502 Qwen3 and 576 Granite Edit replies matching either contract still passed. Yet 88 of those Qwen3 replies and no Granite reply introduced errors in documented examples. One describes \texttt{[1, \ensuremath{-}1, 2]} as sorted. In a post hoc check, requiring working examples lowered Qwen3 preservation by 15 points on both Raw and Masked.
 
-The supplement counts compatible rules and gives short tests to separate them \cite{chander2011test}. In one family of Pydantic digit rules, 12 of 45 binary choices remain free after the original checks. Two new names totaling 24 characters suffice. Six ways to truncate Click help text survive. Identifying either release takes two further calls, distinguishing all six takes three.
+The supplement gives short distinguishing tests \cite{chander2011test}. Two names totaling 24 characters settle the 12 of 45 binary choices left open in one family of Pydantic rules. Six ways to truncate Click help text survive. Two calls identify either release. Three distinguish all six.
 
 \subsection{Do the results carry over to JavaScript?}
 
@@ -490,7 +490,7 @@ Keep a client's instruction available to the tool applying a change. For a trace
 
 \textbf{Construct and external validity.} The runner and both requirements are explicit here. Real reports may omit the selection process. Familiar outputs and simple counts admit shortcuts. Passing tests can hide unintended interactions. Menus omit localization and debugging. Our purposive Python cases include eight counterfactual defaults. Adapter size and task also change across languages. Two-person review of requirement plausibility remains pending.
 
-\textbf{Overlap.} Our broader source inventory has 64 task pairs across 29 projects. Six adapters repeat earlier pilot material. Although all pairs differ, three of the 128 individual programs repeat another task's implementation. Click and Jinja share a repository owner. The inventory counts available material. Each comparison above uses a smaller subset.
+\textbf{Overlap.} The inventory has 64 distinct pairs across 29 projects. Six adapters repeat pilot material. Three of 128 programs repeat another task's implementation. Click and Jinja share an owner. Each comparison uses a subset.
 
 \textbf{Statistical validity.} More prompts within a history add no projects. Enumeration certifies limits for restricted rules. It cannot establish their prevalence. Each development cell has only eight trials per start class, collected at different times across profiles.
 
