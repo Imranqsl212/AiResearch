@@ -41,6 +41,34 @@
       "tested_overrides": 56,
       "traced": 234
     },
+    "local_totals": {
+      "all_default_agrees": 38,
+      "all_distinct": 20,
+      "all_sides": 38,
+      "all_six_returns": 35,
+      "all_stable": 76,
+      "all_transferred_agrees": 38,
+      "attempts": 48,
+      "calls": 288,
+      "events": 255,
+      "extra_default_agrees": 10,
+      "extra_distinct": 6,
+      "extra_sides": 10,
+      "extra_six_returns": 9,
+      "extra_stable": 20,
+      "extra_transferred_agrees": 10,
+      "multiple": 21,
+      "paired_default_agrees": 28,
+      "paired_distinct": 14,
+      "paired_sides": 28,
+      "paired_six_returns": 26,
+      "paired_stable": 56,
+      "paired_transferred_agrees": 28,
+      "projects": 12,
+      "returns": 35,
+      "returns_distinct": 18,
+      "traced": 234
+    },
     "outcomes": {
       "both": 12,
       "different": 10,
@@ -1419,6 +1447,8 @@
       "exception": 1,
       "incomplete": 10,
       "intended_match": 0,
+      "outside": 53,
+      "outside_direct": 0,
       "packages": 7,
       "packages_all_direct": 0,
       "packages_all_direct_match": 0,
@@ -1426,7 +1456,11 @@
       "packages_both_keep": 0,
       "packages_both_match": 2,
       "packages_intended_match": 0,
-      "returning_inputs": 13
+      "packages_possible": 3,
+      "packages_witnessed": 0,
+      "possible": 5,
+      "returning_inputs": 13,
+      "witnessed": 0
     },
     "pickrelease_t": {
       "all_direct": 8,
@@ -1438,6 +1472,8 @@
       "exception": 1,
       "incomplete": 10,
       "intended_match": 7,
+      "outside": 53,
+      "outside_direct": 46,
       "packages": 7,
       "packages_all_direct": 4,
       "packages_all_direct_match": 3,
@@ -1445,7 +1481,11 @@
       "packages_both_keep": 7,
       "packages_both_match": 4,
       "packages_intended_match": 3,
-      "returning_inputs": 13
+      "packages_possible": 3,
+      "packages_witnessed": 2,
+      "possible": 5,
+      "returning_inputs": 13,
+      "witnessed": 3
     },
     "release_m": {
       "all_direct": 0,
@@ -1457,6 +1497,8 @@
       "exception": 1,
       "incomplete": 10,
       "intended_match": 0,
+      "outside": 53,
+      "outside_direct": 0,
       "packages": 7,
       "packages_all_direct": 0,
       "packages_all_direct_match": 0,
@@ -1464,7 +1506,11 @@
       "packages_both_keep": 0,
       "packages_both_match": 0,
       "packages_intended_match": 0,
-      "returning_inputs": 13
+      "packages_possible": 3,
+      "packages_witnessed": 0,
+      "possible": 5,
+      "returning_inputs": 13,
+      "witnessed": 0
     },
     "release_t": {
       "all_direct": 11,
@@ -1476,6 +1522,8 @@
       "exception": 1,
       "incomplete": 10,
       "intended_match": 10,
+      "outside": 53,
+      "outside_direct": 22,
       "packages": 7,
       "packages_all_direct": 6,
       "packages_all_direct_match": 5,
@@ -1483,7 +1531,11 @@
       "packages_both_keep": 7,
       "packages_both_match": 6,
       "packages_intended_match": 5,
-      "returning_inputs": 13
+      "packages_possible": 3,
+      "packages_witnessed": 3,
+      "possible": 5,
+      "returning_inputs": 13,
+      "witnessed": 5
     }
   },
   "partial": {

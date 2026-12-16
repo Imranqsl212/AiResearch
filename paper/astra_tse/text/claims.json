@@ -359,6 +359,7 @@
     "display": "26",
     "operation": "identity",
     "sections": [
+      "Abstract",
       "RQ3. What would a caller test establish?"
     ],
     "source": "summary.json#callers.outcomes.n",
@@ -733,6 +734,28 @@
     "unit": "returning inputs",
     "value": 8
   },
+  "join_letters": {
+    "denominator": 7,
+    "display": "4",
+    "operation": "identity",
+    "sections": [
+      "RQ3. What would a caller test establish?"
+    ],
+    "source": "summary.json#joined.pickrelease_t.packages_all_direct",
+    "unit": "packages with a returning input",
+    "value": 4
+  },
+  "join_literals": {
+    "denominator": 7,
+    "display": "6",
+    "operation": "identity",
+    "sections": [
+      "RQ3. What would a caller test establish?"
+    ],
+    "source": "summary.json#joined.release_t.packages_all_direct",
+    "unit": "packages with a returning input",
+    "value": 6
+  },
   "join_packages": {
     "denominator": 7,
     "display": "3",
@@ -908,6 +931,17 @@
     "unit": "release trials",
     "value": 2670
   },
+  "observed_entries": {
+    "denominator": null,
+    "display": "255",
+    "operation": "identity",
+    "sections": [
+      "RQ3. What would a caller test establish?"
+    ],
+    "source": "summary.json#callers.local_totals.events",
+    "unit": "recorded target entries",
+    "value": 255
+  },
   "ollama": {
     "denominator": null,
     "display": "0.35.0",
@@ -929,6 +963,39 @@
     "source": "summary.json#profiles.pickrelease_t.all.evidence.ceiling_mass_pp",
     "unit": "percent expected agreement",
     "value": 54.333333
+  },
+  "outside": {
+    "denominator": null,
+    "display": "53",
+    "operation": "identity",
+    "sections": [
+      "RQ3. What would a caller test establish?"
+    ],
+    "source": "summary.json#joined.pickrelease_t.outside",
+    "unit": "remaining packages",
+    "value": 53
+  },
+  "outside_letter": {
+    "denominator": 53,
+    "display": "46",
+    "operation": "identity",
+    "sections": [
+      "RQ3. What would a caller test establish?"
+    ],
+    "source": "summary.json#joined.pickrelease_t.outside_direct",
+    "unit": "remaining packages",
+    "value": 46
+  },
+  "outside_literal": {
+    "denominator": 53,
+    "display": "22",
+    "operation": "identity",
+    "sections": [
+      "RQ3. What would a caller test establish?"
+    ],
+    "source": "summary.json#joined.release_t.outside_direct",
+    "unit": "remaining packages",
+    "value": 22
   },
   "pair_frame": {
     "denominator": null,
@@ -1168,6 +1235,17 @@
     "unit": "percent expected agreement",
     "value": 49.666667
   },
+  "repeated_entries": {
+    "denominator": 234,
+    "display": "21",
+    "operation": "identity",
+    "sections": [
+      "RQ3. What would a caller test establish?"
+    ],
+    "source": "summary.json#callers.local_totals.multiple",
+    "unit": "calls",
+    "value": 21
+  },
   "restricted": {
     "denominator": null,
     "display": "29",
@@ -1217,6 +1295,7 @@
     "display": "13",
     "operation": "identity",
     "sections": [
+      "Abstract",
       "RQ3. What would a caller test establish?",
       "RQ3. What would a caller test establish?"
     ],
@@ -1301,6 +1380,61 @@
     "source": "summary.json#cards.1.both_range.0",
     "unit": "installations",
     "value": 40
+  },
+  "six_cells": {
+    "denominator": null,
+    "display": "38",
+    "operation": "identity",
+    "sections": [
+      "RQ3. What would a caller test establish?"
+    ],
+    "source": "summary.json#callers.local_totals.all_sides",
+    "unit": "one-base comparisons",
+    "value": 38
+  },
+  "six_distinct": {
+    "denominator": null,
+    "display": "20",
+    "operation": "identity",
+    "sections": [
+      "RQ3. What would a caller test establish?"
+    ],
+    "source": "summary.json#callers.local_totals.all_distinct",
+    "unit": "one-base comparisons",
+    "value": 20
+  },
+  "six_extra": {
+    "denominator": null,
+    "display": "10",
+    "operation": "identity",
+    "sections": [
+      "RQ3. What would a caller test establish?"
+    ],
+    "source": "summary.json#callers.local_totals.extra_sides",
+    "unit": "one-base comparisons",
+    "value": 10
+  },
+  "six_return_hits": {
+    "denominator": null,
+    "display": "18",
+    "operation": "identity",
+    "sections": [
+      "RQ3. What would a caller test establish?"
+    ],
+    "source": "summary.json#callers.local_totals.returns_distinct",
+    "unit": "one-base comparisons with six normal returns",
+    "value": 18
+  },
+  "six_returns": {
+    "denominator": null,
+    "display": "35",
+    "operation": "identity",
+    "sections": [
+      "RQ3. What would a caller test establish?"
+    ],
+    "source": "summary.json#callers.local_totals.returns",
+    "unit": "one-base comparisons with six normal returns",
+    "value": 35
   },
   "sole": {
     "denominator": 60,
@@ -1423,6 +1557,28 @@
     "unit": "switch orders",
     "value": 57
   },
+  "test_both": {
+    "denominator": 26,
+    "display": "12",
+    "operation": "identity",
+    "sections": [
+      "Abstract"
+    ],
+    "source": "summary.json#callers.outcomes.both",
+    "unit": "input-direction combinations",
+    "value": 12
+  },
+  "test_keep": {
+    "denominator": 26,
+    "display": "4",
+    "operation": "identity",
+    "sections": [
+      "Abstract"
+    ],
+    "source": "summary.json#callers.outcomes.keep_only",
+    "unit": "input-direction combinations",
+    "value": 4
+  },
   "traced": {
     "denominator": 288,
     "display": "234",
@@ -1478,11 +1634,56 @@
     "unit": "installations",
     "value": 17
   },
+  "witness_inputs": {
+    "denominator": 13,
+    "display": "3",
+    "operation": "identity",
+    "sections": [
+      "RQ3. What would a caller test establish?"
+    ],
+    "source": "summary.json#joined.pickrelease_t.witnessed",
+    "unit": "returning inputs",
+    "value": 3
+  },
+  "witness_lit": {
+    "denominator": 7,
+    "display": "3",
+    "operation": "identity",
+    "sections": [
+      "RQ3. What would a caller test establish?"
+    ],
+    "source": "summary.json#joined.release_t.packages_witnessed",
+    "unit": "packages with a returning input",
+    "value": 3
+  },
+  "witness_suites": {
+    "denominator": 7,
+    "display": "3",
+    "operation": "identity",
+    "sections": [
+      "RQ3. What would a caller test establish?"
+    ],
+    "source": "summary.json#joined.pickrelease_t.packages_possible",
+    "unit": "packages with a returning input",
+    "value": 3
+  },
+  "witness_yes": {
+    "denominator": 7,
+    "display": "2",
+    "operation": "identity",
+    "sections": [
+      "RQ3. What would a caller test establish?"
+    ],
+    "source": "summary.json#joined.pickrelease_t.packages_witnessed",
+    "unit": "packages with a returning input",
+    "value": 2
+  },
   "working_packages": {
     "denominator": null,
     "display": "7",
     "operation": "identity",
     "sections": [
+      "RQ3. What would a caller test establish?",
       "RQ3. What would a caller test establish?",
       "RQ3. What would a caller test establish?"
     ],

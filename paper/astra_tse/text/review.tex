@@ -11,7 +11,7 @@
 \markboth{Research manuscript, December 2026}{Requests and observations in Python maintenance}
 \title{Can a Model Infer a Requested Default?\\ Paired Tests on 60 Python Packages}
 \author{Anonymous authors}
-\IEEEtitleabstractindextext{\begin{abstract}A coding assistant can copy a requested change yet fail to infer the same change from an observation. We tested this distinction on 60 Python packages in which two releases define different defaults for the same parameter. Each prompt identified the edit site and supplied both values. We paired opposite explicit requests and exchanged the option labels. In a second test, the displayed binding stayed fixed while a stated sampling rule reversed which request was more likely. With a two-letter interface, Qwen3 4B satisfied all four explicit orders in 50 packages and all four evidence-based decisions in none. It returned identical text in 107 of 120 evidence pairs with opposite optimal actions. Even a decoder fitted to these replies and their shared context could meet the second criterion in at most one package. Ministral 3 3B always chose the same letter. In separate caller tests, copying a default sometimes broke agreement between releases. These findings motivate paired checks of what a reply preserves and whether a test can distinguish the proposed edit from the original.\end{abstract}
+\IEEEtitleabstractindextext{\begin{abstract}A coding assistant can copy a requested change yet fail to infer the same change from an observation. We tested this distinction on 60 Python packages in which two releases define different defaults for the same parameter. Each prompt identified the edit site and supplied both values. We paired opposite explicit requests and exchanged the option labels. In a second test, the displayed binding stayed fixed while a stated sampling rule reversed which request was more likely. With a two-letter interface, Qwen3 4B satisfied all four explicit orders in 50 packages and all four evidence-based decisions in none. It returned identical text in 107 of 120 evidence pairs with opposite optimal actions. A deterministic decoder given just the replies and shared context could recover at most one complete success. Ministral 3 3B always chose the same letter. Caller tests compared the edited and original files with the other release on 13 inputs in both directions. Both files matched in 12 of 26 comparisons. Only the original matched in 4. These findings motivate paired checks of what a reply preserves and whether a test can distinguish the proposed edit from the original.\end{abstract}
 \begin{IEEEkeywords}API evolution, test oracles, code generation, software maintenance, empirical software engineering\end{IEEEkeywords}}
 \maketitle
 \IEEEdisplaynontitleabstractindextext
@@ -92,13 +92,15 @@ A library can change an omitted argument without changing the name of a function
 
 LibEvolutionEval tests version-specific code completion over eight libraries \cite{kuhar25}. LibEvoBench studies consistency across API versions \cite{libevo26}. Such tasks require the model to use the right interface for a release. Our design supplies the installed signature and both candidate values. A model with perfect recall of the latest release would still need to select the older value on some tickets.
 
-Differential testing compares the behavior of related programs \cite{mckeeman98}. Mutation testing asks whether a test can distinguish a variant from the original program \cite{jia11}. Studies of automated repair have shown why passing a validation suite is insufficient to establish patch correctness \cite{qi15}. Here the candidate change comes from another release, so either version can be useful. We separately check the literal at the selected site, the argument on entry and the recorded caller observation.
+Differential testing compares the behavior of related programs \cite{mckeeman98}. Mutation testing asks whether a test can distinguish a variant from the original program \cite{jia11}. Studies of automated repair have shown why passing a validation suite is insufficient to establish patch correctness \cite{qi15}. In a recent preprint, Chen et al. test repairs after API migrations against hidden requirements \cite{chen26}. Their study includes finite repair menus and unchanged controls. It holds the client's obligation fixed and asks when a release check accepts an incorrect repair. We vary the obligation at a fixed edit site. For each candidate we distinguish the selected literal, the binding on entry and agreement with another release on a given input.
 
 \subsection{Sensitivity to changed and unchanged requirements}
 
 Metamorphic testing relates executions under transformations of the input \cite{segura16}. CheckList distinguishes tests of invariance from tests with a directional expectation \cite{ribeiro20}. Honarvar et al. generate neighborhoods of related programming questions from templates, use an associated oracle and evaluate consistent correctness \cite{honarvar25}. MuCoCo searches for inconsistent code behavior after meaning-preserving mutations \cite{chou26}. SpecPath studies different histories that resolve to the same active requirement \cite{specpath26}. In our tests, exchanging labels should preserve the physical choice. Changing the ticket or the observation mechanism should reverse it.
 
-CTF-Code is especially close in aiming for small changes to problem statements with substantial changes to the expected output \cite{luo2025details}. NoFunEval examines code editing and classification under additional requirements \cite{singhal2024nofuneval}. FixedBench tests coding agents on tasks that call for leaving code alone \cite{gloaguen2026fixedbench}. We put a no-change request and a change request on the very same installation. The version, visible options and observed value cannot explain different targets within a pair. A one-character change suffices in the explicit control.
+The paired design closest to ours is due to Liang et al. \cite{liang26}. They give two sets of expected outputs on the same visible inputs. Success requires generating programs for both rules and passing separate tests on unseen inputs. Direct descriptions of the two rules provide a control. We also ask for opposite decisions and supply explicit controls. In our evidence pairs the displayed binding stays fixed. The only change is how that observation was selected. The model chooses between supplied values, so a failure can occur before code generation.
+
+CTF-Code makes small changes to problem statements that substantially alter the expected output \cite{luo2025details}. NoFunEval examines code editing and classification under additional requirements \cite{singhal2024nofuneval}. FixedBench tests coding agents on tasks that call for leaving code alone \cite{gloaguen2026fixedbench}. We put a no-change request and a change request on the very same installation. The version, visible options and observed value cannot explain different targets within a pair. A one-character change suffices in the explicit control.
 
 \subsection{Selection and evidence}
 
@@ -158,7 +160,7 @@ A deterministic edit tool located the named default in each pinned source file. 
 
 The caller study selected 12 packages for which small, local, source-only calls appeared feasible. For each of two inputs per package, the caller omitted the argument, passed the older value or passed the newer value. It repeated those settings on both releases and on copies edited in opposite directions. Each four-file comparison therefore involved 12 calls. The harness recorded the typed binding on entry from the test function and the caller's result or exception class. After an initial tracing problem with indirect entries, the study restricted tracing to direct calls and repeated the panel. The supplement records the details.
 
-A complete input requires every expected entry with the correct binding. For the main behavioral comparison the two released omissions must also return. We compare normalized observations and require each edited file to retain its own original results when either value is supplied explicitly. To connect these checks to a model decision, we use only the assigned base and look up the selected file by hash. Reusing a recorded observation does not add a call. No prompt asked the model to reproduce the full behavior of another release.
+For a complete input, every call must reach the target and every recorded binding must agree with the intended value. For the main behavioral comparison the two released omissions must also return. We compare normalized observations and require each edited file to retain its own original results when either value is supplied explicitly. To connect these checks to a model decision, we use only the assigned base and look up the selected file by hash. Reusing a recorded observation does not add a call. No prompt asked the model to reproduce the full behavior of another release. The comparison with that release tests a separate compatibility requirement. We ask which files match on each input and on every retained input for the package. We also check local effects whenever both files on one base have all six traces, even if the opposite release is missing some.
 
 \section{RQ1. Following explicit orders}
 
@@ -280,13 +282,15 @@ A much simpler controller reads the cards. Any three fixed positions give the co
 
 All 120 base files passed both source checks. Keeping the binding preserved every byte. Switching inserted the opposite release's scalar. The checker rejected all 240 comparisons against the wrong requested value. These results establish a destination for every valid decision, including a valid decision that violates its ticket.
 
-The link from a file to its behavior is weaker. Of 288 recorded calls, 234 reached the target with the intended binding. Only 14 of 24 inputs, from 7 packages, had every required trace. The 10 incomplete inputs include failures to load dependencies and calls that never entered the selected function directly. We retain them as unavailable observations. Every one of the 56 explicit override comparisons on complete inputs agreed with its own unmodified release.
+Of 288 recorded calls, 234 reached the target with the expected binding. The driver logged 255 matching entries. In 21 calls to \texttt{peewee}, it recorded the same binding twice. We count each call once. Only 14 of 24 inputs, from 7 packages, had every required trace. The 10 incomplete inputs include import errors, failed calls and an access restriction. We cannot assess transfer on those inputs. Every one of the 56 explicit override comparisons on complete inputs agreed with its own unmodified release.
 
 One complete input, a nonfinite float in simplejson, raised an exception on one release. This example is consistent with the documented change to \texttt{allow\_\allowbreak{}nan} \cite{simplejson}. The edit reproduced the opposite observation in both directions if an exception class counts as an outcome. We report that separately from the 13 inputs that returned on both releases.
 
 \subsection{Two tests with different targets}
 
 Each returning input can be checked starting from either release. On all 26 input-direction combinations, omission in the original file reproduced the result of passing its own default explicitly. Omission in the edited file reproduced the result of passing the other value explicitly on that same base. Yet on only 12 combinations did the explicit settings produce distinct observations. A local test on the other combinations could not detect the selected default change from the recorded result.
+
+The local comparison requires only six calls on one base. This lets us recover 10 comparisons for which the other base lacks traces. Counting exceptions by class, the two settings yield different results on 20 of 38 complete local comparisons. Restricting this check to the 35 with six normal returns leaves 18 that distinguish the values. In every complete comparison the edited omission agreed with the explicit alternative on the original base.
 
 A test using the other release as the reference asks a different question (Table~\ref{tab:callers}). The two released observations differed on 5 inputs. Switching matched the other release in 8 of 10 directions. The two released observations agreed on 8 inputs. Switching spoiled that agreement in 4 of 16 directions. Aggregating each package's returning inputs into a suite yields 5 package-directions where only the edited file passes, 3 where only the original passes, 5 where both pass and 1 where neither passes.
 
@@ -320,7 +324,31 @@ simplejson & 1 & 0 & 0 & 2 & 0 \\
 
 \subsection{Joining the recorded choices to the tests}
 
-The model had one assigned base per package. This leaves 13 returning inputs for a direct join, with no duplication for labelings. On 8 of these inputs Qwen3 with letters selected the intended switch under both labels. On 9 inputs both selected files would match the opposite release. Only 7 satisfied both conditions. The four explicit orders and the match requirement held over all returning inputs in 3 of 7 packages.
+The model had one assigned base per package. This leaves 13 returning inputs for a direct join, with no duplication for labelings. On 8 of these inputs Qwen3 with letters selected the intended switch under both labels. On 9 inputs both selected files would match the opposite release. Only 7 satisfied both conditions. On just 3 of these inputs the model also met the keep orders and the test rejected the original file.
+
+\begin{table}[!tb]
+\centering
+\caption{Qwen3 orders and tests on the assigned release}\label{tab:suites}
+\footnotesize\setlength{\tabcolsep}{1.65pt}\renewcommand{\arraystretch}{1.12}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}llrrrr@{}}
+\toprule
+\textbf{Package} & \textbf{Base} & \textbf{Inputs} & \textbf{Match} & \textbf{Letter} & \textbf{Literal} \\
+\midrule
+click & Old & 2 & Original & Yes & No \\
+falcon & New & 2 & Edit & No & Yes \\
+marshmallow & New & 2 & Edit & Yes & Yes \\
+msgpack & New & 2 & Edit & Yes & Yes \\
+peewee & New & 2 & Original & No & Yes \\
+pymysql & Old & 2 & Both & Yes & Yes \\
+simplejson & New & 1 & Both & No & Yes \\
+\bottomrule
+\end{tabular*}\par\vspace{2pt}
+\parbox{\linewidth}{\footnotesize\raggedright Match identifies the files that agree with the other release on every returning input. Yes means the model satisfied all four explicit orders. A test supports the switch alone only in rows marked Edit. Each model decision is reused for every input on that base.}
+\end{table}
+
+Across all returning inputs in a package, Qwen3 with letters both followed every explicit order and matched the opposite release on switch requests in 3 of 7 packages (Table~\ref{tab:suites}). Only 3 of the 7 suites could uniquely support switching, even with perfect decisions. The edited file had to pass every test and the original had to fail at least one. Qwen3 followed all four orders in 2 of those suites with letters and 3 with literals.
+
+The ordering of the two interfaces reverses on this small panel. Qwen3 met all explicit orders on 4 packages with letters and 6 with literals. On the other 53 installations those counts are 46 and 22. In Click, the letter replies implemented both switches and failed the nonempty usage test. The literal replies kept the old value against both switch orders and passed the same test. A higher test score here would reward ignoring a binding requirement.
 
 Ministral always chose B, so it could never select the intended switch under both labelings. Yet both of its selected files would pass the opposite-release check on 6 inputs. These are exactly the inputs on which both files pass. This is a concrete way a test-only score can reward a policy that ignores the request. We linked each reply to an existing file and call. These examples share inputs and packages, and the small purposive panel gives no estimate of a deployment rate.
 
@@ -431,17 +459,21 @@ OpenAI Codex (GPT-6) generated or revised the title, abstract, every section of 
 
 \bibitem{qi15}Z. Qi, F. Long, S. Achour, and M. Rinard, ``\href{https://doi.org/10.1145/2771783.2771791}{An analysis of patch plausibility and correctness for generate-and-validate patch generation systems},'' \emph{Proc. ISSTA}, pp. 24--36, 2015.
 
+\bibitem{chen26}X. Chen, G. Zhu, Z. Wang, and C. Wang, ``\href{https://arxiv.org/abs/2611.08269v3}{Accepted but Wrong: Silent Failures of LLM Code Repairs after API Migrations},'' arXiv:2611.08269v3, preprint, 2026.
+
 \bibitem{segura16}S. Segura, G. Fraser, A. B. Sanchez, and A. Ruiz-Cort\'{e}s, ``\href{https://doi.org/10.1109/TSE.2016.2532875}{A Survey on Metamorphic Testing},'' \emph{IEEE Trans. Softw. Eng.}, vol. 42, no. 9, pp. 805--824, 2016.
 
 \bibitem{ribeiro20}M. T. Ribeiro, T. Wu, C. Guestrin, and S. Singh, ``\href{https://aclanthology.org/2020.acl-main.442/}{Beyond Accuracy: Behavioral Testing of NLP Models with CheckList},'' \emph{Proc. ACL}, pp. 4902--4912, 2020.
 
-\bibitem{honarvar25}S. Honarvar, M. Rei, and A. Donaldson, ``\href{https://doi.org/10.1109/TSE.2025.3612251}{The `Question Neighbourhood' Approach for Systematic Evaluation of Code-Generating LLMs},'' \emph{IEEE Trans. Softw. Eng.}, vol. 51, no. 11, pp. 3138--3167, 2025.
-
 \balance
+
+\bibitem{honarvar25}S. Honarvar, M. Rei, and A. Donaldson, ``\href{https://doi.org/10.1109/TSE.2025.3612251}{The `Question Neighbourhood' Approach for Systematic Evaluation of Code-Generating LLMs},'' \emph{IEEE Trans. Softw. Eng.}, vol. 51, no. 11, pp. 3138--3167, 2025.
 
 \bibitem{chou26}C. J. Chou, K. T. Lwin, and E. Soremekun, ``\href{https://aclanthology.org/2026.findings-emnlp.112/}{MuCoCo: Automated Consistency Testing of Code LLMs},'' \emph{Findings of EMNLP}, pp. 2307--2326, 2026.
 
 \bibitem{specpath26}Y. Wu, H. Wang, H. Yang, J. Ji, and F. Lin, ``\href{https://arxiv.org/abs/2608.09799v1}{SpecPath: Testing Coding Agents Across Contract-Equivalent Specification Histories},'' arXiv:2608.09799v1, preprint, 2026.
+
+\bibitem{liang26}Y. Liang, C. Gan, R. Ying, H. Wei, Z. Cui, and S. Ni, ``\href{https://arxiv.org/abs/2607.26244v2}{Do Code Language Models Follow Tests? Paired Interventions on Program Behavior},'' arXiv:2607.26244v2, preprint, 2026.
 
 \bibitem{luo2025details}X. Luo et al., ``\href{https://arxiv.org/abs/2505.14597v1}{Success is in the Details: Evaluate and Enhance Details Sensitivity of Code LLMs through Counterfactuals},'' arXiv:2505.14597v1, preprint, 2025.
 

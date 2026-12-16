@@ -1,5 +1,5 @@
 {
-  "abstract_words": 175,
+  "abstract_words": 191,
   "figures": {
     "breakdown": {
       "caption": "Success on one prompt, both prompts in a pair and all four prompts at one installation. Denominators per series and task are 240, 120 and 60, respectively. Intervals span the central 95% of estimates from resampling repository namespaces with package weights. Some intervals fit inside the symbols.",
@@ -35,11 +35,13 @@
     "https://www.cs.tufts.edu/comp/150FP/archive/bill-mckeeman/DifferentailTesting.pdf",
     "https://doi.org/10.1109/TSE.2010.62",
     "https://doi.org/10.1145/2771783.2771791",
+    "https://arxiv.org/abs/2611.08269v3",
     "https://doi.org/10.1109/TSE.2016.2532875",
     "https://aclanthology.org/2020.acl-main.442/",
     "https://doi.org/10.1109/TSE.2025.3612251",
     "https://aclanthology.org/2026.findings-emnlp.112/",
     "https://arxiv.org/abs/2608.09799v1",
+    "https://arxiv.org/abs/2607.26244v2",
     "https://arxiv.org/abs/2505.14597v1",
     "https://proceedings.colm.cc/paper_files/paper/2024/hash/c85107521f0565bf3d6bb6bb14a9eec8-Abstract-Conference.html",
     "https://proceedings.colm.cc/paper_files/paper/2026/hash/b328c5bd9ff8e3a5e1be74baf4a7a456-Abstract-Conference.html",
@@ -61,36 +63,38 @@
   "names": {
     "alvim2012gain": 3,
     "barr15": 2,
-    "cam15": 28,
-    "chou26": 14,
-    "dong26": 32,
+    "cam15": 30,
+    "chen26": 11,
+    "chou26": 15,
+    "dong26": 34,
     "du22": 4,
-    "falcon": 31,
-    "gloaguen2026fixedbench": 18,
-    "honarvar25": 13,
+    "falcon": 33,
+    "gloaguen2026fixedbench": 20,
+    "honarvar25": 14,
     "jia11": 9,
     "kuhar25": 6,
-    "lee2026format": 25,
+    "lee2026format": 27,
+    "liang26": 17,
     "libevo26": 7,
-    "luo2025details": 16,
-    "manski05": 29,
+    "luo2025details": 18,
+    "manski05": 31,
     "mckeeman98": 8,
-    "ministral": 27,
+    "ministral": 29,
     "montandon25": 5,
     "msgpack": 1,
-    "pournemat2026uncertainty": 21,
-    "pu20": 20,
+    "pournemat2026uncertainty": 23,
+    "pu20": 22,
     "qi15": 10,
-    "qwen": 26,
-    "rafi2026order": 23,
-    "ribeiro20": 12,
-    "segura16": 11,
-    "simplejson": 30,
-    "singhal2024nofuneval": 17,
-    "specpath26": 15,
-    "tam2024speak": 24,
-    "wei24": 22,
-    "yuviler2026expairt": 19
+    "qwen": 28,
+    "rafi2026order": 25,
+    "ribeiro20": 13,
+    "segura16": 12,
+    "simplejson": 32,
+    "singhal2024nofuneval": 19,
+    "specpath26": 16,
+    "tam2024speak": 26,
+    "wei24": 24,
+    "yuviler2026expairt": 21
   },
   "ordinal": {
     "eq": {
@@ -107,7 +111,8 @@
       "callers": 4,
       "explicit": 1,
       "patterns": 2,
-      "subsets": 5
+      "subsets": 6,
+      "suites": 5
     }
   },
   "references": {
@@ -119,6 +124,9 @@
     ],
     "cam15": [
       "Study design"
+    ],
+    "chen26": [
+      "Relation to existing evaluations"
     ],
     "chou26": [
       "Relation to existing evaluations"
@@ -145,6 +153,9 @@
       "Relation to existing evaluations"
     ],
     "lee2026format": [
+      "Relation to existing evaluations"
+    ],
+    "liang26": [
       "Relation to existing evaluations"
     ],
     "libevo26": [
@@ -608,6 +619,83 @@
       ],
       "sources": [
         "subsets.json#*.series.pickrelease_t"
+      ],
+      "wide": false
+    },
+    "suites": {
+      "caption": "Qwen3 orders and tests on the assigned release",
+      "columns": [
+        "Package",
+        "Base",
+        "Inputs",
+        "Match",
+        "Letter",
+        "Literal"
+      ],
+      "left": 2,
+      "note": "Match identifies the files that agree with the other release on every returning input. Yes means the model satisfied all four explicit orders. A test supports the switch alone only in rows marked Edit. Each model decision is reused for every input on that base.",
+      "pad": 1.65,
+      "rows": [
+        [
+          "click",
+          "Old",
+          "2",
+          "Original",
+          "Yes",
+          "No"
+        ],
+        [
+          "falcon",
+          "New",
+          "2",
+          "Edit",
+          "No",
+          "Yes"
+        ],
+        [
+          "marshmallow",
+          "New",
+          "2",
+          "Edit",
+          "Yes",
+          "Yes"
+        ],
+        [
+          "msgpack",
+          "New",
+          "2",
+          "Edit",
+          "Yes",
+          "Yes"
+        ],
+        [
+          "peewee",
+          "New",
+          "2",
+          "Original",
+          "No",
+          "Yes"
+        ],
+        [
+          "pymysql",
+          "Old",
+          "2",
+          "Both",
+          "Yes",
+          "Yes"
+        ],
+        [
+          "simplejson",
+          "New",
+          "1",
+          "Both",
+          "No",
+          "Yes"
+        ]
+      ],
+      "rules": [],
+      "sources": [
+        "suites.csv#project,base,returning,release_test,all_direct"
       ],
       "wide": false
     }

@@ -119,7 +119,8 @@ def compute():
                      coder_secondary=pairs.panel(waves[archive.PARTIAL], True)["all"],
                      seed=sampling.SEED, draws=sampling.DRAWS,
                      interfaces=transition, cards=baselines, decoder=readers,
-                     callers={k: traces[k] for k in ("controls", "coverage", "outcomes", "assigned")},
+                     callers={k: traces[k] for k in ("controls", "coverage", "outcomes", "assigned",
+                                                     "local_totals")},
                      joined={k: v["totals"] for k, v in traces["selected"].items()})
     observed = pair_rows(frame, waves)
     project_rows = decisions(frame, waves, reports)
@@ -133,8 +134,10 @@ def compute():
         "projects.csv": csv_bytes(project_rows),
         "pairs.csv": csv_bytes(observed),
         "callers.csv": csv_bytes(traces["directions"]),
+        "local.csv": csv_bytes(traces["local"]),
         "package_directions.csv": csv_bytes(traces["package_directions"]),
         "selected.csv": csv_bytes([r for v in traces["selected"].values() for r in v["rows"]]),
+        "suites.csv": csv_bytes([r for v in traces["selected"].values() for r in v["suites"]]),
     }
 
 

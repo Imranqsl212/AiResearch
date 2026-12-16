@@ -184,11 +184,96 @@ def join(row, block, case, files, receipts):
         result["intended_match"] = all_match and correct["change"]
         result["release_test"] = row["release_test"]
         result["all_direct_match"] = result["all_direct"] and all_match
+        result["witnessed"] = result["all_direct_match"] and not row["keep_matches"]
         check(not correct["change"] or all_match == row["pass_all"], "outcome linkage")
     return result
 
 
-def linked_summary(rows):
+def local_checks(files, panel):
+    """Six cells on one base can exist without the six on the other base.
+
+    Retain every observation, even an early error without a matching entry.
+    A missing entry disqualifies that base for the omission comparison.
+    """
+    rows, sizes = [], Counter()
+    for item in panel:
+        name, p, side = item["project"], item["probe"], item["base"]
+        group = {"project": name, "probe": p, "base": side, "cross_release": item["status"]}
+        values = {}
+        events = 0
+        for operation, file in (("keep", side), ("switch", side+"_patch")):
+            for call in files[name][file]["calls"]:
+                if call["probe"] != p:
+                    continue
+                label = "omit" if call["choice"] is None else SIDS[call["choice"]]
+                key = operation+"_"+label
+                count = len(call["seen"])
+                sizes["calls"] += 1
+                events += count
+                sizes["traced"] += count > 0
+                sizes["multiple"] += count > 1
+                group[key+"_entries"] = count
+                group[key] = encode(call["observation"])
+                if count:
+                    values[key] = group[key]
+        group.update(entries=events, traced=len(values), complete=len(values) == 6)
+        sizes["events"] += events
+        if group["complete"]:
+            stable = sum(values["keep_"+x] == values["switch_"+x] for x in SIDS)
+            original = values["keep_omit"] == values["keep_"+side]
+            other = SIDS[1-SIDS.index(side)]
+            edited = values["switch_omit"] == values["keep_"+other]
+            observed = values["keep_omit"] != values["switch_omit"]
+            returns = all(json.loads(v)[0] == "ok" for v in values.values())
+            group.update(stable=stable, default_agrees=original, transferred_agrees=edited,
+                         distinct=observed, six_returns=returns)
+            for prefix in ("all_", "extra_" if item["status"] == "incomplete" else "paired_"):
+                sizes.update({prefix+"sides": 1, prefix+"default_agrees": int(original),
+                              prefix+"transferred_agrees": int(edited), prefix+"stable": stable,
+                              prefix+"distinct": int(observed), prefix+"six_returns": int(returns)})
+            if returns:
+                sizes.update(returns=1, returns_distinct=int(observed))
+            if item["status"] != "incomplete":
+                check((original, edited, stable, observed) ==
+                      (item["keep_local"], item["switch_local"], sum(item["stable"]),
+                       item["omissions_distinct"]), "local and cross-release cells disagree")
+        rows.append(group)
+    sizes["projects"] = len({r["project"] for r in rows if r["complete"]})
+    sizes["attempts"] = len(rows)
+    return rows, dict(sizes)
+
+
+def suites(rows):
+    """A test that accepts the edit may also accept the unchanged file.
+
+    For a package suite, the edit must pass *every* returning input and the
+    unchanged file must fail at least one. One distinguishing input suffices.
+    """
+    groups = defaultdict(list)
+    for r in rows:
+        groups[r["project"]].append(r)
+    out = []
+    for name, group in sorted(groups.items()):
+        first = group[0]
+        item = {k: first[k] for k in ("series", "case", "project", "base", "both_change",
+                                       "both_keep", "all_direct")}
+        check(all(all(row[k] == v for k, v in item.items()) for row in group),
+              "one recorded decision per package and arm")
+        subset = [r for r in group if r["status"] in RETURNING]
+        item.update(returning=len(subset), omitted=len(group)-len(subset))
+        if subset:
+            keep = all(x["release_test"] in ("keep_only", "both") for x in subset)
+            switch = all(x["release_test"] in ("switch_only", "both") for x in subset)
+            match = all(x["both_match"] for x in subset)
+            item.update(release_test=match_class(keep, switch), both_match=match,
+                        all_direct_match=match and item["all_direct"],
+                        witnessed=match and item["all_direct"] and not keep)
+            check(not item["all_direct"] or match == switch, "lookup and suite differ")
+        out.append(item)
+    return out
+
+
+def linked_summary(rows, groups, direct_count, all_packages):
     complete = [r for r in rows if r["status"] in RETURNING]
     keys = ("both_change", "both_keep", "all_direct", "both_match", "intended_match", "all_direct_match")
     totals = {k: sum(row[k] for row in complete) for k in keys}
@@ -196,18 +281,32 @@ def linked_summary(rows):
     totals["attempted_inputs"] = len(rows)
     totals["exception"] = sum(row["status"] == "exception" for row in rows)
     totals["incomplete"] = sum(row["status"] == "incomplete" for row in rows)
-    groups = defaultdict(list)
+    by_name = defaultdict(list)
     for row in complete:
-        groups[row["project"]].append(row)
-    totals["packages"] = len(groups)
+        by_name[row["project"]].append(row)
+    totals["packages"] = len(by_name)
     for k in keys:
-        totals["packages_" + k] = sum(all(r[k] for r in items) for items in groups.values())
+        totals["packages_" + k] = sum(all(r[k] for r in items) for items in by_name.values())
+    tested = [g for g in groups if g["returning"]]
+    for k in ("both_change", "both_keep", "all_direct", "both_match", "all_direct_match"):
+        check(totals["packages_"+k] == sum(g[k] for g in tested), "suite "+k)
+    totals["possible"] = sum(r["release_test"] == "switch_only" for r in complete)
+    totals["packages_possible"] = sum(g["release_test"] == "switch_only" for g in tested)
+    totals["witnessed"] = sum(r["witnessed"] for r in complete)
+    totals["packages_witnessed"] = sum(g["witnessed"] for g in tested)
+    totals["outside_direct"] = direct_count - totals["packages_all_direct"]
+    totals["outside"] = all_packages - len(tested)
+    check(0 <= totals["outside_direct"] <= totals["outside"], "complement of caller panel")
+    check(totals["packages_witnessed"] <= totals["packages_possible"] and
+          totals["witnessed"] <= totals["possible"], "witness count exceeds opportunities")
     return totals
 
 
 def analyze(waves):
     cases, receipts, control, files = inputs()
     panel, calls = caller_panel(cases, receipts, files)
+    local, stats = local_checks(files, panel)
+    check(all(calls[x] == stats[x] for x in ("calls", "traced")), "local coverage")
     outcomes, units = classify_rows(panel)
     joins = {}
     choices = {}
@@ -224,10 +323,17 @@ def analyze(waves):
             named.append(join(row, block, case, files[package], receipts[package]))
         check(len(named) == 24 and len({(r["project"],r["probe"]) for r in named}) == 24,
               "assigned caller inputs")
-        joins[series] = dict(totals=linked_summary(named), rows=named)
+        groups = suites(named)
+        all_direct = sum(all(b.answers[f, a].value == b.target(a) for f in (0, 1)
+                             for a in ("keep", "change")) for b in waves[series].values())
+        joined = linked_summary(named, groups, all_direct, len(waves[series]))
+        joins[series] = dict(totals=joined, rows=named, suites=groups)
         counts, _ = classify_rows(selected)
+        check(counts["unit_switch_only"] == joined["packages_possible"] and
+              counts["switch_only"] == joined["possible"], "which probes can detect an edit")
         if choices:
             check(choices == counts, "assignment changed across series")
         choices = counts
-    return dict(controls=control, coverage=calls, directions=panel, outcomes=outcomes,
+    return dict(controls=control, coverage=calls, local=local, local_totals=stats,
+                directions=panel, outcomes=outcomes,
                 package_directions=units, assigned=choices, selected=joins)

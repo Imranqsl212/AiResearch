@@ -184,6 +184,14 @@ def execution(book):
     add("cells", coverage["calls"]//len(paired), "calls per input", S+"#callers.coverage.calls",
         rule="divide by distinct input count")
     bind("callers.coverage", "calls", dict(traced="traced"), coverage["calls"])
+    bind("callers.local_totals", "recorded target entries", dict(observed_entries="events"))
+    bind("callers.local_totals", "calls", dict(repeated_entries="multiple"), coverage["traced"])
+    bind("callers.local_totals", "one-base comparisons", dict(six_cells="all_sides",
+         six_extra="extra_sides", six_distinct="all_distinct"))
+    bind("callers.local_totals", "one-base comparisons with six normal returns",
+         dict(six_returns="returns", six_return_hits="returns_distinct"))
+    bind("callers.outcomes", "input-direction combinations", dict(test_both="both", test_keep="keep_only"),
+         book.get(S, "callers.outcomes.n"))
     bind("callers.coverage", "override comparisons", dict(stable="stable_overrides"),
          coverage["tested_overrides"])
     for name in ("different", "same", "incomplete"):
@@ -204,11 +212,20 @@ def execution(book):
     prefix = "joined.pickrelease_t"
     bind(prefix, "returning inputs", dict(returning="returning_inputs"))
     bind(prefix, "packages with a returning input", dict(working_packages="packages"))
-    bind(prefix, "packages with a returning input", dict(join_packages="packages_all_direct_match"),
+    bind(prefix, "packages with a returning input", dict(join_packages="packages_all_direct_match",
+         join_letters="packages_all_direct", witness_suites="packages_possible",
+         witness_yes="packages_witnessed"),
          book.get(S, prefix+".packages"))
+    bind("joined.release_t", "packages with a returning input",
+         dict(join_literals="packages_all_direct", witness_lit="packages_witnessed"),
+         book.get(S, prefix+".packages"))
+    bind(prefix, "remaining packages", dict(outside="outside"))
+    bind(prefix, "remaining packages", dict(outside_letter="outside_direct"), book.get(S, prefix+".outside"))
+    bind("joined.release_t", "remaining packages", dict(outside_literal="outside_direct"),
+         book.get(S, prefix+".outside"))
     total = book.get(S, prefix+".returning_inputs")
     bind(prefix, "returning inputs", dict(join_intended="both_change", join_equivalent="both_match",
-                                          join_both="intended_match"), total)
+                                          join_both="intended_match", witness_inputs="witnessed"), total)
     bind("joined.pickrelease_m", "returning inputs", dict(min_match="both_match"), total)
 
 

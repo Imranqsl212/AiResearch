@@ -85,6 +85,27 @@ def callers(summary):
         "and one with a reference exception are separate.", rules=(len(counts),), pad=2.1)
 
 
+def suites():
+    observed = defaultdict(dict)
+    for r in load("suites.csv"):
+        if int(r["returning"]) > 0:
+            key = r["project"], r["base"], int(r["returning"]), r["release_test"]
+            require(r["series"] not in observed[key], "duplicate caller suite")
+            observed[key][r["series"]] = "Yes" if int(r["all_direct"]) else "No"
+    rows = []
+    what = {"both": "Both", "neither": "Neither", "keep_only": "Original", "switch_only": "Edit"}
+    for (name, base, n, test), orders in sorted(observed.items()):
+        require(set(orders) == set(SERIES), "mismatched suite")
+        rows.append([name, base.title(), n, what[test], orders[Q], orders["release_t"]])
+    return tab("Qwen3 orders and tests on the assigned release",
+        ["Package", "Base", "Inputs", "Match", "Letter", "Literal"], rows, 2,
+        ["suites.csv#project,base,returning,release_test,all_direct"],
+        "Match identifies the files that agree with the other release on every returning input. "
+        "Yes means the model satisfied all four explicit orders. A test supports the switch alone "
+        "only in rows marked Edit. Each model decision is reused for every input on that base.",
+        pad=1.65)
+
+
 def restrictions():
     data = load(R)
     keys = {"all": "All", "no_overlap": "No earlier name", "same_layout": "Same layout",
@@ -106,7 +127,8 @@ def restrictions():
 
 def tables():
     summary = load(S)
-    return dict(models(summary, load(I)), callers=callers(summary), subsets=restrictions())
+    return dict(models(summary, load(I)), callers=callers(summary), suites=suites(),
+                subsets=restrictions())
 
 
 FIGURES = {
