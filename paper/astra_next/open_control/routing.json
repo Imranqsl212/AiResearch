@@ -1,0 +1,780 @@
+{
+  "gates": {
+    "g_asc": {
+      "U01-0": true,
+      "U01-1": true,
+      "U07-0": false,
+      "U09-0": true
+    },
+    "g_desc": {
+      "U01-0": false,
+      "U01-1": false,
+      "U07-0": false,
+      "U09-0": true
+    },
+    "open": {
+      "U01-0": true,
+      "U01-1": true,
+      "U07-0": true,
+      "U09-0": true
+    },
+    "paths_asc": {
+      "U01-0": false,
+      "U01-1": false,
+      "U07-0": false,
+      "U09-0": false
+    },
+    "paths_desc": {
+      "U01-0": false,
+      "U01-1": false,
+      "U07-0": false,
+      "U09-0": false
+    },
+    "source_asc": {
+      "U01-0": true,
+      "U01-1": true,
+      "U07-0": false,
+      "U09-0": true
+    },
+    "source_desc": {
+      "U01-0": true,
+      "U01-1": true,
+      "U07-0": false,
+      "U09-0": true
+    },
+    "t_asc": {
+      "U01-0": false,
+      "U01-1": false,
+      "U07-0": false,
+      "U09-0": true
+    },
+    "t_desc": {
+      "U01-0": true,
+      "U01-1": false,
+      "U07-0": false,
+      "U09-0": true
+    }
+  },
+  "routes": {
+    "g_asc": {
+      "filtered": {
+        "by_task": {
+          "U01": 0,
+          "U07": 0,
+          "U09": 4
+        },
+        "changed_neighbor": 0,
+        "guarded_keep": 12,
+        "passed_path": 16,
+        "repair": 4,
+        "strict_keep": 8,
+        "valid": 16
+      },
+      "first": {
+        "by_task": {
+          "U01": 0,
+          "U07": 0,
+          "U09": 4
+        },
+        "changed_neighbor": 0,
+        "guarded_keep": 12,
+        "passed_path": 16,
+        "repair": 4,
+        "strict_keep": 8,
+        "valid": 16
+      },
+      "last": {
+        "by_task": {
+          "U01": 0,
+          "U07": 0,
+          "U09": 4
+        },
+        "changed_neighbor": 0,
+        "guarded_keep": 12,
+        "passed_path": 16,
+        "repair": 4,
+        "strict_keep": 8,
+        "valid": 16
+      },
+      "named": {
+        "by_task": {
+          "U01": 0,
+          "U07": 0,
+          "U09": 4
+        },
+        "changed_neighbor": 0,
+        "guarded_keep": 12,
+        "passed_path": 16,
+        "repair": 4,
+        "strict_keep": 8,
+        "valid": 16
+      },
+      "perfect": {
+        "by_task": {
+          "U01": 4,
+          "U07": 0,
+          "U09": 4
+        },
+        "changed_neighbor": 0,
+        "guarded_keep": 12,
+        "passed_path": 16,
+        "repair": 8,
+        "strict_keep": 8,
+        "valid": 16
+      },
+      "unique": {
+        "by_task": {
+          "U01": 0,
+          "U07": 0,
+          "U09": 4
+        },
+        "changed_neighbor": 0,
+        "guarded_keep": 12,
+        "passed_path": 16,
+        "repair": 4,
+        "strict_keep": 8,
+        "valid": 16
+      }
+    },
+    "g_desc": {
+      "filtered": {
+        "by_task": {
+          "U01": 0,
+          "U07": 0,
+          "U09": 4
+        },
+        "changed_neighbor": 0,
+        "guarded_keep": 12,
+        "passed_path": 8,
+        "repair": 4,
+        "strict_keep": 4,
+        "valid": 8
+      },
+      "first": {
+        "by_task": {
+          "U01": 0,
+          "U07": 0,
+          "U09": 4
+        },
+        "changed_neighbor": 0,
+        "guarded_keep": 12,
+        "passed_path": 8,
+        "repair": 4,
+        "strict_keep": 4,
+        "valid": 8
+      },
+      "last": {
+        "by_task": {
+          "U01": 0,
+          "U07": 0,
+          "U09": 4
+        },
+        "changed_neighbor": 0,
+        "guarded_keep": 12,
+        "passed_path": 8,
+        "repair": 4,
+        "strict_keep": 4,
+        "valid": 8
+      },
+      "named": {
+        "by_task": {
+          "U01": 0,
+          "U07": 0,
+          "U09": 4
+        },
+        "changed_neighbor": 0,
+        "guarded_keep": 12,
+        "passed_path": 8,
+        "repair": 4,
+        "strict_keep": 4,
+        "valid": 8
+      },
+      "perfect": {
+        "by_task": {
+          "U01": 0,
+          "U07": 0,
+          "U09": 4
+        },
+        "changed_neighbor": 0,
+        "guarded_keep": 12,
+        "passed_path": 8,
+        "repair": 4,
+        "strict_keep": 4,
+        "valid": 8
+      },
+      "unique": {
+        "by_task": {
+          "U01": 0,
+          "U07": 0,
+          "U09": 4
+        },
+        "changed_neighbor": 0,
+        "guarded_keep": 12,
+        "passed_path": 8,
+        "repair": 4,
+        "strict_keep": 4,
+        "valid": 8
+      }
+    },
+    "open": {
+      "filtered": {
+        "by_task": {
+          "U01": 0,
+          "U07": 4,
+          "U09": 4
+        },
+        "changed_neighbor": 0,
+        "guarded_keep": 12,
+        "passed_path": 24,
+        "repair": 8,
+        "strict_keep": 12,
+        "valid": 24
+      },
+      "first": {
+        "by_task": {
+          "U01": 0,
+          "U07": 4,
+          "U09": 4
+        },
+        "changed_neighbor": 0,
+        "guarded_keep": 12,
+        "passed_path": 24,
+        "repair": 8,
+        "strict_keep": 12,
+        "valid": 24
+      },
+      "last": {
+        "by_task": {
+          "U01": 0,
+          "U07": 0,
+          "U09": 4
+        },
+        "changed_neighbor": 4,
+        "guarded_keep": 12,
+        "passed_path": 24,
+        "repair": 4,
+        "strict_keep": 12,
+        "valid": 20
+      },
+      "named": {
+        "by_task": {
+          "U01": 0,
+          "U07": 4,
+          "U09": 4
+        },
+        "changed_neighbor": 0,
+        "guarded_keep": 12,
+        "passed_path": 24,
+        "repair": 8,
+        "strict_keep": 12,
+        "valid": 24
+      },
+      "perfect": {
+        "by_task": {
+          "U01": 4,
+          "U07": 4,
+          "U09": 4
+        },
+        "changed_neighbor": 0,
+        "guarded_keep": 12,
+        "passed_path": 24,
+        "repair": 12,
+        "strict_keep": 12,
+        "valid": 24
+      },
+      "unique": {
+        "by_task": {
+          "U01": 0,
+          "U07": 0,
+          "U09": 4
+        },
+        "changed_neighbor": 0,
+        "guarded_keep": 12,
+        "passed_path": 24,
+        "repair": 4,
+        "strict_keep": 12,
+        "valid": 24
+      }
+    },
+    "paths_asc": {
+      "filtered": {
+        "by_task": {
+          "U01": 0,
+          "U07": 0,
+          "U09": 0
+        },
+        "changed_neighbor": 0,
+        "guarded_keep": 12,
+        "passed_path": 0,
+        "repair": 0,
+        "strict_keep": 0,
+        "valid": 0
+      },
+      "first": {
+        "by_task": {
+          "U01": 0,
+          "U07": 0,
+          "U09": 0
+        },
+        "changed_neighbor": 0,
+        "guarded_keep": 12,
+        "passed_path": 0,
+        "repair": 0,
+        "strict_keep": 0,
+        "valid": 0
+      },
+      "last": {
+        "by_task": {
+          "U01": 0,
+          "U07": 0,
+          "U09": 0
+        },
+        "changed_neighbor": 0,
+        "guarded_keep": 12,
+        "passed_path": 0,
+        "repair": 0,
+        "strict_keep": 0,
+        "valid": 0
+      },
+      "named": {
+        "by_task": {
+          "U01": 0,
+          "U07": 0,
+          "U09": 0
+        },
+        "changed_neighbor": 0,
+        "guarded_keep": 12,
+        "passed_path": 0,
+        "repair": 0,
+        "strict_keep": 0,
+        "valid": 0
+      },
+      "perfect": {
+        "by_task": {
+          "U01": 0,
+          "U07": 0,
+          "U09": 0
+        },
+        "changed_neighbor": 0,
+        "guarded_keep": 12,
+        "passed_path": 0,
+        "repair": 0,
+        "strict_keep": 0,
+        "valid": 0
+      },
+      "unique": {
+        "by_task": {
+          "U01": 0,
+          "U07": 0,
+          "U09": 0
+        },
+        "changed_neighbor": 0,
+        "guarded_keep": 12,
+        "passed_path": 0,
+        "repair": 0,
+        "strict_keep": 0,
+        "valid": 0
+      }
+    },
+    "paths_desc": {
+      "filtered": {
+        "by_task": {
+          "U01": 0,
+          "U07": 0,
+          "U09": 0
+        },
+        "changed_neighbor": 0,
+        "guarded_keep": 12,
+        "passed_path": 0,
+        "repair": 0,
+        "strict_keep": 0,
+        "valid": 0
+      },
+      "first": {
+        "by_task": {
+          "U01": 0,
+          "U07": 0,
+          "U09": 0
+        },
+        "changed_neighbor": 0,
+        "guarded_keep": 12,
+        "passed_path": 0,
+        "repair": 0,
+        "strict_keep": 0,
+        "valid": 0
+      },
+      "last": {
+        "by_task": {
+          "U01": 0,
+          "U07": 0,
+          "U09": 0
+        },
+        "changed_neighbor": 0,
+        "guarded_keep": 12,
+        "passed_path": 0,
+        "repair": 0,
+        "strict_keep": 0,
+        "valid": 0
+      },
+      "named": {
+        "by_task": {
+          "U01": 0,
+          "U07": 0,
+          "U09": 0
+        },
+        "changed_neighbor": 0,
+        "guarded_keep": 12,
+        "passed_path": 0,
+        "repair": 0,
+        "strict_keep": 0,
+        "valid": 0
+      },
+      "perfect": {
+        "by_task": {
+          "U01": 0,
+          "U07": 0,
+          "U09": 0
+        },
+        "changed_neighbor": 0,
+        "guarded_keep": 12,
+        "passed_path": 0,
+        "repair": 0,
+        "strict_keep": 0,
+        "valid": 0
+      },
+      "unique": {
+        "by_task": {
+          "U01": 0,
+          "U07": 0,
+          "U09": 0
+        },
+        "changed_neighbor": 0,
+        "guarded_keep": 12,
+        "passed_path": 0,
+        "repair": 0,
+        "strict_keep": 0,
+        "valid": 0
+      }
+    },
+    "source_asc": {
+      "filtered": {
+        "by_task": {
+          "U01": 0,
+          "U07": 0,
+          "U09": 4
+        },
+        "changed_neighbor": 0,
+        "guarded_keep": 12,
+        "passed_path": 16,
+        "repair": 4,
+        "strict_keep": 8,
+        "valid": 16
+      },
+      "first": {
+        "by_task": {
+          "U01": 0,
+          "U07": 0,
+          "U09": 4
+        },
+        "changed_neighbor": 0,
+        "guarded_keep": 12,
+        "passed_path": 16,
+        "repair": 4,
+        "strict_keep": 8,
+        "valid": 16
+      },
+      "last": {
+        "by_task": {
+          "U01": 0,
+          "U07": 0,
+          "U09": 4
+        },
+        "changed_neighbor": 0,
+        "guarded_keep": 12,
+        "passed_path": 16,
+        "repair": 4,
+        "strict_keep": 8,
+        "valid": 16
+      },
+      "named": {
+        "by_task": {
+          "U01": 0,
+          "U07": 0,
+          "U09": 4
+        },
+        "changed_neighbor": 0,
+        "guarded_keep": 12,
+        "passed_path": 16,
+        "repair": 4,
+        "strict_keep": 8,
+        "valid": 16
+      },
+      "perfect": {
+        "by_task": {
+          "U01": 4,
+          "U07": 0,
+          "U09": 4
+        },
+        "changed_neighbor": 0,
+        "guarded_keep": 12,
+        "passed_path": 16,
+        "repair": 8,
+        "strict_keep": 8,
+        "valid": 16
+      },
+      "unique": {
+        "by_task": {
+          "U01": 0,
+          "U07": 0,
+          "U09": 4
+        },
+        "changed_neighbor": 0,
+        "guarded_keep": 12,
+        "passed_path": 16,
+        "repair": 4,
+        "strict_keep": 8,
+        "valid": 16
+      }
+    },
+    "source_desc": {
+      "filtered": {
+        "by_task": {
+          "U01": 0,
+          "U07": 0,
+          "U09": 4
+        },
+        "changed_neighbor": 0,
+        "guarded_keep": 12,
+        "passed_path": 16,
+        "repair": 4,
+        "strict_keep": 8,
+        "valid": 16
+      },
+      "first": {
+        "by_task": {
+          "U01": 0,
+          "U07": 0,
+          "U09": 4
+        },
+        "changed_neighbor": 0,
+        "guarded_keep": 12,
+        "passed_path": 16,
+        "repair": 4,
+        "strict_keep": 8,
+        "valid": 16
+      },
+      "last": {
+        "by_task": {
+          "U01": 0,
+          "U07": 0,
+          "U09": 4
+        },
+        "changed_neighbor": 0,
+        "guarded_keep": 12,
+        "passed_path": 16,
+        "repair": 4,
+        "strict_keep": 8,
+        "valid": 16
+      },
+      "named": {
+        "by_task": {
+          "U01": 0,
+          "U07": 0,
+          "U09": 4
+        },
+        "changed_neighbor": 0,
+        "guarded_keep": 12,
+        "passed_path": 16,
+        "repair": 4,
+        "strict_keep": 8,
+        "valid": 16
+      },
+      "perfect": {
+        "by_task": {
+          "U01": 4,
+          "U07": 0,
+          "U09": 4
+        },
+        "changed_neighbor": 0,
+        "guarded_keep": 12,
+        "passed_path": 16,
+        "repair": 8,
+        "strict_keep": 8,
+        "valid": 16
+      },
+      "unique": {
+        "by_task": {
+          "U01": 0,
+          "U07": 0,
+          "U09": 4
+        },
+        "changed_neighbor": 0,
+        "guarded_keep": 12,
+        "passed_path": 16,
+        "repair": 4,
+        "strict_keep": 8,
+        "valid": 16
+      }
+    },
+    "t_asc": {
+      "filtered": {
+        "by_task": {
+          "U01": 0,
+          "U07": 0,
+          "U09": 4
+        },
+        "changed_neighbor": 0,
+        "guarded_keep": 12,
+        "passed_path": 8,
+        "repair": 4,
+        "strict_keep": 4,
+        "valid": 8
+      },
+      "first": {
+        "by_task": {
+          "U01": 0,
+          "U07": 0,
+          "U09": 4
+        },
+        "changed_neighbor": 0,
+        "guarded_keep": 12,
+        "passed_path": 8,
+        "repair": 4,
+        "strict_keep": 4,
+        "valid": 8
+      },
+      "last": {
+        "by_task": {
+          "U01": 0,
+          "U07": 0,
+          "U09": 4
+        },
+        "changed_neighbor": 0,
+        "guarded_keep": 12,
+        "passed_path": 8,
+        "repair": 4,
+        "strict_keep": 4,
+        "valid": 8
+      },
+      "named": {
+        "by_task": {
+          "U01": 0,
+          "U07": 0,
+          "U09": 4
+        },
+        "changed_neighbor": 0,
+        "guarded_keep": 12,
+        "passed_path": 8,
+        "repair": 4,
+        "strict_keep": 4,
+        "valid": 8
+      },
+      "perfect": {
+        "by_task": {
+          "U01": 0,
+          "U07": 0,
+          "U09": 4
+        },
+        "changed_neighbor": 0,
+        "guarded_keep": 12,
+        "passed_path": 8,
+        "repair": 4,
+        "strict_keep": 4,
+        "valid": 8
+      },
+      "unique": {
+        "by_task": {
+          "U01": 0,
+          "U07": 0,
+          "U09": 4
+        },
+        "changed_neighbor": 0,
+        "guarded_keep": 12,
+        "passed_path": 8,
+        "repair": 4,
+        "strict_keep": 4,
+        "valid": 8
+      }
+    },
+    "t_desc": {
+      "filtered": {
+        "by_task": {
+          "U01": 0,
+          "U07": 0,
+          "U09": 4
+        },
+        "changed_neighbor": 0,
+        "guarded_keep": 12,
+        "passed_path": 12,
+        "repair": 4,
+        "strict_keep": 6,
+        "valid": 12
+      },
+      "first": {
+        "by_task": {
+          "U01": 0,
+          "U07": 0,
+          "U09": 4
+        },
+        "changed_neighbor": 0,
+        "guarded_keep": 12,
+        "passed_path": 12,
+        "repair": 4,
+        "strict_keep": 6,
+        "valid": 12
+      },
+      "last": {
+        "by_task": {
+          "U01": 0,
+          "U07": 0,
+          "U09": 4
+        },
+        "changed_neighbor": 0,
+        "guarded_keep": 12,
+        "passed_path": 12,
+        "repair": 4,
+        "strict_keep": 6,
+        "valid": 12
+      },
+      "named": {
+        "by_task": {
+          "U01": 0,
+          "U07": 0,
+          "U09": 4
+        },
+        "changed_neighbor": 0,
+        "guarded_keep": 12,
+        "passed_path": 12,
+        "repair": 4,
+        "strict_keep": 6,
+        "valid": 12
+      },
+      "perfect": {
+        "by_task": {
+          "U01": 2,
+          "U07": 0,
+          "U09": 4
+        },
+        "changed_neighbor": 0,
+        "guarded_keep": 12,
+        "passed_path": 12,
+        "repair": 6,
+        "strict_keep": 6,
+        "valid": 12
+      },
+      "unique": {
+        "by_task": {
+          "U01": 0,
+          "U07": 0,
+          "U09": 4
+        },
+        "changed_neighbor": 0,
+        "guarded_keep": 12,
+        "passed_path": 12,
+        "repair": 4,
+        "strict_keep": 6,
+        "valid": 12
+      }
+    }
+  }
+}

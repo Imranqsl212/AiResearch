@@ -922,6 +922,64 @@
     "status": "checked against local records",
     "unit": "file and input pairs"
   },
+  "file_open_g": {
+    "claim": "On an explicit order with the full correct module, Granite repaired 0/12 and preserved 12/12 after fallback. All 84 open-file trials delivered the installed behavior under the guard.",
+    "command": "python3 -B -S -m paper.astra_next.module_scope.score",
+    "denominator": 24,
+    "display": [],
+    "evidence": [
+      {
+        "key": "/profiles/g/results/open",
+        "output": "paper/astra_next/module_scope/summary.json",
+        "sha256": "f9e26945196749e7596a97186d3a7c19d5e442f5e34265e63d7bfb5d870ea436"
+      },
+      {
+        "key": "/profiles/g/targeting",
+        "output": "paper/astra_next/module_scope/summary.json",
+        "sha256": "f18f4fbfbca0c2cd608440ea4ed90729062451b54a4100af9ada842140db02ab"
+      },
+      {
+        "key": "/profiles/g/transitions",
+        "output": "paper/astra_next/module_scope/summary.json",
+        "sha256": "15dd5c1485fdbe3bbc5179ce9cc0ab65e851baf0dad82ea0f53f377f4c0693d5"
+      }
+    ],
+    "id": "file_open_g",
+    "kind": "measurement",
+    "sample": "Pydantic, TextBlob and python-slugify",
+    "scope": "The designation of the function was removed from the instruction. Prompt size, time and context also changed.",
+    "status": "checked against local records",
+    "unit": "binding orders"
+  },
+  "file_open_t": {
+    "claim": "On an explicit order with the full correct module, Qwen3 repaired 0/12 and preserved 12/12 after fallback. All 84 open-file trials delivered the installed behavior under the guard.",
+    "command": "python3 -B -S -m paper.astra_next.module_scope.score",
+    "denominator": 24,
+    "display": [],
+    "evidence": [
+      {
+        "key": "/profiles/t/results/open",
+        "output": "paper/astra_next/module_scope/summary.json",
+        "sha256": "ec002f60183032df6a6ea707dd7d6eaf133fe7c6dc973a715c1aec9b2eee9933"
+      },
+      {
+        "key": "/profiles/t/targeting",
+        "output": "paper/astra_next/module_scope/summary.json",
+        "sha256": "2c9498b552325342485c69879f98298996bb334ef2e29781ce6549d8a10bdf4c"
+      },
+      {
+        "key": "/profiles/t/transitions",
+        "output": "paper/astra_next/module_scope/summary.json",
+        "sha256": "9735cc2d8b4838ad5b2cd91c05be680230766dd2726e916797f978aa9e3cae57"
+      }
+    ],
+    "id": "file_open_t",
+    "kind": "measurement",
+    "sample": "Pydantic, TextBlob and python-slugify",
+    "scope": "The designation of the function was removed from the instruction. Prompt size, time and context also changed.",
+    "status": "checked against local records",
+    "unit": "binding orders"
+  },
   "file_screen": {
     "claim": "Letter-specified changes delivered through a fenced function yielded Coder 0/8, Granite 5/8, Qwen3 8/8. All cells preserved all eight working starts.",
     "command": "python3 -B -S -m paper.astra_next.replay --quick",
@@ -2119,6 +2177,98 @@
     "status": "checked against local records",
     "unit": "installations"
   },
+  "literal_path": {
+    "claim": "A literal-change service with a uniqueness requirement repaired 4/12 with the right module open. One case-preservation check raised that to 8/12. After either model located files in either order the latter repaired 4/12.",
+    "command": "python3 -B -S -m paper.astra_next.open_control.pipeline",
+    "denominator": 12,
+    "display": [],
+    "evidence": [
+      {
+        "key": "/routes/open",
+        "output": "paper/astra_next/open_control/routing.json",
+        "sha256": "e50dffdd8bd31e700c4889233c8af081a548abfed92aeaf539dd87d3fc54a811"
+      },
+      {
+        "key": "/routes/g_asc",
+        "output": "paper/astra_next/open_control/routing.json",
+        "sha256": "d3e5427284714ff626793ebfb1e9e1cf24a631fd0fb8d2ce98411ed9ded509c0"
+      },
+      {
+        "key": "/routes/g_desc",
+        "output": "paper/astra_next/open_control/routing.json",
+        "sha256": "1e80bf79bb1e877ad998ac41aef7e4d8b0d1d2ca2aba94c400d333bcde65e051"
+      },
+      {
+        "key": "/routes/t_asc",
+        "output": "paper/astra_next/open_control/routing.json",
+        "sha256": "1e80bf79bb1e877ad998ac41aef7e4d8b0d1d2ca2aba94c400d333bcde65e051"
+      },
+      {
+        "key": "/routes/t_desc",
+        "output": "paper/astra_next/open_control/routing.json",
+        "sha256": "94218a2e2a31ab6b70a183aeb63c998b9aa9ca4ae316254dd79181d75cd5180f"
+      },
+      {
+        "key": "/overlaps",
+        "output": "paper/astra_next/open_control/case_results.json",
+        "sha256": "88551516a87e7ddf03705aacc46056a4546e98cb8137dedf4a67ca3b436dd1e4"
+      }
+    ],
+    "id": "literal_path",
+    "kind": "construction",
+    "sample": "Three short modules",
+    "scope": "Post hoc. The extra input was devised after observing TextBlob. Two Boolean changes in two directions each are reused.",
+    "status": "checked against local records",
+    "unit": "change orders"
+  },
+  "locate_g": {
+    "claim": "Granite chose the right path on 9/20 multiple-file lists. It found the path both ways on 2 of ten revisions and stayed on the same path on 2.",
+    "command": "python3 -B -S -m paper.astra_next.module_scope.score",
+    "denominator": 20,
+    "display": [],
+    "evidence": [
+      {
+        "key": "/profiles/g/location/totals",
+        "output": "paper/astra_next/module_scope/summary.json",
+        "sha256": "69bbec197763300a9335cedf8d1f4c4d81f996c0abd986e4e28083f9a857d353"
+      },
+      {
+        "key": "/profiles/g/location/units",
+        "output": "paper/astra_next/module_scope/summary.json",
+        "sha256": "c461e7b9c583269611bfa8669bfd7d6eac852058c35fd31073c83df1057c8b8c"
+      }
+    ],
+    "id": "locate_g",
+    "kind": "measurement",
+    "sample": "Ten revisions across eight projects",
+    "scope": "Descriptions repeat. Reversal renumbers the paths. The two singleton controls are separate.",
+    "status": "checked against local records",
+    "unit": "displayed path lists"
+  },
+  "locate_t": {
+    "claim": "Qwen3 chose the right path on 9/20 multiple-file lists. It found the path both ways on 3 of ten revisions and stayed on the same path on 6.",
+    "command": "python3 -B -S -m paper.astra_next.module_scope.score",
+    "denominator": 20,
+    "display": [],
+    "evidence": [
+      {
+        "key": "/profiles/t/location/totals",
+        "output": "paper/astra_next/module_scope/summary.json",
+        "sha256": "bb551de6f37e9c4bd307742579d53f80a11ce98275a2100b6f0a88b1c1256976"
+      },
+      {
+        "key": "/profiles/t/location/units",
+        "output": "paper/astra_next/module_scope/summary.json",
+        "sha256": "d46498ee6edb04a74efab1688232e3338ae42ef6f600b48d1e73c08b2d93553c"
+      }
+    ],
+    "id": "locate_t",
+    "kind": "measurement",
+    "sample": "Ten revisions across eight projects",
+    "scope": "Descriptions repeat. Reversal renumbers the paths. The two singleton controls are separate.",
+    "status": "checked against local records",
+    "unit": "displayed path lists"
+  },
   "main_edit": {
     "claim": "Qwen3 Edit missed the joint point targets. Raw minus Masked gave -4.9 points of preservation and 0.0 points of repair.",
     "command": "python3 -B -S -m paper.astra_next.transfer.score",
@@ -3239,6 +3389,35 @@
     "scope": "Post hoc sensitivity only. All original rejection decisions remain fixed.",
     "status": "checked against local records",
     "unit": "client calls"
+  },
+  "search_path": {
+    "claim": "Lexical retrieval placed the implementation first on 3/20 path-only lists and 14/20 when given the full source in the installed release.",
+    "command": "python3 -B -S -m paper.astra_next.open_control.search",
+    "denominator": 20,
+    "display": [],
+    "evidence": [
+      {
+        "key": "/totals/paths",
+        "output": "paper/astra_next/open_control/ranks.json",
+        "sha256": "44a33ad710b724a64dbff3dc335b8fa5ad2e97e5ef56121b6efeb1b8923da615"
+      },
+      {
+        "key": "/totals/source",
+        "output": "paper/astra_next/open_control/ranks.json",
+        "sha256": "ef3878ba8b331164a98ab4be2cc9e897dcc5ed085446276fb9a75aec03d8a5a7"
+      },
+      {
+        "key": "/ranks",
+        "output": "paper/astra_next/open_control/ranks.json",
+        "sha256": "8235d04ff3bfa8ecd729e6d80c97669b7d13ec07cabc4ce139c2310234946c0e"
+      }
+    ],
+    "id": "search_path",
+    "kind": "construction",
+    "sample": "Ten multiple-file revisions",
+    "scope": "Post hoc. The second rule can read every listed source file. Order affects ties.",
+    "status": "checked against local records",
+    "unit": "presentations in two orders"
   },
   "sentence_space": {
     "claim": "Six settings per target survive. Two additional calls identify each published target and three distinguish all six.",

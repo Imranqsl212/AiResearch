@@ -23,6 +23,7 @@ from .adapters import adapters
 from .optin import optin
 from .examples import examples
 from .specificity import specificity
+from .location import location
 
 
 POINTS = {"archive": "What the old choices can identify",
@@ -54,7 +55,7 @@ def guide(items):
 
 
 def compose():
-    sheets = [p for f in (archive, theory, histories, private, cycle, callers, engineering, specificity, pilot, optin, examples, messages, replies, information, questions, auxiliary, adapters, power, reproduce) for p in f()]
+    sheets = [p for f in (archive, theory, histories, private, cycle, callers, engineering, specificity, pilot, optin, examples, location, messages, replies, information, questions, auxiliary, adapters, power, reproduce) for p in f()]
     parts = [p.record(i) for i,p in enumerate(sheets, 2)]
     doc = [guide(parts), *parts]
     check(len(set(p["id"] for p in doc)) == len(doc), "page identifiers")

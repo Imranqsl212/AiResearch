@@ -390,6 +390,9 @@ def results(verbose=False):
     if states["modules"] == "complete":
         child('module_scope.score',verbose=verbose)
         child('readout.locations',verbose=verbose)
+        for check_step in ('probes','study','case_test','search','pipeline'):
+            child('open_control.'+check_step,verbose=verbose)
+        child('open_control/independent.py',script=True,verbose=verbose)
         ledger('recount_edges',('--modules',),'recount_edges/modules.json','recount_edges/modules.jsonl.gz',verbose)
         child('consistency_edit','modules','--check',ROOT/'consistency_edit/modules.json',verbose=verbose)
     child('consistency_aux',verbose=verbose)

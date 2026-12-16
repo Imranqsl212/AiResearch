@@ -60,6 +60,10 @@ A [two-client comparison](optin/README.md) tests the eight Python options with k
 
 [Pick two tests](demo/clients.html) to identify a conversion rule. Then change the client. Two [deliberately fitted rules](optin/CONTROL-RESULTS.md) passed all selected tests and all calls for the migrating client while breaking 150 of 561 legacy calls. In [model submissions](extra_checks/READERS.md), an edit can retain the old behavior and still damage an example in the documentation.
 
+### What is the cost of opening the wrong file?
+
+With the complete [correct module](module_scope/RESULTS.md) open, both models preserved 12/12 correct installations and repaired 0/12 faulty ones. In a [post hoc control](open_control/README.md) we derived one additional example from an explicit requirement to preserve letter case. That let a literal editor repair 8/12. Using either model's recorded path choices reduced that to 4/12. With the original editors no such cost could be seen.
+
 ### Can these editors ever repair a file?
 
 On [14 JavaScript adapters](js_transfer/RESULTS.md), Qwen3 repaired 13 of 28 explicitly requested changes and Granite repaired six. Stating request probabilities helped select ready implementations but did not improve editing on any of the seven packages. A [matched analysis](coupled_modes/README.md) shows what comparing the same contexts can establish. The [import experiment](js_import/README.md) tests why a program can start running and still miss both contracts.

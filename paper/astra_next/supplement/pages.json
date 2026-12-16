@@ -37,28 +37,28 @@
           [
             "screen",
             47,
-            80,
+            82,
             "Software changes",
             "Code, interfaces and execution checks"
           ],
           [
             "query-design",
-            81,
-            93,
+            83,
+            95,
             "Clarification",
             "Question costs and delivered changes"
           ],
           [
             "authority",
-            94,
-            111,
+            96,
+            113,
             "Additional diagnostics",
             "Roles, forecasts and JavaScript adapters"
           ],
           [
             "independent-owners",
-            112,
-            116,
+            114,
+            118,
             "Reproduction",
             "Power, replay and testing a new model"
           ]
@@ -8507,6 +8507,306 @@
     "page": 73
   },
   {
+    "id": "find-file",
+    "group": "engineering",
+    "label": "Software changes",
+    "title": "Can the editor find the right file?",
+    "lead": "Three short modules separate a path decision from a working change.",
+    "blocks": [
+      {
+        "kind": "paragraph",
+        "text": "Given a behavior description, choose one of the numbered paths. For each revision with a choice, reverse the list and renumber it. The ten revisions cover eight projects. Two other projects have a single file. Neither supplies a real choice. A stable path can be wrong twice."
+      },
+      {
+        "kind": "table",
+        "title": "Path hits, correct twice, same path twice, one-file controls and invalid submissions",
+        "data": [
+          [
+            "Profile",
+            "Hit /20",
+            "Both /10",
+            "Stable /10",
+            "Control /2",
+            "Invalid /22"
+          ],
+          [
+            "Qwen3",
+            "9",
+            "3",
+            "6",
+            "2",
+            "0"
+          ],
+          [
+            "Granite",
+            "9",
+            "2",
+            "2",
+            "2",
+            "0"
+          ]
+        ],
+        "left": 1,
+        "groups": [],
+        "compact": false
+      },
+      {
+        "kind": "paragraph",
+        "text": "Separately, open the correct file. Eligible projects fit 6,500 bytes per module. Pydantic has 94 or 97 files, TextBlob 25 and python-slugify five. The instruction names no function. Replace one definition or keep the file. Compare with the earlier excerpt containing the intended definition. Each profile has 12 explicit changes and 12 preservation orders."
+      },
+      {
+        "kind": "table",
+        "title": "Asc and Desc reuse Open after a correct path choice in the respective order",
+        "data": [
+          [
+            "Profile",
+            "Given",
+            "Valid /24",
+            "Miss /24",
+            "Strict P /12",
+            "Guard P /12",
+            "Fix /12"
+          ],
+          [
+            "Qwen3",
+            "Excerpt",
+            "24",
+            "0",
+            "9",
+            "9",
+            "0"
+          ],
+          [
+            "Qwen3",
+            "Open",
+            "23",
+            "0",
+            "12",
+            "12",
+            "0"
+          ],
+          [
+            "Qwen3",
+            "Asc",
+            "8",
+            "16",
+            "4",
+            "12",
+            "0"
+          ],
+          [
+            "Qwen3",
+            "Desc",
+            "12",
+            "12",
+            "6",
+            "12",
+            "0"
+          ],
+          [
+            "Granite",
+            "Excerpt",
+            "24",
+            "0",
+            "10",
+            "10",
+            "0"
+          ],
+          [
+            "Granite",
+            "Open",
+            "24",
+            "0",
+            "12",
+            "12",
+            "0"
+          ],
+          [
+            "Granite",
+            "Asc",
+            "16",
+            "8",
+            "8",
+            "12",
+            "0"
+          ],
+          [
+            "Granite",
+            "Desc",
+            "8",
+            "16",
+            "4",
+            "12",
+            "0"
+          ]
+        ],
+        "left": 2,
+        "groups": [
+          4
+        ],
+        "compact": false
+      },
+      {
+        "kind": "paragraph",
+        "text": "Strict counts only valid deliveries. The guard keeps the installation after a missed path or invalid reply. Either rule requires a successful change for a fix. Opening the module also changes prompt length, wording and collection time. These are repeat tasks."
+      },
+      {
+        "kind": "takeaway",
+        "text": "Across all evidence conditions, Granite returned KEEP on 84/84. Qwen3 named the correct function 60 times. Of the other 24 replies, 19 reached the output limit. The guard delivered the installed behavior on all 168. No path policy could rescue a repair by choosing between these replies and the installed code."
+      }
+    ],
+    "sources": [
+      "module_scope/README.md",
+      "module_scope/RESULTS.md",
+      "module_scope/summary.json",
+      "module_scope/grades.json.gz",
+      "consistency_edit/modules.json"
+    ],
+    "page": 74
+  },
+  {
+    "id": "path-cost",
+    "group": "engineering",
+    "label": "Software changes",
+    "title": "What does opening the wrong file cost?",
+    "lead": "Hold the explicit order fixed and change the editor behind the locator.",
+    "blocks": [
+      {
+        "kind": "paragraph",
+        "text": "After observing the answers, try changing one Boolean or radix default in each compatible function. For the displayed input, both versions must return, their values must differ and one must be the display. If the client confirms the installation, keep it. Otherwise require a unique change. Also try breaking ties in definition order or supplying the true function name."
+      },
+      {
+        "kind": "heading",
+        "text": "Two functions take the same input"
+      },
+      {
+        "kind": "paragraph",
+        "text": "In TextBlob, both strip_punc and lowerstrip can turn rock-and-roll into rockandroll. The requirement preserves letter case. In a further check, swap the case of the public argument. Require both versions to swap the case of their returns. This extra test rules out lowerstrip. The new input occurred in none of the hidden calls. We selected this test after seeing the ambiguity."
+      },
+      {
+        "kind": "paragraph",
+        "text": "Each row reuses the same 24 orders. A location miss is invalid. Every service preserves 12/12 working starts with fallback. P counts strict preservation. The six repair columns each have 12 opportunities. Ideal assumes every order reaching the editor succeeds."
+      },
+      {
+        "kind": "table",
+        "title": "Reached /24. All remaining columns count successes per 12 orders",
+        "data": [
+          [
+            "Route",
+            "Reached",
+            "P",
+            "Unique",
+            "First",
+            "Last",
+            "Case",
+            "Name",
+            "Ideal"
+          ],
+          [
+            "Correct file",
+            "24",
+            "12",
+            "4",
+            "8",
+            "4",
+            "8",
+            "8",
+            "12"
+          ],
+          [
+            "Qwen3 asc",
+            "8",
+            "4",
+            "4",
+            "4",
+            "4",
+            "4",
+            "4",
+            "4"
+          ],
+          [
+            "Qwen3 desc",
+            "12",
+            "6",
+            "4",
+            "4",
+            "4",
+            "4",
+            "4",
+            "6"
+          ],
+          [
+            "Granite asc",
+            "16",
+            "8",
+            "4",
+            "4",
+            "4",
+            "4",
+            "4",
+            "8"
+          ],
+          [
+            "Granite desc",
+            "8",
+            "4",
+            "4",
+            "4",
+            "4",
+            "4",
+            "4",
+            "4"
+          ],
+          [
+            "Paths",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0"
+          ],
+          [
+            "Source",
+            "16",
+            "8",
+            "4",
+            "4",
+            "4",
+            "4",
+            "4",
+            "8"
+          ]
+        ],
+        "left": 1,
+        "groups": [
+          1,
+          3,
+          5
+        ],
+        "compact": false
+      },
+      {
+        "kind": "paragraph",
+        "text": "Paths and Source use the same lexical ranking in either path order. Paths reads filenames alone. Source also reads 346 files in the ten multiple-file revisions, counting repeats. Across 20 lists the target ranked first three times with Paths and 14 with Source. All three path-only hits depended on ties. Source put TextBlob second. Only one file is opened."
+      },
+      {
+        "kind": "takeaway",
+        "text": "The case test recovered all four TextBlob changes only when given its module. Both locators missed it both ways. In Pydantic even a correct path could not help a tool that only changes defaults. The four python-slugify repairs reuse two changes."
+      }
+    ],
+    "sources": [
+      "open_control/DESIGN.md",
+      "open_control/FOLLOWUP.md",
+      "open_control/README.md",
+      "open_control/routing.json",
+      "open_control/ranks.json"
+    ],
+    "page": 75
+  },
+  {
     "id": "reply-limit",
     "group": "engineering",
     "label": "Software changes",
@@ -8663,7 +8963,7 @@
       "article/handoff.py",
       "mechanical/README.md"
     ],
-    "page": 74
+    "page": 76
   },
   {
     "id": "reply-costs",
@@ -8800,7 +9100,7 @@
       "mailbox_control/prices.json",
       "mailbox_control/test_prices.py"
     ],
-    "page": 75
+    "page": 77
   },
   {
     "id": "hidden-order",
@@ -8918,7 +9218,7 @@
       "transfer/results.json",
       "mechanical/controls.json"
     ],
-    "page": 76
+    "page": 78
   },
   {
     "id": "file-exceptions",
@@ -9042,7 +9342,7 @@
       "file_audit/verify.py",
       "file_audit/recover.py"
     ],
-    "page": 77
+    "page": 79
   },
   {
     "id": "reply-law",
@@ -9156,7 +9456,7 @@
       "reply_law/law.py",
       "reply_law/test_law.py"
     ],
-    "page": 78
+    "page": 80
   },
   {
     "id": "reply-sizes",
@@ -9298,7 +9598,7 @@
       "response_count/result.json",
       "mailbox_control/results.json"
     ],
-    "page": 79
+    "page": 81
   },
   {
     "id": "client-bit",
@@ -9442,7 +9742,7 @@
       "client_bit/test_loss.py",
       "mailbox_control/prices.json"
     ],
-    "page": 80
+    "page": 82
   },
   {
     "id": "query-design",
@@ -9557,7 +9857,7 @@
       "clarify/delivery.py",
       "clarify/clients.json"
     ],
-    "page": 81
+    "page": 83
   },
   {
     "id": "query-choices",
@@ -9809,7 +10109,7 @@
       "clarify/results.json.gz",
       "ticket_audit/results.json"
     ],
-    "page": 82
+    "page": 84
   },
   {
     "id": "query-paths",
@@ -10075,7 +10375,7 @@
       "ticket_audit/mass.py",
       "ticket_audit/results.json"
     ],
-    "page": 83
+    "page": 85
   },
   {
     "id": "query-delivery",
@@ -10192,7 +10492,7 @@
       "version_space/clarify.json",
       "runs/clarify_t/events.jsonl.gz"
     ],
-    "page": 84
+    "page": 86
   },
   {
     "id": "query-policies",
@@ -10348,7 +10648,7 @@
       "ticket_audit/results.json",
       "ticket_audit/mass.py"
     ],
-    "page": 85
+    "page": 87
   },
   {
     "id": "query-control",
@@ -10486,7 +10786,7 @@
       "query_recount/verify.py",
       "query_recount/README.md"
     ],
-    "page": 86
+    "page": 88
   },
   {
     "id": "query-values",
@@ -10565,7 +10865,7 @@
       "coherence_audit/verify.py",
       "coherence_audit/panel.py"
     ],
-    "page": 87
+    "page": 89
   },
   {
     "id": "query-consistency",
@@ -10731,7 +11031,7 @@
       "menu_order/trigger.json",
       "menu_order/PROTOCOL.md"
     ],
-    "page": 88
+    "page": 90
   },
   {
     "id": "order-matching",
@@ -10809,7 +11109,7 @@
       "shadow_audit/results.json",
       "related/asking.md"
     ],
-    "page": 89
+    "page": 91
   },
   {
     "id": "question-value",
@@ -10980,7 +11280,7 @@
       "shadow_audit/README.md",
       "ticket_audit/results.json"
     ],
-    "page": 90
+    "page": 92
   },
   {
     "id": "question-savings",
@@ -11133,7 +11433,7 @@
       "fee_audit/README.md",
       "shadow_audit/results.json"
     ],
-    "page": 91
+    "page": 93
   },
   {
     "id": "question-threshold",
@@ -11252,7 +11552,7 @@
       "fee_value/threshold.json",
       "fee_value/check_subsets.py"
     ],
-    "page": 92
+    "page": 94
   },
   {
     "id": "question-reuse",
@@ -11442,7 +11742,7 @@
       "card_law/report.py",
       "card_law/readout.json"
     ],
-    "page": 93
+    "page": 95
   },
   {
     "id": "authority",
@@ -11593,7 +11893,7 @@
       "role_paths/README.md",
       "role_audit/verify.py"
     ],
-    "page": 94
+    "page": 96
   },
   {
     "id": "tiles",
@@ -11737,7 +12037,7 @@
       "role_paths/results.json",
       "role_audit/verify.py"
     ],
-    "page": 95
+    "page": 97
   },
   {
     "id": "forecast",
@@ -11861,7 +12161,7 @@
       "dual_audit/verify.py",
       "forecast_value/ORIENTATION.md"
     ],
-    "page": 96
+    "page": 98
   },
   {
     "id": "forecast-bins",
@@ -12018,7 +12318,7 @@
       "clarify/clients.json",
       "forecast_value/orientation.json"
     ],
-    "page": 97
+    "page": 99
   },
   {
     "id": "orientation",
@@ -12161,7 +12461,7 @@
       "dual_audit/verify.py",
       "dual_tally/PROTOCOL.md"
     ],
-    "page": 98
+    "page": 100
   },
   {
     "id": "forecast-cost",
@@ -12341,7 +12641,7 @@
       "price_audit/README.md",
       "price_audit/audit.py"
     ],
-    "page": 99
+    "page": 101
   },
   {
     "id": "prior-factors",
@@ -12445,7 +12745,7 @@
       "decision/README.md",
       "pivot_audit/README.md"
     ],
-    "page": 100
+    "page": 102
   },
   {
     "id": "prior-pairs",
@@ -12681,7 +12981,7 @@
       "recount_aux/priors.py",
       "consistency_aux/results.json"
     ],
-    "page": 101
+    "page": 103
   },
   {
     "id": "prior-loss",
@@ -12892,7 +13192,7 @@
       "pivot_audit/README.md",
       "pivots/PROTOCOL.md"
     ],
-    "page": 102
+    "page": 104
   },
   {
     "id": "hidden-byte",
@@ -13025,7 +13325,7 @@
       "parameter_check/check.py",
       "related/handoff.md"
     ],
-    "page": 103
+    "page": 105
   },
   {
     "id": "js_primary",
@@ -13226,7 +13526,7 @@
       "js_transfer/results_g.json",
       "js_transfer/score.py"
     ],
-    "page": 104
+    "page": 106
   },
   {
     "id": "js_deltas",
@@ -13447,7 +13747,7 @@
       "js_transfer/results_t.json",
       "js_transfer/results_g.json"
     ],
-    "page": 105
+    "page": 107
   },
   {
     "id": "js_limits",
@@ -13646,7 +13946,7 @@
       "js_handoff/score.py",
       "js_bound_check/README.md"
     ],
-    "page": 106
+    "page": 108
   },
   {
     "id": "js_reversals",
@@ -13812,7 +14112,7 @@
       "joint_pairs/counts.json",
       "joint_pairs/verify.py"
     ],
-    "page": 107
+    "page": 109
   },
   {
     "id": "js_shortcut",
@@ -13949,7 +14249,7 @@
       "js_handoff/dispatch.py",
       "js_handoff/results.json"
     ],
-    "page": 108
+    "page": 110
   },
   {
     "id": "js_ninth",
@@ -14143,7 +14443,7 @@
       "js_evidence/README.md",
       "ninth_check/verify.py"
     ],
-    "page": 109
+    "page": 111
   },
   {
     "id": "js_import",
@@ -14285,7 +14585,7 @@
       "js_import/results.json",
       "js_import/study.py"
     ],
-    "page": 110
+    "page": 112
   },
   {
     "id": "js_service",
@@ -14468,7 +14768,7 @@
       "visible_check/verify.py",
       "deploy/rules.py"
     ],
-    "page": 111
+    "page": 113
   },
   {
     "id": "independent-owners",
@@ -14577,7 +14877,7 @@
       "power_limits/controls.py",
       "power_limits/bounds.json"
     ],
-    "page": 112
+    "page": 114
   },
   {
     "id": "uniform-power",
@@ -14655,7 +14955,7 @@
       "worst_check/README.md",
       "worst_check/certificate.json"
     ],
-    "page": 113
+    "page": 115
   },
   {
     "id": "table-replay",
@@ -14759,7 +15059,7 @@
       "claims/README.md",
       "replay.py"
     ],
-    "page": 114
+    "page": 116
   },
   {
     "id": "verification-cost",
@@ -14838,7 +15138,7 @@
       "lab_js/verify.py",
       "lab_js/bounds.py"
     ],
-    "page": 115
+    "page": 117
   },
   {
     "id": "clean-calls",
@@ -14983,6 +15283,6 @@
       "lab_js/README.md",
       "record.py"
     ],
-    "page": 116
+    "page": 118
   }
 ]

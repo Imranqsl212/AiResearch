@@ -6,7 +6,7 @@ import json
 
 from ..module_scope.context import ELIGIBLE
 from ..transfer.checks import corpus, excerpt, source_index
-from ..record import ROOT, check, create, digest, dump
+from ..record import ROOT, check, create, digest
 from .probes import HERE, orders, verify
 from .public import changes, decide, offer
 

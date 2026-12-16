@@ -1972,3 +1972,88 @@ Post hoc. Eight signed positions give identical predictions to the first. The pl
 - [astra_next/log_cues/results.json](../../astra_next/log_cues/results.json) at `/details/g/rank/pooled`
 
 `python3 -B -S -m paper.astra_next.log_cues.study`
+
+## locate_t
+
+Qwen3 chose the right path on 9/20 multiple-file lists. It found the path both ways on 3 of ten revisions and stayed on the same path on 6.
+
+**Ten revisions across eight projects** · 20 displayed path lists · measurement · checked against local records
+
+Descriptions repeat. Reversal renumbers the paths. The two singleton controls are separate.
+
+- [astra_next/module_scope/summary.json](../../astra_next/module_scope/summary.json) at `/profiles/t/location/totals`
+- [astra_next/module_scope/summary.json](../../astra_next/module_scope/summary.json) at `/profiles/t/location/units`
+
+`python3 -B -S -m paper.astra_next.module_scope.score`
+
+## file_open_t
+
+On an explicit order with the full correct module, Qwen3 repaired 0/12 and preserved 12/12 after fallback. All 84 open-file trials delivered the installed behavior under the guard.
+
+**Pydantic, TextBlob and python-slugify** · 24 binding orders · measurement · checked against local records
+
+The designation of the function was removed from the instruction. Prompt size, time and context also changed.
+
+- [astra_next/module_scope/summary.json](../../astra_next/module_scope/summary.json) at `/profiles/t/results/open`
+- [astra_next/module_scope/summary.json](../../astra_next/module_scope/summary.json) at `/profiles/t/targeting`
+- [astra_next/module_scope/summary.json](../../astra_next/module_scope/summary.json) at `/profiles/t/transitions`
+
+`python3 -B -S -m paper.astra_next.module_scope.score`
+
+## locate_g
+
+Granite chose the right path on 9/20 multiple-file lists. It found the path both ways on 2 of ten revisions and stayed on the same path on 2.
+
+**Ten revisions across eight projects** · 20 displayed path lists · measurement · checked against local records
+
+Descriptions repeat. Reversal renumbers the paths. The two singleton controls are separate.
+
+- [astra_next/module_scope/summary.json](../../astra_next/module_scope/summary.json) at `/profiles/g/location/totals`
+- [astra_next/module_scope/summary.json](../../astra_next/module_scope/summary.json) at `/profiles/g/location/units`
+
+`python3 -B -S -m paper.astra_next.module_scope.score`
+
+## file_open_g
+
+On an explicit order with the full correct module, Granite repaired 0/12 and preserved 12/12 after fallback. All 84 open-file trials delivered the installed behavior under the guard.
+
+**Pydantic, TextBlob and python-slugify** · 24 binding orders · measurement · checked against local records
+
+The designation of the function was removed from the instruction. Prompt size, time and context also changed.
+
+- [astra_next/module_scope/summary.json](../../astra_next/module_scope/summary.json) at `/profiles/g/results/open`
+- [astra_next/module_scope/summary.json](../../astra_next/module_scope/summary.json) at `/profiles/g/targeting`
+- [astra_next/module_scope/summary.json](../../astra_next/module_scope/summary.json) at `/profiles/g/transitions`
+
+`python3 -B -S -m paper.astra_next.module_scope.score`
+
+## literal_path
+
+A literal-change service with a uniqueness requirement repaired 4/12 with the right module open. One case-preservation check raised that to 8/12. After either model located files in either order the latter repaired 4/12.
+
+**Three short modules** · 12 change orders · construction · checked against local records
+
+Post hoc. The extra input was devised after observing TextBlob. Two Boolean changes in two directions each are reused.
+
+- [astra_next/open_control/routing.json](../../astra_next/open_control/routing.json) at `/routes/open`
+- [astra_next/open_control/routing.json](../../astra_next/open_control/routing.json) at `/routes/g_asc`
+- [astra_next/open_control/routing.json](../../astra_next/open_control/routing.json) at `/routes/g_desc`
+- [astra_next/open_control/routing.json](../../astra_next/open_control/routing.json) at `/routes/t_asc`
+- [astra_next/open_control/routing.json](../../astra_next/open_control/routing.json) at `/routes/t_desc`
+- [astra_next/open_control/case_results.json](../../astra_next/open_control/case_results.json) at `/overlaps`
+
+`python3 -B -S -m paper.astra_next.open_control.pipeline`
+
+## search_path
+
+Lexical retrieval placed the implementation first on 3/20 path-only lists and 14/20 when given the full source in the installed release.
+
+**Ten multiple-file revisions** · 20 presentations in two orders · construction · checked against local records
+
+Post hoc. The second rule can read every listed source file. Order affects ties.
+
+- [astra_next/open_control/ranks.json](../../astra_next/open_control/ranks.json) at `/totals/paths`
+- [astra_next/open_control/ranks.json](../../astra_next/open_control/ranks.json) at `/totals/source`
+- [astra_next/open_control/ranks.json](../../astra_next/open_control/ranks.json) at `/ranks`
+
+`python3 -B -S -m paper.astra_next.open_control.search`

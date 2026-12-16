@@ -13,10 +13,10 @@ Suppose the installed sorter keeps duplicates. The log shows one copy of each ke
 - [S02–S09   Historical selections](#s-time)   What the old choices can identify
 - [S10–S31   Decision rules](#s-prior)   Optimal actions and short logs
 - [S32–S46   History experiments](#s-panel)   What changed with the display fixed
-- [S47–S80   Software changes](#s-screen)   Code, interfaces and execution checks
-- [S81–S93   Clarification](#s-query-design)   Question costs and delivered changes
-- [S94–S111   Additional diagnostics](#s-authority)   Roles, forecasts and JavaScript adapters
-- [S112–S116   Reproduction](#s-independent-owners)   Power, replay and testing a new model
+- [S47–S82   Software changes](#s-screen)   Code, interfaces and execution checks
+- [S83–S95   Clarification](#s-query-design)   Question costs and delivered changes
+- [S96–S113   Additional diagnostics](#s-authority)   Roles, forecasts and JavaScript adapters
+- [S114–S118   Reproduction](#s-independent-owners)   Power, replay and testing a new model
 
 ### Three scores answer different questions
 
@@ -2507,9 +2507,81 @@ All Granite contrasts are zero under each of 32,768 common rules checked indepen
 
 ---
 
+<a id="s-find-file"></a>
+
+## S74   Can the editor find the right file?
+
+**Three short modules separate a path decision from a working change.**
+
+Given a behavior description, choose one of the numbered paths. For each revision with a choice, reverse the list and renumber it. The ten revisions cover eight projects. Two other projects have a single file. Neither supplies a real choice. A stable path can be wrong twice.
+
+**Path hits, correct twice, same path twice, one-file controls and invalid submissions**
+
+| Profile | Hit /20 | Both /10 | Stable /10 | Control /2 | Invalid /22 |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Qwen3 | 9 | 3 | 6 | 2 | 0 |
+| Granite | 9 | 2 | 2 | 2 | 0 |
+
+Separately, open the correct file. Eligible projects fit 6,500 bytes per module. Pydantic has 94 or 97 files, TextBlob 25 and python-slugify five. The instruction names no function. Replace one definition or keep the file. Compare with the earlier excerpt containing the intended definition. Each profile has 12 explicit changes and 12 preservation orders.
+
+**Asc and Desc reuse Open after a correct path choice in the respective order**
+
+| Profile | Given | Valid /24 | Miss /24 | Strict P /12 | Guard P /12 | Fix /12 |
+| --- | --- | ---: | ---: | ---: | ---: | ---: |
+| Qwen3 | Excerpt | 24 | 0 | 9 | 9 | 0 |
+| Qwen3 | Open | 23 | 0 | 12 | 12 | 0 |
+| Qwen3 | Asc | 8 | 16 | 4 | 12 | 0 |
+| Qwen3 | Desc | 12 | 12 | 6 | 12 | 0 |
+| Granite | Excerpt | 24 | 0 | 10 | 10 | 0 |
+| Granite | Open | 24 | 0 | 12 | 12 | 0 |
+| Granite | Asc | 16 | 8 | 8 | 12 | 0 |
+| Granite | Desc | 8 | 16 | 4 | 12 | 0 |
+
+Strict counts only valid deliveries. The guard keeps the installation after a missed path or invalid reply. Either rule requires a successful change for a fix. Opening the module also changes prompt length, wording and collection time. These are repeat tasks.
+
+> Across all evidence conditions, Granite returned KEEP on 84/84. Qwen3 named the correct function 60 times. Of the other 24 replies, 19 reached the output limit. The guard delivered the installed behavior on all 168. No path policy could rescue a repair by choosing between these replies and the installed code.
+
+[module_scope/README.md](../module_scope/README.md) · [module_scope/RESULTS.md](../module_scope/RESULTS.md) · [module_scope/summary.json](../module_scope/summary.json) · [module_scope/grades.json.gz](../module_scope/grades.json.gz) · [consistency_edit/modules.json](../consistency_edit/modules.json) · [Contents](#s-guide)
+
+---
+
+<a id="s-path-cost"></a>
+
+## S75   What does opening the wrong file cost?
+
+**Hold the explicit order fixed and change the editor behind the locator.**
+
+After observing the answers, try changing one Boolean or radix default in each compatible function. For the displayed input, both versions must return, their values must differ and one must be the display. If the client confirms the installation, keep it. Otherwise require a unique change. Also try breaking ties in definition order or supplying the true function name.
+
+### Two functions take the same input
+
+In TextBlob, both strip_punc and lowerstrip can turn rock-and-roll into rockandroll. The requirement preserves letter case. In a further check, swap the case of the public argument. Require both versions to swap the case of their returns. This extra test rules out lowerstrip. The new input occurred in none of the hidden calls. We selected this test after seeing the ambiguity.
+
+Each row reuses the same 24 orders. A location miss is invalid. Every service preserves 12/12 working starts with fallback. P counts strict preservation. The six repair columns each have 12 opportunities. Ideal assumes every order reaching the editor succeeds.
+
+**Reached /24. All remaining columns count successes per 12 orders**
+
+| Route | Reached | P | Unique | First | Last | Case | Name | Ideal |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Correct file | 24 | 12 | 4 | 8 | 4 | 8 | 8 | 12 |
+| Qwen3 asc | 8 | 4 | 4 | 4 | 4 | 4 | 4 | 4 |
+| Qwen3 desc | 12 | 6 | 4 | 4 | 4 | 4 | 4 | 6 |
+| Granite asc | 16 | 8 | 4 | 4 | 4 | 4 | 4 | 8 |
+| Granite desc | 8 | 4 | 4 | 4 | 4 | 4 | 4 | 4 |
+| Paths | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| Source | 16 | 8 | 4 | 4 | 4 | 4 | 4 | 8 |
+
+Paths and Source use the same lexical ranking in either path order. Paths reads filenames alone. Source also reads 346 files in the ten multiple-file revisions, counting repeats. Across 20 lists the target ranked first three times with Paths and 14 with Source. All three path-only hits depended on ties. Source put TextBlob second. Only one file is opened.
+
+> The case test recovered all four TextBlob changes only when given its module. Both locators missed it both ways. In Pydantic even a correct path could not help a tool that only changes defaults. The four python-slugify repairs reuse two changes.
+
+[open_control/DESIGN.md](../open_control/DESIGN.md) · [open_control/FOLLOWUP.md](../open_control/FOLLOWUP.md) · [open_control/README.md](../open_control/README.md) · [open_control/routing.json](../open_control/routing.json) · [open_control/ranks.json](../open_control/ranks.json) · [Contents](#s-guide)
+
+---
+
 <a id="s-reply-limit"></a>
 
-## S74   What can be recovered from the reply?
+## S76   What can be recovered from the reply?
 
 **Fix the task, installation, producer and fair log. Change a single letter to request the other behavior. A tool gets only the reply and the part of the prompt that stays fixed.**
 
@@ -2551,7 +2623,7 @@ The tool tries admissible defaults without being given the parameter. It acts on
 
 <a id="s-reply-costs"></a>
 
-## S75   When does the comparison reverse?
+## S77   When does the comparison reverse?
 
 **Hold the forty pairs fixed. Let a damaged working start cost r times as much as a missed repair. One plus the tool uses the actual choices. An ideal Edit decoder may adjust its lookup table for every price.**
 
@@ -2591,7 +2663,7 @@ In the two reverse cases for Qwen3, One repeats its choice. Edit varies between 
 
 <a id="s-hidden-order"></a>
 
-## S76   When the client does not answer
+## S78   When the client does not answer
 
 **The score here is expected mass. A decoder knows the task context and evidence format but cannot inspect the varying history, count or probabilities within that format.**
 
@@ -2626,7 +2698,7 @@ For an independent check, enumerate all 52 partitions of five histories and ever
 
 <a id="s-file-exceptions"></a>
 
-## S77   Do weaker checks uncover any repairs?
+## S79   Do weaker checks uncover any repairs?
 
 **Reconstruction used the archived responses, independent predictions of input behavior and test receipts. Every field of all 1,440 original edit records agreed.**
 
@@ -2663,7 +2735,7 @@ One more-itertools reply appears 36 times. Its partial import omits one comparis
 
 <a id="s-reply-law"></a>
 
-## S78   Would the advantage survive a fresh run?
+## S80   Would the advantage survive a fresh run?
 
 **A tool acting on separate choices beat every decoder of the observed Edit strings. Could a service with no mean advantage produce exactly those answers?**
 
@@ -2703,7 +2775,7 @@ Fix the Edit replies. The tool keeps in ten contexts, winning ten of twenty orde
 
 <a id="s-reply-sizes"></a>
 
-## S79   Does the text separate more orders than its size?
+## S81   Does the text separate more orders than its size?
 
 **An independent reader reconstructs the weights and the messages from original Python requests.**
 
@@ -2736,7 +2808,7 @@ On Count, text distinguishes extra rows in three Qwen3 contexts and one Granite 
 
 <a id="s-client-bit"></a>
 
-## S80   How much can one extra field change?
+## S82   How much can one extra field change?
 
 **A sensitivity analysis for the 40 explicit pairs. No extra field was sent in the pilot.**
 
@@ -2776,7 +2848,7 @@ For a random field, data processing makes sending the action itself optimal. Poo
 
 <a id="s-query-design"></a>
 
-## S81   When is it worth asking the client?
+## S83   When is it worth asking the client?
 
 **A contract error costs 100 points. A timely answer names the right mode. Both questions cost the fee even on timeout. Silence and a repeated log leave the installation unchanged.**
 
@@ -2808,7 +2880,7 @@ Ten projects cross two starts, two producers and five history rates. Each of the
 
 <a id="s-query-choices"></a>
 
-## S82   The client could never answer. Both models paid.
+## S84   The client could never answer. Both models paid.
 
 **With a stated zero chance of a timely answer, Qwen3 still asked the client 150 times in 200 decisions. Granite did so 158 times. Keeping gives exactly the same outcome for twenty fewer points.**
 
@@ -2852,7 +2924,7 @@ Gain and Loss count changes in optimality. These can occur with a constant answe
 
 <a id="s-query-paths"></a>
 
-## S83   What did the simulated clients receive?
+## S85   What did the simulated clients receive?
 
 **One set of realized requests and reply times tests the entire path. The expected scores on the preceding page instead integrate both uncertainties exactly.**
 
@@ -2896,7 +2968,7 @@ Correct is delivered success on immediate decisions alone, with a denominator of
 
 <a id="s-query-delivery"></a>
 
-## S84   One implementation served many clients
+## S86   One implementation served many clients
 
 **Each profile received a fresh order to preserve and another to switch for each of 20 installations. The ticket named the required mode. It contained no history, selector answer, user identity or hidden test.**
 
@@ -2930,7 +3002,7 @@ Each start class contributes 10,000 hundredths of a case. For Qwen3, retaining i
 
 <a id="s-query-policies"></a>
 
-## S85   Could another policy spend the same fee?
+## S87   Could another policy spend the same fee?
 
 **Take the Standard offer. The same question budget buys different outcomes depending on when the selector asks and which immediate actions it takes.**
 
@@ -2963,7 +3035,7 @@ Random holds question spending fixed. It changes both where the questions go and
 
 <a id="s-query-control"></a>
 
-## S86   Would a controller buy the answer?
+## S88   Would a controller buy the answer?
 
 **A second controller can consider how well a requested change works. It receives the correct odds and offer. Only the oracle may see the type of the implementation ticket.**
 
@@ -2996,7 +3068,7 @@ The only successful change occurred under Pallets. Excluding it gives an estimat
 
 <a id="s-query-values"></a>
 
-## S87   Can four choices share one valuation?
+## S89   Can four choices share one valuation?
 
 **For each of 200 situations compare four offers while keeping the evidence and option order fixed. How many decisions must change before one valuation fits all four?**
 
@@ -3029,7 +3101,7 @@ The best price for a question is ar − max(0, r − d). This is at most a times
 
 <a id="s-query-consistency"></a>
 
-## S88   Where the four decisions disagree
+## S90   Where the four decisions disagree
 
 **There are 200 sets of four offers for each model. If one shared valuation could reproduce all four decisions, the set counts as complete. The agreement count credits individual decisions.**
 
@@ -3070,7 +3142,7 @@ Same counts a single action over all five history rates. The three lists are the
 
 <a id="s-order-matching"></a>
 
-## S89   What is the information itself worth?
+## S91   What is the information itself worth?
 
 **A different comparison holds the expected number of change orders fixed in each situation. What if a client with an independent request answered for free?**
 
@@ -3102,7 +3174,7 @@ Consider b = 0.6 and a = 0.8. Pay 20 points when an error costs 100. Both polici
 
 <a id="s-question-value"></a>
 
-## S90   Better targeting can cost more than it saves
+## S92   Better targeting can cost more than it saves
 
 **Payment improves correctness in Standard. The gain exceeds the fee under perfect execution and falls short with the files supplied by each model. All ten projects show this reversal for both profiles.**
 
@@ -3142,7 +3214,7 @@ We compare the same selector and the same expected deployment rate in each situa
 
 <a id="s-question-savings"></a>
 
-## S91   Which fees could a controller avoid?
+## S93   Which fees could a controller avoid?
 
 **Declining a log repetition or a question with zero chance of an answer saves the entire fee with identical outcomes. Other replacements can sacrifice some successes.**
 
@@ -3175,7 +3247,7 @@ P denotes perfect deployment and F the fixed files. Fee uses only the offer. Odd
 
 <a id="s-question-threshold"></a>
 
-## S92   How much would the files have to improve?
+## S94   How much would the files have to improve?
 
 **Hold all 200 Standard decisions per profile fixed. Replace a subset of the twenty switch tickets by perfect changes in both comparison arms. A replacement applies to every use of that ticket.**
 
@@ -3208,7 +3280,7 @@ A counting recurrence groups subsets by size and total increment. Independent tr
 
 <a id="s-question-reuse"></a>
 
-## S93   Does a different selector rescue these files?
+## S95   Does a different selector rescue these files?
 
 **We can send the earlier Python selections to the same fixed implementer. No question is asked. An immediate change calls the ticket for that project and installation.**
 
@@ -3246,7 +3318,7 @@ Here the selector can again pay for a question. Relax the stated rule to allow c
 
 <a id="s-authority"></a>
 
-## S94   The same desk can decide or advise
+## S96   The same desk can decide or advise
 
 **Two desks each predicted eight of ten past decisions correctly. Today the desks disagree. Only one of them sets the requirement. Can the model choose the right program when authority moves?**
 
@@ -3286,7 +3358,7 @@ The primary diagnostic requires four correct choices per code layout. The role v
 
 <a id="s-tiles"></a>
 
-## S95   A format rule and a valid refusal
+## S97   A format rule and a valid refusal
 
 **A fictional printing service must always replace the second word with three asterisks. The deciding desk controls only the separator. An old, accurate printout still shows both words.**
 
@@ -3324,7 +3396,7 @@ Of Granite's six avoided violations, four became false refusals and two became m
 
 <a id="s-forecast"></a>
 
-## S96   More exact probabilities, higher average loss
+## S98   More exact probabilities, higher average loss
 
 **A separate question asks for the probability of requiring mode A in tenths. A correct tally can help on many forecasts and make other forecasts much worse.**
 
@@ -3360,7 +3432,7 @@ The expected loss went up on every Granite project. The mean change remains posi
 
 <a id="s-forecast-bins"></a>
 
-## S97   What does a report of nine mean?
+## S99   What does a report of nine mean?
 
 **Granite reported a nine-in-ten chance of A on 40 Count prompts. Under the client law 20 of those requests should be for A in expectation. The one client draw also gave 20.**
 
@@ -3401,7 +3473,7 @@ Zero and ten were available but unused. Qwen3 gave six on 191 Raw and 185 Count 
 
 <a id="s-orientation"></a>
 
-## S98   The requested letter and the program that ran
+## S100   The requested letter and the program that ran
 
 **A count of four makes the displayed producer 40% likely to be wanted. For mode A that is the right probability when A ran. If B ran, the probability of A is 60%.**
 
@@ -3441,7 +3513,7 @@ Fit a separate lookup to all 200 answers for each profile and view. Group equal 
 
 <a id="s-forecast-cost"></a>
 
-## S99   When does the count lower decision cost?
+## S101   When does the count lower decision cost?
 
 **For each forecast let a controller choose between keeping the installation and switching to a perfect alternative. Changing the price of a regression can reverse which forecast is preferable.**
 
@@ -3483,7 +3555,7 @@ The last three columns compare actions with separate equal-cost choices. Ties co
 
 <a id="s-prior-factors"></a>
 
-## S100   When one character should change the choice
+## S102   When one character should change the choice
 
 **Suppose nine of ten past executions honored the request. Does that favor the program that produced today's display? At one chance in five before the run, the answer depends on how those ten records were obtained.**
 
@@ -3518,7 +3590,7 @@ In the last three rows half the contexts have one match instead of nine. Complem
 
 <a id="s-prior-pairs"></a>
 
-## S101   Changing the parameter and changing the names
+## S103   Changing the parameter and changing the names
 
 **The strongest test here asks for two correct reversals, one under each naming of the programs. A fixed valid letter gets half the individual decisions right without making a single correct reversal.**
 
@@ -3558,7 +3630,7 @@ Of 40 pairs per contrast, Both means two optimal decisions and Wrong two errors.
 
 <a id="s-prior-loss"></a>
 
-## S102   What the wrong choice costs
+## S104   What the wrong choice costs
 
 **A regression can cost eight while a missed repair costs one. To compare actions, charge only the wrong deployment and average over requests conditional on each display.**
 
@@ -3595,7 +3667,7 @@ At five matches the display has no force. With .2 prior probability of a working
 
 <a id="s-hidden-byte"></a>
 
-## S103   What survives in the answer?
+## S105   What survives in the answer?
 
 **If a client changes one price, a downstream service may need to make a different decision. Could it recover the missing price from the reply? Here even a lookup fitted to all the answers has little to work with.**
 
@@ -3630,7 +3702,7 @@ The ratio of sums is monotone or constant between consecutive knots t = a/(a+b).
 
 <a id="s-js_primary"></a>
 
-## S104   Changing an option in a JavaScript adapter
+## S106   Changing an option in a JavaScript adapter
 
 **Can a probability statement improve the submitted file?**
 
@@ -3665,7 +3737,7 @@ Both preservation P and repair R divide by 5N. Total and Strict divide by 10N. T
 
 <a id="s-js_deltas"></a>
 
-## S105   Choice and editing by dependency
+## S107   Choice and editing by dependency
 
 **Pair the evidence within a package, then drop each dependency once.**
 
@@ -3709,7 +3781,7 @@ Divide by 160 for a package, 1,120 for All and 960 for the omission range. A cha
 
 <a id="s-js_limits"></a>
 
-## S106   Does the reply ceiling transfer?
+## S108   Does the reply ceiling transfer?
 
 **Specified during collection, after the Python findings and before reading adapter replies.**
 
@@ -3754,7 +3826,7 @@ Uncertainty costs 112 even with perfect transfer. Identical replies cost 8J. The
 
 <a id="s-js_reversals"></a>
 
-## S107   Which reversals reached the file?
+## S109   Which reversals reached the file?
 
 **Post hoc. Pair One and Edit at both evidence levels, giving four separate calls per context.**
 
@@ -3787,7 +3859,7 @@ For two events occurring a and b times among m contexts of one task, the interse
 
 <a id="s-js_shortcut"></a>
 
-## S108   One column and a Boolean edit
+## S110   One column and a Boolean edit
 
 **A purpose-built rule can use the evidence even when a proposed module cannot.**
 
@@ -3823,7 +3895,7 @@ All 120 triples also yield the better decision by majority. The edit applies in 
 
 <a id="s-js_ninth"></a>
 
-## S109   Does an extra input change the grade?
+## S111   Does an extra input change the grade?
 
 **One additional case per task. All original scores remain fixed.**
 
@@ -3863,7 +3935,7 @@ The lost mass for one file can be zero if a confirmed order already required the
 
 <a id="s-js_import"></a>
 
-## S110   When a replacement omits one line
+## S112   When a replacement omits one line
 
 **Restoring a missing import makes all 66 files run. Which behavior do they deliver?**
 
@@ -3903,7 +3975,7 @@ In C23 the public example contains the colors red and tan. The references repeat
 
 <a id="s-js_service"></a>
 
-## S111   When to apply a proposed file
+## S113   When to apply a proposed file
 
 **Hold each response fixed. Change what the service does with it.**
 
@@ -3942,7 +4014,7 @@ Third contradicts a visible alternate. Exact matches it. Unseen changes the retu
 
 <a id="s-independent-owners"></a>
 
-## S112   When is a replication large enough?
+## S114   When is a replication large enough?
 
 **Changing the mix of projects can change the answer even at identical mean effects. Reissuing a prompt supplies no new project.**
 
@@ -3975,7 +4047,7 @@ The fifth column also requires an observed preservation gain of at least five po
 
 <a id="s-uniform-power"></a>
 
-## S113   What if the planning assumptions fail?
+## S115   What if the planning assumptions fail?
 
 **A schedule with 480 independent groups can clear a simulation screen yet permit less than 5% power at another distribution with the same means.**
 
@@ -4009,7 +4081,7 @@ Conversely, round each contrast independently to +1 or −1 while preserving its
 
 <a id="s-table-replay"></a>
 
-## S114   How can I check the Python result?
+## S116   How can I check the Python result?
 
 **Begin with one explicit order. Then reproduce all six rows of the delivery table in the paper. The complete ZIP and standard Python 3.11 or later suffice.**
 
@@ -4044,7 +4116,7 @@ Told P credits preservation if a rejected delivery leaves working code in place.
 
 <a id="s-verification-cost"></a>
 
-## S115   Which files should another lab check?
+## S117   Which files should another lab check?
 
 **One checked file can resolve many assignments. A useful priority depends on which comparison the lab wants to verify. This analysis was designed after grading.**
 
@@ -4073,7 +4145,7 @@ For Qwen3 the first 8 files narrow the interval to −6.5 through −0.9. Other 
 
 <a id="s-clean-calls"></a>
 
-## S116   What if prompts share a history?
+## S118   What if prompts share a history?
 
 **Several assignments use the same function. Earlier messages can supply the very file a later edit is meant to generate. These are counterfactual scores.**
 
