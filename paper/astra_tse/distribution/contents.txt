@@ -1,11 +1,13 @@
 # Paths within paper/astra_tse. The article edition and the prior evidence are added separately.
 . __init__.py verify.py
 analysis __init__.py agreement.md agreement.py alternatives.md archive.py caller_design.md callers.py
+analysis combined.py two_replies.md
 analysis decisions.md decoder.md decoders.py diagnostics.py fallback.md fallback.py finite.py
 analysis formatting.md formatting.py frame.py matched.py menus.md menus.py paired.md pairs.py
 analysis produce.py sampling.py source_design.md stakes.md stakes.py
 artwork __init__.py draw.py values.json values.py VERA-NOTICE.txt
 checks __init__.py agreement.py behavior.py bootstrap.py crosstab.py fallback.py finite.py formatting.py
+checks combined.py test_combined.py
 checks fresh.py headline.py history.py layout.py menus.py provenance.py reconcile.py recount.py
 checks source_audit.py stakes.py units.py verified_sources.json
 checks test_agreement.py test_fallback.py test_finite.py test_formatting.py test_fresh.py
@@ -17,6 +19,7 @@ reference readings.json releases.json score-before-release.txt sensitivity-befor
 reference/models release_c.json release_g.json release_m.json release_t.json
 replay README.md __init__.py audit.py calls.jsonl.gz collect.py design.json one_call.py plan.py protocol.md worker.py
 results agreement.csv agreement.json callers.csv fallback.csv fallback.json finite.json formatting.csv
+results combined.csv combined.json
 results formatting.json fresh.csv fresh.json installations.csv local.csv matched.csv matched.json menus.csv
 results menus.json package_directions.csv pairs.csv projects.csv resampling.json selected.csv stakes.json
 results subsets.json suites.csv summary.json
