@@ -1,6 +1,6 @@
 # Journal source log
 
-Checked 15 December 2026, with a direct TSE follow-up on 16 December 2026 (Bishkek), for the [venue comparison](README.md). **Direct** means the page or paper opened. **Indexed** means the publisher's text was available through search. Indexed copies can lag updates. **Unresolved** means the accessible sources did not settle a question. Amounts are in US dollars. Taxes, discounts and institutional coverage can change the balance due.
+Checked 15 December 2026, with direct checks for TSE, TDSC, TMLR, TOSEM and TOPS on 16 December 2026 (Bishkek), for the [venue comparison](README.md). **Direct** means the page or paper opened. **Indexed** means the publisher's text was available through search. Indexed copies can lag updates. **Unresolved** means the accessible sources did not settle a question. Amounts are in US dollars. Taxes, discounts and institutional coverage can change the balance due.
 
 ## IEEE TSE and TDSC
 
@@ -22,7 +22,9 @@ Checked 15 December 2026, with a direct TSE follow-up on 16 December 2026 (Bishk
 
 **Track choice.** For [journal-first consideration](https://www.computer.org/csdl/journal/ts/write-for-us/15090) prepare a 200-word account of novelty. A modest extension of a conference article instead requires a statement identifying changes. A marked revision is encouraged for that route. Verify the complete publication record with the authors before selecting either. Retain the supplementary evidence. The regular journal-first route accommodates it. The short fast-lane condition excludes supplements. A 45-second pitch is encouraged and can be used publicly after acceptance. Author approval must include the clip.
 
-**Remaining checks.** [TSE's DataPort page](https://www.computer.org/csdl/journal/ts/write-for-us/201728) describes an upload option. No compulsory deposit was established. Confirm current template, permitted archive types, any additional code and data declarations and the author portal's required fields. The TDSC journal-specific length limit remains unresolved.
+**Remaining checks.** [TSE's DataPort page](https://www.computer.org/csdl/journal/ts/write-for-us/201728) describes an upload option. No compulsory deposit was established. Confirm current template, permitted archive types, any additional code and data declarations and the author portal's required fields.
+
+**Direct, TDSC only.** The [journal's author instructions](https://www.computer.org/csdl/journal/tq/write-for-us/15068) allow regular submissions up to 18 double-column pages. Count references and biographies. Charges start above 12 pages in final layout. Separate supplements have no page cap. The monthly limit of two submissions per author includes coauthorship. A byline of more than nine people requires a contribution justification and editorial approval. Freeze the byline upon submission. Following rejection, observe at least six months before resubmission and document substantive changes in a cover letter.
 
 ## TMLR
 
@@ -34,11 +36,17 @@ Checked 15 December 2026, with a direct TSE follow-up on 16 December 2026 (Bishk
 
 ## ACM TOSEM and TOPS
 
-**Unresolved.** The [TOSEM](https://dl.acm.org/journal/tosem/author-guidelines) and [TOPS](https://dl.acm.org/journal/tops/author-guidelines) author pages and journal homepages could not be read. Confirm local length, format, review anonymity and artifact requirements. The ACM-wide checks below cannot resolve those points.
+**Direct, TOSEM.** The [journal guide](https://dl.acm.org/journal/tosem/author-guidelines) covers experimental studies of software evaluation and evolution. Use ACM's template and include indexing terms. Submit through Manuscript Central with a statement about originality and exclusivity. For an expanded conference paper, disclose the prior version on the title page and explain the differences in both the manuscript and the letter. The editor must judge that the extension adds significant material, clarification or value. The guide gives no clear numerical page cap. Confirm the current limit before preparing a TOSEM version.
+
+**Direct, TOPS.** The [journal guide](https://dl.acm.org/journal/tops/author-guidelines) requires practical relevance to privacy or security. The limit is 35 pages total in ACM style, both at submission and acceptance. Declare all authors at submission. Subsequent additions or removals need editorial permission. Provide an exclusivity statement and disclose related publications, prior rejections and current submissions. A conference extension needs substantial new work and an explanation of the contribution. The small synthetic authority exercise in this study offers too little evidence for that audience.
+
+**Direct, both journals.** The guides encourage software and data. Use the ACM template and obtain ORCID for the submitting author at submission and all authors before production. **Unresolved.** Neither guide clearly specified whether author identities are hidden from reviewers. Confirm the anonymity setting and any additional artifact rules in the submission system.
 
 **Indexed through ACM-hosted copies.** ACM's [submission guide](https://prod-www.acm.bloomreach.cloud/publications/authors/submissions) describes single-column review files using Word or the acmart manuscript option. Its [authorship policy](https://prod-www.acm.bloomreach.cloud/publications/policies/new-acm-policy-on-authorship), updated 14 May 2026, requires human accountability, ORCID before completion of eRights and detailed Methods disclosure of research uses of AI. Writing assistance alone is exempt. Check [artifact review options](https://prod-www.acm.bloomreach.cloud/publications/policies/artifact-review-and-badging-current) separately.
 
-**Indexed through ACM-hosted copies.** Check [corresponding-author coverage](https://prod-libraries.acm.bloomreach.cloud/acmopen/acmopen-faq) or [waivers](https://prod-www.acm.bloomreach.cloud/publications/policies/policy-on-geographic-apc-waivers-and-discounts). Uncovered 2026 journal rates are $950 with an ACM or SIG member among the authors and $1,450 otherwise. The [price schedule](https://prod-libraries.acm.bloomreach.cloud/acmopen/apc-list-pricing) returns journals to $1,300 and $1,800 respectively for eRights processing from 1 January 2027 US Eastern time. No eligibility or payment is assumed.
+**Indexed through ACM-hosted copies.** Check [corresponding-author coverage](https://prod-libraries.acm.bloomreach.cloud/acmopen/acmopen-faq) or [waivers](https://prod-www.acm.bloomreach.cloud/publications/policies/policy-on-geographic-apc-waivers-and-discounts). Uncovered 2026 journal rates are $950 with an ACM or SIG member among the authors and $1,450 otherwise. The [price schedule](https://prod-libraries.acm.bloomreach.cloud/acmopen/apc-list-pricing) returns journals to $1,300 and $1,800 respectively for eRights processing from 1 January 2027 US Eastern time. The journal pages use a different event to define the transition.
+
+**Direct, pricing.** The [TOSEM](https://dl.acm.org/journal/tosem/open-access) and [TOPS](https://dl.acm.org/journal/tops/open-access) pages refer to acceptance after midnight US Eastern time on 1 January 2027. They confirm the same 2027 list prices, with $650 and $900 respectively for eligible lower-middle-income cases. Check corresponding-author institutional coverage, country eligibility, membership and which event applies if acceptance and eRights straddle the boundary. No eligibility or payment is assumed.
 
 ## JMLR
 
