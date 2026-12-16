@@ -23,6 +23,7 @@ JOINT = "combined.json"
 SELECTION = "selection.json"
 HOLDOUT = "holdout.json"
 PROJECTION = "projection.json"
+CUES = "cues.json"
 Q = "pickrelease_t"
 M = "pickrelease_m"
 LIT = "release_t"
@@ -49,7 +50,7 @@ def load(name):
 class Ledger:
     def __init__(self):
         self.sources = {name: load(name) for name in (S, I, R, MATRIX, FINITE, SCREEN, STAKES,
-                                                       FORMATTING, FALLBACK, MENUS, FRESH, JOINT, SELECTION, HOLDOUT, PROJECTION,
+                                                       FORMATTING, FALLBACK, MENUS, FRESH, JOINT, SELECTION, HOLDOUT, PROJECTION, CUES,
                                                        "installations.csv", "callers.csv")}
         self.items = {}
 
@@ -487,8 +488,26 @@ def composition(book):
     add("gate_n", (2*n*3+3)//4, "orders", S+"#frame.n", 2*n, rule="ceil(0.75 * 2 * n)")
 
 
+def previous_studies(book):
+    for name,code in (("py","transfer"),("js","js_transfer")):
+        q = code+"_t.views."
+        g = code+"_g.views."
+        count = book.get(CUES, q+"raw_1.units")
+        unit = "installed tasks in the earlier "+("Python" if name=="py" else "JavaScript")+" panel"
+        book.bind(q+"raw_1",unit,{"cue_"+name+"_n":"units"},filename=CUES)
+        for profile,key in ((q, "q"), (g,"g")):
+            book.bind(profile+"posterior_1",unit,{"cue_"+name+"_"+key:"optimal"},count,filename=CUES)
+            for condition in (["raw_1","count_1"] if name=="py" else ["raw_1"]):
+                require(book.get(CUES,profile+condition+".optimal")==0,"prior log outcomes")
+            for condition in ("raw_1","posterior_1"):
+                require(book.get(CUES,profile+condition+".units")==count,"prior denominator")
+            ctrl = book.get(CUES,profile.split(".")[0]+".controls")
+            require(any(4*ctrl[side+"_right"] < 3*ctrl[side] for side in ("keep","change")),
+                    "prior control failure")
+
+
 def facts():
     book = Ledger()
-    for fill in (population, explicit, evidence, screening, loss_sensitivity, execution, followup, transfer, composition):
+    for fill in (population, explicit, evidence, screening, loss_sensitivity, execution, followup, transfer, composition, previous_studies):
         fill(book)
     return book.items

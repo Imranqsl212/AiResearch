@@ -467,6 +467,12 @@ In the interrupted Qwen2.5-Coder run, only 27 installations had replies. Its 3 c
 
 Removing Qwen3 leaves no complete series that passes the direct control. The remaining data cannot establish a selective failure to use evidence. They still show that a constrained response can always be valid while carrying no information about the ticket. There is no release estimate for Granite.
 
+### When the probabilities are supplied
+
+We revisited two earlier studies of prompts that showed an installed function or adapter ([S64](../supplement/guide.md#earlier-cues)–[S65](../supplement/guide.md#earlier-contrast)). For each installation we crossed two diagnostic outputs with two logs. The requested and executed modes matched once or nine times in ten trials. Labels stayed fixed. With logs alone, neither Qwen3 nor Granite made all four optimal choices on any of 20 Python or 28 JavaScript installations. Adding just the count in Python left this unchanged.
+
+With the count and both request probabilities by label, Qwen3 succeeded on 6 Python and 9 JavaScript installations. Granite succeeded on 2 and 3. A rule can then choose the label with the larger probability. Both studies used different tasks and response formats from the release experiment. Neither model met both control margins in either study.
+
 ## Implications and limits
 
 ### Evaluating a maintenance tool
@@ -497,7 +503,7 @@ Qwen3 with letters followed all four orders at 50 of 60 installations. It gave i
 
 ## Data and code availability
 
-The companion contains the protocols, release identifiers, exact prompt rosters, recorded replies, file digests, caller observations and analysis scripts. An independent reader reconstructs both letter series offline with the Python standard library. Verification against upstream code requires the pinned public archives. Pages [S64](../supplement/guide.md#rebuild)–[S67](../supplement/guide.md#new-model) give commands and identify inputs for each check.
+The companion contains the protocols, release identifiers, exact prompt rosters, recorded replies, file digests, caller observations and analysis scripts. An independent reader reconstructs both letter series offline with the Python standard library. Verification against upstream code requires the pinned public archives. Pages [S66](../supplement/guide.md#rebuild)–[S69](../supplement/guide.md#new-model) give commands and identify inputs for each check.
 
 The [preceding public revision](https://github.com/Imranqsl212/AiResearch/tree/7f2add772386d7574539f4e7be00d926339ef4be/paper/astra_next) contains the original experiment and an earlier analysis.
 

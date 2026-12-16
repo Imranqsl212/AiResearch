@@ -110,13 +110,15 @@ The final section gives commands for reading the saved data on a clean system.
 
 * [S62 · How much does a stopping rule explain?](#precedent)
 * [S63 · Which results informed development?](#earlier)
+* [S64 · What if the prompt gives the probabilities?](#earlier-cues)
+* [S65 · Does the comparison hold across projects?](#earlier-contrast)
 
 ### Reproduction
 
-* [S64 · How to check the central comparison](#rebuild)
-* [S65 · Follow one observation through the files](#paths)
-* [S66 · Two levels of source verification](#sources)
-* [S67 · How to score another model separately](#new-model)
+* [S66 · How to check the central comparison](#rebuild)
+* [S67 · Follow one observation through the files](#paths)
+* [S68 · Two levels of source verification](#sources)
+* [S69 · How to score another model separately](#new-model)
 
 <a id="timeline"></a>
 
@@ -2352,9 +2354,86 @@ The latter two readings were chosen after inspection. This pilot cannot supply a
 
 Evidence · [../astra/audit.json](../../astra/audit.json) · [../astra/stat.json](../../astra/stat.json) · [../astra/lab/pilot.md](../../astra/lab/pilot.md) · [../astra/lab/results.json](../../astra/lab/results.json)
 
+<a id="earlier-cues"></a>
+
+## S64. What if the prompt gives the probabilities?
+
+Two earlier studies changed both the diagnostic output and its sampling rate. We revisited their original single-source choices after seeing the release results. They provide examples of sensitivity to the presentation of evidence.
+
+Each prompt gave one implementation, two possible behaviors and a diagnostic call. Its output identifies the behavior that ran. A log gives requested and executed labels for two runners. Only the named runner matters. At one match in ten choose the opposite behavior. At nine choose the one that ran. Four versus six is a weaker contrast. Count adds the number of matches. Prob. also gives both request probabilities, so choosing the more likely label suffices.
+
+**Two ways to change the optimal answer**
+
+| Panel | Model | Cards | Form | N | Deck | Rev. | Output | Const. | All 4 |
+| --- | --- | --- | --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Python | Qwen3 | 1, 9 | Log | 40 | 1 | 0 | 1 | 19 | 0 |
+| Python | Qwen3 | 1, 9 | Count | 40 | 0 | 1 | 1 | 18 | 0 |
+| Python | Qwen3 | 1, 9 | Prob. | 40 | 14 | 0 | 14 | 12 | 6 |
+| Python | Qwen3 | 4, 6 | Log | 40 | 0 | 0 | 1 | 19 | 0 |
+| Python | Qwen3 | 4, 6 | Count | 40 | 0 | 1 | 1 | 18 | 0 |
+| Python | Qwen3 | 4, 6 | Prob. | 40 | 6 | 0 | 6 | 16 | 2 |
+| Python | Granite | 1, 9 | Log | 40 | 0 | 0 | 0 | 20 | 0 |
+| Python | Granite | 1, 9 | Count | 40 | 0 | 0 | 0 | 20 | 0 |
+| Python | Granite | 1, 9 | Prob. | 40 | 7 | 0 | 7 | 15 | 2 |
+| Python | Granite | 4, 6 | Log | 40 | 0 | 0 | 0 | 20 | 0 |
+| Python | Granite | 4, 6 | Count | 40 | 0 | 0 | 0 | 20 | 0 |
+| Python | Granite | 4, 6 | Prob. | 40 | 6 | 0 | 6 | 14 | 0 |
+| JS | Qwen3 | 1, 9 | Log | 56 | 0 | 0 | 1 | 27 | 0 |
+| JS | Qwen3 | 1, 9 | Prob. | 56 | 24 | 0 | 24 | 13 | 9 |
+| JS | Granite | 1, 9 | Log | 56 | 1 | 0 | 3 | 25 | 0 |
+| JS | Granite | 1, 9 | Prob. | 56 | 10 | 0 | 10 | 21 | 3 |
+
+Cards gives matches out of ten. Deck counts correct pairs with fixed output and opposite rates. Rev. counts pairs answered in the wrong direction. Output counts correct pairs with fixed rate and different outputs. Each pair column is out of N. Const. and All 4 count constant and fully optimal choices on four prompts, out of N/2.
+
+A complete success needs both rates and both outputs for the same installed task. The optimal choices occupy opposite corners for each behavior. The primary release study instead keeps one display and changes the labels. Its four-way score answers a different question.
+
+> We saw complete successes only when the probabilities were given. A rule can use the probability field without identifying the output producer or interpreting code.
+
+Evidence · [analysis/cues.md](../analysis/cues.md) · [reference/cues.jsonl.gz](../reference/cues.jsonl.gz) · [analysis/cues.py](../analysis/cues.py) · [results/cues.csv](../results/cues.csv) · [results/cues.json](../results/cues.json) · [checks/cues.py](../checks/cues.py)
+
+<a id="earlier-contrast"></a>
+
+## S65. Does the comparison hold across projects?
+
+The Python pilot used ten functions from ten projects. The JavaScript study used 14 authored adapters around seven dependencies. We retained all 2,000 selections from the interface that showed only the installed source.
+
+**Explicit requests in the earlier panels**
+
+| Panel | Profile | Choices | Ties | Keep | Switch |
+| --- | --- | ---: | ---: | ---: | ---: |
+| Python | Qwen3 | 720 | 160 | 34/40 | 22/40 |
+| Python | Granite | 720 | 160 | 39/40 | 9/40 |
+| JS | Qwen3 | 280 | 0 | 15/28 | 25/28 |
+| JS | Granite | 280 | 0 | 27/28 | 15/28 |
+
+The total includes all presentations. Ties include masked prompts. Keep and Switch count correct answers to explicit orders. JavaScript has only one order per fixed installation and output. No row reaches 75% on both margins.
+
+**From the log to the two probabilities**
+
+| Panel | Profile | Rates | N | Gained | Lost | Omit, pairs | Omit, all |
+| --- | --- | --- | ---: | ---: | ---: | ---: | ---: |
+| Python | Qwen3 | 1, 9 | 40 | 13 | 0 | 10 to 13 | 5 to 6 |
+| Python | Qwen3 | 4, 6 | 40 | 6 | 0 | 4 to 6 | 1 to 2 |
+| Python | Granite | 1, 9 | 40 | 7 | 0 | 5 to 7 | 1 to 2 |
+| Python | Granite | 4, 6 | 40 | 6 | 0 | 5 to 6 | 0 to 0 |
+| JS | Qwen3 | 1, 9 | 56 | 24 | 0 | 18 to 24 | 7 to 9 |
+| JS | Granite | 1, 9 | 56 | 9 | 0 | 6 to 9 | 2 to 3 |
+
+N counts matched rate pairs. Gained and Lost count changes in pair success. Omit gives the range of net changes in counts after omitting one project or dependency at a time, for pairs and complete four-prompt units respectively.
+
+Removing any one project leaves a positive change in correct pairs in all six comparisons. At four versus six matches, Granite still solves no complete unit. Six correct pairs need not include two from the same installation.
+
+Within each rate pair, the input token count was equal. At the same rate and output, the count version used two additional tokens and the probability version used four additional tokens relative to the log, despite equal byte lengths.
+
+Sequence equality and choice equality can diverge. In the Qwen3 JavaScript log condition the two replies were byte-identical in 51 of 56 rate pairs. All 56 pairs gave the same parsed choice. The JSON object can contain different whitespace.
+
+> These studies preceded the release collection. The tasks, response schema, available information and generation budgets differ. They cannot identify the effect that giving probabilities would have on a release prompt. They give no additional control-passing release model.
+
+Evidence · [analysis/cues.md](../analysis/cues.md) · [checks/extract_cues.py](../checks/extract_cues.py) · [checks/cues.py](../checks/cues.py) · [results/cues.json](../results/cues.json) · [reference/MODELS.md](../reference/MODELS.md)
+
 <a id="rebuild"></a>
 
-## S64. How to check the central comparison
+## S66. How to check the central comparison
 
 There are two starting points. For a quick check of the letter series, use the small ZIP directly. Use the full extracted companion to inspect the individual decisions, every denominator and the statistical summaries.
 
@@ -2388,7 +2467,7 @@ Evidence · [distribution/QUICK.md](../distribution/QUICK.md) · [checks/headlin
 
 <a id="paths"></a>
 
-## S65. Follow one observation through the files
+## S67. Follow one observation through the files
 
 The case ID identifies the selected declaration. A trial ID identifies a prompt within one series. The trial ID and the series together locate a reply. An input index identifies one of two calls in the separate runtime study.
 
@@ -2423,7 +2502,7 @@ Evidence · [results/installations.csv](../results/installations.csv) · [result
 
 <a id="sources"></a>
 
-## S66. Two levels of source verification
+## S68. Two levels of source verification
 
 Scoring the decisions needs only the saved records. Reviewing the byte positions or repeating the calls requires the indicated historical source distributions as well. Acquisition is separate from every offline check.
 
@@ -2461,7 +2540,7 @@ Evidence · [distribution/archives.csv](../distribution/archives.csv) · [distri
 
 <a id="new-model"></a>
 
-## S67. How to score another model separately
+## S69. How to score another model separately
 
 The historical laboratory exports the visible prompts and grades one complete set of replies. These commands demonstrate the format with a deterministic control. They issue no requests to an inference service.
 

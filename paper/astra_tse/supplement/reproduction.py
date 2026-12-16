@@ -1,4 +1,5 @@
 """Historical boundaries and a reproduction path independent of a model host."""
+from . import cues
 from .model import Page, read, require, short_date, study, tab
 
 
@@ -254,4 +255,4 @@ def external():
 
 
 def pages():
-    return [stops(), previous(), rerun(), tables(), source(), external()]
+    return [stops(), previous(), *cues.pages(), rerun(), tables(), source(), external()]

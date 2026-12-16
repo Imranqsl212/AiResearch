@@ -4,6 +4,10 @@ analysis __init__.py agreement.md agreement.py alternatives.md archive.py caller
 analysis predictions.md projection.py
 analysis behavior_value.md behavior_value.py
 analysis selection.md selection.py
+analysis cues.md cues.py
+checks cues.py extract_cues.py test_cues.py
+reference cues.jsonl.gz
+results cues.csv cues.json
 analysis combined.py two_replies.md
 analysis decisions.md decoder.md decoders.py diagnostics.py fallback.md fallback.py finite.py
 analysis formatting.md formatting.py frame.py matched.py menus.md menus.py paired.md pairs.py
@@ -39,7 +43,7 @@ results menus.json package_directions.csv pairs.csv projects.csv resampling.json
 results subsets.json suites.csv summary.json
 review RECOUNT.md recount.json resampling.json
 supplement __init__.py callers.py comparison.py compose.py decision.py guide.md index.json
-supplement transfer.py
+supplement transfer.py cues.py
 supplement followup.py layout.py model.py outcomes.py pdf.py reproduction.py sensitivity.py setup.py
 text 01-introduction.md.in 02-design.md.in 03-related.md.in 04-methods.md.in
 text 05-explicit.md.in 06-evidence.md.in 07-callers.md.in 07-migration.md.in 08-robustness.md.in

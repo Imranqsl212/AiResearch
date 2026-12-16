@@ -18,7 +18,7 @@ The most consequential criticism remains valid. Neither model task needs a progr
 
 ## Machine learning
 
-**ML1 · critical · shortcut tests added or made explicit.** The last ticket character and three positions suffice. Depending on the position, one card solves both regimes at 40 to 53 sites. S25 gives the length and randomness checks. Actual release behavior now enters a separate experiment. No measured claim is made for other symbols, plain-language frequencies or intermediate proportions. Testing those formats requires new responses.
+**ML1 · critical · shortcut tests added or made explicit.** The last ticket character and three positions suffice. Depending on the position, one card solves both regimes at 40 to 53 sites. S25 gives the length and randomness checks. Actual release behavior now enters a separate experiment. No measured claim is made for other symbols, plain-language frequencies or intermediate proportions. Testing those formats on the release sample requires new responses. S64–S65 now vary output and match count in two earlier datasets. With probabilities shown, Qwen3 solves all four decisions at 6/20 installed Python tasks and 9/28 JavaScript tasks at one versus nine matches. No profile clears both control margins in either of those panels.
 
 **ML2 · critical · unresolved for new models.** RQ1 reports all complete interfaces, including all 600 B replies from one letter series. The methods give the synthetic development failures, order of collection, digests, one response per prompt and stop. S4–S5 and S11–S13 distinguish model, configuration and timing. We do not identify grammar, prompt, quantization, effort or model effects. A second passing family would require an independently collected series.
 
@@ -32,7 +32,7 @@ The most consequential criticism remains valid. Neither model task needs a progr
 
 **ML7 · major · adverse cases retained.** The incomplete series cannot pass its planned strict switch control. Removing Qwen3 leaves no passing complete series. Removing pytest leaves zero recoverable sites from one string. S30–S33 explicitly fix observed responses under reweighting. S63 reports all three readings of the older free-file pilot. The original model prompts never offered a question. The [decision history](../../analysis/decisions.md) identifies the retrospective analyses.
 
-**ML8 · minor · contribution and verification separated.** RQ3 tests what a verdict would discriminate. RQ4 tests how an observed result and its known source could change a migration decision. S64–S67 separate recounting saved responses, checking against public sources, executing earlier package code and scoring a different model. A digest alone establishes no service history.
+**ML8 · minor · contribution and verification separated.** RQ3 tests what a verdict would discriminate. RQ4 tests how an observed result and its known source could change a migration decision. S66–S69 separate recounting saved responses, checking against public sources, executing earlier package code and scoring a different model. A digest alone establishes no service history.
 
 ## Statistics
 
@@ -58,7 +58,7 @@ The most consequential criticism remains valid. Neither model task needs a progr
 
 **RE4 · major · adverse exclusions and timing recorded.** See ML7 and S41. Removing MessagePack leaves 49/59 complete explicit successes and zero complete evidence successes. Removing pytest eliminates even the single fitted success from one reply. Removing the only control-passing series leaves no evidence for a selective failure. The new-input comparison is a separate decision experiment.
 
-**RE5 · minor · packaging repaired.** The file missing in the first export is included. The [external checksum list](../../output/SHA256SUMS) covers both bundles, both manuscript and supplement editions and the standalone check. The article, S64 and the [quick instructions](../../distribution/QUICK.md) specify exactly what each lookup receives. The reproduction path runs from the unpacked root on CPython 3.11 without site packages. No account is required. Authenticating provider history, reacquiring upstream source and eliciting a new response are different operations.
+**RE5 · minor · packaging repaired.** The file missing in the first export is included. The [external checksum list](../../output/SHA256SUMS) covers both bundles, both manuscript and supplement editions and the standalone check. The article, S66 and the [quick instructions](../../distribution/QUICK.md) specify exactly what each lookup receives. The reproduction path runs from the unpacked root on CPython 3.11 without site packages. No account is required. Authenticating provider history, reacquiring upstream source and eliciting a new response are different operations.
 
 ## Decision after revision
 

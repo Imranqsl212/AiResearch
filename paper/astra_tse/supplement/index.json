@@ -42,6 +42,8 @@
     "analysis/caller_design.md": "4be8501ddfcd23c899d0981cf8d46b8972962a7d459aad6d4f324194c61e3719",
     "analysis/callers.py": "6e68971be3fa5bf2a5eb59c310e8dea2184af1da83c93a753e1f1f775dd8a196",
     "analysis/combined.py": "4943bd73251888736a092fdfc0a1a43ba53ae32943e7b549efc3754d09b465d7",
+    "analysis/cues.md": "239cdab7acb4fe2eb663beabb938ffacef847c9b5fb9a9f2877aaddd35451bb0",
+    "analysis/cues.py": "e2f6cfa699cd3f50607315b3aa2f46beca78cc0a71182f82d4c70436a31c8b26",
     "analysis/decoder.md": "bc02090b097196da94612ec02bb42daf8e5fa54b4dc956f573e5d2546c05fdc8",
     "analysis/decoders.py": "d76f4aef6e359912d4a33121d07a36b0a99061b8b3b6d5b806841f25f634efeb",
     "analysis/diagnostics.py": "28ac54e5d444213a209b46a5bf46769b91afe63222a7ce3df72f0582c2f74061",
@@ -71,6 +73,8 @@
     "checks/bootstrap.py": "d5339319e606f3ff8e27c3424c5bfbf94049d36b1d1f81be97e64440067da320",
     "checks/combined.py": "771f8e25e73c863c40a89e12039c22a820869c1a43a36ebe8a4018d28fb86c27",
     "checks/crosstab.py": "d7fc4c2f5b85b0078458ce7cc92bb332d472f1493fa4b1120a2754c4cfa52b12",
+    "checks/cues.py": "a0f1df5117aa5ec717020828c1e144834ea1178f832520ab5da146cb918ee81a",
+    "checks/extract_cues.py": "311d9250e668db0864f9a3c4b04e849373b07548644fe975612e9ffe13dc2c00",
     "checks/fallback.py": "276e8e87ba3323a32869446b2ee9e1e6bffbcb68fb4df1bdf32019108a2cb322",
     "checks/finite.py": "c1e52e7cee4e75dbda9806a9fd557467d2b4056d39fc515274986691f6915cee",
     "checks/formatting.py": "ed919eae6e9e73819fb9d2acdb775c9afe7947a544effa9d7bec9307659cb924",
@@ -104,6 +108,7 @@
     "reference/MODELS.md": "cda157ec829c7febff2c3ac9e3740769a8aa2c7ddb1ef3e947c5912eb533afb6",
     "reference/READINGS.md": "ab5e9e581cbe44330042a3236561cdfb02d7b1378977366d0510b36688eb32e3",
     "reference/checkpoints.json": "60bd0d9909f8a079e5ea9af455dcecf09be857e22901ade6b9fba40e6ffb71c2",
+    "reference/cues.jsonl.gz": "50af456452769c1fbd385e5d7ab7f1f1068b1059eed002ba9f36e1635fff0fd1",
     "reference/releases.json": "f3c1d95e7099b68353b72138dbbbeec0baf33716054e7181918f749f409330de",
     "reference/score-before-release.txt": "4694eb745b3eef4e666514c83cb3d9b9cecb06d18d27dec3b7a7c980dd3d5e4c",
     "reference/sensitivity-before-stop.txt": "14136534a257d6c77edf93c3035154b8cd2e575fe415736f16993c4e87202d47",
@@ -117,6 +122,8 @@
     "results/callers.csv": "bb4ae42919915bd28bbd5c85a9dd909e0ffef5b2a39b8c96cc50ca3359a4f051",
     "results/combined.csv": "aeaa2f4f991b4ac7d832848f6db5a051fe04da2bd1471d178bce0c05ebcdd36b",
     "results/combined.json": "e93a063025786ccbe8f778125d525ddd3090155a03c685d6cb2d4f78492ef8d3",
+    "results/cues.csv": "7f2f1e9b3dfb8ab6b01d5d3d6a7e25449ba3fc7e35135c4e086c9b9a0bed0504",
+    "results/cues.json": "dc335f6d76161d1dcb275b50d72115a9445709375d90d83870fbf54fd22a2435",
     "results/fallback.csv": "a726251c1d400763cd2dd784873902e38482a0f2564c1d640f085b8be0868d5a",
     "results/fallback.json": "24202f0deab9130377ae15057cdc7a8e4dc030f5f2d31f881398ae4dc753e094",
     "results/finite.json": "f7070f629b1a60282d92d6dafd6c507a7e80731de055a7a5bc43ab8cc1d6dfe8",
@@ -151,7 +158,7 @@
     "review/recount.json": "eb6c1abf55b795cbdceced8435a12f622210fd779367b222efed69856316cbe9",
     "review/resampling.json": "90cd0a4c3074b322085bdff1fdf70acd45dc37e7c0a8fdccd23753658902aa1f"
   },
-  "markdown_sha256": "a238d25aa5926145befa13aefad5ca7cb5513a67213349165fdce60ca8101d16",
+  "markdown_sha256": "2ff8f534c23b8f7fafaa0665ae232f9e7e4d2edeb60d8e83dd6b81014e50ceca",
   "pages": {
     "caller-selection": {
       "label": "S51",
@@ -202,7 +209,7 @@
     },
     "contents-last": {
       "label": "S3",
-      "record_sha256": "8452291b1b20feb3a07288518bab14bba6b54f2714b477cd0ff1846d3400c81e",
+      "record_sha256": "f7208a3dc6f54c10a230f78f9de725c724d0e26caf206306a708a40bc747c426",
       "section": "Contents  /  3 of 3",
       "sources": [],
       "tables": [],
@@ -440,6 +447,79 @@
         }
       ],
       "title": "Which results informed development?"
+    },
+    "earlier-contrast": {
+      "label": "S65",
+      "record_sha256": "b9fab31e1e6cae0a3feec03776c5f5a52ddef02665c4622f0de1afd304906a88",
+      "section": "Earlier studies",
+      "sources": [
+        "analysis/cues.md",
+        "checks/extract_cues.py",
+        "checks/cues.py",
+        "results/cues.json",
+        "reference/MODELS.md"
+      ],
+      "tables": [
+        {
+          "columns": [
+            "Panel",
+            "Profile",
+            "Choices",
+            "Ties",
+            "Keep",
+            "Switch"
+          ],
+          "rows": 4,
+          "title": "Explicit requests in the earlier panels"
+        },
+        {
+          "columns": [
+            "Panel",
+            "Profile",
+            "Rates",
+            "N",
+            "Gained",
+            "Lost",
+            "Omit, pairs",
+            "Omit, all"
+          ],
+          "rows": 6,
+          "title": "From the log to the two probabilities"
+        }
+      ],
+      "title": "Does the comparison hold across projects?"
+    },
+    "earlier-cues": {
+      "label": "S64",
+      "record_sha256": "5a93004cfba5d59b35fb7e460f806cdca46a61d389e3b79eb21a9ace61fcbefb",
+      "section": "Earlier studies",
+      "sources": [
+        "analysis/cues.md",
+        "reference/cues.jsonl.gz",
+        "analysis/cues.py",
+        "results/cues.csv",
+        "results/cues.json",
+        "checks/cues.py"
+      ],
+      "tables": [
+        {
+          "columns": [
+            "Panel",
+            "Model",
+            "Cards",
+            "Form",
+            "N",
+            "Deck",
+            "Rev.",
+            "Output",
+            "Const.",
+            "All 4"
+          ],
+          "rows": 16,
+          "title": "Two ways to change the optimal answer"
+        }
+      ],
+      "title": "What if the prompt gives the probabilities?"
     },
     "example": {
       "label": "S12",
@@ -1166,7 +1246,7 @@
       "title": "Model files, settings and token counts"
     },
     "new-model": {
-      "label": "S67",
+      "label": "S69",
       "record_sha256": "3d78c005e9fc2cd0131553fc7ac94b5e2cfc368f44cdd96a34d51ea15ee19a77",
       "section": "Reproduction",
       "sources": [
@@ -1299,7 +1379,7 @@
       "title": "Which literal responses count?"
     },
     "paths": {
-      "label": "S65",
+      "label": "S67",
       "record_sha256": "972c222f2cc6a7f4fd3add83dc98089025fa76deac1d23b5c3b6f75cbc04a1f9",
       "section": "Reproduction",
       "sources": [
@@ -1464,7 +1544,7 @@
       "title": "Twelve callers and their observations"
     },
     "rebuild": {
-      "label": "S64",
+      "label": "S66",
       "record_sha256": "cf0247cd80327d8c0b99fc761753078f378c60009bebe9ba450c06b0e2bd5ce9",
       "section": "Reproduction",
       "sources": [
@@ -1870,7 +1950,7 @@
       "title": "What the tool can verify from source"
     },
     "sources": {
-      "label": "S66",
+      "label": "S68",
       "record_sha256": "07b0a1875ccd0cf7923319eaa5c0e206e41ae33609f206be8940a3bbb95b121d",
       "section": "Reproduction",
       "sources": [
@@ -2278,6 +2358,8 @@
     "migration-assigned",
     "precedent",
     "earlier",
+    "earlier-cues",
+    "earlier-contrast",
     "rebuild",
     "paths",
     "sources",
