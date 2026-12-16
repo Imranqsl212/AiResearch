@@ -41,3 +41,9 @@ python -B -m paper.astra_next.release.pack --preview "$work/interim" --verify
 ~~~
 
 Use the document environment. These outputs remain outside both release directories. A passing preview does not establish completeness of the final packages.
+
+## Reader walkthrough
+
+A fresh-context internal reader worked from an interim anonymous archive. A separate sum from the transfer ledger matched 66 cells of Table 6. We then distinguished that arithmetic from rebuilding grades and clarified the difference between the 25 required schedules and the 27 including modules.
+
+We exercised the [Python lab instructions](../lab_edit/README.md) with an always-keep rule on 96 and 2,160 requests. A fresh 96-request control changed the two Jinja functions to assign the intermediate float to a variable named `f`. Reference-only scoring stopped as intended. The protection against collecting inside the evaluation environment also stopped a nested test. With independent directories the evaluator ran 126 new file and input pairs and two project checks. CPython 3.11.18 reproduced the resulting scores from the saved CPython 3.14.7 evaluation. This test used no model.

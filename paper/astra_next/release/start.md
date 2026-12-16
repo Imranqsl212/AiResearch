@@ -16,13 +16,15 @@ Extract the ZIP into an empty directory. Open the [Pydantic order](paper/astra_n
 
 ## Verify Table 6
 
-From the directory containing SHA256SUMS in a complete edition, run the [independent reader](paper/astra_next/table_check/README.md) with Python 3.11 or newer. No service account, network, packages or model are required.
+This ZIP contains both sealed transfer profiles and the recorded executions for Table 6. From the directory containing SHA256SUMS, run the [independent reader](paper/astra_next/table_check/README.md) with Python 3.11 or newer and writable temporary space outside the review copy. No account, network, extra packages or model are needed.
 
 ~~~sh
 python3 -I -B -S paper/astra_next/table_check/verify.py
 ~~~
 
 Look for six rows. The **Told R** column gives 22 and 9 for One and two zeros for Edit. Pair also shows the alternative file. The reader reconstructs all 4,320 assignments from the responses and recorded execution observations. It compares the article index, anonymous Markdown and LaTeX and never runs a submitted program.
+
+Told R counts 40 actual change orders per model and interface. Preservation uses probability mass. For Qwen3 Edit the guarded Raw and Masked estimates are 676/1,000 and 145/200 in tenths of expected working starts, a difference of −4.9 percentage points. The [24 held-out calls](paper/astra_next/independent/README.md) per function cover the same ten projects. Two-person review is pending.
 
 The explicit orders are diagnostic. The primary exploratory test asked if visible history protected working Python code relative to hidden history. It failed the joint criterion. Trace [how targets are weighted](paper/astra_next/supplement/notes.md#s-mass), [the primary comparison](paper/astra_next/supplement/notes.md#s-primary-pilot), [the limit from repeated replies](paper/astra_next/supplement/notes.md#s-reply-limit) and [the main claim](paper/astra_next/claims/README.md#main_edit).
 
@@ -34,11 +36,11 @@ python3 -B -S -m paper.astra_next.replay@flag
 
 @verification
 
-For controls and document composition use --quick. For design certificates use --design. To exercise regression tests use --tests. Extra historical replay and simulation are available in a complete copy with --full. Write new results outside this directory. An external trusted digest is needed to detect wholesale replacement. Local records cannot authenticate a model provider or establish an independent registration date.
+The --quick check covers controls and document composition. Use the independent command above to rebuild Table 6 from responses. For design certificates use --design. To exercise regression tests use --tests. Extra historical replay and simulation are available in a complete copy with --full. Write new results outside this directory. An external trusted digest is needed to detect wholesale replacement. Local records cannot authenticate a model provider or establish an independent registration date.
 
 ## Trace a claim
 
-The [full collection index](paper/astra_next/disposition/series.md) explains which results require both profiles to close. The [trace calculator](paper/astra_next/observability/README.md) covers executions that leave the program unidentified. The [tag experiment](paper/astra_next/identity/README.md) alters only one character in each matched pair.
+The [full collection index](paper/astra_next/disposition/series.md) lists 49 scheduled rosters and explains which results require both profiles to close. The [trace calculator](paper/astra_next/observability/README.md) covers executions that leave the program unidentified. The [tag experiment](paper/astra_next/identity/README.md) alters only one character in each matched pair.
 
 Use the [research guide](paper/astra_next/README.md) to choose an experiment or run a new model. Search the [claim register](paper/astra_next/claims/index.html) for denominators, limits, commands and exact data keys.
 

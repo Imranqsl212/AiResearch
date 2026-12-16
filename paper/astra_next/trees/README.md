@@ -33,15 +33,17 @@ python3 -B -S -m paper.astra_next.trees.check
 For a fresh execution on macOS arm64 with CPython 3.11.18, the commands below download upstream archives and hash-pinned wheels into a new local directory. No model is involved. Use a local drive and trust only reviewed, pinned source revisions. The larger archives and third-party dependencies stay outside the release.
 
 ~~~sh
-work=$(mktemp -d)
-python3.11 -m venv "$work/verify-env"
+ENVIRONMENT="$(mktemp -d)"
+python3.11 -m venv "$ENVIRONMENT/verify-env"
 t=paper/astra_next/trees
-"$work/verify-env/bin/python" -m pip install --only-binary=:all: --require-hashes -r "$t/requirements-macos-arm64.txt"
-"$work/verify-env/bin/python" -m pip install --only-binary=:all: --require-hashes --no-deps -r "$t/pydantic-2.5.3.txt" --target "$work/core-2.14.6"
-"$work/verify-env/bin/python" -m pip install --only-binary=:all: --require-hashes --no-deps -r "$t/pydantic-2.6.4.txt" --target "$work/core-2.16.3"
-python3 -I -B "$t/acquire.py" "$work/archives" --download
-python3 -B -S -m paper.astra_next.trees.suite "$work" --check
+"$ENVIRONMENT/verify-env/bin/python" -m pip install --only-binary=:all: --require-hashes -r "$t/requirements-macos-arm64.txt"
+"$ENVIRONMENT/verify-env/bin/python" -m pip install --only-binary=:all: --require-hashes --no-deps -r "$t/pydantic-2.5.3.txt" --target "$ENVIRONMENT/core-2.14.6"
+"$ENVIRONMENT/verify-env/bin/python" -m pip install --only-binary=:all: --require-hashes --no-deps -r "$t/pydantic-2.6.4.txt" --target "$ENVIRONMENT/core-2.16.3"
+python3 -I -B "$t/acquire.py" "$ENVIRONMENT/archives" --download
+python3 -B -S -m paper.astra_next.trees.suite "$ENVIRONMENT" --check
 ~~~
+
+Keep `ENVIRONMENT` for evaluation. It points to the directory containing the interpreter and archives. The [model collector](../lab_edit/README.md) uses a separate directory stored in `work`.
 
 The [tree manifest](tree_index.json) authenticates regular files by a sorted digest of content hashes and relative paths. The acquisition code does not extract symlinks, execute build systems or run setup files. The driver checks exact parent module and function bytes. It splices only a public function with the original call shape. The [suite selectors](suite.py) include direct functions, caller tests and neighboring tests. For colour and boltons the examples are from the original function docstrings, even if a submission removes or changes them. Pydantic utility tests run without the project conftest. Plugin discovery, cache writing and assertion rewriting are disabled. The Python profiler records whether a node enters the named function in the expected file.
 

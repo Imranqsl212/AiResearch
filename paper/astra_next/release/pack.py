@@ -161,6 +161,20 @@ def sealed_members(files):
     return len(batches)
 
 
+def coverage_note(files, n_closed):
+    folders = [PurePosixPath(name).relative_to(FOLDER) for name in files
+               if name.startswith(FOLDER+"/") and name.endswith("/seal.json")]
+    original = [p for p in folders if p.parts[0]=="runs"]
+    n_core = sum(not p.parent.name.startswith("modules_") for p in original)
+    n_extra = n_closed-len(original)
+    n_modules = len(original)-n_core
+    check(0<=n_core<=25 and 0<=n_modules<=2 and 0<=n_extra<=22,"unexpected roster scope")
+    return (f"The [49 scheduled rosters](paper/astra_next/disposition/series.md) include 25 required "
+            f"rosters and two module studies in the [initial 27](paper/astra_next/usage/plans.md). "
+            f"This copy contains {n_closed} sealed rosters ({n_core}/25 required, {n_modules}/2 modules "
+            f"and {n_extra}/22 additional). A missing journal by itself does not establish zero dispatches.")
+
+
 def study(label,preview):
     blind = label=='anonymous'
     included = previous(label)
@@ -191,10 +205,11 @@ def study(label,preview):
     if not blind:
         included["CITATION.cff"] = (BASE/"CITATION.cff").read_bytes()
     n_closed = sealed_members(included)
-    notice = (f"**Development copy.** Contains the locked schedules and {n_closed} completed rosters. "
+    notice = ("**Development copy.** "
               "Active collection logs are excluded. The final disposition remains open." if preview else
               "**Local review edition.** The supplementary methods and results are in the "
               "[supplement](paper/astra_next/output/pdf/supplement.pdf).")
+    notice += " "+coverage_note(included,n_closed)
     verification = ("This development check tests the controls and table sources. The complete-results "
                     "command requires closed experiments." if preview else
                     "This checks every file and replays the measurements from the archived responses. "

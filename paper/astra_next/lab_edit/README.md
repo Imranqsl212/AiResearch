@@ -55,6 +55,11 @@ def predict(prompt, schema, options):
 collect(folder, "hold-control-v1", predict)
 PY
 python3 -I -B -S "$work/other/adapter.py" verify "$work/other"
+~~~
+
+Choose a scoring path after verification. The scripted control above returns only known implementations. Score it offline with the next command. If a predictor supplies any new functions, go to [isolated grading or saved grades](#when-the-submission-is-a-new-function). The default scorer stops on unseen source, even when that source is correct.
+
+~~~sh
 python3 -B -S -m paper.astra_next.lab_edit score "$work/other" > "$work/report.json"
 ~~~
 
@@ -66,7 +71,7 @@ For an interrupted run, first confirm the process has ended. Preserve the entire
 
 ### When the submission is a new function
 
-Normal scoring uses only known reference outcomes or saved checks. It refuses to assign a fabricated grade to novel source. Collect in an environment separate from evaluation. After reviewing the inputs and preparing the [pinned macOS evaluation environment](../trees/README.md), set ENVIRONMENT to its absolute path. Use a new private destination for the checks.
+Keep the original export and sealed collection at `$work/other`. If the corresponding saved checks are already at `$work/private`, run just the second command below. For new evaluations first prepare the [pinned macOS environment](../trees/README.md#replay-and-acquisition). Its setup sets `ENVIRONMENT` to a separate directory. Neither the environment nor the checks may contain the collection or be inside it. The two `mktemp` commands here and in the setup keep these locations separate. Use a previously unused destination for the new grades. Run both commands from the review or checkout root.
 
 ~~~sh
 python3 -B -S -m paper.astra_next.lab_edit evaluate "$work/other" "$work/private" --execute-in "$ENVIRONMENT"

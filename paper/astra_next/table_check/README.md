@@ -1,6 +1,6 @@
 # Verify the ten-project Python table from sealed responses
 
-From the root of a complete extracted review copy or checkout, run the following with Python 3.11 or later. The [checker](verify.py) needs the standard library and writable temporary space. It uses no Git checkout, project installation, model, network service or TeX installation.
+Run this from the extracted copy or checkout root with Python 3.11 or later. Both transfer profiles and the execution records suffice. Later experiments can still be open. The [checker](verify.py) needs the standard library and writable temporary space. It uses no Git checkout, project installation, model, network service or TeX installation.
 
 ~~~sh
 python3 -I -B -S paper/astra_next/table_check/verify.py

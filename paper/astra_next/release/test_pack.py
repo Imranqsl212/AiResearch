@@ -3,7 +3,7 @@ from gzip import compress
 import json
 import unittest
 from ..record import dump,digest,obj_hash
-from .pack import FOLDER,sealed_members
+from .pack import FOLDER,coverage_note,sealed_members
 
 
 def example(path="runs/demo"):
@@ -21,6 +21,13 @@ class RosterFiles(unittest.TestCase):
     def test_lanes(self):
         self.assertEqual(sealed_members(example()|example("other/rosters/demo")),2)
         self.assertEqual(sealed_members(example("lab_edit/fixture")),0)
+
+    def test_scope(self):
+        rows = example() | example("runs/modules_t") | example("reissue/rosters/demo")
+        note = coverage_note(rows,3)
+        self.assertIn("1/25 required, 1/2 modules and 1/22 additional",note)
+        with self.assertRaisesRegex(ValueError,"scope"):
+            coverage_note(rows,1)
 
     def test_each_dependency(self):
         archive = example()

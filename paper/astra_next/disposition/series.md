@@ -36,7 +36,7 @@ The initial program has 37 rosters. The largest possible total across the indepe
 
 | Series | Rosters | Assigned | Token ceiling | Earliest prerequisite for a conditional launch |
 |---|---:|---:|---:|---|
-| Core, through crossover | 25 | 30,736 | 3,044,864 | See the [25 plans](../usage/plans.md) |
+| Core, through crossover | 25 | 30,736 | 3,044,864 | [First 25 of 27](../usage/plans.md), excluding module scope |
 | [Module scope](../module_scope/README.md) | 2 | 212 | 195,648 | Core sealed |
 | [Private challenge](../reissue/PROTOCOL.md) | 2 | 130 | 4,160 | See [ordering](README.md) |
 | [Bridge](../bridge/README.md) | 2 | 3,648 | 116,736 | All original 27 sealed |

@@ -1,6 +1,6 @@
 # Which conditional studies ran?
 
-This page covers the original 31 rosters. See [all scheduled collections](series.md) for the three later additions and the final verification command.
+This page covers the original 31 rosters. See [all scheduled collections](series.md) for the other 18 rosters and the final verification command.
 
 Use this check once the 25 required waves have all sealed. It never sends a request, executes a candidate or changes a roster. It verifies the archived records and saved accounting. The full replay checks the scoring of each completed study separately.
 
