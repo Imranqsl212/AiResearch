@@ -29,7 +29,7 @@ Each input and direction gives two possible contracts. Across the {{new_contract
 * **Both files work.** The reference settings and the files all give the same result.
 * **Only the file matters.** The reference settings agree. Just one file matches, regardless of the client's preference.
 * **Only the setting matters.** The files agree. Both match one setting and neither matches the other. Even a perfect answer cannot eliminate this loss.
-* **Both matter.** The settings give different results and the files reproduce them one each. Here mismatch drops from {{new_group_fixed}}% to {{new_group_signal}}%. This group accounts for the entire gain.
+* **Both matter.** The settings give different results and the files reproduce them one each. Here mismatch drops from {{new_group_fixed}}% to {{new_group_signal}}%. The overall gain is this difference multiplied by {{new_quarter}}/{{new_tests}}. The calls establish which comparisons qualify. The assumed sampling law sets the reduction in this group.
 
 The benefit depends on the client mix ([[sup:migration-reliability]]). In the last group the fixed rule keeps the file. If only {{other_prior}}% of clients want reference behavior under the alternative literal, the fixed rule misses {{other_prior}}% there and the informed rule still misses {{new_group_signal}}%. Overall mismatch then rises by {{rare_harm}} points. Conversely, if all clients require the reference default, a fixed rule that knows this can match the best informed rule.
 

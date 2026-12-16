@@ -12,7 +12,7 @@ We study an assistant that chooses a default and a tool that applies it. At each
 
 @figure decision
 
-With letter replies Qwen3 4B followed all four orders at {{q_pass}} of {{n}} installations. It never chose the more likely request on all four inference prompts at an installation. A single error defeats this strict criterion. The paired answers reveal why a change of scoring alone would be insufficient. In {{h_equal}} of {{pairs}} pairs Qwen3 gave identical replies when the optimal choice changed. A tool given only that reply and the common context cannot recover both choices.
+With letter replies Qwen3 4B followed all four orders at {{q_pass}} of {{n}} installations. It never chose the more likely request on all four inference prompts at an installation. One error defeats this strict criterion. Across {{pairs}} pairs, Qwen3 reversed correctly {{h_both}} times and incorrectly {{h_wrong}} times. In the remaining {{h_equal}} pairs it gave identical replies when the optimal choice changed. A tool given only that reply and the common context cannot recover both choices.
 
 Neither task requires code comprehension. We therefore test the files separately. We compare the selected edits with caller observations on both releases, then ask whether the source of an observation can help select a file for other inputs. The first contrast is retrospective. We fixed the additional inputs and file choices before executing those tests.
 
