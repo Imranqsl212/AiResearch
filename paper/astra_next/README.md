@@ -104,7 +104,7 @@ The [decision derivations](decision/README.md) specify priors, asymmetric costs,
 | Do the same change orders help more when informed? | [Matched demand](fee_value/README.md), [independent clients](shadow_audit/README.md), [guaranteed savings](fee_audit/README.md) |
 | Does the selector respond to the offer? | [Four-offer consistency](coherence/PROTOCOL.md), [independent proof](coherence_audit/README.md), [action order protocol](menu_order/PROTOCOL.md) |
 | What can a passing JavaScript change still break? | [Other library options](js_evidence/README.md), [extra examples](js_compat/README.md), [independent replay](ninth_check/README.md), [two-reader kit](js_review/README.md), [related work](related/compatibility.md) |
-| How far do the cases travel? | [Python releases](upstream/README.md), [complete modules](module_scope/README.md), [four migration pairs](migrations/PROTOCOL.md), [independent migration examples](compat_checks/README.md), [JavaScript edits](js_transfer/README.md), [Go and Java adapters](cases/go_java/README.md) |
+| How far do the cases travel? | [Python releases](upstream/README.md), [locating and editing complete modules](module_scope/RESULTS.md), [four migration pairs](migrations/PROTOCOL.md), [independent migration examples](compat_checks/README.md), [JavaScript edits](js_transfer/README.md), [Go and Java adapters](cases/go_java/README.md) |
 
 These links include protocols, theoretical work and controls. The existence of a plan alone does not establish any outcome. The [base inventory](usage/plans.md), [additional assignments](disposition/README.md) and [migration accounting](migration_usage/README.md) distinguish prespecified calls and conditional work. Only verified receipts enter measurement claims.
 

@@ -1,0 +1,234 @@
+{
+  "as_of_utc": "2026-12-16T05:49:12.749246+00:00",
+  "combined": {
+    "assigned": 34726,
+    "client_us": 70377370664,
+    "input_tokens": 13105064,
+    "max_output_tokens": 3361408,
+    "missing": 3648,
+    "no_record": 3648,
+    "output_tokens": 721400,
+    "received": 31078,
+    "unresolved": 0
+  },
+  "combined_by_profile": {
+    "g": {
+      "assigned": 15110,
+      "client_us": 30049052156,
+      "input_tokens": 6049935,
+      "max_output_tokens": 1597344,
+      "missing": 1824,
+      "no_record": 1824,
+      "output_tokens": 325159,
+      "received": 13286,
+      "unresolved": 0
+    },
+    "q": {
+      "assigned": 4576,
+      "client_us": 1909974561,
+      "input_tokens": 1263828,
+      "max_output_tokens": 180224,
+      "missing": 0,
+      "no_record": 0,
+      "output_tokens": 33838,
+      "received": 4576,
+      "unresolved": 0
+    },
+    "t": {
+      "assigned": 15040,
+      "client_us": 38418343947,
+      "input_tokens": 5791301,
+      "max_output_tokens": 1583840,
+      "missing": 1824,
+      "no_record": 1824,
+      "output_tokens": 362403,
+      "received": 13216,
+      "unresolved": 0
+    }
+  },
+  "core": {
+    "assigned": 30736,
+    "client_us": 67078591768,
+    "input_tokens": 12788634,
+    "max_output_tokens": 3044864,
+    "missing": 0,
+    "no_record": 0,
+    "output_tokens": 685449,
+    "received": 30736,
+    "unresolved": 0
+  },
+  "optional": {
+    "bridge": {
+      "profiles": {
+        "bridge_g": {
+          "assigned": 1824,
+          "client_us": 0,
+          "events_sha256": null,
+          "first_start": null,
+          "freeze_sha256": "6f2865ca1e1bf6662bbad0f6445b80dc1e0f36e803cb2c21e39baa72ec7e291c",
+          "frozen_utc": "2026-12-15T13:10:23.839460+00:00",
+          "input_tokens": 0,
+          "last_record": null,
+          "max_output_tokens": 58368,
+          "missing": 1824,
+          "no_record": 1824,
+          "output_tokens": 0,
+          "received": 0,
+          "status": "absent",
+          "unresolved": 0,
+          "unresolved_event": null
+        },
+        "bridge_t": {
+          "assigned": 1824,
+          "client_us": 0,
+          "events_sha256": null,
+          "first_start": null,
+          "freeze_sha256": "9438600f8121001ab58d3ff0788b51e0d85bb25bc3f1e264b7b6cb37aa1b941b",
+          "frozen_utc": "2026-12-15T13:10:24.097780+00:00",
+          "input_tokens": 0,
+          "last_record": null,
+          "max_output_tokens": 58368,
+          "missing": 1824,
+          "no_record": 1824,
+          "output_tokens": 0,
+          "received": 0,
+          "status": "absent",
+          "unresolved": 0,
+          "unresolved_event": null
+        }
+      },
+      "reason": "predecessor too late",
+      "status": "absent",
+      "totals": {
+        "assigned": 3648,
+        "client_us": 0,
+        "input_tokens": 0,
+        "max_output_tokens": 116736,
+        "missing": 3648,
+        "no_record": 3648,
+        "output_tokens": 0,
+        "received": 0,
+        "unresolved": 0
+      }
+    },
+    "modules": {
+      "profiles": {
+        "modules_g": {
+          "assigned": 106,
+          "client_us": 210856595,
+          "events_sha256": "06fc50582e33b0bfc9487ec699465678dc4f36855183e70b9ebfc4ca9a3769ee",
+          "first_start": "2026-12-16T04:56:00.736389+00:00",
+          "freeze_sha256": "d3d90f236aa80483afb188d76e37281f2c9bd8b5f1aadac270dc4e692b147b5e",
+          "frozen_utc": "2026-12-15T12:02:47.236879+00:00",
+          "input_tokens": 134593,
+          "last_record": "2026-12-16T05:48:22.159042+00:00",
+          "max_output_tokens": 97824,
+          "missing": 0,
+          "no_record": 0,
+          "output_tokens": 388,
+          "received": 106,
+          "status": "sealed",
+          "unresolved": 0,
+          "unresolved_event": null
+        },
+        "modules_t": {
+          "assigned": 106,
+          "client_us": 2915885309,
+          "events_sha256": "75bdb52fd9372330460155e4355e642b7733328c5d99ed8cfc0c28ef769bfc73",
+          "first_start": "2026-12-16T04:57:01.883278+00:00",
+          "freeze_sha256": "55a38e5bfe01e3ba29624839b9a2f33950947c68d02874583ee61d7ec61b1460",
+          "frozen_utc": "2026-12-15T12:02:47.142477+00:00",
+          "input_tokens": 133235,
+          "last_record": "2026-12-16T05:47:24.518791+00:00",
+          "max_output_tokens": 97824,
+          "missing": 0,
+          "no_record": 0,
+          "output_tokens": 34263,
+          "received": 106,
+          "status": "sealed",
+          "unresolved": 0,
+          "unresolved_event": null
+        }
+      },
+      "reason": "both seals verified",
+      "status": "complete",
+      "totals": {
+        "assigned": 212,
+        "client_us": 3126741904,
+        "input_tokens": 267828,
+        "max_output_tokens": 195648,
+        "missing": 0,
+        "no_record": 0,
+        "output_tokens": 34651,
+        "received": 212,
+        "unresolved": 0
+      }
+    },
+    "reissue": {
+      "profiles": {
+        "reissue_g": {
+          "assigned": 76,
+          "client_us": 90412501,
+          "events_sha256": "0e79c50d9b3a40b7dc8f6af409b1d60274f2c85476fc214b20005dd24010be2d",
+          "first_start": "2026-12-15T21:32:21.859027+00:00",
+          "freeze_sha256": "81b3ded243af8205e0eda1e96e9f93706f4039c9b02e1e01a0977b8e9d9d50d7",
+          "frozen_utc": "2026-12-15T14:02:13.471541+00:00",
+          "input_tokens": 29108,
+          "last_record": "2026-12-15T21:35:13.590933+00:00",
+          "max_output_tokens": 2432,
+          "missing": 0,
+          "no_record": 0,
+          "output_tokens": 760,
+          "received": 76,
+          "status": "sealed",
+          "unresolved": 0,
+          "unresolved_event": null
+        },
+        "reissue_t": {
+          "assigned": 54,
+          "client_us": 81624491,
+          "events_sha256": "3f13e7e43ed1771d816a46f17d8a066be00b1aba1ba5e56197d1c3d00742241e",
+          "first_start": "2026-12-15T21:32:00.151904+00:00",
+          "freeze_sha256": "65c813eb91855cfebbced5ac48e87b2e0bda731d961c509a05b9b577a9497571",
+          "frozen_utc": "2026-12-15T14:02:13.471541+00:00",
+          "input_tokens": 19494,
+          "last_record": "2026-12-15T21:34:45.764480+00:00",
+          "max_output_tokens": 1728,
+          "missing": 0,
+          "no_record": 0,
+          "output_tokens": 540,
+          "received": 54,
+          "status": "sealed",
+          "unresolved": 0,
+          "unresolved_event": null
+        }
+      },
+      "reason": "both seals verified",
+      "status": "complete",
+      "totals": {
+        "assigned": 130,
+        "client_us": 172036992,
+        "input_tokens": 48602,
+        "max_output_tokens": 4160,
+        "missing": 0,
+        "no_record": 0,
+        "output_tokens": 1300,
+        "received": 130,
+        "unresolved": 0
+      }
+    }
+  },
+  "original": {
+    "assigned": 30948,
+    "client_us": 70205333672,
+    "input_tokens": 13056462,
+    "max_output_tokens": 3240512,
+    "missing": 0,
+    "no_record": 0,
+    "output_tokens": 720100,
+    "received": 30948,
+    "unresolved": 0
+  },
+  "sealed_rosters": 29,
+  "usage": "complete"
+}
