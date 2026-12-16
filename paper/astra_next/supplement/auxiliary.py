@@ -295,4 +295,34 @@ def auxiliary():
     d = read("authority/results.json")
     priors = read("priors/results.json")
     return [roles(d),tiles(d),forecasts(),calibration(),orientation(),prices(),
-            parameters(),reversals(priors),risks(priors)]
+            parameters(),reversals(priors),risks(priors),hidden_byte()]
+
+
+def hidden_byte():
+    p = Sheet("hidden-byte","other","What survives in the answer?",
+              "If a client changes one price, a downstream service may need to make a different decision. Could it recover the missing price from the reply? Here even a lookup fitted to all the answers has little to work with.",
+              ["parameter_value/README.md","parameter_value/results.json","parameter_value/study.py",
+               "parameter_check/check.py","related/handoff.md"])
+    p.p("This post hoc analysis fits a different decision rule to each of 240 pairs per profile. Give the service the common prompt and both possible settings. Hide which setting applies, the order and other metadata. Compare no signal, the answer letter, the full text or the changed character. Only a difference in the signal allows two correct decisions.")
+    p.p("Let a and b be the absolute gaps in expected costs between the two actions in settings zero and one. The preferred action always changes. Weight setting one by t. With the same signal, choosing the first setting's optimum twice incurs excess tb. Choosing the other twice incurs (1−t)a. The smaller amount is the most that learning the setting can save.")
+    p.eq("Value per pair = min((1−t)a, tb)")
+    p.p("Different signals recover that entire amount by lookup. Identical signals recover zero. Divide the sum over distinguishable pairs by the total value across all pairs. Use t = .5 for the main calculation. For the range, vary t together across all pairs between zero and one.")
+    rows = []
+    data = read("parameter_value/results.json")
+    for k, model in MODEL.items():
+        for s,label in (("none","None"),("letter","Letter"),("response","Full text"),("byte","Setting")):
+            z = data["equal"][k]["pooled"]["regimes"][s]
+            m = data["mixture"][k]["pooled"].get(s)
+            if m:
+                share = f'{float(F(m["half"])):.2%}'
+                spread = "–".join(f'{100*float(F(m[t])):.2f}' for t in ("minimum","maximum"))+"%"
+            else:
+                share = spread = "0%" if s=="none" else "100%"
+            rows.append([model,label,z["distinct_pairs"],z["max_optimal"],
+                         f'{float(F(z["sum_loss"])/480):.6f}',share,spread])
+    p.table("Pairs separated, best count, mean cost and fraction of value recovered",
+            ["Profile","Signal","Pairs /240","Best /480","Cost","Share","Range"],
+            rows, left=2, groups=[5], compact=True)
+    p.p("The ratio of sums is monotone or constant between consecutive knots t = a/(a+b). On the outer intervals all terms share one factor. The extrema occur at knots. Even allowing different weights and proportions for the six contrasts, the ratio cannot exceed the largest within a contrast, here 10%. This requires equal weights within each contrast.")
+    p.call("Six more pairs separate for Qwen3 because the JSON spacing differs. A fitted rule can use even an incidental change. It may never recur. A service that sees the original setting can bypass this restriction.")
+    return p

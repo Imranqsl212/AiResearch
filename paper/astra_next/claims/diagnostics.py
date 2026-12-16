@@ -98,3 +98,25 @@ def diagnostics(r):
         masks(r,k,model)
         forecasts(r,k,model)
         priors(r,k,model)
+        receiver(r,k,model)
+
+
+def receiver(r, k, model):
+    base = "parameter_value/results.json#/"
+    raw = base+"equal/"+k
+    study = r.get(raw)["pooled"]
+    bounds = base+"mixture/"+k
+    mix = r.get(bounds)
+    m = study["regimes"]
+    cells = mix["pooled"]
+    check(study["rows"]==480 and study["pairs"]==240 and study["rename"]["AA"]==0,
+          "parameter sample")
+    check(max(F(z[s]["maximum"]) for z in mix["families"].values()
+              for s in ("response","letter"))==F(1,10),"family mixture")
+    r.add("parameter_"+k,
+          f'A lookup fitted to the {model} answer letters could produce at most {m["letter"]["max_optimal"]} optimal choices. '
+          f'With full replies it could produce {m["response"]["max_optimal"]}, retaining {float(F(cells["response"]["half"])):.2%} of the value of the missing setting.',
+          "One changed character per comparison, both labelings",study["rows"],"decisions",
+          RUN+"parameter_value",[raw,bounds],
+          "Post hoc. Equal weights on both settings in each of 240 pairs. The recipient knows the common text, pair and two candidate settings. It has no side information about the one sent. Value is the reduction in expected loss relative to observing neither the character nor the reply.",
+          kind="derived limit")

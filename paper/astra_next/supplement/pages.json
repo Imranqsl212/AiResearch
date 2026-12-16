@@ -51,14 +51,14 @@
           [
             "authority",
             80,
-            88,
+            89,
             "Additional diagnostics",
             "Roles, forecasts and prior beliefs"
           ],
           [
             "independent-owners",
-            89,
             90,
+            91,
             "Reproduction",
             "Replay, budgets and open issues"
           ]
@@ -10845,6 +10845,139 @@
     "page": 88
   },
   {
+    "id": "hidden-byte",
+    "group": "other",
+    "label": "Additional diagnostics",
+    "title": "What survives in the answer?",
+    "lead": "If a client changes one price, a downstream service may need to make a different decision. Could it recover the missing price from the reply? Here even a lookup fitted to all the answers has little to work with.",
+    "blocks": [
+      {
+        "kind": "paragraph",
+        "text": "This post hoc analysis fits a different decision rule to each of 240 pairs per profile. Give the service the common prompt and both possible settings. Hide which setting applies, the order and other metadata. Compare no signal, the answer letter, the full text or the changed character. Only a difference in the signal allows two correct decisions."
+      },
+      {
+        "kind": "paragraph",
+        "text": "Let a and b be the absolute gaps in expected costs between the two actions in settings zero and one. The preferred action always changes. Weight setting one by t. With the same signal, choosing the first setting's optimum twice incurs excess tb. Choosing the other twice incurs (1−t)a. The smaller amount is the most that learning the setting can save."
+      },
+      {
+        "kind": "identity",
+        "text": "Value per pair = min((1−t)a, tb)"
+      },
+      {
+        "kind": "paragraph",
+        "text": "Different signals recover that entire amount by lookup. Identical signals recover zero. Divide the sum over distinguishable pairs by the total value across all pairs. Use t = .5 for the main calculation. For the range, vary t together across all pairs between zero and one."
+      },
+      {
+        "kind": "table",
+        "title": "Pairs separated, best count, mean cost and fraction of value recovered",
+        "data": [
+          [
+            "Profile",
+            "Signal",
+            "Pairs /240",
+            "Best /480",
+            "Cost",
+            "Share",
+            "Range"
+          ],
+          [
+            "Qwen3",
+            "None",
+            "0",
+            "240",
+            "0.561187",
+            "0%",
+            "0%"
+          ],
+          [
+            "Qwen3",
+            "Letter",
+            "3",
+            "243",
+            "0.559626",
+            "1.27%",
+            "0.75–1.58%"
+          ],
+          [
+            "Qwen3",
+            "Full text",
+            "9",
+            "249",
+            "0.556709",
+            "3.65%",
+            "2.14–4.31%"
+          ],
+          [
+            "Qwen3",
+            "Setting",
+            "240",
+            "480",
+            "0.438526",
+            "100%",
+            "100%"
+          ],
+          [
+            "Granite",
+            "None",
+            "0",
+            "240",
+            "0.561187",
+            "0%",
+            "0%"
+          ],
+          [
+            "Granite",
+            "Letter",
+            "12",
+            "252",
+            "0.555455",
+            "4.67%",
+            "3.54–5.05%"
+          ],
+          [
+            "Granite",
+            "Full text",
+            "12",
+            "252",
+            "0.555455",
+            "4.67%",
+            "3.54–5.05%"
+          ],
+          [
+            "Granite",
+            "Setting",
+            "240",
+            "480",
+            "0.438526",
+            "100%",
+            "100%"
+          ]
+        ],
+        "left": 2,
+        "groups": [
+          5
+        ],
+        "compact": true
+      },
+      {
+        "kind": "paragraph",
+        "text": "The ratio of sums is monotone or constant between consecutive knots t = a/(a+b). On the outer intervals all terms share one factor. The extrema occur at knots. Even allowing different weights and proportions for the six contrasts, the ratio cannot exceed the largest within a contrast, here 10%. This requires equal weights within each contrast."
+      },
+      {
+        "kind": "takeaway",
+        "text": "Six more pairs separate for Qwen3 because the JSON spacing differs. A fitted rule can use even an incidental change. It may never recur. A service that sees the original setting can bypass this restriction."
+      }
+    ],
+    "sources": [
+      "parameter_value/README.md",
+      "parameter_value/results.json",
+      "parameter_value/study.py",
+      "parameter_check/check.py",
+      "related/handoff.md"
+    ],
+    "page": 89
+  },
+  {
     "id": "independent-owners",
     "group": "audit",
     "label": "Reproduction",
@@ -10951,7 +11084,7 @@
       "power_limits/controls.py",
       "power_limits/bounds.json"
     ],
-    "page": 89
+    "page": 90
   },
   {
     "id": "uniform-power",
@@ -11029,6 +11162,6 @@
       "worst_check/README.md",
       "worst_check/certificate.json"
     ],
-    "page": 90
+    "page": 91
   }
 ]

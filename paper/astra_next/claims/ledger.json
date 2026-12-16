@@ -1314,6 +1314,54 @@
     "status": "checked against local records",
     "unit": "scheduled calls"
   },
+  "parameter_g": {
+    "claim": "A lookup fitted to the Granite answer letters could produce at most 252 optimal choices. With full replies it could produce 252, retaining 4.67% of the value of the missing setting.",
+    "command": "python3 -B -S -m paper.astra_next.parameter_value",
+    "denominator": 480,
+    "display": [],
+    "evidence": [
+      {
+        "key": "/equal/g",
+        "output": "paper/astra_next/parameter_value/results.json",
+        "sha256": "5b7afe715c7f783b8d5f4c9af48a9dfcc7e44e5bbb7936850c02740e51c505e9"
+      },
+      {
+        "key": "/mixture/g",
+        "output": "paper/astra_next/parameter_value/results.json",
+        "sha256": "a92d1dd3af51c63b7ef1a64702d169925396bc29fd95c29623c52324003a3bc9"
+      }
+    ],
+    "id": "parameter_g",
+    "kind": "derived limit",
+    "sample": "One changed character per comparison, both labelings",
+    "scope": "Post hoc. Equal weights on both settings in each of 240 pairs. The recipient knows the common text, pair and two candidate settings. It has no side information about the one sent. Value is the reduction in expected loss relative to observing neither the character nor the reply.",
+    "status": "checked against local records",
+    "unit": "decisions"
+  },
+  "parameter_t": {
+    "claim": "A lookup fitted to the Qwen3 answer letters could produce at most 243 optimal choices. With full replies it could produce 249, retaining 3.65% of the value of the missing setting.",
+    "command": "python3 -B -S -m paper.astra_next.parameter_value",
+    "denominator": 480,
+    "display": [],
+    "evidence": [
+      {
+        "key": "/equal/t",
+        "output": "paper/astra_next/parameter_value/results.json",
+        "sha256": "aff4c63a3c1544200cbb535e8bb3f357e25c33e4d35bba034cf291ff6ab99299"
+      },
+      {
+        "key": "/mixture/t",
+        "output": "paper/astra_next/parameter_value/results.json",
+        "sha256": "8397c017c4d993b7e3d1807e53b71f402d8a83b4bdf556fc5bfb0528bd14b9ff"
+      }
+    ],
+    "id": "parameter_t",
+    "kind": "derived limit",
+    "sample": "One changed character per comparison, both labelings",
+    "scope": "Post hoc. Equal weights on both settings in each of 240 pairs. The recipient knows the common text, pair and two candidate settings. It has no side information about the one sent. Value is the reduction in expected loss relative to observing neither the character nor the reply.",
+    "status": "checked against local records",
+    "unit": "decisions"
+  },
   "partial_identification": {
     "claim": "Both completions give +102/128 in following. Preservation changes by +2 or -24 of 64 and repair by +8 or -18 of 64.",
     "command": "python3 -B -S -m paper.astra_next.anchors.study",

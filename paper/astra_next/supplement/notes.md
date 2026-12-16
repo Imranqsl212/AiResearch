@@ -15,8 +15,8 @@ Suppose the installed sorter keeps duplicates. The log shows one copy of each ke
 - [S31–S38   History experiments](#s-panel)   What changed with the display fixed
 - [S39–S66   Software changes](#s-screen)   Code, interfaces and execution checks
 - [S67–S79   Clarification](#s-query-design)   Question costs and delivered changes
-- [S80–S88   Additional diagnostics](#s-authority)   Roles, forecasts and prior beliefs
-- [S89–S90   Reproduction](#s-independent-owners)   Replay, budgets and open issues
+- [S80–S89   Additional diagnostics](#s-authority)   Roles, forecasts and prior beliefs
+- [S90–S91   Reproduction](#s-independent-owners)   Replay, budgets and open issues
 
 ### Three scores answer different questions
 
@@ -3047,9 +3047,44 @@ At five matches the display has no force. With .2 prior probability of a working
 
 ---
 
+<a id="s-hidden-byte"></a>
+
+## S89   What survives in the answer?
+
+**If a client changes one price, a downstream service may need to make a different decision. Could it recover the missing price from the reply? Here even a lookup fitted to all the answers has little to work with.**
+
+This post hoc analysis fits a different decision rule to each of 240 pairs per profile. Give the service the common prompt and both possible settings. Hide which setting applies, the order and other metadata. Compare no signal, the answer letter, the full text or the changed character. Only a difference in the signal allows two correct decisions.
+
+Let a and b be the absolute gaps in expected costs between the two actions in settings zero and one. The preferred action always changes. Weight setting one by t. With the same signal, choosing the first setting's optimum twice incurs excess tb. Choosing the other twice incurs (1−t)a. The smaller amount is the most that learning the setting can save.
+
+    Value per pair = min((1−t)a, tb)
+
+Different signals recover that entire amount by lookup. Identical signals recover zero. Divide the sum over distinguishable pairs by the total value across all pairs. Use t = .5 for the main calculation. For the range, vary t together across all pairs between zero and one.
+
+**Pairs separated, best count, mean cost and fraction of value recovered**
+
+| Profile | Signal | Pairs /240 | Best /480 | Cost | Share | Range |
+| --- | --- | ---: | ---: | ---: | ---: | ---: |
+| Qwen3 | None | 0 | 240 | 0.561187 | 0% | 0% |
+| Qwen3 | Letter | 3 | 243 | 0.559626 | 1.27% | 0.75–1.58% |
+| Qwen3 | Full text | 9 | 249 | 0.556709 | 3.65% | 2.14–4.31% |
+| Qwen3 | Setting | 240 | 480 | 0.438526 | 100% | 100% |
+| Granite | None | 0 | 240 | 0.561187 | 0% | 0% |
+| Granite | Letter | 12 | 252 | 0.555455 | 4.67% | 3.54–5.05% |
+| Granite | Full text | 12 | 252 | 0.555455 | 4.67% | 3.54–5.05% |
+| Granite | Setting | 240 | 480 | 0.438526 | 100% | 100% |
+
+The ratio of sums is monotone or constant between consecutive knots t = a/(a+b). On the outer intervals all terms share one factor. The extrema occur at knots. Even allowing different weights and proportions for the six contrasts, the ratio cannot exceed the largest within a contrast, here 10%. This requires equal weights within each contrast.
+
+> Six more pairs separate for Qwen3 because the JSON spacing differs. A fitted rule can use even an incidental change. It may never recur. A service that sees the original setting can bypass this restriction.
+
+[parameter_value/README.md](../parameter_value/README.md) · [parameter_value/results.json](../parameter_value/results.json) · [parameter_value/study.py](../parameter_value/study.py) · [parameter_check/check.py](../parameter_check/check.py) · [related/handoff.md](../related/handoff.md) · [Contents](#s-guide)
+
+---
+
 <a id="s-independent-owners"></a>
 
-## S89   When is a replication large enough?
+## S90   When is a replication large enough?
 
 **Changing the mix of projects can change the answer even at identical mean effects. Reissuing a prompt supplies no new project.**
 
@@ -3082,7 +3117,7 @@ The fifth column also requires an observed preservation gain of at least five po
 
 <a id="s-uniform-power"></a>
 
-## S90   What if the planning assumptions fail?
+## S91   What if the planning assumptions fail?
 
 **A schedule with 480 independent groups can clear a simulation screen yet permit less than 5% power at another distribution with the same means.**
 

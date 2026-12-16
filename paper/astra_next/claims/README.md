@@ -1202,6 +1202,19 @@ Descriptive half fraction. Keeping the printed history and display fixed tests r
 
 `python3 -B -S -m paper.astra_next.priors.replay`
 
+## parameter_t
+
+A lookup fitted to the Qwen3 answer letters could produce at most 243 optimal choices. With full replies it could produce 249, retaining 3.65% of the value of the missing setting.
+
+**One changed character per comparison, both labelings** · 480 decisions · derived limit · checked against local records
+
+Post hoc. Equal weights on both settings in each of 240 pairs. The recipient knows the common text, pair and two candidate settings. It has no side information about the one sent. Value is the reduction in expected loss relative to observing neither the character nor the reply.
+
+- [astra_next/parameter_value/results.json](../../astra_next/parameter_value/results.json) at `/equal/t`
+- [astra_next/parameter_value/results.json](../../astra_next/parameter_value/results.json) at `/mixture/t`
+
+`python3 -B -S -m paper.astra_next.parameter_value`
+
 ## tiles_g
 
 Unmasked choices for Granite numbered 16 without and 10 with the reminder per 32. Correct deliveries went from 6 to 6 and unnecessary refusals from 0 to 5 on the 24 feasible requests.
@@ -1263,3 +1276,16 @@ Descriptive half fraction. Keeping the printed history and display fixed tests r
 - [astra_next/priors/results.json](../../astra_next/priors/results.json) at `/g/families`
 
 `python3 -B -S -m paper.astra_next.priors.replay`
+
+## parameter_g
+
+A lookup fitted to the Granite answer letters could produce at most 252 optimal choices. With full replies it could produce 252, retaining 4.67% of the value of the missing setting.
+
+**One changed character per comparison, both labelings** · 480 decisions · derived limit · checked against local records
+
+Post hoc. Equal weights on both settings in each of 240 pairs. The recipient knows the common text, pair and two candidate settings. It has no side information about the one sent. Value is the reduction in expected loss relative to observing neither the character nor the reply.
+
+- [astra_next/parameter_value/results.json](../../astra_next/parameter_value/results.json) at `/equal/g`
+- [astra_next/parameter_value/results.json](../../astra_next/parameter_value/results.json) at `/mixture/g`
+
+`python3 -B -S -m paper.astra_next.parameter_value`

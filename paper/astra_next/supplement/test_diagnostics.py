@@ -136,3 +136,20 @@ class Diagnostics(TestCase):
             # An invariant physical choice uses A once. A repeated A would add two.
             self.assertEqual(int(costs[-1][5]),int(rows[-1][-1]))
             self.assertEqual(240-int(costs[-1][5]),[101,94][i])
+
+    def test_parameter_information(self):
+        data = self.rows("hidden-byte")
+        estimates = read("parameter_value/results.json")
+        for i,k in enumerate("tg"):
+            four = data[i*4:i*4+4]
+            a,b,c,d = four
+            self.assertEqual([r[1] for r in four],["None","Letter","Full text","Setting"])
+            for row in four:
+                self.assertEqual(int(row[3]),240+int(row[2]))
+            self.assertEqual(int(c[2])-int(b[2]),[6,0][i])
+            for label, v in (("letter",b),("response",c)):
+                x = estimates["mixture"][k]["pooled"][label]
+                self.assertEqual(v[5],f'{float(F(x["half"])):.2%}')
+                self.assertLessEqual(abs(F(x["half"])-(F(a[4])-F(v[4]))/(F(a[4])-F(d[4]))),F(1,100000))
+                upper = max(F(m[label]["maximum"]) for m in estimates["mixture"][k]["families"].values())
+                self.assertTrue(F(x["minimum"])<=F(x["half"])<=F(x["maximum"])<=upper<=F(1,10))

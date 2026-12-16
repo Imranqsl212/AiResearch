@@ -151,7 +151,7 @@ footer{border-top:1px solid var(--line);color:var(--muted);flex-wrap:wrap}
 <option value="fees">Table 8</option></select></label>
     <button id="clear">Reset</button>
   </div>
-  <div class="row tally"><span id="count" role="status">95 claims</span><a href="#reading">How to verify a claim</a></div>
+  <div class="row tally"><span id="count" role="status">97 claims</span><a href="#reading">How to verify a claim</a></div>
   <p id="empty" hidden>No results. Try a shorter phrase or reset both filters.</p>
   <section id="list" aria-label="Claims and supporting evidence">
 <details class="record" id="claim-main_edit" data-kind="measurement" data-displays="delivered">
@@ -1864,9 +1864,28 @@ footer{border-top:1px solid var(--line);color:var(--muted);flex-wrap:wrap}
 <div class="source"><div class="row"><h2>Source files and JSON keys</h2><a href="#claim-priors_t">#priors_t</a></div>
 <ul><li><a href="../../astra_next/priors/results.json">priors/results.json</a><code class="path">/t/pooled</code><details class="digest"><summary>SHA-256 · b3a085251498</summary><code>b3a085251498f3da7b7468c2aa5682509d5ce8190b179496e96c568ccff2ec23</code></details></li><li><a href="../../astra_next/priors/results.json">priors/results.json</a><code class="path">/t/families</code><details class="digest"><summary>SHA-256 · b560e653c3d8</summary><code>b560e653c3d8d3fccaaff019be74b6ac99cf38f7c41d726035c3917f8c605178</code></details></li></ul></div>
 </div></details>
-<details class="record" id="claim-tiles_g" data-kind="measurement" data-displays="">
+<details class="record" id="claim-parameter_t" data-kind="derived limit" data-displays="">
 <summary><span class="heading">
 <span class="index">91</span>
+<span><span class="tags"><strong>Derived Limit</strong></span>
+<span class="sentence">A lookup fitted to the Qwen3 answer letters could produce at most 243 optimal choices. With full replies it could produce 249, retaining 3.65% of the value of the missing setting.</span>
+<span class="unit"><b>480</b> decisions</span></span>
+<span class="sign" aria-hidden="true"></span>
+</span></summary>
+<div class="inside">
+<div class="facts">
+<div><h2>Sample</h2><p>One changed character per comparison, both labelings</p></div>
+<div><h2>What this covers</h2><p>Post hoc. Equal weights on both settings in each of 240 pairs. The recipient knows the common text, pair and two candidate settings. It has no side information about the one sent. Value is the reduction in expected loss relative to observing neither the character nor the reply.</p></div>
+</div>
+<div class="runner"><h2>Check from the study root</h2>
+<code>python3 -B -S -m paper.astra_next.parameter_value</code>
+<button type="button">Select command</button></div>
+<div class="source"><div class="row"><h2>Source files and JSON keys</h2><a href="#claim-parameter_t">#parameter_t</a></div>
+<ul><li><a href="../../astra_next/parameter_value/results.json">parameter_value/results.json</a><code class="path">/equal/t</code><details class="digest"><summary>SHA-256 · aff4c63a3c15</summary><code>aff4c63a3c1544200cbb535e8bb3f357e25c33e4d35bba034cf291ff6ab99299</code></details></li><li><a href="../../astra_next/parameter_value/results.json">parameter_value/results.json</a><code class="path">/mixture/t</code><details class="digest"><summary>SHA-256 · 8397c017c4d9</summary><code>8397c017c4d993b7e3d1807e53b71f402d8a83b4bdf556fc5bfb0528bd14b9ff</code></details></li></ul></div>
+</div></details>
+<details class="record" id="claim-tiles_g" data-kind="measurement" data-displays="">
+<summary><span class="heading">
+<span class="index">92</span>
 <span><span class="tags"><strong>Measurement</strong></span>
 <span class="sentence">Unmasked choices for Granite numbered 16 without and 10 with the reminder per 32. Correct deliveries went from 6 to 6 and unnecessary refusals from 0 to 5 on the 24 feasible requests.</span>
 <span class="unit"><b>32</b> matched choices</span></span>
@@ -1885,7 +1904,7 @@ footer{border-top:1px solid var(--line);color:var(--muted);flex-wrap:wrap}
 </div></details>
 <details class="record" id="claim-forecast_g" data-kind="measurement" data-displays="">
 <summary><span class="heading">
-<span class="index">92</span>
+<span class="index">93</span>
 <span><span class="tags"><strong>Measurement</strong></span>
 <span class="sentence">After the tally was added, Granite reported the exact probability on 121 instead of 19 cases. Expected Brier loss went from 0.27100 to 0.31705.</span>
 <span class="unit"><b>200</b> situation pairs</span></span>
@@ -1904,7 +1923,7 @@ footer{border-top:1px solid var(--line);color:var(--muted);flex-wrap:wrap}
 </div></details>
 <details class="record" id="claim-tally_g" data-kind="measurement" data-displays="">
 <summary><span class="heading">
-<span class="index">93</span>
+<span class="index">94</span>
 <span><span class="tags"><strong>Measurement</strong></span>
 <span class="sentence">Granite returned the printed tally 198 times. Loss went down in 113 cases and up in 68. It rose overall in 10 of 10 projects. Complementing reports for B displays gives loss 0.18225.</span>
 <span class="unit"><b>200</b> matched situations</span></span>
@@ -1923,7 +1942,7 @@ footer{border-top:1px solid var(--line);color:var(--muted);flex-wrap:wrap}
 </div></details>
 <details class="record" id="claim-forecast_cost_g" data-kind="policy comparison" data-displays="">
 <summary><span class="heading">
-<span class="index">94</span>
+<span class="index">95</span>
 <span><span class="tags"><strong>Policy Comparison</strong></span>
 <span class="sentence">Acting on Granite forecasts, the tally reduces expected loss only for normalized regression prices from 0.3 inclusive to 0.4 exclusive.</span>
 <span class="unit"><b>200</b> situation pairs</span></span>
@@ -1942,7 +1961,7 @@ footer{border-top:1px solid var(--line);color:var(--muted);flex-wrap:wrap}
 </div></details>
 <details class="record" id="claim-priors_g" data-kind="measurement" data-displays="">
 <summary><span class="heading">
-<span class="index">95</span>
+<span class="index">96</span>
 <span><span class="tags"><strong>Measurement</strong></span>
 <span class="sentence">Granite made all four optimal choices in 0 of 120 contexts. In 10 of 240 one-parameter contrasts both choices were optimal. Renaming the modes preserved the physical choice in 146 of 240 comparisons.</span>
 <span class="unit"><b>120</b> four-choice groups</span></span>
@@ -1958,6 +1977,25 @@ footer{border-top:1px solid var(--line);color:var(--muted);flex-wrap:wrap}
 <button type="button">Select command</button></div>
 <div class="source"><div class="row"><h2>Source files and JSON keys</h2><a href="#claim-priors_g">#priors_g</a></div>
 <ul><li><a href="../../astra_next/priors/results.json">priors/results.json</a><code class="path">/g/pooled</code><details class="digest"><summary>SHA-256 · 534c27272fd6</summary><code>534c27272fd6a914e752014f45dbe3323f8ca5b572d232b478f9b7452d50c240</code></details></li><li><a href="../../astra_next/priors/results.json">priors/results.json</a><code class="path">/g/families</code><details class="digest"><summary>SHA-256 · 63c5b071435f</summary><code>63c5b071435fff9ed5506c486b7b2b5cd11c2ea693c73cfaac0b79ed607072b6</code></details></li></ul></div>
+</div></details>
+<details class="record" id="claim-parameter_g" data-kind="derived limit" data-displays="">
+<summary><span class="heading">
+<span class="index">97</span>
+<span><span class="tags"><strong>Derived Limit</strong></span>
+<span class="sentence">A lookup fitted to the Granite answer letters could produce at most 252 optimal choices. With full replies it could produce 252, retaining 4.67% of the value of the missing setting.</span>
+<span class="unit"><b>480</b> decisions</span></span>
+<span class="sign" aria-hidden="true"></span>
+</span></summary>
+<div class="inside">
+<div class="facts">
+<div><h2>Sample</h2><p>One changed character per comparison, both labelings</p></div>
+<div><h2>What this covers</h2><p>Post hoc. Equal weights on both settings in each of 240 pairs. The recipient knows the common text, pair and two candidate settings. It has no side information about the one sent. Value is the reduction in expected loss relative to observing neither the character nor the reply.</p></div>
+</div>
+<div class="runner"><h2>Check from the study root</h2>
+<code>python3 -B -S -m paper.astra_next.parameter_value</code>
+<button type="button">Select command</button></div>
+<div class="source"><div class="row"><h2>Source files and JSON keys</h2><a href="#claim-parameter_g">#parameter_g</a></div>
+<ul><li><a href="../../astra_next/parameter_value/results.json">parameter_value/results.json</a><code class="path">/equal/g</code><details class="digest"><summary>SHA-256 · 5b7afe715c7f</summary><code>5b7afe715c7f783b8d5f4c9af48a9dfcc7e44e5bbb7936850c02740e51c505e9</code></details></li><li><a href="../../astra_next/parameter_value/results.json">parameter_value/results.json</a><code class="path">/mixture/g</code><details class="digest"><summary>SHA-256 · a92d1dd3af51</summary><code>a92d1dd3af51c63b7ef1a64702d169925396bc29fd95c29623c52324003a3bc9</code></details></li></ul></div>
 </div></details>
   </section>
   <details class="tips" id="reading">
