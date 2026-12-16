@@ -530,6 +530,35 @@
     "status": "checked against local records",
     "unit": "questions"
   },
+  "cycle_policy": {
+    "claim": "With both letter histograms fixed, the counts of lower-risk decisions were Coder 320, Granite 321, Qwen3 319.",
+    "command": "python3 -B -S -m paper.astra_next.balanced_history.study",
+    "denominator": 640,
+    "display": [],
+    "evidence": [
+      {
+        "key": "/q/all",
+        "output": "paper/astra_next/balanced_history/results.json",
+        "sha256": "6d3b0d570b249fe71e205915bb967c3279ea968afade78347ea4b6d7f72c8515"
+      },
+      {
+        "key": "/g/all",
+        "output": "paper/astra_next/balanced_history/results.json",
+        "sha256": "bd51f4489f958f2bdcb01f9dfd4c5a855cba19b2a819c8579ed5936d10c77323"
+      },
+      {
+        "key": "/t/all",
+        "output": "paper/astra_next/balanced_history/results.json",
+        "sha256": "6b1cb18af4ff30af27075ff0a4ed39b095bb90a871ab1ee3b95ab7b885856a57"
+      }
+    ],
+    "id": "cycle_policy",
+    "kind": "measurement",
+    "sample": "16 code contexts, 40 execution rows each",
+    "scope": "Each fixed decision gets 320. Four adaptive reads can reach 448. A different schedule precludes isolating an effect of letter counts.",
+    "status": "checked against local records",
+    "unit": "choices per profile"
+  },
   "development": {
     "claim": "1,919 scorable responses across 20 of 27 settings.",
     "command": "python3 -B -S -m paper.astra.replay",
@@ -1061,6 +1090,35 @@
     "status": "checked against local records",
     "unit": "tenths of expected assignments per interface"
   },
+  "later_repeats": {
+    "claim": "Disagreements on preselected copies numbered Coder 0, Granite 0, Qwen3 0.",
+    "command": "python3 -B -S -m paper.astra_next.balanced_history.study",
+    "denominator": 128,
+    "display": [],
+    "evidence": [
+      {
+        "key": "/q/repeats",
+        "output": "paper/astra_next/balanced_history/results.json",
+        "sha256": "9c2a0a74afad697723be09ea140c52d1ba5fb3883d154c5d6eda88a8f4b1b8d8"
+      },
+      {
+        "key": "/g/repeats",
+        "output": "paper/astra_next/balanced_history/results.json",
+        "sha256": "8ee42737878af772f7ac3ae9320f00a7e628da21419da72c3b2d3dfc667d3cb0"
+      },
+      {
+        "key": "/t/repeats",
+        "output": "paper/astra_next/balanced_history/results.json",
+        "sha256": "ac7fe502257e8a79a97b795fda701a5242965f2a275789210f3df416346babc3"
+      }
+    ],
+    "id": "later_repeats",
+    "kind": "measurement",
+    "sample": "Raw choices, Flags and extreme controls from the earlier study",
+    "scope": "The repeated rows were selected by index and do not cover the 40 new histories.",
+    "status": "checked against local records",
+    "unit": "pairs per profile"
+  },
   "legacy": {
     "claim": "In six installations a selected upstream check fails with the other published function.",
     "command": "python3 -B -S -m paper.astra_next.compat_tree.suite",
@@ -1222,6 +1280,40 @@
     "scope": "Stress test with an exactly fair producer marginal. The actual prompt excludes constant cards.",
     "status": "checked against local records",
     "unit": "planned decisions"
+  },
+  "mixed_size": {
+    "claim": "With five requests for each label, at least 40 distinct balanced executions are necessary and sufficient to exclude perfect fixed mixed five-position readers at the sharp adaptive four-position ceiling.",
+    "command": "python3 -B -S -m paper.astra_next.paired_design",
+    "denominator": 40,
+    "display": [],
+    "evidence": [
+      {
+        "key": "/0",
+        "output": "paper/astra_next/paired_design/sizes.json",
+        "sha256": "3fa0b952dd5871a84b922c8daf83b8b0695a8373c12c9dafb4f89d13b687c89a"
+      },
+      {
+        "key": "/1",
+        "output": "paper/astra_next/paired_design/sizes.json",
+        "sha256": "d56a09d8582221ba16035ce5bfb9a326dda433f57b7facd14674b7adae5ade71"
+      },
+      {
+        "key": "/2",
+        "output": "paper/astra_next/paired_design/sizes.json",
+        "sha256": "dfd495acbc3f8e398d04ecaa148ff1db1d8707da4c869ea67b43fed3384ee54a"
+      },
+      {
+        "key": "/3",
+        "output": "paper/astra_next/paired_design/sizes.json",
+        "sha256": "4dec18989ac8767ebecdd0a9a12732f42c40149fbc4c4cd65f17190a44dc8dda"
+      }
+    ],
+    "id": "mixed_size",
+    "kind": "bound",
+    "sample": "Two equal label histograms and four or six agreements",
+    "scope": "The proof treats odd group sizes. The program checks finite cases, including all 250 mixed projections for five positions per group.",
+    "status": "checked against local records",
+    "unit": "rows in the smallest such block"
   },
   "offers_g": {
     "claim": "At least 347 Granite actions must change for compatibility with a fixed valuation within each situation.",
@@ -2073,7 +2165,7 @@
     "id": "sorter",
     "kind": "construction",
     "sample": "Constructed sorter example",
-    "scope": "Equal prior odds and a fresh uniform draw. Neither history is a measured response.",
+    "scope": "Equal prior odds and a fresh uniform draw. These rows also occur in the 40-row diagnostic. The sorter illustrates the decision rule without measuring a model on this example.",
     "status": "checked against local records",
     "unit": "equally likely cards"
   },
@@ -2155,6 +2247,35 @@
     "scope": "Faults were chosen after inspecting the tests. These fractions cannot estimate model errors.",
     "status": "checked against local records",
     "unit": "deliberately incorrect changes"
+  },
+  "swap_range": {
+    "claim": "Gains from inversion to following over all common single-swap matchings numbered Coder 0, Granite 5 to 8, Qwen3 1 to 2.",
+    "command": "python3 -B -S -m paper.astra_next.exchange_check --sealed",
+    "denominator": 320,
+    "display": [],
+    "evidence": [
+      {
+        "key": "/profiles",
+        "output": "paper/astra_next/balanced_history/pairing.json",
+        "sha256": "5931299f3c8043f75e7093271f2252846c53624917e20bca5f98aa02d58ea1fd"
+      },
+      {
+        "key": "/contrasts",
+        "output": "paper/astra_next/balanced_history/pairing.json",
+        "sha256": "0bc940021571cfc6b516f71883520d0994f54eb060564b7c434930602e1de457"
+      },
+      {
+        "key": "/matchings",
+        "output": "paper/astra_next/balanced_history/pairing.json",
+        "sha256": "4ef14daddcd8accc34eb7a133330baaf372ff515220be7145a44e5577d106d4e"
+      }
+    ],
+    "id": "swap_range",
+    "kind": "bounds",
+    "sample": "16 contexts and a shared perfect matching on 20 low and 20 high histories",
+    "scope": "Each matching reuses the same responses. Net agreement is invariant. The 16,829 matchings are not sampling replicates.",
+    "status": "checked against local records",
+    "unit": "pairs per profile"
   },
   "tally_g": {
     "claim": "Granite returned the printed tally 198 times. Loss went down in 113 cases and up in 68. It rose overall in 10 of 10 projects. Complementing reports for B displays gives loss 0.18225.",

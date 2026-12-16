@@ -24,6 +24,8 @@ python3 -I -B -S paper/astra_next/table_check/verify.py
 
 The [study schedule](disposition/series.md) separates planned work from measured responses. The [decision experiment](readout/panel.md) compares three profiles on a different question. Each made 960 choices on near-tie code histories. Coder, Granite and Qwen3 chose the lower-risk program 480, 487 and 482 times. A fixed answer scores 480. Qwen3 improved on 97 assignments and lost on 98 when shown explicit input–output pairs in place of the programs.
 
+[Fixing both letter counts](balanced_history/RESULTS.md) gave 320, 321 and 319 agreements out of 640. All 384 copies of selected earlier prompts repeated exactly. A [one-column rule](paired_design/README.md) can make all its switches in the correct direction while missing 16 of the 20 switches it should make.
+
 ### Where did the client order go?
 
 The two explicit orders differed in one character. In 36/40 Qwen3 pairs and 40/40 Granite pairs the full-function reply repeated exactly. An implementer given the fixed prompt context and reply alone can get at most 44/80 and 40/80 right on these texts. The [reply analysis](mailbox_control/README.md) compares this ceiling with a separate decision passed to an unambiguous default change. The [interactive comparison](demo/orders.html) links both orders to each Edit reply and mode choice. The [price analysis](mailbox_control/PRICES.md) shows when the comparison reverses.

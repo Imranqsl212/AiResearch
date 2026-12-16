@@ -166,6 +166,9 @@ def theory():
     p.call("The 40 rows remove exact partner copies across the entire block while limiting any four-position rule to 28 correct. Reading all five positions requesting just one letter recovers the policy perfectly.")
     yield p
 
+    from .width import width
+    yield width()
+
     v = read("stopping/frontiers.json")
     p = Sheet("price", "theory", "Four reads per log or four on average?",
               "A policy can save its budget on easy histories. Allowing six queries on some paths changes the achievable score at the same mean cost.",

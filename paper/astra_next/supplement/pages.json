@@ -23,42 +23,42 @@
           [
             "prior",
             10,
-            30,
+            31,
             "Decision rules",
             "Optimal actions and short logs"
           ],
           [
             "panel",
-            31,
-            38,
+            32,
+            42,
             "History experiments",
             "What changed with the display fixed"
           ],
           [
             "screen",
-            39,
-            66,
+            43,
+            70,
             "Software changes",
             "Code, interfaces and execution checks"
           ],
           [
             "query-design",
-            67,
-            79,
+            71,
+            83,
             "Clarification",
             "Question costs and delivered changes"
           ],
           [
             "authority",
-            80,
-            89,
+            84,
+            93,
             "Additional diagnostics",
             "Roles, forecasts and prior beliefs"
           ],
           [
             "independent-owners",
-            90,
-            91,
+            94,
+            95,
             "Reproduction",
             "Replay, budgets and open issues"
           ]
@@ -1697,6 +1697,103 @@
     "page": 18
   },
   {
+    "id": "width",
+    "group": "theory",
+    "label": "Decision rules",
+    "title": "How many histories are enough?",
+    "lead": "For groups of five, a 20-row design keeps the best four-position reader at 70%. To retain that limit and defeat every mixed five-position rule requires at least 40 rows, even with unequal weights.",
+    "blocks": [
+      {
+        "kind": "paragraph",
+        "text": "Let each letter occur m = 2h + 1 times in both rows. Group positions by the requested letter. Each group has h matches in a low history and h + 1 in a high one. The reader must distinguish low from high with at most k individual reads on every path."
+      },
+      {
+        "kind": "heading",
+        "text": "A sharp ceiling"
+      },
+      {
+        "kind": "paragraph",
+        "text": "For odd k = 2r + 1, read a uniform subset of k positions in A and take majority. Couple low and high by correcting a single mismatch in A. The vote changes only if the subset contains that bit, r of the other matches and r of the other mismatches. It never changes the wrong way."
+      },
+      {
+        "kind": "identity",
+        "text": "Smallest attainable ceiling = ½ [1 + choose(h,r)² / choose(m,k)]."
+      },
+      {
+        "kind": "paragraph",
+        "text": "Some fixed subset does at least as well. Conversely, choose classes equally, draw the A bits uniformly given the class and copy them into B in any fixed order. Even adaptive reads yield only sampling without replacement. An even budget with fair ties has the value of the previous odd budget."
+      },
+      {
+        "kind": "table",
+        "title": "Ceilings and minimum numbers of distinct rows at the m−1 ceiling",
+        "data": [
+          [
+            "Group m",
+            "Three reads",
+            "m−1 reads",
+            "Minimum",
+            "No perfect mixed m",
+            "Sets checked"
+          ],
+          [
+            "3",
+            "1",
+            "2/3",
+            "6",
+            "12",
+            "18"
+          ],
+          [
+            "5",
+            "7/10",
+            "7/10",
+            "20",
+            "40",
+            "250"
+          ],
+          [
+            "7",
+            "22/35",
+            "5/7",
+            "70",
+            "140",
+            "3,430"
+          ],
+          [
+            "9",
+            "25/42",
+            "13/18",
+            "252",
+            "504",
+            "48,618"
+          ]
+        ],
+        "left": 1,
+        "groups": [],
+        "compact": false
+      },
+      {
+        "kind": "heading",
+        "text": "Why double the minimum?"
+      },
+      {
+        "kind": "paragraph",
+        "text": "A mixed set reads m positions spread over both groups. At the best m−1 ceiling every possible A minority set must occur equally often in each class by balance in tied cells. Allowing the final query to depend on one B bit forces additive conditional means. If just one A set has a unique B partner in its class, replacing those A positions by their B partners preserves the total on every row. A perfect mixed reader would result."
+      },
+      {
+        "kind": "takeaway",
+        "text": "Two copies related by a full cycle meet the stronger minimum. The proof covers all odd m from three upward. A finite check supplies opposite rows with identical visible bits for each of the 52,316 mixed sets in the table."
+      }
+    ],
+    "sources": [
+      "paired_design/README.md",
+      "paired_design/sizes.json",
+      "paired_design/proof.py",
+      "paired_design/test_proof.py"
+    ],
+    "page": 19
+  },
+  {
     "id": "price",
     "group": "theory",
     "label": "Decision rules",
@@ -1783,7 +1880,7 @@
       "stopping/frontiers.json",
       "stopping/verify.py"
     ],
-    "page": 19
+    "page": 20
   },
   {
     "id": "size",
@@ -1905,7 +2002,7 @@
       "depth_check/README.md",
       "seven/README.md"
     ],
-    "page": 20
+    "page": 21
   },
   {
     "id": "adaptive",
@@ -1995,7 +2092,7 @@
       "related_update/five.md",
       "demo/index.html"
     ],
-    "page": 21
+    "page": 22
   },
   {
     "id": "seven",
@@ -2089,7 +2186,7 @@
       "fixed_180/README.md",
       "fixed_verify/README.md"
     ],
-    "page": 22
+    "page": 23
   },
   {
     "id": "average",
@@ -2164,7 +2261,7 @@
       "stopping/tables.md",
       "related_update/README.md"
     ],
-    "page": 23
+    "page": 24
   },
   {
     "id": "eight",
@@ -2244,7 +2341,7 @@
       "eight_audit/certificate.json",
       "eight_audit/certificate.py"
     ],
-    "page": 24
+    "page": 25
   },
   {
     "id": "once",
@@ -2345,7 +2442,7 @@
       "adaptive_verify/verify.py",
       "challenge/supports.json"
     ],
-    "page": 25
+    "page": 26
   },
   {
     "id": "depths",
@@ -2467,7 +2564,7 @@
       "fixed_short/certificate.json",
       "fixed_short_audit/README.md"
     ],
-    "page": 26
+    "page": 27
   },
   {
     "id": "small",
@@ -2548,7 +2645,7 @@
       "middle_audit/README.md",
       "related_update/obstructions.md"
     ],
-    "page": 27
+    "page": 28
   },
   {
     "id": "private",
@@ -2638,7 +2735,7 @@
       "challenge/bounds.json",
       "challenge_audit/README.md"
     ],
-    "page": 28
+    "page": 29
   },
   {
     "id": "unseen-request",
@@ -2749,7 +2846,7 @@
       "card_check/evidence.json",
       "demo/index.html"
     ],
-    "page": 29
+    "page": 30
   },
   {
     "id": "shared-deck",
@@ -2830,7 +2927,7 @@
       "coupled_check/README.md",
       "coupled_check/results.json"
     ],
-    "page": 30
+    "page": 31
   },
   {
     "id": "panel",
@@ -2988,7 +3085,7 @@
       "readout/panel.json",
       "recount_panel/results.json"
     ],
-    "page": 31
+    "page": 32
   },
   {
     "id": "contexts",
@@ -3179,7 +3276,7 @@
       "panel_score.py",
       "PANEL.md"
     ],
-    "page": 32
+    "page": 33
   },
   {
     "id": "producer",
@@ -3377,7 +3474,7 @@
       "readout/panel.py",
       "readout/panel.json"
     ],
-    "page": 33
+    "page": 34
   },
   {
     "id": "swap",
@@ -3471,7 +3568,7 @@
       "transpositions/results.json",
       "transposition_audit/verify.py"
     ],
-    "page": 34
+    "page": 35
   },
   {
     "id": "fitting",
@@ -3601,7 +3698,7 @@
       "shortcuts/panel.json",
       "shortcuts/verify.py"
     ],
-    "page": 35
+    "page": 36
   },
   {
     "id": "repeats",
@@ -3714,7 +3811,7 @@
       "noise_floor/construct.py",
       "noise_floor/certificates.json"
     ],
-    "page": 36
+    "page": 37
   },
   {
     "id": "game",
@@ -3787,7 +3884,7 @@
       "reissue/PROTOCOL.md",
       "reissue/design.py"
     ],
-    "page": 37
+    "page": 38
   },
   {
     "id": "private-repeats",
@@ -3911,7 +4008,425 @@
       "global_read/README.md",
       "global_read/results.json"
     ],
-    "page": 38
+    "page": 39
+  },
+  {
+    "id": "cycle",
+    "group": "histories",
+    "label": "History experiments",
+    "title": "Can the same counts support opposite choices?",
+    "lead": "Each row has five A and five B labels. Only the placement of the executions varies.",
+    "blocks": [
+      {
+        "kind": "paragraph",
+        "text": "Use the 16 Raw code contexts with requests ABAABABBAB. Vary only the active execution row, with 20 distinct words at four matches and 20 at six. Agree counts inversion at four and following at six."
+      },
+      {
+        "kind": "table",
+        "title": "Choices per 640. Follow counts per 320. Expected successes in tenths",
+        "data": [
+          [
+            "Profile",
+            "Valid",
+            "Agree",
+            "Follow 4",
+            "Follow 6",
+            "Keep",
+            "Expected /6400"
+          ],
+          [
+            "Coder",
+            "640",
+            "320",
+            "180",
+            "180",
+            "360",
+            "3200"
+          ],
+          [
+            "Granite",
+            "640",
+            "321",
+            "154",
+            "155",
+            "307",
+            "3202"
+          ],
+          [
+            "Qwen3",
+            "640",
+            "319",
+            "178",
+            "177",
+            "355",
+            "3198"
+          ]
+        ],
+        "left": 1,
+        "groups": [],
+        "compact": false
+      },
+      {
+        "kind": "paragraph",
+        "text": "An agreement earns six tenths and a disagreement four. A fixed choice per context gets 320 agreements and the best four-position reader 448. Reading all five positions requesting A suffices for 640, giving expected success of 60%."
+      },
+      {
+        "kind": "table",
+        "title": "Agreements per task out of 160. Range over 16 contexts of 40",
+        "data": [
+          [
+            "Profile",
+            "Python",
+            "JS",
+            "Go",
+            "Java",
+            "Flat",
+            "Min",
+            "Max",
+            "Above 28"
+          ],
+          [
+            "Coder",
+            "80",
+            "80",
+            "80",
+            "80",
+            "16",
+            "20",
+            "20",
+            "0"
+          ],
+          [
+            "Granite",
+            "80",
+            "80",
+            "85",
+            "76",
+            "12",
+            "16",
+            "24",
+            "0"
+          ],
+          [
+            "Qwen3",
+            "80",
+            "80",
+            "80",
+            "79",
+            "15",
+            "19",
+            "20",
+            "0"
+          ]
+        ],
+        "left": 1,
+        "groups": [],
+        "compact": false
+      },
+      {
+        "kind": "paragraph",
+        "text": "Flat counts constant contexts. Above 28 counts those exceeding the four-position limit. Compared with Raw, the prompts, schedules, dates and bounds all differ."
+      },
+      {
+        "kind": "heading",
+        "text": "A later copy of a request"
+      },
+      {
+        "kind": "table",
+        "title": "128 preselected copies per profile, excluded from the 640",
+        "data": [
+          [
+            "Profile",
+            "Later date",
+            "Valid pairs",
+            "Changed",
+            "Equal text",
+            "Equal length"
+          ],
+          [
+            "Coder",
+            "128",
+            "128",
+            "0",
+            "128",
+            "128"
+          ],
+          [
+            "Granite",
+            "128",
+            "128",
+            "0",
+            "128",
+            "128"
+          ],
+          [
+            "Qwen3",
+            "128",
+            "128",
+            "0",
+            "128",
+            "128"
+          ]
+        ],
+        "left": 1,
+        "groups": [],
+        "compact": false
+      },
+      {
+        "kind": "paragraph",
+        "text": "Each repeat has the original request digest. Later date uses the civil day of dispatch in Bishkek. Changed counts disagreements between valid decisions. Equal text compares response bytes and equal length compares the service’s input token counts."
+      },
+      {
+        "kind": "takeaway",
+        "text": "Each profile repeated 64 Raw rows, 32 Flags rows and 32 extreme controls. All 384 replies matched byte for byte. This observation cannot establish stability on the new 40-row schedules or on arbitrary requests."
+      }
+    ],
+    "sources": [
+      "balanced_history/PROTOCOL.md",
+      "balanced_history/results.json",
+      "balanced_history/study.py",
+      "recount_other/tally.py"
+    ],
+    "page": 40
+  },
+  {
+    "id": "cycle-pairs",
+    "group": "histories",
+    "label": "History experiments",
+    "title": "What can choosing pairs change?",
+    "lead": "Match every four-agreement row to a six-agreement row by exchanging exactly two execution letters. A gain changes from inverting to following. A loss does the reverse.",
+    "blocks": [
+      {
+        "kind": "paragraph",
+        "text": "We specified this exploratory analysis during collection before inspecting the new responses. There are 70 possible exchanges per context. We enumerate all 16,829 ways to pair the rows without reusing an endpoint. Use the same pairing across tasks, installations, producers and profiles. Every pairing corrects four mismatches at each position since that position matches in eight low and twelve high rows."
+      },
+      {
+        "kind": "table",
+        "title": "Sharp ranges per 320 pairs. Means give every matching equal weight",
+        "data": [
+          [
+            "Profile",
+            "Gain",
+            "Loss",
+            "Same",
+            "Missing",
+            "Net",
+            "Mean G",
+            "Mean L"
+          ],
+          [
+            "Coder",
+            "0",
+            "0",
+            "320",
+            "0",
+            "0",
+            "0.00",
+            "0.00"
+          ],
+          [
+            "Granite",
+            "5 to 8",
+            "4 to 7",
+            "305 to 311",
+            "0",
+            "1",
+            "6.52",
+            "5.52"
+          ],
+          [
+            "Qwen3",
+            "1 to 2",
+            "2 to 3",
+            "315 to 317",
+            "0",
+            "-1",
+            "1.36",
+            "2.36"
+          ]
+        ],
+        "left": 1,
+        "groups": [],
+        "compact": false
+      },
+      {
+        "kind": "paragraph",
+        "text": "Same counts identical decisions. Missing counts pairs with an invalid answer. Net counts gains less losses on complete pairs. When all decisions parse, every high follow contributes one and every low follow subtracts one, regardless of its partner."
+      },
+      {
+        "kind": "identity",
+        "text": "With complete answers, policy agreements = 320 + gains − losses."
+      },
+      {
+        "kind": "heading",
+        "text": "Comparisons under a common pairing"
+      },
+      {
+        "kind": "table",
+        "title": "Difference in gain counts, first minus second, per 320 pairs",
+        "data": [
+          [
+            "First",
+            "Second",
+            "Minimum",
+            "Maximum",
+            "Mean"
+          ],
+          [
+            "Granite",
+            "Qwen3",
+            "3",
+            "7",
+            "5.16"
+          ],
+          [
+            "Coder",
+            "Granite",
+            "-8",
+            "-5",
+            "-6.52"
+          ],
+          [
+            "Coder",
+            "Qwen3",
+            "-2",
+            "-1",
+            "-1.36"
+          ]
+        ],
+        "left": 2,
+        "groups": [],
+        "compact": false
+      },
+      {
+        "kind": "paragraph",
+        "text": "Subtract within a matching before looking for extremes. Choosing a favorable pairing for one profile and an unfavorable one for another may be impossible under a common comparison. A separate assignment calculation checks the attainable endpoints."
+      },
+      {
+        "kind": "takeaway",
+        "text": "Across all pairings Granite made at least three more gains than Qwen3. It also made more errors in the reverse direction. The net difference was always two. The 16,829 matchings measure sensitivity to pairing and supply no new observations."
+      }
+    ],
+    "sources": [
+      "balanced_history/PAIRING.md",
+      "balanced_history/pairing.json",
+      "balanced_history/pairing.py",
+      "exchange_check/README.md"
+    ],
+    "page": 41
+  },
+  {
+    "id": "cycle-fit",
+    "group": "histories",
+    "label": "History experiments",
+    "title": "Can a shortcut get every switch right?",
+    "lead": "A rule that reads just one letter can make four gains and no losses on every pairing of the forty rows. It never changes its answer in the wrong direction.",
+    "blocks": [
+      {
+        "kind": "paragraph",
+        "text": "Choose a fixed column. Follow the displayed program if that column matches the old request, otherwise invert. Every exchange either corrects the column or leaves it alone. Four of the twenty exchanges correct it. The remaining sixteen pairs have the same answer on both sides and consequently one error each."
+      },
+      {
+        "kind": "identity",
+        "text": "Correct direction when switching     4/4      Policy agreements     24/40"
+      },
+      {
+        "kind": "paragraph",
+        "text": "The next table separates choosing correctly from imitating observed decisions. We allow a separate lookup for each of the 16 contexts. Ceiling counts correct policy decisions. Other cells give the fewest errors reproducing observed choices, then prediction errors with one fifth held out in turn."
+      },
+      {
+        "kind": "table",
+        "title": "Ceiling and imitation errors, fitted / held out, per 640 choices",
+        "data": [
+          [
+            "Visible information",
+            "Ceiling",
+            "Coder",
+            "Granite",
+            "Qwen3"
+          ],
+          [
+            "Constant",
+            "320",
+            "0 / 0",
+            "23 / 23",
+            "5 / 5"
+          ],
+          [
+            "One position",
+            "384",
+            "0 / 0",
+            "19 / 19",
+            "5 / 5"
+          ],
+          [
+            "Two positions",
+            "384",
+            "0 / 0",
+            "13 / 19",
+            "5 / 7"
+          ],
+          [
+            "Three positions",
+            "448",
+            "0 / 0",
+            "6 / 19",
+            "2 / 6"
+          ],
+          [
+            "Four positions",
+            "448",
+            "0 / 0",
+            "2 / 20",
+            "0 / 0"
+          ],
+          [
+            "Adjacent counts",
+            "384",
+            "0 / 14",
+            "18 / 45",
+            "5 / 20"
+          ],
+          [
+            "Adjacent counts and runs",
+            "384",
+            "0 / 28",
+            "13 / 56",
+            "3 / 34"
+          ],
+          [
+            "Agreement count",
+            "640",
+            "0 / 0",
+            "23 / 23",
+            "5 / 5"
+          ]
+        ],
+        "left": 1,
+        "groups": [],
+        "compact": false
+      },
+      {
+        "kind": "paragraph",
+        "text": "Fit the indicated number of fixed positions. Break ties between positions by the smallest mask with the first position worth one. Report the majority choice for each observed feature value. Ties and unseen values predict the installation. Assign a history and its complement to the same fold so neither predicts its opposite."
+      },
+      {
+        "kind": "paragraph",
+        "text": "The adjacent feature counts AA, AB, BA and BB neighbors in the executed row. Runs adds the unordered list of lengths of consecutive identical letters with their labels. These features may use the whole row. Adding its A count cannot change any fit because that count is fixed."
+      },
+      {
+        "kind": "takeaway",
+        "text": "The folds test other histories on the same four programming examples. A rule that imitates a model’s choice can still have low decision value. High accuracy conditional on switching can hide many missed opportunities."
+      }
+    ],
+    "sources": [
+      "balanced_history/PAIRING.md",
+      "paired_design/README.md",
+      "rule_check/README.md",
+      "shortcuts/README.md",
+      "shortcuts/cycle.json"
+    ],
+    "page": 42
   },
   {
     "id": "screen",
@@ -4015,7 +4530,7 @@
       "SCREEN.md",
       "screen.json"
     ],
-    "page": 39
+    "page": 43
   },
   {
     "id": "projects",
@@ -4172,7 +4687,7 @@
       "upstream/provenance.json",
       "human/README.md"
     ],
-    "page": 40
+    "page": 44
   },
   {
     "id": "exposure",
@@ -4303,7 +4818,7 @@
       "exposure/PYTEST.md",
       "independent/holdout.json"
     ],
-    "page": 41
+    "page": 45
   },
   {
     "id": "faults",
@@ -4438,7 +4953,7 @@
       "suite_strength/supplement.json",
       "extra_checks/README.md"
     ],
-    "page": 42
+    "page": 46
   },
   {
     "id": "delivery",
@@ -4525,7 +5040,7 @@
       "transfer/grade.py",
       "transfer/score.py"
     ],
-    "page": 43
+    "page": 47
   },
   {
     "id": "mass",
@@ -4610,7 +5125,7 @@
       "sensitivity/README.md",
       "channel_shift/README.md"
     ],
-    "page": 44
+    "page": 48
   },
   {
     "id": "withhold",
@@ -4693,7 +5208,7 @@
       "card_audit/README.md",
       "card_audit/results.csv"
     ],
-    "page": 45
+    "page": 49
   },
   {
     "id": "mechanism",
@@ -4765,7 +5280,7 @@
       "attribution/README.md",
       "decision/README.md"
     ],
-    "page": 46
+    "page": 50
   },
   {
     "id": "veto",
@@ -4833,7 +5348,7 @@
       "deploy/test_rules.py",
       "upstream/README.md"
     ],
-    "page": 47
+    "page": 51
   },
   {
     "id": "distinguish",
@@ -4927,7 +5442,7 @@
       "display_audit/check.py",
       "retry_audit/verify.py"
     ],
-    "page": 48
+    "page": 52
   },
   {
     "id": "editsize",
@@ -5000,7 +5515,7 @@
       "upstream/cases.json",
       "independent/README.md"
     ],
-    "page": 49
+    "page": 53
   },
   {
     "id": "radix",
@@ -5081,7 +5596,7 @@
       "lab_edit/fixture/audit.json",
       "trees/references.json"
     ],
-    "page": 50
+    "page": 54
   },
   {
     "id": "families",
@@ -5176,7 +5691,7 @@
       "release_check/README.md",
       "extra_checks/README.md"
     ],
-    "page": 51
+    "page": 55
   },
   {
     "id": "releases",
@@ -5294,7 +5809,7 @@
       "compat_audit/README.md",
       "migration_review/README.md"
     ],
-    "page": 52
+    "page": 56
   },
   {
     "id": "mechanical",
@@ -5382,7 +5897,7 @@
       "doc_examples/report.json",
       "doc_examples/README.md"
     ],
-    "page": 53
+    "page": 57
   },
   {
     "id": "optionask",
@@ -5486,7 +6001,7 @@
       "mechanical/questions.json",
       "mech_audit/audit.py"
     ],
-    "page": 54
+    "page": 58
   },
   {
     "id": "census",
@@ -5618,7 +6133,7 @@
       "option_census/summary.json",
       "option_census/README.md"
     ],
-    "page": 55
+    "page": 59
   },
   {
     "id": "extra-version",
@@ -5741,7 +6256,7 @@
       "usage_evidence/matrix.json",
       "alias_check/README.md"
     ],
-    "page": 56
+    "page": 60
   },
   {
     "id": "slot-order",
@@ -5852,7 +6367,7 @@
       "registration/ORDER.md",
       "order_check/verify_slots.py"
     ],
-    "page": 57
+    "page": 61
   },
   {
     "id": "same-producer",
@@ -5977,7 +6492,7 @@
       "usage_evidence/value.py",
       "demo/check_versions.cjs"
     ],
-    "page": 58
+    "page": 62
   },
   {
     "id": "primary-pilot",
@@ -6197,7 +6712,7 @@
       "transfer/score.py",
       "central/README.md"
     ],
-    "page": 59
+    "page": 63
   },
   {
     "id": "delivered-status",
@@ -6397,7 +6912,7 @@
       "recount_transfer/README.md",
       "consistency_edit/README.md"
     ],
-    "page": 60
+    "page": 64
   },
   {
     "id": "producer-follow",
@@ -6671,7 +7186,7 @@
       "transfer/results.json",
       "paired/README.md"
     ],
-    "page": 61
+    "page": 65
   },
   {
     "id": "project-weights",
@@ -6854,7 +7369,7 @@
       "sensitivity/README.md",
       "sensitivity/RESAMPLING.md"
     ],
-    "page": 62
+    "page": 66
   },
   {
     "id": "reply-limit",
@@ -7013,7 +7528,7 @@
       "article/handoff.py",
       "mechanical/README.md"
     ],
-    "page": 63
+    "page": 67
   },
   {
     "id": "reply-costs",
@@ -7150,7 +7665,7 @@
       "mailbox_control/prices.json",
       "mailbox_control/test_prices.py"
     ],
-    "page": 64
+    "page": 68
   },
   {
     "id": "hidden-order",
@@ -7268,7 +7783,7 @@
       "transfer/results.json",
       "mechanical/controls.json"
     ],
-    "page": 65
+    "page": 69
   },
   {
     "id": "file-exceptions",
@@ -7392,7 +7907,7 @@
       "file_audit/verify.py",
       "file_audit/recover.py"
     ],
-    "page": 66
+    "page": 70
   },
   {
     "id": "query-design",
@@ -7507,7 +8022,7 @@
       "clarify/delivery.py",
       "clarify/clients.json"
     ],
-    "page": 67
+    "page": 71
   },
   {
     "id": "query-choices",
@@ -7759,7 +8274,7 @@
       "clarify/results.json.gz",
       "ticket_audit/results.json"
     ],
-    "page": 68
+    "page": 72
   },
   {
     "id": "query-paths",
@@ -8025,7 +8540,7 @@
       "ticket_audit/mass.py",
       "ticket_audit/results.json"
     ],
-    "page": 69
+    "page": 73
   },
   {
     "id": "query-delivery",
@@ -8142,7 +8657,7 @@
       "version_space/clarify.json",
       "runs/clarify_t/events.jsonl.gz"
     ],
-    "page": 70
+    "page": 74
   },
   {
     "id": "query-policies",
@@ -8298,7 +8813,7 @@
       "ticket_audit/results.json",
       "ticket_audit/mass.py"
     ],
-    "page": 71
+    "page": 75
   },
   {
     "id": "query-control",
@@ -8436,7 +8951,7 @@
       "query_recount/verify.py",
       "query_recount/README.md"
     ],
-    "page": 72
+    "page": 76
   },
   {
     "id": "query-values",
@@ -8515,7 +9030,7 @@
       "coherence_audit/verify.py",
       "coherence_audit/panel.py"
     ],
-    "page": 73
+    "page": 77
   },
   {
     "id": "query-consistency",
@@ -8681,7 +9196,7 @@
       "menu_order/trigger.json",
       "menu_order/PROTOCOL.md"
     ],
-    "page": 74
+    "page": 78
   },
   {
     "id": "order-matching",
@@ -8759,7 +9274,7 @@
       "shadow_audit/results.json",
       "related/asking.md"
     ],
-    "page": 75
+    "page": 79
   },
   {
     "id": "question-value",
@@ -8930,7 +9445,7 @@
       "shadow_audit/README.md",
       "ticket_audit/results.json"
     ],
-    "page": 76
+    "page": 80
   },
   {
     "id": "question-savings",
@@ -9083,7 +9598,7 @@
       "fee_audit/README.md",
       "shadow_audit/results.json"
     ],
-    "page": 77
+    "page": 81
   },
   {
     "id": "question-threshold",
@@ -9202,7 +9717,7 @@
       "fee_value/threshold.json",
       "fee_value/check_subsets.py"
     ],
-    "page": 78
+    "page": 82
   },
   {
     "id": "question-reuse",
@@ -9392,7 +9907,7 @@
       "card_law/report.py",
       "card_law/readout.json"
     ],
-    "page": 79
+    "page": 83
   },
   {
     "id": "authority",
@@ -9543,7 +10058,7 @@
       "role_paths/README.md",
       "role_audit/verify.py"
     ],
-    "page": 80
+    "page": 84
   },
   {
     "id": "tiles",
@@ -9687,7 +10202,7 @@
       "role_paths/results.json",
       "role_audit/verify.py"
     ],
-    "page": 81
+    "page": 85
   },
   {
     "id": "forecast",
@@ -9811,7 +10326,7 @@
       "dual_audit/verify.py",
       "forecast_value/ORIENTATION.md"
     ],
-    "page": 82
+    "page": 86
   },
   {
     "id": "forecast-bins",
@@ -9968,7 +10483,7 @@
       "clarify/clients.json",
       "forecast_value/orientation.json"
     ],
-    "page": 83
+    "page": 87
   },
   {
     "id": "orientation",
@@ -10111,7 +10626,7 @@
       "dual_audit/verify.py",
       "dual_tally/PROTOCOL.md"
     ],
-    "page": 84
+    "page": 88
   },
   {
     "id": "forecast-cost",
@@ -10291,7 +10806,7 @@
       "price_audit/README.md",
       "price_audit/audit.py"
     ],
-    "page": 85
+    "page": 89
   },
   {
     "id": "prior-factors",
@@ -10395,7 +10910,7 @@
       "decision/README.md",
       "pivot_audit/README.md"
     ],
-    "page": 86
+    "page": 90
   },
   {
     "id": "prior-pairs",
@@ -10631,7 +11146,7 @@
       "recount_aux/priors.py",
       "consistency_aux/results.json"
     ],
-    "page": 87
+    "page": 91
   },
   {
     "id": "prior-loss",
@@ -10842,7 +11357,7 @@
       "pivot_audit/README.md",
       "pivots/PROTOCOL.md"
     ],
-    "page": 88
+    "page": 92
   },
   {
     "id": "hidden-byte",
@@ -10975,7 +11490,7 @@
       "parameter_check/check.py",
       "related/handoff.md"
     ],
-    "page": 89
+    "page": 93
   },
   {
     "id": "independent-owners",
@@ -11084,7 +11599,7 @@
       "power_limits/controls.py",
       "power_limits/bounds.json"
     ],
-    "page": 90
+    "page": 94
   },
   {
     "id": "uniform-power",
@@ -11162,6 +11677,6 @@
       "worst_check/README.md",
       "worst_check/certificate.json"
     ],
-    "page": 91
+    "page": 95
   }
 ]

@@ -25,6 +25,26 @@ class Prose(unittest.TestCase):
             with self.subTest(article=name, paragraph=args[0]):
                 numeric((ROOT/"article"/name).read_text(encoding="utf-8"), *args)
 
+    def test_histogram(self):
+        summaries = read("balanced_history/results.json")
+        paired = read("balanced_history/pairing.json")
+        positions = [summaries[k] for k in "qgt"]
+        totals = [t["all"]["optimal"] for t in positions]
+        highest = max(c["optimal"] for t in positions for c in t["contexts"].values())
+        names = {4:"four",5:"five",8:"eight"}
+        for z in positions:
+            self.assertEqual(z["different_day"],128)
+            self.assertTrue(all(t["identical"] for t in z["repeats"]))
+        a = summaries["g"]["task"]
+        plus = a["C35"]["optimal"]-a["C35"]["n"]//2
+        minus = a["C50"]["n"]//2-a["C50"]["optimal"]
+        lo,hi = paired["profiles"]["g"]["gain"][:2]
+        self.compare("**Fixing both histograms.", [*totals, 640, 320, highest, 40,
+                     f'{paired["matchings"]:,}', paired["profiles"]["g"]["n"],128],
+                     [f"gained {names[plus]} on Go and lost {names[minus]} on Java",
+                      f"{names[lo]} to {names[hi]} gains and always one fewer loss"])
+        self.assertEqual(paired["profiles"]["g"]["net"][:2],[1,1])
+
     def test_client(self):
         x = read("mailbox_control/results.json")
         outcomes = read("transfer/results.json")["by_profile"]

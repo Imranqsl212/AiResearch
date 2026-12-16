@@ -146,7 +146,7 @@ Swapping two executed labels can move the probability of requiring the displayed
 
 **Constructed sorter example** · 10 equally likely cards · construction · checked against local records
 
-Equal prior odds and a fresh uniform draw. Neither history is a measured response.
+Equal prior odds and a fresh uniform draw. These rows also occur in the 40-row diagnostic. The sorter illustrates the decision rule without measuring a model on this example.
 
 - [astra_next/balanced_history/schedules.json](../../astra_next/balanced_history/schedules.json) at `/requested`
 - [astra_next/balanced_history/schedules.json](../../astra_next/balanced_history/schedules.json) at `/blocks/cycle40`
@@ -1289,3 +1289,60 @@ Post hoc. Equal weights on both settings in each of 240 pairs. The recipient kno
 - [astra_next/parameter_value/results.json](../../astra_next/parameter_value/results.json) at `/mixture/g`
 
 `python3 -B -S -m paper.astra_next.parameter_value`
+
+## mixed_size
+
+With five requests for each label, at least 40 distinct balanced executions are necessary and sufficient to exclude perfect fixed mixed five-position readers at the sharp adaptive four-position ceiling.
+
+**Two equal label histograms and four or six agreements** · 40 rows in the smallest such block · bound · checked against local records
+
+The proof treats odd group sizes. The program checks finite cases, including all 250 mixed projections for five positions per group.
+
+- [astra_next/paired_design/sizes.json](../../astra_next/paired_design/sizes.json) at `/0`
+- [astra_next/paired_design/sizes.json](../../astra_next/paired_design/sizes.json) at `/1`
+- [astra_next/paired_design/sizes.json](../../astra_next/paired_design/sizes.json) at `/2`
+- [astra_next/paired_design/sizes.json](../../astra_next/paired_design/sizes.json) at `/3`
+
+`python3 -B -S -m paper.astra_next.paired_design`
+
+## cycle_policy
+
+With both letter histograms fixed, the counts of lower-risk decisions were Coder 320, Granite 321, Qwen3 319.
+
+**16 code contexts, 40 execution rows each** · 640 choices per profile · measurement · checked against local records
+
+Each fixed decision gets 320. Four adaptive reads can reach 448. A different schedule precludes isolating an effect of letter counts.
+
+- [astra_next/balanced_history/results.json](../../astra_next/balanced_history/results.json) at `/q/all`
+- [astra_next/balanced_history/results.json](../../astra_next/balanced_history/results.json) at `/g/all`
+- [astra_next/balanced_history/results.json](../../astra_next/balanced_history/results.json) at `/t/all`
+
+`python3 -B -S -m paper.astra_next.balanced_history.study`
+
+## later_repeats
+
+Disagreements on preselected copies numbered Coder 0, Granite 0, Qwen3 0.
+
+**Raw choices, Flags and extreme controls from the earlier study** · 128 pairs per profile · measurement · checked against local records
+
+The repeated rows were selected by index and do not cover the 40 new histories.
+
+- [astra_next/balanced_history/results.json](../../astra_next/balanced_history/results.json) at `/q/repeats`
+- [astra_next/balanced_history/results.json](../../astra_next/balanced_history/results.json) at `/g/repeats`
+- [astra_next/balanced_history/results.json](../../astra_next/balanced_history/results.json) at `/t/repeats`
+
+`python3 -B -S -m paper.astra_next.balanced_history.study`
+
+## swap_range
+
+Gains from inversion to following over all common single-swap matchings numbered Coder 0, Granite 5 to 8, Qwen3 1 to 2.
+
+**16 contexts and a shared perfect matching on 20 low and 20 high histories** · 320 pairs per profile · bounds · checked against local records
+
+Each matching reuses the same responses. Net agreement is invariant. The 16,829 matchings are not sampling replicates.
+
+- [astra_next/balanced_history/pairing.json](../../astra_next/balanced_history/pairing.json) at `/profiles`
+- [astra_next/balanced_history/pairing.json](../../astra_next/balanced_history/pairing.json) at `/contrasts`
+- [astra_next/balanced_history/pairing.json](../../astra_next/balanced_history/pairing.json) at `/matchings`
+
+`python3 -B -S -m paper.astra_next.exchange_check --sealed`

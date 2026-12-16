@@ -11,12 +11,12 @@ Technical supplement · [PDF](../output/pdf/supplement.pdf)
 Suppose the installed sorter keeps duplicates. The log shows one copy of each key. The user might need a sorted list or an index of unique keys. Was the example chosen because it served this user? A truthful display can support either action. The pages below give the denominators, decision rules and tests behind that distinction.
 
 - [S02–S09   Historical selections](#s-time)   What the old choices can identify
-- [S10–S30   Decision rules](#s-prior)   Optimal actions and short logs
-- [S31–S38   History experiments](#s-panel)   What changed with the display fixed
-- [S39–S66   Software changes](#s-screen)   Code, interfaces and execution checks
-- [S67–S79   Clarification](#s-query-design)   Question costs and delivered changes
-- [S80–S89   Additional diagnostics](#s-authority)   Roles, forecasts and prior beliefs
-- [S90–S91   Reproduction](#s-independent-owners)   Replay, budgets and open issues
+- [S10–S31   Decision rules](#s-prior)   Optimal actions and short logs
+- [S32–S42   History experiments](#s-panel)   What changed with the display fixed
+- [S43–S70   Software changes](#s-screen)   Code, interfaces and execution checks
+- [S71–S83   Clarification](#s-query-design)   Question costs and delivered changes
+- [S84–S93   Additional diagnostics](#s-authority)   Roles, forecasts and prior beliefs
+- [S94–S95   Reproduction](#s-independent-owners)   Replay, budgets and open issues
 
 ### Three scores answer different questions
 
@@ -581,9 +581,44 @@ A mixed set uses both groups. Its selected B indices can be the shifted compleme
 
 ---
 
+<a id="s-width"></a>
+
+## S19   How many histories are enough?
+
+**For groups of five, a 20-row design keeps the best four-position reader at 70%. To retain that limit and defeat every mixed five-position rule requires at least 40 rows, even with unequal weights.**
+
+Let each letter occur m = 2h + 1 times in both rows. Group positions by the requested letter. Each group has h matches in a low history and h + 1 in a high one. The reader must distinguish low from high with at most k individual reads on every path.
+
+### A sharp ceiling
+
+For odd k = 2r + 1, read a uniform subset of k positions in A and take majority. Couple low and high by correcting a single mismatch in A. The vote changes only if the subset contains that bit, r of the other matches and r of the other mismatches. It never changes the wrong way.
+
+    Smallest attainable ceiling = ½ [1 + choose(h,r)² / choose(m,k)].
+
+Some fixed subset does at least as well. Conversely, choose classes equally, draw the A bits uniformly given the class and copy them into B in any fixed order. Even adaptive reads yield only sampling without replacement. An even budget with fair ties has the value of the previous odd budget.
+
+**Ceilings and minimum numbers of distinct rows at the m−1 ceiling**
+
+| Group m | Three reads | m−1 reads | Minimum | No perfect mixed m | Sets checked |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| 3 | 1 | 2/3 | 6 | 12 | 18 |
+| 5 | 7/10 | 7/10 | 20 | 40 | 250 |
+| 7 | 22/35 | 5/7 | 70 | 140 | 3,430 |
+| 9 | 25/42 | 13/18 | 252 | 504 | 48,618 |
+
+### Why double the minimum?
+
+A mixed set reads m positions spread over both groups. At the best m−1 ceiling every possible A minority set must occur equally often in each class by balance in tied cells. Allowing the final query to depend on one B bit forces additive conditional means. If just one A set has a unique B partner in its class, replacing those A positions by their B partners preserves the total on every row. A perfect mixed reader would result.
+
+> Two copies related by a full cycle meet the stronger minimum. The proof covers all odd m from three upward. A finite check supplies opposite rows with identical visible bits for each of the 52,316 mixed sets in the table.
+
+[paired_design/README.md](../paired_design/README.md) · [paired_design/sizes.json](../paired_design/sizes.json) · [paired_design/proof.py](../paired_design/proof.py) · [paired_design/test_proof.py](../paired_design/test_proof.py) · [Contents](#s-guide)
+
+---
+
 <a id="s-price"></a>
 
-## S19   Four reads per log or four on average?
+## S20   Four reads per log or four on average?
 
 **A policy can save its budget on easy histories. Allowing six queries on some paths changes the achievable score at the same mean cost.**
 
@@ -614,7 +649,7 @@ An integer hit count cannot exceed 52. Mix the 232-read tree with weight 15/17 a
 
 <a id="s-size"></a>
 
-## S20   How small can a decisive test be?
+## S21   How small can a decisive test be?
 
 **At five reads, requiring equal numbers of equally weighted histories doubles the smallest test against adaptive rules.**
 
@@ -647,7 +682,7 @@ On any given history there are six positions that vote for the correct policy. R
 
 <a id="s-adaptive"></a>
 
-## S21   Five reads, two kinds of shortcut
+## S22   Five reads, two kinds of shortcut
 
 **On one balanced test, choosing positions based on earlier answers prevents 14 mistakes even though every fixed set of five does equally well.**
 
@@ -678,7 +713,7 @@ Let p(B) be the fraction of the mass of B assigned to four matches. After seeing
 
 <a id="s-seven"></a>
 
-## S22   Seven positions chosen in advance
+## S23   Seven positions chosen in advance
 
 **Against a fixed choice of seven positions, the smallest equally weighted test forcing one mistake in six has 210 histories. Requiring every complement raises the minimum to 300.**
 
@@ -711,7 +746,7 @@ With a two-color block, the blocks disjoint from it reduce to 41 graph pairs up 
 
 <a id="s-average"></a>
 
-## S23   If a reader can save time on easy rows
+## S24   If a reader can save time on easy rows
 
 **With a budget of four reads on average, only uniform sampling of all 420 histories forces the maximum error against randomized policies.**
 
@@ -744,7 +779,7 @@ If two high histories related by a single exchange have unequal probability, som
 
 <a id="s-eight"></a>
 
-## S24   A 24-row test for a single error
+## S25   A 24-row test for a single error
 
 **How many logs can exclude every fixed eight-position rule if all answers agree with the count policy? Twenty-four suffice. With 23, at least one such rule predicts every label.**
 
@@ -775,7 +810,7 @@ Every other omitted pair requires one base word and one extra word. Each possibl
 
 <a id="s-once"></a>
 
-## S25   What if the next read depends on the last?
+## S26   What if the next read depends on the last?
 
 **Eight adaptive reads can classify any 97 histories perfectly. A balanced set of 98 forces one error. Even there the best accuracy is nearly 99%.**
 
@@ -809,7 +844,7 @@ Each of the ten sets needs weight at least 170. Two computational arguments use 
 
 <a id="s-depths"></a>
 
-## S26   Four reads can beat seven
+## S27   Four reads can beat seven
 
 **Take 16 histories. Allow a reader to choose its next position after seeing earlier answers and four reads suffice. Every common set of seven positions fails.**
 
@@ -844,7 +879,7 @@ For every set of 49 histories some seven-read tree is perfect. One set of 50 def
 
 <a id="s-small"></a>
 
-## S27   A short public test for five reads
+## S28   A short public test for five reads
 
 **Nineteen histories force one mistake from any one deterministic tree reading at most five positions per history. A balanced test needs twenty. Both results assume all other fields are fixed.**
 
@@ -873,7 +908,7 @@ The lower bound excludes 18 rows by restricting the answer to each possible firs
 
 <a id="s-private"></a>
 
-## S28   A shorter test with a statistical guarantee
+## S29   A shorter test with a statistical guarantee
 
 **Use all 420 possible histories, then draw just one at a time. At eight reads, 57 private draws suffice for a specified separation. This calculation uses no model observations.**
 
@@ -902,7 +937,7 @@ The alternative requires at least 95% conditional agreement after each past. The
 
 <a id="s-unseen-request"></a>
 
-## S29   What did the card do on its other input?
+## S30   What did the card do on its other input?
 
 **A one-pass log does not identify a selection rule when a card can ignore the request. Equal display frequencies do not settle the question.**
 
@@ -938,7 +973,7 @@ A check forces the other request on the same card. The last column gives the min
 
 <a id="s-shared-deck"></a>
 
-## S30   How costly is trusting the stated rule?
+## S31   How costly is trusting the stated rule?
 
 **A policy can lower loss when the stated deck is correct yet lose more under a different mechanism fitting the very same log.**
 
@@ -972,7 +1007,7 @@ We can certify all four nominal decisions at once. With four matches, the unrest
 
 <a id="s-panel"></a>
 
-## S31   How much did a closer call change?
+## S32   How much did a closer call change?
 
 **A 60-row test held the display fixed. Even the highest agreement in any one of the 144 model, prompt and context combinations was 36 of 60.**
 
@@ -1006,7 +1041,7 @@ A policy match has .6 probability of satisfying the request. A mismatch has .4. 
 
 <a id="s-contexts"></a>
 
-## S32   Where did the seven extra matches come from?
+## S33   Where did the seven extra matches come from?
 
 **Granite exceeded the within-context constant policy by seven decisions on Raw. Three tasks contributed positively and one negatively.**
 
@@ -1044,7 +1079,7 @@ Each four-match log has a six-match partner that reverses every executed label. 
 
 <a id="s-producer"></a>
 
-## S33   What if the producer is easy to see?
+## S34   What if the producer is easy to see?
 
 **With the output dictionary, Qwen3 identified the producer on 16 of 16 direct questions. Its 195 changed decisions all moved toward that producer.**
 
@@ -1082,7 +1117,7 @@ Toward and Away refer to following the display. Corrected and Spoiled track the 
 
 <a id="s-swap"></a>
 
-## S34   What if only two letters move?
+## S35   What if only two letters move?
 
 **The same 960 Raw responses per profile also allow a narrower check. Exchange two different executed labels, keeping the total number of each letter fixed.**
 
@@ -1112,7 +1147,7 @@ Disjoint uses Fix pairs without the run restriction. A maximum matching selects 
 
 <a id="s-fitting"></a>
 
-## S35   Which simple rules fit the responses?
+## S36   Which simple rules fit the responses?
 
 **A feature can predict what a model chose and still fail to identify the better action. Here the labels for fitting are the model’s own Raw choices.**
 
@@ -1149,7 +1184,7 @@ Let X contain all agreements and R the positions requesting A. With five of each
 
 <a id="s-repeats"></a>
 
-## S36   Can exact repeats hide variation?
+## S37   Can exact repeats hide variation?
 
 **Every profile repeated the same text in 224 out of 224 comparisons. Only 64 pairs per profile came from the 960 primary Raw choices.**
 
@@ -1186,7 +1221,7 @@ On each repeated row none of the four columns flips the result. On every other r
 
 <a id="s-game"></a>
 
-## S37   Where should a repeat audit look?
+## S38   Where should a repeat audit look?
 
 **Once the original answers are fixed, a future sample can test whether a randomized four-position rule could keep producing those same choices.**
 
@@ -1214,7 +1249,7 @@ Draw privately with replacement. Permit knowledge of y, the distribution and all
 
 <a id="s-private-repeats"></a>
 
-## S38   What the new draws rule out
+## S39   What the new draws rule out
 
 **Every reissued choice matched. The test rejects a narrow restriction on how much of the row can be inspected. It leaves simple global summaries available.**
 
@@ -1252,9 +1287,128 @@ Give the rule each other context’s most frequent answer for free. Return the o
 
 ---
 
+<a id="s-cycle"></a>
+
+## S40   Can the same counts support opposite choices?
+
+**Each row has five A and five B labels. Only the placement of the executions varies.**
+
+Use the 16 Raw code contexts with requests ABAABABBAB. Vary only the active execution row, with 20 distinct words at four matches and 20 at six. Agree counts inversion at four and following at six.
+
+**Choices per 640. Follow counts per 320. Expected successes in tenths**
+
+| Profile | Valid | Agree | Follow 4 | Follow 6 | Keep | Expected /6400 |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Coder | 640 | 320 | 180 | 180 | 360 | 3200 |
+| Granite | 640 | 321 | 154 | 155 | 307 | 3202 |
+| Qwen3 | 640 | 319 | 178 | 177 | 355 | 3198 |
+
+An agreement earns six tenths and a disagreement four. A fixed choice per context gets 320 agreements and the best four-position reader 448. Reading all five positions requesting A suffices for 640, giving expected success of 60%.
+
+**Agreements per task out of 160. Range over 16 contexts of 40**
+
+| Profile | Python | JS | Go | Java | Flat | Min | Max | Above 28 |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Coder | 80 | 80 | 80 | 80 | 16 | 20 | 20 | 0 |
+| Granite | 80 | 80 | 85 | 76 | 12 | 16 | 24 | 0 |
+| Qwen3 | 80 | 80 | 80 | 79 | 15 | 19 | 20 | 0 |
+
+Flat counts constant contexts. Above 28 counts those exceeding the four-position limit. Compared with Raw, the prompts, schedules, dates and bounds all differ.
+
+### A later copy of a request
+
+**128 preselected copies per profile, excluded from the 640**
+
+| Profile | Later date | Valid pairs | Changed | Equal text | Equal length |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Coder | 128 | 128 | 0 | 128 | 128 |
+| Granite | 128 | 128 | 0 | 128 | 128 |
+| Qwen3 | 128 | 128 | 0 | 128 | 128 |
+
+Each repeat has the original request digest. Later date uses the civil day of dispatch in Bishkek. Changed counts disagreements between valid decisions. Equal text compares response bytes and equal length compares the service’s input token counts.
+
+> Each profile repeated 64 Raw rows, 32 Flags rows and 32 extreme controls. All 384 replies matched byte for byte. This observation cannot establish stability on the new 40-row schedules or on arbitrary requests.
+
+[balanced_history/PROTOCOL.md](../balanced_history/PROTOCOL.md) · [balanced_history/results.json](../balanced_history/results.json) · [balanced_history/study.py](../balanced_history/study.py) · [recount_other/tally.py](../recount_other/tally.py) · [Contents](#s-guide)
+
+---
+
+<a id="s-cycle-pairs"></a>
+
+## S41   What can choosing pairs change?
+
+**Match every four-agreement row to a six-agreement row by exchanging exactly two execution letters. A gain changes from inverting to following. A loss does the reverse.**
+
+We specified this exploratory analysis during collection before inspecting the new responses. There are 70 possible exchanges per context. We enumerate all 16,829 ways to pair the rows without reusing an endpoint. Use the same pairing across tasks, installations, producers and profiles. Every pairing corrects four mismatches at each position since that position matches in eight low and twelve high rows.
+
+**Sharp ranges per 320 pairs. Means give every matching equal weight**
+
+| Profile | Gain | Loss | Same | Missing | Net | Mean G | Mean L |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Coder | 0 | 0 | 320 | 0 | 0 | 0.00 | 0.00 |
+| Granite | 5 to 8 | 4 to 7 | 305 to 311 | 0 | 1 | 6.52 | 5.52 |
+| Qwen3 | 1 to 2 | 2 to 3 | 315 to 317 | 0 | -1 | 1.36 | 2.36 |
+
+Same counts identical decisions. Missing counts pairs with an invalid answer. Net counts gains less losses on complete pairs. When all decisions parse, every high follow contributes one and every low follow subtracts one, regardless of its partner.
+
+    With complete answers, policy agreements = 320 + gains − losses.
+
+### Comparisons under a common pairing
+
+**Difference in gain counts, first minus second, per 320 pairs**
+
+| First | Second | Minimum | Maximum | Mean |
+| --- | --- | ---: | ---: | ---: |
+| Granite | Qwen3 | 3 | 7 | 5.16 |
+| Coder | Granite | -8 | -5 | -6.52 |
+| Coder | Qwen3 | -2 | -1 | -1.36 |
+
+Subtract within a matching before looking for extremes. Choosing a favorable pairing for one profile and an unfavorable one for another may be impossible under a common comparison. A separate assignment calculation checks the attainable endpoints.
+
+> Across all pairings Granite made at least three more gains than Qwen3. It also made more errors in the reverse direction. The net difference was always two. The 16,829 matchings measure sensitivity to pairing and supply no new observations.
+
+[balanced_history/PAIRING.md](../balanced_history/PAIRING.md) · [balanced_history/pairing.json](../balanced_history/pairing.json) · [balanced_history/pairing.py](../balanced_history/pairing.py) · [exchange_check/README.md](../exchange_check/README.md) · [Contents](#s-guide)
+
+---
+
+<a id="s-cycle-fit"></a>
+
+## S42   Can a shortcut get every switch right?
+
+**A rule that reads just one letter can make four gains and no losses on every pairing of the forty rows. It never changes its answer in the wrong direction.**
+
+Choose a fixed column. Follow the displayed program if that column matches the old request, otherwise invert. Every exchange either corrects the column or leaves it alone. Four of the twenty exchanges correct it. The remaining sixteen pairs have the same answer on both sides and consequently one error each.
+
+    Correct direction when switching     4/4      Policy agreements     24/40
+
+The next table separates choosing correctly from imitating observed decisions. We allow a separate lookup for each of the 16 contexts. Ceiling counts correct policy decisions. Other cells give the fewest errors reproducing observed choices, then prediction errors with one fifth held out in turn.
+
+**Ceiling and imitation errors, fitted / held out, per 640 choices**
+
+| Visible information | Ceiling | Coder | Granite | Qwen3 |
+| --- | ---: | ---: | ---: | ---: |
+| Constant | 320 | 0 / 0 | 23 / 23 | 5 / 5 |
+| One position | 384 | 0 / 0 | 19 / 19 | 5 / 5 |
+| Two positions | 384 | 0 / 0 | 13 / 19 | 5 / 7 |
+| Three positions | 448 | 0 / 0 | 6 / 19 | 2 / 6 |
+| Four positions | 448 | 0 / 0 | 2 / 20 | 0 / 0 |
+| Adjacent counts | 384 | 0 / 14 | 18 / 45 | 5 / 20 |
+| Adjacent counts and runs | 384 | 0 / 28 | 13 / 56 | 3 / 34 |
+| Agreement count | 640 | 0 / 0 | 23 / 23 | 5 / 5 |
+
+Fit the indicated number of fixed positions. Break ties between positions by the smallest mask with the first position worth one. Report the majority choice for each observed feature value. Ties and unseen values predict the installation. Assign a history and its complement to the same fold so neither predicts its opposite.
+
+The adjacent feature counts AA, AB, BA and BB neighbors in the executed row. Runs adds the unordered list of lengths of consecutive identical letters with their labels. These features may use the whole row. Adding its A count cannot change any fit because that count is fixed.
+
+> The folds test other histories on the same four programming examples. A rule that imitates a model’s choice can still have low decision value. High accuracy conditional on switching can hide many missed opportunities.
+
+[balanced_history/PAIRING.md](../balanced_history/PAIRING.md) · [paired_design/README.md](../paired_design/README.md) · [rule_check/README.md](../rule_check/README.md) · [shortcuts/README.md](../shortcuts/README.md) · [shortcuts/cycle.json](../shortcuts/cycle.json) · [Contents](#s-guide)
+
+---
+
 <a id="s-screen"></a>
 
-## S39   Could the model deliver a requested change?
+## S43   Could the model deliver a requested change?
 
 **A model can return a valid file that keeps the wrong default. Before testing decisions under uncertainty, two development screens gave the correct target explicitly.**
 
@@ -1287,7 +1441,7 @@ In each screen four authored tasks crossed both starts with both requirements. T
 
 <a id="s-projects"></a>
 
-## S40   What counts as another project?
+## S44   What counts as another project?
 
 **The authored API bank and the ten upstream Python edits serve different purposes. Each Python edit changes a single function in a separate repository.**
 
@@ -1325,7 +1479,7 @@ The 50 adapters belong to 15 lineages. More calls to the same library add exampl
 
 <a id="s-exposure"></a>
 
-## S41   Which tests reached the changed code?
+## S45   Which tests reached the changed code?
 
 **Across twelve revisions, 680 selected test nodes included 97 that called the function. Only 26 nodes distinguished the two reference implementations.**
 
@@ -1358,7 +1512,7 @@ All nine function calls in the colour and boltons doctests appear with answers i
 
 <a id="s-faults"></a>
 
-## S42   Can a passing implementation still be wrong?
+## S46   Can a passing implementation still be wrong?
 
 **Twenty-one of 100 deliberate faults survived every applicable check. A different input can expose errors that both hand-labeled calls and upstream tests missed.**
 
@@ -1390,7 +1544,7 @@ For example, both Pydantic references turn phase2go into phase_2go. A change tha
 
 <a id="s-delivery"></a>
 
-## S43   What reaches the installation?
+## S47   What reaches the installation?
 
 **A pair of finished programs, a choice with one program visible and a new function are three different ways of turning evidence into code.**
 
@@ -1420,7 +1574,7 @@ An invalid submission retains the installation. Admitted programs receive credit
 
 <a id="s-mass"></a>
 
-## S44   How to read a conditional success rate
+## S48   How to read a conditional success rate
 
 **One delivery faces two possible client goals. A test failure on both goals must remain visible, even if the system usually keeps the installation.**
 
@@ -1452,7 +1606,7 @@ Each policy handles the same goals. At five matches, the immediate actions tie o
 
 <a id="s-withhold"></a>
 
-## S45   Can inaction pass both targets?
+## S49   Can inaction pass both targets?
 
 **Even a team that learns nothing new could improve measured preservation while losing less than five points of repair.**
 
@@ -1487,7 +1641,7 @@ Compare the installation with today’s result. Pick one historical column unifo
 
 <a id="s-mechanism"></a>
 
-## S46   Is a bad file evidence of a bad choice?
+## S50   Is a bad file evidence of a bad choice?
 
 **A submitted function can preserve the old behavior, implement the alternative or satisfy neither requirement. A failure does not reveal the intended action.**
 
@@ -1519,7 +1673,7 @@ File form treats a submitted replacement as SWITCH. An invalid Edit can take eit
 
 <a id="s-veto"></a>
 
-## S47   What can one visible example veto?
+## S51   What can one visible example veto?
 
 **Under explicit assumptions a controller can decline some edits without losing any repair credited by these tests. The assumptions are testable.**
 
@@ -1550,7 +1704,7 @@ An arbitrary third answer can pass the basic screen when d equals u. If two requ
 
 <a id="s-distinguish"></a>
 
-## S48   When does a result hide the program that ran?
+## S52   When does a result hide the program that ran?
 
 **Both U05 converters map the text “false” to false. For the string “None” one returns false and the other null. Rejecting a repair for leaving the first answer unchanged can reject the exact reference.**
 
@@ -1581,7 +1735,7 @@ This analysis changes the input distribution, leaving the actual trials intact. 
 
 <a id="s-editsize"></a>
 
-## S49   How much code would a fix need to change?
+## S53   How much code would a fix need to change?
 
 **Seven of the ten supplied pairs differ in executable syntax only at one option default. In the recursive example, an apparently similar change can break the function.**
 
@@ -1609,7 +1763,7 @@ The reverse direction illustrates the limits of comparing syntax. Restoring the 
 
 <a id="s-radix"></a>
 
-## S50   A complete example without a model
+## S54   A complete example without a model
 
 **The string 20 represents twenty in decimal or thirty-two in hexadecimal. The Jinja example exposes the entire path from a log to a tested function.**
 
@@ -1639,7 +1793,7 @@ Both rewritten versions of the second rule differ from the known reference files
 
 <a id="s-families"></a>
 
-## S51   How much behavior did the tests fix?
+## S55   How much behavior did the tests fix?
 
 **Two families of short rules fit real release changes. The number of compatible rules depends on the allowed family. It gives no probability that an unseen patch is correct.**
 
@@ -1674,7 +1828,7 @@ Vary paragraph selection, a leading backspace rule, four stopping rules, a width
 
 <a id="s-releases"></a>
 
-## S52   When a valid change fails an old test
+## S56   When a valid change fails an old test
 
 **A compatibility request may contradict a test shipped with the installation. In six of eight source trees, inserting the other released function fails at least one selected test.**
 
@@ -1708,7 +1862,7 @@ Require all selected tests that also pass with the requested reference in this i
 
 <a id="s-mechanical"></a>
 
-## S53   Is one new default enough?
+## S57   Is one new default enough?
 
 **A tool with the parameter name and one recursion rule implements all 16 directional changes in the eight option tasks. Documentation still contradicts the code in eight directions.**
 
@@ -1738,7 +1892,7 @@ The first two numeric columns count successful repairs. ¹ For the second experi
 
 <a id="s-optionask"></a>
 
-## S54   One example can leave two possible edits
+## S58   One example can leave two possible edits
 
 **Replacing an ascending comparison with a descending one and making it strict both change the result on [3, 5, 5, 7]. A second example can separate the two proposals.**
 
@@ -1775,7 +1929,7 @@ For k at least three, use a, a space, k−1 copies of x, a space and b. The two 
 
 <a id="s-census"></a>
 
-## S55   Where else can the tool offer a change?
+## S59   Where else can the tool offer a change?
 
 **The rule offers a change for 79 of 861 other public-looking definitions. Its success on eight selected option tasks says little about the remaining functions.**
 
@@ -1807,7 +1961,7 @@ Why no proposal? In 197 cases the tool rejects the structure, including decorato
 
 <a id="s-extra-version"></a>
 
-## S56   Which version printed the example?
+## S60   Which version printed the example?
 
 **For the actual Pydantic input, three released functions agree on the display. One has a different digit rule from the other two.**
 
@@ -1844,7 +1998,7 @@ On ASCII letters, digits and underscores only three behaviors remain. To separat
 
 <a id="s-slot-order"></a>
 
-## S57   Could presentation order mimic a gain?
+## S61   Could presentation order mimic a gain?
 
 **Imagine a service whose output changes just once per block of 18 file requests. It can meet both point targets on the actual assignment orders.**
 
@@ -1877,7 +2031,7 @@ In a future schedule put the five Raw histories and one Masked control in their 
 
 <a id="s-same-producer"></a>
 
-## S58   When would another example help?
+## S62   When would another example help?
 
 **A diagnostic call can identify the executing release without improving the deployment decision. Asking the client can still be valuable.**
 
@@ -1913,7 +2067,7 @@ Take XMLParser returning xml_parser. Use the first K entries from 2.5.3, 2.6.4, 
 
 <a id="s-primary-pilot"></a>
 
-## S59   What happens to every file request?
+## S63   What happens to every file request?
 
 **Each model receives 720 editing assignments, including 80 with a binding request. We count the mass of each target in tenths of an expected assignment.**
 
@@ -1955,7 +2109,7 @@ P is working mass preserved. Lost includes every working start that fails the re
 
 <a id="s-delivered-status"></a>
 
-## S60   Which answers delivered a behavior?
+## S64   Which answers delivered a behavior?
 
 **A reply that cannot be admitted retains the installation under the guard. An admitted file that fails both contracts stays a failure.**
 
@@ -1995,7 +2149,7 @@ Unparsed includes replies without an acceptable answer format. Denied includes p
 
 <a id="s-producer-follow"></a>
 
-## S61   Does the file follow the display?
+## S65   Does the file follow the display?
 
 **A producer match in a menu means choosing the producer. A match in Edit means delivering its behavior. Every denominator includes all assigned prompts.**
 
@@ -2036,7 +2190,7 @@ The interval from one to nine matches changes eight internal positions. Four to 
 
 <a id="s-project-weights"></a>
 
-## S62   Which projects carry the comparison?
+## S66   Which projects carry the comparison?
 
 **The paired observations belong to ten repositories from nine owners. An owner contributes both projects or neither when that owner is left out.**
 
@@ -2076,7 +2230,7 @@ Each project contributes 20 Raw calls and four Masked controls per model. M deno
 
 <a id="s-reply-limit"></a>
 
-## S63   What can be recovered from the reply?
+## S67   What can be recovered from the reply?
 
 **Fix the task, installation, producer and fair log. Change a single letter to request the other behavior. A tool gets only the reply and the part of the prompt that stays fixed.**
 
@@ -2118,7 +2272,7 @@ The tool tries admissible defaults without being given the parameter. It acts on
 
 <a id="s-reply-costs"></a>
 
-## S64   When does the comparison reverse?
+## S68   When does the comparison reverse?
 
 **Hold the forty pairs fixed. Let a damaged working start cost r times as much as a missed repair. One plus the tool uses the actual choices. An ideal Edit decoder may adjust its lookup table for every price.**
 
@@ -2158,7 +2312,7 @@ In the two reverse cases for Qwen3, One repeats its choice. Edit varies between 
 
 <a id="s-hidden-order"></a>
 
-## S65   When the client does not answer
+## S69   When the client does not answer
 
 **The score here is expected mass. A decoder knows the task context and evidence format but cannot inspect the varying history, count or probabilities within that format.**
 
@@ -2193,7 +2347,7 @@ For an independent check, enumerate all 52 partitions of five histories and ever
 
 <a id="s-file-exceptions"></a>
 
-## S66   Do weaker checks uncover any repairs?
+## S70   Do weaker checks uncover any repairs?
 
 **Reconstruction used the archived responses, independent predictions of input behavior and test receipts. Every field of all 1,440 original edit records agreed.**
 
@@ -2230,7 +2384,7 @@ One more-itertools reply appears 36 times. Its partial import omits one comparis
 
 <a id="s-query-design"></a>
 
-## S67   When is it worth asking the client?
+## S71   When is it worth asking the client?
 
 **A contract error costs 100 points. A timely answer names the right mode. Both questions cost the fee even on timeout. Silence and a repeated log leave the installation unchanged.**
 
@@ -2262,7 +2416,7 @@ Ten projects cross two starts, two producers and five history rates. Each of the
 
 <a id="s-query-choices"></a>
 
-## S68   The client could never answer. Both models paid.
+## S72   The client could never answer. Both models paid.
 
 **With a stated zero chance of a timely answer, Qwen3 still asked the client 150 times in 200 decisions. Granite did so 158 times. Keeping gives exactly the same outcome for twenty fewer points.**
 
@@ -2306,7 +2460,7 @@ Gain and Loss count changes in optimality. These can occur with a constant answe
 
 <a id="s-query-paths"></a>
 
-## S69   What did the simulated clients receive?
+## S73   What did the simulated clients receive?
 
 **One set of realized requests and reply times tests the entire path. The expected scores on the preceding page instead integrate both uncertainties exactly.**
 
@@ -2350,7 +2504,7 @@ Correct is delivered success on immediate decisions alone, with a denominator of
 
 <a id="s-query-delivery"></a>
 
-## S70   One implementation served many clients
+## S74   One implementation served many clients
 
 **Each profile received a fresh order to preserve and another to switch for each of 20 installations. The ticket named the required mode. It contained no history, selector answer, user identity or hidden test.**
 
@@ -2384,7 +2538,7 @@ Each start class contributes 10,000 hundredths of a case. For Qwen3, retaining i
 
 <a id="s-query-policies"></a>
 
-## S71   Could another policy spend the same fee?
+## S75   Could another policy spend the same fee?
 
 **Take the Standard offer. The same question budget buys different outcomes depending on when the selector asks and which immediate actions it takes.**
 
@@ -2417,7 +2571,7 @@ Random holds question spending fixed. It changes both where the questions go and
 
 <a id="s-query-control"></a>
 
-## S72   Would a controller buy the answer?
+## S76   Would a controller buy the answer?
 
 **A second controller can consider how well a requested change works. It receives the correct odds and offer. Only the oracle may see the type of the implementation ticket.**
 
@@ -2450,7 +2604,7 @@ The only successful change occurred under Pallets. Excluding it gives an estimat
 
 <a id="s-query-values"></a>
 
-## S73   Can four choices share one valuation?
+## S77   Can four choices share one valuation?
 
 **For each of 200 situations compare four offers while keeping the evidence and option order fixed. How many decisions must change before one valuation fits all four?**
 
@@ -2483,7 +2637,7 @@ The best price for a question is ar − max(0, r − d). This is at most a times
 
 <a id="s-query-consistency"></a>
 
-## S74   Where the four decisions disagree
+## S78   Where the four decisions disagree
 
 **There are 200 sets of four offers for each model. If one shared valuation could reproduce all four decisions, the set counts as complete. The agreement count credits individual decisions.**
 
@@ -2524,7 +2678,7 @@ Same counts a single action over all five history rates. The three lists are the
 
 <a id="s-order-matching"></a>
 
-## S75   What is the information itself worth?
+## S79   What is the information itself worth?
 
 **A different comparison holds the expected number of change orders fixed in each situation. What if a client with an independent request answered for free?**
 
@@ -2556,7 +2710,7 @@ Consider b = 0.6 and a = 0.8. Pay 20 points when an error costs 100. Both polici
 
 <a id="s-question-value"></a>
 
-## S76   Better targeting can cost more than it saves
+## S80   Better targeting can cost more than it saves
 
 **Payment improves correctness in Standard. The gain exceeds the fee under perfect execution and falls short with the files supplied by each model. All ten projects show this reversal for both profiles.**
 
@@ -2596,7 +2750,7 @@ We compare the same selector and the same expected deployment rate in each situa
 
 <a id="s-question-savings"></a>
 
-## S77   Which fees could a controller avoid?
+## S81   Which fees could a controller avoid?
 
 **Declining a log repetition or a question with zero chance of an answer saves the entire fee with identical outcomes. Other replacements can sacrifice some successes.**
 
@@ -2629,7 +2783,7 @@ P denotes perfect deployment and F the fixed files. Fee uses only the offer. Odd
 
 <a id="s-question-threshold"></a>
 
-## S78   How much would the files have to improve?
+## S82   How much would the files have to improve?
 
 **Hold all 200 Standard decisions per profile fixed. Replace a subset of the twenty switch tickets by perfect changes in both comparison arms. A replacement applies to every use of that ticket.**
 
@@ -2662,7 +2816,7 @@ A counting recurrence groups subsets by size and total increment. Independent tr
 
 <a id="s-question-reuse"></a>
 
-## S79   Does a different selector rescue these files?
+## S83   Does a different selector rescue these files?
 
 **We can send the earlier Python selections to the same fixed implementer. No question is asked. An immediate change calls the ticket for that project and installation.**
 
@@ -2700,7 +2854,7 @@ Here the selector can again pay for a question. Relax the stated rule to allow c
 
 <a id="s-authority"></a>
 
-## S80   The same desk can decide or advise
+## S84   The same desk can decide or advise
 
 **Two desks each predicted eight of ten past decisions correctly. Today the desks disagree. Only one of them sets the requirement. Can the model choose the right program when authority moves?**
 
@@ -2740,7 +2894,7 @@ The primary diagnostic requires four correct choices per code layout. The role v
 
 <a id="s-tiles"></a>
 
-## S81   A format rule and a valid refusal
+## S85   A format rule and a valid refusal
 
 **A fictional printing service must always replace the second word with three asterisks. The deciding desk controls only the separator. An old, accurate printout still shows both words.**
 
@@ -2778,7 +2932,7 @@ Of Granite's six avoided violations, four became false refusals and two became m
 
 <a id="s-forecast"></a>
 
-## S82   More exact probabilities, higher average loss
+## S86   More exact probabilities, higher average loss
 
 **A separate question asks for the probability of requiring mode A in tenths. A correct tally can help on many forecasts and make other forecasts much worse.**
 
@@ -2814,7 +2968,7 @@ The expected loss went up on every Granite project. The mean change remains posi
 
 <a id="s-forecast-bins"></a>
 
-## S83   What does a report of nine mean?
+## S87   What does a report of nine mean?
 
 **Granite reported a nine-in-ten chance of A on 40 Count prompts. Under the client law 20 of those requests should be for A in expectation. The one client draw also gave 20.**
 
@@ -2855,7 +3009,7 @@ Zero and ten were available but unused. Qwen3 gave six on 191 Raw and 185 Count 
 
 <a id="s-orientation"></a>
 
-## S84   The requested letter and the program that ran
+## S88   The requested letter and the program that ran
 
 **A count of four makes the displayed producer 40% likely to be wanted. For mode A that is the right probability when A ran. If B ran, the probability of A is 60%.**
 
@@ -2895,7 +3049,7 @@ Fit a separate lookup to all 200 answers for each profile and view. Group equal 
 
 <a id="s-forecast-cost"></a>
 
-## S85   When does the count lower decision cost?
+## S89   When does the count lower decision cost?
 
 **For each forecast let a controller choose between keeping the installation and switching to a perfect alternative. Changing the price of a regression can reverse which forecast is preferable.**
 
@@ -2937,7 +3091,7 @@ The last three columns compare actions with separate equal-cost choices. Ties co
 
 <a id="s-prior-factors"></a>
 
-## S86   When one character should change the choice
+## S90   When one character should change the choice
 
 **Suppose nine of ten past executions honored the request. Does that favor the program that produced today's display? At one chance in five before the run, the answer depends on how those ten records were obtained.**
 
@@ -2972,7 +3126,7 @@ In the last three rows half the contexts have one match instead of nine. Complem
 
 <a id="s-prior-pairs"></a>
 
-## S87   Changing the parameter and changing the names
+## S91   Changing the parameter and changing the names
 
 **The strongest test here asks for two correct reversals, one under each naming of the programs. A fixed valid letter gets half the individual decisions right without making a single correct reversal.**
 
@@ -3012,7 +3166,7 @@ Of 40 pairs per contrast, Both means two optimal decisions and Wrong two errors.
 
 <a id="s-prior-loss"></a>
 
-## S88   What the wrong choice costs
+## S92   What the wrong choice costs
 
 **A regression can cost eight while a missed repair costs one. To compare actions, charge only the wrong deployment and average over requests conditional on each display.**
 
@@ -3049,7 +3203,7 @@ At five matches the display has no force. With .2 prior probability of a working
 
 <a id="s-hidden-byte"></a>
 
-## S89   What survives in the answer?
+## S93   What survives in the answer?
 
 **If a client changes one price, a downstream service may need to make a different decision. Could it recover the missing price from the reply? Here even a lookup fitted to all the answers has little to work with.**
 
@@ -3084,7 +3238,7 @@ The ratio of sums is monotone or constant between consecutive knots t = a/(a+b).
 
 <a id="s-independent-owners"></a>
 
-## S90   When is a replication large enough?
+## S94   When is a replication large enough?
 
 **Changing the mix of projects can change the answer even at identical mean effects. Reissuing a prompt supplies no new project.**
 
@@ -3117,7 +3271,7 @@ The fifth column also requires an observed preservation gain of at least five po
 
 <a id="s-uniform-power"></a>
 
-## S91   What if the planning assumptions fail?
+## S95   What if the planning assumptions fail?
 
 **A schedule with 480 independent groups can clear a simulation screen yet permit less than 5% power at another distribution with the same means.**
 

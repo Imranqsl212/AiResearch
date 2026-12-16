@@ -137,7 +137,7 @@ def limits(r):
           all(x.count("A")==5 and x.count("B")==5 for x in words+[req]),"illustration")
     r.add("sorter","Swapping two executed labels can move the probability of requiring the displayed mode from 4/10 to 6/10.",
           "Constructed sorter example",10,"equally likely cards",RUN+"balanced_history.schedules",
-          [b+"requested",b+"blocks/cycle40"],"Equal prior odds and a fresh uniform draw. Neither history is a measured response.",
+          [b+"requested",b+"blocks/cycle40"],"Equal prior odds and a fresh uniform draw. These rows also occur in the 40-row diagnostic. The sorter illustrates the decision rule without measuring a model on this example.",
           ("decision",),kind="construction")
     ref = "identification/certificates.json#/schedules/quad60"
     q = r.get(ref)

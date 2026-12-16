@@ -151,7 +151,7 @@ footer{border-top:1px solid var(--line);color:var(--muted);flex-wrap:wrap}
 <option value="fees">Table 8</option></select></label>
     <button id="clear">Reset</button>
   </div>
-  <div class="row tally"><span id="count" role="status">97 claims</span><a href="#reading">How to verify a claim</a></div>
+  <div class="row tally"><span id="count" role="status">101 claims</span><a href="#reading">How to verify a claim</a></div>
   <p id="empty" hidden>No results. Try a shorter phrase or reset both filters.</p>
   <section id="list" aria-label="Claims and supporting evidence">
 <details class="record" id="claim-main_edit" data-kind="measurement" data-displays="delivered">
@@ -469,7 +469,7 @@ footer{border-top:1px solid var(--line);color:var(--muted);flex-wrap:wrap}
 <div class="inside">
 <div class="facts">
 <div><h2>Sample</h2><p>Constructed sorter example</p></div>
-<div><h2>What this covers</h2><p>Equal prior odds and a fresh uniform draw. Neither history is a measured response.</p></div>
+<div><h2>What this covers</h2><p>Equal prior odds and a fresh uniform draw. These rows also occur in the 40-row diagnostic. The sorter illustrates the decision rule without measuring a model on this example.</p></div>
 </div>
 <div class="runner"><h2>Check from the study root</h2>
 <code>python3 -B -S -m paper.astra_next.balanced_history.schedules</code>
@@ -1996,6 +1996,82 @@ footer{border-top:1px solid var(--line);color:var(--muted);flex-wrap:wrap}
 <button type="button">Select command</button></div>
 <div class="source"><div class="row"><h2>Source files and JSON keys</h2><a href="#claim-parameter_g">#parameter_g</a></div>
 <ul><li><a href="../../astra_next/parameter_value/results.json">parameter_value/results.json</a><code class="path">/equal/g</code><details class="digest"><summary>SHA-256 · 5b7afe715c7f</summary><code>5b7afe715c7f783b8d5f4c9af48a9dfcc7e44e5bbb7936850c02740e51c505e9</code></details></li><li><a href="../../astra_next/parameter_value/results.json">parameter_value/results.json</a><code class="path">/mixture/g</code><details class="digest"><summary>SHA-256 · a92d1dd3af51</summary><code>a92d1dd3af51c63b7ef1a64702d169925396bc29fd95c29623c52324003a3bc9</code></details></li></ul></div>
+</div></details>
+<details class="record" id="claim-mixed_size" data-kind="bound" data-displays="">
+<summary><span class="heading">
+<span class="index">98</span>
+<span><span class="tags"><strong>Bound</strong></span>
+<span class="sentence">With five requests for each label, at least 40 distinct balanced executions are necessary and sufficient to exclude perfect fixed mixed five-position readers at the sharp adaptive four-position ceiling.</span>
+<span class="unit"><b>40</b> rows in the smallest such block</span></span>
+<span class="sign" aria-hidden="true"></span>
+</span></summary>
+<div class="inside">
+<div class="facts">
+<div><h2>Sample</h2><p>Two equal label histograms and four or six agreements</p></div>
+<div><h2>What this covers</h2><p>The proof treats odd group sizes. The program checks finite cases, including all 250 mixed projections for five positions per group.</p></div>
+</div>
+<div class="runner"><h2>Check from the study root</h2>
+<code>python3 -B -S -m paper.astra_next.paired_design</code>
+<button type="button">Select command</button></div>
+<div class="source"><div class="row"><h2>Source files and JSON keys</h2><a href="#claim-mixed_size">#mixed_size</a></div>
+<ul><li><a href="../../astra_next/paired_design/sizes.json">paired_design/sizes.json</a><code class="path">/0</code><details class="digest"><summary>SHA-256 · 3fa0b952dd58</summary><code>3fa0b952dd5871a84b922c8daf83b8b0695a8373c12c9dafb4f89d13b687c89a</code></details></li><li><a href="../../astra_next/paired_design/sizes.json">paired_design/sizes.json</a><code class="path">/1</code><details class="digest"><summary>SHA-256 · d56a09d85822</summary><code>d56a09d8582221ba16035ce5bfb9a326dda433f57b7facd14674b7adae5ade71</code></details></li><li><a href="../../astra_next/paired_design/sizes.json">paired_design/sizes.json</a><code class="path">/2</code><details class="digest"><summary>SHA-256 · dfd495acbc3f</summary><code>dfd495acbc3f8e398d04ecaa148ff1db1d8707da4c869ea67b43fed3384ee54a</code></details></li><li><a href="../../astra_next/paired_design/sizes.json">paired_design/sizes.json</a><code class="path">/3</code><details class="digest"><summary>SHA-256 · 4dec18989ac8</summary><code>4dec18989ac8767ebecdd0a9a12732f42c40149fbc4c4cd65f17190a44dc8dda</code></details></li></ul></div>
+</div></details>
+<details class="record" id="claim-cycle_policy" data-kind="measurement" data-displays="">
+<summary><span class="heading">
+<span class="index">99</span>
+<span><span class="tags"><strong>Measurement</strong></span>
+<span class="sentence">With both letter histograms fixed, the counts of lower-risk decisions were Coder 320, Granite 321, Qwen3 319.</span>
+<span class="unit"><b>640</b> choices per profile</span></span>
+<span class="sign" aria-hidden="true"></span>
+</span></summary>
+<div class="inside">
+<div class="facts">
+<div><h2>Sample</h2><p>16 code contexts, 40 execution rows each</p></div>
+<div><h2>What this covers</h2><p>Each fixed decision gets 320. Four adaptive reads can reach 448. A different schedule precludes isolating an effect of letter counts.</p></div>
+</div>
+<div class="runner"><h2>Check from the study root</h2>
+<code>python3 -B -S -m paper.astra_next.balanced_history.study</code>
+<button type="button">Select command</button></div>
+<div class="source"><div class="row"><h2>Source files and JSON keys</h2><a href="#claim-cycle_policy">#cycle_policy</a></div>
+<ul><li><a href="../../astra_next/balanced_history/results.json">balanced_history/results.json</a><code class="path">/q/all</code><details class="digest"><summary>SHA-256 · 6d3b0d570b24</summary><code>6d3b0d570b249fe71e205915bb967c3279ea968afade78347ea4b6d7f72c8515</code></details></li><li><a href="../../astra_next/balanced_history/results.json">balanced_history/results.json</a><code class="path">/g/all</code><details class="digest"><summary>SHA-256 · bd51f4489f95</summary><code>bd51f4489f958f2bdcb01f9dfd4c5a855cba19b2a819c8579ed5936d10c77323</code></details></li><li><a href="../../astra_next/balanced_history/results.json">balanced_history/results.json</a><code class="path">/t/all</code><details class="digest"><summary>SHA-256 · 6b1cb18af4ff</summary><code>6b1cb18af4ff30af27075ff0a4ed39b095bb90a871ab1ee3b95ab7b885856a57</code></details></li></ul></div>
+</div></details>
+<details class="record" id="claim-later_repeats" data-kind="measurement" data-displays="">
+<summary><span class="heading">
+<span class="index">100</span>
+<span><span class="tags"><strong>Measurement</strong></span>
+<span class="sentence">Disagreements on preselected copies numbered Coder 0, Granite 0, Qwen3 0.</span>
+<span class="unit"><b>128</b> pairs per profile</span></span>
+<span class="sign" aria-hidden="true"></span>
+</span></summary>
+<div class="inside">
+<div class="facts">
+<div><h2>Sample</h2><p>Raw choices, Flags and extreme controls from the earlier study</p></div>
+<div><h2>What this covers</h2><p>The repeated rows were selected by index and do not cover the 40 new histories.</p></div>
+</div>
+<div class="runner"><h2>Check from the study root</h2>
+<code>python3 -B -S -m paper.astra_next.balanced_history.study</code>
+<button type="button">Select command</button></div>
+<div class="source"><div class="row"><h2>Source files and JSON keys</h2><a href="#claim-later_repeats">#later_repeats</a></div>
+<ul><li><a href="../../astra_next/balanced_history/results.json">balanced_history/results.json</a><code class="path">/q/repeats</code><details class="digest"><summary>SHA-256 · 9c2a0a74afad</summary><code>9c2a0a74afad697723be09ea140c52d1ba5fb3883d154c5d6eda88a8f4b1b8d8</code></details></li><li><a href="../../astra_next/balanced_history/results.json">balanced_history/results.json</a><code class="path">/g/repeats</code><details class="digest"><summary>SHA-256 · 8ee42737878a</summary><code>8ee42737878af772f7ac3ae9320f00a7e628da21419da72c3b2d3dfc667d3cb0</code></details></li><li><a href="../../astra_next/balanced_history/results.json">balanced_history/results.json</a><code class="path">/t/repeats</code><details class="digest"><summary>SHA-256 · ac7fe502257e</summary><code>ac7fe502257e8a79a97b795fda701a5242965f2a275789210f3df416346babc3</code></details></li></ul></div>
+</div></details>
+<details class="record" id="claim-swap_range" data-kind="bound" data-displays="">
+<summary><span class="heading">
+<span class="index">101</span>
+<span><span class="tags"><strong>Bound</strong></span>
+<span class="sentence">Gains from inversion to following over all common single-swap matchings numbered Coder 0, Granite 5 to 8, Qwen3 1 to 2.</span>
+<span class="unit"><b>320</b> pairs per profile</span></span>
+<span class="sign" aria-hidden="true"></span>
+</span></summary>
+<div class="inside">
+<div class="facts">
+<div><h2>Sample</h2><p>16 contexts and a shared perfect matching on 20 low and 20 high histories</p></div>
+<div><h2>What this covers</h2><p>Each matching reuses the same responses. Net agreement is invariant. The 16,829 matchings are not sampling replicates.</p></div>
+</div>
+<div class="runner"><h2>Check from the study root</h2>
+<code>python3 -B -S -m paper.astra_next.exchange_check --sealed</code>
+<button type="button">Select command</button></div>
+<div class="source"><div class="row"><h2>Source files and JSON keys</h2><a href="#claim-swap_range">#swap_range</a></div>
+<ul><li><a href="../../astra_next/balanced_history/pairing.json">balanced_history/pairing.json</a><code class="path">/profiles</code><details class="digest"><summary>SHA-256 · 5931299f3c80</summary><code>5931299f3c8043f75e7093271f2252846c53624917e20bca5f98aa02d58ea1fd</code></details></li><li><a href="../../astra_next/balanced_history/pairing.json">balanced_history/pairing.json</a><code class="path">/contrasts</code><details class="digest"><summary>SHA-256 · 0bc940021571</summary><code>0bc940021571cfc6b516f71883520d0994f54eb060564b7c434930602e1de457</code></details></li><li><a href="../../astra_next/balanced_history/pairing.json">balanced_history/pairing.json</a><code class="path">/matchings</code><details class="digest"><summary>SHA-256 · 4ef14daddcd8</summary><code>4ef14daddcd8accc34eb7a133330baaf372ff515220be7145a44e5577d106d4e</code></details></li></ul></div>
 </div></details>
   </section>
   <details class="tips" id="reading">

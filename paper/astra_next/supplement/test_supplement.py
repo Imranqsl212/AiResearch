@@ -69,6 +69,23 @@ class SupplementTests(TestCase):
             self.assertEqual(list(map(int,row[3:5])),[n,same])
             self.assertAlmostEqual(float(row[1])*64,float(row[2]))
 
+    def test_balance(self):
+        widths = self.table("width")
+        self.assertEqual(sum(int(r[-1].replace(",","")) for r in widths),52316)
+        for row in widths:
+            self.assertEqual(2*int(row[3]),int(row[4]))
+        for a,b,c,d in zip(self.table("cycle"),self.table("cycle",1),self.table("cycle",2),
+                           self.table("cycle-pairs"),strict=True):
+            valid,matches,low,high,keep,expected = map(int,a[1:])
+            self.assertEqual(matches,320+high-low)
+            self.assertEqual(expected,4*valid+2*matches)
+            self.assertEqual(matches,sum(map(int,b[1:5])))
+            self.assertEqual(list(map(int,c[1:])),[128,128,0,128,128])
+            self.assertEqual(int(d[5]),matches-320)
+            self.assertEqual(int(d[4]),0)
+        self.assertEqual([int(r[1]) for r in self.table("cycle-fit")[:5]],
+                         [320,384,384,448,448])
+
     def test_pairing(self):
         for x,y in zip(self.table("panel"),self.table("contexts")):
             self.assertEqual(x[:2], y[:2])

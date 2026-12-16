@@ -8,6 +8,7 @@ from .schema import HERE, TITLE, GROUPS, Sheet
 from .archive import archive
 from .theory import theory
 from .histories import histories
+from .cycle import cycle
 from .engineering import engineering
 from .pilot import pilot
 from .evidence import private, messages
@@ -46,7 +47,7 @@ def guide(items):
 
 
 def compose():
-    sheets = [p for f in (archive, theory, histories, private, engineering, specificity, pilot, messages, questions, auxiliary, power) for p in f()]
+    sheets = [p for f in (archive, theory, histories, private, cycle, engineering, specificity, pilot, messages, questions, auxiliary, power) for p in f()]
     parts = [p.record(i) for i,p in enumerate(sheets, 2)]
     doc = [guide(parts), *parts]
     check(len(set(p["id"] for p in doc)) == len(doc), "page identifiers")
