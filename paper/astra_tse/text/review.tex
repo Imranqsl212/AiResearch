@@ -81,6 +81,18 @@ For the project criterion a deterministic lookup needs distinct replies within e
 
 A bound on future calls would require more information. Let $D$ be the total variation distance between the two reply distributions for one shared context. With equal regime weights the best classifier can identify the regime with probability $(1+D)/2$ \cite{nielsen14}. Choosing its favored action therefore yields mean ticket agreement $1/2+(p-1/2)D$ when the reply depends on the latent request only through the prompt. For the two stored replies, the point masses coincide or are disjoint. One draw per prompt cannot tell us the distance between the underlying distributions.
 
+\subsection{Does the answer still help if mistakes have different costs?}
+
+We compare the minimum loss attainable with different observations \cite{blackwell51}. For this sensitivity analysis, let the probability of a keep request be $\pi$. Conditional on either request, assign probability 0.9 to the deck that would favor it at equal priors and 0.1 to the paired deck. This reweights the records without changing any replies. Use a common prior and a common loss for each action and request across all contexts. The action menu can include asking a client who answers perfectly for a fee.
+
+Let $R_0$ be the minimum expected loss using only the shared fields. Let $R_d$ and $R_r$ be the corresponding minima with the deck or the stored reply added. A lookup fitted separately to each pair can identify the deck exactly when the replies differ. Otherwise it must make the same decision twice. Because the prior, signal reliability and costs are common, the minimum loss is $R_d$ for each distinct pair and $R_0$ for each repeat. Averaging gives
+
+\begin{equation}\label{eq:value}
+R_0-R_r=\frac{N-C}{N}\left(R_0-R_d\right).
+\end{equation}
+
+By \eqref{eq:value}, with Qwen3 letters the best lookup can recover 13/120 of any positive reduction in loss available from the deck. With different stakes across packages, each pair must instead be weighted by its own potential reduction in loss. No release prompt offered a question.
+
 \subsection{What could falsify the diagnosis?}
 
 If poor compliance stemmed mainly from interpreting a distinct response the wrong way, a favorable lookup would have ample room to improve. If most replies were identical across opposite requests, this room would be small. The lookup calculation measures the room left in these records. It cannot establish why a model emitted a particular string. We introduced this diagnostic after inspecting the release results.
@@ -451,7 +463,9 @@ A policy that always keeps the base gets half the explicit choices right and nev
 \caption{Expected agreement given a hidden keep or switch request. Bars compare visible and masked decks on the same 60 installations. The dashed guides mark 50\% within each class. The optimal rule with a visible deck attains 90\% in each class. Unmatched replies receive no credit.}\label{fig:tradeoff}
 \end{figure}
 
-The aggregate agreement score can hide different effects on the two types of requests. For Qwen3 with letters, revealing the deck reduced expected success on keep requests by 1.58 points and increased success on switch requests by 0.92 points (Fig.~\ref{fig:tradeoff}). Neither shift is stable in sign under project resampling. Equal posterior weight on the two request classes comes from the experimental design.
+The aggregate agreement score can hide different effects on the two types of requests. For Qwen3 with letters, revealing the deck reduced expected success on keep requests by 1.58 points and increased success on switch requests by 0.92 points (Fig.~\ref{fig:tradeoff}). Neither shift is stable in sign under project resampling. Equal total weight on the two request classes comes from the experimental design.
+
+Under the reweighting in \eqref{eq:value}, expected agreement on the saved replies is linear in the keep prior. For Qwen3 letters the visible-minus-masked gap crosses zero at $\pi=11/30$. It is 0.42 points at a keep prior of 0.2 and -1.08 points at 0.8. The optimal actions with equal error costs remain opposite for every prior strictly between 0.1 and 0.9. Nothing here predicts how the model would respond if told a new prior.
 
 \subsection{Incomplete and negative evidence}
 
@@ -495,7 +509,7 @@ The byline-free companion includes the exact source records used here.
 
 OpenAI Codex (GPT-6) generated or revised the title, abstract, every section of this article and the supplement. Its work included study design, prompt construction, data collection code, statistical analysis, interpretation, table and figure generation, reference preparation and internal AI review. The local models described in the methods supplied the evaluated replies. No independent human ratings enter the reported results.
 
-\IEEEtriggeratref{35}
+\IEEEtriggeratref{28}
 
 \begin{thebibliography}{99}\raggedright\interlinepenalty=10000\relax
 
@@ -506,6 +520,8 @@ OpenAI Codex (GPT-6) generated or revised the title, abstract, every section of 
 \bibitem{alvim2012gain}M. S. Alvim, K. Chatzikokolakis, C. Palamidessi, and G. Smith, ``\href{https://doi.org/10.1109/CSF.2012.26}{Measuring Information Leakage Using Generalized Gain Functions},'' \emph{Proc. IEEE CSF}, pp. 265--279, 2012. DOI \nolinkurl{10.1109/CSF.2012.26}.
 
 \bibitem{nielsen14}F. Nielsen, ``\href{https://doi.org/10.1016/j.patrec.2014.01.002}{Generalized Bhattacharyya and Chernoff upper bounds on Bayes error using quasi-arithmetic means},'' \emph{Pattern Recognit. Lett.}, vol. 42, pp. 25--34, 2014. DOI \nolinkurl{10.1016/j.patrec.2014.01.002}.
+
+\bibitem{blackwell51}D. Blackwell, ``\href{https://doi.org/10.1525/9780520411586-009}{Comparison of Experiments},'' \emph{Proc. 2nd Berkeley Symp. Math. Stat. Probab.}, pp. 93--102, 1951. DOI \nolinkurl{10.1525/9780520411586-009}.
 
 \bibitem{liang26}Y. Liang, C. Gan, R. Ying, H. Wei, Z. Cui, and S. Ni, ``\href{https://arxiv.org/abs/2607.26244v2}{Do Code Language Models Follow Tests? Paired Interventions on Program Behavior},'' arXiv:2607.26244v2, preprint, 2026.
 

@@ -1,5 +1,6 @@
 """Bind each numerical statement to a stable name and a verifiable record."""
 import csv
+from fractions import Fraction
 from decimal import Decimal, ROUND_HALF_UP
 import json
 from pathlib import Path
@@ -13,6 +14,7 @@ R = "subsets.json"
 MATRIX = "matched.json"
 FINITE = "finite.json"
 SCREEN = "agreement.json"
+STAKES = "stakes.json"
 Q = "pickrelease_t"
 M = "pickrelease_m"
 LIT = "release_t"
@@ -38,7 +40,7 @@ def load(name):
 
 class Ledger:
     def __init__(self):
-        self.sources = {name: load(name) for name in (S, I, R, MATRIX, FINITE, SCREEN, "installations.csv", "callers.csv")}
+        self.sources = {name: load(name) for name in (S, I, R, MATRIX, FINITE, SCREEN, STAKES, "installations.csv", "callers.csv")}
         self.items = {}
 
     def get(self, filename, path):
@@ -221,6 +223,19 @@ def screening(book):
          incorrect["covered"], filename=SCREEN)
 
 
+def loss_sensitivity(book):
+    root = "series."+Q
+    d = book.get(STAKES, root)
+    require(d["n"] == book.items["pairs"]["value"] and
+            d["separable"] == book.items["h_disagree"]["value"], "separable pairs")
+    require(Fraction(d["gains"]) == Fraction(d["separable"], d["n"]), "value ratio")
+    book.bind(root, "prior probability of a keep request", dict(crossing="crossing"), filename=STAKES)
+    for prior, suffix in (("1/5", "rare"), ("4/5", "often")):
+        gap = Fraction(d["prior"][prior]["gap"])*100
+        book.add("prior_"+suffix, float(gap), "percentage points", STAKES+"#"+root+".prior."+
+                 prior+".gap", fmt=2, rule="convert rational to percentage points")
+
+
 def execution(book):
     bind, add = book.bind, book.add
     traces = book.sources["callers.csv"]
@@ -311,6 +326,6 @@ def composition(book):
 
 def facts():
     book = Ledger()
-    for fill in (population, explicit, evidence, screening, execution, composition):
+    for fill in (population, explicit, evidence, screening, loss_sensitivity, execution, composition):
         fill(book)
     return book.items

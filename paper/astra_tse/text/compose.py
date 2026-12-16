@@ -32,6 +32,7 @@ FORMULAS = {
     "posterior": r"\Pr(\text{request}=z\mid \text{display}=z,h)=\frac{h}{h+(1-h)}=h.",
     "ceiling": r"A_{\max}=p-\left(p-\tfrac{1}{2}\right)\frac{C}{N}.",
     "screen": r"\frac{J}{K}-\frac{1}{2}=\frac{S-N}{2K}.",
+    "value": r"R_0-R_r=\frac{N-C}{N}\left(R_0-R_d\right).",
 }
 TYPES = {"equation": "eq", "table": "tab", "figure": "fig"}
 MARK = re.compile(r"\{\{([a-z0-9_]+)\}\}")

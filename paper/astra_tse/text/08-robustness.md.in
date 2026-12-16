@@ -14,7 +14,9 @@ A policy that always keeps the base gets half the explicit choices right and nev
 
 @figure tradeoff
 
-The aggregate agreement score can hide different effects on the two types of requests. For Qwen3 with letters, revealing the deck reduced expected success on keep requests by {{preserve_loss}} points and increased success on switch requests by {{change_gain}} points ([[fig:tradeoff]]). Neither shift is stable in sign under project resampling. Equal posterior weight on the two request classes comes from the experimental design.
+The aggregate agreement score can hide different effects on the two types of requests. For Qwen3 with letters, revealing the deck reduced expected success on keep requests by {{preserve_loss}} points and increased success on switch requests by {{change_gain}} points ([[fig:tradeoff]]). Neither shift is stable in sign under project resampling. Equal total weight on the two request classes comes from the experimental design.
+
+Under the reweighting in [[eq:value]], expected agreement on the saved replies is linear in the keep prior. For Qwen3 letters the visible-minus-masked gap crosses zero at $\pi={{crossing}}$. It is {{prior_rare}} points at a keep prior of 0.2 and {{prior_often}} points at 0.8. The optimal actions with equal error costs remain opposite for every prior strictly between 0.1 and 0.9. Nothing here predicts how the model would respond if told a new prior.
 
 ### Incomplete and negative evidence
 

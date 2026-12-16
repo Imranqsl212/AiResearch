@@ -298,6 +298,17 @@
     "unit": "percentage points lost",
     "value": 7.291667
   },
+  "crossing": {
+    "denominator": null,
+    "display": "11/30",
+    "operation": "identity",
+    "sections": [
+      "Alternative explanations"
+    ],
+    "source": "stakes.json#series.pickrelease_t.crossing",
+    "unit": "prior probability of a keep request",
+    "value": "11/30"
+  },
   "ctx": {
     "denominator": null,
     "display": "2,048",
@@ -740,6 +751,7 @@
     "display": "13",
     "operation": "pairs - exact",
     "sections": [
+      "Requests, observations and replies",
       "RQ2. Inferring the request",
       "RQ2. Inferring the request"
     ],
@@ -1356,6 +1368,7 @@
     "sections": [
       "Abstract",
       "The maintenance decision",
+      "Requests, observations and replies",
       "Study design",
       "RQ1. Following explicit orders",
       "RQ1. Following explicit orders",
@@ -1484,6 +1497,28 @@
     "source": "resampling.json#structured_t.preserve_change.project.estimate",
     "unit": "percentage points lost",
     "value": 1.5833
+  },
+  "prior_often": {
+    "denominator": null,
+    "display": "-1.08",
+    "operation": "convert rational to percentage points",
+    "sections": [
+      "Alternative explanations"
+    ],
+    "source": "stakes.json#series.pickrelease_t.prior.4/5.gap",
+    "unit": "percentage points",
+    "value": -1.0833333333333333
+  },
+  "prior_rare": {
+    "denominator": null,
+    "display": "0.42",
+    "operation": "convert rational to percentage points",
+    "sections": [
+      "Alternative explanations"
+    ],
+    "source": "stakes.json#series.pickrelease_t.prior.1/5.gap",
+    "unit": "percentage points",
+    "value": 0.4166666666666667
   },
   "q_change": {
     "denominator": 120,

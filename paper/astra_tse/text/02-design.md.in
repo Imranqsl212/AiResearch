@@ -28,6 +28,16 @@ For the project criterion a deterministic lookup needs distinct replies within e
 
 A bound on future calls would require more information. Let $D$ be the total variation distance between the two reply distributions for one shared context. With equal regime weights the best classifier can identify the regime with probability $(1+D)/2$ [@nielsen14]. Choosing its favored action therefore yields mean ticket agreement $1/2+(p-1/2)D$ when the reply depends on the latent request only through the prompt. For the two stored replies, the point masses coincide or are disjoint. One draw per prompt cannot tell us the distance between the underlying distributions.
 
+### Does the answer still help if mistakes have different costs?
+
+We compare the minimum loss attainable with different observations [@blackwell51]. For this sensitivity analysis, let the probability of a keep request be $\pi$. Conditional on either request, assign probability 0.9 to the deck that would favor it at equal priors and 0.1 to the paired deck. This reweights the records without changing any replies. Use a common prior and a common loss for each action and request across all contexts. The action menu can include asking a client who answers perfectly for a fee.
+
+Let $R_0$ be the minimum expected loss using only the shared fields. Let $R_d$ and $R_r$ be the corresponding minima with the deck or the stored reply added. A lookup fitted separately to each pair can identify the deck exactly when the replies differ. Otherwise it must make the same decision twice. Because the prior, signal reliability and costs are common, the minimum loss is $R_d$ for each distinct pair and $R_0$ for each repeat. Averaging gives
+
+@equation value
+
+By [[eq:value]], with Qwen3 letters the best lookup can recover {{h_disagree}}/{{pairs}} of any positive reduction in loss available from the deck. With different stakes across packages, each pair must instead be weighted by its own potential reduction in loss. No release prompt offered a question.
+
 ### What could falsify the diagnosis?
 
 If poor compliance stemmed mainly from interpreting a distinct response the wrong way, a favorable lookup would have ample room to improve. If most replies were identical across opposite requests, this room would be small. The lookup calculation measures the room left in these records. It cannot establish why a model emitted a particular string. We introduced this diagnostic after inspecting the release results.
