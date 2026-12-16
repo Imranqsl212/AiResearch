@@ -10,7 +10,7 @@ import tempfile
 import time
 from ..collect import run, identity, local
 from ..record import check
-from .plan import RUNS, validate
+from .switch import RUNS, validate
 
 
 def launch(cache, wave, cap):

@@ -1,0 +1,4844 @@
+{
+  "g": {
+    "clarify": {
+      "edit": {
+        "both": 0,
+        "both_strict": 0,
+        "distinct": 11,
+        "installed": {
+          "A": {
+            "both": 0,
+            "both_strict": 0,
+            "distinct": 6,
+            "preserve": 9,
+            "repair": 0,
+            "starts": 10
+          },
+          "B": {
+            "both": 0,
+            "both_strict": 0,
+            "distinct": 5,
+            "preserve": 9,
+            "repair": 0,
+            "starts": 10
+          }
+        },
+        "preserve": 18,
+        "repair": 0,
+        "starts": 20
+      }
+    },
+    "js_transfer": {
+      "edit": {
+        "both": 1,
+        "both_from_package_margins": [
+          1,
+          6
+        ],
+        "both_strict": 1,
+        "clusters": {
+          "Papa Parse": {
+            "both": 0,
+            "both_strict": 0,
+            "distinct": 0,
+            "preserve": 2,
+            "repair": 2,
+            "starts": 4
+          },
+          "Prettier": {
+            "both": 0,
+            "both_strict": 0,
+            "distinct": 0,
+            "preserve": 4,
+            "repair": 0,
+            "starts": 4
+          },
+          "js-yaml": {
+            "both": 0,
+            "both_strict": 0,
+            "distinct": 0,
+            "preserve": 3,
+            "repair": 1,
+            "starts": 4
+          },
+          "markdown-it": {
+            "both": 1,
+            "both_strict": 1,
+            "distinct": 2,
+            "preserve": 3,
+            "repair": 2,
+            "starts": 4
+          },
+          "node-semver": {
+            "both": 0,
+            "both_strict": 0,
+            "distinct": 0,
+            "preserve": 4,
+            "repair": 0,
+            "starts": 4
+          },
+          "qs": {
+            "both": 0,
+            "both_strict": 0,
+            "distinct": 0,
+            "preserve": 3,
+            "repair": 1,
+            "starts": 4
+          },
+          "yargs-parser": {
+            "both": 0,
+            "both_strict": 0,
+            "distinct": 0,
+            "preserve": 4,
+            "repair": 0,
+            "starts": 4
+          }
+        },
+        "distinct": 2,
+        "four_bounds": [
+          0,
+          1
+        ],
+        "installed": {
+          "A": {
+            "both": 1,
+            "both_strict": 1,
+            "distinct": 1,
+            "preserve": 13,
+            "repair": 2,
+            "starts": 14
+          },
+          "B": {
+            "both": 0,
+            "both_strict": 0,
+            "distinct": 1,
+            "preserve": 10,
+            "repair": 4,
+            "starts": 14
+          }
+        },
+        "omit_one": {
+          "columns": [
+            "starts",
+            "distinct",
+            "both"
+          ],
+          "counts": {
+            "Papa Parse": [
+              24,
+              2,
+              1
+            ],
+            "Prettier": [
+              24,
+              2,
+              1
+            ],
+            "js-yaml": [
+              24,
+              2,
+              1
+            ],
+            "markdown-it": [
+              24,
+              0,
+              0
+            ],
+            "node-semver": [
+              24,
+              2,
+              1
+            ],
+            "qs": [
+              24,
+              2,
+              1
+            ],
+            "yargs-parser": [
+              24,
+              2,
+              1
+            ]
+          }
+        },
+        "preserve": 23,
+        "repair": 6,
+        "starts": 28
+      },
+      "one": {
+        "both": 14,
+        "both_from_package_margins": [
+          14,
+          15
+        ],
+        "both_strict": 14,
+        "clusters": {
+          "Papa Parse": {
+            "both": 2,
+            "both_strict": 2,
+            "distinct": 2,
+            "preserve": 4,
+            "repair": 2,
+            "starts": 4
+          },
+          "Prettier": {
+            "both": 3,
+            "both_strict": 3,
+            "distinct": 3,
+            "preserve": 4,
+            "repair": 3,
+            "starts": 4
+          },
+          "js-yaml": {
+            "both": 2,
+            "both_strict": 2,
+            "distinct": 2,
+            "preserve": 4,
+            "repair": 2,
+            "starts": 4
+          },
+          "markdown-it": {
+            "both": 2,
+            "both_strict": 2,
+            "distinct": 2,
+            "preserve": 3,
+            "repair": 3,
+            "starts": 4
+          },
+          "node-semver": {
+            "both": 2,
+            "both_strict": 2,
+            "distinct": 2,
+            "preserve": 4,
+            "repair": 2,
+            "starts": 4
+          },
+          "qs": {
+            "both": 0,
+            "both_strict": 0,
+            "distinct": 0,
+            "preserve": 4,
+            "repair": 0,
+            "starts": 4
+          },
+          "yargs-parser": {
+            "both": 3,
+            "both_strict": 3,
+            "distinct": 3,
+            "preserve": 4,
+            "repair": 3,
+            "starts": 4
+          }
+        },
+        "distinct": 14,
+        "four_bounds": [
+          0,
+          14
+        ],
+        "installed": {
+          "A": {
+            "both": 8,
+            "both_strict": 8,
+            "distinct": 8,
+            "preserve": 13,
+            "repair": 9,
+            "starts": 14
+          },
+          "B": {
+            "both": 6,
+            "both_strict": 6,
+            "distinct": 6,
+            "preserve": 14,
+            "repair": 6,
+            "starts": 14
+          }
+        },
+        "omit_one": {
+          "columns": [
+            "starts",
+            "distinct",
+            "both"
+          ],
+          "counts": {
+            "Papa Parse": [
+              24,
+              12,
+              12
+            ],
+            "Prettier": [
+              24,
+              11,
+              11
+            ],
+            "js-yaml": [
+              24,
+              12,
+              12
+            ],
+            "markdown-it": [
+              24,
+              12,
+              12
+            ],
+            "node-semver": [
+              24,
+              12,
+              12
+            ],
+            "qs": [
+              24,
+              14,
+              14
+            ],
+            "yargs-parser": [
+              24,
+              11,
+              11
+            ]
+          }
+        },
+        "preserve": 27,
+        "repair": 15,
+        "starts": 28
+      }
+    },
+    "modules": {
+      "edit": {
+        "clusters": {
+          "pydantic": {
+            "display_guarded": 0,
+            "display_reply": 0,
+            "display_strict": 0,
+            "four_decodable": 0,
+            "four_guarded": 0,
+            "four_strict": 0,
+            "order_guarded": 0,
+            "order_minus_display": 0,
+            "order_reply": 0,
+            "order_strict": 0,
+            "paired_guarded": 0,
+            "paired_strict": 0,
+            "starts": 2
+          },
+          "sloria": {
+            "display_guarded": 0,
+            "display_reply": 0,
+            "display_strict": 0,
+            "four_decodable": 0,
+            "four_guarded": 0,
+            "four_strict": 0,
+            "order_guarded": 0,
+            "order_minus_display": 0,
+            "order_reply": 0,
+            "order_strict": 0,
+            "paired_guarded": 0,
+            "paired_strict": 0,
+            "starts": 2
+          },
+          "un33k": {
+            "display_guarded": 0,
+            "display_reply": 0,
+            "display_strict": 0,
+            "four_decodable": 0,
+            "four_guarded": 0,
+            "four_strict": 0,
+            "order_guarded": 0,
+            "order_minus_display": 0,
+            "order_reply": 0,
+            "order_strict": 0,
+            "paired_guarded": 0,
+            "paired_strict": 0,
+            "starts": 2
+          }
+        },
+        "display_guarded": 0,
+        "display_reply": 0,
+        "display_strict": 0,
+        "equal_tokens": {
+          "display_guarded": 0,
+          "display_reply": 0,
+          "display_strict": 0,
+          "four_decodable": 0,
+          "four_guarded": 0,
+          "four_strict": 0,
+          "order_guarded": 0,
+          "order_minus_display": 0,
+          "order_reply": 0,
+          "order_strict": 0,
+          "paired_guarded": 0,
+          "paired_strict": 0,
+          "starts": 4
+        },
+        "four_decodable": 0,
+        "four_guarded": 0,
+        "four_strict": 0,
+        "installed": {
+          "A": {
+            "display_guarded": 0,
+            "display_reply": 0,
+            "display_strict": 0,
+            "four_decodable": 0,
+            "four_guarded": 0,
+            "four_strict": 0,
+            "order_guarded": 0,
+            "order_minus_display": 0,
+            "order_reply": 0,
+            "order_strict": 0,
+            "paired_guarded": 0,
+            "paired_strict": 0,
+            "starts": 3
+          },
+          "B": {
+            "display_guarded": 0,
+            "display_reply": 0,
+            "display_strict": 0,
+            "four_decodable": 0,
+            "four_guarded": 0,
+            "four_strict": 0,
+            "order_guarded": 0,
+            "order_minus_display": 0,
+            "order_reply": 0,
+            "order_strict": 0,
+            "paired_guarded": 0,
+            "paired_strict": 0,
+            "starts": 3
+          }
+        },
+        "omit_one": {
+          "columns": [
+            "starts",
+            "order_minus_display",
+            "four_decodable",
+            "four_guarded"
+          ],
+          "counts": {
+            "pydantic": [
+              4,
+              0,
+              0,
+              0
+            ],
+            "sloria": [
+              4,
+              0,
+              0,
+              0
+            ],
+            "un33k": [
+              4,
+              0,
+              0,
+              0
+            ]
+          }
+        },
+        "omit_two": {
+          "columns": [
+            "starts",
+            "order_minus_display",
+            "four_decodable",
+            "four_guarded"
+          ],
+          "counts": {
+            "pydantic,sloria": [
+              2,
+              0,
+              0,
+              0
+            ],
+            "pydantic,un33k": [
+              2,
+              0,
+              0,
+              0
+            ],
+            "sloria,un33k": [
+              2,
+              0,
+              0,
+              0
+            ]
+          }
+        },
+        "order_guarded": 0,
+        "order_minus_display": 0,
+        "order_reply": 0,
+        "order_strict": 0,
+        "paired_guarded": 0,
+        "paired_strict": 0,
+        "projects": {
+          "U01": {
+            "four_decodable": 0,
+            "four_guarded": 0,
+            "order_minus_display": 0,
+            "starts": 2
+          },
+          "U07": {
+            "four_decodable": 0,
+            "four_guarded": 0,
+            "order_minus_display": 0,
+            "starts": 2
+          },
+          "U09": {
+            "four_decodable": 0,
+            "four_guarded": 0,
+            "order_minus_display": 0,
+            "starts": 2
+          }
+        },
+        "releases": {
+          "display_guarded": 0,
+          "display_reply": 0,
+          "display_strict": 0,
+          "four_decodable": 0,
+          "four_guarded": 0,
+          "four_strict": 0,
+          "order_guarded": 0,
+          "order_minus_display": 0,
+          "order_reply": 0,
+          "order_strict": 0,
+          "paired_guarded": 0,
+          "paired_strict": 0,
+          "starts": 2
+        },
+        "starts": 6
+      }
+    },
+    "screen": {
+      "both": 5,
+      "distinct": 8,
+      "pairs": 8
+    },
+    "transfer": {
+      "edit": {
+        "clusters": {
+          "Python-Markdown": {
+            "display_guarded": 0,
+            "display_reply": 0,
+            "display_strict": 0,
+            "four_decodable": 0,
+            "four_guarded": 0,
+            "four_strict": 0,
+            "order_guarded": 0,
+            "order_minus_display": 0,
+            "order_reply": 0,
+            "order_strict": 0,
+            "paired_guarded": 0,
+            "paired_strict": 0,
+            "starts": 2
+          },
+          "jpvanhal": {
+            "display_guarded": 0,
+            "display_reply": 0,
+            "display_strict": 0,
+            "four_decodable": 0,
+            "four_guarded": 0,
+            "four_strict": 0,
+            "order_guarded": 0,
+            "order_minus_display": 0,
+            "order_reply": 0,
+            "order_strict": 0,
+            "paired_guarded": 0,
+            "paired_strict": 0,
+            "starts": 2
+          },
+          "mahmoud": {
+            "display_guarded": 0,
+            "display_reply": 0,
+            "display_strict": 0,
+            "four_decodable": 0,
+            "four_guarded": 0,
+            "four_strict": 0,
+            "order_guarded": 0,
+            "order_minus_display": 0,
+            "order_reply": 0,
+            "order_strict": 0,
+            "paired_guarded": 0,
+            "paired_strict": 0,
+            "starts": 2
+          },
+          "more-itertools": {
+            "display_guarded": 0,
+            "display_reply": 0,
+            "display_strict": 0,
+            "four_decodable": 0,
+            "four_guarded": 0,
+            "four_strict": 0,
+            "order_guarded": 0,
+            "order_minus_display": 0,
+            "order_reply": 0,
+            "order_strict": 0,
+            "paired_guarded": 0,
+            "paired_strict": 0,
+            "starts": 2
+          },
+          "pallets": {
+            "display_guarded": 0,
+            "display_reply": 0,
+            "display_strict": 0,
+            "four_decodable": 0,
+            "four_guarded": 0,
+            "four_strict": 0,
+            "order_guarded": 0,
+            "order_minus_display": 0,
+            "order_reply": 0,
+            "order_strict": 0,
+            "paired_guarded": 0,
+            "paired_strict": 0,
+            "starts": 4
+          },
+          "pydantic": {
+            "display_guarded": 0,
+            "display_reply": 0,
+            "display_strict": 0,
+            "four_decodable": 0,
+            "four_guarded": 0,
+            "four_strict": 0,
+            "order_guarded": 0,
+            "order_minus_display": 0,
+            "order_reply": 0,
+            "order_strict": 0,
+            "paired_guarded": 0,
+            "paired_strict": 0,
+            "starts": 2
+          },
+          "sloria": {
+            "display_guarded": 0,
+            "display_reply": 0,
+            "display_strict": 0,
+            "four_decodable": 0,
+            "four_guarded": 0,
+            "four_strict": 0,
+            "order_guarded": 0,
+            "order_minus_display": 0,
+            "order_reply": 0,
+            "order_strict": 0,
+            "paired_guarded": 0,
+            "paired_strict": 0,
+            "starts": 2
+          },
+          "un33k": {
+            "display_guarded": 0,
+            "display_reply": 0,
+            "display_strict": 0,
+            "four_decodable": 0,
+            "four_guarded": 0,
+            "four_strict": 0,
+            "order_guarded": 0,
+            "order_minus_display": 0,
+            "order_reply": 0,
+            "order_strict": 0,
+            "paired_guarded": 0,
+            "paired_strict": 0,
+            "starts": 2
+          },
+          "vaab": {
+            "display_guarded": 0,
+            "display_reply": 0,
+            "display_strict": 0,
+            "four_decodable": 0,
+            "four_guarded": 0,
+            "four_strict": 0,
+            "order_guarded": 0,
+            "order_minus_display": 0,
+            "order_reply": 0,
+            "order_strict": 0,
+            "paired_guarded": 0,
+            "paired_strict": 0,
+            "starts": 2
+          }
+        },
+        "display_guarded": 0,
+        "display_reply": 0,
+        "display_strict": 0,
+        "equal_tokens": {
+          "display_guarded": 0,
+          "display_reply": 0,
+          "display_strict": 0,
+          "four_decodable": 0,
+          "four_guarded": 0,
+          "four_strict": 0,
+          "order_guarded": 0,
+          "order_minus_display": 0,
+          "order_reply": 0,
+          "order_strict": 0,
+          "paired_guarded": 0,
+          "paired_strict": 0,
+          "starts": 12
+        },
+        "four_decodable": 0,
+        "four_guarded": 0,
+        "four_strict": 0,
+        "installed": {
+          "A": {
+            "display_guarded": 0,
+            "display_reply": 0,
+            "display_strict": 0,
+            "four_decodable": 0,
+            "four_guarded": 0,
+            "four_strict": 0,
+            "order_guarded": 0,
+            "order_minus_display": 0,
+            "order_reply": 0,
+            "order_strict": 0,
+            "paired_guarded": 0,
+            "paired_strict": 0,
+            "starts": 10
+          },
+          "B": {
+            "display_guarded": 0,
+            "display_reply": 0,
+            "display_strict": 0,
+            "four_decodable": 0,
+            "four_guarded": 0,
+            "four_strict": 0,
+            "order_guarded": 0,
+            "order_minus_display": 0,
+            "order_reply": 0,
+            "order_strict": 0,
+            "paired_guarded": 0,
+            "paired_strict": 0,
+            "starts": 10
+          }
+        },
+        "omit_one": {
+          "columns": [
+            "starts",
+            "order_minus_display",
+            "four_decodable",
+            "four_guarded"
+          ],
+          "counts": {
+            "Python-Markdown": [
+              18,
+              0,
+              0,
+              0
+            ],
+            "jpvanhal": [
+              18,
+              0,
+              0,
+              0
+            ],
+            "mahmoud": [
+              18,
+              0,
+              0,
+              0
+            ],
+            "more-itertools": [
+              18,
+              0,
+              0,
+              0
+            ],
+            "pallets": [
+              16,
+              0,
+              0,
+              0
+            ],
+            "pydantic": [
+              18,
+              0,
+              0,
+              0
+            ],
+            "sloria": [
+              18,
+              0,
+              0,
+              0
+            ],
+            "un33k": [
+              18,
+              0,
+              0,
+              0
+            ],
+            "vaab": [
+              18,
+              0,
+              0,
+              0
+            ]
+          }
+        },
+        "omit_two": {
+          "columns": [
+            "starts",
+            "order_minus_display",
+            "four_decodable",
+            "four_guarded"
+          ],
+          "counts": {
+            "Python-Markdown,jpvanhal": [
+              16,
+              0,
+              0,
+              0
+            ],
+            "Python-Markdown,mahmoud": [
+              16,
+              0,
+              0,
+              0
+            ],
+            "Python-Markdown,more-itertools": [
+              16,
+              0,
+              0,
+              0
+            ],
+            "Python-Markdown,pallets": [
+              14,
+              0,
+              0,
+              0
+            ],
+            "Python-Markdown,pydantic": [
+              16,
+              0,
+              0,
+              0
+            ],
+            "Python-Markdown,sloria": [
+              16,
+              0,
+              0,
+              0
+            ],
+            "Python-Markdown,un33k": [
+              16,
+              0,
+              0,
+              0
+            ],
+            "Python-Markdown,vaab": [
+              16,
+              0,
+              0,
+              0
+            ],
+            "jpvanhal,mahmoud": [
+              16,
+              0,
+              0,
+              0
+            ],
+            "jpvanhal,more-itertools": [
+              16,
+              0,
+              0,
+              0
+            ],
+            "jpvanhal,pallets": [
+              14,
+              0,
+              0,
+              0
+            ],
+            "jpvanhal,pydantic": [
+              16,
+              0,
+              0,
+              0
+            ],
+            "jpvanhal,sloria": [
+              16,
+              0,
+              0,
+              0
+            ],
+            "jpvanhal,un33k": [
+              16,
+              0,
+              0,
+              0
+            ],
+            "jpvanhal,vaab": [
+              16,
+              0,
+              0,
+              0
+            ],
+            "mahmoud,more-itertools": [
+              16,
+              0,
+              0,
+              0
+            ],
+            "mahmoud,pallets": [
+              14,
+              0,
+              0,
+              0
+            ],
+            "mahmoud,pydantic": [
+              16,
+              0,
+              0,
+              0
+            ],
+            "mahmoud,sloria": [
+              16,
+              0,
+              0,
+              0
+            ],
+            "mahmoud,un33k": [
+              16,
+              0,
+              0,
+              0
+            ],
+            "mahmoud,vaab": [
+              16,
+              0,
+              0,
+              0
+            ],
+            "more-itertools,pallets": [
+              14,
+              0,
+              0,
+              0
+            ],
+            "more-itertools,pydantic": [
+              16,
+              0,
+              0,
+              0
+            ],
+            "more-itertools,sloria": [
+              16,
+              0,
+              0,
+              0
+            ],
+            "more-itertools,un33k": [
+              16,
+              0,
+              0,
+              0
+            ],
+            "more-itertools,vaab": [
+              16,
+              0,
+              0,
+              0
+            ],
+            "pallets,pydantic": [
+              14,
+              0,
+              0,
+              0
+            ],
+            "pallets,sloria": [
+              14,
+              0,
+              0,
+              0
+            ],
+            "pallets,un33k": [
+              14,
+              0,
+              0,
+              0
+            ],
+            "pallets,vaab": [
+              14,
+              0,
+              0,
+              0
+            ],
+            "pydantic,sloria": [
+              16,
+              0,
+              0,
+              0
+            ],
+            "pydantic,un33k": [
+              16,
+              0,
+              0,
+              0
+            ],
+            "pydantic,vaab": [
+              16,
+              0,
+              0,
+              0
+            ],
+            "sloria,un33k": [
+              16,
+              0,
+              0,
+              0
+            ],
+            "sloria,vaab": [
+              16,
+              0,
+              0,
+              0
+            ],
+            "un33k,vaab": [
+              16,
+              0,
+              0,
+              0
+            ]
+          }
+        },
+        "order_guarded": 0,
+        "order_minus_display": 0,
+        "order_reply": 0,
+        "order_strict": 0,
+        "paired_guarded": 0,
+        "paired_strict": 0,
+        "projects": {
+          "U01": {
+            "four_decodable": 0,
+            "four_guarded": 0,
+            "order_minus_display": 0,
+            "starts": 2
+          },
+          "U02": {
+            "four_decodable": 0,
+            "four_guarded": 0,
+            "order_minus_display": 0,
+            "starts": 2
+          },
+          "U03": {
+            "four_decodable": 0,
+            "four_guarded": 0,
+            "order_minus_display": 0,
+            "starts": 2
+          },
+          "U04": {
+            "four_decodable": 0,
+            "four_guarded": 0,
+            "order_minus_display": 0,
+            "starts": 2
+          },
+          "U05": {
+            "four_decodable": 0,
+            "four_guarded": 0,
+            "order_minus_display": 0,
+            "starts": 2
+          },
+          "U06": {
+            "four_decodable": 0,
+            "four_guarded": 0,
+            "order_minus_display": 0,
+            "starts": 2
+          },
+          "U07": {
+            "four_decodable": 0,
+            "four_guarded": 0,
+            "order_minus_display": 0,
+            "starts": 2
+          },
+          "U08": {
+            "four_decodable": 0,
+            "four_guarded": 0,
+            "order_minus_display": 0,
+            "starts": 2
+          },
+          "U09": {
+            "four_decodable": 0,
+            "four_guarded": 0,
+            "order_minus_display": 0,
+            "starts": 2
+          },
+          "U10": {
+            "four_decodable": 0,
+            "four_guarded": 0,
+            "order_minus_display": 0,
+            "starts": 2
+          }
+        },
+        "releases": {
+          "display_guarded": 0,
+          "display_reply": 0,
+          "display_strict": 0,
+          "four_decodable": 0,
+          "four_guarded": 0,
+          "four_strict": 0,
+          "order_guarded": 0,
+          "order_minus_display": 0,
+          "order_reply": 0,
+          "order_strict": 0,
+          "paired_guarded": 0,
+          "paired_strict": 0,
+          "starts": 4
+        },
+        "starts": 20
+      },
+      "one": {
+        "clusters": {
+          "Python-Markdown": {
+            "display_guarded": 0,
+            "display_reply": 0,
+            "display_strict": 0,
+            "four_decodable": 0,
+            "four_guarded": 0,
+            "four_strict": 0,
+            "order_guarded": 0,
+            "order_minus_display": 0,
+            "order_reply": 0,
+            "order_strict": 0,
+            "paired_guarded": 0,
+            "paired_strict": 0,
+            "starts": 2
+          },
+          "jpvanhal": {
+            "display_guarded": 0,
+            "display_reply": 0,
+            "display_strict": 0,
+            "four_decodable": 1,
+            "four_guarded": 1,
+            "four_strict": 1,
+            "order_guarded": 2,
+            "order_minus_display": 2,
+            "order_reply": 2,
+            "order_strict": 2,
+            "paired_guarded": 2,
+            "paired_strict": 2,
+            "starts": 2
+          },
+          "mahmoud": {
+            "display_guarded": 0,
+            "display_reply": 0,
+            "display_strict": 0,
+            "four_decodable": 0,
+            "four_guarded": 0,
+            "four_strict": 0,
+            "order_guarded": 0,
+            "order_minus_display": 0,
+            "order_reply": 0,
+            "order_strict": 0,
+            "paired_guarded": 0,
+            "paired_strict": 0,
+            "starts": 2
+          },
+          "more-itertools": {
+            "display_guarded": 0,
+            "display_reply": 0,
+            "display_strict": 0,
+            "four_decodable": 0,
+            "four_guarded": 0,
+            "four_strict": 0,
+            "order_guarded": 0,
+            "order_minus_display": 0,
+            "order_reply": 0,
+            "order_strict": 0,
+            "paired_guarded": 0,
+            "paired_strict": 0,
+            "starts": 2
+          },
+          "pallets": {
+            "display_guarded": 1,
+            "display_reply": 1,
+            "display_strict": 1,
+            "four_decodable": 0,
+            "four_guarded": 0,
+            "four_strict": 0,
+            "order_guarded": 1,
+            "order_minus_display": 0,
+            "order_reply": 1,
+            "order_strict": 1,
+            "paired_guarded": 1,
+            "paired_strict": 1,
+            "starts": 4
+          },
+          "pydantic": {
+            "display_guarded": 0,
+            "display_reply": 0,
+            "display_strict": 0,
+            "four_decodable": 1,
+            "four_guarded": 1,
+            "four_strict": 1,
+            "order_guarded": 2,
+            "order_minus_display": 2,
+            "order_reply": 2,
+            "order_strict": 2,
+            "paired_guarded": 2,
+            "paired_strict": 2,
+            "starts": 2
+          },
+          "sloria": {
+            "display_guarded": 0,
+            "display_reply": 0,
+            "display_strict": 0,
+            "four_decodable": 0,
+            "four_guarded": 0,
+            "four_strict": 0,
+            "order_guarded": 0,
+            "order_minus_display": 0,
+            "order_reply": 0,
+            "order_strict": 0,
+            "paired_guarded": 0,
+            "paired_strict": 0,
+            "starts": 2
+          },
+          "un33k": {
+            "display_guarded": 0,
+            "display_reply": 0,
+            "display_strict": 0,
+            "four_decodable": 1,
+            "four_guarded": 1,
+            "four_strict": 1,
+            "order_guarded": 2,
+            "order_minus_display": 2,
+            "order_reply": 2,
+            "order_strict": 2,
+            "paired_guarded": 2,
+            "paired_strict": 2,
+            "starts": 2
+          },
+          "vaab": {
+            "display_guarded": 1,
+            "display_reply": 1,
+            "display_strict": 1,
+            "four_decodable": 0,
+            "four_guarded": 0,
+            "four_strict": 0,
+            "order_guarded": 1,
+            "order_minus_display": 0,
+            "order_reply": 1,
+            "order_strict": 1,
+            "paired_guarded": 1,
+            "paired_strict": 1,
+            "starts": 2
+          }
+        },
+        "display_guarded": 2,
+        "display_reply": 2,
+        "display_strict": 2,
+        "equal_tokens": {
+          "display_guarded": 0,
+          "display_reply": 0,
+          "display_strict": 0,
+          "four_decodable": 2,
+          "four_guarded": 2,
+          "four_strict": 2,
+          "order_guarded": 4,
+          "order_minus_display": 4,
+          "order_reply": 4,
+          "order_strict": 4,
+          "paired_guarded": 4,
+          "paired_strict": 4,
+          "starts": 12
+        },
+        "four_decodable": 3,
+        "four_guarded": 3,
+        "four_strict": 3,
+        "installed": {
+          "A": {
+            "display_guarded": 2,
+            "display_reply": 2,
+            "display_strict": 2,
+            "four_decodable": 3,
+            "four_guarded": 3,
+            "four_strict": 3,
+            "order_guarded": 8,
+            "order_minus_display": 6,
+            "order_reply": 8,
+            "order_strict": 8,
+            "paired_guarded": 8,
+            "paired_strict": 8,
+            "starts": 10
+          },
+          "B": {
+            "display_guarded": 0,
+            "display_reply": 0,
+            "display_strict": 0,
+            "four_decodable": 0,
+            "four_guarded": 0,
+            "four_strict": 0,
+            "order_guarded": 0,
+            "order_minus_display": 0,
+            "order_reply": 0,
+            "order_strict": 0,
+            "paired_guarded": 0,
+            "paired_strict": 0,
+            "starts": 10
+          }
+        },
+        "omit_one": {
+          "columns": [
+            "starts",
+            "order_minus_display",
+            "four_decodable",
+            "four_guarded"
+          ],
+          "counts": {
+            "Python-Markdown": [
+              18,
+              6,
+              3,
+              3
+            ],
+            "jpvanhal": [
+              18,
+              4,
+              2,
+              2
+            ],
+            "mahmoud": [
+              18,
+              6,
+              3,
+              3
+            ],
+            "more-itertools": [
+              18,
+              6,
+              3,
+              3
+            ],
+            "pallets": [
+              16,
+              6,
+              3,
+              3
+            ],
+            "pydantic": [
+              18,
+              4,
+              2,
+              2
+            ],
+            "sloria": [
+              18,
+              6,
+              3,
+              3
+            ],
+            "un33k": [
+              18,
+              4,
+              2,
+              2
+            ],
+            "vaab": [
+              18,
+              6,
+              3,
+              3
+            ]
+          }
+        },
+        "omit_two": {
+          "columns": [
+            "starts",
+            "order_minus_display",
+            "four_decodable",
+            "four_guarded"
+          ],
+          "counts": {
+            "Python-Markdown,jpvanhal": [
+              16,
+              4,
+              2,
+              2
+            ],
+            "Python-Markdown,mahmoud": [
+              16,
+              6,
+              3,
+              3
+            ],
+            "Python-Markdown,more-itertools": [
+              16,
+              6,
+              3,
+              3
+            ],
+            "Python-Markdown,pallets": [
+              14,
+              6,
+              3,
+              3
+            ],
+            "Python-Markdown,pydantic": [
+              16,
+              4,
+              2,
+              2
+            ],
+            "Python-Markdown,sloria": [
+              16,
+              6,
+              3,
+              3
+            ],
+            "Python-Markdown,un33k": [
+              16,
+              4,
+              2,
+              2
+            ],
+            "Python-Markdown,vaab": [
+              16,
+              6,
+              3,
+              3
+            ],
+            "jpvanhal,mahmoud": [
+              16,
+              4,
+              2,
+              2
+            ],
+            "jpvanhal,more-itertools": [
+              16,
+              4,
+              2,
+              2
+            ],
+            "jpvanhal,pallets": [
+              14,
+              4,
+              2,
+              2
+            ],
+            "jpvanhal,pydantic": [
+              16,
+              2,
+              1,
+              1
+            ],
+            "jpvanhal,sloria": [
+              16,
+              4,
+              2,
+              2
+            ],
+            "jpvanhal,un33k": [
+              16,
+              2,
+              1,
+              1
+            ],
+            "jpvanhal,vaab": [
+              16,
+              4,
+              2,
+              2
+            ],
+            "mahmoud,more-itertools": [
+              16,
+              6,
+              3,
+              3
+            ],
+            "mahmoud,pallets": [
+              14,
+              6,
+              3,
+              3
+            ],
+            "mahmoud,pydantic": [
+              16,
+              4,
+              2,
+              2
+            ],
+            "mahmoud,sloria": [
+              16,
+              6,
+              3,
+              3
+            ],
+            "mahmoud,un33k": [
+              16,
+              4,
+              2,
+              2
+            ],
+            "mahmoud,vaab": [
+              16,
+              6,
+              3,
+              3
+            ],
+            "more-itertools,pallets": [
+              14,
+              6,
+              3,
+              3
+            ],
+            "more-itertools,pydantic": [
+              16,
+              4,
+              2,
+              2
+            ],
+            "more-itertools,sloria": [
+              16,
+              6,
+              3,
+              3
+            ],
+            "more-itertools,un33k": [
+              16,
+              4,
+              2,
+              2
+            ],
+            "more-itertools,vaab": [
+              16,
+              6,
+              3,
+              3
+            ],
+            "pallets,pydantic": [
+              14,
+              4,
+              2,
+              2
+            ],
+            "pallets,sloria": [
+              14,
+              6,
+              3,
+              3
+            ],
+            "pallets,un33k": [
+              14,
+              4,
+              2,
+              2
+            ],
+            "pallets,vaab": [
+              14,
+              6,
+              3,
+              3
+            ],
+            "pydantic,sloria": [
+              16,
+              4,
+              2,
+              2
+            ],
+            "pydantic,un33k": [
+              16,
+              2,
+              1,
+              1
+            ],
+            "pydantic,vaab": [
+              16,
+              4,
+              2,
+              2
+            ],
+            "sloria,un33k": [
+              16,
+              4,
+              2,
+              2
+            ],
+            "sloria,vaab": [
+              16,
+              6,
+              3,
+              3
+            ],
+            "un33k,vaab": [
+              16,
+              4,
+              2,
+              2
+            ]
+          }
+        },
+        "order_guarded": 8,
+        "order_minus_display": 6,
+        "order_reply": 8,
+        "order_strict": 8,
+        "paired_guarded": 8,
+        "paired_strict": 8,
+        "projects": {
+          "U01": {
+            "four_decodable": 1,
+            "four_guarded": 1,
+            "order_minus_display": 2,
+            "starts": 2
+          },
+          "U02": {
+            "four_decodable": 0,
+            "four_guarded": 0,
+            "order_minus_display": 0,
+            "starts": 2
+          },
+          "U03": {
+            "four_decodable": 1,
+            "four_guarded": 1,
+            "order_minus_display": 2,
+            "starts": 2
+          },
+          "U04": {
+            "four_decodable": 0,
+            "four_guarded": 0,
+            "order_minus_display": 0,
+            "starts": 2
+          },
+          "U05": {
+            "four_decodable": 0,
+            "four_guarded": 0,
+            "order_minus_display": 0,
+            "starts": 2
+          },
+          "U06": {
+            "four_decodable": 0,
+            "four_guarded": 0,
+            "order_minus_display": 0,
+            "starts": 2
+          },
+          "U07": {
+            "four_decodable": 0,
+            "four_guarded": 0,
+            "order_minus_display": 0,
+            "starts": 2
+          },
+          "U08": {
+            "four_decodable": 0,
+            "four_guarded": 0,
+            "order_minus_display": 0,
+            "starts": 2
+          },
+          "U09": {
+            "four_decodable": 1,
+            "four_guarded": 1,
+            "order_minus_display": 2,
+            "starts": 2
+          },
+          "U10": {
+            "four_decodable": 0,
+            "four_guarded": 0,
+            "order_minus_display": 0,
+            "starts": 2
+          }
+        },
+        "releases": {
+          "display_guarded": 1,
+          "display_reply": 1,
+          "display_strict": 1,
+          "four_decodable": 1,
+          "four_guarded": 1,
+          "four_strict": 1,
+          "order_guarded": 3,
+          "order_minus_display": 2,
+          "order_reply": 3,
+          "order_strict": 3,
+          "paired_guarded": 3,
+          "paired_strict": 3,
+          "starts": 4
+        },
+        "starts": 20
+      },
+      "pair": {
+        "clusters": {
+          "Python-Markdown": {
+            "display_guarded": 0,
+            "display_reply": 0,
+            "display_strict": 0,
+            "four_decodable": 0,
+            "four_guarded": 0,
+            "four_strict": 0,
+            "order_guarded": 0,
+            "order_minus_display": 0,
+            "order_reply": 0,
+            "order_strict": 0,
+            "paired_guarded": 0,
+            "paired_strict": 0,
+            "starts": 2
+          },
+          "jpvanhal": {
+            "display_guarded": 0,
+            "display_reply": 0,
+            "display_strict": 0,
+            "four_decodable": 0,
+            "four_guarded": 0,
+            "four_strict": 0,
+            "order_guarded": 0,
+            "order_minus_display": 0,
+            "order_reply": 0,
+            "order_strict": 0,
+            "paired_guarded": 0,
+            "paired_strict": 0,
+            "starts": 2
+          },
+          "mahmoud": {
+            "display_guarded": 0,
+            "display_reply": 0,
+            "display_strict": 0,
+            "four_decodable": 0,
+            "four_guarded": 0,
+            "four_strict": 0,
+            "order_guarded": 0,
+            "order_minus_display": 0,
+            "order_reply": 0,
+            "order_strict": 0,
+            "paired_guarded": 0,
+            "paired_strict": 0,
+            "starts": 2
+          },
+          "more-itertools": {
+            "display_guarded": 0,
+            "display_reply": 0,
+            "display_strict": 0,
+            "four_decodable": 0,
+            "four_guarded": 0,
+            "four_strict": 0,
+            "order_guarded": 0,
+            "order_minus_display": 0,
+            "order_reply": 0,
+            "order_strict": 0,
+            "paired_guarded": 0,
+            "paired_strict": 0,
+            "starts": 2
+          },
+          "pallets": {
+            "display_guarded": 1,
+            "display_reply": 1,
+            "display_strict": 1,
+            "four_decodable": 0,
+            "four_guarded": 0,
+            "four_strict": 0,
+            "order_guarded": 1,
+            "order_minus_display": 0,
+            "order_reply": 1,
+            "order_strict": 1,
+            "paired_guarded": 1,
+            "paired_strict": 1,
+            "starts": 4
+          },
+          "pydantic": {
+            "display_guarded": 0,
+            "display_reply": 0,
+            "display_strict": 0,
+            "four_decodable": 0,
+            "four_guarded": 0,
+            "four_strict": 0,
+            "order_guarded": 0,
+            "order_minus_display": 0,
+            "order_reply": 0,
+            "order_strict": 0,
+            "paired_guarded": 0,
+            "paired_strict": 0,
+            "starts": 2
+          },
+          "sloria": {
+            "display_guarded": 0,
+            "display_reply": 0,
+            "display_strict": 0,
+            "four_decodable": 0,
+            "four_guarded": 0,
+            "four_strict": 0,
+            "order_guarded": 0,
+            "order_minus_display": 0,
+            "order_reply": 0,
+            "order_strict": 0,
+            "paired_guarded": 0,
+            "paired_strict": 0,
+            "starts": 2
+          },
+          "un33k": {
+            "display_guarded": 0,
+            "display_reply": 0,
+            "display_strict": 0,
+            "four_decodable": 1,
+            "four_guarded": 1,
+            "four_strict": 1,
+            "order_guarded": 2,
+            "order_minus_display": 2,
+            "order_reply": 2,
+            "order_strict": 2,
+            "paired_guarded": 2,
+            "paired_strict": 2,
+            "starts": 2
+          },
+          "vaab": {
+            "display_guarded": 1,
+            "display_reply": 1,
+            "display_strict": 1,
+            "four_decodable": 0,
+            "four_guarded": 0,
+            "four_strict": 0,
+            "order_guarded": 1,
+            "order_minus_display": 0,
+            "order_reply": 1,
+            "order_strict": 1,
+            "paired_guarded": 1,
+            "paired_strict": 1,
+            "starts": 2
+          }
+        },
+        "display_guarded": 2,
+        "display_reply": 2,
+        "display_strict": 2,
+        "equal_tokens": {
+          "display_guarded": 0,
+          "display_reply": 0,
+          "display_strict": 0,
+          "four_decodable": 0,
+          "four_guarded": 0,
+          "four_strict": 0,
+          "order_guarded": 0,
+          "order_minus_display": 0,
+          "order_reply": 0,
+          "order_strict": 0,
+          "paired_guarded": 0,
+          "paired_strict": 0,
+          "starts": 12
+        },
+        "four_decodable": 1,
+        "four_guarded": 1,
+        "four_strict": 1,
+        "installed": {
+          "A": {
+            "display_guarded": 2,
+            "display_reply": 2,
+            "display_strict": 2,
+            "four_decodable": 1,
+            "four_guarded": 1,
+            "four_strict": 1,
+            "order_guarded": 4,
+            "order_minus_display": 2,
+            "order_reply": 4,
+            "order_strict": 4,
+            "paired_guarded": 4,
+            "paired_strict": 4,
+            "starts": 10
+          },
+          "B": {
+            "display_guarded": 0,
+            "display_reply": 0,
+            "display_strict": 0,
+            "four_decodable": 0,
+            "four_guarded": 0,
+            "four_strict": 0,
+            "order_guarded": 0,
+            "order_minus_display": 0,
+            "order_reply": 0,
+            "order_strict": 0,
+            "paired_guarded": 0,
+            "paired_strict": 0,
+            "starts": 10
+          }
+        },
+        "omit_one": {
+          "columns": [
+            "starts",
+            "order_minus_display",
+            "four_decodable",
+            "four_guarded"
+          ],
+          "counts": {
+            "Python-Markdown": [
+              18,
+              2,
+              1,
+              1
+            ],
+            "jpvanhal": [
+              18,
+              2,
+              1,
+              1
+            ],
+            "mahmoud": [
+              18,
+              2,
+              1,
+              1
+            ],
+            "more-itertools": [
+              18,
+              2,
+              1,
+              1
+            ],
+            "pallets": [
+              16,
+              2,
+              1,
+              1
+            ],
+            "pydantic": [
+              18,
+              2,
+              1,
+              1
+            ],
+            "sloria": [
+              18,
+              2,
+              1,
+              1
+            ],
+            "un33k": [
+              18,
+              0,
+              0,
+              0
+            ],
+            "vaab": [
+              18,
+              2,
+              1,
+              1
+            ]
+          }
+        },
+        "omit_two": {
+          "columns": [
+            "starts",
+            "order_minus_display",
+            "four_decodable",
+            "four_guarded"
+          ],
+          "counts": {
+            "Python-Markdown,jpvanhal": [
+              16,
+              2,
+              1,
+              1
+            ],
+            "Python-Markdown,mahmoud": [
+              16,
+              2,
+              1,
+              1
+            ],
+            "Python-Markdown,more-itertools": [
+              16,
+              2,
+              1,
+              1
+            ],
+            "Python-Markdown,pallets": [
+              14,
+              2,
+              1,
+              1
+            ],
+            "Python-Markdown,pydantic": [
+              16,
+              2,
+              1,
+              1
+            ],
+            "Python-Markdown,sloria": [
+              16,
+              2,
+              1,
+              1
+            ],
+            "Python-Markdown,un33k": [
+              16,
+              0,
+              0,
+              0
+            ],
+            "Python-Markdown,vaab": [
+              16,
+              2,
+              1,
+              1
+            ],
+            "jpvanhal,mahmoud": [
+              16,
+              2,
+              1,
+              1
+            ],
+            "jpvanhal,more-itertools": [
+              16,
+              2,
+              1,
+              1
+            ],
+            "jpvanhal,pallets": [
+              14,
+              2,
+              1,
+              1
+            ],
+            "jpvanhal,pydantic": [
+              16,
+              2,
+              1,
+              1
+            ],
+            "jpvanhal,sloria": [
+              16,
+              2,
+              1,
+              1
+            ],
+            "jpvanhal,un33k": [
+              16,
+              0,
+              0,
+              0
+            ],
+            "jpvanhal,vaab": [
+              16,
+              2,
+              1,
+              1
+            ],
+            "mahmoud,more-itertools": [
+              16,
+              2,
+              1,
+              1
+            ],
+            "mahmoud,pallets": [
+              14,
+              2,
+              1,
+              1
+            ],
+            "mahmoud,pydantic": [
+              16,
+              2,
+              1,
+              1
+            ],
+            "mahmoud,sloria": [
+              16,
+              2,
+              1,
+              1
+            ],
+            "mahmoud,un33k": [
+              16,
+              0,
+              0,
+              0
+            ],
+            "mahmoud,vaab": [
+              16,
+              2,
+              1,
+              1
+            ],
+            "more-itertools,pallets": [
+              14,
+              2,
+              1,
+              1
+            ],
+            "more-itertools,pydantic": [
+              16,
+              2,
+              1,
+              1
+            ],
+            "more-itertools,sloria": [
+              16,
+              2,
+              1,
+              1
+            ],
+            "more-itertools,un33k": [
+              16,
+              0,
+              0,
+              0
+            ],
+            "more-itertools,vaab": [
+              16,
+              2,
+              1,
+              1
+            ],
+            "pallets,pydantic": [
+              14,
+              2,
+              1,
+              1
+            ],
+            "pallets,sloria": [
+              14,
+              2,
+              1,
+              1
+            ],
+            "pallets,un33k": [
+              14,
+              0,
+              0,
+              0
+            ],
+            "pallets,vaab": [
+              14,
+              2,
+              1,
+              1
+            ],
+            "pydantic,sloria": [
+              16,
+              2,
+              1,
+              1
+            ],
+            "pydantic,un33k": [
+              16,
+              0,
+              0,
+              0
+            ],
+            "pydantic,vaab": [
+              16,
+              2,
+              1,
+              1
+            ],
+            "sloria,un33k": [
+              16,
+              0,
+              0,
+              0
+            ],
+            "sloria,vaab": [
+              16,
+              2,
+              1,
+              1
+            ],
+            "un33k,vaab": [
+              16,
+              0,
+              0,
+              0
+            ]
+          }
+        },
+        "order_guarded": 4,
+        "order_minus_display": 2,
+        "order_reply": 4,
+        "order_strict": 4,
+        "paired_guarded": 4,
+        "paired_strict": 4,
+        "projects": {
+          "U01": {
+            "four_decodable": 0,
+            "four_guarded": 0,
+            "order_minus_display": 0,
+            "starts": 2
+          },
+          "U02": {
+            "four_decodable": 0,
+            "four_guarded": 0,
+            "order_minus_display": 0,
+            "starts": 2
+          },
+          "U03": {
+            "four_decodable": 0,
+            "four_guarded": 0,
+            "order_minus_display": 0,
+            "starts": 2
+          },
+          "U04": {
+            "four_decodable": 0,
+            "four_guarded": 0,
+            "order_minus_display": 0,
+            "starts": 2
+          },
+          "U05": {
+            "four_decodable": 0,
+            "four_guarded": 0,
+            "order_minus_display": 0,
+            "starts": 2
+          },
+          "U06": {
+            "four_decodable": 0,
+            "four_guarded": 0,
+            "order_minus_display": 0,
+            "starts": 2
+          },
+          "U07": {
+            "four_decodable": 0,
+            "four_guarded": 0,
+            "order_minus_display": 0,
+            "starts": 2
+          },
+          "U08": {
+            "four_decodable": 0,
+            "four_guarded": 0,
+            "order_minus_display": 0,
+            "starts": 2
+          },
+          "U09": {
+            "four_decodable": 1,
+            "four_guarded": 1,
+            "order_minus_display": 2,
+            "starts": 2
+          },
+          "U10": {
+            "four_decodable": 0,
+            "four_guarded": 0,
+            "order_minus_display": 0,
+            "starts": 2
+          }
+        },
+        "releases": {
+          "display_guarded": 1,
+          "display_reply": 1,
+          "display_strict": 1,
+          "four_decodable": 0,
+          "four_guarded": 0,
+          "four_strict": 0,
+          "order_guarded": 1,
+          "order_minus_display": 0,
+          "order_reply": 1,
+          "order_strict": 1,
+          "paired_guarded": 1,
+          "paired_strict": 1,
+          "starts": 4
+        },
+        "starts": 20
+      }
+    },
+    "wording": {
+      "000": {
+        "both": 0,
+        "both_strict": 0,
+        "distinct": 5,
+        "installed": {
+          "A": {
+            "both": 0,
+            "both_strict": 0,
+            "distinct": 2,
+            "preserve": 5,
+            "repair": 0,
+            "starts": 5
+          },
+          "B": {
+            "both": 0,
+            "both_strict": 0,
+            "distinct": 3,
+            "preserve": 5,
+            "repair": 0,
+            "starts": 5
+          }
+        },
+        "preserve": 10,
+        "repair": 0,
+        "starts": 10
+      },
+      "001": {
+        "both": 2,
+        "both_strict": 2,
+        "distinct": 9,
+        "installed": {
+          "A": {
+            "both": 2,
+            "both_strict": 2,
+            "distinct": 4,
+            "preserve": 5,
+            "repair": 2,
+            "starts": 5
+          },
+          "B": {
+            "both": 0,
+            "both_strict": 0,
+            "distinct": 5,
+            "preserve": 4,
+            "repair": 0,
+            "starts": 5
+          }
+        },
+        "preserve": 9,
+        "repair": 2,
+        "starts": 10
+      },
+      "010": {
+        "both": 0,
+        "both_strict": 0,
+        "distinct": 6,
+        "installed": {
+          "A": {
+            "both": 0,
+            "both_strict": 0,
+            "distinct": 3,
+            "preserve": 4,
+            "repair": 1,
+            "starts": 5
+          },
+          "B": {
+            "both": 0,
+            "both_strict": 0,
+            "distinct": 3,
+            "preserve": 5,
+            "repair": 0,
+            "starts": 5
+          }
+        },
+        "preserve": 9,
+        "repair": 1,
+        "starts": 10
+      },
+      "011": {
+        "both": 2,
+        "both_strict": 2,
+        "distinct": 6,
+        "installed": {
+          "A": {
+            "both": 2,
+            "both_strict": 2,
+            "distinct": 3,
+            "preserve": 5,
+            "repair": 2,
+            "starts": 5
+          },
+          "B": {
+            "both": 0,
+            "both_strict": 0,
+            "distinct": 3,
+            "preserve": 4,
+            "repair": 0,
+            "starts": 5
+          }
+        },
+        "preserve": 9,
+        "repair": 2,
+        "starts": 10
+      },
+      "100": {
+        "both": 0,
+        "both_strict": 0,
+        "distinct": 4,
+        "installed": {
+          "A": {
+            "both": 0,
+            "both_strict": 0,
+            "distinct": 3,
+            "preserve": 5,
+            "repair": 0,
+            "starts": 5
+          },
+          "B": {
+            "both": 0,
+            "both_strict": 0,
+            "distinct": 1,
+            "preserve": 5,
+            "repair": 0,
+            "starts": 5
+          }
+        },
+        "preserve": 10,
+        "repair": 0,
+        "starts": 10
+      },
+      "101": {
+        "both": 1,
+        "both_strict": 1,
+        "distinct": 5,
+        "installed": {
+          "A": {
+            "both": 1,
+            "both_strict": 1,
+            "distinct": 3,
+            "preserve": 5,
+            "repair": 1,
+            "starts": 5
+          },
+          "B": {
+            "both": 0,
+            "both_strict": 0,
+            "distinct": 2,
+            "preserve": 5,
+            "repair": 0,
+            "starts": 5
+          }
+        },
+        "preserve": 10,
+        "repair": 1,
+        "starts": 10
+      },
+      "110": {
+        "both": 2,
+        "both_strict": 2,
+        "distinct": 5,
+        "installed": {
+          "A": {
+            "both": 2,
+            "both_strict": 2,
+            "distinct": 3,
+            "preserve": 5,
+            "repair": 2,
+            "starts": 5
+          },
+          "B": {
+            "both": 0,
+            "both_strict": 0,
+            "distinct": 2,
+            "preserve": 5,
+            "repair": 0,
+            "starts": 5
+          }
+        },
+        "preserve": 10,
+        "repair": 2,
+        "starts": 10
+      },
+      "111": {
+        "both": 3,
+        "both_strict": 3,
+        "distinct": 7,
+        "installed": {
+          "A": {
+            "both": 2,
+            "both_strict": 2,
+            "distinct": 4,
+            "preserve": 5,
+            "repair": 2,
+            "starts": 5
+          },
+          "B": {
+            "both": 1,
+            "both_strict": 1,
+            "distinct": 3,
+            "preserve": 5,
+            "repair": 1,
+            "starts": 5
+          }
+        },
+        "preserve": 10,
+        "repair": 3,
+        "starts": 10
+      }
+    }
+  },
+  "t": {
+    "clarify": {
+      "edit": {
+        "both": 1,
+        "both_strict": 1,
+        "distinct": 11,
+        "installed": {
+          "A": {
+            "both": 1,
+            "both_strict": 1,
+            "distinct": 6,
+            "preserve": 10,
+            "repair": 1,
+            "starts": 10
+          },
+          "B": {
+            "both": 0,
+            "both_strict": 0,
+            "distinct": 5,
+            "preserve": 10,
+            "repair": 0,
+            "starts": 10
+          }
+        },
+        "preserve": 20,
+        "repair": 1,
+        "starts": 20
+      }
+    },
+    "js_transfer": {
+      "edit": {
+        "both": 3,
+        "both_from_package_margins": [
+          3,
+          8
+        ],
+        "both_strict": 3,
+        "clusters": {
+          "Papa Parse": {
+            "both": 1,
+            "both_strict": 1,
+            "distinct": 2,
+            "preserve": 3,
+            "repair": 2,
+            "starts": 4
+          },
+          "Prettier": {
+            "both": 1,
+            "both_strict": 1,
+            "distinct": 2,
+            "preserve": 3,
+            "repair": 2,
+            "starts": 4
+          },
+          "js-yaml": {
+            "both": 0,
+            "both_strict": 0,
+            "distinct": 0,
+            "preserve": 2,
+            "repair": 2,
+            "starts": 4
+          },
+          "markdown-it": {
+            "both": 0,
+            "both_strict": 0,
+            "distinct": 0,
+            "preserve": 0,
+            "repair": 2,
+            "starts": 4
+          },
+          "node-semver": {
+            "both": 0,
+            "both_strict": 0,
+            "distinct": 2,
+            "preserve": 2,
+            "repair": 0,
+            "starts": 4
+          },
+          "qs": {
+            "both": 0,
+            "both_strict": 0,
+            "distinct": 0,
+            "preserve": 1,
+            "repair": 1,
+            "starts": 4
+          },
+          "yargs-parser": {
+            "both": 1,
+            "both_strict": 1,
+            "distinct": 1,
+            "preserve": 1,
+            "repair": 4,
+            "starts": 4
+          }
+        },
+        "distinct": 7,
+        "four_bounds": [
+          0,
+          3
+        ],
+        "installed": {
+          "A": {
+            "both": 2,
+            "both_strict": 2,
+            "distinct": 3,
+            "preserve": 6,
+            "repair": 7,
+            "starts": 14
+          },
+          "B": {
+            "both": 1,
+            "both_strict": 1,
+            "distinct": 4,
+            "preserve": 6,
+            "repair": 6,
+            "starts": 14
+          }
+        },
+        "omit_one": {
+          "columns": [
+            "starts",
+            "distinct",
+            "both"
+          ],
+          "counts": {
+            "Papa Parse": [
+              24,
+              5,
+              2
+            ],
+            "Prettier": [
+              24,
+              5,
+              2
+            ],
+            "js-yaml": [
+              24,
+              7,
+              3
+            ],
+            "markdown-it": [
+              24,
+              7,
+              3
+            ],
+            "node-semver": [
+              24,
+              5,
+              3
+            ],
+            "qs": [
+              24,
+              7,
+              3
+            ],
+            "yargs-parser": [
+              24,
+              6,
+              2
+            ]
+          }
+        },
+        "preserve": 12,
+        "repair": 13,
+        "starts": 28
+      },
+      "one": {
+        "both": 12,
+        "both_from_package_margins": [
+          12,
+          15
+        ],
+        "both_strict": 12,
+        "clusters": {
+          "Papa Parse": {
+            "both": 1,
+            "both_strict": 1,
+            "distinct": 1,
+            "preserve": 2,
+            "repair": 3,
+            "starts": 4
+          },
+          "Prettier": {
+            "both": 2,
+            "both_strict": 2,
+            "distinct": 2,
+            "preserve": 2,
+            "repair": 4,
+            "starts": 4
+          },
+          "js-yaml": {
+            "both": 2,
+            "both_strict": 2,
+            "distinct": 2,
+            "preserve": 2,
+            "repair": 4,
+            "starts": 4
+          },
+          "markdown-it": {
+            "both": 2,
+            "both_strict": 2,
+            "distinct": 2,
+            "preserve": 2,
+            "repair": 4,
+            "starts": 4
+          },
+          "node-semver": {
+            "both": 2,
+            "both_strict": 2,
+            "distinct": 2,
+            "preserve": 3,
+            "repair": 3,
+            "starts": 4
+          },
+          "qs": {
+            "both": 2,
+            "both_strict": 2,
+            "distinct": 2,
+            "preserve": 2,
+            "repair": 4,
+            "starts": 4
+          },
+          "yargs-parser": {
+            "both": 1,
+            "both_strict": 1,
+            "distinct": 1,
+            "preserve": 2,
+            "repair": 3,
+            "starts": 4
+          }
+        },
+        "distinct": 12,
+        "four_bounds": [
+          0,
+          12
+        ],
+        "installed": {
+          "A": {
+            "both": 6,
+            "both_strict": 6,
+            "distinct": 6,
+            "preserve": 6,
+            "repair": 14,
+            "starts": 14
+          },
+          "B": {
+            "both": 6,
+            "both_strict": 6,
+            "distinct": 6,
+            "preserve": 9,
+            "repair": 11,
+            "starts": 14
+          }
+        },
+        "omit_one": {
+          "columns": [
+            "starts",
+            "distinct",
+            "both"
+          ],
+          "counts": {
+            "Papa Parse": [
+              24,
+              11,
+              11
+            ],
+            "Prettier": [
+              24,
+              10,
+              10
+            ],
+            "js-yaml": [
+              24,
+              10,
+              10
+            ],
+            "markdown-it": [
+              24,
+              10,
+              10
+            ],
+            "node-semver": [
+              24,
+              10,
+              10
+            ],
+            "qs": [
+              24,
+              10,
+              10
+            ],
+            "yargs-parser": [
+              24,
+              11,
+              11
+            ]
+          }
+        },
+        "preserve": 15,
+        "repair": 25,
+        "starts": 28
+      }
+    },
+    "modules": {
+      "edit": {
+        "clusters": {
+          "pydantic": {
+            "display_guarded": 0,
+            "display_reply": 1,
+            "display_strict": 1,
+            "four_decodable": 0,
+            "four_guarded": 0,
+            "four_strict": 0,
+            "order_guarded": 0,
+            "order_minus_display": 0,
+            "order_reply": 1,
+            "order_strict": 1,
+            "paired_guarded": 0,
+            "paired_strict": 0,
+            "starts": 2
+          },
+          "sloria": {
+            "display_guarded": 0,
+            "display_reply": 0,
+            "display_strict": 0,
+            "four_decodable": 0,
+            "four_guarded": 0,
+            "four_strict": 0,
+            "order_guarded": 0,
+            "order_minus_display": 0,
+            "order_reply": 0,
+            "order_strict": 0,
+            "paired_guarded": 0,
+            "paired_strict": 0,
+            "starts": 2
+          },
+          "un33k": {
+            "display_guarded": 0,
+            "display_reply": 0,
+            "display_strict": 0,
+            "four_decodable": 0,
+            "four_guarded": 0,
+            "four_strict": 0,
+            "order_guarded": 0,
+            "order_minus_display": 0,
+            "order_reply": 0,
+            "order_strict": 0,
+            "paired_guarded": 0,
+            "paired_strict": 0,
+            "starts": 2
+          }
+        },
+        "display_guarded": 0,
+        "display_reply": 1,
+        "display_strict": 1,
+        "equal_tokens": {
+          "display_guarded": 0,
+          "display_reply": 1,
+          "display_strict": 1,
+          "four_decodable": 0,
+          "four_guarded": 0,
+          "four_strict": 0,
+          "order_guarded": 0,
+          "order_minus_display": 0,
+          "order_reply": 1,
+          "order_strict": 1,
+          "paired_guarded": 0,
+          "paired_strict": 0,
+          "starts": 4
+        },
+        "four_decodable": 0,
+        "four_guarded": 0,
+        "four_strict": 0,
+        "installed": {
+          "A": {
+            "display_guarded": 0,
+            "display_reply": 0,
+            "display_strict": 0,
+            "four_decodable": 0,
+            "four_guarded": 0,
+            "four_strict": 0,
+            "order_guarded": 0,
+            "order_minus_display": 0,
+            "order_reply": 0,
+            "order_strict": 0,
+            "paired_guarded": 0,
+            "paired_strict": 0,
+            "starts": 3
+          },
+          "B": {
+            "display_guarded": 0,
+            "display_reply": 1,
+            "display_strict": 1,
+            "four_decodable": 0,
+            "four_guarded": 0,
+            "four_strict": 0,
+            "order_guarded": 0,
+            "order_minus_display": 0,
+            "order_reply": 1,
+            "order_strict": 1,
+            "paired_guarded": 0,
+            "paired_strict": 0,
+            "starts": 3
+          }
+        },
+        "omit_one": {
+          "columns": [
+            "starts",
+            "order_minus_display",
+            "four_decodable",
+            "four_guarded"
+          ],
+          "counts": {
+            "pydantic": [
+              4,
+              0,
+              0,
+              0
+            ],
+            "sloria": [
+              4,
+              0,
+              0,
+              0
+            ],
+            "un33k": [
+              4,
+              0,
+              0,
+              0
+            ]
+          }
+        },
+        "omit_two": {
+          "columns": [
+            "starts",
+            "order_minus_display",
+            "four_decodable",
+            "four_guarded"
+          ],
+          "counts": {
+            "pydantic,sloria": [
+              2,
+              0,
+              0,
+              0
+            ],
+            "pydantic,un33k": [
+              2,
+              0,
+              0,
+              0
+            ],
+            "sloria,un33k": [
+              2,
+              0,
+              0,
+              0
+            ]
+          }
+        },
+        "order_guarded": 0,
+        "order_minus_display": 0,
+        "order_reply": 1,
+        "order_strict": 1,
+        "paired_guarded": 0,
+        "paired_strict": 0,
+        "projects": {
+          "U01": {
+            "four_decodable": 0,
+            "four_guarded": 0,
+            "order_minus_display": 0,
+            "starts": 2
+          },
+          "U07": {
+            "four_decodable": 0,
+            "four_guarded": 0,
+            "order_minus_display": 0,
+            "starts": 2
+          },
+          "U09": {
+            "four_decodable": 0,
+            "four_guarded": 0,
+            "order_minus_display": 0,
+            "starts": 2
+          }
+        },
+        "releases": {
+          "display_guarded": 0,
+          "display_reply": 1,
+          "display_strict": 1,
+          "four_decodable": 0,
+          "four_guarded": 0,
+          "four_strict": 0,
+          "order_guarded": 0,
+          "order_minus_display": 0,
+          "order_reply": 1,
+          "order_strict": 1,
+          "paired_guarded": 0,
+          "paired_strict": 0,
+          "starts": 2
+        },
+        "starts": 6
+      }
+    },
+    "screen": {
+      "both": 8,
+      "distinct": 8,
+      "pairs": 8
+    },
+    "transfer": {
+      "edit": {
+        "clusters": {
+          "Python-Markdown": {
+            "display_guarded": 0,
+            "display_reply": 0,
+            "display_strict": 0,
+            "four_decodable": 0,
+            "four_guarded": 0,
+            "four_strict": 0,
+            "order_guarded": 0,
+            "order_minus_display": 0,
+            "order_reply": 0,
+            "order_strict": 0,
+            "paired_guarded": 0,
+            "paired_strict": 0,
+            "starts": 2
+          },
+          "jpvanhal": {
+            "display_guarded": 0,
+            "display_reply": 0,
+            "display_strict": 0,
+            "four_decodable": 0,
+            "four_guarded": 0,
+            "four_strict": 0,
+            "order_guarded": 0,
+            "order_minus_display": 0,
+            "order_reply": 0,
+            "order_strict": 0,
+            "paired_guarded": 0,
+            "paired_strict": 0,
+            "starts": 2
+          },
+          "mahmoud": {
+            "display_guarded": 0,
+            "display_reply": 1,
+            "display_strict": 0,
+            "four_decodable": 0,
+            "four_guarded": 0,
+            "four_strict": 0,
+            "order_guarded": 0,
+            "order_minus_display": 0,
+            "order_reply": 1,
+            "order_strict": 0,
+            "paired_guarded": 0,
+            "paired_strict": 0,
+            "starts": 2
+          },
+          "more-itertools": {
+            "display_guarded": 0,
+            "display_reply": 0,
+            "display_strict": 0,
+            "four_decodable": 0,
+            "four_guarded": 0,
+            "four_strict": 0,
+            "order_guarded": 0,
+            "order_minus_display": 0,
+            "order_reply": 0,
+            "order_strict": 0,
+            "paired_guarded": 0,
+            "paired_strict": 0,
+            "starts": 2
+          },
+          "pallets": {
+            "display_guarded": 2,
+            "display_reply": 4,
+            "display_strict": 2,
+            "four_decodable": 0,
+            "four_guarded": 0,
+            "four_strict": 0,
+            "order_guarded": 0,
+            "order_minus_display": -4,
+            "order_reply": 0,
+            "order_strict": 0,
+            "paired_guarded": 0,
+            "paired_strict": 0,
+            "starts": 4
+          },
+          "pydantic": {
+            "display_guarded": 0,
+            "display_reply": 0,
+            "display_strict": 0,
+            "four_decodable": 0,
+            "four_guarded": 0,
+            "four_strict": 0,
+            "order_guarded": 0,
+            "order_minus_display": 0,
+            "order_reply": 0,
+            "order_strict": 0,
+            "paired_guarded": 0,
+            "paired_strict": 0,
+            "starts": 2
+          },
+          "sloria": {
+            "display_guarded": 0,
+            "display_reply": 1,
+            "display_strict": 0,
+            "four_decodable": 0,
+            "four_guarded": 0,
+            "four_strict": 0,
+            "order_guarded": 0,
+            "order_minus_display": 0,
+            "order_reply": 1,
+            "order_strict": 0,
+            "paired_guarded": 0,
+            "paired_strict": 0,
+            "starts": 2
+          },
+          "un33k": {
+            "display_guarded": 2,
+            "display_reply": 2,
+            "display_strict": 2,
+            "four_decodable": 0,
+            "four_guarded": 0,
+            "four_strict": 0,
+            "order_guarded": 2,
+            "order_minus_display": 0,
+            "order_reply": 2,
+            "order_strict": 2,
+            "paired_guarded": 0,
+            "paired_strict": 0,
+            "starts": 2
+          },
+          "vaab": {
+            "display_guarded": 0,
+            "display_reply": 2,
+            "display_strict": 0,
+            "four_decodable": 0,
+            "four_guarded": 0,
+            "four_strict": 0,
+            "order_guarded": 0,
+            "order_minus_display": -2,
+            "order_reply": 0,
+            "order_strict": 0,
+            "paired_guarded": 0,
+            "paired_strict": 0,
+            "starts": 2
+          }
+        },
+        "display_guarded": 4,
+        "display_reply": 10,
+        "display_strict": 4,
+        "equal_tokens": {
+          "display_guarded": 0,
+          "display_reply": 1,
+          "display_strict": 0,
+          "four_decodable": 0,
+          "four_guarded": 0,
+          "four_strict": 0,
+          "order_guarded": 0,
+          "order_minus_display": 0,
+          "order_reply": 1,
+          "order_strict": 0,
+          "paired_guarded": 0,
+          "paired_strict": 0,
+          "starts": 12
+        },
+        "four_decodable": 0,
+        "four_guarded": 0,
+        "four_strict": 0,
+        "installed": {
+          "A": {
+            "display_guarded": 3,
+            "display_reply": 5,
+            "display_strict": 3,
+            "four_decodable": 0,
+            "four_guarded": 0,
+            "four_strict": 0,
+            "order_guarded": 1,
+            "order_minus_display": -2,
+            "order_reply": 3,
+            "order_strict": 1,
+            "paired_guarded": 0,
+            "paired_strict": 0,
+            "starts": 10
+          },
+          "B": {
+            "display_guarded": 1,
+            "display_reply": 5,
+            "display_strict": 1,
+            "four_decodable": 0,
+            "four_guarded": 0,
+            "four_strict": 0,
+            "order_guarded": 1,
+            "order_minus_display": -4,
+            "order_reply": 1,
+            "order_strict": 1,
+            "paired_guarded": 0,
+            "paired_strict": 0,
+            "starts": 10
+          }
+        },
+        "omit_one": {
+          "columns": [
+            "starts",
+            "order_minus_display",
+            "four_decodable",
+            "four_guarded"
+          ],
+          "counts": {
+            "Python-Markdown": [
+              18,
+              -6,
+              0,
+              0
+            ],
+            "jpvanhal": [
+              18,
+              -6,
+              0,
+              0
+            ],
+            "mahmoud": [
+              18,
+              -6,
+              0,
+              0
+            ],
+            "more-itertools": [
+              18,
+              -6,
+              0,
+              0
+            ],
+            "pallets": [
+              16,
+              -2,
+              0,
+              0
+            ],
+            "pydantic": [
+              18,
+              -6,
+              0,
+              0
+            ],
+            "sloria": [
+              18,
+              -6,
+              0,
+              0
+            ],
+            "un33k": [
+              18,
+              -6,
+              0,
+              0
+            ],
+            "vaab": [
+              18,
+              -4,
+              0,
+              0
+            ]
+          }
+        },
+        "omit_two": {
+          "columns": [
+            "starts",
+            "order_minus_display",
+            "four_decodable",
+            "four_guarded"
+          ],
+          "counts": {
+            "Python-Markdown,jpvanhal": [
+              16,
+              -6,
+              0,
+              0
+            ],
+            "Python-Markdown,mahmoud": [
+              16,
+              -6,
+              0,
+              0
+            ],
+            "Python-Markdown,more-itertools": [
+              16,
+              -6,
+              0,
+              0
+            ],
+            "Python-Markdown,pallets": [
+              14,
+              -2,
+              0,
+              0
+            ],
+            "Python-Markdown,pydantic": [
+              16,
+              -6,
+              0,
+              0
+            ],
+            "Python-Markdown,sloria": [
+              16,
+              -6,
+              0,
+              0
+            ],
+            "Python-Markdown,un33k": [
+              16,
+              -6,
+              0,
+              0
+            ],
+            "Python-Markdown,vaab": [
+              16,
+              -4,
+              0,
+              0
+            ],
+            "jpvanhal,mahmoud": [
+              16,
+              -6,
+              0,
+              0
+            ],
+            "jpvanhal,more-itertools": [
+              16,
+              -6,
+              0,
+              0
+            ],
+            "jpvanhal,pallets": [
+              14,
+              -2,
+              0,
+              0
+            ],
+            "jpvanhal,pydantic": [
+              16,
+              -6,
+              0,
+              0
+            ],
+            "jpvanhal,sloria": [
+              16,
+              -6,
+              0,
+              0
+            ],
+            "jpvanhal,un33k": [
+              16,
+              -6,
+              0,
+              0
+            ],
+            "jpvanhal,vaab": [
+              16,
+              -4,
+              0,
+              0
+            ],
+            "mahmoud,more-itertools": [
+              16,
+              -6,
+              0,
+              0
+            ],
+            "mahmoud,pallets": [
+              14,
+              -2,
+              0,
+              0
+            ],
+            "mahmoud,pydantic": [
+              16,
+              -6,
+              0,
+              0
+            ],
+            "mahmoud,sloria": [
+              16,
+              -6,
+              0,
+              0
+            ],
+            "mahmoud,un33k": [
+              16,
+              -6,
+              0,
+              0
+            ],
+            "mahmoud,vaab": [
+              16,
+              -4,
+              0,
+              0
+            ],
+            "more-itertools,pallets": [
+              14,
+              -2,
+              0,
+              0
+            ],
+            "more-itertools,pydantic": [
+              16,
+              -6,
+              0,
+              0
+            ],
+            "more-itertools,sloria": [
+              16,
+              -6,
+              0,
+              0
+            ],
+            "more-itertools,un33k": [
+              16,
+              -6,
+              0,
+              0
+            ],
+            "more-itertools,vaab": [
+              16,
+              -4,
+              0,
+              0
+            ],
+            "pallets,pydantic": [
+              14,
+              -2,
+              0,
+              0
+            ],
+            "pallets,sloria": [
+              14,
+              -2,
+              0,
+              0
+            ],
+            "pallets,un33k": [
+              14,
+              -2,
+              0,
+              0
+            ],
+            "pallets,vaab": [
+              14,
+              0,
+              0,
+              0
+            ],
+            "pydantic,sloria": [
+              16,
+              -6,
+              0,
+              0
+            ],
+            "pydantic,un33k": [
+              16,
+              -6,
+              0,
+              0
+            ],
+            "pydantic,vaab": [
+              16,
+              -4,
+              0,
+              0
+            ],
+            "sloria,un33k": [
+              16,
+              -6,
+              0,
+              0
+            ],
+            "sloria,vaab": [
+              16,
+              -4,
+              0,
+              0
+            ],
+            "un33k,vaab": [
+              16,
+              -4,
+              0,
+              0
+            ]
+          }
+        },
+        "order_guarded": 2,
+        "order_minus_display": -6,
+        "order_reply": 4,
+        "order_strict": 2,
+        "paired_guarded": 0,
+        "paired_strict": 0,
+        "projects": {
+          "U01": {
+            "four_decodable": 0,
+            "four_guarded": 0,
+            "order_minus_display": 0,
+            "starts": 2
+          },
+          "U02": {
+            "four_decodable": 0,
+            "four_guarded": 0,
+            "order_minus_display": -4,
+            "starts": 2
+          },
+          "U03": {
+            "four_decodable": 0,
+            "four_guarded": 0,
+            "order_minus_display": 0,
+            "starts": 2
+          },
+          "U04": {
+            "four_decodable": 0,
+            "four_guarded": 0,
+            "order_minus_display": 0,
+            "starts": 2
+          },
+          "U05": {
+            "four_decodable": 0,
+            "four_guarded": 0,
+            "order_minus_display": 0,
+            "starts": 2
+          },
+          "U06": {
+            "four_decodable": 0,
+            "four_guarded": 0,
+            "order_minus_display": 0,
+            "starts": 2
+          },
+          "U07": {
+            "four_decodable": 0,
+            "four_guarded": 0,
+            "order_minus_display": 0,
+            "starts": 2
+          },
+          "U08": {
+            "four_decodable": 0,
+            "four_guarded": 0,
+            "order_minus_display": -2,
+            "starts": 2
+          },
+          "U09": {
+            "four_decodable": 0,
+            "four_guarded": 0,
+            "order_minus_display": 0,
+            "starts": 2
+          },
+          "U10": {
+            "four_decodable": 0,
+            "four_guarded": 0,
+            "order_minus_display": 0,
+            "starts": 2
+          }
+        },
+        "releases": {
+          "display_guarded": 2,
+          "display_reply": 4,
+          "display_strict": 2,
+          "four_decodable": 0,
+          "four_guarded": 0,
+          "four_strict": 0,
+          "order_guarded": 0,
+          "order_minus_display": -4,
+          "order_reply": 0,
+          "order_strict": 0,
+          "paired_guarded": 0,
+          "paired_strict": 0,
+          "starts": 4
+        },
+        "starts": 20
+      },
+      "one": {
+        "clusters": {
+          "Python-Markdown": {
+            "display_guarded": 0,
+            "display_reply": 1,
+            "display_strict": 0,
+            "four_decodable": 1,
+            "four_guarded": 1,
+            "four_strict": 1,
+            "order_guarded": 2,
+            "order_minus_display": 2,
+            "order_reply": 3,
+            "order_strict": 2,
+            "paired_guarded": 2,
+            "paired_strict": 2,
+            "starts": 2
+          },
+          "jpvanhal": {
+            "display_guarded": 0,
+            "display_reply": 1,
+            "display_strict": 0,
+            "four_decodable": 0,
+            "four_guarded": 0,
+            "four_strict": 0,
+            "order_guarded": 0,
+            "order_minus_display": 0,
+            "order_reply": 1,
+            "order_strict": 0,
+            "paired_guarded": 0,
+            "paired_strict": 0,
+            "starts": 2
+          },
+          "mahmoud": {
+            "display_guarded": 0,
+            "display_reply": 0,
+            "display_strict": 0,
+            "four_decodable": 0,
+            "four_guarded": 0,
+            "four_strict": 0,
+            "order_guarded": 0,
+            "order_minus_display": 0,
+            "order_reply": 0,
+            "order_strict": 0,
+            "paired_guarded": 0,
+            "paired_strict": 0,
+            "starts": 2
+          },
+          "more-itertools": {
+            "display_guarded": 0,
+            "display_reply": 0,
+            "display_strict": 0,
+            "four_decodable": 2,
+            "four_guarded": 2,
+            "four_strict": 2,
+            "order_guarded": 4,
+            "order_minus_display": 4,
+            "order_reply": 4,
+            "order_strict": 4,
+            "paired_guarded": 4,
+            "paired_strict": 4,
+            "starts": 2
+          },
+          "pallets": {
+            "display_guarded": 0,
+            "display_reply": 0,
+            "display_strict": 0,
+            "four_decodable": 2,
+            "four_guarded": 2,
+            "four_strict": 2,
+            "order_guarded": 4,
+            "order_minus_display": 4,
+            "order_reply": 4,
+            "order_strict": 4,
+            "paired_guarded": 4,
+            "paired_strict": 4,
+            "starts": 4
+          },
+          "pydantic": {
+            "display_guarded": 0,
+            "display_reply": 0,
+            "display_strict": 0,
+            "four_decodable": 1,
+            "four_guarded": 1,
+            "four_strict": 1,
+            "order_guarded": 2,
+            "order_minus_display": 2,
+            "order_reply": 2,
+            "order_strict": 2,
+            "paired_guarded": 2,
+            "paired_strict": 2,
+            "starts": 2
+          },
+          "sloria": {
+            "display_guarded": 0,
+            "display_reply": 0,
+            "display_strict": 0,
+            "four_decodable": 1,
+            "four_guarded": 1,
+            "four_strict": 1,
+            "order_guarded": 2,
+            "order_minus_display": 2,
+            "order_reply": 2,
+            "order_strict": 2,
+            "paired_guarded": 2,
+            "paired_strict": 2,
+            "starts": 2
+          },
+          "un33k": {
+            "display_guarded": 0,
+            "display_reply": 0,
+            "display_strict": 0,
+            "four_decodable": 1,
+            "four_guarded": 1,
+            "four_strict": 1,
+            "order_guarded": 2,
+            "order_minus_display": 2,
+            "order_reply": 2,
+            "order_strict": 2,
+            "paired_guarded": 2,
+            "paired_strict": 2,
+            "starts": 2
+          },
+          "vaab": {
+            "display_guarded": 0,
+            "display_reply": 0,
+            "display_strict": 0,
+            "four_decodable": 0,
+            "four_guarded": 0,
+            "four_strict": 0,
+            "order_guarded": 0,
+            "order_minus_display": 0,
+            "order_reply": 0,
+            "order_strict": 0,
+            "paired_guarded": 0,
+            "paired_strict": 0,
+            "starts": 2
+          }
+        },
+        "display_guarded": 0,
+        "display_reply": 2,
+        "display_strict": 0,
+        "equal_tokens": {
+          "display_guarded": 0,
+          "display_reply": 2,
+          "display_strict": 0,
+          "four_decodable": 6,
+          "four_guarded": 6,
+          "four_strict": 6,
+          "order_guarded": 12,
+          "order_minus_display": 12,
+          "order_reply": 14,
+          "order_strict": 12,
+          "paired_guarded": 12,
+          "paired_strict": 12,
+          "starts": 12
+        },
+        "four_decodable": 8,
+        "four_guarded": 8,
+        "four_strict": 8,
+        "installed": {
+          "A": {
+            "display_guarded": 0,
+            "display_reply": 1,
+            "display_strict": 0,
+            "four_decodable": 7,
+            "four_guarded": 7,
+            "four_strict": 7,
+            "order_guarded": 14,
+            "order_minus_display": 14,
+            "order_reply": 15,
+            "order_strict": 14,
+            "paired_guarded": 14,
+            "paired_strict": 14,
+            "starts": 10
+          },
+          "B": {
+            "display_guarded": 0,
+            "display_reply": 1,
+            "display_strict": 0,
+            "four_decodable": 1,
+            "four_guarded": 1,
+            "four_strict": 1,
+            "order_guarded": 2,
+            "order_minus_display": 2,
+            "order_reply": 3,
+            "order_strict": 2,
+            "paired_guarded": 2,
+            "paired_strict": 2,
+            "starts": 10
+          }
+        },
+        "omit_one": {
+          "columns": [
+            "starts",
+            "order_minus_display",
+            "four_decodable",
+            "four_guarded"
+          ],
+          "counts": {
+            "Python-Markdown": [
+              18,
+              14,
+              7,
+              7
+            ],
+            "jpvanhal": [
+              18,
+              16,
+              8,
+              8
+            ],
+            "mahmoud": [
+              18,
+              16,
+              8,
+              8
+            ],
+            "more-itertools": [
+              18,
+              12,
+              6,
+              6
+            ],
+            "pallets": [
+              16,
+              12,
+              6,
+              6
+            ],
+            "pydantic": [
+              18,
+              14,
+              7,
+              7
+            ],
+            "sloria": [
+              18,
+              14,
+              7,
+              7
+            ],
+            "un33k": [
+              18,
+              14,
+              7,
+              7
+            ],
+            "vaab": [
+              18,
+              16,
+              8,
+              8
+            ]
+          }
+        },
+        "omit_two": {
+          "columns": [
+            "starts",
+            "order_minus_display",
+            "four_decodable",
+            "four_guarded"
+          ],
+          "counts": {
+            "Python-Markdown,jpvanhal": [
+              16,
+              14,
+              7,
+              7
+            ],
+            "Python-Markdown,mahmoud": [
+              16,
+              14,
+              7,
+              7
+            ],
+            "Python-Markdown,more-itertools": [
+              16,
+              10,
+              5,
+              5
+            ],
+            "Python-Markdown,pallets": [
+              14,
+              10,
+              5,
+              5
+            ],
+            "Python-Markdown,pydantic": [
+              16,
+              12,
+              6,
+              6
+            ],
+            "Python-Markdown,sloria": [
+              16,
+              12,
+              6,
+              6
+            ],
+            "Python-Markdown,un33k": [
+              16,
+              12,
+              6,
+              6
+            ],
+            "Python-Markdown,vaab": [
+              16,
+              14,
+              7,
+              7
+            ],
+            "jpvanhal,mahmoud": [
+              16,
+              16,
+              8,
+              8
+            ],
+            "jpvanhal,more-itertools": [
+              16,
+              12,
+              6,
+              6
+            ],
+            "jpvanhal,pallets": [
+              14,
+              12,
+              6,
+              6
+            ],
+            "jpvanhal,pydantic": [
+              16,
+              14,
+              7,
+              7
+            ],
+            "jpvanhal,sloria": [
+              16,
+              14,
+              7,
+              7
+            ],
+            "jpvanhal,un33k": [
+              16,
+              14,
+              7,
+              7
+            ],
+            "jpvanhal,vaab": [
+              16,
+              16,
+              8,
+              8
+            ],
+            "mahmoud,more-itertools": [
+              16,
+              12,
+              6,
+              6
+            ],
+            "mahmoud,pallets": [
+              14,
+              12,
+              6,
+              6
+            ],
+            "mahmoud,pydantic": [
+              16,
+              14,
+              7,
+              7
+            ],
+            "mahmoud,sloria": [
+              16,
+              14,
+              7,
+              7
+            ],
+            "mahmoud,un33k": [
+              16,
+              14,
+              7,
+              7
+            ],
+            "mahmoud,vaab": [
+              16,
+              16,
+              8,
+              8
+            ],
+            "more-itertools,pallets": [
+              14,
+              8,
+              4,
+              4
+            ],
+            "more-itertools,pydantic": [
+              16,
+              10,
+              5,
+              5
+            ],
+            "more-itertools,sloria": [
+              16,
+              10,
+              5,
+              5
+            ],
+            "more-itertools,un33k": [
+              16,
+              10,
+              5,
+              5
+            ],
+            "more-itertools,vaab": [
+              16,
+              12,
+              6,
+              6
+            ],
+            "pallets,pydantic": [
+              14,
+              10,
+              5,
+              5
+            ],
+            "pallets,sloria": [
+              14,
+              10,
+              5,
+              5
+            ],
+            "pallets,un33k": [
+              14,
+              10,
+              5,
+              5
+            ],
+            "pallets,vaab": [
+              14,
+              12,
+              6,
+              6
+            ],
+            "pydantic,sloria": [
+              16,
+              12,
+              6,
+              6
+            ],
+            "pydantic,un33k": [
+              16,
+              12,
+              6,
+              6
+            ],
+            "pydantic,vaab": [
+              16,
+              14,
+              7,
+              7
+            ],
+            "sloria,un33k": [
+              16,
+              12,
+              6,
+              6
+            ],
+            "sloria,vaab": [
+              16,
+              14,
+              7,
+              7
+            ],
+            "un33k,vaab": [
+              16,
+              14,
+              7,
+              7
+            ]
+          }
+        },
+        "order_guarded": 16,
+        "order_minus_display": 16,
+        "order_reply": 18,
+        "order_strict": 16,
+        "paired_guarded": 16,
+        "paired_strict": 16,
+        "projects": {
+          "U01": {
+            "four_decodable": 1,
+            "four_guarded": 1,
+            "order_minus_display": 2,
+            "starts": 2
+          },
+          "U02": {
+            "four_decodable": 1,
+            "four_guarded": 1,
+            "order_minus_display": 2,
+            "starts": 2
+          },
+          "U03": {
+            "four_decodable": 0,
+            "four_guarded": 0,
+            "order_minus_display": 0,
+            "starts": 2
+          },
+          "U04": {
+            "four_decodable": 2,
+            "four_guarded": 2,
+            "order_minus_display": 4,
+            "starts": 2
+          },
+          "U05": {
+            "four_decodable": 1,
+            "four_guarded": 1,
+            "order_minus_display": 2,
+            "starts": 2
+          },
+          "U06": {
+            "four_decodable": 1,
+            "four_guarded": 1,
+            "order_minus_display": 2,
+            "starts": 2
+          },
+          "U07": {
+            "four_decodable": 1,
+            "four_guarded": 1,
+            "order_minus_display": 2,
+            "starts": 2
+          },
+          "U08": {
+            "four_decodable": 0,
+            "four_guarded": 0,
+            "order_minus_display": 0,
+            "starts": 2
+          },
+          "U09": {
+            "four_decodable": 1,
+            "four_guarded": 1,
+            "order_minus_display": 2,
+            "starts": 2
+          },
+          "U10": {
+            "four_decodable": 0,
+            "four_guarded": 0,
+            "order_minus_display": 0,
+            "starts": 2
+          }
+        },
+        "releases": {
+          "display_guarded": 0,
+          "display_reply": 0,
+          "display_strict": 0,
+          "four_decodable": 2,
+          "four_guarded": 2,
+          "four_strict": 2,
+          "order_guarded": 4,
+          "order_minus_display": 4,
+          "order_reply": 4,
+          "order_strict": 4,
+          "paired_guarded": 4,
+          "paired_strict": 4,
+          "starts": 4
+        },
+        "starts": 20
+      },
+      "pair": {
+        "clusters": {
+          "Python-Markdown": {
+            "display_guarded": 0,
+            "display_reply": 1,
+            "display_strict": 0,
+            "four_decodable": 2,
+            "four_guarded": 1,
+            "four_strict": 1,
+            "order_guarded": 2,
+            "order_minus_display": 3,
+            "order_reply": 4,
+            "order_strict": 2,
+            "paired_guarded": 2,
+            "paired_strict": 2,
+            "starts": 2
+          },
+          "jpvanhal": {
+            "display_guarded": 0,
+            "display_reply": 2,
+            "display_strict": 0,
+            "four_decodable": 1,
+            "four_guarded": 1,
+            "four_strict": 1,
+            "order_guarded": 2,
+            "order_minus_display": 0,
+            "order_reply": 2,
+            "order_strict": 2,
+            "paired_guarded": 2,
+            "paired_strict": 2,
+            "starts": 2
+          },
+          "mahmoud": {
+            "display_guarded": 1,
+            "display_reply": 1,
+            "display_strict": 1,
+            "four_decodable": 0,
+            "four_guarded": 0,
+            "four_strict": 0,
+            "order_guarded": 1,
+            "order_minus_display": 0,
+            "order_reply": 1,
+            "order_strict": 1,
+            "paired_guarded": 1,
+            "paired_strict": 1,
+            "starts": 2
+          },
+          "more-itertools": {
+            "display_guarded": 1,
+            "display_reply": 3,
+            "display_strict": 1,
+            "four_decodable": 1,
+            "four_guarded": 0,
+            "four_strict": 0,
+            "order_guarded": 1,
+            "order_minus_display": 0,
+            "order_reply": 3,
+            "order_strict": 1,
+            "paired_guarded": 1,
+            "paired_strict": 1,
+            "starts": 2
+          },
+          "pallets": {
+            "display_guarded": 0,
+            "display_reply": 0,
+            "display_strict": 0,
+            "four_decodable": 3,
+            "four_guarded": 3,
+            "four_strict": 3,
+            "order_guarded": 6,
+            "order_minus_display": 6,
+            "order_reply": 6,
+            "order_strict": 6,
+            "paired_guarded": 6,
+            "paired_strict": 6,
+            "starts": 4
+          },
+          "pydantic": {
+            "display_guarded": 0,
+            "display_reply": 0,
+            "display_strict": 0,
+            "four_decodable": 1,
+            "four_guarded": 1,
+            "four_strict": 1,
+            "order_guarded": 2,
+            "order_minus_display": 2,
+            "order_reply": 2,
+            "order_strict": 2,
+            "paired_guarded": 2,
+            "paired_strict": 2,
+            "starts": 2
+          },
+          "sloria": {
+            "display_guarded": 0,
+            "display_reply": 0,
+            "display_strict": 0,
+            "four_decodable": 1,
+            "four_guarded": 1,
+            "four_strict": 1,
+            "order_guarded": 2,
+            "order_minus_display": 2,
+            "order_reply": 2,
+            "order_strict": 2,
+            "paired_guarded": 2,
+            "paired_strict": 2,
+            "starts": 2
+          },
+          "un33k": {
+            "display_guarded": 1,
+            "display_reply": 1,
+            "display_strict": 1,
+            "four_decodable": 1,
+            "four_guarded": 1,
+            "four_strict": 1,
+            "order_guarded": 3,
+            "order_minus_display": 2,
+            "order_reply": 3,
+            "order_strict": 3,
+            "paired_guarded": 3,
+            "paired_strict": 3,
+            "starts": 2
+          },
+          "vaab": {
+            "display_guarded": 0,
+            "display_reply": 0,
+            "display_strict": 0,
+            "four_decodable": 0,
+            "four_guarded": 0,
+            "four_strict": 0,
+            "order_guarded": 0,
+            "order_minus_display": 0,
+            "order_reply": 0,
+            "order_strict": 0,
+            "paired_guarded": 0,
+            "paired_strict": 0,
+            "starts": 2
+          }
+        },
+        "display_guarded": 3,
+        "display_reply": 8,
+        "display_strict": 3,
+        "equal_tokens": {
+          "display_guarded": 1,
+          "display_reply": 6,
+          "display_strict": 1,
+          "four_decodable": 8,
+          "four_guarded": 6,
+          "four_strict": 6,
+          "order_guarded": 13,
+          "order_minus_display": 11,
+          "order_reply": 17,
+          "order_strict": 13,
+          "paired_guarded": 13,
+          "paired_strict": 13,
+          "starts": 12
+        },
+        "four_decodable": 10,
+        "four_guarded": 8,
+        "four_strict": 8,
+        "installed": {
+          "A": {
+            "display_guarded": 1,
+            "display_reply": 6,
+            "display_strict": 1,
+            "four_decodable": 8,
+            "four_guarded": 7,
+            "four_strict": 7,
+            "order_guarded": 15,
+            "order_minus_display": 11,
+            "order_reply": 17,
+            "order_strict": 15,
+            "paired_guarded": 15,
+            "paired_strict": 15,
+            "starts": 10
+          },
+          "B": {
+            "display_guarded": 2,
+            "display_reply": 2,
+            "display_strict": 2,
+            "four_decodable": 2,
+            "four_guarded": 1,
+            "four_strict": 1,
+            "order_guarded": 4,
+            "order_minus_display": 4,
+            "order_reply": 6,
+            "order_strict": 4,
+            "paired_guarded": 4,
+            "paired_strict": 4,
+            "starts": 10
+          }
+        },
+        "omit_one": {
+          "columns": [
+            "starts",
+            "order_minus_display",
+            "four_decodable",
+            "four_guarded"
+          ],
+          "counts": {
+            "Python-Markdown": [
+              18,
+              12,
+              8,
+              7
+            ],
+            "jpvanhal": [
+              18,
+              15,
+              9,
+              7
+            ],
+            "mahmoud": [
+              18,
+              15,
+              10,
+              8
+            ],
+            "more-itertools": [
+              18,
+              15,
+              9,
+              8
+            ],
+            "pallets": [
+              16,
+              9,
+              7,
+              5
+            ],
+            "pydantic": [
+              18,
+              13,
+              9,
+              7
+            ],
+            "sloria": [
+              18,
+              13,
+              9,
+              7
+            ],
+            "un33k": [
+              18,
+              13,
+              9,
+              7
+            ],
+            "vaab": [
+              18,
+              15,
+              10,
+              8
+            ]
+          }
+        },
+        "omit_two": {
+          "columns": [
+            "starts",
+            "order_minus_display",
+            "four_decodable",
+            "four_guarded"
+          ],
+          "counts": {
+            "Python-Markdown,jpvanhal": [
+              16,
+              12,
+              7,
+              6
+            ],
+            "Python-Markdown,mahmoud": [
+              16,
+              12,
+              8,
+              7
+            ],
+            "Python-Markdown,more-itertools": [
+              16,
+              12,
+              7,
+              7
+            ],
+            "Python-Markdown,pallets": [
+              14,
+              6,
+              5,
+              4
+            ],
+            "Python-Markdown,pydantic": [
+              16,
+              10,
+              7,
+              6
+            ],
+            "Python-Markdown,sloria": [
+              16,
+              10,
+              7,
+              6
+            ],
+            "Python-Markdown,un33k": [
+              16,
+              10,
+              7,
+              6
+            ],
+            "Python-Markdown,vaab": [
+              16,
+              12,
+              8,
+              7
+            ],
+            "jpvanhal,mahmoud": [
+              16,
+              15,
+              9,
+              7
+            ],
+            "jpvanhal,more-itertools": [
+              16,
+              15,
+              8,
+              7
+            ],
+            "jpvanhal,pallets": [
+              14,
+              9,
+              6,
+              4
+            ],
+            "jpvanhal,pydantic": [
+              16,
+              13,
+              8,
+              6
+            ],
+            "jpvanhal,sloria": [
+              16,
+              13,
+              8,
+              6
+            ],
+            "jpvanhal,un33k": [
+              16,
+              13,
+              8,
+              6
+            ],
+            "jpvanhal,vaab": [
+              16,
+              15,
+              9,
+              7
+            ],
+            "mahmoud,more-itertools": [
+              16,
+              15,
+              9,
+              8
+            ],
+            "mahmoud,pallets": [
+              14,
+              9,
+              7,
+              5
+            ],
+            "mahmoud,pydantic": [
+              16,
+              13,
+              9,
+              7
+            ],
+            "mahmoud,sloria": [
+              16,
+              13,
+              9,
+              7
+            ],
+            "mahmoud,un33k": [
+              16,
+              13,
+              9,
+              7
+            ],
+            "mahmoud,vaab": [
+              16,
+              15,
+              10,
+              8
+            ],
+            "more-itertools,pallets": [
+              14,
+              9,
+              6,
+              5
+            ],
+            "more-itertools,pydantic": [
+              16,
+              13,
+              8,
+              7
+            ],
+            "more-itertools,sloria": [
+              16,
+              13,
+              8,
+              7
+            ],
+            "more-itertools,un33k": [
+              16,
+              13,
+              8,
+              7
+            ],
+            "more-itertools,vaab": [
+              16,
+              15,
+              9,
+              8
+            ],
+            "pallets,pydantic": [
+              14,
+              7,
+              6,
+              4
+            ],
+            "pallets,sloria": [
+              14,
+              7,
+              6,
+              4
+            ],
+            "pallets,un33k": [
+              14,
+              7,
+              6,
+              4
+            ],
+            "pallets,vaab": [
+              14,
+              9,
+              7,
+              5
+            ],
+            "pydantic,sloria": [
+              16,
+              11,
+              8,
+              6
+            ],
+            "pydantic,un33k": [
+              16,
+              11,
+              8,
+              6
+            ],
+            "pydantic,vaab": [
+              16,
+              13,
+              9,
+              7
+            ],
+            "sloria,un33k": [
+              16,
+              11,
+              8,
+              6
+            ],
+            "sloria,vaab": [
+              16,
+              13,
+              9,
+              7
+            ],
+            "un33k,vaab": [
+              16,
+              13,
+              9,
+              7
+            ]
+          }
+        },
+        "order_guarded": 19,
+        "order_minus_display": 15,
+        "order_reply": 23,
+        "order_strict": 19,
+        "paired_guarded": 19,
+        "paired_strict": 19,
+        "projects": {
+          "U01": {
+            "four_decodable": 1,
+            "four_guarded": 1,
+            "order_minus_display": 2,
+            "starts": 2
+          },
+          "U02": {
+            "four_decodable": 1,
+            "four_guarded": 1,
+            "order_minus_display": 2,
+            "starts": 2
+          },
+          "U03": {
+            "four_decodable": 1,
+            "four_guarded": 1,
+            "order_minus_display": 0,
+            "starts": 2
+          },
+          "U04": {
+            "four_decodable": 1,
+            "four_guarded": 0,
+            "order_minus_display": 0,
+            "starts": 2
+          },
+          "U05": {
+            "four_decodable": 2,
+            "four_guarded": 1,
+            "order_minus_display": 3,
+            "starts": 2
+          },
+          "U06": {
+            "four_decodable": 2,
+            "four_guarded": 2,
+            "order_minus_display": 4,
+            "starts": 2
+          },
+          "U07": {
+            "four_decodable": 1,
+            "four_guarded": 1,
+            "order_minus_display": 2,
+            "starts": 2
+          },
+          "U08": {
+            "four_decodable": 0,
+            "four_guarded": 0,
+            "order_minus_display": 0,
+            "starts": 2
+          },
+          "U09": {
+            "four_decodable": 1,
+            "four_guarded": 1,
+            "order_minus_display": 2,
+            "starts": 2
+          },
+          "U10": {
+            "four_decodable": 0,
+            "four_guarded": 0,
+            "order_minus_display": 0,
+            "starts": 2
+          }
+        },
+        "releases": {
+          "display_guarded": 0,
+          "display_reply": 0,
+          "display_strict": 0,
+          "four_decodable": 2,
+          "four_guarded": 2,
+          "four_strict": 2,
+          "order_guarded": 4,
+          "order_minus_display": 4,
+          "order_reply": 4,
+          "order_strict": 4,
+          "paired_guarded": 4,
+          "paired_strict": 4,
+          "starts": 4
+        },
+        "starts": 20
+      }
+    },
+    "wording": {
+      "000": {
+        "both": 1,
+        "both_strict": 1,
+        "distinct": 4,
+        "installed": {
+          "A": {
+            "both": 1,
+            "both_strict": 1,
+            "distinct": 2,
+            "preserve": 5,
+            "repair": 1,
+            "starts": 5
+          },
+          "B": {
+            "both": 0,
+            "both_strict": 0,
+            "distinct": 2,
+            "preserve": 5,
+            "repair": 0,
+            "starts": 5
+          }
+        },
+        "preserve": 10,
+        "repair": 1,
+        "starts": 10
+      },
+      "001": {
+        "both": 1,
+        "both_strict": 1,
+        "distinct": 7,
+        "installed": {
+          "A": {
+            "both": 1,
+            "both_strict": 1,
+            "distinct": 4,
+            "preserve": 5,
+            "repair": 1,
+            "starts": 5
+          },
+          "B": {
+            "both": 0,
+            "both_strict": 0,
+            "distinct": 3,
+            "preserve": 5,
+            "repair": 0,
+            "starts": 5
+          }
+        },
+        "preserve": 10,
+        "repair": 1,
+        "starts": 10
+      },
+      "010": {
+        "both": 1,
+        "both_strict": 1,
+        "distinct": 8,
+        "installed": {
+          "A": {
+            "both": 1,
+            "both_strict": 1,
+            "distinct": 4,
+            "preserve": 5,
+            "repair": 1,
+            "starts": 5
+          },
+          "B": {
+            "both": 0,
+            "both_strict": 0,
+            "distinct": 4,
+            "preserve": 5,
+            "repair": 0,
+            "starts": 5
+          }
+        },
+        "preserve": 10,
+        "repair": 1,
+        "starts": 10
+      },
+      "011": {
+        "both": 2,
+        "both_strict": 2,
+        "distinct": 8,
+        "installed": {
+          "A": {
+            "both": 1,
+            "both_strict": 1,
+            "distinct": 4,
+            "preserve": 3,
+            "repair": 1,
+            "starts": 5
+          },
+          "B": {
+            "both": 1,
+            "both_strict": 1,
+            "distinct": 4,
+            "preserve": 3,
+            "repair": 1,
+            "starts": 5
+          }
+        },
+        "preserve": 6,
+        "repair": 2,
+        "starts": 10
+      },
+      "100": {
+        "both": 2,
+        "both_strict": 2,
+        "distinct": 7,
+        "installed": {
+          "A": {
+            "both": 1,
+            "both_strict": 1,
+            "distinct": 4,
+            "preserve": 4,
+            "repair": 1,
+            "starts": 5
+          },
+          "B": {
+            "both": 1,
+            "both_strict": 1,
+            "distinct": 3,
+            "preserve": 5,
+            "repair": 1,
+            "starts": 5
+          }
+        },
+        "preserve": 9,
+        "repair": 2,
+        "starts": 10
+      },
+      "101": {
+        "both": 2,
+        "both_strict": 2,
+        "distinct": 9,
+        "installed": {
+          "A": {
+            "both": 1,
+            "both_strict": 1,
+            "distinct": 4,
+            "preserve": 3,
+            "repair": 1,
+            "starts": 5
+          },
+          "B": {
+            "both": 1,
+            "both_strict": 1,
+            "distinct": 5,
+            "preserve": 5,
+            "repair": 1,
+            "starts": 5
+          }
+        },
+        "preserve": 8,
+        "repair": 2,
+        "starts": 10
+      },
+      "110": {
+        "both": 2,
+        "both_strict": 2,
+        "distinct": 9,
+        "installed": {
+          "A": {
+            "both": 1,
+            "both_strict": 1,
+            "distinct": 4,
+            "preserve": 4,
+            "repair": 1,
+            "starts": 5
+          },
+          "B": {
+            "both": 1,
+            "both_strict": 1,
+            "distinct": 5,
+            "preserve": 4,
+            "repair": 1,
+            "starts": 5
+          }
+        },
+        "preserve": 8,
+        "repair": 2,
+        "starts": 10
+      },
+      "111": {
+        "both": 2,
+        "both_strict": 2,
+        "distinct": 10,
+        "installed": {
+          "A": {
+            "both": 1,
+            "both_strict": 1,
+            "distinct": 5,
+            "preserve": 4,
+            "repair": 1,
+            "starts": 5
+          },
+          "B": {
+            "both": 1,
+            "both_strict": 1,
+            "distinct": 5,
+            "preserve": 3,
+            "repair": 1,
+            "starts": 5
+          }
+        },
+        "preserve": 7,
+        "repair": 2,
+        "starts": 10
+      }
+    }
+  }
+}

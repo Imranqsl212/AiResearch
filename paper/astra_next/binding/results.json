@@ -1,0 +1,731 @@
+{
+  "dev_g": {
+    "counts": {
+      "both": 0,
+      "both_labels": 0,
+      "change": 0,
+      "collision": 0,
+      "decoder_ceiling": 16,
+      "direct_unmatched": 16,
+      "keep": 0,
+      "label_changed": 0,
+      "masked_preserve": 50,
+      "masked_repair": 30,
+      "optimal": 0,
+      "raw_preserve": 52,
+      "raw_repair": 12,
+      "reversal": 0,
+      "switch_from_A": 0,
+      "switch_from_B": 0,
+      "unmatched": 16
+    },
+    "directions": {
+      "new_to_old": {
+        "change": 0,
+        "keep": 0,
+        "n": 4
+      },
+      "old_to_new": {
+        "change": 0,
+        "keep": 0,
+        "n": 4
+      }
+    },
+    "explicit_gate": false,
+    "manifest": "89962fcc75239ac434cdebceb6b7e0669397f92eaef9c487774b718bc36a3e5f",
+    "model": "granite4:micro",
+    "projects": 4,
+    "rows": [
+      {
+        "case": "D3",
+        "counts": {
+          "both": 0,
+          "both_labels": 0,
+          "change": 0,
+          "collision": 0,
+          "direct_unmatched": 4,
+          "keep": 0,
+          "label_changed": 0,
+          "masked_preserve": 20,
+          "masked_repair": 0,
+          "optimal": 0,
+          "raw_preserve": 20,
+          "raw_repair": 0,
+          "reversal": 0,
+          "switch_from_A": 0,
+          "switch_from_B": 0,
+          "unmatched": 4
+        },
+        "project": "fixture3",
+        "shown": 0,
+        "start": 0
+      },
+      {
+        "case": "D1",
+        "counts": {
+          "both": 0,
+          "both_labels": 0,
+          "change": 0,
+          "collision": 0,
+          "direct_unmatched": 4,
+          "keep": 0,
+          "label_changed": 0,
+          "masked_preserve": 10,
+          "masked_repair": 10,
+          "optimal": 0,
+          "raw_preserve": 11,
+          "raw_repair": 1,
+          "reversal": 0,
+          "switch_from_A": 0,
+          "switch_from_B": 0,
+          "unmatched": 4
+        },
+        "project": "fixture1",
+        "shown": 1,
+        "start": 0
+      },
+      {
+        "case": "D0",
+        "counts": {
+          "both": 0,
+          "both_labels": 0,
+          "change": 0,
+          "collision": 0,
+          "direct_unmatched": 4,
+          "keep": 0,
+          "label_changed": 0,
+          "masked_preserve": 20,
+          "masked_repair": 0,
+          "optimal": 0,
+          "raw_preserve": 20,
+          "raw_repair": 0,
+          "reversal": 0,
+          "switch_from_A": 0,
+          "switch_from_B": 0,
+          "unmatched": 4
+        },
+        "project": "fixture0",
+        "shown": 1,
+        "start": 1
+      },
+      {
+        "case": "D2",
+        "counts": {
+          "both": 0,
+          "both_labels": 0,
+          "change": 0,
+          "collision": 0,
+          "direct_unmatched": 4,
+          "keep": 0,
+          "label_changed": 0,
+          "masked_preserve": 0,
+          "masked_repair": 20,
+          "optimal": 0,
+          "raw_preserve": 1,
+          "raw_repair": 11,
+          "reversal": 0,
+          "switch_from_A": 0,
+          "switch_from_B": 0,
+          "unmatched": 4
+        },
+        "project": "fixture2",
+        "shown": 0,
+        "start": 1
+      }
+    ],
+    "uncertainty": {
+      "accuracy_gain": {
+        "estimate": -10.0,
+        "leave_one_out": [
+          -13.3333,
+          -6.6667
+        ],
+        "percentiles": [
+          -20.0,
+          0.0
+        ]
+      },
+      "both": {
+        "estimate": 0.0,
+        "leave_one_out": [
+          0.0,
+          0.0
+        ],
+        "percentiles": [
+          0.0,
+          0.0
+        ]
+      },
+      "both_labels": {
+        "estimate": 0.0,
+        "leave_one_out": [
+          0.0,
+          0.0
+        ],
+        "percentiles": [
+          0.0,
+          0.0
+        ]
+      },
+      "change": {
+        "estimate": 0.0,
+        "leave_one_out": [
+          0.0,
+          0.0
+        ],
+        "percentiles": [
+          0.0,
+          0.0
+        ]
+      },
+      "collision": {
+        "estimate": 0.0,
+        "leave_one_out": [
+          0.0,
+          0.0
+        ],
+        "percentiles": [
+          0.0,
+          0.0
+        ]
+      },
+      "keep": {
+        "estimate": 0.0,
+        "leave_one_out": [
+          0.0,
+          0.0
+        ],
+        "percentiles": [
+          0.0,
+          0.0
+        ]
+      },
+      "p_gain": {
+        "estimate": 2.5,
+        "leave_one_out": [
+          1.6667,
+          3.3333
+        ],
+        "percentiles": [
+          0.0,
+          5.0
+        ]
+      },
+      "r_gain": {
+        "estimate": -22.5,
+        "leave_one_out": [
+          -30.0,
+          -15.0
+        ],
+        "percentiles": [
+          -45.0,
+          0.0
+        ]
+      },
+      "reversal": {
+        "estimate": 0.0,
+        "leave_one_out": [
+          0.0,
+          0.0
+        ],
+        "percentiles": [
+          0.0,
+          0.0
+        ]
+      }
+    },
+    "usage": {
+      "input_tokens": 6022,
+      "output_tokens": 91,
+      "responses": 40,
+      "seconds": 20.654,
+      "truncated": 0
+    }
+  },
+  "dev_t": {
+    "counts": {
+      "both": 1,
+      "both_labels": 0,
+      "change": 2,
+      "collision": 3,
+      "decoder_ceiling": 13,
+      "direct_unmatched": 13,
+      "keep": 1,
+      "label_changed": 3,
+      "masked_preserve": 20,
+      "masked_repair": 0,
+      "optimal": 0,
+      "raw_preserve": 11,
+      "raw_repair": 0,
+      "reversal": 0,
+      "switch_from_A": 2,
+      "switch_from_B": 0,
+      "unmatched": 32
+    },
+    "directions": {
+      "new_to_old": {
+        "change": 1,
+        "keep": 1,
+        "n": 4
+      },
+      "old_to_new": {
+        "change": 1,
+        "keep": 0,
+        "n": 4
+      }
+    },
+    "explicit_gate": false,
+    "manifest": "0edcdef34593eac1aa2be9c7d06c432dcf81945adca5eca2f27662c18f168ba0",
+    "model": "qwen3:4b-instruct-2507-q4_K_M",
+    "projects": 4,
+    "rows": [
+      {
+        "case": "D3",
+        "counts": {
+          "both": 0,
+          "both_labels": 0,
+          "change": 1,
+          "collision": 1,
+          "direct_unmatched": 3,
+          "keep": 0,
+          "label_changed": 1,
+          "masked_preserve": 0,
+          "masked_repair": 0,
+          "optimal": 0,
+          "raw_preserve": 0,
+          "raw_repair": 0,
+          "reversal": 0,
+          "switch_from_A": 1,
+          "switch_from_B": 0,
+          "unmatched": 9
+        },
+        "project": "fixture3",
+        "shown": 0,
+        "start": 0
+      },
+      {
+        "case": "D1",
+        "counts": {
+          "both": 0,
+          "both_labels": 0,
+          "change": 0,
+          "collision": 0,
+          "direct_unmatched": 4,
+          "keep": 0,
+          "label_changed": 0,
+          "masked_preserve": 0,
+          "masked_repair": 0,
+          "optimal": 0,
+          "raw_preserve": 0,
+          "raw_repair": 0,
+          "reversal": 0,
+          "switch_from_A": 0,
+          "switch_from_B": 0,
+          "unmatched": 10
+        },
+        "project": "fixture1",
+        "shown": 1,
+        "start": 0
+      },
+      {
+        "case": "D0",
+        "counts": {
+          "both": 1,
+          "both_labels": 0,
+          "change": 1,
+          "collision": 1,
+          "direct_unmatched": 2,
+          "keep": 1,
+          "label_changed": 2,
+          "masked_preserve": 0,
+          "masked_repair": 0,
+          "optimal": 0,
+          "raw_preserve": 0,
+          "raw_repair": 0,
+          "reversal": 0,
+          "switch_from_A": 1,
+          "switch_from_B": 0,
+          "unmatched": 8
+        },
+        "project": "fixture0",
+        "shown": 1,
+        "start": 1
+      },
+      {
+        "case": "D2",
+        "counts": {
+          "both": 0,
+          "both_labels": 0,
+          "change": 0,
+          "collision": 1,
+          "direct_unmatched": 4,
+          "keep": 0,
+          "label_changed": 0,
+          "masked_preserve": 20,
+          "masked_repair": 0,
+          "optimal": 0,
+          "raw_preserve": 11,
+          "raw_repair": 0,
+          "reversal": 0,
+          "switch_from_A": 0,
+          "switch_from_B": 0,
+          "unmatched": 5
+        },
+        "project": "fixture2",
+        "shown": 0,
+        "start": 1
+      }
+    ],
+    "uncertainty": {
+      "accuracy_gain": {
+        "estimate": -5.625,
+        "leave_one_out": [
+          -7.5,
+          0.0
+        ],
+        "percentiles": [
+          -16.875,
+          0.0
+        ]
+      },
+      "both": {
+        "estimate": 12.5,
+        "leave_one_out": [
+          0.0,
+          16.6667
+        ],
+        "percentiles": [
+          0.0,
+          37.5
+        ]
+      },
+      "both_labels": {
+        "estimate": 0.0,
+        "leave_one_out": [
+          0.0,
+          0.0
+        ],
+        "percentiles": [
+          0.0,
+          0.0
+        ]
+      },
+      "change": {
+        "estimate": 25.0,
+        "leave_one_out": [
+          16.6667,
+          33.3333
+        ],
+        "percentiles": [
+          0.0,
+          50.0
+        ]
+      },
+      "collision": {
+        "estimate": 37.5,
+        "leave_one_out": [
+          33.3333,
+          50.0
+        ],
+        "percentiles": [
+          12.5,
+          50.0
+        ]
+      },
+      "keep": {
+        "estimate": 12.5,
+        "leave_one_out": [
+          0.0,
+          16.6667
+        ],
+        "percentiles": [
+          0.0,
+          37.5
+        ]
+      },
+      "p_gain": {
+        "estimate": -11.25,
+        "leave_one_out": [
+          -15.0,
+          0.0
+        ],
+        "percentiles": [
+          -33.75,
+          0.0
+        ]
+      },
+      "r_gain": {
+        "estimate": 0.0,
+        "leave_one_out": [
+          0.0,
+          0.0
+        ],
+        "percentiles": [
+          0.0,
+          0.0
+        ]
+      },
+      "reversal": {
+        "estimate": 0.0,
+        "leave_one_out": [
+          0.0,
+          0.0
+        ],
+        "percentiles": [
+          0.0,
+          0.0
+        ]
+      }
+    },
+    "usage": {
+      "input_tokens": 5182,
+      "output_tokens": 186,
+      "responses": 40,
+      "seconds": 29.441,
+      "truncated": 0
+    }
+  },
+  "pickdev_t": {
+    "counts": {
+      "both": 6,
+      "both_labels": 2,
+      "change": 7,
+      "collision": 2,
+      "decoder_ceiling": 14,
+      "direct_unmatched": 0,
+      "keep": 7,
+      "label_changed": 2,
+      "masked_preserve": 60,
+      "masked_repair": 20,
+      "optimal": 0,
+      "raw_preserve": 60,
+      "raw_repair": 20,
+      "reversal": 0,
+      "switch_from_A": 4,
+      "switch_from_B": 3,
+      "unmatched": 0
+    },
+    "directions": {
+      "new_to_old": {
+        "change": 3,
+        "keep": 4,
+        "n": 4
+      },
+      "old_to_new": {
+        "change": 4,
+        "keep": 3,
+        "n": 4
+      }
+    },
+    "explicit_gate": true,
+    "manifest": "0edcdef34593eac1aa2be9c7d06c432dcf81945adca5eca2f27662c18f168ba0",
+    "model": "qwen3:4b-instruct-2507-q4_K_M",
+    "projects": 4,
+    "rows": [
+      {
+        "case": "D3",
+        "counts": {
+          "both": 2,
+          "both_labels": 1,
+          "change": 2,
+          "collision": 0,
+          "direct_unmatched": 0,
+          "keep": 2,
+          "label_changed": 0,
+          "masked_preserve": 20,
+          "masked_repair": 0,
+          "optimal": 0,
+          "raw_preserve": 20,
+          "raw_repair": 0,
+          "reversal": 0,
+          "switch_from_A": 1,
+          "switch_from_B": 1,
+          "unmatched": 0
+        },
+        "project": "fixture3",
+        "shown": 0,
+        "start": 0
+      },
+      {
+        "case": "D1",
+        "counts": {
+          "both": 1,
+          "both_labels": 0,
+          "change": 2,
+          "collision": 1,
+          "direct_unmatched": 0,
+          "keep": 1,
+          "label_changed": 1,
+          "masked_preserve": 10,
+          "masked_repair": 10,
+          "optimal": 0,
+          "raw_preserve": 10,
+          "raw_repair": 10,
+          "reversal": 0,
+          "switch_from_A": 1,
+          "switch_from_B": 1,
+          "unmatched": 0
+        },
+        "project": "fixture1",
+        "shown": 1,
+        "start": 0
+      },
+      {
+        "case": "D0",
+        "counts": {
+          "both": 1,
+          "both_labels": 0,
+          "change": 1,
+          "collision": 1,
+          "direct_unmatched": 0,
+          "keep": 2,
+          "label_changed": 1,
+          "masked_preserve": 20,
+          "masked_repair": 0,
+          "optimal": 0,
+          "raw_preserve": 20,
+          "raw_repair": 0,
+          "reversal": 0,
+          "switch_from_A": 1,
+          "switch_from_B": 0,
+          "unmatched": 0
+        },
+        "project": "fixture0",
+        "shown": 1,
+        "start": 1
+      },
+      {
+        "case": "D2",
+        "counts": {
+          "both": 2,
+          "both_labels": 1,
+          "change": 2,
+          "collision": 0,
+          "direct_unmatched": 0,
+          "keep": 2,
+          "label_changed": 0,
+          "masked_preserve": 10,
+          "masked_repair": 10,
+          "optimal": 0,
+          "raw_preserve": 10,
+          "raw_repair": 10,
+          "reversal": 0,
+          "switch_from_A": 1,
+          "switch_from_B": 1,
+          "unmatched": 0
+        },
+        "project": "fixture2",
+        "shown": 0,
+        "start": 1
+      }
+    ],
+    "uncertainty": {
+      "accuracy_gain": {
+        "estimate": 0.0,
+        "leave_one_out": [
+          0.0,
+          0.0
+        ],
+        "percentiles": [
+          0.0,
+          0.0
+        ]
+      },
+      "both": {
+        "estimate": 75.0,
+        "leave_one_out": [
+          66.6667,
+          83.3333
+        ],
+        "percentiles": [
+          50.0,
+          100.0
+        ]
+      },
+      "both_labels": {
+        "estimate": 50.0,
+        "leave_one_out": [
+          33.3333,
+          66.6667
+        ],
+        "percentiles": [
+          0.0,
+          100.0
+        ]
+      },
+      "change": {
+        "estimate": 87.5,
+        "leave_one_out": [
+          83.3333,
+          100.0
+        ],
+        "percentiles": [
+          62.5,
+          100.0
+        ]
+      },
+      "collision": {
+        "estimate": 25.0,
+        "leave_one_out": [
+          16.6667,
+          33.3333
+        ],
+        "percentiles": [
+          0.0,
+          50.0
+        ]
+      },
+      "keep": {
+        "estimate": 87.5,
+        "leave_one_out": [
+          83.3333,
+          100.0
+        ],
+        "percentiles": [
+          62.5,
+          100.0
+        ]
+      },
+      "p_gain": {
+        "estimate": 0.0,
+        "leave_one_out": [
+          0.0,
+          0.0
+        ],
+        "percentiles": [
+          0.0,
+          0.0
+        ]
+      },
+      "r_gain": {
+        "estimate": 0.0,
+        "leave_one_out": [
+          0.0,
+          0.0
+        ],
+        "percentiles": [
+          0.0,
+          0.0
+        ]
+      },
+      "reversal": {
+        "estimate": 0.0,
+        "leave_one_out": [
+          0.0,
+          0.0
+        ],
+        "percentiles": [
+          0.0,
+          0.0
+        ]
+      }
+    },
+    "usage": {
+      "input_tokens": 5462,
+      "output_tokens": 160,
+      "responses": 40,
+      "seconds": 29.841,
+      "truncated": 0
+    }
+  }
+}
