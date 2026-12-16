@@ -120,6 +120,8 @@ def plans(verbose=False):
     for module in ('lineage.verify','mechanical.control','mechanical.policies','mechanical.probes','doc_examples'):
         child(module,verbose=verbose)
     child('mech_audit/audit.py',script=True,verbose=verbose)
+    child('optin.study',verbose=verbose)
+    child('optin_audit/verify.py','--sealed',script=True,verbose=verbose)
     child('option_census/census.py',script=True,verbose=verbose)
     child('upstream/verify.py','--check',script=True,verbose=verbose)
     child('paired_design',verbose=verbose)

@@ -42,6 +42,10 @@ The two explicit orders differed in one character. In 36/40 Qwen3 pairs and 40/4
 
 A [separate check on reply length](response_count/README.md) finds the same grouping as exact text for every explicit pair. [Passing the client letter](client_bit/README.md) even some of the time changes the attainable limit. A [repeated-service counterexample](reply_law/README.md) shows why the comparison on the recorded answers cannot establish a higher mean score on reruns. A [JavaScript control](js_handoff/README.md) tests what can be achieved on 14 small adapters with no model at all.
 
+### Does every caller need the change?
+
+A [two-client comparison](optin/README.md) tests the eight Python options with known client labels. Passing a keyword to the new client alone satisfied both clients on all 561 input pairs and kept all 562 selected project tests passing. Changing the global default broke 15 tests. Two deliberately constructed callbacks show how a local setting can be lost.
+
 ### Can these editors ever repair a file?
 
 On [14 JavaScript adapters](js_transfer/RESULTS.md), Qwen3 repaired 13 of 28 explicitly requested changes and Granite repaired six. Stating request probabilities helped select ready implementations but did not improve editing on any of the seven packages. A [matched analysis](coupled_modes/README.md) shows what comparing the same contexts can establish. The [import experiment](js_import/README.md) tests why a program can start running and still miss both contracts.

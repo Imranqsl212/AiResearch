@@ -1,0 +1,244 @@
+[
+  {
+    "uid": "U03",
+    "node": "test_inflection.py::test_camelize[Product-product]",
+    "line": 115,
+    "args": [
+      "product"
+    ],
+    "kwargs": {},
+    "outputs": [
+      "Product",
+      "product"
+    ]
+  },
+  {
+    "uid": "U03",
+    "node": "test_inflection.py::test_camelize[SpecialGuest-special_guest]",
+    "line": 116,
+    "args": [
+      "special_guest"
+    ],
+    "kwargs": {},
+    "outputs": [
+      "SpecialGuest",
+      "specialGuest"
+    ]
+  },
+  {
+    "uid": "U03",
+    "node": "test_inflection.py::test_camelize[ApplicationController-application_controller]",
+    "line": 117,
+    "args": [
+      "application_controller"
+    ],
+    "kwargs": {},
+    "outputs": [
+      "ApplicationController",
+      "applicationController"
+    ]
+  },
+  {
+    "uid": "U03",
+    "node": "test_inflection.py::test_camelize[Area51Controller-area51_controller]",
+    "line": 118,
+    "args": [
+      "area51_controller"
+    ],
+    "kwargs": {},
+    "outputs": [
+      "Area51Controller",
+      "area51Controller"
+    ]
+  },
+  {
+    "uid": "U03",
+    "node": "test_inflection.py::test_camelize_with_underscores",
+    "line": 352,
+    "args": [
+      "Camel_Case"
+    ],
+    "kwargs": {},
+    "outputs": [
+      "CamelCase",
+      "camelCase"
+    ]
+  },
+  {
+    "uid": "U05",
+    "node": "tests/test_apis.py::TestConfigParsing::testBooleansParsing",
+    "line": 745,
+    "args": [
+      "none",
+      false
+    ],
+    "kwargs": {},
+    "outputs": [
+      false,
+      null
+    ]
+  },
+  {
+    "uid": "U06",
+    "node": "tests/test_filters.py::TestFilter::test_int[42-42]",
+    "line": 195,
+    "args": [
+      "42"
+    ],
+    "kwargs": {},
+    "outputs": [
+      42,
+      66
+    ]
+  },
+  {
+    "uid": "U06",
+    "node": "tests/test_filters.py::TestFilter::test_int[abc-0]",
+    "line": 196,
+    "args": [
+      "abc"
+    ],
+    "kwargs": {},
+    "outputs": [
+      0,
+      2748
+    ]
+  },
+  {
+    "uid": "U06",
+    "node": "tests/test_filters.py::TestFilter::test_int[12345678901234567890-12345678901234567890]",
+    "line": 198,
+    "args": [
+      "12345678901234567890"
+    ],
+    "kwargs": {},
+    "outputs": [
+      12345678901234567890,
+      85968058271978839505040
+    ]
+  },
+  {
+    "uid": "U06",
+    "node": "tests/test_filters.py::TestFilter::test_int_default",
+    "line": 215,
+    "args": [
+      "abc"
+    ],
+    "kwargs": {
+      "default": 1
+    },
+    "outputs": [
+      1,
+      2748
+    ]
+  },
+  {
+    "uid": "U07",
+    "node": "tests/test_utils.py::UtilsTests::test_strip_punc",
+    "line": 15,
+    "args": [
+      "this. Has. Punctuation?! "
+    ],
+    "kwargs": {},
+    "outputs": [
+      "this. Has. Punctuation",
+      "this Has Punctuation"
+    ]
+  },
+  {
+    "uid": "U08",
+    "node": "colour.py::rgb2hex::2",
+    "line": 506,
+    "args": [
+      [
+        0.0,
+        1.0,
+        0.0
+      ]
+    ],
+    "kwargs": {},
+    "outputs": [
+      "#0f0",
+      "#00ff00"
+    ]
+  },
+  {
+    "uid": "U08",
+    "node": "colour.py::rgb2hex::3",
+    "line": 511,
+    "args": [
+      [
+        0.0,
+        0.999999,
+        1.0
+      ]
+    ],
+    "kwargs": {},
+    "outputs": [
+      "#0ff",
+      "#00ffff"
+    ]
+  },
+  {
+    "uid": "U10",
+    "node": "boltons/iterutils.py::redundant::2",
+    "line": 837,
+    "args": [
+      [
+        1,
+        2,
+        3,
+        2,
+        3,
+        3,
+        4
+      ]
+    ],
+    "kwargs": {},
+    "outputs": [
+      [
+        2,
+        3
+      ],
+      [
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          3,
+          3
+        ]
+      ]
+    ]
+  },
+  {
+    "uid": "U10",
+    "node": "boltons/iterutils.py::redundant::4",
+    "line": 845,
+    "args": [
+      [
+        "hi",
+        "Hi",
+        "HI",
+        "hello"
+      ]
+    ],
+    "kwargs": {
+      "key": "str.lower"
+    },
+    "outputs": [
+      [
+        "Hi"
+      ],
+      [
+        [
+          "hi",
+          "Hi",
+          "HI"
+        ]
+      ]
+    ]
+  }
+]
