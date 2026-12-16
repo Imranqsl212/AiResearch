@@ -1,0 +1,113 @@
+{
+  "calls": {
+    "commit": "f6ae316a2f69f91bde04126729fb1f2ecd66cbe1",
+    "files": {
+      "runtime_pairs/calls.json": "24f10234367a5cee58f0cfdba2190c1bda8d89fa",
+      "runtime_pairs/plan.md": "bb191680a9c8f7c4e314da02dc1bf678f21ef62d",
+      "runtime_pairs/results.json": "57c044a9106b23274aa2b49c687b76fbfb533db3"
+    },
+    "grading_functions": {
+      "aggregate": "eaa3f09f6175ecc2524921449cd909de3954a5e310b6ec3ad85c1dad4f49e9e6",
+      "contrast": "40d12ce1c9cf38f961916030b686f1adb2576930fa240ff2d504f0d4a55838de",
+      "endpoint": "a7bc3ce2bb30fe9f6a225dcd38e1dad1f9c9dca1dd920f74632144fe029dfd0e",
+      "letter": "da89f635a73db00bc946fc82324e5c709333e283a37e26c9ee09ac434b8f90ba",
+      "project": "f806fa0fddef9271b4f0132d89679f3d2e98d684a8440d848c7617749453c643",
+      "strict": "2963484b78bed3b8152eba9253774b3af71350ba5fc2351059f0f6cbbd2174b7",
+      "tally": "ed4f9636d42c80aca519736751224f7f2460ed3923490f9d0f0d7e4c64f1dad6"
+    },
+    "sensitivity_before_closure": "d2c8384816b80552baae91d46fdebbfd29378379",
+    "utc": "2026-12-16T13:18:19+00:00"
+  },
+  "closure": {
+    "commit": "352e3c88eed000fefc9362020c9506821f005f05",
+    "files": {
+      "binding/closure.json": "de0dccc3b12199d9a3a5bc580f1bf564151bdf7f",
+      "binding/results.json": "b04bcc94a29e8358dc69d2a5ddfec31070ec9471",
+      "binding/runs/pickrelease_m/events.jsonl.gz": "ee51e495bfd3e35c24e045590ebfacff407d57f8",
+      "binding/runs/pickrelease_m/seal.json": "25bda0a06193380c044553b0e965d50fb9388e53",
+      "binding/runs/pickrelease_t/events.jsonl.gz": "e09b4c78af382e530e5497c00c8efaa0f1fc11c5",
+      "binding/runs/pickrelease_t/seal.json": "56bd2c66c23a1f66eb599fd595aeda3434d6d97b",
+      "binding/runs/release_c/prefix.jsonl.gz": "68010e8960e55d7bf73ef1eec3787d3f8c42ff53",
+      "binding/runs/release_m/events.jsonl.gz": "91ffbbe7899317af1665725e3a120b5aed45bdcb",
+      "binding/runs/release_m/seal.json": "5edb485c46458e5fc8c15f86b9b497df01fc3447",
+      "binding/runs/release_t/events.jsonl.gz": "883a98de7ce05eb24ce63ebc34788b81e5e2fd37",
+      "binding/runs/release_t/seal.json": "19d0d7acb3739429619df247d430de40bc4d0acb",
+      "binding/score.py": "0caab7d77968c74a3ac899c52701f3f855aaf3fc",
+      "binding_sensitivity/analysis.py": "56c1804007ede7ef29f045d7c023af470d5cd500",
+      "binding_sensitivity/results.json": "f22c4346c47c840ffb7038d2572b2d7dffd2a69e"
+    },
+    "utc": "2026-12-16T14:09:07+00:00"
+  },
+  "literal": {
+    "commit": "a20f73b9ac0f20c64a9aefb6b91c8285c98beec3",
+    "files": {
+      "binding/protocol.md": "d872d27181e6b8ee681c247f049fa3f50f5da14a",
+      "binding/runs/dev_t/freeze.json": "1b843fb70807819d8c6fd1a2f820c5f1292285f7",
+      "binding/runs/dev_t/plan.jsonl.gz": "79db1a8846f0ffb60c0712c5caf97b0b8d8c53d2"
+    },
+    "utc": "2026-12-16T12:55:48+00:00"
+  },
+  "reference": {
+    "commit": "7f2add772386d7574539f4e7be00d926339ef4be",
+    "utc": "2026-12-16T14:55:10+00:00"
+  },
+  "rosters": {
+    "commit": "c09534227cb6e27491d2585a86707683669809c7",
+    "files": {
+      "binding/plan.py": "122f26c53690d9e19767872ac5b347d053b877c0",
+      "binding/protocol.md": "d872d27181e6b8ee681c247f049fa3f50f5da14a",
+      "binding/recover_value.py": "550be2dd9f679151df205851f2170d7b0e5f39b4",
+      "binding/recovery.md": "55e65431bd834af91c30b267114baeb17142ce22",
+      "binding/runs/dev_c/events.jsonl.gz": "f239c2e27953c6b4ed9a3a5c5263c31409dd41dd",
+      "binding/runs/dev_c/freeze.json": "73619f8b9d3def04994b2c473c46c1e5f39bfa77",
+      "binding/runs/dev_c/plan.jsonl.gz": "087d08e3f1e08ed8569874c427e2fad89fda869c",
+      "binding/runs/dev_c/seal.json": "df2d21a2e1f46ad91e9d58ce4ef8410ff963346e",
+      "binding/runs/dev_g/events.jsonl.gz": "0b6284c3802976d5e4ef1d3976f4411f15dae8bf",
+      "binding/runs/dev_g/freeze.json": "c53cd0bb8a22efaa6db721e5712c5ea646da9f81",
+      "binding/runs/dev_g/plan.jsonl.gz": "ba6a0462637f7bc4aa8648ac799ffee7eb667aa0",
+      "binding/runs/dev_g/seal.json": "37ad39cecd407f87b3ccad65c56b907ce4ea75bb",
+      "binding/runs/dev_m/events.jsonl.gz": "d75b4332674c2145d4f26991cf0d823cc9611e66",
+      "binding/runs/dev_m/freeze.json": "3a6192d41b8432809239b48d5d700b29b9bcdd7c",
+      "binding/runs/dev_m/plan.jsonl.gz": "0bede8dbe69ff43baaaa708d10b0c9533da6b643",
+      "binding/runs/dev_m/seal.json": "945b0853e38f0b9f47b6c6982076d29807458733",
+      "binding/runs/dev_t/events.jsonl.gz": "cc6dba99684818bb610bf0a624c312c2fac33648",
+      "binding/runs/dev_t/freeze.json": "1b843fb70807819d8c6fd1a2f820c5f1292285f7",
+      "binding/runs/dev_t/plan.jsonl.gz": "79db1a8846f0ffb60c0712c5caf97b0b8d8c53d2",
+      "binding/runs/dev_t/seal.json": "38c4b2dad828ba5503366c5e9952b771d9069750",
+      "binding/runs/pickdev_m/events.jsonl.gz": "7d626ceb202e3feecf11d6e90864cedac8e3fea6",
+      "binding/runs/pickdev_m/freeze.json": "b9ab0c6158ef0cd8f76ae39cbcb503d09fdae88c",
+      "binding/runs/pickdev_m/plan.jsonl.gz": "53d4a4055926a7489ce7b25bb4675a41dd980463",
+      "binding/runs/pickdev_m/seal.json": "a05511b715e57b7e49f7bd00ef98d7c76bd6cbe8",
+      "binding/runs/pickdev_t/events.jsonl.gz": "1e912057877887ce26a7097aebb02ce615c69f6c",
+      "binding/runs/pickdev_t/freeze.json": "ae3c00c18b8c7d02b7ee79b0e75b528a6bc5268e",
+      "binding/runs/pickdev_t/plan.jsonl.gz": "df36f97d3feabb31d63df015d014db68f8b03442",
+      "binding/runs/pickdev_t/seal.json": "6fefa560976d44e4fcbcfe9610c8276e9d313ffa",
+      "binding/runs/pickrelease_m/freeze.json": "38809a78edef69315aa2a32468d33f1477e7bbde",
+      "binding/runs/pickrelease_m/plan.jsonl.gz": "5a0fde838f046fa46c8af04aa8abb90c0bfe98ba",
+      "binding/runs/pickrelease_t/freeze.json": "ab6f8e3a36cf4b5c58667bd0d6a8fafbf6e39bc9",
+      "binding/runs/pickrelease_t/plan.jsonl.gz": "fa422a492d50781a64dd400c8522800d48cb227d",
+      "binding/runs/release_c/freeze.json": "0fb0835b034417fc45a9c43e87c2314e974f164b",
+      "binding/runs/release_c/plan.jsonl.gz": "48c9608ea90f6a8daeb9fcf95d7966d2032fac5a",
+      "binding/runs/release_g/freeze.json": "50bbf0967a068a805954926b88c2144a1b29ce79",
+      "binding/runs/release_g/plan.jsonl.gz": "27b74ad2f3ac8798b700c5f3ac4bb2bebd0fa270",
+      "binding/runs/release_m/freeze.json": "fdccf144ce52d465a5b32d07f6812922b1ec9561",
+      "binding/runs/release_m/plan.jsonl.gz": "28425ec1047238425e61789afdc37885390f9c3b",
+      "binding/runs/release_t/freeze.json": "0b0f2a72ee634bc899e6da28d483ba992860b1a6",
+      "binding/runs/release_t/plan.jsonl.gz": "efce82a1ae97c00db14624cfe84a00ce0b5c16c4",
+      "binding/switch.md": "327ea549332eaafdbfd3955fba31eb7962d12825",
+      "binding/switch.py": "aafaf6249e9299eb94f9a5e88ec68dbfd15b11a4",
+      "collect.py": "db25fd8e60e71a038c0806479f4c688aa7c523d8",
+      "record.py": "a495f9234e405dbfa153be69ca7c23a2fbad21c5",
+      "release_expansion/cases.json": "9a28764e8406f7ef043bd086d12a8af1dde35d4b"
+    },
+    "grading_functions": {
+      "classify": "77e9d9deaf12a06350c3a89282b6911f9446746fcb42a045f77fbde9151459d8",
+      "intervals": "ff9d63dff536f7d3ba8797981fcf6e46154ee5471975e5018ad7dae46438bd29",
+      "metrics": "6fcde509d79aca1b8229412409be29c1c5d87b5f688368d2bb3af569b9acfbf9",
+      "project": "c90cd6242145a7d58fc8e0e4bd0d13f6022f8aebe3a8a72c06054e143ebf1d1d",
+      "record": "1bfa912561edc3b00517ce2ad2f3049c5954531b8ad2e830bda790d86954e3c2"
+    },
+    "reporting_file": "cef4376c8e0a61dbb912978b7d941d02b094d45f",
+    "utc": "2026-12-16T13:08:15+00:00"
+  }
+}
