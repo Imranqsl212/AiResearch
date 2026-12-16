@@ -15,6 +15,7 @@ MATRIX = "matched.json"
 FINITE = "finite.json"
 SCREEN = "agreement.json"
 STAKES = "stakes.json"
+FORMATTING = "formatting.json"
 Q = "pickrelease_t"
 M = "pickrelease_m"
 LIT = "release_t"
@@ -40,7 +41,8 @@ def load(name):
 
 class Ledger:
     def __init__(self):
-        self.sources = {name: load(name) for name in (S, I, R, MATRIX, FINITE, SCREEN, STAKES, "installations.csv", "callers.csv")}
+        self.sources = {name: load(name) for name in (S, I, R, MATRIX, FINITE, SCREEN, STAKES,
+                                                       FORMATTING, "installations.csv", "callers.csv")}
         self.items = {}
 
     def get(self, filename, path):
@@ -133,6 +135,17 @@ def explicit(book):
     bind("profiles.release_t.all.direct", "literal replies", dict(d_invalid="invalid_answers"), 2*count)
     bind("errors.release_t.direct", "unmatched literal replies", dict(d_other="other_scalar.n"),
          book.items["d_invalid"]["value"])
+    path = LIT + ".direct.primary"
+    bind(path, "installations", dict(all_credit="credit_pass", fixed_lookup="consistent_pass"),
+         n, filename=FORMATTING)
+    add("error_sites", n-book.get(FORMATTING, path+".credit_pass"), "installations",
+        FORMATTING+"#"+path, n, rule="sites minus those passing after credit for every rejection")
+    bind(path, "recognized but incorrect literals", dict(wrong_valid="errors"),
+         2*count, filename=FORMATTING)
+    require(book.get(FORMATTING, path+".observed_pass") == book.items["q_literal"]["value"] and
+            book.get(FORMATTING, path+".rejected") == book.items["d_invalid"]["value"] and
+            book.get(FORMATTING, path+".lookup_pass") == book.items["fixed_lookup"]["value"],
+            "optimistic literal interpretation")
     bind("structured_t-minus-strict_t.all_four.namespace", "percentage points",
          dict(interface_delta="estimate", interface_lo="percentiles.0", interface_hi="percentiles.1"),
          filename=I, fmt=2)

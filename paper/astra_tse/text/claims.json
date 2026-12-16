@@ -32,6 +32,17 @@
     "unit": "percentage points",
     "value": 0.5
   },
+  "all_credit": {
+    "denominator": 60,
+    "display": "40",
+    "operation": "identity",
+    "sections": [
+      "RQ1. Following explicit orders"
+    ],
+    "source": "formatting.json#release_t.direct.primary.credit_pass",
+    "unit": "installations",
+    "value": 40
+  },
   "b_always": {
     "denominator": 60,
     "display": "20",
@@ -490,6 +501,17 @@
     "unit": "distributions",
     "value": 61
   },
+  "error_sites": {
+    "denominator": 60,
+    "display": "20",
+    "operation": "sites minus those passing after credit for every rejection",
+    "sections": [
+      "RQ1. Following explicit orders"
+    ],
+    "source": "formatting.json#release_t.direct.primary",
+    "unit": "installations",
+    "value": 20
+  },
   "ex_hi": {
     "denominator": null,
     "display": "1.67",
@@ -621,6 +643,17 @@
     "source": "summary.json#cards.1.first.both",
     "unit": "installations",
     "value": 47
+  },
+  "fixed_lookup": {
+    "denominator": 60,
+    "display": "39",
+    "operation": "identity",
+    "sections": [
+      "RQ1. Following explicit orders"
+    ],
+    "source": "formatting.json#release_t.direct.primary.consistent_pass",
+    "unit": "installations",
+    "value": 39
   },
   "frame": {
     "denominator": null,
@@ -2100,5 +2133,16 @@
     "source": "summary.json#joined.pickrelease_t.packages",
     "unit": "packages with a returning input",
     "value": 7
+  },
+  "wrong_valid": {
+    "denominator": 240,
+    "display": "23",
+    "operation": "identity",
+    "sections": [
+      "RQ1. Following explicit orders"
+    ],
+    "source": "formatting.json#release_t.direct.primary.errors",
+    "unit": "recognized but incorrect literals",
+    "value": 23
   }
 }

@@ -144,7 +144,7 @@ The prompt states the sampling law, equal prior and precedence of explicit ticke
 
 The two complete models were Qwen3 4B Instruct 2507 [39] and Ministral 3 3B [40]. We refer to them as Qwen3 and Ministral. Both ran locally with `Q4_K_M` quantization in Ollama 0.35.0. We matched the full SHA-256 digest in each frozen plan to a public model manifest. The supplement lists the model and template digests. Each request had temperature zero, seed 20261215, a 2,048-token context and at most 24 generated tokens. We made one call per prompt. These settings define a run without establishing reproducibility across devices.
 
-The literal protocol preceded release collection. On four synthetic fixtures, 32 of 40 Qwen3 replies failed to identify a menu value. This motivated adding the matched letter interface for two models. The additional design and a secondary rule for recovering proposals from literal replies were fixed after development and before release responses. All 240 fixture replies are separate from the release data. The protocols were local records. There was no public preregistration.
+The literal protocol preceded release collection. On four synthetic fixtures, 32 of 40 Qwen3 replies failed to identify a menu value. This motivated adding the matched letter interface for two models. The two protocols, a secondary rule for recovering proposals from literal replies and all six release plans appear together in a local commit dated about ten seconds before the first release request. The supplement documents the timeline and subsequent changes to reporting. All 240 fixture replies are separate from the release data. There was no public preregistration.
 
 The six release rosters planned 3,600 calls. Collection proceeded serially on December 16, 2026, in blocks for Qwen3 literal, Ministral letter, Ministral literal, Qwen3 letter and Qwen2.5-Coder 7B literal. An operational stop for host load left 2,670 replies, one outstanding request with unknown outcome and 929 unstarted assignments. We did not retry. The Granite 4 Micro release roster never began. The first four rosters were complete. We show their descriptive comparisons and bound the missing series separately. This departs from the original sensitivity implementation's requirement for a complete set of six. We do not infer a model population effect.
 
@@ -189,9 +189,13 @@ The high project count follows in part from the margins. Across 240 replies the 
 
 When Qwen3 had to emit a literal, 28 installations passed. Of the 60 matched installations, 30 passed only with letters, 8 only with literals, 20 with both and 2 with neither. The paired difference was 36.67 percentage points. Its central 95% range under namespace resampling was 20.97 to 52.63 points.
 
-Parser rejection alone cannot explain the partition. Of 31 unmatched explicit Qwen3 replies, 27 were parseable scalars outside the menu. For example, a string spelling `None` has a different type from the value `None`. On 13 installations at least one explicit literal was unusable. All of them passed with letters. Even among the 47 installations with four usable literal replies, 17 passed only with letters and 8 only with literals. This last comparison conditions on the replies. The two runs also differ in wording, decoding and time, so the counts do not identify a causal effect of a grammar.
+### How much can a more permissive parser recover?
 
-### Negative controls
+Parser rejection alone cannot explain the difference. Of 31 unmatched explicit Qwen3 replies, 27 were parseable scalars outside the menu. For example, a string spelling `None` has a different type from the value `None`. On 13 installations at least one explicit literal was unusable. All of them passed with letters. Even among the 47 installations with four usable literal replies, 17 passed only with letters and 8 only with literals. This last comparison conditions on the replies. The two runs also differ in wording, decoding and time, so the counts do not identify a causal effect of a grammar.
+
+The 23 usable but incorrect literals span 20 installations. Even full credit for every rejected reply would therefore yield only 40 successes. If identical replies under the same menu must receive the same interpretation, the cap falls to 39. In Jinja2, Qwen3 gave `True` for both opposing tickets when the menu offered `None` and `False`.
+
+### Checking the controls
 
 Ministral produced no strictly usable literal across 600 replies, including the masked trials. It returned the JSON string `"B"` on all 600 letter prompts. This yields exactly half of each type of explicit order, because each physical value appears under each letter. No paired order succeeds. A guaranteed valid response can thus coexist with complete insensitivity to the ticket.
 
