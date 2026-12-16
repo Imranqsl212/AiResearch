@@ -1,5 +1,7 @@
 # When should a model put the bug back?
 
+**Release comparison.** On 60 Python distributions Qwen3 passed all four direct orders on 50 with the constrained switch and 28 with literal output. Ministral passed on none with either interface. Even for Qwen3 with the switch, no installation passed the complete hidden-order reversal test. See the [paired counts](binding/results.md), [alternative scoring](binding_sensitivity/results.md), [caller observations](runtime_pairs/README.md) and [collection boundary](binding/README.md#collection-boundary). The earlier counts below exclude this extension.
+
 A run can show the true result of the wrong program. Should an assistant follow it, change working code or ask the client?
 
 In a ten-project Python pilot, the simulated client explicitly requested a change on 40 starts per profile. Given the installed function and both requirements (**One**), Qwen3 chose the requested behavior on **22/40** starts and Granite on **9/40**. Asked to deliver a function (**Edit**), both repaired **0/40** under the client and project checks. These are one-turn results with the original wording. In a [different study of short JavaScript adapters](js_transfer/RESULTS.md), both models made working changes.
@@ -32,7 +34,7 @@ python3 -B -S -m paper.astra_next.replay --quick
 
 ## Choose a route
 
-The [final account](retirement/README.md) records **31,398 replies** across 29 complete and two partial schedules, with no unresolved sends. An external request ended data collection after five projects in the [instruction comparison](wording/README.md). On those projects, spelling out the target, requiring replacement and permitting default changes yielded 2/10 repairs for Qwen3 and 3/10 for Granite. The missing projects preclude a full comparison.
+The [earlier collection ledger](retirement/README.md) records **31,398 replies** across 29 complete and two partial schedules, with no unresolved sends. An external request ended data collection after five projects in the [instruction comparison](wording/README.md). On those projects, spelling out the target, requiring replacement and permitting default changes yielded 2/10 repairs for Qwen3 and 3/10 for Granite. The missing projects preclude a full comparison.
 
 The [study schedule](disposition/series.md) separates planned work from measured responses. The [decision experiment](readout/panel.md) compares three profiles on a different question. Each made 960 choices on near-tie code histories. Coder, Granite and Qwen3 chose the lower-risk program 480, 487 and 482 times. A fixed answer scores 480. Qwen3 improved on 97 assignments and lost on 98 when shown explicit input–output pairs in place of the programs.
 

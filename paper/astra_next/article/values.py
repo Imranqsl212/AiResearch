@@ -76,7 +76,7 @@ def history():
     for key,label in (("contains_block","Count, 180"),("avoids_blocks","Count, 72")):
         for kind in ("fixed","adaptive"):
             rows.append([label,kind,*h[key][kind][1:],60])
-    return table("Most correct decisions per 60 histories. A count gives the number of executed A labels. The two counts of request strings partition all 252 balanced strings.",rows,["identification/certificates.json","shortcuts/census.json"],pad=3.0,left=2,separators=(3,5))
+    return table("Most correct decisions per 60 histories. A count gives the number of executed A labels. The two counts of request strings partition all 252 balanced strings.",rows,["identification/certificates.json","shortcuts/census.json"],pad=3.0,left=2,separators=(3,))
 
 
 def stability():
@@ -148,6 +148,12 @@ def fees():
                  "Post hoc analysis.", rows, path, pad=2, left=2, separators=(3,))
 
 
+def binding_table():
+    from .bindings import rows
+    return table("Release defaults in 60 Python distributions. Keep and Change count successes per 120 explicit orders of each type. All four requires both orders under both labelings. Identical counts exact reply matches per 120 opposite pairs. Reversal requires both optimal implicit choices under both labelings. Gain compares expected Raw and Masked accuracy in percentage points with a project bootstrap interval.",
+                 rows(), "binding/results.json",wide=True,pad=3,left=2,separators=(3,))
+
+
 def tables():
     return {"pairings":old(),"screen":screen(),"access":history(),"stability":stability(),
-            "observed":observed(),"incomplete":incomplete(),"delivered":delivered(),"fees":fees()}
+            "observed":observed(),"incomplete":incomplete(),"delivered":delivered(),"fees":fees(),"bindings":binding_table()}

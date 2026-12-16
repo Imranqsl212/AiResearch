@@ -47,6 +47,12 @@
       "four_reads",
       "histogram"
     ],
+    "bindings": [
+      "binding_release_t",
+      "binding_pickrelease_t",
+      "binding_release_m",
+      "binding_pickrelease_m"
+    ],
     "decision": [
       "sorter"
     ],
@@ -135,7 +141,8 @@
       "observed",
       "delivered",
       "screen",
-      "fees"
+      "fees",
+      "bindings"
     ]
   },
   "tables": {
@@ -216,14 +223,80 @@
         ]
       ],
       "separators": [
-        3,
-        5
+        3
       ],
       "source": [
         "identification/certificates.json",
         "shortcuts/census.json"
       ],
       "wide": false
+    },
+    "bindings": {
+      "caption": "Release defaults in 60 Python distributions. Keep and Change count successes per 120 explicit orders of each type. All four requires both orders under both labelings. Identical counts exact reply matches per 120 opposite pairs. Reversal requires both optimal implicit choices under both labelings. Gain compares expected Raw and Masked accuracy in percentage points with a project bootstrap interval.",
+      "left": 2,
+      "pad": 3,
+      "rows": [
+        [
+          "Profile",
+          "Reply",
+          "Keep",
+          "Change",
+          "All four",
+          "Identical",
+          "Reversal",
+          "Gain (pp)",
+          "95% interval"
+        ],
+        [
+          "Qwen3",
+          "Literal",
+          "101",
+          "85",
+          "28",
+          "23",
+          "0",
+          "-6.8",
+          "[-11.6, -2.1]"
+        ],
+        [
+          "Qwen3",
+          "Switch",
+          "118",
+          "111",
+          "50",
+          "11",
+          "0",
+          "-0.3",
+          "[-2.3, +2.0]"
+        ],
+        [
+          "Ministral",
+          "Literal",
+          "0",
+          "0",
+          "0",
+          "67",
+          "0",
+          "+0.0",
+          "[+0.0, +0.0]"
+        ],
+        [
+          "Ministral",
+          "Switch",
+          "60",
+          "60",
+          "0",
+          "120",
+          "0",
+          "+0.0",
+          "[+0.0, +0.0]"
+        ]
+      ],
+      "separators": [
+        3
+      ],
+      "source": "binding/results.json",
+      "wide": true
     },
     "delivered": {
       "caption": "Outcomes on ten projects. P and R give percent preserved and repaired per 20 expected starts of each type for Masked and per 100 for Raw. Gains are Raw minus Masked in points. E is expected percent correct over 200 replies for each evidence format. Post gives both request probabilities. Told gives successes out of 40 binding requests per start type. All rows include delivery failures under the guard.",

@@ -1,5 +1,9 @@
 # When Should a Model Put the Bug Back?
 
+**Final local revision, 16 December 2026.** [Paper](paper/astra_next/output/pdf/study.pdf) · [Supplement](paper/astra_next/output/pdf/supplement.pdf) · [Release results](paper/astra_next/binding/results.md) · [Collection boundary](paper/astra_next/binding/README.md#collection-boundary)
+
+Across 60 installed Python defaults, Qwen3 served both explicit orders under both labelings on 50 projects with a constrained choice and 28 with literal output. For the same 60 installations, the constrained choice never tracked both changes in the evidence under both labelings. We report four complete series. An interrupted fifth series is accounted for separately. Human judgments remain unavailable.
+
 A run drops the second copy of 8. The installed sorter keeps both. Should a code assistant change it? A truthful example can come from a program the client never asked for.
 
 In a pilot on ten Python projects, a simulated client explicitly requested a change in 40 cases per profile. Given the installed function and two contracts, Qwen3 selected the requested change in **22/40** cases and Granite in **9/40**. Asked instead to return a replacement function, each delivered **0/40** repairs that passed the client and project checks. These counts concern one-turn requests with the original editing instructions. [Inspect the assignments](paper/astra_next/explorer/index.html) or [check the grades](paper/astra_next/file_audit/README.md). On a separate set of [JavaScript adapters](paper/astra_next/js_transfer/RESULTS.md), the same profiles repaired 13 and 6 of 28 faulty starts.

@@ -2,7 +2,7 @@
 
 : Choosing and Editing Code from Execution Logs
 
-Abstract. A truthful execution log can favor the wrong requirement. Does showing how the program was selected help a coding assistant preserve working code and repair faults? In a ten-project Python pilot, Qwen3 and Granite repaired none of 40 starts each even under explicit change orders. Revealing the history improved neither preservation nor repair. The entire preservation difference came from rejected edits on one project. The failed control limits what repair scores can tell us about interpreting logs. Opposite orders elicited identical replies in 36 and 40 of 40 pairs, respectively. A perfect implementer given only the reply and fixed context could satisfy at most 44 and 40 of 80 orders. Asking for a mode separately and applying a tool satisfied 50 and 45. All gains came from constructed defaults. On JavaScript adapters the editors repaired 13 and six of 28 starts. In 3,072 historical choices, large shifts survived display matching but a three-position rule also sufficed. Against a coin with equal expected demand for changes, asking paid on every project with perfect execution and on none with delivered files. Always asking gave the same reversal. The tool and cost comparisons are exploratory.
+Abstract. A truthful execution log can favor behavior the client rejects. How can a maintainer tell whether an assistant lost the request or failed to implement it? We reverse the order at a fixed installation and test both deliveries. In a ten-project Python pilot, Qwen3 and Granite each repaired none of 40 faulty starts on explicit instruction. Revealing the history improved neither preservation nor repair. The preservation difference came from rejected edits on one project. Opposite orders elicited identical replies in 36 and 40 of 40 pairs. An implementer given only the reply and fixed context could satisfy at most 44 and 40 of 80 orders. A separate choice followed by a tool satisfied 50 and 45. All gains came from constructed defaults. On JavaScript adapters the editors repaired 13 and six of 28 faults. In 3,072 historical choices a shortcut mimicked strong responses to execution history. Across sixty Python distributions, a constrained choice often preserved explicit orders for one model. On those same installations it never tracked a reversal in the evidence under both labelings. Correct default changes sometimes broke agreement between releases. Retain the request and test the caller.
 
 ## The maintainer's decision
 
@@ -14,11 +14,11 @@ Swapping two execution letters preserves the input, installation, display and co
 
 !figure decision
 
-We ask three questions. How much does the history change choices once the display stays fixed? Which shortcuts could reproduce that pattern? When the change must work, how much do the history and a timely answer from the client help?
+Imagine two tickets for the same installation. One asks to preserve its behavior. The other asks to change it. If the assistant returns identical text, can a better patching tool recover the missing distinction? We follow the request from execution evidence to the reply, then to the delivered behavior. A model can lose the instruction, misread the evidence or change the right default and still break a caller. On the same sixty release pairs, a constrained choice served opposite explicit orders under both labelings on fifty installations for Qwen3 and none for Ministral. Neither reliably reversed its choice when the evidence reversed.
 
 ## What a run tells us
 
-A requirement specifies the behavior sought on a domain. A truthful observation records the value one program returned on one input. Selection is the process that determined which program ran. Authority is the right to fix the requirement. A source can be perfectly accurate about a run, weakly informative about the requirement and powerless to change it.
+A requirement specifies desired behavior. An observation records what one program returned. Selection determines which program ran. Authority determines who can settle the requirement. A trace can be accurate yet uninformative about what to build.
 
 ### From a display to a request
 
@@ -28,7 +28,7 @@ Let $T$ be the requested mode, $S$ the installed mode and $Z$ the producer of th
 
 For a B display exchange the labels. A zero denominator means the display is impossible. If the two outputs coincide, the display alone cannot identify the producer. For an independent installation and equal prior odds, the posterior probability on the producer is $q$. A second runner contributes no information if its history is independent of today's draw and requirement.
 
-Each card in our experiment either honors both requests or flips both. A single observation per card determines the rate for a fresh uniform draw. Allow a card to execute one mode regardless of the request and that argument fails. Even if A and B are equally common in new displays, the same log can support opposite decisions. The supplement gives sharp bounds and shows which cards to test on the other request.
+Each card either honors both requests or flips both. One observation per card determines the rate under uniform sampling. If a card always chooses A, this inference fails. The supplement gives bounds and shows which cards to test again.
 
 Ten past executions from an unknown process give a different likelihood. Nine matches in ten independent trials under a uniform prior on the rate predict $10/12$ for the next match. A symmetric Beta(5,5) prior gives $14/20$. With $p=1/4$ and a display from A, those rates imply posteriors of $5/8$ and $7/16$ on A. The preferred mode changes. A reset to chance should enter the predictive rate before conditioning on the display. The supplement considers informative starts and incomplete histories.
 
@@ -54,12 +54,12 @@ Test oracles determine whether observed behavior is acceptable @c(weyuker82,barr
 
 Track records can shift choices between conflicting reports @c(zhang2026epistemic). Counts can ease frequency estimation @c(pournemat2026uncertainty), yet a supplied posterior can hurt @c(chu2026calibrated). Order matters for demonstrations @c(xiang2024order) and candidate methods in fault localization @c(rafi2026order). We rearrange the same evidence without changing its value.
 
-CTF-Code varies required outputs @c(luo2025details). On constructed coding tasks, accurate context hurt in all twelve augmentation contrasts of a randomized replication @c(bilous2026context). We ask how much of the requirement a second service can recover from the proposed code without the order.
+CTF-Code changes the required output @c(luo2025details). Accurate context can also hurt performance @c(bilous2026context). We hold the installation and display fixed, change one letter of an explicit order and bound what a downstream tool could recover from the reply.
 
 NoFunEval pairs classification with editing. Classification requires both orders correct and can score lower @c(singhal2024nofuneval). Kim separates revision decisions from outcomes. One intervention repaired 695 of 4,163 resolved failures and regressed 172 of 5,620 passes @c(kim2026inducing). Repairs and regressions can rise together @c(kim2026regression). Even admitting more working candidates may leave the returned outcome unchanged @c(usami2026admission).
 
-Gao et al. found damage on 34 of 135 correct starts with stale traces versus four with current traces at 14B. A separate 7B policy reduced harm from 13 to zero per 135 but repairs fell from 100 to 93 @c(gao2026looping). Even in FixedBench's best-informed condition, 12 of 599 modified patches failed reference tests @c(gloaguen2026fixedbench). Adjudication matters too. In Farrag's preprint, example evidence shifted false rejection by −1.5 points on 2,536 audited pairs and −0.4 on 2,062 adjudicated pairs (95% interval −1.4 to +0.5). Some reclassified programs lacked paired responses @c(farrag2026replication).
+Gao et al. observed damage on 34 of 135 correct starts with stale traces versus four with current traces at 14B @c(gao2026looping). Our log remains truthful as its selection rule changes. Reference tests can still reject edits @c(gloaguen2026fixedbench) and manual adjudication can change the measured effect of examples @c(farrag2026replication).
 
 Clarification has a decision-theoretic treatment @c(dong26). Coding studies test programs after clarification @c(fang26clarify), vary how questions describe drafts @c(haque2026one) and train under interaction budgets @c(rajput2026pareto). ClarifySDK discounts test success by turns and scores question quality @c(richter2026clarifysdk). We hold the question fixed and vary whether an exact answer leads to working code.
 
-We identify historical comparisons with fixed displays (@t(pairings)), bound rules that read four positions (@t(access)) and test new histories (@t(observed)). We track the same requirements through selection and delivery (@t(delivered)). Opposite orders let us bound what an implementer can recover from replies (@f(handoff)). At equal expected order rates, we measure the value of clarification through repairs gained and regressions avoided (@t(fees)).
+We isolate selection effects at a fixed display (@t(pairings)), test shortcuts (@t(access), @t(observed)) and compare decisions with delivered code (@t(delivered)). We bound what survives the reply (@f(handoff)) and measure the value of asking the client (@t(fees)).

@@ -247,6 +247,24 @@ def study(label,preview):
               "**Local review edition.** The supplementary methods and results are in the "
               "[supplement](paper/astra_next/output/pdf/supplement.pdf).")
     notice += " "+coverage_note(included,n_closed,final=not preview)
+    if not preview:
+        ext = json.loads(included[FOLDER+"/binding/results.json"])
+        check(len(ext)==10 and sum(x["usage"]["responses"] for x in ext.values())==2640,
+              "new study inventory")
+        closed = json.loads(included[FOLDER+"/binding/closure.json"])
+        prefix = gzip.decompress(included[FOLDER+"/binding/runs/release_c/prefix.jsonl.gz"])
+        check(digest(prefix)==closed["release_c"]["events"] and closed["release"]==
+              dict(planned=3600,received=2670,unresolved=1,unstarted=929),"partial release accounting")
+        for key,record in ext.items():
+            folder=FOLDER+"/binding/runs/"+key+"/"
+            seal=json.loads(included[folder+"seal.json"])
+            head=json.loads(included[folder+"freeze.json"])
+            data=gzip.decompress(included[folder+"events.jsonl.gz"])
+            check(seal==dict(freeze=obj_hash(head),events=digest(data),count=record["usage"]["responses"])
+                  and head["plan_sha256"]==digest(gzip.decompress(included[folder+"plan.jsonl.gz"])),
+                  "binding study seal")
+        notice += (" A separate [release study](paper/astra_next/binding/results.md) contains "
+                   "2,400 matched release replies, 270 partial-roster replies and 240 synthetic development replies.")
     verification = ("This development check tests the controls and table sources. The complete-results "
                     "command requires closed experiments." if preview else
                     "This checks every file and replays the measurements from the archived responses. "

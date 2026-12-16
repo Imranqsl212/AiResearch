@@ -125,9 +125,23 @@ class Repeat(TestCase):
         from ..article.test_diagnostics import editions, numeric
         w = PRODUCT["profiles"]["t"]["context_witness"]
         x = 1-F(w["alternative"])
+        count = len(w["contexts"])
+        self.assertEqual(count, 8)
+        mass = x**count
+        self.assertEqual(mass, F(w["mass"]))
+        self.assertGreater(mass, F(1,10))
         for f in editions():
             text = (ROOT/"article"/f).read_text()
-            numeric(text,"**Could the mean advantage be zero?",[
-                x.numerator,x.denominator,w["each_mean"],160,x.numerator,
-                x.denominator,len(w["contexts"]),"0.10"],["hypothetical service"])
-        self.assertGreater(F(w["mass"]),F(1,10))
+            numeric(text, "These bounds describe saved texts.",
+                    [x.numerator, x.denominator, "0.10"],
+                    ["stochastic service", "eight favorable quartets independently",
+                     "tie the tool in expectation", "probability above 0.10"])
+
+        # The shorter paper puts the expected score and full reply count in the supplement.
+        notes = (ROOT/"supplement/notes.md").read_text()
+        numeric(notes, "**Hits per 80. Mean for either method.", [80, 160],
+                ["Repeat covers all 160 replies"])
+        mean = float(F(w["each_mean"]))
+        row = (f'| Qwen3 | 50 | 44 | {count} | {w["alternative"]} | '
+               f'{mean:.2f} | {float(mass):.2%} |')
+        self.assertEqual(notes.splitlines().count(row), 1)

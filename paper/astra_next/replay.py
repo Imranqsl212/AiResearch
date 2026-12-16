@@ -511,6 +511,7 @@ def main():
             child('proof_review.omissions',verbose=v)
             child('shortcuts.verify',verbose=v)
         results(v)
+        child("binding.check",verbose=v)
         if options.full:
             power(v)
         message = 'Reproduced the study from sealed model and execution receipts.'

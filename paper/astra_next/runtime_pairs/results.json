@@ -1,0 +1,337 @@
+{
+  "counts": {
+    "calls": 288,
+    "different": 5,
+    "different_matches": 8,
+    "exception": 1,
+    "exception_matches": 2,
+    "incomplete": 10,
+    "same": 8,
+    "same_matches": 12,
+    "stable_overrides": 56,
+    "tested_overrides": 56,
+    "traced": 234
+  },
+  "outcomes": {
+    "attrs": [
+      {
+        "status": "incomplete"
+      },
+      {
+        "status": "incomplete"
+      }
+    ],
+    "bottle": [
+      {
+        "status": "incomplete"
+      },
+      {
+        "status": "incomplete"
+      }
+    ],
+    "click": [
+      {
+        "new": {
+          "other": true,
+          "pass_all": true,
+          "stable": [
+            true,
+            true
+          ]
+        },
+        "old": {
+          "other": true,
+          "pass_all": true,
+          "stable": [
+            true,
+            true
+          ]
+        },
+        "status": "same"
+      },
+      {
+        "new": {
+          "other": true,
+          "pass_all": true,
+          "stable": [
+            true,
+            true
+          ]
+        },
+        "old": {
+          "other": false,
+          "pass_all": false,
+          "stable": [
+            true,
+            true
+          ]
+        },
+        "status": "same"
+      }
+    ],
+    "falcon": [
+      {
+        "new": {
+          "other": true,
+          "pass_all": true,
+          "stable": [
+            true,
+            true
+          ]
+        },
+        "old": {
+          "other": true,
+          "pass_all": true,
+          "stable": [
+            true,
+            true
+          ]
+        },
+        "status": "different"
+      },
+      {
+        "new": {
+          "other": true,
+          "pass_all": true,
+          "stable": [
+            true,
+            true
+          ]
+        },
+        "old": {
+          "other": true,
+          "pass_all": true,
+          "stable": [
+            true,
+            true
+          ]
+        },
+        "status": "different"
+      }
+    ],
+    "marshmallow": [
+      {
+        "new": {
+          "other": true,
+          "pass_all": true,
+          "stable": [
+            true,
+            true
+          ]
+        },
+        "old": {
+          "other": false,
+          "pass_all": false,
+          "stable": [
+            true,
+            true
+          ]
+        },
+        "status": "different"
+      },
+      {
+        "new": {
+          "other": true,
+          "pass_all": true,
+          "stable": [
+            true,
+            true
+          ]
+        },
+        "old": {
+          "other": false,
+          "pass_all": false,
+          "stable": [
+            true,
+            true
+          ]
+        },
+        "status": "different"
+      }
+    ],
+    "msgpack": [
+      {
+        "new": {
+          "other": true,
+          "pass_all": true,
+          "stable": [
+            true,
+            true
+          ]
+        },
+        "old": {
+          "other": true,
+          "pass_all": true,
+          "stable": [
+            true,
+            true
+          ]
+        },
+        "status": "different"
+      },
+      {
+        "new": {
+          "other": true,
+          "pass_all": true,
+          "stable": [
+            true,
+            true
+          ]
+        },
+        "old": {
+          "other": true,
+          "pass_all": true,
+          "stable": [
+            true,
+            true
+          ]
+        },
+        "status": "same"
+      }
+    ],
+    "peewee": [
+      {
+        "new": {
+          "other": true,
+          "pass_all": true,
+          "stable": [
+            true,
+            true
+          ]
+        },
+        "old": {
+          "other": true,
+          "pass_all": true,
+          "stable": [
+            true,
+            true
+          ]
+        },
+        "status": "same"
+      },
+      {
+        "new": {
+          "other": false,
+          "pass_all": false,
+          "stable": [
+            true,
+            true
+          ]
+        },
+        "old": {
+          "other": true,
+          "pass_all": true,
+          "stable": [
+            true,
+            true
+          ]
+        },
+        "status": "same"
+      }
+    ],
+    "pymysql": [
+      {
+        "new": {
+          "other": false,
+          "pass_all": false,
+          "stable": [
+            true,
+            true
+          ]
+        },
+        "old": {
+          "other": true,
+          "pass_all": true,
+          "stable": [
+            true,
+            true
+          ]
+        },
+        "status": "same"
+      },
+      {
+        "new": {
+          "other": false,
+          "pass_all": false,
+          "stable": [
+            true,
+            true
+          ]
+        },
+        "old": {
+          "other": true,
+          "pass_all": true,
+          "stable": [
+            true,
+            true
+          ]
+        },
+        "status": "same"
+      }
+    ],
+    "pyyaml": [
+      {
+        "status": "incomplete"
+      },
+      {
+        "status": "incomplete"
+      }
+    ],
+    "simplejson": [
+      {
+        "new": {
+          "other": true,
+          "pass_all": true,
+          "stable": [
+            true,
+            true
+          ]
+        },
+        "old": {
+          "other": true,
+          "pass_all": true,
+          "stable": [
+            true,
+            true
+          ]
+        },
+        "status": "exception"
+      },
+      {
+        "new": {
+          "other": true,
+          "pass_all": true,
+          "stable": [
+            true,
+            true
+          ]
+        },
+        "old": {
+          "other": true,
+          "pass_all": true,
+          "stable": [
+            true,
+            true
+          ]
+        },
+        "status": "same"
+      }
+    ],
+    "tqdm": [
+      {
+        "status": "incomplete"
+      },
+      {
+        "status": "incomplete"
+      }
+    ],
+    "werkzeug": [
+      {
+        "status": "incomplete"
+      },
+      {
+        "status": "incomplete"
+      }
+    ]
+  }
+}

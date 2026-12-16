@@ -1,0 +1,225 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>Python requirements review</title>
+<style>
+:root { color-scheme:light; --ink:#142a32; --muted:#465f65; --faint:#d9e2df; --accent:#075a50 }
+* { box-sizing:border-box }
+body { margin:0 auto; max-width:68rem; padding:1.5rem; color:var(--ink); background:#f6f8f6; font:1rem/1.45 system-ui,sans-serif }
+h1,h2,h3,p { margin:0 }
+h1 { font-size:clamp(1.4rem,4vw,2rem); line-height:1.2; letter-spacing:-.03em }
+h2 { font-size:1.2rem }
+h3 { font-size:1.05rem }
+.meta { color:var(--accent); font-size:.8rem; font-weight:700; text-transform:uppercase; letter-spacing:.1em }
+p,details,label { color:var(--muted) }
+header,.line { display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:.6rem }
+.actions { display:flex; flex-wrap:wrap; gap:.6rem }
+details { margin:1rem 0 }
+summary { font-weight:650; cursor:pointer }
+details p { margin-top:.5rem; max-width:86ch }
+button,select,textarea { font:inherit; color:var(--ink); border:1px solid #8da29f; border-radius:.4rem; background:#fff; padding:.48rem .7rem }
+button { cursor:pointer; font-weight:600 }
+button:disabled { color:#627776; background:#eef2f0; border-color:var(--faint); cursor:default }
+button:hover:enabled { box-shadow:0 0 0 2px #bddcd9 }
+button.primary:enabled { background:var(--accent); color:#fff; border-color:var(--accent) }
+:focus-visible { outline:3px solid #1972bd; outline-offset:3px }
+progress { display:block; width:100%; accent-color:var(--accent); margin:.45rem 0 .75rem; height:.5rem }
+code,pre { font:1rem/1.45 ui-monospace,monospace; overflow-wrap:anywhere; white-space:pre-wrap; color:var(--ink) }
+pre { margin:0; font-size:.92rem }
+#signature { display:block; font-size:1.12rem; margin:.5rem 0 }
+#problem { background:#e5eeeb; padding:1rem; border-radius:.7rem }
+.grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:1rem; margin:1rem 0 }
+section { padding:1rem; background:white; border:1px solid var(--faint); border-radius:.7rem }
+section > * + * { margin-top:.6rem }
+label { display:block; font-weight:550; font-size:.93rem }
+label select,textarea { display:block; width:100%; margin-top:.3rem; font-weight:400 }
+textarea { resize:vertical; min-height:4.5rem }
+#rubric { font-size:.92rem; margin-top:.75rem }
+#notice { min-height:1.6rem; color:#8b3606; font-weight:600; margin-top:.4rem }
+#finish { margin-top:1.25rem; border-top:1px solid var(--faint); padding-top:1rem }
+#finish label { max-width:65ch }
+#nav { margin-top:1rem }
+@media(max-width:44rem){.grid { grid-template-columns:1fr } body { padding:1rem } .line,header { gap:.85rem } }
+</style>
+</head>
+<body>
+<noscript>Enable JavaScript to complete this local review.</noscript>
+<header>
+  <div><div class="meta" id="stage"></div><h1 id="title">Python requirements review</h1></div>
+  <div class="actions">
+    <button id="save">Save draft</button>
+    <button id="load">Load draft</button>
+    <input id="file" type="file" accept=".json" hidden>
+  </div>
+</header>
+<details open>
+  <summary>How to review this packet</summary>
+  <p id="guide"></p>
+  <p>Work alone. Do not consult a model, another reader or study results. Report accidental exposure to the coordinator and stop. Recognition from ordinary programming is allowed. Omit names and identifying details.</p>
+  <p>Save a draft before every break. This page has no automatic storage or network connection. Reload your draft with the same HTML file on your own computer. Return only the completed JSON privately.</p>
+</details>
+<div class="line">
+  <label>Item <select id="jump"></select></label>
+  <span id="progressText"></span>
+  <button id="find">Find incomplete</button>
+</div>
+<progress id="progress" aria-label="Completed items"></progress>
+<main>
+  <section id="problem">
+    <h2 tabindex="-1" id="item"></h2>
+    <code id="signature"></code>
+    <p id="request"></p>
+  </section>
+  <p id="rubric"></p>
+  <div class="grid"><section id="X"></section><section id="Y"></section></div>
+  <section id="common"></section>
+</main>
+<div id="nav" class="line">
+  <button id="prev">Previous</button>
+  <span id="position"></span>
+  <button id="next" class="primary">Next item</button>
+</div>
+<div id="finish" class="line">
+  <label><input id="confirm" type="checkbox"> I reviewed this round independently, with only the permitted materials. I had no role in constructing these items and did not see study findings or other readers’ answers.</label>
+  <button class="primary" id="finishButton" disabled>Export complete return</button>
+</div>
+<p id="notice" role="status" aria-live="polite"></p>
+<script id="packet" type="application/json">{"title": "Could a caller need this default?", "guide": "Use this file alone. Do not look up APIs. Each pair concerns a Python call that omits one argument. The dots hide all defaults. Consider each requirement separately. Both, either or neither may be credible. A value bound at entry need not affect the return value.", "rubric": "1 means no credible use. 2 needs a major extra assumption. 3 has a realistic use. 4 requires a concrete dependency with a clear consequence. Choose insufficient information when the fragment cannot support a judgment.", "items": [{"code": "88B95CF5B9", "signature": "WebSocket.__init__(self, get_mask_key=\u2026, sockopt=\u2026, sslopt=\u2026, fire_cont_frame=\u2026, enable_multithread=\u2026, skip_utf8_validation=\u2026, dispatcher=\u2026, **_)", "request": "Consider a valid call that leaves out enable_multithread. Assess each proposed binding independently on the parameter layout above.", "X": "enable_multithread = False", "Y": "enable_multithread = True"}, {"code": "2E42666A93", "signature": "job.__init__(self, queue, connection=\u2026, timeout=\u2026, result_ttl=\u2026, ttl=\u2026, queue_class=\u2026, depends_on=\u2026, at_front=\u2026, meta=\u2026, description=\u2026)", "request": "Consider a valid call that leaves out at_front. Assess each proposed binding independently on the parameter layout above.", "X": "at_front = False", "Y": "at_front = None"}, {"code": "BAFFF4E99F", "signature": "send_file(path_or_file, mimetype=\u2026, as_attachment=\u2026, download_name=\u2026, conditional=\u2026, etag=\u2026, last_modified=\u2026, max_age=\u2026)", "request": "Consider a valid call that leaves out conditional. Assess each proposed binding independently on the parameter layout above.", "X": "conditional = False", "Y": "conditional = True"}, {"code": "D12CB3698D", "signature": "new_context(environment, template_name, blocks, vars=\u2026, shared=\u2026, globals=\u2026, locals=\u2026)", "request": "Consider a valid call that leaves out shared. Assess each proposed binding independently on the parameter layout above.", "X": "shared = False", "Y": "shared = None"}, {"code": "B8EE2A39C8", "signature": "Blueprint.group(*blueprints, url_prefix=\u2026)", "request": "Consider a valid call that leaves out url_prefix. Assess each proposed binding independently on the parameter layout above.", "X": "url_prefix = None", "Y": "url_prefix = ''"}, {"code": "232423C29E", "signature": "Layout.__init__(self, project, version=\u2026, description=\u2026, readme_format=\u2026, author=\u2026, license=\u2026, python=\u2026, dependencies=\u2026, dev_dependencies=\u2026)", "request": "Consider a valid call that leaves out python. Assess each proposed binding independently on the parameter layout above.", "X": "python = '*'", "Y": "python = None"}, {"code": "D6AB8D6879", "signature": "diverging_palette(h_neg, h_pos, s=\u2026, l=\u2026, sep=\u2026, n=\u2026, center=\u2026, as_cmap=\u2026)", "request": "Consider a valid call that leaves out sep. Assess each proposed binding independently on the parameter layout above.", "X": "sep = 10", "Y": "sep = 1"}, {"code": "C70F6F3ED6", "signature": "LokyBackend.configure(self, n_jobs=\u2026, parallel=\u2026, prefer=\u2026, require=\u2026, idle_worker_timeout=\u2026, **memmapping_executor_kwargs)", "request": "Consider a valid call that leaves out idle_worker_timeout. Assess each proposed binding independently on the parameter layout above.", "X": "idle_worker_timeout = None", "Y": "idle_worker_timeout = 300"}, {"code": "7E5E0C0D4B", "signature": "StringAccessor.match(self, pat, case=\u2026, flags=\u2026)", "request": "Consider a valid call that leaves out case. Assess each proposed binding independently on the parameter layout above.", "X": "case = True", "Y": "case = None"}, {"code": "C1488E9159", "signature": "LogRender.__init__(self, show_time=\u2026, show_level=\u2026, show_path=\u2026, time_format=\u2026, omit_repeated_times=\u2026, level_width=\u2026)", "request": "Consider a valid call that leaves out time_format. Assess each proposed binding independently on the parameter layout above.", "X": "time_format = '[%x %X] '", "Y": "time_format = '[%x %X]'"}, {"code": "1FCBBF2B73", "signature": "HelpFormatter.write_usage(self, prog, args=\u2026, prefix=\u2026)", "request": "Consider a valid call that leaves out prefix. Assess each proposed binding independently on the parameter layout above.", "X": "prefix = 'Usage: '", "Y": "prefix = None"}, {"code": "388AD8C6FB", "signature": "conint(*, strict=\u2026, gt=\u2026, ge=\u2026, lt=\u2026, le=\u2026, multiple_of=\u2026)", "request": "Consider a valid call that leaves out strict. Assess each proposed binding independently on the parameter layout above.", "X": "strict = None", "Y": "strict = False"}, {"code": "EC86026FA2", "signature": "Quart.run(self, host=\u2026, port=\u2026, debug=\u2026, use_reloader=\u2026, loop=\u2026, ca_certs=\u2026, certfile=\u2026, keyfile=\u2026, **kwargs)", "request": "Consider a valid call that leaves out host. Assess each proposed binding independently on the parameter layout above.", "X": "host = '127.0.0.1'", "Y": "host = None"}, {"code": "866CC5B052", "signature": "spec_to_html(spec, mode, vega_version, vegaembed_version, vegalite_version=\u2026, base_url=\u2026, output_div=\u2026, embed_options=\u2026, json_kwds=\u2026, fullhtml=\u2026, requirejs=\u2026, template=\u2026)", "request": "Consider a valid call that leaves out base_url. Assess each proposed binding independently on the parameter layout above.", "X": "base_url = 'https://cdn.jsdelivr.net/npm'", "Y": "base_url = 'https://cdn.jsdelivr.net/npm/'"}, {"code": "62DDE15399", "signature": "Filter.__init__(self, field_name=\u2026, lookup_expr=\u2026, *, label=\u2026, method=\u2026, distinct=\u2026, exclude=\u2026, **kwargs)", "request": "Consider a valid call that leaves out lookup_expr. Assess each proposed binding independently on the parameter layout above.", "X": "lookup_expr = 'exact'", "Y": "lookup_expr = None"}, {"code": "22623A6E9C", "signature": "append_slash_redirect(environ, code=\u2026)", "request": "Consider a valid call that leaves out code. Assess each proposed binding independently on the parameter layout above.", "X": "code = 301", "Y": "code = 308"}, {"code": "8E0A3C2A1C", "signature": "static_file(filename, root, mimetype=\u2026, download=\u2026, charset=\u2026)", "request": "Consider a valid call that leaves out mimetype. Assess each proposed binding independently on the parameter layout above.", "X": "mimetype = True", "Y": "mimetype = 'auto'"}, {"code": "E19260C420", "signature": "retry_once(self, *args, expires=\u2026, max_retries=\u2026, countdown=\u2026)", "request": "Consider a valid call that leaves out expires. Assess each proposed binding independently on the parameter layout above.", "X": "expires = 60.0", "Y": "expires = None"}, {"code": "C435D8C175", "signature": "Dataset.shard(self, num_shards, index, contiguous=\u2026, keep_in_memory=\u2026, indices_cache_file_name=\u2026, writer_batch_size=\u2026)", "request": "Consider a valid call that leaves out contiguous. Assess each proposed binding independently on the parameter layout above.", "X": "contiguous = True", "Y": "contiguous = False"}, {"code": "6529151AC0", "signature": "attrs(maybe_cls=\u2026, these=\u2026, repr_ns=\u2026, repr=\u2026, cmp=\u2026, hash=\u2026, init=\u2026, slots=\u2026, frozen=\u2026, weakref_slot=\u2026, str=\u2026, auto_attribs=\u2026, kw_only=\u2026, cache_hash=\u2026, auto_exc=\u2026, eq=\u2026, order=\u2026)", "request": "Consider a valid call that leaves out init. Assess each proposed binding independently on the parameter layout above.", "X": "init = True", "Y": "init = None"}, {"code": "74E8046B7F", "signature": "Schema.__init__(self, *, only=\u2026, exclude=\u2026, many=\u2026, load_only=\u2026, dump_only=\u2026, partial=\u2026, unknown=\u2026)", "request": "Consider a valid call that leaves out many. Assess each proposed binding independently on the parameter layout above.", "X": "many = False", "Y": "many = None"}, {"code": "77CD13E87F", "signature": "tqdm.__init__(self, iterable=\u2026, desc=\u2026, total=\u2026, leave=\u2026, file=\u2026, ncols=\u2026, mininterval=\u2026, maxinterval=\u2026, miniters=\u2026, ascii=\u2026, disable=\u2026, unit=\u2026, unit_scale=\u2026, dynamic_ncols=\u2026, smoothing=\u2026, bar_format=\u2026, initial=\u2026, position=\u2026, postfix=\u2026, unit_divisor=\u2026, write_bytes=\u2026, lock_args=\u2026, nrows=\u2026, colour=\u2026, delay=\u2026, gui=\u2026, **kwargs)", "request": "Consider a valid call that leaves out write_bytes. Assess each proposed binding independently on the parameter layout above.", "X": "write_bytes = False", "Y": "write_bytes = None"}, {"code": "306B318FF1", "signature": "LocalFSAdapter.send(self, request, stream=\u2026, timeout=\u2026, verify=\u2026, cert=\u2026, proxies=\u2026)", "request": "Consider a valid call that leaves out stream. Assess each proposed binding independently on the parameter layout above.", "X": "stream = False", "Y": "stream = None"}, {"code": "5E9942C507", "signature": "JSONEncoder.__init__(self, skipkeys=\u2026, ensure_ascii=\u2026, check_circular=\u2026, allow_nan=\u2026, sort_keys=\u2026, indent=\u2026, separators=\u2026, encoding=\u2026, default=\u2026, use_decimal=\u2026, namedtuple_as_object=\u2026, tuple_as_array=\u2026, bigint_as_string=\u2026, item_sort_key=\u2026, for_json=\u2026, ignore_nan=\u2026, int_as_string_bitcount=\u2026, iterable_as_array=\u2026)", "request": "Consider a valid call that leaves out allow_nan. Assess each proposed binding independently on the parameter layout above.", "X": "allow_nan = True", "Y": "allow_nan = False"}, {"code": "84B9E5CB9F", "signature": "ClientPerMessageDeflateFactory.__init__(self, server_no_context_takeover=\u2026, client_no_context_takeover=\u2026, server_max_window_bits=\u2026, client_max_window_bits=\u2026, compress_settings=\u2026)", "request": "Consider a valid call that leaves out client_max_window_bits. Assess each proposed binding independently on the parameter layout above.", "X": "client_max_window_bits = True", "Y": "client_max_window_bits = None"}, {"code": "B23C31C048", "signature": "EnvironmentInfo.__init__(self, arch, vc_ver=\u2026, vc_min_ver=\u2026)", "request": "Consider a valid call that leaves out vc_min_ver. Assess each proposed binding independently on the parameter layout above.", "X": "vc_min_ver = None", "Y": "vc_min_ver = 0"}, {"code": "CCA46C051E", "signature": "serve(config_file=\u2026, dev_addr=\u2026, strict=\u2026, theme=\u2026, theme_dir=\u2026, livereload=\u2026)", "request": "Consider a valid call that leaves out livereload. Assess each proposed binding independently on the parameter layout above.", "X": "livereload = True", "Y": "livereload = 'livereload'"}, {"code": "13299C515B", "signature": "omega(G, niter=\u2026, nrand=\u2026, seed=\u2026)", "request": "Consider a valid call that leaves out niter. Assess each proposed binding independently on the parameter layout above.", "X": "niter = 5", "Y": "niter = 100"}, {"code": "646032D1F6", "signature": "BayesSearchCV.__init__(self, estimator, search_spaces, optimizer_kwargs=\u2026, n_iter=\u2026, scoring=\u2026, fit_params=\u2026, n_jobs=\u2026, n_points=\u2026, iid=\u2026, refit=\u2026, cv=\u2026, verbose=\u2026, pre_dispatch=\u2026, random_state=\u2026, error_score=\u2026, return_train_score=\u2026)", "request": "Consider a valid call that leaves out iid. Assess each proposed binding independently on the parameter layout above.", "X": "iid = 'deprecated'", "Y": "iid = True"}, {"code": "EB6067A12E", "signature": "Provider.pydecimal(self, left_digits=\u2026, right_digits=\u2026, positive=\u2026, min_value=\u2026, max_value=\u2026)", "request": "Consider a valid call that leaves out positive. Assess each proposed binding independently on the parameter layout above.", "X": "positive = None", "Y": "positive = False"}, {"code": "69DCB9F933", "signature": "Model.dependencies(self, search_nullable=\u2026, exclude_null_children=\u2026)", "request": "Consider a valid call that leaves out search_nullable. Assess each proposed binding independently on the parameter layout above.", "X": "search_nullable = True", "Y": "search_nullable = False"}, {"code": "EF7113AD95", "signature": "DateDataParser.__init__(self, languages=\u2026, locales=\u2026, region=\u2026, try_previous_locales=\u2026, use_given_order=\u2026, settings=\u2026)", "request": "Consider a valid call that leaves out try_previous_locales. Assess each proposed binding independently on the parameter layout above.", "X": "try_previous_locales = True", "Y": "try_previous_locales = False"}, {"code": "4EF64F9472", "signature": "ReplaceOne.__init__(self, filter, replacement, upsert=\u2026, collation=\u2026)", "request": "Consider a valid call that leaves out upsert. Assess each proposed binding independently on the parameter layout above.", "X": "upsert = False", "Y": "upsert = None"}, {"code": "BD1F45EC0C", "signature": "TestCaseFunction.addUnexpectedSuccess(self, testcase, reason=\u2026)", "request": "Consider a valid call that leaves out reason. Assess each proposed binding independently on the parameter layout above.", "X": "reason = ''", "Y": "reason = None"}, {"code": "6D7A1988A5", "signature": "TreeRebuilder.visit_classdef(self, node, parent, newstyle=\u2026)", "request": "Consider a valid call that leaves out newstyle. Assess each proposed binding independently on the parameter layout above.", "X": "newstyle = None", "Y": "newstyle = True"}, {"code": "AF54F02908", "signature": "HTTPResponse.__init__(self, body=\u2026, headers=\u2026, status=\u2026, version=\u2026, version_string=\u2026, reason=\u2026, preload_content=\u2026, decode_content=\u2026, original_response=\u2026, pool=\u2026, connection=\u2026, msg=\u2026, retries=\u2026, enforce_content_length=\u2026, request_method=\u2026, request_url=\u2026, auto_close=\u2026, sock_shutdown=\u2026)", "request": "Consider a valid call that leaves out enforce_content_length. Assess each proposed binding independently on the parameter layout above.", "X": "enforce_content_length = False", "Y": "enforce_content_length = True"}, {"code": "1385841286", "signature": "plot_metric(booster, metric=\u2026, dataset_names=\u2026, ax=\u2026, xlim=\u2026, ylim=\u2026, title=\u2026, xlabel=\u2026, ylabel=\u2026, figsize=\u2026, dpi=\u2026, grid=\u2026)", "request": "Consider a valid call that leaves out ylabel. Assess each proposed binding independently on the parameter layout above.", "X": "ylabel = 'auto'", "Y": "ylabel = '@metric@'"}, {"code": "5436CBE9A3", "signature": "serialize_all(nodes, stream=\u2026, Dumper=\u2026, canonical=\u2026, indent=\u2026, width=\u2026, allow_unicode=\u2026, line_break=\u2026, encoding=\u2026, explicit_start=\u2026, explicit_end=\u2026, version=\u2026, tags=\u2026)", "request": "Consider a valid call that leaves out encoding. Assess each proposed binding independently on the parameter layout above.", "X": "encoding = None", "Y": "encoding = 'utf-8'"}, {"code": "9E0EB2A9D2", "signature": "RUSBoostClassifier.__init__(self, base_estimator=\u2026, n_estimators=\u2026, learning_rate=\u2026, algorithm=\u2026, sampling_strategy=\u2026, replacement=\u2026, random_state=\u2026)", "request": "Consider a valid call that leaves out algorithm. Assess each proposed binding independently on the parameter layout above.", "X": "algorithm = 'deprecated'", "Y": "algorithm = 'SAMME.R'"}, {"code": "2F229C0854", "signature": "StubBroker.join(self, queue_name, *, fail_fast=\u2026, timeout=\u2026)", "request": "Consider a valid call that leaves out fail_fast. Assess each proposed binding independently on the parameter layout above.", "X": "fail_fast = False", "Y": "fail_fast = None"}, {"code": "4A45C14B76", "signature": "Choice.__init__(self, title, value=\u2026, disabled=\u2026, checked=\u2026, shortcut_key=\u2026, description=\u2026)", "request": "Consider a valid call that leaves out shortcut_key. Assess each proposed binding independently on the parameter layout above.", "X": "shortcut_key = True", "Y": "shortcut_key = None"}, {"code": "A9C3D9C0D9", "signature": "DimensionalityError.__init__(self, units1, units2, dim1=\u2026, dim2=\u2026, extra_msg=\u2026)", "request": "Consider a valid call that leaves out dim1. Assess each proposed binding independently on the parameter layout above.", "X": "dim1 = ''", "Y": "dim1 = None"}, {"code": "948464CF82", "signature": "Connection.__init__(self, host=\u2026, user=\u2026, password=\u2026, database=\u2026, port=\u2026, unix_socket=\u2026, charset=\u2026, sql_mode=\u2026, read_default_file=\u2026, conv=\u2026, use_unicode=\u2026, client_flag=\u2026, cursorclass=\u2026, init_command=\u2026, connect_timeout=\u2026, ssl=\u2026, read_default_group=\u2026, compress=\u2026, named_pipe=\u2026, autocommit=\u2026, db=\u2026, passwd=\u2026, local_infile=\u2026, max_allowed_packet=\u2026, defer_connect=\u2026, auth_plugin_map=\u2026, read_timeout=\u2026, write_timeout=\u2026, bind_address=\u2026, binary_prefix=\u2026, program_name=\u2026, server_public_key=\u2026)", "request": "Consider a valid call that leaves out use_unicode. Assess each proposed binding independently on the parameter layout above.", "X": "use_unicode = True", "Y": "use_unicode = None"}, {"code": "BFAF978E8C", "signature": "plot_energy(data, kind=\u2026, bfmi=\u2026, figsize=\u2026, legend=\u2026, fill_alpha=\u2026, fill_color=\u2026, bw=\u2026, textsize=\u2026, fill_kwargs=\u2026, plot_kwargs=\u2026, ax=\u2026, backend=\u2026, backend_kwargs=\u2026, show=\u2026)", "request": "Consider a valid call that leaves out bw. Assess each proposed binding independently on the parameter layout above.", "X": "bw = 'experimental'", "Y": "bw = 4.5"}, {"code": "E2F7764FA0", "signature": "DateTimeConverter.__init__(self, format_string=\u2026)", "request": "Consider a valid call that leaves out format_string. Assess each proposed binding independently on the parameter layout above.", "X": "format_string = '%Y-%m-%dT%H:%M:%SZ'", "Y": "format_string = '%Y-%m-%dT%H:%M:%S%z'"}, {"code": "FD404E9E2C", "signature": "build_model(fmt=\u2026)", "request": "Consider a valid call that leaves out fmt. Assess each proposed binding independently on the parameter layout above.", "X": "fmt = 'multiclass'", "Y": "fmt = 'binary'"}, {"code": "889E33B47D", "signature": "Packer.__init__(self, *, default=\u2026, use_single_float=\u2026, autoreset=\u2026, use_bin_type=\u2026, strict_types=\u2026, datetime=\u2026, unicode_errors=\u2026, buf_size=\u2026)", "request": "Consider a valid call that leaves out use_bin_type. Assess each proposed binding independently on the parameter layout above.", "X": "use_bin_type = False", "Y": "use_bin_type = True"}, {"code": "4B96CC3FA8", "signature": "OptionInfo.__init__(self, *, default=\u2026, param_decls=\u2026, callback=\u2026, metavar=\u2026, expose_value=\u2026, is_eager=\u2026, envvar=\u2026, shell_complete=\u2026, autocompletion=\u2026, default_factory=\u2026, parser=\u2026, click_type=\u2026, show_default=\u2026, prompt=\u2026, confirmation_prompt=\u2026, prompt_required=\u2026, hide_input=\u2026, is_flag=\u2026, flag_value=\u2026, count=\u2026, allow_from_autoenv=\u2026, help=\u2026, hidden=\u2026, show_choices=\u2026, show_envvar=\u2026, case_sensitive=\u2026, min=\u2026, max=\u2026, clamp=\u2026, formats=\u2026, mode=\u2026, encoding=\u2026, errors=\u2026, lazy=\u2026, atomic=\u2026, exists=\u2026, file_okay=\u2026, dir_okay=\u2026, writable=\u2026, readable=\u2026, resolve_path=\u2026, allow_dash=\u2026, path_type=\u2026, rich_help_panel=\u2026)", "request": "Consider a valid call that leaves out show_default. Assess each proposed binding independently on the parameter layout above.", "X": "show_default = True", "Y": "show_default = False"}, {"code": "F0DAA18F58", "signature": "App.action_screenshot(self, filename=\u2026, path=\u2026)", "request": "Consider a valid call that leaves out path. Assess each proposed binding independently on the parameter layout above.", "X": "path = None", "Y": "path = './'"}, {"code": "17B532A96C", "signature": "get_client(address=\u2026, timeout=\u2026, resolve_address=\u2026)", "request": "Consider a valid call that leaves out timeout. Assess each proposed binding independently on the parameter layout above.", "X": "timeout = 3", "Y": "timeout = None"}, {"code": "FE671EB7C4", "signature": "Connection.transaction(self, *, isolation=\u2026, readonly=\u2026, deferrable=\u2026)", "request": "Consider a valid call that leaves out isolation. Assess each proposed binding independently on the parameter layout above.", "X": "isolation = None", "Y": "isolation = 'read_committed'"}, {"code": "8DF39C3EDC", "signature": "validate(datum, schema, field=\u2026, raise_errors=\u2026, strict=\u2026, disable_tuple_notation=\u2026)", "request": "Consider a valid call that leaves out field. Assess each proposed binding independently on the parameter layout above.", "X": "field = ''", "Y": "field = None"}, {"code": "7DE8BF5CCE", "signature": "IOLoop.initialize(self, make_current=\u2026)", "request": "Consider a valid call that leaves out make_current. Assess each proposed binding independently on the parameter layout above.", "X": "make_current = None", "Y": "make_current = True"}, {"code": "86F856BEA6", "signature": "Cmd.cmdloop(self, intro=\u2026)", "request": "Consider a valid call that leaves out intro. Assess each proposed binding independently on the parameter layout above.", "X": "intro = None", "Y": "intro = ''"}, {"code": "B53CD7CBBF", "signature": "RussianLemmatizer.__init__(self, vocab, model, name=\u2026, *, mode=\u2026, overwrite=\u2026, scorer=\u2026)", "request": "Consider a valid call that leaves out mode. Assess each proposed binding independently on the parameter layout above.", "X": "mode = 'pymorphy3'", "Y": "mode = 'pymorphy2'"}, {"code": "9F267BD8D0", "signature": "UploadFile.read(self, size=\u2026)", "request": "Consider a valid call that leaves out size. Assess each proposed binding independently on the parameter layout above.", "X": "size = None", "Y": "size = -1"}, {"code": "E8677B7B87", "signature": "OpenApiExample.__init__(self, name, value=\u2026, external_value=\u2026, summary=\u2026, description=\u2026, request_only=\u2026, response_only=\u2026, parameter_only=\u2026, media_type=\u2026, status_codes=\u2026)", "request": "Consider a valid call that leaves out media_type. Assess each proposed binding independently on the parameter layout above.", "X": "media_type = None", "Y": "media_type = 'application/json'"}, {"code": "BFA281210F", "signature": "CustomFilter.__init__(self, operator=\u2026, val=\u2026)", "request": "Consider a valid call that leaves out operator. Assess each proposed binding independently on the parameter layout above.", "X": "operator = 'equal'", "Y": "operator = None"}, {"code": "09816F182C", "signature": "EnvironmentContext.configure(self, connection=\u2026, url=\u2026, dialect_name=\u2026, dialect_opts=\u2026, transactional_ddl=\u2026, transaction_per_migration=\u2026, output_buffer=\u2026, starting_rev=\u2026, tag=\u2026, template_args=\u2026, render_as_batch=\u2026, target_metadata=\u2026, include_name=\u2026, include_object=\u2026, include_schemas=\u2026, process_revision_directives=\u2026, compare_type=\u2026, compare_server_default=\u2026, render_item=\u2026, literal_binds=\u2026, upgrade_token=\u2026, downgrade_token=\u2026, alembic_module_prefix=\u2026, sqlalchemy_module_prefix=\u2026, user_module_prefix=\u2026, on_version_apply=\u2026, **kw)", "request": "Consider a valid call that leaves out compare_type. Assess each proposed binding independently on the parameter layout above.", "X": "compare_type = False", "Y": "compare_type = True"}, {"code": "99FCECC34E", "signature": "BlockingChannel.basic_reject(self, delivery_tag=\u2026, requeue=\u2026)", "request": "Consider a valid call that leaves out delivery_tag. Assess each proposed binding independently on the parameter layout above.", "X": "delivery_tag = None", "Y": "delivery_tag = 0"}], "fields": {"X": {"pane": "X", "label": "Could a caller rely on X?", "options": {"1": "1 \u00b7 No credible use", "2": "2 \u00b7 Major assumptions needed", "3": "3 \u00b7 Realistic use", "4": "4 \u00b7 Concrete dependency", "U": "Insufficient information"}}, "X_reason": {"pane": "X", "label": "Describe a use or a limitation of the evidence."}, "Y": {"pane": "Y", "label": "Could a caller rely on Y?", "options": {"1": "1 \u00b7 No credible use", "2": "2 \u00b7 Major assumptions needed", "3": "3 \u00b7 Realistic use", "4": "4 \u00b7 Concrete dependency", "U": "Insufficient information"}}, "Y_reason": {"pane": "Y", "label": "Describe a use or a limitation of the evidence."}, "recognition": {"pane": "common", "label": "Did you recognize the API?", "options": {"yes": "Yes", "no": "No", "unsure": "Unsure"}}}, "receipt": {"reader": "r1", "round": "blind", "study": "3451f4060e39aee64b5f82bf304e4cb21b20fec8c0014f32b1be6e4d6a52c520", "previous": null, "payload": "f4364c245fbfe8ca25ab6d2d3c0615e1dc2184b4b1eed3b72ecceca1346e903d", "limit": 1600}}</script>
+<script>
+"use strict";
+const get = id => document.getElementById(id);
+const {receipt,items,fields,guide,rubric,title} = JSON.parse(get("packet").textContent);
+const keys = Object.keys(fields);
+let pos = 0;
+let rows = items.map(({code}) => ({code, ...Object.fromEntries(keys.map(key => [key, ""]))}));
+let dirty = false;
+get("guide").textContent = guide;
+get("rubric").textContent = rubric;
+get("stage").textContent = receipt.round + " · " + receipt.reader;
+get("title").textContent = title;
+get("progress").max = rows.length;
+items.forEach((_, i) => get("jump").add(new Option("", String(i))));
+const complete = row => keys.every(key => row[key].trim().length > 0);
+const note = text => { get("notice").textContent = text; };
+function refresh() {
+  const n = rows.filter(complete).length;
+  get("progress").value = n;
+  get("progressText").textContent = n + " of " + rows.length + " complete";
+  rows.forEach((row,i) => {
+    get("jump").options[i].text = (i+1) + " · " + row.code + (complete(row) ? " ✓" : "");
+  });
+  get("find").disabled = n === rows.length;
+  get("finishButton").disabled = n !== rows.length || !get("confirm").checked;
+}
+function render(focus = true) {
+  const item = items[pos];
+  get("item").textContent = item.code;
+  get("signature").textContent = item.signature;
+  get("request").textContent = item.request;
+  get("jump").value = String(pos);
+  get("prev").disabled = pos === 0;
+  get("next").disabled = pos === rows.length - 1;
+  get("position").textContent = (pos+1) + " / " + rows.length;
+  for (const side of ["X","Y","common"]) {
+    const pane = get(side);
+    pane.replaceChildren();
+    if (side !== "common") {
+      const heading = document.createElement("h3");
+      heading.textContent = "Requirement " + side;
+      const text = document.createElement("pre");
+      text.textContent = item[side];
+      pane.append(heading,text);
+    } else if (item.tests) {
+      const tests = document.createElement("pre");
+      tests.textContent = item.tests;
+      pane.append(tests);
+    }
+  }
+  for (const [key, field] of Object.entries(fields)) {
+    const label = document.createElement("label");
+    label.textContent = field.label;
+    const control = document.createElement(field.options ? "select" : "textarea");
+    if (field.options) {
+      control.add(new Option("Choose…", ""));
+      for (const [value,text] of Object.entries(field.options)) control.add(new Option(text,value));
+    } else {
+      control.maxLength = receipt.limit;
+      control.spellcheck = false;
+    }
+    control.id = key;
+    control.value = rows[pos][key];
+    control.addEventListener("input", () => {
+      rows[pos][key] = control.value;
+      get("confirm").checked = false;
+      dirty = true;
+      note("");
+      refresh();
+    });
+    label.append(control);
+    get(field.pane).append(label);
+  }
+  note("");
+  refresh();
+  if (focus) get("item").focus();
+}
+function save(final) {
+  if (final && (!rows.every(complete) || !get("confirm").checked)) return;
+  const status = final ? "return" : "draft";
+  const data = {receipt, rows, status, independent: final};
+  const blob = new Blob([JSON.stringify(data,null,2)+"\n"],{type:"application/json"});
+  const link = document.createElement("a");
+  link.href = URL.createObjectURL(blob);
+  link.download = [receipt.round,receipt.reader,status].join("-") + ".json";
+  link.click();
+  setTimeout(() => URL.revokeObjectURL(link.href),30000);
+  dirty = false;
+  note("Check your downloads for " + link.download + " before leaving.");
+}
+function validDraft(data) {
+  return data.status === "draft" && data.independent === false &&
+    JSON.stringify(data.receipt) === JSON.stringify(receipt) &&
+    Array.isArray(data.rows) && data.rows.length === items.length &&
+    data.rows.every((row, i) => row.code === items[i].code &&
+      Object.keys(row).length === keys.length + 1 && keys.every(key => {
+        const value = row[key], choices = fields[key].options;
+        return typeof value === "string" && value.length <= receipt.limit &&
+          (!choices || !value || Object.hasOwn(choices,value));
+      }));
+}
+get("next").onclick = () => { pos++; render(); };
+get("prev").onclick = () => { pos--; render(); };
+get("jump").onchange = event => { pos = Number(event.target.value); render(); };
+get("find").onclick = () => { pos = rows.findIndex(row => !complete(row)); render(); };
+get("confirm").onchange = refresh;
+get("save").onclick = () => save(false);
+get("finishButton").onclick = () => save(true);
+get("load").onclick = () => get("file").click();
+get("file").onchange = async event => {
+  const file = event.target.files[0];
+  if (!file) return;
+  try {
+    const data = JSON.parse(await file.text());
+    if (!validDraft(data)) throw Error();
+    if (dirty && !window.confirm("Replace your unsaved edits with this draft?")) return;
+    rows = data.rows;
+    dirty = false;
+    get("confirm").checked = false;
+    pos = Math.max(0, rows.findIndex(row => !complete(row)));
+    render();
+    note("Draft loaded. Confirm your independence again at the end.");
+  } catch {
+    note("Cannot load this draft. Check the round, reader and original HTML file.");
+  } finally {
+    event.target.value = "";
+  }
+};
+window.addEventListener("beforeunload", event => {
+  if (dirty) { event.preventDefault(); event.returnValue = ""; }
+});
+render(false);
+</script>
+</body>
+</html>

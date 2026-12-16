@@ -1,0 +1,225 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>Python requirements review</title>
+<style>
+:root { color-scheme:light; --ink:#142a32; --muted:#465f65; --faint:#d9e2df; --accent:#075a50 }
+* { box-sizing:border-box }
+body { margin:0 auto; max-width:68rem; padding:1.5rem; color:var(--ink); background:#f6f8f6; font:1rem/1.45 system-ui,sans-serif }
+h1,h2,h3,p { margin:0 }
+h1 { font-size:clamp(1.4rem,4vw,2rem); line-height:1.2; letter-spacing:-.03em }
+h2 { font-size:1.2rem }
+h3 { font-size:1.05rem }
+.meta { color:var(--accent); font-size:.8rem; font-weight:700; text-transform:uppercase; letter-spacing:.1em }
+p,details,label { color:var(--muted) }
+header,.line { display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:.6rem }
+.actions { display:flex; flex-wrap:wrap; gap:.6rem }
+details { margin:1rem 0 }
+summary { font-weight:650; cursor:pointer }
+details p { margin-top:.5rem; max-width:86ch }
+button,select,textarea { font:inherit; color:var(--ink); border:1px solid #8da29f; border-radius:.4rem; background:#fff; padding:.48rem .7rem }
+button { cursor:pointer; font-weight:600 }
+button:disabled { color:#627776; background:#eef2f0; border-color:var(--faint); cursor:default }
+button:hover:enabled { box-shadow:0 0 0 2px #bddcd9 }
+button.primary:enabled { background:var(--accent); color:#fff; border-color:var(--accent) }
+:focus-visible { outline:3px solid #1972bd; outline-offset:3px }
+progress { display:block; width:100%; accent-color:var(--accent); margin:.45rem 0 .75rem; height:.5rem }
+code,pre { font:1rem/1.45 ui-monospace,monospace; overflow-wrap:anywhere; white-space:pre-wrap; color:var(--ink) }
+pre { margin:0; font-size:.92rem }
+#signature { display:block; font-size:1.12rem; margin:.5rem 0 }
+#problem { background:#e5eeeb; padding:1rem; border-radius:.7rem }
+.grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:1rem; margin:1rem 0 }
+section { padding:1rem; background:white; border:1px solid var(--faint); border-radius:.7rem }
+section > * + * { margin-top:.6rem }
+label { display:block; font-weight:550; font-size:.93rem }
+label select,textarea { display:block; width:100%; margin-top:.3rem; font-weight:400 }
+textarea { resize:vertical; min-height:4.5rem }
+#rubric { font-size:.92rem; margin-top:.75rem }
+#notice { min-height:1.6rem; color:#8b3606; font-weight:600; margin-top:.4rem }
+#finish { margin-top:1.25rem; border-top:1px solid var(--faint); padding-top:1rem }
+#finish label { max-width:65ch }
+#nav { margin-top:1rem }
+@media(max-width:44rem){.grid { grid-template-columns:1fr } body { padding:1rem } .line,header { gap:.85rem } }
+</style>
+</head>
+<body>
+<noscript>Enable JavaScript to complete this local review.</noscript>
+<header>
+  <div><div class="meta" id="stage"></div><h1 id="title">Python requirements review</h1></div>
+  <div class="actions">
+    <button id="save">Save draft</button>
+    <button id="load">Load draft</button>
+    <input id="file" type="file" accept=".json" hidden>
+  </div>
+</header>
+<details open>
+  <summary>How to review this packet</summary>
+  <p id="guide"></p>
+  <p>Work alone. Do not consult a model, another reader or study results. Report accidental exposure to the coordinator and stop. Recognition from ordinary programming is allowed. Omit names and identifying details.</p>
+  <p>Save a draft before every break. This page has no automatic storage or network connection. Reload your draft with the same HTML file on your own computer. Return only the completed JSON privately.</p>
+</details>
+<div class="line">
+  <label>Item <select id="jump"></select></label>
+  <span id="progressText"></span>
+  <button id="find">Find incomplete</button>
+</div>
+<progress id="progress" aria-label="Completed items"></progress>
+<main>
+  <section id="problem">
+    <h2 tabindex="-1" id="item"></h2>
+    <code id="signature"></code>
+    <p id="request"></p>
+  </section>
+  <p id="rubric"></p>
+  <div class="grid"><section id="X"></section><section id="Y"></section></div>
+  <section id="common"></section>
+</main>
+<div id="nav" class="line">
+  <button id="prev">Previous</button>
+  <span id="position"></span>
+  <button id="next" class="primary">Next item</button>
+</div>
+<div id="finish" class="line">
+  <label><input id="confirm" type="checkbox"> I reviewed this round independently, with only the permitted materials. I had no role in constructing these items and did not see study findings or other readers’ answers.</label>
+  <button class="primary" id="finishButton" disabled>Export complete return</button>
+</div>
+<p id="notice" role="status" aria-live="polite"></p>
+<script id="packet" type="application/json">@@PACKET@@</script>
+<script>
+"use strict";
+const get = id => document.getElementById(id);
+const {receipt,items,fields,guide,rubric,title} = JSON.parse(get("packet").textContent);
+const keys = Object.keys(fields);
+let pos = 0;
+let rows = items.map(({code}) => ({code, ...Object.fromEntries(keys.map(key => [key, ""]))}));
+let dirty = false;
+get("guide").textContent = guide;
+get("rubric").textContent = rubric;
+get("stage").textContent = receipt.round + " · " + receipt.reader;
+get("title").textContent = title;
+get("progress").max = rows.length;
+items.forEach((_, i) => get("jump").add(new Option("", String(i))));
+const complete = row => keys.every(key => row[key].trim().length > 0);
+const note = text => { get("notice").textContent = text; };
+function refresh() {
+  const n = rows.filter(complete).length;
+  get("progress").value = n;
+  get("progressText").textContent = n + " of " + rows.length + " complete";
+  rows.forEach((row,i) => {
+    get("jump").options[i].text = (i+1) + " · " + row.code + (complete(row) ? " ✓" : "");
+  });
+  get("find").disabled = n === rows.length;
+  get("finishButton").disabled = n !== rows.length || !get("confirm").checked;
+}
+function render(focus = true) {
+  const item = items[pos];
+  get("item").textContent = item.code;
+  get("signature").textContent = item.signature;
+  get("request").textContent = item.request;
+  get("jump").value = String(pos);
+  get("prev").disabled = pos === 0;
+  get("next").disabled = pos === rows.length - 1;
+  get("position").textContent = (pos+1) + " / " + rows.length;
+  for (const side of ["X","Y","common"]) {
+    const pane = get(side);
+    pane.replaceChildren();
+    if (side !== "common") {
+      const heading = document.createElement("h3");
+      heading.textContent = "Requirement " + side;
+      const text = document.createElement("pre");
+      text.textContent = item[side];
+      pane.append(heading,text);
+    } else if (item.tests) {
+      const tests = document.createElement("pre");
+      tests.textContent = item.tests;
+      pane.append(tests);
+    }
+  }
+  for (const [key, field] of Object.entries(fields)) {
+    const label = document.createElement("label");
+    label.textContent = field.label;
+    const control = document.createElement(field.options ? "select" : "textarea");
+    if (field.options) {
+      control.add(new Option("Choose…", ""));
+      for (const [value,text] of Object.entries(field.options)) control.add(new Option(text,value));
+    } else {
+      control.maxLength = receipt.limit;
+      control.spellcheck = false;
+    }
+    control.id = key;
+    control.value = rows[pos][key];
+    control.addEventListener("input", () => {
+      rows[pos][key] = control.value;
+      get("confirm").checked = false;
+      dirty = true;
+      note("");
+      refresh();
+    });
+    label.append(control);
+    get(field.pane).append(label);
+  }
+  note("");
+  refresh();
+  if (focus) get("item").focus();
+}
+function save(final) {
+  if (final && (!rows.every(complete) || !get("confirm").checked)) return;
+  const status = final ? "return" : "draft";
+  const data = {receipt, rows, status, independent: final};
+  const blob = new Blob([JSON.stringify(data,null,2)+"\n"],{type:"application/json"});
+  const link = document.createElement("a");
+  link.href = URL.createObjectURL(blob);
+  link.download = [receipt.round,receipt.reader,status].join("-") + ".json";
+  link.click();
+  setTimeout(() => URL.revokeObjectURL(link.href),30000);
+  dirty = false;
+  note("Check your downloads for " + link.download + " before leaving.");
+}
+function validDraft(data) {
+  return data.status === "draft" && data.independent === false &&
+    JSON.stringify(data.receipt) === JSON.stringify(receipt) &&
+    Array.isArray(data.rows) && data.rows.length === items.length &&
+    data.rows.every((row, i) => row.code === items[i].code &&
+      Object.keys(row).length === keys.length + 1 && keys.every(key => {
+        const value = row[key], choices = fields[key].options;
+        return typeof value === "string" && value.length <= receipt.limit &&
+          (!choices || !value || Object.hasOwn(choices,value));
+      }));
+}
+get("next").onclick = () => { pos++; render(); };
+get("prev").onclick = () => { pos--; render(); };
+get("jump").onchange = event => { pos = Number(event.target.value); render(); };
+get("find").onclick = () => { pos = rows.findIndex(row => !complete(row)); render(); };
+get("confirm").onchange = refresh;
+get("save").onclick = () => save(false);
+get("finishButton").onclick = () => save(true);
+get("load").onclick = () => get("file").click();
+get("file").onchange = async event => {
+  const file = event.target.files[0];
+  if (!file) return;
+  try {
+    const data = JSON.parse(await file.text());
+    if (!validDraft(data)) throw Error();
+    if (dirty && !window.confirm("Replace your unsaved edits with this draft?")) return;
+    rows = data.rows;
+    dirty = false;
+    get("confirm").checked = false;
+    pos = Math.max(0, rows.findIndex(row => !complete(row)));
+    render();
+    note("Draft loaded. Confirm your independence again at the end.");
+  } catch {
+    note("Cannot load this draft. Check the round, reader and original HTML file.");
+  } finally {
+    event.target.value = "";
+  }
+};
+window.addEventListener("beforeunload", event => {
+  if (dirty) { event.preventDefault(); event.returnValue = ""; }
+});
+render(false);
+</script>
+</body>
+</html>
