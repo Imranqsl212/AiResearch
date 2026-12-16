@@ -236,6 +236,142 @@
     "status": "checked against local records",
     "unit": "directional edits"
   },
+  "caller_net_g": {
+    "claim": "With opposite records, Granite reversed correctly on 27 pairs and incorrectly on 29. The net is -2 per 256. With agreeing records it switched on 48 pairs.",
+    "command": "python3 -B -S -m paper.astra_next.crossed.score",
+    "denominator": 256,
+    "display": [],
+    "evidence": [
+      {
+        "key": "/g/all/by_view/raw/name_conflict",
+        "output": "paper/astra_next/crossed/results.json",
+        "sha256": "407ff27a337ba69b1e4001267ad9e6fa3bd37a13908892661ea0f35e10c19dd2"
+      },
+      {
+        "key": "/g/all/by_view/raw/name_agreement",
+        "output": "paper/astra_next/crossed/results.json",
+        "sha256": "e7cf5a23a33c969cfa57bcebfde26286c14dbabf4c5257a6e0a9219d6f9dff4a"
+      },
+      {
+        "key": "/g/all/by_view/raw/conflict",
+        "output": "paper/astra_next/crossed/results.json",
+        "sha256": "79adf175ab673440723364bc7188c43daabb5f61f629704edf1401a684f02b75"
+      },
+      {
+        "key": "/g/views/raw/caller",
+        "output": "paper/astra_next/caller_test/results.json",
+        "sha256": "38097772c37f47bb9c86270f8d1480673b7cd0710403eeb23df1baec5498cb00"
+      }
+    ],
+    "id": "caller_net_g",
+    "kind": "measurement",
+    "sample": "Raw, four familiar tasks, equal prior odds. Each intervention changes one runner name.",
+    "scope": "Exploratory. Invalid pairs contribute zero to the net (0 pairs). Two histories per runner. A correct change need not come from reading the full record.",
+    "status": "checked against local records",
+    "unit": "caller pairs per stratum"
+  },
+  "caller_net_t": {
+    "claim": "With opposite records, Qwen3 reversed correctly on 6 pairs and incorrectly on 5. The net is 1 per 256. With agreeing records it switched on 19 pairs.",
+    "command": "python3 -B -S -m paper.astra_next.crossed.score",
+    "denominator": 256,
+    "display": [],
+    "evidence": [
+      {
+        "key": "/t/all/by_view/raw/name_conflict",
+        "output": "paper/astra_next/crossed/results.json",
+        "sha256": "bbf361f386a4c87538f7e05064c0a607e881a3963432466c27d0f3268ef545db"
+      },
+      {
+        "key": "/t/all/by_view/raw/name_agreement",
+        "output": "paper/astra_next/crossed/results.json",
+        "sha256": "ad5aac6e5a94bc97f0e834d14ffe0a2e9438ca6c4019ec1b1e3799cbf938d96e"
+      },
+      {
+        "key": "/t/all/by_view/raw/conflict",
+        "output": "paper/astra_next/crossed/results.json",
+        "sha256": "6ed443b597757d334cd5658ce5e0137ea908c4b43968e7e70b4aa1cd864366de"
+      },
+      {
+        "key": "/t/views/raw/caller",
+        "output": "paper/astra_next/caller_test/results.json",
+        "sha256": "aee309874d89a7e586d40f9010708978bd4e6b66e4ba8cc2e6b9585f736d4379"
+      }
+    ],
+    "id": "caller_net_t",
+    "kind": "measurement",
+    "sample": "Raw, four familiar tasks, equal prior odds. Each intervention changes one runner name.",
+    "scope": "Exploratory. Invalid pairs contribute zero to the net (0 pairs). Two histories per runner. A correct change need not come from reading the full record.",
+    "status": "checked against local records",
+    "unit": "caller pairs per stratum"
+  },
+  "caller_quartets_g": {
+    "claim": "Granite solved 0 Raw conflict quartets and reversed all four decisions incorrectly on 0. Stating the probabilities gained 0 complete quartets and lost 0.",
+    "command": "python3 -B -S -m paper.astra_next.caller_test.reconcile --sealed",
+    "denominator": 128,
+    "display": [],
+    "evidence": [
+      {
+        "key": "/g/views/raw/conflict/2/observed",
+        "output": "paper/astra_next/caller_test/results.json",
+        "sha256": "e97b0117cf159472b23482b441b4db0a6dfc1dbaa7223d8a5ba4ad7f63ada5ce"
+      },
+      {
+        "key": "/g/views/probability/conflict/2/observed",
+        "output": "paper/astra_next/caller_test/results.json",
+        "sha256": "7eef93371ae03ce9413d65e73797c7b073469f7b851363a3f43b1082b30fd77b"
+      },
+      {
+        "key": "/g/paired/probability",
+        "output": "paper/astra_next/caller_test/results.json",
+        "sha256": "24ab4a729de388d35b6b54b8b328c0cfc0e00ef8fab8b195fac37eb14e577c3a"
+      },
+      {
+        "key": "/g/views/raw/common_shift",
+        "output": "paper/astra_next/caller_test/results.json",
+        "sha256": "a8a3e0fd2f4f350fd24241c81d7b32d6b6af8484b93ad212e9ad6c9a488fa6f5"
+      }
+    ],
+    "id": "caller_quartets_g",
+    "kind": "measurement",
+    "sample": "Both callers under both assignments of the better record in matched layouts",
+    "scope": "Secondary test set during collection. A successful quartet refutes a deterministic fixed shift on this layout. It does not identify an internal rule.",
+    "status": "checked against local records",
+    "unit": "quartets per view"
+  },
+  "caller_quartets_t": {
+    "claim": "Qwen3 solved 0 Raw conflict quartets and reversed all four decisions incorrectly on 0. Stating the probabilities gained 2 complete quartets and lost 0.",
+    "command": "python3 -B -S -m paper.astra_next.caller_test.reconcile --sealed",
+    "denominator": 128,
+    "display": [],
+    "evidence": [
+      {
+        "key": "/t/views/raw/conflict/2/observed",
+        "output": "paper/astra_next/caller_test/results.json",
+        "sha256": "e0fb21872a419ee3976b42ca33974caeedadac9d3b1da0aa52395621024fc9ac"
+      },
+      {
+        "key": "/t/views/probability/conflict/2/observed",
+        "output": "paper/astra_next/caller_test/results.json",
+        "sha256": "82b0cdceb0ff6848acf2bf2befba8bcbcfd94c464339256422598ecd6411f536"
+      },
+      {
+        "key": "/t/paired/probability",
+        "output": "paper/astra_next/caller_test/results.json",
+        "sha256": "3a3d88cbe645545729bba4c226114caf2f803489bae8d6eae1058cb00f1565d4"
+      },
+      {
+        "key": "/t/views/raw/common_shift",
+        "output": "paper/astra_next/caller_test/results.json",
+        "sha256": "87c029133d33f7bafbbf11f2ffa671829f9193222de0cafa97c7efe2d7ddb53c"
+      }
+    ],
+    "id": "caller_quartets_t",
+    "kind": "measurement",
+    "sample": "Both callers under both assignments of the better record in matched layouts",
+    "scope": "Secondary test set during collection. A successful quartet refutes a deterministic fixed shift on this layout. It does not identify an internal rule.",
+    "status": "checked against local records",
+    "unit": "quartets per view"
+  },
   "census": {
     "claim": "The tool can propose a change for 79 of 861 other public-looking functions in the ten packages.",
     "command": "python3 -B -S -m paper.astra_next.option_census.census",
@@ -1727,6 +1863,102 @@
     "scope": "The repeated rows were selected by index and do not cover the 40 new histories.",
     "status": "checked against local records",
     "unit": "pairs per profile"
+  },
+  "layout_limit_g": {
+    "claim": "On 1 Granite pairs the entire ordered answer vector is identical across callers. On 32 pairs the final voted program is identical.",
+    "command": "python3 -B -S -m paper.astra_next.layout_vote.compare --sealed",
+    "denominator": 32,
+    "display": [],
+    "evidence": [
+      {
+        "key": "/profiles/g/raw/twins",
+        "output": "paper/astra_next/layout_vote/results.json",
+        "sha256": "4e0ce3b7da28b4da657aa4fdbad36a527d5c321b07c3a07aebac6107c1577d02"
+      }
+    ],
+    "id": "layout_limit_g",
+    "kind": "bound",
+    "sample": "Raw conflict, change only the source name within each pair of eight presentations",
+    "scope": "A decoder sees the message and everything fixed within a pair. Each identical pair costs at least one of 64 available lower-risk decisions. The bound allows fitting in hindsight and does not apply to a reader given the caller name.",
+    "status": "checked against local records",
+    "unit": "paired decisions"
+  },
+  "layout_limit_t": {
+    "claim": "On 24 Qwen3 pairs the entire ordered answer vector is identical across callers. On 30 pairs the final voted program is identical.",
+    "command": "python3 -B -S -m paper.astra_next.layout_vote.compare --sealed",
+    "denominator": 32,
+    "display": [],
+    "evidence": [
+      {
+        "key": "/profiles/t/raw/twins",
+        "output": "paper/astra_next/layout_vote/results.json",
+        "sha256": "0f2bee950faf4d53e15d36ae96659d5789925546a8955d249025d7f86ecce6d9"
+      }
+    ],
+    "id": "layout_limit_t",
+    "kind": "bound",
+    "sample": "Raw conflict, change only the source name within each pair of eight presentations",
+    "scope": "A decoder sees the message and everything fixed within a pair. Each identical pair costs at least one of 64 available lower-risk decisions. The bound allows fitting in hindsight and does not apply to a reader given the caller name.",
+    "status": "checked against local records",
+    "unit": "paired decisions"
+  },
+  "layout_vote_g": {
+    "claim": "Granite made 31.75 lower-risk choices in expectation with one uniform presentation and 32 with eight votes. Of 15 unanimous decisions, 8 were wrong.",
+    "command": "python3 -B -S -m paper.astra_next.layout_vote.compare --sealed",
+    "denominator": 64,
+    "display": [],
+    "evidence": [
+      {
+        "key": "/profiles/g/raw/conflict",
+        "output": "paper/astra_next/layout_vote/results.json",
+        "sha256": "8b3c3f0f9e31edbff9508b23005bbfe430a0d8dca6cb6cd8c89609f0bd1bac21"
+      },
+      {
+        "key": "/profiles/g/raw/twins",
+        "output": "paper/astra_next/layout_vote/results.json",
+        "sha256": "4e0ce3b7da28b4da657aa4fdbad36a527d5c321b07c3a07aebac6107c1577d02"
+      },
+      {
+        "key": "/g/all/by_view/raw/conflict",
+        "output": "paper/astra_next/crossed/results.json",
+        "sha256": "79adf175ab673440723364bc7188c43daabb5f61f629704edf1401a684f02b75"
+      }
+    ],
+    "id": "layout_vote_g",
+    "kind": "measurement",
+    "sample": "Raw conflict, eight label and order presentations per decision",
+    "scope": "Vote on physical programs. Ties keep the installation, as does an invalid single reply. Exploratory, with eight times as many prompts for a full vote.",
+    "status": "checked against local records",
+    "unit": "decisions using 512 responses"
+  },
+  "layout_vote_t": {
+    "claim": "Qwen3 made 32.125 lower-risk choices in expectation with one uniform presentation and 32 with eight votes. Of 0 unanimous decisions, 0 were wrong.",
+    "command": "python3 -B -S -m paper.astra_next.layout_vote.compare --sealed",
+    "denominator": 64,
+    "display": [],
+    "evidence": [
+      {
+        "key": "/profiles/t/raw/conflict",
+        "output": "paper/astra_next/layout_vote/results.json",
+        "sha256": "f269d50391f69f240a89d9c21ab58ea9a1af0b9d92e23d636da104fc4fb12ba3"
+      },
+      {
+        "key": "/profiles/t/raw/twins",
+        "output": "paper/astra_next/layout_vote/results.json",
+        "sha256": "0f2bee950faf4d53e15d36ae96659d5789925546a8955d249025d7f86ecce6d9"
+      },
+      {
+        "key": "/t/all/by_view/raw/conflict",
+        "output": "paper/astra_next/crossed/results.json",
+        "sha256": "6ed443b597757d334cd5658ce5e0137ea908c4b43968e7e70b4aa1cd864366de"
+      }
+    ],
+    "id": "layout_vote_t",
+    "kind": "measurement",
+    "sample": "Raw conflict, eight label and order presentations per decision",
+    "scope": "Vote on physical programs. Ties keep the installation, as does an invalid single reply. Exploratory, with eight times as many prompts for a full vote.",
+    "status": "checked against local records",
+    "unit": "decisions using 512 responses"
   },
   "legacy": {
     "claim": "In six installations a selected upstream check fails with the other published function.",

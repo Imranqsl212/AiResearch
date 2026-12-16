@@ -54,6 +54,7 @@ demo:
 	$(OFF).demo.clients --write
 	$(OFF).demo.orders --write
 	$(OFF).demo.ask --write
+	$(OFF).demo.callers --write
 	node paper/astra_next/demo/check_ask.cjs
 	node paper/astra_next/demo/check_orders.cjs
 	node paper/astra_next/demo/check_versions.cjs

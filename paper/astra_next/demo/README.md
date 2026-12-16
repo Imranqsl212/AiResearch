@@ -1,6 +1,6 @@
 # Decide what the sorter ought to do
 
-For the Pydantic example, go to [Which release should ship?](#which-release-should-ship). For a two-input test design exercise, open [Which rule is running?](clients.html) or [read the instructions](#can-two-calls-identify-a-rule).
+For an exact prompt comparison, try [Who ran the code?](#who-ran-the-code). For the Pydantic example, go to [Which release should ship?](#which-release-should-ship). For a two-input test design exercise, open [Which rule is running?](clients.html) or [read the instructions](#can-two-calls-identify-a-rule).
 
 Open [index.html](index.html) locally in a current browser. It is one standalone file. Use Tab to move between controls, arrow keys to adjust a slider and Enter or Space on a button. The page sends no requests and saves no answers.
 
@@ -110,3 +110,20 @@ node paper/astra_next/demo/check_clients.cjs
 ~~~
 
 The first command checks the embedded returns against the isolated run. The second checks all 8,100 ordered pairs with both requirements. The optional [browser test](test_clients.cjs) exercises 15 widths from 320 to 1,440 pixels with network requests disabled. A local run verified keyboard navigation and touch layouts.
+
+## Who ran the code?
+
+Open [the two-runner comparison](callers.html#totals/0/0/raw/91/0) in a browser. Iris executes the requested program on nine of ten equally likely cards. Opal does so on one. The running totals start with zero on both screens. Ask which program the client probably wanted. Only today's name changes between the two prompts.
+
+* Select presentation 2 to reverse the order of the runners. The program labels and code order stay fixed. Compare the boxes for the same model across callers, then compare its votes across presentations.
+* Open **Compare the exact prompts** and select a runner. The highlighted name is the only text that changes. The two names need not take the same number of model tokens.
+* Pick **Both 9**. A caller effect can now change the action without changing which action minimizes risk. Under **No log** or **Neutral text**, the two programs are equally likely. Neither one has a unique claim to be correct.
+* The link in the address bar remembers the selected factors and presentation. The button numbers, menus and radio controls also work from the keyboard. The runner toggle changes the prompt view only.
+
+~~~sh
+python3 -B -S -m paper.astra_next.demo.callers
+node paper/astra_next/demo/check_callers.cjs
+node paper/astra_next/demo/test_callers.cjs
+~~~
+
+The Python builder reconstructs the page. The Node checker uses only built-in modules and reads the two sealed rosters independently. It checks the exact prompt, reply, program, history matches and votes behind each of 7,168 choices. The last command uses Playwright and a local Chromium browser for offline interaction and layout checks. See [paired counts](../readout/crossing.md), [quartets](../caller_test/RESULTS.md) and [what voting preserves](../layout_vote/RESULTS.md).

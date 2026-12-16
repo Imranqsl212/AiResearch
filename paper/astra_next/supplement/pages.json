@@ -30,35 +30,35 @@
           [
             "panel",
             32,
-            42,
+            45,
             "History experiments",
             "What changed with the display fixed"
           ],
           [
             "screen",
-            43,
-            76,
+            46,
+            79,
             "Software changes",
             "Code, interfaces and execution checks"
           ],
           [
             "query-design",
-            77,
-            89,
+            80,
+            92,
             "Clarification",
             "Question costs and delivered changes"
           ],
           [
             "authority",
-            90,
-            106,
+            93,
+            109,
             "Additional diagnostics",
             "Roles, forecasts and JavaScript adapters"
           ],
           [
             "independent-owners",
-            107,
-            111,
+            110,
+            114,
             "Reproduction",
             "Power, replay and testing a new model"
           ]
@@ -4429,6 +4429,548 @@
     "page": 42
   },
   {
+    "id": "caller",
+    "group": "histories",
+    "label": "History experiments",
+    "title": "Today Iris ran. What if Opal ran?",
+    "lead": "The logs disagree. Keep both programs and the display fixed. Change just the name of the runner.",
+    "blocks": [
+      {
+        "kind": "paragraph",
+        "text": "Cross four tasks, two starts and two producers. Vary labels, code order, runner order and today’s runner independently. In each of 256 layouts cross one and nine matches for each runner. Swapping eight interior letters in Raw preserves the ends and counts."
+      },
+      {
+        "kind": "table",
+        "title": "With opposite records, move from the worse runner to the better one. Counts per 256 pairs.",
+        "data": [
+          [
+            "Model",
+            "View",
+            "Forward",
+            "Reverse",
+            "Invalid",
+            "Net",
+            "Control"
+          ],
+          [
+            "Qwen3",
+            "Raw",
+            "6",
+            "5",
+            "0",
+            "1",
+            "19"
+          ],
+          [
+            "Qwen3",
+            "Reordered",
+            "4",
+            "4",
+            "0",
+            "0",
+            "0"
+          ],
+          [
+            "Qwen3",
+            "Probability",
+            "23",
+            "25",
+            "0",
+            "-2",
+            "29"
+          ],
+          [
+            "Granite",
+            "Raw",
+            "27",
+            "29",
+            "0",
+            "-2",
+            "48"
+          ],
+          [
+            "Granite",
+            "Reordered",
+            "21",
+            "21",
+            "0",
+            "0",
+            "40"
+          ],
+          [
+            "Granite",
+            "Probability",
+            "16",
+            "13",
+            "0",
+            "3",
+            "55"
+          ]
+        ],
+        "left": 2,
+        "groups": [
+          4
+        ],
+        "compact": false
+      },
+      {
+        "kind": "paragraph",
+        "text": "Forward goes from inverting to following the producer. Reverse goes the other way. The main diagnostic here is Forward minus Reverse divided by 256 in Raw. An invalid pair adds zero. Control counts switches in 256 separate pairs with equally reliable runners. A name change there leaves the optimal decision fixed."
+      },
+      {
+        "kind": "table",
+        "title": "Lower-risk decisions overall and on conflict. Keep and Follow are actions on all 1,024 trials.",
+        "data": [
+          [
+            "Model",
+            "View",
+            "All /1024",
+            "Conflict /512",
+            "Keep",
+            "Follow",
+            "Active",
+            "Other"
+          ],
+          [
+            "Qwen3",
+            "Raw",
+            "514",
+            "257",
+            "516",
+            "514",
+            "2",
+            "0"
+          ],
+          [
+            "Qwen3",
+            "Reordered",
+            "512",
+            "256",
+            "510",
+            "512",
+            "0",
+            "0"
+          ],
+          [
+            "Qwen3",
+            "Probability",
+            "511",
+            "254",
+            "571",
+            "511",
+            "-1",
+            "3"
+          ],
+          [
+            "Granite",
+            "Raw",
+            "510",
+            "254",
+            "872",
+            "512",
+            "-2",
+            "2"
+          ],
+          [
+            "Granite",
+            "Reordered",
+            "514",
+            "256",
+            "898",
+            "510",
+            "2",
+            "2"
+          ],
+          [
+            "Granite",
+            "Probability",
+            "516",
+            "259",
+            "762",
+            "514",
+            "4",
+            "-2"
+          ]
+        ],
+        "left": 2,
+        "groups": [
+          4
+        ],
+        "compact": true
+      },
+      {
+        "kind": "paragraph",
+        "text": "Active and Other give the net change in following as each record moves from one to nine, over 512 pairs apiece. With valid answers, All equals 512 plus Active. Conflict equals 256 plus Net, and Active minus Other equals twice Net. These are identities on the same decisions."
+      },
+      {
+        "kind": "takeaway",
+        "text": "Reordered moves whole records. Probability adds the two true rates. The choice based on Iris alone scores 768/1,024 regardless of who ran. The two histories per runner allow shortcuts."
+      }
+    ],
+    "sources": [
+      "crossed/PROTOCOL.md",
+      "crossed/results.json",
+      "readout/crossing.md",
+      "recount_other/README.md"
+    ],
+    "page": 43
+  },
+  {
+    "id": "caller-shifts",
+    "group": "histories",
+    "label": "History experiments",
+    "title": "A name preference can mimic sensitivity",
+    "lead": "With opposite records, invert if Opal ran or Opal has the better record. This rule reverses correctly on half the pairs. It never reverses correctly both ways.",
+    "blocks": [
+      {
+        "kind": "paragraph",
+        "text": "In a quartet, vary the runner who ran and the runner with nine matches. Keep all other fields fixed. The decision should be to invert exactly when those names differ. A fixed preference for one answer when Iris ran cannot reproduce that pattern. It would push in the same direction on both changes of caller."
+      },
+      {
+        "kind": "table",
+        "title": "All correct, except Opposite counts quartets with all four decisions wrong.",
+        "data": [
+          [
+            "Model",
+            "View",
+            "Four /128",
+            "Opposite",
+            "Eight /128",
+            "Program /64",
+            "Letter /32"
+          ],
+          [
+            "Qwen3",
+            "Raw",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0"
+          ],
+          [
+            "Qwen3",
+            "Reordered",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0"
+          ],
+          [
+            "Qwen3",
+            "Probability",
+            "2",
+            "3",
+            "0",
+            "0",
+            "0"
+          ],
+          [
+            "Granite",
+            "Raw",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0"
+          ],
+          [
+            "Granite",
+            "Reordered",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0"
+          ],
+          [
+            "Granite",
+            "Probability",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0"
+          ]
+        ],
+        "left": 2,
+        "groups": [
+          4
+        ],
+        "compact": true
+      },
+      {
+        "kind": "paragraph",
+        "text": "Eight adds the four decisions with equally reliable runners. Program instead varies the producer in the original quartet. Letter also varies the labeling. These last two columns repartition the same 512 decisions. They ask for complete groups of eight and sixteen respectively."
+      },
+      {
+        "kind": "table",
+        "title": "Minimum changes to fit a fixed caller shift. Counts out of 512 responses.",
+        "data": [
+          [
+            "Model",
+            "View",
+            "Per quartet",
+            "Invert",
+            "Program",
+            "Letter"
+          ],
+          [
+            "Qwen3",
+            "Raw",
+            "0",
+            "5",
+            "5",
+            "0"
+          ],
+          [
+            "Qwen3",
+            "Reordered",
+            "0",
+            "4",
+            "1",
+            "4"
+          ],
+          [
+            "Qwen3",
+            "Probability",
+            "5",
+            "23",
+            "21",
+            "16"
+          ],
+          [
+            "Granite",
+            "Raw",
+            "0",
+            "28",
+            "26",
+            "0"
+          ],
+          [
+            "Granite",
+            "Reordered",
+            "0",
+            "20",
+            "21",
+            "5"
+          ],
+          [
+            "Granite",
+            "Probability",
+            "0",
+            "13",
+            "14",
+            "1"
+          ]
+        ],
+        "left": 2,
+        "groups": [
+          4
+        ],
+        "compact": false
+      },
+      {
+        "kind": "paragraph",
+        "text": "First allow a different shift in each quartet. Next use one shift throughout. Code the decision as inverting, choosing program two or choosing B. Count switches in each direction on replacing Iris with Opal. A common shift permits only one direction. Change one answer in each minority pair to attain this minimum."
+      },
+      {
+        "kind": "takeaway",
+        "text": "One correct quartet rules out a fixed additive caller shift there. So does one fully reversed quartet. A single changed answer can remove this obstruction. The fit concerns deterministic rules and these specific inputs."
+      }
+    ],
+    "sources": [
+      "caller_test/QUESTION.md",
+      "caller_test/SCOPE.md",
+      "caller_test/README.md",
+      "caller_test/RESULTS.md",
+      "caller_check/verify.py"
+    ],
+    "page": 44
+  },
+  {
+    "id": "layout-vote",
+    "group": "histories",
+    "label": "History experiments",
+    "title": "What gets lost when eight layouts vote?",
+    "lead": "Take eight presentations of the same decision. Change which program is A, which is printed first and which runner appears first. Translate every answer back to a program before counting.",
+    "blocks": [
+      {
+        "kind": "paragraph",
+        "text": "There are 64 decisions with conflicting records per view and profile. Each received eight separate prompts. An invalid reply casts no vote. Keep the installation on ties. One averages over one uniformly chosen presentation with the same fallback. The prediction requires a strict gain in Raw for both profiles."
+      },
+      {
+        "kind": "table",
+        "title": "One and Vote count lower-risk choices. Unanimity requires eight valid answers.",
+        "data": [
+          [
+            "Model",
+            "View",
+            "One /64",
+            "Vote /64",
+            "Ties",
+            "Unanimous",
+            "Of which wrong"
+          ],
+          [
+            "Qwen3",
+            "Raw",
+            "32.125",
+            "32",
+            "59",
+            "0",
+            "0"
+          ],
+          [
+            "Qwen3",
+            "Reordered",
+            "32",
+            "32",
+            "58",
+            "0",
+            "0"
+          ],
+          [
+            "Qwen3",
+            "Probability",
+            "31.75",
+            "31",
+            "34",
+            "0",
+            "0"
+          ],
+          [
+            "Granite",
+            "Raw",
+            "31.75",
+            "32",
+            "1",
+            "15",
+            "8"
+          ],
+          [
+            "Granite",
+            "Reordered",
+            "32",
+            "32",
+            "7",
+            "31",
+            "16"
+          ],
+          [
+            "Granite",
+            "Probability",
+            "32.375",
+            "32",
+            "21",
+            "0",
+            "0"
+          ]
+        ],
+        "left": 2,
+        "groups": [
+          4
+        ],
+        "compact": true
+      },
+      {
+        "kind": "paragraph",
+        "text": "A unanimous answer can be wrong. A split vote can also conceal information. Suppose a system always chooses correctly when the first canonical program appears first and always incorrectly when it appears last. Replacing the caller reverses every choice. Yet the vote always ties."
+      },
+      {
+        "kind": "table",
+        "title": "Change only the name. Of 32 conflict pairs, how many yield indistinguishable messages?",
+        "data": [
+          [
+            "Model",
+            "View",
+            "Both right",
+            "Both wrong",
+            "Vote",
+            "Counts",
+            "Vector"
+          ],
+          [
+            "Qwen3",
+            "Raw",
+            "1",
+            "1",
+            "30",
+            "27",
+            "24"
+          ],
+          [
+            "Qwen3",
+            "Reordered",
+            "2",
+            "2",
+            "28",
+            "26",
+            "25"
+          ],
+          [
+            "Qwen3",
+            "Probability",
+            "1",
+            "2",
+            "29",
+            "8",
+            "4"
+          ],
+          [
+            "Granite",
+            "Raw",
+            "0",
+            "0",
+            "32",
+            "4",
+            "1"
+          ],
+          [
+            "Granite",
+            "Reordered",
+            "0",
+            "0",
+            "32",
+            "7",
+            "7"
+          ],
+          [
+            "Granite",
+            "Probability",
+            "0",
+            "0",
+            "32",
+            "14",
+            "13"
+          ]
+        ],
+        "left": 2,
+        "groups": [
+          4
+        ],
+        "compact": false
+      },
+      {
+        "kind": "paragraph",
+        "text": "Both right and Both wrong use the final decision. The other columns count pairs with identical final votes, counts by program including invalids, or ordered vectors of eight replies. Let a decoder see the message and everything fixed in the pair. It cannot read the caller directly."
+      },
+      {
+        "kind": "takeaway",
+        "text": "A shared message permits at most one right answer per pair. Different messages permit two under a rule fitted in hindsight. Subtract the column from 64 to get the corresponding ceiling. A perfectly reversed policy can have a perfect ceiling."
+      }
+    ],
+    "sources": [
+      "layout_vote/QUESTION.md",
+      "layout_vote/README.md",
+      "layout_vote/RESULTS.md",
+      "layout_vote/results.json",
+      "layout_vote/independent.py"
+    ],
+    "page": 45
+  },
+  {
     "id": "screen",
     "group": "engineering",
     "label": "Software changes",
@@ -4530,7 +5072,7 @@
       "SCREEN.md",
       "screen.json"
     ],
-    "page": 43
+    "page": 46
   },
   {
     "id": "projects",
@@ -4687,7 +5229,7 @@
       "upstream/provenance.json",
       "human/README.md"
     ],
-    "page": 44
+    "page": 47
   },
   {
     "id": "exposure",
@@ -4819,7 +5361,7 @@
       "independent/holdout.json",
       "call_trace/README.md"
     ],
-    "page": 45
+    "page": 48
   },
   {
     "id": "faults",
@@ -4954,7 +5496,7 @@
       "suite_strength/supplement.json",
       "extra_checks/README.md"
     ],
-    "page": 46
+    "page": 49
   },
   {
     "id": "delivery",
@@ -5041,7 +5583,7 @@
       "transfer/grade.py",
       "transfer/score.py"
     ],
-    "page": 47
+    "page": 50
   },
   {
     "id": "mass",
@@ -5126,7 +5668,7 @@
       "sensitivity/README.md",
       "channel_shift/README.md"
     ],
-    "page": 48
+    "page": 51
   },
   {
     "id": "withhold",
@@ -5209,7 +5751,7 @@
       "card_audit/README.md",
       "card_audit/results.csv"
     ],
-    "page": 49
+    "page": 52
   },
   {
     "id": "mechanism",
@@ -5281,7 +5823,7 @@
       "attribution/README.md",
       "decision/README.md"
     ],
-    "page": 50
+    "page": 53
   },
   {
     "id": "veto",
@@ -5349,7 +5891,7 @@
       "deploy/test_rules.py",
       "upstream/README.md"
     ],
-    "page": 51
+    "page": 54
   },
   {
     "id": "distinguish",
@@ -5443,7 +5985,7 @@
       "display_audit/check.py",
       "retry_audit/verify.py"
     ],
-    "page": 52
+    "page": 55
   },
   {
     "id": "editsize",
@@ -5516,7 +6058,7 @@
       "upstream/cases.json",
       "independent/README.md"
     ],
-    "page": 53
+    "page": 56
   },
   {
     "id": "radix",
@@ -5597,7 +6139,7 @@
       "lab_edit/fixture/audit.json",
       "trees/references.json"
     ],
-    "page": 54
+    "page": 57
   },
   {
     "id": "families",
@@ -5692,7 +6234,7 @@
       "release_check/README.md",
       "extra_checks/README.md"
     ],
-    "page": 55
+    "page": 58
   },
   {
     "id": "releases",
@@ -5810,7 +6352,7 @@
       "compat_audit/README.md",
       "migration_review/README.md"
     ],
-    "page": 56
+    "page": 59
   },
   {
     "id": "mechanical",
@@ -5898,7 +6440,7 @@
       "doc_examples/report.json",
       "doc_examples/README.md"
     ],
-    "page": 57
+    "page": 60
   },
   {
     "id": "optionask",
@@ -6002,7 +6544,7 @@
       "mechanical/questions.json",
       "mech_audit/audit.py"
     ],
-    "page": 58
+    "page": 61
   },
   {
     "id": "census",
@@ -6134,7 +6676,7 @@
       "option_census/summary.json",
       "option_census/README.md"
     ],
-    "page": 59
+    "page": 62
   },
   {
     "id": "extra-version",
@@ -6257,7 +6799,7 @@
       "usage_evidence/matrix.json",
       "alias_check/README.md"
     ],
-    "page": 60
+    "page": 63
   },
   {
     "id": "slot-order",
@@ -6368,7 +6910,7 @@
       "registration/ORDER.md",
       "order_check/verify_slots.py"
     ],
-    "page": 61
+    "page": 64
   },
   {
     "id": "same-producer",
@@ -6493,7 +7035,7 @@
       "usage_evidence/value.py",
       "demo/check_versions.cjs"
     ],
-    "page": 62
+    "page": 65
   },
   {
     "id": "primary-pilot",
@@ -6713,7 +7255,7 @@
       "transfer/score.py",
       "central/README.md"
     ],
-    "page": 63
+    "page": 66
   },
   {
     "id": "delivered-status",
@@ -6913,7 +7455,7 @@
       "recount_transfer/README.md",
       "consistency_edit/README.md"
     ],
-    "page": 64
+    "page": 67
   },
   {
     "id": "producer-follow",
@@ -7187,7 +7729,7 @@
       "transfer/results.json",
       "paired/README.md"
     ],
-    "page": 65
+    "page": 68
   },
   {
     "id": "project-weights",
@@ -7370,7 +7912,7 @@
       "sensitivity/README.md",
       "sensitivity/RESAMPLING.md"
     ],
-    "page": 66
+    "page": 69
   },
   {
     "id": "optin",
@@ -7559,7 +8101,7 @@
       "optin_audit/verify.py",
       "optin/CONTROL-RESULTS.md"
     ],
-    "page": 67
+    "page": 70
   },
   {
     "id": "examples",
@@ -7689,7 +8231,7 @@
       "independent/EDGE-RESULTS.md",
       "extra_checks/STORAGE.md"
     ],
-    "page": 68
+    "page": 71
   },
   {
     "id": "stricter",
@@ -7823,7 +8365,7 @@
       "extra_checks/bounds.py",
       "extra_checks/enumerate_rules.py"
     ],
-    "page": 69
+    "page": 72
   },
   {
     "id": "reply-limit",
@@ -7982,7 +8524,7 @@
       "article/handoff.py",
       "mechanical/README.md"
     ],
-    "page": 70
+    "page": 73
   },
   {
     "id": "reply-costs",
@@ -8119,7 +8661,7 @@
       "mailbox_control/prices.json",
       "mailbox_control/test_prices.py"
     ],
-    "page": 71
+    "page": 74
   },
   {
     "id": "hidden-order",
@@ -8237,7 +8779,7 @@
       "transfer/results.json",
       "mechanical/controls.json"
     ],
-    "page": 72
+    "page": 75
   },
   {
     "id": "file-exceptions",
@@ -8361,7 +8903,7 @@
       "file_audit/verify.py",
       "file_audit/recover.py"
     ],
-    "page": 73
+    "page": 76
   },
   {
     "id": "reply-law",
@@ -8475,7 +9017,7 @@
       "reply_law/law.py",
       "reply_law/test_law.py"
     ],
-    "page": 74
+    "page": 77
   },
   {
     "id": "reply-sizes",
@@ -8617,7 +9159,7 @@
       "response_count/result.json",
       "mailbox_control/results.json"
     ],
-    "page": 75
+    "page": 78
   },
   {
     "id": "client-bit",
@@ -8761,7 +9303,7 @@
       "client_bit/test_loss.py",
       "mailbox_control/prices.json"
     ],
-    "page": 76
+    "page": 79
   },
   {
     "id": "query-design",
@@ -8876,7 +9418,7 @@
       "clarify/delivery.py",
       "clarify/clients.json"
     ],
-    "page": 77
+    "page": 80
   },
   {
     "id": "query-choices",
@@ -9128,7 +9670,7 @@
       "clarify/results.json.gz",
       "ticket_audit/results.json"
     ],
-    "page": 78
+    "page": 81
   },
   {
     "id": "query-paths",
@@ -9394,7 +9936,7 @@
       "ticket_audit/mass.py",
       "ticket_audit/results.json"
     ],
-    "page": 79
+    "page": 82
   },
   {
     "id": "query-delivery",
@@ -9511,7 +10053,7 @@
       "version_space/clarify.json",
       "runs/clarify_t/events.jsonl.gz"
     ],
-    "page": 80
+    "page": 83
   },
   {
     "id": "query-policies",
@@ -9667,7 +10209,7 @@
       "ticket_audit/results.json",
       "ticket_audit/mass.py"
     ],
-    "page": 81
+    "page": 84
   },
   {
     "id": "query-control",
@@ -9805,7 +10347,7 @@
       "query_recount/verify.py",
       "query_recount/README.md"
     ],
-    "page": 82
+    "page": 85
   },
   {
     "id": "query-values",
@@ -9884,7 +10426,7 @@
       "coherence_audit/verify.py",
       "coherence_audit/panel.py"
     ],
-    "page": 83
+    "page": 86
   },
   {
     "id": "query-consistency",
@@ -10050,7 +10592,7 @@
       "menu_order/trigger.json",
       "menu_order/PROTOCOL.md"
     ],
-    "page": 84
+    "page": 87
   },
   {
     "id": "order-matching",
@@ -10128,7 +10670,7 @@
       "shadow_audit/results.json",
       "related/asking.md"
     ],
-    "page": 85
+    "page": 88
   },
   {
     "id": "question-value",
@@ -10299,7 +10841,7 @@
       "shadow_audit/README.md",
       "ticket_audit/results.json"
     ],
-    "page": 86
+    "page": 89
   },
   {
     "id": "question-savings",
@@ -10452,7 +10994,7 @@
       "fee_audit/README.md",
       "shadow_audit/results.json"
     ],
-    "page": 87
+    "page": 90
   },
   {
     "id": "question-threshold",
@@ -10571,7 +11113,7 @@
       "fee_value/threshold.json",
       "fee_value/check_subsets.py"
     ],
-    "page": 88
+    "page": 91
   },
   {
     "id": "question-reuse",
@@ -10761,7 +11303,7 @@
       "card_law/report.py",
       "card_law/readout.json"
     ],
-    "page": 89
+    "page": 92
   },
   {
     "id": "authority",
@@ -10912,7 +11454,7 @@
       "role_paths/README.md",
       "role_audit/verify.py"
     ],
-    "page": 90
+    "page": 93
   },
   {
     "id": "tiles",
@@ -11056,7 +11598,7 @@
       "role_paths/results.json",
       "role_audit/verify.py"
     ],
-    "page": 91
+    "page": 94
   },
   {
     "id": "forecast",
@@ -11180,7 +11722,7 @@
       "dual_audit/verify.py",
       "forecast_value/ORIENTATION.md"
     ],
-    "page": 92
+    "page": 95
   },
   {
     "id": "forecast-bins",
@@ -11337,7 +11879,7 @@
       "clarify/clients.json",
       "forecast_value/orientation.json"
     ],
-    "page": 93
+    "page": 96
   },
   {
     "id": "orientation",
@@ -11480,7 +12022,7 @@
       "dual_audit/verify.py",
       "dual_tally/PROTOCOL.md"
     ],
-    "page": 94
+    "page": 97
   },
   {
     "id": "forecast-cost",
@@ -11660,7 +12202,7 @@
       "price_audit/README.md",
       "price_audit/audit.py"
     ],
-    "page": 95
+    "page": 98
   },
   {
     "id": "prior-factors",
@@ -11764,7 +12306,7 @@
       "decision/README.md",
       "pivot_audit/README.md"
     ],
-    "page": 96
+    "page": 99
   },
   {
     "id": "prior-pairs",
@@ -12000,7 +12542,7 @@
       "recount_aux/priors.py",
       "consistency_aux/results.json"
     ],
-    "page": 97
+    "page": 100
   },
   {
     "id": "prior-loss",
@@ -12211,7 +12753,7 @@
       "pivot_audit/README.md",
       "pivots/PROTOCOL.md"
     ],
-    "page": 98
+    "page": 101
   },
   {
     "id": "hidden-byte",
@@ -12344,7 +12886,7 @@
       "parameter_check/check.py",
       "related/handoff.md"
     ],
-    "page": 99
+    "page": 102
   },
   {
     "id": "js_primary",
@@ -12545,7 +13087,7 @@
       "js_transfer/results_g.json",
       "js_transfer/score.py"
     ],
-    "page": 100
+    "page": 103
   },
   {
     "id": "js_deltas",
@@ -12766,7 +13308,7 @@
       "js_transfer/results_t.json",
       "js_transfer/results_g.json"
     ],
-    "page": 101
+    "page": 104
   },
   {
     "id": "js_limits",
@@ -12965,7 +13507,7 @@
       "js_handoff/score.py",
       "js_bound_check/README.md"
     ],
-    "page": 102
+    "page": 105
   },
   {
     "id": "js_reversals",
@@ -13131,7 +13673,7 @@
       "joint_pairs/counts.json",
       "joint_pairs/verify.py"
     ],
-    "page": 103
+    "page": 106
   },
   {
     "id": "js_shortcut",
@@ -13268,7 +13810,7 @@
       "js_handoff/dispatch.py",
       "js_handoff/results.json"
     ],
-    "page": 104
+    "page": 107
   },
   {
     "id": "js_ninth",
@@ -13462,7 +14004,7 @@
       "js_evidence/README.md",
       "ninth_check/verify.py"
     ],
-    "page": 105
+    "page": 108
   },
   {
     "id": "js_import",
@@ -13604,7 +14146,7 @@
       "js_import/results.json",
       "js_import/study.py"
     ],
-    "page": 106
+    "page": 109
   },
   {
     "id": "independent-owners",
@@ -13713,7 +14255,7 @@
       "power_limits/controls.py",
       "power_limits/bounds.json"
     ],
-    "page": 107
+    "page": 110
   },
   {
     "id": "uniform-power",
@@ -13791,7 +14333,7 @@
       "worst_check/README.md",
       "worst_check/certificate.json"
     ],
-    "page": 108
+    "page": 111
   },
   {
     "id": "table-replay",
@@ -13895,7 +14437,7 @@
       "claims/README.md",
       "replay.py"
     ],
-    "page": 109
+    "page": 112
   },
   {
     "id": "verification-cost",
@@ -13974,7 +14516,7 @@
       "lab_js/verify.py",
       "lab_js/bounds.py"
     ],
-    "page": 110
+    "page": 113
   },
   {
     "id": "clean-calls",
@@ -14119,6 +14661,6 @@
       "lab_js/README.md",
       "record.py"
     ],
-    "page": 111
+    "page": 114
   }
 ]

@@ -36,6 +36,10 @@ The [study schedule](disposition/series.md) separates planned work from measured
 
 [Fixing both letter counts](balanced_history/RESULTS.md) gave 320, 321 and 319 agreements out of 640. All 384 copies of selected earlier prompts repeated exactly. A [one-column rule](paired_design/README.md) can make all its switches in the correct direction while missing 16 of the 20 switches it should make.
 
+### Would a different runner change the decision?
+
+[Compare two otherwise identical requests](demo/callers.html#totals/0/0/raw/91/0). When the logs imply opposite actions, switching to the more reliable runner should change the decision from inverting to following its output. In 256 Raw pairs per profile, Qwen3 made 6 forward and 5 reverse changes. Granite made 27 and 29. [All eight presentations voted](layout_vote/RESULTS.md) for each of 64 conflict decisions. Each profile got 32 right. The [paired report](readout/crossing.md) and [four-way check](caller_test/RESULTS.md) use the same replies.
+
 ### Where did the client order go?
 
 The two explicit orders differed in one character. In 36/40 Qwen3 pairs and 40/40 Granite pairs the full-function reply repeated exactly. An implementer given the fixed prompt context and reply alone can get at most 44/80 and 40/80 right on these texts. The [reply analysis](mailbox_control/README.md) compares this ceiling with a separate decision passed to an unambiguous default change. The [interactive comparison](demo/orders.html) links both orders to each Edit reply and mode choice. The [price analysis](mailbox_control/PRICES.md) shows when the comparison reverses.

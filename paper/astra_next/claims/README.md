@@ -1764,3 +1764,115 @@ Runtime audit after the static check. The first argument was an iterator or a cu
 - [astra_next/call_trace/results.json](../../astra_next/call_trace/results.json) at `/expanded`
 
 `python3 -B -S -m paper.astra_next.call_trace.reconcile`
+
+## caller_net_t
+
+With opposite records, Qwen3 reversed correctly on 6 pairs and incorrectly on 5. The net is 1 per 256. With agreeing records it switched on 19 pairs.
+
+**Raw, four familiar tasks, equal prior odds. Each intervention changes one runner name.** · 256 caller pairs per stratum · measurement · checked against local records
+
+Exploratory. Invalid pairs contribute zero to the net (0 pairs). Two histories per runner. A correct change need not come from reading the full record.
+
+- [astra_next/crossed/results.json](../../astra_next/crossed/results.json) at `/t/all/by_view/raw/name_conflict`
+- [astra_next/crossed/results.json](../../astra_next/crossed/results.json) at `/t/all/by_view/raw/name_agreement`
+- [astra_next/crossed/results.json](../../astra_next/crossed/results.json) at `/t/all/by_view/raw/conflict`
+- [astra_next/caller_test/results.json](../../astra_next/caller_test/results.json) at `/t/views/raw/caller`
+
+`python3 -B -S -m paper.astra_next.crossed.score`
+
+## caller_quartets_t
+
+Qwen3 solved 0 Raw conflict quartets and reversed all four decisions incorrectly on 0. Stating the probabilities gained 2 complete quartets and lost 0.
+
+**Both callers under both assignments of the better record in matched layouts** · 128 quartets per view · measurement · checked against local records
+
+Secondary test set during collection. A successful quartet refutes a deterministic fixed shift on this layout. It does not identify an internal rule.
+
+- [astra_next/caller_test/results.json](../../astra_next/caller_test/results.json) at `/t/views/raw/conflict/2/observed`
+- [astra_next/caller_test/results.json](../../astra_next/caller_test/results.json) at `/t/views/probability/conflict/2/observed`
+- [astra_next/caller_test/results.json](../../astra_next/caller_test/results.json) at `/t/paired/probability`
+- [astra_next/caller_test/results.json](../../astra_next/caller_test/results.json) at `/t/views/raw/common_shift`
+
+`python3 -B -S -m paper.astra_next.caller_test.reconcile --sealed`
+
+## layout_vote_t
+
+Qwen3 made 32.125 lower-risk choices in expectation with one uniform presentation and 32 with eight votes. Of 0 unanimous decisions, 0 were wrong.
+
+**Raw conflict, eight label and order presentations per decision** · 64 decisions using 512 responses · measurement · checked against local records
+
+Vote on physical programs. Ties keep the installation, as does an invalid single reply. Exploratory, with eight times as many prompts for a full vote.
+
+- [astra_next/layout_vote/results.json](../../astra_next/layout_vote/results.json) at `/profiles/t/raw/conflict`
+- [astra_next/layout_vote/results.json](../../astra_next/layout_vote/results.json) at `/profiles/t/raw/twins`
+- [astra_next/crossed/results.json](../../astra_next/crossed/results.json) at `/t/all/by_view/raw/conflict`
+
+`python3 -B -S -m paper.astra_next.layout_vote.compare --sealed`
+
+## layout_limit_t
+
+On 24 Qwen3 pairs the entire ordered answer vector is identical across callers. On 30 pairs the final voted program is identical.
+
+**Raw conflict, change only the source name within each pair of eight presentations** · 32 paired decisions · bound · checked against local records
+
+A decoder sees the message and everything fixed within a pair. Each identical pair costs at least one of 64 available lower-risk decisions. The bound allows fitting in hindsight and does not apply to a reader given the caller name.
+
+- [astra_next/layout_vote/results.json](../../astra_next/layout_vote/results.json) at `/profiles/t/raw/twins`
+
+`python3 -B -S -m paper.astra_next.layout_vote.compare --sealed`
+
+## caller_net_g
+
+With opposite records, Granite reversed correctly on 27 pairs and incorrectly on 29. The net is -2 per 256. With agreeing records it switched on 48 pairs.
+
+**Raw, four familiar tasks, equal prior odds. Each intervention changes one runner name.** · 256 caller pairs per stratum · measurement · checked against local records
+
+Exploratory. Invalid pairs contribute zero to the net (0 pairs). Two histories per runner. A correct change need not come from reading the full record.
+
+- [astra_next/crossed/results.json](../../astra_next/crossed/results.json) at `/g/all/by_view/raw/name_conflict`
+- [astra_next/crossed/results.json](../../astra_next/crossed/results.json) at `/g/all/by_view/raw/name_agreement`
+- [astra_next/crossed/results.json](../../astra_next/crossed/results.json) at `/g/all/by_view/raw/conflict`
+- [astra_next/caller_test/results.json](../../astra_next/caller_test/results.json) at `/g/views/raw/caller`
+
+`python3 -B -S -m paper.astra_next.crossed.score`
+
+## caller_quartets_g
+
+Granite solved 0 Raw conflict quartets and reversed all four decisions incorrectly on 0. Stating the probabilities gained 0 complete quartets and lost 0.
+
+**Both callers under both assignments of the better record in matched layouts** · 128 quartets per view · measurement · checked against local records
+
+Secondary test set during collection. A successful quartet refutes a deterministic fixed shift on this layout. It does not identify an internal rule.
+
+- [astra_next/caller_test/results.json](../../astra_next/caller_test/results.json) at `/g/views/raw/conflict/2/observed`
+- [astra_next/caller_test/results.json](../../astra_next/caller_test/results.json) at `/g/views/probability/conflict/2/observed`
+- [astra_next/caller_test/results.json](../../astra_next/caller_test/results.json) at `/g/paired/probability`
+- [astra_next/caller_test/results.json](../../astra_next/caller_test/results.json) at `/g/views/raw/common_shift`
+
+`python3 -B -S -m paper.astra_next.caller_test.reconcile --sealed`
+
+## layout_vote_g
+
+Granite made 31.75 lower-risk choices in expectation with one uniform presentation and 32 with eight votes. Of 15 unanimous decisions, 8 were wrong.
+
+**Raw conflict, eight label and order presentations per decision** · 64 decisions using 512 responses · measurement · checked against local records
+
+Vote on physical programs. Ties keep the installation, as does an invalid single reply. Exploratory, with eight times as many prompts for a full vote.
+
+- [astra_next/layout_vote/results.json](../../astra_next/layout_vote/results.json) at `/profiles/g/raw/conflict`
+- [astra_next/layout_vote/results.json](../../astra_next/layout_vote/results.json) at `/profiles/g/raw/twins`
+- [astra_next/crossed/results.json](../../astra_next/crossed/results.json) at `/g/all/by_view/raw/conflict`
+
+`python3 -B -S -m paper.astra_next.layout_vote.compare --sealed`
+
+## layout_limit_g
+
+On 1 Granite pairs the entire ordered answer vector is identical across callers. On 32 pairs the final voted program is identical.
+
+**Raw conflict, change only the source name within each pair of eight presentations** · 32 paired decisions · bound · checked against local records
+
+A decoder sees the message and everything fixed within a pair. Each identical pair costs at least one of 64 available lower-risk decisions. The bound allows fitting in hindsight and does not apply to a reader given the caller name.
+
+- [astra_next/layout_vote/results.json](../../astra_next/layout_vote/results.json) at `/profiles/g/raw/twins`
+
+`python3 -B -S -m paper.astra_next.layout_vote.compare --sealed`

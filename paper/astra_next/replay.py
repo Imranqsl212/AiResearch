@@ -345,6 +345,8 @@ def results(verbose=False):
     child('caller_test.reconcile','--sealed',verbose=verbose)
     child('layout_vote.study','--sealed',verbose=verbose)
     child('layout_vote.compare','--sealed',verbose=verbose)
+    child('readout.crossing',verbose=verbose)
+    child('demo.callers',verbose=verbose)
     child('ninth_check/verify.py','--sealed',script=True,verbose=verbose)
     child('js_import_audit/verify.py',script=True,verbose=verbose)
     child('joint_pairs/verify.py',script=True,verbose=verbose)

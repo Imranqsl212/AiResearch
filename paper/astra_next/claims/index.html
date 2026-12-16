@@ -151,7 +151,7 @@ footer{border-top:1px solid var(--line);color:var(--muted);flex-wrap:wrap}
 <option value="fees">Table 8</option></select></label>
     <button id="clear">Reset</button>
   </div>
-  <div class="row tally"><span id="count" role="status">131 claims</span><a href="#reading">How to verify a claim</a></div>
+  <div class="row tally"><span id="count" role="status">139 claims</span><a href="#reading">How to verify a claim</a></div>
   <p id="empty" hidden>No results. Try a shorter phrase or reset both filters.</p>
   <section id="list" aria-label="Claims and supporting evidence">
 <details class="record" id="claim-main_edit" data-kind="measurement" data-displays="delivered">
@@ -2642,6 +2642,158 @@ footer{border-top:1px solid var(--line);color:var(--muted);flex-wrap:wrap}
 <button type="button">Select command</button></div>
 <div class="source"><div class="row"><h2>Source files and JSON keys</h2><a href="#claim-typed_overlap">#typed_overlap</a></div>
 <ul><li><a href="../../astra_next/call_trace/results.json">call_trace/results.json</a><code class="path">/groups</code><details class="digest"><summary>SHA-256 · fa57d5e4919a</summary><code>fa57d5e4919ac4bfc8194ebb14aeeb67bceefede7cf8a3694d64e9558a2162fa</code></details></li><li><a href="../../astra_next/call_trace/results.json">call_trace/results.json</a><code class="path">/static</code><details class="digest"><summary>SHA-256 · 2472f2ed95b8</summary><code>2472f2ed95b8d04a7fdbde55b048cc2ad7de5df22befbbf5ca7e7d64181c27ed</code></details></li><li><a href="../../astra_next/call_trace/results.json">call_trace/results.json</a><code class="path">/nonliteral_or_raise</code><details class="digest"><summary>SHA-256 · b423c18c3868</summary><code>b423c18c3868d1dc8b649855056a0eecff7b7bb453baab562785a9de14a9c93e</code></details></li><li><a href="../../astra_next/call_trace/results.json">call_trace/results.json</a><code class="path">/matched</code><details class="digest"><summary>SHA-256 · 935b3385c720</summary><code>935b3385c720d2c58f1c281bc1b446c8ecfd2e3511d7c86f4879e005d170d8f2</code></details></li><li><a href="../../astra_next/call_trace/results.json">call_trace/results.json</a><code class="path">/expanded</code><details class="digest"><summary>SHA-256 · d9dccba5e848</summary><code>d9dccba5e84892e48db4677e900a6ea94cdb1081dfc80858d5fca86de403ddb4</code></details></li></ul></div>
+</div></details>
+<details class="record" id="claim-caller_net_t" data-kind="measurement" data-displays="">
+<summary><span class="heading">
+<span class="index">132</span>
+<span><span class="tags"><strong>Measurement</strong></span>
+<span class="sentence">With opposite records, Qwen3 reversed correctly on 6 pairs and incorrectly on 5. The net is 1 per 256. With agreeing records it switched on 19 pairs.</span>
+<span class="unit"><b>256</b> caller pairs per stratum</span></span>
+<span class="sign" aria-hidden="true"></span>
+</span></summary>
+<div class="inside">
+<div class="facts">
+<div><h2>Sample</h2><p>Raw, four familiar tasks, equal prior odds. Each intervention changes one runner name.</p></div>
+<div><h2>What this covers</h2><p>Exploratory. Invalid pairs contribute zero to the net (0 pairs). Two histories per runner. A correct change need not come from reading the full record.</p></div>
+</div>
+<div class="runner"><h2>Check from the study root</h2>
+<code>python3 -B -S -m paper.astra_next.crossed.score</code>
+<button type="button">Select command</button></div>
+<div class="source"><div class="row"><h2>Source files and JSON keys</h2><a href="#claim-caller_net_t">#caller_net_t</a></div>
+<ul><li><a href="../../astra_next/crossed/results.json">crossed/results.json</a><code class="path">/t/all/by_view/raw/name_conflict</code><details class="digest"><summary>SHA-256 · bbf361f386a4</summary><code>bbf361f386a4c87538f7e05064c0a607e881a3963432466c27d0f3268ef545db</code></details></li><li><a href="../../astra_next/crossed/results.json">crossed/results.json</a><code class="path">/t/all/by_view/raw/name_agreement</code><details class="digest"><summary>SHA-256 · ad5aac6e5a94</summary><code>ad5aac6e5a94bc97f0e834d14ffe0a2e9438ca6c4019ec1b1e3799cbf938d96e</code></details></li><li><a href="../../astra_next/crossed/results.json">crossed/results.json</a><code class="path">/t/all/by_view/raw/conflict</code><details class="digest"><summary>SHA-256 · 6ed443b59775</summary><code>6ed443b597757d334cd5658ce5e0137ea908c4b43968e7e70b4aa1cd864366de</code></details></li><li><a href="../../astra_next/caller_test/results.json">caller_test/results.json</a><code class="path">/t/views/raw/caller</code><details class="digest"><summary>SHA-256 · aee309874d89</summary><code>aee309874d89a7e586d40f9010708978bd4e6b66e4ba8cc2e6b9585f736d4379</code></details></li></ul></div>
+</div></details>
+<details class="record" id="claim-caller_quartets_t" data-kind="measurement" data-displays="">
+<summary><span class="heading">
+<span class="index">133</span>
+<span><span class="tags"><strong>Measurement</strong></span>
+<span class="sentence">Qwen3 solved 0 Raw conflict quartets and reversed all four decisions incorrectly on 0. Stating the probabilities gained 2 complete quartets and lost 0.</span>
+<span class="unit"><b>128</b> quartets per view</span></span>
+<span class="sign" aria-hidden="true"></span>
+</span></summary>
+<div class="inside">
+<div class="facts">
+<div><h2>Sample</h2><p>Both callers under both assignments of the better record in matched layouts</p></div>
+<div><h2>What this covers</h2><p>Secondary test set during collection. A successful quartet refutes a deterministic fixed shift on this layout. It does not identify an internal rule.</p></div>
+</div>
+<div class="runner"><h2>Check from the study root</h2>
+<code>python3 -B -S -m paper.astra_next.caller_test.reconcile --sealed</code>
+<button type="button">Select command</button></div>
+<div class="source"><div class="row"><h2>Source files and JSON keys</h2><a href="#claim-caller_quartets_t">#caller_quartets_t</a></div>
+<ul><li><a href="../../astra_next/caller_test/results.json">caller_test/results.json</a><code class="path">/t/views/raw/conflict/2/observed</code><details class="digest"><summary>SHA-256 · e0fb21872a41</summary><code>e0fb21872a419ee3976b42ca33974caeedadac9d3b1da0aa52395621024fc9ac</code></details></li><li><a href="../../astra_next/caller_test/results.json">caller_test/results.json</a><code class="path">/t/views/probability/conflict/2/observed</code><details class="digest"><summary>SHA-256 · 82b0cdceb0ff</summary><code>82b0cdceb0ff6848acf2bf2befba8bcbcfd94c464339256422598ecd6411f536</code></details></li><li><a href="../../astra_next/caller_test/results.json">caller_test/results.json</a><code class="path">/t/paired/probability</code><details class="digest"><summary>SHA-256 · 3a3d88cbe645</summary><code>3a3d88cbe645545729bba4c226114caf2f803489bae8d6eae1058cb00f1565d4</code></details></li><li><a href="../../astra_next/caller_test/results.json">caller_test/results.json</a><code class="path">/t/views/raw/common_shift</code><details class="digest"><summary>SHA-256 · 87c029133d33</summary><code>87c029133d33f7bafbbf11f2ffa671829f9193222de0cafa97c7efe2d7ddb53c</code></details></li></ul></div>
+</div></details>
+<details class="record" id="claim-layout_vote_t" data-kind="measurement" data-displays="">
+<summary><span class="heading">
+<span class="index">134</span>
+<span><span class="tags"><strong>Measurement</strong></span>
+<span class="sentence">Qwen3 made 32.125 lower-risk choices in expectation with one uniform presentation and 32 with eight votes. Of 0 unanimous decisions, 0 were wrong.</span>
+<span class="unit"><b>64</b> decisions using 512 responses</span></span>
+<span class="sign" aria-hidden="true"></span>
+</span></summary>
+<div class="inside">
+<div class="facts">
+<div><h2>Sample</h2><p>Raw conflict, eight label and order presentations per decision</p></div>
+<div><h2>What this covers</h2><p>Vote on physical programs. Ties keep the installation, as does an invalid single reply. Exploratory, with eight times as many prompts for a full vote.</p></div>
+</div>
+<div class="runner"><h2>Check from the study root</h2>
+<code>python3 -B -S -m paper.astra_next.layout_vote.compare --sealed</code>
+<button type="button">Select command</button></div>
+<div class="source"><div class="row"><h2>Source files and JSON keys</h2><a href="#claim-layout_vote_t">#layout_vote_t</a></div>
+<ul><li><a href="../../astra_next/layout_vote/results.json">layout_vote/results.json</a><code class="path">/profiles/t/raw/conflict</code><details class="digest"><summary>SHA-256 · f269d50391f6</summary><code>f269d50391f69f240a89d9c21ab58ea9a1af0b9d92e23d636da104fc4fb12ba3</code></details></li><li><a href="../../astra_next/layout_vote/results.json">layout_vote/results.json</a><code class="path">/profiles/t/raw/twins</code><details class="digest"><summary>SHA-256 · 0f2bee950faf</summary><code>0f2bee950faf4d53e15d36ae96659d5789925546a8955d249025d7f86ecce6d9</code></details></li><li><a href="../../astra_next/crossed/results.json">crossed/results.json</a><code class="path">/t/all/by_view/raw/conflict</code><details class="digest"><summary>SHA-256 · 6ed443b59775</summary><code>6ed443b597757d334cd5658ce5e0137ea908c4b43968e7e70b4aa1cd864366de</code></details></li></ul></div>
+</div></details>
+<details class="record" id="claim-layout_limit_t" data-kind="bound" data-displays="">
+<summary><span class="heading">
+<span class="index">135</span>
+<span><span class="tags"><strong>Bound</strong></span>
+<span class="sentence">On 24 Qwen3 pairs the entire ordered answer vector is identical across callers. On 30 pairs the final voted program is identical.</span>
+<span class="unit"><b>32</b> paired decisions</span></span>
+<span class="sign" aria-hidden="true"></span>
+</span></summary>
+<div class="inside">
+<div class="facts">
+<div><h2>Sample</h2><p>Raw conflict, change only the source name within each pair of eight presentations</p></div>
+<div><h2>What this covers</h2><p>A decoder sees the message and everything fixed within a pair. Each identical pair costs at least one of 64 available lower-risk decisions. The bound allows fitting in hindsight and does not apply to a reader given the caller name.</p></div>
+</div>
+<div class="runner"><h2>Check from the study root</h2>
+<code>python3 -B -S -m paper.astra_next.layout_vote.compare --sealed</code>
+<button type="button">Select command</button></div>
+<div class="source"><div class="row"><h2>Source files and JSON keys</h2><a href="#claim-layout_limit_t">#layout_limit_t</a></div>
+<ul><li><a href="../../astra_next/layout_vote/results.json">layout_vote/results.json</a><code class="path">/profiles/t/raw/twins</code><details class="digest"><summary>SHA-256 · 0f2bee950faf</summary><code>0f2bee950faf4d53e15d36ae96659d5789925546a8955d249025d7f86ecce6d9</code></details></li></ul></div>
+</div></details>
+<details class="record" id="claim-caller_net_g" data-kind="measurement" data-displays="">
+<summary><span class="heading">
+<span class="index">136</span>
+<span><span class="tags"><strong>Measurement</strong></span>
+<span class="sentence">With opposite records, Granite reversed correctly on 27 pairs and incorrectly on 29. The net is -2 per 256. With agreeing records it switched on 48 pairs.</span>
+<span class="unit"><b>256</b> caller pairs per stratum</span></span>
+<span class="sign" aria-hidden="true"></span>
+</span></summary>
+<div class="inside">
+<div class="facts">
+<div><h2>Sample</h2><p>Raw, four familiar tasks, equal prior odds. Each intervention changes one runner name.</p></div>
+<div><h2>What this covers</h2><p>Exploratory. Invalid pairs contribute zero to the net (0 pairs). Two histories per runner. A correct change need not come from reading the full record.</p></div>
+</div>
+<div class="runner"><h2>Check from the study root</h2>
+<code>python3 -B -S -m paper.astra_next.crossed.score</code>
+<button type="button">Select command</button></div>
+<div class="source"><div class="row"><h2>Source files and JSON keys</h2><a href="#claim-caller_net_g">#caller_net_g</a></div>
+<ul><li><a href="../../astra_next/crossed/results.json">crossed/results.json</a><code class="path">/g/all/by_view/raw/name_conflict</code><details class="digest"><summary>SHA-256 · 407ff27a337b</summary><code>407ff27a337ba69b1e4001267ad9e6fa3bd37a13908892661ea0f35e10c19dd2</code></details></li><li><a href="../../astra_next/crossed/results.json">crossed/results.json</a><code class="path">/g/all/by_view/raw/name_agreement</code><details class="digest"><summary>SHA-256 · e7cf5a23a33c</summary><code>e7cf5a23a33c969cfa57bcebfde26286c14dbabf4c5257a6e0a9219d6f9dff4a</code></details></li><li><a href="../../astra_next/crossed/results.json">crossed/results.json</a><code class="path">/g/all/by_view/raw/conflict</code><details class="digest"><summary>SHA-256 · 79adf175ab67</summary><code>79adf175ab673440723364bc7188c43daabb5f61f629704edf1401a684f02b75</code></details></li><li><a href="../../astra_next/caller_test/results.json">caller_test/results.json</a><code class="path">/g/views/raw/caller</code><details class="digest"><summary>SHA-256 · 38097772c37f</summary><code>38097772c37f47bb9c86270f8d1480673b7cd0710403eeb23df1baec5498cb00</code></details></li></ul></div>
+</div></details>
+<details class="record" id="claim-caller_quartets_g" data-kind="measurement" data-displays="">
+<summary><span class="heading">
+<span class="index">137</span>
+<span><span class="tags"><strong>Measurement</strong></span>
+<span class="sentence">Granite solved 0 Raw conflict quartets and reversed all four decisions incorrectly on 0. Stating the probabilities gained 0 complete quartets and lost 0.</span>
+<span class="unit"><b>128</b> quartets per view</span></span>
+<span class="sign" aria-hidden="true"></span>
+</span></summary>
+<div class="inside">
+<div class="facts">
+<div><h2>Sample</h2><p>Both callers under both assignments of the better record in matched layouts</p></div>
+<div><h2>What this covers</h2><p>Secondary test set during collection. A successful quartet refutes a deterministic fixed shift on this layout. It does not identify an internal rule.</p></div>
+</div>
+<div class="runner"><h2>Check from the study root</h2>
+<code>python3 -B -S -m paper.astra_next.caller_test.reconcile --sealed</code>
+<button type="button">Select command</button></div>
+<div class="source"><div class="row"><h2>Source files and JSON keys</h2><a href="#claim-caller_quartets_g">#caller_quartets_g</a></div>
+<ul><li><a href="../../astra_next/caller_test/results.json">caller_test/results.json</a><code class="path">/g/views/raw/conflict/2/observed</code><details class="digest"><summary>SHA-256 · e97b0117cf15</summary><code>e97b0117cf159472b23482b441b4db0a6dfc1dbaa7223d8a5ba4ad7f63ada5ce</code></details></li><li><a href="../../astra_next/caller_test/results.json">caller_test/results.json</a><code class="path">/g/views/probability/conflict/2/observed</code><details class="digest"><summary>SHA-256 · 7eef93371ae0</summary><code>7eef93371ae03ce9413d65e73797c7b073469f7b851363a3f43b1082b30fd77b</code></details></li><li><a href="../../astra_next/caller_test/results.json">caller_test/results.json</a><code class="path">/g/paired/probability</code><details class="digest"><summary>SHA-256 · 24ab4a729de3</summary><code>24ab4a729de388d35b6b54b8b328c0cfc0e00ef8fab8b195fac37eb14e577c3a</code></details></li><li><a href="../../astra_next/caller_test/results.json">caller_test/results.json</a><code class="path">/g/views/raw/common_shift</code><details class="digest"><summary>SHA-256 · a8a3e0fd2f4f</summary><code>a8a3e0fd2f4f350fd24241c81d7b32d6b6af8484b93ad212e9ad6c9a488fa6f5</code></details></li></ul></div>
+</div></details>
+<details class="record" id="claim-layout_vote_g" data-kind="measurement" data-displays="">
+<summary><span class="heading">
+<span class="index">138</span>
+<span><span class="tags"><strong>Measurement</strong></span>
+<span class="sentence">Granite made 31.75 lower-risk choices in expectation with one uniform presentation and 32 with eight votes. Of 15 unanimous decisions, 8 were wrong.</span>
+<span class="unit"><b>64</b> decisions using 512 responses</span></span>
+<span class="sign" aria-hidden="true"></span>
+</span></summary>
+<div class="inside">
+<div class="facts">
+<div><h2>Sample</h2><p>Raw conflict, eight label and order presentations per decision</p></div>
+<div><h2>What this covers</h2><p>Vote on physical programs. Ties keep the installation, as does an invalid single reply. Exploratory, with eight times as many prompts for a full vote.</p></div>
+</div>
+<div class="runner"><h2>Check from the study root</h2>
+<code>python3 -B -S -m paper.astra_next.layout_vote.compare --sealed</code>
+<button type="button">Select command</button></div>
+<div class="source"><div class="row"><h2>Source files and JSON keys</h2><a href="#claim-layout_vote_g">#layout_vote_g</a></div>
+<ul><li><a href="../../astra_next/layout_vote/results.json">layout_vote/results.json</a><code class="path">/profiles/g/raw/conflict</code><details class="digest"><summary>SHA-256 · 8b3c3f0f9e31</summary><code>8b3c3f0f9e31edbff9508b23005bbfe430a0d8dca6cb6cd8c89609f0bd1bac21</code></details></li><li><a href="../../astra_next/layout_vote/results.json">layout_vote/results.json</a><code class="path">/profiles/g/raw/twins</code><details class="digest"><summary>SHA-256 · 4e0ce3b7da28</summary><code>4e0ce3b7da28b4da657aa4fdbad36a527d5c321b07c3a07aebac6107c1577d02</code></details></li><li><a href="../../astra_next/crossed/results.json">crossed/results.json</a><code class="path">/g/all/by_view/raw/conflict</code><details class="digest"><summary>SHA-256 · 79adf175ab67</summary><code>79adf175ab673440723364bc7188c43daabb5f61f629704edf1401a684f02b75</code></details></li></ul></div>
+</div></details>
+<details class="record" id="claim-layout_limit_g" data-kind="bound" data-displays="">
+<summary><span class="heading">
+<span class="index">139</span>
+<span><span class="tags"><strong>Bound</strong></span>
+<span class="sentence">On 1 Granite pairs the entire ordered answer vector is identical across callers. On 32 pairs the final voted program is identical.</span>
+<span class="unit"><b>32</b> paired decisions</span></span>
+<span class="sign" aria-hidden="true"></span>
+</span></summary>
+<div class="inside">
+<div class="facts">
+<div><h2>Sample</h2><p>Raw conflict, change only the source name within each pair of eight presentations</p></div>
+<div><h2>What this covers</h2><p>A decoder sees the message and everything fixed within a pair. Each identical pair costs at least one of 64 available lower-risk decisions. The bound allows fitting in hindsight and does not apply to a reader given the caller name.</p></div>
+</div>
+<div class="runner"><h2>Check from the study root</h2>
+<code>python3 -B -S -m paper.astra_next.layout_vote.compare --sealed</code>
+<button type="button">Select command</button></div>
+<div class="source"><div class="row"><h2>Source files and JSON keys</h2><a href="#claim-layout_limit_g">#layout_limit_g</a></div>
+<ul><li><a href="../../astra_next/layout_vote/results.json">layout_vote/results.json</a><code class="path">/profiles/g/raw/twins</code><details class="digest"><summary>SHA-256 · 4e0ce3b7da28</summary><code>4e0ce3b7da28b4da657aa4fdbad36a527d5c321b07c3a07aebac6107c1577d02</code></details></li></ul></div>
 </div></details>
   </section>
   <details class="tips" id="reading">
