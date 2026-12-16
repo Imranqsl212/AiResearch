@@ -64,6 +64,8 @@ A [two-client comparison](optin/README.md) tests the eight Python options with k
 
 On [14 JavaScript adapters](js_transfer/RESULTS.md), Qwen3 repaired 13 of 28 explicitly requested changes and Granite repaired six. Stating request probabilities helped select ready implementations but did not improve editing on any of the seven packages. A [matched analysis](coupled_modes/README.md) shows what comparing the same contexts can establish. The [import experiment](js_import/README.md) tests why a program can start running and still miss both contracts.
 
+[When should the service apply a proposed file?](visible_gate/README.md) Holding proposals fixed, a controller that used the active log raised expected success from 56 to 75.2 of 112 Qwen3 assignments compared with following the displayed result. Simply checking for an exception sufficed on the original proposals. In a deliberately constructed control, all 28 public matches failed on hidden inputs.
+
 ### Routes through the evidence
 
 | Goal | Where to start | What to check |

@@ -353,6 +353,10 @@ def results(verbose=False):
     child('demo.callers',verbose=verbose)
     child('ninth_check/verify.py','--sealed',script=True,verbose=verbose)
     child('js_import_audit/verify.py',script=True,verbose=verbose)
+    child('visible_gate.study',verbose=verbose)
+    child('visible_gate.comparators',verbose=verbose)
+    child('visible_gate.memorize',verbose=verbose)
+    child('visible_check/verify.py','--compare',ROOT/'visible_gate/results.json',script=True,verbose=verbose)
     child('joint_pairs/verify.py',script=True,verbose=verbose)
     child('coupled_modes.study',verbose=verbose)
     checks = [
