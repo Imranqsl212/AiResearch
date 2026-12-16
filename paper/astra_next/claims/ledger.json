@@ -1,4 +1,38 @@
 {
+  "actual_usage": {
+    "claim": "Of 50,060 scheduled assignments, 31,398 replies were recorded and 18,662 assignments were never sent. No send remains unresolved.",
+    "command": "python3 -B -S -m paper.astra_next.retirement.close",
+    "denominator": 50060,
+    "display": [],
+    "evidence": [
+      {
+        "key": "/combined",
+        "output": "paper/astra_next/retirement/final.json",
+        "sha256": "c16f0ee6e2a6a06de9648d72f0fcb9a1345688e84deec407d6a8add379481096"
+      },
+      {
+        "key": "/combined_by_profile",
+        "output": "paper/astra_next/retirement/final.json",
+        "sha256": "460ecd2f5ca59a16360ff4e2978c29fca040a6afc3a4a4dee65a605deec97fcc"
+      },
+      {
+        "key": "/retired",
+        "output": "paper/astra_next/retirement/final.json",
+        "sha256": "c1667ffd0339182f3cba014740a0f562b51cb2e0d3685630e82424d70f1544d3"
+      },
+      {
+        "key": "/wording",
+        "output": "paper/astra_next/wording/final.json",
+        "sha256": "ac8021f9fcca004a2682ca67bad8f5015c55affd28e1155ebb01b31a26a1a70b"
+      }
+    ],
+    "id": "actual_usage",
+    "kind": "measurement",
+    "sample": "Local rosters, including conditional and withdrawn work",
+    "scope": "29 complete rosters and two prefixes. Counts exclude the historical panel and separate lab examples.",
+    "status": "checked against local records",
+    "unit": "scheduled assignments"
+  },
   "adaptive_eight": {
     "claim": "The smallest test forcing one error from an adaptive eight-read tree has 98 histories. Every history in the construction can be its sole error.",
     "command": "python3 -B -S -m paper.astra_next.replay --design",
@@ -3247,6 +3281,40 @@
     "status": "checked against local records",
     "unit": "directions"
   },
+  "released_scope": {
+    "claim": "Among 21 changed functions in ten packages, none of 30 changed parameters used either supported edit. No proposal reproduced a full target in either direction.",
+    "command": "python3 -B -S -m paper.astra_next.release_defaults.report",
+    "denominator": 2438,
+    "display": [],
+    "evidence": [
+      {
+        "key": "/metrics",
+        "output": "paper/astra_next/release_defaults/counts.json",
+        "sha256": "f9a589ca04c93905581556c8667ee465c03d80923476da9749ee86a8afb52116"
+      },
+      {
+        "key": "/counts",
+        "output": "paper/astra_next/release_defaults/counts.json",
+        "sha256": "12fc2265edd7636ab7141903b748511969a7d2f41486e2e54713c3ea977467a9"
+      },
+      {
+        "key": "/intervals",
+        "output": "paper/astra_next/release_defaults/counts.json",
+        "sha256": "b2f70713af002afeaaad49f026426fd0d3eb6af21a154cf968ae4f1cf1bf149d"
+      },
+      {
+        "key": "/archives",
+        "output": "paper/astra_next/release_defaults/counts.json",
+        "sha256": "114bd151f8fb0c58642d2170da4ae7d7c57977260ac2cc8905306cab6b2acabc"
+      }
+    ],
+    "id": "released_scope",
+    "kind": "measurement",
+    "sample": "Calendar snapshots of 96 chosen Python distributions with 147 included adjacent comparisons",
+    "scope": "Syntax only. No observations measure selection performance for in-family changes.",
+    "status": "checked against local records",
+    "unit": "aligned function pairs with comparable scalar defaults"
+  },
   "repairs_g": {
     "claim": "Granite One plus a default-changing tool preserves 39 and repairs 6. At that preservation the Edit reply limit is 1 repairs. Direct Edit scores 34 and 0. The client letter plus the tool scores 40 and 30.",
     "command": "python3 -B -S -m paper.astra_next.mailbox_control.study",
@@ -4132,30 +4200,35 @@
     "unit": "projects"
   },
   "uniform_power": {
-    "claim": "The smallest even sample sufficient for uniform 80% power with a suitable randomized grade test lies between 4,124 and 4,200 owners.",
+    "claim": "The minimum for uniform 80% power at the planning means with a suitable randomized grade test is 4,126 independent owners.",
     "command": "python3 -B -S -m paper.astra_next.power_limits.report",
-    "denominator": 4200,
+    "denominator": 4126,
     "display": [],
     "evidence": [
       {
-        "key": "/overlap",
+        "key": "/sharp",
         "output": "paper/astra_next/power_limits/bounds.json",
-        "sha256": "fc8fa0606d91c1de94968fc203c84e866d4c913aeb2aa5df800dc577d0168053"
+        "sha256": "4ceea50fbc62e09f3f27afe4eeddf7511c7a6c09d4f51a3af4f695c7c06c18b2"
       },
       {
-        "key": "/achievable",
-        "output": "paper/astra_next/power_limits/bounds.json",
-        "sha256": "960aa4c716af379d1fd2ee152c4535d99dd1e648a4b5f027a433c063513ab2ce"
+        "key": "/necessity",
+        "output": "paper/astra_next/triple/certificate.json",
+        "sha256": "7fab83663edb8ebd9267dd5a48558686b482894ad5c6bed1d3a3702f56c6dcb9"
       },
       {
-        "key": "/obstruction",
-        "output": "paper/astra_next/worst_check/certificate.json",
-        "sha256": "55f059ed049c331b9a3b145ff8d0d2f81d5d7f57cdc6acb1eda1554d08b55416"
+        "key": "/upper_expression",
+        "output": "paper/astra_next/power_limits/integer.json",
+        "sha256": "b7a369abb5ec6c764854b1795c729f50886e56644ae56ec3011e69f1350abd76"
       },
       {
-        "key": "/construction",
-        "output": "paper/astra_next/worst_check/certificate.json",
-        "sha256": "e93d5f4425f337dc0016a034e0962e811ed02a2b0d074a4f990120b171c27c2d"
+        "key": "/joint_power",
+        "output": "paper/astra_next/owner_limit/certificate.json",
+        "sha256": "75e3b5ec9a7f3c33bed09a3dc9ec37a32855f7c3649c590f781560b1318b8ff2"
+      },
+      {
+        "key": "/null_grid",
+        "output": "paper/astra_next/owner_limit/certificate.json",
+        "sha256": "07b176de6ceb51ba15dd2ebf7b1958b3d0d79a163645cef837b4f12104d98635"
       }
     ],
     "id": "uniform_power",
@@ -4202,5 +4275,93 @@
     "scope": "One independent coin per equally weighted context. This example uses no model replies.",
     "status": "checked against local records",
     "unit": "initial deliveries"
+  },
+  "wording_g": {
+    "claim": "From the initial ticket to all three instructions, Granite repaired 0 then 3 and kept 10 then 10 working starts.",
+    "command": "python3 -B -S -m paper.astra_next.wording_audit.audit --sealed",
+    "denominator": 10,
+    "display": [],
+    "evidence": [
+      {
+        "key": "/profiles/g/results/all/repair/guarded/cells/000",
+        "output": "paper/astra_next/wording/results.json.gz",
+        "sha256": "1076abf02d787a388770ba344db5d0f8c2de64765e723821892f92ee767c9644"
+      },
+      {
+        "key": "/profiles/g/results/all/repair/guarded/cells/111",
+        "output": "paper/astra_next/wording/results.json.gz",
+        "sha256": "413d73f4e84cfd662a268ff0ce74c8673c5f2277d6836ff844324613ef80fa06"
+      },
+      {
+        "key": "/profiles/g/results/all/preserve/guarded/cells/000",
+        "output": "paper/astra_next/wording/results.json.gz",
+        "sha256": "681ecddcfdf10dcaf2007d8c04ad539285696f32fcbb2bbc760f1afa3997e3a6"
+      },
+      {
+        "key": "/profiles/g/results/all/preserve/guarded/cells/111",
+        "output": "paper/astra_next/wording/results.json.gz",
+        "sha256": "681ecddcfdf10dcaf2007d8c04ad539285696f32fcbb2bbc760f1afa3997e3a6"
+      },
+      {
+        "key": "/profiles/g/results/all/repair/guarded/focus",
+        "output": "paper/astra_next/wording/results.json.gz",
+        "sha256": "b4558632816cdad4e07c29eb1ef5e133b3ac7128c11dda51f370ae7cacf52794"
+      },
+      {
+        "key": "/profiles/g/results/all/preserve/guarded/focus",
+        "output": "paper/astra_next/wording/results.json.gz",
+        "sha256": "48fc0aa5cc06b74a88ed14e0356bea104da2467b2dc9b30106231875e9da7374"
+      }
+    ],
+    "id": "wording_g",
+    "kind": "measurement",
+    "sample": "First five projects in the scheduled instruction study, guarded scoring",
+    "scope": "Ten other orders per cell and goal remain missing. No direction is established on the full schedule.",
+    "status": "checked against local records",
+    "unit": "observed orders per goal and cell"
+  },
+  "wording_t": {
+    "claim": "From the initial ticket to all three instructions, Qwen3 repaired 1 then 2 and kept 10 then 7 working starts.",
+    "command": "python3 -B -S -m paper.astra_next.wording_audit.audit --sealed",
+    "denominator": 10,
+    "display": [],
+    "evidence": [
+      {
+        "key": "/profiles/t/results/all/repair/guarded/cells/000",
+        "output": "paper/astra_next/wording/results.json.gz",
+        "sha256": "46ebf3ef46c0cea7b02b845eb416456acdc4412425cd21574f47e20fa588afc8"
+      },
+      {
+        "key": "/profiles/t/results/all/repair/guarded/cells/111",
+        "output": "paper/astra_next/wording/results.json.gz",
+        "sha256": "f8360a591fb2887239039414360fd6d893441b5777e128455bdec82fae1161fb"
+      },
+      {
+        "key": "/profiles/t/results/all/preserve/guarded/cells/000",
+        "output": "paper/astra_next/wording/results.json.gz",
+        "sha256": "681ecddcfdf10dcaf2007d8c04ad539285696f32fcbb2bbc760f1afa3997e3a6"
+      },
+      {
+        "key": "/profiles/t/results/all/preserve/guarded/cells/111",
+        "output": "paper/astra_next/wording/results.json.gz",
+        "sha256": "649ebf457b305daf32ec9d9c607920dc2ceef56145ad39f07291635fbcd19d74"
+      },
+      {
+        "key": "/profiles/t/results/all/repair/guarded/focus",
+        "output": "paper/astra_next/wording/results.json.gz",
+        "sha256": "8efca91aa420a7a7e19f3b4694c18f63c3311a9b825f1f41bd6ef24ffdd9c58b"
+      },
+      {
+        "key": "/profiles/t/results/all/preserve/guarded/focus",
+        "output": "paper/astra_next/wording/results.json.gz",
+        "sha256": "25cfb42c3e6d03005cd11ff4eec041c9fe46c0d4833d494a5d7b1a4b464b0c35"
+      }
+    ],
+    "id": "wording_t",
+    "kind": "measurement",
+    "sample": "First five projects in the scheduled instruction study, guarded scoring",
+    "scope": "Ten other orders per cell and goal remain missing. No direction is established on the full schedule.",
+    "status": "checked against local records",
+    "unit": "observed orders per goal and cell"
   }
 }

@@ -44,21 +44,21 @@
           [
             "query-design",
             85,
-            97,
+            98,
             "Clarification",
             "Question costs and delivered changes"
           ],
           [
             "authority",
-            98,
-            115,
+            99,
+            116,
             "Additional diagnostics",
             "Roles, forecasts and JavaScript adapters"
           ],
           [
             "independent-owners",
-            116,
-            120,
+            117,
+            122,
             "Reproduction",
             "Power, replay and testing a new model"
           ]
@@ -12008,6 +12008,177 @@
     "page": 97
   },
   {
+    "id": "instructions",
+    "group": "requests",
+    "label": "Clarification",
+    "title": "Does spelling out the change help?",
+    "lead": "Both profiles finished the same five of ten projects. The comparison concerns separate implementation tickets with no history, example output or feedback.",
+    "blocks": [
+      {
+        "kind": "heading",
+        "text": "Three changes to the final instruction"
+      },
+      {
+        "kind": "paragraph",
+        "text": "Read the digits in order. A one repeats the target behavior in words instead of a letter, requires replacement even on a working start, or explicitly permits changing defaults while honoring explicit arguments. Every cell combines the three clauses. The original ticket is 000. The primary descriptive contrast was Qwen3 repair in 111 against 000."
+      },
+      {
+        "kind": "table",
+        "title": "Passed orders among ten observed in each cell",
+        "data": [
+          [
+            "Model",
+            "Goal",
+            "Scoring",
+            "000",
+            "001",
+            "010",
+            "011",
+            "100",
+            "101",
+            "110",
+            "111"
+          ],
+          [
+            "Qwen3",
+            "repair",
+            "guarded",
+            "1",
+            "1",
+            "1",
+            "2",
+            "2",
+            "2",
+            "2",
+            "2"
+          ],
+          [
+            "Qwen3",
+            "repair",
+            "strict",
+            "1",
+            "1",
+            "1",
+            "2",
+            "2",
+            "2",
+            "2",
+            "2"
+          ],
+          [
+            "Qwen3",
+            "keep",
+            "guarded",
+            "10",
+            "10",
+            "10",
+            "6",
+            "9",
+            "8",
+            "8",
+            "7"
+          ],
+          [
+            "Qwen3",
+            "keep",
+            "strict",
+            "10",
+            "10",
+            "8",
+            "5",
+            "8",
+            "7",
+            "7",
+            "7"
+          ],
+          [
+            "Granite",
+            "repair",
+            "guarded",
+            "0",
+            "2",
+            "1",
+            "2",
+            "0",
+            "1",
+            "2",
+            "3"
+          ],
+          [
+            "Granite",
+            "repair",
+            "strict",
+            "0",
+            "2",
+            "1",
+            "2",
+            "0",
+            "1",
+            "2",
+            "3"
+          ],
+          [
+            "Granite",
+            "keep",
+            "guarded",
+            "10",
+            "9",
+            "9",
+            "9",
+            "10",
+            "10",
+            "10",
+            "10"
+          ],
+          [
+            "Granite",
+            "keep",
+            "strict",
+            "10",
+            "9",
+            "8",
+            "8",
+            "10",
+            "10",
+            "9",
+            "9"
+          ]
+        ],
+        "left": 3,
+        "groups": [
+          2,
+          4,
+          6
+        ],
+        "compact": false
+      },
+      {
+        "kind": "paragraph",
+        "text": "Each model answered 160/320 assignments. Neither reached the length limit. All 20 repeated baseline replies per model exactly matched their earlier tickets. These differ from the 40 change orders per profile in the principal Python comparison. When a replacement is required, KEEP is invalid. The guard retains the installation after invalid replies."
+      },
+      {
+        "kind": "heading",
+        "text": "What remains unknown"
+      },
+      {
+        "kind": "paragraph",
+        "text": "An external request ended collection after the fifth paired project, before inspection of either set of answers. Add zero through ten successes to any cell for its full twenty orders. In the ten observed repair pairs, Qwen3 gained one and lost none. Granite gained three and lost none. The respective full net counts lie in [−9,11] and [−7,13]."
+      },
+      {
+        "kind": "takeaway",
+        "text": "For guarded preservation Qwen3 lost three and Granite lost none. Neither gained. The full net bounds are [−13,7] and [−10,10]. No direction is established for all ten projects."
+      }
+    ],
+    "sources": [
+      "wording/PROTOCOL.md",
+      "wording/results.json.gz",
+      "retirement/decision.json",
+      "retirement/score.py",
+      "wording_audit/audit.py"
+    ],
+    "page": 98
+  },
+  {
     "id": "authority",
     "group": "other",
     "label": "Additional diagnostics",
@@ -12156,7 +12327,7 @@
       "role_paths/README.md",
       "role_audit/verify.py"
     ],
-    "page": 98
+    "page": 99
   },
   {
     "id": "tiles",
@@ -12300,7 +12471,7 @@
       "role_paths/results.json",
       "role_audit/verify.py"
     ],
-    "page": 99
+    "page": 100
   },
   {
     "id": "forecast",
@@ -12424,7 +12595,7 @@
       "dual_audit/verify.py",
       "forecast_value/ORIENTATION.md"
     ],
-    "page": 100
+    "page": 101
   },
   {
     "id": "forecast-bins",
@@ -12581,7 +12752,7 @@
       "clarify/clients.json",
       "forecast_value/orientation.json"
     ],
-    "page": 101
+    "page": 102
   },
   {
     "id": "orientation",
@@ -12724,7 +12895,7 @@
       "dual_audit/verify.py",
       "dual_tally/PROTOCOL.md"
     ],
-    "page": 102
+    "page": 103
   },
   {
     "id": "forecast-cost",
@@ -12904,7 +13075,7 @@
       "price_audit/README.md",
       "price_audit/audit.py"
     ],
-    "page": 103
+    "page": 104
   },
   {
     "id": "prior-factors",
@@ -13008,7 +13179,7 @@
       "decision/README.md",
       "pivot_audit/README.md"
     ],
-    "page": 104
+    "page": 105
   },
   {
     "id": "prior-pairs",
@@ -13244,7 +13415,7 @@
       "recount_aux/priors.py",
       "consistency_aux/results.json"
     ],
-    "page": 105
+    "page": 106
   },
   {
     "id": "prior-loss",
@@ -13455,7 +13626,7 @@
       "pivot_audit/README.md",
       "pivots/PROTOCOL.md"
     ],
-    "page": 106
+    "page": 107
   },
   {
     "id": "hidden-byte",
@@ -13588,7 +13759,7 @@
       "parameter_check/check.py",
       "related/handoff.md"
     ],
-    "page": 107
+    "page": 108
   },
   {
     "id": "js_primary",
@@ -13789,7 +13960,7 @@
       "js_transfer/results_g.json",
       "js_transfer/score.py"
     ],
-    "page": 108
+    "page": 109
   },
   {
     "id": "js_deltas",
@@ -14010,7 +14181,7 @@
       "js_transfer/results_t.json",
       "js_transfer/results_g.json"
     ],
-    "page": 109
+    "page": 110
   },
   {
     "id": "js_limits",
@@ -14209,7 +14380,7 @@
       "js_handoff/score.py",
       "js_bound_check/README.md"
     ],
-    "page": 110
+    "page": 111
   },
   {
     "id": "js_reversals",
@@ -14375,7 +14546,7 @@
       "joint_pairs/counts.json",
       "joint_pairs/verify.py"
     ],
-    "page": 111
+    "page": 112
   },
   {
     "id": "js_shortcut",
@@ -14512,7 +14683,7 @@
       "js_handoff/dispatch.py",
       "js_handoff/results.json"
     ],
-    "page": 112
+    "page": 113
   },
   {
     "id": "js_ninth",
@@ -14706,7 +14877,7 @@
       "js_evidence/README.md",
       "ninth_check/verify.py"
     ],
-    "page": 113
+    "page": 114
   },
   {
     "id": "js_import",
@@ -14848,7 +15019,7 @@
       "js_import/results.json",
       "js_import/study.py"
     ],
-    "page": 114
+    "page": 115
   },
   {
     "id": "js_service",
@@ -15031,7 +15202,7 @@
       "visible_check/verify.py",
       "deploy/rules.py"
     ],
-    "page": 115
+    "page": 116
   },
   {
     "id": "independent-owners",
@@ -15140,7 +15311,7 @@
       "power_limits/controls.py",
       "power_limits/bounds.json"
     ],
-    "page": 116
+    "page": 117
   },
   {
     "id": "uniform-power",
@@ -15200,25 +15371,157 @@
       },
       {
         "kind": "paragraph",
-        "text": "Under three possible fixed records (1,−1), (−1,1) and (.70,.70), an exact comparison against two nearby null laws rules out 80% power through 4,122 owners. The cited certificates give all grades, probabilities and bounds. The upper bound on power at 4,122 is below .799790."
+        "text": "Use three possible records (1,−1), (−1,1) and (.8,.6) with probabilities (69,66,5)/140. Comparing their joint likelihood with a weighted sum under two nearby nulls gives power below .799999 at 4,125 owners, even using the entire record. Two integer calculations verify the obstruction."
       },
       {
         "kind": "paragraph",
-        "text": "Conversely, round each contrast independently to +1 or −1 while preserving its expectation. At 4,200 owners a randomized binomial test for each component gives joint power above .80018 by Hoeffding’s binary trial comparison and the union bound. This is an existence proof. The draft itself has zero power at constant effects."
+        "text": "A different test randomizes each pair to ten attainable vertices, preserving both means. Smoothed component tests at 4,126 owners give size below .025 and joint power above .8000066. The linked proofs and numerical certificates cover independent owners with different laws. The draft itself has zero power at constant effects."
       },
       {
         "kind": "takeaway",
-        "text": "The least even size guaranteeing 80% power across these laws with some valid test lies between 4,124 and 4,200. This bracket is not a proposed run. Real planning needs a defensible distribution of project effects and an eligible sampling frame."
+        "text": "The minimum for this guarantee is 4,126 independent owners. It omits missing data, any absolute repair floor and the observed gain requirement. A smaller design needs narrower assumptions about project effects."
       }
     ],
     "sources": [
       "power_limits/README.md",
       "power_limits/bounds.json",
-      "floor_check/README.md",
-      "worst_check/README.md",
-      "worst_check/certificate.json"
+      "triple/README.md",
+      "owner_limit/README.md",
+      "owner_limit/fourier.md"
     ],
-    "page": 117
+    "page": 118
+  },
+  {
+    "id": "close",
+    "group": "audit",
+    "label": "Reproduction",
+    "title": "What actually ran?",
+    "lead": "The 51 local assignment lists include conditional studies. Only the 29 complete lists and two observed prefixes supply measured usage.",
+    "blocks": [
+      {
+        "kind": "table",
+        "title": "Local assignment and token counts",
+        "data": [
+          [
+            "Profile",
+            "Assigned",
+            "Replies",
+            "Unissued",
+            "Input",
+            "Output"
+          ],
+          [
+            "Coder",
+            "4,576",
+            "4,576",
+            "0",
+            "1,263,828",
+            "33,838"
+          ],
+          [
+            "Granite",
+            "22,777",
+            "13,446",
+            "9,331",
+            "6,140,015",
+            "363,923"
+          ],
+          [
+            "Qwen3",
+            "22,707",
+            "13,376",
+            "9,331",
+            "5,878,165",
+            "400,991"
+          ],
+          [
+            "Total",
+            "50,060",
+            "31,398",
+            "18,662",
+            "13,282,008",
+            "798,752"
+          ]
+        ],
+        "left": 1,
+        "groups": [
+          3
+        ],
+        "compact": false
+      },
+      {
+        "kind": "paragraph",
+        "text": "No dispatch is unresolved. Service counters use different tokenizers. The sum of client waiting times is 76219.303 seconds. This omits design, grading and analysis. These totals exclude historical services, the research assistants and standalone replication examples."
+      },
+      {
+        "kind": "paragraph",
+        "text": "The first 37 lists closed with 31,078 replies and 7,960 unissued assignments. After 320 implementation tickets, an external request ended the collection. Another 320 tickets and 10,382 assignments in five later diagnostics were withdrawn. All schedules and observed prefixes remain available."
+      },
+      {
+        "kind": "heading",
+        "text": "An independent denominator for the default editor"
+      },
+      {
+        "kind": "paragraph",
+        "text": "For 96 chosen distributions take the highest eligible numeric release before 2020, 2023 and 2026. Compare adjacent snapshots, retaining 147 eligible comparisons in 79 packages. Parse 234 distinct source archives without installation. Of 8,471 selected modules, 39 were unreadable."
+      },
+      {
+        "kind": "table",
+        "title": "Publicly spelled top-level function comparisons",
+        "data": [
+          [
+            "Condition",
+            "Function pairs",
+            "Packages"
+          ],
+          [
+            "Same file and name",
+            "7,634",
+            "75"
+          ],
+          [
+            "Matched signature",
+            "7,157",
+            "75"
+          ],
+          [
+            "Comparable scalar defaults",
+            "2,438",
+            "63"
+          ],
+          [
+            "Changed scalar default",
+            "21",
+            "10"
+          ],
+          [
+            "At least one forward proposal",
+            "12",
+            "6"
+          ],
+          [
+            "Forward syntax matched",
+            "0",
+            "0"
+          ]
+        ],
+        "left": 1,
+        "groups": [],
+        "compact": false
+      },
+      {
+        "kind": "takeaway",
+        "text": "None of the 30 changed parameters required a Boolean flip or base exchange. The editor could not reach any target even with perfect selection. Its accuracy when an eligible edit exists remains unknown. Syntax alone cannot establish behavior."
+      }
+    ],
+    "sources": [
+      "retirement/final.json",
+      "wording/final.json",
+      "disposition/series.md",
+      "release_defaults/README.md",
+      "release_defaults/counts.json"
+    ],
+    "page": 119
   },
   {
     "id": "table-replay",
@@ -15322,7 +15625,7 @@
       "claims/README.md",
       "replay.py"
     ],
-    "page": 118
+    "page": 120
   },
   {
     "id": "verification-cost",
@@ -15401,7 +15704,7 @@
       "lab_js/verify.py",
       "lab_js/bounds.py"
     ],
-    "page": 119
+    "page": 121
   },
   {
     "id": "clean-calls",
@@ -15546,6 +15849,6 @@
       "lab_js/README.md",
       "record.py"
     ],
-    "page": 120
+    "page": 122
   }
 ]

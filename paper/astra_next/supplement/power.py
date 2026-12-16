@@ -30,8 +30,8 @@ def power():
 
     p = Sheet("uniform-power","audit","What if the planning assumptions fail?",
               "A schedule with 480 independent groups can clear a simulation screen yet permit less than 5% power at another distribution with the same means.",
-              ["power_limits/README.md","power_limits/bounds.json","floor_check/README.md",
-               "worst_check/README.md","worst_check/certificate.json"])
+              ["power_limits/README.md","power_limits/bounds.json",
+               "triple/README.md","owner_limit/README.md","owner_limit/fourier.md"])
     p.p("Allow any independent laws on complete owner grade vectors. Retain the two means, giving each group equal weight. Control the probability of passing at .025 whenever at least one null holds. Here we consider any test using the grades, including randomized tests. The results concern detection alone.")
     p.h("Even at the most favorable alternative")
     p.p("Independently replace each owner’s entire record by a feasible (−1,0) vector with probability 1/21. This makes mean X zero. With probability (20/21) raised to J, nothing changed. Conditional on that event, the rejection probability equals the original power. The product cannot exceed .025.")
@@ -43,8 +43,8 @@ def power():
 
     p.p("In a different example draw (1,−1) with probability one half. Otherwise draw (−1,1) or (−.75,1) with probabilities .6 and .4. At mixing probabilities 9/19 and 10/19 the two nulls respectively hold. The geometric mean of their likelihoods relative to the planning law is (360/361) raised to J/2, independent of the outcomes. At J=480, the arithmetic mean bound gives power below .04865.")
     p.h("A uniform guarantee")
-    p.p("Under three possible fixed records (1,−1), (−1,1) and (.70,.70), an exact comparison against two nearby null laws rules out 80% power through 4,122 owners. The cited certificates give all grades, probabilities and bounds. The upper bound on power at 4,122 is below .799790.")
-    p.p("Conversely, round each contrast independently to +1 or −1 while preserving its expectation. At 4,200 owners a randomized binomial test for each component gives joint power above .80018 by Hoeffding’s binary trial comparison and the union bound. This is an existence proof. The draft itself has zero power at constant effects.")
-    low,high = b["even_minimum_range"]
-    p.call(f"The least even size guaranteeing 80% power across these laws with some valid test lies between {low:,} and {high:,}. This bracket is not a proposed run. Real planning needs a defensible distribution of project effects and an eligible sampling frame.")
+    p.p("Use three possible records (1,−1), (−1,1) and (.8,.6) with probabilities (69,66,5)/140. Comparing their joint likelihood with a weighted sum under two nearby nulls gives power below .799999 at 4,125 owners, even using the entire record. Two integer calculations verify the obstruction.")
+    p.p("A different test randomizes each pair to ten attainable vertices, preserving both means. Smoothed component tests at 4,126 owners give size below .025 and joint power above .8000066. The linked proofs and numerical certificates cover independent owners with different laws. The draft itself has zero power at constant effects.")
+    minimum = b["sharp"]["minimum"]
+    p.call(f"The minimum for this guarantee is {minimum:,} independent owners. It omits missing data, any absolute repair floor and the observed gain requirement. A smaller design needs narrower assumptions about project effects.")
     yield p

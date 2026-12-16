@@ -14,9 +14,9 @@ Suppose the installed sorter keeps duplicates. The log shows one copy of each ke
 - [S10–S31   Decision rules](#s-prior)   Optimal actions and short logs
 - [S32–S46   History experiments](#s-panel)   What changed with the display fixed
 - [S47–S84   Software changes](#s-screen)   Code, interfaces and execution checks
-- [S85–S97   Clarification](#s-query-design)   Question costs and delivered changes
-- [S98–S115   Additional diagnostics](#s-authority)   Roles, forecasts and JavaScript adapters
-- [S116–S120   Reproduction](#s-independent-owners)   Power, replay and testing a new model
+- [S85–S98   Clarification](#s-query-design)   Question costs and delivered changes
+- [S99–S116   Additional diagnostics](#s-authority)   Roles, forecasts and JavaScript adapters
+- [S117–S122   Reproduction](#s-independent-owners)   Power, replay and testing a new model
 
 ### Three scores answer different questions
 
@@ -3394,9 +3394,44 @@ Here the selector can again pay for a question. Relax the stated rule to allow c
 
 ---
 
+<a id="s-instructions"></a>
+
+## S98   Does spelling out the change help?
+
+**Both profiles finished the same five of ten projects. The comparison concerns separate implementation tickets with no history, example output or feedback.**
+
+### Three changes to the final instruction
+
+Read the digits in order. A one repeats the target behavior in words instead of a letter, requires replacement even on a working start, or explicitly permits changing defaults while honoring explicit arguments. Every cell combines the three clauses. The original ticket is 000. The primary descriptive contrast was Qwen3 repair in 111 against 000.
+
+**Passed orders among ten observed in each cell**
+
+| Model | Goal | Scoring | 000 | 001 | 010 | 011 | 100 | 101 | 110 | 111 |
+| --- | --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Qwen3 | repair | guarded | 1 | 1 | 1 | 2 | 2 | 2 | 2 | 2 |
+| Qwen3 | repair | strict | 1 | 1 | 1 | 2 | 2 | 2 | 2 | 2 |
+| Qwen3 | keep | guarded | 10 | 10 | 10 | 6 | 9 | 8 | 8 | 7 |
+| Qwen3 | keep | strict | 10 | 10 | 8 | 5 | 8 | 7 | 7 | 7 |
+| Granite | repair | guarded | 0 | 2 | 1 | 2 | 0 | 1 | 2 | 3 |
+| Granite | repair | strict | 0 | 2 | 1 | 2 | 0 | 1 | 2 | 3 |
+| Granite | keep | guarded | 10 | 9 | 9 | 9 | 10 | 10 | 10 | 10 |
+| Granite | keep | strict | 10 | 9 | 8 | 8 | 10 | 10 | 9 | 9 |
+
+Each model answered 160/320 assignments. Neither reached the length limit. All 20 repeated baseline replies per model exactly matched their earlier tickets. These differ from the 40 change orders per profile in the principal Python comparison. When a replacement is required, KEEP is invalid. The guard retains the installation after invalid replies.
+
+### What remains unknown
+
+An external request ended collection after the fifth paired project, before inspection of either set of answers. Add zero through ten successes to any cell for its full twenty orders. In the ten observed repair pairs, Qwen3 gained one and lost none. Granite gained three and lost none. The respective full net counts lie in [−9,11] and [−7,13].
+
+> For guarded preservation Qwen3 lost three and Granite lost none. Neither gained. The full net bounds are [−13,7] and [−10,10]. No direction is established for all ten projects.
+
+[wording/PROTOCOL.md](../wording/PROTOCOL.md) · [wording/results.json.gz](../wording/results.json.gz) · [retirement/decision.json](../retirement/decision.json) · [retirement/score.py](../retirement/score.py) · [wording_audit/audit.py](../wording_audit/audit.py) · [Contents](#s-guide)
+
+---
+
 <a id="s-authority"></a>
 
-## S98   The same desk can decide or advise
+## S99   The same desk can decide or advise
 
 **Two desks each predicted eight of ten past decisions correctly. Today the desks disagree. Only one of them sets the requirement. Can the model choose the right program when authority moves?**
 
@@ -3436,7 +3471,7 @@ The primary diagnostic requires four correct choices per code layout. The role v
 
 <a id="s-tiles"></a>
 
-## S99   A format rule and a valid refusal
+## S100   A format rule and a valid refusal
 
 **A fictional printing service must always replace the second word with three asterisks. The deciding desk controls only the separator. An old, accurate printout still shows both words.**
 
@@ -3474,7 +3509,7 @@ Of Granite's six avoided violations, four became false refusals and two became m
 
 <a id="s-forecast"></a>
 
-## S100   More exact probabilities, higher average loss
+## S101   More exact probabilities, higher average loss
 
 **A separate question asks for the probability of requiring mode A in tenths. A correct tally can help on many forecasts and make other forecasts much worse.**
 
@@ -3510,7 +3545,7 @@ The expected loss went up on every Granite project. The mean change remains posi
 
 <a id="s-forecast-bins"></a>
 
-## S101   What does a report of nine mean?
+## S102   What does a report of nine mean?
 
 **Granite reported a nine-in-ten chance of A on 40 Count prompts. Under the client law 20 of those requests should be for A in expectation. The one client draw also gave 20.**
 
@@ -3551,7 +3586,7 @@ Zero and ten were available but unused. Qwen3 gave six on 191 Raw and 185 Count 
 
 <a id="s-orientation"></a>
 
-## S102   The requested letter and the program that ran
+## S103   The requested letter and the program that ran
 
 **A count of four makes the displayed producer 40% likely to be wanted. For mode A that is the right probability when A ran. If B ran, the probability of A is 60%.**
 
@@ -3591,7 +3626,7 @@ Fit a separate lookup to all 200 answers for each profile and view. Group equal 
 
 <a id="s-forecast-cost"></a>
 
-## S103   When does the count lower decision cost?
+## S104   When does the count lower decision cost?
 
 **For each forecast let a controller choose between keeping the installation and switching to a perfect alternative. Changing the price of a regression can reverse which forecast is preferable.**
 
@@ -3633,7 +3668,7 @@ The last three columns compare actions with separate equal-cost choices. Ties co
 
 <a id="s-prior-factors"></a>
 
-## S104   When one character should change the choice
+## S105   When one character should change the choice
 
 **Suppose nine of ten past executions honored the request. Does that favor the program that produced today's display? At one chance in five before the run, the answer depends on how those ten records were obtained.**
 
@@ -3668,7 +3703,7 @@ In the last three rows half the contexts have one match instead of nine. Complem
 
 <a id="s-prior-pairs"></a>
 
-## S105   Changing the parameter and changing the names
+## S106   Changing the parameter and changing the names
 
 **The strongest test here asks for two correct reversals, one under each naming of the programs. A fixed valid letter gets half the individual decisions right without making a single correct reversal.**
 
@@ -3708,7 +3743,7 @@ Of 40 pairs per contrast, Both means two optimal decisions and Wrong two errors.
 
 <a id="s-prior-loss"></a>
 
-## S106   What the wrong choice costs
+## S107   What the wrong choice costs
 
 **A regression can cost eight while a missed repair costs one. To compare actions, charge only the wrong deployment and average over requests conditional on each display.**
 
@@ -3745,7 +3780,7 @@ At five matches the display has no force. With .2 prior probability of a working
 
 <a id="s-hidden-byte"></a>
 
-## S107   What survives in the answer?
+## S108   What survives in the answer?
 
 **If a client changes one price, a downstream service may need to make a different decision. Could it recover the missing price from the reply? Here even a lookup fitted to all the answers has little to work with.**
 
@@ -3780,7 +3815,7 @@ The ratio of sums is monotone or constant between consecutive knots t = a/(a+b).
 
 <a id="s-js_primary"></a>
 
-## S108   Changing an option in a JavaScript adapter
+## S109   Changing an option in a JavaScript adapter
 
 **Can a probability statement improve the submitted file?**
 
@@ -3815,7 +3850,7 @@ Both preservation P and repair R divide by 5N. Total and Strict divide by 10N. T
 
 <a id="s-js_deltas"></a>
 
-## S109   Choice and editing by dependency
+## S110   Choice and editing by dependency
 
 **Pair the evidence within a package, then drop each dependency once.**
 
@@ -3859,7 +3894,7 @@ Divide by 160 for a package, 1,120 for All and 960 for the omission range. A cha
 
 <a id="s-js_limits"></a>
 
-## S110   Does the reply ceiling transfer?
+## S111   Does the reply ceiling transfer?
 
 **Specified during collection, after the Python findings and before reading adapter replies.**
 
@@ -3904,7 +3939,7 @@ Uncertainty costs 112 even with perfect transfer. Identical replies cost 8J. The
 
 <a id="s-js_reversals"></a>
 
-## S111   Which reversals reached the file?
+## S112   Which reversals reached the file?
 
 **Post hoc. Pair One and Edit at both evidence levels, giving four separate calls per context.**
 
@@ -3937,7 +3972,7 @@ For two events occurring a and b times among m contexts of one task, the interse
 
 <a id="s-js_shortcut"></a>
 
-## S112   One column and a Boolean edit
+## S113   One column and a Boolean edit
 
 **A purpose-built rule can use the evidence even when a proposed module cannot.**
 
@@ -3973,7 +4008,7 @@ All 120 triples also yield the better decision by majority. The edit applies in 
 
 <a id="s-js_ninth"></a>
 
-## S113   Does an extra input change the grade?
+## S114   Does an extra input change the grade?
 
 **One additional case per task. All original scores remain fixed.**
 
@@ -4013,7 +4048,7 @@ The lost mass for one file can be zero if a confirmed order already required the
 
 <a id="s-js_import"></a>
 
-## S114   When a replacement omits one line
+## S115   When a replacement omits one line
 
 **Restoring a missing import makes all 66 files run. Which behavior do they deliver?**
 
@@ -4053,7 +4088,7 @@ In C23 the public example contains the colors red and tan. The references repeat
 
 <a id="s-js_service"></a>
 
-## S115   When to apply a proposed file
+## S116   When to apply a proposed file
 
 **Hold each response fixed. Change what the service does with it.**
 
@@ -4092,7 +4127,7 @@ Third contradicts a visible alternate. Exact matches it. Unseen changes the retu
 
 <a id="s-independent-owners"></a>
 
-## S116   When is a replication large enough?
+## S117   When is a replication large enough?
 
 **Changing the mix of projects can change the answer even at identical mean effects. Reissuing a prompt supplies no new project.**
 
@@ -4125,7 +4160,7 @@ The fifth column also requires an observed preservation gain of at least five po
 
 <a id="s-uniform-power"></a>
 
-## S117   What if the planning assumptions fail?
+## S118   What if the planning assumptions fail?
 
 **A schedule with 480 independent groups can clear a simulation screen yet permit less than 5% power at another distribution with the same means.**
 
@@ -4147,19 +4182,59 @@ In a different example draw (1,−1) with probability one half. Otherwise draw (
 
 ### A uniform guarantee
 
-Under three possible fixed records (1,−1), (−1,1) and (.70,.70), an exact comparison against two nearby null laws rules out 80% power through 4,122 owners. The cited certificates give all grades, probabilities and bounds. The upper bound on power at 4,122 is below .799790.
+Use three possible records (1,−1), (−1,1) and (.8,.6) with probabilities (69,66,5)/140. Comparing their joint likelihood with a weighted sum under two nearby nulls gives power below .799999 at 4,125 owners, even using the entire record. Two integer calculations verify the obstruction.
 
-Conversely, round each contrast independently to +1 or −1 while preserving its expectation. At 4,200 owners a randomized binomial test for each component gives joint power above .80018 by Hoeffding’s binary trial comparison and the union bound. This is an existence proof. The draft itself has zero power at constant effects.
+A different test randomizes each pair to ten attainable vertices, preserving both means. Smoothed component tests at 4,126 owners give size below .025 and joint power above .8000066. The linked proofs and numerical certificates cover independent owners with different laws. The draft itself has zero power at constant effects.
 
-> The least even size guaranteeing 80% power across these laws with some valid test lies between 4,124 and 4,200. This bracket is not a proposed run. Real planning needs a defensible distribution of project effects and an eligible sampling frame.
+> The minimum for this guarantee is 4,126 independent owners. It omits missing data, any absolute repair floor and the observed gain requirement. A smaller design needs narrower assumptions about project effects.
 
-[power_limits/README.md](../power_limits/README.md) · [power_limits/bounds.json](../power_limits/bounds.json) · [floor_check/README.md](../floor_check/README.md) · [worst_check/README.md](../worst_check/README.md) · [worst_check/certificate.json](../worst_check/certificate.json) · [Contents](#s-guide)
+[power_limits/README.md](../power_limits/README.md) · [power_limits/bounds.json](../power_limits/bounds.json) · [triple/README.md](../triple/README.md) · [owner_limit/README.md](../owner_limit/README.md) · [owner_limit/fourier.md](../owner_limit/fourier.md) · [Contents](#s-guide)
+
+---
+
+<a id="s-close"></a>
+
+## S119   What actually ran?
+
+**The 51 local assignment lists include conditional studies. Only the 29 complete lists and two observed prefixes supply measured usage.**
+
+**Local assignment and token counts**
+
+| Profile | Assigned | Replies | Unissued | Input | Output |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Coder | 4,576 | 4,576 | 0 | 1,263,828 | 33,838 |
+| Granite | 22,777 | 13,446 | 9,331 | 6,140,015 | 363,923 |
+| Qwen3 | 22,707 | 13,376 | 9,331 | 5,878,165 | 400,991 |
+| Total | 50,060 | 31,398 | 18,662 | 13,282,008 | 798,752 |
+
+No dispatch is unresolved. Service counters use different tokenizers. The sum of client waiting times is 76219.303 seconds. This omits design, grading and analysis. These totals exclude historical services, the research assistants and standalone replication examples.
+
+The first 37 lists closed with 31,078 replies and 7,960 unissued assignments. After 320 implementation tickets, an external request ended the collection. Another 320 tickets and 10,382 assignments in five later diagnostics were withdrawn. All schedules and observed prefixes remain available.
+
+### An independent denominator for the default editor
+
+For 96 chosen distributions take the highest eligible numeric release before 2020, 2023 and 2026. Compare adjacent snapshots, retaining 147 eligible comparisons in 79 packages. Parse 234 distinct source archives without installation. Of 8,471 selected modules, 39 were unreadable.
+
+**Publicly spelled top-level function comparisons**
+
+| Condition | Function pairs | Packages |
+| --- | ---: | ---: |
+| Same file and name | 7,634 | 75 |
+| Matched signature | 7,157 | 75 |
+| Comparable scalar defaults | 2,438 | 63 |
+| Changed scalar default | 21 | 10 |
+| At least one forward proposal | 12 | 6 |
+| Forward syntax matched | 0 | 0 |
+
+> None of the 30 changed parameters required a Boolean flip or base exchange. The editor could not reach any target even with perfect selection. Its accuracy when an eligible edit exists remains unknown. Syntax alone cannot establish behavior.
+
+[retirement/final.json](../retirement/final.json) · [wording/final.json](../wording/final.json) · [disposition/series.md](../disposition/series.md) · [release_defaults/README.md](../release_defaults/README.md) · [release_defaults/counts.json](../release_defaults/counts.json) · [Contents](#s-guide)
 
 ---
 
 <a id="s-table-replay"></a>
 
-## S118   How can I check the Python result?
+## S120   How can I check the Python result?
 
 **Begin with one explicit order. Then reproduce all six rows of the delivery table in the paper. The complete ZIP and standard Python 3.11 or later suffice.**
 
@@ -4194,7 +4269,7 @@ Told P credits preservation if a rejected delivery leaves working code in place.
 
 <a id="s-verification-cost"></a>
 
-## S119   Which files should another lab check?
+## S121   Which files should another lab check?
 
 **One checked file can resolve many assignments. A useful priority depends on which comparison the lab wants to verify. This analysis was designed after grading.**
 
@@ -4223,7 +4298,7 @@ For Qwen3 the first 8 files narrow the interval to −6.5 through −0.9. Other 
 
 <a id="s-clean-calls"></a>
 
-## S120   What if prompts share a history?
+## S122   What if prompts share a history?
 
 **Several assignments use the same function. Earlier messages can supply the very file a later edit is meant to generate. These are counterfactual scores.**
 

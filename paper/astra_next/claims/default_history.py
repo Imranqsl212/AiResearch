@@ -42,3 +42,17 @@ def defaults(r):
           "Two host releases and 12 combinations per host",24,"programs",
           RUN+"release_calls.caller",[g+"table",g+"totals",g+"changes"],
           "Post hoc. Counts concern only these two public defaults and the keyword argument at their one shared call site.")
+
+    f = "release_defaults/counts.json#/"
+    check(r.get(f+"archives")==234 and r.get(f+"intervals/include")==147 and
+          r.get(f+"metrics/aligned/functions")==7157 and r.get(f+"metrics/comparable/functions")==2438 and
+          r.get(f+"metrics/changes/functions")==21 and r.get(f+"metrics/changes/packages")==10 and
+          r.get(f+"counts/parameters")==30 and r.get(f+"counts/boolean_parameters")==0 and
+          r.get(f+"counts/radix_parameters")==0 and
+          all(r.get(f+"metrics/"+direction+"_full/functions")==0 for direction in ("forward","reverse")),
+          "distribution scan")
+    r.add("released_scope","Among 21 changed functions in ten packages, none of 30 changed parameters used either supported edit. No proposal reproduced a full target in either direction.",
+          "Calendar snapshots of 96 chosen Python distributions with 147 included adjacent comparisons",
+          2438,"aligned function pairs with comparable scalar defaults",
+          RUN+"release_defaults.report",[f+"metrics",f+"counts",f+"intervals",f+"archives"],
+          "Syntax only. No observations measure selection performance for in-family changes.")

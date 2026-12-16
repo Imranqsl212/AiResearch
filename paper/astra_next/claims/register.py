@@ -460,12 +460,15 @@ def tools(r):
           RUN+"power_limits.report",[x+"point_ceiling",x+"first_possible","floor_check/records.json#/certificates/contamination"],
           "Complete grade laws allowing independent substitution of a whole owner. Uniform level .025 for the joint claim. No pilot power was measured.",kind="bound")
     y="worst_check/certificate.json#/"
-    check(r.get(x+"even_minimum_range")==[4124,4200] and
+    check(r.get(x+"simple_bracket")==[4124,4200] and r.get(x+"even_minimum_range")==[4126,4126] and
+          r.get(x+"sharp/minimum")==4126 and r.get("triple/certificate.json#/necessity/n")==4125 and
+          r.get("owner_limit/certificate.json#/joint_power")=="0.800006612811" and
           r.get(y+"obstruction/owners")==4122 and r.get(y+"construction/owners")==4200 and
           r.get(x+"paired_480")=="0.048580694388","uniform power")
-    r.add("uniform_power","The smallest even sample sufficient for uniform 80% power with a suitable randomized grade test lies between 4,124 and 4,200 owners.",
-          "Five-point preservation gain and unchanged repair",4200,"owners in the sufficient construction",
-          RUN+"power_limits.report",[x+"overlap",x+"achievable",y+"obstruction",y+"construction"],
+    r.add("uniform_power","The minimum for uniform 80% power at the planning means with a suitable randomized grade test is 4,126 independent owners.",
+          "Five-point preservation gain and unchanged repair",4126,"owners in the sufficient construction",
+          RUN+"power_limits.report",[x+"sharp","triple/certificate.json#/necessity","power_limits/integer.json#/upper_expression",
+          "owner_limit/certificate.json#/joint_power","owner_limit/certificate.json#/null_grid"],
           "Arbitrary independent complete grade laws. An existence proof distinct from the registration draft. No collection proposal.",kind="bound")
     x="usage_evidence/releases.json#/"
     y="usage_evidence/matrix.json#/"
@@ -492,3 +495,24 @@ def tools(r):
           "Forty Edit blocks with 18 slots each",40,"idealized independent permutations",
           RUN+"order_audit.lottery",[x+"k",x+"best"],
           "A preselected slot rule in a hypothetical reshuffle. This is separate from searching the realized order or estimating model errors.",kind="bound")
+
+    x = "retirement/final.json#/"
+    usage = r.get(x+"combined")
+    check([usage[k] for k in ("assigned","received","no_record","unresolved","input_tokens","output_tokens")]
+          == [50060,31398,18662,0,13282008,798752],"closed assignments")
+    r.add("actual_usage","Of 50,060 scheduled assignments, 31,398 replies were recorded and 18,662 assignments were never sent. No send remains unresolved.",
+          "Local rosters, including conditional and withdrawn work",50060,"scheduled assignments",
+          RUN+"retirement.close",[x+"combined",x+"combined_by_profile",x+"retired","wording/final.json#/wording"],
+          "29 complete rosters and two prefixes. Counts exclude the historical panel and separate lab examples.")
+    prefix = "wording/results.json.gz#/"
+    check(r.get(prefix+"status")=="partial","incomplete instructions")
+    for k,model,passed,net in [("t","Qwen3",[1,2,10,7],[-9,11]),("g","Granite",[0,3,10,10],[-7,13])]:
+        base = prefix+"profiles/"+k+"/results/all/"
+        items = [base+a+"/guarded/cells/"+cell for a in ("repair","preserve") for cell in ("000","111")]
+        check([r.get(i)["passed"] for i in items]==passed and
+              all(r.get(i)["observed"]==r.get(i)["missing"]==10 for i in items) and
+              r.get(base+"repair/guarded/focus/net_bounds")==net,"partial instructions")
+        r.add("wording_"+k,f"From the initial ticket to all three instructions, {model} repaired {passed[0]} then {passed[1]} and kept {passed[2]} then {passed[3]} working starts.",
+              "First five projects in the scheduled instruction study, guarded scoring",10,"observed orders per goal and cell",
+              RUN+"wording_audit.audit --sealed",items+[base+"repair/guarded/focus",base+"preserve/guarded/focus"],
+              "Ten other orders per cell and goal remain missing. No direction is established on the full schedule.")

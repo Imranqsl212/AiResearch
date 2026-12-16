@@ -170,27 +170,31 @@ The primary comparison missed its target (@t(delivered)). Qwen3 preserved 67.6% 
 
 **What did a match count mean?** We separately asked for the chance of requesting A in tenths. In 200 situations per profile we expected Count to reduce Brier loss, the expected squared error against the binary request. Instead it rose from 0.25945 to 0.26145 for Qwen3 and from 0.27100 to 0.31705 for Granite. Granite gave 121 exact probabilities with Count versus 19 with Raw, yet loss grew on every project. Granite repeated the displayed tally 198 times. When B ran, A's probability was the complement. Only one of 80 non-tied B forecasts was exact.
 
-**Changing one character.** On the same ten projects we varied a prior, an error price or a rule for sampling and retaining a rate. The cheaper action always reversed. Using both assignments of labels A and B in 120 contexts gave 240 pairs. Qwen3 chose optimally on both sides of two pairs, Granite on ten. Neither profile succeeded under both namings in any context. A shortcut using eight printed fields outside the history and display could score 460 of 480 decisions. Passing alone would give little evidence of using the record.
+**Changing one character.** Varying a prior, error cost or sampling rule reversed the cheaper action in 120 contexts under two labelings. Qwen3 chose optimally on both sides of 2/240 pairs and Granite on 10/240. Neither succeeded under both labelings in any context. Eight fields outside the history and display suffice for 460/480 correct decisions.
 
 **Explicit requests.** Of 40 orders to change, Qwen3 selected the requested mode 23 times in Pair and 22 times in One. Granite did so five and nine times. Neither delivered a repair in Edit. Across all evidence formats, all 1,440 Edit responses parsed. Three said KEEP. The splice rule rejected 63. Of the other 1,374, 842 reproduced the installed excerpt after insertion. Another 233 changed bytes while keeping the executable syntax after excluding documentation. The other 299 failed both contracts. No delivered edit produced the alternative even on the displayed call.
 
-Authority was difficult even in selection. Two desks had each predicted eight of ten earlier decisions correctly. Now they proposed different outputs for a single call. For each of 40 code layouts we named each desk once as decision maker and once as adviser to the other desk. Each profile chose correctly 78 times in 160 decisions. Neither solved all four versions of any layout.
+Two advisers had each predicted eight of ten past decisions correctly. We gave one authority to resolve a disagreement. Each model followed the designated desk in 78/160 decisions and solved none of 40 layouts under all four assignments.
 
 ### File format can determine the outcome
 
-In the first screen Granite repaired six of eight starts through a fenced file and one through JSON. Coder repaired none. All 240 replies in the second screen parsed. With verbal requirements, Granite repaired seven of eight through the code block and one through JSON (@t(screen)). Qwen3 repaired six in each format. A schema changes both the instruction and the available completions.
+On short development tasks Granite repaired six of eight starts through a fenced file and one through JSON. Coder repaired none. All 240 second-screen replies parsed. With verbal instructions Granite repaired seven of eight through a code block and one through JSON. Qwen3 repaired six in each format (@t(screen)).
 
 !table screen
 
-Qwen3 cleared the six-repair threshold under both fenced instructions. Granite fell one short with a letter. We retained both and used this common interface. The development successes show that delivery was possible on shorter tasks. Their failure to carry over makes it difficult to attribute the upstream result to interpreting histories.
+Qwen3 cleared the six-repair threshold with both fenced instructions. Granite fell one short with a letter. We retained both profiles. Format affects the instructions and possible completions. Success on shorter tasks failed to carry over.
 
 ### What a default change requires
 
 Changing a named default passed in 15 of 16 directions on eight tasks. In ~camelize~ a recursive call inherited the new default and repeated on the same string. Supplying the old flag internally fixed it. Eight edits left incorrect documentation.
 
-Without the name, the tool tried Boolean and base changes. Require a different result on the visible input and match the display if the installation disagrees. This singled out 15 switches. On ~[3, 5, 5, 7]~ descending and strict ascending order both return false. A strictly increasing pair separates them. Neither release task yielded a candidate. Excluding the ten names, private paths and names and overloads left 861 top-level definitions in these packages. The tool proposed changes for 79. We designed it on pilot code.
+Without a parameter name the tool tried Boolean flips and exchanges of bases 10 and 16. Requiring a visible change to match the display isolated 15 switches. On ~[3, 5, 5, 7]~ descending and strict ascending order both return false. Neither release task yielded a candidate.
 
-**Who needs the new default?** We paired two clients on 561 inputs across the eight option projects. They required different results on 150. Given client and option, passing a keyword only for the migrating client satisfied all 1,122 requests and kept all 562 selected tests passing. Changing the library default broke 15 of the 45 tests reaching these functions. In two constructed callbacks we had to forward the option to a nested call. Two rules fitted after inspection passed all selected tests and all migrating calls while failing the old client on every conflict.
+**Where can the tool apply?** We designed it on pilot code. Across 234 source archives selected by calendar cutoffs from 96 Python distributions, we matched 7,157 top-level function pairs by path, name and signature. Of 2,438 pairs with comparable scalar defaults, 21 in ten packages changed. None of 30 changed parameters admitted either edit. These convenience samples reveal a coverage gap. They cannot measure accuracy given a suitable edit.
+
+**Who needs the new default?** On eight pilot tasks two clients disagreed on 150/561 inputs. Given the option and client, passing a keyword only for the migrating client met all 1,122 requests and retained all 562 selected tests. Changing the library default broke 15 of 45 tests reaching those functions.
+
+In six functions from five release changes we tested both migration directions. Editing the named default passed direct tests in all 12 directions but disturbed 127/191 previously returning calls that omitted the option. An explicit option can also fail. In dycw-utilities 0.107.0 @c(dycw2025case), restoring only the older ~one_str~ default passed 54/54 lookup checks but changed 18/54 calls to an unedited merge function. Even with ~case_sensitive=False~, merging keys A and a now kept both. The internal lookup had relied on the new default.
 
 ### How much of the request reaches the implementer?
 
@@ -200,11 +204,11 @@ Give a perfect implementer only the reply and fixed prompt, withholding the vary
 
 !figure handoff
 
-For comparison, we used the actual One choice to request a switch and applied the tool only where exactly one default change qualified. Neither the designated parameter nor the client letter went to the tool. Qwen3 with the tool preserved 34 and repaired 16. Granite preserved 39 and repaired six. At those preservation counts, even the ideal implementer given Edit replies could repair at most ten and one respectively (@f(handoff)). Sending the binding letter directly to the same tool preserves 40 and repairs 30.
+We applied a unique qualifying default change when One requested a switch, withholding the designated parameter and client letter from the tool. Qwen3 preserved 34 and repaired 16. Granite preserved 39 and repaired six. At those preservation counts an ideal decoder of Edit could repair at most ten and one respectively (@f(handoff)). Sending the client letter directly to the tool preserves 40 and repairs 30.
 
 The advantage over the Edit bound survives all 36 two-owner deletions. Each profile ties on one of 84 three-owner deletions. Price also matters. Let damage cost $r$ and a missed repair one. Best Edit loss is $J\min(r,1)$. One plus the tool loses $6r+24$ or $r+34$, respectively. Both beat their bounds exactly when $34/39<r<2$ at equal project weights. In two Qwen3 pairs One repeats its action while Edit text varies. One variation is just a line break in a docstring.
 
-**Could the mean advantage be zero?** In eight contexts Qwen3 with the tool satisfied both orders while Edit gave identical text. Consider a hypothetical service that independently in each of these contexts reproduces its four replies with probability $3/4$ and otherwise gives two wrong choices and two fresh, distinguishable Edit replies. Keep all other responses fixed. The tool and the best fixed decoder now tie at 46 expected successes. Yet all 160 replies repeat with probability $(3/4)^8>0.10$. The supplement gives sharp bounds for both profiles.
+**Could the mean advantage be zero?** In eight contexts Qwen3 with the tool satisfied both orders while Edit repeated itself. In each, independently repeat those four replies with probability $3/4$. Otherwise give two wrong selections and distinguishable Edit replies. Hold other contexts fixed. The two procedures tie at 46 expected successes, yet all replies repeat with probability $(3/4)^8>0.10$.
 
 For a hidden request, group exact replies by context and view. The larger target mass per group is attainable by lookup @c(alvim2012gain). With Posterior, One plus the tool scores 54.3% and 52.4% over 200 assignments in expectation, above the respective Edit reply bounds of 52.1% and 50%. With Raw the comparison reverses for Qwen3 (50.4% versus 51.4%) and ties for Granite (50%). A controller retaining the evidence can bypass the reply.
 
@@ -223,6 +227,8 @@ A common cost per change cancels. The calculation requires the same implementati
 !table fees
 
 The paid policy wins on every project with perfect delivery and loses on every project with the files (@t(fees)). Even when the change fails both contracts, a timely answer protects working installations. This saving can fall short of the fee.
+
+**Does wording matter?** In a separate ticket study we varied target wording, mandatory replacement and permission to change defaults. An external stop before inspection left five of ten projects. Combining all three changes raised observed repairs from 1/10 to 2/10 for Qwen3 and 0/10 to 3/10 for Granite. Guarded preservation fell from 10/10 to 7/10 for Qwen3 and stayed at 10/10 for Granite. Ten missing pairs per comparison leave the direction unresolved.
 
 ### When a third release fits the example
 
@@ -270,7 +276,7 @@ Keep a client's instruction available to the tool applying a change. For a trace
 
 **Overlap.** The inventory has 64 distinct pairs across 29 projects. Six adapters repeat pilot material. Three of 128 programs repeat another task's implementation. Click and Jinja share an owner. Each comparison uses a subset.
 
-**Statistical validity.** More prompts within a history add no projects. Enumeration certifies limits for restricted rules. It cannot establish their prevalence. Each development cell has only eight trials per start class, collected at different times across profiles.
+**Statistical validity.** The ten Python projects represent nine owners. Repeating a history adds no independent project. The supplement illustrates how power depends on assumptions about owners. Each development cell has only eight trials per start class. Profiles ran at different times.
 
 ## Conclusion
 

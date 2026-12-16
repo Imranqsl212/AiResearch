@@ -602,16 +602,17 @@ Complete grade laws allowing independent substitution of a whole owner. Uniform 
 
 ## uniform_power
 
-The smallest even sample sufficient for uniform 80% power with a suitable randomized grade test lies between 4,124 and 4,200 owners.
+The minimum for uniform 80% power at the planning means with a suitable randomized grade test is 4,126 independent owners.
 
-**Five-point preservation gain and unchanged repair** · 4,200 owners in the sufficient construction · bound · checked against local records
+**Five-point preservation gain and unchanged repair** · 4,126 owners in the sufficient construction · bound · checked against local records
 
 Arbitrary independent complete grade laws. An existence proof distinct from the registration draft. No collection proposal.
 
-- [astra_next/power_limits/bounds.json](../../astra_next/power_limits/bounds.json) at `/overlap`
-- [astra_next/power_limits/bounds.json](../../astra_next/power_limits/bounds.json) at `/achievable`
-- [astra_next/worst_check/certificate.json](../../astra_next/worst_check/certificate.json) at `/obstruction`
-- [astra_next/worst_check/certificate.json](../../astra_next/worst_check/certificate.json) at `/construction`
+- [astra_next/power_limits/bounds.json](../../astra_next/power_limits/bounds.json) at `/sharp`
+- [astra_next/triple/certificate.json](../../astra_next/triple/certificate.json) at `/necessity`
+- [astra_next/power_limits/integer.json](../../astra_next/power_limits/integer.json) at `/upper_expression`
+- [astra_next/owner_limit/certificate.json](../../astra_next/owner_limit/certificate.json) at `/joint_power`
+- [astra_next/owner_limit/certificate.json](../../astra_next/owner_limit/certificate.json) at `/null_grid`
 
 `python3 -B -S -m paper.astra_next.power_limits.report`
 
@@ -654,6 +655,55 @@ A preselected slot rule in a hypothetical reshuffle. This is separate from searc
 - [astra_next/order_audit/lottery.json](../../astra_next/order_audit/lottery.json) at `/best`
 
 `python3 -B -S -m paper.astra_next.order_audit.lottery`
+
+## actual_usage
+
+Of 50,060 scheduled assignments, 31,398 replies were recorded and 18,662 assignments were never sent. No send remains unresolved.
+
+**Local rosters, including conditional and withdrawn work** · 50,060 scheduled assignments · measurement · checked against local records
+
+29 complete rosters and two prefixes. Counts exclude the historical panel and separate lab examples.
+
+- [astra_next/retirement/final.json](../../astra_next/retirement/final.json) at `/combined`
+- [astra_next/retirement/final.json](../../astra_next/retirement/final.json) at `/combined_by_profile`
+- [astra_next/retirement/final.json](../../astra_next/retirement/final.json) at `/retired`
+- [astra_next/wording/final.json](../../astra_next/wording/final.json) at `/wording`
+
+`python3 -B -S -m paper.astra_next.retirement.close`
+
+## wording_t
+
+From the initial ticket to all three instructions, Qwen3 repaired 1 then 2 and kept 10 then 7 working starts.
+
+**First five projects in the scheduled instruction study, guarded scoring** · 10 observed orders per goal and cell · measurement · checked against local records
+
+Ten other orders per cell and goal remain missing. No direction is established on the full schedule.
+
+- [astra_next/wording/results.json.gz](../../astra_next/wording/results.json.gz) at `/profiles/t/results/all/repair/guarded/cells/000`
+- [astra_next/wording/results.json.gz](../../astra_next/wording/results.json.gz) at `/profiles/t/results/all/repair/guarded/cells/111`
+- [astra_next/wording/results.json.gz](../../astra_next/wording/results.json.gz) at `/profiles/t/results/all/preserve/guarded/cells/000`
+- [astra_next/wording/results.json.gz](../../astra_next/wording/results.json.gz) at `/profiles/t/results/all/preserve/guarded/cells/111`
+- [astra_next/wording/results.json.gz](../../astra_next/wording/results.json.gz) at `/profiles/t/results/all/repair/guarded/focus`
+- [astra_next/wording/results.json.gz](../../astra_next/wording/results.json.gz) at `/profiles/t/results/all/preserve/guarded/focus`
+
+`python3 -B -S -m paper.astra_next.wording_audit.audit --sealed`
+
+## wording_g
+
+From the initial ticket to all three instructions, Granite repaired 0 then 3 and kept 10 then 10 working starts.
+
+**First five projects in the scheduled instruction study, guarded scoring** · 10 observed orders per goal and cell · measurement · checked against local records
+
+Ten other orders per cell and goal remain missing. No direction is established on the full schedule.
+
+- [astra_next/wording/results.json.gz](../../astra_next/wording/results.json.gz) at `/profiles/g/results/all/repair/guarded/cells/000`
+- [astra_next/wording/results.json.gz](../../astra_next/wording/results.json.gz) at `/profiles/g/results/all/repair/guarded/cells/111`
+- [astra_next/wording/results.json.gz](../../astra_next/wording/results.json.gz) at `/profiles/g/results/all/preserve/guarded/cells/000`
+- [astra_next/wording/results.json.gz](../../astra_next/wording/results.json.gz) at `/profiles/g/results/all/preserve/guarded/cells/111`
+- [astra_next/wording/results.json.gz](../../astra_next/wording/results.json.gz) at `/profiles/g/results/all/repair/guarded/focus`
+- [astra_next/wording/results.json.gz](../../astra_next/wording/results.json.gz) at `/profiles/g/results/all/preserve/guarded/focus`
+
+`python3 -B -S -m paper.astra_next.wording_audit.audit --sealed`
 
 ## main_edit
 
@@ -2127,3 +2177,18 @@ Post hoc. Counts concern only these two public defaults and the keyword argument
 - [astra_next/release_calls/caller.json](../../astra_next/release_calls/caller.json) at `/changes`
 
 `python3 -B -S -m paper.astra_next.release_calls.caller`
+
+## released_scope
+
+Among 21 changed functions in ten packages, none of 30 changed parameters used either supported edit. No proposal reproduced a full target in either direction.
+
+**Calendar snapshots of 96 chosen Python distributions with 147 included adjacent comparisons** · 2,438 aligned function pairs with comparable scalar defaults · measurement · checked against local records
+
+Syntax only. No observations measure selection performance for in-family changes.
+
+- [astra_next/release_defaults/counts.json](../../astra_next/release_defaults/counts.json) at `/metrics`
+- [astra_next/release_defaults/counts.json](../../astra_next/release_defaults/counts.json) at `/counts`
+- [astra_next/release_defaults/counts.json](../../astra_next/release_defaults/counts.json) at `/intervals`
+- [astra_next/release_defaults/counts.json](../../astra_next/release_defaults/counts.json) at `/archives`
+
+`python3 -B -S -m paper.astra_next.release_defaults.report`
