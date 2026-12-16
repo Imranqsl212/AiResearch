@@ -34,6 +34,8 @@ Each equal pair costs 0.8 expected successes relative to 100.8. Neither model be
 
 **Which files actually worked?** A ninth input preserved all 214 Qwen3 and 241 Granite file passes. Granite also returned KEEP 39 times. [Reinstating an omitted import](../js_import/README.md) recovered the exact bytes of one of the two reference modules on 46 of Qwen3’s 66 failures. The remaining 20 all returned a third query-string format on the public example. Both the successful restorations and this counterexample were found after the primary evaluation.
 
+**Could another lab verify the difference without running model files?** The [portable evaluator](../lab_js/README.md) hides outcomes beyond the authored controls. On these responses, the One gains of 19.2 and 7.2 exceed even the highest compatible Edit gains of 12.0 and 1.2 per 112. This later diagnostic still needs checks to identify whether editing gained or lost. The [shared-history control](../carryover/README.md) shows why each new request needs a clean context.
+
 ## Offline verification
 
 Run from the repository or extracted review root. These commands read the evidence without invoking a model, loading npm packages or executing submitted code.

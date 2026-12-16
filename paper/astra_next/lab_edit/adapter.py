@@ -9,7 +9,8 @@ import re
 from time import monotonic
 
 # Hash of each manifest, including the order, model-visible prompt bytes and settings.
-TRUST = {"mini":"2b6c3eff75517832b18cc260b19818bb775cc6f4bfe02be531c5fe92036461dc","matched":"79c11f60423794f63e6963806825d558c91b0f6e61acb4616605b960cdac455b"}
+TRUST = {"mini":"2b6c3eff75517832b18cc260b19818bb775cc6f4bfe02be531c5fe92036461dc","matched":"79c11f60423794f63e6963806825d558c91b0f6e61acb4616605b960cdac455b",
+         "javascript":"1fb7e659450ef71ea25bd864a2d6676733c06b4de288bac553d7c2f3ab77b6f4"}
 VERSION = "execution-history-edit-1"
 
 

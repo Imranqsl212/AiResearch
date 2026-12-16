@@ -31,16 +31,17 @@ The last three columns use **tenths of expected cases**, conditional on the inst
 
 The small example uses Jinja, both starts, both displayed producers, three interfaces and eight presentations per context. The full version uses ten projects and all 18 presentations. Both retain the relative order and exact messages of the Qwen3 assignment. They omit the original rotation between services. The project descriptions include third-party material. Keep the [notices](../distribution/NOTICES.md) with the evaluation materials. Do not put the grading tree in the model's working directory.
 
-**Keep sessions separate.** Give the predictor only the current prompt, schema and options. Reset conversation and retrieval state between requests. Keep other requests, replies, examples, adapter source and study files out of reach. The prompt for an edit omits the alternative. In the public order, a Pair prompt for that project has already shown both implementations before 24 of 32 mini edits and 630 of 720 matched edits. The `check` command compares the actual source listings and reports this exposure under `shared_session_risk`. A stateless run prevents the previous request from supplying context.
+**Keep sessions separate.** Give the predictor only the current prompt, schema and options. Reset conversation and retrieval state between requests. Keep other requests, replies, examples, adapter source and study files out of reach. The prompt for an edit omits the alternative. In the public order, a Pair prompt for that project has already shown both implementations before 24 of 32 mini edits and 630 of 720 matched edits. The `check` command compares the actual source listings and reports this exposure under `shared_session_risk`. A [reconstruction of four orders](../carryover/README.md) counts how often earlier messages actually supply the alternative bytes.
 
 All 96 mini requests and all 1,440 [transfer choices](../lab/README.md) occur again in matched. The 64 mini choices occur in both other exports. Count each request once when combining records. If a predictor was tuned on mini, disclose the exposure and exclude that project from any held-out estimate.
 
 ### Use a private local predictor
 
-For an illustrative export with another baseline, use the following. Replace the callback body with your own authorized local predictor for real evaluation. Choose an unused output directory per model and setting. The callback receives only the three shown public fields and must issue one fresh turn per request. Neither the directory nor the request ID belongs in the model context. The local example callback performs no inference.
+Start with one Jinja task, 96 requests and 32 edits. If your model might produce new functions, plan for the [pinned macOS evaluation environment](../trees/README.md) before collection. Scoring without it requires a known implementation or a stored evaluation. For only three decision requests, use depth 1 with `--one-error` in the [shorter choice control](../depth_lab/compact.md). Replace the callback body with your own authorized local predictor for real evaluation. Choose an unused output directory per model and setting. The callback receives only the three shown public fields and must issue one fresh turn per request. Neither the directory nor the request ID belongs in the model context. The local example callback performs no inference.
 
 ~~~sh
-python3 -B -S -m paper.astra_next.lab_edit export matched "$work/other"
+work="$(mktemp -d)"
+python3 -B -S -m paper.astra_next.lab_edit export mini "$work/other"
 python3 -I -B -S - "$work/other" <<'PY'
 import sys
 from pathlib import Path
@@ -54,10 +55,10 @@ def predict(prompt, schema, options):
 collect(folder, "hold-control-v1", predict)
 PY
 python3 -I -B -S "$work/other/adapter.py" verify "$work/other"
-python3 -B -S -m paper.astra_next.lab_edit score "$work/other" --full > "$work/report.json"
+python3 -B -S -m paper.astra_next.lab_edit score "$work/other" > "$work/report.json"
 ~~~
 
-The callback returns a tuple of raw text and finish reason (stop or length). A third dictionary can supply input_tokens, output_tokens and reported model identifier. Missing provider counters remain absent. Pin the runtime, model identity, parameters and any deviations independently. Label the report as a scripted control or model run and keep that description with its source hash. The `model` value is a caller-supplied label. A matching score or hash cannot establish that inference occurred.
+Change `mini` to `matched` for the ten-project run. The callback returns a tuple of raw text and finish reason (stop or length). A third dictionary can supply input_tokens, output_tokens and reported model identifier. Missing provider counters remain absent. Pin the runtime, model identity, parameters and any deviations independently. Label the report as a scripted control or model run and keep that description with its source hash. The `model` value is a caller-supplied label. A matching score or hash cannot establish that inference occurred.
 
 Copy only the clean exported adapter, manifest and requests to the collection machine. A trusted caller must keep them outside the tested model's access. Preserve the original export for scoring. Return only events.jsonl and seal.json. The adapter appends a durable start before each call and a chained terminal record with UTC times, hashes and usage after it. The seal binds the bytes and profile. Hashes can catch changes but cannot authenticate the sender. Do not put sensitive information into a profile string.
 

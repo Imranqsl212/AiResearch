@@ -212,7 +212,7 @@ def exposure(requests):
 
 def exercise():
     """Two sample inventories, two baseline reports and a byte comparison with the study."""
-    check(len(adapter.TRUST)==2,"expected two scopes")
+    check(set(adapter.TRUST)=={"mini","matched","javascript"},"different public scopes")
     _,original = frozen(RUNS/"transfer_t")
     results = {}
     ids = {}

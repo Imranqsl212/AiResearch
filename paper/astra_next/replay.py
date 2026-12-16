@@ -217,6 +217,9 @@ def plans(verbose=False):
     child('option_review.review','--check',verbose=verbose)
     child('edit_shape.study',verbose=verbose)
     child('lab_edit','check',verbose=verbose)
+    child('lab_js','check',verbose=verbose)
+    child('lab_js/verify.py',script=True,verbose=verbose)
+    child('carryover/verify.py',script=True,verbose=verbose)
     child('cohort.recount',verbose=verbose)
     if (BASE/'data/c5/trajectories.jsonl').is_file():
         child('cohort.recount','--from-checkout',verbose=verbose)
