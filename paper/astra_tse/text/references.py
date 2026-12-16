@@ -54,6 +54,8 @@ def entry(data):
         fields.extend(["arXiv:"+data["preprint"], "preprint", str(data["year"])])
     else:
         fields.append(data["short"])
+        if "status" in data:
+            fields.append(data["status"])
         if "volume" in data:
             fields.append("vol. "+data["volume"])
         if "number" in data:
@@ -70,6 +72,12 @@ def entry(data):
     quoted = title.replace("“", chr(96)).replace("”", "'")
     tex = (escape(names + ", “") + r"\href{" + url(link) + "}{" + escape(quoted) +
            "}," + "'' " + ", ".join(tex_fields) + ".")
+    if data["kind"] == "online":
+        tex += r" \url{" + link + "}."
+    elif "doi" in data:
+        # Preserve a printed identifier in addition to the clickable title.
+        tex += r" DOI \nolinkurl{" + data["doi"] + "}."
+        text += " DOI " + data["doi"] + "."
     return text, tex, link
 
 
@@ -90,6 +98,8 @@ def bib_record(key, data):
         fields["eid"] = data["article"]
     if "accessed" in data:
         fields["note"] = "Accessed December 16, 2026"
+    if "status" in data:
+        fields["note"] = data["status"].capitalize()
     if "preprint" in data:
         fields["archivePrefix"] = "arXiv"
         fields["eprint"] = data["preprint"]

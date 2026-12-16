@@ -12,8 +12,9 @@ HEADER = r"""\RequirePackage[T1]{fontenc}
 \documentclass[10pt,journal,compsoc]{IEEEtran}
 \usepackage{amsmath,amssymb,booktabs,graphicx,xcolor,mathpazo,courier}
 \usepackage[scaled=.95]{helvet}
-\usepackage{cite,balance,array}
+\usepackage{cite,array}
 \usepackage[hidelinks]{hyperref}
+\urlstyle{same}
 \hypersetup{pdfauthor={@byline},pdftitle={@title}}
 \interdisplaylinepenalty=2500
 \setlength{\emergencystretch}{1.3em}
@@ -209,15 +210,17 @@ class Article:
                 "missing reference to figure, equation or table")
         require(self.available.keys() == self.cited.keys(), "unused sources")
         md.append("## References")
-        tex.append(r"\begin{thebibliography}{99}")
+        split = self.meta.get("split_before_reference")
+        if split:
+            require(1 < split <= len(self.cited), "reference column break")
+            tex.append(r"\IEEEtriggeratref{" + str(split) + "}")
+        tex.append(r"\begin{thebibliography}{99}\raggedright\interlinepenalty=10000\relax")
         bib, links = [], []
         for key, i in self.cited.items():
             data = self.available[key]
             plain, lit, link = entry(data)
             links.append(link)
             md.append(f"[{i}] {plain}")
-            if i == 14:
-                tex.append(r"\balance")
             tex.append(r"\bibitem{" + key + "}" + lit)
             bib.append(bib_record(key, data))
         tex.append(r"\end{thebibliography}" + "\n" + r"\end{document}")

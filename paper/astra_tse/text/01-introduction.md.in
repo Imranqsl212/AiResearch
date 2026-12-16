@@ -12,7 +12,7 @@ We study an assistant that selects a default and a tool that applies it. We fix 
 
 @figure decision
 
-In the clearest case, Qwen3 4B passed the entire explicit control on {{q_pass}} of {{n}} installations. It never chose the more likely request on all four evidence prompts for an installation. The zero alone is hard to interpret. A single error under either assignment defeats the four-part criterion. The individual pairs tell us more. On {{h_equal}} of {{pairs}} evidence pairs the entire reply was identical when the optimal choice changed. A downstream tool given only that reply and the shared context lacks the information to get both right.
+With the letter interface Qwen3 4B passed the entire explicit control on {{q_pass}} of {{n}} installations. It never chose the more likely request on all four evidence prompts for an installation. The zero alone is hard to interpret. A single error under either assignment defeats the four-part criterion. The individual pairs tell us more. On {{h_equal}} of {{pairs}} evidence pairs the entire reply was identical when the optimal choice changed. A downstream tool given only that reply and the shared context lacks the information to get both right.
 
 We ask three questions.
 
@@ -22,4 +22,4 @@ We ask three questions.
 
 **RQ3.** When the tool copies the requested default, which caller observations distinguish the resulting file from the original, and when does the result agree with the other release?
 
-The unit in the first two questions is a package with one installed signature. The last question concerns selected inputs on both source versions. It tests whether the same observation would be useful for verifying the requested edit. We make no inference about the frequency of either client requirement in practice.
+Our contributions are a paired test on real edit sites, an exact limit on what a tool could recover from the stored replies, and a check of whether caller tests can verify the selected change. The first two analyses use a package and one installed signature as the unit. The last uses selected inputs on both source versions. We make no inference about how often clients request each behavior.

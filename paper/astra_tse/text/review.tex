@@ -2,8 +2,9 @@
 \documentclass[10pt,journal,compsoc]{IEEEtran}
 \usepackage{amsmath,amssymb,booktabs,graphicx,xcolor,mathpazo,courier}
 \usepackage[scaled=.95]{helvet}
-\usepackage{cite,balance,array}
+\usepackage{cite,array}
 \usepackage[hidelinks]{hyperref}
+\urlstyle{same}
 \hypersetup{pdfauthor={Anonymous authors},pdftitle={Can a Model Infer a Requested Default? Paired Tests on 60 Python Packages}}
 \interdisplaylinepenalty=2500
 \setlength{\emergencystretch}{1.3em}
@@ -34,7 +35,7 @@ We study an assistant that selects a default and a tool that applies it. We fix 
 \caption{What a fixed display tells us about the request. The MessagePack example uses the recorded decks and Qwen3 replies for one assignment of labels. The runner is hypothetical. Both requests have prior probability one half. With nine H cards the preferred action is to switch to False. With one, it is to keep True.}\label{fig:decision}
 \end{figure*}
 
-In the clearest case, Qwen3 4B passed the entire explicit control on 50 of 60 installations. It never chose the more likely request on all four evidence prompts for an installation. The zero alone is hard to interpret. A single error under either assignment defeats the four-part criterion. The individual pairs tell us more. On 107 of 120 evidence pairs the entire reply was identical when the optimal choice changed. A downstream tool given only that reply and the shared context lacks the information to get both right.
+With the letter interface Qwen3 4B passed the entire explicit control on 50 of 60 installations. It never chose the more likely request on all four evidence prompts for an installation. The zero alone is hard to interpret. A single error under either assignment defeats the four-part criterion. The individual pairs tell us more. On 107 of 120 evidence pairs the entire reply was identical when the optimal choice changed. A downstream tool given only that reply and the shared context lacks the information to get both right.
 
 We ask three questions.
 
@@ -44,7 +45,7 @@ We ask three questions.
 
 \textbf{RQ3.} When the tool copies the requested default, which caller observations distinguish the resulting file from the original, and when does the result agree with the other release?
 
-The unit in the first two questions is a package with one installed signature. The last question concerns selected inputs on both source versions. It tests whether the same observation would be useful for verifying the requested edit. We make no inference about the frequency of either client requirement in practice.
+Our contributions are a paired test on real edit sites, an exact limit on what a tool could recover from the stored replies, and a check of whether caller tests can verify the selected change. The first two analyses use a package and one installed signature as the unit. The last uses selected inputs on both source versions. We make no inference about how often clients request each behavior.
 
 \section{Requests, observations and replies}
 
@@ -76,7 +77,9 @@ A_{\max}=p-\left(p-\tfrac{1}{2}\right)\frac{C}{N}.
 
 \textbf{Reason.} With an identical reply, the lookup must give the same answer twice. Its two scores are $p$ and $1-p$, so the mean is one half. Randomizing the answer cannot improve the expectation. With distinct replies the table can assign the optimal action to each. Averaging gives \eqref{eq:ceiling}. The argument covers arbitrary reply strings, including an invalid literal that the deployed parser would reject. It is an application of optimal decisions conditional on an observed message \cite{alvim2012gain}.
 
-For the project criterion a deterministic lookup needs distinct replies within each of the two labelings. That condition is also sufficient because the two keys differ. A collision under either key rules out a complete success. This bound applies to a specific handoff between components. A controller with the ticket or full deck can solve the problem directly. Fresh model calls can yield different replies.
+For the project criterion a deterministic lookup needs distinct replies within each of the two labelings. That condition is also sufficient because the two keys differ. A collision under either key rules out a complete success. This bound applies to a specific handoff between components. A controller with the ticket or full deck can solve the problem directly.
+
+A bound on future calls would require more information. Let $D$ be the total variation distance between the two reply distributions for one shared context. With equal regime weights the best classifier can identify the regime with probability $(1+D)/2$ \cite{nielsen14}. Choosing its favored action therefore yields mean ticket agreement $1/2+(p-1/2)D$ when the reply depends on the latent request only through the prompt. For the two stored replies, the point masses coincide or are disjoint. One draw per prompt cannot tell us the distance between the underlying distributions.
 
 \subsection{What could falsify the diagnosis?}
 
@@ -86,29 +89,29 @@ A different loss can occur at verification. For each input compare the two files
 
 \section{Relation to existing evaluations}
 
-\subsection{Defaults, releases and client behavior}
+\subsection{What changes between two tests?}
 
-A library can change an omitted argument without changing the name of a function. Du and Ma model Python APIs to detect breaking changes \cite{du22}. Montandon et al. studied 93 default argument changes across three data science libraries and examined their impact on clients \cite{montandon25}. Their results motivate separating an observable declaration change from an impact on a particular call. We fix a pair of declarations and vary which binding the client requests. We include both forward and backward transfers. Neither direction is intrinsically a repair.
+Liang et al. \cite{liang26} provide a close precedent for the explicit control. They show a code model two sets of expected outputs for the same visible inputs. Success requires programs that implement both rules on unseen inputs. Explicit descriptions of each rule establish whether the model can implement it. In our evidence pairs even the observed value stays fixed. We change the stated process that selected that value. Providing the candidate edits lets us locate failures at the choice itself, before any code has to be generated.
 
-LibEvolutionEval tests version-specific code completion over eight libraries \cite{kuhar25}. LibEvoBench studies consistency across API versions \cite{libevo26}. Such tasks require the model to use the right interface for a release. Our design supplies the installed signature and both candidate values. A model with perfect recall of the latest release would still need to select the older value on some tickets.
+Metamorphic testing specifies relations between executions under input transformations \cite{segura16}. CheckList distinguishes invariance from an expected directional change \cite{ribeiro20}. Both expectations apply here. Exchanging the labels should preserve the physical choice. Changing the authorization or the evidential meaning of a display should reverse it.
 
-Differential testing compares the behavior of related programs \cite{mckeeman98}. Mutation testing asks whether a test can distinguish a variant from the original program \cite{jia11}. Studies of automated repair have shown why passing a validation suite is insufficient to establish patch correctness \cite{qi15}. In a recent preprint, Chen et al. test repairs after API migrations against hidden requirements \cite{chen26}. Their study includes finite repair menus and unchanged controls. It holds the client's obligation fixed and asks when a release check accepts an incorrect repair. We vary the obligation at a fixed edit site. For each candidate we distinguish the selected literal, the binding on entry and agreement with another release on a given input.
+Studies of code consistency typically preserve some aspect of the problem. Honarvar et al. use templates and an oracle to measure consistent correctness in neighborhoods of programming questions \cite{honarvar25}. MuCoCo probes code generation under meaning-preserving mutations \cite{chou26}. SpecPath varies the history of updates that lead to the same active requirement \cite{specpath26}. Jin and Chen examine acceptance and rejection by a reviewer when a fixed requirement is paired with correct and buggy implementations \cite{jin26}. In our control the implementation stays fixed and the requirement varies.
 
-\subsection{Sensitivity to changed and unchanged requirements}
+Small changes in the problem statement in CTF-Code can change the target substantially \cite{luo2025details}. NoFunEval studies editing and classification under additional requirements \cite{singhal2024nofuneval}. FixedBench tests whether agents can leave code alone when appropriate \cite{gloaguen2026fixedbench}. Our pairing means that a blanket preference for inaction, like a blanket preference for change, fails at every site.
 
-Metamorphic testing relates executions under transformations of the input \cite{segura16}. CheckList distinguishes tests of invariance from tests with a directional expectation \cite{ribeiro20}. Honarvar et al. generate neighborhoods of related programming questions from templates, use an associated oracle and evaluate consistent correctness \cite{honarvar25}. MuCoCo searches for inconsistent code behavior after meaning-preserving mutations \cite{chou26}. SpecPath studies different histories that resolve to the same active requirement \cite{specpath26}. In our tests, exchanging labels should preserve the physical choice. Changing the ticket or the observation mechanism should reverse it.
+\subsection{When is a changed default a useful edit?}
 
-The paired design closest to ours is due to Liang et al. \cite{liang26}. They give two sets of expected outputs on the same visible inputs. Success requires generating programs for both rules and passing separate tests on unseen inputs. Direct descriptions of the two rules provide a control. We also ask for opposite decisions and supply explicit controls. In our evidence pairs the displayed binding stays fixed. The only change is how that observation was selected. The model chooses between supplied values, so a failure can occur before code generation.
+Du and Ma model Python APIs to detect breaking changes \cite{du22}. Montandon et al. studied 93 default argument changes in three data science libraries and examined the impact on client calls \cite{montandon25}. They motivate treating a new declaration and an observable change in a client as separate events. Version-sensitive evaluations such as LibEvolutionEval \cite{kuhar25} and LibEvoBench \cite{libevo26} ask whether code models can use an evolving library correctly. In our setting even perfect recall of the latest release would leave the decision open. The installed signature and both values are given, and either the older or newer behavior may be requested.
 
-CTF-Code makes small changes to problem statements that substantially alter the expected output \cite{luo2025details}. NoFunEval examines code editing and classification under additional requirements \cite{singhal2024nofuneval}. FixedBench tests coding agents on tasks that call for leaving code alone \cite{gloaguen2026fixedbench}. We put a no-change request and a change request on the very same installation. The version, visible options and observed value cannot explain different targets within a pair. A one-character change suffices in the explicit control.
+Comparing the two files builds on differential testing \cite{mckeeman98}. Asking whether a test detects the change follows mutation testing \cite{jia11}. Passing a test suite provides limited evidence of patch correctness \cite{qi15}. Testora uses the intent expressed in a pull request to judge differences exposed by running tests on the two versions \cite{pradel26}. BBCBench derives post-upgrade checks from reference fixes, including cases where restoring previous behavior would be wrong \cite{bbc26}. In a study of silent migration failures, X. Chen et al. enumerate candidate repairs and compare release checks with hidden client obligations \cite{chen26}. We distinguish two possible obligations for the very same candidate. A request to copy a declared default may succeed even when compatibility with the other release fails on a particular call.
 
-\subsection{Selection and evidence}
+\subsection{How is evidence selected and communicated?}
 
-ExPairT-LLM uses pairwise questions to select among candidate programs \cite{yuviler2026expairt}. In pragmatic synthesis, the process by which someone chooses examples informs the inferred target \cite{pu20}. Our runner makes the selection probabilities explicit. The choice can reverse without any change in the observed binding. Work on discrete probabilistic reasoning shows that how frequencies are represented can matter \cite{pournemat2026uncertainty}. We use a single representation with an unusually easy shortcut, described below.
+Sampling assumptions can change the inferences people draw from identical examples \cite{shafto14}. Alister et al. held target clues fixed while varying what participants learned about the provider \cite{alister26}. In pragmatic synthesis, an account of how someone chose examples helps identify the intended program \cite{pu20}. Here the runner's selection probabilities are stated. Across a pair the likelihood ratio changes from nine to one ninth.
 
-Multiple-choice studies distinguish the effects of label tokens and option order \cite{wei24}. Input order also affects software fault localization \cite{rafi2026order}. We exchange both the mapping and the order of values, so our two presentations measure sensitivity to the combination. Format studies compare free and constrained responses \cite{tam2024speak} and separate the effects of instructions from decoding constraints \cite{lee2026format}. Our change of interface combines both factors.
+Si et al. probe which of two rules a model favors when demonstrations alone are ambiguous \cite{si23}. Ambig-SWE lets an agent ask for clarification of an underspecified issue \cite{ambig26}. ExPairT-LLM uses pairwise questions to select a candidate program \cite{yuviler2026expairt}. Our experiment admits one response and no question. A user can therefore inspect both the decision and the information left in that response.
 
-These precedents motivate three contributions. We pair an explicit control with an inference test on the same real edit sites. We measure which failed decisions a deterministic consumer of the reply could still recover. Finally, we connect the choices to verified source destinations and use paired caller observations to expose both informative and uninformative tests. The last two analyses explain where a request or a useful behavioral distinction can be lost.
+Even this narrow test depends on presentation. Prior work documents effects of representing frequencies \cite{pournemat2026uncertainty}, assigning labels and ordering options \cite{wei24}, and ordering evidence in software fault localization \cite{rafi2026order}. Studies of response formats compare free and structured replies \cite{tam2024speak} and separate instructions from decoding constraints \cite{lee2026format}. Our label exchange changes both token assignment and option order. Our interface comparison changes both instructions and constraints. The paired results below concern these combined changes.
 
 \section{Study design}
 
@@ -138,7 +141,7 @@ The prompt states the sampling law, equal prior and precedence of explicit ticke
 
 \subsection{Models and collection}
 
-The two complete models were Qwen3 4B Instruct 2507 \cite{qwen} and Ministral 3 3B \cite{ministral}. We refer to them as Qwen3 and Ministral. We used local quantized models with pinned manifests and Ollama 0.35.0. Each request had temperature zero, seed 20261215, a 2,048-token context and at most 24 generated tokens. We made one call per prompt. These settings define a run without establishing reproducibility across devices.
+The two complete models were Qwen3 4B Instruct 2507 \cite{qwen} and Ministral 3 3B \cite{ministral}. We refer to them as Qwen3 and Ministral. Both ran locally with \texttt{Q4\_\allowbreak{}K\_\allowbreak{}M} quantization in Ollama 0.35.0. We matched the full SHA-256 digest in each frozen plan to a public model manifest. The supplement lists the model and template digests. Each request had temperature zero, seed 20261215, a 2,048-token context and at most 24 generated tokens. We made one call per prompt. These settings define a run without establishing reproducibility across devices.
 
 The literal protocol preceded release collection. On four synthetic fixtures, 32 of 40 Qwen3 replies failed to identify a menu value. This motivated adding the matched letter interface for two models. The additional design and a secondary rule for recovering proposals from literal replies were fixed after development and before release responses. All 240 fixture replies are separate from the release data. The protocols were local records. There was no public preregistration.
 
@@ -437,77 +440,93 @@ The byline-free companion includes the exact source records used here.
 
 OpenAI Codex (GPT-6) generated or revised the title, abstract, every section of this article and the supplement. Its work included study design, prompt construction, data collection code, statistical analysis, interpretation, table and figure generation, reference preparation and internal AI review. The local models described in the methods supplied the evaluated replies. No independent human ratings enter the reported results.
 
-\begin{thebibliography}{99}
+\IEEEtriggeratref{36}
 
-\bibitem{msgpack}MessagePack for Python contributors, ``\href{https://github.com/msgpack/msgpack-python\#msgpack-10}{Upgrade notes for msgpack 1.0},'' Online, accessed Dec. 16, 2026.
+\begin{thebibliography}{99}\raggedright\interlinepenalty=10000\relax
 
-\bibitem{barr15}E. T. Barr, M. Harman, P. McMinn, M. Shahbaz, and S. Yoo, ``\href{https://doi.org/10.1109/TSE.2014.2372785}{The Oracle Problem in Software Testing: A Survey},'' \emph{IEEE Trans. Softw. Eng.}, vol. 41, no. 5, pp. 507--525, 2015.
+\bibitem{msgpack}MessagePack for Python contributors, ``\href{https://github.com/msgpack/msgpack-python\#msgpack-10}{Upgrade notes for msgpack 1.0},'' Online, accessed Dec. 16, 2026. \url{https://github.com/msgpack/msgpack-python#msgpack-10}.
 
-\bibitem{alvim2012gain}M. S. Alvim, K. Chatzikokolakis, C. Palamidessi, and G. Smith, ``\href{https://doi.org/10.1109/CSF.2012.26}{Measuring Information Leakage Using Generalized Gain Functions},'' \emph{Proc. IEEE CSF}, pp. 265--279, 2012.
+\bibitem{barr15}E. T. Barr, M. Harman, P. McMinn, M. Shahbaz, and S. Yoo, ``\href{https://doi.org/10.1109/TSE.2014.2372785}{The Oracle Problem in Software Testing: A Survey},'' \emph{IEEE Trans. Softw. Eng.}, vol. 41, no. 5, pp. 507--525, 2015. DOI \nolinkurl{10.1109/TSE.2014.2372785}.
 
-\bibitem{du22}X. Du and J. Ma, ``\href{https://doi.org/10.1109/ISSRE55969.2022.00052}{AexPy: Detecting API Breaking Changes in Python Packages},'' \emph{Proc. IEEE ISSRE}, pp. 470--481, 2022.
+\bibitem{alvim2012gain}M. S. Alvim, K. Chatzikokolakis, C. Palamidessi, and G. Smith, ``\href{https://doi.org/10.1109/CSF.2012.26}{Measuring Information Leakage Using Generalized Gain Functions},'' \emph{Proc. IEEE CSF}, pp. 265--279, 2012. DOI \nolinkurl{10.1109/CSF.2012.26}.
 
-\bibitem{montandon25}J. E. Montandon, L. L. Silva, C. Politowski, D. Prates, A. D. B. Bonif\'{a}cio, and G. El Boussaidi, ``\href{https://doi.org/10.1016/j.jss.2025.112460}{Unboxing Default Argument Breaking Changes in 1 + 2 data science libraries},'' \emph{J. Syst. Softw.}, vol. 229, Art. no. 112460, 2025.
+\bibitem{nielsen14}F. Nielsen, ``\href{https://doi.org/10.1016/j.patrec.2014.01.002}{Generalized Bhattacharyya and Chernoff upper bounds on Bayes error using quasi-arithmetic means},'' \emph{Pattern Recognit. Lett.}, vol. 42, pp. 25--34, 2014. DOI \nolinkurl{10.1016/j.patrec.2014.01.002}.
 
-\bibitem{kuhar25}S. Kuhar et al., ``\href{https://aclanthology.org/2025.naacl-long.348/}{LibEvolutionEval: A Benchmark and Study for Version-Specific Code Generation},'' \emph{Proc. NAACL}, pp. 6826--6840, 2025.
+\bibitem{liang26}Y. Liang, C. Gan, R. Ying, H. Wei, Z. Cui, and S. Ni, ``\href{https://arxiv.org/abs/2607.26244v2}{Do Code Language Models Follow Tests? Paired Interventions on Program Behavior},'' arXiv:2607.26244v2, preprint, 2026.
 
-\bibitem{libevo26}D. Cipollone, S. Titov, M. Izadi, E. Bogomolov, and A. van Deursen, ``\href{https://arxiv.org/abs/2606.25402}{LibEvoBench: Probing Temporal Knowledge Stratification in Code Generation Models},'' arXiv:2606.25402, preprint, 2026.
+\bibitem{segura16}S. Segura, G. Fraser, A. B. Sanchez, and A. Ruiz-Cort\'{e}s, ``\href{https://doi.org/10.1109/TSE.2016.2532875}{A Survey on Metamorphic Testing},'' \emph{IEEE Trans. Softw. Eng.}, vol. 42, no. 9, pp. 805--824, 2016. DOI \nolinkurl{10.1109/TSE.2016.2532875}.
 
-\bibitem{mckeeman98}W. M. McKeeman, ``\href{https://www.cs.tufts.edu/comp/150FP/archive/bill-mckeeman/DifferentailTesting.pdf}{Differential Testing for Software},'' \emph{Digit. Tech. J.}, vol. 10, no. 1, pp. 100--107, 1998.
+\bibitem{ribeiro20}M. T. Ribeiro, T. Wu, C. Guestrin, and S. Singh, ``\href{https://aclanthology.org/2020.acl-main.442/}{Beyond Accuracy: Behavioral Testing of NLP Models with CheckList},'' \emph{Proc. ACL}, pp. 4902--4912, 2020. DOI \nolinkurl{10.18653/v1/2020.acl-main.442}.
 
-\bibitem{jia11}Y. Jia and M. Harman, ``\href{https://doi.org/10.1109/TSE.2010.62}{An Analysis and Survey of the Development of Mutation Testing},'' \emph{IEEE Trans. Softw. Eng.}, vol. 37, no. 5, pp. 649--678, 2011.
+\bibitem{honarvar25}S. Honarvar, M. Rei, and A. Donaldson, ``\href{https://doi.org/10.1109/TSE.2025.3612251}{The `Question Neighbourhood' Approach for Systematic Evaluation of Code-Generating LLMs},'' \emph{IEEE Trans. Softw. Eng.}, vol. 51, no. 11, pp. 3138--3167, 2025. DOI \nolinkurl{10.1109/TSE.2025.3612251}.
 
-\bibitem{qi15}Z. Qi, F. Long, S. Achour, and M. Rinard, ``\href{https://doi.org/10.1145/2771783.2771791}{An analysis of patch plausibility and correctness for generate-and-validate patch generation systems},'' \emph{Proc. ISSTA}, pp. 24--36, 2015.
-
-\bibitem{chen26}X. Chen, G. Zhu, Z. Wang, and C. Wang, ``\href{https://arxiv.org/abs/2611.08269v3}{Accepted but Wrong: Silent Failures of LLM Code Repairs after API Migrations},'' arXiv:2611.08269v3, preprint, 2026.
-
-\bibitem{segura16}S. Segura, G. Fraser, A. B. Sanchez, and A. Ruiz-Cort\'{e}s, ``\href{https://doi.org/10.1109/TSE.2016.2532875}{A Survey on Metamorphic Testing},'' \emph{IEEE Trans. Softw. Eng.}, vol. 42, no. 9, pp. 805--824, 2016.
-
-\bibitem{ribeiro20}M. T. Ribeiro, T. Wu, C. Guestrin, and S. Singh, ``\href{https://aclanthology.org/2020.acl-main.442/}{Beyond Accuracy: Behavioral Testing of NLP Models with CheckList},'' \emph{Proc. ACL}, pp. 4902--4912, 2020.
-
-\balance
-
-\bibitem{honarvar25}S. Honarvar, M. Rei, and A. Donaldson, ``\href{https://doi.org/10.1109/TSE.2025.3612251}{The `Question Neighbourhood' Approach for Systematic Evaluation of Code-Generating LLMs},'' \emph{IEEE Trans. Softw. Eng.}, vol. 51, no. 11, pp. 3138--3167, 2025.
-
-\bibitem{chou26}C. J. Chou, K. T. Lwin, and E. Soremekun, ``\href{https://aclanthology.org/2026.findings-emnlp.112/}{MuCoCo: Automated Consistency Testing of Code LLMs},'' \emph{Findings of EMNLP}, pp. 2307--2326, 2026.
+\bibitem{chou26}C. J. Chou, K. T. Lwin, and E. Soremekun, ``\href{https://aclanthology.org/2026.findings-emnlp.112/}{MuCoCo: Automated Consistency Testing of Code LLMs},'' \emph{Findings of EMNLP}, pp. 2307--2326, 2026. DOI \nolinkurl{10.18653/2026.findings-emnlp.112}.
 
 \bibitem{specpath26}Y. Wu, H. Wang, H. Yang, J. Ji, and F. Lin, ``\href{https://arxiv.org/abs/2608.09799v1}{SpecPath: Testing Coding Agents Across Contract-Equivalent Specification Histories},'' arXiv:2608.09799v1, preprint, 2026.
 
-\bibitem{liang26}Y. Liang, C. Gan, R. Ying, H. Wei, Z. Cui, and S. Ni, ``\href{https://arxiv.org/abs/2607.26244v2}{Do Code Language Models Follow Tests? Paired Interventions on Program Behavior},'' arXiv:2607.26244v2, preprint, 2026.
+\bibitem{jin26}H. Jin and H. Chen, ``\href{https://doi.org/10.1007/s10515-026-00638-5}{Are LLMs reliable code reviewers? systematic overcorrection in requirement conformance judgement},'' \emph{Autom. Softw. Eng.}, vol. 33, no. 3, Art. no. 90, 2026. DOI \nolinkurl{10.1007/s10515-026-00638-5}.
 
 \bibitem{luo2025details}X. Luo et al., ``\href{https://arxiv.org/abs/2505.14597v1}{Success is in the Details: Evaluate and Enhance Details Sensitivity of Code LLMs through Counterfactuals},'' arXiv:2505.14597v1, preprint, 2025.
 
 \bibitem{singhal2024nofuneval}M. Singhal, T. Aggarwal, A. Awasthi, N. Natarajan, and A. Kanade, ``\href{https://proceedings.colm.cc/paper_files/paper/2024/hash/c85107521f0565bf3d6bb6bb14a9eec8-Abstract-Conference.html}{NoFunEval: Funny How Code LMs Falter on Requirements Beyond Functional Correctness},'' \emph{Proc. COLM}, 2024.
 
-\bibitem{gloaguen2026fixedbench}T. Gloaguen, N. M\"{u}ndler-Sasahara, M. N. M\"{u}ller, V. Raychev, and M. Vechev, ``\href{https://proceedings.colm.cc/paper_files/paper/2026/hash/b328c5bd9ff8e3a5e1be74baf4a7a456-Abstract-Conference.html}{Coding Agents Don't Know When to Act},'' \emph{Proc. COLM}, 2026.
+\bibitem{gloaguen2026fixedbench}T. Gloaguen, N. M\"{u}ndler-Sasahara, M. M\"{u}ller, V. Raychev, and M. Vechev, ``\href{https://proceedings.colm.cc/paper_files/paper/2026/hash/b328c5bd9ff8e3a5e1be74baf4a7a456-Abstract-Conference.html}{Coding Agents Don't Know When to Act},'' \emph{Proc. COLM}, 2026.
 
-\bibitem{yuviler2026expairt}T. Yuviler and D. Drachsler-Cohen, ``\href{https://doi.org/10.1609/aaai.v40i41.40755}{ExPairT-LLM: Exact Learning for LLM Code Selection by Pairwise Queries},'' \emph{Proc. AAAI}, vol. 40, no. 41, pp. 34557--34565, 2026.
+\bibitem{du22}X. Du and J. Ma, ``\href{https://doi.org/10.1109/ISSRE55969.2022.00052}{AexPy: Detecting API Breaking Changes in Python Packages},'' \emph{Proc. IEEE ISSRE}, pp. 470--481, 2022. DOI \nolinkurl{10.1109/ISSRE55969.2022.00052}.
+
+\bibitem{montandon25}J. E. Montandon, L. L. Silva, C. Politowski, D. Prates, A. D. B. Bonif\'{a}cio, and G. El Boussaidi, ``\href{https://doi.org/10.1016/j.jss.2025.112460}{Unboxing Default Argument Breaking Changes in 1 + 2 data science libraries},'' \emph{J. Syst. Softw.}, vol. 229, Art. no. 112460, 2025. DOI \nolinkurl{10.1016/j.jss.2025.112460}.
+
+\bibitem{kuhar25}S. Kuhar et al., ``\href{https://aclanthology.org/2025.naacl-long.348/}{LibEvolutionEval: A Benchmark and Study for Version-Specific Code Generation},'' \emph{Proc. NAACL}, pp. 6826--6840, 2025. DOI \nolinkurl{10.18653/v1/2025.naacl-long.348}.
+
+\bibitem{libevo26}D. Cipollone, S. Titov, M. Izadi, E. Bogomolov, and A. van Deursen, ``\href{https://arxiv.org/abs/2606.25402v2}{LibEvoBench: Probing Temporal Knowledge Stratification in Code Generation Models},'' \emph{Adv. Neural Inf. Process. Syst.}, accepted, 2026.
+
+\bibitem{mckeeman98}W. M. McKeeman, ``\href{https://www.cs.tufts.edu/comp/150FP/archive/bill-mckeeman/DifferentailTesting.pdf}{Differential Testing for Software},'' \emph{Digit. Tech. J.}, vol. 10, no. 1, pp. 100--107, 1998.
+
+\bibitem{jia11}Y. Jia and M. Harman, ``\href{https://doi.org/10.1109/TSE.2010.62}{An Analysis and Survey of the Development of Mutation Testing},'' \emph{IEEE Trans. Softw. Eng.}, vol. 37, no. 5, pp. 649--678, 2011. DOI \nolinkurl{10.1109/TSE.2010.62}.
+
+\bibitem{qi15}Z. Qi, F. Long, S. Achour, and M. Rinard, ``\href{https://doi.org/10.1145/2771783.2771791}{An analysis of patch plausibility and correctness for generate-and-validate patch generation systems},'' \emph{Proc. ISSTA}, pp. 24--36, 2015. DOI \nolinkurl{10.1145/2771783.2771791}.
+
+\bibitem{pradel26}M. Pradel, ``\href{https://doi.org/10.1145/3744916.3764527}{Testora: Using Natural Language Intent to Detect Behavioral Regressions},'' \emph{Proc. ICSE}, pp. 3169--3181, 2026. DOI \nolinkurl{10.1145/3744916.3764527}.
+
+\bibitem{bbc26}J. Chen, T. Bi, Y. Wang, and P. Thongtanunam, ``\href{https://arxiv.org/abs/2610.09267v1}{Who Broke Me? Execution-Guided Repair of Behavioral Dependency Breaks},'' arXiv:2610.09267v1, preprint, 2026.
+
+\bibitem{chen26}X. Chen, G. Zhu, Z. Wang, and C. Wang, ``\href{https://arxiv.org/abs/2611.08269v3}{Accepted but Wrong: Silent Failures of LLM Code Repairs after API Migrations},'' arXiv:2611.08269v3, preprint, 2026.
+
+\bibitem{shafto14}P. Shafto, N. D. Goodman, and T. L. Griffiths, ``\href{https://doi.org/10.1016/j.cogpsych.2013.12.004}{A rational account of pedagogical reasoning: Teaching by, and learning from, examples},'' \emph{Cogn. Psychol.}, vol. 71, pp. 55--89, 2014. DOI \nolinkurl{10.1016/j.cogpsych.2013.12.004}.
+
+\bibitem{alister26}M. Alister, K. J. Ransom, and A. Perfors, ``\href{https://doi.org/10.1037/xge0001939}{When a helpful bias is unhelpful: Limitations in reasoning about random and deliberately misleading evidence},'' \emph{J. Exp. Psychol. Gen.}, vol. 155, no. 7, pp. 1784--1808, 2026. DOI \nolinkurl{10.1037/xge0001939}.
 
 \bibitem{pu20}Y. Pu, K. Ellis, M. Kryven, J. Tenenbaum, and A. Solar-Lezama, ``\href{https://proceedings.neurips.cc/paper/2020/hash/99c83c904d0d64fbef50d919a5c66a80-Abstract.html}{Program Synthesis with Pragmatic Communication},'' \emph{Adv. Neural Inf. Process. Syst.}, vol. 33, 2020.
 
-\bibitem{pournemat2026uncertainty}M. Pournemat et al., ``\href{https://aclanthology.org/2026.emnlp-main.37/}{Reasoning Under Uncertainty: Exploring Probabilistic Reasoning Capabilities of LLMs},'' \emph{Proc. EMNLP}, pp. 811--829, 2026.
+\bibitem{si23}C. Si, D. Friedman, N. Joshi, S. Feng, D. Chen, and H. He, ``\href{https://aclanthology.org/2023.acl-long.632/}{Measuring Inductive Biases of In-Context Learning with Underspecified Demonstrations},'' \emph{Proc. ACL}, pp. 11289--11310, 2023. DOI \nolinkurl{10.18653/v1/2023.acl-long.632}.
 
-\bibitem{wei24}S.-L. Wei, C.-K. Wu, H.-H. Huang, and H.-H. Chen, ``\href{https://aclanthology.org/2024.findings-acl.333/}{Unveiling Selection Biases: Exploring Order and Token Sensitivity in Large Language Models},'' \emph{Findings of ACL}, pp. 5598--5621, 2024.
+\bibitem{ambig26}S. Vijayvargiya, X. Zhou, A. Yerukola, M. Sap, and G. Neubig, ``\href{https://openreview.net/pdf?id=X2yzXtH4wp}{Ambig-SWE: Interactive Agents to Overcome Underspecificity in Software Engineering},'' \emph{Proc. ICLR}, 2026.
 
-\bibitem{rafi2026order}M. N. Rafi, D. J. Kim, T.-H. Chen, and S. Wang, ``\href{https://doi.org/10.1145/3744916.3764524}{Order Matters! An Empirical Study on Large Language Models' Input Order Bias in Software Fault Localization},'' \emph{Proc. ICSE}, pp. 144--155, 2026.
+\bibitem{yuviler2026expairt}T. Yuviler and D. Drachsler-Cohen, ``\href{https://doi.org/10.1609/aaai.v40i41.40755}{ExPairT-LLM: Exact Learning for LLM Code Selection by Pairwise Queries},'' \emph{Proc. AAAI}, vol. 40, no. 41, pp. 34557--34565, 2026. DOI \nolinkurl{10.1609/aaai.v40i41.40755}.
 
-\bibitem{tam2024speak}Z. R. Tam, C.-K. Wu, Y.-L. Tsai, C.-Y. Lin, H.-Y. Lee, and Y.-N. Chen, ``\href{https://aclanthology.org/2024.emnlp-industry.91/}{Let Me Speak Freely? A Study On The Impact Of Format Restrictions On Large Language Model Performance},'' \emph{Proc. EMNLP Industry Track}, pp. 1218--1236, 2024.
+\bibitem{pournemat2026uncertainty}M. Pournemat et al., ``\href{https://aclanthology.org/2026.emnlp-main.37/}{Reasoning Under Uncertainty: Exploring Probabilistic Reasoning Capabilities of LLMs},'' \emph{Proc. EMNLP}, pp. 811--829, 2026. DOI \nolinkurl{10.18653/2026.emnlp-main.37}.
+
+\bibitem{wei24}S.-L. Wei, C.-K. Wu, H.-H. Huang, and H.-H. Chen, ``\href{https://aclanthology.org/2024.findings-acl.333/}{Unveiling Selection Biases: Exploring Order and Token Sensitivity in Large Language Models},'' \emph{Findings of ACL}, pp. 5598--5621, 2024. DOI \nolinkurl{10.18653/v1/2024.findings-acl.333}.
+
+\bibitem{rafi2026order}M. N. Rafi, D. J. Kim, T.-H. Chen, and S. Wang, ``\href{https://doi.org/10.1145/3744916.3764524}{Order Matters! An Empirical Study on Large Language Models' Input Order Bias in Software Fault Localization},'' \emph{Proc. ICSE}, pp. 144--155, 2026. DOI \nolinkurl{10.1145/3744916.3764524}.
+
+\bibitem{tam2024speak}Z. R. Tam, C.-K. Wu, Y.-L. Tsai, C.-Y. Lin, H.-Y. Lee, and Y.-N. Chen, ``\href{https://aclanthology.org/2024.emnlp-industry.91/}{Let Me Speak Freely? A Study On The Impact Of Format Restrictions On Large Language Model Performance},'' \emph{Proc. EMNLP Industry Track}, pp. 1218--1236, 2024. DOI \nolinkurl{10.18653/v1/2024.emnlp-industry.91}.
 
 \bibitem{lee2026format}I. Y. Lee, L. D'Antoni, and T. Berg-Kirkpatrick, ``\href{https://proceedings.colm.cc/paper_files/paper/2026/hash/ccf4d038975434f974374fcc18119e4d-Abstract-Conference.html}{The Format Tax: Separating the Cost of Requesting Structure from the Cost of Enforcing It},'' \emph{Proc. COLM}, 2026.
 
-\bibitem{qwen}Qwen Team, ``\href{https://huggingface.co/Qwen/Qwen3-4B-Instruct-2507}{Qwen3-4B-Instruct-2507 model card},'' Online, accessed Dec. 16, 2026.
+\bibitem{qwen}Qwen Team, ``\href{https://huggingface.co/Qwen/Qwen3-4B-Instruct-2507}{Qwen3-4B-Instruct-2507 model card},'' Online, accessed Dec. 16, 2026. \url{https://huggingface.co/Qwen/Qwen3-4B-Instruct-2507}.
 
-\bibitem{ministral}Mistral AI, ``\href{https://huggingface.co/mistralai/Ministral-3-3B-Instruct-2512}{Ministral 3 3B Instruct model card},'' Online, accessed Dec. 16, 2026.
+\bibitem{ministral}Mistral AI, ``\href{https://huggingface.co/mistralai/Ministral-3-3B-Instruct-2512}{Ministral 3 3B Instruct model card},'' Online, accessed Dec. 16, 2026. \url{https://huggingface.co/mistralai/Ministral-3-3B-Instruct-2512}.
 
-\bibitem{cam15}A. C. Cameron and D. L. Miller, ``\href{https://doi.org/10.3368/jhr.50.2.317}{A Practitioner's Guide to Cluster-Robust Inference},'' \emph{J. Hum. Resour.}, vol. 50, no. 2, pp. 317--372, 2015.
+\bibitem{cam15}A. C. Cameron and D. L. Miller, ``\href{https://doi.org/10.3368/jhr.50.2.317}{A Practitioner's Guide to Cluster-Robust Inference},'' \emph{J. Hum. Resour.}, vol. 50, no. 2, pp. 317--372, 2015. DOI \nolinkurl{10.3368/jhr.50.2.317}.
 
-\bibitem{manski05}C. F. Manski, ``\href{https://doi.org/10.1016/j.ijar.2004.10.006}{Partial identification with missing data: concepts and findings},'' \emph{Int. J. Approx. Reason.}, vol. 39, no. 2--3, pp. 151--165, 2005.
+\bibitem{manski05}C. F. Manski, ``\href{https://doi.org/10.1016/j.ijar.2004.10.006}{Partial identification with missing data: concepts and findings},'' \emph{Int. J. Approx. Reason.}, vol. 39, no. 2--3, pp. 151--165, 2005. DOI \nolinkurl{10.1016/j.ijar.2004.10.006}.
 
-\bibitem{simplejson}simplejson contributors, ``\href{https://simplejson.readthedocs.io/en/latest/}{JSON encoder and decoder, changes in 3.19.0},'' Online, accessed Dec. 16, 2026.
+\bibitem{simplejson}simplejson contributors, ``\href{https://simplejson.readthedocs.io/en/latest/}{JSON encoder and decoder, changes in 3.19.0},'' Online, accessed Dec. 16, 2026. \url{https://simplejson.readthedocs.io/en/latest/}.
 
-\bibitem{falcon}Falcon contributors, ``\href{https://falcon.readthedocs.io/en/4.0.0/api/routing.html\#falcon.routing.DateTimeConverter}{Routing in Falcon 4.0.0, DateTimeConverter},'' Online, accessed Dec. 16, 2026.
+\bibitem{falcon}Falcon contributors, ``\href{https://falcon.readthedocs.io/en/4.0.0/api/routing.html\#falcon.routing.DateTimeConverter}{Routing in Falcon 4.0.0, DateTimeConverter},'' Online, accessed Dec. 16, 2026. \url{https://falcon.readthedocs.io/en/4.0.0/api/routing.html#falcon.routing.DateTimeConverter}.
 
-\bibitem{dong26}Y. R. Dong et al., ``\href{https://aclanthology.org/2026.acl-long.1987/}{Value of Information: A Framework for Human--Agent Communication},'' \emph{Proc. ACL}, pp. 42879--42896, 2026.
+\bibitem{dong26}Y. R. Dong et al., ``\href{https://aclanthology.org/2026.acl-long.1987/}{Value of Information: A Framework for Human--Agent Communication},'' \emph{Proc. ACL}, pp. 42879--42896, 2026. DOI \nolinkurl{10.18653/v1/2026.acl-long.1987}.
 
 \end{thebibliography}
 \end{document}

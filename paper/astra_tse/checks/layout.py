@@ -117,6 +117,27 @@ def read(data, expected_title, author, max_pages=12):
     return doc, pages, dest, urls, refs, sorted(fonts)
 
 
+def check_bibliography(pages, dest, index, md, folder):
+    """Check the complete printed citation and where its internal link lands."""
+    library = json.loads((folder.parent/"reference/literature.json").read_bytes())
+    entries = md.split("## References\n\n", 1)[1].strip().split("\n\n")
+    keys = sorted(index["names"], key=index["names"].get)
+
+    def norm(s):
+        return "".join(c for c in compact(s) if c not in "-“”‘'\"")
+
+    printed = [norm(t) for t in pages]
+    for i, (k, line) in enumerate(zip(keys, entries, strict=True), 1):
+        href = index["links"][i-1]
+        require(line.startswith(f"[{i}] ") and "]("+href+")" in line, "entry "+k)
+        line = re.sub(r"\[([^\]]+)\]\(https://[^)]+\)", r"\1", line)
+        if library[k]["kind"] == "online":
+            line += " " + library[k]["url"] + "."
+        expected = norm(line)
+        where = [p for p, t in enumerate(printed, 1) if expected in t]
+        require(where == [dest["cite."+k]], "citation missing, changed or split "+k)
+
+
 def check_article(name, data, folder=HERE):
     meta = json.loads((folder/"metadata.json").read_bytes())
     index = json.loads((folder/"index.json").read_bytes())
@@ -125,7 +146,8 @@ def check_article(name, data, folder=HERE):
     text = "".join(pages)
     require("ACKNOWLEDGMENT" in text.upper() and compact("OpenAI Codex (GPT-6)") in text,
             "disclosure")
-    abstract = (folder/(name+".md")).read_text(encoding="utf-8").split("\n\n")[3]
+    markdown = (folder/(name+".md")).read_text(encoding="utf-8")
+    abstract = markdown.split("\n\n")[3]
     require(compact(abstract) in pages[0], "article abstract")
     links = set(index["links"])
     if name == "article":
@@ -140,6 +162,7 @@ def check_article(name, data, folder=HERE):
     numbered = {int(x.split(".")[-1]) for x in refs if x.startswith("equation.")}
     require(numbered == set(index["ordinal"]["eq"].values()), "equation reference")
     require({x for x in refs if not x.startswith("equation.")} == wanted, "missing links")
+    check_bibliography(pages, dest, index, markdown, folder)
     figs = panels(index, pdf, folder/"figures")
     for key, obj in figs.items():
         n = str(index["ordinal"]["fig"][key])
