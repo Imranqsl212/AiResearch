@@ -122,6 +122,8 @@ def plans(verbose=False):
         child(module,verbose=verbose)
     child('mech_audit/audit.py',script=True,verbose=verbose)
     child('independent.boundary',verbose=verbose)
+    child('call_trace.study',verbose=verbose)
+    child('call_trace.reconcile',verbose=verbose)
     child('optin.study',verbose=verbose)
     child('optin.control',verbose=verbose)
     child('optin_audit/features.py',script=True,verbose=verbose)

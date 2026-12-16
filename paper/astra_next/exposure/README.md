@@ -18,6 +18,8 @@ requires the tests passed by each intended reference. Thus all nine calls
 are required for the release side, only the five shared calls for the changed
 side. The colour import is a tenth node without a target call.
 
+The [runtime follow-up](../call_trace/README.md) covers every selected node. The 88 pytest nodes that reached the target made 148 calls to the released function and 153 to the other version. None repeated the first argument of a displayed sample or literal docstring call as the same typed value. The nine doctest calls remain visible.
+
 ## Project evidence
 
 Each project contributes one deliberate sample, 12 further default calls

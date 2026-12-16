@@ -33,6 +33,8 @@ results repeat a Boolean or null shown in some version of that project's
 sample or doctests. Such output-only matches say little about input reuse.
 These fixture counts cannot establish invocation frequency or training data.
 
+All 28 partially reconstructed nodes have since been [profiled at runtime](../call_trace/README.md). Together they contributed 82 target invocations per implementation. The static inventory above is preserved for comparison.
+
 ## Portable replay
 
 [public_facts.json](public_facts.json) stores file and span hashes, line
