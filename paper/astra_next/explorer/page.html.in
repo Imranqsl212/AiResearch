@@ -64,6 +64,17 @@ small,.note{display:block;color:var(--mid);font-size:.91rem;line-height:1.5}
 .find button{background:var(--accent);border-color:var(--accent);color:white}
 .find button:hover{background:var(--ink)}
 .warning{padding:12px 16px;background:#ffdeb9;color:#58250d;font-weight:600}
+#examples{margin-top:22px;border-top:1px solid var(--line);padding-top:10px;justify-content:flex-start;flex-wrap:wrap;gap:0 24px}
+#examples a{color:var(--accent);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px}
+#examples a:hover{text-decoration-thickness:2px}
+#examples strong{font-size:.77rem;letter-spacing:.075em;text-transform:uppercase;color:var(--mid)}
+@media(max-width:600px){#examples strong{flex-basis:100%;margin:6px 0}#examples{gap:0 16px}}
+#order{font-size:1.05rem;max-width:76ch;line-height:1.4;color:var(--accent);font-weight:600;margin:0 0 24px}
+#trial-context{display:inline-block;font-size:.8rem;letter-spacing:.04em}
+@media(max-width:600px){
+  #heading{font-size:clamp(1.375rem,7.2vw,2rem)}
+  #trial-context{display:block;margin-top:3px;font-size:.74rem}
+}
 #notice:empty{display:none}
 #notice{text-align:right;padding-top:6px;color:var(--rust)}
 section{padding:clamp(28px,4vw,54px) 0;border-bottom:1.5px solid var(--ink)}
@@ -241,9 +252,12 @@ footer p a{margin-right:24px}
 <div class="row" id="selection"><strong id="pick"></strong><a href="#trace">Inspect reply ↓</a></div>
 </div>
 </div>
+@@LANDMARKS@@
 </section>
 <section id="trace" tabindex="-1">
-<span class="micro">03 / The matched calls</span><h2 id="heading"></h2>
+@@ANCHORS@@
+<span class="micro">03 / The matched calls</span> <span id="trial-context" class="micro"></span><h2 id="heading"></h2>
+<p id="order" hidden></p>
 <div class="split">
 <div>
 <h3>Two possible requirements</h3>

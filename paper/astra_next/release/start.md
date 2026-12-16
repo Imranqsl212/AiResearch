@@ -1,14 +1,32 @@
 # When Should a Model Put the Bug Back?
 
-An execution log describes what ran. When should that change a working program?
+A support ticket shows the output of one program. Should that change a working installation? Keep the client's requirement available all the way to implementation. A separate decision and a delivered change can give very different answers.
 
-[Read the paper](paper/astra_next/output/pdf/@edition.pdf) · [View the text](paper/astra_next/article/@edition.md) · [Inspect the LaTeX](paper/astra_next/article/@edition.tex) · [Try the decision](paper/astra_next/demo/index.html) · [Price a clarification](paper/astra_next/demo/ask.html) · [One-page guide](paper/astra_next/fieldguide/developer.pdf)
+In a pilot on ten Python projects, Qwen3 chose the requested change on **22/40** explicit client orders and Granite on **9/40** when shown only the installed code and both contracts. Asked for a replacement function, each repaired **0/40** with the original one-turn instructions. These are controlled cases. On shorter [JavaScript adapters](paper/astra_next/js_transfer/RESULTS.md) the two profiles repaired 13/28 and 6/28.
+
+![A change in which run matches the request can reverse the decision.](paper/astra_next/article/figures/decision.png)
+
+[Paper](paper/astra_next/output/pdf/@edition.pdf) · [Text](paper/astra_next/article/@edition.md) · [LaTeX](paper/astra_next/article/@edition.tex) · [Decision demo](paper/astra_next/demo/index.html) · [Price a clarification](paper/astra_next/demo/ask.html) · [One-page guide](paper/astra_next/fieldguide/developer.pdf)
 
 @notice
 
-## Check the evidence
+## Inspect one decision
 
-Use an empty directory so the manifest can check every file. On a machine with Python 3.11 or later, extract the ZIP, change to the directory containing SHA256SUMS and run
+Extract the ZIP into an empty directory. Open the [Pydantic order](paper/astra_next/explorer/index.html#388878d6900f9457e4e5c1de) locally. Compare One with Edit under the identical requirement. The client wants B. The selection is B, yet the delivered behavior is A. In the [Click example](paper/astra_next/explorer/index.html#dd421aa948da41954afc6f21), a changed file misses both requirements. Each response came from its own call.
+
+## Verify Table 6
+
+From the directory containing SHA256SUMS in a complete edition, run the [independent reader](paper/astra_next/table_check/README.md) with Python 3.11 or newer. No service account, network, packages or model are required.
+
+~~~sh
+python3 -I -B -S paper/astra_next/table_check/verify.py
+~~~
+
+Look for six rows. The **Told R** column gives 22 and 9 for One and two zeros for Edit. Pair also shows the alternative file. The reader reconstructs all 4,320 assignments from the responses and recorded execution observations. It compares the article index, anonymous Markdown and LaTeX and never runs a submitted program.
+
+The explicit orders are diagnostic. The primary exploratory test asked if visible history protected working Python code relative to hidden history. It failed the joint criterion. Trace [how targets are weighted](paper/astra_next/supplement/notes.md#s-mass), [the primary comparison](paper/astra_next/supplement/notes.md#s-primary-pilot), [the limit from repeated replies](paper/astra_next/supplement/notes.md#s-reply-limit) and [the main claim](paper/astra_next/claims/README.md#main_edit).
+
+## Replay the study
 
 ~~~sh
 python3 -B -S -m paper.astra_next.replay@flag
@@ -16,17 +34,7 @@ python3 -B -S -m paper.astra_next.replay@flag
 
 @verification
 
-The offline path needs no service account, network, package installation or model. It reads saved execution records for model submissions. For a brief check use --quick. For design certificates use --design. To exercise all regression tests use --tests. Extra historical replay and simulation are available in a complete copy with --full. Leave the distributed copy intact and write any new results elsewhere. The files prevent unnoticed changes only in conjunction with a trusted external digest. They do not authenticate a model provider or an independent registration date.
-
-## Reconstruct the delivery table alone
-
-In a complete edition run
-
-~~~sh
-python3 -I -B -S paper/astra_next/table_check/verify.py
-~~~
-
-The [independent reader](paper/astra_next/table_check/README.md) reconstructs 4,320 assignments from responses and saved execution receipts, calculates six rows and compares every cell with the article index, anonymous Markdown and LaTeX. It uses a temporary folder and leaves the distributed copy intact. It never executes a model's code.
+For controls and document composition use --quick. For design certificates use --design. To exercise regression tests use --tests. Extra historical replay and simulation are available in a complete copy with --full. Write new results outside this directory. An external trusted digest is needed to detect wholesale replacement. Local records cannot authenticate a model provider or establish an independent registration date.
 
 ## Trace a claim
 
@@ -40,7 +48,7 @@ Use the [research guide](paper/astra_next/README.md) to choose an experiment or 
 - [Historical review](paper/astra/REVIEW.md) reconstructs the earlier choice experiment. The two complete technical screens have their own [first](paper/astra_next/CALIBRATION.md) and [second](paper/astra_next/SCREEN.md) reports.
 - [Choice](paper/astra_next/PANEL.md), [function replacement](paper/astra_next/transfer/README.md) and [one clarification](paper/astra_next/clarify/README.md) have separate protocols. The [location study](paper/astra_next/module_scope/README.md) is conditional. The [panel recount](paper/astra_next/recount_panel/README.md) and [transfer recount](paper/astra_next/recount_transfer/README.md) give independent implementations.
 - [Reference projects](paper/astra_next/upstream/README.md), [test selection](paper/astra_next/trees/README.md), [deliberately faulty implementations](paper/astra_next/suite_strength/README.md) and [attribution](paper/astra_next/distribution/README.md) describe the role of upstream material. Large source checkouts and weights are omitted.
-- [From a choice to a working file](paper/astra_next/lab_edit/README.md) gives a portable 96-assignment worked example and the full 2,160-assignment export for another model. The [choice](paper/astra_next/lab/README.md) and [clarification and forecast](paper/astra_next/lab_more/README.md) tools cover shorter studies. Use fresh working directories.
+- [Python edits](paper/astra_next/lab_edit/README.md) has a 96-request example and a 2,160-request export. [JavaScript edits](paper/astra_next/lab_js/README.md) supports 560 requests and bounds when checks are incomplete. Use a [new context](paper/astra_next/carryover/README.md) for each request. The [choice](paper/astra_next/lab/README.md) and [clarification and forecast](paper/astra_next/lab_more/README.md) tools cover shorter studies. Use fresh working directories.
 - [Costs of acting on a forecast](paper/astra_next/forecast_value/README.md) include a counterexample and an independent calculation. A lower Brier score can raise the cost at a particular price.
 - [Limits on reading a log](paper/astra_next/depth_lab/README.md) compare fixed test sets. The [private sampling procedure](paper/astra_next/challenge/README.md) tests one revision on fresh histories. Both include local examples. The [coverage check](paper/astra_next/option_census/README.md) measures where an automatic edit is available.
 - [Two-reader review](paper/astra_next/human/README.md) and the [explicit option forms](paper/astra_next/option_review/README.md) are blank. [Economic model](paper/astra_next/decision/README.md), [future study planning](paper/astra_next/planning/README.md) and [related work](paper/astra_next/related/README.md) separate assumptions from observations.

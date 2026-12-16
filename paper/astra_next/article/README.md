@@ -38,6 +38,6 @@ python -B -m paper.astra_next.article.build --bundle "$WORK/deps.zip" --compare 
 For visual inspection, rasterize with Poppler. Check the actual size, equation spacing, page breaks, captions and figure contrast. The data audit cannot detect every visual issue.
 
 ~~~sh
-pdftoppm -scale-to 1460 -png paper/astra_next/output/pdf/study.pdf "$WORK/page"
+pdftoppm -scale-to 1460 -png paper/astra_next/output/pdf/blind.pdf "$WORK/page"
 pdftoppm -scale-to 900 -gray -png paper/astra_next/output/pdf/blind.pdf "$WORK/small"
 ~~~

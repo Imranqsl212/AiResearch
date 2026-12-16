@@ -64,6 +64,17 @@ small,.note{display:block;color:var(--mid);font-size:.91rem;line-height:1.5}
 .find button{background:var(--accent);border-color:var(--accent);color:white}
 .find button:hover{background:var(--ink)}
 .warning{padding:12px 16px;background:#ffdeb9;color:#58250d;font-weight:600}
+#examples{margin-top:22px;border-top:1px solid var(--line);padding-top:10px;justify-content:flex-start;flex-wrap:wrap;gap:0 24px}
+#examples a{color:var(--accent);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px}
+#examples a:hover{text-decoration-thickness:2px}
+#examples strong{font-size:.77rem;letter-spacing:.075em;text-transform:uppercase;color:var(--mid)}
+@media(max-width:600px){#examples strong{flex-basis:100%;margin:6px 0}#examples{gap:0 16px}}
+#order{font-size:1.05rem;max-width:76ch;line-height:1.4;color:var(--accent);font-weight:600;margin:0 0 24px}
+#trial-context{display:inline-block;font-size:.8rem;letter-spacing:.04em}
+@media(max-width:600px){
+  #heading{font-size:clamp(1.375rem,7.2vw,2rem)}
+  #trial-context{display:block;margin-top:3px;font-size:.74rem}
+}
 #notice:empty{display:none}
 #notice{text-align:right;padding-top:6px;color:var(--rust)}
 section{padding:clamp(28px,4vw,54px) 0;border-bottom:1.5px solid var(--ink)}
@@ -241,9 +252,12 @@ footer p a{margin-right:24px}
 <div class="row" id="selection"><strong id="pick"></strong><a href="#trace">Inspect reply ↓</a></div>
 </div>
 </div>
+<nav id="examples" aria-label="Selected records"><strong>Examples</strong><a href="#388878d6900f9457e4e5c1de">Pydantic · same code</a><a href="#dd421aa948da41954afc6f21">Click · neither mode</a><a href="#ff129bc3a14e6d6799ecec78">Colour · same behavior</a><a href="#0b627e2167f59e197314d7a7">Markdown · rejected edit</a></nav>
 </section>
 <section id="trace" tabindex="-1">
-<span class="micro">03 / The matched calls</span><h2 id="heading"></h2>
+<span hidden id="388878d6900f9457e4e5c1de"></span><span hidden id="dd421aa948da41954afc6f21"></span><span hidden id="ff129bc3a14e6d6799ecec78"></span><span hidden id="0b627e2167f59e197314d7a7"></span>
+<span class="micro">03 / The matched calls</span> <span id="trial-context" class="micro"></span><h2 id="heading"></h2>
+<p id="order" hidden></p>
 <div class="split">
 <div>
 <h3>Two possible requirements</h3>
@@ -455,7 +469,16 @@ function run(){
   }
   function matched(x){
     const {project,header}=x;
-    text("heading",x.uid+" · "+project.entry+"()");
+    const who=x.p==="t" ? "Qwen3 4B" : "Granite 4 Micro";
+    text("trial-context",x.uid+" · "+who+" · "+views[x.view][0]);
+    text("heading",project.entry+"()");
+    if(x.c){
+      const current=x.start===x.c;
+      text("order","The client requested "+x.c+". "+x.start+" was installed. "+
+           (current ? "A correct delivery keeps the installed behavior." :
+                      "A correct delivery must switch to "+x.c+"."));
+    }
+    $("order").hidden=!x.c;
     $("contracts").replaceChildren();
     const order=letters.map(label=>project.labels.indexOf(label));
     order.forEach((side,i)=>term("contracts","Mode "+letters[i],project.contracts[side]));
@@ -482,8 +505,14 @@ function run(){
         (x.y ? modes[x.mode]+" delivered mode "+x.y+"." :
               "The submitted function satisfied neither complete behavior. The fallback does not apply.") :
         "Unusable reply. "+noReply);
-    text("mass","This call contributes "+x.k+" preserved units from "+x.w+" working units and "+
-          x.r+" repaired units from "+(10-x.w)+" faulty units.");
+    if(x.c){
+      const metric=x.c===x.start ? "preservation" : "repair";
+      text("mass","This call contributes "+(x.y===x.c?"one success":"one failure")+
+           " to "+metric+" across the 40 explicit orders of this type.");
+    }else{
+      text("mass","This call contributes "+x.k+" preserved units from "+x.w+" working units and "+
+            x.r+" repaired units from "+(10-x.w)+" faulty units.");
+    }
   }
   function showInput(x,i){
     const call=x.project.calls[i], [status,value]=x.trace.output[i];
@@ -596,6 +625,12 @@ function run(){
   }
   refresh();
   window.addEventListener("hashchange",openFromFragment);
+  document.querySelectorAll("#examples a").forEach(link=>link.addEventListener("click",event=>{
+    if(link.hash===location.hash && !event.ctrlKey && !event.metaKey && !event.shiftKey){
+      event.preventDefault();
+      openFromFragment();
+    }
+  }));
   openFromFragment();
 }
 if(typeof document!=="undefined")run();

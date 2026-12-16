@@ -2,22 +2,30 @@
 
 A run can show the true result of the wrong program. Should an assistant follow it, change working code or ask the client?
 
-In a ten-project Python pilot, Qwen3 selected the requested change on 22 of 40 explicit orders from a simulated client. Granite did so on 9 of 40. Asked for a full replacement function, **both delivered 0 of 40 repairs** under paired client and project tests. Strict preservation on 40 opposite orders was 28 for Qwen3 and 32 for Granite. This concerns two local profiles and one set of instructions. [Check every answer](explorer/index.html) and the [independent grades](file_audit/README.md).
+In a ten-project Python pilot, the simulated client explicitly requested a change on 40 starts per profile. Given the installed function and both requirements (**One**), Qwen3 chose the requested behavior on **22/40** starts and Granite on **9/40**. Asked to deliver a function (**Edit**), both repaired **0/40** under the client and project checks. These are one-turn results with the original wording. In a [different study of short JavaScript adapters](js_transfer/RESULTS.md), both models made working changes.
 
 ![A sorter can preserve or remove the second 8. An exchange of two log entries changes the preferred answer.](article/figures/decision.png)
 
-[Paper](output/pdf/blind.pdf) · [Technical supplement](output/pdf/supplement.pdf) · [One page for developers](fieldguide/developer.pdf) · [Offline demonstration](demo/index.html) · [Value of an answer](demo/ask.html) · [Pydantic example](demo/versions.html) · [Search the evidence](claims/index.html)
+[Paper](output/pdf/blind.pdf) · [Technical supplement](output/pdf/supplement.pdf) · [One page for developers](fieldguide/developer.pdf) · [Offline demonstration](demo/index.html) · [Search the evidence](claims/index.html)
 
-From the repository root or a clean extracted review copy with Python 3.11 or newer, run
+## Start with one change
 
-~~~sh
-python3 -B -S -m paper.astra_next.replay --quick
-~~~
+Open the [Pydantic request](explorer/index.html#388878d6900f9457e4e5c1de) locally. The client wants B, which splits an acronym from the word that follows. Both selection calls chose B. The editing call returned A unchanged. Compare the [Click request](explorer/index.html#dd421aa948da41954afc6f21), where a changed function failed both contracts. Keep the original client instruction available to the program applying the change.
 
-This checks the two interface screens and regenerates the article and supplement content in memory. It opens no network connection and launches no model. To reconstruct the six rows of the delivery table from 4,320 responses and their saved test records, use the [independent reader](table_check/README.md).
+**Check the headline.** From the checkout or a complete extracted review copy, use Python 3.11 or later. The [independent reader](table_check/README.md) reconstructs all six rows of Table 6 from 4,320 responses and their saved execution records. No account, network, model or execution of submitted programs is required.
 
 ~~~sh
 python3 -I -B -S paper/astra_next/table_check/verify.py
+~~~
+
+Read **Told R** in the One and Edit rows. Pair also shows the alternative file and scores 23/40 and 5/40. On the 40 opposite orders per profile, Edit preserved 32 and 34 with the guard (Told P). Rejecting a submission leaves the installed function in place. Counting those rejections as failures gives 28/40 and 32/40 instead. [Try both rules](explorer/index.html#0b627e2167f59e197314d7a7).
+
+**Check the research question.** The prespecified exploratory comparison was Qwen3 editing with visible versus hidden history (Raw and Masked). It missed its preservation target. The explicit orders above are a separate diagnostic. Trace [the units](supplement/notes.md#s-mass), [the two-part criterion](supplement/notes.md#s-primary-pilot), [the limit from repeated replies](supplement/notes.md#s-reply-limit) and [the main claim](claims/README.md#main_edit).
+
+For a short check of controls and document composition, run the following. The [complete replay](#offline-checks) also verifies the measurement records.
+
+~~~sh
+python3 -B -S -m paper.astra_next.replay --quick
 ~~~
 
 ## Choose a route
@@ -49,7 +57,7 @@ On [14 JavaScript adapters](js_transfer/RESULTS.md), Qwen3 repaired 13 of 28 exp
 | Check if a trace can settle the decision | [Opposite requests](card_law/README.md), [card checks](card_check/README.md) and [shared clarification costs](coupled_check/README.md) | Allow a card to execute a constant version and keep the exact producer marginal fair. See which counterfactual tests can restore a strict preference. |
 | Evaluate returned code | [Transfer protocol](transfer/README.md), [hidden calls](independent/README.md), [test sources](trees/README.md) and [independent grading](recount_transfer/README.md) | The [trial viewer](explorer/README.md) links an answer to the exact question and test outcomes. A submitted function can satisfy neither behavior. |
 | Ask which failures a test misses | [Option changes](mechanical/README.md), [other functions](option_census/README.md), [documentation](doc_examples/README.md) and [version discrimination](version_space/README.md) | A literal change can pass a behavior test but leave a stale example or break a recursive call. |
-| Try another model | [Choice adapter](lab/README.md), [Python edits](lab_edit/README.md) and [forecasts and questions](lab_more/README.md) | Start with the scripted local responder. Give a real model only the three public request fields. Keep the grading key separate. |
+| Try another model | [Choice adapter](lab/README.md), [Python edits](lab_edit/README.md), [JavaScript edits](lab_js/README.md) and [forecasts and questions](lab_more/README.md) | Start with the scripted responder. Use only the current message and settings. [Shared histories](carryover/README.md) reveal alternate files. |
 | Build a test of partial reading | [Large error rates](depth_lab/README.md), [one error](depth_lab/compact.md), [adaptive and fixed minima](depth_lab/fixed.md), [fixed eight positions](eight_min/README.md), [adaptive eight reads](adaptive_verify/README.md) and [private draws](challenge/README.md) | One guaranteed mistake, the largest error rate and a statistical test on fresh draws require different designs. |
 | Plan independent confirmation | [Source overlap](lineage/README.md), [two-reader packet](human/README.md), [power](planning/README.md), [independent power audit](planning_audit/README.md), [uniform bounds](power_limits/README.md) and [registration draft](registration/README.md) | New owners and independently validated tasks are scarce. More calls in one project do not solve that problem. |
 

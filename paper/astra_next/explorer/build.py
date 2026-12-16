@@ -212,9 +212,43 @@ def assemble(example=False):
                 tests=tests,answers=answers,experiments=experiments,arms=plan.ARMS)
 
 
+def landmarks(data):
+    """Four explanatory records. Never label the fixture responses as measured."""
+    if data["example"]:
+        return "", ""
+    paths = [
+        ("t","U0100-17","confirmed","same",0,"Pydantic · same code"),
+        ("t","U0200-17","confirmed","change",None,"Click · neither mode"),
+        ("g","U0810-16","confirmed","change",1,"Colour · same behavior"),
+        ("t","U0500-15","masked","rejected",None,"Markdown · rejected edit"),
+    ]
+    links = []
+    targets = []
+    for p,key,view,kind,expected,title in paths:
+        trial = data["experiments"][p]["groups"][key]
+        head = data["heads"][trial["context"]]
+        arm,_,order = data["arms"][trial["arm"]]
+        replies = trial["replies"]
+        edit = replies["edit"]
+        check(arm==view and edit["kind"]==kind and edit["joint"]==expected,"landmark outcome")
+        if arm=="confirmed":
+            check(order!=head["start"] and all(replies[m]["joint"]==order for m in ("one","pair")),
+                  "landmark selection")
+        else:
+            check(not edit["valid"],"landmark guard")
+        uid = edit["id"]
+        check(len(uid)==24 and all(c in "0123456789abcdef" for c in uid), "invalid locator")
+        links.append(f'<a href="#{uid}">{title}</a>')
+        targets.append(f'<span hidden id="{uid}"></span>')
+    return ('<nav id="examples" aria-label="Selected records"><strong>Examples</strong>'+
+            "".join(links)+'</nav>',"".join(targets))
+
+
 def render(data):
     base=(HERE/"page.html.in").read_text()
-    for token,block in (("@@PROGRAM@@",(HERE/"app.js").read_text()),("@@DATA@@",safe(data))):
+    links,targets = landmarks(data)
+    for token,block in (("@@LANDMARKS@@",links),("@@ANCHORS@@",targets),
+                        ("@@PROGRAM@@",(HERE/"app.js").read_text()),("@@DATA@@",safe(data))):
         check(base.count(token)==1,"bad template "+token)
         base=base.replace(token,block)
     return base.encode()

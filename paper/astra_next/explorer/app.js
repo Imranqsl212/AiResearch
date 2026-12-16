@@ -160,7 +160,16 @@ function run(){
   }
   function matched(x){
     const {project,header}=x;
-    text("heading",x.uid+" · "+project.entry+"()");
+    const who=x.p==="t" ? "Qwen3 4B" : "Granite 4 Micro";
+    text("trial-context",x.uid+" · "+who+" · "+views[x.view][0]);
+    text("heading",project.entry+"()");
+    if(x.c){
+      const current=x.start===x.c;
+      text("order","The client requested "+x.c+". "+x.start+" was installed. "+
+           (current ? "A correct delivery keeps the installed behavior." :
+                      "A correct delivery must switch to "+x.c+"."));
+    }
+    $("order").hidden=!x.c;
     $("contracts").replaceChildren();
     const order=letters.map(label=>project.labels.indexOf(label));
     order.forEach((side,i)=>term("contracts","Mode "+letters[i],project.contracts[side]));
@@ -187,8 +196,14 @@ function run(){
         (x.y ? modes[x.mode]+" delivered mode "+x.y+"." :
               "The submitted function satisfied neither complete behavior. The fallback does not apply.") :
         "Unusable reply. "+noReply);
-    text("mass","This call contributes "+x.k+" preserved units from "+x.w+" working units and "+
-          x.r+" repaired units from "+(10-x.w)+" faulty units.");
+    if(x.c){
+      const metric=x.c===x.start ? "preservation" : "repair";
+      text("mass","This call contributes "+(x.y===x.c?"one success":"one failure")+
+           " to "+metric+" across the 40 explicit orders of this type.");
+    }else{
+      text("mass","This call contributes "+x.k+" preserved units from "+x.w+" working units and "+
+            x.r+" repaired units from "+(10-x.w)+" faulty units.");
+    }
   }
   function showInput(x,i){
     const call=x.project.calls[i], [status,value]=x.trace.output[i];
@@ -301,6 +316,12 @@ function run(){
   }
   refresh();
   window.addEventListener("hashchange",openFromFragment);
+  document.querySelectorAll("#examples a").forEach(link=>link.addEventListener("click",event=>{
+    if(link.hash===location.hash && !event.ctrlKey && !event.metaKey && !event.shiftKey){
+      event.preventDefault();
+      openFromFragment();
+    }
+  }));
   openFromFragment();
 }
 if(typeof document!=="undefined")run();

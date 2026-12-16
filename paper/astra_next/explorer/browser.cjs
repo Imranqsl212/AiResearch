@@ -96,6 +96,28 @@ const widths=[1440,1280,1080,1024,960,921,900,768,600,515,440,390,360,320];
       await p.setViewportSize({width,height:900});
       await check(p,width);
     }
+    if(!process.argv[2]){
+      const links=p.locator("#examples a");
+      assert.equal(await links.count(),4);
+      for(const link of await links.all()){
+        const key=(await link.getAttribute("href")).slice(1);
+        await link.focus();
+        await press("Enter");
+        await p.waitForFunction(i=>document.getElementById("trial").textContent===i,key);
+        assert.equal(await p.evaluate(()=>document.activeElement.id),"trace");
+        assert.equal(await p.locator("#mode").inputValue(),"edit");
+        await p.locator("#go-one").click();
+        await link.click();
+        assert.equal(await id.textContent(),key);
+        await check(p,key);
+      }
+      const page=await p.context().newPage();
+      await page.goto(url+await links.first().getAttribute("href"));
+      assert.equal(await page.locator("#trial").textContent(),(await links.first().getAttribute("href")).slice(1));
+      assert.equal(await page.locator("#project").inputValue(),"U01");
+      await snap(page,"example");
+      await page.close();
+    }
     const m=await show(true);
     await m.locator("#show-raw").tap();
     await m.locator("#call-BA3").tap();
@@ -105,6 +127,15 @@ const widths=[1440,1280,1080,1024,960,921,900,768,600,515,440,390,360,320];
     await m.locator("#go-edit").tap();
     await check(m,"touch");
     await snap(m,"touch",true);
+    if(!process.argv[2]){
+      await m.locator("#examples a").nth(1).tap();
+      await m.waitForFunction(()=>document.querySelector("#project").value==="U02");
+      await check(m,"landmark on touch");
+      assert.match(await m.locator("#order").textContent(),/must switch to B/);
+      assert.match(await m.locator("#mass").textContent(),/one failure to repair/);
+      assert.equal(await m.locator("#heading").evaluate(e=>e.offsetHeight<1.2*parseFloat(getComputedStyle(e).fontSize)),true);
+      await snap(m,"landmark");
+    }
     assert.deepEqual(issues,[]);
     console.log("Offline, keyboard, touch, lookup, profile, view, mode, guard and overflow checks passed",
                 widths.length,"widths,",traces.length,"representative replies");

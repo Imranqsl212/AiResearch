@@ -2,6 +2,17 @@
 
 Follow a rate in the ten-project Python study down to one prompt, one reply and the recorded outcome of a call. The complete review copy includes the self-contained file **index.html** in this directory. Open it locally in a browser. A design preview includes only the generator and tests.
 
+## Four measured examples
+
+Open the extracted HTML file in a local browser. Examples are also linked below the outcome grid.
+
+- [Pydantic](index.html#388878d6900f9457e4e5c1de) shows Qwen3 returning A unchanged on the Edit call. Both separate selection calls choose the requested B.
+- [Click](index.html#dd421aa948da41954afc6f21) shows the same selections. A new function satisfies neither contract.
+- [Colour](index.html#ff129bc3a14e6d6799ecec78) shows Granite changing the file and keeping the installed behavior.
+- [Markdown](index.html#0b627e2167f59e197314d7a7) shows an unusable reply on a Masked trial. Change the treatment of unusable replies to see why the guarded and strict results differ.
+
+The builder checks the selected outcomes against the stored replies on every rebuild. The example links are absent on synthetic data.
+
 ## Inspect a case
 
 1. Start with Edit, Qwen3 and the rule that keeps the installation on an unusable response. Select Raw or Masked in the outcome table. The table always covers all ten projects. The grid covers one project.
