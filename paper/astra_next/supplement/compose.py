@@ -15,6 +15,7 @@ from .evidence import private, messages
 from .replies import replies
 from .signal import information
 from .power import power
+from .reproduce import reproduce
 from .questions import questions
 from .auxiliary import auxiliary
 from .adapters import adapters
@@ -27,7 +28,7 @@ POINTS = {"archive": "What the old choices can identify",
           "engineering": "Code, interfaces and execution checks",
           "requests": "Question costs and delivered changes",
           "other": "Roles, forecasts and JavaScript adapters",
-          "audit": "Replay, budgets and open issues"}
+          "audit": "Power, replay and testing a new model"}
 
 
 def guide(items):
@@ -50,7 +51,7 @@ def guide(items):
 
 
 def compose():
-    sheets = [p for f in (archive, theory, histories, private, cycle, engineering, specificity, pilot, messages, replies, information, questions, auxiliary, adapters, power) for p in f()]
+    sheets = [p for f in (archive, theory, histories, private, cycle, engineering, specificity, pilot, messages, replies, information, questions, auxiliary, adapters, power, reproduce) for p in f()]
     parts = [p.record(i) for i,p in enumerate(sheets, 2)]
     doc = [guide(parts), *parts]
     check(len(set(p["id"] for p in doc)) == len(doc), "page identifiers")

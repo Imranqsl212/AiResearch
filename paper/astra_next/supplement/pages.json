@@ -58,9 +58,9 @@
           [
             "independent-owners",
             104,
-            105,
+            108,
             "Reproduction",
-            "Replay, budgets and open issues"
+            "Power, replay and testing a new model"
           ]
         ]
       },
@@ -6647,7 +6647,7 @@
       },
       {
         "kind": "table",
-        "title": "Raw minus Masked changes in percentage points. Each gate requires a gain of at least five in P.",
+        "title": "Raw minus Masked in points. Each joint gate needs P gain ≥ 5 and R gain above the stated margin.",
         "data": [
           [
             "Model",
@@ -6655,8 +6655,8 @@
             "P",
             "R",
             "E",
-            "R > −5",
-            "R > −2.5"
+            "Joint (−5)",
+            "Joint (−2.5)"
           ],
           [
             "Qwen3",
@@ -13338,5 +13338,333 @@
       "worst_check/certificate.json"
     ],
     "page": 105
+  },
+  {
+    "id": "table-replay",
+    "group": "audit",
+    "label": "Reproduction",
+    "title": "How can I check the Python result?",
+    "lead": "Begin with one explicit order. Then reproduce all six rows of the delivery table in the paper. The complete ZIP and standard Python 3.11 or later suffice.",
+    "blocks": [
+      {
+        "kind": "heading",
+        "text": "First inspect a case"
+      },
+      {
+        "kind": "paragraph",
+        "text": "Open explorer/index.html locally. Select the Pydantic example. A simulated client wants mode B for a function that splits an acronym from the next word. Both selection calls chose B. The edit returned the installed A unchanged. Compare Click. Here both calls again chose B but the new file satisfied neither contract. These examples were chosen for explanation after grading."
+      },
+      {
+        "kind": "heading",
+        "text": "Then check the totals"
+      },
+      {
+        "kind": "paragraph",
+        "text": "Extract the complete review archive in an empty directory. In the directory containing SHA256SUMS run the following command. It replays stored observations. It never runs a submitted program or contacts a model."
+      },
+      {
+        "kind": "identity",
+        "text": "python3 -I -B -S paper/astra_next/table_check/verify.py"
+      },
+      {
+        "kind": "table",
+        "title": "Explicit orders only. Each count is out of 40 in its own start class.",
+        "data": [
+          [
+            "Profile",
+            "Output",
+            "Told P",
+            "Strict P",
+            "Told R"
+          ],
+          [
+            "Qwen3",
+            "Pair",
+            "36",
+            "36",
+            "23"
+          ],
+          [
+            "Qwen3",
+            "One",
+            "34",
+            "34",
+            "22"
+          ],
+          [
+            "Qwen3",
+            "Edit",
+            "32",
+            "28",
+            "0"
+          ],
+          [
+            "Granite",
+            "Pair",
+            "39",
+            "39",
+            "5"
+          ],
+          [
+            "Granite",
+            "One",
+            "39",
+            "39",
+            "9"
+          ],
+          [
+            "Granite",
+            "Edit",
+            "34",
+            "32",
+            "0"
+          ]
+        ],
+        "left": 2,
+        "groups": [
+          4
+        ],
+        "compact": false
+      },
+      {
+        "kind": "paragraph",
+        "text": "Told P credits preservation if a rejected delivery leaves working code in place. Strict P denies that credit and is added here for comparison. Told R counts successful changes. An accepted edit failing both behaviors receives no credit. The separate reader reconstructs the 4,320 assignments and compares all 66 numeric entries against the table index, Markdown and LaTeX."
+      },
+      {
+        "kind": "takeaway",
+        "text": "The comparison specified for the pilot is Raw versus Masked with guarded Qwen3 edits. Explicit orders answer a different question about delivering a known request. Consult the pilot protocol and the claim register before pooling cells."
+      }
+    ],
+    "sources": [
+      "table_check/README.md",
+      "explorer/README.md",
+      "claims/README.md",
+      "replay.py"
+    ],
+    "page": 106
+  },
+  {
+    "id": "verification-cost",
+    "group": "audit",
+    "label": "Reproduction",
+    "title": "Which files should another lab check?",
+    "lead": "One checked file can resolve many assignments. A useful priority depends on which comparison the lab wants to verify. This analysis was designed after grading.",
+    "blocks": [
+      {
+        "kind": "paragraph",
+        "text": "Take the change in expected JavaScript successes when Posterior replaces Raw, with 112 requests per view. Mask the checks on every parsed file outside the authored references and tested Boolean edits. A new file could satisfy mode zero, mode one or neither. Identical files within one task share a single outcome, as in the evaluation cache."
+      },
+      {
+        "kind": "table",
+        "title": "Missing Edit outcomes and the gain per 112. The last column counts checks until a loss is certain.",
+        "data": [
+          [
+            "Profile",
+            "One",
+            "Missing",
+            "Files",
+            "Low",
+            "Actual",
+            "High",
+            "Checks"
+          ],
+          [
+            "Qwen3",
+            "+19.2",
+            "108",
+            "19",
+            "−7.3",
+            "−3.8",
+            "+12.0",
+            "8"
+          ],
+          [
+            "Granite",
+            "+7.2",
+            "5",
+            "1",
+            "−0.8",
+            "−0.8",
+            "+1.2",
+            "1"
+          ]
+        ],
+        "left": 1,
+        "groups": [],
+        "compact": false
+      },
+      {
+        "kind": "paragraph",
+        "text": "One improves more than even the highest compatible Edit gain in both profiles. The intervals still allow an editing improvement. They describe possible completions of the recorded answers, without predicting responses to a new run."
+      },
+      {
+        "kind": "heading",
+        "text": "A verification rule for a fixed budget"
+      },
+      {
+        "kind": "paragraph",
+        "text": "For each unknown file and behavior, sum success over every Posterior appearance and subtract success over every Raw appearance. The range of those three signed totals gives the width removed by checking the file. Extrema add across files. Thus, at equal cost, taking the largest widths first gives the narrowest remaining interval at every budget. Ties use the task ID then the source digest."
+      },
+      {
+        "kind": "paragraph",
+        "text": "For Qwen3 the first 8 files narrow the interval to −6.5 through −0.9. Other tie orders can take 9 checks. Only 35 of 75,582 subsets of size 8 establish the decrease. No smaller set does. A random order takes 14.97 files on average. We calculated that mean by summing, at each size, the fraction of subsets still permitting a tie or improvement."
+      },
+      {
+        "kind": "takeaway",
+        "text": "The ranking minimizes width. It need not minimize the time or the checks needed to establish the sign. 14 files determine the exact Qwen3 contrast. The remaining 5 can still affect other scores."
+      }
+    ],
+    "sources": [
+      "lab_js/README.md",
+      "lab_js/results.json",
+      "lab_js/verify.py",
+      "lab_js/bounds.py"
+    ],
+    "page": 107
+  },
+  {
+    "id": "clean-calls",
+    "group": "audit",
+    "label": "Reproduction",
+    "title": "What if prompts share a history?",
+    "lead": "Several assignments use the same function. Earlier messages can supply the very file a later edit is meant to generate. These are counterfactual scores.",
+    "blocks": [
+      {
+        "kind": "paragraph",
+        "text": "For each profile in each language, consider a separate chat with all user messages from its roster in their recorded order. Use only strings in the current and earlier messages. Key each listing by the two contract descriptions, input and letter. Store it after deciding. A Python Pair request shows both programs."
+      },
+      {
+        "kind": "paragraph",
+        "text": "Honor the client letter or use printed request probabilities. A non-tie Posterior message identifies the producing letter. For example, A produced the output if its probability equals the match frequency. Associate that output with A and the other output with B. Reuse the association when only the log or count is given. Invert below half. Keep on ties, absent information or missing replacement."
+      },
+      {
+        "kind": "table",
+        "title": "Earlier alternative visible (Seen), desirable changes (Due) and exact copies made with full history.",
+        "data": [
+          [
+            "Language",
+            "Order",
+            "Edits",
+            "Seen",
+            "Due",
+            "Copies"
+          ],
+          [
+            "Python",
+            "Qwen3",
+            "720",
+            "630",
+            "280",
+            "245"
+          ],
+          [
+            "Python",
+            "Granite",
+            "720",
+            "648",
+            "280",
+            "252"
+          ],
+          [
+            "JS",
+            "Qwen3",
+            "280",
+            "190",
+            "140",
+            "95"
+          ],
+          [
+            "JS",
+            "Granite",
+            "280",
+            "180",
+            "140",
+            "91"
+          ]
+        ],
+        "left": 2,
+        "groups": [
+          3
+        ],
+        "compact": false
+      },
+      {
+        "kind": "table",
+        "title": "Expected successes out of all edits, with the stated number of previous messages available.",
+        "data": [
+          [
+            "Language",
+            "Order",
+            "Edits",
+            "0",
+            "1",
+            "10",
+            "20",
+            "80"
+          ],
+          [
+            "Python",
+            "Qwen3",
+            "720",
+            "360.0",
+            "362.6",
+            "404.6",
+            "450.6",
+            "500.0"
+          ],
+          [
+            "Python",
+            "Granite",
+            "720",
+            "360.0",
+            "361.0",
+            "407.8",
+            "446.8",
+            "504.0"
+          ],
+          [
+            "JS",
+            "Qwen3",
+            "280",
+            "140.0",
+            "143.8",
+            "202.0",
+            "219.8",
+            "219.8"
+          ],
+          [
+            "JS",
+            "Granite",
+            "280",
+            "140.0",
+            "143.2",
+            "202.8",
+            "216.6",
+            "216.6"
+          ]
+        ],
+        "left": 2,
+        "groups": [
+          3
+        ],
+        "compact": false
+      },
+      {
+        "kind": "paragraph",
+        "text": "The rule assumes flawless copying and delivery of a known reference. It reads no model answers. Shuffling individual messages offers little protection. If the alternative appears k times, only one of k + 1 equally likely relative ranks puts the edit before all of them. Here k is 144 for Python and 20 for JavaScript."
+      },
+      {
+        "kind": "takeaway",
+        "text": "Give the tested model only the current message and settings. Clear chats and retrieval between trials. All 5,440 prepared request hashes match single-message bodies. They cannot rule out hidden state inside a service."
+      }
+    ],
+    "sources": [
+      "carryover/verify.py",
+      "carryover/results.json",
+      "lab_edit/README.md",
+      "lab_js/README.md",
+      "record.py"
+    ],
+    "page": 108
   }
 ]

@@ -52,8 +52,8 @@ def outcomes(records):
             test = lambda loss: "Yes" if diff[0]>=50 and diff[1]>-10*loss else "No"
             rows.append([model,rule.title(),*[point(x/1000) for x in diff],
                          point(sum(diff)/2000),test(5),test(2.5)])
-    p.table("Raw minus Masked changes in percentage points. Each gate requires a gain of at least five in P.",
-            ["Model","Delivery","P","R","E","R > −5","R > −2.5"],rows,left=2,groups=[3])
+    p.table("Raw minus Masked in points. Each joint gate needs P gain ≥ 5 and R gain above the stated margin.",
+            ["Model","Delivery","P","R","E","Joint (−5)","Joint (−2.5)"],rows,left=2,groups=[3])
     p.call("Read guarded Qwen3 first. The alternate model, strict scoring and the narrower repair tolerance are diagnostic. The gates describe this observed set of ten projects.")
     yield p
 

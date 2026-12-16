@@ -18,6 +18,24 @@ class SupplementTests(TestCase):
         tables = [b["data"] for b in self.index[key]["blocks"] if b["kind"]=="table"]
         return tables[pos][1:]
 
+    def test_reproduction_numbers(self):
+        rows = self.table("table-replay")
+        self.assertEqual([tuple(map(int,row[-3:])) for row in rows],
+                         [(36,36,23),(34,34,22),(32,28,0),(39,39,5),(39,39,9),(34,32,0)])
+        for row in self.table("primary-pilot",1):
+            dp,dr = (float(v.replace("−","-")) for v in row[2:4])
+            self.assertEqual(row[-2:],[("Yes" if dp>=5 and dr>floor else "No") for floor in (-5,-2.5)])
+        for row in self.table("verification-cost"):
+            choice,lo,measured,hi = (float(row[i].replace("−","-")) for i in (1,4,5,6))
+            self.assertTrue(lo<=measured<0<hi<choice)
+        for counts,success in zip(self.table("clean-calls"),self.table("clean-calls",1),strict=True):
+            self.assertEqual(counts[:3],success[:3])
+            self.assertLessEqual(int(counts[-1]),min(int(x) for x in counts[3:-1]))
+            scores = list(map(float,success[3:]))
+            self.assertEqual(scores,sorted(scores))
+            self.assertEqual(scores[0],int(counts[2])/2)
+            self.assertLessEqual(scores[-1]-scores[0],int(counts[-1]))
+
     def test_archived(self):
         self.assertEqual(self.markdown.encode(), (HERE/"notes.md").read_bytes())
         self.assertEqual(self.sheets, json.loads((HERE/"pages.json").read_bytes()))

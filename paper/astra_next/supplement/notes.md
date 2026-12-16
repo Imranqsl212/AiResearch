@@ -16,7 +16,7 @@ Suppose the installed sorter keeps duplicates. The log shows one copy of each ke
 - [S43–S73   Software changes](#s-screen)   Code, interfaces and execution checks
 - [S74–S86   Clarification](#s-query-design)   Question costs and delivered changes
 - [S87–S103   Additional diagnostics](#s-authority)   Roles, forecasts and JavaScript adapters
-- [S104–S105   Reproduction](#s-independent-owners)   Replay, budgets and open issues
+- [S104–S108   Reproduction](#s-independent-owners)   Power, replay and testing a new model
 
 ### Three scores answer different questions
 
@@ -2092,9 +2092,9 @@ P is working mass preserved. Lost includes every working start that fails the re
 
 ### The comparison fixed before the pilot
 
-**Raw minus Masked changes in percentage points. Each gate requires a gain of at least five in P.**
+**Raw minus Masked in points. Each joint gate needs P gain ≥ 5 and R gain above the stated margin.**
 
-| Model | Delivery | P | R | E | R > −5 | R > −2.5 |
+| Model | Delivery | P | R | E | Joint (−5) | Joint (−2.5) |
 | --- | --- | ---: | ---: | ---: | ---: | ---: |
 | Qwen3 | Guarded | −4.90 | 0.00 | −2.45 | No | No |
 | Qwen3 | Strict | 0.00 | 0.00 | 0.00 | No | No |
@@ -3686,3 +3686,103 @@ Conversely, round each contrast independently to +1 or −1 while preserving its
 > The least even size guaranteeing 80% power across these laws with some valid test lies between 4,124 and 4,200. This bracket is not a proposed run. Real planning needs a defensible distribution of project effects and an eligible sampling frame.
 
 [power_limits/README.md](../power_limits/README.md) · [power_limits/bounds.json](../power_limits/bounds.json) · [floor_check/README.md](../floor_check/README.md) · [worst_check/README.md](../worst_check/README.md) · [worst_check/certificate.json](../worst_check/certificate.json) · [Contents](#s-guide)
+
+---
+
+<a id="s-table-replay"></a>
+
+## S106   How can I check the Python result?
+
+**Begin with one explicit order. Then reproduce all six rows of the delivery table in the paper. The complete ZIP and standard Python 3.11 or later suffice.**
+
+### First inspect a case
+
+Open explorer/index.html locally. Select the Pydantic example. A simulated client wants mode B for a function that splits an acronym from the next word. Both selection calls chose B. The edit returned the installed A unchanged. Compare Click. Here both calls again chose B but the new file satisfied neither contract. These examples were chosen for explanation after grading.
+
+### Then check the totals
+
+Extract the complete review archive in an empty directory. In the directory containing SHA256SUMS run the following command. It replays stored observations. It never runs a submitted program or contacts a model.
+
+    python3 -I -B -S paper/astra_next/table_check/verify.py
+
+**Explicit orders only. Each count is out of 40 in its own start class.**
+
+| Profile | Output | Told P | Strict P | Told R |
+| --- | --- | ---: | ---: | ---: |
+| Qwen3 | Pair | 36 | 36 | 23 |
+| Qwen3 | One | 34 | 34 | 22 |
+| Qwen3 | Edit | 32 | 28 | 0 |
+| Granite | Pair | 39 | 39 | 5 |
+| Granite | One | 39 | 39 | 9 |
+| Granite | Edit | 34 | 32 | 0 |
+
+Told P credits preservation if a rejected delivery leaves working code in place. Strict P denies that credit and is added here for comparison. Told R counts successful changes. An accepted edit failing both behaviors receives no credit. The separate reader reconstructs the 4,320 assignments and compares all 66 numeric entries against the table index, Markdown and LaTeX.
+
+> The comparison specified for the pilot is Raw versus Masked with guarded Qwen3 edits. Explicit orders answer a different question about delivering a known request. Consult the pilot protocol and the claim register before pooling cells.
+
+[table_check/README.md](../table_check/README.md) · [explorer/README.md](../explorer/README.md) · [claims/README.md](../claims/README.md) · [replay.py](../replay.py) · [Contents](#s-guide)
+
+---
+
+<a id="s-verification-cost"></a>
+
+## S107   Which files should another lab check?
+
+**One checked file can resolve many assignments. A useful priority depends on which comparison the lab wants to verify. This analysis was designed after grading.**
+
+Take the change in expected JavaScript successes when Posterior replaces Raw, with 112 requests per view. Mask the checks on every parsed file outside the authored references and tested Boolean edits. A new file could satisfy mode zero, mode one or neither. Identical files within one task share a single outcome, as in the evaluation cache.
+
+**Missing Edit outcomes and the gain per 112. The last column counts checks until a loss is certain.**
+
+| Profile | One | Missing | Files | Low | Actual | High | Checks |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Qwen3 | +19.2 | 108 | 19 | −7.3 | −3.8 | +12.0 | 8 |
+| Granite | +7.2 | 5 | 1 | −0.8 | −0.8 | +1.2 | 1 |
+
+One improves more than even the highest compatible Edit gain in both profiles. The intervals still allow an editing improvement. They describe possible completions of the recorded answers, without predicting responses to a new run.
+
+### A verification rule for a fixed budget
+
+For each unknown file and behavior, sum success over every Posterior appearance and subtract success over every Raw appearance. The range of those three signed totals gives the width removed by checking the file. Extrema add across files. Thus, at equal cost, taking the largest widths first gives the narrowest remaining interval at every budget. Ties use the task ID then the source digest.
+
+For Qwen3 the first 8 files narrow the interval to −6.5 through −0.9. Other tie orders can take 9 checks. Only 35 of 75,582 subsets of size 8 establish the decrease. No smaller set does. A random order takes 14.97 files on average. We calculated that mean by summing, at each size, the fraction of subsets still permitting a tie or improvement.
+
+> The ranking minimizes width. It need not minimize the time or the checks needed to establish the sign. 14 files determine the exact Qwen3 contrast. The remaining 5 can still affect other scores.
+
+[lab_js/README.md](../lab_js/README.md) · [lab_js/results.json](../lab_js/results.json) · [lab_js/verify.py](../lab_js/verify.py) · [lab_js/bounds.py](../lab_js/bounds.py) · [Contents](#s-guide)
+
+---
+
+<a id="s-clean-calls"></a>
+
+## S108   What if prompts share a history?
+
+**Several assignments use the same function. Earlier messages can supply the very file a later edit is meant to generate. These are counterfactual scores.**
+
+For each profile in each language, consider a separate chat with all user messages from its roster in their recorded order. Use only strings in the current and earlier messages. Key each listing by the two contract descriptions, input and letter. Store it after deciding. A Python Pair request shows both programs.
+
+Honor the client letter or use printed request probabilities. A non-tie Posterior message identifies the producing letter. For example, A produced the output if its probability equals the match frequency. Associate that output with A and the other output with B. Reuse the association when only the log or count is given. Invert below half. Keep on ties, absent information or missing replacement.
+
+**Earlier alternative visible (Seen), desirable changes (Due) and exact copies made with full history.**
+
+| Language | Order | Edits | Seen | Due | Copies |
+| --- | --- | ---: | ---: | ---: | ---: |
+| Python | Qwen3 | 720 | 630 | 280 | 245 |
+| Python | Granite | 720 | 648 | 280 | 252 |
+| JS | Qwen3 | 280 | 190 | 140 | 95 |
+| JS | Granite | 280 | 180 | 140 | 91 |
+
+**Expected successes out of all edits, with the stated number of previous messages available.**
+
+| Language | Order | Edits | 0 | 1 | 10 | 20 | 80 |
+| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Python | Qwen3 | 720 | 360.0 | 362.6 | 404.6 | 450.6 | 500.0 |
+| Python | Granite | 720 | 360.0 | 361.0 | 407.8 | 446.8 | 504.0 |
+| JS | Qwen3 | 280 | 140.0 | 143.8 | 202.0 | 219.8 | 219.8 |
+| JS | Granite | 280 | 140.0 | 143.2 | 202.8 | 216.6 | 216.6 |
+
+The rule assumes flawless copying and delivery of a known reference. It reads no model answers. Shuffling individual messages offers little protection. If the alternative appears k times, only one of k + 1 equally likely relative ranks puts the edit before all of them. Here k is 144 for Python and 20 for JavaScript.
+
+> Give the tested model only the current message and settings. Clear chats and retrieval between trials. All 5,440 prepared request hashes match single-message bodies. They cannot rule out hidden state inside a service.
+
+[carryover/verify.py](../carryover/verify.py) · [carryover/results.json](../carryover/results.json) · [lab_edit/README.md](../lab_edit/README.md) · [lab_js/README.md](../lab_js/README.md) · [record.py](../record.py) · [Contents](#s-guide)

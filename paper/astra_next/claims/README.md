@@ -1563,3 +1563,58 @@ Post hoc construction. Same chance of revealing either order. These are expected
 - [astra_next/mailbox_control/prices.json](../../astra_next/mailbox_control/prices.json) at `/g/rows`
 
 `python3 -B -S -m paper.astra_next.client_bit.study`
+
+## unchecked_files_t
+
+Qwen3 gained 19.2 expected successes with One. Even the largest compatible Edit gain is 12.0 when the outcomes of 19 unique files on 108 assignments are unknown.
+
+**JavaScript Posterior minus Raw, exact references and tested literal changes known** · 112 assignments per view and output · bound · checked against local records
+
+Retrospective bound conditional on this roster. Repeated files in one task have identical behavior. The editing gain itself can have either sign.
+
+- [astra_next/lab_js/results.json](../../astra_next/lab_js/results.json) at `/archived/t/cells/one/guarded/posterior_minus_raw/success`
+- [astra_next/lab_js/results.json](../../astra_next/lab_js/results.json) at `/archived/t/cells/edit/guarded/posterior_minus_raw/success`
+- [astra_next/lab_js/results.json](../../astra_next/lab_js/results.json) at `/archived/t/verification`
+
+`python3 -B -S -m paper.astra_next.lab_js check`
+
+## unchecked_files_g
+
+Granite gained 7.2 expected successes with One. Even the largest compatible Edit gain is 1.2 when the outcomes of 1 unique files on 5 assignments are unknown.
+
+**JavaScript Posterior minus Raw, exact references and tested literal changes known** · 112 assignments per view and output · bound · checked against local records
+
+Retrospective bound conditional on this roster. Repeated files in one task have identical behavior. The editing gain itself can have either sign.
+
+- [astra_next/lab_js/results.json](../../astra_next/lab_js/results.json) at `/archived/g/cells/one/guarded/posterior_minus_raw/success`
+- [astra_next/lab_js/results.json](../../astra_next/lab_js/results.json) at `/archived/g/cells/edit/guarded/posterior_minus_raw/success`
+- [astra_next/lab_js/results.json](../../astra_next/lab_js/results.json) at `/archived/g/verification`
+
+`python3 -B -S -m paper.astra_next.lab_js check`
+
+## verification_priority
+
+Only 35 subsets of eight files force a decrease in Qwen3 Edit success. The ranking by reduction in interval width takes eight or nine files depending on ties.
+
+**All subsets of size eight among 19 files without a control** · 75,582 subsets · bound · checked against local records
+
+Post hoc. The archived test outcomes are revealed for each subset. No new program executions or future cost guarantees.
+
+- [astra_next/lab_js/results.json](../../astra_next/lab_js/results.json) at `/archived/t/verification`
+
+`python3 -B -S -m paper.astra_next.lab_js.verify`
+
+## earlier_file
+
+With shared history the other implementation would be available on 630/720 and 648/720 Python edit requests and on 190/280 and 180/280 JavaScript requests.
+
+**Qwen3 then Granite within each language, one hypothetical history per roster** · 2,000 edit requests · construction · checked against local records
+
+Prior user messages only. The prepared requests each carry one message. No carryover in actual decisions is inferred.
+
+- [astra_next/carryover/results.json](../../astra_next/carryover/results.json) at `/waves/transfer_t`
+- [astra_next/carryover/results.json](../../astra_next/carryover/results.json) at `/waves/transfer_g`
+- [astra_next/carryover/results.json](../../astra_next/carryover/results.json) at `/waves/js_transfer_t`
+- [astra_next/carryover/results.json](../../astra_next/carryover/results.json) at `/waves/js_transfer_g`
+
+`python3 -B -S -m paper.astra_next.carryover.verify`

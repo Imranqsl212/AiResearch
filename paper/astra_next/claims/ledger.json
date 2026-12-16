@@ -626,6 +626,40 @@
     "status": "checked against local records",
     "unit": "pairs per setting"
   },
+  "earlier_file": {
+    "claim": "With shared history the other implementation would be available on 630/720 and 648/720 Python edit requests and on 190/280 and 180/280 JavaScript requests.",
+    "command": "python3 -B -S -m paper.astra_next.carryover.verify",
+    "denominator": 2000,
+    "display": [],
+    "evidence": [
+      {
+        "key": "/waves/transfer_t",
+        "output": "paper/astra_next/carryover/results.json",
+        "sha256": "28e9dad0eabbf3c2dd25b3efcdcd609c0aebde47421af821a937127fcb5911b4"
+      },
+      {
+        "key": "/waves/transfer_g",
+        "output": "paper/astra_next/carryover/results.json",
+        "sha256": "427ac0f58e57146188d0b02873fb0509dedec340367f479b9cdc9ca470c1bc16"
+      },
+      {
+        "key": "/waves/js_transfer_t",
+        "output": "paper/astra_next/carryover/results.json",
+        "sha256": "12992a7d03c008f145009fd0a64247756253bf75556dd2d43078988d49225678"
+      },
+      {
+        "key": "/waves/js_transfer_g",
+        "output": "paper/astra_next/carryover/results.json",
+        "sha256": "b8f8636381bf6fa90cf1e23ea95ea5849dfc65d630a7db0308ec2a4a8b09d612"
+      }
+    ],
+    "id": "earlier_file",
+    "kind": "construction",
+    "sample": "Qwen3 then Granite within each language, one hypothetical history per roster",
+    "scope": "Prior user messages only. The prepared requests each carry one message. No carryover in actual decisions is inferred.",
+    "status": "checked against local records",
+    "unit": "edit requests"
+  },
   "file_screen": {
     "claim": "Letter-specified changes delivered through a fenced function yielded Coder 0/8, Granite 5/8, Qwen3 8/8. All cells preserved all eight working starts.",
     "command": "python3 -B -S -m paper.astra_next.replay --quick",
@@ -2941,6 +2975,64 @@
     "status": "checked against local records",
     "unit": "unrelated endpoint pairs"
   },
+  "unchecked_files_g": {
+    "claim": "Granite gained 7.2 expected successes with One. Even the largest compatible Edit gain is 1.2 when the outcomes of 1 unique files on 5 assignments are unknown.",
+    "command": "python3 -B -S -m paper.astra_next.lab_js check",
+    "denominator": 112,
+    "display": [],
+    "evidence": [
+      {
+        "key": "/archived/g/cells/one/guarded/posterior_minus_raw/success",
+        "output": "paper/astra_next/lab_js/results.json",
+        "sha256": "035d68bd8cf3df51969c3ce8c396e3ceb2754b918adf28a5dff7001eb9f35452"
+      },
+      {
+        "key": "/archived/g/cells/edit/guarded/posterior_minus_raw/success",
+        "output": "paper/astra_next/lab_js/results.json",
+        "sha256": "e74702d0d1d78ddb48c2afa6d6642c9ead12b22a3aff7c6dcc70b1182bb52e9f"
+      },
+      {
+        "key": "/archived/g/verification",
+        "output": "paper/astra_next/lab_js/results.json",
+        "sha256": "fcb78c6b9e6037f6074912e2f35d8455099d4797c41ecf2c02e8a53014268eb6"
+      }
+    ],
+    "id": "unchecked_files_g",
+    "kind": "bound",
+    "sample": "JavaScript Posterior minus Raw, exact references and tested literal changes known",
+    "scope": "Retrospective bound conditional on this roster. Repeated files in one task have identical behavior. The editing gain itself can have either sign.",
+    "status": "checked against local records",
+    "unit": "assignments per view and output"
+  },
+  "unchecked_files_t": {
+    "claim": "Qwen3 gained 19.2 expected successes with One. Even the largest compatible Edit gain is 12.0 when the outcomes of 19 unique files on 108 assignments are unknown.",
+    "command": "python3 -B -S -m paper.astra_next.lab_js check",
+    "denominator": 112,
+    "display": [],
+    "evidence": [
+      {
+        "key": "/archived/t/cells/one/guarded/posterior_minus_raw/success",
+        "output": "paper/astra_next/lab_js/results.json",
+        "sha256": "7be97ccb28d8cfdb61e2ed08d43bffb44b2076a26705120c4ed8d5d533a2c229"
+      },
+      {
+        "key": "/archived/t/cells/edit/guarded/posterior_minus_raw/success",
+        "output": "paper/astra_next/lab_js/results.json",
+        "sha256": "e05130019069902be32a716572813aa54dec2d27b60eb3f168cd66623533f2cf"
+      },
+      {
+        "key": "/archived/t/verification",
+        "output": "paper/astra_next/lab_js/results.json",
+        "sha256": "f2e4da7577bb8504d798a881001c94179a2aa66babaa2f163101b5443b4274c8"
+      }
+    ],
+    "id": "unchecked_files_t",
+    "kind": "bound",
+    "sample": "JavaScript Posterior minus Raw, exact references and tested literal changes known",
+    "scope": "Retrospective bound conditional on this roster. Repeated files in one task have identical behavior. The editing gain itself can have either sign.",
+    "status": "checked against local records",
+    "unit": "assignments per view and output"
+  },
   "uniform_card": {
     "claim": "Sampling one active pair and releasing only an unambiguous change improves preservation and repair by 10.2 points each against Masked following.",
     "command": "python3 -B -S -m paper.astra_next.retention.study",
@@ -3003,6 +3095,25 @@
     "scope": "Arbitrary independent complete grade laws. An existence proof distinct from the registration draft. No collection proposal.",
     "status": "checked against local records",
     "unit": "owners in the sufficient construction"
+  },
+  "verification_priority": {
+    "claim": "Only 35 subsets of eight files force a decrease in Qwen3 Edit success. The ranking by reduction in interval width takes eight or nine files depending on ties.",
+    "command": "python3 -B -S -m paper.astra_next.lab_js.verify",
+    "denominator": 75582,
+    "display": [],
+    "evidence": [
+      {
+        "key": "/archived/t/verification",
+        "output": "paper/astra_next/lab_js/results.json",
+        "sha256": "f2e4da7577bb8504d798a881001c94179a2aa66babaa2f163101b5443b4274c8"
+      }
+    ],
+    "id": "verification_priority",
+    "kind": "bound",
+    "sample": "All subsets of size eight among 19 files without a control",
+    "scope": "Post hoc. The archived test outcomes are revealed for each subset. No new program executions or future cost guarantees.",
+    "status": "checked against local records",
+    "unit": "subsets"
   },
   "veto_only": {
     "claim": "A blind half-probability veto can meet both change criteria in expectation while meeting them with probability 3/16 in one panel.",
