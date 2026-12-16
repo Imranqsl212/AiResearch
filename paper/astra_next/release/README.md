@@ -29,3 +29,15 @@ The archives are alternatives. Each contains the software and the earlier select
 ## Preserving the original bytes
 
 A comparison with the last merged selection study reports a blank line at the end of `paper/astra_next/test_panel.py`. Its SHA-256 digest is `b7b57407a57d5d3e84a04dafeb20cb8b2701ff9b56a5bc8d22c097ed6b05117c` in the three history-panel, three repeated-history and two crossover freezes. Keep that newline when applying a patch. Automatic whitespace repair would invalidate all eight commitments.
+
+## Working copies before the last series closes
+
+Use a separate private output directory for an interim check. A preview includes every tracked pair of sealed trial receipts and its matching schedule. It excludes live journals. A missing partner, a changed digest or a broken local reference stops assembly. Preview verification checks designs, controls, table sources and the historical study. The complete release additionally requires a final disposition of every conditional roster and the full offline measurement replay.
+
+~~~sh
+python -B -m unittest -q paper.astra_next.release.test_pack
+python -B -m paper.astra_next.release.pack --preview "$work/interim"
+python -B -m paper.astra_next.release.pack --preview "$work/interim" --verify
+~~~
+
+Use the document environment. These outputs remain outside both release directories. A passing preview does not establish completeness of the final packages.

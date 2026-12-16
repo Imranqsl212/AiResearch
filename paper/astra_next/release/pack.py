@@ -1,5 +1,7 @@
 """Build deterministic, local review copies from a bounded repository inventory."""
 import argparse
+import gzip
+import json
 from io import BytesIO
 from pathlib import Path, PurePosixPath
 import re
@@ -12,7 +14,7 @@ import zlib
 from PIL import Image
 from pypdf import PdfReader
 
-from ..record import ROOT, check, digest
+from ..record import ROOT, check, digest, obj_hash
 from ..integrity.check import rosters
 from ..integrity.links import inspect_links
 
@@ -133,6 +135,32 @@ def previous(label):
     return files
 
 
+def sealed_members(files):
+    """Reject unpaired or stale trial archives in both interim and final packages."""
+    suffixes = {"events.jsonl.gz","seal.json"}
+    batches = set()
+    for name in files:
+        path = PurePosixPath(name)
+        if not name.startswith(FOLDER+"/") or path.name not in suffixes:
+            continue
+        rel = path.relative_to(FOLDER)
+        if rel.parts[0]=="runs" or rel.parts[1:2]==("rosters",):
+            batches.add(str(path.parent)+"/")
+    for folder in sorted(batches):
+        for file in (*sorted(suffixes),"freeze.json","plan.jsonl.gz"):
+            check(folder+file in files,"incomplete packet roster "+folder+file)
+        head = json.loads(files[folder+"freeze.json"])
+        check(head["wave"]==PurePosixPath(folder).name,"misplaced roster "+folder)
+        plan = gzip.decompress(files[folder+"plan.jsonl.gz"])
+        check(digest(plan)==head["plan_sha256"] and len(plan.splitlines())==head["count"],
+              "packet schedule changed "+folder)
+        data = gzip.decompress(files[folder+"events.jsonl.gz"])
+        seal = json.loads(files[folder+"seal.json"])
+        check(seal==dict(freeze=obj_hash(head),events=digest(data),count=head["count"]),
+              "receipt drift "+folder)
+    return len(batches)
+
+
 def study(label,preview):
     blind = label=='anonymous'
     included = previous(label)
@@ -151,8 +179,6 @@ def study(label,preview):
         if top=='runs' and len(rel.parts)>2 and rel.parts[2] not in (
                 'plan.jsonl.gz','freeze.json','events.jsonl.gz','seal.json'):
             raise ValueError('non-archival run file')
-        if preview and top=='runs' and rel.parts[1].split('_')[0] not in ('cal','screen') and rel.name in ('seal.json','events.jsonl.gz'):
-            continue
         if rel.name in ('.gitignore','.gitattributes') or blind and rel.as_posix() in NAMED:
             continue
         src = BASE/key
@@ -164,8 +190,9 @@ def study(label,preview):
         included[key] = content
     if not blind:
         included["CITATION.cff"] = (BASE/"CITATION.cff").read_bytes()
-    notice = ("**Development copy.** Contains the complete interface screens and the locked plans. "
-              "The later model collections are omitted from the preview." if preview else
+    n_closed = sealed_members(included)
+    notice = (f"**Development copy.** Contains the locked schedules and {n_closed} completed rosters. "
+              "Active collection logs are excluded. The final disposition remains open." if preview else
               "**Local review edition.** The supplementary methods and results are in the "
               "[supplement](paper/astra_next/output/pdf/supplement.pdf).")
     verification = ("This development check tests the controls and table sources. The complete-results "
@@ -242,7 +269,7 @@ def verify(data,blind,preview,again=True):
 
 def main():
     p = argparse.ArgumentParser(description=__doc__)
-    p.add_argument('--preview',type=Path,help='Private destination for a design-only build')
+    p.add_argument('--preview',type=Path,help='Private destination for an interim build')
     p.add_argument('--verify',action='store_true',help='Verify delivered archives and compare to checkout')
     p.add_argument('--edition',choices=('authors','anonymous'))
     args = p.parse_args()
