@@ -84,6 +84,7 @@ def article(verbose=False):
     child('anchors.study',verbose=verbose)
     child('demo.build',verbose=verbose)
     child('demo.releases',verbose=verbose)
+    child('demo.clients',verbose=verbose)
     child('usage_evidence.value',verbose=verbose)
     child('fieldguide.sheet',verbose=verbose)
     child('article.compose',*flags,verbose=verbose)

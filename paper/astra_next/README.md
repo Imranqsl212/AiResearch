@@ -46,7 +46,7 @@ A [separate check on reply length](response_count/README.md) finds the same grou
 
 A [two-client comparison](optin/README.md) tests the eight Python options with known client labels. Passing a keyword to the new client alone satisfied both clients on all 561 input pairs and kept all 562 selected project tests passing. Changing the global default broke 15 tests. Two deliberately constructed callbacks show how a local setting can be lost.
 
-Two [deliberately fitted rules](optin/CONTROL-RESULTS.md) passed all selected tests and all calls for the migrating client while breaking 150 of 561 legacy calls. In [model submissions](extra_checks/READERS.md), an edit can retain the old behavior and still damage an example in the documentation.
+[Pick two tests](demo/clients.html) to identify a conversion rule. Then change the client. Two [deliberately fitted rules](optin/CONTROL-RESULTS.md) passed all selected tests and all calls for the migrating client while breaking 150 of 561 legacy calls. In [model submissions](extra_checks/READERS.md), an edit can retain the old behavior and still damage an example in the documentation.
 
 ### Can these editors ever repair a file?
 

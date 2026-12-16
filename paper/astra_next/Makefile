@@ -51,11 +51,13 @@ demo:
 	$(OFF).demo.examples --write
 	$(OFF).demo.build --write
 	$(OFF).demo.releases --write
+	$(OFF).demo.clients --write
 	$(OFF).demo.orders --write
 	$(OFF).demo.ask --write
 	node paper/astra_next/demo/check_ask.cjs
 	node paper/astra_next/demo/check_orders.cjs
 	node paper/astra_next/demo/check_versions.cjs
+	node paper/astra_next/demo/check_clients.cjs
 	node paper/astra_next/demo/check.cjs --sealed
 inspect:
 	$(OFF).explorer.build --write

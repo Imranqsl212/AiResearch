@@ -44,7 +44,7 @@ The [full collection index](paper/astra_next/disposition/series.md) lists 49 sch
 
 Use the [research guide](paper/astra_next/README.md) to choose an experiment or run a new model. Search the [claim register](paper/astra_next/claims/index.html) for denominators, limits, commands and exact data keys.
 
-- [Small pilot table](paper/astra_next/central/README.md) rebuilds the results from grades. The [release exercise](paper/astra_next/demo/versions.html) compares the value of more code execution with a direct client answer.
+- [Small pilot table](paper/astra_next/central/README.md) rebuilds the results from grades. The [release exercise](paper/astra_next/demo/versions.html) compares the value of more code execution with a direct client answer. [Choose two test inputs](paper/astra_next/demo/clients.html) to distinguish a rule inferred from the tests from the mode the client wants.
 - [Table sources, captions and cells](paper/astra_next/article/index.json) identify tables by meaning. [Rendering instructions](paper/astra_next/article/README.md) cover the separate dependency stack.
 - [Request integrity](paper/astra_next/integrity/README.md) records the assignment totals and corruption tests. [Frozen budgets](paper/astra_next/usage/plans.md) distinguish planned counts from delivered results.
 - [Historical review](paper/astra/REVIEW.md) reconstructs the earlier choice experiment. The two complete technical screens have their own [first](paper/astra_next/CALIBRATION.md) and [second](paper/astra_next/SCREEN.md) reports.

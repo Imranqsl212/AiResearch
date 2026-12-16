@@ -1,0 +1,265 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>Which rule is running? · Jinja test design</title>
+<style>
+:root{--ink:#102f30;--soft:#466260;--sea:#00634f;--deep:#124b43;--paper:#f6f4eb;--page:#fffef9;--fine:#bbccc3;--mint:#ccebd8;--warm:#ffe3b7;--rust:#8a420f;--serif:Georgia,'Times New Roman',serif;--mono:ui-monospace,'SFMono-Regular',Consolas,'Liberation Mono',monospace}
+*{box-sizing:border-box}
+body{margin:0;color:var(--ink);background:var(--paper);font:16px/1.48 system-ui,-apple-system,'Segoe UI',sans-serif;font-variant-numeric:tabular-nums}
+main,header,footer{max-width:1160px;padding-inline:clamp(16px,4vw,48px);margin:auto}
+header{padding-block:22px 0}
+.brand,.heading,.step,.bar,.options,.group,.key,footer{display:flex;align-items:center}
+.brand{justify-content:space-between;gap:14px;font-size:14px;font-weight:650;letter-spacing:-.01em;padding-bottom:18px;border-bottom:1px solid var(--fine)}
+.brand strong{display:flex;gap:10px;align-items:center;font-size:16px}
+.brand svg{color:var(--sea);flex-shrink:0}
+.brand span,footer{color:var(--soft)}
+h1,h2,h3,p{margin:0}
+h1,h2{font:normal clamp(42px,5.5vw,76px)/1.04 var(--serif);letter-spacing:-.047em}
+h2{font-size:clamp(31px,3.3vw,46px);line-height:1.1;letter-spacing:-.037em}
+h3{font-size:1.14rem;line-height:1.35;letter-spacing:-.02em}
+p{max-width:72ch;text-wrap:pretty}
+a{color:var(--deep);text-underline-offset:4px;font-weight:610}
+code{font-family:var(--mono);font-size:.94em}
+.heading{align-items:end;justify-content:space-between;gap:20px;padding-block:32px 28px}
+.heading p{margin-top:12px;font-size:1.09rem;line-height:1.5;max-width:70ch}
+button{font:inherit;cursor:pointer;touch-action:manipulation;color:inherit;background:none;border:1px solid var(--fine);border-radius:5px;min-height:42px;padding:8px 14px}
+button:hover{border-color:var(--sea)}
+button:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid #b84a0c;outline-offset:3px;z-index:1}
+.bar{gap:12px;flex-wrap:wrap;justify-content:space-between}
+.options{gap:8px;flex-wrap:wrap}
+.options button{font-size:.89rem;font-weight:620;padding:7px 13px;background:var(--page)}
+.options button[aria-pressed=true]{background:var(--deep);color:white;border-color:var(--deep)}
+#reset{border:0;text-decoration:underline;text-underline-offset:4px;font-size:.9rem;padding-inline:2px}
+#reset:hover{color:var(--sea)}
+.panel{display:grid;grid-template-columns:1fr 1.05fr;gap:0;background:var(--page);border:1px solid var(--fine);margin:17px 0 40px;border-radius:7px}
+.pick,.read{padding:clamp(20px,2.45vw,32px)}
+.pick{border-right:1px solid var(--fine)}
+.step{gap:10px;margin-bottom:18px}
+.label{font-weight:710;font-size:.74rem;color:var(--soft);text-transform:uppercase;letter-spacing:.085em}
+.number{font:600 .94rem var(--mono);color:var(--sea);padding-right:10px;border-right:1px solid var(--fine)}
+.inputs{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.inputs button{display:flex;justify-content:space-between;align-items:baseline;padding:9px 13px;gap:4px}
+.inputs button[aria-pressed=true]{background:var(--deep);border-color:var(--deep);color:white}
+.inputs button[aria-pressed=true] .label{color:#ccebd8}
+.inputs button code{font-size:1.38rem;line-height:1.2}
+#grid{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:4px;margin:14px 0}
+#grid button{background:var(--paper);border:1px solid transparent;line-height:1;min-height:0;height:34px;padding:0;font:500 .93rem var(--mono);border-radius:4px}
+#grid button.good{background:var(--mint);color:var(--deep);font-weight:700;box-shadow:inset 0 -3px 0 var(--sea)}
+#grid button.other{border-color:var(--ink)}#grid button.active.good{box-shadow:inset 0 -3px 0 #87d2af}
+#grid button.active{background:var(--deep);color:white;box-shadow:none}
+#grid button:hover{outline:2px solid var(--sea);outline-offset:0}
+.key{gap:9px;line-height:1.4;color:var(--soft);font-size:.89rem}
+.key::before{content:"";flex:0 0 14px;height:14px;background:var(--mint);box-shadow:inset 0 -3px 0 var(--sea);border-radius:2px}
+.note{color:var(--soft);font-size:.86rem;line-height:1.5;margin-top:8px}
+.read{min-width:0}
+#score{display:flex;align-items:baseline;gap:12px;margin-bottom:5px}
+#score strong{font:normal 3.45rem/1 var(--serif);letter-spacing:-.05em;white-space:nowrap}
+#score span{font-weight:610}
+table{border-collapse:collapse;text-align:left;width:100%;font-variant-numeric:tabular-nums}
+table code{font-size:1.02em}
+th,td{padding:13px 10px;border-bottom:1px solid var(--fine)}
+thead th{color:var(--soft);font-weight:550;font-size:.84rem;vertical-align:bottom}
+thead th strong{display:block;font:600 1.01rem var(--mono);color:var(--ink)}
+tbody th{font-size:.98rem;font-weight:630}
+td,thead th:not(:first-child){text-align:right;width:25%}
+td{font:500 1.15rem var(--mono)}
+tr.shared{background:#fff0d8}
+tr.shared th{box-shadow:inset 3px 0 var(--rust)}
+tr.shared th::after{content:"Tie";color:var(--rust);font-size:.7rem;font-weight:700;text-transform:uppercase;letter-spacing:.025em;margin-left:8px}
+.explain{padding:14px 0 13px;font-weight:620;line-height:1.42}
+.guide{margin-top:6px;line-height:1.52;font-size:.93rem}
+.guide p+p{margin-top:6px}
+.lab{display:grid;grid-template-columns:1fr 1fr;gap:clamp(26px,5vw,78px);align-items:start;padding:34px 0;border-top:1px solid var(--fine)}
+.lab h2{text-wrap:balance}.lab h2+p,.lab .options{margin-top:16px}
+.lab h3{margin-bottom:12px}
+.lab p+p{margin-top:11px}
+#intent{margin-top:15px;padding:13px 16px;border-left:3px solid var(--sea);background:var(--mint);font-size:.98rem}
+details{border-top:1px solid var(--fine);padding:16px 0}
+summary{cursor:pointer;font-weight:650;color:var(--deep);padding:6px 0}
+details p{max-width:91ch;margin-top:10px}
+footer{justify-content:space-between;gap:15px;font-size:.86rem;padding-block:8px 26px;flex-wrap:wrap}
+@media(max-width:920px){.pick,.read{padding:19px}#grid{gap:3px}.inputs button{padding:10px}.heading{padding-block:25px}.step{margin-bottom:12px}.guide{font-size:.9rem}}
+@media(max-width:765px){.panel,.lab{grid-template-columns:1fr}.panel{margin-bottom:30px}.pick{border-right:none;border-bottom:1px solid var(--fine)}#grid button{height:38px}.lab{padding-block:24px}.heading p{font-size:1rem}.brand{padding-bottom:12px}.heading{padding-block:19px}.options button{padding:7px 10px}.bar,.options{gap:7px}.inputs button{padding:9px 13px}.read{padding-top:20px}#score strong{font-size:2.8rem}}
+@media(max-width:490px){header{padding-top:14px}.brand strong{font-size:.91rem}.brand span{font-size:.8rem}.brand{gap:8px}.panel{margin-inline:-7px}.pick,.read{padding:15px 11px}#grid button{height:33px;font-size:.86rem}#grid{gap:3px;margin-block:11px}.label{font-size:.71rem}.bar{align-items:start}.options button{padding:6px 9px;font-size:.82rem}.options{gap:6px}h1{font-size:clamp(36px,9.2vw,43px)}h3{font-size:1.02rem}.inputs button code{font-size:1.14rem}.inputs button{padding:9px 10px}th,td{padding:11px 7px}tbody th{font-size:.9rem}td{font-size:1.04rem}#score span{font-size:.95rem}.key{font-size:.82rem}#reset{min-height:40px}.note{font-size:.82rem}}
+@media(max-width:370px){.brand span{display:none}#grid{gap:2px}#grid button{font-size:.81rem}.options button{font-size:.8rem;padding-inline:7px}.inputs button{padding:9px 7px}td,thead th:not(:first-child){width:23%}tr.shared th::after{font-size:.61rem;margin-left:5px}}
+.indicator{display:none}
+@media(max-width:765px){.indicator{display:block;font-weight:640;letter-spacing:-.005em;margin-top:10px;font-size:.91rem;color:var(--sea)}.note{display:none}}
+@media(max-width:535px){.bar{display:grid;grid-template-columns:1fr 1fr;align-items:stretch}.bar .options{display:contents}#reset{font-size:.85rem}.bar button{min-height:42px}.panel{margin-top:12px}.brand strong{font-weight:710}}
+@media(forced-colors:active){#grid button.good{border-bottom:3px double Highlight}button[aria-pressed=true]{border:3px solid Highlight}}
+</style>
+</head>
+<body>
+<header>
+<div class="brand">
+<strong><svg viewBox="0 0 34 26" width="34" height="26" fill="none" aria-hidden="true"><path d="M2 4H12C16 4 18 22 22 22H32M2 22H12C16 22 18 4 22 4H32" stroke="currentColor" stroke-width="2.5"/><path d="M2 13H32" stroke="currentColor" stroke-width="2"/></svg>Execution history</strong>
+<span>Jinja · Integer conversion</span>
+</div>
+</header>
+<main>
+<section class="heading">
+<div>
+<h1>Which rule is running?</h1>
+<p>Four functions read a string as a decimal or hexadecimal number. Pick two test inputs that give every function a different pair of answers.</p>
+</div>
+</section>
+<div class="bar">
+<div class="options" role="group" aria-label="Example pairs">
+<button data-pair="20,42">Original examples</button>
+<button data-pair="13,60">Separate all four</button>
+<button data-pair="12,20">Catch both edits</button>
+</div>
+<button id="reset">Reset</button>
+</div>
+<div class="panel">
+<section class="pick" aria-labelledby="choose">
+<div class="step"><span class="number">01</span><h3 id="choose">Pick a test, then a string</h3></div>
+<div class="inputs" role="group" aria-label="Active test">
+<button aria-pressed="false"><span class="label">Test 1</span><code></code></button>
+<button aria-pressed="true"><span class="label">Test 2</span><code></code></button>
+</div>
+<div id="grid" role="group" aria-label="Two-digit strings, use arrow keys to move and Space to select"></div>
+<p class="key" id="hint"></p>
+<p class="indicator" aria-hidden="true"></p>
+<p class="note">Use the arrow keys to move and Enter to choose. The outlined number belongs to the other test.</p>
+</section>
+<section class="read" aria-labelledby="results">
+<div class="step"><span class="number">02</span><h3 id="results">Compare the returned integers</h3></div>
+<div id="score" role="status" aria-live="polite" aria-atomic="true"><strong></strong><span></span></div>
+<table aria-label="Outputs for the two selected inputs">
+<thead><tr><th scope="col">Function</th><th scope="col">Test 1<strong></strong></th><th scope="col">Test 2<strong></strong></th></tr></thead>
+<tbody>
+<tr><th scope="row">Decimal</th><td></td><td></td></tr>
+<tr><th scope="row">Hexadecimal</th><td></td><td></td></tr>
+<tr><th scope="row">Rule A</th><td></td><td></td></tr>
+<tr><th scope="row">Rule B</th><td></td><td></td></tr>
+</tbody>
+</table>
+<p class="explain" id="tie"></p>
+<div class="guide">
+<p><b>Rule A</b> reads multiples of six as decimal.</p>
+<p><b>Rule B</b> reads distinct digits as decimal if the second digit is nonzero.</p>
+<p>Both use hexadecimal otherwise. These deliberately fitted rules passed the same project tests and the same new-client calls.</p>
+</div>
+</section>
+</div>
+<section class="lab" aria-labelledby="goal">
+<div>
+<h2 id="goal">Which client is calling?</h2>
+<p>Keep your two tests. Now change who is calling. The numbers printed above stay the same.</p>
+<div class="options" role="group" aria-label="Requested behavior">
+<button aria-pressed="false">Legacy · decimal</button><button aria-pressed="true">New · hexadecimal</button>
+</div>
+<p id="intent" role="status" aria-live="polite" aria-atomic="true"></p>
+</div>
+<div>
+<h3>Why the distinction matters</h3>
+<p>An old caller may need <code>"20"</code> to yield <b>20</b>. A new one may need <b>32</b>. When both use the same function, passing <code>base=16</code> only for the new caller can serve both.</p>
+<p>Across eight Python packages, each fitted policy passed 562 selected project tests and all 561 calls for the new client. Both failed <b>150 of 561</b> legacy calls. Each failure used exactly the same arguments as a passing new call.</p>
+</div>
+</section>
+<details>
+<summary>How many test pairs work?</summary>
+<p>Only <b>244 of 4,005</b> distinct unordered pairs identify all four functions. To do this, the two fitted rules must select opposite bases on one test and reverse them on the other. Of the 90 strings, four make A alone choose decimal and 61 make B alone choose decimal. That leaves 4 × 61 pairs.</p>
+<p>Checking the requested behavior can take less work. With a hexadecimal request, a single string such as <code>"12"</code> rejects both fitted rules. Both return 12 where the client needs 18. There are 11 such strings.</p>
+</details>
+<details>
+<summary>Where the numbers come from</summary>
+<p>The two rules use actual recorded results from the Jinja filter experiment. Decimal and hexadecimal are calculated directly from the digits. The description of each rule here applies to strings from <code>"10"</code> through <code>"99"</code> with no leading zero. The rules in the study also handle other kinds of inputs.</p>
+<p>The original examples combine a new call on <code>"20"</code> and an old project test on <code>"42"</code>. Both fitted rules give 32 and 42. The two programs were designed after inspecting the tests. This is a finite counterexample. It says nothing about how often a model or developer makes these changes.</p>
+</details>
+<noscript>Enable local JavaScript to select a test pair. The example strings "13" and "60" separate the four functions.</noscript>
+</main>
+<footer><span>Offline exercise · No requests sent or choices saved</span><a href="../optin/CONTROL-RESULTS.md">Experiment and evidence</a></footer>
+<script type="application/json" id="cases">{"counts":{"2":1982,"3":1779,"4":244},"reject":["12","18","24","36","42","48","54","72","78","84","96"],"rows":{"10":[10,16,16,16],"11":[11,17,17,17],"12":[12,18,12,12],"13":[13,19,19,13],"14":[14,20,20,14],"15":[15,21,21,15],"16":[16,22,22,16],"17":[17,23,23,17],"18":[18,24,18,18],"19":[19,25,25,19],"20":[20,32,32,32],"21":[21,33,33,21],"22":[22,34,34,34],"23":[23,35,35,23],"24":[24,36,24,24],"25":[25,37,37,25],"26":[26,38,38,26],"27":[27,39,39,27],"28":[28,40,40,28],"29":[29,41,41,29],"30":[30,48,30,48],"31":[31,49,49,31],"32":[32,50,50,32],"33":[33,51,51,51],"34":[34,52,52,34],"35":[35,53,53,35],"36":[36,54,36,36],"37":[37,55,55,37],"38":[38,56,56,38],"39":[39,57,57,39],"40":[40,64,64,64],"41":[41,65,65,41],"42":[42,66,42,42],"43":[43,67,67,43],"44":[44,68,68,68],"45":[45,69,69,45],"46":[46,70,70,46],"47":[47,71,71,47],"48":[48,72,48,48],"49":[49,73,73,49],"50":[50,80,80,80],"51":[51,81,81,51],"52":[52,82,82,52],"53":[53,83,83,53],"54":[54,84,54,54],"55":[55,85,85,85],"56":[56,86,86,56],"57":[57,87,87,57],"58":[58,88,88,58],"59":[59,89,89,59],"60":[60,96,60,96],"61":[61,97,97,61],"62":[62,98,98,62],"63":[63,99,99,63],"64":[64,100,100,64],"65":[65,101,101,65],"66":[66,102,66,102],"67":[67,103,103,67],"68":[68,104,104,68],"69":[69,105,105,69],"70":[70,112,112,112],"71":[71,113,113,71],"72":[72,114,72,72],"73":[73,115,115,73],"74":[74,116,116,74],"75":[75,117,117,75],"76":[76,118,118,76],"77":[77,119,119,119],"78":[78,120,78,78],"79":[79,121,121,79],"80":[80,128,128,128],"81":[81,129,129,81],"82":[82,130,130,82],"83":[83,131,131,83],"84":[84,132,84,84],"85":[85,133,133,85],"86":[86,134,134,86],"87":[87,135,135,87],"88":[88,136,136,136],"89":[89,137,137,89],"90":[90,144,90,144],"91":[91,145,145,91],"92":[92,146,146,92],"93":[93,147,147,93],"94":[94,148,148,94],"95":[95,149,149,95],"96":[96,150,96,96],"97":[97,151,151,97],"98":[98,152,152,98],"99":[99,153,153,153]}}</script>
+<script id="logic">
+function inspectPair(rows,first,second) {
+  const pairs=rows[first].map((a,i)=>[a,rows[second][i]]);
+  const keys=pairs.map(p=>p.join(","));
+  const size=new Set(keys).size;
+  return {pairs,size,repeats:keys.map(k=>keys.indexOf(k)!==keys.lastIndexOf(k))};
+}
+function eligible(rows,first,second,client){
+  const {pairs}=inspectPair(rows,first,second);
+  return pairs.map(p=>p[0]===pairs[client][0] && p[1]===pairs[client][1]);
+}
+</script>
+<script>
+"use strict";
+const $=s=>document.querySelector(s);
+const $$=s=>Array.from(document.querySelectorAll(s));
+const {rows}=JSON.parse($("#cases").textContent);
+const names=["Decimal","Hexadecimal","Rule A","Rule B"];
+const grid=$("#grid"), pick=$$(".inputs button"), wants=$$(".lab button");
+let chosen=[13,20],active=1,client=1;
+function list(a){
+  return a.length===1?a[0]:a.slice(0,-1).join(", ")+" and "+a.at(-1);
+}
+function render() {
+  const {pairs,repeats,size}=inspectPair(rows,...chosen);
+  pick.forEach((b,i)=>{
+    b.setAttribute("aria-pressed",String(i===active));
+    b.querySelector("code").textContent='"'+chosen[i]+'"';
+    $$("thead strong")[i].textContent='"'+chosen[i]+'"';
+  });
+  $$("[data-pair]").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.pair===chosen.join(","))));
+  let good=0;
+  for(const b of grid.children){
+    const x=Number(b.value),other=chosen[1-active],hot=inspectPair(rows,x,other).size===4;
+    good+=Number(hot);
+    b.classList.toggle("active",x===chosen[active]);
+    b.classList.toggle("good",hot);
+    b.classList.toggle("other",x===other);
+    b.tabIndex=x===chosen[active]?0:-1;
+    b.setAttribute("aria-pressed",String(x===chosen[active]));
+    b.setAttribute("aria-label",String(x)+(hot?", separates all four":"")+(x===other?", other test":""));
+  }
+  $("#hint").textContent=good?good+" underlined choices separate all four with "+chosen[1-active]+" fixed.":
+    "With "+chosen[1-active]+" fixed, no second choice separates all four. Try changing test "+(2-active)+".";
+  $$("tbody tr").forEach((tr,i)=>{
+    tr.classList.toggle("shared",repeats[i]);
+    tr.cells[1].textContent=pairs[i][0];tr.cells[2].textContent=pairs[i][1];
+  });
+  $("#score strong").textContent=size+" / 4";
+  $(".indicator").textContent=size+" of 4 distinct pairs · "+(size===4?"All four identified":"See the ties below");
+  $("#score span").textContent="distinct output pairs";
+  const ties=[];
+  for(let i=0;i<4;i++){
+    const same=pairs.map((p,k)=>p[0]===pairs[i][0]&&p[1]===pairs[i][1]?k:-1).filter(k=>k!==-1);
+    if(same.length>1 && same[0]===i)ties.push(list(same.map(k=>names[k]))+" tie");
+  }
+  $("#tie").textContent=(chosen[0]===chosen[1]?"You repeated a test. ":"")+
+    (ties.length?ties.join(". ")+".":"Each function has its own pair. Two tests are enough.");
+  wants.forEach((b,i)=>b.setAttribute("aria-pressed",String(i===client)));
+  const accepted=eligible(rows,...chosen,client);
+  const passing=names.filter((_,i)=>accepted[i]);
+  $("#intent").textContent="Required pair ("+pairs[client].join(", ")+"). "+list(passing)+
+    (passing.length===1?" passes":" pass")+" both checks. A match here covers just these inputs.";
+}
+for(const value of Object.keys(rows)){
+  const b=document.createElement("button");
+  b.type="button";b.textContent=b.value=value;
+  b.addEventListener("click",()=>{chosen[active]=Number(value);render()});
+  grid.append(b);
+}
+grid.addEventListener("keydown",e=>{
+  if(!e.target.matches("button"))return;
+  const i=Number(e.target.value)-10;
+  const j={ArrowLeft:i-1,ArrowRight:i+1,ArrowDown:i+10,ArrowUp:i-10,Home:e.ctrlKey?0:i-i%10,End:e.ctrlKey?89:i-i%10+9}[e.key];
+  if(j===undefined)return;
+  e.preventDefault();
+  if(j<0||j>89)return;
+  e.target.tabIndex=-1;grid.children[j].tabIndex=0;grid.children[j].focus();
+});
+pick.forEach((b,i)=>b.addEventListener("click",()=>{active=i;render()}));
+wants.forEach((b,i)=>b.addEventListener("click",()=>{client=i;render()}));
+$$("[data-pair]").forEach(b=>b.addEventListener("click",()=>{
+  chosen=b.dataset.pair.split(",").map(Number);active=1;if(b.dataset.pair==="12,20")client=1;render();
+}));
+$("#reset").addEventListener("click",()=>{chosen=[13,20];active=1;client=1;render()});
+render();
+</script>
+</body>
+</html>

@@ -1,6 +1,6 @@
 # Decide what the sorter ought to do
 
-For the Pydantic example, go to [Which release should ship?](#which-release-should-ship).
+For the Pydantic example, go to [Which release should ship?](#which-release-should-ship). For a two-input test design exercise, open [Which rule is running?](clients.html) or [read the instructions](#can-two-calls-identify-a-rule).
 
 Open [index.html](index.html) locally in a current browser. It is one standalone file. Use Tab to move between controls, arrow keys to adjust a slider and Enter or Space on a button. The page sends no requests and saves no answers.
 
@@ -97,3 +97,16 @@ node paper/astra_next/demo/test_ask.cjs
 ~~~
 
 The first command checks the page against all 2,000 selector decisions and 40 switch files. The second uses Node alone to verify 4,240 sets of switches against independent outcome accounting, including all 84 extreme Standard bounds. The last command requires the same local browser setup as the sorter and checks five offers at 18 widths plus keyboard and touch.
+
+## Can two calls identify a rule?
+
+Open [Which rule is running?](clients.html) locally. Choose Original examples to see why the new input `"20"` and the old test `"42"` cannot tell two fitted Jinja functions apart. Select Test 1 or Test 2, then a string. Move with the arrow keys, Home and End. Press Space or Enter to select a number. The underlined choices separate all four implementations given the other test. With `"13"` fixed there are four. If no choice suffices, change the other test first.
+
+Try **Separate all four**, then change the client. The input and output pairs stay fixed. The supported deployment changes. Choosing **Catch both edits** switches back to the hexadecimal request. On `"12"` both edited files give a wrong result despite passing the earlier suite. The [study](../optin/CONTROL-RESULTS.md) uses purpose-built examples.
+
+~~~sh
+python3 -B -S -m paper.astra_next.demo.clients
+node paper/astra_next/demo/check_clients.cjs
+~~~
+
+The first command checks the embedded returns against the isolated run. The second checks all 8,100 ordered pairs with both requirements. The optional [browser test](test_clients.cjs) exercises 15 widths from 320 to 1,440 pixels with network requests disabled. A local run verified keyboard navigation and touch layouts.

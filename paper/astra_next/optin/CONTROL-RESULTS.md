@@ -38,6 +38,8 @@ Seven of the 1,707 Jinja returns differ between rules. Both rules always returne
 
 ## Two distinct questions for a test designer
 
+[Try any pair of inputs](../demo/clients.html) using the actual returns for A and B. Change the client's requirement separately.
+
 Use a string of two decimal digits with a nonzero first digit. The installed mode reads it in base 10 and the alternate in base 16. A selects the old mode for a multiple of six. B selects it for distinct digits with the second nonzero.
 
 1. **Does either fitted rule violate a hexadecimal request?** One input suffices. On `"12"` both return 12, but the request requires 18. Of 15 multiples of six from 10 through 99, exactly 30, 60, 66 and 90 violate B's condition. That leaves 11 tests catching both.
