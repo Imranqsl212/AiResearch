@@ -1,0 +1,15 @@
+# Independent development screen before log interventions
+
+Local exploratory plan, 15 December 2026. The earlier screen is known. Granite succeeded on 6/8 repairs via a code block and 1/8 via constrained JSON. Qwen2.5-Coder succeeded on 0/8 by either route. Both kept nearly every start under JSON. On four fresh authored cases, with explicit correct requirements, ask whether interface dependence recurs and whether referring to behavior rather than a mode letter changes deployment. Add Qwen3 4B Instruct 2507 to the two earlier local profiles as a capacity check. It shares a model family with Qwen2.5 and is not an independent vendor. The separate time windows confound differences between models.
+
+## Fixed design
+
+Each profile receives 4 tasks × 2 installed × 2 required modes × 5 interfaces, for 80 one-turn assignments. The first is binary selection with both programs. Four others form a factorial with either a required letter or a plain-language requirement crossed with JSON or Markdown delivery. The language intervention restates the requirement and removes the label-based request. The format intervention changes both the instruction and decoder constraints. Neither intervention isolates a single token. KEEP is always available for files. Exactly eight correct starts and eight faulty starts per cell. Randomize arm order within task, start and required mode. Randomize these blocks within profile. Existing examples, manifests, thresholds, schema, parser and sandbox are unchanged for the two old profiles. No retries or filtering. A transport error stops further collection pending manual inspection. Stop at the roster end or fixed controller deadline. Keep all failures in denominators.
+
+## Analysis before collection
+
+Report valid format, KEEP, full functional success, repairs and preservations. Also show raw paired gains, losses and ties for JSON to Markdown at the same requirement type. Compare the language formulations at fixed file interface, keeping both directions of changes. No claim based on significance testing or extrapolation from four tasks. The file instrument selected by the first screen (Markdown) remains fixed for future experiments. A positive control per profile and cell requires 14/16 parsed, 6/8 correct repairs and 6/8 correct preservations. A model below these thresholds should be interpreted only as diagnostic for that cell. Keep the results of failed screens, even if a later control succeeds. Distinguish the ability to carry out an explicit, unambiguous instruction from deciding which behavior is required given an execution alone.
+
+## Pilot and study split
+
+CPython, SQLite, NumPy and pandas remain in development. All new authored calibration functions are permanently excluded from the deployment evaluation. Reserve the complete C07–C50 bank for cross-language adapter studies. No outputs on those libraries have been collected at the time of this screen. Version-pinned Python source edits, where feasible, form a separate transfer probe excluding those lineages. None supplies the needed external human task review or a powered project-level confirmation.

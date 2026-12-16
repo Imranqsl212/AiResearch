@@ -1,0 +1,7 @@
+*.pdf binary
+*.gz binary
+*.pptx binary
+*.png binary
+*.zip binary
+# csv.DictWriter's default dialect emits CRLF. Preserve its byte-checked outputs.
+defaults/readout/*.csv -text whitespace=cr-at-eol,blank-at-eol,blank-at-eof,space-before-tab

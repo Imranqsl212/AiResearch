@@ -1,0 +1,805 @@
+{
+  "mass_per_decision": 1000,
+  "profiles": {
+    "g": {
+      "cheap": {
+        "actions": {
+          "A": 15,
+          "ASK": 172,
+          "B": 8,
+          "LOG": 5
+        },
+        "availability_tenths": 8,
+        "faulty": 100000,
+        "full": {
+          "fees": 0,
+          "implemented": {
+            "gross_preserved": 5752,
+            "gross_repaired": 0,
+            "gross_tenths": 5752,
+            "loss_tenths": 105752,
+            "net_tenths": -3098,
+            "preserved": 94248,
+            "repaired": 0
+          },
+          "perfect": {
+            "gross_preserved": 25264,
+            "gross_repaired": 25264,
+            "gross_tenths": 50528,
+            "loss_tenths": 80768,
+            "net_tenths": 41678,
+            "preserved": 74736,
+            "repaired": 44496
+          },
+          "switches": 69760,
+          "waived_ask": 172,
+          "waived_fees": 885,
+          "waived_log": 5
+        },
+        "observed": {
+          "fees": 885,
+          "implemented": {
+            "loss_tenths": 108850,
+            "preserved": 100000,
+            "repaired": 0
+          },
+          "perfect": {
+            "loss_tenths": 39090,
+            "preserved": 100000,
+            "repaired": 69760
+          },
+          "switches": 69760,
+          "waived_ask": 0,
+          "waived_fees": 0,
+          "waived_log": 0
+        },
+        "price": 5,
+        "rows": 200,
+        "selective": {
+          "fees": 860,
+          "implemented": {
+            "gross_preserved": 0,
+            "gross_repaired": 0,
+            "gross_tenths": 0,
+            "loss_tenths": 108600,
+            "net_tenths": -250,
+            "preserved": 100000,
+            "repaired": 0
+          },
+          "perfect": {
+            "gross_preserved": 0,
+            "gross_repaired": 0,
+            "gross_tenths": 0,
+            "loss_tenths": 38840,
+            "net_tenths": -250,
+            "preserved": 100000,
+            "repaired": 69760
+          },
+          "switches": 69760,
+          "waived_ask": 0,
+          "waived_fees": 25,
+          "waived_log": 5
+        },
+        "working": 100000
+      },
+      "expensive": {
+        "actions": {
+          "A": 15,
+          "ASK": 171,
+          "B": 9,
+          "LOG": 5
+        },
+        "availability_tenths": 8,
+        "faulty": 100000,
+        "full": {
+          "fees": 0,
+          "implemented": {
+            "gross_preserved": 5752,
+            "gross_repaired": 0,
+            "gross_tenths": 5752,
+            "loss_tenths": 105752,
+            "net_tenths": -73448,
+            "preserved": 94248,
+            "repaired": 0
+          },
+          "perfect": {
+            "gross_preserved": 25192,
+            "gross_repaired": 25192,
+            "gross_tenths": 50384,
+            "loss_tenths": 80544,
+            "net_tenths": -28816,
+            "preserved": 74708,
+            "repaired": 44748
+          },
+          "switches": 70040,
+          "waived_ask": 171,
+          "waived_fees": 7920,
+          "waived_log": 5
+        },
+        "observed": {
+          "fees": 7920,
+          "implemented": {
+            "loss_tenths": 179200,
+            "preserved": 100000,
+            "repaired": 0
+          },
+          "perfect": {
+            "loss_tenths": 109360,
+            "preserved": 99900,
+            "repaired": 69940
+          },
+          "switches": 70040,
+          "waived_ask": 0,
+          "waived_fees": 0,
+          "waived_log": 0
+        },
+        "price": 45,
+        "rows": 200,
+        "selective": {
+          "fees": 0,
+          "implemented": {
+            "gross_preserved": 5752,
+            "gross_repaired": 0,
+            "gross_tenths": 5752,
+            "loss_tenths": 105752,
+            "net_tenths": -73448,
+            "preserved": 94248,
+            "repaired": 0
+          },
+          "perfect": {
+            "gross_preserved": 25192,
+            "gross_repaired": 25192,
+            "gross_tenths": 50384,
+            "loss_tenths": 80544,
+            "net_tenths": -28816,
+            "preserved": 74708,
+            "repaired": 44748
+          },
+          "switches": 70040,
+          "waived_ask": 171,
+          "waived_fees": 7920,
+          "waived_log": 5
+        },
+        "working": 100000
+      },
+      "open": {
+        "actions": {
+          "A": 8,
+          "ASK": 177,
+          "B": 10,
+          "LOG": 5
+        },
+        "availability_tenths": 8,
+        "faulty": 100000,
+        "full": {
+          "fees": 0,
+          "implemented": {
+            "gross_preserved": 6816,
+            "gross_repaired": 0,
+            "gross_tenths": 6816,
+            "loss_tenths": 106816,
+            "net_tenths": -29584,
+            "preserved": 93184,
+            "repaired": 0
+          },
+          "perfect": {
+            "gross_preserved": 25744,
+            "gross_repaired": 25744,
+            "gross_tenths": 51488,
+            "loss_tenths": 80288,
+            "net_tenths": 15088,
+            "preserved": 74256,
+            "repaired": 45456
+          },
+          "switches": 71200,
+          "waived_ask": 177,
+          "waived_fees": 3640,
+          "waived_log": 5
+        },
+        "observed": {
+          "fees": 3640,
+          "implemented": {
+            "loss_tenths": 136400,
+            "preserved": 100000,
+            "repaired": 0
+          },
+          "perfect": {
+            "loss_tenths": 65200,
+            "preserved": 100000,
+            "repaired": 71200
+          },
+          "switches": 71200,
+          "waived_ask": 0,
+          "waived_fees": 0,
+          "waived_log": 0
+        },
+        "price": 20,
+        "rows": 200,
+        "selective": {
+          "fees": 2120,
+          "implemented": {
+            "gross_preserved": 1368,
+            "gross_repaired": 0,
+            "gross_tenths": 1368,
+            "loss_tenths": 122568,
+            "net_tenths": -13832,
+            "preserved": 98632,
+            "repaired": 0
+          },
+          "perfect": {
+            "gross_preserved": 5112,
+            "gross_repaired": 5112,
+            "gross_tenths": 10224,
+            "loss_tenths": 60224,
+            "net_tenths": -4976,
+            "preserved": 94888,
+            "repaired": 66088
+          },
+          "switches": 71200,
+          "waived_ask": 71,
+          "waived_fees": 1520,
+          "waived_log": 5
+        },
+        "working": 100000
+      },
+      "standard": {
+        "actions": {
+          "A": 17,
+          "ASK": 172,
+          "B": 8,
+          "LOG": 3
+        },
+        "availability_tenths": 8,
+        "faulty": 100000,
+        "full": {
+          "fees": 0,
+          "implemented": {
+            "gross_preserved": 5752,
+            "gross_repaired": 0,
+            "gross_tenths": 5752,
+            "loss_tenths": 105752,
+            "net_tenths": -29248,
+            "preserved": 94248,
+            "repaired": 0
+          },
+          "perfect": {
+            "gross_preserved": 25264,
+            "gross_repaired": 25264,
+            "gross_tenths": 50528,
+            "loss_tenths": 80768,
+            "net_tenths": 15528,
+            "preserved": 74736,
+            "repaired": 44496
+          },
+          "switches": 69760,
+          "waived_ask": 172,
+          "waived_fees": 3500,
+          "waived_log": 3
+        },
+        "observed": {
+          "fees": 3500,
+          "implemented": {
+            "loss_tenths": 135000,
+            "preserved": 100000,
+            "repaired": 0
+          },
+          "perfect": {
+            "loss_tenths": 65240,
+            "preserved": 100000,
+            "repaired": 69760
+          },
+          "switches": 69760,
+          "waived_ask": 0,
+          "waived_fees": 0,
+          "waived_log": 0
+        },
+        "price": 20,
+        "rows": 200,
+        "selective": {
+          "fees": 2100,
+          "implemented": {
+            "gross_preserved": 1080,
+            "gross_repaired": 0,
+            "gross_tenths": 1080,
+            "loss_tenths": 122080,
+            "net_tenths": -12920,
+            "preserved": 98920,
+            "repaired": 0
+          },
+          "perfect": {
+            "gross_preserved": 4824,
+            "gross_repaired": 4824,
+            "gross_tenths": 9648,
+            "loss_tenths": 60888,
+            "net_tenths": -4352,
+            "preserved": 95176,
+            "repaired": 64936
+          },
+          "switches": 69760,
+          "waived_ask": 67,
+          "waived_fees": 1400,
+          "waived_log": 3
+        },
+        "working": 100000
+      },
+      "unavailable": {
+        "actions": {
+          "A": 15,
+          "ASK": 158,
+          "B": 22,
+          "LOG": 5
+        },
+        "availability_tenths": 0,
+        "faulty": 100000,
+        "full": {
+          "fees": 0,
+          "implemented": {
+            "gross_preserved": 0,
+            "gross_repaired": 0,
+            "gross_tenths": 0,
+            "loss_tenths": 100000,
+            "net_tenths": -32600,
+            "preserved": 100000,
+            "repaired": 0
+          },
+          "perfect": {
+            "gross_preserved": 0,
+            "gross_repaired": 0,
+            "gross_tenths": 0,
+            "loss_tenths": 100000,
+            "net_tenths": -32600,
+            "preserved": 98000,
+            "repaired": 2000
+          },
+          "switches": 4000,
+          "waived_ask": 158,
+          "waived_fees": 3260,
+          "waived_log": 5
+        },
+        "observed": {
+          "fees": 3260,
+          "implemented": {
+            "loss_tenths": 132600,
+            "preserved": 100000,
+            "repaired": 0
+          },
+          "perfect": {
+            "loss_tenths": 132600,
+            "preserved": 98000,
+            "repaired": 2000
+          },
+          "switches": 4000,
+          "waived_ask": 0,
+          "waived_fees": 0,
+          "waived_log": 0
+        },
+        "price": 20,
+        "rows": 200,
+        "selective": {
+          "fees": 0,
+          "implemented": {
+            "gross_preserved": 0,
+            "gross_repaired": 0,
+            "gross_tenths": 0,
+            "loss_tenths": 100000,
+            "net_tenths": -32600,
+            "preserved": 100000,
+            "repaired": 0
+          },
+          "perfect": {
+            "gross_preserved": 0,
+            "gross_repaired": 0,
+            "gross_tenths": 0,
+            "loss_tenths": 100000,
+            "net_tenths": -32600,
+            "preserved": 98000,
+            "repaired": 2000
+          },
+          "switches": 4000,
+          "waived_ask": 158,
+          "waived_fees": 3260,
+          "waived_log": 5
+        },
+        "working": 100000
+      }
+    },
+    "t": {
+      "cheap": {
+        "actions": {
+          "A": 31,
+          "ASK": 162,
+          "B": 7
+        },
+        "availability_tenths": 8,
+        "faulty": 100000,
+        "full": {
+          "fees": 0,
+          "implemented": {
+            "gross_preserved": 5824,
+            "gross_repaired": 1456,
+            "gross_tenths": 7280,
+            "loss_tenths": 103280,
+            "net_tenths": -820,
+            "preserved": 94176,
+            "repaired": 2544
+          },
+          "perfect": {
+            "gross_preserved": 23456,
+            "gross_repaired": 23456,
+            "gross_tenths": 46912,
+            "loss_tenths": 82112,
+            "net_tenths": 38812,
+            "preserved": 71544,
+            "repaired": 46344
+          },
+          "switches": 74800,
+          "waived_ask": 162,
+          "waived_fees": 810,
+          "waived_log": 0
+        },
+        "observed": {
+          "fees": 810,
+          "implemented": {
+            "loss_tenths": 104100,
+            "preserved": 100000,
+            "repaired": 4000
+          },
+          "perfect": {
+            "loss_tenths": 43300,
+            "preserved": 95000,
+            "repaired": 69800
+          },
+          "switches": 74800,
+          "waived_ask": 0,
+          "waived_fees": 0,
+          "waived_log": 0
+        },
+        "price": 5,
+        "rows": 200,
+        "selective": {
+          "fees": 810,
+          "implemented": {
+            "gross_preserved": 0,
+            "gross_repaired": 0,
+            "gross_tenths": 0,
+            "loss_tenths": 104100,
+            "net_tenths": 0,
+            "preserved": 100000,
+            "repaired": 4000
+          },
+          "perfect": {
+            "gross_preserved": 0,
+            "gross_repaired": 0,
+            "gross_tenths": 0,
+            "loss_tenths": 43300,
+            "net_tenths": 0,
+            "preserved": 95000,
+            "repaired": 69800
+          },
+          "switches": 74800,
+          "waived_ask": 0,
+          "waived_fees": 0,
+          "waived_log": 0
+        },
+        "working": 100000
+      },
+      "expensive": {
+        "actions": {
+          "A": 36,
+          "ASK": 154,
+          "B": 10
+        },
+        "availability_tenths": 8,
+        "faulty": 100000,
+        "full": {
+          "fees": 0,
+          "implemented": {
+            "gross_preserved": 5632,
+            "gross_repaired": 1456,
+            "gross_tenths": 7088,
+            "loss_tenths": 103688,
+            "net_tenths": -62212,
+            "preserved": 93768,
+            "repaired": 2544
+          },
+          "perfect": {
+            "gross_preserved": 22376,
+            "gross_repaired": 22376,
+            "gross_tenths": 44752,
+            "loss_tenths": 83272,
+            "net_tenths": -24548,
+            "preserved": 72024,
+            "repaired": 44704
+          },
+          "switches": 72680,
+          "waived_ask": 154,
+          "waived_fees": 6930,
+          "waived_log": 0
+        },
+        "observed": {
+          "fees": 6930,
+          "implemented": {
+            "loss_tenths": 165900,
+            "preserved": 99400,
+            "repaired": 4000
+          },
+          "perfect": {
+            "loss_tenths": 107820,
+            "preserved": 94400,
+            "repaired": 67080
+          },
+          "switches": 72680,
+          "waived_ask": 0,
+          "waived_fees": 0,
+          "waived_log": 0
+        },
+        "price": 45,
+        "rows": 200,
+        "selective": {
+          "fees": 0,
+          "implemented": {
+            "gross_preserved": 5632,
+            "gross_repaired": 1456,
+            "gross_tenths": 7088,
+            "loss_tenths": 103688,
+            "net_tenths": -62212,
+            "preserved": 93768,
+            "repaired": 2544
+          },
+          "perfect": {
+            "gross_preserved": 22376,
+            "gross_repaired": 22376,
+            "gross_tenths": 44752,
+            "loss_tenths": 83272,
+            "net_tenths": -24548,
+            "preserved": 72024,
+            "repaired": 44704
+          },
+          "switches": 72680,
+          "waived_ask": 154,
+          "waived_fees": 6930,
+          "waived_log": 0
+        },
+        "working": 100000
+      },
+      "open": {
+        "actions": {
+          "A": 35,
+          "ASK": 160,
+          "B": 5
+        },
+        "availability_tenths": 8,
+        "faulty": 100000,
+        "full": {
+          "fees": 0,
+          "implemented": {
+            "gross_preserved": 5824,
+            "gross_repaired": 1456,
+            "gross_tenths": 7280,
+            "loss_tenths": 103280,
+            "net_tenths": -24720,
+            "preserved": 94176,
+            "repaired": 2544
+          },
+          "perfect": {
+            "gross_preserved": 23296,
+            "gross_repaired": 23296,
+            "gross_tenths": 46592,
+            "loss_tenths": 82592,
+            "net_tenths": 14592,
+            "preserved": 71704,
+            "repaired": 45704
+          },
+          "switches": 74000,
+          "waived_ask": 160,
+          "waived_fees": 3200,
+          "waived_log": 0
+        },
+        "observed": {
+          "fees": 3200,
+          "implemented": {
+            "loss_tenths": 128000,
+            "preserved": 100000,
+            "repaired": 4000
+          },
+          "perfect": {
+            "loss_tenths": 68000,
+            "preserved": 95000,
+            "repaired": 69000
+          },
+          "switches": 74000,
+          "waived_ask": 0,
+          "waived_fees": 0,
+          "waived_log": 0
+        },
+        "price": 20,
+        "rows": 200,
+        "selective": {
+          "fees": 1920,
+          "implemented": {
+            "gross_preserved": 1152,
+            "gross_repaired": 288,
+            "gross_tenths": 1440,
+            "loss_tenths": 116640,
+            "net_tenths": -11360,
+            "preserved": 98848,
+            "repaired": 3712
+          },
+          "perfect": {
+            "gross_preserved": 4608,
+            "gross_repaired": 4608,
+            "gross_tenths": 9216,
+            "loss_tenths": 64416,
+            "net_tenths": -3584,
+            "preserved": 90392,
+            "repaired": 64392
+          },
+          "switches": 74000,
+          "waived_ask": 64,
+          "waived_fees": 1280,
+          "waived_log": 0
+        },
+        "working": 100000
+      },
+      "standard": {
+        "actions": {
+          "A": 37,
+          "ASK": 154,
+          "B": 9
+        },
+        "availability_tenths": 8,
+        "faulty": 100000,
+        "full": {
+          "fees": 0,
+          "implemented": {
+            "gross_preserved": 5632,
+            "gross_repaired": 1456,
+            "gross_tenths": 7088,
+            "loss_tenths": 103688,
+            "net_tenths": -23712,
+            "preserved": 93768,
+            "repaired": 2544
+          },
+          "perfect": {
+            "gross_preserved": 22376,
+            "gross_repaired": 22376,
+            "gross_tenths": 44752,
+            "loss_tenths": 83272,
+            "net_tenths": 13952,
+            "preserved": 71524,
+            "repaired": 45204
+          },
+          "switches": 73680,
+          "waived_ask": 154,
+          "waived_fees": 3080,
+          "waived_log": 0
+        },
+        "observed": {
+          "fees": 3080,
+          "implemented": {
+            "loss_tenths": 127400,
+            "preserved": 99400,
+            "repaired": 4000
+          },
+          "perfect": {
+            "loss_tenths": 69320,
+            "preserved": 93900,
+            "repaired": 67580
+          },
+          "switches": 73680,
+          "waived_ask": 0,
+          "waived_fees": 0,
+          "waived_log": 0
+        },
+        "price": 20,
+        "rows": 200,
+        "selective": {
+          "fees": 1840,
+          "implemented": {
+            "gross_preserved": 1152,
+            "gross_repaired": 288,
+            "gross_tenths": 1440,
+            "loss_tenths": 116440,
+            "net_tenths": -10960,
+            "preserved": 98248,
+            "repaired": 3712
+          },
+          "perfect": {
+            "gross_preserved": 4464,
+            "gross_repaired": 4464,
+            "gross_tenths": 8928,
+            "loss_tenths": 65848,
+            "net_tenths": -3472,
+            "preserved": 89436,
+            "repaired": 63116
+          },
+          "switches": 73680,
+          "waived_ask": 62,
+          "waived_fees": 1240,
+          "waived_log": 0
+        },
+        "working": 100000
+      },
+      "unavailable": {
+        "actions": {
+          "A": 38,
+          "ASK": 150,
+          "B": 12
+        },
+        "availability_tenths": 0,
+        "faulty": 100000,
+        "full": {
+          "fees": 0,
+          "implemented": {
+            "gross_preserved": 0,
+            "gross_repaired": 0,
+            "gross_tenths": 0,
+            "loss_tenths": 100600,
+            "net_tenths": -30000,
+            "preserved": 99400,
+            "repaired": 0
+          },
+          "perfect": {
+            "gross_preserved": 0,
+            "gross_repaired": 0,
+            "gross_tenths": 0,
+            "loss_tenths": 99400,
+            "net_tenths": -30000,
+            "preserved": 93800,
+            "repaired": 6800
+          },
+          "switches": 13000,
+          "waived_ask": 150,
+          "waived_fees": 3000,
+          "waived_log": 0
+        },
+        "observed": {
+          "fees": 3000,
+          "implemented": {
+            "loss_tenths": 130600,
+            "preserved": 99400,
+            "repaired": 0
+          },
+          "perfect": {
+            "loss_tenths": 129400,
+            "preserved": 93800,
+            "repaired": 6800
+          },
+          "switches": 13000,
+          "waived_ask": 0,
+          "waived_fees": 0,
+          "waived_log": 0
+        },
+        "price": 20,
+        "rows": 200,
+        "selective": {
+          "fees": 0,
+          "implemented": {
+            "gross_preserved": 0,
+            "gross_repaired": 0,
+            "gross_tenths": 0,
+            "loss_tenths": 100600,
+            "net_tenths": -30000,
+            "preserved": 99400,
+            "repaired": 0
+          },
+          "perfect": {
+            "gross_preserved": 0,
+            "gross_repaired": 0,
+            "gross_tenths": 0,
+            "loss_tenths": 99400,
+            "net_tenths": -30000,
+            "preserved": 93800,
+            "repaired": 6800
+          },
+          "switches": 13000,
+          "waived_ask": 150,
+          "waived_fees": 3000,
+          "waived_log": 0
+        },
+        "working": 100000
+      }
+    }
+  },
+  "tenths_per_point": 10
+}

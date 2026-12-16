@@ -1,27 +1,64 @@
 # When Should a Model Put the Bug Back?
 
-When should a truthful execution change working code? On four CPython APIs, three selected model settings showed a 98.7 to 100 percentage-point contrast in following the producer when we held the display fixed. The fourth showed -1.3. This retrospective comparison covers **76 matched sets from 38 histories per setting**. A lookup using just three log columns attains +100 without reading either program. Safer independent editing remains an open question.
+A run drops the second copy of 8. The installed sorter keeps both. Should a code assistant change it? A truthful example can come from a program the client never asked for.
 
-![The same execution can support keeping or switching under different selection histories](paper/astra/figures/decision.png)
+In a pilot on ten Python projects, a simulated client explicitly requested a change in 40 cases per profile. Given the installed function and two contracts, Qwen3 selected the requested change in **22/40** cases and Granite in **9/40**. Asked instead to return a replacement function, each delivered **0/40** repairs that passed the client and project checks. These counts concern one-turn requests with the original editing instructions. [Inspect the assignments](paper/astra_next/explorer/index.html) or [check the grades](paper/astra_next/file_audit/README.md). On a separate set of [JavaScript adapters](paper/astra_next/js_transfer/RESULTS.md), the same profiles repaired 13 and 6 of 28 faulty starts.
+
+![A sorter keeps two copies of 8 or just one. Changing two letters in the log while keeping the output fixed reverses the preferred decision.](paper/astra_next/article/figures/decision.png)
 
 Imran Zakirov, Nuriya Iosifova, Anna Kramich
 
-[Revised paper](paper/astra/manuscript.pdf) · [Supplement](paper/astra/supplement.pdf) · [Author packet](paper/astra/dist/authors.zip) · [Anonymous packet](paper/astra/dist/anonymous.zip) · [Interactive demo](paper/astra/demo/index.html)
+[Paper](paper/astra_next/output/pdf/study.pdf) · [Technical supplement](paper/astra_next/output/pdf/supplement.pdf) · [Read in Markdown](paper/astra_next/article/study.md) · [Search the evidence](paper/astra_next/claims/index.html) · [One page for developers](paper/astra_next/fieldguide/developer.pdf)
 
-From the repository root or a freshly extracted packet, run the standard-library check with Python 3.12 or 3.14.
+With Python 3.11 or newer, run the short, offline check from the checkout root.
 
-```sh
+~~~sh
+python3 -B -S -m paper.astra_next.replay --quick
+~~~
+
+The quick check exercises the controls and regenerates the manuscript data in memory. To reconstruct the main Python table directly from the 4,320 responses and their saved test records, run the [independent reader](paper/astra_next/table_check/README.md).
+
+~~~sh
+python3 -I -B -S paper/astra_next/table_check/verify.py
+~~~
+
+For arithmetic on the grades alone, download the [small ZIP](paper/astra_next/output/replication/table.zip) and run `python3 -I -B -S table.zip --all --projects` from its folder. The [full replay](paper/astra_next/README.md#offline-checks) covers the other experiments as well. All three checks work without accounts or model access.
+
+The [primary comparison](paper/astra_next/supplement/notes.md#s-primary-pilot) found no preservation benefit from showing the history. A 4.9-point Qwen3 loss came entirely from fallback on one project. With explicit changes, the 22 and nine correct selections above split **20/20 and 9/20** from A to B versus **2/20 and 0/20** from B to A. Letters and physical changes vary together. [See the checks](paper/astra_next/referee_checks/README.md).
+
+The [collection ledger](paper/astra_next/retirement/README.md) accounts for 31,398 local replies. In a separate [five-project comparison](paper/astra_next/wording/README.md), revised instructions yielded 2/10 repairs for Qwen3 and 3/10 for Granite. Five other projects were left untested in that comparison. In a [published library](paper/astra_next/release_calls/README.md), a one-line change passing all 54 direct checks still changed 18 of 54 calls to a neighboring function.
+
+## When does a question pay for itself?
+
+A selector could ask a simulated client for 20 points. A reply arrived in time with probability 0.8. An error cost 100. We compared paying for the answer with placing the same expected number of change orders independently of the actual client. With perfect execution the paid policy saved 6.976 points per decision for Qwen3 and 7.764 for Granite. Using the actual files it cost 11.856 and 14.624 points extra. Each estimate covers 200 decisions per profile and reuses 20 change tickets. [Try making any subset of the files perfect](paper/astra_next/demo/ask.html). Always asking gives the same reversal. Acting directly at minimum risk with perfect execution costs 30 points, less than either observed selector. The [calculation](paper/astra_next/fee_value/README.md) is exploratory. It does not price a real person's time.
+
+## What happens between the request and the code?
+
+Each of 40 pairs changes just one character of a binding client order. The complete replacement reply was identical in 36 Qwen3 pairs and all 40 Granite pairs. A downstream service seeing only the reply and fixed context cannot satisfy both orders in an identical pair. Even an ideal implementation is limited to **44/80** and **40/80** successes on these texts. Passing the separately solicited choice to a default-changing tool achieved **50/80** and **45/80**. Both gains came entirely from the eight constructed defaults. [No project gained for both profiles](paper/astra_next/claims/README.md#tool_overlap). On the two release projects each profile with the tool tied the bound at 8/16. Passing the original letter directly achieved **70/80**. In the [interactive comparison](paper/astra_next/demo/orders.html), change the cost of breaking working code or omit a project owner. This [post hoc comparison](paper/astra_next/mailbox_control/README.md) depends on [costs and project mix](paper/astra_next/mailbox_control/PRICES.md).
+
+![Preservation and repair counts on explicit orders. The shaded region bounds what can be recovered from the original Edit replies and fixed context.](paper/astra_next/article/figures/handoff.png)
+
+With the request hidden, the tool with a separate choice ties or falls short of that reply bound on raw logs. A [four-task experiment](paper/astra_next/readout/panel.md) tests selection close to a tie. Coder, Granite and Qwen3 chose the lower-risk program on 480, 487 and 482 of 960 decisions. Ignoring the changing history scores 480. Replacing code by the corresponding outputs corrected 97 Qwen3 decisions and spoiled 98.
+
+## Try it or check a result
+
+* Extract either the [named review ZIP](paper/astra_next/output/bundles/authors.zip) or the [byline-free ZIP](paper/astra_next/output/bundles/anonymous.zip) in an empty folder. Both contain the evidence for offline replay. See the [checksums](paper/astra_next/output/bundles/SHA256SUMS). Public source history can still identify authors.
+* Read the [journal checklist](paper/astra_next/submission/README.md) and [internal AI reviews](paper/astra_next/review/README.md) for the issues still requiring human judgment or new evidence.
+* Download the [sorter](paper/astra_next/demo/index.html) or the [Pydantic release example](paper/astra_next/demo/versions.html) and open the HTML file locally. The pages separate measured results from illustrative decisions.
+* Start at the [study guide](paper/astra_next/README.md) for methods, data, limits and offline commands. See the [claim register](paper/astra_next/claims/README.md) for exact sources and denominators or inspect the [tables](paper/astra_next/article/index.json).
+* See how [to evaluate another model](paper/astra_next/lab/README.md) or try [a function replacement](paper/astra_next/lab_edit/README.md). No model call is needed for the worked examples.
+* The [three-minute talk](paper/astra_next/talk/README.md), [visual abstract](paper/astra_next/pitch/README.md) and [ten questions](paper/astra_next/press/questions.md) cover the central argument. The [source inventory](paper/astra_next/distribution/README.md) and [release worksheet](paper/astra_next/release/README.md) describe the limits on redistribution. This is a working research revision.
+
+## Earlier work
+
+### Selection study
+
+The [earlier paper](paper/astra/manuscript.pdf) and [supplement](paper/astra/supplement.pdf) are preserved with their own [named](paper/astra/dist/authors.zip) and [anonymous](paper/astra/dist/anonymous.zip) copies. Its [historical audit](paper/astra/discrepancies.md) separates the initial study, development screen and selected follow-up. With Python 3.12 or 3.14, use the original command for that study.
+
+~~~sh
 python3 -B -S -m paper.astra.replay
-```
+~~~
 
-## Research artifacts
+### Historical edition
 
-- [Rebuild instructions](paper/astra/README-local.md) and [claim index](paper/astra/claims.json)
-- [Changes after independent recount](paper/astra/discrepancies.md) and [historical test evidence](paper/astra/history/README.md)
-- [Exploratory local pilot](paper/astra/lab/pilot.md), [lab tools](paper/astra/lab/README.md), [design and power](paper/astra/design/PREREGISTRATION.md) and [candidate registry](paper/astra/corpus/README.md)
-- [Related work](paper/astra/related/README.md), [venue comparison](paper/astra/related/venues.md), [internal AI reviews](paper/astra/review/README.md) and [author materials](paper/astra/communication/README.md)
-- [Six-slide talk](paper/astra/talk/astra.pptx) and [developer note](paper/astra/communication/developer.pdf)
-
-## Historical edition
-
-The [December 9 manuscript](submission/when-should-a-model-put-the-bug-back.pdf) and [c5 verifier](paper/c5/README.md) retain their original numbering and data bindings at commit `ca29be66cf3802ceb87cb189f480e16bf27c57e9`. Earlier agent-stopping, retrieval and other project records do not contribute to the new denominators. No release or submission is implied by this local revision.
+The [December 9 manuscript](submission/when-should-a-model-put-the-bug-back.pdf) and [c5 verifier](paper/c5/README.md) retain their original numbering and data bindings at commit `ca29be66cf3802ceb87cb189f480e16bf27c57e9`. Earlier agent-stopping, retrieval and other project records do not contribute to the new denominators.

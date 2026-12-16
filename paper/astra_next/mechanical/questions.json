@@ -1,0 +1,158 @@
+{
+  "ambiguous": 40,
+  "executions": {
+    "sha256": "1943256723ac05f47e8eeb5a0c8f33811062c7cbdb0acea62ab13238243c731a",
+    "unique_file_input_pairs": 30
+  },
+  "ordering": [
+    {
+      "answers": {
+        "installed": true,
+        "reverse": true,
+        "strict": false
+      },
+      "arguments": [
+        [
+          137,
+          137
+        ]
+      ]
+    },
+    {
+      "answers": {
+        "installed": true,
+        "reverse": false,
+        "strict": true
+      },
+      "arguments": [
+        [
+          137,
+          211
+        ]
+      ]
+    }
+  ],
+  "source": "640c0d078104a5f2c4e35ddf774bb453c472580aaa366a728d5ac75df071929a",
+  "truncation": [
+    {
+      "answers": {
+        "installed": "a b",
+        "save_order": "a",
+        "word_boundary": "a x"
+      },
+      "arguments": [
+        "a xx b",
+        3
+      ],
+      "budget": 3,
+      "contexts": 2,
+      "minimum": 6,
+      "patterns": 1
+    },
+    {
+      "answers": {
+        "installed": "a b",
+        "save_order": "a",
+        "word_boundary": "a xx"
+      },
+      "arguments": [
+        "a xxx b",
+        4
+      ],
+      "budget": 4,
+      "contexts": 1,
+      "minimum": 7,
+      "patterns": 2
+    },
+    {
+      "answers": {
+        "installed": "a b",
+        "save_order": "a",
+        "word_boundary": "a xxx"
+      },
+      "arguments": [
+        "a xxxx b",
+        5
+      ],
+      "budget": 5,
+      "contexts": 5,
+      "minimum": 8,
+      "patterns": 4
+    },
+    {
+      "answers": {
+        "installed": "a b",
+        "save_order": "a",
+        "word_boundary": "a xxxx"
+      },
+      "arguments": [
+        "a xxxxx b",
+        6
+      ],
+      "budget": 6,
+      "contexts": 1,
+      "minimum": 9,
+      "patterns": 7
+    },
+    {
+      "answers": {
+        "installed": "a b",
+        "save_order": "a",
+        "word_boundary": "a xxxxx"
+      },
+      "arguments": [
+        "a xxxxxx b",
+        7
+      ],
+      "budget": 7,
+      "contexts": 1,
+      "minimum": 10,
+      "patterns": 12
+    },
+    {
+      "answers": {
+        "installed": "a b",
+        "save_order": "a",
+        "word_boundary": "a xxxxxx"
+      },
+      "arguments": [
+        "a xxxxxxx b",
+        8
+      ],
+      "budget": 8,
+      "contexts": 3,
+      "minimum": 11,
+      "patterns": 20
+    },
+    {
+      "answers": {
+        "installed": "a b",
+        "save_order": "a",
+        "word_boundary": "a xxxxxxx"
+      },
+      "arguments": [
+        "a xxxxxxxx b",
+        9
+      ],
+      "budget": 9,
+      "contexts": 2,
+      "minimum": 12,
+      "patterns": 33
+    },
+    {
+      "answers": {
+        "installed": "a b",
+        "save_order": "a",
+        "word_boundary": "a xxxxxxxxx"
+      },
+      "arguments": [
+        "a xxxxxxxxxx b",
+        11
+      ],
+      "budget": 11,
+      "contexts": 1,
+      "minimum": 14,
+      "patterns": 88
+    }
+  ]
+}

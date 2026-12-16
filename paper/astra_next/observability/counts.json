@@ -1,0 +1,4041 @@
+{
+  "assumption": "Uniform remaining order for one persistent producer, known D",
+  "groups": {
+    "all": {
+      "counts": {
+        "display": [
+          0,
+          64
+        ],
+        "keywords": [
+          75,
+          84
+        ],
+        "ordinary": [
+          295,
+          784
+        ]
+      },
+      "if_shared": {
+        "1/10": {
+          "identity": 6,
+          "replay": 53
+        },
+        "1/2": {
+          "ask": 59
+        },
+        "2/5": {
+          "ask": 59
+        },
+        "3/5": {
+          "ask": 59
+        },
+        "9/10": {
+          "identity": 6,
+          "replay": 53
+        }
+      },
+      "roots": 29,
+      "tasks": 64,
+      "tasks_with_shared": 59,
+      "unit": {
+        "input": {
+          "accuracy": "2449/3920",
+          "ambiguity": "295/784",
+          "cost_free_identity": "49/250",
+          "cost_immediate": "1348/6125",
+          "cost_improvement": "118235041/18460260000",
+          "cost_menu": "3944529119/18460260000",
+          "free_identity_gain": "59/784",
+          "miss_four": "2459804609/154671871200",
+          "miss_three": "2955028987/64293072480",
+          "miss_two": "26601173/193945920"
+        },
+        "root": {
+          "accuracy": "25273/40600",
+          "ambiguity": "3147/8120",
+          "cost_free_identity": "49/250",
+          "cost_immediate": "56029/253750",
+          "cost_improvement": "55859527/8194095000",
+          "cost_menu": "1753428941/8194095000",
+          "free_identity_gain": "3147/40600",
+          "miss_four": "2099645399/145892664225",
+          "miss_three": "198458417/4756375260",
+          "miss_two": "3995851/28696080"
+        },
+        "task": {
+          "accuracy": "168809/268800",
+          "ambiguity": "19351/53760",
+          "cost_free_identity": "49/250",
+          "cost_immediate": "183991/840000",
+          "cost_improvement": "125507989/18083520000",
+          "cost_menu": "3835450259/18083520000",
+          "free_identity_gain": "19351/268800",
+          "miss_four": "17036724217/2575760140800",
+          "miss_three": "606619093/20993656320",
+          "miss_two": "1234851/10554880"
+        }
+      }
+    },
+    "earlier": {
+      "counts": {
+        "display": [
+          0,
+          6
+        ],
+        "keywords": [
+          0,
+          0
+        ],
+        "ordinary": [
+          8,
+          24
+        ]
+      },
+      "if_shared": {
+        "1/10": {
+          "replay": 5
+        },
+        "1/2": {
+          "ask": 5
+        },
+        "2/5": {
+          "ask": 5
+        },
+        "3/5": {
+          "ask": 5
+        },
+        "9/10": {
+          "replay": 5
+        }
+      },
+      "roots": 4,
+      "tasks": 6,
+      "tasks_with_shared": 5,
+      "unit": {
+        "input": {
+          "accuracy": "19/30",
+          "ambiguity": "1/3",
+          "cost_free_identity": "49/250",
+          "cost_immediate": "163/750",
+          "cost_improvement": "1/125",
+          "cost_menu": "157/750",
+          "free_identity_gain": "1/15",
+          "miss_four": "0",
+          "miss_three": "0",
+          "miss_two": "1/12"
+        },
+        "root": {
+          "accuracy": "37/60",
+          "ambiguity": "5/12",
+          "cost_free_identity": "49/250",
+          "cost_immediate": "167/750",
+          "cost_improvement": "7/750",
+          "cost_menu": "16/75",
+          "free_identity_gain": "1/12",
+          "miss_four": "0",
+          "miss_three": "0",
+          "miss_two": "1/8"
+        },
+        "task": {
+          "accuracy": "19/30",
+          "ambiguity": "1/3",
+          "cost_free_identity": "49/250",
+          "cost_immediate": "163/750",
+          "cost_improvement": "1/125",
+          "cost_menu": "157/750",
+          "free_identity_gain": "1/15",
+          "miss_four": "0",
+          "miss_three": "0",
+          "miss_two": "1/12"
+        }
+      }
+    },
+    "go_java": {
+      "counts": {
+        "display": [
+          0,
+          16
+        ],
+        "keywords": [
+          0,
+          0
+        ],
+        "ordinary": [
+          36,
+          144
+        ]
+      },
+      "if_shared": {
+        "1/10": {
+          "replay": 12
+        },
+        "1/2": {
+          "ask": 12
+        },
+        "2/5": {
+          "ask": 12
+        },
+        "3/5": {
+          "ask": 12
+        },
+        "9/10": {
+          "replay": 12
+        }
+      },
+      "roots": 4,
+      "tasks": 16,
+      "tasks_with_shared": 12,
+      "unit": {
+        "input": {
+          "accuracy": "13/20",
+          "ambiguity": "1/4",
+          "cost_free_identity": "49/250",
+          "cost_immediate": "53/250",
+          "cost_improvement": "47/8400",
+          "cost_menu": "8669/42000",
+          "free_identity_gain": "1/20",
+          "miss_four": "1/2016",
+          "miss_three": "1/96",
+          "miss_two": "37/576"
+        },
+        "root": {
+          "accuracy": "13/20",
+          "ambiguity": "1/4",
+          "cost_free_identity": "49/250",
+          "cost_immediate": "53/250",
+          "cost_improvement": "47/8400",
+          "cost_menu": "8669/42000",
+          "free_identity_gain": "1/20",
+          "miss_four": "1/2016",
+          "miss_three": "1/96",
+          "miss_two": "37/576"
+        },
+        "task": {
+          "accuracy": "13/20",
+          "ambiguity": "1/4",
+          "cost_free_identity": "49/250",
+          "cost_immediate": "53/250",
+          "cost_improvement": "47/8400",
+          "cost_menu": "8669/42000",
+          "free_identity_gain": "1/20",
+          "miss_four": "1/2016",
+          "miss_three": "1/96",
+          "miss_two": "37/576"
+        }
+      }
+    },
+    "js": {
+      "counts": {
+        "display": [
+          0,
+          28
+        ],
+        "keywords": [
+          0,
+          0
+        ],
+        "ordinary": [
+          79,
+          196
+        ]
+      },
+      "if_shared": {
+        "1/10": {
+          "replay": 28
+        },
+        "1/2": {
+          "ask": 28
+        },
+        "2/5": {
+          "ask": 28
+        },
+        "3/5": {
+          "ask": 28
+        },
+        "9/10": {
+          "replay": 28
+        }
+      },
+      "roots": 7,
+      "tasks": 28,
+      "tasks_with_shared": 28,
+      "unit": {
+        "input": {
+          "accuracy": "607/980",
+          "ambiguity": "79/196",
+          "cost_free_identity": "49/250",
+          "cost_immediate": "2717/12250",
+          "cost_improvement": "246/30625",
+          "cost_menu": "13093/61250",
+          "free_identity_gain": "79/980",
+          "miss_four": "0",
+          "miss_three": "6/245",
+          "miss_two": "25/196"
+        },
+        "root": {
+          "accuracy": "607/980",
+          "ambiguity": "79/196",
+          "cost_free_identity": "49/250",
+          "cost_immediate": "2717/12250",
+          "cost_improvement": "246/30625",
+          "cost_menu": "13093/61250",
+          "free_identity_gain": "79/980",
+          "miss_four": "0",
+          "miss_three": "6/245",
+          "miss_two": "25/196"
+        },
+        "task": {
+          "accuracy": "607/980",
+          "ambiguity": "79/196",
+          "cost_free_identity": "49/250",
+          "cost_immediate": "2717/12250",
+          "cost_improvement": "246/30625",
+          "cost_menu": "13093/61250",
+          "free_identity_gain": "79/980",
+          "miss_four": "0",
+          "miss_three": "6/245",
+          "miss_two": "25/196"
+        }
+      }
+    },
+    "migrations": {
+      "counts": {
+        "display": [
+          0,
+          4
+        ],
+        "keywords": [
+          7,
+          16
+        ],
+        "ordinary": [
+          51,
+          128
+        ]
+      },
+      "if_shared": {
+        "1/10": {
+          "identity": 1,
+          "replay": 3
+        },
+        "1/2": {
+          "ask": 4
+        },
+        "2/5": {
+          "ask": 4
+        },
+        "3/5": {
+          "ask": 4
+        },
+        "9/10": {
+          "identity": 1,
+          "replay": 3
+        }
+      },
+      "roots": 4,
+      "tasks": 4,
+      "tasks_with_shared": 4,
+      "unit": {
+        "input": {
+          "accuracy": "397/640",
+          "ambiguity": "51/128",
+          "cost_free_identity": "49/250",
+          "cost_immediate": "443/2000",
+          "cost_improvement": "33829/5740800",
+          "cost_menu": "6188791/28704000",
+          "free_identity_gain": "51/640",
+          "miss_four": "316909/11938080",
+          "miss_three": "281783/4341120",
+          "miss_two": "6813/42560"
+        },
+        "root": {
+          "accuracy": "2233/3600",
+          "ambiguity": "287/720",
+          "cost_free_identity": "49/250",
+          "cost_immediate": "1246/5625",
+          "cost_improvement": "951709/161460000",
+          "cost_menu": "1392539/6458400",
+          "free_identity_gain": "287/3600",
+          "miss_four": "112823/4476780",
+          "miss_three": "34271/542640",
+          "miss_two": "7597/47880"
+        },
+        "task": {
+          "accuracy": "2233/3600",
+          "ambiguity": "287/720",
+          "cost_free_identity": "49/250",
+          "cost_immediate": "1246/5625",
+          "cost_improvement": "951709/161460000",
+          "cost_menu": "1392539/6458400",
+          "free_identity_gain": "287/3600",
+          "miss_four": "112823/4476780",
+          "miss_three": "34271/542640",
+          "miss_two": "7597/47880"
+        }
+      }
+    },
+    "python": {
+      "counts": {
+        "display": [
+          0,
+          10
+        ],
+        "keywords": [
+          68,
+          68
+        ],
+        "ordinary": [
+          121,
+          292
+        ]
+      },
+      "if_shared": {
+        "1/10": {
+          "identity": 5,
+          "replay": 5
+        },
+        "1/2": {
+          "ask": 10
+        },
+        "2/5": {
+          "ask": 10
+        },
+        "3/5": {
+          "ask": 10
+        },
+        "9/10": {
+          "identity": 5,
+          "replay": 5
+        }
+      },
+      "roots": 10,
+      "tasks": 10,
+      "tasks_with_shared": 10,
+      "unit": {
+        "input": {
+          "accuracy": "901/1460",
+          "ambiguity": "121/292",
+          "cost_free_identity": "49/250",
+          "cost_immediate": "4061/18250",
+          "cost_improvement": "307009/52888500",
+          "cost_menu": "11461769/52888500",
+          "free_identity_gain": "121/1460",
+          "miss_four": "2578697/83674425",
+          "miss_three": "3302701/45011070",
+          "miss_two": "11809/67890"
+        },
+        "root": {
+          "accuracy": "3109/5040",
+          "ambiguity": "419/1008",
+          "cost_free_identity": "49/250",
+          "cost_immediate": "1753/7875",
+          "cost_improvement": "669/115000",
+          "cost_menu": "1570613/7245000",
+          "free_identity_gain": "419/5040",
+          "miss_four": "60575093/1925658000",
+          "miss_three": "12849937/172645200",
+          "miss_two": "136999/781200"
+        },
+        "task": {
+          "accuracy": "3109/5040",
+          "ambiguity": "419/1008",
+          "cost_free_identity": "49/250",
+          "cost_immediate": "1753/7875",
+          "cost_improvement": "669/115000",
+          "cost_menu": "1570613/7245000",
+          "free_identity_gain": "419/5040",
+          "miss_four": "60575093/1925658000",
+          "miss_three": "12849937/172645200",
+          "miss_two": "136999/781200"
+        }
+      }
+    }
+  },
+  "prices": {
+    "client": "13/50",
+    "label": "13/100",
+    "probe": "2/25"
+  },
+  "rates": [
+    "1/10",
+    "2/5",
+    "1/2",
+    "3/5",
+    "9/10"
+  ],
+  "tasks": {
+    "C01": {
+      "counts": {
+        "display": [
+          0,
+          1
+        ],
+        "keywords": [
+          0,
+          0
+        ],
+        "ordinary": [
+          1,
+          4
+        ]
+      },
+      "language": "Python",
+      "mean_extra_if_seeking": "1",
+      "metric": {
+        "accuracy": "13/20",
+        "ambiguity": "1/4",
+        "cost_free_identity": "49/250",
+        "cost_immediate": "53/250",
+        "cost_improvement": "1/125",
+        "cost_menu": "51/250",
+        "free_identity_gain": "1/20",
+        "miss_four": "0",
+        "miss_three": "0",
+        "miss_two": "0"
+      },
+      "repository": "github.com/python/cpython",
+      "shared": {
+        "1/10": {
+          "action": "replay",
+          "also": [],
+          "loss": "9/50"
+        },
+        "1/2": {
+          "action": "ask",
+          "also": [],
+          "loss": "13/50"
+        },
+        "2/5": {
+          "action": "ask",
+          "also": [],
+          "loss": "13/50"
+        },
+        "3/5": {
+          "action": "ask",
+          "also": [],
+          "loss": "13/50"
+        },
+        "9/10": {
+          "action": "replay",
+          "also": [],
+          "loss": "9/50"
+        }
+      }
+    },
+    "C02": {
+      "counts": {
+        "display": [
+          0,
+          1
+        ],
+        "keywords": [
+          0,
+          0
+        ],
+        "ordinary": [
+          0,
+          4
+        ]
+      },
+      "language": "Python",
+      "metric": {
+        "accuracy": "7/10",
+        "ambiguity": "0",
+        "cost_free_identity": "49/250",
+        "cost_immediate": "49/250",
+        "cost_improvement": "0",
+        "cost_menu": "49/250",
+        "free_identity_gain": "0",
+        "miss_four": "0",
+        "miss_three": "0",
+        "miss_two": "0"
+      },
+      "repository": "github.com/python/cpython"
+    },
+    "C03": {
+      "counts": {
+        "display": [
+          0,
+          1
+        ],
+        "keywords": [
+          0,
+          0
+        ],
+        "ordinary": [
+          1,
+          4
+        ]
+      },
+      "language": "Python",
+      "mean_extra_if_seeking": "1",
+      "metric": {
+        "accuracy": "13/20",
+        "ambiguity": "1/4",
+        "cost_free_identity": "49/250",
+        "cost_immediate": "53/250",
+        "cost_improvement": "1/125",
+        "cost_menu": "51/250",
+        "free_identity_gain": "1/20",
+        "miss_four": "0",
+        "miss_three": "0",
+        "miss_two": "0"
+      },
+      "repository": "github.com/python/cpython",
+      "shared": {
+        "1/10": {
+          "action": "replay",
+          "also": [],
+          "loss": "9/50"
+        },
+        "1/2": {
+          "action": "ask",
+          "also": [],
+          "loss": "13/50"
+        },
+        "2/5": {
+          "action": "ask",
+          "also": [],
+          "loss": "13/50"
+        },
+        "3/5": {
+          "action": "ask",
+          "also": [],
+          "loss": "13/50"
+        },
+        "9/10": {
+          "action": "replay",
+          "also": [],
+          "loss": "9/50"
+        }
+      }
+    },
+    "C04": {
+      "counts": {
+        "display": [
+          0,
+          1
+        ],
+        "keywords": [
+          0,
+          0
+        ],
+        "ordinary": [
+          2,
+          4
+        ]
+      },
+      "language": "Python",
+      "mean_extra_if_seeking": "4/3",
+      "metric": {
+        "accuracy": "3/5",
+        "ambiguity": "1/2",
+        "cost_free_identity": "49/250",
+        "cost_immediate": "57/250",
+        "cost_improvement": "4/375",
+        "cost_menu": "163/750",
+        "free_identity_gain": "1/10",
+        "miss_four": "0",
+        "miss_three": "0",
+        "miss_two": "1/6"
+      },
+      "repository": "sqlite.org/src",
+      "shared": {
+        "1/10": {
+          "action": "replay",
+          "also": [],
+          "loss": "31/150"
+        },
+        "1/2": {
+          "action": "ask",
+          "also": [],
+          "loss": "13/50"
+        },
+        "2/5": {
+          "action": "ask",
+          "also": [],
+          "loss": "13/50"
+        },
+        "3/5": {
+          "action": "ask",
+          "also": [],
+          "loss": "13/50"
+        },
+        "9/10": {
+          "action": "replay",
+          "also": [],
+          "loss": "31/150"
+        }
+      }
+    },
+    "C05": {
+      "counts": {
+        "display": [
+          0,
+          1
+        ],
+        "keywords": [
+          0,
+          0
+        ],
+        "ordinary": [
+          2,
+          4
+        ]
+      },
+      "language": "Python",
+      "mean_extra_if_seeking": "4/3",
+      "metric": {
+        "accuracy": "3/5",
+        "ambiguity": "1/2",
+        "cost_free_identity": "49/250",
+        "cost_immediate": "57/250",
+        "cost_improvement": "4/375",
+        "cost_menu": "163/750",
+        "free_identity_gain": "1/10",
+        "miss_four": "0",
+        "miss_three": "0",
+        "miss_two": "1/6"
+      },
+      "repository": "github.com/numpy/numpy",
+      "shared": {
+        "1/10": {
+          "action": "replay",
+          "also": [],
+          "loss": "31/150"
+        },
+        "1/2": {
+          "action": "ask",
+          "also": [],
+          "loss": "13/50"
+        },
+        "2/5": {
+          "action": "ask",
+          "also": [],
+          "loss": "13/50"
+        },
+        "3/5": {
+          "action": "ask",
+          "also": [],
+          "loss": "13/50"
+        },
+        "9/10": {
+          "action": "replay",
+          "also": [],
+          "loss": "31/150"
+        }
+      }
+    },
+    "C06": {
+      "counts": {
+        "display": [
+          0,
+          1
+        ],
+        "keywords": [
+          0,
+          0
+        ],
+        "ordinary": [
+          2,
+          4
+        ]
+      },
+      "language": "Python",
+      "mean_extra_if_seeking": "4/3",
+      "metric": {
+        "accuracy": "3/5",
+        "ambiguity": "1/2",
+        "cost_free_identity": "49/250",
+        "cost_immediate": "57/250",
+        "cost_improvement": "4/375",
+        "cost_menu": "163/750",
+        "free_identity_gain": "1/10",
+        "miss_four": "0",
+        "miss_three": "0",
+        "miss_two": "1/6"
+      },
+      "repository": "github.com/pandas-dev/pandas",
+      "shared": {
+        "1/10": {
+          "action": "replay",
+          "also": [],
+          "loss": "31/150"
+        },
+        "1/2": {
+          "action": "ask",
+          "also": [],
+          "loss": "13/50"
+        },
+        "2/5": {
+          "action": "ask",
+          "also": [],
+          "loss": "13/50"
+        },
+        "3/5": {
+          "action": "ask",
+          "also": [],
+          "loss": "13/50"
+        },
+        "9/10": {
+          "action": "replay",
+          "also": [],
+          "loss": "31/150"
+        }
+      }
+    },
+    "C07": {
+      "counts": {
+        "display": [
+          0,
+          1
+        ],
+        "keywords": [
+          0,
+          0
+        ],
+        "ordinary": [
+          1,
+          7
+        ]
+      },
+      "language": "JS",
+      "mean_extra_if_seeking": "1",
+      "metric": {
+        "accuracy": "47/70",
+        "ambiguity": "1/7",
+        "cost_free_identity": "49/250",
+        "cost_immediate": "359/1750",
+        "cost_improvement": "4/875",
+        "cost_menu": "351/1750",
+        "free_identity_gain": "1/35",
+        "miss_four": "0",
+        "miss_three": "0",
+        "miss_two": "0"
+      },
+      "repository": "github.com/mholt/papaparse",
+      "shared": {
+        "1/10": {
+          "action": "replay",
+          "also": [],
+          "loss": "9/50"
+        },
+        "1/2": {
+          "action": "ask",
+          "also": [],
+          "loss": "13/50"
+        },
+        "2/5": {
+          "action": "ask",
+          "also": [],
+          "loss": "13/50"
+        },
+        "3/5": {
+          "action": "ask",
+          "also": [],
+          "loss": "13/50"
+        },
+        "9/10": {
+          "action": "replay",
+          "also": [],
+          "loss": "9/50"
+        }
+      }
+    },
+    "C08": {
+      "counts": {
+        "display": [
+          0,
+          1
+        ],
+        "keywords": [
+          0,
+          0
+        ],
+        "ordinary": [
+          2,
+          7
+        ]
+      },
+      "language": "JS",
+      "mean_extra_if_seeking": "7/6",
+      "metric": {
+        "accuracy": "9/14",
+        "ambiguity": "2/7",
+        "cost_free_identity": "49/250",
+        "cost_immediate": "3/14",
+        "cost_improvement": "4/525",
+        "cost_menu": "31/150",
+        "free_identity_gain": "2/35",
+        "miss_four": "0",
+        "miss_three": "0",
+        "miss_two": "1/21"
+      },
+      "repository": "github.com/mholt/papaparse",
+      "shared": {
+        "1/10": {
+          "action": "replay",
+          "also": [],
+          "loss": "29/150"
+        },
+        "1/2": {
+          "action": "ask",
+          "also": [],
+          "loss": "13/50"
+        },
+        "2/5": {
+          "action": "ask",
+          "also": [],
+          "loss": "13/50"
+        },
+        "3/5": {
+          "action": "ask",
+          "also": [],
+          "loss": "13/50"
+        },
+        "9/10": {
+          "action": "replay",
+          "also": [],
+          "loss": "29/150"
+        }
+      }
+    },
+    "C09": {
+      "counts": {
+        "display": [
+          0,
+          1
+        ],
+        "keywords": [
+          0,
+          0
+        ],
+        "ordinary": [
+          3,
+          7
+        ]
+      },
+      "language": "JS",
+      "mean_extra_if_seeking": "7/5",
+      "metric": {
+        "accuracy": "43/70",
+        "ambiguity": "3/7",
+        "cost_free_identity": "49/250",
+        "cost_immediate": "391/1750",
+        "cost_improvement": "36/4375",
+        "cost_menu": "269/1250",
+        "free_identity_gain": "3/35",
+        "miss_four": "0",
+        "miss_three": "1/35",
+        "miss_two": "1/7"
+      },
+      "repository": "github.com/mholt/papaparse",
+      "shared": {
+        "1/10": {
+          "action": "replay",
+          "also": [],
+          "loss": "53/250"
+        },
+        "1/2": {
+          "action": "ask",
+          "also": [],
+          "loss": "13/50"
+        },
+        "2/5": {
+          "action": "ask",
+          "also": [],
+          "loss": "13/50"
+        },
+        "3/5": {
+          "action": "ask",
+          "also": [],
+          "loss": "13/50"
+        },
+        "9/10": {
+          "action": "replay",
+          "also": [],
+          "loss": "53/250"
+        }
+      }
+    },
+    "C10": {
+      "counts": {
+        "display": [
+          0,
+          1
+        ],
+        "keywords": [
+          0,
+          0
+        ],
+        "ordinary": [
+          3,
+          7
+        ]
+      },
+      "language": "JS",
+      "mean_extra_if_seeking": "7/5",
+      "metric": {
+        "accuracy": "43/70",
+        "ambiguity": "3/7",
+        "cost_free_identity": "49/250",
+        "cost_immediate": "391/1750",
+        "cost_improvement": "36/4375",
+        "cost_menu": "269/1250",
+        "free_identity_gain": "3/35",
+        "miss_four": "0",
+        "miss_three": "1/35",
+        "miss_two": "1/7"
+      },
+      "repository": "github.com/mholt/papaparse",
+      "shared": {
+        "1/10": {
+          "action": "replay",
+          "also": [],
+          "loss": "53/250"
+        },
+        "1/2": {
+          "action": "ask",
+          "also": [],
+          "loss": "13/50"
+        },
+        "2/5": {
+          "action": "ask",
+          "also": [],
+          "loss": "13/50"
+        },
+        "3/5": {
+          "action": "ask",
+          "also": [],
+          "loss": "13/50"
+        },
+        "9/10": {
+          "action": "replay",
+          "also": [],
+          "loss": "53/250"
+        }
+      }
+    },
+    "C11": {
+      "counts": {
+        "display": [
+          0,
+          1
+        ],
+        "keywords": [
+          0,
+          0
+        ],
+        "ordinary": [
+          2,
+          7
+        ]
+      },
+      "language": "JS",
+      "mean_extra_if_seeking": "7/6",
+      "metric": {
+        "accuracy": "9/14",
+        "ambiguity": "2/7",
+        "cost_free_identity": "49/250",
+        "cost_immediate": "3/14",
+        "cost_improvement": "4/525",
+        "cost_menu": "31/150",
+        "free_identity_gain": "2/35",
+        "miss_four": "0",
+        "miss_three": "0",
+        "miss_two": "1/21"
+      },
+      "repository": "github.com/prettier/prettier",
+      "shared": {
+        "1/10": {
+          "action": "replay",
+          "also": [],
+          "loss": "29/150"
+        },
+        "1/2": {
+          "action": "ask",
+          "also": [],
+          "loss": "13/50"
+        },
+        "2/5": {
+          "action": "ask",
+          "also": [],
+          "loss": "13/50"
+        },
+        "3/5": {
+          "action": "ask",
+          "also": [],
+          "loss": "13/50"
+        },
+        "9/10": {
+          "action": "replay",
+          "also": [],
+          "loss": "29/150"
+        }
+      }
+    },
+    "C12": {
+      "counts": {
+        "display": [
+          0,
+          1
+        ],
+        "keywords": [
+          0,
+          0
+        ],
+        "ordinary": [
+          2,
+          7
+        ]
+      },
+      "language": "JS",
+      "mean_extra_if_seeking": "7/6",
+      "metric": {
+        "accuracy": "9/14",
+        "ambiguity": "2/7",
+        "cost_free_identity": "49/250",
+        "cost_immediate": "3/14",
+        "cost_improvement": "4/525",
+        "cost_menu": "31/150",
+        "free_identity_gain": "2/35",
+        "miss_four": "0",
+        "miss_three": "0",
+        "miss_two": "1/21"
+      },
+      "repository": "github.com/prettier/prettier",
+      "shared": {
+        "1/10": {
+          "action": "replay",
+          "also": [],
+          "loss": "29/150"
+        },
+        "1/2": {
+          "action": "ask",
+          "also": [],
+          "loss": "13/50"
+        },
+        "2/5": {
+          "action": "ask",
+          "also": [],
+          "loss": "13/50"
+        },
+        "3/5": {
+          "action": "ask",
+          "also": [],
+          "loss": "13/50"
+        },
+        "9/10": {
+          "action": "replay",
+          "also": [],
+          "loss": "29/150"
+        }
+      }
+    },
+    "C13": {
+      "counts": {
+        "display": [
+          0,
+          1
+        ],
+        "keywords": [
+          0,
+          0
+        ],
+        "ordinary": [
+          3,
+          7
+        ]
+      },
+      "language": "JS",
+      "mean_extra_if_seeking": "7/5",
+      "metric": {
+        "accuracy": "43/70",
+        "ambiguity": "3/7",
+        "cost_free_identity": "49/250",
+        "cost_immediate": "391/1750",
+        "cost_improvement": "36/4375",
+        "cost_menu": "269/1250",
+        "free_identity_gain": "3/35",
+        "miss_four": "0",
+        "miss_three": "1/35",
+        "miss_two": "1/7"
+      },
+      "repository": "github.com/prettier/prettier",
+      "shared": {
+        "1/10": {
+          "action": "replay",
+          "also": [],
+          "loss": "53/250"
+        },
+        "1/2": {
+          "action": "ask",
+          "also": [],
+          "loss": "13/50"
+        },
+        "2/5": {
+          "action": "ask",
+          "also": [],
+          "loss": "13/50"
+        },
+        "3/5": {
+          "action": "ask",
+          "also": [],
+          "loss": "13/50"
+        },
+        "9/10": {
+          "action": "replay",
+          "also": [],
+          "loss": "53/250"
+        }
+      }
+    },
+    "C14": {
+      "counts": {
+        "display": [
+          0,
+          1
+        ],
+        "keywords": [
+          0,
+          0
+        ],
+        "ordinary": [
+          3,
+          7
+        ]
+      },
+      "language": "JS",
+      "mean_extra_if_seeking": "7/5",
+      "metric": {
+        "accuracy": "43/70",
+        "ambiguity": "3/7",
+        "cost_free_identity": "49/250",
+        "cost_immediate": "391/1750",
+        "cost_improvement": "36/4375",
+        "cost_menu": "269/1250",
+        "free_identity_gain": "3/35",
+        "miss_four": "0",
+        "miss_three": "1/35",
+        "miss_two": "1/7"
+      },
+      "repository": "github.com/prettier/prettier",
+      "shared": {
+        "1/10": {
+          "action": "replay",
+          "also": [],
+          "loss": "53/250"
+        },
+        "1/2": {
+          "action": "ask",
+          "also": [],
+          "loss": "13/50"
+        },
+        "2/5": {
+          "action": "ask",
+          "also": [],
+          "loss": "13/50"
+        },
+        "3/5": {
+          "action": "ask",
+          "also": [],
+          "loss": "13/50"
+        },
+        "9/10": {
+          "action": "replay",
+          "also": [],
+          "loss": "53/250"
+        }
+      }
+    },
+    "C15": {
+      "counts": {
+        "display": [
+          0,
+          1
+        ],
+        "keywords": [
+          0,
+          0
+        ],
+        "ordinary": [
+          3,
+          7
+        ]
+      },
+      "language": "JS",
+      "mean_extra_if_seeking": "7/5",
+      "metric": {
+        "accuracy": "43/70",
+        "ambiguity": "3/7",
+        "cost_free_identity": "49/250",
+        "cost_immediate": "391/1750",
+        "cost_improvement": "36/4375",
+        "cost_menu": "269/1250",
+        "free_identity_gain": "3/35",
+        "miss_four": "0",
+        "miss_three": "1/35",
+        "miss_two": "1/7"
+      },
+      "repository": "github.com/nodeca/js-yaml",
+      "shared": {
+        "1/10": {
+          "action": "replay",
+          "also": [],
+          "loss": "53/250"
+        },
+        "1/2": {
+          "action": "ask",
+          "also": [],
+          "loss": "13/50"
+        },
+        "2/5": {
+          "action": "ask",
+          "also": [],
+          "loss": "13/50"
+        },
+        "3/5": {
+          "action": "ask",
+          "also": [],
+          "loss": "13/50"
+        },
+        "9/10": {
+          "action": "replay",
+          "also": [],
+          "loss": "53/250"
+        }
+      }
+    },
+    "C16": {
+      "counts": {
+        "display": [
+          0,
+          1
+        ],
+        "keywords": [
+          0,
+          0
+        ],
+        "ordinary": [
+          3,
+          7
+        ]
+      },
+      "language": "JS",
+      "mean_extra_if_seeking": "7/5",
+      "metric": {
+        "accuracy": "43/70",
+        "ambiguity": "3/7",
+        "cost_free_identity": "49/250",
+        "cost_immediate": "391/1750",
+        "cost_improvement": "36/4375",
+        "cost_menu": "269/1250",
+        "free_identity_gain": "3/35",
+        "miss_four": "0",
+        "miss_three": "1/35",
+        "miss_two": "1/7"
+      },
+      "repository": "github.com/nodeca/js-yaml",
+      "shared": {
+        "1/10": {
+          "action": "replay",
+          "also": [],
+          "loss": "53/250"
+        },
+        "1/2": {
+          "action": "ask",
+          "also": [],
+          "loss": "13/50"
+        },
+        "2/5": {
+          "action": "ask",
+          "also": [],
+          "loss": "13/50"
+        },
+        "3/5": {
+          "action": "ask",
+          "also": [],
+          "loss": "13/50"
+        },
+        "9/10": {
+          "action": "replay",
+          "also": [],
+          "loss": "53/250"
+        }
+      }
+    },
+    "C17": {
+      "counts": {
+        "display": [
+          0,
+          1
+        ],
+        "keywords": [
+          0,
+          0
+        ],
+        "ordinary": [
+          3,
+          7
+        ]
+      },
+      "language": "JS",
+      "mean_extra_if_seeking": "7/5",
+      "metric": {
+        "accuracy": "43/70",
+        "ambiguity": "3/7",
+        "cost_free_identity": "49/250",
+        "cost_immediate": "391/1750",
+        "cost_improvement": "36/4375",
+        "cost_menu": "269/1250",
+        "free_identity_gain": "3/35",
+        "miss_four": "0",
+        "miss_three": "1/35",
+        "miss_two": "1/7"
+      },
+      "repository": "github.com/nodeca/js-yaml",
+      "shared": {
+        "1/10": {
+          "action": "replay",
+          "also": [],
+          "loss": "53/250"
+        },
+        "1/2": {
+          "action": "ask",
+          "also": [],
+          "loss": "13/50"
+        },
+        "2/5": {
+          "action": "ask",
+          "also": [],
+          "loss": "13/50"
+        },
+        "3/5": {
+          "action": "ask",
+          "also": [],
+          "loss": "13/50"
+        },
+        "9/10": {
+          "action": "replay",
+          "also": [],
+          "loss": "53/250"
+        }
+      }
+    },
+    "C18": {
+      "counts": {
+        "display": [
+          0,
+          1
+        ],
+        "keywords": [
+          0,
+          0
+        ],
+        "ordinary": [
+          3,
+          7
+        ]
+      },
+      "language": "JS",
+      "mean_extra_if_seeking": "7/5",
+      "metric": {
+        "accuracy": "43/70",
+        "ambiguity": "3/7",
+        "cost_free_identity": "49/250",
+        "cost_immediate": "391/1750",
+        "cost_improvement": "36/4375",
+        "cost_menu": "269/1250",
+        "free_identity_gain": "3/35",
+        "miss_four": "0",
+        "miss_three": "1/35",
+        "miss_two": "1/7"
+      },
+      "repository": "github.com/nodeca/js-yaml",
+      "shared": {
+        "1/10": {
+          "action": "replay",
+          "also": [],
+          "loss": "53/250"
+        },
+        "1/2": {
+          "action": "ask",
+          "also": [],
+          "loss": "13/50"
+        },
+        "2/5": {
+          "action": "ask",
+          "also": [],
+          "loss": "13/50"
+        },
+        "3/5": {
+          "action": "ask",
+          "also": [],
+          "loss": "13/50"
+        },
+        "9/10": {
+          "action": "replay",
+          "also": [],
+          "loss": "53/250"
+        }
+      }
+    },
+    "C19": {
+      "counts": {
+        "display": [
+          0,
+          1
+        ],
+        "keywords": [
+          0,
+          0
+        ],
+        "ordinary": [
+          3,
+          7
+        ]
+      },
+      "language": "JS",
+      "mean_extra_if_seeking": "7/5",
+      "metric": {
+        "accuracy": "43/70",
+        "ambiguity": "3/7",
+        "cost_free_identity": "49/250",
+        "cost_immediate": "391/1750",
+        "cost_improvement": "36/4375",
+        "cost_menu": "269/1250",
+        "free_identity_gain": "3/35",
+        "miss_four": "0",
+        "miss_three": "1/35",
+        "miss_two": "1/7"
+      },
+      "repository": "github.com/markdown-it/markdown-it",
+      "shared": {
+        "1/10": {
+          "action": "replay",
+          "also": [],
+          "loss": "53/250"
+        },
+        "1/2": {
+          "action": "ask",
+          "also": [],
+          "loss": "13/50"
+        },
+        "2/5": {
+          "action": "ask",
+          "also": [],
+          "loss": "13/50"
+        },
+        "3/5": {
+          "action": "ask",
+          "also": [],
+          "loss": "13/50"
+        },
+        "9/10": {
+          "action": "replay",
+          "also": [],
+          "loss": "53/250"
+        }
+      }
+    },
+    "C20": {
+      "counts": {
+        "display": [
+          0,
+          1
+        ],
+        "keywords": [
+          0,
+          0
+        ],
+        "ordinary": [
+          3,
+          7
+        ]
+      },
+      "language": "JS",
+      "mean_extra_if_seeking": "7/5",
+      "metric": {
+        "accuracy": "43/70",
+        "ambiguity": "3/7",
+        "cost_free_identity": "49/250",
+        "cost_immediate": "391/1750",
+        "cost_improvement": "36/4375",
+        "cost_menu": "269/1250",
+        "free_identity_gain": "3/35",
+        "miss_four": "0",
+        "miss_three": "1/35",
+        "miss_two": "1/7"
+      },
+      "repository": "github.com/markdown-it/markdown-it",
+      "shared": {
+        "1/10": {
+          "action": "replay",
+          "also": [],
+          "loss": "53/250"
+        },
+        "1/2": {
+          "action": "ask",
+          "also": [],
+          "loss": "13/50"
+        },
+        "2/5": {
+          "action": "ask",
+          "also": [],
+          "loss": "13/50"
+        },
+        "3/5": {
+          "action": "ask",
+          "also": [],
+          "loss": "13/50"
+        },
+        "9/10": {
+          "action": "replay",
+          "also": [],
+          "loss": "53/250"
+        }
+      }
+    },
+    "C21": {
+      "counts": {
+        "display": [
+          0,
+          1
+        ],
+        "keywords": [
+          0,
+          0
+        ],
+        "ordinary": [
+          3,
+          7
+        ]
+      },
+      "language": "JS",
+      "mean_extra_if_seeking": "7/5",
+      "metric": {
+        "accuracy": "43/70",
+        "ambiguity": "3/7",
+        "cost_free_identity": "49/250",
+        "cost_immediate": "391/1750",
+        "cost_improvement": "36/4375",
+        "cost_menu": "269/1250",
+        "free_identity_gain": "3/35",
+        "miss_four": "0",
+        "miss_three": "1/35",
+        "miss_two": "1/7"
+      },
+      "repository": "github.com/markdown-it/markdown-it",
+      "shared": {
+        "1/10": {
+          "action": "replay",
+          "also": [],
+          "loss": "53/250"
+        },
+        "1/2": {
+          "action": "ask",
+          "also": [],
+          "loss": "13/50"
+        },
+        "2/5": {
+          "action": "ask",
+          "also": [],
+          "loss": "13/50"
+        },
+        "3/5": {
+          "action": "ask",
+          "also": [],
+          "loss": "13/50"
+        },
+        "9/10": {
+          "action": "replay",
+          "also": [],
+          "loss": "53/250"
+        }
+      }
+    },
+    "C22": {
+      "counts": {
+        "display": [
+          0,
+          1
+        ],
+        "keywords": [
+          0,
+          0
+        ],
+        "ordinary": [
+          3,
+          7
+        ]
+      },
+      "language": "JS",
+      "mean_extra_if_seeking": "7/5",
+      "metric": {
+        "accuracy": "43/70",
+        "ambiguity": "3/7",
+        "cost_free_identity": "49/250",
+        "cost_immediate": "391/1750",
+        "cost_improvement": "36/4375",
+        "cost_menu": "269/1250",
+        "free_identity_gain": "3/35",
+        "miss_four": "0",
+        "miss_three": "1/35",
+        "miss_two": "1/7"
+      },
+      "repository": "github.com/markdown-it/markdown-it",
+      "shared": {
+        "1/10": {
+          "action": "replay",
+          "also": [],
+          "loss": "53/250"
+        },
+        "1/2": {
+          "action": "ask",
+          "also": [],
+          "loss": "13/50"
+        },
+        "2/5": {
+          "action": "ask",
+          "also": [],
+          "loss": "13/50"
+        },
+        "3/5": {
+          "action": "ask",
+          "also": [],
+          "loss": "13/50"
+        },
+        "9/10": {
+          "action": "replay",
+          "also": [],
+          "loss": "53/250"
+        }
+      }
+    },
+    "C23": {
+      "counts": {
+        "display": [
+          0,
+          1
+        ],
+        "keywords": [
+          0,
+          0
+        ],
+        "ordinary": [
+          3,
+          7
+        ]
+      },
+      "language": "JS",
+      "mean_extra_if_seeking": "7/5",
+      "metric": {
+        "accuracy": "43/70",
+        "ambiguity": "3/7",
+        "cost_free_identity": "49/250",
+        "cost_immediate": "391/1750",
+        "cost_improvement": "36/4375",
+        "cost_menu": "269/1250",
+        "free_identity_gain": "3/35",
+        "miss_four": "0",
+        "miss_three": "1/35",
+        "miss_two": "1/7"
+      },
+      "repository": "github.com/ljharb/qs",
+      "shared": {
+        "1/10": {
+          "action": "replay",
+          "also": [],
+          "loss": "53/250"
+        },
+        "1/2": {
+          "action": "ask",
+          "also": [],
+          "loss": "13/50"
+        },
+        "2/5": {
+          "action": "ask",
+          "also": [],
+          "loss": "13/50"
+        },
+        "3/5": {
+          "action": "ask",
+          "also": [],
+          "loss": "13/50"
+        },
+        "9/10": {
+          "action": "replay",
+          "also": [],
+          "loss": "53/250"
+        }
+      }
+    },
+    "C24": {
+      "counts": {
+        "display": [
+          0,
+          1
+        ],
+        "keywords": [
+          0,
+          0
+        ],
+        "ordinary": [
+          3,
+          7
+        ]
+      },
+      "language": "JS",
+      "mean_extra_if_seeking": "7/5",
+      "metric": {
+        "accuracy": "43/70",
+        "ambiguity": "3/7",
+        "cost_free_identity": "49/250",
+        "cost_immediate": "391/1750",
+        "cost_improvement": "36/4375",
+        "cost_menu": "269/1250",
+        "free_identity_gain": "3/35",
+        "miss_four": "0",
+        "miss_three": "1/35",
+        "miss_two": "1/7"
+      },
+      "repository": "github.com/ljharb/qs",
+      "shared": {
+        "1/10": {
+          "action": "replay",
+          "also": [],
+          "loss": "53/250"
+        },
+        "1/2": {
+          "action": "ask",
+          "also": [],
+          "loss": "13/50"
+        },
+        "2/5": {
+          "action": "ask",
+          "also": [],
+          "loss": "13/50"
+        },
+        "3/5": {
+          "action": "ask",
+          "also": [],
+          "loss": "13/50"
+        },
+        "9/10": {
+          "action": "replay",
+          "also": [],
+          "loss": "53/250"
+        }
+      }
+    },
+    "C25": {
+      "counts": {
+        "display": [
+          0,
+          1
+        ],
+        "keywords": [
+          0,
+          0
+        ],
+        "ordinary": [
+          3,
+          7
+        ]
+      },
+      "language": "JS",
+      "mean_extra_if_seeking": "7/5",
+      "metric": {
+        "accuracy": "43/70",
+        "ambiguity": "3/7",
+        "cost_free_identity": "49/250",
+        "cost_immediate": "391/1750",
+        "cost_improvement": "36/4375",
+        "cost_menu": "269/1250",
+        "free_identity_gain": "3/35",
+        "miss_four": "0",
+        "miss_three": "1/35",
+        "miss_two": "1/7"
+      },
+      "repository": "github.com/ljharb/qs",
+      "shared": {
+        "1/10": {
+          "action": "replay",
+          "also": [],
+          "loss": "53/250"
+        },
+        "1/2": {
+          "action": "ask",
+          "also": [],
+          "loss": "13/50"
+        },
+        "2/5": {
+          "action": "ask",
+          "also": [],
+          "loss": "13/50"
+        },
+        "3/5": {
+          "action": "ask",
+          "also": [],
+          "loss": "13/50"
+        },
+        "9/10": {
+          "action": "replay",
+          "also": [],
+          "loss": "53/250"
+        }
+      }
+    },
+    "C26": {
+      "counts": {
+        "display": [
+          0,
+          1
+        ],
+        "keywords": [
+          0,
+          0
+        ],
+        "ordinary": [
+          3,
+          7
+        ]
+      },
+      "language": "JS",
+      "mean_extra_if_seeking": "7/5",
+      "metric": {
+        "accuracy": "43/70",
+        "ambiguity": "3/7",
+        "cost_free_identity": "49/250",
+        "cost_immediate": "391/1750",
+        "cost_improvement": "36/4375",
+        "cost_menu": "269/1250",
+        "free_identity_gain": "3/35",
+        "miss_four": "0",
+        "miss_three": "1/35",
+        "miss_two": "1/7"
+      },
+      "repository": "github.com/ljharb/qs",
+      "shared": {
+        "1/10": {
+          "action": "replay",
+          "also": [],
+          "loss": "53/250"
+        },
+        "1/2": {
+          "action": "ask",
+          "also": [],
+          "loss": "13/50"
+        },
+        "2/5": {
+          "action": "ask",
+          "also": [],
+          "loss": "13/50"
+        },
+        "3/5": {
+          "action": "ask",
+          "also": [],
+          "loss": "13/50"
+        },
+        "9/10": {
+          "action": "replay",
+          "also": [],
+          "loss": "53/250"
+        }
+      }
+    },
+    "C27": {
+      "counts": {
+        "display": [
+          0,
+          1
+        ],
+        "keywords": [
+          0,
+          0
+        ],
+        "ordinary": [
+          3,
+          7
+        ]
+      },
+      "language": "JS",
+      "mean_extra_if_seeking": "7/5",
+      "metric": {
+        "accuracy": "43/70",
+        "ambiguity": "3/7",
+        "cost_free_identity": "49/250",
+        "cost_immediate": "391/1750",
+        "cost_improvement": "36/4375",
+        "cost_menu": "269/1250",
+        "free_identity_gain": "3/35",
+        "miss_four": "0",
+        "miss_three": "1/35",
+        "miss_two": "1/7"
+      },
+      "repository": "github.com/yargs/yargs-parser",
+      "shared": {
+        "1/10": {
+          "action": "replay",
+          "also": [],
+          "loss": "53/250"
+        },
+        "1/2": {
+          "action": "ask",
+          "also": [],
+          "loss": "13/50"
+        },
+        "2/5": {
+          "action": "ask",
+          "also": [],
+          "loss": "13/50"
+        },
+        "3/5": {
+          "action": "ask",
+          "also": [],
+          "loss": "13/50"
+        },
+        "9/10": {
+          "action": "replay",
+          "also": [],
+          "loss": "53/250"
+        }
+      }
+    },
+    "C28": {
+      "counts": {
+        "display": [
+          0,
+          1
+        ],
+        "keywords": [
+          0,
+          0
+        ],
+        "ordinary": [
+          3,
+          7
+        ]
+      },
+      "language": "JS",
+      "mean_extra_if_seeking": "7/5",
+      "metric": {
+        "accuracy": "43/70",
+        "ambiguity": "3/7",
+        "cost_free_identity": "49/250",
+        "cost_immediate": "391/1750",
+        "cost_improvement": "36/4375",
+        "cost_menu": "269/1250",
+        "free_identity_gain": "3/35",
+        "miss_four": "0",
+        "miss_three": "1/35",
+        "miss_two": "1/7"
+      },
+      "repository": "github.com/yargs/yargs-parser",
+      "shared": {
+        "1/10": {
+          "action": "replay",
+          "also": [],
+          "loss": "53/250"
+        },
+        "1/2": {
+          "action": "ask",
+          "also": [],
+          "loss": "13/50"
+        },
+        "2/5": {
+          "action": "ask",
+          "also": [],
+          "loss": "13/50"
+        },
+        "3/5": {
+          "action": "ask",
+          "also": [],
+          "loss": "13/50"
+        },
+        "9/10": {
+          "action": "replay",
+          "also": [],
+          "loss": "53/250"
+        }
+      }
+    },
+    "C29": {
+      "counts": {
+        "display": [
+          0,
+          1
+        ],
+        "keywords": [
+          0,
+          0
+        ],
+        "ordinary": [
+          3,
+          7
+        ]
+      },
+      "language": "JS",
+      "mean_extra_if_seeking": "7/5",
+      "metric": {
+        "accuracy": "43/70",
+        "ambiguity": "3/7",
+        "cost_free_identity": "49/250",
+        "cost_immediate": "391/1750",
+        "cost_improvement": "36/4375",
+        "cost_menu": "269/1250",
+        "free_identity_gain": "3/35",
+        "miss_four": "0",
+        "miss_three": "1/35",
+        "miss_two": "1/7"
+      },
+      "repository": "github.com/yargs/yargs-parser",
+      "shared": {
+        "1/10": {
+          "action": "replay",
+          "also": [],
+          "loss": "53/250"
+        },
+        "1/2": {
+          "action": "ask",
+          "also": [],
+          "loss": "13/50"
+        },
+        "2/5": {
+          "action": "ask",
+          "also": [],
+          "loss": "13/50"
+        },
+        "3/5": {
+          "action": "ask",
+          "also": [],
+          "loss": "13/50"
+        },
+        "9/10": {
+          "action": "replay",
+          "also": [],
+          "loss": "53/250"
+        }
+      }
+    },
+    "C30": {
+      "counts": {
+        "display": [
+          0,
+          1
+        ],
+        "keywords": [
+          0,
+          0
+        ],
+        "ordinary": [
+          3,
+          7
+        ]
+      },
+      "language": "JS",
+      "mean_extra_if_seeking": "7/5",
+      "metric": {
+        "accuracy": "43/70",
+        "ambiguity": "3/7",
+        "cost_free_identity": "49/250",
+        "cost_immediate": "391/1750",
+        "cost_improvement": "36/4375",
+        "cost_menu": "269/1250",
+        "free_identity_gain": "3/35",
+        "miss_four": "0",
+        "miss_three": "1/35",
+        "miss_two": "1/7"
+      },
+      "repository": "github.com/yargs/yargs-parser",
+      "shared": {
+        "1/10": {
+          "action": "replay",
+          "also": [],
+          "loss": "53/250"
+        },
+        "1/2": {
+          "action": "ask",
+          "also": [],
+          "loss": "13/50"
+        },
+        "2/5": {
+          "action": "ask",
+          "also": [],
+          "loss": "13/50"
+        },
+        "3/5": {
+          "action": "ask",
+          "also": [],
+          "loss": "13/50"
+        },
+        "9/10": {
+          "action": "replay",
+          "also": [],
+          "loss": "53/250"
+        }
+      }
+    },
+    "C31": {
+      "counts": {
+        "display": [
+          0,
+          1
+        ],
+        "keywords": [
+          0,
+          0
+        ],
+        "ordinary": [
+          3,
+          7
+        ]
+      },
+      "language": "JS",
+      "mean_extra_if_seeking": "7/5",
+      "metric": {
+        "accuracy": "43/70",
+        "ambiguity": "3/7",
+        "cost_free_identity": "49/250",
+        "cost_immediate": "391/1750",
+        "cost_improvement": "36/4375",
+        "cost_menu": "269/1250",
+        "free_identity_gain": "3/35",
+        "miss_four": "0",
+        "miss_three": "1/35",
+        "miss_two": "1/7"
+      },
+      "repository": "github.com/npm/node-semver",
+      "shared": {
+        "1/10": {
+          "action": "replay",
+          "also": [],
+          "loss": "53/250"
+        },
+        "1/2": {
+          "action": "ask",
+          "also": [],
+          "loss": "13/50"
+        },
+        "2/5": {
+          "action": "ask",
+          "also": [],
+          "loss": "13/50"
+        },
+        "3/5": {
+          "action": "ask",
+          "also": [],
+          "loss": "13/50"
+        },
+        "9/10": {
+          "action": "replay",
+          "also": [],
+          "loss": "53/250"
+        }
+      }
+    },
+    "C32": {
+      "counts": {
+        "display": [
+          0,
+          1
+        ],
+        "keywords": [
+          0,
+          0
+        ],
+        "ordinary": [
+          3,
+          7
+        ]
+      },
+      "language": "JS",
+      "mean_extra_if_seeking": "7/5",
+      "metric": {
+        "accuracy": "43/70",
+        "ambiguity": "3/7",
+        "cost_free_identity": "49/250",
+        "cost_immediate": "391/1750",
+        "cost_improvement": "36/4375",
+        "cost_menu": "269/1250",
+        "free_identity_gain": "3/35",
+        "miss_four": "0",
+        "miss_three": "1/35",
+        "miss_two": "1/7"
+      },
+      "repository": "github.com/npm/node-semver",
+      "shared": {
+        "1/10": {
+          "action": "replay",
+          "also": [],
+          "loss": "53/250"
+        },
+        "1/2": {
+          "action": "ask",
+          "also": [],
+          "loss": "13/50"
+        },
+        "2/5": {
+          "action": "ask",
+          "also": [],
+          "loss": "13/50"
+        },
+        "3/5": {
+          "action": "ask",
+          "also": [],
+          "loss": "13/50"
+        },
+        "9/10": {
+          "action": "replay",
+          "also": [],
+          "loss": "53/250"
+        }
+      }
+    },
+    "C33": {
+      "counts": {
+        "display": [
+          0,
+          1
+        ],
+        "keywords": [
+          0,
+          0
+        ],
+        "ordinary": [
+          3,
+          7
+        ]
+      },
+      "language": "JS",
+      "mean_extra_if_seeking": "7/5",
+      "metric": {
+        "accuracy": "43/70",
+        "ambiguity": "3/7",
+        "cost_free_identity": "49/250",
+        "cost_immediate": "391/1750",
+        "cost_improvement": "36/4375",
+        "cost_menu": "269/1250",
+        "free_identity_gain": "3/35",
+        "miss_four": "0",
+        "miss_three": "1/35",
+        "miss_two": "1/7"
+      },
+      "repository": "github.com/npm/node-semver",
+      "shared": {
+        "1/10": {
+          "action": "replay",
+          "also": [],
+          "loss": "53/250"
+        },
+        "1/2": {
+          "action": "ask",
+          "also": [],
+          "loss": "13/50"
+        },
+        "2/5": {
+          "action": "ask",
+          "also": [],
+          "loss": "13/50"
+        },
+        "3/5": {
+          "action": "ask",
+          "also": [],
+          "loss": "13/50"
+        },
+        "9/10": {
+          "action": "replay",
+          "also": [],
+          "loss": "53/250"
+        }
+      }
+    },
+    "C34": {
+      "counts": {
+        "display": [
+          0,
+          1
+        ],
+        "keywords": [
+          0,
+          0
+        ],
+        "ordinary": [
+          3,
+          7
+        ]
+      },
+      "language": "JS",
+      "mean_extra_if_seeking": "7/5",
+      "metric": {
+        "accuracy": "43/70",
+        "ambiguity": "3/7",
+        "cost_free_identity": "49/250",
+        "cost_immediate": "391/1750",
+        "cost_improvement": "36/4375",
+        "cost_menu": "269/1250",
+        "free_identity_gain": "3/35",
+        "miss_four": "0",
+        "miss_three": "1/35",
+        "miss_two": "1/7"
+      },
+      "repository": "github.com/npm/node-semver",
+      "shared": {
+        "1/10": {
+          "action": "replay",
+          "also": [],
+          "loss": "53/250"
+        },
+        "1/2": {
+          "action": "ask",
+          "also": [],
+          "loss": "13/50"
+        },
+        "2/5": {
+          "action": "ask",
+          "also": [],
+          "loss": "13/50"
+        },
+        "3/5": {
+          "action": "ask",
+          "also": [],
+          "loss": "13/50"
+        },
+        "9/10": {
+          "action": "replay",
+          "also": [],
+          "loss": "53/250"
+        }
+      }
+    },
+    "C35": {
+      "counts": {
+        "display": [
+          0,
+          1
+        ],
+        "keywords": [
+          0,
+          0
+        ],
+        "ordinary": [
+          0,
+          9
+        ]
+      },
+      "language": "Go",
+      "metric": {
+        "accuracy": "7/10",
+        "ambiguity": "0",
+        "cost_free_identity": "49/250",
+        "cost_immediate": "49/250",
+        "cost_improvement": "0",
+        "cost_menu": "49/250",
+        "free_identity_gain": "0",
+        "miss_four": "0",
+        "miss_three": "0",
+        "miss_two": "0"
+      },
+      "repository": "github.com/golang/go"
+    },
+    "C36": {
+      "counts": {
+        "display": [
+          0,
+          1
+        ],
+        "keywords": [
+          0,
+          0
+        ],
+        "ordinary": [
+          3,
+          9
+        ]
+      },
+      "language": "Go",
+      "mean_extra_if_seeking": "9/7",
+      "metric": {
+        "accuracy": "19/30",
+        "ambiguity": "1/3",
+        "cost_free_identity": "49/250",
+        "cost_immediate": "163/750",
+        "cost_improvement": "4/525",
+        "cost_menu": "367/1750",
+        "free_identity_gain": "1/15",
+        "miss_four": "0",
+        "miss_three": "1/84",
+        "miss_two": "1/12"
+      },
+      "repository": "github.com/golang/go",
+      "shared": {
+        "1/10": {
+          "action": "replay",
+          "also": [],
+          "loss": "71/350"
+        },
+        "1/2": {
+          "action": "ask",
+          "also": [],
+          "loss": "13/50"
+        },
+        "2/5": {
+          "action": "ask",
+          "also": [],
+          "loss": "13/50"
+        },
+        "3/5": {
+          "action": "ask",
+          "also": [],
+          "loss": "13/50"
+        },
+        "9/10": {
+          "action": "replay",
+          "also": [],
+          "loss": "71/350"
+        }
+      }
+    },
+    "C37": {
+      "counts": {
+        "display": [
+          0,
+          1
+        ],
+        "keywords": [
+          0,
+          0
+        ],
+        "ordinary": [
+          3,
+          9
+        ]
+      },
+      "language": "Go",
+      "mean_extra_if_seeking": "9/7",
+      "metric": {
+        "accuracy": "19/30",
+        "ambiguity": "1/3",
+        "cost_free_identity": "49/250",
+        "cost_immediate": "163/750",
+        "cost_improvement": "4/525",
+        "cost_menu": "367/1750",
+        "free_identity_gain": "1/15",
+        "miss_four": "0",
+        "miss_three": "1/84",
+        "miss_two": "1/12"
+      },
+      "repository": "github.com/golang/go",
+      "shared": {
+        "1/10": {
+          "action": "replay",
+          "also": [],
+          "loss": "71/350"
+        },
+        "1/2": {
+          "action": "ask",
+          "also": [],
+          "loss": "13/50"
+        },
+        "2/5": {
+          "action": "ask",
+          "also": [],
+          "loss": "13/50"
+        },
+        "3/5": {
+          "action": "ask",
+          "also": [],
+          "loss": "13/50"
+        },
+        "9/10": {
+          "action": "replay",
+          "also": [],
+          "loss": "71/350"
+        }
+      }
+    },
+    "C38": {
+      "counts": {
+        "display": [
+          0,
+          1
+        ],
+        "keywords": [
+          0,
+          0
+        ],
+        "ordinary": [
+          3,
+          9
+        ]
+      },
+      "language": "Go",
+      "mean_extra_if_seeking": "9/7",
+      "metric": {
+        "accuracy": "19/30",
+        "ambiguity": "1/3",
+        "cost_free_identity": "49/250",
+        "cost_immediate": "163/750",
+        "cost_improvement": "4/525",
+        "cost_menu": "367/1750",
+        "free_identity_gain": "1/15",
+        "miss_four": "0",
+        "miss_three": "1/84",
+        "miss_two": "1/12"
+      },
+      "repository": "github.com/golang/go",
+      "shared": {
+        "1/10": {
+          "action": "replay",
+          "also": [],
+          "loss": "71/350"
+        },
+        "1/2": {
+          "action": "ask",
+          "also": [],
+          "loss": "13/50"
+        },
+        "2/5": {
+          "action": "ask",
+          "also": [],
+          "loss": "13/50"
+        },
+        "3/5": {
+          "action": "ask",
+          "also": [],
+          "loss": "13/50"
+        },
+        "9/10": {
+          "action": "replay",
+          "also": [],
+          "loss": "71/350"
+        }
+      }
+    },
+    "C39": {
+      "counts": {
+        "display": [
+          0,
+          1
+        ],
+        "keywords": [
+          0,
+          0
+        ],
+        "ordinary": [
+          3,
+          9
+        ]
+      },
+      "language": "Java",
+      "mean_extra_if_seeking": "9/7",
+      "metric": {
+        "accuracy": "19/30",
+        "ambiguity": "1/3",
+        "cost_free_identity": "49/250",
+        "cost_immediate": "163/750",
+        "cost_improvement": "4/525",
+        "cost_menu": "367/1750",
+        "free_identity_gain": "1/15",
+        "miss_four": "0",
+        "miss_three": "1/84",
+        "miss_two": "1/12"
+      },
+      "repository": "github.com/apache/commons-csv",
+      "shared": {
+        "1/10": {
+          "action": "replay",
+          "also": [],
+          "loss": "71/350"
+        },
+        "1/2": {
+          "action": "ask",
+          "also": [],
+          "loss": "13/50"
+        },
+        "2/5": {
+          "action": "ask",
+          "also": [],
+          "loss": "13/50"
+        },
+        "3/5": {
+          "action": "ask",
+          "also": [],
+          "loss": "13/50"
+        },
+        "9/10": {
+          "action": "replay",
+          "also": [],
+          "loss": "71/350"
+        }
+      }
+    },
+    "C40": {
+      "counts": {
+        "display": [
+          0,
+          1
+        ],
+        "keywords": [
+          0,
+          0
+        ],
+        "ordinary": [
+          4,
+          9
+        ]
+      },
+      "language": "Java",
+      "mean_extra_if_seeking": "3/2",
+      "metric": {
+        "accuracy": "11/18",
+        "ambiguity": "4/9",
+        "cost_free_identity": "49/250",
+        "cost_immediate": "101/450",
+        "cost_improvement": "8/1125",
+        "cost_menu": "163/750",
+        "free_identity_gain": "4/45",
+        "miss_four": "1/126",
+        "miss_three": "1/21",
+        "miss_two": "1/6"
+      },
+      "repository": "github.com/apache/commons-csv",
+      "shared": {
+        "1/10": {
+          "action": "replay",
+          "also": [],
+          "loss": "11/50"
+        },
+        "1/2": {
+          "action": "ask",
+          "also": [],
+          "loss": "13/50"
+        },
+        "2/5": {
+          "action": "ask",
+          "also": [],
+          "loss": "13/50"
+        },
+        "3/5": {
+          "action": "ask",
+          "also": [],
+          "loss": "13/50"
+        },
+        "9/10": {
+          "action": "replay",
+          "also": [],
+          "loss": "11/50"
+        }
+      }
+    },
+    "C41": {
+      "counts": {
+        "display": [
+          0,
+          1
+        ],
+        "keywords": [
+          0,
+          0
+        ],
+        "ordinary": [
+          3,
+          9
+        ]
+      },
+      "language": "Java",
+      "mean_extra_if_seeking": "9/7",
+      "metric": {
+        "accuracy": "19/30",
+        "ambiguity": "1/3",
+        "cost_free_identity": "49/250",
+        "cost_immediate": "163/750",
+        "cost_improvement": "4/525",
+        "cost_menu": "367/1750",
+        "free_identity_gain": "1/15",
+        "miss_four": "0",
+        "miss_three": "1/84",
+        "miss_two": "1/12"
+      },
+      "repository": "github.com/apache/commons-csv",
+      "shared": {
+        "1/10": {
+          "action": "replay",
+          "also": [],
+          "loss": "71/350"
+        },
+        "1/2": {
+          "action": "ask",
+          "also": [],
+          "loss": "13/50"
+        },
+        "2/5": {
+          "action": "ask",
+          "also": [],
+          "loss": "13/50"
+        },
+        "3/5": {
+          "action": "ask",
+          "also": [],
+          "loss": "13/50"
+        },
+        "9/10": {
+          "action": "replay",
+          "also": [],
+          "loss": "71/350"
+        }
+      }
+    },
+    "C42": {
+      "counts": {
+        "display": [
+          0,
+          1
+        ],
+        "keywords": [
+          0,
+          0
+        ],
+        "ordinary": [
+          3,
+          9
+        ]
+      },
+      "language": "Java",
+      "mean_extra_if_seeking": "9/7",
+      "metric": {
+        "accuracy": "19/30",
+        "ambiguity": "1/3",
+        "cost_free_identity": "49/250",
+        "cost_immediate": "163/750",
+        "cost_improvement": "4/525",
+        "cost_menu": "367/1750",
+        "free_identity_gain": "1/15",
+        "miss_four": "0",
+        "miss_three": "1/84",
+        "miss_two": "1/12"
+      },
+      "repository": "github.com/apache/commons-csv",
+      "shared": {
+        "1/10": {
+          "action": "replay",
+          "also": [],
+          "loss": "71/350"
+        },
+        "1/2": {
+          "action": "ask",
+          "also": [],
+          "loss": "13/50"
+        },
+        "2/5": {
+          "action": "ask",
+          "also": [],
+          "loss": "13/50"
+        },
+        "3/5": {
+          "action": "ask",
+          "also": [],
+          "loss": "13/50"
+        },
+        "9/10": {
+          "action": "replay",
+          "also": [],
+          "loss": "71/350"
+        }
+      }
+    },
+    "C43": {
+      "counts": {
+        "display": [
+          0,
+          1
+        ],
+        "keywords": [
+          0,
+          0
+        ],
+        "ordinary": [
+          0,
+          9
+        ]
+      },
+      "language": "Java",
+      "metric": {
+        "accuracy": "7/10",
+        "ambiguity": "0",
+        "cost_free_identity": "49/250",
+        "cost_immediate": "49/250",
+        "cost_improvement": "0",
+        "cost_menu": "49/250",
+        "free_identity_gain": "0",
+        "miss_four": "0",
+        "miss_three": "0",
+        "miss_two": "0"
+      },
+      "repository": "github.com/fasterxml/jackson-databind"
+    },
+    "C44": {
+      "counts": {
+        "display": [
+          0,
+          1
+        ],
+        "keywords": [
+          0,
+          0
+        ],
+        "ordinary": [
+          3,
+          9
+        ]
+      },
+      "language": "Java",
+      "mean_extra_if_seeking": "9/7",
+      "metric": {
+        "accuracy": "19/30",
+        "ambiguity": "1/3",
+        "cost_free_identity": "49/250",
+        "cost_immediate": "163/750",
+        "cost_improvement": "4/525",
+        "cost_menu": "367/1750",
+        "free_identity_gain": "1/15",
+        "miss_four": "0",
+        "miss_three": "1/84",
+        "miss_two": "1/12"
+      },
+      "repository": "github.com/fasterxml/jackson-databind",
+      "shared": {
+        "1/10": {
+          "action": "replay",
+          "also": [],
+          "loss": "71/350"
+        },
+        "1/2": {
+          "action": "ask",
+          "also": [],
+          "loss": "13/50"
+        },
+        "2/5": {
+          "action": "ask",
+          "also": [],
+          "loss": "13/50"
+        },
+        "3/5": {
+          "action": "ask",
+          "also": [],
+          "loss": "13/50"
+        },
+        "9/10": {
+          "action": "replay",
+          "also": [],
+          "loss": "71/350"
+        }
+      }
+    },
+    "C45": {
+      "counts": {
+        "display": [
+          0,
+          1
+        ],
+        "keywords": [
+          0,
+          0
+        ],
+        "ordinary": [
+          0,
+          9
+        ]
+      },
+      "language": "Java",
+      "metric": {
+        "accuracy": "7/10",
+        "ambiguity": "0",
+        "cost_free_identity": "49/250",
+        "cost_immediate": "49/250",
+        "cost_improvement": "0",
+        "cost_menu": "49/250",
+        "free_identity_gain": "0",
+        "miss_four": "0",
+        "miss_three": "0",
+        "miss_two": "0"
+      },
+      "repository": "github.com/fasterxml/jackson-databind"
+    },
+    "C46": {
+      "counts": {
+        "display": [
+          0,
+          1
+        ],
+        "keywords": [
+          0,
+          0
+        ],
+        "ordinary": [
+          0,
+          9
+        ]
+      },
+      "language": "Java",
+      "metric": {
+        "accuracy": "7/10",
+        "ambiguity": "0",
+        "cost_free_identity": "49/250",
+        "cost_immediate": "49/250",
+        "cost_improvement": "0",
+        "cost_menu": "49/250",
+        "free_identity_gain": "0",
+        "miss_four": "0",
+        "miss_three": "0",
+        "miss_two": "0"
+      },
+      "repository": "github.com/fasterxml/jackson-databind"
+    },
+    "C47": {
+      "counts": {
+        "display": [
+          0,
+          1
+        ],
+        "keywords": [
+          0,
+          0
+        ],
+        "ordinary": [
+          2,
+          9
+        ]
+      },
+      "language": "Java",
+      "mean_extra_if_seeking": "9/8",
+      "metric": {
+        "accuracy": "59/90",
+        "ambiguity": "2/9",
+        "cost_free_identity": "49/250",
+        "cost_immediate": "473/2250",
+        "cost_improvement": "7/1125",
+        "cost_menu": "51/250",
+        "free_identity_gain": "2/45",
+        "miss_four": "0",
+        "miss_three": "0",
+        "miss_two": "1/36"
+      },
+      "repository": "github.com/google/guava",
+      "shared": {
+        "1/10": {
+          "action": "replay",
+          "also": [],
+          "loss": "19/100"
+        },
+        "1/2": {
+          "action": "ask",
+          "also": [],
+          "loss": "13/50"
+        },
+        "2/5": {
+          "action": "ask",
+          "also": [],
+          "loss": "13/50"
+        },
+        "3/5": {
+          "action": "ask",
+          "also": [],
+          "loss": "13/50"
+        },
+        "9/10": {
+          "action": "replay",
+          "also": [],
+          "loss": "19/100"
+        }
+      }
+    },
+    "C48": {
+      "counts": {
+        "display": [
+          0,
+          1
+        ],
+        "keywords": [
+          0,
+          0
+        ],
+        "ordinary": [
+          3,
+          9
+        ]
+      },
+      "language": "Java",
+      "mean_extra_if_seeking": "9/7",
+      "metric": {
+        "accuracy": "19/30",
+        "ambiguity": "1/3",
+        "cost_free_identity": "49/250",
+        "cost_immediate": "163/750",
+        "cost_improvement": "4/525",
+        "cost_menu": "367/1750",
+        "free_identity_gain": "1/15",
+        "miss_four": "0",
+        "miss_three": "1/84",
+        "miss_two": "1/12"
+      },
+      "repository": "github.com/google/guava",
+      "shared": {
+        "1/10": {
+          "action": "replay",
+          "also": [],
+          "loss": "71/350"
+        },
+        "1/2": {
+          "action": "ask",
+          "also": [],
+          "loss": "13/50"
+        },
+        "2/5": {
+          "action": "ask",
+          "also": [],
+          "loss": "13/50"
+        },
+        "3/5": {
+          "action": "ask",
+          "also": [],
+          "loss": "13/50"
+        },
+        "9/10": {
+          "action": "replay",
+          "also": [],
+          "loss": "71/350"
+        }
+      }
+    },
+    "C49": {
+      "counts": {
+        "display": [
+          0,
+          1
+        ],
+        "keywords": [
+          0,
+          0
+        ],
+        "ordinary": [
+          3,
+          9
+        ]
+      },
+      "language": "Java",
+      "mean_extra_if_seeking": "9/7",
+      "metric": {
+        "accuracy": "19/30",
+        "ambiguity": "1/3",
+        "cost_free_identity": "49/250",
+        "cost_immediate": "163/750",
+        "cost_improvement": "4/525",
+        "cost_menu": "367/1750",
+        "free_identity_gain": "1/15",
+        "miss_four": "0",
+        "miss_three": "1/84",
+        "miss_two": "1/12"
+      },
+      "repository": "github.com/google/guava",
+      "shared": {
+        "1/10": {
+          "action": "replay",
+          "also": [],
+          "loss": "71/350"
+        },
+        "1/2": {
+          "action": "ask",
+          "also": [],
+          "loss": "13/50"
+        },
+        "2/5": {
+          "action": "ask",
+          "also": [],
+          "loss": "13/50"
+        },
+        "3/5": {
+          "action": "ask",
+          "also": [],
+          "loss": "13/50"
+        },
+        "9/10": {
+          "action": "replay",
+          "also": [],
+          "loss": "71/350"
+        }
+      }
+    },
+    "C50": {
+      "counts": {
+        "display": [
+          0,
+          1
+        ],
+        "keywords": [
+          0,
+          0
+        ],
+        "ordinary": [
+          3,
+          9
+        ]
+      },
+      "language": "Java",
+      "mean_extra_if_seeking": "9/7",
+      "metric": {
+        "accuracy": "19/30",
+        "ambiguity": "1/3",
+        "cost_free_identity": "49/250",
+        "cost_immediate": "163/750",
+        "cost_improvement": "4/525",
+        "cost_menu": "367/1750",
+        "free_identity_gain": "1/15",
+        "miss_four": "0",
+        "miss_three": "1/84",
+        "miss_two": "1/12"
+      },
+      "repository": "github.com/google/guava",
+      "shared": {
+        "1/10": {
+          "action": "replay",
+          "also": [],
+          "loss": "71/350"
+        },
+        "1/2": {
+          "action": "ask",
+          "also": [],
+          "loss": "13/50"
+        },
+        "2/5": {
+          "action": "ask",
+          "also": [],
+          "loss": "13/50"
+        },
+        "3/5": {
+          "action": "ask",
+          "also": [],
+          "loss": "13/50"
+        },
+        "9/10": {
+          "action": "replay",
+          "also": [],
+          "loss": "71/350"
+        }
+      }
+    },
+    "M01": {
+      "counts": {
+        "display": [
+          0,
+          1
+        ],
+        "keywords": [
+          7,
+          16
+        ],
+        "ordinary": [
+          8,
+          20
+        ]
+      },
+      "language": "Python",
+      "mean_extra_if_seeking": "20/13",
+      "metric": {
+        "accuracy": "31/50",
+        "ambiguity": "2/5",
+        "cost_free_identity": "49/250",
+        "cost_immediate": "277/1250",
+        "cost_improvement": "48/8125",
+        "cost_menu": "701/3250",
+        "free_identity_gain": "2/25",
+        "miss_four": "14/969",
+        "miss_three": "14/285",
+        "miss_two": "14/95"
+      },
+      "repository": "github.com/django/django",
+      "shared": {
+        "1/10": {
+          "action": "replay",
+          "also": [],
+          "loss": "29/130"
+        },
+        "1/2": {
+          "action": "ask",
+          "also": [],
+          "loss": "13/50"
+        },
+        "2/5": {
+          "action": "ask",
+          "also": [],
+          "loss": "13/50"
+        },
+        "3/5": {
+          "action": "ask",
+          "also": [],
+          "loss": "13/50"
+        },
+        "9/10": {
+          "action": "replay",
+          "also": [],
+          "loss": "29/130"
+        }
+      }
+    },
+    "M02": {
+      "counts": {
+        "display": [
+          0,
+          1
+        ],
+        "keywords": [
+          0,
+          0
+        ],
+        "ordinary": [
+          14,
+          36
+        ]
+      },
+      "language": "Python",
+      "mean_extra_if_seeking": "36/23",
+      "metric": {
+        "accuracy": "28/45",
+        "ambiguity": "7/18",
+        "cost_free_identity": "49/250",
+        "cost_immediate": "497/2250",
+        "cost_improvement": "28/5175",
+        "cost_menu": "1239/5750",
+        "free_identity_gain": "7/90",
+        "miss_four": "13/765",
+        "miss_three": "13/255",
+        "miss_two": "13/90"
+      },
+      "repository": "github.com/pypa/packaging",
+      "shared": {
+        "1/10": {
+          "action": "replay",
+          "also": [],
+          "loss": "259/1150"
+        },
+        "1/2": {
+          "action": "ask",
+          "also": [],
+          "loss": "13/50"
+        },
+        "2/5": {
+          "action": "ask",
+          "also": [],
+          "loss": "13/50"
+        },
+        "3/5": {
+          "action": "ask",
+          "also": [],
+          "loss": "13/50"
+        },
+        "9/10": {
+          "action": "replay",
+          "also": [],
+          "loss": "259/1150"
+        }
+      }
+    },
+    "M03": {
+      "counts": {
+        "display": [
+          0,
+          1
+        ],
+        "keywords": [
+          0,
+          0
+        ],
+        "ordinary": [
+          10,
+          36
+        ]
+      },
+      "language": "Python",
+      "mean_extra_if_seeking": "4/3",
+      "metric": {
+        "accuracy": "29/45",
+        "ambiguity": "5/18",
+        "cost_free_identity": "49/250",
+        "cost_immediate": "481/2250",
+        "cost_improvement": "4/675",
+        "cost_menu": "1403/6750",
+        "free_identity_gain": "1/18",
+        "miss_four": "2/561",
+        "miss_three": "2/119",
+        "miss_two": "1/14"
+      },
+      "repository": "github.com/textualize/rich",
+      "shared": {
+        "1/10": {
+          "action": "replay",
+          "also": [],
+          "loss": "31/150"
+        },
+        "1/2": {
+          "action": "ask",
+          "also": [],
+          "loss": "13/50"
+        },
+        "2/5": {
+          "action": "ask",
+          "also": [],
+          "loss": "13/50"
+        },
+        "3/5": {
+          "action": "ask",
+          "also": [],
+          "loss": "13/50"
+        },
+        "9/10": {
+          "action": "replay",
+          "also": [],
+          "loss": "31/150"
+        }
+      }
+    },
+    "M04": {
+      "counts": {
+        "display": [
+          0,
+          1
+        ],
+        "keywords": [
+          0,
+          0
+        ],
+        "ordinary": [
+          19,
+          36
+        ]
+      },
+      "language": "Python",
+      "mean_extra_if_seeking": "2",
+      "metric": {
+        "accuracy": "107/180",
+        "ambiguity": "19/36",
+        "cost_free_identity": "49/250",
+        "cost_immediate": "517/2250",
+        "cost_improvement": "19/3000",
+        "cost_menu": "2011/9000",
+        "free_identity_gain": "19/180",
+        "miss_four": "76/1155",
+        "miss_three": "19/140",
+        "miss_two": "19/70"
+      },
+      "repository": "github.com/astanin/python-tabulate",
+      "shared": {
+        "1/10": {
+          "action": "identity",
+          "also": [],
+          "loss": "23/100"
+        },
+        "1/2": {
+          "action": "ask",
+          "also": [],
+          "loss": "13/50"
+        },
+        "2/5": {
+          "action": "ask",
+          "also": [],
+          "loss": "13/50"
+        },
+        "3/5": {
+          "action": "ask",
+          "also": [],
+          "loss": "13/50"
+        },
+        "9/10": {
+          "action": "identity",
+          "also": [],
+          "loss": "23/100"
+        }
+      }
+    },
+    "U01": {
+      "counts": {
+        "display": [
+          0,
+          1
+        ],
+        "keywords": [
+          0,
+          0
+        ],
+        "ordinary": [
+          14,
+          36
+        ]
+      },
+      "language": "Python",
+      "mean_extra_if_seeking": "36/23",
+      "metric": {
+        "accuracy": "28/45",
+        "ambiguity": "7/18",
+        "cost_free_identity": "49/250",
+        "cost_immediate": "497/2250",
+        "cost_improvement": "28/5175",
+        "cost_menu": "1239/5750",
+        "free_identity_gain": "7/90",
+        "miss_four": "13/765",
+        "miss_three": "13/255",
+        "miss_two": "13/90"
+      },
+      "repository": "github.com/pydantic/pydantic",
+      "shared": {
+        "1/10": {
+          "action": "replay",
+          "also": [],
+          "loss": "259/1150"
+        },
+        "1/2": {
+          "action": "ask",
+          "also": [],
+          "loss": "13/50"
+        },
+        "2/5": {
+          "action": "ask",
+          "also": [],
+          "loss": "13/50"
+        },
+        "3/5": {
+          "action": "ask",
+          "also": [],
+          "loss": "13/50"
+        },
+        "9/10": {
+          "action": "replay",
+          "also": [],
+          "loss": "259/1150"
+        }
+      }
+    },
+    "U02": {
+      "counts": {
+        "display": [
+          0,
+          1
+        ],
+        "keywords": [
+          4,
+          4
+        ],
+        "ordinary": [
+          12,
+          32
+        ]
+      },
+      "language": "Python",
+      "mean_extra_if_seeking": "32/21",
+      "metric": {
+        "accuracy": "5/8",
+        "ambiguity": "3/8",
+        "cost_free_identity": "49/250",
+        "cost_immediate": "11/50",
+        "cost_improvement": "1/175",
+        "cost_menu": "3/14",
+        "free_identity_gain": "3/40",
+        "miss_four": "99/7192",
+        "miss_three": "11/248",
+        "miss_two": "33/248"
+      },
+      "repository": "github.com/pallets/click",
+      "shared": {
+        "1/10": {
+          "action": "replay",
+          "also": [],
+          "loss": "233/1050"
+        },
+        "1/2": {
+          "action": "ask",
+          "also": [],
+          "loss": "13/50"
+        },
+        "2/5": {
+          "action": "ask",
+          "also": [],
+          "loss": "13/50"
+        },
+        "3/5": {
+          "action": "ask",
+          "also": [],
+          "loss": "13/50"
+        },
+        "9/10": {
+          "action": "replay",
+          "also": [],
+          "loss": "233/1050"
+        }
+      }
+    },
+    "U03": {
+      "counts": {
+        "display": [
+          0,
+          1
+        ],
+        "keywords": [
+          8,
+          8
+        ],
+        "ordinary": [
+          6,
+          28
+        ]
+      },
+      "language": "Python",
+      "mean_extra_if_seeking": "28/23",
+      "metric": {
+        "accuracy": "23/35",
+        "ambiguity": "3/14",
+        "cost_free_identity": "49/250",
+        "cost_immediate": "367/1750",
+        "cost_improvement": "108/20125",
+        "cost_menu": "47/230",
+        "free_identity_gain": "3/70",
+        "miss_four": "1/1365",
+        "miss_three": "5/819",
+        "miss_two": "5/126"
+      },
+      "repository": "github.com/jpvanhal/inflection",
+      "shared": {
+        "1/10": {
+          "action": "replay",
+          "also": [],
+          "loss": "227/1150"
+        },
+        "1/2": {
+          "action": "ask",
+          "also": [],
+          "loss": "13/50"
+        },
+        "2/5": {
+          "action": "ask",
+          "also": [],
+          "loss": "13/50"
+        },
+        "3/5": {
+          "action": "ask",
+          "also": [],
+          "loss": "13/50"
+        },
+        "9/10": {
+          "action": "replay",
+          "also": [],
+          "loss": "227/1150"
+        }
+      }
+    },
+    "U04": {
+      "counts": {
+        "display": [
+          0,
+          1
+        ],
+        "keywords": [
+          8,
+          8
+        ],
+        "ordinary": [
+          15,
+          28
+        ]
+      },
+      "language": "Python",
+      "mean_extra_if_seeking": "2",
+      "metric": {
+        "accuracy": "83/140",
+        "ambiguity": "15/28",
+        "cost_free_identity": "49/250",
+        "cost_immediate": "403/1750",
+        "cost_improvement": "9/1400",
+        "cost_menu": "1567/7000",
+        "free_identity_gain": "3/28",
+        "miss_four": "1/15",
+        "miss_three": "5/36",
+        "miss_two": "5/18"
+      },
+      "repository": "github.com/more-itertools/more-itertools",
+      "shared": {
+        "1/10": {
+          "action": "identity",
+          "also": [],
+          "loss": "23/100"
+        },
+        "1/2": {
+          "action": "ask",
+          "also": [],
+          "loss": "13/50"
+        },
+        "2/5": {
+          "action": "ask",
+          "also": [],
+          "loss": "13/50"
+        },
+        "3/5": {
+          "action": "ask",
+          "also": [],
+          "loss": "13/50"
+        },
+        "9/10": {
+          "action": "identity",
+          "also": [],
+          "loss": "23/100"
+        }
+      }
+    },
+    "U05": {
+      "counts": {
+        "display": [
+          0,
+          1
+        ],
+        "keywords": [
+          8,
+          8
+        ],
+        "ordinary": [
+          16,
+          28
+        ]
+      },
+      "language": "Python",
+      "mean_extra_if_seeking": "28/13",
+      "metric": {
+        "accuracy": "41/70",
+        "ambiguity": "4/7",
+        "cost_free_identity": "49/250",
+        "cost_immediate": "407/1750",
+        "cost_improvement": "6/875",
+        "cost_menu": "79/350",
+        "free_identity_gain": "4/35",
+        "miss_four": "4/45",
+        "miss_three": "20/117",
+        "miss_two": "20/63"
+      },
+      "repository": "github.com/python-markdown/markdown",
+      "shared": {
+        "1/10": {
+          "action": "identity",
+          "also": [],
+          "loss": "23/100"
+        },
+        "1/2": {
+          "action": "ask",
+          "also": [],
+          "loss": "13/50"
+        },
+        "2/5": {
+          "action": "ask",
+          "also": [],
+          "loss": "13/50"
+        },
+        "3/5": {
+          "action": "ask",
+          "also": [],
+          "loss": "13/50"
+        },
+        "9/10": {
+          "action": "identity",
+          "also": [],
+          "loss": "23/100"
+        }
+      }
+    },
+    "U06": {
+      "counts": {
+        "display": [
+          0,
+          1
+        ],
+        "keywords": [
+          8,
+          8
+        ],
+        "ordinary": [
+          13,
+          28
+        ]
+      },
+      "language": "Python",
+      "mean_extra_if_seeking": "7/4",
+      "metric": {
+        "accuracy": "17/28",
+        "ambiguity": "13/28",
+        "cost_free_identity": "49/250",
+        "cost_immediate": "79/350",
+        "cost_improvement": "39/7000",
+        "cost_menu": "1541/7000",
+        "free_identity_gain": "13/140",
+        "miss_four": "11/315",
+        "miss_three": "11/126",
+        "miss_two": "13/63"
+      },
+      "repository": "github.com/pallets/jinja",
+      "shared": {
+        "1/10": {
+          "action": "identity",
+          "also": [],
+          "loss": "23/100"
+        },
+        "1/2": {
+          "action": "ask",
+          "also": [],
+          "loss": "13/50"
+        },
+        "2/5": {
+          "action": "ask",
+          "also": [],
+          "loss": "13/50"
+        },
+        "3/5": {
+          "action": "ask",
+          "also": [],
+          "loss": "13/50"
+        },
+        "9/10": {
+          "action": "identity",
+          "also": [],
+          "loss": "23/100"
+        }
+      }
+    },
+    "U07": {
+      "counts": {
+        "display": [
+          0,
+          1
+        ],
+        "keywords": [
+          8,
+          8
+        ],
+        "ordinary": [
+          11,
+          28
+        ]
+      },
+      "language": "Python",
+      "mean_extra_if_seeking": "14/9",
+      "metric": {
+        "accuracy": "87/140",
+        "ambiguity": "11/28",
+        "cost_free_identity": "49/250",
+        "cost_immediate": "387/1750",
+        "cost_improvement": "44/7875",
+        "cost_menu": "97/450",
+        "free_identity_gain": "11/140",
+        "miss_four": "22/1365",
+        "miss_three": "55/1092",
+        "miss_two": "55/378"
+      },
+      "repository": "github.com/sloria/textblob",
+      "shared": {
+        "1/10": {
+          "action": "replay",
+          "also": [],
+          "loss": "101/450"
+        },
+        "1/2": {
+          "action": "ask",
+          "also": [],
+          "loss": "13/50"
+        },
+        "2/5": {
+          "action": "ask",
+          "also": [],
+          "loss": "13/50"
+        },
+        "3/5": {
+          "action": "ask",
+          "also": [],
+          "loss": "13/50"
+        },
+        "9/10": {
+          "action": "replay",
+          "also": [],
+          "loss": "101/450"
+        }
+      }
+    },
+    "U08": {
+      "counts": {
+        "display": [
+          0,
+          1
+        ],
+        "keywords": [
+          8,
+          8
+        ],
+        "ordinary": [
+          14,
+          28
+        ]
+      },
+      "language": "Python",
+      "mean_extra_if_seeking": "28/15",
+      "metric": {
+        "accuracy": "3/5",
+        "ambiguity": "1/2",
+        "cost_free_identity": "49/250",
+        "cost_immediate": "57/250",
+        "cost_improvement": "3/500",
+        "cost_menu": "111/500",
+        "free_identity_gain": "1/10",
+        "miss_four": "11/225",
+        "miss_three": "1/9",
+        "miss_two": "13/54"
+      },
+      "repository": "github.com/vaab/colour",
+      "shared": {
+        "1/10": {
+          "action": "identity",
+          "also": [],
+          "loss": "23/100"
+        },
+        "1/2": {
+          "action": "ask",
+          "also": [],
+          "loss": "13/50"
+        },
+        "2/5": {
+          "action": "ask",
+          "also": [],
+          "loss": "13/50"
+        },
+        "3/5": {
+          "action": "ask",
+          "also": [],
+          "loss": "13/50"
+        },
+        "9/10": {
+          "action": "identity",
+          "also": [],
+          "loss": "23/100"
+        }
+      }
+    },
+    "U09": {
+      "counts": {
+        "display": [
+          0,
+          1
+        ],
+        "keywords": [
+          8,
+          8
+        ],
+        "ordinary": [
+          12,
+          28
+        ]
+      },
+      "language": "Python",
+      "mean_extra_if_seeking": "28/17",
+      "metric": {
+        "accuracy": "43/70",
+        "ambiguity": "3/7",
+        "cost_free_identity": "49/250",
+        "cost_immediate": "391/1750",
+        "cost_improvement": "9/1750",
+        "cost_menu": "191/875",
+        "free_identity_gain": "3/35",
+        "miss_four": "11/455",
+        "miss_three": "55/819",
+        "miss_two": "11/63"
+      },
+      "repository": "github.com/un33k/python-slugify",
+      "shared": {
+        "1/10": {
+          "action": "identity",
+          "also": [],
+          "loss": "23/100"
+        },
+        "1/2": {
+          "action": "ask",
+          "also": [],
+          "loss": "13/50"
+        },
+        "2/5": {
+          "action": "ask",
+          "also": [],
+          "loss": "13/50"
+        },
+        "3/5": {
+          "action": "ask",
+          "also": [],
+          "loss": "13/50"
+        },
+        "9/10": {
+          "action": "identity",
+          "also": [],
+          "loss": "23/100"
+        }
+      }
+    },
+    "U10": {
+      "counts": {
+        "display": [
+          0,
+          1
+        ],
+        "keywords": [
+          8,
+          8
+        ],
+        "ordinary": [
+          8,
+          28
+        ]
+      },
+      "language": "Python",
+      "mean_extra_if_seeking": "4/3",
+      "metric": {
+        "accuracy": "9/14",
+        "ambiguity": "2/7",
+        "cost_free_identity": "49/250",
+        "cost_immediate": "3/14",
+        "cost_improvement": "16/2625",
+        "cost_menu": "1093/5250",
+        "free_identity_gain": "2/35",
+        "miss_four": "2/585",
+        "miss_three": "2/117",
+        "miss_two": "2/27"
+      },
+      "repository": "github.com/mahmoud/boltons",
+      "shared": {
+        "1/10": {
+          "action": "replay",
+          "also": [],
+          "loss": "31/150"
+        },
+        "1/2": {
+          "action": "ask",
+          "also": [],
+          "loss": "13/50"
+        },
+        "2/5": {
+          "action": "ask",
+          "also": [],
+          "loss": "13/50"
+        },
+        "3/5": {
+          "action": "ask",
+          "also": [],
+          "loss": "13/50"
+        },
+        "9/10": {
+          "action": "replay",
+          "also": [],
+          "loss": "31/150"
+        }
+      }
+    }
+  }
+}

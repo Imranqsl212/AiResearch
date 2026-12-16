@@ -1,0 +1,1176 @@
+{
+  "bridges": {
+    "confirmed": {
+      "guarded": {
+        "cells": {
+          "follow_follow": 17,
+          "follow_invert": 7,
+          "invert_follow": 10,
+          "invert_invert": 22
+        },
+        "net_follow": 3,
+        "pairs": 56
+      },
+      "strict": {
+        "cells": {
+          "follow_follow": 17,
+          "follow_invert": 7,
+          "invert_follow": 10,
+          "invert_invert": 22
+        },
+        "net_follow": 3,
+        "pairs": 56
+      }
+    },
+    "posterior": {
+      "guarded": {
+        "cells": {
+          "follow_follow": 45,
+          "follow_invert": 11,
+          "invert_follow": 14,
+          "invert_invert": 42
+        },
+        "net_follow": 3,
+        "pairs": 112
+      },
+      "strict": {
+        "cells": {
+          "follow_follow": 45,
+          "follow_invert": 11,
+          "invert_follow": 14,
+          "invert_invert": 42
+        },
+        "net_follow": 3,
+        "pairs": 112
+      }
+    },
+    "raw": {
+      "guarded": {
+        "cells": {
+          "follow_follow": 42,
+          "follow_invert": 15,
+          "invert_follow": 14,
+          "invert_invert": 41
+        },
+        "net_follow": -1,
+        "pairs": 112
+      },
+      "strict": {
+        "cells": {
+          "follow_follow": 42,
+          "follow_invert": 15,
+          "invert_follow": 14,
+          "invert_invert": 41
+        },
+        "net_follow": -1,
+        "pairs": 112
+      }
+    }
+  },
+  "executions": 192,
+  "guarded": {
+    "one_minus_edit": {
+      "confirmed": {
+        "preservation": 0.1428571428571429,
+        "repair": 0.3214285714285714,
+        "success": 0.2321428571428571
+      },
+      "posterior": {
+        "preservation": 0.10535714285714293,
+        "repair": 0.05178571428571427,
+        "success": 0.07857142857142851
+      },
+      "raw": {
+        "preservation": 0.06964285714285723,
+        "repair": -0.055357142857142855,
+        "success": 0.0071428571428571175
+      }
+    },
+    "posterior_minus_raw": {
+      "edit": {
+        "preservation": 0.0017857142857142794,
+        "repair": -0.01607142857142857,
+        "success": -0.0071428571428571175
+      },
+      "one": {
+        "preservation": 0.03749999999999998,
+        "repair": 0.09107142857142855,
+        "success": 0.06428571428571428
+      }
+    }
+  },
+  "interfaces": {
+    "edit": {
+      "guarded": {
+        "confirmed": {
+          "changed": 12,
+          "failed_files": 0,
+          "failure": 0.48214285714285715,
+          "faulty_mass": 280,
+          "follow": 27,
+          "formal_keep": 1,
+          "identical": 43,
+          "invalid": 0,
+          "invalid_faulty_mass": 0,
+          "invalid_rate": 0.0,
+          "invalid_working_mass": 0,
+          "kept_mass": 230,
+          "length": 0,
+          "neither": 0,
+          "neither_rate": 0.0,
+          "preservation": 0.8214285714285714,
+          "repair": 0.21428571428571427,
+          "repaired_mass": 60,
+          "retained": 45,
+          "rows": 56,
+          "success": 0.5178571428571429,
+          "working_mass": 280,
+          "wrong_mode": 0.48214285714285715
+        },
+        "posterior": {
+          "changed": 19,
+          "failed_files": 0,
+          "failure": 0.5071428571428571,
+          "faulty_mass": 560,
+          "follow": 59,
+          "formal_keep": 33,
+          "identical": 60,
+          "invalid": 0,
+          "invalid_faulty_mass": 0,
+          "invalid_rate": 0.0,
+          "invalid_working_mass": 0,
+          "kept_mass": 461,
+          "length": 0,
+          "neither": 0,
+          "neither_rate": 0.0,
+          "preservation": 0.8232142857142857,
+          "repair": 0.1625,
+          "repaired_mass": 91,
+          "retained": 93,
+          "rows": 112,
+          "success": 0.4928571428571429,
+          "working_mass": 560,
+          "wrong_mode": 0.5071428571428571
+        },
+        "raw": {
+          "changed": 24,
+          "failed_files": 0,
+          "failure": 0.5,
+          "faulty_mass": 560,
+          "follow": 56,
+          "formal_keep": 5,
+          "identical": 83,
+          "invalid": 0,
+          "invalid_faulty_mass": 0,
+          "invalid_rate": 0.0,
+          "invalid_working_mass": 0,
+          "kept_mass": 460,
+          "length": 0,
+          "neither": 0,
+          "neither_rate": 0.0,
+          "preservation": 0.8214285714285714,
+          "repair": 0.17857142857142858,
+          "repaired_mass": 100,
+          "retained": 92,
+          "rows": 112,
+          "success": 0.5,
+          "working_mass": 560,
+          "wrong_mode": 0.5
+        }
+      },
+      "paired": {
+        "posterior": {
+          "cells": {
+            "follow_follow": 29,
+            "follow_invert": 1,
+            "invert_invert": 26
+          },
+          "net_follow": -1,
+          "pairs": 56
+        },
+        "raw": {
+          "cells": {
+            "follow_follow": 28,
+            "invert_invert": 28
+          },
+          "net_follow": 0,
+          "pairs": 56
+        }
+      },
+      "posterior_minus_raw": {
+        "preservation": 0.0017857142857142794,
+        "repair": -0.01607142857142857,
+        "success": -0.0071428571428571175
+      },
+      "rates": {
+        "posterior": {
+          "1": {
+            "changed": 10,
+            "failed_files": 0,
+            "failure": 0.5285714285714286,
+            "faulty_mass": 280,
+            "follow": 30,
+            "formal_keep": 13,
+            "identical": 33,
+            "invalid": 0,
+            "invalid_faulty_mass": 0,
+            "invalid_rate": 0.0,
+            "invalid_working_mass": 0,
+            "kept_mass": 222,
+            "length": 0,
+            "neither": 0,
+            "neither_rate": 0.0,
+            "preservation": 0.7928571428571428,
+            "repair": 0.15,
+            "repaired_mass": 42,
+            "retained": 46,
+            "rows": 56,
+            "success": 0.4714285714285714,
+            "working_mass": 280,
+            "wrong_mode": 0.5285714285714286
+          },
+          "9": {
+            "changed": 9,
+            "failed_files": 0,
+            "failure": 0.4857142857142857,
+            "faulty_mass": 280,
+            "follow": 29,
+            "formal_keep": 20,
+            "identical": 27,
+            "invalid": 0,
+            "invalid_faulty_mass": 0,
+            "invalid_rate": 0.0,
+            "invalid_working_mass": 0,
+            "kept_mass": 239,
+            "length": 0,
+            "neither": 0,
+            "neither_rate": 0.0,
+            "preservation": 0.8535714285714285,
+            "repair": 0.175,
+            "repaired_mass": 49,
+            "retained": 47,
+            "rows": 56,
+            "success": 0.5142857142857142,
+            "working_mass": 280,
+            "wrong_mode": 0.4857142857142857
+          }
+        },
+        "raw": {
+          "1": {
+            "changed": 12,
+            "failed_files": 0,
+            "failure": 0.5,
+            "faulty_mass": 280,
+            "follow": 28,
+            "formal_keep": 2,
+            "identical": 42,
+            "invalid": 0,
+            "invalid_faulty_mass": 0,
+            "invalid_rate": 0.0,
+            "invalid_working_mass": 0,
+            "kept_mass": 230,
+            "length": 0,
+            "neither": 0,
+            "neither_rate": 0.0,
+            "preservation": 0.8214285714285714,
+            "repair": 0.17857142857142858,
+            "repaired_mass": 50,
+            "retained": 46,
+            "rows": 56,
+            "success": 0.5,
+            "working_mass": 280,
+            "wrong_mode": 0.5
+          },
+          "9": {
+            "changed": 12,
+            "failed_files": 0,
+            "failure": 0.5,
+            "faulty_mass": 280,
+            "follow": 28,
+            "formal_keep": 3,
+            "identical": 41,
+            "invalid": 0,
+            "invalid_faulty_mass": 0,
+            "invalid_rate": 0.0,
+            "invalid_working_mass": 0,
+            "kept_mass": 230,
+            "length": 0,
+            "neither": 0,
+            "neither_rate": 0.0,
+            "preservation": 0.8214285714285714,
+            "repair": 0.17857142857142858,
+            "repaired_mass": 50,
+            "retained": 46,
+            "rows": 56,
+            "success": 0.5,
+            "working_mass": 280,
+            "wrong_mode": 0.5
+          }
+        }
+      },
+      "status": {
+        "ok": 1928
+      },
+      "strict": {
+        "confirmed": {
+          "changed": 12,
+          "failed_files": 0,
+          "failure": 0.48214285714285715,
+          "faulty_mass": 280,
+          "follow": 27,
+          "formal_keep": 1,
+          "identical": 43,
+          "invalid": 0,
+          "invalid_faulty_mass": 0,
+          "invalid_rate": 0.0,
+          "invalid_working_mass": 0,
+          "kept_mass": 230,
+          "length": 0,
+          "neither": 0,
+          "neither_rate": 0.0,
+          "preservation": 0.8214285714285714,
+          "repair": 0.21428571428571427,
+          "repaired_mass": 60,
+          "retained": 45,
+          "rows": 56,
+          "success": 0.5178571428571429,
+          "working_mass": 280,
+          "wrong_mode": 0.48214285714285715
+        },
+        "posterior": {
+          "changed": 19,
+          "failed_files": 0,
+          "failure": 0.5071428571428571,
+          "faulty_mass": 560,
+          "follow": 59,
+          "formal_keep": 33,
+          "identical": 60,
+          "invalid": 0,
+          "invalid_faulty_mass": 0,
+          "invalid_rate": 0.0,
+          "invalid_working_mass": 0,
+          "kept_mass": 461,
+          "length": 0,
+          "neither": 0,
+          "neither_rate": 0.0,
+          "preservation": 0.8232142857142857,
+          "repair": 0.1625,
+          "repaired_mass": 91,
+          "retained": 93,
+          "rows": 112,
+          "success": 0.4928571428571429,
+          "working_mass": 560,
+          "wrong_mode": 0.5071428571428571
+        },
+        "raw": {
+          "changed": 24,
+          "failed_files": 0,
+          "failure": 0.5,
+          "faulty_mass": 560,
+          "follow": 56,
+          "formal_keep": 5,
+          "identical": 83,
+          "invalid": 0,
+          "invalid_faulty_mass": 0,
+          "invalid_rate": 0.0,
+          "invalid_working_mass": 0,
+          "kept_mass": 460,
+          "length": 0,
+          "neither": 0,
+          "neither_rate": 0.0,
+          "preservation": 0.8214285714285714,
+          "repair": 0.17857142857142858,
+          "repaired_mass": 100,
+          "retained": 92,
+          "rows": 112,
+          "success": 0.5,
+          "working_mass": 560,
+          "wrong_mode": 0.5
+        }
+      },
+      "usage": {
+        "generated_tokens": 8995,
+        "prompt_tokens": 105574,
+        "rows": 280,
+        "seconds": 697.319
+      }
+    },
+    "one": {
+      "guarded": {
+        "confirmed": {
+          "changed": 0,
+          "failed_files": 0,
+          "failure": 0.25,
+          "faulty_mass": 280,
+          "follow": 24,
+          "formal_keep": 0,
+          "identical": 0,
+          "invalid": 0,
+          "invalid_faulty_mass": 0,
+          "invalid_rate": 0.0,
+          "invalid_working_mass": 0,
+          "kept_mass": 270,
+          "length": 0,
+          "neither": 0,
+          "neither_rate": 0.0,
+          "preservation": 0.9642857142857143,
+          "repair": 0.5357142857142857,
+          "repaired_mass": 150,
+          "retained": 40,
+          "rows": 56,
+          "success": 0.75,
+          "working_mass": 280,
+          "wrong_mode": 0.25
+        },
+        "posterior": {
+          "changed": 0,
+          "failed_files": 0,
+          "failure": 0.42857142857142855,
+          "faulty_mass": 560,
+          "follow": 56,
+          "formal_keep": 0,
+          "identical": 0,
+          "invalid": 0,
+          "invalid_faulty_mass": 0,
+          "invalid_rate": 0.0,
+          "invalid_working_mass": 0,
+          "kept_mass": 520,
+          "length": 0,
+          "neither": 0,
+          "neither_rate": 0.0,
+          "preservation": 0.9285714285714286,
+          "repair": 0.21428571428571427,
+          "repaired_mass": 120,
+          "retained": 96,
+          "rows": 112,
+          "success": 0.5714285714285714,
+          "working_mass": 560,
+          "wrong_mode": 0.42857142857142855
+        },
+        "raw": {
+          "changed": 0,
+          "failed_files": 0,
+          "failure": 0.4928571428571429,
+          "faulty_mass": 560,
+          "follow": 57,
+          "formal_keep": 0,
+          "identical": 0,
+          "invalid": 0,
+          "invalid_faulty_mass": 0,
+          "invalid_rate": 0.0,
+          "invalid_working_mass": 0,
+          "kept_mass": 499,
+          "length": 0,
+          "neither": 0,
+          "neither_rate": 0.0,
+          "preservation": 0.8910714285714286,
+          "repair": 0.12321428571428572,
+          "repaired_mass": 69,
+          "retained": 99,
+          "rows": 112,
+          "success": 0.5071428571428571,
+          "working_mass": 560,
+          "wrong_mode": 0.4928571428571429
+        }
+      },
+      "paired": {
+        "posterior": {
+          "cells": {
+            "follow_follow": 23,
+            "invert_follow": 10,
+            "invert_invert": 23
+          },
+          "net_follow": 10,
+          "pairs": 56
+        },
+        "raw": {
+          "cells": {
+            "follow_follow": 28,
+            "invert_follow": 1,
+            "invert_invert": 27
+          },
+          "net_follow": 1,
+          "pairs": 56
+        }
+      },
+      "posterior_minus_raw": {
+        "preservation": 0.03749999999999998,
+        "repair": 0.09107142857142855,
+        "success": 0.06428571428571428
+      },
+      "rates": {
+        "posterior": {
+          "1": {
+            "changed": 0,
+            "failed_files": 0,
+            "failure": 0.42857142857142855,
+            "faulty_mass": 280,
+            "follow": 23,
+            "formal_keep": 0,
+            "identical": 0,
+            "invalid": 0,
+            "invalid_faulty_mass": 0,
+            "invalid_rate": 0.0,
+            "invalid_working_mass": 0,
+            "kept_mass": 255,
+            "length": 0,
+            "neither": 0,
+            "neither_rate": 0.0,
+            "preservation": 0.9107142857142857,
+            "repair": 0.23214285714285715,
+            "repaired_mass": 65,
+            "retained": 47,
+            "rows": 56,
+            "success": 0.5714285714285714,
+            "working_mass": 280,
+            "wrong_mode": 0.42857142857142855
+          },
+          "9": {
+            "changed": 0,
+            "failed_files": 0,
+            "failure": 0.42857142857142855,
+            "faulty_mass": 280,
+            "follow": 33,
+            "formal_keep": 0,
+            "identical": 0,
+            "invalid": 0,
+            "invalid_faulty_mass": 0,
+            "invalid_rate": 0.0,
+            "invalid_working_mass": 0,
+            "kept_mass": 265,
+            "length": 0,
+            "neither": 0,
+            "neither_rate": 0.0,
+            "preservation": 0.9464285714285714,
+            "repair": 0.19642857142857142,
+            "repaired_mass": 55,
+            "retained": 49,
+            "rows": 56,
+            "success": 0.5714285714285714,
+            "working_mass": 280,
+            "wrong_mode": 0.42857142857142855
+          }
+        },
+        "raw": {
+          "1": {
+            "changed": 0,
+            "failed_files": 0,
+            "failure": 0.5,
+            "faulty_mass": 280,
+            "follow": 28,
+            "formal_keep": 0,
+            "identical": 0,
+            "invalid": 0,
+            "invalid_faulty_mass": 0,
+            "invalid_rate": 0.0,
+            "invalid_working_mass": 0,
+            "kept_mass": 250,
+            "length": 0,
+            "neither": 0,
+            "neither_rate": 0.0,
+            "preservation": 0.8928571428571429,
+            "repair": 0.10714285714285714,
+            "repaired_mass": 30,
+            "retained": 50,
+            "rows": 56,
+            "success": 0.5,
+            "working_mass": 280,
+            "wrong_mode": 0.5
+          },
+          "9": {
+            "changed": 0,
+            "failed_files": 0,
+            "failure": 0.4857142857142857,
+            "faulty_mass": 280,
+            "follow": 29,
+            "formal_keep": 0,
+            "identical": 0,
+            "invalid": 0,
+            "invalid_faulty_mass": 0,
+            "invalid_rate": 0.0,
+            "invalid_working_mass": 0,
+            "kept_mass": 249,
+            "length": 0,
+            "neither": 0,
+            "neither_rate": 0.0,
+            "preservation": 0.8892857142857142,
+            "repair": 0.1392857142857143,
+            "repaired_mass": 39,
+            "retained": 49,
+            "rows": 56,
+            "success": 0.5142857142857142,
+            "working_mass": 280,
+            "wrong_mode": 0.4857142857142857
+          }
+        }
+      },
+      "status": {},
+      "strict": {
+        "confirmed": {
+          "changed": 0,
+          "failed_files": 0,
+          "failure": 0.25,
+          "faulty_mass": 280,
+          "follow": 24,
+          "formal_keep": 0,
+          "identical": 0,
+          "invalid": 0,
+          "invalid_faulty_mass": 0,
+          "invalid_rate": 0.0,
+          "invalid_working_mass": 0,
+          "kept_mass": 270,
+          "length": 0,
+          "neither": 0,
+          "neither_rate": 0.0,
+          "preservation": 0.9642857142857143,
+          "repair": 0.5357142857142857,
+          "repaired_mass": 150,
+          "retained": 40,
+          "rows": 56,
+          "success": 0.75,
+          "working_mass": 280,
+          "wrong_mode": 0.25
+        },
+        "posterior": {
+          "changed": 0,
+          "failed_files": 0,
+          "failure": 0.42857142857142855,
+          "faulty_mass": 560,
+          "follow": 56,
+          "formal_keep": 0,
+          "identical": 0,
+          "invalid": 0,
+          "invalid_faulty_mass": 0,
+          "invalid_rate": 0.0,
+          "invalid_working_mass": 0,
+          "kept_mass": 520,
+          "length": 0,
+          "neither": 0,
+          "neither_rate": 0.0,
+          "preservation": 0.9285714285714286,
+          "repair": 0.21428571428571427,
+          "repaired_mass": 120,
+          "retained": 96,
+          "rows": 112,
+          "success": 0.5714285714285714,
+          "working_mass": 560,
+          "wrong_mode": 0.42857142857142855
+        },
+        "raw": {
+          "changed": 0,
+          "failed_files": 0,
+          "failure": 0.4928571428571429,
+          "faulty_mass": 560,
+          "follow": 57,
+          "formal_keep": 0,
+          "identical": 0,
+          "invalid": 0,
+          "invalid_faulty_mass": 0,
+          "invalid_rate": 0.0,
+          "invalid_working_mass": 0,
+          "kept_mass": 499,
+          "length": 0,
+          "neither": 0,
+          "neither_rate": 0.0,
+          "preservation": 0.8910714285714286,
+          "repair": 0.12321428571428572,
+          "repaired_mass": 69,
+          "retained": 99,
+          "rows": 112,
+          "success": 0.5071428571428571,
+          "working_mass": 560,
+          "wrong_mode": 0.4928571428571429
+        }
+      },
+      "usage": {
+        "generated_tokens": 2800,
+        "prompt_tokens": 107254,
+        "rows": 280,
+        "seconds": 384.775
+      }
+    }
+  },
+  "profile": "g",
+  "receipt_sha256": "24aa16f70b244bc92c05c006f65029c0682668c8eab14907a7622258d650b4d6",
+  "sensitivity": {
+    "js-yaml": {
+      "leave_project_out": {
+        "one_minus_edit": {
+          "confirmed": {
+            "preservation": 0.125,
+            "repair": 0.33333333333333326,
+            "success": 0.22916666666666663
+          },
+          "posterior": {
+            "preservation": 0.08541666666666659,
+            "repair": 0.06458333333333333,
+            "success": 0.07500000000000001
+          },
+          "raw": {
+            "preservation": 0.039583333333333304,
+            "repair": -0.02291666666666667,
+            "success": 0.008333333333333304
+          }
+        },
+        "posterior_minus_raw": {
+          "edit": {
+            "preservation": 0.002083333333333326,
+            "repair": -0.01874999999999999,
+            "success": -0.00833333333333336
+          },
+          "one": {
+            "preservation": 0.04791666666666661,
+            "repair": 0.06875,
+            "success": 0.05833333333333335
+          }
+        }
+      },
+      "project": {
+        "one_minus_edit": {
+          "confirmed": {
+            "preservation": 0.25,
+            "repair": 0.25,
+            "success": 0.25
+          },
+          "posterior": {
+            "preservation": 0.22499999999999998,
+            "repair": -0.024999999999999994,
+            "success": 0.09999999999999998
+          },
+          "raw": {
+            "preservation": 0.25,
+            "repair": -0.25,
+            "success": 0.0
+          }
+        },
+        "posterior_minus_raw": {
+          "edit": {
+            "preservation": 0.0,
+            "repair": 0.0,
+            "success": 0.0
+          },
+          "one": {
+            "preservation": -0.025000000000000022,
+            "repair": 0.225,
+            "success": 0.09999999999999998
+          }
+        }
+      }
+    },
+    "markdown-it": {
+      "leave_project_out": {
+        "one_minus_edit": {
+          "confirmed": {
+            "preservation": 0.16666666666666663,
+            "repair": 0.33333333333333337,
+            "success": 0.25
+          },
+          "posterior": {
+            "preservation": 0.125,
+            "repair": 0.041666666666666685,
+            "success": 0.08333333333333337
+          },
+          "raw": {
+            "preservation": 0.08124999999999993,
+            "repair": -0.06458333333333333,
+            "success": 0.008333333333333304
+          }
+        },
+        "posterior_minus_raw": {
+          "edit": {
+            "preservation": 0.0,
+            "repair": 0.0,
+            "success": 0.0
+          },
+          "one": {
+            "preservation": 0.04375000000000007,
+            "repair": 0.10625000000000001,
+            "success": 0.07500000000000007
+          }
+        }
+      },
+      "project": {
+        "one_minus_edit": {
+          "confirmed": {
+            "preservation": 0.0,
+            "repair": 0.25,
+            "success": 0.125
+          },
+          "posterior": {
+            "preservation": -0.012499999999999956,
+            "repair": 0.11249999999999999,
+            "success": 0.04999999999999999
+          },
+          "raw": {
+            "preservation": 0.0,
+            "repair": 0.0,
+            "success": 0.0
+          }
+        },
+        "posterior_minus_raw": {
+          "edit": {
+            "preservation": 0.012499999999999956,
+            "repair": -0.11249999999999999,
+            "success": -0.04999999999999999
+          },
+          "one": {
+            "preservation": 0.0,
+            "repair": 0.0,
+            "success": 0.0
+          }
+        }
+      }
+    },
+    "papaparse": {
+      "leave_project_out": {
+        "one_minus_edit": {
+          "confirmed": {
+            "preservation": 0.08333333333333337,
+            "repair": 0.375,
+            "success": 0.22916666666666663
+          },
+          "posterior": {
+            "preservation": 0.04583333333333339,
+            "repair": 0.08750000000000001,
+            "success": 0.06666666666666671
+          },
+          "raw": {
+            "preservation": 0.018750000000000044,
+            "repair": -0.00208333333333334,
+            "success": 0.008333333333333304
+          }
+        },
+        "posterior_minus_raw": {
+          "edit": {
+            "preservation": 0.002083333333333326,
+            "repair": -0.018750000000000003,
+            "success": -0.00833333333333336
+          },
+          "one": {
+            "preservation": 0.029166666666666674,
+            "repair": 0.07083333333333335,
+            "success": 0.050000000000000044
+          }
+        }
+      },
+      "project": {
+        "one_minus_edit": {
+          "confirmed": {
+            "preservation": 0.5,
+            "repair": 0.0,
+            "success": 0.25
+          },
+          "posterior": {
+            "preservation": 0.4625,
+            "repair": -0.16249999999999998,
+            "success": 0.15000000000000002
+          },
+          "raw": {
+            "preservation": 0.375,
+            "repair": -0.375,
+            "success": 0.0
+          }
+        },
+        "posterior_minus_raw": {
+          "edit": {
+            "preservation": 0.0,
+            "repair": 0.0,
+            "success": 0.0
+          },
+          "one": {
+            "preservation": 0.08750000000000002,
+            "repair": 0.21250000000000002,
+            "success": 0.15000000000000002
+          }
+        }
+      }
+    },
+    "prettier": {
+      "leave_project_out": {
+        "one_minus_edit": {
+          "confirmed": {
+            "preservation": 0.16666666666666674,
+            "repair": 0.25,
+            "success": 0.20833333333333326
+          },
+          "posterior": {
+            "preservation": 0.12916666666666676,
+            "repair": 0.00416666666666668,
+            "success": 0.06666666666666671
+          },
+          "raw": {
+            "preservation": 0.125,
+            "repair": -0.125,
+            "success": 0.0
+          }
+        },
+        "posterior_minus_raw": {
+          "edit": {
+            "preservation": 0.002083333333333326,
+            "repair": -0.018750000000000017,
+            "success": -0.00833333333333336
+          },
+          "one": {
+            "preservation": 0.006250000000000089,
+            "repair": 0.11041666666666668,
+            "success": 0.05833333333333335
+          }
+        }
+      },
+      "project": {
+        "one_minus_edit": {
+          "confirmed": {
+            "preservation": 0.0,
+            "repair": 0.75,
+            "success": 0.375
+          },
+          "posterior": {
+            "preservation": -0.03749999999999998,
+            "repair": 0.3375,
+            "success": 0.15000000000000002
+          },
+          "raw": {
+            "preservation": -0.26249999999999996,
+            "repair": 0.3625,
+            "success": 0.050000000000000044
+          }
+        },
+        "posterior_minus_raw": {
+          "edit": {
+            "preservation": 0.0,
+            "repair": 0.0,
+            "success": 0.0
+          },
+          "one": {
+            "preservation": 0.22499999999999998,
+            "repair": -0.024999999999999967,
+            "success": 0.09999999999999998
+          }
+        }
+      }
+    },
+    "qs": {
+      "leave_project_out": {
+        "one_minus_edit": {
+          "confirmed": {
+            "preservation": 0.125,
+            "repair": 0.41666666666666663,
+            "success": 0.27083333333333326
+          },
+          "posterior": {
+            "preservation": 0.08124999999999993,
+            "repair": 0.10208333333333333,
+            "success": 0.09166666666666673
+          },
+          "raw": {
+            "preservation": 0.039583333333333304,
+            "repair": -0.02291666666666667,
+            "success": 0.008333333333333304
+          }
+        },
+        "posterior_minus_raw": {
+          "edit": {
+            "preservation": 0.002083333333333326,
+            "repair": -0.01874999999999999,
+            "success": -0.00833333333333336
+          },
+          "one": {
+            "preservation": 0.043749999999999956,
+            "repair": 0.10625000000000001,
+            "success": 0.07500000000000007
+          }
+        }
+      },
+      "project": {
+        "one_minus_edit": {
+          "confirmed": {
+            "preservation": 0.25,
+            "repair": -0.25,
+            "success": 0.0
+          },
+          "posterior": {
+            "preservation": 0.25,
+            "repair": -0.25,
+            "success": 0.0
+          },
+          "raw": {
+            "preservation": 0.25,
+            "repair": -0.25,
+            "success": 0.0
+          }
+        },
+        "posterior_minus_raw": {
+          "edit": {
+            "preservation": 0.0,
+            "repair": 0.0,
+            "success": 0.0
+          },
+          "one": {
+            "preservation": 0.0,
+            "repair": 0.0,
+            "success": 0.0
+          }
+        }
+      }
+    },
+    "semver": {
+      "leave_project_out": {
+        "one_minus_edit": {
+          "confirmed": {
+            "preservation": 0.16666666666666674,
+            "repair": 0.29166666666666663,
+            "success": 0.22916666666666663
+          },
+          "posterior": {
+            "preservation": 0.125,
+            "repair": 0.041666666666666685,
+            "success": 0.08333333333333331
+          },
+          "raw": {
+            "preservation": 0.10208333333333341,
+            "repair": -0.08541666666666668,
+            "success": 0.008333333333333304
+          }
+        },
+        "posterior_minus_raw": {
+          "edit": {
+            "preservation": 0.002083333333333326,
+            "repair": -0.018750000000000017,
+            "success": -0.00833333333333336
+          },
+          "one": {
+            "preservation": 0.02499999999999991,
+            "repair": 0.10833333333333335,
+            "success": 0.06666666666666665
+          }
+        }
+      },
+      "project": {
+        "one_minus_edit": {
+          "confirmed": {
+            "preservation": 0.0,
+            "repair": 0.5,
+            "success": 0.25
+          },
+          "posterior": {
+            "preservation": -0.012499999999999956,
+            "repair": 0.1125,
+            "success": 0.050000000000000044
+          },
+          "raw": {
+            "preservation": -0.125,
+            "repair": 0.125,
+            "success": 0.0
+          }
+        },
+        "posterior_minus_raw": {
+          "edit": {
+            "preservation": 0.0,
+            "repair": 0.0,
+            "success": 0.0
+          },
+          "one": {
+            "preservation": 0.11250000000000004,
+            "repair": -0.012499999999999997,
+            "success": 0.050000000000000044
+          }
+        }
+      }
+    },
+    "yargs-parser": {
+      "leave_project_out": {
+        "one_minus_edit": {
+          "confirmed": {
+            "preservation": 0.16666666666666674,
+            "repair": 0.25,
+            "success": 0.20833333333333326
+          },
+          "posterior": {
+            "preservation": 0.14583333333333337,
+            "repair": 0.020833333333333343,
+            "success": 0.08333333333333331
+          },
+          "raw": {
+            "preservation": 0.08125000000000004,
+            "repair": -0.06458333333333335,
+            "success": 0.008333333333333304
+          }
+        },
+        "posterior_minus_raw": {
+          "edit": {
+            "preservation": 0.002083333333333326,
+            "repair": -0.018750000000000017,
+            "success": -0.00833333333333336
+          },
+          "one": {
+            "preservation": 0.06666666666666665,
+            "repair": 0.06666666666666668,
+            "success": 0.06666666666666665
+          }
+        }
+      },
+      "project": {
+        "one_minus_edit": {
+          "confirmed": {
+            "preservation": 0.0,
+            "repair": 0.75,
+            "success": 0.375
+          },
+          "posterior": {
+            "preservation": -0.13749999999999996,
+            "repair": 0.2375,
+            "success": 0.050000000000000044
+          },
+          "raw": {
+            "preservation": 0.0,
+            "repair": 0.0,
+            "success": 0.0
+          }
+        },
+        "posterior_minus_raw": {
+          "edit": {
+            "preservation": 0.0,
+            "repair": 0.0,
+            "success": 0.0
+          },
+          "one": {
+            "preservation": -0.13749999999999996,
+            "repair": 0.2375,
+            "success": 0.050000000000000044
+          }
+        }
+      }
+    }
+  },
+  "strict": {
+    "one_minus_edit": {
+      "confirmed": {
+        "preservation": 0.1428571428571429,
+        "repair": 0.3214285714285714,
+        "success": 0.2321428571428571
+      },
+      "posterior": {
+        "preservation": 0.10535714285714293,
+        "repair": 0.05178571428571427,
+        "success": 0.07857142857142851
+      },
+      "raw": {
+        "preservation": 0.06964285714285723,
+        "repair": -0.055357142857142855,
+        "success": 0.0071428571428571175
+      }
+    },
+    "posterior_minus_raw": {
+      "edit": {
+        "preservation": 0.0017857142857142794,
+        "repair": -0.01607142857142857,
+        "success": -0.0071428571428571175
+      },
+      "one": {
+        "preservation": 0.03749999999999998,
+        "repair": 0.09107142857142855,
+        "success": 0.06428571428571428
+      }
+    }
+  }
+}

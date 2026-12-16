@@ -1,0 +1,165 @@
+{
+  "holdout_sha256": "5f83b8f77b807833190588292fea90c6ce647b0e82eafa6d13429fbe0143218b",
+  "projects": {
+    "M01": {
+      "repo": "django/django",
+      "versions": [
+        {
+          "tag": "3.1",
+          "revision": "ec5bc3a991bf6f2b9afe9b1b4068e4a1e62001c2",
+          "audit": {
+            "lines": [
+              394,
+              406
+            ],
+            "module_sha256": "d12459a6f55313d2898dfa03933f7ea3debabda6501421dab376696b59406ac5",
+            "test_sha256": "9d26cf1b583c63dfeb799e68a264c07dba43450f0a350b3f67d9e82fef74b752",
+            "paths": 1782,
+            "files_sha256": "14436c1b9f5dfecd8c73ad0a9597ed3dd0a6bc356d56c3815e7e5378a09692da",
+            "doctest_expressions": 0,
+            "overlaps": 0
+          }
+        },
+        {
+          "tag": "3.2",
+          "revision": "b6475d7d7940f3ce575e0b0f2d83e517f899b4cf",
+          "audit": {
+            "lines": [
+              394,
+              407
+            ],
+            "module_sha256": "db0312b9ac794909a88ec8e890af4f1b586a2a84a68cea4c537ef1da5c9171e1",
+            "test_sha256": "0c7fba4955b9b3acc5b9219e26ae3e8cded1d1f8cf9d3a4f851120987d058fe3",
+            "paths": 1833,
+            "files_sha256": "f4c3627167bd9b20eafd7cf60dbf97d42d24693256f412488dfd24603ceaec28",
+            "doctest_expressions": 0,
+            "overlaps": 0
+          }
+        }
+      ],
+      "path": "django/utils/text.py",
+      "entry": "slugify",
+      "test": "tests/utils_tests/test_text.py"
+    },
+    "M02": {
+      "repo": "pypa/packaging",
+      "versions": [
+        {
+          "tag": "23.0",
+          "revision": "e3f218269c0f2fd2aff228b310d7f474a3ffd487",
+          "audit": {
+            "lines": [
+              122,
+              123
+            ],
+            "module_sha256": "7ce2a76557e2537a1cf423d2ce3254b0c9395537e039fa4d856a1b507d2c0258",
+            "test_sha256": "e0b008472192639967846c6285d9f4430bd389b73156740203bedf52928cc598",
+            "paths": 12,
+            "files_sha256": "e29d94b632736ba8e9a44bfb87ce9936569d9fc8c24f81c9b52a6c18afbaaf54",
+            "doctest_expressions": 0,
+            "overlaps": 0
+          }
+        },
+        {
+          "tag": "23.1",
+          "revision": "d563917280d65a6ce2e622bd3d07438e1ee259f3",
+          "audit": {
+            "lines": [
+              122,
+              123
+            ],
+            "module_sha256": "ff580b5fc8754a0a6301d6023fd5ea537ef34635ed539665886cb720cf967123",
+            "test_sha256": "1cae17f9cd58c10f770f8ca41392a5b3dd3d3ebf280b2790859553896b551454",
+            "paths": 13,
+            "files_sha256": "604c3034cab84084a4a007a3dc6ddf15b1d02f441721e457635181615fa82ef9",
+            "doctest_expressions": 0,
+            "overlaps": 0
+          }
+        }
+      ],
+      "path": "src/packaging/tags.py",
+      "entry": "_normalize_string",
+      "test": "tests/test_tags.py"
+    },
+    "M03": {
+      "repo": "Textualize/rich",
+      "versions": [
+        {
+          "tag": "v4.0.0",
+          "revision": "e7849495bba31d9320e17c23f24d50f6e3447486",
+          "audit": {
+            "lines": [
+              35,
+              44
+            ],
+            "module_sha256": "b3a34a5bb72a6a7aab82594b180c99a74ccb88d1e3726e845ae0bafcfdfc25bc",
+            "test_sha256": "9928e32d947ccfd39d8f9d2cfb131eeee425dddaf7fc446ecf858dc6315b3ee6",
+            "paths": 46,
+            "files_sha256": "705ab1187acf1c6086d42f7f53152ccffbb77b75a31cb146bf1956e302aa5a55",
+            "doctest_expressions": 0,
+            "overlaps": 0
+          }
+        },
+        {
+          "tag": "v5.0.0",
+          "revision": "1ffbd443774cbc4bf9ddd968aef7c03322f33cf0",
+          "audit": {
+            "lines": [
+              41,
+              50
+            ],
+            "module_sha256": "7faaf7f2a4b293aaed42b1e083f454dad99bfecbc734de510d0f7ae374cfa600",
+            "test_sha256": "44a7e185d6efd750a0a1b87f84eabbc7d1912c99635d504bbc433ea607e0fbb9",
+            "paths": 45,
+            "files_sha256": "a0a9689d0eddd9949bada72d163722bcb56fbc72616d9b8c7834225c244aa63a",
+            "doctest_expressions": 0,
+            "overlaps": 0
+          }
+        }
+      ],
+      "path": "rich/markup.py",
+      "entry": "escape",
+      "test": "tests/test_markup.py"
+    },
+    "M04": {
+      "repo": "astanin/python-tabulate",
+      "versions": [
+        {
+          "tag": "v0.8.8",
+          "revision": "3b3ff4c9c68af2ca10c80d4c972b05252ab6aad4",
+          "audit": {
+            "lines": [
+              601,
+              628
+            ],
+            "module_sha256": "41c2c64a3084a6c5668583958470ea655ee256ac0671d1cdaf29e887e431882d",
+            "test_sha256": "5b11e0fe0244876583424527786b9479b980c3e9d07427b3fa2ae974e26c4e39",
+            "paths": 8,
+            "files_sha256": "d936af4ec5c49b5277e7ffe1f293a16ee94a2803e2ef8692a2e42415d0f54e41",
+            "doctest_expressions": 7,
+            "overlaps": 0
+          }
+        },
+        {
+          "tag": "v0.8.9",
+          "revision": "ee9daa24d46896d565d3d1262fb59627a0610d0b",
+          "audit": {
+            "lines": [
+              601,
+              620
+            ],
+            "module_sha256": "70b377d82458a991c0d4a8fd456f3c0acfa91fded13d4d7f566f96710d66ea67",
+            "test_sha256": "5b11e0fe0244876583424527786b9479b980c3e9d07427b3fa2ae974e26c4e39",
+            "paths": 8,
+            "files_sha256": "d09ae5b4d7f57e7df8b97e95e446a8198300f5defac950bf2c467b7574456470",
+            "doctest_expressions": 5,
+            "overlaps": 0
+          }
+        }
+      ],
+      "path": "tabulate.py",
+      "entry": "_isnumber",
+      "test": "test/test_api.py"
+    }
+  }
+}

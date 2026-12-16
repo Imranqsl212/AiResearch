@@ -1,0 +1,65 @@
+# When Should a Model Put the Bug Back?
+
+: Choosing and Editing Code from Execution Logs
+
+Abstract. A truthful execution log can favor the wrong requirement. Does showing how the program was selected help a coding assistant preserve working code and repair faults? In a ten-project Python pilot, Qwen3 and Granite repaired none of 40 starts each even under explicit change orders. Revealing the history improved neither preservation nor repair. The entire preservation difference came from rejected edits on one project. The failed control limits what repair scores can tell us about interpreting logs. Opposite orders elicited identical replies in 36 and 40 of 40 pairs, respectively. A perfect implementer given only the reply and fixed context could satisfy at most 44 and 40 of 80 orders. Asking for a mode separately and applying a tool satisfied 50 and 45. All gains came from constructed defaults. On JavaScript adapters the editors repaired 13 and six of 28 starts. In 3,072 historical choices, large shifts survived display matching but a three-position rule also sufficed. Against a coin with equal expected demand for changes, asking paid on every project with perfect execution and on none with delivered files. Always asking gave the same reversal. The tool and cost comparisons are exploratory.
+
+## The maintainer's decision
+
+An upgrade of Pydantic changed how a field was named. Under version 2.8.0, ~SomethingV2~ became ~something_v_2~. A caller wanted ~something_v2~ back. The project restored that behavior in 2.8.1 @c(aliasissue,aliasrelease). Now imagine that a support ticket contains only a transcript showing ~something_v_2~. Should a coding assistant put the apparent bug back?
+
+The sorter in @f(decision) returns one copy of 8. A requirements owner might specify that result for an index of unique keys. A build service might simply report what one of two programs printed. The output favors the index if the service usually runs the requested program, or a sorted list retaining both copies if it usually runs the alternative.
+
+Swapping two execution letters preserves the input, installation, display and counts of A and B. Yet the probability of needing the index rises from 40% to 60%, reversing the minimum-error choice between ready programs. A risky edit or cheap clarification can change that choice.
+
+!figure decision
+
+We ask three questions. How much does the history change choices once the display stays fixed? Which shortcuts could reproduce that pattern? When the change must work, how much do the history and a timely answer from the client help?
+
+## What a run tells us
+
+A requirement specifies the behavior sought on a domain. A truthful observation records the value one program returned on one input. Selection is the process that determined which program ran. Authority is the right to fix the requirement. A source can be perfectly accurate about a run, weakly informative about the requirement and powerless to change it.
+
+### From a display to a request
+
+Let $T$ be the requested mode, $S$ the installed mode and $Z$ the producer of the displayed result. We use inputs whose outputs distinguish modes A and B. Write $p$ for the probability of requesting A given the installation and all prior information. A symmetric runner executes the requested mode with probability $q$ for either request and the other mode otherwise. After a display from A, the two possible joint masses give
+
+!equation posterior
+
+For a B display exchange the labels. A zero denominator means the display is impossible. If the two outputs coincide, the display alone cannot identify the producer. For an independent installation and equal prior odds, the posterior probability on the producer is $q$. A second runner contributes no information if its history is independent of today's draw and requirement.
+
+Each card in our experiment either honors both requests or flips both. A single observation per card determines the rate for a fresh uniform draw. Allow a card to execute one mode regardless of the request and that argument fails. Even if A and B are equally common in new displays, the same log can support opposite decisions. The supplement gives sharp bounds and shows which cards to test on the other request.
+
+Ten past executions from an unknown process give a different likelihood. Nine matches in ten independent trials under a uniform prior on the rate predict $10/12$ for the next match. A symmetric Beta(5,5) prior gives $14/20$. With $p=1/4$ and a display from A, those rates imply posteriors of $5/8$ and $7/16$ on A. The preferred mode changes. A reset to chance should enter the predictive rate before conditioning on the display. The supplement considers informative starts and incomplete histories.
+
+### From a request to an action
+
+Let $w$ be the posterior probability that $S$ works. Missing a defect costs $M$. Damaging a working installation costs $G$. Keeping risks $(1-w)M$ and switching to a verified alternative risks $wG$. If $S=Z=A$, $p=0.2$ and $q=0.6$, then $w=3/11$. At unit costs, switch even though the runner usually executes the request. Tripling $G$ changes the switch risk to $9/11$, above the keep risk of $8/11$.
+
+For an edit costing $k$, let $u$ and $d$ be its respective chances of delivering the installed behavior or the alternative. A broken delivery may satisfy neither. Assume the edit receives no further signal of the hidden request. Count rejection in $u$ if it leaves the installation in place. The gain from attempting the edit is
+
+!equation edit
+
+At $w=0.4$ and unit losses a ready switch has gain 0.2. If an attempted switch implements the alternative half the time and otherwise breaks both behaviors, its gain is negative 0.1 even before any editing cost. If those same failures are detectable before application and reliably retain the installation, the gain rises to 0.1.
+
+A question costing $c$ receives a timely answer with probability $a$. Denote the conditional risks after silence and after a reply by $R_{\rm silent}$ and $R_{\rm reply}$. Then
+
+!equation query
+
+If silence leaves the best direct risk $R$ unchanged and a perfect reply guarantees correct deployment, ask if $c<aR$. With a fixed fallback to KEEP, use the keep risk on silence even when a switch would have been cheaper. An authoritative answer can settle what to implement while leaving execution risk intact.
+
+## What previous comparisons resolve
+
+Test oracles determine whether observed behavior is acceptable @c(weyuker82,barr15). Distinguishing inputs separate programs @c(jha10,yuviler2026expairt). Pragmatic synthesis ranks consistent programs using how examples were selected @c(pu20,pu2024rankings). Here the only consistent program may be the less likely requirement.
+
+Track records can shift choices between conflicting reports @c(zhang2026epistemic). Counts can ease frequency estimation @c(pournemat2026uncertainty), yet a supplied posterior can hurt @c(chu2026calibrated). Order matters for demonstrations @c(xiang2024order) and candidate methods in fault localization @c(rafi2026order). We rearrange the same evidence without changing its value.
+
+CTF-Code varies required outputs @c(luo2025details). On constructed coding tasks, accurate context hurt in all twelve augmentation contrasts of a randomized replication @c(bilous2026context). We ask how much of the requirement a second service can recover from the proposed code without the order.
+
+NoFunEval pairs classification with editing. Classification requires both orders correct and can score lower @c(singhal2024nofuneval). Kim separates revision decisions from outcomes. One intervention repaired 695 of 4,163 resolved failures and regressed 172 of 5,620 passes @c(kim2026inducing). Repairs and regressions can rise together @c(kim2026regression). Even admitting more working candidates may leave the returned outcome unchanged @c(usami2026admission).
+
+Gao et al. found damage on 34 of 135 correct starts with stale traces versus four with current traces at 14B. A separate 7B policy reduced harm from 13 to zero per 135 but repairs fell from 100 to 93 @c(gao2026looping). Even in FixedBench's best-informed condition, 12 of 599 modified patches failed reference tests @c(gloaguen2026fixedbench). Adjudication matters too. In Farrag's preprint, example evidence shifted false rejection by −1.5 points on 2,536 audited pairs and −0.4 on 2,062 adjudicated pairs (95% interval −1.4 to +0.5). Some reclassified programs lacked paired responses @c(farrag2026replication).
+
+Clarification has a decision-theoretic treatment @c(dong26). Coding studies test programs after clarification @c(fang26clarify), vary how questions describe drafts @c(haque2026one) and train under interaction budgets @c(rajput2026pareto). ClarifySDK discounts test success by turns and scores question quality @c(richter2026clarifysdk). We hold the question fixed and vary whether an exact answer leads to working code.
+
+We identify historical comparisons with fixed displays (@t(pairings)), bound rules that read four positions (@t(access)) and test new histories (@t(observed)). We track the same requirements through selection and delivery (@t(delivered)). Opposite orders let us bound what an implementer can recover from replies (@f(handoff)). At equal expected order rates, we measure the value of clarification through repairs gained and regressions avoided (@t(fees)).

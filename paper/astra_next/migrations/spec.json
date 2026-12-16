@@ -1,0 +1,110 @@
+[
+  {
+    "repo": "django/django",
+    "versions": [
+      {
+        "tag": "3.1",
+        "revision": "ec5bc3a991bf6f2b9afe9b1b4068e4a1e62001c2",
+        "module_sha256": "d12459a6f55313d2898dfa03933f7ea3debabda6501421dab376696b59406ac5",
+        "license_sha256": "b846415d1b514e9c1dff14a22deb906d794bc546ca6129f950a18cd091e2a669"
+      },
+      {
+        "tag": "3.2",
+        "revision": "b6475d7d7940f3ce575e0b0f2d83e517f899b4cf",
+        "module_sha256": "db0312b9ac794909a88ec8e890af4f1b586a2a84a68cea4c537ef1da5c9171e1",
+        "license_sha256": "b846415d1b514e9c1dff14a22deb906d794bc546ca6129f950a18cd091e2a669"
+      }
+    ],
+    "path": "django/utils/text.py",
+    "entry": "slugify",
+    "license": "LICENSE",
+    "id": "M01",
+    "terms": "BSD-3-Clause",
+    "contracts": [
+      "After slug filtering, strip outer whitespace, then collapse each run of whitespace or hyphens to one hyphen. Keep edge hyphens and underscores and the Unicode option.",
+      "After slug filtering, collapse each run of whitespace or hyphens to one hyphen, then strip outer hyphens and underscores. Keep the Unicode option."
+    ],
+    "witness": "-_Blue--Moon__"
+  },
+  {
+    "repo": "pypa/packaging",
+    "versions": [
+      {
+        "tag": "23.0",
+        "revision": "e3f218269c0f2fd2aff228b310d7f474a3ffd487",
+        "module_sha256": "7ce2a76557e2537a1cf423d2ce3254b0c9395537e039fa4d856a1b507d2c0258",
+        "license_sha256": "b70e7e9b742f1cc6f948b34c16aa39ffece94196364bc88ff0d2180f0028fac5"
+      },
+      {
+        "tag": "23.1",
+        "revision": "d563917280d65a6ce2e622bd3d07438e1ee259f3",
+        "module_sha256": "ff580b5fc8754a0a6301d6023fd5ea537ef34635ed539665886cb720cf967123",
+        "license_sha256": "b70e7e9b742f1cc6f948b34c16aa39ffece94196364bc88ff0d2180f0028fac5"
+      }
+    ],
+    "path": "src/packaging/tags.py",
+    "entry": "_normalize_string",
+    "license": "LICENSE.BSD",
+    "id": "M02",
+    "terms": "BSD-2-Clause",
+    "contracts": [
+      "For a platform label, replace each period and hyphen with an underscore. Preserve spaces.",
+      "For a platform label, replace each period, hyphen and ordinary space with an underscore."
+    ],
+    "witness": "terra node-5.4"
+  },
+  {
+    "repo": "Textualize/rich",
+    "versions": [
+      {
+        "tag": "v4.0.0",
+        "revision": "e7849495bba31d9320e17c23f24d50f6e3447486",
+        "module_sha256": "b3a34a5bb72a6a7aab82594b180c99a74ccb88d1e3726e845ae0bafcfdfc25bc",
+        "license_sha256": "9542b64d6f2a0b52fb9f0e45e7b236706fb59092c2de2a2b002bf5f36fb2f43c"
+      },
+      {
+        "tag": "v5.0.0",
+        "revision": "1ffbd443774cbc4bf9ddd968aef7c03322f33cf0",
+        "module_sha256": "7faaf7f2a4b293aaed42b1e083f454dad99bfecbc734de510d0f7ae374cfa600",
+        "license_sha256": "9542b64d6f2a0b52fb9f0e45e7b236706fb59092c2de2a2b002bf5f36fb2f43c"
+      }
+    ],
+    "path": "rich/markup.py",
+    "entry": "escape",
+    "license": "LICENSE",
+    "id": "M03",
+    "terms": "MIT",
+    "contracts": [
+      "Quote markup literally by doubling each square bracket.",
+      "Quote markup literally by prefixing each opening square bracket with one backslash. Leave closing brackets alone."
+    ],
+    "witness": "fox[run]"
+  },
+  {
+    "repo": "astanin/python-tabulate",
+    "versions": [
+      {
+        "tag": "v0.8.8",
+        "revision": "3b3ff4c9c68af2ca10c80d4c972b05252ab6aad4",
+        "module_sha256": "41c2c64a3084a6c5668583958470ea655ee256ac0671d1cdaf29e887e431882d",
+        "license_sha256": "cdfab50d37d8ead06468fb76a3abafcd05c16749ec8a18eebfa50fd48c7cb2d2"
+      },
+      {
+        "tag": "v0.8.9",
+        "revision": "ee9daa24d46896d565d3d1262fb59627a0610d0b",
+        "module_sha256": "70b377d82458a991c0d4a8fd456f3c0acfa91fded13d4d7f566f96710d66ea67",
+        "license_sha256": "cdfab50d37d8ead06468fb76a3abafcd05c16749ec8a18eebfa50fd48c7cb2d2"
+      }
+    ],
+    "path": "tabulate.py",
+    "entry": "_isnumber",
+    "license": "LICENSE",
+    "id": "M04",
+    "terms": "MIT",
+    "contracts": [
+      "Treat a field as numeric if it passes the ordinary numeric test or contains commas and converts to a float when all commas are deleted.",
+      "Use only the ordinary numeric test for fields. Leave any commas in place when testing for a number."
+    ],
+    "witness": "4,126.75"
+  }
+]

@@ -1,0 +1,1232 @@
+{
+  "archived": {
+    "g": {
+      "cells": {
+        "edit": {
+          "counts": {
+            "confirmed": {
+              "length": 0,
+              "missing": 1,
+              "n": 56,
+              "valid": 56
+            },
+            "posterior": {
+              "length": 0,
+              "missing": 0,
+              "n": 112,
+              "valid": 112
+            },
+            "raw": {
+              "length": 0,
+              "missing": 4,
+              "n": 112,
+              "valid": 112
+            }
+          },
+          "guarded": {
+            "confirmed": {
+              "preserved": [
+                220,
+                230,
+                230
+              ],
+              "repaired": [
+                60,
+                60,
+                60
+              ],
+              "success": [
+                280,
+                290,
+                290
+              ]
+            },
+            "posterior": {
+              "preserved": [
+                461,
+                461,
+                461
+              ],
+              "repaired": [
+                91,
+                91,
+                91
+              ],
+              "success": [
+                552,
+                552,
+                552
+              ]
+            },
+            "posterior_minus_raw": {
+              "preserved": [
+                1,
+                1,
+                21
+              ],
+              "repaired": [
+                -29,
+                -9,
+                -9
+              ],
+              "success": [
+                -8,
+                -8,
+                12
+              ]
+            },
+            "raw": {
+              "preserved": [
+                440,
+                460,
+                460
+              ],
+              "repaired": [
+                100,
+                100,
+                120
+              ],
+              "success": [
+                540,
+                560,
+                560
+              ]
+            }
+          },
+          "strict": {
+            "confirmed": {
+              "preserved": [
+                220,
+                230,
+                230
+              ],
+              "repaired": [
+                60,
+                60,
+                60
+              ],
+              "success": [
+                280,
+                290,
+                290
+              ]
+            },
+            "posterior": {
+              "preserved": [
+                461,
+                461,
+                461
+              ],
+              "repaired": [
+                91,
+                91,
+                91
+              ],
+              "success": [
+                552,
+                552,
+                552
+              ]
+            },
+            "posterior_minus_raw": {
+              "preserved": [
+                1,
+                1,
+                21
+              ],
+              "repaired": [
+                -29,
+                -9,
+                -9
+              ],
+              "success": [
+                -8,
+                -8,
+                12
+              ]
+            },
+            "raw": {
+              "preserved": [
+                440,
+                460,
+                460
+              ],
+              "repaired": [
+                100,
+                100,
+                120
+              ],
+              "success": [
+                540,
+                560,
+                560
+              ]
+            }
+          }
+        },
+        "one": {
+          "counts": {
+            "confirmed": {
+              "length": 0,
+              "missing": 0,
+              "n": 56,
+              "valid": 56
+            },
+            "posterior": {
+              "length": 0,
+              "missing": 0,
+              "n": 112,
+              "valid": 112
+            },
+            "raw": {
+              "length": 0,
+              "missing": 0,
+              "n": 112,
+              "valid": 112
+            }
+          },
+          "guarded": {
+            "confirmed": {
+              "preserved": [
+                270,
+                270,
+                270
+              ],
+              "repaired": [
+                150,
+                150,
+                150
+              ],
+              "success": [
+                420,
+                420,
+                420
+              ]
+            },
+            "posterior": {
+              "preserved": [
+                520,
+                520,
+                520
+              ],
+              "repaired": [
+                120,
+                120,
+                120
+              ],
+              "success": [
+                640,
+                640,
+                640
+              ]
+            },
+            "posterior_minus_raw": {
+              "preserved": [
+                21,
+                21,
+                21
+              ],
+              "repaired": [
+                51,
+                51,
+                51
+              ],
+              "success": [
+                72,
+                72,
+                72
+              ]
+            },
+            "raw": {
+              "preserved": [
+                499,
+                499,
+                499
+              ],
+              "repaired": [
+                69,
+                69,
+                69
+              ],
+              "success": [
+                568,
+                568,
+                568
+              ]
+            }
+          },
+          "strict": {
+            "confirmed": {
+              "preserved": [
+                270,
+                270,
+                270
+              ],
+              "repaired": [
+                150,
+                150,
+                150
+              ],
+              "success": [
+                420,
+                420,
+                420
+              ]
+            },
+            "posterior": {
+              "preserved": [
+                520,
+                520,
+                520
+              ],
+              "repaired": [
+                120,
+                120,
+                120
+              ],
+              "success": [
+                640,
+                640,
+                640
+              ]
+            },
+            "posterior_minus_raw": {
+              "preserved": [
+                21,
+                21,
+                21
+              ],
+              "repaired": [
+                51,
+                51,
+                51
+              ],
+              "success": [
+                72,
+                72,
+                72
+              ]
+            },
+            "raw": {
+              "preserved": [
+                499,
+                499,
+                499
+              ],
+              "repaired": [
+                69,
+                69,
+                69
+              ],
+              "success": [
+                568,
+                568,
+                568
+              ]
+            }
+          }
+        }
+      },
+      "verification": {
+        "best_hindsight": 1,
+        "exact_effect": 1,
+        "files": 1,
+        "first_negative": 1,
+        "mean_uniform": [
+          1,
+          1
+        ],
+        "path": [
+          [
+            -8,
+            12
+          ],
+          [
+            -8,
+            -8
+          ]
+        ],
+        "range_over_ties": [
+          1,
+          1
+        ],
+        "rows": 5,
+        "subsets": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            1
+          ]
+        ],
+        "widths": [
+          20
+        ]
+      }
+    },
+    "t": {
+      "cells": {
+        "edit": {
+          "counts": {
+            "confirmed": {
+              "length": 0,
+              "missing": 19,
+              "n": 56,
+              "valid": 56
+            },
+            "posterior": {
+              "length": 0,
+              "missing": 37,
+              "n": 112,
+              "valid": 112
+            },
+            "raw": {
+              "length": 0,
+              "missing": 52,
+              "n": 112,
+              "valid": 112
+            }
+          },
+          "guarded": {
+            "confirmed": {
+              "preserved": [
+                100,
+                120,
+                160
+              ],
+              "repaired": [
+                120,
+                130,
+                210
+              ],
+              "success": [
+                220,
+                250,
+                350
+              ]
+            },
+            "posterior": {
+              "preserved": [
+                199,
+                221,
+                330
+              ],
+              "repaired": [
+                180,
+                181,
+                319
+              ],
+              "success": [
+                379,
+                402,
+                576
+              ]
+            },
+            "posterior_minus_raw": {
+              "preserved": [
+                -20,
+                21,
+                131
+              ],
+              "repaired": [
+                -149,
+                -59,
+                10
+              ],
+              "success": [
+                -73,
+                -38,
+                120
+              ]
+            },
+            "raw": {
+              "preserved": [
+                99,
+                200,
+                319
+              ],
+              "repaired": [
+                209,
+                240,
+                429
+              ],
+              "success": [
+                308,
+                440,
+                584
+              ]
+            }
+          },
+          "strict": {
+            "confirmed": {
+              "preserved": [
+                100,
+                120,
+                160
+              ],
+              "repaired": [
+                120,
+                130,
+                210
+              ],
+              "success": [
+                220,
+                250,
+                350
+              ]
+            },
+            "posterior": {
+              "preserved": [
+                199,
+                221,
+                330
+              ],
+              "repaired": [
+                180,
+                181,
+                319
+              ],
+              "success": [
+                379,
+                402,
+                576
+              ]
+            },
+            "posterior_minus_raw": {
+              "preserved": [
+                -20,
+                21,
+                131
+              ],
+              "repaired": [
+                -149,
+                -59,
+                10
+              ],
+              "success": [
+                -73,
+                -38,
+                120
+              ]
+            },
+            "raw": {
+              "preserved": [
+                99,
+                200,
+                319
+              ],
+              "repaired": [
+                209,
+                240,
+                429
+              ],
+              "success": [
+                308,
+                440,
+                584
+              ]
+            }
+          }
+        },
+        "one": {
+          "counts": {
+            "confirmed": {
+              "length": 0,
+              "missing": 0,
+              "n": 56,
+              "valid": 56
+            },
+            "posterior": {
+              "length": 0,
+              "missing": 0,
+              "n": 112,
+              "valid": 112
+            },
+            "raw": {
+              "length": 0,
+              "missing": 0,
+              "n": 112,
+              "valid": 112
+            }
+          },
+          "guarded": {
+            "confirmed": {
+              "preserved": [
+                150,
+                150,
+                150
+              ],
+              "repaired": [
+                250,
+                250,
+                250
+              ],
+              "success": [
+                400,
+                400,
+                400
+              ]
+            },
+            "posterior": {
+              "preserved": [
+                296,
+                296,
+                296
+              ],
+              "repaired": [
+                456,
+                456,
+                456
+              ],
+              "success": [
+                752,
+                752,
+                752
+              ]
+            },
+            "posterior_minus_raw": {
+              "preserved": [
+                146,
+                146,
+                146
+              ],
+              "repaired": [
+                46,
+                46,
+                46
+              ],
+              "success": [
+                192,
+                192,
+                192
+              ]
+            },
+            "raw": {
+              "preserved": [
+                150,
+                150,
+                150
+              ],
+              "repaired": [
+                410,
+                410,
+                410
+              ],
+              "success": [
+                560,
+                560,
+                560
+              ]
+            }
+          },
+          "strict": {
+            "confirmed": {
+              "preserved": [
+                150,
+                150,
+                150
+              ],
+              "repaired": [
+                250,
+                250,
+                250
+              ],
+              "success": [
+                400,
+                400,
+                400
+              ]
+            },
+            "posterior": {
+              "preserved": [
+                296,
+                296,
+                296
+              ],
+              "repaired": [
+                456,
+                456,
+                456
+              ],
+              "success": [
+                752,
+                752,
+                752
+              ]
+            },
+            "posterior_minus_raw": {
+              "preserved": [
+                146,
+                146,
+                146
+              ],
+              "repaired": [
+                46,
+                46,
+                46
+              ],
+              "success": [
+                192,
+                192,
+                192
+              ]
+            },
+            "raw": {
+              "preserved": [
+                150,
+                150,
+                150
+              ],
+              "repaired": [
+                410,
+                410,
+                410
+              ],
+              "success": [
+                560,
+                560,
+                560
+              ]
+            }
+          }
+        }
+      },
+      "verification": {
+        "best_hindsight": 8,
+        "exact_effect": 14,
+        "files": 19,
+        "first_negative": 8,
+        "mean_uniform": [
+          134824,
+          9009
+        ],
+        "path": [
+          [
+            -73,
+            120
+          ],
+          [
+            -73,
+            90
+          ],
+          [
+            -73,
+            70
+          ],
+          [
+            -73,
+            51
+          ],
+          [
+            -73,
+            32
+          ],
+          [
+            -65,
+            21
+          ],
+          [
+            -65,
+            11
+          ],
+          [
+            -65,
+            1
+          ],
+          [
+            -65,
+            -9
+          ],
+          [
+            -55,
+            -9
+          ],
+          [
+            -55,
+            -19
+          ],
+          [
+            -55,
+            -28
+          ],
+          [
+            -47,
+            -29
+          ],
+          [
+            -39,
+            -30
+          ],
+          [
+            -38,
+            -38
+          ],
+          [
+            -38,
+            -38
+          ],
+          [
+            -38,
+            -38
+          ],
+          [
+            -38,
+            -38
+          ],
+          [
+            -38,
+            -38
+          ],
+          [
+            -38,
+            -38
+          ]
+        ],
+        "range_over_ties": [
+          8,
+          9
+        ],
+        "rows": 108,
+        "subsets": [
+          [
+            0,
+            1
+          ],
+          [
+            0,
+            19
+          ],
+          [
+            0,
+            171
+          ],
+          [
+            0,
+            969
+          ],
+          [
+            0,
+            3876
+          ],
+          [
+            0,
+            11628
+          ],
+          [
+            0,
+            27132
+          ],
+          [
+            0,
+            50388
+          ],
+          [
+            35,
+            75582
+          ],
+          [
+            332,
+            92378
+          ],
+          [
+            1398,
+            92378
+          ],
+          [
+            3441,
+            75582
+          ],
+          [
+            5483,
+            50388
+          ],
+          [
+            5914,
+            27132
+          ],
+          [
+            4383,
+            11628
+          ],
+          [
+            2218,
+            3876
+          ],
+          [
+            746,
+            969
+          ],
+          [
+            158,
+            171
+          ],
+          [
+            19,
+            19
+          ],
+          [
+            1,
+            1
+          ]
+        ],
+        "widths": [
+          30,
+          20,
+          19,
+          19,
+          19,
+          10,
+          10,
+          10,
+          10,
+          10,
+          9,
+          9,
+          9,
+          9,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      }
+    }
+  },
+  "control": {
+    "edit": {
+      "counts": {
+        "confirmed": {
+          "length": 0,
+          "missing": 0,
+          "n": 56,
+          "valid": 56
+        },
+        "posterior": {
+          "length": 0,
+          "missing": 0,
+          "n": 112,
+          "valid": 112
+        },
+        "raw": {
+          "length": 0,
+          "missing": 0,
+          "n": 112,
+          "valid": 112
+        }
+      },
+      "guarded": {
+        "confirmed": {
+          "preserved": [
+            280,
+            280,
+            280
+          ],
+          "repaired": [
+            230,
+            230,
+            280
+          ],
+          "success": [
+            510,
+            510,
+            560
+          ]
+        },
+        "posterior": {
+          "preserved": [
+            514,
+            514,
+            560
+          ],
+          "repaired": [
+            414,
+            414,
+            560
+          ],
+          "success": [
+            928,
+            928,
+            1120
+          ]
+        },
+        "posterior_minus_raw": {
+          "preserved": [
+            -46,
+            -46,
+            560
+          ],
+          "repaired": [
+            414,
+            414,
+            560
+          ],
+          "success": [
+            368,
+            368,
+            1120
+          ]
+        },
+        "raw": {
+          "preserved": [
+            560,
+            560,
+            560
+          ],
+          "repaired": [
+            0,
+            0,
+            560
+          ],
+          "success": [
+            560,
+            560,
+            1120
+          ]
+        }
+      },
+      "strict": {
+        "confirmed": {
+          "preserved": [
+            280,
+            280,
+            280
+          ],
+          "repaired": [
+            230,
+            230,
+            280
+          ],
+          "success": [
+            510,
+            510,
+            560
+          ]
+        },
+        "posterior": {
+          "preserved": [
+            514,
+            514,
+            560
+          ],
+          "repaired": [
+            414,
+            414,
+            560
+          ],
+          "success": [
+            928,
+            928,
+            1120
+          ]
+        },
+        "posterior_minus_raw": {
+          "preserved": [
+            -46,
+            -46,
+            560
+          ],
+          "repaired": [
+            414,
+            414,
+            560
+          ],
+          "success": [
+            368,
+            368,
+            1120
+          ]
+        },
+        "raw": {
+          "preserved": [
+            560,
+            560,
+            560
+          ],
+          "repaired": [
+            0,
+            0,
+            560
+          ],
+          "success": [
+            560,
+            560,
+            1120
+          ]
+        }
+      }
+    },
+    "one": {
+      "counts": {
+        "confirmed": {
+          "length": 0,
+          "missing": 0,
+          "n": 56,
+          "valid": 56
+        },
+        "posterior": {
+          "length": 0,
+          "missing": 0,
+          "n": 112,
+          "valid": 112
+        },
+        "raw": {
+          "length": 0,
+          "missing": 0,
+          "n": 112,
+          "valid": 112
+        }
+      },
+      "guarded": {
+        "confirmed": {
+          "preserved": [
+            280,
+            280,
+            280
+          ],
+          "repaired": [
+            280,
+            280,
+            280
+          ],
+          "success": [
+            560,
+            560,
+            560
+          ]
+        },
+        "posterior": {
+          "preserved": [
+            504,
+            504,
+            560
+          ],
+          "repaired": [
+            504,
+            504,
+            560
+          ],
+          "success": [
+            1008,
+            1008,
+            1120
+          ]
+        },
+        "posterior_minus_raw": {
+          "preserved": [
+            -56,
+            -56,
+            560
+          ],
+          "repaired": [
+            504,
+            504,
+            560
+          ],
+          "success": [
+            448,
+            448,
+            1120
+          ]
+        },
+        "raw": {
+          "preserved": [
+            560,
+            560,
+            560
+          ],
+          "repaired": [
+            0,
+            0,
+            560
+          ],
+          "success": [
+            560,
+            560,
+            1120
+          ]
+        }
+      },
+      "strict": {
+        "confirmed": {
+          "preserved": [
+            280,
+            280,
+            280
+          ],
+          "repaired": [
+            280,
+            280,
+            280
+          ],
+          "success": [
+            560,
+            560,
+            560
+          ]
+        },
+        "posterior": {
+          "preserved": [
+            504,
+            504,
+            560
+          ],
+          "repaired": [
+            504,
+            504,
+            560
+          ],
+          "success": [
+            1008,
+            1008,
+            1120
+          ]
+        },
+        "posterior_minus_raw": {
+          "preserved": [
+            -56,
+            -56,
+            560
+          ],
+          "repaired": [
+            504,
+            504,
+            560
+          ],
+          "success": [
+            448,
+            448,
+            1120
+          ]
+        },
+        "raw": {
+          "preserved": [
+            560,
+            560,
+            560
+          ],
+          "repaired": [
+            0,
+            0,
+            560
+          ],
+          "success": [
+            560,
+            560,
+            1120
+          ]
+        }
+      }
+    }
+  },
+  "manifest": {
+    "count": 560,
+    "design_sha256": "8e90449b1ac56db19752a53a63db42b7ad7dfebb91253129cf98cd56a16e7f80",
+    "format": "execution-history-edit-1",
+    "maximum_generated_tokens": 152320,
+    "scope": "javascript",
+    "sha256": "c97b3fc6f968ce4f8d1a0ac4878dc04b289ca86f69e2147cd7cce4a430a99549"
+  }
+}

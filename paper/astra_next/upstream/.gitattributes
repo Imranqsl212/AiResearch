@@ -1,0 +1,6 @@
+# JSON digests are over LF bytes. Preserve original license bytes, including CRLF.
+*.json text eol=lf
+notices/*.txt -text
+notices/boltons.txt whitespace=cr-at-eol
+notices/Python-Markdown.txt whitespace=-blank-at-eol
+notices/colour.txt whitespace=-blank-at-eof

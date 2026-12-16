@@ -1,0 +1,50 @@
+{
+  "independent": [
+    "Component shapes by size 2 1 2 3 6 10 20 34 56 65",
+    "Both positive controls passed.",
+    "base_size  bases  beyond_greedy  beyond_independent",
+    "10 65 0 0",
+    "11 13194 3 0",
+    "base 29 93 157 285 449 450 451 453 457 465 480 481",
+    "base 45 109 173 301 449 450 451 453 457 464 465 481",
+    "base 53 117 181 309 449 450 451 453 456 457 465 481",
+    "base 57 121 185 313 449 450 451 452 453 457 465 481",
+    "12 3859714 2521 4",
+    "base 15 23 39 143 271 387 389 390 391 395 403 419 451",
+    "base 15 23 71 143 271 387 389 390 391 395 403 419 451",
+    "base 15 39 71 143 271 387 389 390 391 395 403 419 451",
+    "base 15 23 39 151 279 387 389 390 391 395 403 419 451",
+    "base 15 23 71 151 279 387 389 390 391 395 403 419 451",
+    "base 23 39 71 151 279 387 389 390 391 395 403 419 451",
+    "base 15 23 39 167 295 387 389 390 391 395 403 419 451",
+    "base 15 39 71 167 295 387 389 390 391 395 403 419 451",
+    "base 23 39 71 167 295 387 389 390 391 395 403 419 451",
+    "base 15 23 71 199 327 387 389 390 391 395 403 419 451",
+    "base 15 39 71 199 327 387 389 390 391 395 403 419 451",
+    "base 23 39 71 199 327 387 389 390 391 395 403 419 451",
+    "base 23 151 279 387 394 395 401 403 405 418 419 450 451",
+    "13 369368966 328702 13",
+    "No cover on 23 histories."
+  ],
+  "plain": [
+    "10 avoid pivot, 13 contain it, 65 cases, 60 pass size bound, 0 not packed, 0 covers",
+    "11 avoid pivot, 12 contain it, 13194 cases, 10790 pass size bound, 0 not packed, 0 covers",
+    "12 avoid pivot, 11 contain it, 3859714 cases, 2429863 pass size bound, 1610 not packed, 0 covers",
+    "13 avoid pivot, 10 contain it, 369368966 cases, 130979362 pass size bound, 190268 not packed, 0 covers",
+    "One forced fixed-eight error requires at least 24 histories."
+  ],
+  "sha256": {
+    "eight_audit/audit.cc": "d88df4c5e4ff68d6594df538387ebce7f889acf91bf4feef694fda45b49c52c6",
+    "eight_audit/audit.py": "e5aa7eb9b6015b21b03dea8f685b11ce8aaef66930e797f4db829f793b0cfc58",
+    "eight_audit/certificate.py": "477ba064ba74aa63726fbbd583c43a727f7a435a7fe42b0c894f1e1d72142618",
+    "eight_min/bound.cc": "e5d4a1b08927f6090a34253e68b765cac7b2c7c65f8854cfa5f85d19b01f5082",
+    "eight_min/witness.py": "9ece34e066924396d3783d7ea62559dad563047366ba2891a199cb90152b3d44"
+  },
+  "symmetry": [
+    "10 avoid pivot, 13 contain it, 65 cases, 60 pass size bound, 0 not packed, 0 covers",
+    "11 avoid pivot, 12 contain it, 10075 cases, 7817 pass size bound, 0 not packed, 0 covers",
+    "12 avoid pivot, 11 contain it, 2591943 cases, 1434257 pass size bound, 522 not packed, 0 covers",
+    "13 avoid pivot, 10 contain it, 219959230 cases, 57705644 pass size bound, 49698 not packed, 0 covers",
+    "One forced fixed-eight error requires at least 24 histories."
+  ]
+}

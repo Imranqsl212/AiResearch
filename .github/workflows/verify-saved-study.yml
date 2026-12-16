@@ -10,6 +10,59 @@ permissions:
   contents: read
 
 jobs:
+  finite-history-proof:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v7
+        with:
+          python-version: '3.12'
+      - name: Recompute the 23-row exclusion with both independent C++ programs
+        run: make -f paper/astra_next/Makefile exhaustive
+      - name: Verify all 38 order probabilities independently
+        run: python3 -I -B -S paper/astra_next/lottery_audit/ordinal_verify.py --check
+
+  history-and-edit-evidence:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v7
+        with:
+          python-version: '3.12'
+      - name: Reject changed hashes, sources, repeat receipts, denominators and target disclosure
+        run: python3 -B -S -m unittest -v paper.astra_next.integrity.test_guards
+      - name: Recompute model decisions and recorded execution grades offline
+        run: python3 -B -S -m paper.astra_next.replay --full
+      - name: Recalculate the compact grade export and independent planning draft
+        run: |
+          python3 -I -B -S paper/astra_next/output/replication/table.zip --all --projects
+          python3 -I -B -S paper/astra_next/submission/kit.py
+          python3 -I -B -S paper/astra_next/release/metadata.py --bundles
+          python3 -B -S -m paper.astra_next.release.check_links
+      - name: Compare browser decisions against integer expectations
+        run: |
+          node paper/astra_next/demo/check.cjs --sealed
+          node paper/astra_next/demo/check_versions.cjs
+          node paper/astra_next/demo/check_clients.cjs
+          node paper/astra_next/demo/check_orders.cjs
+          node paper/astra_next/demo/check_ask.cjs
+          node paper/astra_next/demo/check_callers.cjs
+          node paper/astra_next/explorer/check.cjs
+          python3 -I -B -S paper/astra_next/talk/talk.py verify
+      - name: Replay the two self-contained review editions
+        run: |
+          for name in anonymous authors; do
+            output="$RUNNER_TEMP/astra-next-$name"
+            python3 -m zipfile -e "paper/astra_next/output/bundles/$name.zip" "$output"
+            (cd "$output" && python3 -B -S -m paper.astra_next.replay)
+          done
+
   historical-replay:
     runs-on: ubuntu-24.04
     timeout-minutes: 15

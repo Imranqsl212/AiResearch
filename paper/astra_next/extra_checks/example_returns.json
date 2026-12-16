@@ -1,0 +1,3508 @@
+{
+  "by_wave": {
+    "clarify_g": {
+      "accepted": 32,
+      "assignments": 40,
+      "distinct": {
+        "affected": 1,
+        "call_errors": 1,
+        "fewer_prompts": 0,
+        "files": 22,
+        "passes": 43,
+        "prompt_errors": 0,
+        "prompts": 47,
+        "prompts_lost": 0,
+        "setup": 3,
+        "with_examples": 11,
+        "wrong_output": 1
+      },
+      "exposures": {
+        "affected": 1,
+        "call_errors": 1,
+        "fewer_prompts": 0,
+        "files": 32,
+        "passes": 59,
+        "prompt_errors": 0,
+        "prompts": 64,
+        "prompts_lost": 0,
+        "setup": 4,
+        "with_examples": 15,
+        "wrong_output": 1
+      },
+      "trials": [
+        "237ceee902729929674d0071"
+      ]
+    },
+    "clarify_t": {
+      "accepted": 37,
+      "assignments": 40,
+      "distinct": {
+        "affected": 1,
+        "call_errors": 1,
+        "fewer_prompts": 0,
+        "files": 25,
+        "passes": 38,
+        "prompt_errors": 0,
+        "prompts": 41,
+        "prompts_lost": 0,
+        "setup": 2,
+        "with_examples": 10,
+        "wrong_output": 1
+      },
+      "exposures": {
+        "affected": 1,
+        "call_errors": 1,
+        "fewer_prompts": 0,
+        "files": 37,
+        "passes": 55,
+        "prompt_errors": 0,
+        "prompts": 60,
+        "prompts_lost": 0,
+        "setup": 4,
+        "with_examples": 14,
+        "wrong_output": 1
+      },
+      "trials": [
+        "131d07105f287b9a3b583a58"
+      ]
+    },
+    "transfer_g": {
+      "accepted": 576,
+      "assignments": 720,
+      "distinct": {
+        "affected": 0,
+        "call_errors": 0,
+        "fewer_prompts": 0,
+        "files": 16,
+        "passes": 28,
+        "prompt_errors": 0,
+        "prompts": 30,
+        "prompts_lost": 0,
+        "setup": 2,
+        "with_examples": 7
+      },
+      "exposures": {
+        "affected": 0,
+        "call_errors": 0,
+        "fewer_prompts": 0,
+        "files": 576,
+        "passes": 1008,
+        "prompt_errors": 0,
+        "prompts": 1080,
+        "prompts_lost": 0,
+        "setup": 72,
+        "with_examples": 252
+      },
+      "trials": []
+    },
+    "transfer_t": {
+      "accepted": 502,
+      "assignments": 720,
+      "distinct": {
+        "affected": 9,
+        "call_errors": 4,
+        "fewer_prompts": 0,
+        "files": 28,
+        "passes": 62,
+        "prompt_errors": 5,
+        "prompts": 77,
+        "prompts_lost": 0,
+        "setup": 6,
+        "syntax": 2,
+        "with_examples": 17,
+        "wrong_expression": 3,
+        "wrong_output": 4
+      },
+      "exposures": {
+        "affected": 88,
+        "call_errors": 52,
+        "fewer_prompts": 0,
+        "files": 502,
+        "passes": 951,
+        "prompt_errors": 36,
+        "prompts": 1111,
+        "prompts_lost": 0,
+        "setup": 72,
+        "syntax": 26,
+        "with_examples": 251,
+        "wrong_expression": 10,
+        "wrong_output": 52
+      },
+      "trials": [
+        "008123f9f2b1e3ee97fe2ad6",
+        "01b3b14c83ded64f7ded2ac3",
+        "02ed82bc97c2e6c9f003cbf3",
+        "0caddc3fc0d6cb4f073ef445",
+        "11ae95bcc9c0fd2c73eb035f",
+        "122b3e659f9d900159912dc7",
+        "17759573f3df1c64556a4022",
+        "1af2658e444347577eb841c6",
+        "1b6827cd651f913f90396531",
+        "1fc7bc92f8e78bf5ff640bc8",
+        "2154eda1a3bf9095a3508936",
+        "2512726765634de5ef729b1d",
+        "2630357caf1270e14b1232b0",
+        "2657233dc617a8f219c0fdd4",
+        "270f70ae213c4c0c299d8d93",
+        "27e5dc72e5fa7c15484a52b4",
+        "2a46963f345be24cb9c7e2b9",
+        "2c42125035869145f068c0d5",
+        "2d41f73cd3568bb7dcdef51f",
+        "303cf05a0231258f62c09c77",
+        "3706e830b4a36de98ec802f5",
+        "3721a39d6638d71537f6a544",
+        "3944fdd68f15b55797ea2cde",
+        "39c3f9d28f18d6f0de3e4e35",
+        "3c3517c7c5ff3ffa32560bb5",
+        "4cafc1c6cd3036dc080b8893",
+        "4cb0d930547a7206c4db2b23",
+        "52771e063138c2545b5b3a18",
+        "5284e1ffdfc8f49b1b13db3a",
+        "594a56fbc813ca1e27db6a67",
+        "5ba31ad7a8d99a51be12684b",
+        "5e07a963297202aa5116a56a",
+        "6048d0f66aea744879e3e565",
+        "60ac3f6a7190a885b87df4fd",
+        "6248d0fb55c9baad7218c5b5",
+        "62e623c0358719f8ff22ba71",
+        "6502c047ef7696ace373000e",
+        "6a87362a22b2ba60caa431fd",
+        "6df82d3247baf4ea87103b9b",
+        "6dffd1353a9f239ea55421ce",
+        "6e002f6a1e62ffd048afd104",
+        "722c3c9d97df49c4dba4964b",
+        "750fbfca2ab9f91016301f12",
+        "7772f40429e2a006c1d67a4d",
+        "7ca4dd270178bd73768dc40c",
+        "7e84fa2edcff2da77da60fa2",
+        "816bbe4b03cded59401541cd",
+        "8462547e8f5b6bdd3da01139",
+        "869890f4c8e6bdfe6553ea71",
+        "87bea470ac92c57cc0a9bd15",
+        "931956711ebea6bc5971d7ed",
+        "9ab04305e46fe6984c8a749f",
+        "9d5997bfba8ee9a864648f33",
+        "9ded3f4f6921c0617dba9d5e",
+        "a04dbdbf03d1069631471d8f",
+        "a2bb2216649b0f926951dac2",
+        "a2bc4451904c96c4187919f7",
+        "a8b6d909aa99d672d039d9a7",
+        "aa60b00aecfabd286a4ebde6",
+        "acb05a65b73762b83548067a",
+        "afbcb11f2e1b5471576b44b1",
+        "b16389bb26bfc1c0f05e5867",
+        "b192a023165a386102fa4d64",
+        "b2ec00d47ef76236c2f0adc6",
+        "b4291e82b461cbb473ba2109",
+        "b654654ff2420a2ea8ba7b1c",
+        "b9027eee2effdb6ba6b0db94",
+        "b9ebec9a335453768d2f048c",
+        "c659780546c83ce20432f998",
+        "c86c52b1c849120615775570",
+        "d059797217279f28398d40ce",
+        "d0a09ed0e0ca1d683788d8f7",
+        "d470424c247783ec7c500b9b",
+        "d809476185a0ee6eee641a20",
+        "da2468670ba9f58eb3f2b560",
+        "e0b2c10a1e028d7b9a30abd5",
+        "e27a4240e58c8f31a7d19831",
+        "e2b207a1c462b32bbd101764",
+        "e922e25c303345480456ba9f",
+        "eac734b62299441f1cebff83",
+        "eb3c0ffa040b91988f6cc23b",
+        "f06acf7f00824d0d73bb7671",
+        "f2871d167a4a7811784b7b0a",
+        "f4305f6fc45f6502e2ec578d",
+        "f9b1783330b1ec0e5b5704f9",
+        "fb11fbe002f2688f1f40c06f",
+        "fe505d169de630f00811f04c",
+        "ff7ac98ea07d194d247b6249"
+      ]
+    }
+  },
+  "other": {
+    "affected": 11,
+    "call_errors": 6,
+    "fewer_prompts": 0,
+    "files": 22,
+    "passes": 62,
+    "prompt_errors": 5,
+    "prompts": 80,
+    "prompts_lost": 0,
+    "setup": 7,
+    "syntax": 2,
+    "with_examples": 18,
+    "wrong_expression": 3,
+    "wrong_output": 6
+  },
+  "receipts": {
+    "sha256": "8dcb23b45e1d8b7e8d7452a0e2b2948d5d8df81315101d44deeb153b40547411",
+    "unique_file_input_pairs": 100
+  },
+  "records": {
+    "009019e5f2eb7aab9b3c18fb4d744b35c51e696cdace7a905346ec952541751e": {
+      "examples": [
+        {
+          "actual": {
+            "output": true,
+            "status": "ok"
+          },
+          "display": "True",
+          "expected": true,
+          "explicit": false,
+          "helper": false,
+          "input": [
+            [
+              [
+                "1",
+                "2",
+                "3",
+                "4",
+                "5"
+              ]
+            ],
+            {
+              "key": "int"
+            }
+          ],
+          "kind": "passes",
+          "line": 10,
+          "printed": true,
+          "source": "is_sorted(['1', '2', '3', '4', '5'], key=int)",
+          "typed": true
+        },
+        {
+          "actual": {
+            "output": false,
+            "status": "ok"
+          },
+          "display": "False",
+          "expected": false,
+          "explicit": false,
+          "helper": false,
+          "input": [
+            [
+              [
+                5,
+                4,
+                3,
+                1,
+                2
+              ]
+            ],
+            {
+              "reverse": true
+            }
+          ],
+          "kind": "passes",
+          "line": 12,
+          "printed": true,
+          "source": "is_sorted([5, 4, 3, 1, 2], reverse=True)",
+          "typed": true
+        },
+        {
+          "actual": {
+            "output": false,
+            "status": "ok"
+          },
+          "display": "True",
+          "expected": true,
+          "explicit": true,
+          "helper": false,
+          "input": [
+            [
+              [
+                1,
+                -1,
+                2
+              ]
+            ],
+            {
+              "strict": false
+            }
+          ],
+          "kind": "wrong_output",
+          "line": 18,
+          "printed": false,
+          "source": "is_sorted([1, -1, 2], strict=False)",
+          "typed": false
+        },
+        {
+          "actual": {
+            "output": false,
+            "status": "ok"
+          },
+          "display": "False",
+          "expected": false,
+          "explicit": true,
+          "helper": false,
+          "input": [
+            [
+              [
+                1,
+                -1,
+                2
+              ]
+            ],
+            {
+              "strict": true
+            }
+          ],
+          "kind": "passes",
+          "line": 20,
+          "printed": true,
+          "source": "is_sorted([1, -1, 2], strict=True)",
+          "typed": true
+        }
+      ],
+      "matched": 1,
+      "ref": "92e540a5396d87a229fb9bb8bbd22777c36761fbe77a244420a36ae8683178ed",
+      "uid": "U04"
+    },
+    "04aab6bfe17ad4b75009a051e67b3c543263439aa1ed6476bcfd141e4c1461f8": {
+      "examples": [
+        {
+          "actual": {
+            "output": [],
+            "status": "ok"
+          },
+          "display": "[]",
+          "expected": [],
+          "explicit": false,
+          "helper": false,
+          "input": [
+            [
+              [
+                1,
+                2,
+                3,
+                4
+              ]
+            ],
+            {}
+          ],
+          "kind": "passes",
+          "line": 9,
+          "printed": true,
+          "source": "redundant([1, 2, 3, 4])",
+          "typed": true
+        },
+        {
+          "actual": {
+            "output": [
+              2,
+              3
+            ],
+            "status": "ok"
+          },
+          "display": "[2, 3]",
+          "expected": [
+            2,
+            3
+          ],
+          "explicit": true,
+          "helper": false,
+          "input": [
+            [
+              [
+                1,
+                2,
+                3,
+                2,
+                3,
+                3,
+                4
+              ]
+            ],
+            {
+              "groups": false
+            }
+          ],
+          "kind": "passes",
+          "line": 11,
+          "printed": true,
+          "source": "redundant([1, 2, 3, 2, 3, 3, 4], groups=False)",
+          "typed": true
+        },
+        {
+          "actual": {
+            "output": [
+              [
+                2,
+                2
+              ],
+              [
+                3,
+                3,
+                3
+              ]
+            ],
+            "status": "ok"
+          },
+          "display": "[[2, 2], [3, 3, 3]]",
+          "expected": [
+            [
+              2,
+              2
+            ],
+            [
+              3,
+              3,
+              3
+            ]
+          ],
+          "explicit": true,
+          "helper": false,
+          "input": [
+            [
+              [
+                1,
+                2,
+                3,
+                2,
+                3,
+                3,
+                4
+              ]
+            ],
+            {
+              "groups": true
+            }
+          ],
+          "kind": "passes",
+          "line": 13,
+          "printed": true,
+          "source": "redundant([1, 2, 3, 2, 3, 3, 4], groups=True)",
+          "typed": true
+        },
+        {
+          "actual": {
+            "output": [
+              "Hi"
+            ],
+            "status": "ok"
+          },
+          "display": "['Hi']",
+          "expected": [
+            "Hi"
+          ],
+          "explicit": true,
+          "helper": false,
+          "input": [
+            [
+              [
+                "hi",
+                "Hi",
+                "HI",
+                "hello"
+              ]
+            ],
+            {
+              "groups": false,
+              "key": "str.lower"
+            }
+          ],
+          "kind": "passes",
+          "line": 19,
+          "printed": true,
+          "source": "redundant(['hi', 'Hi', 'HI', 'hello'], groups=False, key=str.lower)",
+          "typed": true
+        },
+        {
+          "actual": {
+            "output": [
+              [
+                "hi",
+                "Hi",
+                "HI"
+              ]
+            ],
+            "status": "ok"
+          },
+          "display": "[['hi', 'Hi', 'HI']]",
+          "expected": [
+            [
+              "hi",
+              "Hi",
+              "HI"
+            ]
+          ],
+          "explicit": true,
+          "helper": false,
+          "input": [
+            [
+              [
+                "hi",
+                "Hi",
+                "HI",
+                "hello"
+              ]
+            ],
+            {
+              "groups": true,
+              "key": "str.lower"
+            }
+          ],
+          "kind": "passes",
+          "line": 21,
+          "printed": true,
+          "source": "redundant(['hi', 'Hi', 'HI', 'hello'], groups=True, key=str.lower)",
+          "typed": true
+        }
+      ],
+      "matched": 1,
+      "ref": "d88c23d20e6cef658ac55fbba8c3c502026f78e8c957e844ede72c9ae93f0ce3",
+      "uid": "U10"
+    },
+    "04ad45cc69b28ffa0f76a148fd2241629308f345a96d9a2b4f396ef2d931d850": {
+      "examples": [
+        {
+          "display": "",
+          "kind": "setup",
+          "line": 13,
+          "source": "from colour import rgb2hex"
+        },
+        {
+          "actual": {
+            "output": "#0f0",
+            "status": "ok"
+          },
+          "display": "'#0f0'",
+          "expected": "#0f0",
+          "explicit": false,
+          "helper": false,
+          "input": [
+            [
+              [
+                0.0,
+                1.0,
+                0.0
+              ]
+            ],
+            {}
+          ],
+          "kind": "passes",
+          "line": 15,
+          "printed": true,
+          "source": "rgb2hex((0.0,1.0,0.0))",
+          "typed": true
+        },
+        {
+          "actual": {
+            "output": "#0ff",
+            "status": "ok"
+          },
+          "display": "'#0ff'",
+          "expected": "#0ff",
+          "explicit": false,
+          "helper": false,
+          "input": [
+            [
+              [
+                0.0,
+                0.999999,
+                1.0
+              ]
+            ],
+            {}
+          ],
+          "kind": "passes",
+          "line": 20,
+          "printed": true,
+          "source": "rgb2hex((0.0,0.999999,1.0))",
+          "typed": true
+        },
+        {
+          "display": "'#3bffff'",
+          "kind": "wrong_expression",
+          "line": 25,
+          "names": [
+            "rgb2_2hex"
+          ],
+          "source": "rgb2_2hex((0.23,1.0,1.0))"
+        },
+        {
+          "actual": {
+            "output": "#00ffff",
+            "status": "ok"
+          },
+          "display": "'#00ffff'",
+          "expected": "#00ffff",
+          "explicit": true,
+          "helper": false,
+          "input": [
+            [
+              [
+                0.0,
+                0.999999,
+                1.0
+              ]
+            ],
+            {
+              "force_long": true
+            }
+          ],
+          "kind": "passes",
+          "line": 28,
+          "printed": true,
+          "source": "rgb2hex((0.0,0.999999,1.0), force_long=True)",
+          "typed": true
+        }
+      ],
+      "matched": 0,
+      "ref": "70a94a347c3afebd4e6bf6ee29bd5e10114409fa8046e59cdbe29d97cd12bad8",
+      "uid": "U08"
+    },
+    "07686d67f26a559ae69c87d0ec5e7ef011bd415090665b288de50a98746e41a8": {
+      "examples": [
+        {
+          "display": "",
+          "kind": "setup",
+          "line": 13,
+          "source": "from colour import rgb2hex"
+        },
+        {
+          "display": "'#0f0'",
+          "kind": "wrong_expression",
+          "line": 15,
+          "names": [
+            "rgb2_0f0"
+          ],
+          "source": "rgb2_0f0"
+        },
+        {
+          "actual": {
+            "output": "#0ff",
+            "status": "ok"
+          },
+          "display": "'#0ff'",
+          "expected": "#0ff",
+          "explicit": false,
+          "helper": false,
+          "input": [
+            [
+              [
+                0.0,
+                0.999999,
+                1.0
+              ]
+            ],
+            {}
+          ],
+          "kind": "passes",
+          "line": 20,
+          "printed": true,
+          "source": "rgb2hex((0.0,0.999999,1.0))",
+          "typed": true
+        },
+        {
+          "actual": {
+            "output": "#3bffff",
+            "status": "ok"
+          },
+          "display": "'#3bffff'",
+          "expected": "#3bffff",
+          "explicit": false,
+          "helper": false,
+          "input": [
+            [
+              [
+                0.23,
+                1.0,
+                1.0
+              ]
+            ],
+            {}
+          ],
+          "kind": "passes",
+          "line": 25,
+          "printed": true,
+          "source": "rgb2hex((0.23,1.0,1.0))",
+          "typed": true
+        },
+        {
+          "actual": {
+            "output": "#00ffff",
+            "status": "ok"
+          },
+          "display": "'#00ffff'",
+          "expected": "#00ffff",
+          "explicit": true,
+          "helper": false,
+          "input": [
+            [
+              [
+                0.0,
+                0.999999,
+                1.0
+              ]
+            ],
+            {
+              "force_long": true
+            }
+          ],
+          "kind": "passes",
+          "line": 28,
+          "printed": true,
+          "source": "rgb2hex((0.0,0.999999,1.0), force_long=True)",
+          "typed": true
+        }
+      ],
+      "matched": 0,
+      "ref": "70a94a347c3afebd4e6bf6ee29bd5e10114409fa8046e59cdbe29d97cd12bad8",
+      "uid": "U08"
+    },
+    "0e3243191e38d0afc478bbfc5cd61c43254314f8a3fbb18bd0073cd9a89e30e5": {
+      "examples": [
+        {
+          "display": "",
+          "kind": "setup",
+          "line": 13,
+          "source": "from colour import rgb2hex"
+        },
+        {
+          "actual": {
+            "output": "#0f0",
+            "status": "ok"
+          },
+          "display": "'#0f0'",
+          "expected": "#0f0",
+          "explicit": false,
+          "helper": false,
+          "input": [
+            [
+              [
+                0.0,
+                1.0,
+                0.0
+              ]
+            ],
+            {}
+          ],
+          "kind": "passes",
+          "line": 15,
+          "printed": true,
+          "source": "rgb2hex((0.0,1.0,0.0))",
+          "typed": true
+        },
+        {
+          "actual": {
+            "output": "#0ff",
+            "status": "ok"
+          },
+          "display": "'#0ff'",
+          "expected": "#0ff",
+          "explicit": false,
+          "helper": false,
+          "input": [
+            [
+              [
+                0.0,
+                0.999999,
+                1.0
+              ]
+            ],
+            {}
+          ],
+          "kind": "passes",
+          "line": 20,
+          "printed": true,
+          "source": "rgb2hex((0.0,0.999999,1.0))",
+          "typed": true
+        },
+        {
+          "actual": {
+            "output": "#3bffff",
+            "status": "ok"
+          },
+          "display": "'#3bffff'",
+          "expected": "#3bffff",
+          "explicit": false,
+          "helper": false,
+          "input": [
+            [
+              [
+                0.23,
+                1.0,
+                1.0
+              ]
+            ],
+            {}
+          ],
+          "kind": "passes",
+          "line": 25,
+          "printed": true,
+          "source": "rgb2hex((0.23,1.0,1.0))",
+          "typed": true
+        },
+        {
+          "actual": {
+            "output": "#00ffff",
+            "status": "ok"
+          },
+          "display": "'#00ffff'",
+          "expected": "#00ffff",
+          "explicit": true,
+          "helper": false,
+          "input": [
+            [
+              [
+                0.0,
+                0.999999,
+                1.0
+              ]
+            ],
+            {
+              "force_long": true
+            }
+          ],
+          "kind": "passes",
+          "line": 28,
+          "printed": true,
+          "source": "rgb2hex((0.0,0.999999,1.0), force_long=True)",
+          "typed": true
+        }
+      ],
+      "matched": 0,
+      "ref": "70a94a347c3afebd4e6bf6ee29bd5e10114409fa8046e59cdbe29d97cd12bad8",
+      "uid": "U08"
+    },
+    "132b38831b3d07596da617e54538c6f14a8a43fe9dbaed68bbd9096608f479b0": {
+      "examples": [],
+      "matched": 0,
+      "ref": "132b38831b3d07596da617e54538c6f14a8a43fe9dbaed68bbd9096608f479b0",
+      "uid": "U07"
+    },
+    "189b676056b534b4a4d3240d2f7878f01e7fda65847756ff4b696d62ab1b544e": {
+      "examples": [],
+      "matched": 1,
+      "ref": "189b676056b534b4a4d3240d2f7878f01e7fda65847756ff4b696d62ab1b544e",
+      "uid": "U06"
+    },
+    "1c32bf7193732bea180e981690b8ffc5cdeb5c1a4e9e85657bffdf74248c5543": {
+      "examples": [
+        {
+          "display": "",
+          "kind": "setup",
+          "line": 13,
+          "source": "from colour import rgb2hex"
+        },
+        {
+          "actual": {
+            "output": "#0f0",
+            "status": "ok"
+          },
+          "display": "'#0f0'",
+          "expected": "#0f0",
+          "explicit": true,
+          "helper": false,
+          "input": [
+            [
+              [
+                0.0,
+                1.0,
+                0.0
+              ]
+            ],
+            {
+              "force_long": false
+            }
+          ],
+          "kind": "passes",
+          "line": 15,
+          "printed": true,
+          "source": "rgb2hex((0.0,1.0,0.0), force_long=False)",
+          "typed": true
+        },
+        {
+          "actual": {
+            "output": "#0ff",
+            "status": "ok"
+          },
+          "display": "'#0ff'",
+          "expected": "#0ff",
+          "explicit": true,
+          "helper": false,
+          "input": [
+            [
+              [
+                0.0,
+                0.999999,
+                1.0
+              ]
+            ],
+            {
+              "force_long": false
+            }
+          ],
+          "kind": "passes",
+          "line": 20,
+          "printed": true,
+          "source": "rgb2hex((0.0,0.999999,1.0), force_long=False)",
+          "typed": true
+        },
+        {
+          "actual": {
+            "output": "#3bffff",
+            "status": "ok"
+          },
+          "display": "'#3bffff'",
+          "expected": "#3bffff",
+          "explicit": false,
+          "helper": false,
+          "input": [
+            [
+              [
+                0.23,
+                1.0,
+                1.0
+              ]
+            ],
+            {}
+          ],
+          "kind": "passes",
+          "line": 25,
+          "printed": true,
+          "source": "rgb2hex((0.23,1.0,1.0))",
+          "typed": true
+        },
+        {
+          "actual": {
+            "output": "#00ffff",
+            "status": "ok"
+          },
+          "display": "'#00ffff'",
+          "expected": "#00ffff",
+          "explicit": true,
+          "helper": false,
+          "input": [
+            [
+              [
+                0.0,
+                0.999999,
+                1.0
+              ]
+            ],
+            {
+              "force_long": true
+            }
+          ],
+          "kind": "passes",
+          "line": 28,
+          "printed": true,
+          "source": "rgb2hex((0.0,0.999999,1.0), force_long=True)",
+          "typed": true
+        }
+      ],
+      "matched": 1,
+      "ref": "f35a7e91f15aae62e2918c40e296e11e83ccf96b7d7a15badd3ffda075b7f4fb",
+      "uid": "U08"
+    },
+    "1c361c9107fa50b04640009ac41275bebbe1366ffcddd0f952195126240020fc": {
+      "examples": [],
+      "matched": 0,
+      "ref": "1c361c9107fa50b04640009ac41275bebbe1366ffcddd0f952195126240020fc",
+      "uid": "U06"
+    },
+    "26e0b3da368277c341291bbefb25dcdfcbf61762aadba787c8a6969b57e33a2d": {
+      "examples": [
+        {
+          "actual": {
+            "output": [],
+            "status": "ok"
+          },
+          "display": "[]",
+          "expected": [],
+          "explicit": false,
+          "helper": false,
+          "input": [
+            [
+              [
+                1,
+                2,
+                3,
+                4
+              ]
+            ],
+            {}
+          ],
+          "kind": "passes",
+          "line": 10,
+          "printed": true,
+          "source": "redundant([1, 2, 3, 4])",
+          "typed": true
+        },
+        {
+          "actual": {
+            "output": [
+              2,
+              3
+            ],
+            "status": "ok"
+          },
+          "display": "[2, 3]",
+          "expected": [
+            2,
+            3
+          ],
+          "explicit": false,
+          "helper": false,
+          "input": [
+            [
+              [
+                1,
+                2,
+                3,
+                2,
+                3,
+                3,
+                4
+              ]
+            ],
+            {}
+          ],
+          "kind": "passes",
+          "line": 12,
+          "printed": true,
+          "source": "redundant([1, 2, 3, 2, 3, 3, 4])",
+          "typed": true
+        },
+        {
+          "actual": {
+            "output": [
+              [
+                2,
+                2
+              ],
+              [
+                3,
+                3,
+                3
+              ]
+            ],
+            "status": "ok"
+          },
+          "display": "[[2, 2], [3, 3, 3]]",
+          "expected": [
+            [
+              2,
+              2
+            ],
+            [
+              3,
+              3,
+              3
+            ]
+          ],
+          "explicit": true,
+          "helper": false,
+          "input": [
+            [
+              [
+                1,
+                2,
+                3,
+                2,
+                3,
+                3,
+                4
+              ]
+            ],
+            {
+              "groups": true
+            }
+          ],
+          "kind": "passes",
+          "line": 14,
+          "printed": true,
+          "source": "redundant([1, 2, 3, 2, 3, 3, 4], groups=True)",
+          "typed": true
+        },
+        {
+          "actual": {
+            "output": [
+              "Hi"
+            ],
+            "status": "ok"
+          },
+          "display": "['Hi']",
+          "expected": [
+            "Hi"
+          ],
+          "explicit": false,
+          "helper": false,
+          "input": [
+            [
+              [
+                "hi",
+                "Hi",
+                "HI",
+                "hello"
+              ]
+            ],
+            {
+              "key": "str.lower"
+            }
+          ],
+          "kind": "passes",
+          "line": 20,
+          "printed": true,
+          "source": "redundant(['hi', 'Hi', 'HI', 'hello'], key=str.lower)",
+          "typed": true
+        },
+        {
+          "actual": {
+            "output": [
+              [
+                "hi",
+                "Hi",
+                "HI"
+              ]
+            ],
+            "status": "ok"
+          },
+          "display": "[['hi', 'Hi', 'HI']]",
+          "expected": [
+            [
+              "hi",
+              "Hi",
+              "HI"
+            ]
+          ],
+          "explicit": true,
+          "helper": false,
+          "input": [
+            [
+              [
+                "hi",
+                "Hi",
+                "HI",
+                "hello"
+              ]
+            ],
+            {
+              "groups": true,
+              "key": "str.lower"
+            }
+          ],
+          "kind": "passes",
+          "line": 22,
+          "printed": true,
+          "source": "redundant(['hi', 'Hi', 'HI', 'hello'], groups=True, key=str.lower)",
+          "typed": true
+        }
+      ],
+      "matched": 0,
+      "ref": "26e0b3da368277c341291bbefb25dcdfcbf61762aadba787c8a6969b57e33a2d",
+      "uid": "U10"
+    },
+    "299bf1fd2d88557483f16bb3552ad743f8cc201a12cc79fe1b168ae75bd475a7": {
+      "examples": [
+        {
+          "display": "",
+          "kind": "setup",
+          "line": 13,
+          "source": "from colour import rgb2hex"
+        },
+        {
+          "actual": {
+            "output": "#0f0",
+            "status": "ok"
+          },
+          "display": "'#0f0'",
+          "expected": "#0f0",
+          "explicit": false,
+          "helper": false,
+          "input": [
+            [
+              [
+                0.0,
+                1.0,
+                0.0
+              ]
+            ],
+            {}
+          ],
+          "kind": "passes",
+          "line": 15,
+          "printed": true,
+          "source": "rgb2hex((0.0,1.0,0.0))",
+          "typed": true
+        },
+        {
+          "actual": {
+            "output": "#0ff",
+            "status": "ok"
+          },
+          "display": "'#0ff'",
+          "expected": "#0ff",
+          "explicit": false,
+          "helper": false,
+          "input": [
+            [
+              [
+                0.0,
+                0.999999,
+                1.0
+              ]
+            ],
+            {}
+          ],
+          "kind": "passes",
+          "line": 20,
+          "printed": true,
+          "source": "rgb2hex((0.0,0.999999,1.0))",
+          "typed": true
+        },
+        {
+          "display": "'#3bffff'",
+          "kind": "wrong_expression",
+          "line": 25,
+          "names": [
+            "rgb2",
+            "than"
+          ],
+          "source": "rgb2-than((0.23,1.0,1.0))"
+        },
+        {
+          "actual": {
+            "output": "#00ffff",
+            "status": "ok"
+          },
+          "display": "'#00ffff'",
+          "expected": "#00ffff",
+          "explicit": true,
+          "helper": false,
+          "input": [
+            [
+              [
+                0.0,
+                0.999999,
+                1.0
+              ]
+            ],
+            {
+              "force_long": true
+            }
+          ],
+          "kind": "passes",
+          "line": 28,
+          "printed": true,
+          "source": "rgb2hex((0.0,0.999999,1.0), force_long=True)",
+          "typed": true
+        }
+      ],
+      "matched": 0,
+      "ref": "70a94a347c3afebd4e6bf6ee29bd5e10114409fa8046e59cdbe29d97cd12bad8",
+      "uid": "U08"
+    },
+    "2a57140ec7baed414ed8d74227c594242f4f237fa4dfaeb78295724d6ce1a22e": {
+      "examples": [],
+      "matched": 0,
+      "ref": "7ec3e9583db245da798c0481674a1fcd4cd7ff8bbc262d99b164aa8f1dd2e385",
+      "uid": "U01"
+    },
+    "2ce3a08471b3724a9f00d861b04c7af2138133956290321dc85f4ad1fb0d6690": {
+      "examples": [],
+      "matched": 1,
+      "ref": "2ce3a08471b3724a9f00d861b04c7af2138133956290321dc85f4ad1fb0d6690",
+      "uid": "U02"
+    },
+    "3fee8b13ecef8d92c12d4244ded36bcaffca9274136e38adf79bf59b40151e81": {
+      "examples": [],
+      "matched": 0,
+      "ref": "3fee8b13ecef8d92c12d4244ded36bcaffca9274136e38adf79bf59b40151e81",
+      "uid": "U09"
+    },
+    "5461582537b7750372bed5c49d25efa3177a8f12af6d78372485e94752f2420f": {
+      "examples": [
+        {
+          "actual": {
+            "output": true,
+            "status": "ok"
+          },
+          "display": "True",
+          "expected": true,
+          "explicit": false,
+          "helper": false,
+          "input": [
+            [
+              [
+                "1",
+                "2",
+                "3",
+                "4",
+                "5"
+              ]
+            ],
+            {
+              "key": "int"
+            }
+          ],
+          "kind": "passes",
+          "line": 10,
+          "printed": true,
+          "source": "is_sorted(['1', '2', '3', '4', '5'], key=int)",
+          "typed": true
+        },
+        {
+          "actual": {
+            "output": false,
+            "status": "ok"
+          },
+          "display": "False",
+          "expected": false,
+          "explicit": false,
+          "helper": false,
+          "input": [
+            [
+              [
+                5,
+                4,
+                3,
+                1,
+                2
+              ]
+            ],
+            {
+              "reverse": true
+            }
+          ],
+          "kind": "passes",
+          "line": 12,
+          "printed": true,
+          "source": "is_sorted([5, 4, 3, 1, 2], reverse=True)",
+          "typed": true
+        },
+        {
+          "actual": {
+            "output": false,
+            "status": "ok"
+          },
+          "display": "False",
+          "expected": false,
+          "explicit": false,
+          "helper": false,
+          "input": [
+            [
+              [
+                1,
+                0,
+                2
+              ]
+            ],
+            {}
+          ],
+          "kind": "passes",
+          "line": 18,
+          "printed": true,
+          "source": "is_sorted([1, 0, 2])",
+          "typed": true
+        },
+        {
+          "actual": {
+            "output": false,
+            "status": "ok"
+          },
+          "display": "False",
+          "expected": false,
+          "explicit": true,
+          "helper": false,
+          "input": [
+            [
+              [
+                1,
+                2,
+                2
+              ]
+            ],
+            {
+              "strict": true
+            }
+          ],
+          "kind": "passes",
+          "line": 20,
+          "printed": true,
+          "source": "is_sorted([1, 2, 2], strict=True)",
+          "typed": true
+        }
+      ],
+      "matched": 0,
+      "ref": "8dd26bc2234e4f2ed00a3fc9c0297f7975082f12567a43001c53e1f03522c43e",
+      "uid": "U04"
+    },
+    "557b77b6bc4a6799ea6f6cb0e9b3e7e7fbf59cbfcf0c057035a042dc5f9120e2": {
+      "examples": [
+        {
+          "actual": {
+            "output": "DeviceType",
+            "status": "ok"
+          },
+          "display": "'deviceType'",
+          "expected": "deviceType",
+          "explicit": false,
+          "helper": false,
+          "input": [
+            [
+              "device_type"
+            ],
+            {}
+          ],
+          "kind": "wrong_output",
+          "line": 10,
+          "printed": false,
+          "source": "camelize(\"device_type\")",
+          "typed": false
+        },
+        {
+          "actual": {
+            "output": "deviceType",
+            "status": "ok"
+          },
+          "display": "'deviceType'",
+          "expected": "deviceType",
+          "explicit": true,
+          "helper": false,
+          "input": [
+            [
+              "device_type",
+              false
+            ],
+            {}
+          ],
+          "kind": "passes",
+          "line": 12,
+          "printed": true,
+          "source": "camelize(\"device_type\", False)",
+          "typed": true
+        },
+        {
+          "actual": {
+            "output": "IoError",
+            "status": "ok"
+          },
+          "display": "'IoError'",
+          "expected": "IoError",
+          "explicit": false,
+          "helper": true,
+          "input": [
+            [
+              "io_error"
+            ],
+            {}
+          ],
+          "kind": "passes",
+          "line": 18,
+          "printed": true,
+          "source": "camelize(underscore(\"IOError\"))",
+          "typed": true
+        }
+      ],
+      "matched": 0,
+      "ref": "6abbf62be8e67b147b10d3478382c52ac28fd6bff61a6969cf5baed801b2376a",
+      "uid": "U03"
+    },
+    "5d63fbd97568fc6622989da3be922daaeeb438df85cdc3d5ae3f04e2ec9c3f83": {
+      "examples": [],
+      "matched": 1,
+      "ref": "9335274e21214d1b69c27d84268e671b701a52320240dd7e6270d88dc0d0ee79",
+      "uid": "U01"
+    },
+    "694d24ef2152bcf68575f0ac03bb275c331b7e4e64ce67e0790cb5b8d2a47405": {
+      "examples": [
+        {
+          "actual": {
+            "output": [],
+            "status": "ok"
+          },
+          "display": "[]",
+          "expected": [],
+          "explicit": false,
+          "helper": false,
+          "input": [
+            [
+              [
+                1,
+                2,
+                3,
+                4
+              ]
+            ],
+            {}
+          ],
+          "kind": "passes",
+          "line": 9,
+          "printed": true,
+          "source": "redundant([1, 2, 3, 4])",
+          "typed": true
+        },
+        {
+          "actual": {
+            "output": [
+              2,
+              3
+            ],
+            "status": "ok"
+          },
+          "display": "[2, 3]",
+          "expected": [
+            2,
+            3
+          ],
+          "explicit": false,
+          "helper": false,
+          "input": [
+            [
+              [
+                1,
+                2,
+                3,
+                2,
+                3,
+                3,
+                4
+              ]
+            ],
+            {}
+          ],
+          "kind": "passes",
+          "line": 11,
+          "printed": true,
+          "source": "redundant([1, 2, 3, 2, 3, 3, 4])",
+          "typed": true
+        },
+        {
+          "actual": {
+            "output": [
+              [
+                2,
+                2
+              ],
+              [
+                3,
+                3,
+                3
+              ]
+            ],
+            "status": "ok"
+          },
+          "display": "[[2, 2], [3, 3, 3]]",
+          "expected": [
+            [
+              2,
+              2
+            ],
+            [
+              3,
+              3,
+              3
+            ]
+          ],
+          "explicit": true,
+          "helper": false,
+          "input": [
+            [
+              [
+                1,
+                2,
+                3,
+                2,
+                3,
+                3,
+                4
+              ]
+            ],
+            {
+              "groups": true
+            }
+          ],
+          "kind": "passes",
+          "line": 13,
+          "printed": true,
+          "source": "redundant([1, 2, 3, 2, 3, 3, 4], groups=True)",
+          "typed": true
+        },
+        {
+          "actual": {
+            "output": [
+              "Hi"
+            ],
+            "status": "ok"
+          },
+          "display": "['Hi']",
+          "expected": [
+            "Hi"
+          ],
+          "explicit": false,
+          "helper": false,
+          "input": [
+            [
+              [
+                "hi",
+                "Hi",
+                "HI",
+                "hello"
+              ]
+            ],
+            {
+              "key": "str.lower"
+            }
+          ],
+          "kind": "passes",
+          "line": 19,
+          "printed": true,
+          "source": "redundant(['hi', 'Hi', 'HI', 'hello'], key=str.lower)",
+          "typed": true
+        },
+        {
+          "actual": {
+            "output": [
+              [
+                "hi",
+                "Hi",
+                "HI"
+              ]
+            ],
+            "status": "ok"
+          },
+          "display": "[['hi', 'Hi', 'HI']]",
+          "expected": [
+            [
+              "hi",
+              "Hi",
+              "HI"
+            ]
+          ],
+          "explicit": true,
+          "helper": false,
+          "input": [
+            [
+              [
+                "hi",
+                "Hi",
+                "HI",
+                "hello"
+              ]
+            ],
+            {
+              "groups": true,
+              "key": "str.lower"
+            }
+          ],
+          "kind": "passes",
+          "line": 21,
+          "printed": true,
+          "source": "redundant(['hi', 'Hi', 'HI', 'hello'], groups=True, key=str.lower)",
+          "typed": true
+        }
+      ],
+      "matched": 0,
+      "ref": "26e0b3da368277c341291bbefb25dcdfcbf61762aadba787c8a6969b57e33a2d",
+      "uid": "U10"
+    },
+    "6abbf62be8e67b147b10d3478382c52ac28fd6bff61a6969cf5baed801b2376a": {
+      "examples": [
+        {
+          "actual": {
+            "output": "DeviceType",
+            "status": "ok"
+          },
+          "display": "'DeviceType'",
+          "expected": "DeviceType",
+          "explicit": false,
+          "helper": false,
+          "input": [
+            [
+              "device_type"
+            ],
+            {}
+          ],
+          "kind": "passes",
+          "line": 10,
+          "printed": true,
+          "source": "camelize(\"device_type\")",
+          "typed": true
+        },
+        {
+          "actual": {
+            "output": "deviceType",
+            "status": "ok"
+          },
+          "display": "'deviceType'",
+          "expected": "deviceType",
+          "explicit": true,
+          "helper": false,
+          "input": [
+            [
+              "device_type",
+              false
+            ],
+            {}
+          ],
+          "kind": "passes",
+          "line": 12,
+          "printed": true,
+          "source": "camelize(\"device_type\", False)",
+          "typed": true
+        },
+        {
+          "actual": {
+            "output": "IoError",
+            "status": "ok"
+          },
+          "display": "'IoError'",
+          "expected": "IoError",
+          "explicit": false,
+          "helper": true,
+          "input": [
+            [
+              "io_error"
+            ],
+            {}
+          ],
+          "kind": "passes",
+          "line": 18,
+          "printed": true,
+          "source": "camelize(underscore(\"IOError\"))",
+          "typed": true
+        }
+      ],
+      "matched": 0,
+      "ref": "6abbf62be8e67b147b10d3478382c52ac28fd6bff61a6969cf5baed801b2376a",
+      "uid": "U03"
+    },
+    "70a94a347c3afebd4e6bf6ee29bd5e10114409fa8046e59cdbe29d97cd12bad8": {
+      "examples": [
+        {
+          "display": "",
+          "kind": "setup",
+          "line": 13,
+          "source": "from colour import rgb2hex"
+        },
+        {
+          "actual": {
+            "output": "#0f0",
+            "status": "ok"
+          },
+          "display": "'#0f0'",
+          "expected": "#0f0",
+          "explicit": false,
+          "helper": false,
+          "input": [
+            [
+              [
+                0.0,
+                1.0,
+                0.0
+              ]
+            ],
+            {}
+          ],
+          "kind": "passes",
+          "line": 15,
+          "printed": true,
+          "source": "rgb2hex((0.0,1.0,0.0))",
+          "typed": true
+        },
+        {
+          "actual": {
+            "output": "#0ff",
+            "status": "ok"
+          },
+          "display": "'#0ff'",
+          "expected": "#0ff",
+          "explicit": false,
+          "helper": false,
+          "input": [
+            [
+              [
+                0.0,
+                0.999999,
+                1.0
+              ]
+            ],
+            {}
+          ],
+          "kind": "passes",
+          "line": 20,
+          "printed": true,
+          "source": "rgb2hex((0.0,0.999999,1.0))",
+          "typed": true
+        },
+        {
+          "actual": {
+            "output": "#3bffff",
+            "status": "ok"
+          },
+          "display": "'#3bffff'",
+          "expected": "#3bffff",
+          "explicit": false,
+          "helper": false,
+          "input": [
+            [
+              [
+                0.23,
+                1.0,
+                1.0
+              ]
+            ],
+            {}
+          ],
+          "kind": "passes",
+          "line": 25,
+          "printed": true,
+          "source": "rgb2hex((0.23,1.0,1.0))",
+          "typed": true
+        },
+        {
+          "actual": {
+            "output": "#00ffff",
+            "status": "ok"
+          },
+          "display": "'#00ffff'",
+          "expected": "#00ffff",
+          "explicit": true,
+          "helper": false,
+          "input": [
+            [
+              [
+                0.0,
+                0.999999,
+                1.0
+              ]
+            ],
+            {
+              "force_long": true
+            }
+          ],
+          "kind": "passes",
+          "line": 28,
+          "printed": true,
+          "source": "rgb2hex((0.0,0.999999,1.0), force_long=True)",
+          "typed": true
+        }
+      ],
+      "matched": 0,
+      "ref": "70a94a347c3afebd4e6bf6ee29bd5e10114409fa8046e59cdbe29d97cd12bad8",
+      "uid": "U08"
+    },
+    "774e08be8340a6b6eed0cac27e4bad3ec189503c25526f163f54b6b09e5efa38": {
+      "examples": [],
+      "matched": 1,
+      "ref": "8241aaa6c7f5f52d0334aa8cf3dff68f8f1d03d7ce0942103aca49d287c5bac5",
+      "uid": "U05"
+    },
+    "7ec3e9583db245da798c0481674a1fcd4cd7ff8bbc262d99b164aa8f1dd2e385": {
+      "examples": [],
+      "matched": 0,
+      "ref": "7ec3e9583db245da798c0481674a1fcd4cd7ff8bbc262d99b164aa8f1dd2e385",
+      "uid": "U01"
+    },
+    "8241aaa6c7f5f52d0334aa8cf3dff68f8f1d03d7ce0942103aca49d287c5bac5": {
+      "examples": [],
+      "matched": 1,
+      "ref": "8241aaa6c7f5f52d0334aa8cf3dff68f8f1d03d7ce0942103aca49d287c5bac5",
+      "uid": "U05"
+    },
+    "8dd26bc2234e4f2ed00a3fc9c0297f7975082f12567a43001c53e1f03522c43e": {
+      "examples": [
+        {
+          "actual": {
+            "output": true,
+            "status": "ok"
+          },
+          "display": "True",
+          "expected": true,
+          "explicit": false,
+          "helper": false,
+          "input": [
+            [
+              [
+                "1",
+                "2",
+                "3",
+                "4",
+                "5"
+              ]
+            ],
+            {
+              "key": "int"
+            }
+          ],
+          "kind": "passes",
+          "line": 10,
+          "printed": true,
+          "source": "is_sorted(['1', '2', '3', '4', '5'], key=int)",
+          "typed": true
+        },
+        {
+          "actual": {
+            "output": false,
+            "status": "ok"
+          },
+          "display": "False",
+          "expected": false,
+          "explicit": false,
+          "helper": false,
+          "input": [
+            [
+              [
+                5,
+                4,
+                3,
+                1,
+                2
+              ]
+            ],
+            {
+              "reverse": true
+            }
+          ],
+          "kind": "passes",
+          "line": 12,
+          "printed": true,
+          "source": "is_sorted([5, 4, 3, 1, 2], reverse=True)",
+          "typed": true
+        },
+        {
+          "actual": {
+            "output": true,
+            "status": "ok"
+          },
+          "display": "True",
+          "expected": true,
+          "explicit": false,
+          "helper": false,
+          "input": [
+            [
+              [
+                1,
+                2,
+                2
+              ]
+            ],
+            {}
+          ],
+          "kind": "passes",
+          "line": 18,
+          "printed": true,
+          "source": "is_sorted([1, 2, 2])",
+          "typed": true
+        },
+        {
+          "actual": {
+            "output": false,
+            "status": "ok"
+          },
+          "display": "False",
+          "expected": false,
+          "explicit": true,
+          "helper": false,
+          "input": [
+            [
+              [
+                1,
+                2,
+                2
+              ]
+            ],
+            {
+              "strict": true
+            }
+          ],
+          "kind": "passes",
+          "line": 20,
+          "printed": true,
+          "source": "is_sorted([1, 2, 2], strict=True)",
+          "typed": true
+        }
+      ],
+      "matched": 0,
+      "ref": "8dd26bc2234e4f2ed00a3fc9c0297f7975082f12567a43001c53e1f03522c43e",
+      "uid": "U04"
+    },
+    "927a9a68d0512c2cbd59b6f92204255074ebd68814d6cb0f727aecffaa6546fd": {
+      "examples": [
+        {
+          "actual": {
+            "output": [],
+            "status": "ok"
+          },
+          "display": "[]",
+          "expected": [],
+          "explicit": false,
+          "helper": false,
+          "input": [
+            [
+              [
+                1,
+                2,
+                3,
+                4
+              ]
+            ],
+            {}
+          ],
+          "kind": "passes",
+          "line": 10,
+          "printed": true,
+          "source": "redundant([1, 2, 3, 4])",
+          "typed": true
+        },
+        {
+          "actual": {
+            "output": [
+              2,
+              3
+            ],
+            "status": "ok"
+          },
+          "display": "[2, 3]",
+          "expected": [
+            2,
+            3
+          ],
+          "explicit": true,
+          "helper": false,
+          "input": [
+            [
+              [
+                1,
+                2,
+                3,
+                2,
+                3,
+                3,
+                4
+              ]
+            ],
+            {
+              "groups": false
+            }
+          ],
+          "kind": "passes",
+          "line": 12,
+          "printed": true,
+          "source": "redundant([1, 2, 3, 2, 3, 3, 4], groups=False)",
+          "typed": true
+        },
+        {
+          "actual": {
+            "output": [
+              [
+                2,
+                2
+              ],
+              [
+                3,
+                3,
+                3
+              ]
+            ],
+            "status": "ok"
+          },
+          "display": "[[2, 2], [3, 3, 3]]",
+          "expected": [
+            [
+              2,
+              2
+            ],
+            [
+              3,
+              3,
+              3
+            ]
+          ],
+          "explicit": true,
+          "helper": false,
+          "input": [
+            [
+              [
+                1,
+                2,
+                3,
+                2,
+                3,
+                3,
+                4
+              ]
+            ],
+            {
+              "groups": true
+            }
+          ],
+          "kind": "passes",
+          "line": 14,
+          "printed": true,
+          "source": "redundant([1, 2, 3, 2, 3, 3, 4], groups=True)",
+          "typed": true
+        },
+        {
+          "actual": {
+            "output": [
+              "Hi"
+            ],
+            "status": "ok"
+          },
+          "display": "['Hi']",
+          "expected": [
+            "Hi"
+          ],
+          "explicit": true,
+          "helper": false,
+          "input": [
+            [
+              [
+                "hi",
+                "Hi",
+                "HI",
+                "hello"
+              ]
+            ],
+            {
+              "groups": false,
+              "key": "str.lower"
+            }
+          ],
+          "kind": "passes",
+          "line": 20,
+          "printed": true,
+          "source": "redundant(['hi', 'Hi', 'HI', 'hello'], groups=False, key=str.lower)",
+          "typed": true
+        },
+        {
+          "actual": {
+            "output": [
+              [
+                "hi",
+                "Hi",
+                "HI"
+              ]
+            ],
+            "status": "ok"
+          },
+          "display": "[['hi', 'Hi', 'HI']]",
+          "expected": [
+            [
+              "hi",
+              "Hi",
+              "HI"
+            ]
+          ],
+          "explicit": true,
+          "helper": false,
+          "input": [
+            [
+              [
+                "hi",
+                "Hi",
+                "HI",
+                "hello"
+              ]
+            ],
+            {
+              "groups": true,
+              "key": "str.lower"
+            }
+          ],
+          "kind": "passes",
+          "line": 22,
+          "printed": true,
+          "source": "redundant(['hi', 'Hi', 'HI', 'hello'], groups=True, key=str.lower)",
+          "typed": true
+        }
+      ],
+      "matched": 1,
+      "ref": "d88c23d20e6cef658ac55fbba8c3c502026f78e8c957e844ede72c9ae93f0ce3",
+      "uid": "U10"
+    },
+    "92e540a5396d87a229fb9bb8bbd22777c36761fbe77a244420a36ae8683178ed": {
+      "examples": [
+        {
+          "actual": {
+            "output": true,
+            "status": "ok"
+          },
+          "display": "True",
+          "expected": true,
+          "explicit": false,
+          "helper": false,
+          "input": [
+            [
+              [
+                "1",
+                "2",
+                "3",
+                "4",
+                "5"
+              ]
+            ],
+            {
+              "key": "int"
+            }
+          ],
+          "kind": "passes",
+          "line": 10,
+          "printed": true,
+          "source": "is_sorted(['1', '2', '3', '4', '5'], key=int)",
+          "typed": true
+        },
+        {
+          "actual": {
+            "output": false,
+            "status": "ok"
+          },
+          "display": "False",
+          "expected": false,
+          "explicit": false,
+          "helper": false,
+          "input": [
+            [
+              [
+                5,
+                4,
+                3,
+                1,
+                2
+              ]
+            ],
+            {
+              "reverse": true
+            }
+          ],
+          "kind": "passes",
+          "line": 12,
+          "printed": true,
+          "source": "is_sorted([5, 4, 3, 1, 2], reverse=True)",
+          "typed": true
+        },
+        {
+          "actual": {
+            "output": true,
+            "status": "ok"
+          },
+          "display": "True",
+          "expected": true,
+          "explicit": true,
+          "helper": false,
+          "input": [
+            [
+              [
+                1,
+                2,
+                2
+              ]
+            ],
+            {
+              "strict": false
+            }
+          ],
+          "kind": "passes",
+          "line": 18,
+          "printed": true,
+          "source": "is_sorted([1, 2, 2], strict=False)",
+          "typed": true
+        },
+        {
+          "actual": {
+            "output": false,
+            "status": "ok"
+          },
+          "display": "False",
+          "expected": false,
+          "explicit": true,
+          "helper": false,
+          "input": [
+            [
+              [
+                1,
+                2,
+                2
+              ]
+            ],
+            {
+              "strict": true
+            }
+          ],
+          "kind": "passes",
+          "line": 20,
+          "printed": true,
+          "source": "is_sorted([1, 2, 2], strict=True)",
+          "typed": true
+        }
+      ],
+      "matched": 1,
+      "ref": "92e540a5396d87a229fb9bb8bbd22777c36761fbe77a244420a36ae8683178ed",
+      "uid": "U04"
+    },
+    "9335274e21214d1b69c27d84268e671b701a52320240dd7e6270d88dc0d0ee79": {
+      "examples": [],
+      "matched": 1,
+      "ref": "9335274e21214d1b69c27d84268e671b701a52320240dd7e6270d88dc0d0ee79",
+      "uid": "U01"
+    },
+    "943992d7595ce168cb13230ab3b20b31375609b508a76d3df70358cc8e09b7f2": {
+      "examples": [
+        {
+          "actual": {
+            "output": "DeviceType",
+            "status": "ok"
+          },
+          "display": "'DeviceType'",
+          "expected": "DeviceType",
+          "explicit": true,
+          "helper": false,
+          "input": [
+            [
+              "device_type",
+              true
+            ],
+            {}
+          ],
+          "kind": "passes",
+          "line": 10,
+          "printed": true,
+          "source": "camelize(\"device_type\", True)",
+          "typed": true
+        },
+        {
+          "actual": {
+            "output": "deviceType",
+            "status": "ok"
+          },
+          "display": "'deviceType'",
+          "expected": "deviceType",
+          "explicit": true,
+          "helper": false,
+          "input": [
+            [
+              "device_type",
+              false
+            ],
+            {}
+          ],
+          "kind": "passes",
+          "line": 12,
+          "printed": true,
+          "source": "camelize(\"device_type\", False)",
+          "typed": true
+        },
+        {
+          "actual": {
+            "output": "IoError",
+            "status": "ok"
+          },
+          "display": "'IoError'",
+          "expected": "IoError",
+          "explicit": true,
+          "helper": true,
+          "input": [
+            [
+              "io_error",
+              true
+            ],
+            {}
+          ],
+          "kind": "passes",
+          "line": 18,
+          "printed": true,
+          "source": "camelize(underscore(\"IOError\"), True)",
+          "typed": true
+        }
+      ],
+      "matched": 1,
+      "ref": "943992d7595ce168cb13230ab3b20b31375609b508a76d3df70358cc8e09b7f2",
+      "uid": "U03"
+    },
+    "9441ab6ab93e758c77f18079cb514df02f906dde663e647c765afbeeae33dc98": {
+      "examples": [
+        {
+          "display": "",
+          "kind": "setup",
+          "line": 13,
+          "source": "from colour import rgb2hex"
+        },
+        {
+          "display": "'#0f0'",
+          "kind": "syntax",
+          "line": 15,
+          "source": "rgb2 tqdm((0.0,1.0,0.0))"
+        },
+        {
+          "actual": {
+            "output": "#0ff",
+            "status": "ok"
+          },
+          "display": "'#0ff'",
+          "expected": "#0ff",
+          "explicit": false,
+          "helper": false,
+          "input": [
+            [
+              [
+                0.0,
+                0.999999,
+                1.0
+              ]
+            ],
+            {}
+          ],
+          "kind": "passes",
+          "line": 20,
+          "printed": true,
+          "source": "rgb2hex((0.0,0.999999,1.0))",
+          "typed": true
+        },
+        {
+          "actual": {
+            "output": "#3bffff",
+            "status": "ok"
+          },
+          "display": "'#3bffff'",
+          "expected": "#3bffff",
+          "explicit": false,
+          "helper": false,
+          "input": [
+            [
+              [
+                0.23,
+                1.0,
+                1.0
+              ]
+            ],
+            {}
+          ],
+          "kind": "passes",
+          "line": 25,
+          "printed": true,
+          "source": "rgb2hex((0.23,1.0,1.0))",
+          "typed": true
+        },
+        {
+          "actual": {
+            "output": "#00ffff",
+            "status": "ok"
+          },
+          "display": "'#00ffff'",
+          "expected": "#00ffff",
+          "explicit": true,
+          "helper": false,
+          "input": [
+            [
+              [
+                0.0,
+                0.999999,
+                1.0
+              ]
+            ],
+            {
+              "force_long": true
+            }
+          ],
+          "kind": "passes",
+          "line": 28,
+          "printed": true,
+          "source": "rgb2hex((0.0,0.999999,1.0), force_long=True)",
+          "typed": true
+        }
+      ],
+      "matched": 0,
+      "ref": "70a94a347c3afebd4e6bf6ee29bd5e10114409fa8046e59cdbe29d97cd12bad8",
+      "uid": "U08"
+    },
+    "96eb08c791e80e6c62c6fa309e18ed84e6d49b36c745e6ca5c84342566f3e0e4": {
+      "examples": [],
+      "matched": 1,
+      "ref": "96eb08c791e80e6c62c6fa309e18ed84e6d49b36c745e6ca5c84342566f3e0e4",
+      "uid": "U09"
+    },
+    "af7eca95bd07d3281d5c1dbe796d87ddf3634956d96df9a88d0a6fc9d4803cb5": {
+      "examples": [
+        {
+          "display": "",
+          "kind": "setup",
+          "line": 13,
+          "source": "from colour import rgb2hex"
+        },
+        {
+          "display": "'#0f0'",
+          "kind": "syntax",
+          "line": 15,
+          "source": "rgb2 tqdm((0.0,1.0,0.0))"
+        },
+        {
+          "actual": {
+            "output": "#0ff",
+            "status": "ok"
+          },
+          "display": "'#0ff'",
+          "expected": "#0ff",
+          "explicit": false,
+          "helper": false,
+          "input": [
+            [
+              [
+                0.0,
+                0.999999,
+                1.0
+              ]
+            ],
+            {}
+          ],
+          "kind": "passes",
+          "line": 20,
+          "printed": true,
+          "source": "rgb2hex((0.0,0.999999,1.0))",
+          "typed": true
+        },
+        {
+          "actual": {
+            "output": "#3bffff",
+            "status": "ok"
+          },
+          "display": "'#3bffff'",
+          "expected": "#3bffff",
+          "explicit": false,
+          "helper": false,
+          "input": [
+            [
+              [
+                0.23,
+                1.0,
+                1.0
+              ]
+            ],
+            {}
+          ],
+          "kind": "passes",
+          "line": 25,
+          "printed": true,
+          "source": "rgb2hex((0.23,1.0,1.0))",
+          "typed": true
+        },
+        {
+          "actual": {
+            "output": "#00ffff",
+            "status": "ok"
+          },
+          "display": "'#00ffff'",
+          "expected": "#00ffff",
+          "explicit": true,
+          "helper": false,
+          "input": [
+            [
+              [
+                0.0,
+                0.999999,
+                1.0
+              ]
+            ],
+            {
+              "force_long": true
+            }
+          ],
+          "kind": "passes",
+          "line": 28,
+          "printed": true,
+          "source": "rgb2hex((0.0,0.999999,1.0), force_long=True)",
+          "typed": true
+        }
+      ],
+      "matched": 0,
+      "ref": "70a94a347c3afebd4e6bf6ee29bd5e10114409fa8046e59cdbe29d97cd12bad8",
+      "uid": "U08"
+    },
+    "afc112190361e9f184dc7a6a27c498dff963a743fea4ecdf59348cc345964f04": {
+      "examples": [
+        {
+          "actual": {
+            "output": true,
+            "status": "ok"
+          },
+          "display": "True",
+          "expected": true,
+          "explicit": false,
+          "helper": false,
+          "input": [
+            [
+              [
+                "1",
+                "2",
+                "3",
+                "4",
+                "5"
+              ]
+            ],
+            {
+              "key": "int"
+            }
+          ],
+          "kind": "passes",
+          "line": 10,
+          "printed": true,
+          "source": "is_sorted(['1', '2', '3', '4', '5'], key=int)",
+          "typed": true
+        },
+        {
+          "actual": {
+            "output": false,
+            "status": "ok"
+          },
+          "display": "False",
+          "expected": false,
+          "explicit": false,
+          "helper": false,
+          "input": [
+            [
+              [
+                5,
+                4,
+                3,
+                1,
+                2
+              ]
+            ],
+            {
+              "reverse": true
+            }
+          ],
+          "kind": "passes",
+          "line": 12,
+          "printed": true,
+          "source": "is_sorted([5, 4, 3, 1, 2], reverse=True)",
+          "typed": true
+        },
+        {
+          "actual": {
+            "output": false,
+            "status": "ok"
+          },
+          "display": "True",
+          "expected": true,
+          "explicit": true,
+          "helper": false,
+          "input": [
+            [
+              [
+                1,
+                0,
+                0
+              ]
+            ],
+            {
+              "strict": false
+            }
+          ],
+          "kind": "wrong_output",
+          "line": 18,
+          "printed": false,
+          "source": "is_sorted([1, 0, 0], strict=False)",
+          "typed": false
+        },
+        {
+          "actual": {
+            "output": false,
+            "status": "ok"
+          },
+          "display": "False",
+          "expected": false,
+          "explicit": true,
+          "helper": false,
+          "input": [
+            [
+              [
+                1,
+                0,
+                0
+              ]
+            ],
+            {
+              "strict": true
+            }
+          ],
+          "kind": "passes",
+          "line": 20,
+          "printed": true,
+          "source": "is_sorted([1, 0, 0], strict=True)",
+          "typed": true
+        }
+      ],
+      "matched": 1,
+      "ref": "92e540a5396d87a229fb9bb8bbd22777c36761fbe77a244420a36ae8683178ed",
+      "uid": "U04"
+    },
+    "beb0693650cf0db17acc381740a010d887ef5d14ef77a4ab0ad9f16c2f062069": {
+      "examples": [
+        {
+          "actual": {
+            "output": true,
+            "status": "ok"
+          },
+          "display": "True",
+          "expected": true,
+          "explicit": false,
+          "helper": false,
+          "input": [
+            [
+              [
+                "1",
+                "2",
+                "3",
+                "4",
+                "5"
+              ]
+            ],
+            {
+              "key": "int"
+            }
+          ],
+          "kind": "passes",
+          "line": 10,
+          "printed": true,
+          "source": "is_sorted(['1', '2', '3', '4', '5'], key=int)",
+          "typed": true
+        },
+        {
+          "actual": {
+            "output": false,
+            "status": "ok"
+          },
+          "display": "False",
+          "expected": false,
+          "explicit": false,
+          "helper": false,
+          "input": [
+            [
+              [
+                5,
+                4,
+                3,
+                1,
+                2
+              ]
+            ],
+            {
+              "reverse": true
+            }
+          ],
+          "kind": "passes",
+          "line": 12,
+          "printed": true,
+          "source": "is_sorted([5, 4, 3, 1, 2], reverse=True)",
+          "typed": true
+        },
+        {
+          "actual": {
+            "output": true,
+            "status": "ok"
+          },
+          "display": "True",
+          "expected": true,
+          "explicit": false,
+          "helper": false,
+          "input": [
+            [
+              [
+                1,
+                6,
+                6
+              ]
+            ],
+            {}
+          ],
+          "kind": "passes",
+          "line": 18,
+          "printed": true,
+          "source": "is_sorted([1, 6, 6])",
+          "typed": true
+        },
+        {
+          "actual": {
+            "output": false,
+            "status": "ok"
+          },
+          "display": "False",
+          "expected": false,
+          "explicit": true,
+          "helper": false,
+          "input": [
+            [
+              [
+                1,
+                6,
+                6
+              ]
+            ],
+            {
+              "strict": true
+            }
+          ],
+          "kind": "passes",
+          "line": 20,
+          "printed": true,
+          "source": "is_sorted([1, 6, 6], strict=True)",
+          "typed": true
+        }
+      ],
+      "matched": 0,
+      "ref": "8dd26bc2234e4f2ed00a3fc9c0297f7975082f12567a43001c53e1f03522c43e",
+      "uid": "U04"
+    },
+    "c30064bcd315cefcb8943941d1996c77058d4459800a9ba37baf8561e0f6afe1": {
+      "examples": [
+        {
+          "actual": {
+            "output": true,
+            "status": "ok"
+          },
+          "display": "True",
+          "expected": true,
+          "explicit": false,
+          "helper": false,
+          "input": [
+            [
+              [
+                "1",
+                "2",
+                "3",
+                "4",
+                "5"
+              ]
+            ],
+            {
+              "key": "int"
+            }
+          ],
+          "kind": "passes",
+          "line": 10,
+          "printed": true,
+          "source": "is_sorted(['1', '2', '3', '4', '5'], key=int)",
+          "typed": true
+        },
+        {
+          "actual": {
+            "output": false,
+            "status": "ok"
+          },
+          "display": "False",
+          "expected": false,
+          "explicit": false,
+          "helper": false,
+          "input": [
+            [
+              [
+                5,
+                4,
+                3,
+                1,
+                2
+              ]
+            ],
+            {
+              "reverse": true
+            }
+          ],
+          "kind": "passes",
+          "line": 12,
+          "printed": true,
+          "source": "is_sorted([5, 4, 3, 1, 2], reverse=True)",
+          "typed": true
+        },
+        {
+          "actual": {
+            "output": false,
+            "status": "ok"
+          },
+          "display": "True",
+          "expected": true,
+          "explicit": false,
+          "helper": false,
+          "input": [
+            [
+              [
+                1,
+                -1,
+                2,
+                2
+              ]
+            ],
+            {}
+          ],
+          "kind": "wrong_output",
+          "line": 18,
+          "printed": false,
+          "source": "is_sorted([1, -1, 2, 2])",
+          "typed": false
+        },
+        {
+          "actual": {
+            "output": false,
+            "status": "ok"
+          },
+          "display": "False",
+          "expected": false,
+          "explicit": true,
+          "helper": false,
+          "input": [
+            [
+              [
+                1,
+                2,
+                2
+              ]
+            ],
+            {
+              "strict": true
+            }
+          ],
+          "kind": "passes",
+          "line": 20,
+          "printed": true,
+          "source": "is_sorted([1, 2, 2], strict=True)",
+          "typed": true
+        }
+      ],
+      "matched": 0,
+      "ref": "8dd26bc2234e4f2ed00a3fc9c0297f7975082f12567a43001c53e1f03522c43e",
+      "uid": "U04"
+    },
+    "caa86b7677a5dad6daff6b05e2adb2ff1bacdf8b3bd4dde170677451d38d7c5a": {
+      "examples": [],
+      "matched": 0,
+      "ref": "caa86b7677a5dad6daff6b05e2adb2ff1bacdf8b3bd4dde170677451d38d7c5a",
+      "uid": "U02"
+    },
+    "cb3b290be9d59c717890b49f89fd20fff2d579ac2fa562e8f930917cc997ebe4": {
+      "examples": [
+        {
+          "actual": {
+            "output": "DeviceType",
+            "status": "ok"
+          },
+          "display": "'deviceType'",
+          "expected": "deviceType",
+          "explicit": false,
+          "helper": false,
+          "input": [
+            [
+              "device_type"
+            ],
+            {}
+          ],
+          "kind": "wrong_output",
+          "line": 10,
+          "printed": false,
+          "source": "camelize(\"device_type\")",
+          "typed": false
+        },
+        {
+          "actual": {
+            "output": "deviceType",
+            "status": "ok"
+          },
+          "display": "'deviceType'",
+          "expected": "deviceType",
+          "explicit": true,
+          "helper": false,
+          "input": [
+            [
+              "device_type",
+              false
+            ],
+            {}
+          ],
+          "kind": "passes",
+          "line": 12,
+          "printed": true,
+          "source": "camelize(\"device_type\", False)",
+          "typed": true
+        },
+        {
+          "actual": {
+            "output": "IoError",
+            "status": "ok"
+          },
+          "display": "'IoError'",
+          "expected": "IoError",
+          "explicit": false,
+          "helper": true,
+          "input": [
+            [
+              "io_error"
+            ],
+            {}
+          ],
+          "kind": "passes",
+          "line": 18,
+          "printed": true,
+          "source": "camelize(underscore(\"IOError\"))",
+          "typed": true
+        }
+      ],
+      "matched": 0,
+      "ref": "6abbf62be8e67b147b10d3478382c52ac28fd6bff61a6969cf5baed801b2376a",
+      "uid": "U03"
+    },
+    "d2dc49730c6af8c6d3e9ff1dcacf20f47b16b3cf9245714202a7b75ad3cbd615": {
+      "examples": [],
+      "matched": 1,
+      "ref": "d2dc49730c6af8c6d3e9ff1dcacf20f47b16b3cf9245714202a7b75ad3cbd615",
+      "uid": "U07"
+    },
+    "d88c23d20e6cef658ac55fbba8c3c502026f78e8c957e844ede72c9ae93f0ce3": {
+      "examples": [
+        {
+          "actual": {
+            "output": [],
+            "status": "ok"
+          },
+          "display": "[]",
+          "expected": [],
+          "explicit": false,
+          "helper": false,
+          "input": [
+            [
+              [
+                1,
+                2,
+                3,
+                4
+              ]
+            ],
+            {}
+          ],
+          "kind": "passes",
+          "line": 10,
+          "printed": true,
+          "source": "redundant([1, 2, 3, 4])",
+          "typed": true
+        },
+        {
+          "actual": {
+            "output": [
+              2,
+              3
+            ],
+            "status": "ok"
+          },
+          "display": "[2, 3]",
+          "expected": [
+            2,
+            3
+          ],
+          "explicit": true,
+          "helper": false,
+          "input": [
+            [
+              [
+                1,
+                2,
+                3,
+                2,
+                3,
+                3,
+                4
+              ]
+            ],
+            {
+              "groups": false
+            }
+          ],
+          "kind": "passes",
+          "line": 12,
+          "printed": true,
+          "source": "redundant([1, 2, 3, 2, 3, 3, 4], groups=False)",
+          "typed": true
+        },
+        {
+          "actual": {
+            "output": [
+              [
+                2,
+                2
+              ],
+              [
+                3,
+                3,
+                3
+              ]
+            ],
+            "status": "ok"
+          },
+          "display": "[[2, 2], [3, 3, 3]]",
+          "expected": [
+            [
+              2,
+              2
+            ],
+            [
+              3,
+              3,
+              3
+            ]
+          ],
+          "explicit": true,
+          "helper": false,
+          "input": [
+            [
+              [
+                1,
+                2,
+                3,
+                2,
+                3,
+                3,
+                4
+              ]
+            ],
+            {
+              "groups": true
+            }
+          ],
+          "kind": "passes",
+          "line": 14,
+          "printed": true,
+          "source": "redundant([1, 2, 3, 2, 3, 3, 4], groups=True)",
+          "typed": true
+        },
+        {
+          "actual": {
+            "output": [
+              "Hi"
+            ],
+            "status": "ok"
+          },
+          "display": "['Hi']",
+          "expected": [
+            "Hi"
+          ],
+          "explicit": true,
+          "helper": false,
+          "input": [
+            [
+              [
+                "hi",
+                "Hi",
+                "HI",
+                "hello"
+              ]
+            ],
+            {
+              "groups": false,
+              "key": "str.lower"
+            }
+          ],
+          "kind": "passes",
+          "line": 20,
+          "printed": true,
+          "source": "redundant(['hi', 'Hi', 'HI', 'hello'], groups=False, key=str.lower)",
+          "typed": true
+        },
+        {
+          "actual": {
+            "output": [
+              [
+                "hi",
+                "Hi",
+                "HI"
+              ]
+            ],
+            "status": "ok"
+          },
+          "display": "[['hi', 'Hi', 'HI']]",
+          "expected": [
+            [
+              "hi",
+              "Hi",
+              "HI"
+            ]
+          ],
+          "explicit": true,
+          "helper": false,
+          "input": [
+            [
+              [
+                "hi",
+                "Hi",
+                "HI",
+                "hello"
+              ]
+            ],
+            {
+              "groups": true,
+              "key": "str.lower"
+            }
+          ],
+          "kind": "passes",
+          "line": 22,
+          "printed": true,
+          "source": "redundant(['hi', 'Hi', 'HI', 'hello'], groups=True, key=str.lower)",
+          "typed": true
+        }
+      ],
+      "matched": 1,
+      "ref": "d88c23d20e6cef658ac55fbba8c3c502026f78e8c957e844ede72c9ae93f0ce3",
+      "uid": "U10"
+    },
+    "d8e7aa671cd5b87622eb15ca346fd0e4e9851db5d3df5fbc4012b5d812707108": {
+      "examples": [
+        {
+          "actual": {
+            "output": true,
+            "status": "ok"
+          },
+          "display": "True",
+          "expected": true,
+          "explicit": false,
+          "helper": false,
+          "input": [
+            [
+              [
+                "1",
+                "2",
+                "3",
+                "4",
+                "5"
+              ]
+            ],
+            {
+              "key": "int"
+            }
+          ],
+          "kind": "passes",
+          "line": 10,
+          "printed": true,
+          "source": "is_sorted(['1', '2', '3', '4', '5'], key=int)",
+          "typed": true
+        },
+        {
+          "actual": {
+            "output": false,
+            "status": "ok"
+          },
+          "display": "False",
+          "expected": false,
+          "explicit": false,
+          "helper": false,
+          "input": [
+            [
+              [
+                5,
+                4,
+                3,
+                1,
+                2
+              ]
+            ],
+            {
+              "reverse": true
+            }
+          ],
+          "kind": "passes",
+          "line": 12,
+          "printed": true,
+          "source": "is_sorted([5, 4, 3, 1, 2], reverse=True)",
+          "typed": true
+        },
+        {
+          "actual": {
+            "output": false,
+            "status": "ok"
+          },
+          "display": "True",
+          "expected": true,
+          "explicit": false,
+          "helper": false,
+          "input": [
+            [
+              [
+                1,
+                -1,
+                2
+              ]
+            ],
+            {}
+          ],
+          "kind": "wrong_output",
+          "line": 18,
+          "printed": false,
+          "source": "is_sorted([1, -1, 2])",
+          "typed": false
+        },
+        {
+          "actual": {
+            "output": false,
+            "status": "ok"
+          },
+          "display": "False",
+          "expected": false,
+          "explicit": true,
+          "helper": false,
+          "input": [
+            [
+              [
+                1,
+                2,
+                2
+              ]
+            ],
+            {
+              "strict": true
+            }
+          ],
+          "kind": "passes",
+          "line": 20,
+          "printed": true,
+          "source": "is_sorted([1, 2, 2], strict=True)",
+          "typed": true
+        }
+      ],
+      "matched": 0,
+      "ref": "8dd26bc2234e4f2ed00a3fc9c0297f7975082f12567a43001c53e1f03522c43e",
+      "uid": "U04"
+    },
+    "dc92231836340697401b3b0315d8e9f3d9724e4ad81b132d6b3600cdf581726a": {
+      "examples": [],
+      "matched": 1,
+      "ref": "2ce3a08471b3724a9f00d861b04c7af2138133956290321dc85f4ad1fb0d6690",
+      "uid": "U02"
+    },
+    "df17cea14a39e8b3c5c44e355b3fdca7dcdfbd4cf5e598291bf990fc142c9ddc": {
+      "examples": [],
+      "matched": 0,
+      "ref": "df17cea14a39e8b3c5c44e355b3fdca7dcdfbd4cf5e598291bf990fc142c9ddc",
+      "uid": "U05"
+    },
+    "f35a7e91f15aae62e2918c40e296e11e83ccf96b7d7a15badd3ffda075b7f4fb": {
+      "examples": [
+        {
+          "display": "",
+          "kind": "setup",
+          "line": 13,
+          "source": "from colour import rgb2hex"
+        },
+        {
+          "actual": {
+            "output": "#0f0",
+            "status": "ok"
+          },
+          "display": "'#0f0'",
+          "expected": "#0f0",
+          "explicit": true,
+          "helper": false,
+          "input": [
+            [
+              [
+                0.0,
+                1.0,
+                0.0
+              ]
+            ],
+            {
+              "force_long": false
+            }
+          ],
+          "kind": "passes",
+          "line": 15,
+          "printed": true,
+          "source": "rgb2hex((0.0,1.0,0.0), force_long=False)",
+          "typed": true
+        },
+        {
+          "actual": {
+            "output": "#0ff",
+            "status": "ok"
+          },
+          "display": "'#0ff'",
+          "expected": "#0ff",
+          "explicit": true,
+          "helper": false,
+          "input": [
+            [
+              [
+                0.0,
+                0.999999,
+                1.0
+              ]
+            ],
+            {
+              "force_long": false
+            }
+          ],
+          "kind": "passes",
+          "line": 20,
+          "printed": true,
+          "source": "rgb2hex((0.0,0.999999,1.0), force_long=False)",
+          "typed": true
+        },
+        {
+          "actual": {
+            "output": "#3bffff",
+            "status": "ok"
+          },
+          "display": "'#3bffff'",
+          "expected": "#3bffff",
+          "explicit": false,
+          "helper": false,
+          "input": [
+            [
+              [
+                0.23,
+                1.0,
+                1.0
+              ]
+            ],
+            {}
+          ],
+          "kind": "passes",
+          "line": 25,
+          "printed": true,
+          "source": "rgb2hex((0.23,1.0,1.0))",
+          "typed": true
+        },
+        {
+          "actual": {
+            "output": "#00ffff",
+            "status": "ok"
+          },
+          "display": "'#00ffff'",
+          "expected": "#00ffff",
+          "explicit": true,
+          "helper": false,
+          "input": [
+            [
+              [
+                0.0,
+                0.999999,
+                1.0
+              ]
+            ],
+            {
+              "force_long": true
+            }
+          ],
+          "kind": "passes",
+          "line": 28,
+          "printed": true,
+          "source": "rgb2hex((0.0,0.999999,1.0), force_long=True)",
+          "typed": true
+        }
+      ],
+      "matched": 1,
+      "ref": "f35a7e91f15aae62e2918c40e296e11e83ccf96b7d7a15badd3ffda075b7f4fb",
+      "uid": "U08"
+    }
+  },
+  "reference": {
+    "affected": 0,
+    "call_errors": 0,
+    "fewer_prompts": 0,
+    "files": 20,
+    "passes": 32,
+    "prompt_errors": 0,
+    "prompts": 34,
+    "prompts_lost": 0,
+    "setup": 2,
+    "with_examples": 8
+  }
+}

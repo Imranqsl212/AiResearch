@@ -1,0 +1,511 @@
+{
+  "pilot": "b523da71ac7c7b2480d1097c696614aa5daeb00d474d345ce5fef43284c48ba1",
+  "projects": {
+    "CPython": {
+      "language": "Python",
+      "license_label": "PSF-2.0",
+      "license_source": "https://docs.python.org/3.12/license.html",
+      "scope": "3.12",
+      "upstream": "https://github.com/python/cpython"
+    },
+    "Commons CSV": {
+      "language": "Java",
+      "license_label": "Apache-2.0",
+      "license_source": "https://github.com/apache/commons-csv",
+      "scope": "1.14.2-SNAPSHOT live docs",
+      "upstream": "https://github.com/apache/commons-csv"
+    },
+    "Go": {
+      "language": "Go",
+      "license_label": "BSD-3-Clause",
+      "license_source": "https://go.dev/LICENSE",
+      "scope": "go1.27.5 live docs",
+      "upstream": "https://github.com/golang/go"
+    },
+    "Guava": {
+      "language": "Java",
+      "license_label": "Apache-2.0",
+      "license_source": "https://github.com/google/guava",
+      "scope": "33.4.8-jre",
+      "upstream": "https://github.com/google/guava"
+    },
+    "Jackson": {
+      "language": "Java",
+      "license_label": "Apache-2.0",
+      "license_source": "https://github.com/FasterXML/jackson-databind",
+      "scope": "2.17 branch",
+      "upstream": "https://github.com/FasterXML/jackson-databind"
+    },
+    "NumPy": {
+      "language": "Python",
+      "license_label": "BSD-3-Clause core",
+      "license_source": "https://numpy.org/doc/2.3/license.html",
+      "scope": "2.3",
+      "upstream": "https://github.com/numpy/numpy"
+    },
+    "Papa Parse": {
+      "language": "JS",
+      "license_label": "MIT",
+      "license_source": "https://raw.githubusercontent.com/mholt/PapaParse/5.4.1/package.json",
+      "scope": "5.4.1 target, live docs",
+      "upstream": "https://github.com/mholt/PapaParse"
+    },
+    "Prettier": {
+      "language": "JS",
+      "license_label": "MIT",
+      "license_source": "https://github.com/prettier/prettier/tree/3.5.3",
+      "scope": "3.5.3 target, live docs",
+      "upstream": "https://github.com/prettier/prettier"
+    },
+    "SQLite": {
+      "language": "SQL",
+      "license_label": "public domain dedication",
+      "license_source": "https://sqlite.org/copyright.html",
+      "scope": "3.53.1 tested",
+      "upstream": "https://sqlite.org/src"
+    },
+    "js-yaml": {
+      "language": "JS",
+      "license_label": "MIT",
+      "license_source": "https://raw.githubusercontent.com/nodeca/js-yaml/4.1.0/package.json",
+      "scope": "4.1.0",
+      "upstream": "https://github.com/nodeca/js-yaml"
+    },
+    "markdown-it": {
+      "language": "JS",
+      "license_label": "MIT",
+      "license_source": "https://raw.githubusercontent.com/markdown-it/markdown-it/14.1.0/package.json",
+      "scope": "14.1.0",
+      "upstream": "https://github.com/markdown-it/markdown-it"
+    },
+    "node-semver": {
+      "language": "JS",
+      "license_label": "ISC",
+      "license_source": "https://raw.githubusercontent.com/npm/node-semver/v7.7.2/package.json",
+      "scope": "7.7.2",
+      "upstream": "https://github.com/npm/node-semver"
+    },
+    "pandas": {
+      "language": "Python",
+      "license_label": "BSD-3-Clause",
+      "license_source": "https://pandas.pydata.org/pandas-docs/version/2.2.3/getting_started/overview.html",
+      "scope": "2.2.3",
+      "upstream": "https://github.com/pandas-dev/pandas"
+    },
+    "qs": {
+      "language": "JS",
+      "license_label": "BSD-3-Clause",
+      "license_source": "https://raw.githubusercontent.com/ljharb/qs/v6.14.0/package.json",
+      "scope": "6.14.0",
+      "upstream": "https://github.com/ljharb/qs"
+    },
+    "yargs-parser": {
+      "language": "JS",
+      "license_label": "ISC",
+      "license_source": "https://github.com/yargs/yargs-parser",
+      "scope": "22.0.0 on main",
+      "upstream": "https://github.com/yargs/yargs-parser"
+    }
+  },
+  "registry": "05a3e174c5576bcc0f592cf2169e66a147f6705cebbc3b9d0e390bdeedc4a91d",
+  "tasks": {
+    "C01": {
+      "api_doc": "https://docs.python.org/3.12/library/json.html",
+      "id": "emit",
+      "mechanism": "json.dumps sort_keys",
+      "pilot": {
+        "bodies": [
+          "0fe575868774f88a9c1ce007124d347295df0a48e0ac7bd38ba3519a23db7dd8",
+          "70f0b4ceeea1e5854a6f7957ce20034dd5d69c78ab09504c8cb127c65951e0e4"
+        ],
+        "contracts": "75415f02d8ce7cf6af60d05bb9cde8477e1de22dfe1619e18eb94e895e4934ce",
+        "examples": "1684122e6bfe851b23b5989be073b45836a6f4be3c883c6f7a8dafc4dc6f4719"
+      },
+      "project": "CPython",
+      "stage": "existing technical adapter"
+    },
+    "C02": {
+      "api_doc": "https://docs.python.org/3.12/library/itertools.html",
+      "id": "totals",
+      "mechanism": "accumulate initial",
+      "pilot": {
+        "bodies": [
+          "ed9f63c2cd21ff01a928a66edd2206bd7d51e13b2bec2c1cc89cbb10247ea23d",
+          "f28013cc36ee8021a57bb4d7bd799d91a642e22e0101482b030f9feaab73988d"
+        ],
+        "contracts": "f75343064edac32cbf05b6d1b706ea413c68e7d01ec683615293acc7738012f2",
+        "examples": "baf7e6468aaf7e4c2c4ae08d5716c2baf10b3a896eca790bdde28b2dc3de3f99"
+      },
+      "project": "CPython",
+      "stage": "existing technical adapter"
+    },
+    "C03": {
+      "api_doc": "https://docs.python.org/3.12/library/csv.html",
+      "id": "row",
+      "mechanism": "csv.writer quoting",
+      "pilot": {
+        "bodies": [
+          "7dcdb89508deca3d8a80ed0aee4057fe2cb42b19749554ef0904292edfa5b6d5",
+          "264ce753d5c3102ff3f7d85e97eb66d2a4a1bb92b3678be034153fcc2f5c4131"
+        ],
+        "contracts": "4248c30bb075ba4299b17bad585b0282b6edaea93ec0868c9acde05be656aeb6",
+        "examples": "b489addac7e4c909197d9a74c26887c19c153e483d3d21c9dcc1d7a663c991cc"
+      },
+      "project": "CPython",
+      "stage": "existing technical adapter"
+    },
+    "C04": {
+      "api_doc": "https://sqlite.org/lang_aggfunc.html",
+      "id": "count",
+      "mechanism": "COUNT DISTINCT",
+      "pilot": {
+        "bodies": [
+          "cfb8ace350877716d8726e29cd8e5e966decf8a85b9809a8be24dd699b612e2c",
+          "9cb29697d9d78cd1363a0cced8b16726b41801f9526d9d1c622e460923cb750d"
+        ],
+        "contracts": "e15d1b08c3c3bbd7d4b5da0de07db68c487a152b0d9fdd66e656cbe954571ee4",
+        "examples": "34cfc15eef96077dde73a63c9d737f114c6c6fddb0701ee996457574e87de2c2"
+      },
+      "project": "SQLite",
+      "stage": "existing technical adapter"
+    },
+    "C05": {
+      "api_doc": "https://numpy.org/doc/2.3/reference/generated/numpy.quantile.html",
+      "id": "middle",
+      "mechanism": "quantile method",
+      "pilot": {
+        "bodies": [
+          "32cc0308a0e7d11bd5fed131aafd57617a50dfcfdb8e30fe0b188f279d5103a9",
+          "ec415f209e23ca10a3eb50b50f89c9e0c49848052c1b2a68d2b38b658a742f50"
+        ],
+        "contracts": "99ac8e7ca80a23f23f9924ad25e5470799f6a684752678e7f3b6ffe7ffe754d9",
+        "examples": "37bf63f4d4ab893fc5a0a93856747040828d313116e9b0b5de48f3c12a77277f"
+      },
+      "project": "NumPy",
+      "stage": "existing technical adapter"
+    },
+    "C06": {
+      "api_doc": "https://pandas.pydata.org/pandas-docs/version/2.2.3/reference/api/pandas.Series.rank.html",
+      "id": "ranks",
+      "mechanism": "Series.rank method",
+      "pilot": {
+        "bodies": [
+          "fe6823fabc70aee26a2c1a9632d03760b385a898bd3cb4cf87e889a8cb61824e",
+          "654c1cb89948d76f91c46187a7bf1140c91b9929667d99cc3225dcbbb857167d"
+        ],
+        "contracts": "e7b00053e4acffc41e3a5f49ba71dc5939c406036fd7aa813652edc7ddcc1393",
+        "examples": "96a1717353dcc289597da86d5ca100420248cae75bc82c7b6b3bfa812ac91e5e"
+      },
+      "project": "pandas",
+      "stage": "existing technical adapter"
+    },
+    "C07": {
+      "api_doc": "https://www.papaparse.com/docs",
+      "id": "C07",
+      "mechanism": "header",
+      "project": "Papa Parse",
+      "stage": "candidate only"
+    },
+    "C08": {
+      "api_doc": "https://www.papaparse.com/docs",
+      "id": "C08",
+      "mechanism": "dynamicTyping",
+      "project": "Papa Parse",
+      "stage": "candidate only"
+    },
+    "C09": {
+      "api_doc": "https://www.papaparse.com/docs",
+      "id": "C09",
+      "mechanism": "comments",
+      "project": "Papa Parse",
+      "stage": "candidate only"
+    },
+    "C10": {
+      "api_doc": "https://www.papaparse.com/docs",
+      "id": "C10",
+      "mechanism": "skipEmptyLines",
+      "project": "Papa Parse",
+      "stage": "candidate only"
+    },
+    "C11": {
+      "api_doc": "https://prettier.io/docs/options",
+      "id": "C11",
+      "mechanism": "semi",
+      "project": "Prettier",
+      "stage": "candidate only"
+    },
+    "C12": {
+      "api_doc": "https://prettier.io/docs/options",
+      "id": "C12",
+      "mechanism": "bracketSpacing",
+      "project": "Prettier",
+      "stage": "candidate only"
+    },
+    "C13": {
+      "api_doc": "https://prettier.io/docs/options",
+      "id": "C13",
+      "mechanism": "arrowParens",
+      "project": "Prettier",
+      "stage": "candidate only"
+    },
+    "C14": {
+      "api_doc": "https://prettier.io/docs/options",
+      "id": "C14",
+      "mechanism": "trailingComma",
+      "project": "Prettier",
+      "stage": "candidate only"
+    },
+    "C15": {
+      "api_doc": "https://raw.githubusercontent.com/nodeca/js-yaml/4.1.0/README.md",
+      "id": "C15",
+      "mechanism": "sortKeys",
+      "project": "js-yaml",
+      "stage": "candidate only"
+    },
+    "C16": {
+      "api_doc": "https://raw.githubusercontent.com/nodeca/js-yaml/4.1.0/README.md",
+      "id": "C16",
+      "mechanism": "lineWidth",
+      "project": "js-yaml",
+      "stage": "candidate only"
+    },
+    "C17": {
+      "api_doc": "https://raw.githubusercontent.com/nodeca/js-yaml/4.1.0/README.md",
+      "id": "C17",
+      "mechanism": "noRefs",
+      "project": "js-yaml",
+      "stage": "candidate only"
+    },
+    "C18": {
+      "api_doc": "https://raw.githubusercontent.com/nodeca/js-yaml/4.1.0/README.md",
+      "id": "C18",
+      "mechanism": "forceQuotes",
+      "project": "js-yaml",
+      "stage": "candidate only"
+    },
+    "C19": {
+      "api_doc": "https://raw.githubusercontent.com/markdown-it/markdown-it/14.1.0/README.md",
+      "id": "C19",
+      "mechanism": "breaks",
+      "project": "markdown-it",
+      "stage": "candidate only"
+    },
+    "C20": {
+      "api_doc": "https://raw.githubusercontent.com/markdown-it/markdown-it/14.1.0/README.md",
+      "id": "C20",
+      "mechanism": "linkify",
+      "project": "markdown-it",
+      "stage": "candidate only"
+    },
+    "C21": {
+      "api_doc": "https://raw.githubusercontent.com/markdown-it/markdown-it/14.1.0/README.md",
+      "id": "C21",
+      "mechanism": "typographer",
+      "project": "markdown-it",
+      "stage": "candidate only"
+    },
+    "C22": {
+      "api_doc": "https://raw.githubusercontent.com/markdown-it/markdown-it/14.1.0/README.md",
+      "id": "C22",
+      "mechanism": "xhtmlOut",
+      "project": "markdown-it",
+      "stage": "candidate only"
+    },
+    "C23": {
+      "api_doc": "https://raw.githubusercontent.com/ljharb/qs/v6.14.0/README.md",
+      "id": "C23",
+      "mechanism": "arrayFormat",
+      "project": "qs",
+      "stage": "candidate only"
+    },
+    "C24": {
+      "api_doc": "https://raw.githubusercontent.com/ljharb/qs/v6.14.0/README.md",
+      "id": "C24",
+      "mechanism": "allowDots",
+      "project": "qs",
+      "stage": "candidate only"
+    },
+    "C25": {
+      "api_doc": "https://raw.githubusercontent.com/ljharb/qs/v6.14.0/README.md",
+      "id": "C25",
+      "mechanism": "skipNulls",
+      "project": "qs",
+      "stage": "candidate only"
+    },
+    "C26": {
+      "api_doc": "https://raw.githubusercontent.com/ljharb/qs/v6.14.0/README.md",
+      "id": "C26",
+      "mechanism": "strictNullHandling",
+      "project": "qs",
+      "stage": "candidate only"
+    },
+    "C27": {
+      "api_doc": "https://raw.githubusercontent.com/yargs/yargs-parser/main/README.md",
+      "id": "C27",
+      "mechanism": "camel-case-expansion",
+      "project": "yargs-parser",
+      "stage": "candidate only"
+    },
+    "C28": {
+      "api_doc": "https://raw.githubusercontent.com/yargs/yargs-parser/main/README.md",
+      "id": "C28",
+      "mechanism": "dot-notation",
+      "project": "yargs-parser",
+      "stage": "candidate only"
+    },
+    "C29": {
+      "api_doc": "https://raw.githubusercontent.com/yargs/yargs-parser/main/README.md",
+      "id": "C29",
+      "mechanism": "parse-numbers",
+      "project": "yargs-parser",
+      "stage": "candidate only"
+    },
+    "C30": {
+      "api_doc": "https://raw.githubusercontent.com/yargs/yargs-parser/main/README.md",
+      "id": "C30",
+      "mechanism": "boolean-negation",
+      "project": "yargs-parser",
+      "stage": "candidate only"
+    },
+    "C31": {
+      "api_doc": "https://raw.githubusercontent.com/npm/node-semver/v7.7.2/README.md",
+      "id": "C31",
+      "mechanism": "coerce rtl",
+      "project": "node-semver",
+      "stage": "candidate only"
+    },
+    "C32": {
+      "api_doc": "https://raw.githubusercontent.com/npm/node-semver/v7.7.2/README.md",
+      "id": "C32",
+      "mechanism": "coerce includePrerelease",
+      "project": "node-semver",
+      "stage": "candidate only"
+    },
+    "C33": {
+      "api_doc": "https://raw.githubusercontent.com/npm/node-semver/v7.7.2/README.md",
+      "id": "C33",
+      "mechanism": "compareBuild vs compare",
+      "project": "node-semver",
+      "stage": "candidate only"
+    },
+    "C34": {
+      "api_doc": "https://raw.githubusercontent.com/npm/node-semver/v7.7.2/README.md",
+      "id": "C34",
+      "mechanism": "satisfies includePrerelease",
+      "project": "node-semver",
+      "stage": "candidate only"
+    },
+    "C35": {
+      "api_doc": "https://pkg.go.dev/encoding/csv",
+      "id": "C35",
+      "mechanism": "csv UseCRLF",
+      "project": "Go",
+      "stage": "candidate only"
+    },
+    "C36": {
+      "api_doc": "https://pkg.go.dev/encoding/json",
+      "id": "C36",
+      "mechanism": "json SetEscapeHTML",
+      "project": "Go",
+      "stage": "candidate only"
+    },
+    "C37": {
+      "api_doc": "https://pkg.go.dev/encoding/base64",
+      "id": "C37",
+      "mechanism": "base64 RawStdEncoding",
+      "project": "Go",
+      "stage": "candidate only"
+    },
+    "C38": {
+      "api_doc": "https://pkg.go.dev/encoding/base64",
+      "id": "C38",
+      "mechanism": "base64 URLEncoding",
+      "project": "Go",
+      "stage": "candidate only"
+    },
+    "C39": {
+      "api_doc": "https://commons.apache.org/proper/commons-csv/apidocs/org/apache/commons/csv/CSVFormat.Builder.html",
+      "id": "C39",
+      "mechanism": "setIgnoreEmptyLines",
+      "project": "Commons CSV",
+      "stage": "candidate only"
+    },
+    "C40": {
+      "api_doc": "https://commons.apache.org/proper/commons-csv/apidocs/org/apache/commons/csv/CSVFormat.Builder.html",
+      "id": "C40",
+      "mechanism": "setIgnoreHeaderCase",
+      "project": "Commons CSV",
+      "stage": "candidate only"
+    },
+    "C41": {
+      "api_doc": "https://commons.apache.org/proper/commons-csv/apidocs/org/apache/commons/csv/CSVFormat.Builder.html",
+      "id": "C41",
+      "mechanism": "setIgnoreSurroundingSpaces",
+      "project": "Commons CSV",
+      "stage": "candidate only"
+    },
+    "C42": {
+      "api_doc": "https://commons.apache.org/proper/commons-csv/apidocs/org/apache/commons/csv/CSVFormat.Builder.html",
+      "id": "C42",
+      "mechanism": "setNullString",
+      "project": "Commons CSV",
+      "stage": "candidate only"
+    },
+    "C43": {
+      "api_doc": "https://raw.githubusercontent.com/FasterXML/jackson-databind/2.17/src/main/java/com/fasterxml/jackson/databind/SerializationFeature.java",
+      "id": "C43",
+      "mechanism": "WRAP_ROOT_VALUE",
+      "project": "Jackson",
+      "stage": "candidate only"
+    },
+    "C44": {
+      "api_doc": "https://raw.githubusercontent.com/FasterXML/jackson-databind/2.17/src/main/java/com/fasterxml/jackson/databind/SerializationFeature.java",
+      "id": "C44",
+      "mechanism": "WRITE_SINGLE_ELEM_ARRAYS_UNWRAPPED",
+      "project": "Jackson",
+      "stage": "candidate only"
+    },
+    "C45": {
+      "api_doc": "https://raw.githubusercontent.com/FasterXML/jackson-databind/2.17/src/main/java/com/fasterxml/jackson/databind/SerializationFeature.java",
+      "id": "C45",
+      "mechanism": "WRITE_DATES_AS_TIMESTAMPS",
+      "project": "Jackson",
+      "stage": "candidate only"
+    },
+    "C46": {
+      "api_doc": "https://raw.githubusercontent.com/FasterXML/jackson-databind/2.17/src/main/java/com/fasterxml/jackson/databind/SerializationFeature.java",
+      "id": "C46",
+      "mechanism": "WRITE_ENUMS_USING_INDEX",
+      "project": "Jackson",
+      "stage": "candidate only"
+    },
+    "C47": {
+      "api_doc": "https://guava.dev/releases/33.4.8-jre/api/docs/com/google/common/base/Splitter.html",
+      "id": "C47",
+      "mechanism": "omitEmptyStrings",
+      "project": "Guava",
+      "stage": "candidate only"
+    },
+    "C48": {
+      "api_doc": "https://guava.dev/releases/33.4.8-jre/api/docs/com/google/common/base/Splitter.html",
+      "id": "C48",
+      "mechanism": "trimResults",
+      "project": "Guava",
+      "stage": "candidate only"
+    },
+    "C49": {
+      "api_doc": "https://guava.dev/releases/33.4.8-jre/api/docs/com/google/common/base/Splitter.html",
+      "id": "C49",
+      "mechanism": "limit",
+      "project": "Guava",
+      "stage": "candidate only"
+    },
+    "C50": {
+      "api_doc": "https://guava.dev/releases/33.4.8-jre/api/docs/com/google/common/base/Splitter.html",
+      "id": "C50",
+      "mechanism": "fixedLength",
+      "project": "Guava",
+      "stage": "candidate only"
+    }
+  }
+}

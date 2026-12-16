@@ -1,0 +1,471 @@
+{
+  "probes": {
+    "C08": {
+      "input": "#batch\ntrue,8",
+      "reference": [
+        [
+          [
+            "#batch"
+          ],
+          [
+            true,
+            8
+          ]
+        ],
+        [
+          [
+            "#batch"
+          ],
+          [
+            "true",
+            "8"
+          ]
+        ]
+      ],
+      "changed_setting": [
+        [
+          [
+            true,
+            8
+          ]
+        ],
+        [
+          [
+            "true",
+            "8"
+          ]
+        ]
+      ]
+    },
+    "C09": {
+      "input": "#batch\ntrue,8",
+      "reference": [
+        [
+          [
+            "true",
+            "8"
+          ]
+        ],
+        [
+          [
+            "#batch"
+          ],
+          [
+            "true",
+            "8"
+          ]
+        ]
+      ],
+      "changed_setting": [
+        [
+          [
+            true,
+            8
+          ]
+        ],
+        [
+          [
+            "#batch"
+          ],
+          [
+            true,
+            8
+          ]
+        ]
+      ]
+    },
+    "C11": {
+      "input": "const point={x:1}",
+      "reference": [
+        "const point = { x: 1 };\n",
+        "const point = { x: 1 }\n"
+      ],
+      "changed_setting": [
+        "const point = {x: 1};\n",
+        "const point = {x: 1}\n"
+      ]
+    },
+    "C12": {
+      "input": "const point={x:1}",
+      "reference": [
+        "const point = { x: 1 };\n",
+        "const point = {x: 1};\n"
+      ],
+      "changed_setting": [
+        "const point = { x: 1 }\n",
+        "const point = {x: 1}\n"
+      ]
+    },
+    "C15": {
+      "input": [
+        [
+          "zebra",
+          "frostbridge stonegarden"
+        ],
+        [
+          "ant",
+          2
+        ]
+      ],
+      "reference": [
+        "ant: 2\nzebra: frostbridge stonegarden\n",
+        "zebra: frostbridge stonegarden\nant: 2\n"
+      ],
+      "changed_setting": [
+        "ant: 2\nzebra: >-\n  frostbridge\n  stonegarden\n",
+        "zebra: >-\n  frostbridge\n  stonegarden\nant: 2\n"
+      ]
+    },
+    "C16": {
+      "input": "one two three fives red blue green amber red blue green amber red blue green gold",
+      "reference": [
+        ">-\n  one two three\n  fives red blue\n  green amber red\n  blue green amber\n  red blue green\n  gold\n",
+        "one two three fives red blue green amber red blue green amber red blue green gold\n"
+      ],
+      "changed_setting": [
+        ">-\n  one two three\n  fives red blue\n  green amber red\n  blue green amber\n  red blue green\n  gold\n",
+        "one two three fives red blue green amber red blue green amber red blue green gold\n"
+      ]
+    },
+    "C19": {
+      "input": "north\nexample.org",
+      "reference": [
+        "<p>north<br>\nexample.org</p>\n",
+        "<p>north\nexample.org</p>\n"
+      ],
+      "changed_setting": [
+        "<p>north<br>\n<a href=\"http://example.org\">example.org</a></p>\n",
+        "<p>north\n<a href=\"http://example.org\">example.org</a></p>\n"
+      ]
+    },
+    "C20": {
+      "input": "north\nexample.org",
+      "reference": [
+        "<p>north\n<a href=\"http://example.org\">example.org</a></p>\n",
+        "<p>north\nexample.org</p>\n"
+      ],
+      "changed_setting": [
+        "<p>north<br>\n<a href=\"http://example.org\">example.org</a></p>\n",
+        "<p>north<br>\nexample.org</p>\n"
+      ]
+    },
+    "C23": {
+      "input": {
+        "box": {
+          "tags": [
+            "red",
+            "blue"
+          ]
+        }
+      },
+      "reference": [
+        "box%5Btags%5D=red&box%5Btags%5D=blue",
+        "box%5Btags%5D%5B0%5D=red&box%5Btags%5D%5B1%5D=blue"
+      ],
+      "changed_setting": [
+        "box.tags=red&box.tags=blue",
+        "box.tags%5B0%5D=red&box.tags%5B1%5D=blue"
+      ]
+    },
+    "C24": {
+      "input": {
+        "box": {
+          "tags": [
+            "red",
+            "blue"
+          ]
+        }
+      },
+      "reference": [
+        "box.tags%5B0%5D=red&box.tags%5B1%5D=blue",
+        "box%5Btags%5D%5B0%5D=red&box%5Btags%5D%5B1%5D=blue"
+      ],
+      "changed_setting": [
+        "box.tags=red&box.tags=blue",
+        "box%5Btags%5D=red&box%5Btags%5D=blue"
+      ]
+    },
+    "C27": {
+      "input": [
+        "--grid-size=2",
+        "--map.zoom=3"
+      ],
+      "reference": [
+        {
+          "_": [],
+          "grid-size": 2,
+          "gridSize": 2,
+          "map": {
+            "zoom": 3
+          }
+        },
+        {
+          "_": [],
+          "grid-size": 2,
+          "map": {
+            "zoom": 3
+          }
+        }
+      ],
+      "changed_setting": [
+        {
+          "_": [],
+          "grid-size": 2,
+          "gridSize": 2,
+          "map.zoom": 3
+        },
+        {
+          "_": [],
+          "grid-size": 2,
+          "map.zoom": 3
+        }
+      ]
+    },
+    "C28": {
+      "input": [
+        "--grid-size=2",
+        "--map.zoom=3"
+      ],
+      "reference": [
+        {
+          "_": [],
+          "grid-size": 2,
+          "gridSize": 2,
+          "map": {
+            "zoom": 3
+          }
+        },
+        {
+          "_": [],
+          "grid-size": 2,
+          "gridSize": 2,
+          "map.zoom": 3
+        }
+      ],
+      "changed_setting": [
+        {
+          "_": [],
+          "grid-size": 2,
+          "map": {
+            "zoom": 3
+          }
+        },
+        {
+          "_": [],
+          "grid-size": 2,
+          "map.zoom": 3
+        }
+      ]
+    },
+    "C31": {
+      "input": "v1.2.3-alpha / 4.5.6-beta",
+      "reference": [
+        "4.5.6",
+        "1.2.3"
+      ],
+      "changed_setting": [
+        "4.5.6-beta",
+        "1.2.3-alpha"
+      ]
+    },
+    "C32": {
+      "input": "v1.2.3-alpha / 4.5.6-beta",
+      "reference": [
+        "1.2.3-alpha",
+        "1.2.3"
+      ],
+      "changed_setting": [
+        "4.5.6-beta",
+        "4.5.6"
+      ]
+    }
+  },
+  "substitutions": {
+    "C08": {
+      "remove": 6,
+      "origin": "C09/1",
+      "input": "east\n#west\nsouth",
+      "outputs": [
+        [
+          [
+            "east"
+          ],
+          [
+            "#west"
+          ],
+          [
+            "south"
+          ]
+        ],
+        [
+          [
+            "east"
+          ],
+          [
+            "#west"
+          ],
+          [
+            "south"
+          ]
+        ]
+      ],
+      "separating_after": 5
+    },
+    "C09": {
+      "remove": 7,
+      "origin": "C08/1",
+      "input": "TRUE,FALSE",
+      "outputs": [
+        [
+          [
+            "TRUE",
+            "FALSE"
+          ]
+        ],
+        [
+          [
+            "TRUE",
+            "FALSE"
+          ]
+        ]
+      ],
+      "separating_after": 4
+    },
+    "C11": {
+      "remove": 7,
+      "origin": "C12/1",
+      "input": "push({x,y})",
+      "outputs": [
+        "push({ x, y });\n",
+        "push({ x, y })\n"
+      ],
+      "separating_after": 6
+    },
+    "C15": {
+      "remove": 7,
+      "origin": "probes/C15",
+      "input": [
+        [
+          "zebra",
+          "frostbridge stonegarden"
+        ],
+        [
+          "ant",
+          2
+        ]
+      ],
+      "outputs": [
+        "ant: 2\nzebra: frostbridge stonegarden\n",
+        "zebra: frostbridge stonegarden\nant: 2\n"
+      ],
+      "separating_after": 5
+    },
+    "C16": {
+      "remove": 7,
+      "origin": "probes/C16",
+      "input": "one two three fives red blue green amber red blue green amber red blue green gold",
+      "outputs": [
+        ">-\n  one two three\n  fives red blue\n  green amber red\n  blue green amber\n  red blue green\n  gold\n",
+        "one two three fives red blue green amber red blue green amber red blue green gold\n"
+      ],
+      "separating_after": 5
+    },
+    "C19": {
+      "remove": 7,
+      "origin": "C20/1",
+      "input": "See https://example.org/map.",
+      "outputs": [
+        "<p>See https://example.org/map.</p>\n",
+        "<p>See https://example.org/map.</p>\n"
+      ],
+      "separating_after": 4
+    },
+    "C20": {
+      "remove": 7,
+      "origin": "C19/1",
+      "input": "a\nb\nc",
+      "outputs": [
+        "<p>a\nb\nc</p>\n",
+        "<p>a\nb\nc</p>\n"
+      ],
+      "separating_after": 4
+    },
+    "C24": {
+      "remove": 7,
+      "origin": "C23/1",
+      "input": {
+        "n": [
+          7
+        ]
+      },
+      "outputs": [
+        "n%5B0%5D=7",
+        "n%5B0%5D=7"
+      ],
+      "separating_after": 4
+    },
+    "C27": {
+      "remove": 7,
+      "origin": "C28/1",
+      "input": [
+        "--ui.dark"
+      ],
+      "outputs": [
+        {
+          "_": [],
+          "ui": {
+            "dark": true
+          }
+        },
+        {
+          "_": [],
+          "ui": {
+            "dark": true
+          }
+        }
+      ],
+      "separating_after": 4
+    },
+    "C28": {
+      "remove": 7,
+      "origin": "C27/1",
+      "input": [
+        "--page-size",
+        "12"
+      ],
+      "outputs": [
+        {
+          "_": [],
+          "page-size": 12,
+          "pageSize": 12
+        },
+        {
+          "_": [],
+          "page-size": 12,
+          "pageSize": 12
+        }
+      ],
+      "separating_after": 4
+    },
+    "C31": {
+      "remove": 7,
+      "origin": "C32/1",
+      "input": "5.0.1-dev",
+      "outputs": [
+        "5.0.1",
+        "5.0.1"
+      ],
+      "separating_after": 4
+    },
+    "C32": {
+      "remove": 7,
+      "origin": "C31/1",
+      "input": "from 2 to 8",
+      "outputs": [
+        "2.0.0",
+        "2.0.0"
+      ],
+      "separating_after": 4
+    }
+  }
+}

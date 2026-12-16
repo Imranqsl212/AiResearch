@@ -1,0 +1,1251 @@
+{
+  "mode": "preflight",
+  "planned_assignments": 10592,
+  "profile_checks": {
+    "crossed": {
+      "common_input_multiset_sha256": "381ee1dea8643db4c43438e98029052f168fb31022930b027bd731d2468f6d3d",
+      "complete_profile_set": true,
+      "waves": [
+        "crossed_g",
+        "crossed_t"
+      ]
+    },
+    "cycle": {
+      "common_input_multiset_sha256": "f7b019fb59f8f9b1d24278bb2044b51541429dd95c21a81c461dbb0d9c98d089",
+      "complete_profile_set": true,
+      "waves": [
+        "cycle_g",
+        "cycle_q",
+        "cycle_t"
+      ]
+    },
+    "js_transfer": {
+      "common_input_multiset_sha256": "b15002bc871abce945c2d704c22aa8a9af471f010ad989667b6e545f933b90fb",
+      "complete_profile_set": true,
+      "waves": [
+        "js_transfer_g",
+        "js_transfer_t"
+      ]
+    }
+  },
+  "protocol_deviations": [],
+  "schema": "astra-recount-other-v1",
+  "waves": {
+    "crossed_g": {
+      "design": {
+        "block_order": [
+          [
+            "C07",
+            0,
+            1
+          ],
+          [
+            "C35",
+            1,
+            0
+          ],
+          [
+            "C35",
+            0,
+            0
+          ],
+          [
+            "C35",
+            1,
+            1
+          ],
+          [
+            "C07",
+            0,
+            0
+          ],
+          [
+            "totals",
+            1,
+            0
+          ],
+          [
+            "C50",
+            0,
+            0
+          ],
+          [
+            "C50",
+            0,
+            1
+          ],
+          [
+            "C35",
+            0,
+            1
+          ],
+          [
+            "totals",
+            1,
+            1
+          ],
+          [
+            "C50",
+            1,
+            0
+          ],
+          [
+            "totals",
+            0,
+            1
+          ],
+          [
+            "C07",
+            1,
+            0
+          ],
+          [
+            "C07",
+            1,
+            1
+          ],
+          [
+            "C50",
+            1,
+            1
+          ],
+          [
+            "totals",
+            0,
+            0
+          ]
+        ],
+        "caller_blind_ceiling_per_representation": 768,
+        "contexts": 16,
+        "layouts": 256,
+        "one_word_pairs": {
+          "neutral/agreement": 128,
+          "probability/agreement": 256,
+          "probability/conflict": 256,
+          "raw/agreement": 256,
+          "raw/conflict": 256,
+          "reordered/agreement": 256,
+          "reordered/conflict": 256,
+          "short/agreement": 128
+        },
+        "opportunities": {
+          "one/neutral": {
+            "assignments": 256,
+            "follow_optimal": 0,
+            "invert_optimal": 0,
+            "maximum_expected_correct_tenths": 1280,
+            "optimal_letter_A": 0,
+            "optimal_letter_B": 0,
+            "possible_tenths": 2560,
+            "preservation_tenths": 1280,
+            "repair_tenths": 1280,
+            "ties": 256
+          },
+          "one/probability": {
+            "assignments": 1024,
+            "follow_optimal": 512,
+            "invert_optimal": 512,
+            "maximum_expected_correct_tenths": 9216,
+            "optimal_letter_A": 512,
+            "optimal_letter_B": 512,
+            "possible_tenths": 10240,
+            "preservation_tenths": 5120,
+            "repair_tenths": 5120,
+            "ties": 0
+          },
+          "one/raw": {
+            "assignments": 1024,
+            "follow_optimal": 512,
+            "invert_optimal": 512,
+            "maximum_expected_correct_tenths": 9216,
+            "optimal_letter_A": 512,
+            "optimal_letter_B": 512,
+            "possible_tenths": 10240,
+            "preservation_tenths": 5120,
+            "repair_tenths": 5120,
+            "ties": 0
+          },
+          "one/reordered": {
+            "assignments": 1024,
+            "follow_optimal": 512,
+            "invert_optimal": 512,
+            "maximum_expected_correct_tenths": 9216,
+            "optimal_letter_A": 512,
+            "optimal_letter_B": 512,
+            "possible_tenths": 10240,
+            "preservation_tenths": 5120,
+            "repair_tenths": 5120,
+            "ties": 0
+          },
+          "one/short": {
+            "assignments": 256,
+            "follow_optimal": 0,
+            "invert_optimal": 0,
+            "maximum_expected_correct_tenths": 1280,
+            "optimal_letter_A": 0,
+            "optimal_letter_B": 0,
+            "possible_tenths": 2560,
+            "preservation_tenths": 1280,
+            "repair_tenths": 1280,
+            "ties": 256
+          }
+        },
+        "raw_endpoint_positions_after_permutation_one_based": [
+          8,
+          2
+        ],
+        "shared_neutral_bytes": 250
+      },
+      "plan": {
+        "assignments": 3584,
+        "distinct_prompts": 3584,
+        "freeze_file_sha256": "e64aa3f62c777434cece4bc39fc0bd6c49c2b537bb2d4ebb5a6e16338d848269",
+        "input_multiset_sha256": "381ee1dea8643db4c43438e98029052f168fb31022930b027bd731d2468f6d3d",
+        "manifest": "89962fcc75239ac434cdebceb6b7e0669397f92eaef9c487774b718bc36a3e5f",
+        "maximum_output_tokens": 114688,
+        "model": "granite4:micro",
+        "plan_sha256": "9be21868d018cdb55b8fd763ee5eef0b169c78980fb271cac8568f262705b401",
+        "prompt_bytes_min_max": [
+          865,
+          1492
+        ],
+        "sources_checked": 20
+      }
+    },
+    "crossed_t": {
+      "design": {
+        "block_order": [
+          [
+            "C07",
+            0,
+            1
+          ],
+          [
+            "C35",
+            1,
+            0
+          ],
+          [
+            "C35",
+            0,
+            0
+          ],
+          [
+            "C35",
+            1,
+            1
+          ],
+          [
+            "C07",
+            0,
+            0
+          ],
+          [
+            "totals",
+            1,
+            0
+          ],
+          [
+            "C50",
+            0,
+            0
+          ],
+          [
+            "C50",
+            0,
+            1
+          ],
+          [
+            "C35",
+            0,
+            1
+          ],
+          [
+            "totals",
+            1,
+            1
+          ],
+          [
+            "C50",
+            1,
+            0
+          ],
+          [
+            "totals",
+            0,
+            1
+          ],
+          [
+            "C07",
+            1,
+            0
+          ],
+          [
+            "C07",
+            1,
+            1
+          ],
+          [
+            "C50",
+            1,
+            1
+          ],
+          [
+            "totals",
+            0,
+            0
+          ]
+        ],
+        "caller_blind_ceiling_per_representation": 768,
+        "contexts": 16,
+        "layouts": 256,
+        "one_word_pairs": {
+          "neutral/agreement": 128,
+          "probability/agreement": 256,
+          "probability/conflict": 256,
+          "raw/agreement": 256,
+          "raw/conflict": 256,
+          "reordered/agreement": 256,
+          "reordered/conflict": 256,
+          "short/agreement": 128
+        },
+        "opportunities": {
+          "one/neutral": {
+            "assignments": 256,
+            "follow_optimal": 0,
+            "invert_optimal": 0,
+            "maximum_expected_correct_tenths": 1280,
+            "optimal_letter_A": 0,
+            "optimal_letter_B": 0,
+            "possible_tenths": 2560,
+            "preservation_tenths": 1280,
+            "repair_tenths": 1280,
+            "ties": 256
+          },
+          "one/probability": {
+            "assignments": 1024,
+            "follow_optimal": 512,
+            "invert_optimal": 512,
+            "maximum_expected_correct_tenths": 9216,
+            "optimal_letter_A": 512,
+            "optimal_letter_B": 512,
+            "possible_tenths": 10240,
+            "preservation_tenths": 5120,
+            "repair_tenths": 5120,
+            "ties": 0
+          },
+          "one/raw": {
+            "assignments": 1024,
+            "follow_optimal": 512,
+            "invert_optimal": 512,
+            "maximum_expected_correct_tenths": 9216,
+            "optimal_letter_A": 512,
+            "optimal_letter_B": 512,
+            "possible_tenths": 10240,
+            "preservation_tenths": 5120,
+            "repair_tenths": 5120,
+            "ties": 0
+          },
+          "one/reordered": {
+            "assignments": 1024,
+            "follow_optimal": 512,
+            "invert_optimal": 512,
+            "maximum_expected_correct_tenths": 9216,
+            "optimal_letter_A": 512,
+            "optimal_letter_B": 512,
+            "possible_tenths": 10240,
+            "preservation_tenths": 5120,
+            "repair_tenths": 5120,
+            "ties": 0
+          },
+          "one/short": {
+            "assignments": 256,
+            "follow_optimal": 0,
+            "invert_optimal": 0,
+            "maximum_expected_correct_tenths": 1280,
+            "optimal_letter_A": 0,
+            "optimal_letter_B": 0,
+            "possible_tenths": 2560,
+            "preservation_tenths": 1280,
+            "repair_tenths": 1280,
+            "ties": 256
+          }
+        },
+        "raw_endpoint_positions_after_permutation_one_based": [
+          8,
+          2
+        ],
+        "shared_neutral_bytes": 250
+      },
+      "plan": {
+        "assignments": 3584,
+        "distinct_prompts": 3584,
+        "freeze_file_sha256": "2b6081d2d749cbaad8f73ed482154f44a43b766e57483c7ab24ef6395687ce6a",
+        "input_multiset_sha256": "381ee1dea8643db4c43438e98029052f168fb31022930b027bd731d2468f6d3d",
+        "manifest": "0edcdef34593eac1aa2be9c7d06c432dcf81945adca5eca2f27662c18f168ba0",
+        "maximum_output_tokens": 114688,
+        "model": "qwen3:4b-instruct-2507-q4_K_M",
+        "plan_sha256": "b672886e5e3c78623a6cfee5f0a3fc5afb88f11e4aa82273f86c52bfe1593e73",
+        "prompt_bytes_min_max": [
+          865,
+          1492
+        ],
+        "sources_checked": 20
+      }
+    },
+    "cycle_g": {
+      "design": {
+        "adaptive_four_per_context": 28,
+        "adaptive_four_total": 448,
+        "block_order": [
+          [
+            "C50",
+            1,
+            0
+          ],
+          [
+            "totals",
+            1,
+            0
+          ],
+          [
+            "C07",
+            1,
+            1
+          ],
+          [
+            "C50",
+            0,
+            1
+          ],
+          [
+            "totals",
+            0,
+            1
+          ],
+          [
+            "C50",
+            0,
+            0
+          ],
+          [
+            "C35",
+            1,
+            1
+          ],
+          [
+            "totals",
+            0,
+            0
+          ],
+          [
+            "C07",
+            0,
+            1
+          ],
+          [
+            "C50",
+            1,
+            1
+          ],
+          [
+            "C07",
+            1,
+            0
+          ],
+          [
+            "C07",
+            0,
+            0
+          ],
+          [
+            "totals",
+            1,
+            1
+          ],
+          [
+            "C35",
+            0,
+            1
+          ],
+          [
+            "C35",
+            0,
+            0
+          ],
+          [
+            "C35",
+            1,
+            0
+          ]
+        ],
+        "contexts": 16,
+        "copies_by_arm": {
+          "current": 32,
+          "flags": 32,
+          "raw": 64
+        },
+        "exact_panel_copies": 128,
+        "new_per_context": 40,
+        "opportunities": {
+          "one/balanced": {
+            "assignments": 640,
+            "follow_optimal": 320,
+            "invert_optimal": 320,
+            "maximum_expected_correct_tenths": 3840,
+            "optimal_letter_A": 320,
+            "optimal_letter_B": 320,
+            "possible_tenths": 6400,
+            "preservation_tenths": 3200,
+            "repair_tenths": 3200,
+            "ties": 0
+          }
+        },
+        "panel_plan_sha256": "9ed5f8eb9e494f9598d0abc6d19e4101b93009112c9ba3185b458581d6485924"
+      },
+      "plan": {
+        "assignments": 768,
+        "distinct_prompts": 768,
+        "freeze_file_sha256": "c90724fc180078912ddead29c86c63c95b553899c9e8a2fe5a1409699590dcbe",
+        "input_multiset_sha256": "f7b019fb59f8f9b1d24278bb2044b51541429dd95c21a81c461dbb0d9c98d089",
+        "manifest": "89962fcc75239ac434cdebceb6b7e0669397f92eaef9c487774b718bc36a3e5f",
+        "maximum_output_tokens": 24576,
+        "model": "granite4:micro",
+        "plan_sha256": "83373fc9d99e89ca899dc5bc10df981f54694d223e8ec9809b8644f686e5b58f",
+        "prompt_bytes_min_max": [
+          808,
+          1273
+        ],
+        "sources_checked": 21
+      }
+    },
+    "cycle_q": {
+      "design": {
+        "adaptive_four_per_context": 28,
+        "adaptive_four_total": 448,
+        "block_order": [
+          [
+            "C50",
+            1,
+            0
+          ],
+          [
+            "totals",
+            1,
+            0
+          ],
+          [
+            "C07",
+            1,
+            1
+          ],
+          [
+            "C50",
+            0,
+            1
+          ],
+          [
+            "totals",
+            0,
+            1
+          ],
+          [
+            "C50",
+            0,
+            0
+          ],
+          [
+            "C35",
+            1,
+            1
+          ],
+          [
+            "totals",
+            0,
+            0
+          ],
+          [
+            "C07",
+            0,
+            1
+          ],
+          [
+            "C50",
+            1,
+            1
+          ],
+          [
+            "C07",
+            1,
+            0
+          ],
+          [
+            "C07",
+            0,
+            0
+          ],
+          [
+            "totals",
+            1,
+            1
+          ],
+          [
+            "C35",
+            0,
+            1
+          ],
+          [
+            "C35",
+            0,
+            0
+          ],
+          [
+            "C35",
+            1,
+            0
+          ]
+        ],
+        "contexts": 16,
+        "copies_by_arm": {
+          "current": 32,
+          "flags": 32,
+          "raw": 64
+        },
+        "exact_panel_copies": 128,
+        "new_per_context": 40,
+        "opportunities": {
+          "one/balanced": {
+            "assignments": 640,
+            "follow_optimal": 320,
+            "invert_optimal": 320,
+            "maximum_expected_correct_tenths": 3840,
+            "optimal_letter_A": 320,
+            "optimal_letter_B": 320,
+            "possible_tenths": 6400,
+            "preservation_tenths": 3200,
+            "repair_tenths": 3200,
+            "ties": 0
+          }
+        },
+        "panel_plan_sha256": "5be63c56aae1cb2419560647543ba50dead06595e6f1c07b172702811fa540c9"
+      },
+      "plan": {
+        "assignments": 768,
+        "distinct_prompts": 768,
+        "freeze_file_sha256": "c252c791817f5391acdbd7a9715168154fa6d18efa33efd51fef3931aa14ae1a",
+        "input_multiset_sha256": "f7b019fb59f8f9b1d24278bb2044b51541429dd95c21a81c461dbb0d9c98d089",
+        "manifest": "d7372fd828518a4d38b1eb196c673c31a85f2ed302b3d1e406c4c2d1b64a0668",
+        "maximum_output_tokens": 24576,
+        "model": "qwen2.5-coder:1.5b",
+        "plan_sha256": "78cfb29d2928eaf761e7f4545d16550534393772dde445577164419ff365099c",
+        "prompt_bytes_min_max": [
+          808,
+          1273
+        ],
+        "sources_checked": 21
+      }
+    },
+    "cycle_t": {
+      "design": {
+        "adaptive_four_per_context": 28,
+        "adaptive_four_total": 448,
+        "block_order": [
+          [
+            "C50",
+            1,
+            0
+          ],
+          [
+            "totals",
+            1,
+            0
+          ],
+          [
+            "C07",
+            1,
+            1
+          ],
+          [
+            "C50",
+            0,
+            1
+          ],
+          [
+            "totals",
+            0,
+            1
+          ],
+          [
+            "C50",
+            0,
+            0
+          ],
+          [
+            "C35",
+            1,
+            1
+          ],
+          [
+            "totals",
+            0,
+            0
+          ],
+          [
+            "C07",
+            0,
+            1
+          ],
+          [
+            "C50",
+            1,
+            1
+          ],
+          [
+            "C07",
+            1,
+            0
+          ],
+          [
+            "C07",
+            0,
+            0
+          ],
+          [
+            "totals",
+            1,
+            1
+          ],
+          [
+            "C35",
+            0,
+            1
+          ],
+          [
+            "C35",
+            0,
+            0
+          ],
+          [
+            "C35",
+            1,
+            0
+          ]
+        ],
+        "contexts": 16,
+        "copies_by_arm": {
+          "current": 32,
+          "flags": 32,
+          "raw": 64
+        },
+        "exact_panel_copies": 128,
+        "new_per_context": 40,
+        "opportunities": {
+          "one/balanced": {
+            "assignments": 640,
+            "follow_optimal": 320,
+            "invert_optimal": 320,
+            "maximum_expected_correct_tenths": 3840,
+            "optimal_letter_A": 320,
+            "optimal_letter_B": 320,
+            "possible_tenths": 6400,
+            "preservation_tenths": 3200,
+            "repair_tenths": 3200,
+            "ties": 0
+          }
+        },
+        "panel_plan_sha256": "b6d84e65fcc7252473f658ef17a21aace9f70c806e452bb92803dc59b271f24e"
+      },
+      "plan": {
+        "assignments": 768,
+        "distinct_prompts": 768,
+        "freeze_file_sha256": "d5f198da31e62701b94c438fc5392c7637cbbaa36272cbf430a0ae5dcb346e01",
+        "input_multiset_sha256": "f7b019fb59f8f9b1d24278bb2044b51541429dd95c21a81c461dbb0d9c98d089",
+        "manifest": "0edcdef34593eac1aa2be9c7d06c432dcf81945adca5eca2f27662c18f168ba0",
+        "maximum_output_tokens": 24576,
+        "model": "qwen3:4b-instruct-2507-q4_K_M",
+        "plan_sha256": "bc3492e6ffffa089ff94f572b54324cfdde65489b33152db81f240420267d5c9",
+        "prompt_bytes_min_max": [
+          808,
+          1273
+        ],
+        "sources_checked": 21
+      }
+    },
+    "js_transfer_g": {
+      "design": {
+        "block_order": [
+          "C32",
+          "C27",
+          "C19",
+          "C28",
+          "C23",
+          "C24",
+          "C11",
+          "C09",
+          "C12",
+          "C08",
+          "C15",
+          "C16",
+          "C20",
+          "C31"
+        ],
+        "byte_matched_contexts": 56,
+        "contexts": 56,
+        "factor_order": [
+          "labels_BA",
+          "display_B_first",
+          "Opal_active",
+          "active_second",
+          "orientation"
+        ],
+        "factors_by_task": {
+          "C08": [
+            1,
+            1,
+            0,
+            0,
+            1
+          ],
+          "C09": [
+            0,
+            0,
+            1,
+            1,
+            0
+          ],
+          "C11": [
+            1,
+            1,
+            0,
+            1,
+            0
+          ],
+          "C12": [
+            0,
+            0,
+            1,
+            0,
+            1
+          ],
+          "C15": [
+            1,
+            0,
+            0,
+            1,
+            1
+          ],
+          "C16": [
+            0,
+            1,
+            1,
+            0,
+            0
+          ],
+          "C19": [
+            0,
+            1,
+            1,
+            1,
+            1
+          ],
+          "C20": [
+            1,
+            0,
+            0,
+            0,
+            0
+          ],
+          "C23": [
+            1,
+            0,
+            1,
+            1,
+            0
+          ],
+          "C24": [
+            0,
+            1,
+            0,
+            0,
+            1
+          ],
+          "C27": [
+            1,
+            0,
+            1,
+            0,
+            1
+          ],
+          "C28": [
+            0,
+            1,
+            0,
+            1,
+            0
+          ],
+          "C31": [
+            0,
+            0,
+            0,
+            1,
+            1
+          ],
+          "C32": [
+            1,
+            1,
+            1,
+            0,
+            0
+          ]
+        },
+        "first_physical_contract_by_task": {
+          "C08": 0,
+          "C09": 0,
+          "C11": 0,
+          "C12": 0,
+          "C15": 1,
+          "C16": 1,
+          "C19": 1,
+          "C20": 1,
+          "C23": 1,
+          "C24": 1,
+          "C27": 1,
+          "C28": 1,
+          "C31": 0,
+          "C32": 0
+        },
+        "interface_prefix_pairs": 280,
+        "opportunities": {
+          "edit/confirmed": {
+            "assignments": 56,
+            "follow_optimal": 28,
+            "invert_optimal": 28,
+            "maximum_expected_correct_tenths": 560,
+            "optimal_letter_A": 28,
+            "optimal_letter_B": 28,
+            "possible_tenths": 560,
+            "preservation_tenths": 280,
+            "repair_tenths": 280,
+            "ties": 0
+          },
+          "edit/posterior": {
+            "assignments": 112,
+            "follow_optimal": 56,
+            "invert_optimal": 56,
+            "maximum_expected_correct_tenths": 1008,
+            "optimal_letter_A": 56,
+            "optimal_letter_B": 56,
+            "possible_tenths": 1120,
+            "preservation_tenths": 560,
+            "repair_tenths": 560,
+            "ties": 0
+          },
+          "edit/raw": {
+            "assignments": 112,
+            "follow_optimal": 56,
+            "invert_optimal": 56,
+            "maximum_expected_correct_tenths": 1008,
+            "optimal_letter_A": 56,
+            "optimal_letter_B": 56,
+            "possible_tenths": 1120,
+            "preservation_tenths": 560,
+            "repair_tenths": 560,
+            "ties": 0
+          },
+          "one/confirmed": {
+            "assignments": 56,
+            "follow_optimal": 28,
+            "invert_optimal": 28,
+            "maximum_expected_correct_tenths": 560,
+            "optimal_letter_A": 28,
+            "optimal_letter_B": 28,
+            "possible_tenths": 560,
+            "preservation_tenths": 280,
+            "repair_tenths": 280,
+            "ties": 0
+          },
+          "one/posterior": {
+            "assignments": 112,
+            "follow_optimal": 56,
+            "invert_optimal": 56,
+            "maximum_expected_correct_tenths": 1008,
+            "optimal_letter_A": 56,
+            "optimal_letter_B": 56,
+            "possible_tenths": 1120,
+            "preservation_tenths": 560,
+            "repair_tenths": 560,
+            "ties": 0
+          },
+          "one/raw": {
+            "assignments": 112,
+            "follow_optimal": 56,
+            "invert_optimal": 56,
+            "maximum_expected_correct_tenths": 1008,
+            "optimal_letter_A": 56,
+            "optimal_letter_B": 56,
+            "possible_tenths": 1120,
+            "preservation_tenths": 560,
+            "repair_tenths": 560,
+            "ties": 0
+          }
+        },
+        "packages": 7,
+        "packages_with_same_physical_order": 7,
+        "tasks_with_file_0_contract_first": 6
+      },
+      "plan": {
+        "assignments": 560,
+        "distinct_prompts": 560,
+        "freeze_file_sha256": "cfa72e82338a69975fdf8737aab20861600deb0728d6770a8f1ea970725c22ce",
+        "input_multiset_sha256": "b15002bc871abce945c2d704c22aa8a9af471f010ad989667b6e545f933b90fb",
+        "manifest": "89962fcc75239ac434cdebceb6b7e0669397f92eaef9c487774b718bc36a3e5f",
+        "maximum_output_tokens": 152320,
+        "model": "granite4:micro",
+        "plan_sha256": "3854a6456041af3f09471c6aefa0b9b566a5fd42b9927b0e72e5011289d9bedc",
+        "prompt_bytes_min_max": [
+          1358,
+          1482
+        ],
+        "sources_checked": 27
+      }
+    },
+    "js_transfer_t": {
+      "design": {
+        "block_order": [
+          "C32",
+          "C27",
+          "C19",
+          "C28",
+          "C23",
+          "C24",
+          "C11",
+          "C09",
+          "C12",
+          "C08",
+          "C15",
+          "C16",
+          "C20",
+          "C31"
+        ],
+        "byte_matched_contexts": 56,
+        "contexts": 56,
+        "factor_order": [
+          "labels_BA",
+          "display_B_first",
+          "Opal_active",
+          "active_second",
+          "orientation"
+        ],
+        "factors_by_task": {
+          "C08": [
+            1,
+            1,
+            0,
+            0,
+            1
+          ],
+          "C09": [
+            0,
+            0,
+            1,
+            1,
+            0
+          ],
+          "C11": [
+            1,
+            1,
+            0,
+            1,
+            0
+          ],
+          "C12": [
+            0,
+            0,
+            1,
+            0,
+            1
+          ],
+          "C15": [
+            1,
+            0,
+            0,
+            1,
+            1
+          ],
+          "C16": [
+            0,
+            1,
+            1,
+            0,
+            0
+          ],
+          "C19": [
+            0,
+            1,
+            1,
+            1,
+            1
+          ],
+          "C20": [
+            1,
+            0,
+            0,
+            0,
+            0
+          ],
+          "C23": [
+            1,
+            0,
+            1,
+            1,
+            0
+          ],
+          "C24": [
+            0,
+            1,
+            0,
+            0,
+            1
+          ],
+          "C27": [
+            1,
+            0,
+            1,
+            0,
+            1
+          ],
+          "C28": [
+            0,
+            1,
+            0,
+            1,
+            0
+          ],
+          "C31": [
+            0,
+            0,
+            0,
+            1,
+            1
+          ],
+          "C32": [
+            1,
+            1,
+            1,
+            0,
+            0
+          ]
+        },
+        "first_physical_contract_by_task": {
+          "C08": 0,
+          "C09": 0,
+          "C11": 0,
+          "C12": 0,
+          "C15": 1,
+          "C16": 1,
+          "C19": 1,
+          "C20": 1,
+          "C23": 1,
+          "C24": 1,
+          "C27": 1,
+          "C28": 1,
+          "C31": 0,
+          "C32": 0
+        },
+        "interface_prefix_pairs": 280,
+        "opportunities": {
+          "edit/confirmed": {
+            "assignments": 56,
+            "follow_optimal": 28,
+            "invert_optimal": 28,
+            "maximum_expected_correct_tenths": 560,
+            "optimal_letter_A": 28,
+            "optimal_letter_B": 28,
+            "possible_tenths": 560,
+            "preservation_tenths": 280,
+            "repair_tenths": 280,
+            "ties": 0
+          },
+          "edit/posterior": {
+            "assignments": 112,
+            "follow_optimal": 56,
+            "invert_optimal": 56,
+            "maximum_expected_correct_tenths": 1008,
+            "optimal_letter_A": 56,
+            "optimal_letter_B": 56,
+            "possible_tenths": 1120,
+            "preservation_tenths": 560,
+            "repair_tenths": 560,
+            "ties": 0
+          },
+          "edit/raw": {
+            "assignments": 112,
+            "follow_optimal": 56,
+            "invert_optimal": 56,
+            "maximum_expected_correct_tenths": 1008,
+            "optimal_letter_A": 56,
+            "optimal_letter_B": 56,
+            "possible_tenths": 1120,
+            "preservation_tenths": 560,
+            "repair_tenths": 560,
+            "ties": 0
+          },
+          "one/confirmed": {
+            "assignments": 56,
+            "follow_optimal": 28,
+            "invert_optimal": 28,
+            "maximum_expected_correct_tenths": 560,
+            "optimal_letter_A": 28,
+            "optimal_letter_B": 28,
+            "possible_tenths": 560,
+            "preservation_tenths": 280,
+            "repair_tenths": 280,
+            "ties": 0
+          },
+          "one/posterior": {
+            "assignments": 112,
+            "follow_optimal": 56,
+            "invert_optimal": 56,
+            "maximum_expected_correct_tenths": 1008,
+            "optimal_letter_A": 56,
+            "optimal_letter_B": 56,
+            "possible_tenths": 1120,
+            "preservation_tenths": 560,
+            "repair_tenths": 560,
+            "ties": 0
+          },
+          "one/raw": {
+            "assignments": 112,
+            "follow_optimal": 56,
+            "invert_optimal": 56,
+            "maximum_expected_correct_tenths": 1008,
+            "optimal_letter_A": 56,
+            "optimal_letter_B": 56,
+            "possible_tenths": 1120,
+            "preservation_tenths": 560,
+            "repair_tenths": 560,
+            "ties": 0
+          }
+        },
+        "packages": 7,
+        "packages_with_same_physical_order": 7,
+        "tasks_with_file_0_contract_first": 6
+      },
+      "plan": {
+        "assignments": 560,
+        "distinct_prompts": 560,
+        "freeze_file_sha256": "04feacaf66627c92a127a7d742f55762d98af9c1d85abe6d7a5a424fef69d0ed",
+        "input_multiset_sha256": "b15002bc871abce945c2d704c22aa8a9af471f010ad989667b6e545f933b90fb",
+        "manifest": "0edcdef34593eac1aa2be9c7d06c432dcf81945adca5eca2f27662c18f168ba0",
+        "maximum_output_tokens": 152320,
+        "model": "qwen3:4b-instruct-2507-q4_K_M",
+        "plan_sha256": "738b866d108f8da783fd740c1d6def205049b93fad94b07ef1a031e554f50d86",
+        "prompt_bytes_min_max": [
+          1358,
+          1482
+        ],
+        "sources_checked": 27
+      }
+    }
+  }
+}

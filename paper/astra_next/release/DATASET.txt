@@ -1,0 +1,51 @@
+When Should a Model Put the Bug Back? Choosing and Editing Code from Execution Logs
+Research software and supporting evidence
+Local reader note for author review
+
+The two files below are alternative review editions. Use either one in an
+empty directory. Their contents overlap. Do not unpack both to the same place.
+
+anonymous.zip
+1,932 files, 23,861,618 bytes compressed, 67,978,449 bytes expanded
+SHA-256 29c83e3b69c81e1c71186cab064261568566315b147ed5510abb456a1508c0cd
+
+authors.zip
+1,937 files, 24,185,174 bytes compressed, 68,398,605 bytes expanded
+SHA-256 d3d4fa272752b03b1f372cf15d4dd509e9e3e69009711db4af660758d7d46377
+
+CONTENTS
+
+The study is in paper/astra_next/. Begin with README.md at the archive root.
+The paper, technical supplement, study protocols, assignment plans, archived
+responses, grading receipts and scripts are supplied together. See DATA.md in
+the study folder for record structure and claims/README.md for the links from
+reported numbers to evidence. The earlier selection study is in paper/astra/.
+Weights, full third-party projects and TeX packages are separate. Source
+locations and notices are in paper/astra_next/distribution/README.md.
+
+RUN
+
+Use a local filesystem, a ZIP extractor, and a standard CPython 3.11 or newer
+installation with zlib and sqlite3. The check writes temporary files in the
+system temporary directory. Leave the extracted directory unchanged.
+Start in the directory containing README.md and SHA256SUMS. No account, GPU,
+network or Python packages are required. The command uses archived results.
+It makes no model requests and does not execute code returned by a model.
+
+python3 -B -S -m paper.astra_next.replay
+
+The command checks the manifest, verifies the receipts, recalculates results
+and compares table entries. A successful run exits with status zero and prints
+
+Reproduced the study from sealed model and execution receipts.
+
+Use --quick for a shorter check of the controls and manuscript sources. It
+does not establish full result agreement. If a check fails, record the exact
+command, OS, Python version, review edition, digest and first failed check.
+Repeat from a clean extraction. Compare these hashes against an independent
+copy when available. The files do not authenticate a service or a date.
+
+CONTACT
+
+Author action pending. Supply a verified correspondence address to the
+journal before submission. No public distribution rights are asserted.

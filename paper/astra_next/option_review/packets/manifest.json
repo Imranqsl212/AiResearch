@@ -1,0 +1,37 @@
+{
+  "combined_calls_per_reader": 578,
+  "files_sha256": {
+    "audit/r1/README.md": "4f5b30d16a1edeb74a7beb7648a5d7107a009ab4ed91e3d1d7aa4b356d8abb35",
+    "audit/r1/r1-options.csv": "8281278a2e4a7cc8f513668e5ac9b29a40af0e8402b0dd676732bd563c83982b",
+    "audit/r2/README.md": "4f5b30d16a1edeb74a7beb7648a5d7107a009ab4ed91e3d1d7aa4b356d8abb35",
+    "audit/r2/r2-options.csv": "6572764a7c3437db312d92e6c35a056238628a99a97af6c3b0026ced1482af00"
+  },
+  "inputs_sha256": {
+    "human/packets/manifest.json": "ae9952c5523322efaf5571593ceb610cd50adeb013fd4230b2093ee56bde275f",
+    "independent/holdout.json": "c800baf5d6a69ff8421c017db54fae86ab57f978394a6b5f73c70f2cb18c8675",
+    "independent/sources.json": "5bb55533116fe5b796e2260c5c3bf84b55622930eb6e522f7a8818bf8d97a7c6",
+    "sandbox.py": "e35cb5cd28053e005c2dc2f3563548fd23370563e62f24e13d71cdbbfdd71c17",
+    "transfer/checks.py": "f058153da7d4820c6fa205a53c92c9204d8641abbc85a797b8846e838b9f6682",
+    "transfer/controls.json.gz": "edb371b08a8dc017ff8beb07b8d0fb73cd5cd45042b8b00fd961a5a58a07f427",
+    "upstream/cases.json": "e94c8f0b3f05d8f50116d3b4eddf18ec5eb01dbcf6b1d32920fd11600383e5d4",
+    "upstream/provenance.json": "43a79e1793ca711c36cff6ab22955e2d58710785b3caed320405047bc9e84492"
+  },
+  "override_call_splits": {
+    "different_defaults": 116,
+    "hidden": 192,
+    "same_defaults": 92,
+    "visible": 16
+  },
+  "override_calls_per_reader": 208,
+  "override_labels_per_reader": 416,
+  "procedure_sha256": {
+    "README.md": "a768179f89346b1276934fff78027284da4d79c26f09d31242cc3634acf3a692",
+    "guide.md": "4f5b30d16a1edeb74a7beb7648a5d7107a009ab4ed91e3d1d7aa4b356d8abb35",
+    "review.py": "f22a4eff2250a24193a72476e544b6905e3f85e5b4160f8e00c312e70f6e61a0"
+  },
+  "readers": 2,
+  "stage": "audit",
+  "status": "pending",
+  "tasks_with_overrides": 8,
+  "verified_reference_receipts": 1156
+}

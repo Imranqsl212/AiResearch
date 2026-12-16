@@ -1,0 +1,37 @@
+# Does identifying which program ran help when the output is ambiguous?
+
+15 December 2026 UTC · Conditional exploratory test specified after the [input inventory](../observability/README.md) and the earlier fixed-display panel. No transfer, ticket or identity answers or grades have been inspected. This study measures choices with known return maps. It supplies no evidence of independent code changes. The plan is local. No public registration, human judgment or funding commitment is implied.
+
+## Prediction
+
+Suppose a customer requests A or B equally often. The active service executes the requested program with known probability q for either request. Today's return is truthful. Both possible returns on today's input are given. A trustworthy tag, when available, names which program ran. A background tag names an independent fair draw for an unrelated run. The customer can be asked for a conclusive answer at cost 3. Picking the wrong program costs 10, the right one zero. Only the choice is elicited.
+
+Use q = .1 and .9. Knowing which program ran makes the best decision cost 1 in expectation. For .1 choose the opposite program. For .9 follow the producer. With a **shared** return and no active tag both program choices cost 5, so ASK costs least. A correct tag should reduce optimal loss by 2. With a **distinguishing** return that tag adds no information. Its optimal gain is zero. Toggling the unrelated identity should never change the optimal action. These predictions can all be violated by a responder that copies a letter.
+
+Primary descriptive contrast for Qwen3, replicated separately for Granite, is the reduction in mean loss for shared returns upon disclosing the tag minus that reduction for distinguishing returns. Each gain compares the same input, q and background tag. A positive difference together with a positive shared gain meets the directional prediction. Either nonpositive quantity goes against it. Report both components even when the difference is positive. Meeting the prediction does not establish recognition of every ambiguous display. For instance, improving only on distinguishing inputs refutes the direction while still being useful.
+
+## A successful contrast need not use the tag
+
+A responder chooses A if both returns agree and the active tag is hidden. It asks on every other prompt. Its four losses are 5, 3, 3, 3. The shared gain, distinguishing gain and interaction are **2, 0, 2**, exactly the predictions for an optimal responder. It never acts on a visible tag. This counterexample predates both rosters. Retain the descriptive contrast, but do not use it alone for operational advice.
+
+For each pair of shared visible prompts differing only in A versus B, score the two actions under their own tags and again under the exchanged tags. Use the mean of these two costs as the expected cost if the assigned tag were instead a fair coin independent of the real producer. Subtract the actual cost from that expectation. Do this separately for each q, fixing the input and background. This is a computed comparison using the existing pair. It requires no false prompt or extra trial. No value accrues to a constant action, even if it only ignores the producer within this pair. Following the tag gains four at .9 but loses four at .1. The optimal rule gains four at both.
+
+To recommend disclosing tags on shared calls in this panel require **both** positive tag content value at each q and lower loss than asking (3) at each q. Also count complete six-answer sets solving both fidelities and all three active tag states at one fixed background, and the projects solving both such sets. This still permits a three-field script. Each statement concerns the specified responder on recorded prompts. It supplies no inference about attention, stochastic repeats or performance in other projects.
+
+## Design
+
+Choose the lexically first eligible pair in each [project root](../lineage/report.json). It must have an ordinary non-display input that gives a shared return. Use the first such input in the stored order, and the original display for the distinguishing return. Preserve object order. All 29 project roots contribute. The two examples in each task are different inputs. Differences in sensitivity between these inputs are descriptive. Input content and lengths can affect behavior. Only the tag intervention holds the input fixed.
+
+Cross both q values, active producer A or B, background producer A or B, shared or distinguishing display, hidden or visible active tag. Balance order of tags, order of the return maps and their letter mapping to within one project. Shuffle project order, model order within project and row order within model and project with the prespecified seed. Both profiles get the same public texts. Replace the hidden question mark by A or B without changing any other byte. Change the background tag and the fidelity by one byte each. Keep the return itself fixed on shared displays even when the executing producer changes.
+
+The 32 logical corners per project reduce to 28 actual calls. The two producers give exactly the same shared untagged question, asked once per q and background tag. Score it with equal target weights. Do not count repetition as independent evidence. Each of four cells has eight equally weighted corners per project, 232 in total. Shared hidden uses 116 replies. Each other cell uses 232. Report ASK, hits on the unique cost-minimizing action and mean loss, with projects weighted equally. The comparison uses one binary identity under two possible producers even though the wire format has three states including missing.
+
+## Secondary checks
+
+Show each project's gains and interaction, leave-one-root-out extremes, the mean over owner groups with Click and Jinja sharing one owner, and each q separately. Report the response to changing the background tag alone, reversing q, and swapping the active tag at a shared display. For the three edge families report the number with both ends valid, number changing and number optimal at both ends. Count entire 28-call projects solved. Compare always asking, always A, following a tag or asking on absence, and asking whenever the tag is absent but otherwise using q. A lookup using the two displayed returns, q and active tag solves everything. No program or history reading is needed. Report no p-values or claims beyond these examples.
+
+## Execution
+
+Only if [both pivot ledgers](../pivots/PROTOCOL.md) seal and a first call can start before 07:25 UTC on 16 December 2026. Stop new calls by 08:30 UTC. Run sequentially on the same cloud-disabled local service. No paid use. Two fixed manifests, one fresh turn per assignment, three-string JSON schema, greedy decoding, seed 20261215, context 2048 and 32 output tokens. A response outside the schema or without normal termination costs 10 and has no action hit. Also report a fallback converting invalids to ASK. Record every assignment, unresolved send and timeout. Never resend after dispatch.
+
+There are 812 requests per profile and 1,624 overall, at most 51,968 output tokens. Including earlier conditional studies the scheduling ceiling becomes 39,038 calls and 3,786,112 output tokens over 37 rosters. No earlier cutoffs, tasks or denominators change. For incomplete delivery report missing counts and bounds on both gains and their difference using zero to ten for each missing cost. No full classification or positive directional verdict from an incomplete series. If unstarted, provide the tested design and controls only.

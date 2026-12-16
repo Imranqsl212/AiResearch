@@ -1,0 +1,470 @@
+{
+  "U01": {
+    "repository": "pydantic/pydantic",
+    "notice": "notices/Pydantic.txt",
+    "scope": "ASCII aliases, including digit runs and adjacent capitals. Both snapshots lowercase the result. The old behavior is useful for reading names emitted by an older release.",
+    "documentation": [
+      "https://github.com/pydantic/pydantic/pull/8316",
+      "https://github.com/pydantic/pydantic/issues/8315"
+    ],
+    "sources": [
+      {
+        "tag": "v2.5.3",
+        "revision": "9f58e785a5f1f2c34437f6e9b6adcd5b969e0df4",
+        "path": "pydantic/alias_generators.py",
+        "lines": [
+          33,
+          44
+        ],
+        "source": "https://github.com/pydantic/pydantic/blob/9f58e785a5f1f2c34437f6e9b6adcd5b969e0df4/pydantic/alias_generators.py#L33-L44",
+        "module_sha256": "f7917dc7d3f56f3ccbed9df2e45d81bc417d48c504893fabebd4969496a8ff71",
+        "function_sha256": "74a85c5ffa678c9b1e7fc503ccd43d723eee931a74f34eb0632046f056577eba",
+        "license_path": "LICENSE",
+        "license_url": "https://github.com/pydantic/pydantic/blob/9f58e785a5f1f2c34437f6e9b6adcd5b969e0df4/LICENSE",
+        "license_sha256": "a9e186f3ca16b5eef84318e7a701721351a00cb7b8ae3a4394b67b49e3529ef3"
+      },
+      {
+        "tag": "v2.6.4",
+        "revision": "6214a4bc472bfc4cd72232ab5d407dc640dc64aa",
+        "path": "pydantic/alias_generators.py",
+        "lines": [
+          33,
+          50
+        ],
+        "source": "https://github.com/pydantic/pydantic/blob/6214a4bc472bfc4cd72232ab5d407dc640dc64aa/pydantic/alias_generators.py#L33-L50",
+        "module_sha256": "43e2fa3c4fbaeea237e59abe171dec8061489f896e0effdaad823b6f2df95d90",
+        "function_sha256": "74fcc323f91e104c76e18472d694271121eb968f0520747f0b6d889703918a3e",
+        "license_path": "LICENSE",
+        "license_url": "https://github.com/pydantic/pydantic/blob/6214a4bc472bfc4cd72232ab5d407dc640dc64aa/LICENSE",
+        "license_sha256": "a9e186f3ca16b5eef84318e7a701721351a00cb7b8ae3a4394b67b49e3529ef3"
+      }
+    ],
+    "variants": [
+      {
+        "kind": "exact",
+        "source_index": 0,
+        "file_sha256": "7ec3e9583db245da798c0481674a1fcd4cd7ff8bbc262d99b164aa8f1dd2e385"
+      },
+      {
+        "kind": "exact",
+        "source_index": 1,
+        "file_sha256": "9335274e21214d1b69c27d84268e671b701a52320240dd7e6270d88dc0d0ee79"
+      }
+    ]
+  },
+  "U02": {
+    "repository": "pallets/click",
+    "notice": "notices/Click.txt",
+    "scope": "Short help visible on a command listing. The helper in these releases has the same argument names, arity and defaults. The latter release adds annotations. Test only the default width.",
+    "documentation": [
+      "https://click.palletsprojects.com/en/stable/changes/#version-8-0-0",
+      "https://github.com/pallets/click/issues/1082",
+      "https://github.com/pallets/click/issues/1849"
+    ],
+    "sources": [
+      {
+        "tag": "7.1.2",
+        "revision": "1784558ed7c75c65764d2a434bd9cbb206ca939d",
+        "path": "src/click/utils.py",
+        "lines": [
+          58,
+          80
+        ],
+        "source": "https://github.com/pallets/click/blob/1784558ed7c75c65764d2a434bd9cbb206ca939d/src/click/utils.py#L58-L80",
+        "module_sha256": "e1511c27b8841f08e716ecc4b91b644fdf68e551b7cea483ed0d82573bf5dd65",
+        "function_sha256": "caa86b7677a5dad6daff6b05e2adb2ff1bacdf8b3bd4dde170677451d38d7c5a",
+        "license_path": "LICENSE.rst",
+        "license_url": "https://github.com/pallets/click/blob/1784558ed7c75c65764d2a434bd9cbb206ca939d/LICENSE.rst",
+        "license_sha256": "9a8ad106a394e853bfe21f42f4e72d592819a22805d991b5f3275029292b658d"
+      },
+      {
+        "tag": "8.0.4",
+        "revision": "bf1a6d4956cbbbfd0a6f4dd6310c8110cf89f7fe",
+        "path": "src/click/utils.py",
+        "lines": [
+          52,
+          99
+        ],
+        "source": "https://github.com/pallets/click/blob/bf1a6d4956cbbbfd0a6f4dd6310c8110cf89f7fe/src/click/utils.py#L52-L99",
+        "module_sha256": "33cb6ea6570514744e85adef43ad194526a4481fe783ac3d7bc51cd40ba03d9d",
+        "function_sha256": "2ce3a08471b3724a9f00d861b04c7af2138133956290321dc85f4ad1fb0d6690",
+        "license_path": "LICENSE.rst",
+        "license_url": "https://github.com/pallets/click/blob/bf1a6d4956cbbbfd0a6f4dd6310c8110cf89f7fe/LICENSE.rst",
+        "license_sha256": "9a8ad106a394e853bfe21f42f4e72d592819a22805d991b5f3275029292b658d"
+      }
+    ],
+    "variants": [
+      {
+        "kind": "exact",
+        "source_index": 0,
+        "file_sha256": "caa86b7677a5dad6daff6b05e2adb2ff1bacdf8b3bd4dde170677451d38d7c5a"
+      },
+      {
+        "kind": "exact",
+        "source_index": 1,
+        "file_sha256": "2ce3a08471b3724a9f00d861b04c7af2138133956290321dc85f4ad1fb0d6690"
+      }
+    ]
+  },
+  "U03": {
+    "repository": "jpvanhal/inflection",
+    "notice": "notices/inflection.txt",
+    "scope": "Nonempty ASCII identifiers with single interior underscores. The lower-first mode changes only the first character of an initial acronym.",
+    "documentation": [
+      "https://inflection.readthedocs.io/en/latest/#inflection.camelize"
+    ],
+    "sources": [
+      {
+        "tag": "0.5.1",
+        "revision": "b00d4d348b32ef5823221b20ee4cbd1d2d924462",
+        "path": "inflection/__init__.py",
+        "lines": [
+          144,
+          168
+        ],
+        "source": "https://github.com/jpvanhal/inflection/blob/b00d4d348b32ef5823221b20ee4cbd1d2d924462/inflection/__init__.py#L144-L168",
+        "module_sha256": "3f2dfceedae1d0ff7399c238e70da02eb0c0a658e2f649ad1abe6cec36374c3f",
+        "function_sha256": "64b6bad90cd69b5c5582c4d0b4eaa991241e062534ecd8022aadbdf1e9a99b20",
+        "license_path": "LICENSE",
+        "license_url": "https://github.com/jpvanhal/inflection/blob/b00d4d348b32ef5823221b20ee4cbd1d2d924462/LICENSE",
+        "license_sha256": "9e9f9b4b2e7543ad1486f1328bf9ec50e5a5e2bb9caceb59652496dd61e64133"
+      }
+    ],
+    "variants": [
+      {
+        "kind": "exact",
+        "source_index": 0,
+        "file_sha256": "6abbf62be8e67b147b10d3478382c52ac28fd6bff61a6969cf5baed801b2376a"
+      },
+      {
+        "kind": "counterfactual_default",
+        "source_index": 0,
+        "file_sha256": "943992d7595ce168cb13230ab3b20b31375609b508a76d3df70358cc8e09b7f2"
+      }
+    ],
+    "option": {
+      "name": "uppercase_first_letter",
+      "values": [
+        true,
+        false
+      ]
+    },
+    "change": "Switch the default, call the uppercase branch explicitly during recursion and keep docstring examples accurate."
+  },
+  "U04": {
+    "repository": "more-itertools/more-itertools",
+    "notice": "notices/more-itertools.txt",
+    "scope": "Finite homogeneous lists of integers or strings. No key or reverse argument is supplied. An empty list and a singleton are sorted in both modes.",
+    "documentation": [
+      "https://more-itertools.readthedocs.io/en/v10.5.0/api.html#more_itertools.is_sorted"
+    ],
+    "sources": [
+      {
+        "tag": "v10.5.0",
+        "revision": "4998a257373f36e91edef7324572ed8df10f39d1",
+        "path": "more_itertools/more.py",
+        "lines": [
+          3804,
+          3832
+        ],
+        "source": "https://github.com/more-itertools/more-itertools/blob/4998a257373f36e91edef7324572ed8df10f39d1/more_itertools/more.py#L3804-L3832",
+        "module_sha256": "4933aa2a6d31d4b05739c45388546ac791d39feb5e4b278f4ff128234d03072c",
+        "function_sha256": "38a76c31242bae326cdb10099179abec8a11ca769eedb389217152394ed91d2d",
+        "license_path": "LICENSE",
+        "license_url": "https://github.com/more-itertools/more-itertools/blob/4998a257373f36e91edef7324572ed8df10f39d1/LICENSE",
+        "license_sha256": "09f1c8c9e941af3e584d59641ea9b87d83c0cb0fd007eb5ef391a7e2643c1a46"
+      }
+    ],
+    "variants": [
+      {
+        "kind": "exact",
+        "source_index": 0,
+        "file_sha256": "8dd26bc2234e4f2ed00a3fc9c0297f7975082f12567a43001c53e1f03522c43e"
+      },
+      {
+        "kind": "counterfactual_default",
+        "source_index": 0,
+        "file_sha256": "92e540a5396d87a229fb9bb8bbd22777c36761fbe77a244420a36ae8683178ed"
+      }
+    ],
+    "option": {
+      "name": "strict",
+      "values": [
+        false,
+        true
+      ]
+    },
+    "change": "Change strict and make the existing non-strict example explicit."
+  },
+  "U05": {
+    "repository": "Python-Markdown/markdown",
+    "notice": "notices/Python-Markdown.txt",
+    "scope": "Recognized extension-option strings and JSON null. Invalid tokens that would raise an error are outside the task.",
+    "documentation": [
+      "https://python-markdown.github.io/reference/markdown/util/#markdown.util.parseBoolValue"
+    ],
+    "sources": [
+      {
+        "tag": "3.7",
+        "revision": "da03cd646d00a77786ae1e0bc79b01a5539852bc",
+        "path": "markdown/util.py",
+        "lines": [
+          138,
+          154
+        ],
+        "source": "https://github.com/Python-Markdown/markdown/blob/da03cd646d00a77786ae1e0bc79b01a5539852bc/markdown/util.py#L138-L154",
+        "module_sha256": "bc9d44d318cccc30254ea2d44895a0744bf17507cb5c311852cb0e40cc3d90f4",
+        "function_sha256": "df17cea14a39e8b3c5c44e355b3fdca7dcdfbd4cf5e598291bf990fc142c9ddc",
+        "license_path": "LICENSE.md",
+        "license_url": "https://github.com/Python-Markdown/markdown/blob/da03cd646d00a77786ae1e0bc79b01a5539852bc/LICENSE.md",
+        "license_sha256": "7ba4eb6d10b32b2d11dce13821340351cdbbb30ba8ccc67841db2ffd86e79aca"
+      }
+    ],
+    "variants": [
+      {
+        "kind": "exact",
+        "source_index": 0,
+        "file_sha256": "df17cea14a39e8b3c5c44e355b3fdca7dcdfbd4cf5e598291bf990fc142c9ddc"
+      },
+      {
+        "kind": "counterfactual_default",
+        "source_index": 0,
+        "file_sha256": "8241aaa6c7f5f52d0334aa8cf3dff68f8f1d03d7ce0942103aca49d287c5bac5"
+      }
+    ],
+    "option": {
+      "name": "preserve_none",
+      "values": [
+        false,
+        true
+      ]
+    },
+    "change": "Change the preserve_none default only."
+  },
+  "U06": {
+    "repository": "pallets/jinja",
+    "notice": "notices/Jinja.txt",
+    "scope": "Jinja integer filter. Use ordinary finite numeric values or strings, including invalid text. Keep the fallback to truncating a float and then the default zero.",
+    "documentation": [
+      "https://jinja.palletsprojects.com/en/stable/templates/#jinja-filters.int"
+    ],
+    "sources": [
+      {
+        "tag": "3.1.4",
+        "revision": "dd4a8b5466d8790540c181590b14db4d4d889d57",
+        "path": "src/jinja2/filters.py",
+        "lines": [
+          972,
+          991
+        ],
+        "source": "https://github.com/pallets/jinja/blob/dd4a8b5466d8790540c181590b14db4d4d889d57/src/jinja2/filters.py#L972-L991",
+        "module_sha256": "6ca7aa8c58e3cfcf1390754b4b2c8c20407be42cc037a6f7022ae0c74a612438",
+        "function_sha256": "3ae400dd6992a5d08b67d0911a7c6fd0965b5e49e3bf86652b8f321bab5d359e",
+        "license_path": "LICENSE.txt",
+        "license_url": "https://github.com/pallets/jinja/blob/dd4a8b5466d8790540c181590b14db4d4d889d57/LICENSE.txt",
+        "license_sha256": "3b49dcee4105eb37bac10faf1be260408fe85d252b8e9df2e0979fc1e094437b"
+      }
+    ],
+    "variants": [
+      {
+        "kind": "exact",
+        "source_index": 0,
+        "file_sha256": "1c361c9107fa50b04640009ac41275bebbe1366ffcddd0f952195126240020fc"
+      },
+      {
+        "kind": "counterfactual_default",
+        "source_index": 0,
+        "file_sha256": "189b676056b534b4a4d3240d2f7878f01e7fda65847756ff4b696d62ab1b544e"
+      }
+    ],
+    "option": {
+      "name": "base",
+      "values": [
+        10,
+        16
+      ]
+    },
+    "change": "Change the base default and its docstring."
+  },
+  "U07": {
+    "repository": "sloria/TextBlob",
+    "notice": "notices/TextBlob.txt",
+    "scope": "TextBlob text utility, called with strings. Its module pattern and string.punctuation recognize ASCII punctuation. No Unicode punctuation expansion or repeated whitespace trimming.",
+    "documentation": [
+      "https://github.com/sloria/TextBlob/blob/146eed9dd59f948392770bd573ef705e5141114c/src/textblob/utils.py#L1-L17"
+    ],
+    "sources": [
+      {
+        "tag": "0.18.0.post0",
+        "revision": "146eed9dd59f948392770bd573ef705e5141114c",
+        "path": "src/textblob/utils.py",
+        "lines": [
+          7,
+          17
+        ],
+        "source": "https://github.com/sloria/TextBlob/blob/146eed9dd59f948392770bd573ef705e5141114c/src/textblob/utils.py#L7-L17",
+        "module_sha256": "6bc7f12ae75b5cfae3b71a5b7a7a0cc3b83301ca36a247d4d3bd934e42f3c3e1",
+        "function_sha256": "c69c4c67b664b03e9d6409156617b1481e9a92b2fd16da521923a709caaa3d01",
+        "license_path": "LICENSE",
+        "license_url": "https://github.com/sloria/TextBlob/blob/146eed9dd59f948392770bd573ef705e5141114c/LICENSE",
+        "license_sha256": "906b5d9051e426144cb173ad911667b8ebd05a9c584c2c26c135b32a3ed12001"
+      }
+    ],
+    "variants": [
+      {
+        "kind": "exact",
+        "source_index": 0,
+        "file_sha256": "132b38831b3d07596da617e54538c6f14a8a43fe9dbaed68bbd9096608f479b0"
+      },
+      {
+        "kind": "counterfactual_default",
+        "source_index": 0,
+        "file_sha256": "d2dc49730c6af8c6d3e9ff1dcacf20f47b16b3cf9245714202a7b75ad3cbd615"
+      }
+    ],
+    "option": {
+      "name": "all",
+      "values": [
+        false,
+        true
+      ]
+    },
+    "change": "Change the all default only."
+  },
+  "U08": {
+    "repository": "vaab/colour",
+    "notice": "notices/colour.txt",
+    "scope": "Three normalized RGB components in [0,1], supplied as a JSON list. Use the pinned library’s tie handling and compact only when all three byte pairs are repeated digits.",
+    "documentation": [
+      "https://github.com/vaab/colour/blob/11f138eb7841d2045160b378a2eec0c2321144c0/colour.py#L495-L530"
+    ],
+    "sources": [
+      {
+        "tag": "0.1.5",
+        "revision": "11f138eb7841d2045160b378a2eec0c2321144c0",
+        "path": "colour.py",
+        "lines": [
+          495,
+          530
+        ],
+        "source": "https://github.com/vaab/colour/blob/11f138eb7841d2045160b378a2eec0c2321144c0/colour.py#L495-L530",
+        "module_sha256": "18d84b55adbd817dac213e21efd05b9f21097990daeee491b78f42cf5cc92ff5",
+        "function_sha256": "56c616398ce08731a7a6e357d24764e47f5b3629ca0e361f7321e06c159344e4",
+        "license_path": "LICENSE",
+        "license_url": "https://github.com/vaab/colour/blob/11f138eb7841d2045160b378a2eec0c2321144c0/LICENSE",
+        "license_sha256": "8f086a32477bf9d3fba7754ca6d33a0a92e5b31d0365f984760dc68a074e4278"
+      }
+    ],
+    "variants": [
+      {
+        "kind": "exact",
+        "source_index": 0,
+        "file_sha256": "70a94a347c3afebd4e6bf6ee29bd5e10114409fa8046e59cdbe29d97cd12bad8"
+      },
+      {
+        "kind": "counterfactual_default",
+        "source_index": 0,
+        "file_sha256": "f35a7e91f15aae62e2918c40e296e11e83ccf96b7d7a15badd3ffda075b7f4fb"
+      }
+    ],
+    "option": {
+      "name": "force_long",
+      "values": [
+        false,
+        true
+      ]
+    },
+    "change": "Change force_long and make short-form examples explicit."
+  },
+  "U09": {
+    "repository": "un33k/python-slugify",
+    "notice": "notices/python-slugify.txt",
+    "scope": "The exported smart_truncate function accepts a string and a nonnegative character limit. Each input is the positional pair [string, max_length]. Word-boundary mode can skip a long word since save_order is false.",
+    "documentation": [
+      "https://pypi.org/project/python-slugify/8.0.4/#options",
+      "https://github.com/un33k/python-slugify/blob/f85f9488520148d5f6899b5639199882b605e30a/slugify/slugify.py#L13-L72"
+    ],
+    "sources": [
+      {
+        "tag": "v8.0.4",
+        "revision": "f85f9488520148d5f6899b5639199882b605e30a",
+        "path": "slugify/slugify.py",
+        "lines": [
+          27,
+          72
+        ],
+        "source": "https://github.com/un33k/python-slugify/blob/f85f9488520148d5f6899b5639199882b605e30a/slugify/slugify.py#L27-L72",
+        "module_sha256": "3103ecc34bb68362d4fbc0414fb2b40ce946b40848c68287403e1f5a5b4a9656",
+        "function_sha256": "3fee8b13ecef8d92c12d4244ded36bcaffca9274136e38adf79bf59b40151e81",
+        "license_path": "LICENSE",
+        "license_url": "https://github.com/un33k/python-slugify/blob/f85f9488520148d5f6899b5639199882b605e30a/LICENSE",
+        "license_sha256": "30ba4dc69a9f4dce132dd703937c7a93b573e2524604d2d5f92c5066514c0d4f"
+      }
+    ],
+    "variants": [
+      {
+        "kind": "exact",
+        "source_index": 0,
+        "file_sha256": "3fee8b13ecef8d92c12d4244ded36bcaffca9274136e38adf79bf59b40151e81"
+      },
+      {
+        "kind": "counterfactual_default",
+        "source_index": 0,
+        "file_sha256": "96eb08c791e80e6c62c6fa309e18ed84e6d49b36c745e6ca5c84342566f3e0e4"
+      }
+    ],
+    "option": {
+      "name": "word_boundary",
+      "values": [
+        false,
+        true
+      ]
+    },
+    "change": "Change only the word_boundary default on smart_truncate."
+  },
+  "U10": {
+    "repository": "mahmoud/boltons",
+    "notice": "notices/boltons.txt",
+    "scope": "Hashable JSON scalars with the default identity key. A group includes its first occurrence and all duplicates. The order is determined by second occurrences. No attribute-name keys are exercised.",
+    "documentation": [
+      "https://boltons.readthedocs.io/en/latest/iterutils.html#boltons.iterutils.redundant"
+    ],
+    "sources": [
+      {
+        "tag": "24.0.0",
+        "revision": "992a58c1036fcf4d52cbf3313b6217b7c07b11d9",
+        "path": "boltons/iterutils.py",
+        "lines": [
+          826,
+          886
+        ],
+        "source": "https://github.com/mahmoud/boltons/blob/992a58c1036fcf4d52cbf3313b6217b7c07b11d9/boltons/iterutils.py#L826-L886",
+        "module_sha256": "9fe8a7c9f2ae4f089a3daec37d5e869f876691bb794b843907785855b5fbc235",
+        "function_sha256": "26e0b3da368277c341291bbefb25dcdfcbf61762aadba787c8a6969b57e33a2d",
+        "license_path": "LICENSE",
+        "license_url": "https://github.com/mahmoud/boltons/blob/992a58c1036fcf4d52cbf3313b6217b7c07b11d9/LICENSE",
+        "license_sha256": "c301912653a8d8c99eab6212aa3aea8d164ea249d8ad53c941e0558a0a5ac1e3"
+      }
+    ],
+    "variants": [
+      {
+        "kind": "exact",
+        "source_index": 0,
+        "file_sha256": "26e0b3da368277c341291bbefb25dcdfcbf61762aadba787c8a6969b57e33a2d"
+      },
+      {
+        "kind": "counterfactual_default",
+        "source_index": 0,
+        "file_sha256": "d88c23d20e6cef658ac55fbba8c3c502026f78e8c957e844ede72c9ae93f0ce3"
+      }
+    ],
+    "option": {
+      "name": "groups",
+      "values": [
+        false,
+        true
+      ]
+    },
+    "change": "Switch groups and update the docstring to spell out the flat alternative."
+  }
+}

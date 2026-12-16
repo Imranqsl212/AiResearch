@@ -1,0 +1,340 @@
+{
+  "changes": [
+    {
+      "helpers": [
+        false
+      ],
+      "host": 0,
+      "lookup": false,
+      "merge": false,
+      "minimum": 2
+    },
+    {
+      "helpers": [
+        false
+      ],
+      "host": 0,
+      "lookup": false,
+      "merge": true,
+      "minimum": 1
+    },
+    {
+      "helpers": [
+        false
+      ],
+      "host": 0,
+      "lookup": true,
+      "merge": false,
+      "minimum": 1
+    },
+    {
+      "helpers": [
+        false
+      ],
+      "host": 0,
+      "lookup": true,
+      "merge": true,
+      "minimum": 0
+    },
+    {
+      "helpers": [
+        null
+      ],
+      "host": 1,
+      "lookup": false,
+      "merge": false,
+      "minimum": 0
+    },
+    {
+      "helpers": [
+        null
+      ],
+      "host": 1,
+      "lookup": false,
+      "merge": true,
+      "minimum": 1
+    },
+    {
+      "helpers": [
+        false
+      ],
+      "host": 1,
+      "lookup": true,
+      "merge": false,
+      "minimum": 2
+    },
+    {
+      "helpers": [
+        false
+      ],
+      "host": 1,
+      "lookup": true,
+      "merge": true,
+      "minimum": 3
+    }
+  ],
+  "input_keys": [
+    "A",
+    "a",
+    "B",
+    "b",
+    "ß",
+    "ẞ",
+    "SS",
+    "Σ",
+    "σ",
+    "ς",
+    "İ",
+    "i̇"
+  ],
+  "passing": 12,
+  "programs": 24,
+  "sha256": "48dd60ca4b02130fa110d825372c139dbe6226fe3b216931c72e9f1a4a1fb0a0",
+  "table": [
+    {
+      "changed": 1,
+      "helper": null,
+      "host": 0,
+      "lookup": true,
+      "merge": true,
+      "misses": {
+        "cross": 10,
+        "direct": 9,
+        "upstream": 1
+      }
+    },
+    {
+      "changed": 1,
+      "helper": true,
+      "host": 0,
+      "lookup": true,
+      "merge": true,
+      "misses": {
+        "cross": 10,
+        "direct": 9,
+        "upstream": 1
+      }
+    },
+    {
+      "changed": 0,
+      "helper": false,
+      "host": 0,
+      "lookup": true,
+      "merge": true,
+      "misses": {}
+    },
+    {
+      "changed": 2,
+      "helper": null,
+      "host": 0,
+      "lookup": true,
+      "merge": false,
+      "misses": {
+        "cross": 20,
+        "direct": 18,
+        "upstream": 1
+      }
+    },
+    {
+      "changed": 2,
+      "helper": true,
+      "host": 0,
+      "lookup": true,
+      "merge": false,
+      "misses": {
+        "cross": 20,
+        "direct": 18,
+        "upstream": 1
+      }
+    },
+    {
+      "changed": 1,
+      "helper": false,
+      "host": 0,
+      "lookup": true,
+      "merge": false,
+      "misses": {}
+    },
+    {
+      "changed": 2,
+      "helper": null,
+      "host": 0,
+      "lookup": false,
+      "merge": true,
+      "misses": {}
+    },
+    {
+      "changed": 2,
+      "helper": true,
+      "host": 0,
+      "lookup": false,
+      "merge": true,
+      "misses": {
+        "cross": 10,
+        "direct": 9,
+        "upstream": 1
+      }
+    },
+    {
+      "changed": 1,
+      "helper": false,
+      "host": 0,
+      "lookup": false,
+      "merge": true,
+      "misses": {}
+    },
+    {
+      "changed": 3,
+      "helper": null,
+      "host": 0,
+      "lookup": false,
+      "merge": false,
+      "misses": {}
+    },
+    {
+      "changed": 3,
+      "helper": true,
+      "host": 0,
+      "lookup": false,
+      "merge": false,
+      "misses": {
+        "cross": 20,
+        "direct": 18,
+        "upstream": 1
+      }
+    },
+    {
+      "changed": 2,
+      "helper": false,
+      "host": 0,
+      "lookup": false,
+      "merge": false,
+      "misses": {}
+    },
+    {
+      "changed": 2,
+      "helper": null,
+      "host": 1,
+      "lookup": true,
+      "merge": true,
+      "misses": {
+        "cross": 10,
+        "direct": 9,
+        "upstream": 1
+      }
+    },
+    {
+      "changed": 3,
+      "helper": true,
+      "host": 1,
+      "lookup": true,
+      "merge": true,
+      "misses": {
+        "cross": 10,
+        "direct": 9,
+        "upstream": 1
+      }
+    },
+    {
+      "changed": 3,
+      "helper": false,
+      "host": 1,
+      "lookup": true,
+      "merge": true,
+      "misses": {}
+    },
+    {
+      "changed": 1,
+      "helper": null,
+      "host": 1,
+      "lookup": true,
+      "merge": false,
+      "misses": {
+        "cross": 20,
+        "direct": 18,
+        "upstream": 1
+      }
+    },
+    {
+      "changed": 2,
+      "helper": true,
+      "host": 1,
+      "lookup": true,
+      "merge": false,
+      "misses": {
+        "cross": 20,
+        "direct": 18,
+        "upstream": 1
+      }
+    },
+    {
+      "changed": 2,
+      "helper": false,
+      "host": 1,
+      "lookup": true,
+      "merge": false,
+      "misses": {}
+    },
+    {
+      "changed": 1,
+      "helper": null,
+      "host": 1,
+      "lookup": false,
+      "merge": true,
+      "misses": {}
+    },
+    {
+      "changed": 2,
+      "helper": true,
+      "host": 1,
+      "lookup": false,
+      "merge": true,
+      "misses": {
+        "cross": 10,
+        "direct": 9,
+        "upstream": 1
+      }
+    },
+    {
+      "changed": 2,
+      "helper": false,
+      "host": 1,
+      "lookup": false,
+      "merge": true,
+      "misses": {}
+    },
+    {
+      "changed": 0,
+      "helper": null,
+      "host": 1,
+      "lookup": false,
+      "merge": false,
+      "misses": {}
+    },
+    {
+      "changed": 1,
+      "helper": true,
+      "host": 1,
+      "lookup": false,
+      "merge": false,
+      "misses": {
+        "cross": 20,
+        "direct": 18,
+        "upstream": 1
+      }
+    },
+    {
+      "changed": 1,
+      "helper": false,
+      "host": 1,
+      "lookup": false,
+      "merge": false,
+      "misses": {}
+    }
+  ],
+  "totals": {
+    "cross": 10368,
+    "direct": 2592,
+    "upstream": 48
+  }
+}

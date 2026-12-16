@@ -1,0 +1,198 @@
+{
+  "assigned_rosters": 45,
+  "attempts": 656,
+  "combined": 44428,
+  "combined_cap": 4906304,
+  "conditional": true,
+  "maximum_output_tokens": 251904,
+  "project_attempts": 640,
+  "projects": [
+    "U02",
+    "U05",
+    "U06",
+    "U09",
+    "U01",
+    "U10",
+    "U07",
+    "U04",
+    "U08",
+    "U03"
+  ],
+  "schedule": [
+    [
+      "toy_g",
+      0,
+      8
+    ],
+    [
+      "toy_t",
+      0,
+      8
+    ],
+    [
+      "compact_g",
+      0,
+      32
+    ],
+    [
+      "compact_t",
+      0,
+      32
+    ],
+    [
+      "compact_t",
+      32,
+      64
+    ],
+    [
+      "compact_g",
+      32,
+      64
+    ],
+    [
+      "compact_g",
+      64,
+      96
+    ],
+    [
+      "compact_t",
+      64,
+      96
+    ],
+    [
+      "compact_t",
+      96,
+      128
+    ],
+    [
+      "compact_g",
+      96,
+      128
+    ],
+    [
+      "compact_g",
+      128,
+      160
+    ],
+    [
+      "compact_t",
+      128,
+      160
+    ],
+    [
+      "compact_t",
+      160,
+      192
+    ],
+    [
+      "compact_g",
+      160,
+      192
+    ],
+    [
+      "compact_g",
+      192,
+      224
+    ],
+    [
+      "compact_t",
+      192,
+      224
+    ],
+    [
+      "compact_t",
+      224,
+      256
+    ],
+    [
+      "compact_g",
+      224,
+      256
+    ],
+    [
+      "compact_g",
+      256,
+      288
+    ],
+    [
+      "compact_t",
+      256,
+      288
+    ],
+    [
+      "compact_t",
+      288,
+      320
+    ],
+    [
+      "compact_g",
+      288,
+      320
+    ]
+  ],
+  "toy_attempts": 16,
+  "waves": {
+    "compact_g": {
+      "confirmed": {
+        "retain": 40,
+        "switch": 40
+      },
+      "count": 320,
+      "distinct_prompts": 320,
+      "max_prompt_bytes": 4037,
+      "maximum_output_tokens": 122880,
+      "minimum_strict_counts": {
+        "preserved": 32,
+        "repaired": 1
+      },
+      "plan_sha256": "82c4f4189f515972187dded0849042d786efb9559de5b6bf15cd8d8aae4225f3",
+      "prompt_set_sha256": "b2eccb900f17031a4c5c7cf759c0a872b426f5c131e3a46ec8b833ed5ff5294d",
+      "transfer_freeze_sha256": "9c4e23dc20f69027c45966e2101f8d6fead75cd77482aff2d13380fb55c6b011",
+      "transfer_prefixes": 320,
+      "views": {
+        "confirmed": 80,
+        "masked": 40,
+        "raw": 200
+      }
+    },
+    "compact_t": {
+      "confirmed": {
+        "retain": 40,
+        "switch": 40
+      },
+      "count": 320,
+      "distinct_prompts": 320,
+      "max_prompt_bytes": 4037,
+      "maximum_output_tokens": 122880,
+      "minimum_strict_counts": {
+        "preserved": 28,
+        "repaired": 1
+      },
+      "plan_sha256": "ea45097fd4974716c18c9aeb64e007aad15798eed965d376a9598e34f2d24280",
+      "prompt_set_sha256": "b2eccb900f17031a4c5c7cf759c0a872b426f5c131e3a46ec8b833ed5ff5294d",
+      "transfer_freeze_sha256": "e09b9b00ee9367330b27bd7fb2948b297cbab6c61366e9be89d91aeaeeb82253",
+      "transfer_prefixes": 320,
+      "views": {
+        "confirmed": 80,
+        "masked": 40,
+        "raw": 200
+      }
+    },
+    "toy_g": {
+      "count": 8,
+      "distinct_prompts": 8,
+      "max_prompt_bytes": 961,
+      "maximum_output_tokens": 3072,
+      "plan_sha256": "3611a04d3ba61ba634df58c0117667627b79ecc890863c9fcc278221483566e3",
+      "prompt_set_sha256": "2193aa3c35c7f06358386f2fe7a7dfdfc5eedb3d2c3248e5c6b288bee42b1f12"
+    },
+    "toy_t": {
+      "count": 8,
+      "distinct_prompts": 8,
+      "max_prompt_bytes": 961,
+      "maximum_output_tokens": 3072,
+      "plan_sha256": "8d15377960106e4ed075143ae3559d08d14c11cfe2494bde0af03025590a76e5",
+      "prompt_set_sha256": "2193aa3c35c7f06358386f2fe7a7dfdfc5eedb3d2c3248e5c6b288bee42b1f12"
+    }
+  }
+}

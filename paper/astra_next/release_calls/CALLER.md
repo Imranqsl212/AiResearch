@@ -1,0 +1,11 @@
+# Why a passing edit can change an explicit call to another function
+
+**Follow-up design, 16 December 2026 UTC.** We had seen all [six-function receipts](comparison.json). Restoring the older default of `one_str` in 0.107.0 changed nine calls to `merge_str_mappings` on omitted settings and nine calls explicitly specifying `case_sensitive=False`. Reversing both public defaults retained the explicit failure. Inspecting the source showed one relevant change to a helper. The main upstream `test_main` case appears in both versions. This analysis uses those observations. It does not independently replicate the choice of project.
+
+Change three sites in both host trees. The two public defaults can each be True or False. The helper can supply False, supply True, or leave the keyword out. This gives 12 programs per host. Measure the following in all 24 programs. Execute each complete call schedule again in the other order.
+
+* Check all 108 direct calls to these two functions from the earlier prediction table against the required public defaults. Include both explicit choices.
+* Merge the two one-entry dictionaries `{x:1}` and `{y:2}` under all three keyword settings. Use all ordered pairs from `A, a, B, b, ß, ẞ, SS, Σ, σ, ς, İ` and `i` followed by combining dot above. Compare exact keys on strict calls. On insensitive calls use lowercase equality. The alphabet includes cases where case folding would produce different results.
+* Recover the two flag values, inputs and dictionary targets from the upstream test file in each archive by syntax inspection. Check those same calls against the same answers. This exercises the example underlying a test, without importing the project's test framework.
+
+**Prediction.** All checks pass exactly when the helper calls `one_str` with an effective setting of False. This means passing False explicitly or omitting the argument with the `one_str` default False. An explicit True is a negative control. For each pair of desired public defaults calculate the fewest of these three sites that must differ from the installation. Compare the cost of moving in each direction, including changes to only one public API. The other API must continue to support both explicit settings. The count is restricted to these three sites. A wrapper, new helper or different implementation falls outside it.

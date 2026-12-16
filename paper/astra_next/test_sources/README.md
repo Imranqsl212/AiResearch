@@ -1,0 +1,31 @@
+# How much do additional tests identify?
+
+15 December 2026 · [Bibliography](sources.bib) · [Selection and code](../version_space/README.md) · [Independent bounds](../release_check/README.md)
+
+A witness can disprove an implementation, identify a specific target within a family or distinguish every pair in that family. These three tasks have different stopping rules. The release checks measure how much ambiguity remains under the stated families and how many calls and input characters remove it. The labels come from known releases. They cannot establish which behavior a client wants.
+
+## What earlier work establishes
+
+| Primary source and locator | Earlier result or procedure | Consequence for the release checks |
+|---|---|---|
+| [Li et al., ASE 2026](https://doi.org/10.1145/3832783.3837534), [PROBE, §§3.2–3.4, RQ3 and §5](https://arxiv.org/html/2604.01518v2) | Surviving variants of reference patches guide test generation. The authors validate additional tests, rescore repair agents and discuss rejection of other valid implementations. | Credit this precedent for strengthening a benchmark before rescoring. Here each of two releases supplies a possible target. Test against each separately and preserve the original grades. |
+| [Xin and Reiss, ISSTA 2017, §§1–2 and Fig. 1](https://cs.brown.edu/people/qxin/papers/testgen_issta17.pdf#page=2) | DiffTGen searches for inputs exposing behavioral differences between a faulty and a patched program. An oracle judges the observed differences. | A differing output exposes a decision point. Only an assigned requirement makes a particular output a failure. |
+| [Just et al., FSE 2014, pp. 1 and 10 of author copy](https://cs.uwaterloo.ca/~rtholmes/papers/fse_2014_just.pdf#page=10) | Across five Java applications, mutant detection correlated with real fault detection after controlling for coverage. Some real faults escaped the studied mutation operators. | Keep the deliberately chosen alternatives separate from measured model submissions. Detection among those alternatives cannot estimate the prevalence of defects. |
+| [Pu et al., ICML 2018, §3](https://proceedings.mlr.press/v80/pu18b/pu18b.pdf#page=3) | Their optimization seeks a smallest subset whose constraints imply the full data constraints for all candidate programs. Their algorithm approximates the selection. | The [13 examples drawn from 68](../extra_checks/README.md) address a fixed pool and fixed faults. The release analysis adds inputs to remove ambiguity left by that pool. |
+| [Hua et al., ACL 2025, Definition 4](https://aclanthology.org/2025.acl-long.1287.pdf#page=5) | InductionBench uses the labeled strings up to length k as a characteristic sample for its input strictly local functions. | Pydantic has a restricted insertion rule. A long word exposes multiple local decisions, each recoverable from the label. A sufficient sample for a learner need not have minimum cardinality. |
+| [Chander et al., ICST 2011, §III, Problem 5](https://people.eecs.berkeley.edu/~ksen/papers/optseq.pdf#page=3) | The authors minimize total trace length subject to covering every feasible length-n sequence of transition labels. | In Pydantic only the missing windows matter. A terminal marker costs no character and ends a call. This gives a residual coverage problem with an independent lower bound. |
+| [Telle, Hernández-Orallo and Ferri, Machine Learning 2019, §§2–3](https://link.springer.com/content/pdf/10.1007/s10994-019-05821-2.pdf#page=5) | They distinguish the number of examples from encoded witness size. In §3 the first consistent program in a preference order must implement the target. | Report both input count and raw input length. The release bounds charge no output length, impose no learner preference and exclude every competing rule within the family. |
+
+## Why the target matters in Click
+
+After 37 calls, each release has [six candidate settings](../version_space/design.py), formed by two stopping rules and three widths. The [two-call, 50-character bound](../release_check/README.md) concerns identification of the published target. **Distinguishing all six settings by a single fixed list requires at least three calls and at least 97 input characters** for either release.
+
+Consider the rule that stops at any final period. To separate widths 45 and 46, one normalized sentence must have length 46. Widths 46 and 47 require length 47. At width 45 both sentences already truncate. Ignoring a repeated period can only extend either sentence. Its prefix budget stays at 45 characters in the older release and 42 in the newer, leaving the same whole words. A third input must distinguish the stopping rules at width 45. That takes at least two periods, a separator and another word. Normalization cannot increase length. Thus the input list costs at least 46 + 47 + 4 characters.
+
+Two uninterrupted words of 46 and 47 lowercase x characters test the width thresholds. Each returns itself if it fits and three dots otherwise. The third input `.. x` returns either `..` or `.. x`. These outcomes give six distinct signatures. This constructed comparison changes no experimental grade.
+
+## Search record
+
+On 15 December 2026 we searched the public web by concept and then by title. Examples of the query terms were `"representative examples" program synthesis`, `"teaching size" "teaching dimension" programming`, `"characteristic sample" "strictly local" Chandlee`, `minimum total length test suites finite state machine`, `"Are mutants a valid substitute"`, `"DiffTGen" automated patch testing` and `"Probe to Generate" program variant guided`. We followed proceedings records and available author manuscripts. For PROBE the section numbers refer to the 6 August 2026 manuscript. For DiffTGen the [conference record](https://conf.researchr.org/details/issta-2017/issta-2017-research/29/Identifying-Test-Suite-Overfitted-Patches-through-Test-Case-Generation) supplies the DOI because the author PDF has a placeholder.
+
+The comparison adds to the synthesis references in the [previous review](../related/README.md) and the [query complexity discussion](../related_update/README.md). Sources were selected for direct overlap with these checks. This targeted search gives no basis for a priority claim or a quantitative comparison across benchmarks.

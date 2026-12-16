@@ -1,0 +1,220 @@
+{
+  "answers": {
+    "AAaA1": [
+      "aaa_a_1",
+      "a_aa_a1",
+      "a_aa_a_1",
+      "a_aa_a1"
+    ],
+    "HTTPResponse": [
+      "httpresponse",
+      "http_response",
+      "http_response",
+      "http_response"
+    ],
+    "HTTPServerV2": [
+      "httpserver_v_2",
+      "http_server_v2",
+      "http_server_v_2",
+      "http_server_v2"
+    ],
+    "SomethingV2": [
+      "something_v_2",
+      "something_v2",
+      "something_v_2",
+      "something_v2"
+    ],
+    "V2-": [
+      "v_2-",
+      "v2-",
+      "v_2_",
+      "v2_"
+    ],
+    "V2-a": [
+      "v_2-a",
+      "v2-a",
+      "v_2_a",
+      "v2_a"
+    ],
+    "XMLParser": [
+      "xmlparser",
+      "xml_parser",
+      "xml_parser",
+      "xml_parser"
+    ],
+    "ZONE1_F": [
+      "zone_1_f",
+      "zone1_f",
+      "zone_1_f",
+      "zone1_f"
+    ]
+  },
+  "ascii_subset": {
+    "patterns_at_minimum": 2,
+    "shortest": 5
+  },
+  "domain": 19596,
+  "fingerprints": [
+    "82a2c4d0933b939a94d306f8100b5db0687451b0325671a81a1b007a391d8393",
+    "13636a174da21f95967787537ce9a88c38aa1b59867d4ab5195cd399b18d4b0d",
+    "b7581939b2dba6384e6f1e95452214c37faf4207ec6c8e6fe5471d143a08ba06",
+    "ea9955c53d8ce5e70fd74069b0b55263f9d6b0681ba65a5a86dadb7256651e61"
+  ],
+  "flags": [
+    [
+      0,
+      1,
+      0
+    ],
+    [
+      1,
+      0,
+      0
+    ],
+    [
+      1,
+      1,
+      1
+    ],
+    [
+      1,
+      0,
+      1
+    ]
+  ],
+  "patterns": [
+    {
+      "additional": {
+        "calls": 5,
+        "same_as_target": [
+          5,
+          2,
+          4,
+          2
+        ]
+      },
+      "client": {
+        "calls": 37,
+        "same_as_target": [
+          37,
+          14,
+          23,
+          14
+        ]
+      },
+      "project": {
+        "calls": 34,
+        "same_as_target": [
+          34,
+          34,
+          34,
+          34
+        ]
+      },
+      "shown": {
+        "calls": 1,
+        "same_as_target": [
+          1,
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "additional": {
+        "calls": 5,
+        "same_as_target": [
+          2,
+          5,
+          3,
+          5
+        ]
+      },
+      "client": {
+        "calls": 37,
+        "same_as_target": [
+          14,
+          37,
+          26,
+          37
+        ]
+      },
+      "project": {
+        "calls": 35,
+        "same_as_target": [
+          34,
+          35,
+          35,
+          35
+        ]
+      },
+      "shown": {
+        "calls": 1,
+        "same_as_target": [
+          0,
+          1,
+          1,
+          1
+        ]
+      }
+    }
+  ],
+  "posterior": {
+    "2": [
+      "3/5",
+      "2/5"
+    ],
+    "3": [
+      "3/10",
+      "7/20",
+      "7/20"
+    ],
+    "4": [
+      "1/5",
+      "4/15",
+      "4/15",
+      "4/15"
+    ]
+  },
+  "readings": {
+    "\b Print a report.": [
+      "\b Print a report.",
+      "Print a report."
+    ],
+    "Overview of a project. Read this too.": [
+      "Overview of a project.",
+      "Overview of a project."
+    ],
+    "Print a report\n\nAdd a heading.": [
+      "Print a report Add a heading.",
+      "Print a report"
+    ],
+    "Print a report\nAdd a heading.": [
+      "Print a report Add a heading.",
+      "Print a report Add a heading."
+    ]
+  },
+  "tags": [
+    [
+      "2.4.2",
+      "2.5.3"
+    ],
+    [
+      "2.6.0",
+      "2.6.4",
+      "2.7.4"
+    ],
+    [
+      "2.8.0"
+    ],
+    [
+      "2.8.1",
+      "2.8.2"
+    ]
+  ],
+  "with_hyphen": {
+    "patterns_at_minimum": 2,
+    "shortest": 3
+  }
+}

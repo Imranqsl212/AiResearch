@@ -1,0 +1,802 @@
+{
+  "equal": {
+    "g": {
+      "families": {
+        "concentration": {
+          "both": {
+            "letter": 0,
+            "response": 0
+          },
+          "pairs": 40,
+          "quartets": 20,
+          "regimes": {
+            "byte": {
+              "distinct_pairs": 40,
+              "max_optimal": 80,
+              "sum_loss": "65/2"
+            },
+            "letter": {
+              "distinct_pairs": 3,
+              "max_optimal": 43,
+              "sum_loss": "297/8"
+            },
+            "none": {
+              "distinct_pairs": 0,
+              "max_optimal": 40,
+              "sum_loss": "75/2"
+            },
+            "response": {
+              "distinct_pairs": 3,
+              "max_optimal": 43,
+              "sum_loss": "297/8"
+            }
+          },
+          "rename": {
+            "AA": 0,
+            "BB": 19
+          },
+          "rows": 80
+        },
+        "miss": {
+          "both": {
+            "letter": 0,
+            "response": 0
+          },
+          "pairs": 40,
+          "quartets": 20,
+          "regimes": {
+            "byte": {
+              "distinct_pairs": 40,
+              "max_optimal": 80,
+              "sum_loss": "3708/77"
+            },
+            "letter": {
+              "distinct_pairs": 1,
+              "max_optimal": 41,
+              "sum_loss": "23266/385"
+            },
+            "none": {
+              "distinct_pairs": 0,
+              "max_optimal": 40,
+              "sum_loss": "4684/77"
+            },
+            "response": {
+              "distinct_pairs": 1,
+              "max_optimal": 41,
+              "sum_loss": "23266/385"
+            }
+          },
+          "rename": {
+            "AA": 0,
+            "BB": 15
+          },
+          "rows": 80
+        },
+        "persistence": {
+          "both": {
+            "letter": 0,
+            "response": 0
+          },
+          "pairs": 40,
+          "quartets": 20,
+          "regimes": {
+            "byte": {
+              "distinct_pairs": 40,
+              "max_optimal": 80,
+              "sum_loss": "305/11"
+            },
+            "letter": {
+              "distinct_pairs": 1,
+              "max_optimal": 41,
+              "sum_loss": "1649/44"
+            },
+            "none": {
+              "distinct_pairs": 0,
+              "max_optimal": 40,
+              "sum_loss": "415/11"
+            },
+            "response": {
+              "distinct_pairs": 1,
+              "max_optimal": 41,
+              "sum_loss": "1649/44"
+            }
+          },
+          "rename": {
+            "AA": 0,
+            "BB": 17
+          },
+          "rows": 80
+        },
+        "prior": {
+          "both": {
+            "letter": 0,
+            "response": 0
+          },
+          "pairs": 40,
+          "quartets": 20,
+          "regimes": {
+            "byte": {
+              "distinct_pairs": 40,
+              "max_optimal": 80,
+              "sum_loss": "296/11"
+            },
+            "letter": {
+              "distinct_pairs": 4,
+              "max_optimal": 44,
+              "sum_loss": "1876/55"
+            },
+            "none": {
+              "distinct_pairs": 0,
+              "max_optimal": 40,
+              "sum_loss": "384/11"
+            },
+            "response": {
+              "distinct_pairs": 4,
+              "max_optimal": 44,
+              "sum_loss": "1876/55"
+            }
+          },
+          "rename": {
+            "AA": 0,
+            "BB": 14
+          },
+          "rows": 80
+        },
+        "regression": {
+          "both": {
+            "letter": 0,
+            "response": 0
+          },
+          "pairs": 40,
+          "quartets": 20,
+          "regimes": {
+            "byte": {
+              "distinct_pairs": 40,
+              "max_optimal": 80,
+              "sum_loss": "3708/77"
+            },
+            "letter": {
+              "distinct_pairs": 1,
+              "max_optimal": 41,
+              "sum_loss": "23266/385"
+            },
+            "none": {
+              "distinct_pairs": 0,
+              "max_optimal": 40,
+              "sum_loss": "4684/77"
+            },
+            "response": {
+              "distinct_pairs": 1,
+              "max_optimal": 41,
+              "sum_loss": "23266/385"
+            }
+          },
+          "rename": {
+            "AA": 0,
+            "BB": 15
+          },
+          "rows": 80
+        },
+        "source": {
+          "both": {
+            "letter": 0,
+            "response": 0
+          },
+          "pairs": 40,
+          "quartets": 20,
+          "regimes": {
+            "byte": {
+              "distinct_pairs": 40,
+              "max_optimal": 80,
+              "sum_loss": "6680/247"
+            },
+            "letter": {
+              "distinct_pairs": 2,
+              "max_optimal": 42,
+              "sum_loss": "9150/247"
+            },
+            "none": {
+              "distinct_pairs": 0,
+              "max_optimal": 40,
+              "sum_loss": "9280/247"
+            },
+            "response": {
+              "distinct_pairs": 2,
+              "max_optimal": 42,
+              "sum_loss": "9150/247"
+            }
+          },
+          "rename": {
+            "AA": 0,
+            "BB": 14
+          },
+          "rows": 80
+        }
+      },
+      "model": "granite4:micro",
+      "pooled": {
+        "both": {
+          "letter": 0,
+          "response": 0
+        },
+        "pairs": 240,
+        "quartets": 120,
+        "regimes": {
+          "byte": {
+            "distinct_pairs": 240,
+            "max_optimal": 480,
+            "sum_loss": "8006717/38038"
+          },
+          "letter": {
+            "distinct_pairs": 12,
+            "max_optimal": 252,
+            "sum_loss": "202832489/760760"
+          },
+          "none": {
+            "distinct_pairs": 0,
+            "max_optimal": 240,
+            "sum_loss": "10246279/38038"
+          },
+          "response": {
+            "distinct_pairs": 12,
+            "max_optimal": 252,
+            "sum_loss": "202832489/760760"
+          }
+        },
+        "rename": {
+          "AA": 0,
+          "BB": 94
+        },
+        "rows": 480
+      }
+    },
+    "t": {
+      "families": {
+        "concentration": {
+          "both": {
+            "letter": 0,
+            "response": 0
+          },
+          "pairs": 40,
+          "quartets": 20,
+          "regimes": {
+            "byte": {
+              "distinct_pairs": 40,
+              "max_optimal": 80,
+              "sum_loss": "65/2"
+            },
+            "letter": {
+              "distinct_pairs": 0,
+              "max_optimal": 40,
+              "sum_loss": "75/2"
+            },
+            "none": {
+              "distinct_pairs": 0,
+              "max_optimal": 40,
+              "sum_loss": "75/2"
+            },
+            "response": {
+              "distinct_pairs": 1,
+              "max_optimal": 41,
+              "sum_loss": "299/8"
+            }
+          },
+          "rename": {
+            "AA": 0,
+            "BB": 16
+          },
+          "rows": 80
+        },
+        "miss": {
+          "both": {
+            "letter": 0,
+            "response": 0
+          },
+          "pairs": 40,
+          "quartets": 20,
+          "regimes": {
+            "byte": {
+              "distinct_pairs": 40,
+              "max_optimal": 80,
+              "sum_loss": "3708/77"
+            },
+            "letter": {
+              "distinct_pairs": 0,
+              "max_optimal": 40,
+              "sum_loss": "4684/77"
+            },
+            "none": {
+              "distinct_pairs": 0,
+              "max_optimal": 40,
+              "sum_loss": "4684/77"
+            },
+            "response": {
+              "distinct_pairs": 1,
+              "max_optimal": 41,
+              "sum_loss": "666/11"
+            }
+          },
+          "rename": {
+            "AA": 0,
+            "BB": 16
+          },
+          "rows": 80
+        },
+        "persistence": {
+          "both": {
+            "letter": 0,
+            "response": 0
+          },
+          "pairs": 40,
+          "quartets": 20,
+          "regimes": {
+            "byte": {
+              "distinct_pairs": 40,
+              "max_optimal": 80,
+              "sum_loss": "305/11"
+            },
+            "letter": {
+              "distinct_pairs": 0,
+              "max_optimal": 40,
+              "sum_loss": "415/11"
+            },
+            "none": {
+              "distinct_pairs": 0,
+              "max_optimal": 40,
+              "sum_loss": "415/11"
+            },
+            "response": {
+              "distinct_pairs": 0,
+              "max_optimal": 40,
+              "sum_loss": "415/11"
+            }
+          },
+          "rename": {
+            "AA": 0,
+            "BB": 18
+          },
+          "rows": 80
+        },
+        "prior": {
+          "both": {
+            "letter": 0,
+            "response": 0
+          },
+          "pairs": 40,
+          "quartets": 20,
+          "regimes": {
+            "byte": {
+              "distinct_pairs": 40,
+              "max_optimal": 80,
+              "sum_loss": "296/11"
+            },
+            "letter": {
+              "distinct_pairs": 1,
+              "max_optimal": 41,
+              "sum_loss": "1909/55"
+            },
+            "none": {
+              "distinct_pairs": 0,
+              "max_optimal": 40,
+              "sum_loss": "384/11"
+            },
+            "response": {
+              "distinct_pairs": 2,
+              "max_optimal": 42,
+              "sum_loss": "1898/55"
+            }
+          },
+          "rename": {
+            "AA": 0,
+            "BB": 17
+          },
+          "rows": 80
+        },
+        "regression": {
+          "both": {
+            "letter": 0,
+            "response": 0
+          },
+          "pairs": 40,
+          "quartets": 20,
+          "regimes": {
+            "byte": {
+              "distinct_pairs": 40,
+              "max_optimal": 80,
+              "sum_loss": "3708/77"
+            },
+            "letter": {
+              "distinct_pairs": 1,
+              "max_optimal": 41,
+              "sum_loss": "666/11"
+            },
+            "none": {
+              "distinct_pairs": 0,
+              "max_optimal": 40,
+              "sum_loss": "4684/77"
+            },
+            "response": {
+              "distinct_pairs": 1,
+              "max_optimal": 41,
+              "sum_loss": "666/11"
+            }
+          },
+          "rename": {
+            "AA": 0,
+            "BB": 19
+          },
+          "rows": 80
+        },
+        "source": {
+          "both": {
+            "letter": 0,
+            "response": 2
+          },
+          "pairs": 40,
+          "quartets": 20,
+          "regimes": {
+            "byte": {
+              "distinct_pairs": 40,
+              "max_optimal": 80,
+              "sum_loss": "6680/247"
+            },
+            "letter": {
+              "distinct_pairs": 1,
+              "max_optimal": 41,
+              "sum_loss": "485/13"
+            },
+            "none": {
+              "distinct_pairs": 0,
+              "max_optimal": 40,
+              "sum_loss": "9280/247"
+            },
+            "response": {
+              "distinct_pairs": 4,
+              "max_optimal": 44,
+              "sum_loss": "9020/247"
+            }
+          },
+          "rename": {
+            "AA": 0,
+            "BB": 15
+          },
+          "rows": 80
+        }
+      },
+      "model": "qwen3:4b-instruct-2507-q4_K_M",
+      "pooled": {
+        "both": {
+          "letter": 0,
+          "response": 2
+        },
+        "pairs": 240,
+        "quartets": 120,
+        "regimes": {
+          "byte": {
+            "distinct_pairs": 240,
+            "max_optimal": 480,
+            "sum_loss": "8006717/38038"
+          },
+          "letter": {
+            "distinct_pairs": 3,
+            "max_optimal": 243,
+            "sum_loss": "2688893/10010"
+          },
+          "none": {
+            "distinct_pairs": 0,
+            "max_optimal": 240,
+            "sum_loss": "10246279/38038"
+          },
+          "response": {
+            "distinct_pairs": 9,
+            "max_optimal": 249,
+            "sum_loss": "29041523/108680"
+          }
+        },
+        "rename": {
+          "AA": 0,
+          "BB": 101
+        },
+        "rows": 480
+      }
+    }
+  },
+  "mixture": {
+    "g": {
+      "families": {
+        "concentration": {
+          "letter": {
+            "half": "3/40",
+            "knots": {
+              "2/3": "3/40"
+            },
+            "maximum": "3/40",
+            "minimum": "3/40"
+          },
+          "response": {
+            "half": "3/40",
+            "knots": {
+              "2/3": "3/40"
+            },
+            "maximum": "3/40",
+            "minimum": "3/40"
+          }
+        },
+        "miss": {
+          "letter": {
+            "half": "77/2440",
+            "knots": {
+              "1/3": "77/2165",
+              "1/9": "77/3215",
+              "2/3": "77/2990"
+            },
+            "maximum": "77/2165",
+            "minimum": "77/3215"
+          },
+          "response": {
+            "half": "77/2440",
+            "knots": {
+              "1/3": "77/2165",
+              "1/9": "77/3215",
+              "2/3": "77/2990"
+            },
+            "maximum": "77/2165",
+            "minimum": "77/3215"
+          }
+        },
+        "persistence": {
+          "letter": {
+            "half": "1/40",
+            "knots": {
+              "16/27": "1/40"
+            },
+            "maximum": "1/40",
+            "minimum": "1/40"
+          },
+          "response": {
+            "half": "1/40",
+            "knots": {
+              "16/27": "1/40"
+            },
+            "maximum": "1/40",
+            "minimum": "1/40"
+          }
+        },
+        "prior": {
+          "letter": {
+            "half": "1/10",
+            "knots": {
+              "25/36": "1/10"
+            },
+            "maximum": "1/10",
+            "minimum": "1/10"
+          },
+          "response": {
+            "half": "1/10",
+            "knots": {
+              "25/36": "1/10"
+            },
+            "maximum": "1/10",
+            "minimum": "1/10"
+          }
+        },
+        "regression": {
+          "letter": {
+            "half": "77/2440",
+            "knots": {
+              "1/3": "77/2165",
+              "1/9": "77/3215",
+              "2/3": "77/2990"
+            },
+            "maximum": "77/2165",
+            "minimum": "77/3215"
+          },
+          "response": {
+            "half": "77/2440",
+            "knots": {
+              "1/3": "77/2165",
+              "1/9": "77/3215",
+              "2/3": "77/2990"
+            },
+            "maximum": "77/2165",
+            "minimum": "77/3215"
+          }
+        },
+        "source": {
+          "letter": {
+            "half": "1/20",
+            "knots": {
+              "19/32": "1/20"
+            },
+            "maximum": "1/20",
+            "minimum": "1/20"
+          },
+          "response": {
+            "half": "1/20",
+            "knots": {
+              "19/32": "1/20"
+            },
+            "maximum": "1/20",
+            "minimum": "1/20"
+          }
+        }
+      },
+      "pooled": {
+        "letter": {
+          "half": "161007/3445480",
+          "knots": {
+            "1/3": "207823/4594600",
+            "1/9": "207823/5871400",
+            "16/27": "13307/280580",
+            "19/32": "146153/3079800",
+            "2/3": "85743/1741640",
+            "25/36": "90111/1785320"
+          },
+          "maximum": "90111/1785320",
+          "minimum": "207823/5871400"
+        },
+        "response": {
+          "half": "161007/3445480",
+          "knots": {
+            "1/3": "207823/4594600",
+            "1/9": "207823/5871400",
+            "16/27": "13307/280580",
+            "19/32": "146153/3079800",
+            "2/3": "85743/1741640",
+            "25/36": "90111/1785320"
+          },
+          "maximum": "90111/1785320",
+          "minimum": "207823/5871400"
+        }
+      }
+    },
+    "t": {
+      "families": {
+        "concentration": {
+          "letter": {
+            "half": "0",
+            "knots": {
+              "2/3": "0"
+            },
+            "maximum": "0",
+            "minimum": "0"
+          },
+          "response": {
+            "half": "1/40",
+            "knots": {
+              "2/3": "1/40"
+            },
+            "maximum": "1/40",
+            "minimum": "1/40"
+          }
+        },
+        "miss": {
+          "letter": {
+            "half": "0",
+            "knots": {
+              "1/3": "0",
+              "1/9": "0",
+              "2/3": "0"
+            },
+            "maximum": "0",
+            "minimum": "0"
+          },
+          "response": {
+            "half": "11/488",
+            "knots": {
+              "1/3": "11/866",
+              "1/9": "11/1286",
+              "2/3": "11/299"
+            },
+            "maximum": "11/299",
+            "minimum": "11/1286"
+          }
+        },
+        "persistence": {
+          "letter": {
+            "half": "0",
+            "knots": {
+              "16/27": "0"
+            },
+            "maximum": "0",
+            "minimum": "0"
+          },
+          "response": {
+            "half": "0",
+            "knots": {
+              "16/27": "0"
+            },
+            "maximum": "0",
+            "minimum": "0"
+          }
+        },
+        "prior": {
+          "letter": {
+            "half": "1/40",
+            "knots": {
+              "25/36": "1/40"
+            },
+            "maximum": "1/40",
+            "minimum": "1/40"
+          },
+          "response": {
+            "half": "1/20",
+            "knots": {
+              "25/36": "1/20"
+            },
+            "maximum": "1/20",
+            "minimum": "1/20"
+          }
+        },
+        "regression": {
+          "letter": {
+            "half": "11/488",
+            "knots": {
+              "1/3": "11/866",
+              "1/9": "11/1286",
+              "2/3": "11/299"
+            },
+            "maximum": "11/299",
+            "minimum": "11/1286"
+          },
+          "response": {
+            "half": "11/488",
+            "knots": {
+              "1/3": "11/866",
+              "1/9": "11/1286",
+              "2/3": "11/299"
+            },
+            "maximum": "11/299",
+            "minimum": "11/1286"
+          }
+        },
+        "source": {
+          "letter": {
+            "half": "1/40",
+            "knots": {
+              "19/32": "1/40"
+            },
+            "maximum": "1/40",
+            "minimum": "1/40"
+          },
+          "response": {
+            "half": "1/10",
+            "knots": {
+              "19/32": "1/10"
+            },
+            "maximum": "1/10",
+            "minimum": "1/10"
+          }
+        }
+      },
+      "pooled": {
+        "letter": {
+          "half": "5478/430685",
+          "knots": {
+            "1/3": "5478/574325",
+            "1/9": "5478/733925",
+            "16/27": "996/70145",
+            "19/32": "1826/128325",
+            "2/3": "6787/435410",
+            "25/36": "706/44633"
+          },
+          "maximum": "706/44633",
+          "minimum": "5478/733925"
+        },
+        "response": {
+          "half": "125763/3445480",
+          "knots": {
+            "1/3": "125763/4594600",
+            "1/9": "125763/5871400",
+            "16/27": "11433/280580",
+            "19/32": "41921/1026600",
+            "2/3": "74701/1741640",
+            "25/36": "15377/357064"
+          },
+          "maximum": "15377/357064",
+          "minimum": "125763/5871400"
+        }
+      }
+    }
+  }
+}

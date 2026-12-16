@@ -1,0 +1,38 @@
+{
+  "status": "Local draft for a future deposit. No deposit, DOI or publication date.",
+  "resourceType": "Research software with accompanying study records",
+  "title": "When Should a Model Put the Bug Back? Choosing and Editing Code from Execution Logs",
+  "creators": [
+    {
+      "givenName": "Imran",
+      "familyName": "Zakirov"
+    },
+    {
+      "givenName": "Nuriya",
+      "familyName": "Iosifova"
+    },
+    {
+      "givenName": "Anna",
+      "familyName": "Kramich"
+    }
+  ],
+  "language": "en",
+  "subjects": [
+    "empirical software engineering",
+    "program repair",
+    "code generation",
+    "test oracles",
+    "decision theory",
+    "reproducibility"
+  ],
+  "description": "A truthful execution log can favor the wrong requirement. Does showing how the program was selected help a coding assistant preserve working code and repair faults? In a ten-project Python pilot, Qwen3 and Granite repaired none of 40 starts each even under explicit change orders. Revealing the history improved neither preservation nor repair. The entire preservation difference came from rejected edits on one project. The failed control limits what repair scores can tell us about interpreting logs. Opposite orders elicited identical replies in 36 and 40 of 40 pairs, respectively. A perfect implementer given only the reply and fixed context could satisfy at most 44 and 40 of 80 orders. Asking for a mode separately and applying a tool satisfied 50 and 45. All gains came from constructed defaults. On JavaScript adapters the editors repaired 13 and six of 28 starts. In 3,072 historical choices, large shifts survived display matching but a three-position rule also sufficed. Against a coin with equal expected demand for changes, asking paid on every project with perfect execution and on none with delivered files. Always asking gave the same reversal. The tool and cost comparisons are exploratory.",
+  "repository": "https://github.com/Imranqsl212/AiResearch",
+  "repositoryScope": "The repository may contain an earlier revision. Verify the exact archived commit.",
+  "rightsReview": "paper/astra_next/distribution/README.md",
+  "authorDecisions": [
+    "Approve authorship, contributions and correspondence. Supply verified affiliations and identifiers.",
+    "Clear the exact files for redistribution, with licenses, third-party notices and permissions.",
+    "Select a repository, final version and release date. Archive a clean revision with a signed inventory.",
+    "Record only assigned persistent identifiers and confirmed links to the paper and prior versions."
+  ]
+}

@@ -1,0 +1,312 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>From choice to code · Python edit study</title>
+<style>
+:root{--ink:#122b30;--mid:#455e61;--page:#f6f5ee;--panel:#fffefa;--accent:#00645c;--mint:#c6eadb;--line:#c4cec7;--rust:#993e14;--mono:ui-monospace,"SFMono-Regular",Consolas,"Liberation Mono",monospace;--serif:Georgia,"Times New Roman",serif}
+*{box-sizing:border-box}
+html{color:var(--ink);background:var(--page);font:16px/1.48 -apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;font-variant-numeric:tabular-nums;scroll-padding-top:16px}
+body,h1,h2,h3,p,fieldset,figure{margin:0}
+button,select,input,summary{cursor:pointer;min-height:46px;margin:0}
+button,select{color:inherit;font:inherit;background:transparent;border:1px solid var(--line);border-radius:6px}
+button{font-size:.96rem;font-weight:650;padding:8px 14px;transition:background .15s,color .15s}
+button:hover{background:#e4eee6;border-color:var(--accent)}
+button[aria-pressed=true]{background:var(--ink);color:white;border-color:var(--ink)}
+button:active{transform:translateY(1px)}
+input[type=range]{width:100%;accent-color:var(--accent);display:block}
+select{display:block;background:var(--panel);padding:.5rem 1.6rem .5rem .65rem;max-width:100%;width:100%;font-size:1rem}
+a{display:inline-flex;min-height:46px;align-items:center;color:var(--accent);text-decoration:underline;text-underline-offset:4px}
+:focus-visible{outline:3px solid #c24800;outline-offset:4px}
+:disabled{cursor:default}
+[hidden]{display:none!important}
+.skip{position:fixed;top:12px;left:12px;background:white;padding:0 20px;z-index:2;transform:translateY(-160%)}
+.skip:not(:focus){clip-path:inset(50%);pointer-events:none}
+.skip:focus{transform:none}
+.frame{max-width:1256px;padding:0 clamp(32px,5.1vw,72px);margin:auto}
+header,.line,nav,.numbers,.sample-title,footer,.runner-top{display:flex;align-items:center;justify-content:space-between;gap:20px}
+header{padding:16px 0;border-bottom:1.4px solid var(--ink)}
+.brand{display:flex;align-items:center;gap:12px;letter-spacing:-.025em;font-weight:700;font-size:1.14rem}
+nav{gap:24px;font-size:.9rem}
+nav button{border-color:transparent;padding:0 6px}
+nav a{color:var(--ink);text-decoration:none}
+nav a:hover{color:var(--accent);text-decoration:underline}
+.icon{width:31px;height:30px;color:var(--accent);flex:none}
+main{display:block}
+.hero,.split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(30px,5vw,76px)}
+.hero{padding:clamp(35px,4vw,62px) 0;align-items:start}
+.eyebrow,.micro{font:600 .77rem/1.4 var(--mono);letter-spacing:.095em;text-transform:uppercase;color:var(--accent)}
+h1,h2{font-family:var(--serif);font-weight:normal;line-height:1.04;letter-spacing:-.042em;text-wrap:balance}
+h1{font-size:clamp(2.7rem,4.27vw,4rem);margin:16px 0 20px}
+h2{font-size:clamp(2rem,3.5vw,3rem);margin:10px 0 16px}
+body{overflow-wrap:anywhere}
+main,header,footer{width:min(1176px,90%);margin:auto}
+pre,dl,dd,ul{margin:0}
+pre{font:.9rem/1.58 var(--mono);white-space:pre-wrap;tab-size:4}
+h3{font-size:1.1rem;font-weight:670;letter-spacing:-.02em}
+label{font-size:.89rem;color:var(--mid);font-weight:550;display:block}
+input,select{min-width:0;border:1px solid #839994;border-radius:5px;background:var(--panel);margin-top:5px;color:var(--ink)}
+input{cursor:text;font:.9rem var(--mono);padding:10px;margin-top:0;width:27ch}
+summary{display:flex;align-items:center;justify-content:space-between;font-weight:600;list-style:none;padding:11px 0}
+summary::-webkit-details-marker{display:none}
+summary:after{content:"+";color:var(--accent);font:1.3rem var(--mono);margin-left:10px}
+details[open]>summary:after{content:"−"}
+summary:hover{color:var(--accent)}
+details{border-top:1px solid var(--line)}
+details p,details ul,details pre,details dl{margin:0 0 16px}
+small,.note{display:block;color:var(--mid);font-size:.91rem;line-height:1.5}
+.sub{color:var(--mid);font-size:1.06rem;line-height:1.5;max-width:65ch}
+.row,.find,.bar{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.brand span{color:var(--mid);border-left:1px solid var(--line);padding-left:12px;font-weight:400}
+.find{gap:7px}
+.find button{background:var(--accent);border-color:var(--accent);color:white}
+.find button:hover{background:var(--ink)}
+.warning{padding:12px 16px;background:#ffdeb9;color:#58250d;font-weight:600}
+#examples{margin-top:22px;border-top:1px solid var(--line);padding-top:10px;justify-content:flex-start;flex-wrap:wrap;gap:0 24px}
+#examples a{color:var(--accent);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px}
+#examples a:hover{text-decoration-thickness:2px}
+#examples strong{font-size:.77rem;letter-spacing:.075em;text-transform:uppercase;color:var(--mid)}
+@media(max-width:600px){#examples strong{flex-basis:100%;margin:6px 0}#examples{gap:0 16px}}
+#order{font-size:1.05rem;max-width:76ch;line-height:1.4;color:var(--accent);font-weight:600;margin:0 0 24px}
+#trial-context{display:inline-block;font-size:.8rem;letter-spacing:.04em}
+@media(max-width:600px){
+  #heading{font-size:clamp(1.375rem,7.2vw,2rem)}
+  #trial-context{display:block;margin-top:3px;font-size:.74rem}
+}
+#notice:empty{display:none}
+#notice{text-align:right;padding-top:6px;color:var(--rust)}
+section{padding:clamp(28px,4vw,54px) 0;border-bottom:1.5px solid var(--ink)}
+.intro{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(300px,.9fr);align-items:end;gap:20px 44px;margin-bottom:34px}
+h1{margin:0 0 14px}
+.settings{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.settings small{grid-column:1/-1}
+.split{align-items:start}
+.micro+h3{margin-top:8px}
+.bar{align-items:end;min-height:66px;margin-bottom:15px;flex-wrap:wrap}
+.bar label{min-width:42%;max-width:100%}
+.screen{min-height:calc(100svh - 82px)}
+.screen .split{border-top:1px solid var(--line);padding-top:20px}
+table{width:100%;border-collapse:collapse;text-align:left;font-size:.98rem;table-layout:fixed}
+th,td{padding:8px 5px;border-bottom:1px solid var(--line);vertical-align:middle}
+thead th{font-size:.86rem;color:var(--mid);font-weight:550}
+td:last-child,th:last-child{text-align:right}
+td:first-child,th:first-child{padding-left:0}
+td:last-child,th:last-child{padding-right:0}
+#totals th:first-child{width:30%}
+#totals th:nth-child(2){width:13%}
+#totals th:nth-child(3),#totals th:nth-child(4){text-align:right}
+#totals button{border:1px solid transparent;text-align:left;width:100%;background:transparent;color:var(--ink);padding-left:9px;border-radius:4px}
+#totals button:hover{border-color:var(--accent)}
+#totals button[aria-pressed=true]{background:var(--ink);color:white}
+.meter{display:block;background:#e1e6df;height:7px;margin-top:6px;text-align:left}
+.meter>i{display:block;width:var(--p);height:100%;background:var(--accent)}
+.meter.repair>i{background:repeating-linear-gradient(115deg,#923812 0,#923812 3px,#f1c395 3px,#f1c395 5px)}
+.measure{text-align:right;font-weight:600}
+#numbers,#support{margin-top:14px;min-height:44px}
+#armInfo{margin:9px 0 13px}
+#cells{border-top:1px solid var(--line);padding-top:12px;display:grid;gap:6px}
+#cells .strip{display:grid;grid-template-columns:minmax(82px,1.38fr) repeat(var(--n),minmax(36px,1fr));gap:5px;align-items:center}
+.strip>span{display:block;font-size:.91rem;text-align:center}
+.strip>span:first-child{text-align:left;font-weight:600}
+.strip.labels>span{font-size:.84rem;color:var(--mid);font-weight:520}
+.tile{font:600 1.05rem var(--mono);border-color:transparent;padding:0;border-radius:4px}
+.keep{color:#0b4846;background:#c6eadb}
+.switch{background:#f8d9ad;color:#723306}
+.either{background:#dedede;color:#373c40}
+.tile[aria-pressed=true]{outline:2px solid var(--accent);outline-offset:1px}
+.tile[aria-pressed=true]:focus-visible{outline:3px solid #bc460a;outline-offset:2px}
+.legend{display:flex;gap:10px 16px;flex-wrap:wrap;margin-top:15px}
+.legend span{font-size:.9rem}
+.legend b{padding:3px 6px;border-radius:3px;font-family:var(--mono)}
+#selection{margin-top:16px;padding-top:14px;border-top:1px solid var(--line);align-items:start}
+#selection a{flex:none}
+#task{margin-top:20px}
+#contracts{margin:16px 0}
+#contracts dt{font-weight:650;float:left;width:66px}
+#contracts dd{margin:10px 0 10px 70px}
+.block{background:var(--panel);padding:17px;border:1px solid var(--line);border-radius:5px}
+#shown{margin-top:18px}
+#observed{margin:14px 0}
+#condition{margin:12px 0}
+#channels{margin:18px 0 12px}
+#channels th:first-child{width:38%}
+#channels th:nth-child(2){width:32%}
+#channels button{width:100%}
+#channels td:last-child{font-weight:650}
+#detail,#mass{margin:10px 0}
+#callout{margin:16px 0}
+.hashes{display:grid;grid-template-columns:120px minmax(0,1fr);gap:7px 18px;font-size:.84rem}
+.hashes dd{font:normal .81rem/1.55 var(--mono);user-select:all}
+.textbox{max-height:490px;overflow:auto;background:var(--panel);padding:12px;border:1px solid var(--line);border-radius:4px}
+#answer{background:var(--ink);color:#f3f5e8;padding:16px;margin:12px 0 20px}
+#patch span{display:block}
+.plus{background:#d2efe2;color:#0d4633}
+.minus{background:#f9dcd2;color:#682708}
+#checks td,#checks th{text-align:center}
+#checks td:first-child,#checks th:first-child{text-align:left;width:50%}
+#probe{margin:18px 0 12px}
+#tree{margin:16px 0}
+#exec{background:var(--panel);padding:12px;border-left:3px solid var(--accent)}
+#exec dt{font-size:.84rem;color:var(--mid)}
+#exec dd{font:normal .9rem/1.48 var(--mono);margin-bottom:6px;white-space:pre-wrap}
+#exec dd:last-child{margin-bottom:0}
+#wasKept{margin:12px 0}
+#trial{font:normal .85rem/1.4 var(--mono);user-select:all}
+#limits{max-width:85ch;font-size:.95rem;color:var(--mid);margin:0 0 22px}
+footer{padding:26px 0 48px;display:block}
+footer p a{margin-right:24px}
+@media(min-width:921px) and (prefers-reduced-motion:no-preference){
+  [data-enter]{animation:reveal .42s cubic-bezier(.19,.72,.12,1) both}
+  .screen .split{animation:reveal .44s .08s cubic-bezier(.19,.72,.12,1) both}
+  @keyframes reveal{from{opacity:.38;transform:translateY(6px)}to{opacity:1;transform:translateY(0)}}
+}
+@media(max-width:1030px){
+  main,header,footer{width:92%}.intro{gap:25px}.split{gap:27px}
+  .bar label{min-width:0}.bar h3{font-size:1rem}
+}
+@media(max-width:920px){
+  .split,.intro{grid-template-columns:minmax(0,1fr)}.intro{gap:21px;margin-bottom:21px}
+  main,header,footer{width:min(92%,680px)}.bar{min-height:auto;margin-top:8px}
+  .screen{min-height:0}.bar h3{font-size:1.12rem}.settings{max-width:570px}
+}
+@media(max-width:600px){
+  main,header,footer{width:90%}header{align-items:stretch;flex-direction:column}
+  .find input{flex:1;width:40%}.find label{max-width:76px}
+  .micro{font-size:.74rem}
+  .bar h3{font-size:1rem}.bar{display:grid;grid-template-columns:1fr}
+  .bar label{width:100%}h1{font-size:clamp(2.15rem,10.45vw,3rem)}
+  .strip>span{font-size:.84rem}.strip.labels>span{font-size:.77rem}
+  #cells .strip{grid-template-columns:minmax(72px,1.45fr) repeat(var(--n),minmax(30px,1fr));gap:4px}
+  table,#totals button,#channels button{font-size:.9rem}
+  #totals button,#channels button{padding:0 4px}
+  #totals th:first-child{width:29%}#totals th:nth-child(2){width:14%}
+  .settings{grid-template-columns:1fr}.settings select{margin-top:3px}
+  #selection{display:block}
+  .hashes{display:block}.hashes dt{margin-top:8px}
+  #contracts dt{float:none}#contracts dd{margin:4px 0 13px}
+  .block{padding:12px}
+}
+@media(max-width:380px){
+  #totals th:first-child{width:28%}#totals th:nth-child(2){width:14%}
+  #totals button,thead th,td{font-size:.82rem}
+  #totals button{padding:0 2px}
+  .legend{gap:8px}
+  .strip>span{font-size:.77rem}#cells .strip{grid-template-columns:minmax(70px,1.5fr) repeat(var(--n),minmax(32px,1fr))}
+}
+@media print{
+  .screen{min-height:0}.find,.skip{display:none}
+  .split,.intro{display:block}h1{font-size:28pt}h2{font-size:20pt}
+  .textbox{max-height:none}.bar{margin-top:15px}
+  body{font-size:10pt}*{print-color-adjust:exact}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#overview">Skip to outcomes</a>
+<div class="warning" id="sample" hidden>Interface test only. Scripted examples stand in for model answers. All displayed results are illustrative.</div>
+<header>
+<div class="brand"><svg class="icon" viewBox="0 0 32 32" aria-hidden="true"><path d="M2 7h18l7 8-7 9H2" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M3 15h15" stroke="currentColor" stroke-width="2.4"/><circle cx="10" cy="15" r="4.2" fill="currentColor"/></svg><strong>Execution study</strong><span>Python edits</span></div>
+<div class="find" role="search"><label for="search">Trial ID</label><input type="search" id="search" spellcheck="false" maxlength="24" placeholder="24 hex digits" autocomplete="off"><button type="button" id="locate">Find</button></div>
+</header>
+<main>
+<div id="notice" role="status"></div>
+<noscript>This viewer needs JavaScript. The accompanying evidence tables work without it.</noscript>
+<section id="overview" class="screen" tabindex="-1">
+<div class="intro" data-enter>
+<div>
+<h1>From choice to code</h1>
+<p class="sub">Does choosing the right behavior lead to a working change? Follow a decision from the printed example to the code and its tests.</p>
+</div>
+<div class="settings">
+<label>Model profile<select id="model"><option value="t">Qwen3 4B</option><option value="g">Granite 4 Micro</option></select></label>
+<label>Unusable reply<select id="guard"><option value="guarded">Keep installation</option><option value="strict">Count as failure</option></select></label>
+<small>A valid edit that fails both behaviors always counts as a failure.</small>
+</div>
+</div>
+<div class="split">
+<div>
+<div class="bar">
+<div><span class="micro">01 / All ten projects</span><h3>Outcomes by evidence</h3></div>
+<label>Task<select id="mode"><option value="edit">Edit a function</option><option value="one">Choose from one excerpt</option><option value="pair">Choose from two excerpts</option></select></label>
+</div>
+<table id="totals" aria-label="Expected preservation and repair by evidence">
+<thead><tr><th>Evidence</th><th>Calls</th><th>Preserved</th><th>Repaired</th></tr></thead>
+<tbody></tbody>
+</table>
+<p id="numbers" class="note" aria-live="polite"></p>
+<details><summary>What do the percentages count?</summary>
+<p class="note">Each call has two possible clients. The installed behavior preserves a working start. The alternative repairs a faulty start. Each outcome receives its conditional probability, in tenths. We divide by the working and faulty masses separately. The calls are paired by project, installation and display. Masked has one prompt per context and Raw has five.</p>
+<p class="note">At equal prior odds the chance the client needs what was displayed equals the runner’s fraction of matches. With the relevant history hidden, we use one half. A binding confirmation fixes the goal. These assumptions belong to this experiment.</p>
+</details>
+</div>
+<div>
+<div class="bar"><div><span class="micro">02 / One project</span><h3>Choose a call</h3></div>
+<label>Project<select id="project"></select></label>
+</div>
+<p id="armInfo" class="note"></p>
+<div id="cells" role="group" aria-label="Select an installation, displayed mode and evidence"></div>
+<div class="legend"><span><b class="keep">K</b> Keep</span><span><b class="switch">S</b> Switch</span><span><b class="either">×</b> Neither</span><span><b>·</b> Unusable reply</span></div>
+<p id="support" class="note"></p>
+<div class="row" id="selection"><strong id="pick"></strong><a href="#trace">Inspect reply ↓</a></div>
+</div>
+</div>
+@@LANDMARKS@@
+</section>
+<section id="trace" tabindex="-1">
+@@ANCHORS@@
+<span class="micro">03 / The matched calls</span> <span id="trial-context" class="micro"></span><h2 id="heading"></h2>
+<p id="order" hidden></p>
+<div class="split">
+<div>
+<h3>Two possible requirements</h3>
+<dl id="contracts"></dl>
+<div class="block" id="shown"><div class="micro">The displayed run</div><pre id="observed"></pre><pre id="log"></pre></div>
+<p id="condition"></p>
+</div>
+<div>
+<h3>What was delivered?</h3>
+<p class="note" id="task">These are separate calls. One shows the installed code. Pair adds the alternative. Edit asks for KEEP or a replacement function.</p>
+<table id="channels" aria-label="Deliveries on the same evidence"><thead><tr><th>Task</th><th>Reply type</th><th>Behavior</th></tr></thead><tbody></tbody></table>
+<p id="detail"></p>
+<p id="mass" class="note"></p>
+<a href="#proof">See the record and tests ↓</a>
+</div>
+</div>
+</section>
+<section id="proof" tabindex="-1">
+<span class="micro">04 / One record</span><h2 id="record"></h2>
+<div class="split">
+<div>
+<h3>Exact reply</h3>
+<div id="callout"><span id="trial"></span><br><small id="position"></small></div>
+<pre class="textbox" id="answer" tabindex="0" aria-label="Exact model response"></pre>
+<details id="patchBlock"><summary>Changes to the excerpt</summary>
+<p class="note">This line comparison ignores final line breaks. The execution checks use the exact submitted function after insertion.</p>
+<pre class="textbox" id="patch" tabindex="0" aria-label="Difference from installation"></pre></details>
+<details id="requestBlock"><summary>Exact prompt</summary><pre class="textbox" id="prompt" tabindex="0" aria-label="Prompt text"></pre></details>
+<details><summary>File and response digests</summary><dl class="hashes" id="ids"></dl></details>
+</div>
+<div>
+<h3>Execution evidence</h3>
+<p id="wasKept"></p>
+<div id="tests">
+<table id="checks" aria-label="Passed client checks by mode"><thead><tr><th>Checks passed</th><th>Mode A</th><th>Mode B</th></tr></thead><tbody></tbody></table>
+<p id="tree" class="note"></p>
+<details id="treeBlock"><summary>Required project tests that failed</summary><ul id="missed"></ul></details>
+<label id="probe">Call to the evaluated function<select id="input"></select></label>
+<dl id="exec"></dl>
+</div>
+</div>
+</div>
+</section>
+</main>
+<footer>
+<p id="limits">Ten selected functions across nine repository owners. Each edit replaces one function at a fixed location. These checks cannot establish correctness on every input. A case can implement either mode or neither. Percentages refer to this simulated client distribution.</p>
+<p><a href="#overview">Back to outcomes ↑</a><a href="../demo/index.html">Decision experiment</a><a href="../transfer/README.md">Grading rules</a><a href="../distribution/NOTICES.md">Source credits</a></p>
+</footer>
+<script type="application/json" id="evidence">@@DATA@@</script>
+<script>@@PROGRAM@@</script>
+</body>
+</html>

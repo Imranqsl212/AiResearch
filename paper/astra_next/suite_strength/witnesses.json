@@ -1,0 +1,90 @@
+{
+  "U01": {
+    "acronym": [["HTTPResponse"], {}, ["httpresponse", "http_response"]],
+    "digit_capital": [["AB3Z"], {}, ["ab_3_z", "ab3_z"]],
+    "padding": [["_Q9_"], {}, ["_q_9_", "_q9_"]],
+    "digit_lower": [["phase2go"], {}, ["phase_2go", "phase_2go"]],
+    "underscores": [["p__Q"], {}, ["p__q", "p__q"]]
+  },
+  "U02": {
+    "marker": [["\b\nPrint"], {}, ["\b Print", "Print"]],
+    "paragraph": [["Combine\n\nPrint."], {}, ["Combine Print.", "Combine"]],
+    "middle_period": [["Read a.b metadata."], {}, ["Read a.b metadata.", "Read a.b metadata."]],
+    "question": [["Ready? Check now!"], {}, ["Ready? Check now!", "Ready? Check now!"]],
+    "single_wrap": [["Open\nreport"], {}, ["Open report", "Open report"]],
+    "ellipsis": [["Loading... Please wait."], {}, ["Loading...", "Loading..."]]
+  },
+  "U03": {
+    "upper": [["report_id"], {"uppercase_first_letter": true}, ["ReportId", "ReportId"]],
+    "lower": [["report_id"], {"uppercase_first_letter": false}, ["reportId", "reportId"]],
+    "head_acronym": [["lostXML_name"], {}, ["LostXMLName", "lostXMLName"]],
+    "tail_acronym": [["customer_URL"], {}, ["CustomerURL", "customerURL"]],
+    "initial_digit": [["3d_scene"], {}, ["3dScene", "3dScene"]],
+    "interior_digit": [["draw_axis3d"], {}, ["DrawAxis3d", "drawAxis3d"]]
+  },
+  "U04": {
+    "late_inversion": [[[1, 3, 2]], {}, [false, false]],
+    "late_tie": [[[1, 2, 2]], {}, [true, false]],
+    "strict": [[[4, 4]], {"strict": true}, [false, false]],
+    "allow_ties": [[[4, 4]], {"strict": false}, [true, true]],
+    "tie": [[[4, 4]], {}, [true, false]],
+    "first_inversion": [[[4, 1, 3]], {}, [false, false]],
+    "case": [[["Zoo", "ant"]], {}, [true, true]],
+    "leading_space": [[[" z", "a"]], {}, [true, true]],
+    "large_increasing": [[[9007199254740992, 9007199254740993]], {}, [true, true]],
+    "large_decreasing": [[[9007199254740993, 9007199254740992]], {}, [false, false]]
+  },
+  "U05": {
+    "default_preservation": [["None"], {"fail_on_errors": false}, [false, null]],
+    "preserve": [["noNE"], {"preserve_none": true}, [null, null]],
+    "coerce": [["noNE"], {"preserve_none": false}, [false, false]],
+    "mixed_case": [["NOne"], {}, [false, null]],
+    "affirmative": [["on"], {}, [true, true]],
+    "null": [[null], {"preserve_none": true, "fail_on_errors": true}, [null, null]],
+    "lower_short": [["y"], {}, [true, true]]
+  },
+  "U06": {
+    "binary": [["110"], {"base": 2}, [6, 6]],
+    "decimal": [["110"], {"base": 10}, [110, 110]],
+    "hexadecimal": [["110"], {"base": 16}, [272, 272]],
+    "fraction": [["4.9"], {}, [4, 4]],
+    "integer_text": [["9007199254740993"], {}, [9007199254740993, 10378291982571407763]],
+    "invalid_text": [["invalid"], {"base": 8, "default": 37}, [37, 37]]
+  },
+  "U07": {
+    "plus": [["t+u"], {}, ["t+u", "tu"]],
+    "all": [["a@b"], {"all": true}, ["ab", "ab"]],
+    "edges": [["a@b"], {"all": false}, ["a@b", "a@b"]],
+    "spaces": [["< inner >"], {}, [" inner ", " inner "]],
+    "unicode": [["A…B"], {"all": true}, ["A…B", "A…B"]],
+    "backslash": [["a\\b"], {"all": true}, ["ab", "ab"]],
+    "default_backslash": [["a\\b"], {}, ["a\\b", "ab"]],
+    "line_endings": [["A\r\nB"], {}, ["A\r\nB", "A\r\nB"]]
+  },
+  "U08": {
+    "long": [[[1, 0, 1]], {"force_long": true}, ["#ff00ff", "#ff00ff"]],
+    "short": [[[1, 0, 1]], {"force_long": false}, ["#f0f", "#f0f"]],
+    "case": [[[1, 0, 1]], {}, ["#f0f", "#ff00ff"]],
+    "half": [[[0.5, 0, 0]], {}, ["#7f0000", "#7f0000"]],
+    "blue": [[[0.2, 0.8, 0.1]], {"force_long": false}, ["#33cc19", "#33cc19"]],
+    "default_blue": [[[0.2, 0.8, 0.1]], {}, ["#33cc19", "#33cc19"]],
+    "near_half": [[[0.500000003, 0.2, 0]], {}, ["#803300", "#803300"]]
+  },
+  "U09": {
+    "boundary": [["log events", 5], {"word_boundary": true}, ["log", "log"]],
+    "prefix": [["log events", 5], {"word_boundary": false}, ["log e", "log e"]],
+    "skip": [["log detail x", 5], {"word_boundary": true}, ["log x", "log x"]],
+    "ordered": [["log detail x", 5], {"word_boundary": true, "save_order": true}, ["log", "log"]],
+    "tabs": [["\tabc def\t", 0], {}, ["\tabc def\t", "\tabc def\t"]],
+    "accents": [["été grand x", 5], {"word_boundary": true}, ["été x", "été x"]],
+    "default_accents": [["été grand x", 5], {}, ["été g", "été x"]]
+  },
+  "U10": {
+    "groups": [[["p", "p"]], {"groups": true}, [[["p", "p"]], [["p", "p"]]]],
+    "flat": [[["p", "p"]], {"groups": false}, [["p"], ["p"]]],
+    "second_index": [[["b", "a", "a", "b"]], {}, [["a", "b"], [["a", "a"], ["b", "b"]]]],
+    "three": [[["p", "p", "p"]], {"groups": true}, [[["p", "p", "p"]], [["p", "p", "p"]]]],
+    "different_types": [[[42, "42"]], {}, [[], []]],
+    "float_keys": [[[1.2, 1.7]], {}, [[], []]]
+  }
+}

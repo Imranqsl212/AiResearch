@@ -1,0 +1,217 @@
+{
+  "classes": [
+    {
+      "bits": 2,
+      "families": {
+        "0": {
+          "attaining": 0,
+          "distance_sha256": "74e246ffba90913c1fb68de7910c936cafd863b7e0609a95901b6c16a669b9da",
+          "distribution": [
+            2,
+            8,
+            6
+          ],
+          "exact": 2,
+          "maximum": 2
+        },
+        "1": {
+          "attaining": 2,
+          "distance_sha256": "315d9a5f798b992d97f8beeec807e66892dfaaaa0a64b7f5fa5aa9a2baa887ad",
+          "distribution": [
+            14,
+            2
+          ],
+          "exact": 14,
+          "maximum": 3
+        },
+        "2": {
+          "attaining": 6,
+          "distance_sha256": "374708fff7719dd5979ec875d56cd2286f6d3cf7ec317a3b25632aab28ec37bb",
+          "distribution": [
+            16
+          ],
+          "exact": 16,
+          "maximum": 4
+        },
+        "omission": {
+          "distance_sha256": "cabccc49009045fb9806ecddc2586e8f5ff113d78ad7d0a0619a96a19373c4e8",
+          "distribution": [
+            6,
+            8,
+            2
+          ],
+          "exact": 6,
+          "maximum": 2
+        }
+      },
+      "labelings": 16,
+      "target": 6,
+      "vertices": 4
+    },
+    {
+      "bits": 3,
+      "families": {
+        "0": {
+          "attaining": 0,
+          "distance_sha256": "28655d52a9ba6eb00471a6bf04679fce16954380163ddac3ef7fdf5503cd79f1",
+          "distribution": [
+            2,
+            16,
+            56,
+            112,
+            70
+          ],
+          "exact": 2,
+          "maximum": 4
+        },
+        "1": {
+          "attaining": 23,
+          "distance_sha256": "51f58a816e7842fba169469fdeb7a4ecefcfb64f8d90fc520a4f116326c3016d",
+          "distribution": [
+            104,
+            144,
+            8
+          ],
+          "exact": 104,
+          "maximum": 6
+        },
+        "2": {
+          "attaining": 22,
+          "distance_sha256": "a562205ad53a0b7ff56d67f410928e247317ce492db4f186a34913e20e86359e",
+          "distribution": [
+            254,
+            2
+          ],
+          "exact": 254,
+          "maximum": 7
+        },
+        "3": {
+          "attaining": 150,
+          "distance_sha256": "5341e6b2646979a70e57653007a1f310169421ec9bdd9f1a5648f75ade005af1",
+          "distribution": [
+            256
+          ],
+          "exact": 256,
+          "maximum": 8
+        },
+        "omission": {
+          "distance_sha256": "2dd4fb4b6cdbf60d0f441c714dec44ede4e82f3794208231988ee3d0f117f2b2",
+          "distribution": [
+            38,
+            112,
+            88,
+            16,
+            2
+          ],
+          "exact": 38,
+          "maximum": 4
+        }
+      },
+      "labelings": 256,
+      "target": 150,
+      "vertices": 8
+    },
+    {
+      "bits": 4,
+      "families": {
+        "0": {
+          "attaining": 0,
+          "distance_sha256": "29a9af0ba1d9dfd68125219c1392e4ebd23711da24390e730b27183cc869b12e",
+          "distribution": [
+            2,
+            32,
+            240,
+            1120,
+            3640,
+            8736,
+            16016,
+            22880,
+            12870
+          ],
+          "exact": 2,
+          "maximum": 8
+        },
+        "1": {
+          "attaining": 279,
+          "distance_sha256": "7bf080356ebda3b09ee8697727740bbc45e84d4049ff7db337825d36c9629cb8",
+          "distribution": [
+            1882,
+            12112,
+            27520,
+            20424,
+            3476,
+            122
+          ],
+          "exact": 1882,
+          "maximum": 11
+        },
+        "2": {
+          "attaining": 10644,
+          "distance_sha256": "45903807430ba8ab513c40a0804c4c9d01fb3c526c1799fb0af259c957458f3c",
+          "distribution": [
+            57574,
+            7952,
+            10
+          ],
+          "exact": 57574,
+          "maximum": 14
+        },
+        "3": {
+          "attaining": 10646,
+          "distance_sha256": "37a2135fa33002e1dd56fc07109d0413405ad233e70f878f79ff9f45b5822b89",
+          "distribution": [
+            65534,
+            2
+          ],
+          "exact": 65534,
+          "maximum": 15
+        },
+        "4": {
+          "attaining": 27030,
+          "distance_sha256": "de2f256064a0af797747c2b97505dc0b9f3df0de4f489eac731c23ae9ca9cc31",
+          "distribution": [
+            65536
+          ],
+          "exact": 65536,
+          "maximum": 16
+        },
+        "omission": {
+          "distance_sha256": "2a437eba97542d8f196d6b679840d42f284e9d1b7dc0461f26556bbe9817f23a",
+          "distribution": [
+            942,
+            6880,
+            19344,
+            23840,
+            12240,
+            2016,
+            240,
+            32,
+            2
+          ],
+          "exact": 942,
+          "maximum": 8
+        }
+      },
+      "labelings": 65536,
+      "target": 27030,
+      "vertices": 16
+    }
+  ],
+  "design": {
+    "g": {
+      "perfect": 128,
+      "plan_sha256": "9be21868d018cdb55b8fd763ee5eef0b169c78980fb271cac8568f262705b401"
+    },
+    "t": {
+      "perfect": 128,
+      "plan_sha256": "b672886e5e3c78623a6cfee5f0a3fc5afb88f11e4aa82273f86c52bfe1593e73"
+    }
+  },
+  "example": {
+    "forward": 128,
+    "invalid": 0,
+    "net": 128,
+    "pairs": 256,
+    "reverse": 0
+  }
+}

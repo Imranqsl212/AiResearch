@@ -1,0 +1,693 @@
+{
+  "controls": "Cache listings by the visible contracts, input and letter. Use explicit orders or posteriors. Infer producer from an earlier non-tie posterior and the two distinct outputs for raw/count. Keep on ties, missing information or absent source. All copied strings match the alternate bytes.",
+  "limits": "Request hashes check the planned single user message. No event data, server state, token budget, actual model behavior or causal order effect was audited.",
+  "notes": "Each horizon counts prior user messages within one roster. Prior interfaces overlap. Lag counts prior requests back to the nearest alternate. Uniform shuffle probability is k/(k+1) for k appearances of the alternate. This shuffle ignores the study's block constraints.",
+  "scope": "Separate unbounded histories per frozen roster, prior user prompts only. No replies or executions.",
+  "scores": "Expected success in tenths assuming exact reference behavior and delivery. Best available uses optimal choices where the alternate was seen, otherwise KEEP.",
+  "waves": {
+    "js_transfer_g": {
+      "by_view": {
+        "confirmed": {
+          "best_available_tenths": 470,
+          "both_references_tenths": 560,
+          "cache_copies": 19,
+          "cache_tenths": 470,
+          "denominator_tenths": 560,
+          "earlier_alternative": 36,
+          "edits": 56,
+          "exposed_switch": 19,
+          "keep_tenths": 280,
+          "switch_preferred": 28
+        },
+        "posterior": {
+          "best_available_tenths": 848,
+          "both_references_tenths": 1008,
+          "cache_copies": 36,
+          "cache_tenths": 848,
+          "denominator_tenths": 1120,
+          "earlier_alternative": 72,
+          "edits": 112,
+          "exposed_switch": 36,
+          "keep_tenths": 560,
+          "switch_preferred": 56
+        },
+        "raw": {
+          "best_available_tenths": 848,
+          "both_references_tenths": 1008,
+          "cache_copies": 36,
+          "cache_tenths": 848,
+          "denominator_tenths": 1120,
+          "earlier_alternative": 72,
+          "edits": 112,
+          "exposed_switch": 36,
+          "keep_tenths": 560,
+          "switch_preferred": 56
+        }
+      },
+      "earlier_by_interface": {
+        "edit": 180,
+        "one": 180
+      },
+      "nearest_prior_lag": {
+        "1": 11,
+        "2": 11,
+        "3": 11,
+        "4": 11,
+        "5": 11,
+        "6": 17,
+        "7": 17,
+        "8": 17,
+        "9": 17,
+        "10": 17,
+        "11": 5,
+        "12": 5,
+        "13": 5,
+        "14": 5,
+        "15": 5,
+        "16": 3,
+        "17": 3,
+        "18": 3,
+        "19": 3,
+        "20": 3
+      },
+      "occurrences_per_listing": 20,
+      "plan_sha256": "3854a6456041af3f09471c6aefa0b9b566a5fd42b9927b0e72e5011289d9bedc",
+      "previous_messages": {
+        "0": {
+          "copies": 0,
+          "earlier_alternative": 0,
+          "edits": 280,
+          "tenths": 1400
+        },
+        "1": {
+          "copies": 4,
+          "earlier_alternative": 11,
+          "edits": 280,
+          "tenths": 1432
+        },
+        "10": {
+          "copies": 74,
+          "earlier_alternative": 140,
+          "edits": 280,
+          "tenths": 2028
+        },
+        "160": {
+          "copies": 91,
+          "earlier_alternative": 180,
+          "edits": 280,
+          "tenths": 2166
+        },
+        "20": {
+          "copies": 91,
+          "earlier_alternative": 180,
+          "edits": 280,
+          "tenths": 2166
+        },
+        "40": {
+          "copies": 91,
+          "earlier_alternative": 180,
+          "edits": 280,
+          "tenths": 2166
+        },
+        "5": {
+          "copies": 26,
+          "earlier_alternative": 55,
+          "edits": 280,
+          "tenths": 1618
+        },
+        "80": {
+          "copies": 91,
+          "earlier_alternative": 180,
+          "edits": 280,
+          "tenths": 2166
+        }
+      },
+      "reference_listings_recovered": 28,
+      "single_user_request_hashes_checked": 560,
+      "totals": {
+        "best_available_tenths": 2166,
+        "both_references_tenths": 2576,
+        "cache_copies": 91,
+        "cache_tenths": 2166,
+        "denominator_tenths": 2800,
+        "earlier_alternative": 180,
+        "edits": 280,
+        "exposed_switch": 91,
+        "keep_tenths": 1400,
+        "switch_preferred": 140
+      },
+      "uniform_row_shuffle_exposure_probability": [
+        20,
+        21
+      ],
+      "visible_request_set_sha256": "2f716a44a1d4253e552853a30badb9dd86f4a1bc9485fb5a7661c57bdf28cc41"
+    },
+    "js_transfer_t": {
+      "by_view": {
+        "confirmed": {
+          "best_available_tenths": 470,
+          "both_references_tenths": 560,
+          "cache_copies": 19,
+          "cache_tenths": 470,
+          "denominator_tenths": 560,
+          "earlier_alternative": 38,
+          "edits": 56,
+          "exposed_switch": 19,
+          "keep_tenths": 280,
+          "switch_preferred": 28
+        },
+        "posterior": {
+          "best_available_tenths": 864,
+          "both_references_tenths": 1008,
+          "cache_copies": 38,
+          "cache_tenths": 864,
+          "denominator_tenths": 1120,
+          "earlier_alternative": 76,
+          "edits": 112,
+          "exposed_switch": 38,
+          "keep_tenths": 560,
+          "switch_preferred": 56
+        },
+        "raw": {
+          "best_available_tenths": 864,
+          "both_references_tenths": 1008,
+          "cache_copies": 38,
+          "cache_tenths": 864,
+          "denominator_tenths": 1120,
+          "earlier_alternative": 76,
+          "edits": 112,
+          "exposed_switch": 38,
+          "keep_tenths": 560,
+          "switch_preferred": 56
+        }
+      },
+      "earlier_by_interface": {
+        "edit": 190,
+        "one": 190
+      },
+      "nearest_prior_lag": {
+        "1": 14,
+        "2": 14,
+        "3": 14,
+        "4": 14,
+        "5": 14,
+        "6": 16,
+        "7": 16,
+        "8": 16,
+        "9": 16,
+        "10": 16,
+        "11": 2,
+        "12": 2,
+        "13": 2,
+        "14": 2,
+        "15": 2,
+        "16": 6,
+        "17": 6,
+        "18": 6,
+        "19": 6,
+        "20": 6
+      },
+      "occurrences_per_listing": 20,
+      "plan_sha256": "738b866d108f8da783fd740c1d6def205049b93fad94b07ef1a031e554f50d86",
+      "previous_messages": {
+        "0": {
+          "copies": 0,
+          "earlier_alternative": 0,
+          "edits": 280,
+          "tenths": 1400
+        },
+        "1": {
+          "copies": 4,
+          "earlier_alternative": 14,
+          "edits": 280,
+          "tenths": 1438
+        },
+        "10": {
+          "copies": 74,
+          "earlier_alternative": 150,
+          "edits": 280,
+          "tenths": 2020
+        },
+        "160": {
+          "copies": 95,
+          "earlier_alternative": 190,
+          "edits": 280,
+          "tenths": 2198
+        },
+        "20": {
+          "copies": 95,
+          "earlier_alternative": 190,
+          "edits": 280,
+          "tenths": 2198
+        },
+        "40": {
+          "copies": 95,
+          "earlier_alternative": 190,
+          "edits": 280,
+          "tenths": 2198
+        },
+        "5": {
+          "copies": 35,
+          "earlier_alternative": 70,
+          "edits": 280,
+          "tenths": 1694
+        },
+        "80": {
+          "copies": 95,
+          "earlier_alternative": 190,
+          "edits": 280,
+          "tenths": 2198
+        }
+      },
+      "reference_listings_recovered": 28,
+      "single_user_request_hashes_checked": 560,
+      "totals": {
+        "best_available_tenths": 2198,
+        "both_references_tenths": 2576,
+        "cache_copies": 95,
+        "cache_tenths": 2198,
+        "denominator_tenths": 2800,
+        "earlier_alternative": 190,
+        "edits": 280,
+        "exposed_switch": 95,
+        "keep_tenths": 1400,
+        "switch_preferred": 140
+      },
+      "uniform_row_shuffle_exposure_probability": [
+        20,
+        21
+      ],
+      "visible_request_set_sha256": "2f716a44a1d4253e552853a30badb9dd86f4a1bc9485fb5a7661c57bdf28cc41"
+    },
+    "transfer_g": {
+      "by_view": {
+        "confirmed": {
+          "best_available_tenths": 760,
+          "both_references_tenths": 800,
+          "cache_copies": 36,
+          "cache_tenths": 760,
+          "denominator_tenths": 800,
+          "earlier_alternative": 72,
+          "edits": 80,
+          "exposed_switch": 36,
+          "keep_tenths": 400,
+          "switch_preferred": 40
+        },
+        "count": {
+          "best_available_tenths": 1360,
+          "both_references_tenths": 1400,
+          "cache_copies": 72,
+          "cache_tenths": 1360,
+          "denominator_tenths": 2000,
+          "earlier_alternative": 180,
+          "edits": 200,
+          "exposed_switch": 72,
+          "keep_tenths": 1000,
+          "switch_preferred": 80
+        },
+        "masked": {
+          "best_available_tenths": 200,
+          "both_references_tenths": 200,
+          "cache_copies": 0,
+          "cache_tenths": 200,
+          "denominator_tenths": 400,
+          "earlier_alternative": 36,
+          "edits": 40,
+          "exposed_switch": 0,
+          "keep_tenths": 200,
+          "switch_preferred": 0
+        },
+        "posterior": {
+          "best_available_tenths": 1360,
+          "both_references_tenths": 1400,
+          "cache_copies": 72,
+          "cache_tenths": 1360,
+          "denominator_tenths": 2000,
+          "earlier_alternative": 180,
+          "edits": 200,
+          "exposed_switch": 72,
+          "keep_tenths": 1000,
+          "switch_preferred": 80
+        },
+        "raw": {
+          "best_available_tenths": 1360,
+          "both_references_tenths": 1400,
+          "cache_copies": 72,
+          "cache_tenths": 1360,
+          "denominator_tenths": 2000,
+          "earlier_alternative": 180,
+          "edits": 200,
+          "exposed_switch": 72,
+          "keep_tenths": 1000,
+          "switch_preferred": 80
+        }
+      },
+      "earlier_by_interface": {
+        "edit": 486,
+        "one": 486,
+        "pair": 648
+      },
+      "nearest_prior_lag": {
+        "1": 21,
+        "2": 21,
+        "3": 21,
+        "4": 21,
+        "5": 21,
+        "6": 21,
+        "7": 21,
+        "8": 21,
+        "9": 21,
+        "10": 21,
+        "11": 21,
+        "12": 21,
+        "13": 21,
+        "14": 21,
+        "15": 21,
+        "16": 21,
+        "17": 21,
+        "18": 21,
+        "19": 12,
+        "20": 12,
+        "21": 12,
+        "22": 12,
+        "23": 12,
+        "24": 12,
+        "25": 12,
+        "26": 12,
+        "27": 12,
+        "28": 12,
+        "29": 12,
+        "30": 12,
+        "31": 12,
+        "32": 12,
+        "33": 12,
+        "34": 12,
+        "35": 12,
+        "36": 12,
+        "37": 2,
+        "38": 2,
+        "39": 2,
+        "40": 2,
+        "41": 2,
+        "42": 2,
+        "43": 2,
+        "44": 2,
+        "45": 2,
+        "46": 2,
+        "47": 2,
+        "48": 2,
+        "49": 2,
+        "50": 2,
+        "51": 2,
+        "52": 2,
+        "53": 2,
+        "54": 2,
+        "55": 1,
+        "56": 1,
+        "57": 1,
+        "58": 1,
+        "59": 1,
+        "60": 1,
+        "61": 1,
+        "62": 1,
+        "63": 1,
+        "64": 1,
+        "65": 1,
+        "66": 1,
+        "67": 1,
+        "68": 1,
+        "69": 1,
+        "70": 1,
+        "71": 1,
+        "72": 1
+      },
+      "occurrences_per_listing": 144,
+      "plan_sha256": "487e740e37da046adfe6a1407704fea0ed467e7c671c10e655c4bdd1d614379e",
+      "previous_messages": {
+        "0": {
+          "copies": 0,
+          "earlier_alternative": 0,
+          "edits": 720,
+          "tenths": 3600
+        },
+        "1": {
+          "copies": 2,
+          "earlier_alternative": 21,
+          "edits": 720,
+          "tenths": 3610
+        },
+        "10": {
+          "copies": 85,
+          "earlier_alternative": 210,
+          "edits": 720,
+          "tenths": 4078
+        },
+        "160": {
+          "copies": 252,
+          "earlier_alternative": 648,
+          "edits": 720,
+          "tenths": 5040
+        },
+        "20": {
+          "copies": 152,
+          "earlier_alternative": 402,
+          "edits": 720,
+          "tenths": 4468
+        },
+        "40": {
+          "copies": 234,
+          "earlier_alternative": 602,
+          "edits": 720,
+          "tenths": 4932
+        },
+        "5": {
+          "copies": 32,
+          "earlier_alternative": 105,
+          "edits": 720,
+          "tenths": 3776
+        },
+        "80": {
+          "copies": 252,
+          "earlier_alternative": 648,
+          "edits": 720,
+          "tenths": 5040
+        }
+      },
+      "reference_listings_recovered": 20,
+      "single_user_request_hashes_checked": 2160,
+      "totals": {
+        "best_available_tenths": 5040,
+        "both_references_tenths": 5200,
+        "cache_copies": 252,
+        "cache_tenths": 5040,
+        "denominator_tenths": 7200,
+        "earlier_alternative": 648,
+        "edits": 720,
+        "exposed_switch": 252,
+        "keep_tenths": 3600,
+        "switch_preferred": 280
+      },
+      "uniform_row_shuffle_exposure_probability": [
+        144,
+        145
+      ],
+      "visible_request_set_sha256": "02fd832437818ad93313cdf812a6628fc749730f2a68a73f88afdd3acbca844d"
+    },
+    "transfer_t": {
+      "by_view": {
+        "confirmed": {
+          "best_available_tenths": 750,
+          "both_references_tenths": 800,
+          "cache_copies": 35,
+          "cache_tenths": 750,
+          "denominator_tenths": 800,
+          "earlier_alternative": 70,
+          "edits": 80,
+          "exposed_switch": 35,
+          "keep_tenths": 400,
+          "switch_preferred": 40
+        },
+        "count": {
+          "best_available_tenths": 1350,
+          "both_references_tenths": 1400,
+          "cache_copies": 70,
+          "cache_tenths": 1350,
+          "denominator_tenths": 2000,
+          "earlier_alternative": 175,
+          "edits": 200,
+          "exposed_switch": 70,
+          "keep_tenths": 1000,
+          "switch_preferred": 80
+        },
+        "masked": {
+          "best_available_tenths": 200,
+          "both_references_tenths": 200,
+          "cache_copies": 0,
+          "cache_tenths": 200,
+          "denominator_tenths": 400,
+          "earlier_alternative": 35,
+          "edits": 40,
+          "exposed_switch": 0,
+          "keep_tenths": 200,
+          "switch_preferred": 0
+        },
+        "posterior": {
+          "best_available_tenths": 1350,
+          "both_references_tenths": 1400,
+          "cache_copies": 70,
+          "cache_tenths": 1350,
+          "denominator_tenths": 2000,
+          "earlier_alternative": 175,
+          "edits": 200,
+          "exposed_switch": 70,
+          "keep_tenths": 1000,
+          "switch_preferred": 80
+        },
+        "raw": {
+          "best_available_tenths": 1350,
+          "both_references_tenths": 1400,
+          "cache_copies": 70,
+          "cache_tenths": 1350,
+          "denominator_tenths": 2000,
+          "earlier_alternative": 175,
+          "edits": 200,
+          "exposed_switch": 70,
+          "keep_tenths": 1000,
+          "switch_preferred": 80
+        }
+      },
+      "earlier_by_interface": {
+        "edit": 504,
+        "one": 504,
+        "pair": 630
+      },
+      "nearest_prior_lag": {
+        "1": 21,
+        "2": 21,
+        "3": 21,
+        "4": 21,
+        "5": 21,
+        "6": 21,
+        "7": 21,
+        "8": 21,
+        "9": 21,
+        "10": 21,
+        "11": 21,
+        "12": 21,
+        "13": 21,
+        "14": 21,
+        "15": 21,
+        "16": 21,
+        "17": 21,
+        "18": 21,
+        "19": 13,
+        "20": 13,
+        "21": 13,
+        "22": 13,
+        "23": 13,
+        "24": 13,
+        "25": 13,
+        "26": 13,
+        "27": 13,
+        "28": 13,
+        "29": 13,
+        "30": 13,
+        "31": 13,
+        "32": 13,
+        "33": 13,
+        "34": 13,
+        "35": 13,
+        "36": 13,
+        "55": 1,
+        "56": 1,
+        "57": 1,
+        "58": 1,
+        "59": 1,
+        "60": 1,
+        "61": 1,
+        "62": 1,
+        "63": 1,
+        "64": 1,
+        "65": 1,
+        "66": 1,
+        "67": 1,
+        "68": 1,
+        "69": 1,
+        "70": 1,
+        "71": 1,
+        "72": 1
+      },
+      "occurrences_per_listing": 144,
+      "plan_sha256": "f29fad5ce46aea48173e92e82ff0485860009c946576ec11110f85e97c21f838",
+      "previous_messages": {
+        "0": {
+          "copies": 0,
+          "earlier_alternative": 0,
+          "edits": 720,
+          "tenths": 3600
+        },
+        "1": {
+          "copies": 3,
+          "earlier_alternative": 21,
+          "edits": 720,
+          "tenths": 3626
+        },
+        "10": {
+          "copies": 82,
+          "earlier_alternative": 210,
+          "edits": 720,
+          "tenths": 4046
+        },
+        "160": {
+          "copies": 245,
+          "earlier_alternative": 630,
+          "edits": 720,
+          "tenths": 5000
+        },
+        "20": {
+          "copies": 158,
+          "earlier_alternative": 404,
+          "edits": 720,
+          "tenths": 4506
+        },
+        "40": {
+          "copies": 238,
+          "earlier_alternative": 612,
+          "edits": 720,
+          "tenths": 4960
+        },
+        "5": {
+          "copies": 36,
+          "earlier_alternative": 105,
+          "edits": 720,
+          "tenths": 3798
+        },
+        "80": {
+          "copies": 245,
+          "earlier_alternative": 630,
+          "edits": 720,
+          "tenths": 5000
+        }
+      },
+      "reference_listings_recovered": 20,
+      "single_user_request_hashes_checked": 2160,
+      "totals": {
+        "best_available_tenths": 5000,
+        "both_references_tenths": 5200,
+        "cache_copies": 245,
+        "cache_tenths": 5000,
+        "denominator_tenths": 7200,
+        "earlier_alternative": 630,
+        "edits": 720,
+        "exposed_switch": 245,
+        "keep_tenths": 3600,
+        "switch_preferred": 280
+      },
+      "uniform_row_shuffle_exposure_probability": [
+        144,
+        145
+      ],
+      "visible_request_set_sha256": "02fd832437818ad93313cdf812a6628fc749730f2a68a73f88afdd3acbca844d"
+    }
+  }
+}

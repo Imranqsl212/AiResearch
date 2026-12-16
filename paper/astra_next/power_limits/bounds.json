@@ -1,0 +1,237 @@
+{
+  "achievable": {
+    "joint_lower": "0.800182680603",
+    "joint_lower_at_least_target": true,
+    "n": 4200,
+    "x": {
+      "cut": 2164,
+      "partial_lower": "0.993290288687",
+      "partial_upper": "0.993290288688",
+      "power_lower": "0.900071856462",
+      "power_upper": "0.900071856463"
+    },
+    "y": {
+      "cut": 2058,
+      "partial_lower": "0.047854063643",
+      "partial_upper": "0.047854063644",
+      "power_lower": "0.900110824141",
+      "power_upper": "0.900110824142"
+    }
+  },
+  "comparison": {
+    "joint_lower": "0.799919987760",
+    "joint_lower_at_least_target": false,
+    "n": 4198,
+    "x": {
+      "cut": 2162,
+      "partial_lower": "0.008358568341",
+      "partial_upper": "0.008358568342",
+      "power_lower": "0.899935888437",
+      "power_upper": "0.899935888438"
+    },
+    "y": {
+      "cut": 2057,
+      "partial_lower": "0.013934762048",
+      "partial_upper": "0.013934762049",
+      "power_lower": "0.899984099323",
+      "power_upper": "0.899984099324"
+    }
+  },
+  "design": [
+    {
+      "calls": 2304,
+      "confirmations": 576,
+      "maximum_generated_tokens": 2654208,
+      "owners": 72,
+      "primary": 1728
+    },
+    {
+      "calls": 131968,
+      "confirmations": 32992,
+      "maximum_generated_tokens": 152027136,
+      "owners": 4124,
+      "primary": 98976
+    },
+    {
+      "calls": 132032,
+      "confirmations": 33008,
+      "maximum_generated_tokens": 152100864,
+      "owners": 4126,
+      "primary": 99024
+    },
+    {
+      "calls": 134400,
+      "confirmations": 33600,
+      "maximum_generated_tokens": 154828800,
+      "owners": 4200,
+      "primary": 100800
+    }
+  ],
+  "even_minimum_range": [
+    4126,
+    4126
+  ],
+  "first_possible": {
+    "first_owner_count": 12,
+    "preceding_upper": "25804264053054077850709/858993459200000000000",
+    "product": "686339028913329/16777216000000",
+    "zero_variance_pass": false
+  },
+  "laws": {
+    "P": {
+      "means": [
+        "1/20",
+        "0"
+      ],
+      "probabilities": [
+        "277/560",
+        "263/560",
+        "1/28"
+      ]
+    },
+    "Q": {
+      "means": [
+        "0",
+        "151/3125"
+      ],
+      "probabilities": [
+        "41183/87500",
+        "43297/87500",
+        "151/4375"
+      ]
+    },
+    "R": {
+      "means": [
+        "4909/50000",
+        "-1/20"
+      ],
+      "probabilities": [
+        "727773/1400000",
+        "624047/1400000",
+        "2409/70000"
+      ]
+    }
+  },
+  "one_component": {
+    "3136": "0.799796770622",
+    "3137": "0.799989204303",
+    "3138": "0.800044996845"
+  },
+  "overlap": {
+    "a": [
+      1850,
+      2230
+    ],
+    "c": [
+      70,
+      230
+    ],
+    "cells": 61341,
+    "floor_scale": 1000000000000000000000000000000000000000000000,
+    "n": 4122,
+    "overlap_units": 350210981927832926112980232020578011504686063,
+    "power_rounded_up": 0.7997890181,
+    "power_upper": "799789018072167073887019767979421988495313937/1000000000000000000000000000000000000000000000"
+  },
+  "paired_480": "0.048580694388",
+  "paired_ceiling": {
+    "10": "0.025349156601",
+    "24": "0.025846183439",
+    "288": "0.037274941677",
+    "30": "0.026062167147",
+    "48": "0.026721007935",
+    "480": "0.048648368700",
+    "72": "0.027625442910",
+    "96": "0.028560490602"
+  },
+  "point_ceiling": {
+    "10": "0.040722365670",
+    "20": "0.066332442629",
+    "24": "0.080627498593",
+    "29": "0.102903389885",
+    "30": "0.108048559379",
+    "48": "0.260031741174",
+    "70": "0.760660638388",
+    "71": "0.798693670308",
+    "72": "0.838628353823",
+    "9": "0.038783205400",
+    "96": "1.000000000000"
+  },
+  "sharp": {
+    "level_upper": "0.024999573482",
+    "minimum": 4126,
+    "power_lower": "0.800006612811",
+    "preceding_ceiling": "0.799998799624894407",
+    "score_pairs": 29459
+  },
+  "simple_bracket": [
+    4124,
+    4200
+  ],
+  "witnesses": {
+    "a": {
+      "effects": [
+        100,
+        -100
+      ],
+      "masked": "RRRR",
+      "raw": "KKKKKKKKKKKKKKKKKKKK"
+    },
+    "b": {
+      "effects": [
+        -100,
+        100
+      ],
+      "masked": "KKKK",
+      "raw": "RRRRRRRRRRRRRRRRRRRR"
+    },
+    "c": {
+      "effects": [
+        70,
+        70
+      ],
+      "masked": "FFFF",
+      "raw": "RRKKKKKKRRKKRRRRRRKK"
+    },
+    "minus": {
+      "effects": [
+        -100,
+        0
+      ],
+      "masked": "KKKK",
+      "raw": "FFFFFFFFFFFFFFFFFFFF"
+    },
+    "partial": {
+      "effects": [
+        -75,
+        100
+      ],
+      "masked": "KKKF",
+      "raw": "RRRRRRRRRRRRRRRRRRRR"
+    },
+    "plus": {
+      "effects": [
+        100,
+        0
+      ],
+      "masked": "FFFF",
+      "raw": "KKKKKKKKKKKKKKKKKKKK"
+    },
+    "point": {
+      "effects": [
+        5,
+        0
+      ],
+      "masked": "KKRF",
+      "raw": "KKKKKKKKKKRRRRRFFKFF"
+    },
+    "tilt": {
+      "effects": [
+        75,
+        65
+      ],
+      "masked": "FFFF",
+      "raw": "RRKKKKKKRRKKKRRRRRKK"
+    }
+  }
+}

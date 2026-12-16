@@ -1,0 +1,154 @@
+{
+  "M01-0": {
+    "all_files": 6347,
+    "body": "def slugify(value, allow_unicode=False):\n    \"\"\"\n    Convert to ASCII if 'allow_unicode' is False. Convert spaces to hyphens.\n    Remove characters that aren't alphanumerics, underscores, or hyphens.\n    Convert to lowercase. Also strip leading and trailing whitespace.\n    \"\"\"\n    value = str(value)\n    if allow_unicode:\n        value = unicodedata.normalize('NFKC', value)\n    else:\n        value = unicodedata.normalize('NFKD', value).encode('ascii', 'ignore').decode('ascii')\n    value = re.sub(r'[^\\w\\s-]', '', value.lower()).strip()\n    return re.sub(r'[-\\s]+', '-', value)\n",
+    "body_sha256": "13fd85dcec9969bfbffb7a68c7ceb6768261a292b388b6d5ec9425100d2bd216",
+    "context": "import re\nimport unicodedata\n\n\n",
+    "decorators": [
+      "keep_lazy_text"
+    ],
+    "lines": [
+      394,
+      406
+    ],
+    "tree": [
+      "django/utils/__init__.py",
+      "django/utils/_os.py",
+      "django/utils/archive.py",
+      "django/utils/asyncio.py",
+      "django/utils/text.py"
+    ],
+    "tree_sha256": "9efaf70c16ef62d1cc7ad438a0f63783eb9cf577cf07d9100a36dc6fd0e6fbfd"
+  },
+  "M01-1": {
+    "all_files": 6439,
+    "body": "def slugify(value, allow_unicode=False):\n    \"\"\"\n    Convert to ASCII if 'allow_unicode' is False. Convert spaces or repeated\n    dashes to single dashes. Remove characters that aren't alphanumerics,\n    underscores, or hyphens. Convert to lowercase. Also strip leading and\n    trailing whitespace, dashes, and underscores.\n    \"\"\"\n    value = str(value)\n    if allow_unicode:\n        value = unicodedata.normalize('NFKC', value)\n    else:\n        value = unicodedata.normalize('NFKD', value).encode('ascii', 'ignore').decode('ascii')\n    value = re.sub(r'[^\\w\\s-]', '', value.lower())\n    return re.sub(r'[-\\s]+', '-', value).strip('-_')\n",
+    "body_sha256": "f01c94a08ff4e86d99cd65300feb4e007cb3df2bfe3a4fb5aebb18ed7188b8bd",
+    "context": "import re\nimport unicodedata\n\n\n",
+    "decorators": [
+      "keep_lazy_text"
+    ],
+    "lines": [
+      394,
+      407
+    ],
+    "tree": [
+      "django/utils/__init__.py",
+      "django/utils/_os.py",
+      "django/utils/archive.py",
+      "django/utils/asyncio.py",
+      "django/utils/text.py"
+    ],
+    "tree_sha256": "6644f519aec61a55b7ea3eaf23c6e5c513465d98ee30dec0ee76d6d99a95d72d"
+  },
+  "M02-0": {
+    "all_files": 79,
+    "body": "def _normalize_string(string: str) -> str:\n    return string.replace(\".\", \"_\").replace(\"-\", \"_\")\n",
+    "body_sha256": "dbdd00d05a1bbffd2a476aceffff76c00ca00cec0fbd559c2c7547be0a9a9e7d",
+    "context": "",
+    "decorators": [],
+    "lines": [
+      122,
+      123
+    ],
+    "tree": [
+      "src/packaging/__init__.py",
+      "src/packaging/_elffile.py",
+      "src/packaging/_manylinux.py",
+      "src/packaging/_musllinux.py",
+      "src/packaging/tags.py"
+    ],
+    "tree_sha256": "db5ea8d10d80b72707d75b85e31f380726ffb2b1e89b63cc4fe7880d65d66908"
+  },
+  "M02-1": {
+    "all_files": 83,
+    "body": "def _normalize_string(string: str) -> str:\n    return string.replace(\".\", \"_\").replace(\"-\", \"_\").replace(\" \", \"_\")\n",
+    "body_sha256": "7c574a99f70291bbb061d9d1fda2374de61ef7018e2ee39214c43cc5f7ff323f",
+    "context": "",
+    "decorators": [],
+    "lines": [
+      122,
+      123
+    ],
+    "tree": [
+      "src/packaging/__init__.py",
+      "src/packaging/_elffile.py",
+      "src/packaging/_manylinux.py",
+      "src/packaging/_musllinux.py",
+      "src/packaging/tags.py"
+    ],
+    "tree_sha256": "58af782babea031c365ff3ce1f603feafb9d632bc1b7d9daa96594e76a297350"
+  },
+  "M03-0": {
+    "all_files": 204,
+    "body": "def escape(markup: str) -> str:\n    \"\"\"Escapes text so that it won't be interpreted as markup. \n\n    Args:\n        markup (str): Content to be inserted in to markup.\n\n    Returns:\n        str: Markup with square brackets escaped.\n    \"\"\"\n    return markup.replace(\"[\", \"[[\").replace(\"]\", \"]]\")\n",
+    "body_sha256": "731a0f0a1e6b9b805c5ded98a4c2da17d3c20242e15be10412197454d396c628",
+    "context": "",
+    "decorators": [],
+    "lines": [
+      35,
+      44
+    ],
+    "tree": [
+      "rich/__init__.py",
+      "rich/__main__.py",
+      "rich/_cell_widths.py",
+      "rich/_emoji_codes.py",
+      "rich/markup.py"
+    ],
+    "tree_sha256": "7296f5e10f7e011add56a623045126b30a7ec7e2d71877f94281f3a95045feee"
+  },
+  "M03-1": {
+    "all_files": 204,
+    "body": "def escape(markup: str) -> str:\n    \"\"\"Escapes text so that it won't be interpreted as markup. \n\n    Args:\n        markup (str): Content to be inserted in to markup.\n\n    Returns:\n        str: Markup with square brackets escaped.\n    \"\"\"\n    return markup.replace(\"[\", \"\\[\")\n",
+    "body_sha256": "6623cb6e33a6ba563c9bed33054eb1c1fa25471d2756453bcd6ef69a594f1001",
+    "context": "",
+    "decorators": [],
+    "lines": [
+      41,
+      50
+    ],
+    "tree": [
+      "rich/__init__.py",
+      "rich/__main__.py",
+      "rich/_cell_widths.py",
+      "rich/_emoji_codes.py",
+      "rich/markup.py"
+    ],
+    "tree_sha256": "e4773669538ecdea80393c3e6c345e3771c8f42d49daf4da8f0ff6327a81f143"
+  },
+  "M04-0": {
+    "all_files": 21,
+    "body": "def _isnumber(string):\n    \"\"\"\n    >>> _isnumber(\"123.45\")\n    True\n    >>> _isnumber(\"123\")\n    True\n    >>> _isnumber(\"spam\")\n    False\n    >>> _isnumber(\"123e45678\")\n    False\n    >>> _isnumber(\"inf\")\n    True\n    >>> _isnumber(\"1,234.56\")\n    True\n    >>> _isnumber(\"1,234,578.0\")\n    True\n    \"\"\"\n    if isinstance(string, (_text_type)) and \",\" in string and (\n        _isconvertible(float, string.replace(\",\",\"\"))\n    ):\n        return True\n    elif not _isconvertible(float, string):\n        return False\n    elif isinstance(string, (_text_type, _binary_type)) and (\n        math.isinf(float(string)) or math.isnan(float(string))\n    ):\n        return string.lower() in [\"inf\", \"-inf\", \"nan\"]\n    return True\n",
+    "body_sha256": "7ceb0369de1c486f429e26d435ab1b0c41f9e89af3fb47b7794b33035521ce12",
+    "context": "import math\n\n_text_type = str\n_binary_type = bytes\n\n\ndef _isconvertible(conv, string):\n    try:\n        conv(string)\n        return True\n    except (ValueError, TypeError):\n        return False\n\n\n",
+    "decorators": [],
+    "lines": [
+      601,
+      628
+    ],
+    "tree": [
+      "benchmark.py",
+      "setup.py",
+      "tabulate.py"
+    ],
+    "tree_sha256": "f2f2041db9274efd803e6e5061e486a8e6100c821141b919e028be9318756e17"
+  },
+  "M04-1": {
+    "all_files": 21,
+    "body": "def _isnumber(string):\n    \"\"\"\n    >>> _isnumber(\"123.45\")\n    True\n    >>> _isnumber(\"123\")\n    True\n    >>> _isnumber(\"spam\")\n    False\n    >>> _isnumber(\"123e45678\")\n    False\n    >>> _isnumber(\"inf\")\n    True\n    \"\"\"\n    if not _isconvertible(float, string):\n        return False\n    elif isinstance(string, (_text_type, _binary_type)) and (\n        math.isinf(float(string)) or math.isnan(float(string))\n    ):\n        return string.lower() in [\"inf\", \"-inf\", \"nan\"]\n    return True\n",
+    "body_sha256": "2604189cbe3178767b45be948aa28280bcb94e75c82ebf12a1bedf8bad1c746b",
+    "context": "import math\n\n_text_type = str\n_binary_type = bytes\n\n\ndef _isconvertible(conv, string):\n    try:\n        conv(string)\n        return True\n    except (ValueError, TypeError):\n        return False\n\n\n",
+    "decorators": [],
+    "lines": [
+      601,
+      620
+    ],
+    "tree": [
+      "benchmark.py",
+      "setup.py",
+      "tabulate.py"
+    ],
+    "tree_sha256": "7ce67c132ba80665e6c498b7e3746a386f667f99241d3dcba4af7cdbe148212d"
+  }
+}
