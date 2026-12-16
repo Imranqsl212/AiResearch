@@ -1,0 +1,197 @@
+{
+  "R001": {
+    "lines": [
+      799,
+      803
+    ],
+    "member": "alembic-1.17.2/docs/build/changelog.rst",
+    "project": "alembic",
+    "reading": "Autogeneration now checks differences in column types by default.",
+    "sha256": "cd63e91d44c65cae0bd0c007055f688dec4e8cec474b4e67dc162ec1937cf7bb",
+    "status": "declared",
+    "url": "https://alembic.sqlalchemy.org/en/latest/api/runtime.html#alembic.runtime.environment.EnvironmentContext.configure.params.compare_type",
+    "version": "1.12.0"
+  },
+  "R009": {
+    "lines": [
+      905,
+      907
+    ],
+    "member": "click-8.3.1/CHANGES.rst",
+    "project": "click",
+    "reading": "The note concerns environment variables. The usage prefix in the probe is a different parameter.",
+    "sha256": "9e365bbb64513d2481293629e77b126ece96d7d5b8df6215006508fe1d5262f2",
+    "status": "other",
+    "url": "",
+    "version": ""
+  },
+  "R011": {
+    "lines": [
+      4943,
+      4947
+    ],
+    "member": "datasets-4.4.2/src/datasets/arrow_dataset.py",
+    "project": "datasets",
+    "reading": "This passage describes the contiguous default. It does not date a transition.",
+    "sha256": "182e5e773c6f8b8b065cbb189911fdbaea89652a9a2bb0f91e13673dcc791950",
+    "status": "current",
+    "url": "",
+    "version": ""
+  },
+  "R015": {
+    "lines": [
+      152,
+      164
+    ],
+    "member": "dramatiq-2.0.0/dramatiq/brokers/stub.py",
+    "project": "dramatiq",
+    "reading": "An omitted fail_fast now defers to a broker setting. Its declared value is None and the broker setting starts at True.",
+    "sha256": "a1b1053231fb6843564920c17b99c314520d50424fae13aa69f10a97120fcc41",
+    "status": "effective",
+    "url": "https://dramatiq.io/_modules/dramatiq/brokers/stub.html#StubBroker.join",
+    "version": "2.0.0"
+  },
+  "R018": {
+    "lines": [
+      183,
+      190
+    ],
+    "member": "falcon-4.2.0/falcon/routing/converters.py",
+    "project": "falcon",
+    "reading": "The timestamp pattern changed from a literal Z suffix to a time zone directive.",
+    "sha256": "5d305d32fc5adce898d3f38429618051cb29f4aa75ce15b73d7b242a2221ec90",
+    "status": "declared",
+    "url": "https://falcon.readthedocs.io/en/4.0.0/api/routing.html#falcon.routing.DateTimeConverter",
+    "version": "4.0"
+  },
+  "R020": {
+    "lines": [
+      589,
+      592
+    ],
+    "member": "flask-3.1.2/CHANGES.rst",
+    "project": "flask",
+    "reading": "Conditional responses became the default for send_file. The cache policy changed too.",
+    "sha256": "792e2506b6fd603fba8fcbacbfa61153249cd16eee3a22edfc27911709ee4b42",
+    "status": "declared",
+    "url": "https://flask.palletsprojects.com/en/stable/changes/#version-2-0-0",
+    "version": "2.0"
+  },
+  "R025": {
+    "lines": [
+      333,
+      335
+    ],
+    "member": "marshmallow-4.1.2/CHANGELOG.rst",
+    "project": "marshmallow",
+    "reading": "The new Schema option can determine the treatment of collections. The note alone does not identify the exact new argument literal.",
+    "sha256": "1b483c1543300ef6aff38edd30b752e151cce33ad72752612e853abed345ac6b",
+    "status": "related",
+    "url": "",
+    "version": ""
+  },
+  "R027": {
+    "lines": [
+      225,
+      230
+    ],
+    "member": "msgpack-1.1.2/README.md",
+    "project": "msgpack",
+    "reading": "The packer now uses the binary type for bytes by default. The check here uses the Python fallback.",
+    "sha256": "bb8d11146da0e7a6f9acf924d83fd5155d8b60edc2badc94fb2551f046240789",
+    "status": "declared",
+    "url": "https://github.com/msgpack/msgpack-python#msgpack-10",
+    "version": "1.0"
+  },
+  "R028": {
+    "lines": [
+      171,
+      174
+    ],
+    "member": "networkx-3.6.1/doc/release/release_2.7.rst",
+    "project": "networkx",
+    "reading": "The revision changes two iteration counts. The one for omega fell from 100 to 5.",
+    "sha256": "c2ecaf77f299bdb860b7c01655e05fe7e0686a2648e52a3e287e31f349fe4470",
+    "status": "declared",
+    "url": "https://networkx.org/documentation/networkx-3.2/release/release_2.7.html",
+    "version": "2.7"
+  },
+  "R038": {
+    "lines": [
+      421,
+      423
+    ],
+    "member": "pymysql-1.1.2/CHANGELOG.md",
+    "project": "pymysql",
+    "reading": "The item lists supported options. It does not describe a change in the Unicode default.",
+    "sha256": "f08d478ddea2fff0eabd038cdd828fe25872b4d5238ea163a43dc92ee008f288",
+    "status": "other",
+    "url": "",
+    "version": ""
+  },
+  "R047": {
+    "lines": [
+      195,
+      195
+    ],
+    "member": "seaborn-0.13.2/doc/whatsnew/v0.11.0.rst",
+    "project": "seaborn",
+    "reading": "The palette function now uses a separation of 1.",
+    "sha256": "73820f7f1fdaaafd9946275f4195ad5b4d8114eec6925f5776922d49875b4553",
+    "status": "declared",
+    "url": "https://seaborn.pydata.org/whatsnew/v0.11.0.html",
+    "version": "0.11.0"
+  },
+  "R049": {
+    "lines": [
+      48,
+      49
+    ],
+    "member": "simplejson-3.20.2/CHANGES.txt",
+    "project": "simplejson",
+    "reading": "The encoder now rejects nonfinite floats by default. The passage also describes a decoder option.",
+    "sha256": "aca0a7490557920317680cd3a21744774ec861c2770e14c78b22950a3551bf51",
+    "status": "declared",
+    "url": "https://simplejson.readthedocs.io/en/latest/",
+    "version": "3.19.0"
+  },
+  "R056": {
+    "lines": [
+      384,
+      384
+    ],
+    "member": "urllib3-2.6.2/CHANGES.rst",
+    "project": "urllib3",
+    "reading": "The response now checks the declared content length by default.",
+    "sha256": "86808ecc71cbad0771b458af80892b1e2a30724da00712c7d5958b14de50e9bd",
+    "status": "declared",
+    "url": "https://urllib3.readthedocs.io/en/2.0.0/changelog.html",
+    "version": "2.0"
+  },
+  "R057": {
+    "lines": [
+      137,
+      139
+    ],
+    "member": "websocket_client-1.9.0/ChangeLog",
+    "project": "websocket-client",
+    "reading": "The release enabled multithread support by default.",
+    "sha256": "02b7418ac7b23277389680ab63018c2f437670b0df95c65d7088d344e5c49613",
+    "status": "declared",
+    "url": "https://websocket-client.readthedocs.io/en/latest/threading.html",
+    "version": "1.1.0"
+  },
+  "R059": {
+    "lines": [
+      286,
+      295
+    ],
+    "member": "werkzeug-3.1.4/src/werkzeug/utils.py",
+    "project": "werkzeug",
+    "reading": "The trailing slash redirect switched the default status from 301 to 308.",
+    "sha256": "41173251ee0951119a380a991a710272c6f02ac1242fb8140d98933652d5d16e",
+    "status": "declared",
+    "url": "https://werkzeug.palletsprojects.com/en/stable/utils/#werkzeug.utils.append_slash_redirect",
+    "version": "2.1"
+  }
+}
