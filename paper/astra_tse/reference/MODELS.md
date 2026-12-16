@@ -11,6 +11,8 @@ On 16 December 2026 we fetched the four small public registry manifests. The SHA
 
 The release column excludes development. A manifest for an unstarted run describes the plan only. The comparison verifies the identity reported in the records. It cannot prove that a runtime loaded particular bytes or that a fresh call would return the same string. No weights are distributed or needed for the comparison.
 
+The public Granite manifest includes a model layer field named `from` with a path under the registry builder's runner account. It is present in the registry bytes themselves. Keeping this field is necessary to verify the original SHA-256. The analysis never follows that path.
+
 Run `python3.11 -B -S -m paper.astra_tse.checks.provenance` from the package root. The check uses the included snapshots. To compare against the live registry, retrieve the indicated manifest as bytes and compare its unmodified SHA-256. Parsing and reserializing the JSON can change the digest. A later difference may reflect a moving tag.
 
 ## Qwen3

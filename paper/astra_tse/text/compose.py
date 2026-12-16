@@ -87,10 +87,10 @@ def json_text(data):
 
 
 class Article:
-    def __init__(self, blind):
+    def __init__(self, blind, guide):
         self.blind = blind
         self.meta = json.loads((HERE / "metadata.json").read_bytes())
-        self.guide = json.loads((HERE.parent/"supplement"/"index.json").read_bytes())["pages"]
+        self.guide = guide
         self.appendices = {}
         self.claims = facts()
         self.data = {"tab": tables(), "fig": FIGURES, "eq": FORMULAS}
@@ -147,7 +147,7 @@ class Article:
                 lit = r"\cite{" + ",".join(ids) + "}"
             elif s.startswith("[[sup:"):
                 key = s[6:-2]
-                label = self.guide[key]["label"]
+                label = self.guide[key]
                 self.appendices.setdefault(key,dict(label=label,sections=[]))["sections"].append(self.section)
                 plain, lit = f"[{label}](../supplement/guide.md#{key})", label
             elif s.startswith("[["):
@@ -242,10 +242,13 @@ class Article:
 
 
 def sources():
+    from ..supplement.compose import contents
+    from ..supplement.model import index_by_key
+    guide = index_by_key(contents())
     data = {}
     byline = json.loads((HERE/"metadata.json").read_bytes())["authors"]
     for name in (("article", "review") if byline else ("review",)):
-        md, tex, bib, idx, measures = Article(name == "review").produce()
+        md, tex, bib, idx, measures = Article(name == "review", guide).produce()
         data[name+".md"] = md
         data[name+".tex"] = tex
         for file, body in (("article.bib", bib), ("index.json", idx), ("claims.json", measures)):
