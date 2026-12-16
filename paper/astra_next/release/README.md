@@ -2,6 +2,8 @@
 
 This folder stays outside both review ZIPs. The named copy alone includes the [citation file](../../../CITATION.cff). The [metadata draft](deposit-draft.json) is a worksheet for the authors. There is no persistent identifier, rights declaration, public release date or automatic upload. The repository URL can point to an older revision.
 
+For the fallback venue the [TMLR formatting proof](../tmlr/README.md) uses a separate local build from the same source. Both review ZIPs omit this directory.
+
 ## Is the paper ready to archive?
 
 1. Have each author review the manuscript, byline, AI disclosure, contribution statement, conflicts and funding. Recheck [venue requirements](../venues/SOURCES.md), manuscript history and [track](../submission/track.md). Confirm the corresponding address in a private author record. Complete the contact section in the separate reader note at the time of submission.

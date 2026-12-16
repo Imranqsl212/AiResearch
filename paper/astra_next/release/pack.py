@@ -25,7 +25,7 @@ PREVIOUS = {
     "authors":"6a61a4484cfde0cfd7bd9db723d164575277c5e682213c09f501e19fef49607f",
 }
 ALLOWED = set("py md json jsonl gz txt pdf tex src html cjs mjs js c cc png svg in csv tsv bib sha256".split())
-OMIT = {"release","review","press","talk","pitch","letters","private","submission"}
+OMIT = {"release","review","press","talk","pitch","letters","private","submission","tmlr"}
 NAMED = {"article/authors.txt","article/study.tex","article/study.md","output/pdf/study.pdf"}
 PATHS = re.compile(r"(?<![a-zA-Z])(?:/Users/[^ \t\n'\x22\]/]+/|/home/[^ \t\n'\x22\]/]+/|/private/(?:tmp|var)/[^ \n'\x22]+|[A-Z]:\\Users\\|file://[^/ ]*/\w)",re.I)
 ADDRESS = re.compile(r"[\w.+-]+@[\w.-]+\.[A-Za-z]{2,}\b")

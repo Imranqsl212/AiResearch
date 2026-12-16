@@ -10,10 +10,10 @@ MANIFEST = Path(__file__).with_name("TEX-FILES.sha256")
 EXPECTED = "843501fd0b5e4ad10ef663f934bb81697ea47b2242f61f0c27be850f678f7470"
 
 
-def assemble(folder,target):
-    check(digest(MANIFEST.read_bytes())==EXPECTED,"changed resource list")
+def resources(folder,manifest,expected,count):
+    check(digest(manifest.read_bytes())==expected,"changed resource list")
     pinned = {}
-    for row in MANIFEST.read_text().splitlines():
+    for row in manifest.read_text().splitlines():
         sha,name = row.split("  ")
         check(Path(name).name==name and name not in pinned,"invalid TeX resource")
         p = (folder/name).resolve()
@@ -21,11 +21,23 @@ def assemble(folder,target):
         data = p.read_bytes()
         check(digest(data)==sha,"resource version changed "+name)
         pinned[name] = data
-    check(len(pinned)==402,"resource count")
+    check(len(pinned)==count,"resource count")
+    return pinned
+
+
+def assemble(folder,target,*,extra=None):
+    pinned = resources(folder,MANIFEST,EXPECTED,402)
+    fingerprint = EXPECTED
+    if extra:
+        manifest,expected,count = extra
+        added = resources(folder,manifest,expected,count)
+        check(pinned.keys().isdisjoint(added),"duplicate resource")
+        pinned.update(added)
+        fingerprint = digest(MANIFEST.read_bytes()+manifest.read_bytes())
     with zipfile.ZipFile(target,"x") as z:
         for name,data in pinned.items():
             z.writestr(zipfile.ZipInfo(name),data)
-        z.writestr(zipfile.ZipInfo("SHA256SUM"),(EXPECTED+"\n").encode())
+        z.writestr(zipfile.ZipInfo("SHA256SUM"),(fingerprint+"\n").encode())
     print(len(pinned),"pinned resources. Private working cache only.")
 
 

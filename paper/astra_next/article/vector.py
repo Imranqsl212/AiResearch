@@ -43,7 +43,7 @@ def signature(page):
     return source_sha,list(page.mediabox),min(fonts)
 
 
-def inspect(doc,locations,folder=Path(__file__).resolve().parent/"figures"):
+def inspect(doc,locations,folder=Path(__file__).resolve().parent/"figures",*,widths=(516,252)):
     refs = {}
     for name in locations:
         src = PdfReader(folder/(name+".pdf"))
@@ -60,7 +60,7 @@ def inspect(doc,locations,folder=Path(__file__).resolve().parent/"figures"):
             check(name not in measurements and locations[name]==index,"misplaced chart "+name)
             check(box==obj["/BBox"] and box[:2]==[0,0],"source bounding box "+name)
             w,h = map(lambda z:float(z)*scale,box[2:])
-            width = 516 if FIGURES[name][0] else 252
+            width = widths[0] if FIGURES[name][0] else widths[1]
             check(abs(w-width)<1.5 and points*scale>=8,"figure size "+name)
             left,base,right,top = map(float,page.cropbox)
             check(left+35<=x<=right-w-35 and base+35<=y<=top-h-35,"chart outside type area "+name)
