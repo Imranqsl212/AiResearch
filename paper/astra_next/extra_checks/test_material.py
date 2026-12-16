@@ -1,6 +1,7 @@
 """Synthetic checks. Do not load or evaluate submitted files here."""
 import unittest
 
+from .bounds import extrema, reweight, rule_sets
 from .examples import assess, calls, file_counts
 from .impact import mass
 from .material import check_grid, relation
@@ -60,6 +61,28 @@ class AdditionalChecks(unittest.TestCase):
         self.assertEqual(run(False)["call_errors"],1)
         self.assertEqual(run(1)["call_errors"],1)
         self.assertEqual(run(True)["affected"],0)
+
+    def test_common_file(self):
+        # A shared file loses 4 in one view and 4 in the other. These cancel.
+        f = {"same":-4+4, "left":-1, "right":2}
+        rules = rule_sets(set(f),{"left"},{"right"})
+        self.assertEqual(extrema(3,f,*rules["free"]),
+                         dict(min=dict(value=2,reject=["left"]),max=dict(value=5,reject=["right"])))
+        fixed = extrema(3,f,*rules["both"])
+        self.assertEqual(fixed["min"],fixed["max"])
+        self.assertEqual(fixed["max"]["value"],2)
+        with self.assertRaises(ValueError):
+            rule_sets(set(f),{"same"},{"same"})
+        with self.assertRaises(ValueError):
+            extrema(3,f,{"absent"},set())
+
+    def test_project_weights(self):
+        self.assertEqual(reweight({"a":1,"b":7}),
+                         dict(tv="1/6",project_weights=dict(a="1/3",b="2/3"),gain_pp="5"))
+        self.assertIsNone(reweight({"a":4,"b":4}))
+        self.assertEqual(reweight({"a":6,"b":6})["tv"],"0")
+        with self.assertRaises(ValueError):
+            reweight({"a":0,"b":0,"c":6})
 
     def test_mass(self):
         g = {"view":"raw","n":9,"start":1,"producer":0,"confirmation":1}

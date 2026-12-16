@@ -325,6 +325,7 @@ def results(verbose=False):
                        ('version_space.replay',('clarify',)),
                        ('extra_checks.material',()),('extra_checks.examples',()),
                        ('extra_checks.impact',()),('extra_checks.positions',()),
+                       ('extra_checks.bounds',()),('extra_checks.reconcile_bounds',()),
                        ('deploy.study',('--tickets',)),('card_law.report',('--sealed',)),('forecast.study',()),
                        ('forecast_value.study',('--sealed',)),('forecast_value.paired',()),
                        ('priors.replay',()),

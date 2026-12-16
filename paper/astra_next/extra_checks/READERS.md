@@ -50,6 +50,8 @@ After seeing the documentation errors we asked what would happen if an otherwise
 
 Each preservation level falls by 15 points under both requirements together. The Raw minus Masked contrast stays at −4.9 points with the guard and zero under strict grading. Granite stays at 85% (850/1,000 vs 170/200) and 80% (800/1,000 vs 160/200), respectively. No repair changes. Among explicit working orders Qwen3 falls from 32 to 26 of 40 with the guard. Each affected clarification ticket had already missed the requested mode. This stricter outcome is exploratory. A documentation error does not imply a regression in returned values.
 
+A [separate sensitivity analysis](BOUNDS.md) allows any additional requirement on a delivered file, with the exact reference still acceptable. Its upper bound for guarded Raw minus Masked is two points on Qwen3 and zero on Granite.
+
 ## Reproduce locally
 
 ~~~sh
