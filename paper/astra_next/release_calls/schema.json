@@ -1,0 +1,84 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Hand-derived historical default predictions",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "matrix", "tasks"],
+  "properties": {
+    "schema_version": {"const": 1},
+    "matrix": {
+      "description": "Release and invocation mode select the expectation column in each case.",
+      "const": {
+        "old": {"omitted": "old", "explicit_old": "old", "explicit_new": "new"},
+        "new": {"omitted": "new", "explicit_old": "old", "explicit_new": "new"}
+      }
+    },
+    "tasks": {
+      "type": "object",
+      "required": ["jsons", "one_str", "merge_str_mappings", "qratio", "fix_text", "dump_all"],
+      "maxProperties": 6,
+      "additionalProperties": {"$ref": "#/$defs/task"}
+    }
+  },
+  "$defs": {
+    "pair": {
+      "type": "object",
+      "required": ["old", "new"],
+      "maxProperties": 2
+    },
+    "symbol": {
+      "type": "object",
+      "required": ["symbol"],
+      "additionalProperties": false,
+      "properties": {
+        "symbol": {"enum": ["jsons._common_impl.StateHolder", "rapidfuzz.utils_py.default_process"]}
+      }
+    },
+    "task": {
+      "type": "object",
+      "required": ["repository", "refs", "source", "blobs", "callable", "keyword", "defaults", "kwargs", "decode", "assumption", "cases"],
+      "additionalProperties": false,
+      "properties": {
+        "repository": {"type": "string", "pattern": "^[^/]+/[^/]+$"},
+        "refs": {"$ref": "#/$defs/pair", "additionalProperties": {"type": "string"}},
+        "source": {"type": "string"},
+        "blobs": {"$ref": "#/$defs/pair", "additionalProperties": {"type": "string", "pattern": "^[0-9a-f]{40}$"}},
+        "callable": {"type": "string"},
+        "keyword": {"type": "string"},
+        "defaults": {
+          "$ref": "#/$defs/pair",
+          "additionalProperties": {"oneOf": [{"type": ["boolean", "string", "null"]}, {"$ref": "#/$defs/symbol"}]}
+        },
+        "kwargs": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {"fork_inst": {"$ref": "#/$defs/symbol"}}
+        },
+        "decode": {"type": "string"},
+        "assumption": {"type": "string"},
+        "cases": {"type": "array", "minItems": 18, "maxItems": 18, "items": {"$ref": "#/$defs/case"}}
+      }
+    },
+    "case": {
+      "type": "object",
+      "required": ["id", "args", "old", "new"],
+      "additionalProperties": false,
+      "properties": {
+        "id": {"type": "string", "pattern": "^[a-z0-9_]+$"},
+        "args": {"type": "array"},
+        "old": {"$ref": "#/$defs/outcome"},
+        "new": {"$ref": "#/$defs/outcome"}
+      }
+    },
+    "outcome": {
+      "type": "object",
+      "minProperties": 1,
+      "maxProperties": 1,
+      "additionalProperties": false,
+      "properties": {
+        "raises": {"enum": ["_OneStrEmptyError", "_OneStrNonUniqueError", "MergeStrMappingsError"]},
+        "return": {"type": ["string", "number", "object"], "additionalProperties": {"type": "integer"}}
+      }
+    }
+  }
+}
