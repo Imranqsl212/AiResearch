@@ -20,11 +20,11 @@ HERE = Path(__file__).resolve().parent
 STUDY = HERE.parent
 DECK = HERE / "astra-next.pptx"
 PRIVATE = STUDY.parents[1] / ".research-state" / "followup" / "talk"
-SLIDE_COUNT = 6
+SLIDE_COUNT = 7
 SECONDS = 180
 # Keep the underlying transcription reviewable even if the article is regenerated.
 FIGURE_1 = "e05f9c25c132b00a5adb75b2a893a5d45e718e28e3b456e1c75daf471b8bfc3c"
-CHART_SOURCE = ("Choosing Code from Execution Logs, Tables 4 and 5. "
+CHART_SOURCE = ("Choosing and Editing Code from Execution Logs, Tables 4 and 5. "
                 "Raw decisions per profile, 16 contexts of 60 histories each. "
                 "References use 16 times 30 and 16 times 40 agreements.")
 
@@ -133,6 +133,52 @@ def near_ties(article, panel, claims):
                 series=f"Agreements out of {denominator}", source=CHART_SOURCE)
 
 
+def reversed_orders(article, reports, law):
+    """Recount the text-only limit and cross-check deployed files against Table 6."""
+    table = [["Model", "Identical replies\nout of 40 pairs", "Edit hits\nout of 80", "Reply limit\nout of 80", "Choice + tool hits\nout of 80"]]
+    for key, name in (("t", "Qwen3"), ("g", "Granite")):
+        row = next(r for r in markdown_rows(article) if r[:2] == [name, "Edit"])
+        kept, fixed = map(int, row[-2:])
+        report = reports[key]["confirmed"]
+        count = lambda kind: sum(p["counts"].get(kind, 0) for p in report["projects"].values())
+        same = count("all_same") + count("same_only_when_told")
+        top = report["sensitivity"]["all"]
+        tool = top["one"]["unique"]
+        success = tool["preserve"] + tool["repair"]
+        limit = 80 - same
+        witness = law["profiles"][key]["summary"]
+        check(len(report["projects"]) == 10 and same + count("distinct") == top["pairs"] == 40,
+              "Check pairing on ten projects")
+        check(limit == top["successes_at_most"] == witness["decoder"] and same == witness["same"]
+              and success == witness["hit"] and success - limit == tool["success_gap"]
+              and witness["orders"] == 80, "Check the handoff on the same orders")
+        check((kept, fixed, same, tool["preserve"], tool["repair"]) ==
+              {"t": (32, 0, 36, 34, 16), "g": (34, 0, 40, 39, 6)}[key], "Recheck narration")
+        table.append([name, str(same), str(kept + fixed), str(limit), str(success)])
+    return table
+
+
+def fees(article, report):
+    """Difference in losses per Standard decision. Source units are thousandths of an error."""
+    check(report["scale"] == 1000, "Fee scale")
+    spans = []
+    for key, name in (("t", "Qwen3"), ("g", "Granite")):
+        for view, exhibit, sign in [("selection", "Ideal", 1), ("implementation", "Files", -1)]:
+            block = report["profiles"][key]["standard"][view]
+            gaps = []
+            for project in block["by_project"].values():
+                matched, observed = (project["results"][k] for k in ("matched", "observed"))
+                check(project["n"] == 20 and matched["orders"] == observed["orders"], "Exposure")
+                gaps.append(matched["loss"] - observed["loss"])
+            check(len(gaps) == 10 and block["n"] == 200 and all(sign * g > 0 for g in gaps),
+                  "Revisit the project-wise conclusion")
+            label = f"{100 * sum(gaps) / (1000 * block['n']):+.3f}"
+            table = next(r for r in markdown_rows(article) if r[:2] == [name, exhibit])
+            check(label == table[-1], "Check Table 8 and the comparator")
+            spans.append(label)
+    return [f"{spans[idx]} and {spans[idx + 2]}".replace("-", "−") for idx in (0, 1)]
+
+
 def content():
     def read(path):
         return (STUDY / path).read_text(encoding="utf-8")
@@ -146,7 +192,7 @@ def content():
     title, subtitle, authors = article.strip().split("\n\n")[:3]
     check(title == "# " + slides[0]["title"] and
           authors == "Imran Zakirov, Nuriya Iosifova, Anna Kramich", "Review title and author order")
-    for phrase in ["3,072", "110 of 128", "For 58 of the 76 sets", "All 120 triples yield exactly +100",
+    for phrase in ["3,072", "110 of 128", "For 58 of the 76 sets", "all 120 triples yield +100 points",
                    "76 sets from 38 histories", "4/10 to 6/10"]:
         check(phrase in article or phrase in claims, f"Check source for {phrase}")
     for phrase in ["15 of 16 directions", "all 16 directions", "stale claims or examples in eight",
@@ -159,7 +205,7 @@ def content():
 
     slides[0].update(
         subtitle=subtitle.removeprefix("## "), authors=authors,
-        sources=["Choosing Code from Execution Logs, title page and §1 (article/study.md)."])
+        sources=["Choosing and Editing Code from Execution Logs, title page and §1 (article/study.md)."])
     slides[1].update(
         subtitle="The installed program A keeps both 8s in [8, -2, 8]. The log shows [-2, 8], the result from program B",
         table=sorter(),
@@ -189,17 +235,30 @@ def content():
         sources=["Article, Tables 4 and 5, §§4.4 and 6.2. Each Raw profile has 960 decisions (readout/panel.md, first table).",
                  "Coder is Qwen2.5-Coder 1.5B, Granite is Granite 4.0 Micro and Qwen3 is 4B Instruct 2507. These profiles differ from V2.",
                  "Expected success equals 40% plus 20% times the fraction of agreements. The four-read limit applies only to restricted rules."])
+    handoff = reversed_orders(article, json.loads(read("mailbox_control/results.json")),
+                              json.loads(read("reply_law/results.json")))
+    ideal, files = fees(article, json.loads(read("fee_value/results.json")))
     slides[5].update(
-        subtitle="In a separate control, a tool changed a named default in eight Python projects. We tested each change in both directions",
+        subtitle="Ten Python projects, 40 pairs of opposite orders. One letter changes. The implementer sees only the editor’s reply and the shared prompt",
+        table=handoff,
+        explanation="An identical reply forces a miss on one of the two orders. A separate mode choice and a tool beat both limits on these recorded orders.",
+        footer="Exploratory, Table 6 and Figure 3. The tool preserved 34 and repaired 16 for Qwen3, then 39 and 6 for Granite. Neither editor repaired any of 40.",
+        sources=["Article, §7.4. Compare deployed Edit counts in Table 6 with 80 minus the identical pairs (mailbox_control/results.json).",
+                 "One requests a switch. The tool applies a unique qualifying default change. With direct client input it preserves 40 and repairs 30.",
+                 "Article, §7.3. In a separate control, 15 of 16 edits to a named default worked. A recursive call needed an explicit argument. Eight left stale documentation.",
+                 f"Among other top-level functions, {one + several} of {total} had a possible edit (option_census/README.md).",
+                 "The advantage need not persist on repeated calls (reply_law/README.md)."])
+    slides[6].update(
+        subtitle="Net savings per decision against a free coin that orders each change just as often in expectation. An error costs 100 points",
         points=[
-            ["Behavioral tests", "15 of 16", "single-token changes passed. One made camelize call itself indefinitely. Passing the old argument in that call fixed the last case."],
-            ["Scope of the tool", f"{one + several} of {total}", "other top-level functions in ten packages had a possible edit. We don’t know how many needed a change."],
+            ["Perfect changes", "10 of 10", f"projects gained for both models. Average savings for Qwen3 and Granite were {ideal} points, respectively."],
+            ["Delivered files", "0 of 10", f"projects gained for either model. Average savings fell to {files} points, respectively."],
         ],
-        explanation="Ask the caller, “Should the sorter keep both copies of 8?”",
-        footer="Default changes, §7.2. The count of other functions excludes private names and paths, overload declarations and the ten selected functions.",
-        sources=["Article, §§7.2 and 8. Constructed controls on eight projects with a supplied parameter name (mechanical/README.md).",
-                 "Claims register, automatic and stale (claims/README.md). Eight directions retained an incorrect example or default claim.",
-                 "Option census, primary frame (option_census/README.md). Counts cover top-level definitions and measure possible edits only."])
+        explanation="Keep the client’s answer with the change. Test the delivered file.",
+        footer="Exploratory, Table 8. Each model faced 200 situations. Fees and response rates were specified for this pilot with simulated clients.",
+        sources=["Article, §7.5 and Table 8. Standard paid policy against the matched switch probabilities (fee_value/results.json).",
+                 "Replace each paid client query by an independent coin at the same order probability. Replace paid log queries by free keeps.",
+                 "Direct choices stay fixed. Ideal and delivered values average over the same ten projects and twenty cases per project."])
     return slides
 
 

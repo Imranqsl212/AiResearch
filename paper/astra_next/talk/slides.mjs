@@ -169,6 +169,17 @@ function nearTies(slide, d) {
   prose(slide, "Expected outcomes", bounds(60, 548, 1160, 100), d.explanation, style(19));
 }
 
+function handoff(slide, d) {
+  table(slide, d.table, 218, [160, 263, 212, 233, 292], [93, 85, 85], (r, c) => ({
+    fill: r === 0 ? ink : c === 4 ? light : r % 2 ? pale : white,
+    font: style(r === 0 ? 17 : 22, r === 0 ? white : c === 4 ? green : ink,
+                r === 0 || c === 4, {alignment: c === 0 ? "left" : "center"}),
+    pad: 14,
+  }));
+  prose(slide, "Meaning of a repeated reply", bounds(60, 527, 1160, 115), d.explanation,
+        style(20, ink, true));
+}
+
 function engineering(slide, d) {
   const {primary, supporting} = splitEvidencePanels(bounds(60, 224, 1160, 307), {gap: 76});
   for (const [i, frame] of [primary, ...supporting].entries()) {
@@ -183,7 +194,7 @@ function engineering(slide, d) {
         style(24, ink, true));
 }
 
-const renderers = [null, sorting, historical, triples, nearTies, engineering];
+const renderers = [null, sorting, historical, triples, nearTies, handoff, engineering];
 if (data.length !== renderers.length) throw new Error("Each slide needs a layout");
 data.forEach((d, i) => {
   const slide = page(d, i === 0);

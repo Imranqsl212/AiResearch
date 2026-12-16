@@ -184,37 +184,41 @@ def observations():
     return s.img
 
 
-def shifts():
+def opposites():
     s = Sheet(True)
-    s.head("QWEN3 4B","Same 960 decisions",True)
-    s.label(LEFT,277,"We replaced code with",93,LIGHT,True)
-    s.label(LEFT,387,"the programs’ known outputs.",93,LIGHT,True)
-    s.line(959,503,959,824,NIGHT,4)
-    for j,(n,word,color) in enumerate(((D["up"],"moved to lower risk",MINT),
-                                      (D["down"],"moved to higher risk",ORANGE))):
-        center = 520+865*j
-        s.label(center,617,str(n),181,color,True,"mm")
-        s.label(center,774,word,54,LIGHT,False,"mm")
+    s.head("WRITING CODE","10 Python projects     /     Simulated clients",True)
+    s.label(LEFT,273,"Reverse the client’s order.",94,LIGHT,True)
+    s.label(LEFT,391,"How often did the editor reply identically?",60,FAINT)
+    s.line(959,510,959,817,NIGHT,4)
+    for j,(model,same,n,_,_) in enumerate(D["pairs"]):
+        center = 523+866*j
+        s.label(center,628,f"{same}/{n}",150,MINT,True,"mm")
+        s.label(center,780,model,58,LIGHT,False,"mm")
     s.line(LEFT,870,RIGHT,870,NIGHT)
-    s.label(LEFT,960,f"One fewer lower-risk choice. {D['up']+D['down']} reversals.",54,LIGHT,True)
+    s.label(LEFT,956,"Only one letter changes in each pair of orders.",55,LIGHT,True)
     return s.img
 
 
 def close():
     s = Sheet(True)
-    s.head("TEST THE DECISION","Execution history",True)
-    s.label(LEFT,310,"Hold the output fixed.",100,WHITE,True)
-    s.label(LEFT,477,"Count the gains.",100,MINT,True)
-    s.label(LEFT,616,"Count the losses.",100,ORANGE,True)
-    s.line(LEFT,778,RIGHT,778,NIGHT,4)
-    s.label(LEFT,898,"For an edit, test repairs and regressions separately.",50,LIGHT)
+    s.head("DELIVERED FILES","10 Python projects     /     Explicit orders",True)
+    s.label(LEFT,284,"Test the delivered change.",94,WHITE,True)
+    for x,title in [(1000,"Preserved"),(1590,"Repaired")]:
+        s.label(x,470,title,55,FAINT,False,"mm")
+    for j,(model,_,n,kept,fixed) in enumerate(D["pairs"]):
+        y = 600+j*170
+        s.label(LEFT,y,model,70,LIGHT,True)
+        s.label(1000,y,f"{kept}/{n}",105,MINT,True,"mm")
+        s.label(1590,y,f"{fixed}/{n}",105,ORANGE,True,"mm")
+    s.line(LEFT,878,RIGHT,878,NIGHT,4)
+    s.label(LEFT,962,"Rejected edits leave the installed function in place.",53,LIGHT)
     return s.img
 
 
 @lru_cache(maxsize=7)
 def still(j):
     return [opening,options,lambda:deck(False),lambda:deck(True),
-            observations,shifts,close][j]()
+            observations,opposites,close][j]()
 
 
 def reveal(base,full,box,fraction):

@@ -1,4 +1,4 @@
-"""One short reading of the near-tie result. Count actual fixed-display decisions."""
+"""One short reading of the sorter, the near-tie panel and the ten-project pilot."""
 from pathlib import Path
 import json
 from ..record import ROOT,check
@@ -12,8 +12,8 @@ CUES = [
     (555,"The runner draws a random card. Four honor the request. B ran. Keep A."),
     (750,"Swap two letters. Six cards now match. Choose B. The output stays the same."),
     (990,"On four tasks, three local models chose the lower-risk program about half the time."),
-    (1185,"Replacing code with known outputs helped Qwen3 on ninety-seven decisions and hurt on ninety-eight."),
-    (1350,"Hold the output fixed. Count gains and losses separately.")
+    (1185,"In ten Python projects, opposite client orders often got identical replies from the editor."),
+    (1350,"Neither model repaired a faulty start. Test the delivered change.")
 ]
 
 
@@ -34,6 +34,23 @@ def source():
           and other["disagree_both_valid"]==shifts["up"]+shifts["down"],"matched pair totals")
     check([n for _,n in values]==[480,487,482] and
           [shifts["up"],shifts["down"]]==[97,98],"revise pitch script")
+    reports = read("mailbox_control/results.json")
+    limits = read("reply_law/results.json")
+    article = (ROOT/"article/study.md").read_text()
+    pairs = []
+    for profile,model in (("t","Qwen3"),("g","Granite")):
+        projects = reports[profile]["confirmed"]["projects"]
+        n = sum(sum(p["counts"].values()) for p in projects.values())
+        same = sum(sum(p["counts"].get(k,0) for k in ("all_same","same_only_when_told"))
+                   for p in projects.values())
+        limit = limits["profiles"][profile]["summary"]
+        check(len(projects)==10 and n==40 and limit["orders"]==n*2
+              and same==limit["same"]==2*n-limit["decoder"],"reverse the orders")
+        rows = [r for r in article.splitlines() if r.startswith(f"| {model} | Edit |")]
+        check(len(rows)==1,"need one Edit row per profile")
+        kept,fixed = map(int,rows[0].strip("|").split("|")[-2:])
+        pairs.append([model,same,n,kept,fixed])
+    check(pairs==[["Qwen3",36,40,32,0],["Granite",40,40,34,0]],"revise edit counts")
     cards = read("balanced_history/schedules.json")
     req = cards["requested"]
     group = cards["blocks"]["cycle40"]
@@ -44,7 +61,7 @@ def source():
     nums = [8,-2,8]
     return dict(request=req,executed=[a,b],input=nums,programs=[sorted(nums),sorted(set(nums))],
                 matches=[10-dist(req,z) for z in [a,b]],changes=[i for i in range(10) if a[i]!=b[i]],
-                values=values,total=960,up=shifts["up"],down=shifts["down"])
+                values=values,total=960,pairs=pairs)
 
 
 def script():
@@ -69,11 +86,17 @@ def script():
                 "A new uniform draw honors the request on matching cards and does the opposite otherwise.")
     rows.append("Lower-risk choices per 960 with code shown. "+
                 ", ".join(f"{model} made {n}" for model,n in d["values"])+
-                ". Always keeping the installed program gives 480. "
-                "Switching Qwen3 to the output map changed 195 decisions in all.")
+                ". Always keeping the installed program gives 480.")
     rows.append("The four-task panel counts decisions aligned with the lower expected loss. "
                 "We did not observe customer preferences. "
                 "See the [paired counts](../readout/panel.md) and [model identifiers](../profiles.py).")
+    rows.append("In a separate ten-project Python pilot a simulated client gives opposite orders by "
+                "changing a single letter. "+" ".join(
+                    f"{name} returned identical replies on {same} of {n} pairs. The delivered files "
+                    f"preserved {p} of {n} working starts and repaired {r} of {n} faulty ones."
+                    for name,same,n,p,r in d["pairs"])+
+                " The totals include fallback to the unchanged file after rejected submissions. "
+                "See [Table 6 and Figure 3](../article/study.md) and the [pair counts](../mailbox_control/README.md).")
     return "\n\n".join(rows)+"\n"
 
 

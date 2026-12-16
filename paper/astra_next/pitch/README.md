@@ -2,9 +2,9 @@
 
 [Watch the 45-second example](brief.mp4) · [Read the exact values and optional voice part](script.md) · [Try the decision](../demo/index.html)
 
-The starting code sorts numbers. One build discards a duplicate. What did the caller want? The two rows exchange only two entries. This changes the preferred version under the stated rule. Then we show how often three local profiles made lower-risk choices and count Qwen3's reversals separately.
+The starting code sorts numbers. One build discards a duplicate. What did the caller want? The two rows exchange only two entries. This changes the preferred version under the stated rule. Then we show how often three local profiles made lower-risk choices and what two of them delivered on a separate set of explicit orders.
 
-The sorting histories are a worked example from the [equal-count construction](../balanced_history/README.md). The observed choices come from the separate [four-task panel](../PANEL.md). We never treat those choices as outcomes of the illustrated two-row exercise. The example uses a random draw from a known deck. It cannot estimate reliability on a live system with changing conditions.
+The sorting histories are a worked example from the [equal-count construction](../balanced_history/README.md). The observed choices come from the separate [four-task panel](../PANEL.md). We never treat those choices as outcomes of the illustrated two-row exercise. The final scenes show opposite orders from simulated clients across [ten Python projects](../transfer/README.md). The example uses a random draw from a known deck. It cannot estimate reliability on a live system with changing conditions.
 
 ## Local build
 
