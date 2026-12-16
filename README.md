@@ -2,7 +2,7 @@
 
 A run drops the second copy of 8. The installed sorter keeps both. Should a code assistant change it? A truthful example can come from a program the client never asked for.
 
-In a pilot on ten Python projects, a client explicitly requested a change in 40 cases per profile. Given the installed function and two contracts, Qwen3 selected the requested change in **22/40** cases and Granite in **9/40**. Asked instead to return a replacement function, each delivered **0/40** repairs that passed the client and project checks. These counts concern one-turn requests with the original editing instructions. [Inspect the assignments](paper/astra_next/explorer/index.html) or [check the grades](paper/astra_next/file_audit/README.md).
+In a pilot on ten Python projects, a simulated client explicitly requested a change in 40 cases per profile. Given the installed function and two contracts, Qwen3 selected the requested change in **22/40** cases and Granite in **9/40**. Asked instead to return a replacement function, each delivered **0/40** repairs that passed the client and project checks. These counts concern one-turn requests with the original editing instructions. [Inspect the assignments](paper/astra_next/explorer/index.html) or [check the grades](paper/astra_next/file_audit/README.md).
 
 ![A sorter keeps two copies of 8 or just one. Changing two letters in the log while keeping the output fixed reverses the preferred decision.](paper/astra_next/article/figures/decision.png)
 

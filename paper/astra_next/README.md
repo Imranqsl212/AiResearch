@@ -2,7 +2,7 @@
 
 A run can show the true result of the wrong program. Should an assistant follow it, change working code or ask the client?
 
-In a ten-project Python pilot, Qwen3 selected the requested change on 22 of 40 explicit change orders. Granite did so on 9 of 40. Asked for a full replacement function, **both delivered 0 of 40 repairs** under paired client and project tests. Strict preservation on 40 opposite orders was 28 for Qwen3 and 32 for Granite. This concerns two local profiles and one set of instructions. [Check every answer](explorer/index.html) and the [independent grades](file_audit/README.md).
+In a ten-project Python pilot, Qwen3 selected the requested change on 22 of 40 explicit orders from a simulated client. Granite did so on 9 of 40. Asked for a full replacement function, **both delivered 0 of 40 repairs** under paired client and project tests. Strict preservation on 40 opposite orders was 28 for Qwen3 and 32 for Granite. This concerns two local profiles and one set of instructions. [Check every answer](explorer/index.html) and the [independent grades](file_audit/README.md).
 
 ![A sorter can preserve or remove the second 8. An exchange of two log entries changes the preferred answer.](article/figures/decision.png)
 

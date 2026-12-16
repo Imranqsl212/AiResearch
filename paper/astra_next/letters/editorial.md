@@ -10,7 +10,7 @@ The first keeps the question and names both tasks. Use it for the paper with the
 
 ## The argument in a minute
 
-A client upgrades a library and gets a new field name. A log is an excellent record of the returned string. Before using it as a requirement, ask why that version ran. Hold the output fixed, vary the selection history and compare the decision with the least costly action under a stated rule. A change of decision is only the first measurement. Insert the submitted code into the project and measure both repairs and regressions on the same schedule. Price a question against a concrete alternative.
+A client upgrades a library and gets a new field name. A log is an excellent record of the returned string. Before using it as a requirement, ask why that version ran. Hold the output fixed and vary the selection history. Then make the order explicit and reverse it. When an editor gives the same response to both orders, even a perfect implementer seeing only that response and the common context must fail one. Compare the resulting ceiling against actual files delivered through a separate mode choice. Finally ask what a timely client reply is worth when the requested change may still fail.
 
 ## Decisions about scope
 

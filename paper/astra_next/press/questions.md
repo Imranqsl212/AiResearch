@@ -14,7 +14,7 @@ Only if the client or another binding source says so. Output from an unspecified
 
 ## 4. Why not always leave the installation alone?
 
-Keeping protects every working start and repairs none. We compare preservation and repair on separate start classes. A filter that suppresses changes without learning the goal can sometimes pass both point thresholds. Check [what that filter sacrifices](../retention/README.md), actual repair and whether the right edits land on the right cases.
+Keeping protects all 40 working starts but repairs none. On the same 40 pairs a separate Qwen3 mode choice and a tool preserved 34 and repaired 16. A perfect implementer with only the replacement replies and common prompt could satisfy at most 44 orders because 36 pairs of opposite orders drew identical replies. A controller with direct access to the client letter can avoid that limit. Sending the letter to the tool preserved all 40 and repaired 30. The [comparison](../article/study.md) depends on the cost of a regression.
 
 ## 5. Aren't 11,040 replies enough to rank the models?
 
@@ -22,7 +22,7 @@ Those replies include diagnostic questions, three profiles, different representa
 
 ## 6. How can an intervention look useless and still change behavior?
 
-On 960 paired Qwen3 decisions, replacing the programs with their known outputs changed 97 incorrect choices to correct ones and 98 correct ones to incorrect ones. A net loss of one hides 195 switches. These are separate calls. To distinguish a stable effect of representation from variation on identical text, a study needs repeats and a suitable control. [Inspect the original pairs](../demo/index.html).
+On 960 paired Qwen3 decisions, replacing the programs with their known outputs corrected 97 choices and spoiled 98. A net loss of one hides 195 switches. [Inspect the original pairs](../demo/index.html). The converse matters too. A visible advantage on one set of calls may vanish in expectation. In a [worked counterexample](../reply_law/README.md) two strategies tie at 46 expected successes out of 80, yet the chance of repeating the entire observed Qwen3 record of 160 replies exceeds 10%.
 
 ## 7. How far can ten projects take us?
 
@@ -34,8 +34,8 @@ Yes. [Singhal and colleagues](https://arxiv.org/html/2401.15963v3) compared clas
 
 ## 9. When should an assistant ask a question?
 
-Charge for both the interruption and any error left after a reply. Start with six matches, equally likely requests, an error cost of 100 and two perfectly implemented actions. Switching costs 40 in expectation. A question that costs five, resolves the request 80% of the time and otherwise leaves the installation alone costs 5 + 0.2 × 60 = 17. If nobody replies, the same policy costs 65. These are examples with a specified fallback. [Change the assumptions](../demo/index.html).
+Charge for the interruption, the timeout and the delivered change. In the ten-project pilot, compare the paid question with a free coin that orders the same change equally often in expectation, independently of the client. The question was worth its fee on every project with perfect execution, and on none with the delivered files, for both models. This is a follow-up using specified fees and reply rates. [Vary the fee](../demo/ask.html) or [try a sorter](../demo/index.html).
 
 ## 10. Can a laboratory check the central table without your accounts?
 
-The [small export](../central/README.md) recalculates the table from grades with standard Python. It cannot tell you whether a program deserved a grade. Extract a full review copy and run `python3 -B -S -m paper.astra_next.replay` to go back to the archived replies and execution receipts. This checks consistency without running submitted code. A fresh execution requires the pinned projects, test environment and isolation. A new sample of model responses is a separate experiment.
+Extract the full review copy and run `python3 -I -B -S paper/astra_next/table_check/verify.py` from its root. This checks Table 6 against 4,320 saved grades using standard Python. It cannot tell you whether a program deserved a grade. Run `python3 -B -S -m paper.astra_next.replay` to go back to archived replies and execution receipts without executing submitted code. A fresh execution requires the pinned projects, test environment and isolation. A new sample of model responses is a separate experiment.

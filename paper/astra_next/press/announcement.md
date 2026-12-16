@@ -2,6 +2,6 @@
 
 A log shows a sorter deleting a duplicate. Should a coding assistant do the same?
 
-Two execution histories can recommend opposite changes even when the code and output stay fixed. We tested which program models choose, then put proposed edits into Python projects. A separate check on four programming tasks shows how much an average can hide. Replacing code with known outputs corrected 97 of 960 Qwen3 decisions and spoiled 98.
+Two execution histories can justify opposite changes even when the code and output stay fixed. We also tried giving the answer away. On ten Python projects we reversed a simulated client’s order with a single letter. Qwen3 sent identical replacement replies in 36 of 40 pairs. Granite did so in all 40. Asking for a mode and using a tool repaired 16 and six of 40 faulty starts, respectively. Asking for replacement code repaired none. These counts describe the recorded pilot.
 
 Try the [sorter](../demo/index.html) or [choose a Pydantic release](../demo/versions.html). The [paper](../output/pdf/study.pdf) explains the assumptions and the [study guide](../README.md) gives offline checks.
