@@ -436,6 +436,7 @@
     "operation": "two prompts in each pair",
     "sections": [
       "RQ1. Following explicit orders",
+      "RQ1. Following explicit orders",
       "RQ2. Inferring the request",
       "Alternative explanations"
     ],
@@ -632,6 +633,39 @@
     "source": "finite.json#pickrelease_t_prompt.namespace.percentiles.0",
     "unit": "percentage points",
     "value": 41.7969
+  },
+  "fallback_hits": {
+    "denominator": 240,
+    "display": "201",
+    "operation": "identity",
+    "sections": [
+      "RQ1. Following explicit orders"
+    ],
+    "source": "fallback.json#release_t.keep.direct_hits",
+    "unit": "explicit orders",
+    "value": 201
+  },
+  "fallback_keep": {
+    "denominator": 120,
+    "display": "116",
+    "operation": "identity",
+    "sections": [
+      "RQ1. Following explicit orders"
+    ],
+    "source": "fallback.json#release_t.keep.keep",
+    "unit": "orders per action",
+    "value": 116
+  },
+  "fallback_switch": {
+    "denominator": 120,
+    "display": "85",
+    "operation": "identity",
+    "sections": [
+      "RQ1. Following explicit orders"
+    ],
+    "source": "fallback.json#release_t.keep.change",
+    "unit": "orders per action",
+    "value": 85
   },
   "first_card": {
     "denominator": 60,
@@ -1645,6 +1679,28 @@
     "source": "summary.json#profiles.pickrelease_t.all.evidence.raw_mass_pp",
     "unit": "percent expected agreement",
     "value": 49.666667
+  },
+  "read_keep": {
+    "denominator": 120,
+    "display": "109",
+    "operation": "identity",
+    "sections": [
+      "RQ1. Following explicit orders"
+    ],
+    "source": "summary.json#profiles.release_t_read.all.direct.first",
+    "unit": "orders per action",
+    "value": 109
+  },
+  "read_switch": {
+    "denominator": 120,
+    "display": "92",
+    "operation": "identity",
+    "sections": [
+      "RQ1. Following explicit orders"
+    ],
+    "source": "summary.json#profiles.release_t_read.all.direct.second",
+    "unit": "orders per action",
+    "value": 92
   },
   "repeated_entries": {
     "denominator": 234,

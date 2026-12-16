@@ -16,6 +16,7 @@ FINITE = "finite.json"
 SCREEN = "agreement.json"
 STAKES = "stakes.json"
 FORMATTING = "formatting.json"
+FALLBACK = "fallback.json"
 Q = "pickrelease_t"
 M = "pickrelease_m"
 LIT = "release_t"
@@ -42,7 +43,7 @@ def load(name):
 class Ledger:
     def __init__(self):
         self.sources = {name: load(name) for name in (S, I, R, MATRIX, FINITE, SCREEN, STAKES,
-                                                       FORMATTING, "installations.csv", "callers.csv")}
+                                                       FORMATTING, FALLBACK, "installations.csv", "callers.csv")}
         self.items = {}
 
     def get(self, filename, path):
@@ -146,6 +147,15 @@ def explicit(book):
             book.get(FORMATTING, path+".rejected") == book.items["d_invalid"]["value"] and
             book.get(FORMATTING, path+".lookup_pass") == book.items["fixed_lookup"]["value"],
             "optimistic literal interpretation")
+    bind(LIT+".keep", "explicit orders", dict(fallback_hits="direct_hits"), 2*count, filename=FALLBACK)
+    bind(LIT+".keep", "orders per action", dict(fallback_keep="keep", fallback_switch="change"),
+         count, filename=FALLBACK)
+    bind("profiles."+LIT+"_read.all.direct", "orders per action",
+         dict(read_keep="first", read_switch="second"), count)
+    require(book.get(FALLBACK, LIT+".keep.direct_hits") == book.get(S, "profiles."+LIT+"_read.all.direct.hits")
+            and book.items["fallback_switch"]["value"] < 3*count/4 <= book.items["read_switch"]["value"]
+            and min(book.items[k]["value"] for k in ("read_keep","fallback_keep")) >= 3*count/4,
+            "fallback control comparison")
     bind("structured_t-minus-strict_t.all_four.namespace", "percentage points",
          dict(interface_delta="estimate", interface_lo="percentiles.0", interface_hi="percentiles.1"),
          filename=I, fmt=2)
