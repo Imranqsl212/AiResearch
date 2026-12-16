@@ -2,7 +2,7 @@
 
 ## Source and status
 
-The preceding manuscript, the release experiment and its receipts are preserved at commit [7f2add77](https://github.com/Imranqsl212/AiResearch/tree/7f2add772386d7574539f4e7be00d926339ef4be/paper/astra_next). This edition reanalyzes those observations. The original journal analysis used no new program executions. A later check, documented below, repeats the same caller inputs. Neither part adds model responses or external judgments. The timestamp of this note does not make the decisions below prospective.
+The preceding manuscript, the release experiment and its receipts are preserved at commit [7f2add77](https://github.com/Imranqsl212/AiResearch/tree/7f2add772386d7574539f4e7be00d926339ef4be/paper/astra_next). This edition reanalyzes those observations. The original journal analysis used no new program executions. One subsequent check repeats the same caller inputs. A second check fixes new inputs to test a calibrated decision. None of these analyses adds model responses or external judgments. The timestamp of this note does not make the decisions below prospective.
 
 The [literal protocol](../../astra_next/binding/protocol.md) set the project endpoint, explicit control, weighted hidden decisions and partial-run policy. The [letter protocol](../../astra_next/binding/switch.md) and [secondary decoder](../../astra_next/binding/recovery.md) followed synthetic development and preceded release responses. Those files are local commitments. There was no public registration. The [closure record](../../astra_next/binding/closure.json) documents an operational stop. The first report restricted paired descriptions to the four complete series. Its original sensitivity implementation would have required all six. We retain that deviation. A complete-case inference over the planned model set would be unjustified.
 
@@ -10,7 +10,7 @@ A project contributes one signature and one displayed value. All four explicit o
 
 ## Journal questions after inspection
 
-On 16 December 2026 the editorial pass began with all published outcomes available. These included Qwen3's 50/60 and 0/60 projects, 229/240 explicit hits, 119/240 optimal evidence choices, six fully correct evidence pairs and the results under exclusions. A preliminary look restricted to the 50 direct successes had already shown four fully correct evidence pairs out of 100. Caller results were known in aggregate and by package. These facts motivated the choice of focus. Selection on these results prevents treating the contrast as a confirmatory test.
+On 16 December 2026 the editorial pass began with all previously released outcomes available. These included Qwen3's 50/60 and 0/60 projects, 229/240 explicit hits, 119/240 optimal evidence choices, six fully correct evidence pairs and the results under exclusions. A preliminary look restricted to the 50 direct successes had already shown four fully correct evidence pairs out of 100. Caller results were known in aggregate and by package. These facts motivated the choice of focus. Selection on these results prevents treating the contrast as a confirmatory test.
 
 The following checks are explanatory. They neither change the planned endpoint nor choose a new scoring rule for the main table.
 
@@ -27,3 +27,11 @@ The named author record and the human evaluation are separate matters. No author
 The original harness shared one interpreter across six calls on a file. Module state, initialization and caches could carry information across those calls. We knew the earlier observations when we raised this concern. We fixed a [separate protocol](../replay/protocol.md) at local revision `0064e2ed` and pinned the [addresses and implementation](../replay/design.json) at `6a469bf1` before issuing the first new call. Neither timestamp constitutes external registration.
 
 The replication compares one fresh interpreter per call with the archived results, including errors before function entry. All input choices, observation projections and source trees remain fixed. The new receipts are a check on a procedural choice within one environment. They contribute no new projects, behavioral test cases, model outputs or human ratings. The original recorded calls remain the basis of all links to model decisions.
+
+## Migration decisions on new inputs
+
+Internal critiques of the first edition raised two concerns. A code-free rule can solve the prompt task. The test analysis alone cannot show that the way a caller result was selected matters for a maintenance action. We kept both qualifications and designed a separate, finite check of the second point. This is a controlled comparison of deterministic policies. It cannot test what a language model would do with real caller outputs.
+
+The [prediction and stopping rules](../holdout/protocol.md), [caller code](../holdout/one_call.py), [calibration book](../holdout/calibration.json) and [scoring rule](../holdout/score.py) were fixed at local revision `d14f55e4` before those calls. The packages, two earlier probes and the general behavior of the library code were already familiar. Inputs were deliberately chosen. The primary panel includes all seven packages from the earlier caller study with a returning input. Each package contributes two directions and four additional test inputs. The directional prediction covers only the six directions where calibration changed the decision. The other eight are equalities by design. The checks use the earlier data to choose files and the additional data to measure the result of those choices. No external registration or new sampling frame is implied.
+
+A later derivation in the [comparison of file choices](behavior_value.md) gives an alternative calculation of the best fixed and contingent policies. Its role is to explain when identifying the requested behavior could change an action. The equation and sensitivity analysis do not replace the fixed primary score or directional prediction.
