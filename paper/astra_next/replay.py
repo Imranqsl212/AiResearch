@@ -164,6 +164,7 @@ def plans(verbose=False):
     child('independent/verify.py','--check',script=True,verbose=verbose)
     child('human/review.py','--check',script=True,verbose=verbose)
     child('migration_review/review.py','--check',script=True,verbose=verbose)
+    child('js_review/review.py','--check',script=True,verbose=verbose)
     for module in ('migrations.sources','migrations.execution','compat_checks.verify','compat_tree.suite',
                    'migrations.design','compat_audit.roster'):
         child(module,verbose=verbose)
