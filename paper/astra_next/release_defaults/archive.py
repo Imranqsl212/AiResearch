@@ -6,6 +6,7 @@ import json
 from pathlib import Path
 import re
 import time
+from http.client import IncompleteRead
 from urllib.parse import urlsplit
 
 from ..record import check, create, digest, dump
@@ -82,25 +83,37 @@ def load():
 def fetch(url, kind, cap):
     import urllib.request
     req = urllib.request.Request(url, headers={"User-Agent":"astra-release-comparison/1.0",
-                                               "Accept":kind})
+                                               "Accept":kind,
+                                               "Accept-Encoding":"gzip" if kind==FIELD else "identity"})
     time.sleep(0.6)
-    with urllib.request.urlopen(req, timeout=45) as stream:
+    with urllib.request.urlopen(req, timeout=75) as stream:
         check(stream.url == url and stream.status == 200, "unexpected location")
         body = stream.read(cap + 1)
         check(len(body) <= cap, "download too large")
+        if stream.headers.get("Content-Encoding","identity") == "gzip":
+            from io import BytesIO
+            with gzip.GzipFile(fileobj=BytesIO(body)) as data:
+                body = data.read(cap+1)
+            check(len(body) <= cap, "index too large")
         return body
 
 
 def index(cache, online):
-    out = {}
+    out, missing = {}, []
     for k in frame():
         path = cache / (k + ".json")
         if online and not path.is_file():
-            body = fetch(f"https://pypi.org/simple/{k}/", FIELD, 16*1024**2)
+            try:
+                body = fetch(f"https://pypi.org/simple/{k}/", FIELD, 16*1024**2)
+            except (OSError, IncompleteRead, EOFError) as err:
+                print("Missing index", k, type(err).__name__, flush=True)
+                missing.append(k)
+                continue
             choices(k, json.loads(body))
             create(path, body)
             print("index", k, flush=True)
         out[k] = choices(k, json.loads(path.read_bytes()))
+    check(not missing, "incomplete indexes, resume with same command "+str(missing))
     return out
 
 
@@ -140,9 +153,18 @@ def main():
         data = load()
     chosen = {x["sha256"]:x for series in data.values() for x in series if status(x)=="available"}
     if not args.index:
+        missing = []
         for item in chosen.values():
-            pinned_bytes(item, args.cache, args.download)
+            try:
+                pinned_bytes(item, args.cache, args.download)
+            except (OSError, IncompleteRead, EOFError) as err:
+                if not args.download:
+                    raise
+                print("Missing source", item["name"], type(err).__name__, flush=True)
+                missing.append(item["name"])
+                continue
             print("verified", item["name"], flush=True)
+        check(not missing, "incomplete sources, resume with same command "+str(missing))
     print(len(data), "packages,", len(chosen), "individual sources,", sum(x["size"] for x in chosen.values()), "bytes")
 
 
