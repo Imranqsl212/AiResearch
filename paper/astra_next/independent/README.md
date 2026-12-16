@@ -2,6 +2,8 @@
 
 **Human review is pending.** The [holdout](holdout.json) contains 24 new calls per task. The inputs and paired answers were written without consulting model outputs, then checked against [independent rules](properties.py) and the original functions at the [pinned revisions](../upstream/provenance.json). No model calls, candidate executions or upstream test runs were involved.
 
+**Before reusing a rule**, see the [extended label audit](EDGE-RESULTS.md). Every existing label was reproduced. New cases expose limitations involving numeric text and the representation of repeated zeros. Use the [separate calculator](extended.py) on the documented grid and check new inputs against the references.
+
 These are new fixtures for the same ten functions. They measure additional behavior within those tasks. They do not add independent projects or establish repository-wide correctness. Keep inputs, labels, origins and verification files outside all model prompts and working copies used for generation.
 
 ## Reading the data

@@ -2,6 +2,8 @@
 
 Changing one default token works in **15 of 16 directions** across eight projects with a documented option. The failure comes from a recursive call in inflection. Preserving the old recursive argument restores all 16 directions under the behavioral tests. This intervention needs the parameter name. A separate procedure without that list implements 15 directions and declines one. Neither procedure updates the docstring. The [documentation audit](../doc_examples/README.md) found stale claims or examples in eight directions.
 
+A [two-client control](../optin/README.md) checks a different service. Supply the option at the boundary for a client who asks for it. Keep the default for other callers. Test nested calls separately.
+
 [Protocol](PROTOCOL.md) · [Reference results](controls.json) · [Policy calculations](policies.json)
 
 A direction is one project and an order to switch a specified starting implementation to the other behavior. These are constructed controls on the projects that motivated the tool. The two remaining projects compare published releases of Pydantic and Click. Neither generates a proposal. They remain in the all-project denominator.
