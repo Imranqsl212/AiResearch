@@ -32,6 +32,8 @@ python3 -B -S -m paper.astra_next.replay --quick
 
 ## Choose a route
 
+The [final account](retirement/README.md) records **31,398 replies** across 29 complete and two partial schedules, with no unresolved sends. An external request ended data collection after five projects in the [instruction comparison](wording/README.md). On those projects, spelling out the target, requiring replacement and permitting default changes yielded 2/10 repairs for Qwen3 and 3/10 for Granite. The missing projects preclude a full comparison.
+
 The [study schedule](disposition/series.md) separates planned work from measured responses. The [decision experiment](readout/panel.md) compares three profiles on a different question. Each made 960 choices on near-tie code histories. Coder, Granite and Qwen3 chose the lower-risk program 480, 487 and 482 times. A fixed answer scores 480. Qwen3 improved on 97 assignments and lost on 98 when shown explicit input–output pairs in place of the programs.
 
 [Fixing both letter counts](balanced_history/RESULTS.md) gave 320, 321 and 319 agreements out of 640. All 384 copies of selected earlier prompts repeated exactly. A [one-column rule](paired_design/README.md) can make all its switches in the correct direction while missing 16 of the 20 switches it should make.
@@ -57,6 +59,8 @@ Nine documentation calls were visible. [Runtime tracing](call_trace/README.md) r
 ### Does every caller need the change?
 
 A [two-client comparison](optin/README.md) tests the eight Python options with known client labels. Passing a keyword to the new client alone satisfied both clients on all 561 input pairs and kept all 562 selected project tests passing. Changing the global default broke 15 tests. Two deliberately constructed callbacks show how a local setting can be lost.
+
+**Check the caller too.** In a [released Python package](release_calls/README.md), restoring one lookup default passed all 54 direct checks and changed 18/54 calls to a neighboring merge function. The [comparison of 234 source archives](release_defaults/README.md) shows why the pilot editor cannot cover arbitrary changes to defaults.
 
 [Pick two tests](demo/clients.html) to identify a conversion rule. Then change the client. Two [deliberately fitted rules](optin/CONTROL-RESULTS.md) passed all selected tests and all calls for the migrating client while breaking 150 of 561 legacy calls. In [model submissions](extra_checks/READERS.md), an edit can retain the old behavior and still damage an example in the documentation.
 

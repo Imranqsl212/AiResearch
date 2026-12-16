@@ -53,7 +53,7 @@ class RosterFiles(unittest.TestCase):
             coverage_note(rows|{name:dump(dict(header,count=105)).encode()},3)
         note = dict(assigned_rosters=51, sealed_rosters=3, combined=dict(
             assigned=50060, max_output_tokens=5086528, received=4500, no_record=45559, unresolved=1))
-        key = FOLDER+"/three_cards/final.json"
+        key = FOLDER+"/retirement/final.json"
         message = coverage_note(rows|{key:dump(note).encode()},3,final=True)
         self.assertIn("4,500 replies",message)
         note["combined"]["no_record"] += 1

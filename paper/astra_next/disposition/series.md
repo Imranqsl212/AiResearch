@@ -19,18 +19,19 @@ These additional designs were motivated by observations on the earlier studies. 
 
 Each series may start only after its predecessor ledger closes with zero unresolved requests. That includes a documented absence or shortfall without an ambiguous send. The [wording ledger](../wording/usage.py) extends the 37-roster account. Next come the [complete history ledger](../full_rows/usage.py) followed by the [compact edit ledger](../compact/usage.py), [action order ledger](../menu_order/usage.py), [equivalent counts ledger](../dual_tally/usage.py) and [three-record ledger](../three_cards/usage.py). Each one checks its predecessor and all new delivery records, including the interleaved order across the two profiles. The last ledger contains the cumulative totals. Do not sum successive ledgers.
 
-Run the following offline after all studies have settled. To check the designs before then, append `--plans` to each module command.
+## External close before the original deadlines
+
+After collection had reached the fifth project, we received an external request to end experimentation and complete the paper. We [recorded the decision](../retirement/decision.json) at 07:19:40 UTC, after Qwen3 began project five and before Granite began that project. We had inspected progress counts only. We retained the active pair of project blocks and denied collection of the next block before its first dispatch. We did not change a delivery record, a frozen plan or a deadline. The earlier close is an explicit deviation from the schedule above.
+
+**31,398 replies, 18,662 assignments without dispatch, zero unresolved requests.** The [37-roster account](../identity/final.json) closed with 31,078 replies and 7,960 unissued assignments. Both [instruction lists](../wording/final.json) stopped at 160/320. We withdrew the remaining 320 instructions and the five later series (10,382 assignments). The 51 rosters therefore include 29 complete, two partial and 20 unused. Unissued observations are missing. Nobody scored them as invalid replies.
+
+Use the [external-close verification](../retirement/README.md) for this release. The original deadline programs remain available for checking designs with `--plans`. They do not accept an externally shortened window as an elapsed one.
 
 ~~~sh
-python3 -B -S -m paper.astra_next.wording.usage
-python3 -B -S -m paper.astra_next.full_rows.usage
-python3 -B -S -m paper.astra_next.compact.usage
-python3 -B -S -m paper.astra_next.menu_order.usage
-python3 -B -S -m paper.astra_next.dual_tally.usage
-python3 -B -S -m paper.astra_next.three_cards.usage
+python3 -B -S -m paper.astra_next.retirement.close
+python3 -B -S -m paper.astra_next.retirement.score
+python3 -B -S -m paper.astra_next.wording_audit.audit --sealed
 ~~~
-
-For initial production, add `--write` once per series after closure, then finish that series' grading and replay before settlement of the next one. Each ledger with a partial schedule distinguishes missing assignments from rejected responses. Only completed C35 schedules receive complete cube estimates. For instructions, literal edits, action order, equivalent counts and three records, a partial schedule permits endpoint bounds.
 
 ## First 37 rosters
 

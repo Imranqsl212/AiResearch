@@ -201,13 +201,13 @@ def coverage_note(files, n_closed, final=False):
             f"{closed['extra']}/{planned['extra']} additional).")
     if not final:
         return note+" A missing journal by itself does not establish zero dispatches."
-    ledger = json.loads(files[FOLDER+"/three_cards/final.json"])
+    ledger = json.loads(files[FOLDER+"/retirement/final.json"])
     c = ledger["combined"]
     check((ledger["assigned_rosters"],ledger["sealed_rosters"])==(total,n_closed) and
           (c["assigned"],c["max_output_tokens"])==(assignments,budget) and
           c["assigned"]==c["received"]+c["no_record"]+c["unresolved"],
           "terminal roster accounting")
-    return (note+f" The [final ledger](paper/astra_next/three_cards/final.json) records "
+    return (note+f" The [final ledger](paper/astra_next/retirement/final.json) records "
             f"{c['received']:,} replies, {c['no_record']:,} assignments without dispatch records "
             f"and {c['unresolved']:,} unresolved sends.")
 
@@ -265,7 +265,8 @@ def study(label,preview):
     from ..compact.usage import PATHS as COMPACT_PATHS
     from ..menu_order.usage import PATHS as MENU_PATHS
     from ..dual_tally.usage import PATHS as DUAL_PATHS
-    from ..three_cards.usage import PATHS as SIX_PATHS, gate
+    from ..three_cards.usage import PATHS as SIX_PATHS
+    from ..retirement.close import gate
     check(all(FOLDER+'/'+p in included for p in SIX_PATHS),'missing three-card roster')
     check(all(FOLDER+'/'+p in included for p in DUAL_PATHS),'missing equivalent counts roster')
     check(all(FOLDER+'/'+p in included for p in MENU_PATHS),'missing action order roster')

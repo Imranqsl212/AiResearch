@@ -248,13 +248,16 @@ def plans(verbose=False):
     child('transposition_audit/verify.py',script=True,verbose=verbose)
     child('query_audit/verify.py',script=True,verbose=verbose)
     child('planning_audit/verify.py','--check',script=True,verbose=verbose)
+    child('power_limits.geometry',verbose=verbose)
+    child('power_limits.sharp',verbose=verbose)
     child('power_limits.report',verbose=verbose)
     child('registration.known',verbose=verbose)
     child('release_calls/selfcheck.py',script=True,verbose=verbose)
     check(child('order_audit.audit',verbose=verbose)==(ROOT/'order_audit/certificate.tsv').read_text(),
           'realized position rules')
     child('order_check/verify_slots.py',script=True,verbose=verbose)
-    for folder,report in [('floor_check','records.json'),('worst_check','certificate.json')]:
+    for folder,report in [('floor_check','records.json'),('worst_check','certificate.json'),
+                          ('triple','certificate.json'),('owner_limit','certificate.json')]:
         actual = child(folder+'/verify.py',script=True,verbose=verbose)
         check(json.loads(actual)==json.loads((ROOT/folder/report).read_bytes()),'power audit '+folder)
     child('recount_panel/recount.py','--plans-only',script=True,verbose=verbose)
@@ -318,7 +321,7 @@ def power(verbose=False):
 
 
 def results(verbose=False):
-    from .three_cards.usage import gate
+    from .retirement.close import gate
     states, _ = gate()
     print('Audited conditional studies',states,flush=True)
     calibration(verbose)
@@ -326,6 +329,7 @@ def results(verbose=False):
     if states["reissue"] == "complete":
         reissued(verbose)
     print('Program outcomes and auxiliary measurements',flush=True)
+    child('release_defaults/report.py',script=True,verbose=verbose)
     child('release_calls.score',verbose=verbose)
     child('release_calls.caller',verbose=verbose)
     child('default_audit/verify.py',script=True,verbose=verbose)
@@ -442,7 +446,7 @@ def results(verbose=False):
         child('identity.reconcile','--sealed',verbose=verbose)
         child('identity.price','--sealed',verbose=verbose)
     if states['wording'] != 'absent':
-        child('wording.score',verbose=verbose)
+        child('retirement.score',verbose=verbose)
         child('wording_audit.audit','--sealed',verbose=verbose)
     if states['full_rows'] == 'complete':
         child('full_rows.score',verbose=verbose)
