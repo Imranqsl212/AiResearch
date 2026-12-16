@@ -12,7 +12,7 @@ In a ten-project Python pilot, the simulated client explicitly requested a chang
 
 Open the [Pydantic request](explorer/index.html#388878d6900f9457e4e5c1de) locally. The client wants B, which splits an acronym from the word that follows. Both selection calls chose B. The editing call returned A unchanged. Compare the [Click request](explorer/index.html#dd421aa948da41954afc6f21), where a changed function failed both contracts. Keep the original client instruction available to the program applying the change.
 
-**Check the headline.** From the checkout or a complete extracted review copy, use Python 3.11 or later. The [independent reader](table_check/README.md) reconstructs all six rows of Table 6 from 4,320 responses and their saved execution records. No account, network, model or execution of submitted programs is required.
+**Check the headline.** From the checkout or an extracted review copy with the two sealed transfer profiles, use Python 3.11 or later and writable temporary space. The [independent reader](table_check/README.md) reconstructs all six rows of Table 6 from 4,320 responses and their saved execution records. No account, network, model or execution of submitted programs is required.
 
 ~~~sh
 python3 -I -B -S paper/astra_next/table_check/verify.py
@@ -45,6 +45,8 @@ A [separate check on reply length](response_count/README.md) finds the same grou
 ### Does every caller need the change?
 
 A [two-client comparison](optin/README.md) tests the eight Python options with known client labels. Passing a keyword to the new client alone satisfied both clients on all 561 input pairs and kept all 562 selected project tests passing. Changing the global default broke 15 tests. Two deliberately constructed callbacks show how a local setting can be lost.
+
+Two [deliberately fitted rules](optin/CONTROL-RESULTS.md) passed all selected tests and all calls for the migrating client while breaking 150 of 561 legacy calls. In [model submissions](extra_checks/READERS.md), an edit can retain the old behavior and still damage an example in the documentation.
 
 ### Can these editors ever repair a file?
 

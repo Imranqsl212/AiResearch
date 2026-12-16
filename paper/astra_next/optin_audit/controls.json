@@ -1,0 +1,434 @@
+{
+  "U06_grid_differences": [
+    [
+      [
+        "010"
+      ],
+      {}
+    ],
+    [
+      [
+        "011"
+      ],
+      {}
+    ],
+    [
+      [
+        "0100"
+      ],
+      {}
+    ],
+    [
+      [
+        "0101"
+      ],
+      {}
+    ],
+    [
+      [
+        "0110"
+      ],
+      {}
+    ],
+    [
+      [
+        "0111"
+      ],
+      {}
+    ],
+    [
+      [
+        "1110"
+      ],
+      {}
+    ]
+  ],
+  "archive_sha256": "dd140e8c4089c035cefdc493bb78fe767a73c714be6282046a02bd4be468d534",
+  "distinct": {
+    "control_receipts": 708,
+    "decimal_calls": 180,
+    "exposed": 54,
+    "grid_calls": 8408,
+    "ordinary_calls": 630,
+    "project_tests": 571,
+    "reference_batches": 128,
+    "trees": 9
+  },
+  "historical": {
+    "global": {
+      "legacy_errors": 150,
+      "migrating_errors": 0,
+      "project_failures": 15
+    },
+    "keep": {
+      "legacy_errors": 0,
+      "migrating_errors": 150,
+      "project_failures": 0
+    },
+    "optin": {
+      "legacy_errors": 0,
+      "migrating_errors": 0,
+      "project_failures": 0
+    }
+  },
+  "policies": {
+    "A": {
+      "grid": {
+        "calls": 6701,
+        "conflicts": 2050,
+        "explicit": 144,
+        "legacy_errors": 1851,
+        "migrating_errors": 199
+      },
+      "ordinary": {
+        "calls": 561,
+        "conflicts": 150,
+        "explicit": 298,
+        "legacy_errors": 150,
+        "migrating_errors": 0
+      },
+      "project": {
+        "exposed": 45,
+        "global_failures": 15,
+        "passed": 562
+      }
+    },
+    "B": {
+      "grid": {
+        "calls": 6701,
+        "conflicts": 2050,
+        "explicit": 144,
+        "legacy_errors": 1846,
+        "migrating_errors": 204
+      },
+      "ordinary": {
+        "calls": 561,
+        "conflicts": 150,
+        "explicit": 298,
+        "legacy_errors": 150,
+        "migrating_errors": 0
+      },
+      "project": {
+        "exposed": 45,
+        "global_failures": 15,
+        "passed": 562
+      }
+    }
+  },
+  "projects": {
+    "U03": {
+      "grid": {
+        "calls": 154,
+        "conflicts": 123,
+        "explicit": 0,
+        "legacy_errors": 121,
+        "migrating_errors": 2
+      },
+      "ordinary": {
+        "calls": 69,
+        "conflicts": 26,
+        "explicit": 36,
+        "legacy_errors": 26,
+        "migrating_errors": 0
+      },
+      "project": {
+        "exposed": 6,
+        "global_failures": 5,
+        "passed": 455
+      }
+    },
+    "U04": {
+      "grid": {
+        "calls": 1089,
+        "conflicts": 74,
+        "explicit": 0,
+        "legacy_errors": 59,
+        "migrating_errors": 15
+      },
+      "ordinary": {
+        "calls": 73,
+        "conflicts": 16,
+        "explicit": 36,
+        "legacy_errors": 16,
+        "migrating_errors": 0
+      },
+      "project": {
+        "exposed": 1,
+        "global_failures": 0,
+        "passed": 1
+      }
+    },
+    "U05": {
+      "grid": {
+        "calls": 63,
+        "conflicts": 3,
+        "explicit": 0,
+        "legacy_errors": 3,
+        "migrating_errors": 0
+      },
+      "ordinary": {
+        "calls": 70,
+        "conflicts": 15,
+        "explicit": 37,
+        "legacy_errors": 15,
+        "migrating_errors": 0
+      },
+      "project": {
+        "exposed": 2,
+        "global_failures": 1,
+        "passed": 2
+      }
+    },
+    "U06A": {
+      "grid": {
+        "calls": 1707,
+        "conflicts": 185,
+        "explicit": 144,
+        "legacy_errors": 167,
+        "migrating_errors": 18
+      },
+      "ordinary": {
+        "calls": 69,
+        "conflicts": 17,
+        "explicit": 38,
+        "legacy_errors": 17,
+        "migrating_errors": 0
+      },
+      "project": {
+        "exposed": 9,
+        "global_failures": 4,
+        "passed": 9
+      }
+    },
+    "U06B": {
+      "grid": {
+        "calls": 1707,
+        "conflicts": 185,
+        "explicit": 144,
+        "legacy_errors": 162,
+        "migrating_errors": 23
+      },
+      "ordinary": {
+        "calls": 69,
+        "conflicts": 17,
+        "explicit": 38,
+        "legacy_errors": 17,
+        "migrating_errors": 0
+      },
+      "project": {
+        "exposed": 9,
+        "global_failures": 4,
+        "passed": 9
+      }
+    },
+    "U07": {
+      "grid": {
+        "calls": 779,
+        "conflicts": 136,
+        "explicit": 0,
+        "legacy_errors": 128,
+        "migrating_errors": 8
+      },
+      "ordinary": {
+        "calls": 71,
+        "conflicts": 20,
+        "explicit": 38,
+        "legacy_errors": 20,
+        "migrating_errors": 0
+      },
+      "project": {
+        "exposed": 3,
+        "global_failures": 1,
+        "passed": 3
+      }
+    },
+    "U08": {
+      "grid": {
+        "calls": 765,
+        "conflicts": 45,
+        "explicit": 0,
+        "legacy_errors": 45,
+        "migrating_errors": 0
+      },
+      "ordinary": {
+        "calls": 70,
+        "conflicts": 16,
+        "explicit": 37,
+        "legacy_errors": 16,
+        "migrating_errors": 0
+      },
+      "project": {
+        "exposed": 4,
+        "global_failures": 2,
+        "passed": 5
+      }
+    },
+    "U09": {
+      "grid": {
+        "calls": 780,
+        "conflicts": 146,
+        "explicit": 0,
+        "legacy_errors": 146,
+        "migrating_errors": 0
+      },
+      "ordinary": {
+        "calls": 70,
+        "conflicts": 18,
+        "explicit": 39,
+        "legacy_errors": 18,
+        "migrating_errors": 0
+      },
+      "project": {
+        "exposed": 15,
+        "global_failures": 0,
+        "passed": 82
+      }
+    },
+    "U10": {
+      "grid": {
+        "calls": 1364,
+        "conflicts": 1338,
+        "explicit": 0,
+        "legacy_errors": 1182,
+        "migrating_errors": 156
+      },
+      "ordinary": {
+        "calls": 69,
+        "conflicts": 22,
+        "explicit": 37,
+        "legacy_errors": 22,
+        "migrating_errors": 0
+      },
+      "project": {
+        "exposed": 5,
+        "global_failures": 2,
+        "passed": 5
+      }
+    }
+  },
+  "two_digit": {
+    "A_only_old": [
+      30,
+      60,
+      66,
+      90
+    ],
+    "B_only_old": [
+      13,
+      14,
+      15,
+      16,
+      17,
+      19,
+      21,
+      23,
+      25,
+      26,
+      27,
+      28,
+      29,
+      31,
+      32,
+      34,
+      35,
+      37,
+      38,
+      39,
+      41,
+      43,
+      45,
+      46,
+      47,
+      49,
+      51,
+      52,
+      53,
+      56,
+      57,
+      58,
+      59,
+      61,
+      62,
+      63,
+      64,
+      65,
+      67,
+      68,
+      69,
+      71,
+      73,
+      74,
+      75,
+      76,
+      79,
+      81,
+      82,
+      83,
+      85,
+      86,
+      87,
+      89,
+      91,
+      92,
+      93,
+      94,
+      95,
+      97,
+      98
+    ],
+    "both_new": [
+      10,
+      11,
+      20,
+      22,
+      33,
+      40,
+      44,
+      50,
+      55,
+      70,
+      77,
+      80,
+      88,
+      99
+    ],
+    "both_old": [
+      12,
+      18,
+      24,
+      36,
+      42,
+      48,
+      54,
+      72,
+      78,
+      84,
+      96
+    ],
+    "different": 65,
+    "different_outside": 65,
+    "examples_A_B": {
+      "13": [
+        19,
+        13
+      ],
+      "60": [
+        60,
+        96
+      ]
+    },
+    "outside": 86,
+    "overlap": {
+      "grid": [
+        10,
+        11
+      ],
+      "ordinary": [
+        20
+      ],
+      "project": [
+        42
+      ]
+    }
+  }
+}

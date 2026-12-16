@@ -6,6 +6,8 @@ A legacy caller and a migrating caller both give Jinja's `do_int` the string `"2
 
 [Design before joint execution](DESIGN.md) · [Option binding](bind.py) · [Per-package results](results.json) · [Execution records](executions.json.gz) · [Independent check](../optin_audit/README.md) · [Test examples](witnesses.md)
 
+A [negative control](CONTROL-RESULTS.md) fits all 562 tests and all 561 migrating calls using argument properties alone. It still fails the legacy client on 150 calls. The controls deliberately exploit gaps between the two finite input sets.
+
 ## The same call for two clients
 
 | Policy | Errors for legacy / 561 | Errors for new / 561 | Lost tests / 562 | Projects passing everything / 8 |

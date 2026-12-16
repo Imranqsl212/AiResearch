@@ -2,7 +2,7 @@
 
 One deterministic function of the *same typed arguments*, with no client signal or other context, cannot return two unequal required values. The impossibility is conditional on both clients requiring those results **at that call**. A regression under one global default edit alone does not establish that all edits fail. Client routing, separate entry points, version selection or passing an option explicitly changes the information available.
 
-Across 562 selected items, 45 reached the target and 15 failed only under the alternate reference. **Six** assert the return directly on the ordinary task call (U03 ×5 and U07). **One** more checks its displayed result in an original doctest (U10). **Three** more use the same ordinary call through Jinja. The other five need the alternate behavior to extend to a different argument shape or domain. No failing call exactly matches a ordinary task fixture in the combined check.
+Across 562 selected items, 45 reached the target and 15 failed only under the alternate reference. **Six** assert the return directly on the ordinary task call (U03 ×5 and U07). **One** more checks its displayed result in an original doctest (U10). **Three** more use the same ordinary call through Jinja. The other five need the alternate behavior to extend to a different argument shape or domain. No failing call exactly matches an ordinary task fixture in the combined check.
 
 ## Call ledger
 

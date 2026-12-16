@@ -1,5 +1,7 @@
 # Offline opt-in audit
 
+For the constructed controls, see [feature collisions](FEATURES.md) and the [separate check of every control receipt](../optin/CONTROL-RESULTS.md#check-the-result).
+
 From the repository root, run either command with Python 3.11. The second also
 requires `paper/astra_next/optin/executions.json.gz`.
 
