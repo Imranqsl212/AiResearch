@@ -2894,6 +2894,35 @@
     "status": "checked against local records",
     "unit": "questions"
   },
+  "prior_returns": {
+    "claim": "The global default edit changed 127/191 formerly returning calls, including 13 that raised a new exception.",
+    "command": "python3 -B -S -m paper.astra_next.default_audit.verify",
+    "denominator": 191,
+    "display": [],
+    "evidence": [
+      {
+        "key": "/global",
+        "output": "paper/astra_next/default_audit/totals.json",
+        "sha256": "d005b8718d23c7bf2c69d8d9a544e083343e84315fb248dc01228169cd87149c"
+      },
+      {
+        "key": "/local",
+        "output": "paper/astra_next/default_audit/totals.json",
+        "sha256": "e870b1c295f97639abcbc4714c2c9497cbdb7595615e7c8096a3921e5f3d835a"
+      },
+      {
+        "key": "/target",
+        "output": "paper/astra_next/default_audit/totals.json",
+        "sha256": "d005b8718d23c7bf2c69d8d9a544e083343e84315fb248dc01228169cd87149c"
+      }
+    ],
+    "id": "prior_returns",
+    "kind": "measurement",
+    "sample": "Omitted settings on the same releases and inputs",
+    "scope": "Deliberate contrasts in 12 of 18 inputs per task. Legacy means a client requiring the original return. The local intervention assumes a separate unchanged client.",
+    "status": "checked against local records",
+    "unit": "legacy calls that returned a value"
+  },
   "priors_g": {
     "claim": "Granite made all four optimal choices in 0 of 120 contexts. In 10 of 240 one-parameter contrasts both choices were optimal. Renaming the modes preserved the physical choice in 146 of 240 comparisons.",
     "command": "python3 -B -S -m paper.astra_next.priors.replay",
@@ -3155,6 +3184,69 @@
     "status": "checked against local records",
     "unit": "distinct files"
   },
+  "release_oracle": {
+    "claim": "The 648 predictions fixed before execution matched all 648 observations.",
+    "command": "python3 -B -S -m paper.astra_next.release_calls.score",
+    "denominator": 648,
+    "display": [],
+    "evidence": [
+      {
+        "key": "/all_references",
+        "output": "paper/astra_next/release_calls/comparison.json",
+        "sha256": "c86a2932e1c79343a3c16fb218b9944791aaeedd3e30c87d1c7f505c0e588f7c"
+      },
+      {
+        "key": "/observed_match",
+        "output": "paper/astra_next/release_calls/comparison.json",
+        "sha256": "a8b09efbcb81f0a76cffdd19669f1be6be4339e1004c9dcdf3876c04eb5476d0"
+      },
+      {
+        "key": "/differences",
+        "output": "paper/astra_next/release_calls/comparison.json",
+        "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+      }
+    ],
+    "id": "release_oracle",
+    "kind": "measurement",
+    "sample": "Six functions in five pairs of releases, 18 inputs per function",
+    "scope": "An AI reader selected expected differences and controls. Expected exception classes are scored. No model was evaluated.",
+    "status": "checked against local records",
+    "unit": "calls across two versions and three keyword settings"
+  },
+  "release_proposals": {
+    "claim": "Changing a named default or passing it for one client passed 12/12 direct migrations each. The pilot tool offered 19 changes in three directions and passed 0/12.",
+    "command": "python3 -B -S -m paper.astra_next.release_calls.score",
+    "denominator": 12,
+    "display": [],
+    "evidence": [
+      {
+        "key": "/summary",
+        "output": "paper/astra_next/release_calls/comparison.json",
+        "sha256": "ad6be6f82fe3670eea5581b7d050bd31c86de72370d27ccf1f17d64df952eafb"
+      },
+      {
+        "key": "/tool",
+        "output": "paper/astra_next/default_audit/totals.json",
+        "sha256": "1d7b4d36b96cbf758994a3071b3352396bd4d766fc447eee0a1f9dcdca4c358c"
+      },
+      {
+        "key": "/local",
+        "output": "paper/astra_next/default_audit/totals.json",
+        "sha256": "e870b1c295f97639abcbc4714c2c9497cbdb7595615e7c8096a3921e5f3d835a"
+      },
+      {
+        "key": "/global",
+        "output": "paper/astra_next/default_audit/totals.json",
+        "sha256": "d005b8718d23c7bf2c69d8d9a544e083343e84315fb248dc01228169cd87149c"
+      }
+    ],
+    "id": "release_proposals",
+    "kind": "measurement",
+    "sample": "Two directions per function, one public API edited at a time",
+    "scope": "Five selected release pairs. The first two procedures know the requested option and value. No candidate counts as an unsuccessful direction.",
+    "status": "checked against local records",
+    "unit": "directions"
+  },
   "repairs_g": {
     "claim": "Granite One plus a default-changing tool preserves 39 and repairs 6. At that preservation the Edit reply limit is 1 repairs. Direct Edit scores 34 and 0. The client letter plus the tool scores 40 and 30.",
     "command": "python3 -B -S -m paper.astra_next.mailbox_control.study",
@@ -3365,6 +3457,30 @@
     "scope": "Fitted groups in a fixed pilot. Masked contributes 80 automatic matches. Different token counts need not encode a meaningful distinction.",
     "status": "checked against local records",
     "unit": "profile, view and context groups"
+  },
+  "reversed_keyword": {
+    "claim": "Restoring the lookup default alone altered 18/54 merge calls on 0.107.0, including 9/18 explicit False calls.",
+    "command": "python3 -B -S -m paper.astra_next.release_calls.score",
+    "denominator": 54,
+    "display": [],
+    "evidence": [
+      {
+        "key": "/other_callers",
+        "output": "paper/astra_next/release_calls/comparison.json",
+        "sha256": "f0f7ff6aa4f5adadca21691eab42de9c70ceb6efa3f20dcd118888a42a8d3400"
+      },
+      {
+        "key": "/examples",
+        "output": "paper/astra_next/release_calls/comparison.json",
+        "sha256": "ec741ad48907d54749be0b6f80cf1a8bc6d6ff07a598db7c86f9db76e873688b"
+      }
+    ],
+    "id": "reversed_keyword",
+    "kind": "measurement",
+    "sample": "The other function in dycw-utilities",
+    "scope": "These are calls to the unedited neighbor. An explicit keyword on the public merge did not reach its internal lookup.",
+    "status": "checked against local records",
+    "unit": "merge calls"
   },
   "salvage": {
     "claim": "Restoring imports recovers 29/29 default calls but loses 16/34 explicit options and one project test.",
@@ -3840,6 +3956,35 @@
     "scope": "A letter selects a fixed printout or refusal. Eight other requests require refusal. This separate pilot does not measure protection in a deployed service.",
     "status": "checked against local records",
     "unit": "matched choices"
+  },
+  "transfer_sites": {
+    "claim": "All 12 variants with insensitive internal lookup passed. The reverse migration needed three changed sites and the forward migration two.",
+    "command": "python3 -B -S -m paper.astra_next.release_calls.caller",
+    "denominator": 24,
+    "display": [],
+    "evidence": [
+      {
+        "key": "/table",
+        "output": "paper/astra_next/release_calls/caller.json",
+        "sha256": "292bdb1d6e913d4108c68bea94a78904ea0f45a88f26b26d54694f0d04c01cf4"
+      },
+      {
+        "key": "/totals",
+        "output": "paper/astra_next/release_calls/caller.json",
+        "sha256": "cdb072247de91d518c853b0fb828bc782c7c3c307df99de4afefec1c39965290"
+      },
+      {
+        "key": "/changes",
+        "output": "paper/astra_next/release_calls/caller.json",
+        "sha256": "3a86448e7012b00cfc7564444a342c57a7027dcc98e5b6a4a08983ba3c14e9f3"
+      }
+    ],
+    "id": "transfer_sites",
+    "kind": "measurement",
+    "sample": "Two host releases and 12 combinations per host",
+    "scope": "Post hoc. Counts concern only these two public defaults and the keyword argument at their one shared call site.",
+    "status": "checked against local records",
+    "unit": "programs"
   },
   "two_way": {
     "claim": "For Luna low on the unrelated history, 22 switches favored the producer and 16 opposed it.",

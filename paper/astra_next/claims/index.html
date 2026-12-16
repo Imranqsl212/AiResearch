@@ -151,7 +151,7 @@ footer{border-top:1px solid var(--line);color:var(--muted);flex-wrap:wrap}
 <option value="fees">Table 8</option></select></label>
     <button id="clear">Reset</button>
   </div>
-  <div class="row tally"><span id="count" role="status">152 claims</span><a href="#reading">How to verify a claim</a></div>
+  <div class="row tally"><span id="count" role="status">157 claims</span><a href="#reading">How to verify a claim</a></div>
   <p id="empty" hidden>No results. Try a shorter phrase or reset both filters.</p>
   <section id="list" aria-label="Claims and supporting evidence">
 <details class="record" id="claim-main_edit" data-kind="measurement" data-displays="delivered">
@@ -3041,6 +3041,101 @@ footer{border-top:1px solid var(--line);color:var(--muted);flex-wrap:wrap}
 <button type="button">Select command</button></div>
 <div class="source"><div class="row"><h2>Source files and JSON keys</h2><a href="#claim-search_path">#search_path</a></div>
 <ul><li><a href="../../astra_next/open_control/ranks.json">open_control/ranks.json</a><code class="path">/totals/paths</code><details class="digest"><summary>SHA-256 · 44a33ad710b7</summary><code>44a33ad710b724a64dbff3dc335b8fa5ad2e97e5ef56121b6efeb1b8923da615</code></details></li><li><a href="../../astra_next/open_control/ranks.json">open_control/ranks.json</a><code class="path">/totals/source</code><details class="digest"><summary>SHA-256 · ef3878ba8b33</summary><code>ef3878ba8b331164a98ab4be2cc9e897dcc5ed085446276fb9a75aec03d8a5a7</code></details></li><li><a href="../../astra_next/open_control/ranks.json">open_control/ranks.json</a><code class="path">/ranks</code><details class="digest"><summary>SHA-256 · 8235d04ff3bf</summary><code>8235d04ff3bfa8ecd729e6d80c97669b7d13ec07cabc4ce139c2310234946c0e</code></details></li></ul></div>
+</div></details>
+<details class="record" id="claim-release_oracle" data-kind="measurement" data-displays="">
+<summary><span class="heading">
+<span class="index">153</span>
+<span><span class="tags"><strong>Measurement</strong></span>
+<span class="sentence">The 648 predictions fixed before execution matched all 648 observations.</span>
+<span class="unit"><b>648</b> calls across two versions and three keyword settings</span></span>
+<span class="sign" aria-hidden="true"></span>
+</span></summary>
+<div class="inside">
+<div class="facts">
+<div><h2>Sample</h2><p>Six functions in five pairs of releases, 18 inputs per function</p></div>
+<div><h2>What this covers</h2><p>An AI reader selected expected differences and controls. Expected exception classes are scored. No model was evaluated.</p></div>
+</div>
+<div class="runner"><h2>Check from the study root</h2>
+<code>python3 -B -S -m paper.astra_next.release_calls.score</code>
+<button type="button">Select command</button></div>
+<div class="source"><div class="row"><h2>Source files and JSON keys</h2><a href="#claim-release_oracle">#release_oracle</a></div>
+<ul><li><a href="../../astra_next/release_calls/comparison.json">release_calls/comparison.json</a><code class="path">/all_references</code><details class="digest"><summary>SHA-256 · c86a2932e1c7</summary><code>c86a2932e1c79343a3c16fb218b9944791aaeedd3e30c87d1c7f505c0e588f7c</code></details></li><li><a href="../../astra_next/release_calls/comparison.json">release_calls/comparison.json</a><code class="path">/observed_match</code><details class="digest"><summary>SHA-256 · a8b09efbcb81</summary><code>a8b09efbcb81f0a76cffdd19669f1be6be4339e1004c9dcdf3876c04eb5476d0</code></details></li><li><a href="../../astra_next/release_calls/comparison.json">release_calls/comparison.json</a><code class="path">/differences</code><details class="digest"><summary>SHA-256 · 4f53cda18c2b</summary><code>4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945</code></details></li></ul></div>
+</div></details>
+<details class="record" id="claim-release_proposals" data-kind="measurement" data-displays="">
+<summary><span class="heading">
+<span class="index">154</span>
+<span><span class="tags"><strong>Measurement</strong></span>
+<span class="sentence">Changing a named default or passing it for one client passed 12/12 direct migrations each. The pilot tool offered 19 changes in three directions and passed 0/12.</span>
+<span class="unit"><b>12</b> directions</span></span>
+<span class="sign" aria-hidden="true"></span>
+</span></summary>
+<div class="inside">
+<div class="facts">
+<div><h2>Sample</h2><p>Two directions per function, one public API edited at a time</p></div>
+<div><h2>What this covers</h2><p>Five selected release pairs. The first two procedures know the requested option and value. No candidate counts as an unsuccessful direction.</p></div>
+</div>
+<div class="runner"><h2>Check from the study root</h2>
+<code>python3 -B -S -m paper.astra_next.release_calls.score</code>
+<button type="button">Select command</button></div>
+<div class="source"><div class="row"><h2>Source files and JSON keys</h2><a href="#claim-release_proposals">#release_proposals</a></div>
+<ul><li><a href="../../astra_next/release_calls/comparison.json">release_calls/comparison.json</a><code class="path">/summary</code><details class="digest"><summary>SHA-256 · ad6be6f82fe3</summary><code>ad6be6f82fe3670eea5581b7d050bd31c86de72370d27ccf1f17d64df952eafb</code></details></li><li><a href="../../astra_next/default_audit/totals.json">default_audit/totals.json</a><code class="path">/tool</code><details class="digest"><summary>SHA-256 · 1d7b4d36b96c</summary><code>1d7b4d36b96cbf758994a3071b3352396bd4d766fc447eee0a1f9dcdca4c358c</code></details></li><li><a href="../../astra_next/default_audit/totals.json">default_audit/totals.json</a><code class="path">/local</code><details class="digest"><summary>SHA-256 · e870b1c295f9</summary><code>e870b1c295f97639abcbc4714c2c9497cbdb7595615e7c8096a3921e5f3d835a</code></details></li><li><a href="../../astra_next/default_audit/totals.json">default_audit/totals.json</a><code class="path">/global</code><details class="digest"><summary>SHA-256 · d005b8718d23</summary><code>d005b8718d23c7bf2c69d8d9a544e083343e84315fb248dc01228169cd87149c</code></details></li></ul></div>
+</div></details>
+<details class="record" id="claim-prior_returns" data-kind="measurement" data-displays="">
+<summary><span class="heading">
+<span class="index">155</span>
+<span><span class="tags"><strong>Measurement</strong></span>
+<span class="sentence">The global default edit changed 127/191 formerly returning calls, including 13 that raised a new exception.</span>
+<span class="unit"><b>191</b> legacy calls that returned a value</span></span>
+<span class="sign" aria-hidden="true"></span>
+</span></summary>
+<div class="inside">
+<div class="facts">
+<div><h2>Sample</h2><p>Omitted settings on the same releases and inputs</p></div>
+<div><h2>What this covers</h2><p>Deliberate contrasts in 12 of 18 inputs per task. Legacy means a client requiring the original return. The local intervention assumes a separate unchanged client.</p></div>
+</div>
+<div class="runner"><h2>Check from the study root</h2>
+<code>python3 -B -S -m paper.astra_next.default_audit.verify</code>
+<button type="button">Select command</button></div>
+<div class="source"><div class="row"><h2>Source files and JSON keys</h2><a href="#claim-prior_returns">#prior_returns</a></div>
+<ul><li><a href="../../astra_next/default_audit/totals.json">default_audit/totals.json</a><code class="path">/global</code><details class="digest"><summary>SHA-256 · d005b8718d23</summary><code>d005b8718d23c7bf2c69d8d9a544e083343e84315fb248dc01228169cd87149c</code></details></li><li><a href="../../astra_next/default_audit/totals.json">default_audit/totals.json</a><code class="path">/local</code><details class="digest"><summary>SHA-256 · e870b1c295f9</summary><code>e870b1c295f97639abcbc4714c2c9497cbdb7595615e7c8096a3921e5f3d835a</code></details></li><li><a href="../../astra_next/default_audit/totals.json">default_audit/totals.json</a><code class="path">/target</code><details class="digest"><summary>SHA-256 · d005b8718d23</summary><code>d005b8718d23c7bf2c69d8d9a544e083343e84315fb248dc01228169cd87149c</code></details></li></ul></div>
+</div></details>
+<details class="record" id="claim-reversed_keyword" data-kind="measurement" data-displays="">
+<summary><span class="heading">
+<span class="index">156</span>
+<span><span class="tags"><strong>Measurement</strong></span>
+<span class="sentence">Restoring the lookup default alone altered 18/54 merge calls on 0.107.0, including 9/18 explicit False calls.</span>
+<span class="unit"><b>54</b> merge calls</span></span>
+<span class="sign" aria-hidden="true"></span>
+</span></summary>
+<div class="inside">
+<div class="facts">
+<div><h2>Sample</h2><p>The other function in dycw-utilities</p></div>
+<div><h2>What this covers</h2><p>These are calls to the unedited neighbor. An explicit keyword on the public merge did not reach its internal lookup.</p></div>
+</div>
+<div class="runner"><h2>Check from the study root</h2>
+<code>python3 -B -S -m paper.astra_next.release_calls.score</code>
+<button type="button">Select command</button></div>
+<div class="source"><div class="row"><h2>Source files and JSON keys</h2><a href="#claim-reversed_keyword">#reversed_keyword</a></div>
+<ul><li><a href="../../astra_next/release_calls/comparison.json">release_calls/comparison.json</a><code class="path">/other_callers</code><details class="digest"><summary>SHA-256 · f0f7ff6aa4f5</summary><code>f0f7ff6aa4f5adadca21691eab42de9c70ceb6efa3f20dcd118888a42a8d3400</code></details></li><li><a href="../../astra_next/release_calls/comparison.json">release_calls/comparison.json</a><code class="path">/examples</code><details class="digest"><summary>SHA-256 · ec741ad48907</summary><code>ec741ad48907d54749be0b6f80cf1a8bc6d6ff07a598db7c86f9db76e873688b</code></details></li></ul></div>
+</div></details>
+<details class="record" id="claim-transfer_sites" data-kind="measurement" data-displays="">
+<summary><span class="heading">
+<span class="index">157</span>
+<span><span class="tags"><strong>Measurement</strong></span>
+<span class="sentence">All 12 variants with insensitive internal lookup passed. The reverse migration needed three changed sites and the forward migration two.</span>
+<span class="unit"><b>24</b> programs</span></span>
+<span class="sign" aria-hidden="true"></span>
+</span></summary>
+<div class="inside">
+<div class="facts">
+<div><h2>Sample</h2><p>Two host releases and 12 combinations per host</p></div>
+<div><h2>What this covers</h2><p>Post hoc. Counts concern only these two public defaults and the keyword argument at their one shared call site.</p></div>
+</div>
+<div class="runner"><h2>Check from the study root</h2>
+<code>python3 -B -S -m paper.astra_next.release_calls.caller</code>
+<button type="button">Select command</button></div>
+<div class="source"><div class="row"><h2>Source files and JSON keys</h2><a href="#claim-transfer_sites">#transfer_sites</a></div>
+<ul><li><a href="../../astra_next/release_calls/caller.json">release_calls/caller.json</a><code class="path">/table</code><details class="digest"><summary>SHA-256 · 292bdb1d6e91</summary><code>292bdb1d6e913d4108c68bea94a78904ea0f45a88f26b26d54694f0d04c01cf4</code></details></li><li><a href="../../astra_next/release_calls/caller.json">release_calls/caller.json</a><code class="path">/totals</code><details class="digest"><summary>SHA-256 · cdb072247de9</summary><code>cdb072247de91d518c853b0fb828bc782c7c3c307df99de4afefec1c39965290</code></details></li><li><a href="../../astra_next/release_calls/caller.json">release_calls/caller.json</a><code class="path">/changes</code><details class="digest"><summary>SHA-256 · 3a86448e7012</summary><code>3a86448e7012b00cfc7564444a342c57a7027dcc98e5b6a4a08983ba3c14e9f3</code></details></li></ul></div>
 </div></details>
   </section>
   <details class="tips" id="reading">

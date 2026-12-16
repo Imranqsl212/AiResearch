@@ -37,28 +37,28 @@
           [
             "screen",
             47,
-            82,
+            84,
             "Software changes",
             "Code, interfaces and execution checks"
           ],
           [
             "query-design",
-            83,
-            95,
+            85,
+            97,
             "Clarification",
             "Question costs and delivered changes"
           ],
           [
             "authority",
-            96,
-            113,
+            98,
+            115,
             "Additional diagnostics",
             "Roles, forecasts and JavaScript adapters"
           ],
           [
             "independent-owners",
-            114,
-            118,
+            116,
+            120,
             "Reproduction",
             "Power, replay and testing a new model"
           ]
@@ -8807,6 +8807,269 @@
     "page": 75
   },
   {
+    "id": "released-defaults",
+    "group": "engineering",
+    "label": "Software changes",
+    "title": "What if the default really changed?",
+    "lead": "Six functions changed across five pairs of released versions. A client switch can work while many old calls change.",
+    "blocks": [
+      {
+        "kind": "paragraph",
+        "text": "An AI scout searched published changes without viewing the editor or its results. A second context read the source and tests before execution. It chose 12 predicted differences and six controls per function. All 648 outcomes matched the predictions. These include expected exceptions. This sample cannot estimate how often defaults matter."
+      },
+      {
+        "kind": "table",
+        "title": "The same 18 inputs per function ran on both versions with three settings",
+        "data": [
+          [
+            "Package",
+            "Function",
+            "From",
+            "To",
+            "Default change"
+          ],
+          [
+            "jsons",
+            "Date serializer",
+            "1.4.2",
+            "1.5.0",
+            "Keep fractions"
+          ],
+          [
+            "dycw-utilities",
+            "String lookup",
+            "0.106.4",
+            "0.107.0",
+            "Ignore case"
+          ],
+          [
+            "dycw-utilities",
+            "Mapping merge",
+            "0.106.4",
+            "0.107.0",
+            "Ignore case"
+          ],
+          [
+            "RapidFuzz",
+            "QRatio",
+            "2.15.1",
+            "3.0.0",
+            "No preprocessing"
+          ],
+          [
+            "ftfy",
+            "fix_text",
+            "3.4.0",
+            "4.0.0",
+            "NFKC to NFC"
+          ],
+          [
+            "PyYAML",
+            "dump_all",
+            "3.13",
+            "5.1",
+            "Auto to block"
+          ]
+        ],
+        "left": 5,
+        "groups": [],
+        "compact": false
+      },
+      {
+        "kind": "paragraph",
+        "text": "Both directions matter. Without an option the migrating client wants the other release. With an explicit option the client still expects the installed behavior. Test one edited function at a time. A legacy client wants the original results on every call. Of the 216 legacy omissions, 191 returned values. The others raised."
+      },
+      {
+        "kind": "table",
+        "title": "Switches passing both tests, target matches, explicit matches and changed legacy returns",
+        "data": [
+          [
+            "Procedure",
+            "Pass",
+            "Omitted",
+            "Explicit",
+            "Changed"
+          ],
+          [
+            "Keep",
+            "0/12",
+            "72/216",
+            "432/432",
+            "0/191"
+          ],
+          [
+            "Other release",
+            "12/12",
+            "216/216",
+            "432/432",
+            "127/191"
+          ],
+          [
+            "Edit default",
+            "12/12",
+            "216/216",
+            "432/432",
+            "127/191"
+          ],
+          [
+            "Client option",
+            "12/12",
+            "216/216",
+            "432/432",
+            "0/191"
+          ],
+          [
+            "Best proposal",
+            "0/12",
+            "25/54",
+            "108/108",
+            "15/54"
+          ]
+        ],
+        "left": 1,
+        "groups": [],
+        "compact": false
+      },
+      {
+        "kind": "paragraph",
+        "text": "The tool proposed 19 edits in only three directions. Give it the best on all checks. The final row shows those call counts and requires a proposal to pass a direction. Both named interventions know the option and value. A separate reader reconstructed all 3,618 outcomes on these inputs. Reversing call order reproduced them."
+      },
+      {
+        "kind": "takeaway",
+        "text": "The global edit turned 13 earlier returns into exceptions and changed 114 other returns. Passing an option locally leaves legacy calls unchanged by construction. The comparison assumes that the caller and new setting are known."
+      }
+    ],
+    "sources": [
+      "release_calls/README.md",
+      "release_calls/SOURCES.md",
+      "release_calls/oracle.json",
+      "release_calls/comparison.json",
+      "default_audit/README.md"
+    ],
+    "page": 76
+  },
+  {
+    "id": "release-caller",
+    "group": "engineering",
+    "label": "Software changes",
+    "title": "How did a lookup break a merge?",
+    "lead": "A caller explicitly requested an insensitive merge. Reverting the lookup default silently changed the answer.",
+    "blocks": [
+      {
+        "kind": "paragraph",
+        "text": "Merge {\"A\": 1} with {\"a\": 2} in dycw-utilities 0.107.0. With case_sensitive=False, only the second entry survives. Restore case sensitivity by default in one_str. The merge still requests insensitive behavior, yet both entries survive. All 54 direct lookup checks passed for the migration."
+      },
+      {
+        "kind": "heading",
+        "text": "One missing argument"
+      },
+      {
+        "kind": "paragraph",
+        "text": "The insensitive branch looks for a key to remove. Release 0.106.4 passed False internally. Release 0.107.0 omitted the argument because lookup ignored case by default. The helper inherited the edit. The unedited merge changed on 9/18 omitted and 9/18 explicit False calls. Restoring both defaults still lost the nine explicit calls."
+      },
+      {
+        "kind": "paragraph",
+        "text": "After inspecting these results we varied three sites per release. Vary each public default independently. Inside the helper pass True, pass False or omit the argument. Score each program against its chosen public defaults and both explicit settings. The second block merges one-entry dictionaries on all 144 ordered pairs of 12 strings, including Unicode cases."
+      },
+      {
+        "kind": "table",
+        "title": "Failures out of 542 checks per program, grouped across both releases",
+        "data": [
+          [
+            "Internal lookup",
+            "Merge default",
+            "Programs",
+            "Direct /108",
+            "Pairs /432",
+            "Project /2"
+          ],
+          [
+            "Insensitive",
+            "Either",
+            "12",
+            "0",
+            "0",
+            "0"
+          ],
+          [
+            "Sensitive",
+            "Sensitive",
+            "6",
+            "9",
+            "10",
+            "1"
+          ],
+          [
+            "Sensitive",
+            "Insensitive",
+            "6",
+            "18",
+            "20",
+            "1"
+          ]
+        ],
+        "left": 2,
+        "groups": [],
+        "compact": false
+      },
+      {
+        "kind": "paragraph",
+        "text": "One project example with explicit False detects all 12 failing programs. We extracted the two settings and expected returns from an upstream test. We did not run the rest of that suite. Results match in both call orders across 13,008 calls."
+      },
+      {
+        "kind": "table",
+        "title": "Fewest changed sites passing all checks in this family",
+        "data": [
+          [
+            "Lookup",
+            "Merge",
+            "From 0.106.4",
+            "From 0.107.0"
+          ],
+          [
+            "Strict",
+            "Strict",
+            "0",
+            "3"
+          ],
+          [
+            "Strict",
+            "Ignore case",
+            "1",
+            "2"
+          ],
+          [
+            "Ignore case",
+            "Strict",
+            "1",
+            "1"
+          ],
+          [
+            "Ignore case",
+            "Ignore case",
+            "2",
+            "0"
+          ]
+        ],
+        "left": 2,
+        "groups": [],
+        "compact": false
+      },
+      {
+        "kind": "takeaway",
+        "text": "Changing both defaults suffices in the forward direction. The reverse migration also requires restoring the internal argument. This count concerns only these three sites and tests."
+      }
+    ],
+    "sources": [
+      "release_calls/CALLER.md",
+      "release_calls/caller.json",
+      "release_calls/grid.json.gz",
+      "release_calls/caller.py",
+      "release_calls/SOURCES.md"
+    ],
+    "page": 77
+  },
+  {
     "id": "reply-limit",
     "group": "engineering",
     "label": "Software changes",
@@ -8963,7 +9226,7 @@
       "article/handoff.py",
       "mechanical/README.md"
     ],
-    "page": 76
+    "page": 78
   },
   {
     "id": "reply-costs",
@@ -9100,7 +9363,7 @@
       "mailbox_control/prices.json",
       "mailbox_control/test_prices.py"
     ],
-    "page": 77
+    "page": 79
   },
   {
     "id": "hidden-order",
@@ -9218,7 +9481,7 @@
       "transfer/results.json",
       "mechanical/controls.json"
     ],
-    "page": 78
+    "page": 80
   },
   {
     "id": "file-exceptions",
@@ -9342,7 +9605,7 @@
       "file_audit/verify.py",
       "file_audit/recover.py"
     ],
-    "page": 79
+    "page": 81
   },
   {
     "id": "reply-law",
@@ -9456,7 +9719,7 @@
       "reply_law/law.py",
       "reply_law/test_law.py"
     ],
-    "page": 80
+    "page": 82
   },
   {
     "id": "reply-sizes",
@@ -9598,7 +9861,7 @@
       "response_count/result.json",
       "mailbox_control/results.json"
     ],
-    "page": 81
+    "page": 83
   },
   {
     "id": "client-bit",
@@ -9742,7 +10005,7 @@
       "client_bit/test_loss.py",
       "mailbox_control/prices.json"
     ],
-    "page": 82
+    "page": 84
   },
   {
     "id": "query-design",
@@ -9857,7 +10120,7 @@
       "clarify/delivery.py",
       "clarify/clients.json"
     ],
-    "page": 83
+    "page": 85
   },
   {
     "id": "query-choices",
@@ -10109,7 +10372,7 @@
       "clarify/results.json.gz",
       "ticket_audit/results.json"
     ],
-    "page": 84
+    "page": 86
   },
   {
     "id": "query-paths",
@@ -10375,7 +10638,7 @@
       "ticket_audit/mass.py",
       "ticket_audit/results.json"
     ],
-    "page": 85
+    "page": 87
   },
   {
     "id": "query-delivery",
@@ -10492,7 +10755,7 @@
       "version_space/clarify.json",
       "runs/clarify_t/events.jsonl.gz"
     ],
-    "page": 86
+    "page": 88
   },
   {
     "id": "query-policies",
@@ -10648,7 +10911,7 @@
       "ticket_audit/results.json",
       "ticket_audit/mass.py"
     ],
-    "page": 87
+    "page": 89
   },
   {
     "id": "query-control",
@@ -10786,7 +11049,7 @@
       "query_recount/verify.py",
       "query_recount/README.md"
     ],
-    "page": 88
+    "page": 90
   },
   {
     "id": "query-values",
@@ -10865,7 +11128,7 @@
       "coherence_audit/verify.py",
       "coherence_audit/panel.py"
     ],
-    "page": 89
+    "page": 91
   },
   {
     "id": "query-consistency",
@@ -11031,7 +11294,7 @@
       "menu_order/trigger.json",
       "menu_order/PROTOCOL.md"
     ],
-    "page": 90
+    "page": 92
   },
   {
     "id": "order-matching",
@@ -11109,7 +11372,7 @@
       "shadow_audit/results.json",
       "related/asking.md"
     ],
-    "page": 91
+    "page": 93
   },
   {
     "id": "question-value",
@@ -11280,7 +11543,7 @@
       "shadow_audit/README.md",
       "ticket_audit/results.json"
     ],
-    "page": 92
+    "page": 94
   },
   {
     "id": "question-savings",
@@ -11433,7 +11696,7 @@
       "fee_audit/README.md",
       "shadow_audit/results.json"
     ],
-    "page": 93
+    "page": 95
   },
   {
     "id": "question-threshold",
@@ -11552,7 +11815,7 @@
       "fee_value/threshold.json",
       "fee_value/check_subsets.py"
     ],
-    "page": 94
+    "page": 96
   },
   {
     "id": "question-reuse",
@@ -11742,7 +12005,7 @@
       "card_law/report.py",
       "card_law/readout.json"
     ],
-    "page": 95
+    "page": 97
   },
   {
     "id": "authority",
@@ -11893,7 +12156,7 @@
       "role_paths/README.md",
       "role_audit/verify.py"
     ],
-    "page": 96
+    "page": 98
   },
   {
     "id": "tiles",
@@ -12037,7 +12300,7 @@
       "role_paths/results.json",
       "role_audit/verify.py"
     ],
-    "page": 97
+    "page": 99
   },
   {
     "id": "forecast",
@@ -12161,7 +12424,7 @@
       "dual_audit/verify.py",
       "forecast_value/ORIENTATION.md"
     ],
-    "page": 98
+    "page": 100
   },
   {
     "id": "forecast-bins",
@@ -12318,7 +12581,7 @@
       "clarify/clients.json",
       "forecast_value/orientation.json"
     ],
-    "page": 99
+    "page": 101
   },
   {
     "id": "orientation",
@@ -12461,7 +12724,7 @@
       "dual_audit/verify.py",
       "dual_tally/PROTOCOL.md"
     ],
-    "page": 100
+    "page": 102
   },
   {
     "id": "forecast-cost",
@@ -12641,7 +12904,7 @@
       "price_audit/README.md",
       "price_audit/audit.py"
     ],
-    "page": 101
+    "page": 103
   },
   {
     "id": "prior-factors",
@@ -12745,7 +13008,7 @@
       "decision/README.md",
       "pivot_audit/README.md"
     ],
-    "page": 102
+    "page": 104
   },
   {
     "id": "prior-pairs",
@@ -12981,7 +13244,7 @@
       "recount_aux/priors.py",
       "consistency_aux/results.json"
     ],
-    "page": 103
+    "page": 105
   },
   {
     "id": "prior-loss",
@@ -13192,7 +13455,7 @@
       "pivot_audit/README.md",
       "pivots/PROTOCOL.md"
     ],
-    "page": 104
+    "page": 106
   },
   {
     "id": "hidden-byte",
@@ -13325,7 +13588,7 @@
       "parameter_check/check.py",
       "related/handoff.md"
     ],
-    "page": 105
+    "page": 107
   },
   {
     "id": "js_primary",
@@ -13526,7 +13789,7 @@
       "js_transfer/results_g.json",
       "js_transfer/score.py"
     ],
-    "page": 106
+    "page": 108
   },
   {
     "id": "js_deltas",
@@ -13747,7 +14010,7 @@
       "js_transfer/results_t.json",
       "js_transfer/results_g.json"
     ],
-    "page": 107
+    "page": 109
   },
   {
     "id": "js_limits",
@@ -13946,7 +14209,7 @@
       "js_handoff/score.py",
       "js_bound_check/README.md"
     ],
-    "page": 108
+    "page": 110
   },
   {
     "id": "js_reversals",
@@ -14112,7 +14375,7 @@
       "joint_pairs/counts.json",
       "joint_pairs/verify.py"
     ],
-    "page": 109
+    "page": 111
   },
   {
     "id": "js_shortcut",
@@ -14249,7 +14512,7 @@
       "js_handoff/dispatch.py",
       "js_handoff/results.json"
     ],
-    "page": 110
+    "page": 112
   },
   {
     "id": "js_ninth",
@@ -14443,7 +14706,7 @@
       "js_evidence/README.md",
       "ninth_check/verify.py"
     ],
-    "page": 111
+    "page": 113
   },
   {
     "id": "js_import",
@@ -14585,7 +14848,7 @@
       "js_import/results.json",
       "js_import/study.py"
     ],
-    "page": 112
+    "page": 114
   },
   {
     "id": "js_service",
@@ -14768,7 +15031,7 @@
       "visible_check/verify.py",
       "deploy/rules.py"
     ],
-    "page": 113
+    "page": 115
   },
   {
     "id": "independent-owners",
@@ -14877,7 +15140,7 @@
       "power_limits/controls.py",
       "power_limits/bounds.json"
     ],
-    "page": 114
+    "page": 116
   },
   {
     "id": "uniform-power",
@@ -14955,7 +15218,7 @@
       "worst_check/README.md",
       "worst_check/certificate.json"
     ],
-    "page": 115
+    "page": 117
   },
   {
     "id": "table-replay",
@@ -15059,7 +15322,7 @@
       "claims/README.md",
       "replay.py"
     ],
-    "page": 116
+    "page": 118
   },
   {
     "id": "verification-cost",
@@ -15138,7 +15401,7 @@
       "lab_js/verify.py",
       "lab_js/bounds.py"
     ],
-    "page": 117
+    "page": 119
   },
   {
     "id": "clean-calls",
@@ -15283,6 +15546,6 @@
       "lab_js/README.md",
       "record.py"
     ],
-    "page": 118
+    "page": 120
   }
 ]

@@ -9,13 +9,14 @@ from .diagnostics import diagnostics
 from .adapters import adapters
 from .callers import callers
 from .location import location
+from .default_history import defaults
 from .pairing import fresh, paired
 from .register import Registry, history, limits, empirical, grading, tools
 
 
 def catalog():
     r = Registry()
-    for section in (history, limits, empirical, grading, tools, edit_claims, challenge, files, delivery, offers, diagnostics, paired, fresh, adapters, field, portable, callers, location):
+    for section in (history, limits, empirical, grading, tools, edit_claims, challenge, files, delivery, offers, diagnostics, paired, fresh, adapters, field, portable, callers, location, defaults):
         section(r)
     return r.items
 

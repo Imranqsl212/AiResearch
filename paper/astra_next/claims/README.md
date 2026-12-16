@@ -2057,3 +2057,73 @@ Post hoc. The second rule can read every listed source file. Order affects ties.
 - [astra_next/open_control/ranks.json](../../astra_next/open_control/ranks.json) at `/ranks`
 
 `python3 -B -S -m paper.astra_next.open_control.search`
+
+## release_oracle
+
+The 648 predictions fixed before execution matched all 648 observations.
+
+**Six functions in five pairs of releases, 18 inputs per function** · 648 calls across two versions and three keyword settings · measurement · checked against local records
+
+An AI reader selected expected differences and controls. Expected exception classes are scored. No model was evaluated.
+
+- [astra_next/release_calls/comparison.json](../../astra_next/release_calls/comparison.json) at `/all_references`
+- [astra_next/release_calls/comparison.json](../../astra_next/release_calls/comparison.json) at `/observed_match`
+- [astra_next/release_calls/comparison.json](../../astra_next/release_calls/comparison.json) at `/differences`
+
+`python3 -B -S -m paper.astra_next.release_calls.score`
+
+## release_proposals
+
+Changing a named default or passing it for one client passed 12/12 direct migrations each. The pilot tool offered 19 changes in three directions and passed 0/12.
+
+**Two directions per function, one public API edited at a time** · 12 directions · measurement · checked against local records
+
+Five selected release pairs. The first two procedures know the requested option and value. No candidate counts as an unsuccessful direction.
+
+- [astra_next/release_calls/comparison.json](../../astra_next/release_calls/comparison.json) at `/summary`
+- [astra_next/default_audit/totals.json](../../astra_next/default_audit/totals.json) at `/tool`
+- [astra_next/default_audit/totals.json](../../astra_next/default_audit/totals.json) at `/local`
+- [astra_next/default_audit/totals.json](../../astra_next/default_audit/totals.json) at `/global`
+
+`python3 -B -S -m paper.astra_next.release_calls.score`
+
+## prior_returns
+
+The global default edit changed 127/191 formerly returning calls, including 13 that raised a new exception.
+
+**Omitted settings on the same releases and inputs** · 191 legacy calls that returned a value · measurement · checked against local records
+
+Deliberate contrasts in 12 of 18 inputs per task. Legacy means a client requiring the original return. The local intervention assumes a separate unchanged client.
+
+- [astra_next/default_audit/totals.json](../../astra_next/default_audit/totals.json) at `/global`
+- [astra_next/default_audit/totals.json](../../astra_next/default_audit/totals.json) at `/local`
+- [astra_next/default_audit/totals.json](../../astra_next/default_audit/totals.json) at `/target`
+
+`python3 -B -S -m paper.astra_next.default_audit.verify`
+
+## reversed_keyword
+
+Restoring the lookup default alone altered 18/54 merge calls on 0.107.0, including 9/18 explicit False calls.
+
+**The other function in dycw-utilities** · 54 merge calls · measurement · checked against local records
+
+These are calls to the unedited neighbor. An explicit keyword on the public merge did not reach its internal lookup.
+
+- [astra_next/release_calls/comparison.json](../../astra_next/release_calls/comparison.json) at `/other_callers`
+- [astra_next/release_calls/comparison.json](../../astra_next/release_calls/comparison.json) at `/examples`
+
+`python3 -B -S -m paper.astra_next.release_calls.score`
+
+## transfer_sites
+
+All 12 variants with insensitive internal lookup passed. The reverse migration needed three changed sites and the forward migration two.
+
+**Two host releases and 12 combinations per host** · 24 programs · measurement · checked against local records
+
+Post hoc. Counts concern only these two public defaults and the keyword argument at their one shared call site.
+
+- [astra_next/release_calls/caller.json](../../astra_next/release_calls/caller.json) at `/table`
+- [astra_next/release_calls/caller.json](../../astra_next/release_calls/caller.json) at `/totals`
+- [astra_next/release_calls/caller.json](../../astra_next/release_calls/caller.json) at `/changes`
+
+`python3 -B -S -m paper.astra_next.release_calls.caller`
