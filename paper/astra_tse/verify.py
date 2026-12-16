@@ -71,7 +71,7 @@ def records(write):
 def tables(write):
     from .analysis import produce
     produce.run(write)
-    for task in ("agreement","stakes","formatting","fallback","menus","combined"):
+    for task in ("agreement","stakes","formatting","fallback","menus","combined","selection"):
         cli("analysis."+task,write)
 
 
@@ -90,6 +90,7 @@ def independent(write):
     for task in ("formatting","fallback","menus"):
         cli("checks."+task)
     cli("checks.combined")
+    cli("checks.selection")
     behavior.verify()
     print("Independent check of the fresh interpreters",dict(fresh.verify(*fresh.data())))
 
