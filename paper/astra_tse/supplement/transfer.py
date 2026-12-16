@@ -403,6 +403,50 @@ def assignments():
     return p
 
 
+def reliability():
+    data = result("reliability")
+    c = data["counts"]
+    p = Page("migration-reliability", SECTION, "When would using the result hurt?",
+             "We changed two assumptions after inspecting the results. The calls, four inputs "
+             "per package and candidate files stay fixed. The rates below are hypothetical. "
+             "We have no client survey or estimate of reporting errors.",
+             ["analysis/reliability.md","analysis/reliability.py","results/reliability.csv",
+              "results/reliability.json","checks/reliability.py"])
+    p.p("Let a be the share of clients who want the reference behavior under the other "
+        "literal, measured relative to the installed destination. Let d be the probability "
+        "that a report exchanges the high and low regimes independently of the true "
+        "regime, request and output. Use the same rates across packages and directions.")
+    rows = []
+    for name in ("balanced","quarter_errors","unknown","wrong","rare","known"):
+        t = data["cases"][name]
+        rows.append([percent(t[k],digits=0) for k in ("alternate","mislabel")]+
+                    [percent(t[k]) for k in ("fixed","informed","gain","best_fixed","best_informed","best_gain")])
+    p.table("Original rules and minima when both rates are known",
+            ["a %","d %","Fixed","Signal","Gain","Best fixed","Best signal","Gain"],
+            rows,[45,45,60,63,58,88,94,63],left=0,rules=(4,),density="normal",
+            note="Losses are percentages averaged over 56 input-direction combinations. "
+                 "Gain is fixed loss minus signal loss in points for each comparison. Best "
+                 "uses the test outcomes to fit a single action per direction and observation.")
+    p.h("An exact calculation for these files")
+    p.p(f'The original actions can change the loss on {c["responsive"]} of {c["total"]} '
+        'comparisons. There the fixed rule keeps. Its error rate is a. Acting on the '
+        'reported regime gives error e = 0.1 + 0.8d. A correct report gives a one-in-ten '
+        'error under either request. A reversed report makes that nine in ten.')
+    p.p("Thus the original gain is (a − e)/4. With the rates known, the best fixed error "
+        "on the relevant inputs is the smaller of a and 1 − a. With the result one can "
+        "also attain e or 1 − e. No direction needs conflicting choices across its four "
+        "inputs. The other comparisons add the same loss to both sides.")
+    p.p("For example, at d = 100% the reported regime is always wrong. A rule that knows "
+        "this can simply invert the report. At d = 50% inversion is useless. The second "
+        "calculation enumerates each card and minimizes the loss separately for each "
+        "observable report and probe result. It agrees at all 441 points on a grid of "
+        "five percentage point steps for both rates.")
+    p.note("When clients always ask for the reference default, a = 1. A large gain over "
+           "the original fixed rule then coexists with zero gain over the best fixed file. "
+           "The quality of the baseline depends on what is already known about the request.")
+    return p
+
+
 def pages():
     return [design(),calibration(),inputs(),directions(),overlap(),alternatives(),value(),clarification(),
-            projections(),assignments()]
+            projections(),assignments(),reliability()]

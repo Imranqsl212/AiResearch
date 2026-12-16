@@ -24,6 +24,7 @@ SELECTION = "selection.json"
 HOLDOUT = "holdout.json"
 PROJECTION = "projection.json"
 CUES = "cues.json"
+RELIABILITY = "reliability.json"
 Q = "pickrelease_t"
 M = "pickrelease_m"
 LIT = "release_t"
@@ -50,7 +51,7 @@ def load(name):
 class Ledger:
     def __init__(self):
         self.sources = {name: load(name) for name in (S, I, R, MATRIX, FINITE, SCREEN, STAKES,
-                                                       FORMATTING, FALLBACK, MENUS, FRESH, JOINT, SELECTION, HOLDOUT, PROJECTION, CUES,
+                                                       FORMATTING, FALLBACK, MENUS, FRESH, JOINT, SELECTION, HOLDOUT, PROJECTION, CUES, RELIABILITY,
                                                        "installations.csv", "callers.csv")}
         self.items = {}
 
@@ -426,6 +427,17 @@ def transfer(book):
                  rule="weighted losses divided by group units")
     require(all(groups[g]["loss"]["signal"]==groups[g]["loss"]["fixed"] for g in codes[:-1]),
             "gain comes from one group")
+    require(book.get(RELIABILITY, "counts.responsive")==share and
+            book.get(RELIABILITY, "cases.balanced.gain")==d["gain"] and
+            book.get(RELIABILITY, "cases.known.best_gain")=="0", "migration sensitivity baseline")
+    for key,field,factor,unit,digits in (
+            ("other_prior","alternate",100,"percent of hypothetical clients",0),
+            ("rare_harm","gain",-100,"percentage points",2)):
+        locator = "cases.rare."+field
+        amount = factor*Fraction(book.get(RELIABILITY,locator))
+        require(amount>0, "harm scenario")
+        book.add(key,float(amount),unit,RELIABILITY+"#"+locator,fmt=digits,
+                 rule=f"{factor} times the recorded fraction")
     name = "policies."+Q+".same_files"
     check = book.get(PROJECTION,name)
     require(check["pairs"]==check["high_low"]==check["all_three"],"three common files")

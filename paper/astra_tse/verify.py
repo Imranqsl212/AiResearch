@@ -74,7 +74,7 @@ def records(write):
 def tables(write):
     from .analysis import produce
     produce.run(write)
-    for task in ("agreement","stakes","formatting","fallback","menus","combined","selection","behavior_value","projection","cues"):
+    for task in ("agreement","stakes","formatting","fallback","menus","combined","selection","behavior_value","projection","cues","reliability"):
         cli("analysis."+task,write)
 
 
@@ -86,7 +86,7 @@ def estimates(write):
 
 
 def independent(write):
-    from .checks import agreement, behavior, combined, cues, fresh, holdout, projection, selection, stakes
+    from .checks import agreement, behavior, combined, cues, fresh, holdout, projection, reliability, selection, stakes
     cli("checks.reconcile",write)
     print("Independent check of",agreement.run(),"agreement decisions.")
     print("Checked",stakes.run(),"configurations with different error costs.")
@@ -96,6 +96,7 @@ def independent(write):
     cues.verify()
     selection.verify()
     holdout.verify()
+    reliability.verify()
     projection.verify()
     behavior.verify()
     print("Independent check of the fresh interpreters",dict(fresh.verify(*fresh.data())))

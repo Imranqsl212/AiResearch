@@ -39,3 +39,7 @@ A later derivation in the [comparison of file choices](behavior_value.md) gives 
 ## Sensitivity to earlier presentations
 
 The [historical comparison](cues.md) revisits all choices made from the installed source alone in the two transfer experiments. We already knew the pair counts in those experiments and the release results. The four-way comparison across outputs and rates was chosen in response to the first internal critiques. It exposes cases in which spelling out the probabilities coincided with correct decisions. The programs, menus and reply formats differ from the main study. We keep the two earlier samples, profiles and explicit controls separate throughout.
+
+## Client mix and incorrect reports
+
+We also asked [when the original migration rule could hurt](reliability.md). This is a sensitivity analysis on all 56 measured input-direction combinations. It varies the frequency of the two desired settings and the reliability of the regime label. The original rules stay fixed. A second comparison allows both policies to know the rates and test losses. Neither calculation adds client observations or independent samples.

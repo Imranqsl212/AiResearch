@@ -472,7 +472,7 @@ simplejson & 25.0 & 5.0 & 25.0 & 5.0 \\
 
 Mismatch fell from 25\% to 15\%, a reduction of 10 percentage points (Table~\ref{tab:migration}). Both directions improved for each of the three predicted packages. Deleting one package at a time leaves gains of 6.67 to 11.67 points. Requiring normal returns in every call leaves 52 comparisons and a gain of 7.69 points. The calibration stays fixed.
 
-The sign depends on knowing how the result was chosen. Interchanging the two probabilities raises mismatch to 35\%. Copying the more likely setting when identifiable and otherwise retaining the installation gives 22.14\%. Hiding the result reproduces the fixed rule. Even fitting both rules to the four test inputs leaves their losses unchanged in every direction (S57--S59). This comparison depends on the particular test inputs and the two available files.
+The sign depends on knowing how the result was chosen. Interchanging the two probabilities raises mismatch to 35\%. Copying the more likely setting when identifiable and otherwise retaining the installation gives 22.14\%. Hiding the result reproduces the fixed rule. Even fitting both rules to the four test inputs leaves their losses unchanged in every direction (S57--S59).
 
 \subsection{Which inputs account for the gain?}
 
@@ -485,9 +485,11 @@ Each input and direction gives two possible contracts. Across the 112 contracts,
 \item \textbf{Both matter.} The settings give different results and the files reproduce them one each. Here mismatch drops from 50\% to 10\%. This group accounts for the entire gain.
 \end{itemize}
 
+The benefit depends on the client mix (S62). In the last group the fixed rule keeps the file. If only 5\% of clients want reference behavior under the alternative literal, the fixed rule misses 5\% there and the informed rule still misses 10\%. Overall mismatch then rises by 1.25 points. Conversely, if all clients require the reference default, a fixed rule that knows this can match the best informed rule.
+
 \subsection{A check against the original replies}
 
-Finally we returned to the single installation and displayed binding from each package's prompts. For each earlier Qwen3 letter reply, we evaluated the selected file on the four new inputs. In 14 of 14 package and labeling combinations, Qwen3 chose the same file on the high, low and masked prompts. For the visible decks, expected mismatch against the requested setting on the installation itself was 30.36\%. Choosing the more likely binding would give 6.07\% (S60--S61). These replies used a displayed binding. The migration study instead supplied one result, its sampling law and the calibration data.
+For each package's original installation and display, we tested the file selected by each Qwen3 letter reply on the four new inputs. In 14 of 14 package and labeling combinations, Qwen3 chose the same file on the high, low and masked prompts. For the visible decks, expected mismatch against the requested setting on the installation itself was 30.36\%. Choosing the more likely binding would give 6.07\% (S60--S61). These replies used a displayed binding. The migration rule used one caller result and the calibration data.
 
 \section{Alternative explanations}
 
@@ -548,7 +550,7 @@ Removing Qwen3 leaves no complete series that passes the direct control. The rem
 
 \subsection{When the probabilities are supplied}
 
-We revisited two earlier studies of prompts that showed an installed function or adapter (S64--S65). For each installation we crossed two diagnostic outputs with two logs. The requested and executed modes matched once or nine times in ten trials. Labels stayed fixed. With logs alone, neither Qwen3 nor Granite made all four optimal choices on any of 20 Python or 28 JavaScript installations. Adding just the count in Python left this unchanged.
+We revisited two earlier studies of prompts that showed an installed function or adapter (S65--S66). For each installation we crossed two diagnostic outputs with two logs. The requested and executed modes matched once or nine times in ten trials. Labels stayed fixed. With logs alone, neither Qwen3 nor Granite made all four optimal choices on any of 20 Python or 28 JavaScript installations. Adding just the count in Python left this unchanged.
 
 With the count and both request probabilities by label, Qwen3 succeeded on 6 Python and 9 JavaScript installations. Granite succeeded on 2 and 3. A rule can then choose the label with the larger probability. Both studies used different tasks and response formats from the release experiment. Neither model met both control margins in either study.
 
@@ -582,7 +584,7 @@ Qwen3 with letters followed all four orders at 50 of 60 installations. It gave i
 
 \section*{Data and code availability}
 
-The companion contains the protocols, release identifiers, exact prompt rosters, recorded replies, file digests, caller observations and analysis scripts. An independent reader reconstructs both letter series offline with the Python standard library. Verification against upstream code requires the pinned public archives. Pages S66--S69 give commands and identify inputs for each check.
+The companion contains the protocols, release identifiers, exact prompt rosters, recorded replies, file digests, caller observations and analysis scripts. An independent reader reconstructs both letter series offline with the Python standard library. Verification against upstream code requires the pinned public archives. Pages S67--S70 give commands and identify inputs for each check.
 
 The byline-free companion includes the exact source records used here.
 

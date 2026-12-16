@@ -105,20 +105,21 @@ The final section gives commands for reading the saved data on a clean system.
 * [S59 · When does a perfect answer change the file?](#migration-ask)
 * [S60 · What would the selected files do?](#migration-projection)
 * [S61 · Which choices work on the assigned release?](#migration-assigned)
+* [S62 · When would using the result hurt?](#migration-reliability)
 
 ### Earlier studies
 
-* [S62 · How much does a stopping rule explain?](#precedent)
-* [S63 · Which results informed development?](#earlier)
-* [S64 · What if the prompt gives the probabilities?](#earlier-cues)
-* [S65 · Does the comparison hold across projects?](#earlier-contrast)
+* [S63 · How much does a stopping rule explain?](#precedent)
+* [S64 · Which results informed development?](#earlier)
+* [S65 · What if the prompt gives the probabilities?](#earlier-cues)
+* [S66 · Does the comparison hold across projects?](#earlier-contrast)
 
 ### Reproduction
 
-* [S66 · How to check the central comparison](#rebuild)
-* [S67 · Follow one observation through the files](#paths)
-* [S68 · Two levels of source verification](#sources)
-* [S69 · How to score another model separately](#new-model)
+* [S67 · How to check the central comparison](#rebuild)
+* [S68 · Follow one observation through the files](#paths)
+* [S69 · Two levels of source verification](#sources)
+* [S70 · How to score another model separately](#new-model)
 
 <a id="timeline"></a>
 
@@ -2276,9 +2277,42 @@ Q uses Qwen3 letters, Likely uses the more probable binding, and Cal. minimizes 
 
 Evidence · [analysis/predictions.md](../analysis/predictions.md) · [analysis/projection.py](../analysis/projection.py) · [checks/projection.py](../checks/projection.py) · [results/projection.json](../results/projection.json) · [results/projection.csv](../results/projection.csv) · [results/installations.csv](../results/installations.csv) · [results/holdout_calls.csv](../results/holdout_calls.csv)
 
+<a id="migration-reliability"></a>
+
+## S62. When would using the result hurt?
+
+We changed two assumptions after inspecting the results. The calls, four inputs per package and candidate files stay fixed. The rates below are hypothetical. We have no client survey or estimate of reporting errors.
+
+Let a be the share of clients who want the reference behavior under the other literal, measured relative to the installed destination. Let d be the probability that a report exchanges the high and low regimes independently of the true regime, request and output. Use the same rates across packages and directions.
+
+**Original rules and minima when both rates are known**
+
+| a % | d % | Fixed | Signal | Gain | Best fixed | Best signal | Gain |
+| ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| 50 | 0 | 25.00 | 15.00 | 10.00 | 25.00 | 15.00 | 10.00 |
+| 50 | 25 | 25.00 | 20.00 | 5.00 | 25.00 | 20.00 | 5.00 |
+| 50 | 50 | 25.00 | 25.00 | 0.00 | 25.00 | 25.00 | 0.00 |
+| 50 | 100 | 25.00 | 35.00 | -10.00 | 25.00 | 15.00 | 10.00 |
+| 5 | 0 | 18.57 | 19.82 | -1.25 | 18.57 | 18.57 | 0.00 |
+| 100 | 0 | 32.14 | 9.64 | 22.50 | 7.14 | 7.14 | 0.00 |
+
+Losses are percentages averaged over 56 input-direction combinations. Gain is fixed loss minus signal loss in points for each comparison. Best uses the test outcomes to fit a single action per direction and observation.
+
+### An exact calculation for these files
+
+The original actions can change the loss on 14 of 56 comparisons. There the fixed rule keeps. Its error rate is a. Acting on the reported regime gives error e = 0.1 + 0.8d. A correct report gives a one-in-ten error under either request. A reversed report makes that nine in ten.
+
+Thus the original gain is (a − e)/4. With the rates known, the best fixed error on the relevant inputs is the smaller of a and 1 − a. With the result one can also attain e or 1 − e. No direction needs conflicting choices across its four inputs. The other comparisons add the same loss to both sides.
+
+For example, at d = 100% the reported regime is always wrong. A rule that knows this can simply invert the report. At d = 50% inversion is useless. The second calculation enumerates each card and minimizes the loss separately for each observable report and probe result. It agrees at all 441 points on a grid of five percentage point steps for both rates.
+
+> When clients always ask for the reference default, a = 1. A large gain over the original fixed rule then coexists with zero gain over the best fixed file. The quality of the baseline depends on what is already known about the request.
+
+Evidence · [analysis/reliability.md](../analysis/reliability.md) · [analysis/reliability.py](../analysis/reliability.py) · [results/reliability.csv](../results/reliability.csv) · [results/reliability.json](../results/reliability.json) · [checks/reliability.py](../checks/reliability.py)
+
 <a id="precedent"></a>
 
-## S62. How much does a stopping rule explain?
+## S63. How much does a stopping rule explain?
 
 This earlier evaluation followed Qwen3 4B after it had already submitted a program that passed a finite check. It studied feedback on selected starts. Every number on this page belongs to the earlier program experiment.
 
@@ -2317,7 +2351,7 @@ Evidence · [../astra_next/cohort/trace.json](../../astra_next/cohort/trace.json
 
 <a id="earlier"></a>
 
-## S63. Which results informed development?
+## S64. Which results informed development?
 
 The December screens concerned choices between two implementations of an API. A separate pilot allowed complete files. Neither task supplies observations for the 60-package study.
 
@@ -2356,7 +2390,7 @@ Evidence · [../astra/audit.json](../../astra/audit.json) · [../astra/stat.json
 
 <a id="earlier-cues"></a>
 
-## S64. What if the prompt gives the probabilities?
+## S65. What if the prompt gives the probabilities?
 
 Two earlier studies changed both the diagnostic output and its sampling rate. We revisited their original single-source choices after seeing the release results. They provide examples of sensitivity to the presentation of evidence.
 
@@ -2393,7 +2427,7 @@ Evidence · [analysis/cues.md](../analysis/cues.md) · [reference/cues.jsonl.gz]
 
 <a id="earlier-contrast"></a>
 
-## S65. Does the comparison hold across projects?
+## S66. Does the comparison hold across projects?
 
 The Python pilot used ten functions from ten projects. The JavaScript study used 14 authored adapters around seven dependencies. We retained all 2,000 selections from the interface that showed only the installed source.
 
@@ -2433,7 +2467,7 @@ Evidence · [analysis/cues.md](../analysis/cues.md) · [checks/extract_cues.py](
 
 <a id="rebuild"></a>
 
-## S66. How to check the central comparison
+## S67. How to check the central comparison
 
 There are two starting points. For a quick check of the letter series, use the small ZIP directly. Use the full extracted companion to inspect the individual decisions, every denominator and the statistical summaries.
 
@@ -2467,7 +2501,7 @@ Evidence · [distribution/QUICK.md](../distribution/QUICK.md) · [checks/headlin
 
 <a id="paths"></a>
 
-## S67. Follow one observation through the files
+## S68. Follow one observation through the files
 
 The case ID identifies the selected declaration. A trial ID identifies a prompt within one series. The trial ID and the series together locate a reply. An input index identifies one of two calls in the separate runtime study.
 
@@ -2502,7 +2536,7 @@ Evidence · [results/installations.csv](../results/installations.csv) · [result
 
 <a id="sources"></a>
 
-## S68. Two levels of source verification
+## S69. Two levels of source verification
 
 Scoring the decisions needs only the saved records. Reviewing the byte positions or repeating the calls requires the indicated historical source distributions as well. Acquisition is separate from every offline check.
 
@@ -2540,7 +2574,7 @@ Evidence · [distribution/archives.csv](../distribution/archives.csv) · [distri
 
 <a id="new-model"></a>
 
-## S69. How to score another model separately
+## S70. How to score another model separately
 
 The historical laboratory exports the visible prompts and grades one complete set of replies. These commands demonstrate the format with a deterministic control. They issue no requests to an inference service.
 

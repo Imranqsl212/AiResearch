@@ -1590,6 +1590,7 @@
     "display": "10",
     "operation": "weighted losses divided by group units",
     "sections": [
+      "RQ4. Using a result to guide migration",
       "RQ4. Using a result to guide migration"
     ],
     "source": "projection.json#groups.migration.both.loss.signal",
@@ -1842,6 +1843,18 @@
     "source": "summary.json#profiles.pickrelease_t.all.evidence.ceiling_mass_pp",
     "unit": "percent expected agreement",
     "value": 54.333333
+  },
+  "other_prior": {
+    "denominator": null,
+    "display": "5",
+    "operation": "100 times the recorded fraction",
+    "sections": [
+      "RQ4. Using a result to guide migration",
+      "RQ4. Using a result to guide migration"
+    ],
+    "source": "reliability.json#cases.rare.alternate",
+    "unit": "percent of hypothetical clients",
+    "value": 5.0
   },
   "outside": {
     "denominator": null,
@@ -2285,6 +2298,17 @@
     "source": "summary.json#profiles.pickrelease_t.all.direct.hits",
     "unit": "percent optimal under random labeling",
     "value": 95.41666666666667
+  },
+  "rare_harm": {
+    "denominator": null,
+    "display": "1.25",
+    "operation": "-100 times the recorded fraction",
+    "sections": [
+      "RQ4. Using a result to guide migration"
+    ],
+    "source": "reliability.json#cases.rare.gain",
+    "unit": "percentage points",
+    "value": 1.25
   },
   "raw_mean": {
     "denominator": null,

@@ -61,6 +61,8 @@
     "analysis/predictions.md": "2c3294d209fcfe0c17d575a90dbd04abde2f8a983db9fb13029f316a831c799c",
     "analysis/produce.py": "4d7b35409192f8f3ec201486900df74096daf3d616849197d3c449fe771b8257",
     "analysis/projection.py": "21d8e5f3bbc9ee1d73517909c1bc5d49149bb30a60585923713a8f76c3e210fb",
+    "analysis/reliability.md": "d29ce55a98f152b75181352327e00080edb20d5784e98fc154652a79bf491fff",
+    "analysis/reliability.py": "6f558aa45daed0f1ec5b17ab12f69df5cf6dc435ddcc6c1f1040656b8ee2df9e",
     "analysis/sampling.py": "eb10946f334da8ef6f3a55d0dfdfba1db35fd3fda44d59664dbee36dc7f51b96",
     "analysis/selection.md": "931d91eebf2b4fa47f648f76abe338b02a3828651ba1662f678635d5b8c2134a",
     "analysis/selection.py": "655a664f467a2b98c4ce61803e053b99304cef583a4638dce05d6c4d49e27a68",
@@ -87,6 +89,7 @@
     "checks/provenance.py": "62f7a4e0a6a65c2a4906fd5dfb240763e8d21b021f200a5174d55aafd0874918",
     "checks/reconcile.py": "4e907719e37208051a6a8235ca3a55d4010bd66146e0784daa09db2f1aa159b0",
     "checks/recount.py": "20b9d7244f72b4b0464020b4d4c11798091ae36889c7167dde6a072baa7bfe17",
+    "checks/reliability.py": "a085a73a18d2ea1113ab5423867c4e850ad36f1ba17ff83d94813ee40ed26f16",
     "checks/selection.py": "4c711266844eb6b5470dbb1ac75590a662d5353d0737742bef655c8b1ac68136",
     "checks/source_audit.py": "18223d564a07c7749641501d1f7eec68f3b6f660326860bca6e4f87ad6f8455c",
     "checks/stakes.py": "e94219a9d8291630e332c1b26f5bd9c4ac7aabde3d0145ae71c3548da7ad5588",
@@ -146,6 +149,8 @@
     "results/projection.csv": "90b61b87fab5c3430bac6ce3af4f5b69f613a33067f2a9fd445065af7b77953e",
     "results/projection.json": "10de54886ac116cddce8096c54f6a5544bcf3976e58d4cc29af288b710a559e7",
     "results/projects.csv": "ac454fd0490ee8faa4bb867959f4d067a541428f3fe7c0db4a95c52ad2d4f20f",
+    "results/reliability.csv": "ffb59008675e8004d57d76d01d3b6e7e7cd68acd3db0b67278cdc76f869d500a",
+    "results/reliability.json": "8f22266e42aa3d03094aeef5a6963f800e1aa5c3bebb7e74e05fef5d477fdfd6",
     "results/resampling.json": "5f93ce210fddd432a1dc2b47b96c5b5410afb159cc974d179fa64648211c7626",
     "results/selected.csv": "43ea0079f972e2fd8010f69de3ea637ae2903fd33469e49798b746e9f6eee130",
     "results/selection.csv": "f311111b702104434e6a3510852a2a9f3f5b179078248b48c7b3bc083c8700d1",
@@ -158,7 +163,7 @@
     "review/recount.json": "eb6c1abf55b795cbdceced8435a12f622210fd779367b222efed69856316cbe9",
     "review/resampling.json": "90cd0a4c3074b322085bdff1fdf70acd45dc37e7c0a8fdccd23753658902aa1f"
   },
-  "markdown_sha256": "2ff8f534c23b8f7fafaa0665ae232f9e7e4d2edeb60d8e83dd6b81014e50ceca",
+  "markdown_sha256": "c06ccb42d11467d161df260a583d84a5b9893109aad4b2611ae9b155fb75cd97",
   "pages": {
     "caller-selection": {
       "label": "S51",
@@ -209,7 +214,7 @@
     },
     "contents-last": {
       "label": "S3",
-      "record_sha256": "f7208a3dc6f54c10a230f78f9de725c724d0e26caf206306a708a40bc747c426",
+      "record_sha256": "8fb4d4ab79bd05be309bf1529a2461a95378de6dbd362f9ba445c7fc3206707b",
       "section": "Contents  /  3 of 3",
       "sources": [],
       "tables": [],
@@ -415,7 +420,7 @@
       "title": "How often does the label swap matter?"
     },
     "earlier": {
-      "label": "S63",
+      "label": "S64",
       "record_sha256": "4d864eec19ab6353cfdeb2cb82bb9ec8922645a8339ef0f036ce309f6e89b700",
       "section": "Earlier studies",
       "sources": [
@@ -449,7 +454,7 @@
       "title": "Which results informed development?"
     },
     "earlier-contrast": {
-      "label": "S65",
+      "label": "S66",
       "record_sha256": "b9fab31e1e6cae0a3feec03776c5f5a52ddef02665c4622f0de1afd304906a88",
       "section": "Earlier studies",
       "sources": [
@@ -490,7 +495,7 @@
       "title": "Does the comparison hold across projects?"
     },
     "earlier-cues": {
-      "label": "S64",
+      "label": "S65",
       "record_sha256": "5a93004cfba5d59b35fb7e460f806cdca46a61d389e3b79eb21a9ace61fcbefb",
       "section": "Earlier studies",
       "sources": [
@@ -1180,6 +1185,35 @@
       ],
       "title": "What would the selected files do?"
     },
+    "migration-reliability": {
+      "label": "S62",
+      "record_sha256": "f85dc489c0c2205cfdb0624db6665f179df1db4c9cda44b03d33895aae527f89",
+      "section": "New migration inputs",
+      "sources": [
+        "analysis/reliability.md",
+        "analysis/reliability.py",
+        "results/reliability.csv",
+        "results/reliability.json",
+        "checks/reliability.py"
+      ],
+      "tables": [
+        {
+          "columns": [
+            "a %",
+            "d %",
+            "Fixed",
+            "Signal",
+            "Gain",
+            "Best fixed",
+            "Best signal",
+            "Gain"
+          ],
+          "rows": 6,
+          "title": "Original rules and minima when both rates are known"
+        }
+      ],
+      "title": "When would using the result hurt?"
+    },
     "migration-value": {
       "label": "S58",
       "record_sha256": "1d6f43daf53dfa9b9047de8988ab0f10bac31e9d100bd3bc15ad649efab2dc22",
@@ -1246,7 +1280,7 @@
       "title": "Model files, settings and token counts"
     },
     "new-model": {
-      "label": "S69",
+      "label": "S70",
       "record_sha256": "3d78c005e9fc2cd0131553fc7ac94b5e2cfc368f44cdd96a34d51ea15ee19a77",
       "section": "Reproduction",
       "sources": [
@@ -1379,7 +1413,7 @@
       "title": "Which literal responses count?"
     },
     "paths": {
-      "label": "S67",
+      "label": "S68",
       "record_sha256": "972c222f2cc6a7f4fd3add83dc98089025fa76deac1d23b5c3b6f75cbc04a1f9",
       "section": "Reproduction",
       "sources": [
@@ -1449,7 +1483,7 @@
       "title": "Two answers under the same menu"
     },
     "precedent": {
-      "label": "S62",
+      "label": "S63",
       "record_sha256": "a3005c8b74d1bada2b900c9a394c47d4819e63317050dc5abd0158253954b46a",
       "section": "Earlier studies",
       "sources": [
@@ -1544,7 +1578,7 @@
       "title": "Twelve callers and their observations"
     },
     "rebuild": {
-      "label": "S66",
+      "label": "S67",
       "record_sha256": "cf0247cd80327d8c0b99fc761753078f378c60009bebe9ba450c06b0e2bd5ce9",
       "section": "Reproduction",
       "sources": [
@@ -1950,7 +1984,7 @@
       "title": "What the tool can verify from source"
     },
     "sources": {
-      "label": "S68",
+      "label": "S69",
       "record_sha256": "07b0a1875ccd0cf7923319eaa5c0e206e41ae33609f206be8940a3bbb95b121d",
       "section": "Reproduction",
       "sources": [
@@ -2356,6 +2390,7 @@
     "migration-ask",
     "migration-projection",
     "migration-assigned",
+    "migration-reliability",
     "precedent",
     "earlier",
     "earlier-cues",
