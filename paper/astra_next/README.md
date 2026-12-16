@@ -32,6 +32,8 @@ The two explicit orders differed in one character. In 36/40 Qwen3 pairs and 40/4
 
 ![Preservations, repairs and the in-sample limit from identical answers. Giving the original order to the tool directly bypasses this limit.](article/figures/handoff.png)
 
+A [repeated-service counterexample](reply_law/README.md) shows why the comparison on the recorded answers cannot establish a higher mean score on reruns. A [JavaScript control](js_handoff/README.md) tests what can be achieved on 14 small adapters with no model at all.
+
 ### Routes through the evidence
 
 | Goal | Where to start | What to check |

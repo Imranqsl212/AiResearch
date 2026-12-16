@@ -307,7 +307,7 @@ def results(verbose=False):
     for name,flags in [('transfer.grade',()),('transfer.score',()),('explorer.build',()),
                        ('extra_checks.study',('transfer',)),
                        ('version_space.replay',('transfer',)),('usage_evidence.deliveries',()),
-                       ('deploy.study',()),('clarify.score',()),('extra_checks.study',('clarify',)),
+                       ('deploy.study',()),('reply_law.study',()),('clarify.score',()),('extra_checks.study',('clarify',)),
                        ('version_space.replay',('clarify',)),
                        ('deploy.study',('--tickets',)),('card_law.report',('--sealed',)),('forecast.study',()),
                        ('forecast_value.study',('--sealed',)),('forecast_value.paired',()),

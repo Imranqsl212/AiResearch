@@ -4,13 +4,13 @@ from .replacements import edit_claims
 from .downstream import challenge, files, delivery
 from .service import offers
 from .diagnostics import diagnostics
-from .pairing import paired
+from .pairing import fresh, paired
 from .register import Registry, history, limits, empirical, grading, tools
 
 
 def catalog():
     r = Registry()
-    for section in (history, limits, empirical, grading, tools, edit_claims, challenge, files, delivery, offers, diagnostics, paired):
+    for section in (history, limits, empirical, grading, tools, edit_claims, challenge, files, delivery, offers, diagnostics, paired, fresh):
         section(r)
     return r.items
 

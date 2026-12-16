@@ -41,3 +41,26 @@ def paired(r):
           "16 contexts and a shared perfect matching on 20 low and 20 high histories",320,"pairs per profile",
           RUN+"exchange_check --sealed",[d+"profiles",d+"contrasts",d+"matchings"],
           "Each matching reuses the same responses. Net agreement is invariant. The 16,829 matchings are not sampling replicates.",kind="bounds")
+
+
+def fresh(r):
+    from fractions import Fraction as F
+    key = "reply_law/results.json#/profiles/"
+    values = []
+    for k,label in (("t","Qwen3"),("g","Granite")):
+        d = r.get(key+k)
+        w = d["context_witness"]
+        same = F(w["mass"])
+        rate = F(w["alternative"])
+        n = len(w["contexts"])
+        a = d["summary"]
+        check((1-rate)**n==same==F(d["partitions"]["context"]["mass"]) and same>F(1,20),
+              "joint response event")
+        check(a["hit"]-2*n*rate==a["decoder"]+n*rate==F(w["each_mean"]),
+              "service null")
+        values.append(f"{label} {100*float(same):.2f}%")
+    r.add("fresh_answers","Under a null of no positive mean advantage, the largest probabilities of reproducing each exact set of 160 answers are "+", ".join(values)+".",
+          "Fixed confirmations and separate stochastic response laws for each profile",40,
+          "independent contexts per profile",RUN+"reply_law.study",
+          [key+k for k in "tg"],
+          "Counterexamples with arbitrary dependence within each context. The numbers concern hypothetical service laws. No service variability was estimated.",kind="bound")

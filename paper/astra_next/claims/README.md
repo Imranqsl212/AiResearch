@@ -1346,3 +1346,16 @@ Each matching reuses the same responses. Net agreement is invariant. The 16,829 
 - [astra_next/balanced_history/pairing.json](../../astra_next/balanced_history/pairing.json) at `/matchings`
 
 `python3 -B -S -m paper.astra_next.exchange_check --sealed`
+
+## fresh_answers
+
+Under a null of no positive mean advantage, the largest probabilities of reproducing each exact set of 160 answers are Qwen3 10.01%, Granite 13.17%.
+
+**Fixed confirmations and separate stochastic response laws for each profile** · 40 independent contexts per profile · bound · checked against local records
+
+Counterexamples with arbitrary dependence within each context. The numbers concern hypothetical service laws. No service variability was estimated.
+
+- [astra_next/reply_law/results.json](../../astra_next/reply_law/results.json) at `/profiles/t`
+- [astra_next/reply_law/results.json](../../astra_next/reply_law/results.json) at `/profiles/g`
+
+`python3 -B -S -m paper.astra_next.reply_law.study`

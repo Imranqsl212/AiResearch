@@ -37,28 +37,28 @@
           [
             "screen",
             43,
-            70,
+            71,
             "Software changes",
             "Code, interfaces and execution checks"
           ],
           [
             "query-design",
-            71,
-            83,
+            72,
+            84,
             "Clarification",
             "Question costs and delivered changes"
           ],
           [
             "authority",
-            84,
-            93,
+            85,
+            94,
             "Additional diagnostics",
             "Roles, forecasts and prior beliefs"
           ],
           [
             "independent-owners",
-            94,
             95,
+            96,
             "Reproduction",
             "Replay, budgets and open issues"
           ]
@@ -7910,6 +7910,120 @@
     "page": 70
   },
   {
+    "id": "reply-law",
+    "group": "engineering",
+    "label": "Software changes",
+    "title": "Would the advantage survive a fresh run?",
+    "lead": "A tool acting on separate choices beat every decoder of the observed Edit strings. Could a service with no mean advantage produce exactly those answers?",
+    "blocks": [
+      {
+        "kind": "paragraph",
+        "text": "Keep the same orders and assume independent contexts. In a context, the two One decisions and two Edit answers may depend on one another. Find the cases where One plus the tool gets both orders right while Edit replies with identical text. Reproduce the archived responses everywhere else."
+      },
+      {
+        "kind": "heading",
+        "text": "Flip one coin per selected context"
+      },
+      {
+        "kind": "paragraph",
+        "text": "Ordinarily replay all four replies. With probability r, make both choices wrong and issue two fresh Edit strings identifying opposite orders. A single fixed decoder maps the old string to keeping and the new strings to their respective orders. Elsewhere it uses the best lookup for the archived replies."
+      },
+      {
+        "kind": "identity",
+        "text": "Each change costs the tool two hits and gives the decoder one."
+      },
+      {
+        "kind": "table",
+        "title": "Hits per 80. Mean for either method. Repeat covers all 160 replies",
+        "data": [
+          [
+            "Profile",
+            "Tool",
+            "Decoder",
+            "Contexts",
+            "r",
+            "Mean",
+            "Repeat"
+          ],
+          [
+            "Qwen3",
+            "50",
+            "44",
+            "8",
+            "1/4",
+            "46.00",
+            "10.01%"
+          ],
+          [
+            "Granite",
+            "45",
+            "40",
+            "5",
+            "1/3",
+            "41.67",
+            "13.17%"
+          ]
+        ],
+        "left": 1,
+        "groups": [],
+        "compact": false
+      },
+      {
+        "kind": "paragraph",
+        "text": "A deterministic test rejecting every time this exact response vector appears would exceed a 5% false positive rate for that law. Even the most favorable analysis of these strings alone needs stronger assumptions to conclude superiority on fresh service draws."
+      },
+      {
+        "kind": "heading",
+        "text": "A different example with independent calls"
+      },
+      {
+        "kind": "paragraph",
+        "text": "Fix the Edit replies. The tool keeps in ten contexts, winning ten of twenty orders. Let each of the remaining 60 choices succeed independently with probability p. Set p to tie the Edit decoder in expectation. The tail is the probability of reaching the observed gap or higher."
+      },
+      {
+        "kind": "table",
+        "title": "Binomial tails for the gap statistic under this particular law",
+        "data": [
+          [
+            "Profile",
+            "Eligible orders",
+            "p",
+            "Hits needed",
+            "Tail"
+          ],
+          [
+            "Qwen3",
+            "60",
+            "17/30",
+            "40",
+            "7.47%"
+          ],
+          [
+            "Granite",
+            "60",
+            "1/2",
+            "35",
+            "12.25%"
+          ]
+        ],
+        "left": 1,
+        "groups": [],
+        "compact": false
+      },
+      {
+        "kind": "takeaway",
+        "text": "These post hoc examples limit what can be inferred. The probabilities describe hypothetical services. The experiment used fixed seeds and did not measure probabilities of response variation."
+      }
+    ],
+    "sources": [
+      "reply_law/README.md",
+      "reply_law/results.json",
+      "reply_law/law.py",
+      "reply_law/test_law.py"
+    ],
+    "page": 71
+  },
+  {
     "id": "query-design",
     "group": "requests",
     "label": "Clarification",
@@ -8022,7 +8136,7 @@
       "clarify/delivery.py",
       "clarify/clients.json"
     ],
-    "page": 71
+    "page": 72
   },
   {
     "id": "query-choices",
@@ -8274,7 +8388,7 @@
       "clarify/results.json.gz",
       "ticket_audit/results.json"
     ],
-    "page": 72
+    "page": 73
   },
   {
     "id": "query-paths",
@@ -8540,7 +8654,7 @@
       "ticket_audit/mass.py",
       "ticket_audit/results.json"
     ],
-    "page": 73
+    "page": 74
   },
   {
     "id": "query-delivery",
@@ -8657,7 +8771,7 @@
       "version_space/clarify.json",
       "runs/clarify_t/events.jsonl.gz"
     ],
-    "page": 74
+    "page": 75
   },
   {
     "id": "query-policies",
@@ -8813,7 +8927,7 @@
       "ticket_audit/results.json",
       "ticket_audit/mass.py"
     ],
-    "page": 75
+    "page": 76
   },
   {
     "id": "query-control",
@@ -8951,7 +9065,7 @@
       "query_recount/verify.py",
       "query_recount/README.md"
     ],
-    "page": 76
+    "page": 77
   },
   {
     "id": "query-values",
@@ -9030,7 +9144,7 @@
       "coherence_audit/verify.py",
       "coherence_audit/panel.py"
     ],
-    "page": 77
+    "page": 78
   },
   {
     "id": "query-consistency",
@@ -9196,7 +9310,7 @@
       "menu_order/trigger.json",
       "menu_order/PROTOCOL.md"
     ],
-    "page": 78
+    "page": 79
   },
   {
     "id": "order-matching",
@@ -9274,7 +9388,7 @@
       "shadow_audit/results.json",
       "related/asking.md"
     ],
-    "page": 79
+    "page": 80
   },
   {
     "id": "question-value",
@@ -9445,7 +9559,7 @@
       "shadow_audit/README.md",
       "ticket_audit/results.json"
     ],
-    "page": 80
+    "page": 81
   },
   {
     "id": "question-savings",
@@ -9598,7 +9712,7 @@
       "fee_audit/README.md",
       "shadow_audit/results.json"
     ],
-    "page": 81
+    "page": 82
   },
   {
     "id": "question-threshold",
@@ -9717,7 +9831,7 @@
       "fee_value/threshold.json",
       "fee_value/check_subsets.py"
     ],
-    "page": 82
+    "page": 83
   },
   {
     "id": "question-reuse",
@@ -9907,7 +10021,7 @@
       "card_law/report.py",
       "card_law/readout.json"
     ],
-    "page": 83
+    "page": 84
   },
   {
     "id": "authority",
@@ -10058,7 +10172,7 @@
       "role_paths/README.md",
       "role_audit/verify.py"
     ],
-    "page": 84
+    "page": 85
   },
   {
     "id": "tiles",
@@ -10202,7 +10316,7 @@
       "role_paths/results.json",
       "role_audit/verify.py"
     ],
-    "page": 85
+    "page": 86
   },
   {
     "id": "forecast",
@@ -10326,7 +10440,7 @@
       "dual_audit/verify.py",
       "forecast_value/ORIENTATION.md"
     ],
-    "page": 86
+    "page": 87
   },
   {
     "id": "forecast-bins",
@@ -10483,7 +10597,7 @@
       "clarify/clients.json",
       "forecast_value/orientation.json"
     ],
-    "page": 87
+    "page": 88
   },
   {
     "id": "orientation",
@@ -10626,7 +10740,7 @@
       "dual_audit/verify.py",
       "dual_tally/PROTOCOL.md"
     ],
-    "page": 88
+    "page": 89
   },
   {
     "id": "forecast-cost",
@@ -10806,7 +10920,7 @@
       "price_audit/README.md",
       "price_audit/audit.py"
     ],
-    "page": 89
+    "page": 90
   },
   {
     "id": "prior-factors",
@@ -10910,7 +11024,7 @@
       "decision/README.md",
       "pivot_audit/README.md"
     ],
-    "page": 90
+    "page": 91
   },
   {
     "id": "prior-pairs",
@@ -11146,7 +11260,7 @@
       "recount_aux/priors.py",
       "consistency_aux/results.json"
     ],
-    "page": 91
+    "page": 92
   },
   {
     "id": "prior-loss",
@@ -11357,7 +11471,7 @@
       "pivot_audit/README.md",
       "pivots/PROTOCOL.md"
     ],
-    "page": 92
+    "page": 93
   },
   {
     "id": "hidden-byte",
@@ -11490,7 +11604,7 @@
       "parameter_check/check.py",
       "related/handoff.md"
     ],
-    "page": 93
+    "page": 94
   },
   {
     "id": "independent-owners",
@@ -11599,7 +11713,7 @@
       "power_limits/controls.py",
       "power_limits/bounds.json"
     ],
-    "page": 94
+    "page": 95
   },
   {
     "id": "uniform-power",
@@ -11677,6 +11791,6 @@
       "worst_check/README.md",
       "worst_check/certificate.json"
     ],
-    "page": 95
+    "page": 96
   }
 ]

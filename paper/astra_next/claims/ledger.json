@@ -831,6 +831,30 @@
     "status": "checked against local records",
     "unit": "histories"
   },
+  "fresh_answers": {
+    "claim": "Under a null of no positive mean advantage, the largest probabilities of reproducing each exact set of 160 answers are Qwen3 10.01%, Granite 13.17%.",
+    "command": "python3 -B -S -m paper.astra_next.reply_law.study",
+    "denominator": 40,
+    "display": [],
+    "evidence": [
+      {
+        "key": "/profiles/t",
+        "output": "paper/astra_next/reply_law/results.json",
+        "sha256": "f98a0038eacf8535bffb42bcb637a0ab997b245da157635acd03b86be910a29b"
+      },
+      {
+        "key": "/profiles/g",
+        "output": "paper/astra_next/reply_law/results.json",
+        "sha256": "09fa976cf01c4943de0b3be80a5b3fef8dca6766dbbc8cf852aca3d2b0db4f28"
+      }
+    ],
+    "id": "fresh_answers",
+    "kind": "bound",
+    "sample": "Fixed confirmations and separate stochastic response laws for each profile",
+    "scope": "Counterexamples with arbitrary dependence within each context. The numbers concern hypothetical service laws. No service variability was estimated.",
+    "status": "checked against local records",
+    "unit": "independent contexts per profile"
+  },
   "global_g": {
     "claim": "A post hoc prefix and count rule matches all 60 Granite choices and all 76 repeats. It chooses the lower-risk program 30 times in the original block.",
     "command": "python3 -B -S -m paper.astra_next.global_read.check",
