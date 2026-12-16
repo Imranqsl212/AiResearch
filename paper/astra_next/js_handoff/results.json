@@ -1,0 +1,3136 @@
+{
+  "controls": "2342de5868435d6485cecd21231393acb7169526f624d359e832cb9ae7f654f6",
+  "profiles": {
+    "g": {
+      "confirmed": {
+        "all": {
+          "calls": 56,
+          "declined": 1,
+          "direct": [
+            280,
+            230
+          ],
+          "direct_ninth": [
+            280,
+            230
+          ],
+          "edit": [
+            230,
+            60
+          ],
+          "faulty": 280,
+          "one": [
+            270,
+            150
+          ],
+          "switch_orders": 16,
+          "tool": [
+            270,
+            140
+          ],
+          "tool_ninth": [
+            270,
+            140
+          ],
+          "working": 280
+        },
+        "by_package": {
+          "js-yaml": {
+            "calls": 8,
+            "declined": 1,
+            "direct": [
+              40,
+              20
+            ],
+            "direct_ninth": [
+              40,
+              20
+            ],
+            "edit": [
+              30,
+              10
+            ],
+            "faulty": 40,
+            "one": [
+              40,
+              20
+            ],
+            "switch_orders": 2,
+            "tool": [
+              40,
+              10
+            ],
+            "tool_ninth": [
+              40,
+              10
+            ],
+            "working": 40
+          },
+          "markdown-it": {
+            "calls": 8,
+            "declined": 0,
+            "direct": [
+              40,
+              40
+            ],
+            "direct_ninth": [
+              40,
+              40
+            ],
+            "edit": [
+              30,
+              20
+            ],
+            "faulty": 40,
+            "one": [
+              30,
+              30
+            ],
+            "switch_orders": 4,
+            "tool": [
+              30,
+              30
+            ],
+            "tool_ninth": [
+              30,
+              30
+            ],
+            "working": 40
+          },
+          "papaparse": {
+            "calls": 8,
+            "declined": 0,
+            "direct": [
+              40,
+              30
+            ],
+            "direct_ninth": [
+              40,
+              30
+            ],
+            "edit": [
+              20,
+              20
+            ],
+            "faulty": 40,
+            "one": [
+              40,
+              20
+            ],
+            "switch_orders": 2,
+            "tool": [
+              40,
+              20
+            ],
+            "tool_ninth": [
+              40,
+              20
+            ],
+            "working": 40
+          },
+          "prettier": {
+            "calls": 8,
+            "declined": 0,
+            "direct": [
+              40,
+              40
+            ],
+            "direct_ninth": [
+              40,
+              40
+            ],
+            "edit": [
+              40,
+              0
+            ],
+            "faulty": 40,
+            "one": [
+              40,
+              30
+            ],
+            "switch_orders": 3,
+            "tool": [
+              40,
+              30
+            ],
+            "tool_ninth": [
+              40,
+              30
+            ],
+            "working": 40
+          },
+          "qs": {
+            "calls": 8,
+            "declined": 0,
+            "direct": [
+              40,
+              20
+            ],
+            "direct_ninth": [
+              40,
+              20
+            ],
+            "edit": [
+              30,
+              10
+            ],
+            "faulty": 40,
+            "one": [
+              40,
+              0
+            ],
+            "switch_orders": 0,
+            "tool": [
+              40,
+              0
+            ],
+            "tool_ninth": [
+              40,
+              0
+            ],
+            "working": 40
+          },
+          "semver": {
+            "calls": 8,
+            "declined": 0,
+            "direct": [
+              40,
+              40
+            ],
+            "direct_ninth": [
+              40,
+              40
+            ],
+            "edit": [
+              40,
+              0
+            ],
+            "faulty": 40,
+            "one": [
+              40,
+              20
+            ],
+            "switch_orders": 2,
+            "tool": [
+              40,
+              20
+            ],
+            "tool_ninth": [
+              40,
+              20
+            ],
+            "working": 40
+          },
+          "yargs-parser": {
+            "calls": 8,
+            "declined": 0,
+            "direct": [
+              40,
+              40
+            ],
+            "direct_ninth": [
+              40,
+              40
+            ],
+            "edit": [
+              40,
+              0
+            ],
+            "faulty": 40,
+            "one": [
+              40,
+              30
+            ],
+            "switch_orders": 3,
+            "tool": [
+              40,
+              30
+            ],
+            "tool_ninth": [
+              40,
+              30
+            ],
+            "working": 40
+          }
+        },
+        "leave_out": {
+          "js-yaml": {
+            "calls": 48,
+            "declined": 0,
+            "direct": [
+              240,
+              210
+            ],
+            "direct_ninth": [
+              240,
+              210
+            ],
+            "edit": [
+              200,
+              50
+            ],
+            "faulty": 240,
+            "one": [
+              230,
+              130
+            ],
+            "switch_orders": 14,
+            "tool": [
+              230,
+              130
+            ],
+            "tool_ninth": [
+              230,
+              130
+            ],
+            "working": 240
+          },
+          "markdown-it": {
+            "calls": 48,
+            "declined": 1,
+            "direct": [
+              240,
+              190
+            ],
+            "direct_ninth": [
+              240,
+              190
+            ],
+            "edit": [
+              200,
+              40
+            ],
+            "faulty": 240,
+            "one": [
+              240,
+              120
+            ],
+            "switch_orders": 12,
+            "tool": [
+              240,
+              110
+            ],
+            "tool_ninth": [
+              240,
+              110
+            ],
+            "working": 240
+          },
+          "papaparse": {
+            "calls": 48,
+            "declined": 1,
+            "direct": [
+              240,
+              200
+            ],
+            "direct_ninth": [
+              240,
+              200
+            ],
+            "edit": [
+              210,
+              40
+            ],
+            "faulty": 240,
+            "one": [
+              230,
+              130
+            ],
+            "switch_orders": 14,
+            "tool": [
+              230,
+              120
+            ],
+            "tool_ninth": [
+              230,
+              120
+            ],
+            "working": 240
+          },
+          "prettier": {
+            "calls": 48,
+            "declined": 1,
+            "direct": [
+              240,
+              190
+            ],
+            "direct_ninth": [
+              240,
+              190
+            ],
+            "edit": [
+              190,
+              60
+            ],
+            "faulty": 240,
+            "one": [
+              230,
+              120
+            ],
+            "switch_orders": 13,
+            "tool": [
+              230,
+              110
+            ],
+            "tool_ninth": [
+              230,
+              110
+            ],
+            "working": 240
+          },
+          "qs": {
+            "calls": 48,
+            "declined": 1,
+            "direct": [
+              240,
+              210
+            ],
+            "direct_ninth": [
+              240,
+              210
+            ],
+            "edit": [
+              200,
+              50
+            ],
+            "faulty": 240,
+            "one": [
+              230,
+              150
+            ],
+            "switch_orders": 16,
+            "tool": [
+              230,
+              140
+            ],
+            "tool_ninth": [
+              230,
+              140
+            ],
+            "working": 240
+          },
+          "semver": {
+            "calls": 48,
+            "declined": 1,
+            "direct": [
+              240,
+              190
+            ],
+            "direct_ninth": [
+              240,
+              190
+            ],
+            "edit": [
+              190,
+              60
+            ],
+            "faulty": 240,
+            "one": [
+              230,
+              130
+            ],
+            "switch_orders": 14,
+            "tool": [
+              230,
+              120
+            ],
+            "tool_ninth": [
+              230,
+              120
+            ],
+            "working": 240
+          },
+          "yargs-parser": {
+            "calls": 48,
+            "declined": 1,
+            "direct": [
+              240,
+              190
+            ],
+            "direct_ninth": [
+              240,
+              190
+            ],
+            "edit": [
+              190,
+              60
+            ],
+            "faulty": 240,
+            "one": [
+              230,
+              120
+            ],
+            "switch_orders": 13,
+            "tool": [
+              230,
+              110
+            ],
+            "tool_ninth": [
+              230,
+              110
+            ],
+            "working": 240
+          }
+        }
+      },
+      "posterior": {
+        "all": {
+          "bound": {
+            "ambiguity": 392,
+            "delivery": 64,
+            "different_delivery": 0,
+            "finish_cap": 616,
+            "gap": 24,
+            "gap_ninth": 24,
+            "intrinsic": 112,
+            "pairs": 56,
+            "same": 49,
+            "same_finish": 49,
+            "text_cap": 616
+          },
+          "calls": 112,
+          "declined": 0,
+          "edit": [
+            461,
+            91
+          ],
+          "faulty": 560,
+          "one": [
+            520,
+            120
+          ],
+          "switch_orders": 16,
+          "tool": [
+            520,
+            120
+          ],
+          "tool_ninth": [
+            520,
+            120
+          ],
+          "working": 560
+        },
+        "by_package": {
+          "js-yaml": {
+            "bound": {
+              "ambiguity": 48,
+              "delivery": 16,
+              "different_delivery": 0,
+              "finish_cap": 96,
+              "gap": 0,
+              "gap_ninth": 0,
+              "intrinsic": 16,
+              "pairs": 8,
+              "same": 6,
+              "same_finish": 6,
+              "text_cap": 96
+            },
+            "calls": 16,
+            "declined": 0,
+            "edit": [
+              60,
+              20
+            ],
+            "faulty": 80,
+            "one": [
+              78,
+              18
+            ],
+            "switch_orders": 2,
+            "tool": [
+              78,
+              18
+            ],
+            "tool_ninth": [
+              78,
+              18
+            ],
+            "working": 80
+          },
+          "markdown-it": {
+            "bound": {
+              "ambiguity": 56,
+              "delivery": 16,
+              "different_delivery": 0,
+              "finish_cap": 88,
+              "gap": -8,
+              "gap_ninth": -8,
+              "intrinsic": 16,
+              "pairs": 8,
+              "same": 7,
+              "same_finish": 7,
+              "text_cap": 88
+            },
+            "calls": 16,
+            "declined": 0,
+            "edit": [
+              61,
+              11
+            ],
+            "faulty": 80,
+            "one": [
+              60,
+              20
+            ],
+            "switch_orders": 4,
+            "tool": [
+              60,
+              20
+            ],
+            "tool_ninth": [
+              60,
+              20
+            ],
+            "working": 80
+          },
+          "papaparse": {
+            "bound": {
+              "ambiguity": 64,
+              "delivery": 0,
+              "different_delivery": 0,
+              "finish_cap": 80,
+              "gap": 24,
+              "gap_ninth": 24,
+              "intrinsic": 16,
+              "pairs": 8,
+              "same": 8,
+              "same_finish": 8,
+              "text_cap": 80
+            },
+            "calls": 16,
+            "declined": 0,
+            "edit": [
+              40,
+              40
+            ],
+            "faulty": 80,
+            "one": [
+              77,
+              27
+            ],
+            "switch_orders": 3,
+            "tool": [
+              77,
+              27
+            ],
+            "tool_ninth": [
+              77,
+              27
+            ],
+            "working": 80
+          },
+          "prettier": {
+            "bound": {
+              "ambiguity": 64,
+              "delivery": 0,
+              "different_delivery": 0,
+              "finish_cap": 80,
+              "gap": 24,
+              "gap_ninth": 24,
+              "intrinsic": 16,
+              "pairs": 8,
+              "same": 8,
+              "same_finish": 8,
+              "text_cap": 80
+            },
+            "calls": 16,
+            "declined": 0,
+            "edit": [
+              80,
+              0
+            ],
+            "faulty": 80,
+            "one": [
+              77,
+              27
+            ],
+            "switch_orders": 3,
+            "tool": [
+              77,
+              27
+            ],
+            "tool_ninth": [
+              77,
+              27
+            ],
+            "working": 80
+          },
+          "qs": {
+            "bound": {
+              "ambiguity": 56,
+              "delivery": 8,
+              "different_delivery": 0,
+              "finish_cap": 88,
+              "gap": -8,
+              "gap_ninth": -8,
+              "intrinsic": 16,
+              "pairs": 8,
+              "same": 7,
+              "same_finish": 7,
+              "text_cap": 88
+            },
+            "calls": 16,
+            "declined": 0,
+            "edit": [
+              60,
+              20
+            ],
+            "faulty": 80,
+            "one": [
+              80,
+              0
+            ],
+            "switch_orders": 0,
+            "tool": [
+              80,
+              0
+            ],
+            "tool_ninth": [
+              80,
+              0
+            ],
+            "working": 80
+          },
+          "semver": {
+            "bound": {
+              "ambiguity": 56,
+              "delivery": 8,
+              "different_delivery": 0,
+              "finish_cap": 88,
+              "gap": 0,
+              "gap_ninth": 0,
+              "intrinsic": 16,
+              "pairs": 8,
+              "same": 7,
+              "same_finish": 7,
+              "text_cap": 88
+            },
+            "calls": 16,
+            "declined": 0,
+            "edit": [
+              80,
+              0
+            ],
+            "faulty": 80,
+            "one": [
+              79,
+              9
+            ],
+            "switch_orders": 1,
+            "tool": [
+              79,
+              9
+            ],
+            "tool_ninth": [
+              79,
+              9
+            ],
+            "working": 80
+          },
+          "yargs-parser": {
+            "bound": {
+              "ambiguity": 48,
+              "delivery": 16,
+              "different_delivery": 0,
+              "finish_cap": 96,
+              "gap": -8,
+              "gap_ninth": -8,
+              "intrinsic": 16,
+              "pairs": 8,
+              "same": 6,
+              "same_finish": 6,
+              "text_cap": 96
+            },
+            "calls": 16,
+            "declined": 0,
+            "edit": [
+              80,
+              0
+            ],
+            "faulty": 80,
+            "one": [
+              69,
+              19
+            ],
+            "switch_orders": 3,
+            "tool": [
+              69,
+              19
+            ],
+            "tool_ninth": [
+              69,
+              19
+            ],
+            "working": 80
+          }
+        },
+        "leave_out": {
+          "js-yaml": {
+            "bound": {
+              "ambiguity": 344,
+              "delivery": 48,
+              "different_delivery": 0,
+              "finish_cap": 520,
+              "gap": 24,
+              "gap_ninth": 24,
+              "intrinsic": 96,
+              "pairs": 48,
+              "same": 43,
+              "same_finish": 43,
+              "text_cap": 520
+            },
+            "calls": 96,
+            "declined": 0,
+            "edit": [
+              401,
+              71
+            ],
+            "faulty": 480,
+            "one": [
+              442,
+              102
+            ],
+            "switch_orders": 14,
+            "tool": [
+              442,
+              102
+            ],
+            "tool_ninth": [
+              442,
+              102
+            ],
+            "working": 480
+          },
+          "markdown-it": {
+            "bound": {
+              "ambiguity": 336,
+              "delivery": 48,
+              "different_delivery": 0,
+              "finish_cap": 528,
+              "gap": 32,
+              "gap_ninth": 32,
+              "intrinsic": 96,
+              "pairs": 48,
+              "same": 42,
+              "same_finish": 42,
+              "text_cap": 528
+            },
+            "calls": 96,
+            "declined": 0,
+            "edit": [
+              400,
+              80
+            ],
+            "faulty": 480,
+            "one": [
+              460,
+              100
+            ],
+            "switch_orders": 12,
+            "tool": [
+              460,
+              100
+            ],
+            "tool_ninth": [
+              460,
+              100
+            ],
+            "working": 480
+          },
+          "papaparse": {
+            "bound": {
+              "ambiguity": 328,
+              "delivery": 64,
+              "different_delivery": 0,
+              "finish_cap": 536,
+              "gap": 0,
+              "gap_ninth": 0,
+              "intrinsic": 96,
+              "pairs": 48,
+              "same": 41,
+              "same_finish": 41,
+              "text_cap": 536
+            },
+            "calls": 96,
+            "declined": 0,
+            "edit": [
+              421,
+              51
+            ],
+            "faulty": 480,
+            "one": [
+              443,
+              93
+            ],
+            "switch_orders": 13,
+            "tool": [
+              443,
+              93
+            ],
+            "tool_ninth": [
+              443,
+              93
+            ],
+            "working": 480
+          },
+          "prettier": {
+            "bound": {
+              "ambiguity": 328,
+              "delivery": 64,
+              "different_delivery": 0,
+              "finish_cap": 536,
+              "gap": 0,
+              "gap_ninth": 0,
+              "intrinsic": 96,
+              "pairs": 48,
+              "same": 41,
+              "same_finish": 41,
+              "text_cap": 536
+            },
+            "calls": 96,
+            "declined": 0,
+            "edit": [
+              381,
+              91
+            ],
+            "faulty": 480,
+            "one": [
+              443,
+              93
+            ],
+            "switch_orders": 13,
+            "tool": [
+              443,
+              93
+            ],
+            "tool_ninth": [
+              443,
+              93
+            ],
+            "working": 480
+          },
+          "qs": {
+            "bound": {
+              "ambiguity": 336,
+              "delivery": 56,
+              "different_delivery": 0,
+              "finish_cap": 528,
+              "gap": 32,
+              "gap_ninth": 32,
+              "intrinsic": 96,
+              "pairs": 48,
+              "same": 42,
+              "same_finish": 42,
+              "text_cap": 528
+            },
+            "calls": 96,
+            "declined": 0,
+            "edit": [
+              401,
+              71
+            ],
+            "faulty": 480,
+            "one": [
+              440,
+              120
+            ],
+            "switch_orders": 16,
+            "tool": [
+              440,
+              120
+            ],
+            "tool_ninth": [
+              440,
+              120
+            ],
+            "working": 480
+          },
+          "semver": {
+            "bound": {
+              "ambiguity": 336,
+              "delivery": 56,
+              "different_delivery": 0,
+              "finish_cap": 528,
+              "gap": 24,
+              "gap_ninth": 24,
+              "intrinsic": 96,
+              "pairs": 48,
+              "same": 42,
+              "same_finish": 42,
+              "text_cap": 528
+            },
+            "calls": 96,
+            "declined": 0,
+            "edit": [
+              381,
+              91
+            ],
+            "faulty": 480,
+            "one": [
+              441,
+              111
+            ],
+            "switch_orders": 15,
+            "tool": [
+              441,
+              111
+            ],
+            "tool_ninth": [
+              441,
+              111
+            ],
+            "working": 480
+          },
+          "yargs-parser": {
+            "bound": {
+              "ambiguity": 344,
+              "delivery": 48,
+              "different_delivery": 0,
+              "finish_cap": 520,
+              "gap": 32,
+              "gap_ninth": 32,
+              "intrinsic": 96,
+              "pairs": 48,
+              "same": 43,
+              "same_finish": 43,
+              "text_cap": 520
+            },
+            "calls": 96,
+            "declined": 0,
+            "edit": [
+              381,
+              91
+            ],
+            "faulty": 480,
+            "one": [
+              451,
+              101
+            ],
+            "switch_orders": 13,
+            "tool": [
+              451,
+              101
+            ],
+            "tool_ninth": [
+              451,
+              101
+            ],
+            "working": 480
+          }
+        }
+      },
+      "raw": {
+        "all": {
+          "bound": {
+            "ambiguity": 440,
+            "delivery": 8,
+            "different_delivery": 0,
+            "finish_cap": 568,
+            "gap": 0,
+            "gap_ninth": 0,
+            "intrinsic": 112,
+            "pairs": 56,
+            "same": 55,
+            "same_finish": 55,
+            "text_cap": 568
+          },
+          "calls": 112,
+          "declined": 0,
+          "edit": [
+            460,
+            100
+          ],
+          "faulty": 560,
+          "one": [
+            499,
+            69
+          ],
+          "switch_orders": 13,
+          "tool": [
+            499,
+            69
+          ],
+          "tool_ninth": [
+            499,
+            69
+          ],
+          "working": 560
+        },
+        "by_package": {
+          "js-yaml": {
+            "bound": {
+              "ambiguity": 64,
+              "delivery": 0,
+              "different_delivery": 0,
+              "finish_cap": 80,
+              "gap": 0,
+              "gap_ninth": 0,
+              "intrinsic": 16,
+              "pairs": 8,
+              "same": 8,
+              "same_finish": 8,
+              "text_cap": 80
+            },
+            "calls": 16,
+            "declined": 0,
+            "edit": [
+              60,
+              20
+            ],
+            "faulty": 80,
+            "one": [
+              80,
+              0
+            ],
+            "switch_orders": 0,
+            "tool": [
+              80,
+              0
+            ],
+            "tool_ninth": [
+              80,
+              0
+            ],
+            "working": 80
+          },
+          "markdown-it": {
+            "bound": {
+              "ambiguity": 56,
+              "delivery": 8,
+              "different_delivery": 0,
+              "finish_cap": 88,
+              "gap": -8,
+              "gap_ninth": -8,
+              "intrinsic": 16,
+              "pairs": 8,
+              "same": 7,
+              "same_finish": 7,
+              "text_cap": 88
+            },
+            "calls": 16,
+            "declined": 0,
+            "edit": [
+              60,
+              20
+            ],
+            "faulty": 80,
+            "one": [
+              60,
+              20
+            ],
+            "switch_orders": 4,
+            "tool": [
+              60,
+              20
+            ],
+            "tool_ninth": [
+              60,
+              20
+            ],
+            "working": 80
+          },
+          "papaparse": {
+            "bound": {
+              "ambiguity": 64,
+              "delivery": 0,
+              "different_delivery": 0,
+              "finish_cap": 80,
+              "gap": 0,
+              "gap_ninth": 0,
+              "intrinsic": 16,
+              "pairs": 8,
+              "same": 8,
+              "same_finish": 8,
+              "text_cap": 80
+            },
+            "calls": 16,
+            "declined": 0,
+            "edit": [
+              40,
+              40
+            ],
+            "faulty": 80,
+            "one": [
+              70,
+              10
+            ],
+            "switch_orders": 2,
+            "tool": [
+              70,
+              10
+            ],
+            "tool_ninth": [
+              70,
+              10
+            ],
+            "working": 80
+          },
+          "prettier": {
+            "bound": {
+              "ambiguity": 64,
+              "delivery": 0,
+              "different_delivery": 0,
+              "finish_cap": 80,
+              "gap": 8,
+              "gap_ninth": 8,
+              "intrinsic": 16,
+              "pairs": 8,
+              "same": 8,
+              "same_finish": 8,
+              "text_cap": 80
+            },
+            "calls": 16,
+            "declined": 0,
+            "edit": [
+              80,
+              0
+            ],
+            "faulty": 80,
+            "one": [
+              59,
+              29
+            ],
+            "switch_orders": 5,
+            "tool": [
+              59,
+              29
+            ],
+            "tool_ninth": [
+              59,
+              29
+            ],
+            "working": 80
+          },
+          "qs": {
+            "bound": {
+              "ambiguity": 64,
+              "delivery": 0,
+              "different_delivery": 0,
+              "finish_cap": 80,
+              "gap": 0,
+              "gap_ninth": 0,
+              "intrinsic": 16,
+              "pairs": 8,
+              "same": 8,
+              "same_finish": 8,
+              "text_cap": 80
+            },
+            "calls": 16,
+            "declined": 0,
+            "edit": [
+              60,
+              20
+            ],
+            "faulty": 80,
+            "one": [
+              80,
+              0
+            ],
+            "switch_orders": 0,
+            "tool": [
+              80,
+              0
+            ],
+            "tool_ninth": [
+              80,
+              0
+            ],
+            "working": 80
+          },
+          "semver": {
+            "bound": {
+              "ambiguity": 64,
+              "delivery": 0,
+              "different_delivery": 0,
+              "finish_cap": 80,
+              "gap": 0,
+              "gap_ninth": 0,
+              "intrinsic": 16,
+              "pairs": 8,
+              "same": 8,
+              "same_finish": 8,
+              "text_cap": 80
+            },
+            "calls": 16,
+            "declined": 0,
+            "edit": [
+              80,
+              0
+            ],
+            "faulty": 80,
+            "one": [
+              70,
+              10
+            ],
+            "switch_orders": 2,
+            "tool": [
+              70,
+              10
+            ],
+            "tool_ninth": [
+              70,
+              10
+            ],
+            "working": 80
+          },
+          "yargs-parser": {
+            "bound": {
+              "ambiguity": 64,
+              "delivery": 0,
+              "different_delivery": 0,
+              "finish_cap": 80,
+              "gap": 0,
+              "gap_ninth": 0,
+              "intrinsic": 16,
+              "pairs": 8,
+              "same": 8,
+              "same_finish": 8,
+              "text_cap": 80
+            },
+            "calls": 16,
+            "declined": 0,
+            "edit": [
+              80,
+              0
+            ],
+            "faulty": 80,
+            "one": [
+              80,
+              0
+            ],
+            "switch_orders": 0,
+            "tool": [
+              80,
+              0
+            ],
+            "tool_ninth": [
+              80,
+              0
+            ],
+            "working": 80
+          }
+        },
+        "leave_out": {
+          "js-yaml": {
+            "bound": {
+              "ambiguity": 376,
+              "delivery": 8,
+              "different_delivery": 0,
+              "finish_cap": 488,
+              "gap": 0,
+              "gap_ninth": 0,
+              "intrinsic": 96,
+              "pairs": 48,
+              "same": 47,
+              "same_finish": 47,
+              "text_cap": 488
+            },
+            "calls": 96,
+            "declined": 0,
+            "edit": [
+              400,
+              80
+            ],
+            "faulty": 480,
+            "one": [
+              419,
+              69
+            ],
+            "switch_orders": 13,
+            "tool": [
+              419,
+              69
+            ],
+            "tool_ninth": [
+              419,
+              69
+            ],
+            "working": 480
+          },
+          "markdown-it": {
+            "bound": {
+              "ambiguity": 384,
+              "delivery": 0,
+              "different_delivery": 0,
+              "finish_cap": 480,
+              "gap": 8,
+              "gap_ninth": 8,
+              "intrinsic": 96,
+              "pairs": 48,
+              "same": 48,
+              "same_finish": 48,
+              "text_cap": 480
+            },
+            "calls": 96,
+            "declined": 0,
+            "edit": [
+              400,
+              80
+            ],
+            "faulty": 480,
+            "one": [
+              439,
+              49
+            ],
+            "switch_orders": 9,
+            "tool": [
+              439,
+              49
+            ],
+            "tool_ninth": [
+              439,
+              49
+            ],
+            "working": 480
+          },
+          "papaparse": {
+            "bound": {
+              "ambiguity": 376,
+              "delivery": 8,
+              "different_delivery": 0,
+              "finish_cap": 488,
+              "gap": 0,
+              "gap_ninth": 0,
+              "intrinsic": 96,
+              "pairs": 48,
+              "same": 47,
+              "same_finish": 47,
+              "text_cap": 488
+            },
+            "calls": 96,
+            "declined": 0,
+            "edit": [
+              420,
+              60
+            ],
+            "faulty": 480,
+            "one": [
+              429,
+              59
+            ],
+            "switch_orders": 11,
+            "tool": [
+              429,
+              59
+            ],
+            "tool_ninth": [
+              429,
+              59
+            ],
+            "working": 480
+          },
+          "prettier": {
+            "bound": {
+              "ambiguity": 376,
+              "delivery": 8,
+              "different_delivery": 0,
+              "finish_cap": 488,
+              "gap": -8,
+              "gap_ninth": -8,
+              "intrinsic": 96,
+              "pairs": 48,
+              "same": 47,
+              "same_finish": 47,
+              "text_cap": 488
+            },
+            "calls": 96,
+            "declined": 0,
+            "edit": [
+              380,
+              100
+            ],
+            "faulty": 480,
+            "one": [
+              440,
+              40
+            ],
+            "switch_orders": 8,
+            "tool": [
+              440,
+              40
+            ],
+            "tool_ninth": [
+              440,
+              40
+            ],
+            "working": 480
+          },
+          "qs": {
+            "bound": {
+              "ambiguity": 376,
+              "delivery": 8,
+              "different_delivery": 0,
+              "finish_cap": 488,
+              "gap": 0,
+              "gap_ninth": 0,
+              "intrinsic": 96,
+              "pairs": 48,
+              "same": 47,
+              "same_finish": 47,
+              "text_cap": 488
+            },
+            "calls": 96,
+            "declined": 0,
+            "edit": [
+              400,
+              80
+            ],
+            "faulty": 480,
+            "one": [
+              419,
+              69
+            ],
+            "switch_orders": 13,
+            "tool": [
+              419,
+              69
+            ],
+            "tool_ninth": [
+              419,
+              69
+            ],
+            "working": 480
+          },
+          "semver": {
+            "bound": {
+              "ambiguity": 376,
+              "delivery": 8,
+              "different_delivery": 0,
+              "finish_cap": 488,
+              "gap": 0,
+              "gap_ninth": 0,
+              "intrinsic": 96,
+              "pairs": 48,
+              "same": 47,
+              "same_finish": 47,
+              "text_cap": 488
+            },
+            "calls": 96,
+            "declined": 0,
+            "edit": [
+              380,
+              100
+            ],
+            "faulty": 480,
+            "one": [
+              429,
+              59
+            ],
+            "switch_orders": 11,
+            "tool": [
+              429,
+              59
+            ],
+            "tool_ninth": [
+              429,
+              59
+            ],
+            "working": 480
+          },
+          "yargs-parser": {
+            "bound": {
+              "ambiguity": 376,
+              "delivery": 8,
+              "different_delivery": 0,
+              "finish_cap": 488,
+              "gap": 0,
+              "gap_ninth": 0,
+              "intrinsic": 96,
+              "pairs": 48,
+              "same": 47,
+              "same_finish": 47,
+              "text_cap": 488
+            },
+            "calls": 96,
+            "declined": 0,
+            "edit": [
+              380,
+              100
+            ],
+            "faulty": 480,
+            "one": [
+              419,
+              69
+            ],
+            "switch_orders": 13,
+            "tool": [
+              419,
+              69
+            ],
+            "tool_ninth": [
+              419,
+              69
+            ],
+            "working": 480
+          }
+        }
+      }
+    },
+    "t": {
+      "confirmed": {
+        "all": {
+          "calls": 56,
+          "declined": 7,
+          "direct": [
+            280,
+            230
+          ],
+          "direct_ninth": [
+            280,
+            230
+          ],
+          "edit": [
+            120,
+            130
+          ],
+          "faulty": 280,
+          "one": [
+            150,
+            250
+          ],
+          "switch_orders": 38,
+          "tool": [
+            170,
+            200
+          ],
+          "tool_ninth": [
+            170,
+            200
+          ],
+          "working": 280
+        },
+        "by_package": {
+          "js-yaml": {
+            "calls": 8,
+            "declined": 3,
+            "direct": [
+              40,
+              20
+            ],
+            "direct_ninth": [
+              40,
+              20
+            ],
+            "edit": [
+              20,
+              20
+            ],
+            "faulty": 40,
+            "one": [
+              20,
+              40
+            ],
+            "switch_orders": 6,
+            "tool": [
+              30,
+              20
+            ],
+            "tool_ninth": [
+              30,
+              20
+            ],
+            "working": 40
+          },
+          "markdown-it": {
+            "calls": 8,
+            "declined": 0,
+            "direct": [
+              40,
+              40
+            ],
+            "direct_ninth": [
+              40,
+              40
+            ],
+            "edit": [
+              0,
+              20
+            ],
+            "faulty": 40,
+            "one": [
+              20,
+              40
+            ],
+            "switch_orders": 6,
+            "tool": [
+              20,
+              40
+            ],
+            "tool_ninth": [
+              20,
+              40
+            ],
+            "working": 40
+          },
+          "papaparse": {
+            "calls": 8,
+            "declined": 1,
+            "direct": [
+              40,
+              30
+            ],
+            "direct_ninth": [
+              40,
+              30
+            ],
+            "edit": [
+              30,
+              20
+            ],
+            "faulty": 40,
+            "one": [
+              20,
+              30
+            ],
+            "switch_orders": 5,
+            "tool": [
+              20,
+              20
+            ],
+            "tool_ninth": [
+              20,
+              20
+            ],
+            "working": 40
+          },
+          "prettier": {
+            "calls": 8,
+            "declined": 0,
+            "direct": [
+              40,
+              40
+            ],
+            "direct_ninth": [
+              40,
+              40
+            ],
+            "edit": [
+              30,
+              20
+            ],
+            "faulty": 40,
+            "one": [
+              20,
+              40
+            ],
+            "switch_orders": 6,
+            "tool": [
+              20,
+              40
+            ],
+            "tool_ninth": [
+              20,
+              40
+            ],
+            "working": 40
+          },
+          "qs": {
+            "calls": 8,
+            "declined": 3,
+            "direct": [
+              40,
+              20
+            ],
+            "direct_ninth": [
+              40,
+              20
+            ],
+            "edit": [
+              10,
+              10
+            ],
+            "faulty": 40,
+            "one": [
+              20,
+              40
+            ],
+            "switch_orders": 6,
+            "tool": [
+              30,
+              20
+            ],
+            "tool_ninth": [
+              30,
+              20
+            ],
+            "working": 40
+          },
+          "semver": {
+            "calls": 8,
+            "declined": 0,
+            "direct": [
+              40,
+              40
+            ],
+            "direct_ninth": [
+              40,
+              40
+            ],
+            "edit": [
+              20,
+              0
+            ],
+            "faulty": 40,
+            "one": [
+              30,
+              30
+            ],
+            "switch_orders": 4,
+            "tool": [
+              30,
+              30
+            ],
+            "tool_ninth": [
+              30,
+              30
+            ],
+            "working": 40
+          },
+          "yargs-parser": {
+            "calls": 8,
+            "declined": 0,
+            "direct": [
+              40,
+              40
+            ],
+            "direct_ninth": [
+              40,
+              40
+            ],
+            "edit": [
+              10,
+              40
+            ],
+            "faulty": 40,
+            "one": [
+              20,
+              30
+            ],
+            "switch_orders": 5,
+            "tool": [
+              20,
+              30
+            ],
+            "tool_ninth": [
+              20,
+              30
+            ],
+            "working": 40
+          }
+        },
+        "leave_out": {
+          "js-yaml": {
+            "calls": 48,
+            "declined": 4,
+            "direct": [
+              240,
+              210
+            ],
+            "direct_ninth": [
+              240,
+              210
+            ],
+            "edit": [
+              100,
+              110
+            ],
+            "faulty": 240,
+            "one": [
+              130,
+              210
+            ],
+            "switch_orders": 32,
+            "tool": [
+              140,
+              180
+            ],
+            "tool_ninth": [
+              140,
+              180
+            ],
+            "working": 240
+          },
+          "markdown-it": {
+            "calls": 48,
+            "declined": 7,
+            "direct": [
+              240,
+              190
+            ],
+            "direct_ninth": [
+              240,
+              190
+            ],
+            "edit": [
+              120,
+              110
+            ],
+            "faulty": 240,
+            "one": [
+              130,
+              210
+            ],
+            "switch_orders": 32,
+            "tool": [
+              150,
+              160
+            ],
+            "tool_ninth": [
+              150,
+              160
+            ],
+            "working": 240
+          },
+          "papaparse": {
+            "calls": 48,
+            "declined": 6,
+            "direct": [
+              240,
+              200
+            ],
+            "direct_ninth": [
+              240,
+              200
+            ],
+            "edit": [
+              90,
+              110
+            ],
+            "faulty": 240,
+            "one": [
+              130,
+              220
+            ],
+            "switch_orders": 33,
+            "tool": [
+              150,
+              180
+            ],
+            "tool_ninth": [
+              150,
+              180
+            ],
+            "working": 240
+          },
+          "prettier": {
+            "calls": 48,
+            "declined": 7,
+            "direct": [
+              240,
+              190
+            ],
+            "direct_ninth": [
+              240,
+              190
+            ],
+            "edit": [
+              90,
+              110
+            ],
+            "faulty": 240,
+            "one": [
+              130,
+              210
+            ],
+            "switch_orders": 32,
+            "tool": [
+              150,
+              160
+            ],
+            "tool_ninth": [
+              150,
+              160
+            ],
+            "working": 240
+          },
+          "qs": {
+            "calls": 48,
+            "declined": 4,
+            "direct": [
+              240,
+              210
+            ],
+            "direct_ninth": [
+              240,
+              210
+            ],
+            "edit": [
+              110,
+              120
+            ],
+            "faulty": 240,
+            "one": [
+              130,
+              210
+            ],
+            "switch_orders": 32,
+            "tool": [
+              140,
+              180
+            ],
+            "tool_ninth": [
+              140,
+              180
+            ],
+            "working": 240
+          },
+          "semver": {
+            "calls": 48,
+            "declined": 7,
+            "direct": [
+              240,
+              190
+            ],
+            "direct_ninth": [
+              240,
+              190
+            ],
+            "edit": [
+              100,
+              130
+            ],
+            "faulty": 240,
+            "one": [
+              120,
+              220
+            ],
+            "switch_orders": 34,
+            "tool": [
+              140,
+              170
+            ],
+            "tool_ninth": [
+              140,
+              170
+            ],
+            "working": 240
+          },
+          "yargs-parser": {
+            "calls": 48,
+            "declined": 7,
+            "direct": [
+              240,
+              190
+            ],
+            "direct_ninth": [
+              240,
+              190
+            ],
+            "edit": [
+              110,
+              90
+            ],
+            "faulty": 240,
+            "one": [
+              130,
+              220
+            ],
+            "switch_orders": 33,
+            "tool": [
+              150,
+              170
+            ],
+            "tool_ninth": [
+              150,
+              170
+            ],
+            "working": 240
+          }
+        }
+      },
+      "posterior": {
+        "all": {
+          "bound": {
+            "ambiguity": 408,
+            "delivery": 198,
+            "different_delivery": 0,
+            "finish_cap": 600,
+            "gap": 104,
+            "gap_ninth": 104,
+            "intrinsic": 112,
+            "pairs": 56,
+            "same": 51,
+            "same_finish": 51,
+            "text_cap": 600
+          },
+          "calls": 112,
+          "declined": 14,
+          "edit": [
+            221,
+            181
+          ],
+          "faulty": 560,
+          "one": [
+            296,
+            456
+          ],
+          "switch_orders": 72,
+          "tool": [
+            342,
+            362
+          ],
+          "tool_ninth": [
+            342,
+            362
+          ],
+          "working": 560
+        },
+        "by_package": {
+          "js-yaml": {
+            "bound": {
+              "ambiguity": 64,
+              "delivery": 0,
+              "different_delivery": 0,
+              "finish_cap": 80,
+              "gap": 16,
+              "gap_ninth": 16,
+              "intrinsic": 16,
+              "pairs": 8,
+              "same": 8,
+              "same_finish": 8,
+              "text_cap": 80
+            },
+            "calls": 16,
+            "declined": 6,
+            "edit": [
+              40,
+              40
+            ],
+            "faulty": 80,
+            "one": [
+              36,
+              76
+            ],
+            "switch_orders": 12,
+            "tool": [
+              58,
+              38
+            ],
+            "tool_ninth": [
+              58,
+              38
+            ],
+            "working": 80
+          },
+          "markdown-it": {
+            "bound": {
+              "ambiguity": 64,
+              "delivery": 40,
+              "different_delivery": 0,
+              "finish_cap": 80,
+              "gap": 32,
+              "gap_ninth": 32,
+              "intrinsic": 16,
+              "pairs": 8,
+              "same": 8,
+              "same_finish": 8,
+              "text_cap": 80
+            },
+            "calls": 16,
+            "declined": 0,
+            "edit": [
+              0,
+              40
+            ],
+            "faulty": 80,
+            "one": [
+              36,
+              76
+            ],
+            "switch_orders": 12,
+            "tool": [
+              36,
+              76
+            ],
+            "tool_ninth": [
+              36,
+              76
+            ],
+            "working": 80
+          },
+          "papaparse": {
+            "bound": {
+              "ambiguity": 48,
+              "delivery": 24,
+              "different_delivery": 0,
+              "finish_cap": 96,
+              "gap": -16,
+              "gap_ninth": -16,
+              "intrinsic": 16,
+              "pairs": 8,
+              "same": 6,
+              "same_finish": 6,
+              "text_cap": 96
+            },
+            "calls": 16,
+            "declined": 2,
+            "edit": [
+              51,
+              21
+            ],
+            "faulty": 80,
+            "one": [
+              38,
+              58
+            ],
+            "switch_orders": 10,
+            "tool": [
+              40,
+              40
+            ],
+            "tool_ninth": [
+              40,
+              40
+            ],
+            "working": 80
+          },
+          "prettier": {
+            "bound": {
+              "ambiguity": 64,
+              "delivery": 0,
+              "different_delivery": 0,
+              "finish_cap": 80,
+              "gap": 48,
+              "gap_ninth": 48,
+              "intrinsic": 16,
+              "pairs": 8,
+              "same": 8,
+              "same_finish": 8,
+              "text_cap": 80
+            },
+            "calls": 16,
+            "declined": 0,
+            "edit": [
+              60,
+              20
+            ],
+            "faulty": 80,
+            "one": [
+              54,
+              74
+            ],
+            "switch_orders": 10,
+            "tool": [
+              54,
+              74
+            ],
+            "tool_ninth": [
+              54,
+              74
+            ],
+            "working": 80
+          },
+          "qs": {
+            "bound": {
+              "ambiguity": 64,
+              "delivery": 70,
+              "different_delivery": 0,
+              "finish_cap": 80,
+              "gap": 24,
+              "gap_ninth": 24,
+              "intrinsic": 16,
+              "pairs": 8,
+              "same": 8,
+              "same_finish": 8,
+              "text_cap": 80
+            },
+            "calls": 16,
+            "declined": 6,
+            "edit": [
+              10,
+              0
+            ],
+            "faulty": 80,
+            "one": [
+              45,
+              75
+            ],
+            "switch_orders": 11,
+            "tool": [
+              67,
+              37
+            ],
+            "tool_ninth": [
+              67,
+              37
+            ],
+            "working": 80
+          },
+          "semver": {
+            "bound": {
+              "ambiguity": 56,
+              "delivery": 48,
+              "different_delivery": 0,
+              "finish_cap": 88,
+              "gap": 16,
+              "gap_ninth": 16,
+              "intrinsic": 16,
+              "pairs": 8,
+              "same": 7,
+              "same_finish": 7,
+              "text_cap": 88
+            },
+            "calls": 16,
+            "declined": 0,
+            "edit": [
+              40,
+              0
+            ],
+            "faulty": 80,
+            "one": [
+              47,
+              57
+            ],
+            "switch_orders": 9,
+            "tool": [
+              47,
+              57
+            ],
+            "tool_ninth": [
+              47,
+              57
+            ],
+            "working": 80
+          },
+          "yargs-parser": {
+            "bound": {
+              "ambiguity": 48,
+              "delivery": 16,
+              "different_delivery": 0,
+              "finish_cap": 96,
+              "gap": -16,
+              "gap_ninth": -16,
+              "intrinsic": 16,
+              "pairs": 8,
+              "same": 6,
+              "same_finish": 6,
+              "text_cap": 96
+            },
+            "calls": 16,
+            "declined": 0,
+            "edit": [
+              20,
+              60
+            ],
+            "faulty": 80,
+            "one": [
+              40,
+              40
+            ],
+            "switch_orders": 8,
+            "tool": [
+              40,
+              40
+            ],
+            "tool_ninth": [
+              40,
+              40
+            ],
+            "working": 80
+          }
+        },
+        "leave_out": {
+          "js-yaml": {
+            "bound": {
+              "ambiguity": 344,
+              "delivery": 198,
+              "different_delivery": 0,
+              "finish_cap": 520,
+              "gap": 88,
+              "gap_ninth": 88,
+              "intrinsic": 96,
+              "pairs": 48,
+              "same": 43,
+              "same_finish": 43,
+              "text_cap": 520
+            },
+            "calls": 96,
+            "declined": 8,
+            "edit": [
+              181,
+              141
+            ],
+            "faulty": 480,
+            "one": [
+              260,
+              380
+            ],
+            "switch_orders": 60,
+            "tool": [
+              284,
+              324
+            ],
+            "tool_ninth": [
+              284,
+              324
+            ],
+            "working": 480
+          },
+          "markdown-it": {
+            "bound": {
+              "ambiguity": 344,
+              "delivery": 158,
+              "different_delivery": 0,
+              "finish_cap": 520,
+              "gap": 72,
+              "gap_ninth": 72,
+              "intrinsic": 96,
+              "pairs": 48,
+              "same": 43,
+              "same_finish": 43,
+              "text_cap": 520
+            },
+            "calls": 96,
+            "declined": 14,
+            "edit": [
+              221,
+              141
+            ],
+            "faulty": 480,
+            "one": [
+              260,
+              380
+            ],
+            "switch_orders": 60,
+            "tool": [
+              306,
+              286
+            ],
+            "tool_ninth": [
+              306,
+              286
+            ],
+            "working": 480
+          },
+          "papaparse": {
+            "bound": {
+              "ambiguity": 360,
+              "delivery": 174,
+              "different_delivery": 0,
+              "finish_cap": 504,
+              "gap": 120,
+              "gap_ninth": 120,
+              "intrinsic": 96,
+              "pairs": 48,
+              "same": 45,
+              "same_finish": 45,
+              "text_cap": 504
+            },
+            "calls": 96,
+            "declined": 12,
+            "edit": [
+              170,
+              160
+            ],
+            "faulty": 480,
+            "one": [
+              258,
+              398
+            ],
+            "switch_orders": 62,
+            "tool": [
+              302,
+              322
+            ],
+            "tool_ninth": [
+              302,
+              322
+            ],
+            "working": 480
+          },
+          "prettier": {
+            "bound": {
+              "ambiguity": 344,
+              "delivery": 198,
+              "different_delivery": 0,
+              "finish_cap": 520,
+              "gap": 56,
+              "gap_ninth": 56,
+              "intrinsic": 96,
+              "pairs": 48,
+              "same": 43,
+              "same_finish": 43,
+              "text_cap": 520
+            },
+            "calls": 96,
+            "declined": 14,
+            "edit": [
+              161,
+              161
+            ],
+            "faulty": 480,
+            "one": [
+              242,
+              382
+            ],
+            "switch_orders": 62,
+            "tool": [
+              288,
+              288
+            ],
+            "tool_ninth": [
+              288,
+              288
+            ],
+            "working": 480
+          },
+          "qs": {
+            "bound": {
+              "ambiguity": 344,
+              "delivery": 128,
+              "different_delivery": 0,
+              "finish_cap": 520,
+              "gap": 80,
+              "gap_ninth": 80,
+              "intrinsic": 96,
+              "pairs": 48,
+              "same": 43,
+              "same_finish": 43,
+              "text_cap": 520
+            },
+            "calls": 96,
+            "declined": 8,
+            "edit": [
+              211,
+              181
+            ],
+            "faulty": 480,
+            "one": [
+              251,
+              381
+            ],
+            "switch_orders": 61,
+            "tool": [
+              275,
+              325
+            ],
+            "tool_ninth": [
+              275,
+              325
+            ],
+            "working": 480
+          },
+          "semver": {
+            "bound": {
+              "ambiguity": 352,
+              "delivery": 150,
+              "different_delivery": 0,
+              "finish_cap": 512,
+              "gap": 88,
+              "gap_ninth": 88,
+              "intrinsic": 96,
+              "pairs": 48,
+              "same": 44,
+              "same_finish": 44,
+              "text_cap": 512
+            },
+            "calls": 96,
+            "declined": 14,
+            "edit": [
+              181,
+              181
+            ],
+            "faulty": 480,
+            "one": [
+              249,
+              399
+            ],
+            "switch_orders": 63,
+            "tool": [
+              295,
+              305
+            ],
+            "tool_ninth": [
+              295,
+              305
+            ],
+            "working": 480
+          },
+          "yargs-parser": {
+            "bound": {
+              "ambiguity": 360,
+              "delivery": 182,
+              "different_delivery": 0,
+              "finish_cap": 504,
+              "gap": 120,
+              "gap_ninth": 120,
+              "intrinsic": 96,
+              "pairs": 48,
+              "same": 45,
+              "same_finish": 45,
+              "text_cap": 504
+            },
+            "calls": 96,
+            "declined": 14,
+            "edit": [
+              201,
+              121
+            ],
+            "faulty": 480,
+            "one": [
+              256,
+              416
+            ],
+            "switch_orders": 64,
+            "tool": [
+              302,
+              322
+            ],
+            "tool_ninth": [
+              302,
+              322
+            ],
+            "working": 480
+          }
+        }
+      },
+      "raw": {
+        "all": {
+          "bound": {
+            "ambiguity": 424,
+            "delivery": 144,
+            "different_delivery": 0,
+            "finish_cap": 584,
+            "gap": -24,
+            "gap_ninth": -24,
+            "intrinsic": 112,
+            "pairs": 56,
+            "same": 53,
+            "same_finish": 53,
+            "text_cap": 584
+          },
+          "calls": 112,
+          "declined": 16,
+          "edit": [
+            200,
+            240
+          ],
+          "faulty": 560,
+          "one": [
+            150,
+            410
+          ],
+          "switch_orders": 82,
+          "tool": [
+            230,
+            330
+          ],
+          "tool_ninth": [
+            230,
+            330
+          ],
+          "working": 560
+        },
+        "by_package": {
+          "js-yaml": {
+            "bound": {
+              "ambiguity": 56,
+              "delivery": 8,
+              "different_delivery": 0,
+              "finish_cap": 88,
+              "gap": -8,
+              "gap_ninth": -8,
+              "intrinsic": 16,
+              "pairs": 8,
+              "same": 7,
+              "same_finish": 7,
+              "text_cap": 88
+            },
+            "calls": 16,
+            "declined": 8,
+            "edit": [
+              40,
+              40
+            ],
+            "faulty": 80,
+            "one": [
+              0,
+              80
+            ],
+            "switch_orders": 16,
+            "tool": [
+              40,
+              40
+            ],
+            "tool_ninth": [
+              40,
+              40
+            ],
+            "working": 80
+          },
+          "markdown-it": {
+            "bound": {
+              "ambiguity": 64,
+              "delivery": 40,
+              "different_delivery": 0,
+              "finish_cap": 80,
+              "gap": 0,
+              "gap_ninth": 0,
+              "intrinsic": 16,
+              "pairs": 8,
+              "same": 8,
+              "same_finish": 8,
+              "text_cap": 80
+            },
+            "calls": 16,
+            "declined": 0,
+            "edit": [
+              0,
+              40
+            ],
+            "faulty": 80,
+            "one": [
+              0,
+              80
+            ],
+            "switch_orders": 16,
+            "tool": [
+              0,
+              80
+            ],
+            "tool_ninth": [
+              0,
+              80
+            ],
+            "working": 80
+          },
+          "papaparse": {
+            "bound": {
+              "ambiguity": 64,
+              "delivery": 0,
+              "different_delivery": 0,
+              "finish_cap": 80,
+              "gap": 0,
+              "gap_ninth": 0,
+              "intrinsic": 16,
+              "pairs": 8,
+              "same": 8,
+              "same_finish": 8,
+              "text_cap": 80
+            },
+            "calls": 16,
+            "declined": 0,
+            "edit": [
+              40,
+              40
+            ],
+            "faulty": 80,
+            "one": [
+              40,
+              40
+            ],
+            "switch_orders": 8,
+            "tool": [
+              40,
+              40
+            ],
+            "tool_ninth": [
+              40,
+              40
+            ],
+            "working": 80
+          },
+          "prettier": {
+            "bound": {
+              "ambiguity": 48,
+              "delivery": 16,
+              "different_delivery": 0,
+              "finish_cap": 96,
+              "gap": -16,
+              "gap_ninth": -16,
+              "intrinsic": 16,
+              "pairs": 8,
+              "same": 6,
+              "same_finish": 6,
+              "text_cap": 96
+            },
+            "calls": 16,
+            "declined": 0,
+            "edit": [
+              60,
+              20
+            ],
+            "faulty": 80,
+            "one": [
+              40,
+              40
+            ],
+            "switch_orders": 8,
+            "tool": [
+              40,
+              40
+            ],
+            "tool_ninth": [
+              40,
+              40
+            ],
+            "working": 80
+          },
+          "qs": {
+            "bound": {
+              "ambiguity": 64,
+              "delivery": 40,
+              "different_delivery": 0,
+              "finish_cap": 80,
+              "gap": 0,
+              "gap_ninth": 0,
+              "intrinsic": 16,
+              "pairs": 8,
+              "same": 8,
+              "same_finish": 8,
+              "text_cap": 80
+            },
+            "calls": 16,
+            "declined": 8,
+            "edit": [
+              20,
+              20
+            ],
+            "faulty": 80,
+            "one": [
+              0,
+              80
+            ],
+            "switch_orders": 16,
+            "tool": [
+              40,
+              40
+            ],
+            "tool_ninth": [
+              40,
+              40
+            ],
+            "working": 80
+          },
+          "semver": {
+            "bound": {
+              "ambiguity": 64,
+              "delivery": 40,
+              "different_delivery": 0,
+              "finish_cap": 80,
+              "gap": 0,
+              "gap_ninth": 0,
+              "intrinsic": 16,
+              "pairs": 8,
+              "same": 8,
+              "same_finish": 8,
+              "text_cap": 80
+            },
+            "calls": 16,
+            "declined": 0,
+            "edit": [
+              40,
+              0
+            ],
+            "faulty": 80,
+            "one": [
+              30,
+              50
+            ],
+            "switch_orders": 10,
+            "tool": [
+              30,
+              50
+            ],
+            "tool_ninth": [
+              30,
+              50
+            ],
+            "working": 80
+          },
+          "yargs-parser": {
+            "bound": {
+              "ambiguity": 64,
+              "delivery": 0,
+              "different_delivery": 0,
+              "finish_cap": 80,
+              "gap": 0,
+              "gap_ninth": 0,
+              "intrinsic": 16,
+              "pairs": 8,
+              "same": 8,
+              "same_finish": 8,
+              "text_cap": 80
+            },
+            "calls": 16,
+            "declined": 0,
+            "edit": [
+              0,
+              80
+            ],
+            "faulty": 80,
+            "one": [
+              40,
+              40
+            ],
+            "switch_orders": 8,
+            "tool": [
+              40,
+              40
+            ],
+            "tool_ninth": [
+              40,
+              40
+            ],
+            "working": 80
+          }
+        },
+        "leave_out": {
+          "js-yaml": {
+            "bound": {
+              "ambiguity": 368,
+              "delivery": 136,
+              "different_delivery": 0,
+              "finish_cap": 496,
+              "gap": -16,
+              "gap_ninth": -16,
+              "intrinsic": 96,
+              "pairs": 48,
+              "same": 46,
+              "same_finish": 46,
+              "text_cap": 496
+            },
+            "calls": 96,
+            "declined": 8,
+            "edit": [
+              160,
+              200
+            ],
+            "faulty": 480,
+            "one": [
+              150,
+              330
+            ],
+            "switch_orders": 66,
+            "tool": [
+              190,
+              290
+            ],
+            "tool_ninth": [
+              190,
+              290
+            ],
+            "working": 480
+          },
+          "markdown-it": {
+            "bound": {
+              "ambiguity": 360,
+              "delivery": 104,
+              "different_delivery": 0,
+              "finish_cap": 504,
+              "gap": -24,
+              "gap_ninth": -24,
+              "intrinsic": 96,
+              "pairs": 48,
+              "same": 45,
+              "same_finish": 45,
+              "text_cap": 504
+            },
+            "calls": 96,
+            "declined": 16,
+            "edit": [
+              200,
+              200
+            ],
+            "faulty": 480,
+            "one": [
+              150,
+              330
+            ],
+            "switch_orders": 66,
+            "tool": [
+              230,
+              250
+            ],
+            "tool_ninth": [
+              230,
+              250
+            ],
+            "working": 480
+          },
+          "papaparse": {
+            "bound": {
+              "ambiguity": 360,
+              "delivery": 144,
+              "different_delivery": 0,
+              "finish_cap": 504,
+              "gap": -24,
+              "gap_ninth": -24,
+              "intrinsic": 96,
+              "pairs": 48,
+              "same": 45,
+              "same_finish": 45,
+              "text_cap": 504
+            },
+            "calls": 96,
+            "declined": 16,
+            "edit": [
+              160,
+              200
+            ],
+            "faulty": 480,
+            "one": [
+              110,
+              370
+            ],
+            "switch_orders": 74,
+            "tool": [
+              190,
+              290
+            ],
+            "tool_ninth": [
+              190,
+              290
+            ],
+            "working": 480
+          },
+          "prettier": {
+            "bound": {
+              "ambiguity": 376,
+              "delivery": 128,
+              "different_delivery": 0,
+              "finish_cap": 488,
+              "gap": -8,
+              "gap_ninth": -8,
+              "intrinsic": 96,
+              "pairs": 48,
+              "same": 47,
+              "same_finish": 47,
+              "text_cap": 488
+            },
+            "calls": 96,
+            "declined": 16,
+            "edit": [
+              140,
+              220
+            ],
+            "faulty": 480,
+            "one": [
+              110,
+              370
+            ],
+            "switch_orders": 74,
+            "tool": [
+              190,
+              290
+            ],
+            "tool_ninth": [
+              190,
+              290
+            ],
+            "working": 480
+          },
+          "qs": {
+            "bound": {
+              "ambiguity": 360,
+              "delivery": 104,
+              "different_delivery": 0,
+              "finish_cap": 504,
+              "gap": -24,
+              "gap_ninth": -24,
+              "intrinsic": 96,
+              "pairs": 48,
+              "same": 45,
+              "same_finish": 45,
+              "text_cap": 504
+            },
+            "calls": 96,
+            "declined": 8,
+            "edit": [
+              180,
+              220
+            ],
+            "faulty": 480,
+            "one": [
+              150,
+              330
+            ],
+            "switch_orders": 66,
+            "tool": [
+              190,
+              290
+            ],
+            "tool_ninth": [
+              190,
+              290
+            ],
+            "working": 480
+          },
+          "semver": {
+            "bound": {
+              "ambiguity": 360,
+              "delivery": 104,
+              "different_delivery": 0,
+              "finish_cap": 504,
+              "gap": -24,
+              "gap_ninth": -24,
+              "intrinsic": 96,
+              "pairs": 48,
+              "same": 45,
+              "same_finish": 45,
+              "text_cap": 504
+            },
+            "calls": 96,
+            "declined": 16,
+            "edit": [
+              160,
+              240
+            ],
+            "faulty": 480,
+            "one": [
+              120,
+              360
+            ],
+            "switch_orders": 72,
+            "tool": [
+              200,
+              280
+            ],
+            "tool_ninth": [
+              200,
+              280
+            ],
+            "working": 480
+          },
+          "yargs-parser": {
+            "bound": {
+              "ambiguity": 360,
+              "delivery": 144,
+              "different_delivery": 0,
+              "finish_cap": 504,
+              "gap": -24,
+              "gap_ninth": -24,
+              "intrinsic": 96,
+              "pairs": 48,
+              "same": 45,
+              "same_finish": 45,
+              "text_cap": 504
+            },
+            "calls": 96,
+            "declined": 16,
+            "edit": [
+              200,
+              160
+            ],
+            "faulty": 480,
+            "one": [
+              110,
+              370
+            ],
+            "switch_orders": 74,
+            "tool": [
+              190,
+              290
+            ],
+            "tool_ninth": [
+              190,
+              290
+            ],
+            "working": 480
+          }
+        }
+      }
+    }
+  },
+  "protocol": "54bc9f87ba889e65fa55fb14d80e20f60df59f22b63d90767933937871f3e56f"
+}
