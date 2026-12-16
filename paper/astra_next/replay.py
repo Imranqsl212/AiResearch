@@ -221,6 +221,9 @@ def plans(verbose=False):
     child('menu_recount/verify.py','--plans',script=True,verbose=verbose)
     child('dual_tally.usage','--plans',verbose=verbose)
     child('dual_audit/verify.py','--plans',script=True,verbose=verbose)
+    child('three_cards.usage','--plans',verbose=verbose)
+    child('three_check/verify.py',script=True,verbose=verbose)
+    child('three_cards.reconcile',verbose=verbose)
     child('identity.reconcile',verbose=verbose)
     child('identity.price',verbose=verbose)
     child('identity_audit/check.py',script=True,verbose=verbose)
@@ -314,7 +317,7 @@ def power(verbose=False):
 
 
 def results(verbose=False):
-    from .dual_tally.usage import gate
+    from .three_cards.usage import gate
     states, _ = gate()
     print('Audited conditional studies',states,flush=True)
     calibration(verbose)
@@ -449,6 +452,9 @@ def results(verbose=False):
     if states['dual_tally']=='complete':
         child('dual_tally.score',verbose=verbose)
         child('dual_audit/verify.py','--sealed',script=True,verbose=verbose)
+    if states['three_cards']=='complete':
+        child('three_cards.score',verbose=verbose)
+        child('three_cards.reconcile','--sealed',verbose=verbose)
     article(verbose)
 
 
