@@ -36,7 +36,7 @@ We draw four short tasks from a pool of 50 API exercises. The tasks cover Python
 
 For each context we vary only ten execution letters in the active record across 60 histories. Half have four agreements and half have six. The other runner has five. The primary measure is agreement with the minimum-risk decision among 960 selections per profile. Invert the producer at four and follow it at six. Even a perfect decision policy then satisfies the unobserved request only 60% of the time in expectation.
 
-We repeat the comparison with a mode-to-output dictionary replacing code, then with code and match indicators replacing aligned rows. We also probe recognition, extreme histories, irrelevant changes, explicit counts and stated probabilities. Each profile has 3,680 calls including 224 repeat pairs. A later test gives each profile the same 16 code contexts with 40 new histories each, fixing both label counts, and repeats 128 earlier calls. We rotate profiles, shuffle assignments and count malformed choices as wrong.
+In separate controls we replace code with a mode-to-output dictionary or the two rows with match indicators. We also test recognition, extreme histories, irrelevant changes and stated probabilities. Each profile has 3,680 calls including 224 repeat pairs. Later we fix both label counts on 40 new histories per context and repeat 128 calls. We rotate profiles, shuffle assignments and score malformed choices as wrong.
 
 ### Upstream cases and independent checks
 
@@ -138,11 +138,13 @@ All 11,040 replies parsed. With code and raw logs, Coder, Granite and Qwen3 chos
 
 Pair each four-match row with its six-match complement. A constant choice gets one of the two decisions right. A change from inversion to following gets both right. The reverse change gets both wrong. Granite made 35 changes in the desired direction and 28 in reverse among 480 pairs. Qwen3 made 15 and 13. Coder never changed within a context.
 
-**What do exact repeats establish?** All three profiles agreed on 224 repeated pairs apiece. Only 64 were Raw, the same four indices per block. A randomized four-position rule can fit any choices on those indices exactly and give a fair coin elsewhere (supplement). These repeats alone cannot establish stability on other histories.
+**Repeatability.** Each profile agreed on 224 repeat pairs. Only 64 were Raw, the same four indices per block. A randomized four-position rule can fit those indices exactly and flip a fair coin elsewhere (supplement).
 
-**Making the producer explicit.** Asked which program generated the output, the profiles identified it in 8, 9 and 8 of 16 contexts with code, and 13, 15 and 16 with a dictionary. Better recognition did little for the main decision. In a retrospective pairing of Raw and Map, all 195 changed Qwen3 answers moved toward the displayed producer. This corrected 97 decisions at six matches and spoiled 98 at four. The substitution changed length and wording as well as the information needed to identify the producer.
+**Producer recognition.** Coder, Granite and Qwen3 identified the producer in 8, 9 and 8 of 16 contexts with code and 13, 15 and 16 with a dictionary. In a retrospective comparison, all 195 changed Qwen3 decisions moved toward the producer. This corrected 97 and spoiled 98. Wording and length also changed.
 
-**Swapping two letters.** A secondary analysis specified during collection before inspecting answers examines 800 pairs differing by an exchange of two execution letters. In 172 pairs the ends and adjacent pair counts also stay fixed. Coder, Granite and Qwen3 made 0, 3 and 1 gains without losses there. Over all maximum selections of 152 disjoint pairs, gains were 0, 1 to 2 and 1.
+**Whose record matters?** We crossed all layouts on these tasks with one or nine matches per runner. When the logs disagreed, switching the name to the more reliable runner should turn inversion into following. In 256 raw pairs Qwen3 changed correctly six times and incorrectly five. Granite made 27 and 29 such changes. The paired prompts differed in token count.
+
+**Reordering the same records.** With equal token counts Qwen3 switched programs in 972 of 1,024 pairs. After inspection we tried copying or inverting each of 40 log letters. Copying the first request predicted 1,996 of 2,048 replies but only 1,024 lower-risk choices. Seven other rules gave identical predictions.
 
 **Fixing both histograms.** With five of each letter in both rows, policy agreement was 320, 321 and 319 of 640. A fixed decision gets 320. Granite gained five on Go and lost four on Java. No profile exceeded 24 of 40 in a context. Across all 16,829 ways to pair the rows by single exchanges without reuse, Granite made five to eight gains and always one fewer loss per 320 pairs. Each profile reproduced all 128 earlier replies byte for byte on a later day.
 

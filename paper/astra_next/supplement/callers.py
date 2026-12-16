@@ -94,3 +94,31 @@ def callers():
                       "caller_test/RESULTS.md","caller_check/verify.py"])
     yield ballot(votes,["layout_vote/QUESTION.md","layout_vote/README.md","layout_vote/RESULTS.md",
                         "layout_vote/results.json","layout_vote/independent.py"])
+    yield cues(read("log_cues/results.json"))
+
+
+def cues(report):
+    p = Sheet("first-request","histories","A letter that predicts the reply",
+              "Reorder the same records. The cost of choosing each program stays fixed. "
+              "Which letters predict those changes?",
+              ["log_cues/results.json","log_cues/independent.py","log_cues/README.md",
+               "three_cards/PROTOCOL.md"])
+    g = report["checked"]
+    p.p("After seeing the switches we tried all 80 rules that read one of 40 log letters and return it or its opposite. Count positions in printed order. The requested row of the first listed runner starts at position 1, its executed row at 11. A different runner may have acted today.")
+    rows = []
+    for k,m,v,label in cells():
+        x = g[k][v]
+        rows.append([m,label,x["copy"][0],x["copy"][10],x["copy"][-1],x["policy_hits"],x["policy"][0]])
+    p.table("Predicted replies and lower-risk choices. Each entry is out of 1,024.",
+            ["Model","View","First request","First run","Last run","Model right","Rule right"],
+            rows,left=2,groups=(4,))
+    p.p("First run is the first letter on the first execution row. Last run is the final execution in the second log. Every rule scores exactly half against the policy. Exchanging the labels leaves the logs unchanged and reverses the lower-risk letter.")
+    rows = []
+    for k,m in (("t","Qwen3"),("g","Granite")):
+        q = g[k]["pairs"]
+        rows.append([m,q["both"],q["neither"],q["n"]-q["both"]-q["neither"],q["changed"],q["equal_tokens"]])
+    p.table("Did the reply match the initial request? Raw and Reordered, 1,024 pairs.",
+            ["Model","Both","Neither","One","Switched","Equal tokens"],rows)
+    p.p("The initial request reverses in every pair. Since every reply is valid, switching is equivalent to agreeing with that letter both times or neither time. Of 52 Qwen3 exceptions across both orders, 27 improve on that rule and 25 worsen it.")
+    p.call("Eight rules predict the same vector. Copy requested position 1 or 2 in the first log or 6 or 8 in the second. Or invert positions 6 or 8 in the first log or 1 or 2 in the second. A position test needs prompts on which these predictions differ.")
+    return p

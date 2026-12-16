@@ -30,35 +30,35 @@
           [
             "panel",
             32,
-            45,
+            46,
             "History experiments",
             "What changed with the display fixed"
           ],
           [
             "screen",
-            46,
-            79,
+            47,
+            80,
             "Software changes",
             "Code, interfaces and execution checks"
           ],
           [
             "query-design",
-            80,
-            92,
+            81,
+            93,
             "Clarification",
             "Question costs and delivered changes"
           ],
           [
             "authority",
-            93,
-            109,
+            94,
+            110,
             "Additional diagnostics",
             "Roles, forecasts and JavaScript adapters"
           ],
           [
             "independent-owners",
-            110,
-            114,
+            111,
+            115,
             "Reproduction",
             "Power, replay and testing a new model"
           ]
@@ -3218,7 +3218,7 @@
       },
       {
         "kind": "paragraph",
-        "text": "Each language represents one task. Py accumulates values, JS parses duplicate headers, Go formats CSV and Java splits text into chunks. Change and Keep condition on whether following the display would replace or retain the installation. The last column drops each task in turn."
+        "text": "Each language represents one task. Py accumulates values, JS handles a CSV header row, Go formats CSV and Java splits text into chunks. Change and Keep condition on whether following the display would replace or retain the installation. The last column drops each task in turn."
       },
       {
         "kind": "table",
@@ -4971,6 +4971,145 @@
     "page": 45
   },
   {
+    "id": "first-request",
+    "group": "histories",
+    "label": "History experiments",
+    "title": "A letter that predicts the reply",
+    "lead": "Reorder the same records. The cost of choosing each program stays fixed. Which letters predict those changes?",
+    "blocks": [
+      {
+        "kind": "paragraph",
+        "text": "After seeing the switches we tried all 80 rules that read one of 40 log letters and return it or its opposite. Count positions in printed order. The requested row of the first listed runner starts at position 1, its executed row at 11. A different runner may have acted today."
+      },
+      {
+        "kind": "table",
+        "title": "Predicted replies and lower-risk choices. Each entry is out of 1,024.",
+        "data": [
+          [
+            "Model",
+            "View",
+            "First request",
+            "First run",
+            "Last run",
+            "Model right",
+            "Rule right"
+          ],
+          [
+            "Qwen3",
+            "Raw",
+            "980",
+            "980",
+            "44",
+            "514",
+            "512"
+          ],
+          [
+            "Qwen3",
+            "Reordered",
+            "1016",
+            "504",
+            "512",
+            "512",
+            "512"
+          ],
+          [
+            "Qwen3",
+            "Probability",
+            "729",
+            "729",
+            "295",
+            "511",
+            "512"
+          ],
+          [
+            "Granite",
+            "Raw",
+            "664",
+            "664",
+            "360",
+            "510",
+            "512"
+          ],
+          [
+            "Granite",
+            "Reordered",
+            "508",
+            "628",
+            "508",
+            "514",
+            "512"
+          ],
+          [
+            "Granite",
+            "Probability",
+            "630",
+            "630",
+            "394",
+            "516",
+            "512"
+          ]
+        ],
+        "left": 2,
+        "groups": [
+          4
+        ],
+        "compact": false
+      },
+      {
+        "kind": "paragraph",
+        "text": "First run is the first letter on the first execution row. Last run is the final execution in the second log. Every rule scores exactly half against the policy. Exchanging the labels leaves the logs unchanged and reverses the lower-risk letter."
+      },
+      {
+        "kind": "table",
+        "title": "Did the reply match the initial request? Raw and Reordered, 1,024 pairs.",
+        "data": [
+          [
+            "Model",
+            "Both",
+            "Neither",
+            "One",
+            "Switched",
+            "Equal tokens"
+          ],
+          [
+            "Qwen3",
+            "972",
+            "0",
+            "52",
+            "972",
+            "1024"
+          ],
+          [
+            "Granite",
+            "185",
+            "37",
+            "802",
+            "222",
+            "1024"
+          ]
+        ],
+        "left": 1,
+        "groups": [],
+        "compact": false
+      },
+      {
+        "kind": "paragraph",
+        "text": "The initial request reverses in every pair. Since every reply is valid, switching is equivalent to agreeing with that letter both times or neither time. Of 52 Qwen3 exceptions across both orders, 27 improve on that rule and 25 worsen it."
+      },
+      {
+        "kind": "takeaway",
+        "text": "Eight rules predict the same vector. Copy requested position 1 or 2 in the first log or 6 or 8 in the second. Or invert positions 6 or 8 in the first log or 1 or 2 in the second. A position test needs prompts on which these predictions differ."
+      }
+    ],
+    "sources": [
+      "log_cues/results.json",
+      "log_cues/independent.py",
+      "log_cues/README.md",
+      "three_cards/PROTOCOL.md"
+    ],
+    "page": 46
+  },
+  {
     "id": "screen",
     "group": "engineering",
     "label": "Software changes",
@@ -5072,7 +5211,7 @@
       "SCREEN.md",
       "screen.json"
     ],
-    "page": 46
+    "page": 47
   },
   {
     "id": "projects",
@@ -5229,7 +5368,7 @@
       "upstream/provenance.json",
       "human/README.md"
     ],
-    "page": 47
+    "page": 48
   },
   {
     "id": "exposure",
@@ -5361,7 +5500,7 @@
       "independent/holdout.json",
       "call_trace/README.md"
     ],
-    "page": 48
+    "page": 49
   },
   {
     "id": "faults",
@@ -5496,7 +5635,7 @@
       "suite_strength/supplement.json",
       "extra_checks/README.md"
     ],
-    "page": 49
+    "page": 50
   },
   {
     "id": "delivery",
@@ -5583,7 +5722,7 @@
       "transfer/grade.py",
       "transfer/score.py"
     ],
-    "page": 50
+    "page": 51
   },
   {
     "id": "mass",
@@ -5668,7 +5807,7 @@
       "sensitivity/README.md",
       "channel_shift/README.md"
     ],
-    "page": 51
+    "page": 52
   },
   {
     "id": "withhold",
@@ -5751,7 +5890,7 @@
       "card_audit/README.md",
       "card_audit/results.csv"
     ],
-    "page": 52
+    "page": 53
   },
   {
     "id": "mechanism",
@@ -5823,7 +5962,7 @@
       "attribution/README.md",
       "decision/README.md"
     ],
-    "page": 53
+    "page": 54
   },
   {
     "id": "veto",
@@ -5891,7 +6030,7 @@
       "deploy/test_rules.py",
       "upstream/README.md"
     ],
-    "page": 54
+    "page": 55
   },
   {
     "id": "distinguish",
@@ -5985,7 +6124,7 @@
       "display_audit/check.py",
       "retry_audit/verify.py"
     ],
-    "page": 55
+    "page": 56
   },
   {
     "id": "editsize",
@@ -6058,7 +6197,7 @@
       "upstream/cases.json",
       "independent/README.md"
     ],
-    "page": 56
+    "page": 57
   },
   {
     "id": "radix",
@@ -6139,7 +6278,7 @@
       "lab_edit/fixture/audit.json",
       "trees/references.json"
     ],
-    "page": 57
+    "page": 58
   },
   {
     "id": "families",
@@ -6234,7 +6373,7 @@
       "release_check/README.md",
       "extra_checks/README.md"
     ],
-    "page": 58
+    "page": 59
   },
   {
     "id": "releases",
@@ -6352,7 +6491,7 @@
       "compat_audit/README.md",
       "migration_review/README.md"
     ],
-    "page": 59
+    "page": 60
   },
   {
     "id": "mechanical",
@@ -6440,7 +6579,7 @@
       "doc_examples/report.json",
       "doc_examples/README.md"
     ],
-    "page": 60
+    "page": 61
   },
   {
     "id": "optionask",
@@ -6544,7 +6683,7 @@
       "mechanical/questions.json",
       "mech_audit/audit.py"
     ],
-    "page": 61
+    "page": 62
   },
   {
     "id": "census",
@@ -6676,7 +6815,7 @@
       "option_census/summary.json",
       "option_census/README.md"
     ],
-    "page": 62
+    "page": 63
   },
   {
     "id": "extra-version",
@@ -6799,7 +6938,7 @@
       "usage_evidence/matrix.json",
       "alias_check/README.md"
     ],
-    "page": 63
+    "page": 64
   },
   {
     "id": "slot-order",
@@ -6910,7 +7049,7 @@
       "registration/ORDER.md",
       "order_check/verify_slots.py"
     ],
-    "page": 64
+    "page": 65
   },
   {
     "id": "same-producer",
@@ -7035,7 +7174,7 @@
       "usage_evidence/value.py",
       "demo/check_versions.cjs"
     ],
-    "page": 65
+    "page": 66
   },
   {
     "id": "primary-pilot",
@@ -7255,7 +7394,7 @@
       "transfer/score.py",
       "central/README.md"
     ],
-    "page": 66
+    "page": 67
   },
   {
     "id": "delivered-status",
@@ -7455,7 +7594,7 @@
       "recount_transfer/README.md",
       "consistency_edit/README.md"
     ],
-    "page": 67
+    "page": 68
   },
   {
     "id": "producer-follow",
@@ -7729,7 +7868,7 @@
       "transfer/results.json",
       "paired/README.md"
     ],
-    "page": 68
+    "page": 69
   },
   {
     "id": "project-weights",
@@ -7912,7 +8051,7 @@
       "sensitivity/README.md",
       "sensitivity/RESAMPLING.md"
     ],
-    "page": 69
+    "page": 70
   },
   {
     "id": "optin",
@@ -8101,7 +8240,7 @@
       "optin_audit/verify.py",
       "optin/CONTROL-RESULTS.md"
     ],
-    "page": 70
+    "page": 71
   },
   {
     "id": "examples",
@@ -8231,7 +8370,7 @@
       "independent/EDGE-RESULTS.md",
       "extra_checks/STORAGE.md"
     ],
-    "page": 71
+    "page": 72
   },
   {
     "id": "stricter",
@@ -8365,7 +8504,7 @@
       "extra_checks/bounds.py",
       "extra_checks/enumerate_rules.py"
     ],
-    "page": 72
+    "page": 73
   },
   {
     "id": "reply-limit",
@@ -8524,7 +8663,7 @@
       "article/handoff.py",
       "mechanical/README.md"
     ],
-    "page": 73
+    "page": 74
   },
   {
     "id": "reply-costs",
@@ -8661,7 +8800,7 @@
       "mailbox_control/prices.json",
       "mailbox_control/test_prices.py"
     ],
-    "page": 74
+    "page": 75
   },
   {
     "id": "hidden-order",
@@ -8779,7 +8918,7 @@
       "transfer/results.json",
       "mechanical/controls.json"
     ],
-    "page": 75
+    "page": 76
   },
   {
     "id": "file-exceptions",
@@ -8903,7 +9042,7 @@
       "file_audit/verify.py",
       "file_audit/recover.py"
     ],
-    "page": 76
+    "page": 77
   },
   {
     "id": "reply-law",
@@ -9017,7 +9156,7 @@
       "reply_law/law.py",
       "reply_law/test_law.py"
     ],
-    "page": 77
+    "page": 78
   },
   {
     "id": "reply-sizes",
@@ -9159,7 +9298,7 @@
       "response_count/result.json",
       "mailbox_control/results.json"
     ],
-    "page": 78
+    "page": 79
   },
   {
     "id": "client-bit",
@@ -9303,7 +9442,7 @@
       "client_bit/test_loss.py",
       "mailbox_control/prices.json"
     ],
-    "page": 79
+    "page": 80
   },
   {
     "id": "query-design",
@@ -9418,7 +9557,7 @@
       "clarify/delivery.py",
       "clarify/clients.json"
     ],
-    "page": 80
+    "page": 81
   },
   {
     "id": "query-choices",
@@ -9670,7 +9809,7 @@
       "clarify/results.json.gz",
       "ticket_audit/results.json"
     ],
-    "page": 81
+    "page": 82
   },
   {
     "id": "query-paths",
@@ -9936,7 +10075,7 @@
       "ticket_audit/mass.py",
       "ticket_audit/results.json"
     ],
-    "page": 82
+    "page": 83
   },
   {
     "id": "query-delivery",
@@ -10053,7 +10192,7 @@
       "version_space/clarify.json",
       "runs/clarify_t/events.jsonl.gz"
     ],
-    "page": 83
+    "page": 84
   },
   {
     "id": "query-policies",
@@ -10209,7 +10348,7 @@
       "ticket_audit/results.json",
       "ticket_audit/mass.py"
     ],
-    "page": 84
+    "page": 85
   },
   {
     "id": "query-control",
@@ -10347,7 +10486,7 @@
       "query_recount/verify.py",
       "query_recount/README.md"
     ],
-    "page": 85
+    "page": 86
   },
   {
     "id": "query-values",
@@ -10426,7 +10565,7 @@
       "coherence_audit/verify.py",
       "coherence_audit/panel.py"
     ],
-    "page": 86
+    "page": 87
   },
   {
     "id": "query-consistency",
@@ -10592,7 +10731,7 @@
       "menu_order/trigger.json",
       "menu_order/PROTOCOL.md"
     ],
-    "page": 87
+    "page": 88
   },
   {
     "id": "order-matching",
@@ -10670,7 +10809,7 @@
       "shadow_audit/results.json",
       "related/asking.md"
     ],
-    "page": 88
+    "page": 89
   },
   {
     "id": "question-value",
@@ -10841,7 +10980,7 @@
       "shadow_audit/README.md",
       "ticket_audit/results.json"
     ],
-    "page": 89
+    "page": 90
   },
   {
     "id": "question-savings",
@@ -10994,7 +11133,7 @@
       "fee_audit/README.md",
       "shadow_audit/results.json"
     ],
-    "page": 90
+    "page": 91
   },
   {
     "id": "question-threshold",
@@ -11113,7 +11252,7 @@
       "fee_value/threshold.json",
       "fee_value/check_subsets.py"
     ],
-    "page": 91
+    "page": 92
   },
   {
     "id": "question-reuse",
@@ -11303,7 +11442,7 @@
       "card_law/report.py",
       "card_law/readout.json"
     ],
-    "page": 92
+    "page": 93
   },
   {
     "id": "authority",
@@ -11454,7 +11593,7 @@
       "role_paths/README.md",
       "role_audit/verify.py"
     ],
-    "page": 93
+    "page": 94
   },
   {
     "id": "tiles",
@@ -11598,7 +11737,7 @@
       "role_paths/results.json",
       "role_audit/verify.py"
     ],
-    "page": 94
+    "page": 95
   },
   {
     "id": "forecast",
@@ -11722,7 +11861,7 @@
       "dual_audit/verify.py",
       "forecast_value/ORIENTATION.md"
     ],
-    "page": 95
+    "page": 96
   },
   {
     "id": "forecast-bins",
@@ -11879,7 +12018,7 @@
       "clarify/clients.json",
       "forecast_value/orientation.json"
     ],
-    "page": 96
+    "page": 97
   },
   {
     "id": "orientation",
@@ -12022,7 +12161,7 @@
       "dual_audit/verify.py",
       "dual_tally/PROTOCOL.md"
     ],
-    "page": 97
+    "page": 98
   },
   {
     "id": "forecast-cost",
@@ -12202,7 +12341,7 @@
       "price_audit/README.md",
       "price_audit/audit.py"
     ],
-    "page": 98
+    "page": 99
   },
   {
     "id": "prior-factors",
@@ -12306,7 +12445,7 @@
       "decision/README.md",
       "pivot_audit/README.md"
     ],
-    "page": 99
+    "page": 100
   },
   {
     "id": "prior-pairs",
@@ -12542,7 +12681,7 @@
       "recount_aux/priors.py",
       "consistency_aux/results.json"
     ],
-    "page": 100
+    "page": 101
   },
   {
     "id": "prior-loss",
@@ -12753,7 +12892,7 @@
       "pivot_audit/README.md",
       "pivots/PROTOCOL.md"
     ],
-    "page": 101
+    "page": 102
   },
   {
     "id": "hidden-byte",
@@ -12886,7 +13025,7 @@
       "parameter_check/check.py",
       "related/handoff.md"
     ],
-    "page": 102
+    "page": 103
   },
   {
     "id": "js_primary",
@@ -13087,7 +13226,7 @@
       "js_transfer/results_g.json",
       "js_transfer/score.py"
     ],
-    "page": 103
+    "page": 104
   },
   {
     "id": "js_deltas",
@@ -13308,7 +13447,7 @@
       "js_transfer/results_t.json",
       "js_transfer/results_g.json"
     ],
-    "page": 104
+    "page": 105
   },
   {
     "id": "js_limits",
@@ -13507,7 +13646,7 @@
       "js_handoff/score.py",
       "js_bound_check/README.md"
     ],
-    "page": 105
+    "page": 106
   },
   {
     "id": "js_reversals",
@@ -13673,7 +13812,7 @@
       "joint_pairs/counts.json",
       "joint_pairs/verify.py"
     ],
-    "page": 106
+    "page": 107
   },
   {
     "id": "js_shortcut",
@@ -13810,7 +13949,7 @@
       "js_handoff/dispatch.py",
       "js_handoff/results.json"
     ],
-    "page": 107
+    "page": 108
   },
   {
     "id": "js_ninth",
@@ -14004,7 +14143,7 @@
       "js_evidence/README.md",
       "ninth_check/verify.py"
     ],
-    "page": 108
+    "page": 109
   },
   {
     "id": "js_import",
@@ -14146,7 +14285,7 @@
       "js_import/results.json",
       "js_import/study.py"
     ],
-    "page": 109
+    "page": 110
   },
   {
     "id": "independent-owners",
@@ -14255,7 +14394,7 @@
       "power_limits/controls.py",
       "power_limits/bounds.json"
     ],
-    "page": 110
+    "page": 111
   },
   {
     "id": "uniform-power",
@@ -14333,7 +14472,7 @@
       "worst_check/README.md",
       "worst_check/certificate.json"
     ],
-    "page": 111
+    "page": 112
   },
   {
     "id": "table-replay",
@@ -14437,7 +14576,7 @@
       "claims/README.md",
       "replay.py"
     ],
-    "page": 112
+    "page": 113
   },
   {
     "id": "verification-cost",
@@ -14516,7 +14655,7 @@
       "lab_js/verify.py",
       "lab_js/bounds.py"
     ],
-    "page": 113
+    "page": 114
   },
   {
     "id": "clean-calls",
@@ -14661,6 +14800,6 @@
       "lab_js/README.md",
       "record.py"
     ],
-    "page": 114
+    "page": 115
   }
 ]

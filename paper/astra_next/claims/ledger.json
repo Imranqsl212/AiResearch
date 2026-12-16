@@ -943,6 +943,74 @@
     "status": "checked against local records",
     "unit": "faulty starts per profile and format"
   },
+  "first_request_g": {
+    "claim": "The first requested letter predicted 1172 Granite replies and 1024 lower-risk choices. The best of 80 signed positions predicted 1292 replies.",
+    "command": "python3 -B -S -m paper.astra_next.log_cues.study",
+    "denominator": 2048,
+    "display": [],
+    "evidence": [
+      {
+        "key": "/checked/g/raw",
+        "output": "paper/astra_next/log_cues/results.json",
+        "sha256": "ad9c173f265badf1b87d1a481893c43becb4adba7d3856b8450f2b51348e4f74"
+      },
+      {
+        "key": "/checked/g/reordered",
+        "output": "paper/astra_next/log_cues/results.json",
+        "sha256": "88f0c9a8db393763b02e483f50a8fdd0fe62119846d0675fb9ddeb17341219e7"
+      },
+      {
+        "key": "/checked/g/aliases",
+        "output": "paper/astra_next/log_cues/results.json",
+        "sha256": "be94a553ed5c9ed6ae12065fe6b67d9d20ecb7c3a223c6251aaa4e1e8e574817"
+      },
+      {
+        "key": "/details/g/rank/pooled",
+        "output": "paper/astra_next/log_cues/results.json",
+        "sha256": "6c0044af8ca41608dee81ba75ce5ecea1f910384f77a0ecdae010ba770e240f7"
+      }
+    ],
+    "id": "first_request_g",
+    "kind": "measurement",
+    "sample": "Four tasks in Raw and Reordered",
+    "scope": "Post hoc. Eight signed positions give identical predictions to the first. The placement of cards, their letters and their surroundings change together.",
+    "status": "checked against local records",
+    "unit": "choices"
+  },
+  "first_request_t": {
+    "claim": "The first requested letter predicted 1996 Qwen3 replies and 1024 lower-risk choices. The best of 80 signed positions predicted 1996 replies.",
+    "command": "python3 -B -S -m paper.astra_next.log_cues.study",
+    "denominator": 2048,
+    "display": [],
+    "evidence": [
+      {
+        "key": "/checked/t/raw",
+        "output": "paper/astra_next/log_cues/results.json",
+        "sha256": "bc35523d678c8f7f593d7d0456b0a71f25c349790849d82de49f0d0e8c09eab9"
+      },
+      {
+        "key": "/checked/t/reordered",
+        "output": "paper/astra_next/log_cues/results.json",
+        "sha256": "054f568ddf69084fc542921c3d697200f7503f8ad97a168365cde96ecd8d3635"
+      },
+      {
+        "key": "/checked/t/aliases",
+        "output": "paper/astra_next/log_cues/results.json",
+        "sha256": "be94a553ed5c9ed6ae12065fe6b67d9d20ecb7c3a223c6251aaa4e1e8e574817"
+      },
+      {
+        "key": "/details/t/rank/pooled",
+        "output": "paper/astra_next/log_cues/results.json",
+        "sha256": "48e9607f72c6de7ce51d61059ae738cb194092b46b721062e6b85338c02032a2"
+      }
+    ],
+    "id": "first_request_t",
+    "kind": "measurement",
+    "sample": "Four tasks in Raw and Reordered",
+    "scope": "Post hoc. Eight signed positions give identical predictions to the first. The placement of cards, their letters and their surroundings change together.",
+    "status": "checked against local records",
+    "unit": "choices"
+  },
   "fixed_eight": {
     "claim": "Twenty-four histories suffice to force one error from any fixed eight-position classifier. No set of 23 suffices.",
     "command": "python3 -B -S -m paper.astra_next.replay --design",
@@ -2431,6 +2499,64 @@
     "scope": "These are constructed completions of the missing responses, holding observed choices fixed. No unrelated change is subtracted in this example.",
     "status": "checked against local records",
     "unit": "current endpoint pairs"
+  },
+  "permuted_cards_g": {
+    "claim": "Granite changed the selected program in 222 pairs. On 185 pairs both letters matched the initial request and on 37 both opposed it.",
+    "command": "python3 -B -S -m paper.astra_next.log_cues.study",
+    "denominator": 1024,
+    "display": [],
+    "evidence": [
+      {
+        "key": "/checked/g/pairs",
+        "output": "paper/astra_next/log_cues/results.json",
+        "sha256": "7ecdd642396436909b82886b5f1fd593d6b1608869893207386cef2c695bc360"
+      },
+      {
+        "key": "/checked/g/raw",
+        "output": "paper/astra_next/log_cues/results.json",
+        "sha256": "ad9c173f265badf1b87d1a481893c43becb4adba7d3856b8450f2b51348e4f74"
+      },
+      {
+        "key": "/checked/g/reordered",
+        "output": "paper/astra_next/log_cues/results.json",
+        "sha256": "88f0c9a8db393763b02e483f50a8fdd0fe62119846d0675fb9ddeb17341219e7"
+      }
+    ],
+    "id": "permuted_cards_g",
+    "kind": "measurement",
+    "sample": "One fixed reordering per prompt. The two logs preserve all ten cards each.",
+    "scope": "Descriptive. The initial request changed in every pair. The two counts add to the number of program changes, so they are dependent.",
+    "status": "checked against local records",
+    "unit": "pairs matching reported input length"
+  },
+  "permuted_cards_t": {
+    "claim": "Qwen3 changed the selected program in 972 pairs. On 972 pairs both letters matched the initial request and on 0 both opposed it.",
+    "command": "python3 -B -S -m paper.astra_next.log_cues.study",
+    "denominator": 1024,
+    "display": [],
+    "evidence": [
+      {
+        "key": "/checked/t/pairs",
+        "output": "paper/astra_next/log_cues/results.json",
+        "sha256": "dc0c45000c7fcc1f368ff8f01808b3e24948b5034c9899d1946d222313569ddb"
+      },
+      {
+        "key": "/checked/t/raw",
+        "output": "paper/astra_next/log_cues/results.json",
+        "sha256": "bc35523d678c8f7f593d7d0456b0a71f25c349790849d82de49f0d0e8c09eab9"
+      },
+      {
+        "key": "/checked/t/reordered",
+        "output": "paper/astra_next/log_cues/results.json",
+        "sha256": "054f568ddf69084fc542921c3d697200f7503f8ad97a168365cde96ecd8d3635"
+      }
+    ],
+    "id": "permuted_cards_t",
+    "kind": "measurement",
+    "sample": "One fixed reordering per prompt. The two logs preserve all ten cards each.",
+    "scope": "Descriptive. The initial request changed in every pair. The two counts add to the number of program changes, so they are dependent.",
+    "status": "checked against local records",
+    "unit": "pairs matching reported input length"
   },
   "pilot_power": {
     "claim": "At nine independent owners any test controlling its level across all admissible laws has at most 3.88% power at the planning point.",

@@ -36,7 +36,7 @@ def histories():
             [[m, a, *[z["by_task"][t] for t in ORDER], z["edit"], z["hold"],
               f'{min(z["omissions"].values())}–{max(z["omissions"].values())}'] for m,a,z in each()],
             left=2, groups=(4,7), compact=True)
-    p.p("Each language represents one task. Py accumulates values, JS parses duplicate headers, Go formats CSV and Java splits text into chunks. Change and Keep condition on whether following the display would replace or retain the installation. The last column drops each task in turn.")
+    p.p("Each language represents one task. Py accumulates values, JS handles a CSV header row, Go formats CSV and Java splits text into chunks. Change and Keep condition on whether following the display would replace or retain the installation. The last column drops each task in turn.")
     p.table("Exact complements in Raw, 480 pairs per profile",
             ["Model", "Both right", "Both wrong", "Constant", "Fixed fit", "Adaptive fit"],
             [[m, z["gains"], z["losses"], 480-z["gains"]-z["losses"], z["fixed4"], z["adaptive4"]]

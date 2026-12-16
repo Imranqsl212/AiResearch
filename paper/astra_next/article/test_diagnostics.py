@@ -25,6 +25,27 @@ class Prose(unittest.TestCase):
             with self.subTest(article=name, paragraph=args[0]):
                 numeric((ROOT/"article"/name).read_text(encoding="utf-8"), *args)
 
+    def test_two_runners(self):
+        d = read("crossed/results.json")
+        cue = read("log_cues/results.json")
+        x,y = [d[k]["all"]["by_view"]["raw"]["name_conflict"] for k in "tg"]
+        self.assertEqual(x["pairs"],y["pairs"])
+        self.assertEqual(x["equal_tokens"]+y["equal_tokens"]+x["unknown"]+y["unknown"],0)
+        self.assertEqual((x["gain"],x["loss"]),(6,5))
+        self.compare("**Whose record matters?",[x["pairs"],y["gain"],y["loss"]],
+                     ["correctly six times and incorrectly five","differed in token count"])
+        c = cue["checked"]["t"]
+        a,b,h = c["raw"],c["reordered"],c["pairs"]
+        self.assertEqual(h["equal_tokens"],h["n"])
+        self.assertEqual(len(c["aliases"]),8)
+        self.assertEqual(c["aliases"][0],1)
+        n = a["n"]+b["n"]
+        hits = a["copy"][0]+b["copy"][0]
+        self.assertEqual(hits,cue["details"]["t"]["rank"]["pooled"]["hits"])
+        self.compare("**Reordering the same records.",[h["changed"],f'{h["n"]:,}',len(a["copy"]),
+                     f'{hits:,}',f'{n:,}',f'{a["policy"][0]+b["policy"][0]:,}'],
+                     ["After inspection","Seven other rules"])
+
     def test_call_exposure(self):
         stats = read("call_trace/results.json")["groups"]
         a,b = (stats[k+"_pytest"] for k in ("release","alternate"))

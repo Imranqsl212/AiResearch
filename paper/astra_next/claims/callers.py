@@ -64,3 +64,34 @@ def callers(r):
               "A decoder sees the message and everything fixed within a pair. Each identical pair "
               "costs at least one of 64 available lower-risk decisions. The bound allows fitting in "
               "hindsight and does not apply to a reader given the caller name.",kind="bound")
+        root = "log_cues/results.json#/"
+        path = root+"checked/"+k+"/"
+        one,two,paired = (r.get(path+v) for v in ("raw","reordered","pairs"))
+        ranking = root+"details/"+k+"/rank/pooled"
+        pool = r.get(ranking)
+        n = one["n"]+two["n"]
+        hit = one["copy"][0]+two["copy"][0]
+        check(paired["equal_first"]==0 and paired["equal_tokens"]==paired["n"]==1024 and
+              n==2*paired["n"] and one["valid"]+two["valid"]==n and
+              paired["both"]+paired["neither"]==paired["changed"] and
+              all(set(o["policy"])=={512} for o in (one,two)),"cue population")
+        r.add("permuted_cards_"+k,
+              f"{m} changed the selected program in {paired['changed']} pairs. On "
+              f"{paired['both']} pairs both letters matched the initial request and on "
+              f"{paired['neither']} both opposed it.",
+              "One fixed reordering per prompt. The two logs preserve all ten cards each.",
+              1024,"pairs matching reported input length",RUN+"log_cues.study",
+              [path+"pairs",path+"raw",path+"reordered"],
+              "Descriptive. The initial request changed in every pair. The two counts add to "
+              "the number of program changes, so they are dependent.")
+        aliases = r.get(path+"aliases")
+        check(len(aliases)==8 and set(aliases)=={1,2,-6,-8,-21,-22,26,28} and
+              (k!="t" or pool["hits"]==hit and set(pool["best_rules"])==set(aliases)),
+              "single-letter candidates")
+        r.add("first_request_"+k,
+              f"The first requested letter predicted {hit} {m} replies and {n//2} lower-risk choices. "
+              f"The best of 80 signed positions predicted {pool['hits']} replies.",
+              "Four tasks in Raw and Reordered",n,"choices",RUN+"log_cues.study",
+              [path+"raw",path+"reordered",path+"aliases",ranking],
+              "Post hoc. Eight signed positions give identical predictions to the first. "
+              "The placement of cards, their letters and their surroundings change together.")

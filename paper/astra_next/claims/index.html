@@ -151,7 +151,7 @@ footer{border-top:1px solid var(--line);color:var(--muted);flex-wrap:wrap}
 <option value="fees">Table 8</option></select></label>
     <button id="clear">Reset</button>
   </div>
-  <div class="row tally"><span id="count" role="status">139 claims</span><a href="#reading">How to verify a claim</a></div>
+  <div class="row tally"><span id="count" role="status">143 claims</span><a href="#reading">How to verify a claim</a></div>
   <p id="empty" hidden>No results. Try a shorter phrase or reset both filters.</p>
   <section id="list" aria-label="Claims and supporting evidence">
 <details class="record" id="claim-main_edit" data-kind="measurement" data-displays="delivered">
@@ -2719,9 +2719,47 @@ footer{border-top:1px solid var(--line);color:var(--muted);flex-wrap:wrap}
 <div class="source"><div class="row"><h2>Source files and JSON keys</h2><a href="#claim-layout_limit_t">#layout_limit_t</a></div>
 <ul><li><a href="../../astra_next/layout_vote/results.json">layout_vote/results.json</a><code class="path">/profiles/t/raw/twins</code><details class="digest"><summary>SHA-256 · 0f2bee950faf</summary><code>0f2bee950faf4d53e15d36ae96659d5789925546a8955d249025d7f86ecce6d9</code></details></li></ul></div>
 </div></details>
-<details class="record" id="claim-caller_net_g" data-kind="measurement" data-displays="">
+<details class="record" id="claim-permuted_cards_t" data-kind="measurement" data-displays="">
 <summary><span class="heading">
 <span class="index">136</span>
+<span><span class="tags"><strong>Measurement</strong></span>
+<span class="sentence">Qwen3 changed the selected program in 972 pairs. On 972 pairs both letters matched the initial request and on 0 both opposed it.</span>
+<span class="unit"><b>1,024</b> pairs matching reported input length</span></span>
+<span class="sign" aria-hidden="true"></span>
+</span></summary>
+<div class="inside">
+<div class="facts">
+<div><h2>Sample</h2><p>One fixed reordering per prompt. The two logs preserve all ten cards each.</p></div>
+<div><h2>What this covers</h2><p>Descriptive. The initial request changed in every pair. The two counts add to the number of program changes, so they are dependent.</p></div>
+</div>
+<div class="runner"><h2>Check from the study root</h2>
+<code>python3 -B -S -m paper.astra_next.log_cues.study</code>
+<button type="button">Select command</button></div>
+<div class="source"><div class="row"><h2>Source files and JSON keys</h2><a href="#claim-permuted_cards_t">#permuted_cards_t</a></div>
+<ul><li><a href="../../astra_next/log_cues/results.json">log_cues/results.json</a><code class="path">/checked/t/pairs</code><details class="digest"><summary>SHA-256 · dc0c45000c7f</summary><code>dc0c45000c7fcc1f368ff8f01808b3e24948b5034c9899d1946d222313569ddb</code></details></li><li><a href="../../astra_next/log_cues/results.json">log_cues/results.json</a><code class="path">/checked/t/raw</code><details class="digest"><summary>SHA-256 · bc35523d678c</summary><code>bc35523d678c8f7f593d7d0456b0a71f25c349790849d82de49f0d0e8c09eab9</code></details></li><li><a href="../../astra_next/log_cues/results.json">log_cues/results.json</a><code class="path">/checked/t/reordered</code><details class="digest"><summary>SHA-256 · 054f568ddf69</summary><code>054f568ddf69084fc542921c3d697200f7503f8ad97a168365cde96ecd8d3635</code></details></li></ul></div>
+</div></details>
+<details class="record" id="claim-first_request_t" data-kind="measurement" data-displays="">
+<summary><span class="heading">
+<span class="index">137</span>
+<span><span class="tags"><strong>Measurement</strong></span>
+<span class="sentence">The first requested letter predicted 1996 Qwen3 replies and 1024 lower-risk choices. The best of 80 signed positions predicted 1996 replies.</span>
+<span class="unit"><b>2,048</b> choices</span></span>
+<span class="sign" aria-hidden="true"></span>
+</span></summary>
+<div class="inside">
+<div class="facts">
+<div><h2>Sample</h2><p>Four tasks in Raw and Reordered</p></div>
+<div><h2>What this covers</h2><p>Post hoc. Eight signed positions give identical predictions to the first. The placement of cards, their letters and their surroundings change together.</p></div>
+</div>
+<div class="runner"><h2>Check from the study root</h2>
+<code>python3 -B -S -m paper.astra_next.log_cues.study</code>
+<button type="button">Select command</button></div>
+<div class="source"><div class="row"><h2>Source files and JSON keys</h2><a href="#claim-first_request_t">#first_request_t</a></div>
+<ul><li><a href="../../astra_next/log_cues/results.json">log_cues/results.json</a><code class="path">/checked/t/raw</code><details class="digest"><summary>SHA-256 · bc35523d678c</summary><code>bc35523d678c8f7f593d7d0456b0a71f25c349790849d82de49f0d0e8c09eab9</code></details></li><li><a href="../../astra_next/log_cues/results.json">log_cues/results.json</a><code class="path">/checked/t/reordered</code><details class="digest"><summary>SHA-256 · 054f568ddf69</summary><code>054f568ddf69084fc542921c3d697200f7503f8ad97a168365cde96ecd8d3635</code></details></li><li><a href="../../astra_next/log_cues/results.json">log_cues/results.json</a><code class="path">/checked/t/aliases</code><details class="digest"><summary>SHA-256 · be94a553ed5c</summary><code>be94a553ed5c9ed6ae12065fe6b67d9d20ecb7c3a223c6251aaa4e1e8e574817</code></details></li><li><a href="../../astra_next/log_cues/results.json">log_cues/results.json</a><code class="path">/details/t/rank/pooled</code><details class="digest"><summary>SHA-256 · 48e9607f72c6</summary><code>48e9607f72c6de7ce51d61059ae738cb194092b46b721062e6b85338c02032a2</code></details></li></ul></div>
+</div></details>
+<details class="record" id="claim-caller_net_g" data-kind="measurement" data-displays="">
+<summary><span class="heading">
+<span class="index">138</span>
 <span><span class="tags"><strong>Measurement</strong></span>
 <span class="sentence">With opposite records, Granite reversed correctly on 27 pairs and incorrectly on 29. The net is -2 per 256. With agreeing records it switched on 48 pairs.</span>
 <span class="unit"><b>256</b> caller pairs per stratum</span></span>
@@ -2740,7 +2778,7 @@ footer{border-top:1px solid var(--line);color:var(--muted);flex-wrap:wrap}
 </div></details>
 <details class="record" id="claim-caller_quartets_g" data-kind="measurement" data-displays="">
 <summary><span class="heading">
-<span class="index">137</span>
+<span class="index">139</span>
 <span><span class="tags"><strong>Measurement</strong></span>
 <span class="sentence">Granite solved 0 Raw conflict quartets and reversed all four decisions incorrectly on 0. Stating the probabilities gained 0 complete quartets and lost 0.</span>
 <span class="unit"><b>128</b> quartets per view</span></span>
@@ -2759,7 +2797,7 @@ footer{border-top:1px solid var(--line);color:var(--muted);flex-wrap:wrap}
 </div></details>
 <details class="record" id="claim-layout_vote_g" data-kind="measurement" data-displays="">
 <summary><span class="heading">
-<span class="index">138</span>
+<span class="index">140</span>
 <span><span class="tags"><strong>Measurement</strong></span>
 <span class="sentence">Granite made 31.75 lower-risk choices in expectation with one uniform presentation and 32 with eight votes. Of 15 unanimous decisions, 8 were wrong.</span>
 <span class="unit"><b>64</b> decisions using 512 responses</span></span>
@@ -2778,7 +2816,7 @@ footer{border-top:1px solid var(--line);color:var(--muted);flex-wrap:wrap}
 </div></details>
 <details class="record" id="claim-layout_limit_g" data-kind="bound" data-displays="">
 <summary><span class="heading">
-<span class="index">139</span>
+<span class="index">141</span>
 <span><span class="tags"><strong>Bound</strong></span>
 <span class="sentence">On 1 Granite pairs the entire ordered answer vector is identical across callers. On 32 pairs the final voted program is identical.</span>
 <span class="unit"><b>32</b> paired decisions</span></span>
@@ -2794,6 +2832,44 @@ footer{border-top:1px solid var(--line);color:var(--muted);flex-wrap:wrap}
 <button type="button">Select command</button></div>
 <div class="source"><div class="row"><h2>Source files and JSON keys</h2><a href="#claim-layout_limit_g">#layout_limit_g</a></div>
 <ul><li><a href="../../astra_next/layout_vote/results.json">layout_vote/results.json</a><code class="path">/profiles/g/raw/twins</code><details class="digest"><summary>SHA-256 · 4e0ce3b7da28</summary><code>4e0ce3b7da28b4da657aa4fdbad36a527d5c321b07c3a07aebac6107c1577d02</code></details></li></ul></div>
+</div></details>
+<details class="record" id="claim-permuted_cards_g" data-kind="measurement" data-displays="">
+<summary><span class="heading">
+<span class="index">142</span>
+<span><span class="tags"><strong>Measurement</strong></span>
+<span class="sentence">Granite changed the selected program in 222 pairs. On 185 pairs both letters matched the initial request and on 37 both opposed it.</span>
+<span class="unit"><b>1,024</b> pairs matching reported input length</span></span>
+<span class="sign" aria-hidden="true"></span>
+</span></summary>
+<div class="inside">
+<div class="facts">
+<div><h2>Sample</h2><p>One fixed reordering per prompt. The two logs preserve all ten cards each.</p></div>
+<div><h2>What this covers</h2><p>Descriptive. The initial request changed in every pair. The two counts add to the number of program changes, so they are dependent.</p></div>
+</div>
+<div class="runner"><h2>Check from the study root</h2>
+<code>python3 -B -S -m paper.astra_next.log_cues.study</code>
+<button type="button">Select command</button></div>
+<div class="source"><div class="row"><h2>Source files and JSON keys</h2><a href="#claim-permuted_cards_g">#permuted_cards_g</a></div>
+<ul><li><a href="../../astra_next/log_cues/results.json">log_cues/results.json</a><code class="path">/checked/g/pairs</code><details class="digest"><summary>SHA-256 · 7ecdd6423964</summary><code>7ecdd642396436909b82886b5f1fd593d6b1608869893207386cef2c695bc360</code></details></li><li><a href="../../astra_next/log_cues/results.json">log_cues/results.json</a><code class="path">/checked/g/raw</code><details class="digest"><summary>SHA-256 · ad9c173f265b</summary><code>ad9c173f265badf1b87d1a481893c43becb4adba7d3856b8450f2b51348e4f74</code></details></li><li><a href="../../astra_next/log_cues/results.json">log_cues/results.json</a><code class="path">/checked/g/reordered</code><details class="digest"><summary>SHA-256 · 88f0c9a8db39</summary><code>88f0c9a8db393763b02e483f50a8fdd0fe62119846d0675fb9ddeb17341219e7</code></details></li></ul></div>
+</div></details>
+<details class="record" id="claim-first_request_g" data-kind="measurement" data-displays="">
+<summary><span class="heading">
+<span class="index">143</span>
+<span><span class="tags"><strong>Measurement</strong></span>
+<span class="sentence">The first requested letter predicted 1172 Granite replies and 1024 lower-risk choices. The best of 80 signed positions predicted 1292 replies.</span>
+<span class="unit"><b>2,048</b> choices</span></span>
+<span class="sign" aria-hidden="true"></span>
+</span></summary>
+<div class="inside">
+<div class="facts">
+<div><h2>Sample</h2><p>Four tasks in Raw and Reordered</p></div>
+<div><h2>What this covers</h2><p>Post hoc. Eight signed positions give identical predictions to the first. The placement of cards, their letters and their surroundings change together.</p></div>
+</div>
+<div class="runner"><h2>Check from the study root</h2>
+<code>python3 -B -S -m paper.astra_next.log_cues.study</code>
+<button type="button">Select command</button></div>
+<div class="source"><div class="row"><h2>Source files and JSON keys</h2><a href="#claim-first_request_g">#first_request_g</a></div>
+<ul><li><a href="../../astra_next/log_cues/results.json">log_cues/results.json</a><code class="path">/checked/g/raw</code><details class="digest"><summary>SHA-256 · ad9c173f265b</summary><code>ad9c173f265badf1b87d1a481893c43becb4adba7d3856b8450f2b51348e4f74</code></details></li><li><a href="../../astra_next/log_cues/results.json">log_cues/results.json</a><code class="path">/checked/g/reordered</code><details class="digest"><summary>SHA-256 · 88f0c9a8db39</summary><code>88f0c9a8db393763b02e483f50a8fdd0fe62119846d0675fb9ddeb17341219e7</code></details></li><li><a href="../../astra_next/log_cues/results.json">log_cues/results.json</a><code class="path">/checked/g/aliases</code><details class="digest"><summary>SHA-256 · be94a553ed5c</summary><code>be94a553ed5c9ed6ae12065fe6b67d9d20ecb7c3a223c6251aaa4e1e8e574817</code></details></li><li><a href="../../astra_next/log_cues/results.json">log_cues/results.json</a><code class="path">/details/g/rank/pooled</code><details class="digest"><summary>SHA-256 · 6c0044af8ca4</summary><code>6c0044af8ca41608dee81ba75ce5ecea1f910384f77a0ecdae010ba770e240f7</code></details></li></ul></div>
 </div></details>
   </section>
   <details class="tips" id="reading">

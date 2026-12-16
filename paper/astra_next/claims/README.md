@@ -1821,6 +1821,35 @@ A decoder sees the message and everything fixed within a pair. Each identical pa
 
 `python3 -B -S -m paper.astra_next.layout_vote.compare --sealed`
 
+## permuted_cards_t
+
+Qwen3 changed the selected program in 972 pairs. On 972 pairs both letters matched the initial request and on 0 both opposed it.
+
+**One fixed reordering per prompt. The two logs preserve all ten cards each.** · 1,024 pairs matching reported input length · measurement · checked against local records
+
+Descriptive. The initial request changed in every pair. The two counts add to the number of program changes, so they are dependent.
+
+- [astra_next/log_cues/results.json](../../astra_next/log_cues/results.json) at `/checked/t/pairs`
+- [astra_next/log_cues/results.json](../../astra_next/log_cues/results.json) at `/checked/t/raw`
+- [astra_next/log_cues/results.json](../../astra_next/log_cues/results.json) at `/checked/t/reordered`
+
+`python3 -B -S -m paper.astra_next.log_cues.study`
+
+## first_request_t
+
+The first requested letter predicted 1996 Qwen3 replies and 1024 lower-risk choices. The best of 80 signed positions predicted 1996 replies.
+
+**Four tasks in Raw and Reordered** · 2,048 choices · measurement · checked against local records
+
+Post hoc. Eight signed positions give identical predictions to the first. The placement of cards, their letters and their surroundings change together.
+
+- [astra_next/log_cues/results.json](../../astra_next/log_cues/results.json) at `/checked/t/raw`
+- [astra_next/log_cues/results.json](../../astra_next/log_cues/results.json) at `/checked/t/reordered`
+- [astra_next/log_cues/results.json](../../astra_next/log_cues/results.json) at `/checked/t/aliases`
+- [astra_next/log_cues/results.json](../../astra_next/log_cues/results.json) at `/details/t/rank/pooled`
+
+`python3 -B -S -m paper.astra_next.log_cues.study`
+
 ## caller_net_g
 
 With opposite records, Granite reversed correctly on 27 pairs and incorrectly on 29. The net is -2 per 256. With agreeing records it switched on 48 pairs.
@@ -1876,3 +1905,32 @@ A decoder sees the message and everything fixed within a pair. Each identical pa
 - [astra_next/layout_vote/results.json](../../astra_next/layout_vote/results.json) at `/profiles/g/raw/twins`
 
 `python3 -B -S -m paper.astra_next.layout_vote.compare --sealed`
+
+## permuted_cards_g
+
+Granite changed the selected program in 222 pairs. On 185 pairs both letters matched the initial request and on 37 both opposed it.
+
+**One fixed reordering per prompt. The two logs preserve all ten cards each.** · 1,024 pairs matching reported input length · measurement · checked against local records
+
+Descriptive. The initial request changed in every pair. The two counts add to the number of program changes, so they are dependent.
+
+- [astra_next/log_cues/results.json](../../astra_next/log_cues/results.json) at `/checked/g/pairs`
+- [astra_next/log_cues/results.json](../../astra_next/log_cues/results.json) at `/checked/g/raw`
+- [astra_next/log_cues/results.json](../../astra_next/log_cues/results.json) at `/checked/g/reordered`
+
+`python3 -B -S -m paper.astra_next.log_cues.study`
+
+## first_request_g
+
+The first requested letter predicted 1172 Granite replies and 1024 lower-risk choices. The best of 80 signed positions predicted 1292 replies.
+
+**Four tasks in Raw and Reordered** · 2,048 choices · measurement · checked against local records
+
+Post hoc. Eight signed positions give identical predictions to the first. The placement of cards, their letters and their surroundings change together.
+
+- [astra_next/log_cues/results.json](../../astra_next/log_cues/results.json) at `/checked/g/raw`
+- [astra_next/log_cues/results.json](../../astra_next/log_cues/results.json) at `/checked/g/reordered`
+- [astra_next/log_cues/results.json](../../astra_next/log_cues/results.json) at `/checked/g/aliases`
+- [astra_next/log_cues/results.json](../../astra_next/log_cues/results.json) at `/details/g/rank/pooled`
+
+`python3 -B -S -m paper.astra_next.log_cues.study`
