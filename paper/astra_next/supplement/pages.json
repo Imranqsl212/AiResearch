@@ -37,28 +37,28 @@
           [
             "screen",
             43,
-            71,
+            73,
             "Software changes",
             "Code, interfaces and execution checks"
           ],
           [
             "query-design",
-            72,
-            84,
+            74,
+            86,
             "Clarification",
             "Question costs and delivered changes"
           ],
           [
             "authority",
-            85,
-            100,
+            87,
+            102,
             "Additional diagnostics",
             "Roles, forecasts and JavaScript adapters"
           ],
           [
             "independent-owners",
-            101,
-            102,
+            103,
+            104,
             "Reproduction",
             "Replay, budgets and open issues"
           ]
@@ -8024,6 +8024,292 @@
     "page": 71
   },
   {
+    "id": "reply-sizes",
+    "group": "engineering",
+    "label": "Software changes",
+    "title": "Does the text separate more orders than its size?",
+    "lead": "An independent reader reconstructs the weights and the messages from original Python requests.",
+    "blocks": [
+      {
+        "kind": "paragraph",
+        "text": "Within each context and view, give a decoder the exact Edit reply or just the number of generated tokens. Group identical observations and select the behavior with greater total requirement mass in each group. The same rows are used to fit and score this lookup."
+      },
+      {
+        "kind": "table",
+        "title": "Expected successes in tenths per 10N. Equal counts identical groupings per 40",
+        "data": [
+          [
+            "Model",
+            "View",
+            "N",
+            "Evidence",
+            "Text",
+            "Length",
+            "Equal"
+          ],
+          [
+            "Qwen3",
+            "Raw",
+            "200",
+            "1400",
+            "1028",
+            "1028",
+            "40"
+          ],
+          [
+            "Qwen3",
+            "Count",
+            "200",
+            "1400",
+            "1036",
+            "1024",
+            "37"
+          ],
+          [
+            "Qwen3",
+            "Posterior",
+            "200",
+            "1400",
+            "1042",
+            "1042",
+            "40"
+          ],
+          [
+            "Qwen3",
+            "Masked",
+            "40",
+            "200",
+            "200",
+            "200",
+            "40"
+          ],
+          [
+            "Qwen3",
+            "Told",
+            "80",
+            "800",
+            "440",
+            "440",
+            "40"
+          ],
+          [
+            "Granite",
+            "Raw",
+            "200",
+            "1400",
+            "1000",
+            "1000",
+            "40"
+          ],
+          [
+            "Granite",
+            "Count",
+            "200",
+            "1400",
+            "1008",
+            "1000",
+            "39"
+          ],
+          [
+            "Granite",
+            "Posterior",
+            "200",
+            "1400",
+            "1000",
+            "1000",
+            "40"
+          ],
+          [
+            "Granite",
+            "Masked",
+            "40",
+            "200",
+            "200",
+            "200",
+            "40"
+          ],
+          [
+            "Granite",
+            "Told",
+            "80",
+            "800",
+            "400",
+            "400",
+            "40"
+          ]
+        ],
+        "left": 2,
+        "groups": [
+          6
+        ],
+        "compact": false
+      },
+      {
+        "kind": "paragraph",
+        "text": "Evidence gives full access to the original selection record or order. A fixed action per context gets half. Text and Length always let the receiver distinguish exactly the same pairs in Raw, Posterior and Told. Masked has only one row per context, so agreement there is automatic."
+      },
+      {
+        "kind": "paragraph",
+        "text": "On Count, text distinguishes extra rows in three Qwen3 contexts and one Granite context. Adding the number of prompt tokens and termination flag to output length never refines the groups. Adding all three fields to the exact response never refines them either."
+      },
+      {
+        "kind": "takeaway",
+        "text": "Matching group membership implies matching lookup scores for any weighting of these same rows. It does not imply that the server chose a message by its length. Another prompt or a fresh response could give different groups."
+      }
+    ],
+    "sources": [
+      "response_count/README.md",
+      "response_count/recount.py",
+      "response_count/result.json",
+      "mailbox_control/results.json"
+    ],
+    "page": 72
+  },
+  {
+    "id": "client-bit",
+    "group": "engineering",
+    "label": "Software changes",
+    "title": "How much can one extra field change?",
+    "lead": "A sensitivity analysis for the 40 explicit pairs. No extra field was sent in the pilot.",
+    "blocks": [
+      {
+        "kind": "paragraph",
+        "text": "Choose one of n contexts uniformly, then either order with equal chance. Hold the recorded replies fixed. The receiver can change the installation in u contexts. Of those, j have identical text. The other switchable pairs can satisfy both orders by lookup. Unsupported pairs always keep."
+      },
+      {
+        "kind": "identity",
+        "text": "Starting limit = n + u − j. An exact order on a fraction q of ties adds jq."
+      },
+      {
+        "kind": "paragraph",
+        "text": "Transmit each letter with probability q independently of its value. Leave the field blank otherwise. Use the letter when available. A suitable mixture on blanks can also match the separate preservation and repair targets."
+      },
+      {
+        "kind": "table",
+        "title": "Minimum q to match One and tool. P and R each out of 40",
+        "data": [
+          [
+            "Model",
+            "Actions",
+            "u",
+            "j",
+            "Limit",
+            "P",
+            "R",
+            "q"
+          ],
+          [
+            "Qwen3",
+            "Full",
+            "40",
+            "36",
+            "44",
+            "34",
+            "16",
+            "1/6"
+          ],
+          [
+            "Qwen3",
+            "Tool",
+            "30",
+            "26",
+            "44",
+            "34",
+            "16",
+            "3/13"
+          ],
+          [
+            "Granite",
+            "Full",
+            "40",
+            "40",
+            "40",
+            "39",
+            "6",
+            "1/8"
+          ],
+          [
+            "Granite",
+            "Tool",
+            "30",
+            "30",
+            "40",
+            "39",
+            "6",
+            "1/6"
+          ]
+        ],
+        "left": 2,
+        "groups": [],
+        "compact": false
+      },
+      {
+        "kind": "paragraph",
+        "text": "Full can implement either choice. Tool has the same options as the automatic editor. All distinct Qwen3 pairs are switchable. A noisier field can reach the same targets with even less information about the order."
+      },
+      {
+        "kind": "table",
+        "title": "Minimum conditional information per call in bits, given reply and context",
+        "data": [
+          [
+            "Model",
+            "Actions",
+            "Total only",
+            "Both targets",
+            "Deterministic"
+          ],
+          [
+            "Qwen3",
+            "Full",
+            "0.01812",
+            "0.02441",
+            "0.150"
+          ],
+          [
+            "Qwen3",
+            "Tool",
+            "0.02520",
+            "0.02798",
+            "0.150"
+          ],
+          [
+            "Granite",
+            "Full",
+            "0.01130",
+            "0.03882",
+            "0.125"
+          ],
+          [
+            "Granite",
+            "Tool",
+            "0.01510",
+            "0.03999",
+            "0.125"
+          ]
+        ],
+        "left": 2,
+        "groups": [],
+        "compact": false
+      },
+      {
+        "kind": "paragraph",
+        "text": "For a random field, data processing makes sending the action itself optimal. Pool tied contexts because the order is uniform within each. Total alone permits symmetric errors. Matching both targets constrains their split. A deterministic field must distinguish one tied pair per extra success."
+      },
+      {
+        "kind": "takeaway",
+        "text": "These quantities measure dependence on the order in an idealized channel. They do not measure how many bits a practical message would contain. The derivation, sources and a finite optimization check accompany this page."
+      }
+    ],
+    "sources": [
+      "client_bit/README.md",
+      "client_bit/loss.py",
+      "client_bit/results.json",
+      "client_bit/test_loss.py",
+      "mailbox_control/prices.json"
+    ],
+    "page": 73
+  },
+  {
     "id": "query-design",
     "group": "requests",
     "label": "Clarification",
@@ -8136,7 +8422,7 @@
       "clarify/delivery.py",
       "clarify/clients.json"
     ],
-    "page": 72
+    "page": 74
   },
   {
     "id": "query-choices",
@@ -8388,7 +8674,7 @@
       "clarify/results.json.gz",
       "ticket_audit/results.json"
     ],
-    "page": 73
+    "page": 75
   },
   {
     "id": "query-paths",
@@ -8654,7 +8940,7 @@
       "ticket_audit/mass.py",
       "ticket_audit/results.json"
     ],
-    "page": 74
+    "page": 76
   },
   {
     "id": "query-delivery",
@@ -8771,7 +9057,7 @@
       "version_space/clarify.json",
       "runs/clarify_t/events.jsonl.gz"
     ],
-    "page": 75
+    "page": 77
   },
   {
     "id": "query-policies",
@@ -8927,7 +9213,7 @@
       "ticket_audit/results.json",
       "ticket_audit/mass.py"
     ],
-    "page": 76
+    "page": 78
   },
   {
     "id": "query-control",
@@ -9065,7 +9351,7 @@
       "query_recount/verify.py",
       "query_recount/README.md"
     ],
-    "page": 77
+    "page": 79
   },
   {
     "id": "query-values",
@@ -9144,7 +9430,7 @@
       "coherence_audit/verify.py",
       "coherence_audit/panel.py"
     ],
-    "page": 78
+    "page": 80
   },
   {
     "id": "query-consistency",
@@ -9310,7 +9596,7 @@
       "menu_order/trigger.json",
       "menu_order/PROTOCOL.md"
     ],
-    "page": 79
+    "page": 81
   },
   {
     "id": "order-matching",
@@ -9388,7 +9674,7 @@
       "shadow_audit/results.json",
       "related/asking.md"
     ],
-    "page": 80
+    "page": 82
   },
   {
     "id": "question-value",
@@ -9559,7 +9845,7 @@
       "shadow_audit/README.md",
       "ticket_audit/results.json"
     ],
-    "page": 81
+    "page": 83
   },
   {
     "id": "question-savings",
@@ -9712,7 +9998,7 @@
       "fee_audit/README.md",
       "shadow_audit/results.json"
     ],
-    "page": 82
+    "page": 84
   },
   {
     "id": "question-threshold",
@@ -9831,7 +10117,7 @@
       "fee_value/threshold.json",
       "fee_value/check_subsets.py"
     ],
-    "page": 83
+    "page": 85
   },
   {
     "id": "question-reuse",
@@ -10021,7 +10307,7 @@
       "card_law/report.py",
       "card_law/readout.json"
     ],
-    "page": 84
+    "page": 86
   },
   {
     "id": "authority",
@@ -10172,7 +10458,7 @@
       "role_paths/README.md",
       "role_audit/verify.py"
     ],
-    "page": 85
+    "page": 87
   },
   {
     "id": "tiles",
@@ -10316,7 +10602,7 @@
       "role_paths/results.json",
       "role_audit/verify.py"
     ],
-    "page": 86
+    "page": 88
   },
   {
     "id": "forecast",
@@ -10440,7 +10726,7 @@
       "dual_audit/verify.py",
       "forecast_value/ORIENTATION.md"
     ],
-    "page": 87
+    "page": 89
   },
   {
     "id": "forecast-bins",
@@ -10597,7 +10883,7 @@
       "clarify/clients.json",
       "forecast_value/orientation.json"
     ],
-    "page": 88
+    "page": 90
   },
   {
     "id": "orientation",
@@ -10740,7 +11026,7 @@
       "dual_audit/verify.py",
       "dual_tally/PROTOCOL.md"
     ],
-    "page": 89
+    "page": 91
   },
   {
     "id": "forecast-cost",
@@ -10920,7 +11206,7 @@
       "price_audit/README.md",
       "price_audit/audit.py"
     ],
-    "page": 90
+    "page": 92
   },
   {
     "id": "prior-factors",
@@ -11024,7 +11310,7 @@
       "decision/README.md",
       "pivot_audit/README.md"
     ],
-    "page": 91
+    "page": 93
   },
   {
     "id": "prior-pairs",
@@ -11260,7 +11546,7 @@
       "recount_aux/priors.py",
       "consistency_aux/results.json"
     ],
-    "page": 92
+    "page": 94
   },
   {
     "id": "prior-loss",
@@ -11471,7 +11757,7 @@
       "pivot_audit/README.md",
       "pivots/PROTOCOL.md"
     ],
-    "page": 93
+    "page": 95
   },
   {
     "id": "hidden-byte",
@@ -11604,7 +11890,7 @@
       "parameter_check/check.py",
       "related/handoff.md"
     ],
-    "page": 94
+    "page": 96
   },
   {
     "id": "js_primary",
@@ -11805,7 +12091,7 @@
       "js_transfer/results_g.json",
       "js_transfer/score.py"
     ],
-    "page": 95
+    "page": 97
   },
   {
     "id": "js_deltas",
@@ -12026,7 +12312,7 @@
       "js_transfer/results_t.json",
       "js_transfer/results_g.json"
     ],
-    "page": 96
+    "page": 98
   },
   {
     "id": "js_limits",
@@ -12225,7 +12511,7 @@
       "js_handoff/score.py",
       "js_bound_check/README.md"
     ],
-    "page": 97
+    "page": 99
   },
   {
     "id": "js_shortcut",
@@ -12362,7 +12648,7 @@
       "js_handoff/dispatch.py",
       "js_handoff/results.json"
     ],
-    "page": 98
+    "page": 100
   },
   {
     "id": "js_ninth",
@@ -12556,7 +12842,7 @@
       "js_evidence/README.md",
       "ninth_check/verify.py"
     ],
-    "page": 99
+    "page": 101
   },
   {
     "id": "js_import",
@@ -12698,7 +12984,7 @@
       "js_import/results.json",
       "js_import/study.py"
     ],
-    "page": 100
+    "page": 102
   },
   {
     "id": "independent-owners",
@@ -12807,7 +13093,7 @@
       "power_limits/controls.py",
       "power_limits/bounds.json"
     ],
-    "page": 101
+    "page": 103
   },
   {
     "id": "uniform-power",
@@ -12885,6 +13171,6 @@
       "worst_check/README.md",
       "worst_check/certificate.json"
     ],
-    "page": 102
+    "page": 104
   }
 ]

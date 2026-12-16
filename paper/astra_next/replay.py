@@ -319,6 +319,7 @@ def results(verbose=False):
                        ('crossed.score',())]:
         child(name,*flags,verbose=verbose)
     child('ninth_check/verify.py','--sealed',script=True,verbose=verbose)
+    child('js_import_audit/verify.py',script=True,verbose=verbose)
     checks = [
         ('attribution.study',('--sealed',),'attribution/results.json'),
         ('alignment.study',('--sealed',),'alignment/results.json'),
@@ -343,6 +344,9 @@ def results(verbose=False):
     child('file_audit.recover',verbose=verbose)
     child('mailbox_control.study',verbose=verbose)
     child('mailbox_control.prices',verbose=verbose)
+    child('client_bit.study',verbose=verbose)
+    sizes = child('response_count/recount.py',script=True,verbose=verbose)
+    check(sizes.encode()==(ROOT/'response_count/result.json').read_bytes(),'reply groups changed')
     child('demo.orders',verbose=verbose)
     if states["modules"] == "complete":
         child('module_scope.score',verbose=verbose)

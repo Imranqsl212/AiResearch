@@ -1652,6 +1652,54 @@
     "status": "checked against local records",
     "unit": "actions"
   },
+  "order_field_g": {
+    "claim": "An ideal receiver given the Granite Edit text and fixed prompt could match 39 preservations and 6 repairs if an extra field revealed the order with probability 1/8 on tied pairs. Restricting changes to 30 contexts increases that minimum probability to 1/6.",
+    "command": "python3 -B -S -m paper.astra_next.client_bit.study",
+    "denominator": 80,
+    "display": [],
+    "evidence": [
+      {
+        "key": "/g",
+        "output": "paper/astra_next/client_bit/results.json",
+        "sha256": "f5601ed4775e3fab0f44d910991772e45a8f5e31d446a54cb395c1e6c86d98f8"
+      },
+      {
+        "key": "/g/rows",
+        "output": "paper/astra_next/mailbox_control/prices.json",
+        "sha256": "fa8da042c8e7c934cdf8b8f8a9e3e598887163ffa102b7f9ad467e9609bd62da"
+      }
+    ],
+    "id": "order_field_g",
+    "kind": "construction",
+    "sample": "Uniformly drawn explicit Python orders. Full lookup on distinct replies",
+    "scope": "Post hoc construction. Same chance of revealing either order. These are expected counts on a fixed distribution with ideal delivery.",
+    "status": "checked against local records",
+    "unit": "orders"
+  },
+  "order_field_t": {
+    "claim": "An ideal receiver given the Qwen3 Edit text and fixed prompt could match 34 preservations and 16 repairs if an extra field revealed the order with probability 1/6 on tied pairs. Restricting changes to 30 contexts increases that minimum probability to 3/13.",
+    "command": "python3 -B -S -m paper.astra_next.client_bit.study",
+    "denominator": 80,
+    "display": [],
+    "evidence": [
+      {
+        "key": "/t",
+        "output": "paper/astra_next/client_bit/results.json",
+        "sha256": "3c5a8a7f9b76a57404c22f8bb47cc3c520b9d0b29526173196a49aeb966c603e"
+      },
+      {
+        "key": "/t/rows",
+        "output": "paper/astra_next/mailbox_control/prices.json",
+        "sha256": "36d110919ae5bde7fac2a77a1ea8a94031cd848d798dcb0dd0b1fa6aba2856c1"
+      }
+    ],
+    "id": "order_field_t",
+    "kind": "construction",
+    "sample": "Uniformly drawn explicit Python orders. Full lookup on distinct replies",
+    "scope": "Post hoc construction. Same chance of revealing either order. These are expected counts on a fixed distribution with ideal delivery.",
+    "status": "checked against local records",
+    "unit": "orders"
+  },
   "outside_pair": {
     "claim": "At an honor rate of 0.4, adding a third released behavior can reduce the request probability for 2.5.3 from 0.6 to 0.3 on exactly the same display.",
     "command": "python3 -B -S -m paper.astra_next.usage_evidence.releases",
@@ -2345,6 +2393,30 @@
     "scope": "Post hoc sensitivity. Replace a ticket by perfect execution for all its uses in both policies. The other tickets and selector stay fixed. This is a contrast, not an estimate of attainable improvements.",
     "status": "checked against local records",
     "unit": "subsets including empty"
+  },
+  "reply_size": {
+    "claim": "The number of output tokens alone separated the same replies as the full text in 396 of 400 groups. Adding both token counts and the finish flag to the text changed none of the partitions.",
+    "command": "python3 -B -S -m paper.astra_next.response_count.recount",
+    "denominator": 400,
+    "display": [],
+    "evidence": [
+      {
+        "key": "/transfer_t/views",
+        "output": "paper/astra_next/response_count/result.json",
+        "sha256": "0ef8aa8d83c83cb21435b7bcad43d8af79bd8483c16ea7da728430de074614f3"
+      },
+      {
+        "key": "/transfer_g/views",
+        "output": "paper/astra_next/response_count/result.json",
+        "sha256": "dfe7d0a7f16f662b02a2d35c076016cf2a8d76ab53ba0bfd378412b6a7ccbfea"
+      }
+    ],
+    "id": "reply_size",
+    "kind": "measurement",
+    "sample": "Two profiles, five views, 40 contexts and a total of 1,440 Python Edit replies",
+    "scope": "Fitted groups in a fixed pilot. Masked contributes 80 automatic matches. Different token counts need not encode a meaningful distinction.",
+    "status": "checked against local records",
+    "unit": "profile, view and context groups"
   },
   "salvage": {
     "claim": "Restoring imports recovers 29/29 default calls but loses 16/34 explicit options and one project test.",

@@ -1,0 +1,582 @@
+{
+  "transfer_t": {
+    "model": "qwen3:4b-instruct-2507-q4_K_M",
+    "views": {
+      "raw": {
+        "contexts": 40,
+        "rows": 200,
+        "total_tenths": 2000,
+        "context_only_tenths": 1000,
+        "full_evidence_tenths": 1400,
+        "best_tenths": {
+          "text": 1028,
+          "counts": 1028,
+          "both": 1028,
+          "output": 1028
+        },
+        "cells": {
+          "text": 45,
+          "counts": 45,
+          "both": 45,
+          "output": 45
+        },
+        "partition_contexts": {
+          "text_vs_counts": {
+            "equal": 40,
+            "left_strictly_finer": 0,
+            "right_strictly_finer": 0,
+            "incomparable": 0
+          },
+          "text_vs_both": {
+            "equal": 40,
+            "left_strictly_finer": 0,
+            "right_strictly_finer": 0,
+            "incomparable": 0
+          },
+          "text_vs_output": {
+            "equal": 40,
+            "left_strictly_finer": 0,
+            "right_strictly_finer": 0,
+            "incomparable": 0
+          },
+          "counts_vs_both": {
+            "equal": 40,
+            "left_strictly_finer": 0,
+            "right_strictly_finer": 0,
+            "incomparable": 0
+          },
+          "counts_vs_output": {
+            "equal": 40,
+            "left_strictly_finer": 0,
+            "right_strictly_finer": 0,
+            "incomparable": 0
+          },
+          "both_vs_output": {
+            "equal": 40,
+            "left_strictly_finer": 0,
+            "right_strictly_finer": 0,
+            "incomparable": 0
+          }
+        }
+      },
+      "count": {
+        "contexts": 40,
+        "rows": 200,
+        "total_tenths": 2000,
+        "context_only_tenths": 1000,
+        "full_evidence_tenths": 1400,
+        "best_tenths": {
+          "text": 1036,
+          "counts": 1024,
+          "both": 1036,
+          "output": 1024
+        },
+        "cells": {
+          "text": 46,
+          "counts": 43,
+          "both": 46,
+          "output": 43
+        },
+        "partition_contexts": {
+          "text_vs_counts": {
+            "equal": 37,
+            "left_strictly_finer": 3,
+            "right_strictly_finer": 0,
+            "incomparable": 0
+          },
+          "text_vs_both": {
+            "equal": 40,
+            "left_strictly_finer": 0,
+            "right_strictly_finer": 0,
+            "incomparable": 0
+          },
+          "text_vs_output": {
+            "equal": 37,
+            "left_strictly_finer": 3,
+            "right_strictly_finer": 0,
+            "incomparable": 0
+          },
+          "counts_vs_both": {
+            "equal": 37,
+            "left_strictly_finer": 0,
+            "right_strictly_finer": 3,
+            "incomparable": 0
+          },
+          "counts_vs_output": {
+            "equal": 40,
+            "left_strictly_finer": 0,
+            "right_strictly_finer": 0,
+            "incomparable": 0
+          },
+          "both_vs_output": {
+            "equal": 37,
+            "left_strictly_finer": 3,
+            "right_strictly_finer": 0,
+            "incomparable": 0
+          }
+        }
+      },
+      "posterior": {
+        "contexts": 40,
+        "rows": 200,
+        "total_tenths": 2000,
+        "context_only_tenths": 1000,
+        "full_evidence_tenths": 1400,
+        "best_tenths": {
+          "text": 1042,
+          "counts": 1042,
+          "both": 1042,
+          "output": 1042
+        },
+        "cells": {
+          "text": 55,
+          "counts": 55,
+          "both": 55,
+          "output": 55
+        },
+        "partition_contexts": {
+          "text_vs_counts": {
+            "equal": 40,
+            "left_strictly_finer": 0,
+            "right_strictly_finer": 0,
+            "incomparable": 0
+          },
+          "text_vs_both": {
+            "equal": 40,
+            "left_strictly_finer": 0,
+            "right_strictly_finer": 0,
+            "incomparable": 0
+          },
+          "text_vs_output": {
+            "equal": 40,
+            "left_strictly_finer": 0,
+            "right_strictly_finer": 0,
+            "incomparable": 0
+          },
+          "counts_vs_both": {
+            "equal": 40,
+            "left_strictly_finer": 0,
+            "right_strictly_finer": 0,
+            "incomparable": 0
+          },
+          "counts_vs_output": {
+            "equal": 40,
+            "left_strictly_finer": 0,
+            "right_strictly_finer": 0,
+            "incomparable": 0
+          },
+          "both_vs_output": {
+            "equal": 40,
+            "left_strictly_finer": 0,
+            "right_strictly_finer": 0,
+            "incomparable": 0
+          }
+        }
+      },
+      "masked": {
+        "contexts": 40,
+        "rows": 40,
+        "total_tenths": 400,
+        "context_only_tenths": 200,
+        "full_evidence_tenths": 200,
+        "best_tenths": {
+          "text": 200,
+          "counts": 200,
+          "both": 200,
+          "output": 200
+        },
+        "cells": {
+          "text": 40,
+          "counts": 40,
+          "both": 40,
+          "output": 40
+        },
+        "partition_contexts": {
+          "text_vs_counts": {
+            "equal": 40,
+            "left_strictly_finer": 0,
+            "right_strictly_finer": 0,
+            "incomparable": 0
+          },
+          "text_vs_both": {
+            "equal": 40,
+            "left_strictly_finer": 0,
+            "right_strictly_finer": 0,
+            "incomparable": 0
+          },
+          "text_vs_output": {
+            "equal": 40,
+            "left_strictly_finer": 0,
+            "right_strictly_finer": 0,
+            "incomparable": 0
+          },
+          "counts_vs_both": {
+            "equal": 40,
+            "left_strictly_finer": 0,
+            "right_strictly_finer": 0,
+            "incomparable": 0
+          },
+          "counts_vs_output": {
+            "equal": 40,
+            "left_strictly_finer": 0,
+            "right_strictly_finer": 0,
+            "incomparable": 0
+          },
+          "both_vs_output": {
+            "equal": 40,
+            "left_strictly_finer": 0,
+            "right_strictly_finer": 0,
+            "incomparable": 0
+          }
+        }
+      },
+      "confirmed": {
+        "contexts": 40,
+        "rows": 80,
+        "total_tenths": 800,
+        "context_only_tenths": 400,
+        "full_evidence_tenths": 800,
+        "best_tenths": {
+          "text": 440,
+          "counts": 440,
+          "both": 440,
+          "output": 440
+        },
+        "cells": {
+          "text": 44,
+          "counts": 44,
+          "both": 44,
+          "output": 44
+        },
+        "partition_contexts": {
+          "text_vs_counts": {
+            "equal": 40,
+            "left_strictly_finer": 0,
+            "right_strictly_finer": 0,
+            "incomparable": 0
+          },
+          "text_vs_both": {
+            "equal": 40,
+            "left_strictly_finer": 0,
+            "right_strictly_finer": 0,
+            "incomparable": 0
+          },
+          "text_vs_output": {
+            "equal": 40,
+            "left_strictly_finer": 0,
+            "right_strictly_finer": 0,
+            "incomparable": 0
+          },
+          "counts_vs_both": {
+            "equal": 40,
+            "left_strictly_finer": 0,
+            "right_strictly_finer": 0,
+            "incomparable": 0
+          },
+          "counts_vs_output": {
+            "equal": 40,
+            "left_strictly_finer": 0,
+            "right_strictly_finer": 0,
+            "incomparable": 0
+          },
+          "both_vs_output": {
+            "equal": 40,
+            "left_strictly_finer": 0,
+            "right_strictly_finer": 0,
+            "incomparable": 0
+          }
+        }
+      }
+    }
+  },
+  "transfer_g": {
+    "model": "granite4:micro",
+    "views": {
+      "raw": {
+        "contexts": 40,
+        "rows": 200,
+        "total_tenths": 2000,
+        "context_only_tenths": 1000,
+        "full_evidence_tenths": 1400,
+        "best_tenths": {
+          "text": 1000,
+          "counts": 1000,
+          "both": 1000,
+          "output": 1000
+        },
+        "cells": {
+          "text": 41,
+          "counts": 41,
+          "both": 41,
+          "output": 41
+        },
+        "partition_contexts": {
+          "text_vs_counts": {
+            "equal": 40,
+            "left_strictly_finer": 0,
+            "right_strictly_finer": 0,
+            "incomparable": 0
+          },
+          "text_vs_both": {
+            "equal": 40,
+            "left_strictly_finer": 0,
+            "right_strictly_finer": 0,
+            "incomparable": 0
+          },
+          "text_vs_output": {
+            "equal": 40,
+            "left_strictly_finer": 0,
+            "right_strictly_finer": 0,
+            "incomparable": 0
+          },
+          "counts_vs_both": {
+            "equal": 40,
+            "left_strictly_finer": 0,
+            "right_strictly_finer": 0,
+            "incomparable": 0
+          },
+          "counts_vs_output": {
+            "equal": 40,
+            "left_strictly_finer": 0,
+            "right_strictly_finer": 0,
+            "incomparable": 0
+          },
+          "both_vs_output": {
+            "equal": 40,
+            "left_strictly_finer": 0,
+            "right_strictly_finer": 0,
+            "incomparable": 0
+          }
+        }
+      },
+      "count": {
+        "contexts": 40,
+        "rows": 200,
+        "total_tenths": 2000,
+        "context_only_tenths": 1000,
+        "full_evidence_tenths": 1400,
+        "best_tenths": {
+          "text": 1008,
+          "counts": 1000,
+          "both": 1008,
+          "output": 1000
+        },
+        "cells": {
+          "text": 41,
+          "counts": 40,
+          "both": 41,
+          "output": 40
+        },
+        "partition_contexts": {
+          "text_vs_counts": {
+            "equal": 39,
+            "left_strictly_finer": 1,
+            "right_strictly_finer": 0,
+            "incomparable": 0
+          },
+          "text_vs_both": {
+            "equal": 40,
+            "left_strictly_finer": 0,
+            "right_strictly_finer": 0,
+            "incomparable": 0
+          },
+          "text_vs_output": {
+            "equal": 39,
+            "left_strictly_finer": 1,
+            "right_strictly_finer": 0,
+            "incomparable": 0
+          },
+          "counts_vs_both": {
+            "equal": 39,
+            "left_strictly_finer": 0,
+            "right_strictly_finer": 1,
+            "incomparable": 0
+          },
+          "counts_vs_output": {
+            "equal": 40,
+            "left_strictly_finer": 0,
+            "right_strictly_finer": 0,
+            "incomparable": 0
+          },
+          "both_vs_output": {
+            "equal": 39,
+            "left_strictly_finer": 1,
+            "right_strictly_finer": 0,
+            "incomparable": 0
+          }
+        }
+      },
+      "posterior": {
+        "contexts": 40,
+        "rows": 200,
+        "total_tenths": 2000,
+        "context_only_tenths": 1000,
+        "full_evidence_tenths": 1400,
+        "best_tenths": {
+          "text": 1000,
+          "counts": 1000,
+          "both": 1000,
+          "output": 1000
+        },
+        "cells": {
+          "text": 40,
+          "counts": 40,
+          "both": 40,
+          "output": 40
+        },
+        "partition_contexts": {
+          "text_vs_counts": {
+            "equal": 40,
+            "left_strictly_finer": 0,
+            "right_strictly_finer": 0,
+            "incomparable": 0
+          },
+          "text_vs_both": {
+            "equal": 40,
+            "left_strictly_finer": 0,
+            "right_strictly_finer": 0,
+            "incomparable": 0
+          },
+          "text_vs_output": {
+            "equal": 40,
+            "left_strictly_finer": 0,
+            "right_strictly_finer": 0,
+            "incomparable": 0
+          },
+          "counts_vs_both": {
+            "equal": 40,
+            "left_strictly_finer": 0,
+            "right_strictly_finer": 0,
+            "incomparable": 0
+          },
+          "counts_vs_output": {
+            "equal": 40,
+            "left_strictly_finer": 0,
+            "right_strictly_finer": 0,
+            "incomparable": 0
+          },
+          "both_vs_output": {
+            "equal": 40,
+            "left_strictly_finer": 0,
+            "right_strictly_finer": 0,
+            "incomparable": 0
+          }
+        }
+      },
+      "masked": {
+        "contexts": 40,
+        "rows": 40,
+        "total_tenths": 400,
+        "context_only_tenths": 200,
+        "full_evidence_tenths": 200,
+        "best_tenths": {
+          "text": 200,
+          "counts": 200,
+          "both": 200,
+          "output": 200
+        },
+        "cells": {
+          "text": 40,
+          "counts": 40,
+          "both": 40,
+          "output": 40
+        },
+        "partition_contexts": {
+          "text_vs_counts": {
+            "equal": 40,
+            "left_strictly_finer": 0,
+            "right_strictly_finer": 0,
+            "incomparable": 0
+          },
+          "text_vs_both": {
+            "equal": 40,
+            "left_strictly_finer": 0,
+            "right_strictly_finer": 0,
+            "incomparable": 0
+          },
+          "text_vs_output": {
+            "equal": 40,
+            "left_strictly_finer": 0,
+            "right_strictly_finer": 0,
+            "incomparable": 0
+          },
+          "counts_vs_both": {
+            "equal": 40,
+            "left_strictly_finer": 0,
+            "right_strictly_finer": 0,
+            "incomparable": 0
+          },
+          "counts_vs_output": {
+            "equal": 40,
+            "left_strictly_finer": 0,
+            "right_strictly_finer": 0,
+            "incomparable": 0
+          },
+          "both_vs_output": {
+            "equal": 40,
+            "left_strictly_finer": 0,
+            "right_strictly_finer": 0,
+            "incomparable": 0
+          }
+        }
+      },
+      "confirmed": {
+        "contexts": 40,
+        "rows": 80,
+        "total_tenths": 800,
+        "context_only_tenths": 400,
+        "full_evidence_tenths": 800,
+        "best_tenths": {
+          "text": 400,
+          "counts": 400,
+          "both": 400,
+          "output": 400
+        },
+        "cells": {
+          "text": 40,
+          "counts": 40,
+          "both": 40,
+          "output": 40
+        },
+        "partition_contexts": {
+          "text_vs_counts": {
+            "equal": 40,
+            "left_strictly_finer": 0,
+            "right_strictly_finer": 0,
+            "incomparable": 0
+          },
+          "text_vs_both": {
+            "equal": 40,
+            "left_strictly_finer": 0,
+            "right_strictly_finer": 0,
+            "incomparable": 0
+          },
+          "text_vs_output": {
+            "equal": 40,
+            "left_strictly_finer": 0,
+            "right_strictly_finer": 0,
+            "incomparable": 0
+          },
+          "counts_vs_both": {
+            "equal": 40,
+            "left_strictly_finer": 0,
+            "right_strictly_finer": 0,
+            "incomparable": 0
+          },
+          "counts_vs_output": {
+            "equal": 40,
+            "left_strictly_finer": 0,
+            "right_strictly_finer": 0,
+            "incomparable": 0
+          },
+          "both_vs_output": {
+            "equal": 40,
+            "left_strictly_finer": 0,
+            "right_strictly_finer": 0,
+            "incomparable": 0
+          }
+        }
+      }
+    }
+  }
+}

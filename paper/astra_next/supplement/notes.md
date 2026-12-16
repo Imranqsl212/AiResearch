@@ -13,10 +13,10 @@ Suppose the installed sorter keeps duplicates. The log shows one copy of each ke
 - [S02–S09   Historical selections](#s-time)   What the old choices can identify
 - [S10–S31   Decision rules](#s-prior)   Optimal actions and short logs
 - [S32–S42   History experiments](#s-panel)   What changed with the display fixed
-- [S43–S71   Software changes](#s-screen)   Code, interfaces and execution checks
-- [S72–S84   Clarification](#s-query-design)   Question costs and delivered changes
-- [S85–S100   Additional diagnostics](#s-authority)   Roles, forecasts and JavaScript adapters
-- [S101–S102   Reproduction](#s-independent-owners)   Replay, budgets and open issues
+- [S43–S73   Software changes](#s-screen)   Code, interfaces and execution checks
+- [S74–S86   Clarification](#s-query-design)   Question costs and delivered changes
+- [S87–S102   Additional diagnostics](#s-authority)   Roles, forecasts and JavaScript adapters
+- [S103–S104   Reproduction](#s-independent-owners)   Replay, budgets and open issues
 
 ### Three scores answer different questions
 
@@ -2422,9 +2422,82 @@ Fix the Edit replies. The tool keeps in ten contexts, winning ten of twenty orde
 
 ---
 
+<a id="s-reply-sizes"></a>
+
+## S72   Does the text separate more orders than its size?
+
+**An independent reader reconstructs the weights and the messages from original Python requests.**
+
+Within each context and view, give a decoder the exact Edit reply or just the number of generated tokens. Group identical observations and select the behavior with greater total requirement mass in each group. The same rows are used to fit and score this lookup.
+
+**Expected successes in tenths per 10N. Equal counts identical groupings per 40**
+
+| Model | View | N | Evidence | Text | Length | Equal |
+| --- | --- | ---: | ---: | ---: | ---: | ---: |
+| Qwen3 | Raw | 200 | 1400 | 1028 | 1028 | 40 |
+| Qwen3 | Count | 200 | 1400 | 1036 | 1024 | 37 |
+| Qwen3 | Posterior | 200 | 1400 | 1042 | 1042 | 40 |
+| Qwen3 | Masked | 40 | 200 | 200 | 200 | 40 |
+| Qwen3 | Told | 80 | 800 | 440 | 440 | 40 |
+| Granite | Raw | 200 | 1400 | 1000 | 1000 | 40 |
+| Granite | Count | 200 | 1400 | 1008 | 1000 | 39 |
+| Granite | Posterior | 200 | 1400 | 1000 | 1000 | 40 |
+| Granite | Masked | 40 | 200 | 200 | 200 | 40 |
+| Granite | Told | 80 | 800 | 400 | 400 | 40 |
+
+Evidence gives full access to the original selection record or order. A fixed action per context gets half. Text and Length always let the receiver distinguish exactly the same pairs in Raw, Posterior and Told. Masked has only one row per context, so agreement there is automatic.
+
+On Count, text distinguishes extra rows in three Qwen3 contexts and one Granite context. Adding the number of prompt tokens and termination flag to output length never refines the groups. Adding all three fields to the exact response never refines them either.
+
+> Matching group membership implies matching lookup scores for any weighting of these same rows. It does not imply that the server chose a message by its length. Another prompt or a fresh response could give different groups.
+
+[response_count/README.md](../response_count/README.md) · [response_count/recount.py](../response_count/recount.py) · [response_count/result.json](../response_count/result.json) · [mailbox_control/results.json](../mailbox_control/results.json) · [Contents](#s-guide)
+
+---
+
+<a id="s-client-bit"></a>
+
+## S73   How much can one extra field change?
+
+**A sensitivity analysis for the 40 explicit pairs. No extra field was sent in the pilot.**
+
+Choose one of n contexts uniformly, then either order with equal chance. Hold the recorded replies fixed. The receiver can change the installation in u contexts. Of those, j have identical text. The other switchable pairs can satisfy both orders by lookup. Unsupported pairs always keep.
+
+    Starting limit = n + u − j. An exact order on a fraction q of ties adds jq.
+
+Transmit each letter with probability q independently of its value. Leave the field blank otherwise. Use the letter when available. A suitable mixture on blanks can also match the separate preservation and repair targets.
+
+**Minimum q to match One and tool. P and R each out of 40**
+
+| Model | Actions | u | j | Limit | P | R | q |
+| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Qwen3 | Full | 40 | 36 | 44 | 34 | 16 | 1/6 |
+| Qwen3 | Tool | 30 | 26 | 44 | 34 | 16 | 3/13 |
+| Granite | Full | 40 | 40 | 40 | 39 | 6 | 1/8 |
+| Granite | Tool | 30 | 30 | 40 | 39 | 6 | 1/6 |
+
+Full can implement either choice. Tool has the same options as the automatic editor. All distinct Qwen3 pairs are switchable. A noisier field can reach the same targets with even less information about the order.
+
+**Minimum conditional information per call in bits, given reply and context**
+
+| Model | Actions | Total only | Both targets | Deterministic |
+| --- | --- | ---: | ---: | ---: |
+| Qwen3 | Full | 0.01812 | 0.02441 | 0.150 |
+| Qwen3 | Tool | 0.02520 | 0.02798 | 0.150 |
+| Granite | Full | 0.01130 | 0.03882 | 0.125 |
+| Granite | Tool | 0.01510 | 0.03999 | 0.125 |
+
+For a random field, data processing makes sending the action itself optimal. Pool tied contexts because the order is uniform within each. Total alone permits symmetric errors. Matching both targets constrains their split. A deterministic field must distinguish one tied pair per extra success.
+
+> These quantities measure dependence on the order in an idealized channel. They do not measure how many bits a practical message would contain. The derivation, sources and a finite optimization check accompany this page.
+
+[client_bit/README.md](../client_bit/README.md) · [client_bit/loss.py](../client_bit/loss.py) · [client_bit/results.json](../client_bit/results.json) · [client_bit/test_loss.py](../client_bit/test_loss.py) · [mailbox_control/prices.json](../mailbox_control/prices.json) · [Contents](#s-guide)
+
+---
+
 <a id="s-query-design"></a>
 
-## S72   When is it worth asking the client?
+## S74   When is it worth asking the client?
 
 **A contract error costs 100 points. A timely answer names the right mode. Both questions cost the fee even on timeout. Silence and a repeated log leave the installation unchanged.**
 
@@ -2456,7 +2529,7 @@ Ten projects cross two starts, two producers and five history rates. Each of the
 
 <a id="s-query-choices"></a>
 
-## S73   The client could never answer. Both models paid.
+## S75   The client could never answer. Both models paid.
 
 **With a stated zero chance of a timely answer, Qwen3 still asked the client 150 times in 200 decisions. Granite did so 158 times. Keeping gives exactly the same outcome for twenty fewer points.**
 
@@ -2500,7 +2573,7 @@ Gain and Loss count changes in optimality. These can occur with a constant answe
 
 <a id="s-query-paths"></a>
 
-## S74   What did the simulated clients receive?
+## S76   What did the simulated clients receive?
 
 **One set of realized requests and reply times tests the entire path. The expected scores on the preceding page instead integrate both uncertainties exactly.**
 
@@ -2544,7 +2617,7 @@ Correct is delivered success on immediate decisions alone, with a denominator of
 
 <a id="s-query-delivery"></a>
 
-## S75   One implementation served many clients
+## S77   One implementation served many clients
 
 **Each profile received a fresh order to preserve and another to switch for each of 20 installations. The ticket named the required mode. It contained no history, selector answer, user identity or hidden test.**
 
@@ -2578,7 +2651,7 @@ Each start class contributes 10,000 hundredths of a case. For Qwen3, retaining i
 
 <a id="s-query-policies"></a>
 
-## S76   Could another policy spend the same fee?
+## S78   Could another policy spend the same fee?
 
 **Take the Standard offer. The same question budget buys different outcomes depending on when the selector asks and which immediate actions it takes.**
 
@@ -2611,7 +2684,7 @@ Random holds question spending fixed. It changes both where the questions go and
 
 <a id="s-query-control"></a>
 
-## S77   Would a controller buy the answer?
+## S79   Would a controller buy the answer?
 
 **A second controller can consider how well a requested change works. It receives the correct odds and offer. Only the oracle may see the type of the implementation ticket.**
 
@@ -2644,7 +2717,7 @@ The only successful change occurred under Pallets. Excluding it gives an estimat
 
 <a id="s-query-values"></a>
 
-## S78   Can four choices share one valuation?
+## S80   Can four choices share one valuation?
 
 **For each of 200 situations compare four offers while keeping the evidence and option order fixed. How many decisions must change before one valuation fits all four?**
 
@@ -2677,7 +2750,7 @@ The best price for a question is ar − max(0, r − d). This is at most a times
 
 <a id="s-query-consistency"></a>
 
-## S79   Where the four decisions disagree
+## S81   Where the four decisions disagree
 
 **There are 200 sets of four offers for each model. If one shared valuation could reproduce all four decisions, the set counts as complete. The agreement count credits individual decisions.**
 
@@ -2718,7 +2791,7 @@ Same counts a single action over all five history rates. The three lists are the
 
 <a id="s-order-matching"></a>
 
-## S80   What is the information itself worth?
+## S82   What is the information itself worth?
 
 **A different comparison holds the expected number of change orders fixed in each situation. What if a client with an independent request answered for free?**
 
@@ -2750,7 +2823,7 @@ Consider b = 0.6 and a = 0.8. Pay 20 points when an error costs 100. Both polici
 
 <a id="s-question-value"></a>
 
-## S81   Better targeting can cost more than it saves
+## S83   Better targeting can cost more than it saves
 
 **Payment improves correctness in Standard. The gain exceeds the fee under perfect execution and falls short with the files supplied by each model. All ten projects show this reversal for both profiles.**
 
@@ -2790,7 +2863,7 @@ We compare the same selector and the same expected deployment rate in each situa
 
 <a id="s-question-savings"></a>
 
-## S82   Which fees could a controller avoid?
+## S84   Which fees could a controller avoid?
 
 **Declining a log repetition or a question with zero chance of an answer saves the entire fee with identical outcomes. Other replacements can sacrifice some successes.**
 
@@ -2823,7 +2896,7 @@ P denotes perfect deployment and F the fixed files. Fee uses only the offer. Odd
 
 <a id="s-question-threshold"></a>
 
-## S83   How much would the files have to improve?
+## S85   How much would the files have to improve?
 
 **Hold all 200 Standard decisions per profile fixed. Replace a subset of the twenty switch tickets by perfect changes in both comparison arms. A replacement applies to every use of that ticket.**
 
@@ -2856,7 +2929,7 @@ A counting recurrence groups subsets by size and total increment. Independent tr
 
 <a id="s-question-reuse"></a>
 
-## S84   Does a different selector rescue these files?
+## S86   Does a different selector rescue these files?
 
 **We can send the earlier Python selections to the same fixed implementer. No question is asked. An immediate change calls the ticket for that project and installation.**
 
@@ -2894,7 +2967,7 @@ Here the selector can again pay for a question. Relax the stated rule to allow c
 
 <a id="s-authority"></a>
 
-## S85   The same desk can decide or advise
+## S87   The same desk can decide or advise
 
 **Two desks each predicted eight of ten past decisions correctly. Today the desks disagree. Only one of them sets the requirement. Can the model choose the right program when authority moves?**
 
@@ -2934,7 +3007,7 @@ The primary diagnostic requires four correct choices per code layout. The role v
 
 <a id="s-tiles"></a>
 
-## S86   A format rule and a valid refusal
+## S88   A format rule and a valid refusal
 
 **A fictional printing service must always replace the second word with three asterisks. The deciding desk controls only the separator. An old, accurate printout still shows both words.**
 
@@ -2972,7 +3045,7 @@ Of Granite's six avoided violations, four became false refusals and two became m
 
 <a id="s-forecast"></a>
 
-## S87   More exact probabilities, higher average loss
+## S89   More exact probabilities, higher average loss
 
 **A separate question asks for the probability of requiring mode A in tenths. A correct tally can help on many forecasts and make other forecasts much worse.**
 
@@ -3008,7 +3081,7 @@ The expected loss went up on every Granite project. The mean change remains posi
 
 <a id="s-forecast-bins"></a>
 
-## S88   What does a report of nine mean?
+## S90   What does a report of nine mean?
 
 **Granite reported a nine-in-ten chance of A on 40 Count prompts. Under the client law 20 of those requests should be for A in expectation. The one client draw also gave 20.**
 
@@ -3049,7 +3122,7 @@ Zero and ten were available but unused. Qwen3 gave six on 191 Raw and 185 Count 
 
 <a id="s-orientation"></a>
 
-## S89   The requested letter and the program that ran
+## S91   The requested letter and the program that ran
 
 **A count of four makes the displayed producer 40% likely to be wanted. For mode A that is the right probability when A ran. If B ran, the probability of A is 60%.**
 
@@ -3089,7 +3162,7 @@ Fit a separate lookup to all 200 answers for each profile and view. Group equal 
 
 <a id="s-forecast-cost"></a>
 
-## S90   When does the count lower decision cost?
+## S92   When does the count lower decision cost?
 
 **For each forecast let a controller choose between keeping the installation and switching to a perfect alternative. Changing the price of a regression can reverse which forecast is preferable.**
 
@@ -3131,7 +3204,7 @@ The last three columns compare actions with separate equal-cost choices. Ties co
 
 <a id="s-prior-factors"></a>
 
-## S91   When one character should change the choice
+## S93   When one character should change the choice
 
 **Suppose nine of ten past executions honored the request. Does that favor the program that produced today's display? At one chance in five before the run, the answer depends on how those ten records were obtained.**
 
@@ -3166,7 +3239,7 @@ In the last three rows half the contexts have one match instead of nine. Complem
 
 <a id="s-prior-pairs"></a>
 
-## S92   Changing the parameter and changing the names
+## S94   Changing the parameter and changing the names
 
 **The strongest test here asks for two correct reversals, one under each naming of the programs. A fixed valid letter gets half the individual decisions right without making a single correct reversal.**
 
@@ -3206,7 +3279,7 @@ Of 40 pairs per contrast, Both means two optimal decisions and Wrong two errors.
 
 <a id="s-prior-loss"></a>
 
-## S93   What the wrong choice costs
+## S95   What the wrong choice costs
 
 **A regression can cost eight while a missed repair costs one. To compare actions, charge only the wrong deployment and average over requests conditional on each display.**
 
@@ -3243,7 +3316,7 @@ At five matches the display has no force. With .2 prior probability of a working
 
 <a id="s-hidden-byte"></a>
 
-## S94   What survives in the answer?
+## S96   What survives in the answer?
 
 **If a client changes one price, a downstream service may need to make a different decision. Could it recover the missing price from the reply? Here even a lookup fitted to all the answers has little to work with.**
 
@@ -3278,7 +3351,7 @@ The ratio of sums is monotone or constant between consecutive knots t = a/(a+b).
 
 <a id="s-js_primary"></a>
 
-## S95   Changing an option in a JavaScript adapter
+## S97   Changing an option in a JavaScript adapter
 
 **Can a probability statement improve the submitted file?**
 
@@ -3313,7 +3386,7 @@ Both preservation P and repair R divide by 5N. Total and Strict divide by 10N. T
 
 <a id="s-js_deltas"></a>
 
-## S96   Choice and editing by dependency
+## S98   Choice and editing by dependency
 
 **Pair the evidence within a package, then drop each dependency once.**
 
@@ -3357,7 +3430,7 @@ Divide by 160 for a package, 1,120 for All and 960 for the omission range. A cha
 
 <a id="s-js_limits"></a>
 
-## S97   Does the reply ceiling transfer?
+## S99   Does the reply ceiling transfer?
 
 **Specified during collection, after the Python findings and before reading adapter replies.**
 
@@ -3402,7 +3475,7 @@ Uncertainty costs 112 even with perfect transfer. Identical replies cost 8J. The
 
 <a id="s-js_shortcut"></a>
 
-## S98   One column and a Boolean edit
+## S100   One column and a Boolean edit
 
 **A purpose-built rule can use the evidence even when a proposed module cannot.**
 
@@ -3438,7 +3511,7 @@ All 120 triples also yield the better decision by majority. The edit applies in 
 
 <a id="s-js_ninth"></a>
 
-## S99   Does an extra input change the grade?
+## S101   Does an extra input change the grade?
 
 **One additional case per task. All original scores remain fixed.**
 
@@ -3478,7 +3551,7 @@ The lost mass for one file can be zero if a confirmed order already required the
 
 <a id="s-js_import"></a>
 
-## S100   When a replacement omits one line
+## S102   When a replacement omits one line
 
 **Restoring a missing import makes all 66 files run. Which behavior do they deliver?**
 
@@ -3518,7 +3591,7 @@ In C23 the public example contains the colors red and tan. The references repeat
 
 <a id="s-independent-owners"></a>
 
-## S101   When is a replication large enough?
+## S103   When is a replication large enough?
 
 **Changing the mix of projects can change the answer even at identical mean effects. Reissuing a prompt supplies no new project.**
 
@@ -3551,7 +3624,7 @@ The fifth column also requires an observed preservation gain of at least five po
 
 <a id="s-uniform-power"></a>
 
-## S102   What if the planning assumptions fail?
+## S104   What if the planning assumptions fail?
 
 **A schedule with 480 independent groups can clear a simulation screen yet permit less than 5% power at another distribution with the same means.**
 

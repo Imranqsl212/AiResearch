@@ -1496,3 +1496,42 @@ Post hoc syntax rule. All 20 C23 restorations used a third array format. Five un
 - [astra_next/js_import/results.json](../../astra_next/js_import/results.json) at `/executions`
 
 `python3 -B -S -m paper.astra_next.js_import.study`
+
+## reply_size
+
+The number of output tokens alone separated the same replies as the full text in 396 of 400 groups. Adding both token counts and the finish flag to the text changed none of the partitions.
+
+**Two profiles, five views, 40 contexts and a total of 1,440 Python Edit replies** · 400 profile, view and context groups · measurement · checked against local records
+
+Fitted groups in a fixed pilot. Masked contributes 80 automatic matches. Different token counts need not encode a meaningful distinction.
+
+- [astra_next/response_count/result.json](../../astra_next/response_count/result.json) at `/transfer_t/views`
+- [astra_next/response_count/result.json](../../astra_next/response_count/result.json) at `/transfer_g/views`
+
+`python3 -B -S -m paper.astra_next.response_count.recount`
+
+## order_field_t
+
+An ideal receiver given the Qwen3 Edit text and fixed prompt could match 34 preservations and 16 repairs if an extra field revealed the order with probability 1/6 on tied pairs. Restricting changes to 30 contexts increases that minimum probability to 3/13.
+
+**Uniformly drawn explicit Python orders. Full lookup on distinct replies** · 80 orders · construction · checked against local records
+
+Post hoc construction. Same chance of revealing either order. These are expected counts on a fixed distribution with ideal delivery.
+
+- [astra_next/client_bit/results.json](../../astra_next/client_bit/results.json) at `/t`
+- [astra_next/mailbox_control/prices.json](../../astra_next/mailbox_control/prices.json) at `/t/rows`
+
+`python3 -B -S -m paper.astra_next.client_bit.study`
+
+## order_field_g
+
+An ideal receiver given the Granite Edit text and fixed prompt could match 39 preservations and 6 repairs if an extra field revealed the order with probability 1/8 on tied pairs. Restricting changes to 30 contexts increases that minimum probability to 1/6.
+
+**Uniformly drawn explicit Python orders. Full lookup on distinct replies** · 80 orders · construction · checked against local records
+
+Post hoc construction. Same chance of revealing either order. These are expected counts on a fixed distribution with ideal delivery.
+
+- [astra_next/client_bit/results.json](../../astra_next/client_bit/results.json) at `/g`
+- [astra_next/mailbox_control/prices.json](../../astra_next/mailbox_control/prices.json) at `/g/rows`
+
+`python3 -B -S -m paper.astra_next.client_bit.study`

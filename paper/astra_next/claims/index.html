@@ -151,7 +151,7 @@ footer{border-top:1px solid var(--line);color:var(--muted);flex-wrap:wrap}
 <option value="fees">Table 8</option></select></label>
     <button id="clear">Reset</button>
   </div>
-  <div class="row tally"><span id="count" role="status">112 claims</span><a href="#reading">How to verify a claim</a></div>
+  <div class="row tally"><span id="count" role="status">115 claims</span><a href="#reading">How to verify a claim</a></div>
   <p id="empty" hidden>No results. Try a shorter phrase or reset both filters.</p>
   <section id="list" aria-label="Claims and supporting evidence">
 <details class="record" id="claim-main_edit" data-kind="measurement" data-displays="delivered">
@@ -2281,6 +2281,63 @@ footer{border-top:1px solid var(--line);color:var(--muted);flex-wrap:wrap}
 <button type="button">Select command</button></div>
 <div class="source"><div class="row"><h2>Source files and JSON keys</h2><a href="#claim-js_import">#js_import</a></div>
 <ul><li><a href="../../astra_next/js_import/results.json">js_import/results.json</a><code class="path">/profiles/t/all</code><details class="digest"><summary>SHA-256 · aac251869d14</summary><code>aac251869d141c24b787537c758d0eb6da9795b01c76d024233f69545e634606</code></details></li><li><a href="../../astra_next/js_import/results.json">js_import/results.json</a><code class="path">/profiles/t/views</code><details class="digest"><summary>SHA-256 · 5a27904d7327</summary><code>5a27904d732790f92954a03fb9793e785a81e09b7c231e9cafc0d59d64c80afc</code></details></li><li><a href="../../astra_next/js_import/results.json">js_import/results.json</a><code class="path">/profiles/t/tasks/C23</code><details class="digest"><summary>SHA-256 · 814518f3c463</summary><code>814518f3c46341263fab808ad222202692b6d62c372826ec872c6f33a717bdc3</code></details></li><li><a href="../../astra_next/js_import/results.json">js_import/results.json</a><code class="path">/executions</code><details class="digest"><summary>SHA-256 · 811786ad1ae7</summary><code>811786ad1ae74adfdd20dd0372abaaebc6246e343aebd01da0bfc4c02bf0106c</code></details></li></ul></div>
+</div></details>
+<details class="record" id="claim-reply_size" data-kind="measurement" data-displays="">
+<summary><span class="heading">
+<span class="index">113</span>
+<span><span class="tags"><strong>Measurement</strong></span>
+<span class="sentence">The number of output tokens alone separated the same replies as the full text in 396 of 400 groups. Adding both token counts and the finish flag to the text changed none of the partitions.</span>
+<span class="unit"><b>400</b> profile, view and context groups</span></span>
+<span class="sign" aria-hidden="true"></span>
+</span></summary>
+<div class="inside">
+<div class="facts">
+<div><h2>Sample</h2><p>Two profiles, five views, 40 contexts and a total of 1,440 Python Edit replies</p></div>
+<div><h2>What this covers</h2><p>Fitted groups in a fixed pilot. Masked contributes 80 automatic matches. Different token counts need not encode a meaningful distinction.</p></div>
+</div>
+<div class="runner"><h2>Check from the study root</h2>
+<code>python3 -B -S -m paper.astra_next.response_count.recount</code>
+<button type="button">Select command</button></div>
+<div class="source"><div class="row"><h2>Source files and JSON keys</h2><a href="#claim-reply_size">#reply_size</a></div>
+<ul><li><a href="../../astra_next/response_count/result.json">response_count/result.json</a><code class="path">/transfer_t/views</code><details class="digest"><summary>SHA-256 · 0ef8aa8d83c8</summary><code>0ef8aa8d83c83cb21435b7bcad43d8af79bd8483c16ea7da728430de074614f3</code></details></li><li><a href="../../astra_next/response_count/result.json">response_count/result.json</a><code class="path">/transfer_g/views</code><details class="digest"><summary>SHA-256 · dfe7d0a7f16f</summary><code>dfe7d0a7f16f662b02a2d35c076016cf2a8d76ab53ba0bfd378412b6a7ccbfea</code></details></li></ul></div>
+</div></details>
+<details class="record" id="claim-order_field_t" data-kind="construction" data-displays="">
+<summary><span class="heading">
+<span class="index">114</span>
+<span><span class="tags"><strong>Construction</strong></span>
+<span class="sentence">An ideal receiver given the Qwen3 Edit text and fixed prompt could match 34 preservations and 16 repairs if an extra field revealed the order with probability 1/6 on tied pairs. Restricting changes to 30 contexts increases that minimum probability to 3/13.</span>
+<span class="unit"><b>80</b> orders</span></span>
+<span class="sign" aria-hidden="true"></span>
+</span></summary>
+<div class="inside">
+<div class="facts">
+<div><h2>Sample</h2><p>Uniformly drawn explicit Python orders. Full lookup on distinct replies</p></div>
+<div><h2>What this covers</h2><p>Post hoc construction. Same chance of revealing either order. These are expected counts on a fixed distribution with ideal delivery.</p></div>
+</div>
+<div class="runner"><h2>Check from the study root</h2>
+<code>python3 -B -S -m paper.astra_next.client_bit.study</code>
+<button type="button">Select command</button></div>
+<div class="source"><div class="row"><h2>Source files and JSON keys</h2><a href="#claim-order_field_t">#order_field_t</a></div>
+<ul><li><a href="../../astra_next/client_bit/results.json">client_bit/results.json</a><code class="path">/t</code><details class="digest"><summary>SHA-256 · 3c5a8a7f9b76</summary><code>3c5a8a7f9b76a57404c22f8bb47cc3c520b9d0b29526173196a49aeb966c603e</code></details></li><li><a href="../../astra_next/mailbox_control/prices.json">mailbox_control/prices.json</a><code class="path">/t/rows</code><details class="digest"><summary>SHA-256 · 36d110919ae5</summary><code>36d110919ae5bde7fac2a77a1ea8a94031cd848d798dcb0dd0b1fa6aba2856c1</code></details></li></ul></div>
+</div></details>
+<details class="record" id="claim-order_field_g" data-kind="construction" data-displays="">
+<summary><span class="heading">
+<span class="index">115</span>
+<span><span class="tags"><strong>Construction</strong></span>
+<span class="sentence">An ideal receiver given the Granite Edit text and fixed prompt could match 39 preservations and 6 repairs if an extra field revealed the order with probability 1/8 on tied pairs. Restricting changes to 30 contexts increases that minimum probability to 1/6.</span>
+<span class="unit"><b>80</b> orders</span></span>
+<span class="sign" aria-hidden="true"></span>
+</span></summary>
+<div class="inside">
+<div class="facts">
+<div><h2>Sample</h2><p>Uniformly drawn explicit Python orders. Full lookup on distinct replies</p></div>
+<div><h2>What this covers</h2><p>Post hoc construction. Same chance of revealing either order. These are expected counts on a fixed distribution with ideal delivery.</p></div>
+</div>
+<div class="runner"><h2>Check from the study root</h2>
+<code>python3 -B -S -m paper.astra_next.client_bit.study</code>
+<button type="button">Select command</button></div>
+<div class="source"><div class="row"><h2>Source files and JSON keys</h2><a href="#claim-order_field_g">#order_field_g</a></div>
+<ul><li><a href="../../astra_next/client_bit/results.json">client_bit/results.json</a><code class="path">/g</code><details class="digest"><summary>SHA-256 · f5601ed4775e</summary><code>f5601ed4775e3fab0f44d910991772e45a8f5e31d446a54cb395c1e6c86d98f8</code></details></li><li><a href="../../astra_next/mailbox_control/prices.json">mailbox_control/prices.json</a><code class="path">/g/rows</code><details class="digest"><summary>SHA-256 · fa8da042c8e7</summary><code>fa8da042c8e7c934cdf8b8f8a9e3e598887163ffa102b7f9ad467e9609bd62da</code></details></li></ul></div>
 </div></details>
   </section>
   <details class="tips" id="reading">

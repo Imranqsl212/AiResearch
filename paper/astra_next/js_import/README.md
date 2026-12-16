@@ -2,7 +2,7 @@
 
 In the [JavaScript study](../js_transfer/README.md), 66 of 280 Qwen3 Edit replies supplied an exported function without the module import. All 66 failed on every original input with an exception. Restoring the import eliminated every exception. **Only 46 recovered one of the requested behaviors.** The 20 others all used a third array format.
 
-This is a post hoc control developed after seeing the failures. The original request required the full file. We retain all primary results. These files are small authored adapters with similar structure. Repeated assignments of a file provide repeated opportunities to apply it, not independent implementations.
+This is a post hoc control developed after seeing the failures. The original request required the full file. We retain all primary results. These files are small authored adapters with similar structure. Repeated assignments of a file provide repeated opportunities to apply one implementation.
 
 ## Interventions
 
@@ -35,10 +35,11 @@ Brackets agree with each contract on three of nine inputs. They satisfy neither.
 
 ## Offline replay
 
-From the repository root, inspect [results.json](results.json) and the [execution receipt](receipt.json.gz). The receipt binds the primary grades, evaluator identity and all 66 links to the restored file and nine results. The default command never executes a submission.
+From the repository root, inspect [results.json](results.json) and the [execution receipt](receipt.json.gz). The receipt binds the primary grades, evaluator identity and all 66 links to the restored file and nine results. The [independent reader](../js_import_audit/README.md) also reconstructs all 560 assignments. Of 45 distinct file-input checks in this separate run, 36 repeat combinations in earlier receipts and nine are new. Neither offline command executes a submission.
 
 ```sh
 python3 -B -S -m paper.astra_next.js_import.study
+python3 -I -B -S paper/astra_next/js_import_audit/verify.py
 python3 -B -S -m unittest -q paper.astra_next.js_import.test_study
 ```
 
