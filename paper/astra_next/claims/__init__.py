@@ -3,12 +3,13 @@ from ..record import check
 from .replacements import edit_claims
 from .downstream import challenge, files, delivery
 from .service import offers
+from .diagnostics import diagnostics
 from .register import Registry, history, limits, empirical, grading, tools
 
 
 def catalog():
     r = Registry()
-    for section in (history, limits, empirical, grading, tools, edit_claims, challenge, files, delivery, offers):
+    for section in (history, limits, empirical, grading, tools, edit_claims, challenge, files, delivery, offers, diagnostics):
         section(r)
     return r.items
 

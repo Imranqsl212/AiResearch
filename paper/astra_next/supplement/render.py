@@ -102,7 +102,9 @@ class Page:
     def para(self, value, size=10.8, leading=15.1, area=AREA, offset=0, bold=False, color=TEXT,
              gap=8, box=None):
         scale = self.s
-        lines = wrap(value, size*scale, bold, area)
+        # A single-line formula may contain spaced columns or distinct expressions.
+        lines = ([value] if box == 'identity' and width(value, size*scale, bold) <= area
+                 else wrap(value, size*scale, bold, area))
         if box:
             self.y += 2*scale
             h = (18+leading*len(lines))*scale

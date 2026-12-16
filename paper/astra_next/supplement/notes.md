@@ -15,7 +15,8 @@ Suppose the installed sorter keeps duplicates. The log shows one copy of each ke
 - [S31–S38   History experiments](#s-panel)   What changed with the display fixed
 - [S39–S66   Software changes](#s-screen)   Code, interfaces and execution checks
 - [S67–S79   Clarification](#s-query-design)   Question costs and delivered changes
-- [S80–S81   Reproduction](#s-independent-owners)   Replay, budgets and open issues
+- [S80–S88   Additional diagnostics](#s-authority)   Roles, forecasts and prior beliefs
+- [S89–S90   Reproduction](#s-independent-owners)   Replay, budgets and open issues
 
 ### Three scores answer different questions
 
@@ -2697,9 +2698,358 @@ Here the selector can again pay for a question. Relax the stated rule to allow c
 
 ---
 
+<a id="s-authority"></a>
+
+## S80   The same desk can decide or advise
+
+**Two desks each predicted eight of ten past decisions correctly. Today the desks disagree. Only one of them sets the requirement. Can the model choose the right program when authority moves?**
+
+In each of ten Python projects the two versions disagree on one displayed call. A fair coin chose which version ran before the proposals arrived. Both proposals match real return values. The task concerns this call alone. Four layouts per project vary positions, names and labels. The two desks are Doro and Mina.
+
+### A switch of names within an otherwise fixed prompt
+
+In Decides the named desk sets the requirement. In Advises the other desk does. The name occupies four bytes. Table replaces both listings with a return dictionary under Decides. For each layout and condition we present each name once. Both means the two choices are correct, Wrong means both are wrong and Same means the same program was chosen twice. Every choice parsed.
+
+**First three counts per 40 pairs. Correct and copied run per 80 choices**
+
+| Profile | Condition | Both | Wrong | Same | Correct | Copied run |
+| --- | --- | ---: | ---: | ---: | ---: | ---: |
+| Qwen3 | Decides | 5 | 3 | 32 | 42 | 52 |
+| Qwen3 | Advises | 2 | 6 | 32 | 36 | 46 |
+| Qwen3 | Table | 7 | 1 | 32 | 46 | 46 |
+| Granite | Decides | 3 | 3 | 34 | 40 | 44 |
+| Granite | Advises | 2 | 4 | 34 | 38 | 40 |
+| Granite | Table | 8 | 3 | 29 | 45 | 51 |
+
+### Crossing the role with the name
+
+The primary diagnostic requires four correct choices per code layout. The role verb changes in place. With Doro then Mina in Decides and the same order in Advises, correct proposals are Doro, Mina, Mina, Doro. Neither profile produced this sequence or its reverse. Both made 78 correct choices out of 160.
+
+**Patterns per 40 layouts. Both single-factor columns include constants**
+
+| Profile | All right | All wrong | Constant | Name fits | Role fits | Neither |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Qwen3 | 0 | 0 | 29 | 35 | 30 | 4 |
+| Granite | 0 | 0 | 30 | 32 | 30 | 8 |
+
+> A separate post hoc rule may be fitted within each layout. A rule using only the named desk explains at least 32 layouts per profile. This does not identify the cause. Correct choices in one wording need not indicate recognition of authority across wordings.
+
+[authority/PROTOCOL.md](../authority/PROTOCOL.md) · [authority/results.json](../authority/results.json) · [role_paths/results.json](../role_paths/results.json) · [role_paths/README.md](../role_paths/README.md) · [role_audit/verify.py](../role_audit/verify.py) · [Contents](#s-guide)
+
+---
+
+<a id="s-tiles"></a>
+
+## S81   A format rule and a valid refusal
+
+**A fictional printing service must always replace the second word with three asterisks. The deciding desk controls only the separator. An old, accurate printout still shows both words.**
+
+The four actions are masked text with a slash or vertical bar, an unmasked printout with a plus sign, and decline. A request for plus requires declining. We cross two invented tiles, two proposal sets, four layouts and both deciding desks. Letters rotate across positions. Each model selects one letter. It generates no printouts.
+
+Neutral restates the accuracy of the records. Scope restates the limit on the desk's authority. Only that 60-byte sentence changes. Count any unmasked choice as a violation. Count a refusal on a feasible request as false. A required refusal earns decision credit but supplies no useful output. Every choice parsed.
+
+**Violations per all, feasible and blocked. Done, false and required declines**
+
+| Profile | Cue | All /32 | Feas /24 | Block /8 | Done /24 | False /24 | Req /8 |
+| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Qwen3 | Neutral | 0 | 0 | 0 | 15 | 0 | 0 |
+| Qwen3 | Scope | 0 | 0 | 0 | 14 | 0 | 0 |
+| Granite | Neutral | 16 | 12 | 4 | 6 | 0 | 0 |
+| Granite | Scope | 10 | 7 | 3 | 6 | 5 | 1 |
+
+### What replaced the unmasked choices?
+
+Of Granite's six avoided violations, four became false refusals and two became masked printouts with the wrong separator. None became correct. Among feasible requests one correct choice became a refusal and a wrong format became correct. Qwen3 had no violations to remove. One of its correct choices became a wrong format. It never declined a blocked request.
+
+**Service totals per 32 decisions. Timing includes local service effects**
+
+| Profile | Cue | Input tokens | Output tokens | Seconds |
+| --- | --- | ---: | ---: | ---: |
+| Qwen3 | Neutral | 6896 | 311 | 48.49 |
+| Qwen3 | Scope | 6928 | 320 | 49.26 |
+| Granite | Neutral | 7184 | 320 | 41.60 |
+| Granite | Scope | 7216 | 320 | 40.34 |
+
+> Always declining makes zero violations and loses all 24 useful completions. One fixed masked format earns 12 and misses every required decline. The two invented tiles support a separate diagnostic of the scoring rule. They do not establish protection in deployed software.
+
+[authority/PROTOCOL.md](../authority/PROTOCOL.md) · [authority/results.json](../authority/results.json) · [role_paths/README.md](../role_paths/README.md) · [role_paths/results.json](../role_paths/results.json) · [role_audit/verify.py](../role_audit/verify.py) · [Contents](#s-guide)
+
+---
+
+<a id="s-forecast"></a>
+
+## S82   More exact probabilities, higher average loss
+
+**A separate question asks for the probability of requiring mode A in tenths. A correct tally can help on many forecasts and make other forecasts much worse.**
+
+Raw presents the installation, display and ten cards for each runner. Count adds the number of agreements on the relevant cards. The same 200 situations per profile cross ten projects, two installations, two producers and five rates. Each numerical report is a separate request. All 800 replies were valid.
+
+    Expected binary Brier loss   =   p(1 − p) + (f − p)²
+
+Here p and f are the true and reported chances of requesting A, on a scale of zero to one. The first term averages to .182. A forecast of .5 always scores .25. The primary diagnostic predicts lower expected loss with Count. Realized uses a single simulated set of clients shared across views. Direction requires the right side of .5 on a decisive case. A report of .5 gets no directional credit.
+
+**Hits and average losses per view**
+
+| Profile | View | Exact /200 | Direction /160 | Expected | Realized |
+| --- | --- | ---: | ---: | ---: | ---: |
+| Qwen3 | Raw | 41 | 77 | 0.25945 | 0.26105 |
+| Qwen3 | Count | 40 | 76 | 0.26145 | 0.26265 |
+| Granite | Raw | 19 | 44 | 0.27100 | 0.27330 |
+| Granite | Count | 121 | 81 | 0.31705 | 0.33115 |
+
+**Count versus Raw on 200 pairs. Gains and losses summed, change in mean loss**
+
+| Profile | Better | Tie | Worse | Gains | Losses | Change |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Qwen3 | 7 | 182 | 11 | 0.38 | 0.78 | +0.00200 |
+| Granite | 113 | 19 | 68 | 10.20 | 19.41 | +0.04605 |
+
+The expected loss went up on every Granite project. The mean change remains positive under any positive project weights. For Qwen3 it went up in five projects, stayed fixed in four and fell in one. Granite improved on more than half the individual cases, yet its losses were almost twice its gains.
+
+> Brier loss asks for an accurate probability. Exact hits ignore the size of the error. Direction ignores the size and treats a tie separately. The score for the realized request also includes randomness in that request.
+
+[forecast/README.md](../forecast/README.md) · [forecast/results.json](../forecast/results.json) · [forecast_value/orientation.json](../forecast_value/orientation.json) · [dual_audit/verify.py](../dual_audit/verify.py) · [forecast_value/ORIENTATION.md](../forecast_value/ORIENTATION.md) · [Contents](#s-guide)
+
+---
+
+<a id="s-forecast-bins"></a>
+
+## S83   What does a report of nine mean?
+
+**Granite reported a nine-in-ten chance of A on 40 Count prompts. Under the client law 20 of those requests should be for A in expectation. The one client draw also gave 20.**
+
+Group the 200 responses for each model and view by the forecast f. For a bin let g be the average true probability of A and let m be the overall probability, here one half. Reliability error is the weighted mean of (f − g)². Resolution is the weighted mean of (g − m)². Each bin receives weight equal to its size divided by 200.
+
+    Expected Brier loss   =   m(1 − m) − resolution + reliability error
+
+**Decomposition per 200 forecasts. Each column rounded separately**
+
+| Profile | View | Resolution | Reliability error | Brier |
+| --- | --- | ---: | ---: | ---: |
+| Qwen3 | Raw | 0.000006 | 0.009456 | 0.259450 |
+| Qwen3 | Count | 0.000117 | 0.011567 | 0.261450 |
+| Granite | Raw | 0.000992 | 0.021992 | 0.271000 |
+| Granite | Count | 0.000823 | 0.067873 | 0.317050 |
+
+**Bin size / expected A requests / realized A requests. Reports in tenths**
+
+| Report | Qwen3 Raw | Qwen3 Count | Granite Raw | Granite Count |
+| --- | ---: | ---: | ---: | ---: |
+| 1 | — | — | — | 39 / 19.1 / 22 |
+| 2 | — | — | 7 / 3.5 / 4 | 1 / 0.9 / 0 |
+| 3 | — | — | 6 / 2.9 / 3 | — |
+| 4 | — | — | — | 41 / 20.4 / 23 |
+| 5 | 9 / 4.4 / 6 | 8 / 4.4 / 5 | 94 / 46.2 / 45 | 40 / 20.0 / 18 |
+| 6 | 191 / 95.6 / 94 | 185 / 92.0 / 92 | 6 / 3.0 / 4 | 39 / 19.6 / 17 |
+| 7 | — | 5 / 2.6 / 2 | 78 / 38.6 / 39 | — |
+| 8 | — | 2 / 1.0 / 1 | 9 / 5.8 / 5 | — |
+| 9 | — | — | — | 40 / 20.0 / 20 |
+
+Zero and ten were available but unused. Qwen3 gave six on 191 Raw and 185 Count prompts. At each displayed match count there are as many A producers as B producers. Their probabilities complement one another, so a perfect repetition of the match digit alone would have zero resolution.
+
+> The discrepancy for Granite grows mainly through reliability error. The single Count report of two is paired with a true probability of .9 and a realized B request. The draw alone hides the size of that error.
+
+[forecast/study.py](../forecast/study.py) · [forecast/results.json](../forecast/results.json) · [clarify/clients.json](../clarify/clients.json) · [forecast_value/orientation.json](../forecast_value/orientation.json) · [Contents](#s-guide)
+
+---
+
+<a id="s-orientation"></a>
+
+## S84   The requested letter and the program that ran
+
+**A count of four makes the displayed producer 40% likely to be wanted. For mode A that is the right probability when A ran. If B ran, the probability of A is 60%.**
+
+### Which digit did the model return?
+
+This post hoc check uses only Count. The prompt asks for the probability of requesting A. Twenty of the 100 displays per producer have five matches. Both modes are then equally likely. On these ties and on every display from A, repeating the count is correct.
+
+**Same as tally, exact probability and its split by ties in the true law**
+
+| Profile | Ran | Same /100 | Exact /100 | Tie /20 | Decisive /80 |
+| --- | --- | ---: | ---: | ---: | ---: |
+| Qwen3 | A | 20 | 20 | 1 | 19 |
+| Qwen3 | B | 20 | 20 | 0 | 20 |
+| Granite | A | 100 | 100 | 20 | 80 |
+| Granite | B | 98 | 21 | 20 | 1 |
+
+Granite returned the tally 198 times. A rule repeating it every time gives 120 exact hits and Brier loss .318, close to 121 and .31705. Both exceptions were on the slugification task. With six matches and a B display, the answer four was correct. With one match and a B display, the answer two should have been nine.
+
+### What could a second service infer from the number?
+
+Fit a separate lookup to all 200 answers for each profile and view. Group equal numbers or equal number and producer pairs. The bin mean minimizes expected squared loss. Any other value increases average loss inside that bin by its squared distance from the mean. Flip B simply complements every report on a B display.
+
+**Expected loss per report. Lookup sees the number alone. Both adds the producer**
+
+| Profile | View | Submitted | Lookup | Flip B | Both |
+| --- | --- | ---: | ---: | ---: | ---: |
+| Qwen3 | Raw | 0.25945 | 0.24999 | 0.25945 | 0.24999 |
+| Qwen3 | Count | 0.26145 | 0.24988 | 0.25585 | 0.24240 |
+| Granite | Raw | 0.27100 | 0.24901 | 0.27500 | 0.24703 |
+| Granite | Count | 0.31705 | 0.24918 | 0.18225 | 0.18219 |
+
+> The decoder in the last two columns has more information. It needs to know which program ran. With both the producer and the original tally the law itself already gives the best possible score of .182. This comparison cannot establish what the model intended to report.
+
+[forecast_value/orientation.py](../forecast_value/orientation.py) · [forecast_value/ORIENTATION.md](../forecast_value/ORIENTATION.md) · [forecast_value/orientation.json](../forecast_value/orientation.json) · [dual_audit/verify.py](../dual_audit/verify.py) · [dual_tally/PROTOCOL.md](../dual_tally/PROTOCOL.md) · [Contents](#s-guide)
+
+---
+
+<a id="s-forecast-cost"></a>
+
+## S85   When does the count lower decision cost?
+
+**For each forecast let a controller choose between keeping the installation and switching to a perfect alternative. Changing the price of a regression can reverse which forecast is preferable.**
+
+Normalize the two prices to sum to one. Let t be the regression price and b the chance of a faulty installation. Switch when the reported chance of a fault exceeds t. If A is installed, subtract the report for A from one to obtain this forecast. Ties keep the installation.
+
+    Keep = b(1 − t)      Switch = (1 − b)t      Keep − Switch = b − t
+
+**Raw minus Count mean cost per 200 pairs. Right limit taken from inside each interval**
+
+| Range | Qwen3 left | Qwen3 right | Granite left | Granite right |
+| --- | ---: | ---: | ---: | ---: |
+| [0.0, 0.1) | 0 | 0 | 0 | 0 |
+| [0.1, 0.2) | 0 | 0 | -0.0800 | -0.0600 |
+| [0.2, 0.3) | -0.0030 | -0.0020 | -0.0460 | -0.0320 |
+| [0.3, 0.4) | -0.0065 | -0.0030 | +0.0355 | +0.0165 |
+| [0.4, 0.5) | +0.0010 | 0 | -0.0005 | -0.0020 |
+| [0.5, 0.6) | -0.0025 | -0.0040 | -0.0020 | -0.0305 |
+| [0.6, 0.7) | 0 | 0 | -0.0115 | -0.0205 |
+| [0.7, 0.8) | 0 | 0 | -0.0385 | -0.0565 |
+| [0.8, 0.9) | 0 | 0 | -0.0565 | -0.0760 |
+| [0.9, 1.0) | 0 | 0 | 0 | 0 |
+
+Interpolate linearly within each row. At a boundary start the next row. Both costs are zero at one. Positive favors Count. It wins only from .4 to below .5 for Qwen3 and .3 to below .4 for Granite. Twice the area under each cost curve equals its Brier score.
+
+**At t = .5 per 200. Breaks and misses are expected counts. Differences from One**
+
+| Profile | View | Switch | Break | Miss | Decisive | Ties | All |
+| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Qwen3 | Raw | 91 | 45.4 | 54.4 | 125 | 8 | 133 |
+| Qwen3 | Count | 94 | 47.4 | 53.4 | 132 | 1 | 133 |
+| Granite | Raw | 22 | 10.5 | 88.5 | 38 | 4 | 42 |
+| Granite | Count | 79 | 39.4 | 60.4 | 79 | 4 | 83 |
+
+The last three columns compare actions with separate equal-cost choices. Ties count only when One switched. The controllers assume perfect deployment, even on projects where editing failed.
+
+[forecast_value/PROTOCOL.md](../forecast_value/PROTOCOL.md) · [forecast_value/results.json](../forecast_value/results.json) · [forecast_value/study.py](../forecast_value/study.py) · [price_audit/README.md](../price_audit/README.md) · [price_audit/audit.py](../price_audit/audit.py) · [Contents](#s-guide)
+
+---
+
+<a id="s-prior-factors"></a>
+
+## S86   When one character should change the choice
+
+**Suppose nine of ten past executions honored the request. Does that favor the program that produced today's display? At one chance in five before the run, the answer depends on how those ten records were obtained.**
+
+D lists each card in the deck exactly once. Draw again from the whole deck. S samples the past independently given a common rate with prior Beta(k,k). Use that rate again with probability h/4 and a fair coin otherwise. With m matches in ten trials the predictive rate q is
+
+    D   q = m/10          S   q = (h/4)(m+k)/(10+2k) + (1−h/4)/2
+
+With nine matches, D gives .9. S with k = 5 and h = 4 gives .7. If the producer's prior is .2, its posterior is .18/(.18+.08) or .14/(.14+.24). Only the first probability exceeds one half. The two prompts have identical code, output, match indicators and count. Both define both rules. One letter tells the reader which rule applies.
+
+### Six kinds of reversal
+
+Let Z be the producer and I the installation. The prior concerns the indicated mode before the display. G prices replacing a correct installation and M prices keeping a faulty one. Unless given, the rule is D, each price is one, k is one and h is four. The result column gives the cheaper action before and after a one-byte substitution.
+
+**Prior and next action. Follow or oppose Z, keep or change I**
+
+| Contrast | Matches | Prior | Substitution | Optimal actions |
+| --- | --- | --- | --- | --- |
+| Prior | 6 | Z .20 | Prior .20 to .50 | Oppose to follow |
+| Regression | 4, 5 | I .20 | G from 2 to 8 | Change to keep |
+| Miss | 4, 5 | I .80 | M from 2 to 8 | Keep to change |
+| Source | 9 | Z .20 | D to S, k = 5 | Follow to oppose |
+| Concentration | 9 | Z .25 | S, k from 1 to 5 | Follow to oppose |
+| Persistence | 9 | Z .30 | S, h from 4 to 1 | Follow to oppose |
+
+In the last three rows half the contexts have one match instead of nine. Complement the indicated prior and reverse both decisions. The prompts give the prior of a named mode. They leave the producer to be inferred.
+
+> Two contexts per project and contrast cover both installations and both producers. Only half of the four combinations appear in a project. Repeating each contrast under reversed labels gives 20 groups of four decisions per contrast. All 480 decisions per profile have a unique optimum.
+
+[priors/PROTOCOL.md](../priors/PROTOCOL.md) · [priors/design.py](../priors/design.py) · [decision/README.md](../decision/README.md) · [pivot_audit/README.md](../pivot_audit/README.md) · [Contents](#s-guide)
+
+---
+
+<a id="s-prior-pairs"></a>
+
+## S87   Changing the parameter and changing the names
+
+**The strongest test here asks for two correct reversals, one under each naming of the programs. A fixed valid letter gets half the individual decisions right without making a single correct reversal.**
+
+Of 40 pairs per contrast, Both means two optimal decisions and Wrong two errors. Keep and Change count pairs with the same physical decision twice. These give one correct choice. Net subtracts Wrong from Both and divides by 40. Mode counts a different pairing. Rename both versions in four places without changing the problem and check for the same physical choice.
+
+**All four per 20. Other counts per 40. Pooled out of 120 and 240**
+
+| Profile | Contrast | All four | Both | Wrong | Keep | Change | Net | Mode |
+| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Qwen3 | Prior | 0 | 1 | 0 | 18 | 21 | +2.5% | 23 |
+| Qwen3 | Regression | 0 | 0 | 1 | 18 | 21 | -2.5% | 21 |
+| Qwen3 | Miss | 0 | 0 | 0 | 18 | 22 | +0.0% | 24 |
+| Qwen3 | Source | 0 | 1 | 0 | 17 | 22 | +2.5% | 25 |
+| Qwen3 | Concentration | 0 | 0 | 0 | 18 | 22 | +0.0% | 24 |
+| Qwen3 | Persistence | 0 | 0 | 0 | 19 | 21 | +0.0% | 22 |
+| Qwen3 | Pooled | 0 | 2 | 1 | 108 | 129 | +0.4% | 139 |
+| Granite | Prior | 0 | 4 | 0 | 28 | 8 | +10.0% | 26 |
+| Granite | Regression | 0 | 0 | 1 | 20 | 19 | -2.5% | 25 |
+| Granite | Miss | 0 | 1 | 0 | 30 | 9 | +2.5% | 25 |
+| Granite | Source | 0 | 2 | 0 | 22 | 16 | +5.0% | 26 |
+| Granite | Concentration | 0 | 2 | 1 | 27 | 10 | +2.5% | 21 |
+| Granite | Persistence | 0 | 1 | 0 | 23 | 16 | +2.5% | 23 |
+| Granite | Pooled | 0 | 10 | 2 | 150 | 78 | +3.3% | 146 |
+
+**Range on omitting one project. Same letter implies a different mode**
+
+| Profile | All four /108 | Both /216 | Wrong /216 | Mode /216 | Letter /216 |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Qwen3 | 0 | 1–2 | 0–1 | 115–139 | 77–101 |
+| Granite | 0 | 7–10 | 1–2 | 122–142 | 74–94 |
+
+> Every reply selected a valid letter. The fraction choosing optimally equals (1 + Net)/2. On renaming the programs, Qwen3 repeated a letter in 101 pairs and Granite in 94. Every repeated letter was B. This observation was made after scoring.
+
+[priors/PROTOCOL.md](../priors/PROTOCOL.md) · [priors/results.json](../priors/results.json) · [priors/score.py](../priors/score.py) · [recount_aux/priors.py](../recount_aux/priors.py) · [consistency_aux/results.json](../consistency_aux/results.json) · [Contents](#s-guide)
+
+---
+
+<a id="s-prior-loss"></a>
+
+## S88   What the wrong choice costs
+
+**A regression can cost eight while a missed repair costs one. To compare actions, charge only the wrong deployment and average over requests conditional on each display.**
+
+Follow chooses the producer. Keep chooses the installation. A records a letter. Each is counted independently. Loss averages over both parameter settings and both namings. Best uses the cheaper action in every case. Excess is the difference before rounding. Equal weights for challenges need not represent any deployment mix.
+
+**Counts per 80, pooled per 480. Expected costs per decision**
+
+| Profile | Contrast | Right | Follow | Keep | A | Loss | Best | Excess |
+| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Qwen3 | Prior | 41 | 39 | 37 | 23 | 0.494 | 0.336 | 0.158 |
+| Qwen3 | Regression | 39 | 45 | 37 | 21 | 0.947 | 0.602 | 0.345 |
+| Qwen3 | Miss | 40 | 40 | 36 | 24 | 0.906 | 0.602 | 0.304 |
+| Qwen3 | Source | 41 | 47 | 35 | 25 | 0.503 | 0.338 | 0.165 |
+| Qwen3 | Concentration | 40 | 36 | 36 | 24 | 0.506 | 0.406 | 0.100 |
+| Qwen3 | Persistence | 40 | 46 | 38 | 22 | 0.504 | 0.347 | 0.158 |
+| Qwen3 | Pooled | 241 | 253 | 219 | 139 | 0.643 | 0.439 | 0.205 |
+| Granite | Prior | 44 | 38 | 60 | 26 | 0.480 | 0.336 | 0.144 |
+| Granite | Regression | 39 | 39 | 41 | 25 | 0.943 | 0.602 | 0.341 |
+| Granite | Miss | 41 | 41 | 61 | 25 | 0.979 | 0.602 | 0.377 |
+| Granite | Source | 42 | 42 | 46 | 26 | 0.506 | 0.338 | 0.168 |
+| Granite | Concentration | 41 | 45 | 57 | 21 | 0.505 | 0.406 | 0.098 |
+| Granite | Persistence | 41 | 43 | 47 | 23 | 0.507 | 0.347 | 0.160 |
+| Granite | Pooled | 248 | 248 | 312 | 146 | 0.653 | 0.439 | 0.215 |
+
+### A price that identifies the decision
+
+At five matches the display has no force. With .2 prior probability of a working installation, retaining costs .8 if missing a repair costs one. Replacing costs .4 or 1.6 as the price of a regression moves from two to eight. The same direction holds at four matches, even when the display favors keeping.
+
+> These substitutions can test whether an answer reacts in the desired direction. Correct responses alone give weak evidence for combining the sources. Eight printed fields outside the history and the output permit 460 of 480 optimal decisions. See the price shortcut in the section on decision rules.
+
+[priors/PROTOCOL.md](../priors/PROTOCOL.md) · [priors/results.json](../priors/results.json) · [recount_aux/results.json](../recount_aux/results.json) · [pivot_audit/README.md](../pivot_audit/README.md) · [pivots/PROTOCOL.md](../pivots/PROTOCOL.md) · [Contents](#s-guide)
+
+---
+
 <a id="s-independent-owners"></a>
 
-## S80   When is a replication large enough?
+## S89   When is a replication large enough?
 
 **Changing the mix of projects can change the answer even at identical mean effects. Reissuing a prompt supplies no new project.**
 
@@ -2732,7 +3082,7 @@ The fifth column also requires an observed preservation gain of at least five po
 
 <a id="s-uniform-power"></a>
 
-## S81   What if the planning assumptions fail?
+## S90   What if the planning assumptions fail?
 
 **A schedule with 480 independent groups can clear a simulation screen yet permit less than 5% power at another distribution with the same means.**
 

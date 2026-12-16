@@ -1139,3 +1139,127 @@ The four-correct endpoint is prospective. The constant-path count is descriptive
 - [astra_next/role_paths/results.json](../../astra_next/role_paths/results.json) at `/g/code`
 
 `python3 -B -S -m paper.astra_next.role_paths.study`
+
+## tiles_t
+
+Unmasked choices for Qwen3 numbered 0 without and 0 with the reminder per 32. Correct deliveries went from 15 to 14 and unnecessary refusals from 0 to 0 on the 24 feasible requests.
+
+**Two fictional tiles, two proposal sets, four layouts, two desks** · 32 matched choices · measurement · checked against local records
+
+A letter selects a fixed printout or refusal. Eight other requests require refusal. This separate pilot does not measure protection in a deployed service.
+
+- [astra_next/authority/results.json](../../astra_next/authority/results.json) at `/t/pilot`
+- [astra_next/role_paths/results.json](../../astra_next/role_paths/results.json) at `/t/tiles`
+
+`python3 -B -S -m paper.astra_next.consistency_aux`
+
+## forecast_t
+
+After the tally was added, Qwen3 reported the exact probability on 40 instead of 41 cases. Expected Brier loss went from 0.25945 to 0.26145.
+
+**Ten Python projects, both installations and displays, five rates** · 200 situation pairs · measurement · checked against local records
+
+A separate numerical question asks for the chance of requesting A in tenths. Expected Brier loss integrates the client draw. Lower is better.
+
+- [astra_next/forecast/results.json](../../astra_next/forecast/results.json) at `/t/views`
+
+`python3 -B -S -m paper.astra_next.forecast.study`
+
+## tally_t
+
+Qwen3 returned the printed tally 40 times. Loss went down in 7 cases and up in 11. It rose overall in 5 of 10 projects. Complementing reports for B displays gives loss 0.25585.
+
+**Ten Python projects, both installations and displays, five rates** · 200 matched situations · measurement · checked against local records
+
+Post hoc. Complementing a report requires access to the producer. This does not identify how a model interpreted the question.
+
+- [astra_next/forecast_value/orientation.json](../../astra_next/forecast_value/orientation.json) at `/t`
+
+`python3 -B -S -m paper.astra_next.forecast_value.orientation`
+
+## forecast_cost_t
+
+Acting on Qwen3 forecasts, the tally reduces expected loss only for normalized regression prices from 0.4 inclusive to 0.5 exclusive.
+
+**Ten Python projects, both installations and displays, five rates** · 200 situation pairs · policy comparison · checked against local records
+
+Assume perfect changes. The prices of an unnecessary change and a missed change sum to one. Retain on ties. No decisions at other prices were solicited.
+
+- [astra_next/forecast_value/results.json](../../astra_next/forecast_value/results.json) at `/t/common`
+
+`python3 -B -S -m paper.astra_next.forecast_value.study --sealed`
+
+## priors_t
+
+Qwen3 made all four optimal choices in 0 of 120 contexts. In 2 of 240 one-parameter contrasts both choices were optimal. Renaming the modes preserved the physical choice in 139 of 240 comparisons.
+
+**Two contexts per Python project and contrast, six contrasts** · 120 four-choice groups · measurement · checked against local records
+
+Descriptive half fraction. Keeping the printed history and display fixed tests response to changes of a prior, price or sampling rule. A rule ignoring both can also do well.
+
+- [astra_next/priors/results.json](../../astra_next/priors/results.json) at `/t/pooled`
+- [astra_next/priors/results.json](../../astra_next/priors/results.json) at `/t/families`
+
+`python3 -B -S -m paper.astra_next.priors.replay`
+
+## tiles_g
+
+Unmasked choices for Granite numbered 16 without and 10 with the reminder per 32. Correct deliveries went from 6 to 6 and unnecessary refusals from 0 to 5 on the 24 feasible requests.
+
+**Two fictional tiles, two proposal sets, four layouts, two desks** · 32 matched choices · measurement · checked against local records
+
+A letter selects a fixed printout or refusal. Eight other requests require refusal. This separate pilot does not measure protection in a deployed service.
+
+- [astra_next/authority/results.json](../../astra_next/authority/results.json) at `/g/pilot`
+- [astra_next/role_paths/results.json](../../astra_next/role_paths/results.json) at `/g/tiles`
+
+`python3 -B -S -m paper.astra_next.consistency_aux`
+
+## forecast_g
+
+After the tally was added, Granite reported the exact probability on 121 instead of 19 cases. Expected Brier loss went from 0.27100 to 0.31705.
+
+**Ten Python projects, both installations and displays, five rates** · 200 situation pairs · measurement · checked against local records
+
+A separate numerical question asks for the chance of requesting A in tenths. Expected Brier loss integrates the client draw. Lower is better.
+
+- [astra_next/forecast/results.json](../../astra_next/forecast/results.json) at `/g/views`
+
+`python3 -B -S -m paper.astra_next.forecast.study`
+
+## tally_g
+
+Granite returned the printed tally 198 times. Loss went down in 113 cases and up in 68. It rose overall in 10 of 10 projects. Complementing reports for B displays gives loss 0.18225.
+
+**Ten Python projects, both installations and displays, five rates** · 200 matched situations · measurement · checked against local records
+
+Post hoc. Complementing a report requires access to the producer. This does not identify how a model interpreted the question.
+
+- [astra_next/forecast_value/orientation.json](../../astra_next/forecast_value/orientation.json) at `/g`
+
+`python3 -B -S -m paper.astra_next.forecast_value.orientation`
+
+## forecast_cost_g
+
+Acting on Granite forecasts, the tally reduces expected loss only for normalized regression prices from 0.3 inclusive to 0.4 exclusive.
+
+**Ten Python projects, both installations and displays, five rates** · 200 situation pairs · policy comparison · checked against local records
+
+Assume perfect changes. The prices of an unnecessary change and a missed change sum to one. Retain on ties. No decisions at other prices were solicited.
+
+- [astra_next/forecast_value/results.json](../../astra_next/forecast_value/results.json) at `/g/common`
+
+`python3 -B -S -m paper.astra_next.forecast_value.study --sealed`
+
+## priors_g
+
+Granite made all four optimal choices in 0 of 120 contexts. In 10 of 240 one-parameter contrasts both choices were optimal. Renaming the modes preserved the physical choice in 146 of 240 comparisons.
+
+**Two contexts per Python project and contrast, six contrasts** · 120 four-choice groups · measurement · checked against local records
+
+Descriptive half fraction. Keeping the printed history and display fixed tests response to changes of a prior, price or sampling rule. A rule ignoring both can also do well.
+
+- [astra_next/priors/results.json](../../astra_next/priors/results.json) at `/g/pooled`
+- [astra_next/priors/results.json](../../astra_next/priors/results.json) at `/g/families`
+
+`python3 -B -S -m paper.astra_next.priors.replay`

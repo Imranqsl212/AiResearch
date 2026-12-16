@@ -705,6 +705,82 @@
     "status": "checked against local records",
     "unit": "matched endpoint pairs per interface"
   },
+  "forecast_cost_g": {
+    "claim": "Acting on Granite forecasts, the tally reduces expected loss only for normalized regression prices from 0.3 inclusive to 0.4 exclusive.",
+    "command": "python3 -B -S -m paper.astra_next.forecast_value.study --sealed",
+    "denominator": 200,
+    "display": [],
+    "evidence": [
+      {
+        "key": "/g/common",
+        "output": "paper/astra_next/forecast_value/results.json",
+        "sha256": "e68009e3c2c7ae1e90f3ecdfe36d478d31d8a5b718328f99396d8bf03a9fe054"
+      }
+    ],
+    "id": "forecast_cost_g",
+    "kind": "policy comparison",
+    "sample": "Ten Python projects, both installations and displays, five rates",
+    "scope": "Assume perfect changes. The prices of an unnecessary change and a missed change sum to one. Retain on ties. No decisions at other prices were solicited.",
+    "status": "checked against local records",
+    "unit": "situation pairs"
+  },
+  "forecast_cost_t": {
+    "claim": "Acting on Qwen3 forecasts, the tally reduces expected loss only for normalized regression prices from 0.4 inclusive to 0.5 exclusive.",
+    "command": "python3 -B -S -m paper.astra_next.forecast_value.study --sealed",
+    "denominator": 200,
+    "display": [],
+    "evidence": [
+      {
+        "key": "/t/common",
+        "output": "paper/astra_next/forecast_value/results.json",
+        "sha256": "44747251859a6c26af3d4643655aafb89e58bd65e73f7fff2be578ba0c407ec5"
+      }
+    ],
+    "id": "forecast_cost_t",
+    "kind": "policy comparison",
+    "sample": "Ten Python projects, both installations and displays, five rates",
+    "scope": "Assume perfect changes. The prices of an unnecessary change and a missed change sum to one. Retain on ties. No decisions at other prices were solicited.",
+    "status": "checked against local records",
+    "unit": "situation pairs"
+  },
+  "forecast_g": {
+    "claim": "After the tally was added, Granite reported the exact probability on 121 instead of 19 cases. Expected Brier loss went from 0.27100 to 0.31705.",
+    "command": "python3 -B -S -m paper.astra_next.forecast.study",
+    "denominator": 200,
+    "display": [],
+    "evidence": [
+      {
+        "key": "/g/views",
+        "output": "paper/astra_next/forecast/results.json",
+        "sha256": "5828eabafa15fe7d87484ac105cbd8d1b67f6223df9284a5ca16e0632c43ac6c"
+      }
+    ],
+    "id": "forecast_g",
+    "kind": "measurement",
+    "sample": "Ten Python projects, both installations and displays, five rates",
+    "scope": "A separate numerical question asks for the chance of requesting A in tenths. Expected Brier loss integrates the client draw. Lower is better.",
+    "status": "checked against local records",
+    "unit": "situation pairs"
+  },
+  "forecast_t": {
+    "claim": "After the tally was added, Qwen3 reported the exact probability on 40 instead of 41 cases. Expected Brier loss went from 0.25945 to 0.26145.",
+    "command": "python3 -B -S -m paper.astra_next.forecast.study",
+    "denominator": 200,
+    "display": [],
+    "evidence": [
+      {
+        "key": "/t/views",
+        "output": "paper/astra_next/forecast/results.json",
+        "sha256": "4c6761272d842b90c8665a393d2bd6f743a733784bd0a95408a7057b0a4c9f4b"
+      }
+    ],
+    "id": "forecast_t",
+    "kind": "measurement",
+    "sample": "Ten Python projects, both installations and displays, five rates",
+    "scope": "A separate numerical question asks for the chance of requesting A in tenths. Expected Brier loss integrates the client draw. Lower is better.",
+    "status": "checked against local records",
+    "unit": "situation pairs"
+  },
   "four_reads": {
     "claim": "At most 40 decisions can match the lower-risk policy under four binary reads per row, even with adaptive choice of positions.",
     "command": "python3 -B -S -m paper.astra_next.replay --design",
@@ -1383,6 +1459,54 @@
     "status": "checked against local records",
     "unit": "questions"
   },
+  "priors_g": {
+    "claim": "Granite made all four optimal choices in 0 of 120 contexts. In 10 of 240 one-parameter contrasts both choices were optimal. Renaming the modes preserved the physical choice in 146 of 240 comparisons.",
+    "command": "python3 -B -S -m paper.astra_next.priors.replay",
+    "denominator": 120,
+    "display": [],
+    "evidence": [
+      {
+        "key": "/g/pooled",
+        "output": "paper/astra_next/priors/results.json",
+        "sha256": "534c27272fd6a914e752014f45dbe3323f8ca5b572d232b478f9b7452d50c240"
+      },
+      {
+        "key": "/g/families",
+        "output": "paper/astra_next/priors/results.json",
+        "sha256": "63c5b071435fff9ed5506c486b7b2b5cd11c2ea693c73cfaac0b79ed607072b6"
+      }
+    ],
+    "id": "priors_g",
+    "kind": "measurement",
+    "sample": "Two contexts per Python project and contrast, six contrasts",
+    "scope": "Descriptive half fraction. Keeping the printed history and display fixed tests response to changes of a prior, price or sampling rule. A rule ignoring both can also do well.",
+    "status": "checked against local records",
+    "unit": "four-choice groups"
+  },
+  "priors_t": {
+    "claim": "Qwen3 made all four optimal choices in 0 of 120 contexts. In 2 of 240 one-parameter contrasts both choices were optimal. Renaming the modes preserved the physical choice in 139 of 240 comparisons.",
+    "command": "python3 -B -S -m paper.astra_next.priors.replay",
+    "denominator": 120,
+    "display": [],
+    "evidence": [
+      {
+        "key": "/t/pooled",
+        "output": "paper/astra_next/priors/results.json",
+        "sha256": "b3a085251498f3da7b7468c2aa5682509d5ce8190b179496e96c568ccff2ec23"
+      },
+      {
+        "key": "/t/families",
+        "output": "paper/astra_next/priors/results.json",
+        "sha256": "b560e653c3d8d3fccaaff019be74b6ac99cf38f7c41d726035c3917f8c605178"
+      }
+    ],
+    "id": "priors_t",
+    "kind": "measurement",
+    "sample": "Two contexts per Python project and contrast, six contrasts",
+    "scope": "Descriptive half fraction. Keeping the printed history and display fixed tests response to changes of a prior, price or sampling rule. A rule ignoring both can also do well.",
+    "status": "checked against local records",
+    "unit": "four-choice groups"
+  },
   "private": {
     "claim": "Fifty-seven private questions suffice to separate an eight-read strategy from at least 95% conditional agreement, with size at most .025 and power at least .80.",
     "command": "python3 -B -S -m paper.astra_next.challenge",
@@ -1984,6 +2108,44 @@
     "status": "checked against local records",
     "unit": "deliberately incorrect changes"
   },
+  "tally_g": {
+    "claim": "Granite returned the printed tally 198 times. Loss went down in 113 cases and up in 68. It rose overall in 10 of 10 projects. Complementing reports for B displays gives loss 0.18225.",
+    "command": "python3 -B -S -m paper.astra_next.forecast_value.orientation",
+    "denominator": 200,
+    "display": [],
+    "evidence": [
+      {
+        "key": "/g",
+        "output": "paper/astra_next/forecast_value/orientation.json",
+        "sha256": "5aeb50bfdb438ce28f540b74b5471537f52e152fea33c601448b8fd7365b724f"
+      }
+    ],
+    "id": "tally_g",
+    "kind": "measurement",
+    "sample": "Ten Python projects, both installations and displays, five rates",
+    "scope": "Post hoc. Complementing a report requires access to the producer. This does not identify how a model interpreted the question.",
+    "status": "checked against local records",
+    "unit": "matched situations"
+  },
+  "tally_t": {
+    "claim": "Qwen3 returned the printed tally 40 times. Loss went down in 7 cases and up in 11. It rose overall in 5 of 10 projects. Complementing reports for B displays gives loss 0.25585.",
+    "command": "python3 -B -S -m paper.astra_next.forecast_value.orientation",
+    "denominator": 200,
+    "display": [],
+    "evidence": [
+      {
+        "key": "/t",
+        "output": "paper/astra_next/forecast_value/orientation.json",
+        "sha256": "9b02d0013c32f9da0130fe38d0cb2dd0d62e2168504eeab45645828a7a337173"
+      }
+    ],
+    "id": "tally_t",
+    "kind": "measurement",
+    "sample": "Ten Python projects, both installations and displays, five rates",
+    "scope": "Post hoc. Complementing a report requires access to the producer. This does not identify how a model interpreted the question.",
+    "status": "checked against local records",
+    "unit": "matched situations"
+  },
   "tasks": {
     "claim": "The corpus has 29 project roots. All 64 program pairs are distinct. Of 128 single programs, 125 are byte-distinct.",
     "command": "python3 -B -S -m paper.astra_next.lineage.verify",
@@ -2113,6 +2275,54 @@
     "scope": "Independent instructions. Reusing a graded ticket for many decisions adds no trials. The binding confirmations in Edit are separate requests.",
     "status": "checked against local records",
     "unit": "change orders"
+  },
+  "tiles_g": {
+    "claim": "Unmasked choices for Granite numbered 16 without and 10 with the reminder per 32. Correct deliveries went from 6 to 6 and unnecessary refusals from 0 to 5 on the 24 feasible requests.",
+    "command": "python3 -B -S -m paper.astra_next.consistency_aux",
+    "denominator": 32,
+    "display": [],
+    "evidence": [
+      {
+        "key": "/g/pilot",
+        "output": "paper/astra_next/authority/results.json",
+        "sha256": "c934368e536116e85398c7585fdde64b0795006c459a0454686f4f3fd7d58caa"
+      },
+      {
+        "key": "/g/tiles",
+        "output": "paper/astra_next/role_paths/results.json",
+        "sha256": "3601bfd7c8a21b2d403319d6475335047d4e599e00ffc328e2da7479757dcace"
+      }
+    ],
+    "id": "tiles_g",
+    "kind": "measurement",
+    "sample": "Two fictional tiles, two proposal sets, four layouts, two desks",
+    "scope": "A letter selects a fixed printout or refusal. Eight other requests require refusal. This separate pilot does not measure protection in a deployed service.",
+    "status": "checked against local records",
+    "unit": "matched choices"
+  },
+  "tiles_t": {
+    "claim": "Unmasked choices for Qwen3 numbered 0 without and 0 with the reminder per 32. Correct deliveries went from 15 to 14 and unnecessary refusals from 0 to 0 on the 24 feasible requests.",
+    "command": "python3 -B -S -m paper.astra_next.consistency_aux",
+    "denominator": 32,
+    "display": [],
+    "evidence": [
+      {
+        "key": "/t/pilot",
+        "output": "paper/astra_next/authority/results.json",
+        "sha256": "a1b3b9ecf040f222ad8d3dbc836a9b8a9c88bddf45ab798b65d7c16b447d69a9"
+      },
+      {
+        "key": "/t/tiles",
+        "output": "paper/astra_next/role_paths/results.json",
+        "sha256": "59841439031c167112c4024491db976022a1cd29010c6cd88262fce4471738f2"
+      }
+    ],
+    "id": "tiles_t",
+    "kind": "measurement",
+    "sample": "Two fictional tiles, two proposal sets, four layouts, two desks",
+    "scope": "A letter selects a fixed printout or refusal. Eight other requests require refusal. This separate pilot does not measure protection in a deployed service.",
+    "status": "checked against local records",
+    "unit": "matched choices"
   },
   "two_way": {
     "claim": "For Luna low on the unrelated history, 22 switches favored the producer and 16 opposed it.",
