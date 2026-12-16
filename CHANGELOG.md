@@ -6,10 +6,11 @@
 * Reconstructed the historical comparisons under [different ways to hold the output fixed](paper/astra_next/claims/README.md#producer_rematch). Added a local [fixed-display study](paper/astra_next/readout/panel.md) with 11,040 replies across three profiles including controls.
 * Linked [64 program pairs](paper/astra_next/lineage/README.md) to 29 project roots. Documented repeated sources and the subset used by each experiment. Verified a [later Pydantic implementation](paper/astra_next/usage_evidence/README.md) satisfying all 71 selected checks at the earlier revisions while missing both pilot contracts.
 * Prepared [independent registration materials](paper/astra_next/registration/README.md), [power estimates and limitations](paper/astra_next/planning/README.md), [two-reader forms](paper/astra_next/human/README.md) and a [local release worksheet](paper/astra_next/release/README.md). No registration, human review or publication is implied.
-
 * Evaluated choices and full-function submissions on ten Python projects. Added a [small table archive](paper/astra_next/central/README.md), [trial viewer](paper/astra_next/explorer/README.md) and [independent checks of accepted and rejected replies](paper/astra_next/file_audit/README.md).
 * Bounded [what a downstream tool can recover](paper/astra_next/mailbox_control/README.md) when responses to opposite orders coincide. Added [interactive price sensitivity](paper/astra_next/demo/orders.html) and [checks of rules that imitate archived choices](paper/astra_next/global_read/README.md).
-* Extended the [local schedule](paper/astra_next/disposition/series.md) with conditional tests of instruction wording, complete execution histories and literal editing. Each series has a separate budget and an independently verified plan.
+* Closed the [local collection](paper/astra_next/retirement/README.md) with 31,398 replies and no unresolved sends. The [instruction comparison](paper/astra_next/wording/README.md) reached five of ten projects. The five later series were withdrawn before launch.
+* Replayed [six default changes](paper/astra_next/release_calls/README.md) from five published releases. Checked the editor’s coverage against [234 source archives](paper/astra_next/release_defaults/README.md). Bounded the [number of independent owners](paper/astra_next/power_limits/README.md) required under unrestricted complete grade laws.
+* Added [retrospective checks](paper/astra_next/referee_checks/README.md) for the nine matched histories, the two directions of change, the release-only result and the cost of always asking.
 
 ## 24 November 2026 — reasoning effort across hosted Codex models
 
