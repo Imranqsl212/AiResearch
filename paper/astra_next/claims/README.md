@@ -2,7 +2,7 @@
 
 [Open the searchable offline register](index.html) to filter by claim text, evidence type, table or figure.
 
-Each entry specifies the sample, counting unit, scope and the command that checks the source. Run commands from the checkout or extracted review root. The [machine-readable catalog](ledger.json) includes a SHA-256 digest of each referenced JSON value after canonical serialization. The [article index](../article/index.json) links every figure and table to these entries by name.
+Each entry specifies the sample, counting unit, scope and the command that checks the source. Run commands from the checkout or extracted review root. The [machine-readable catalog](ledger.json) includes a SHA-256 digest of each referenced JSON value after canonical serialization. For .json.gz records, decompress the file before following the path. The [article index](../article/index.json) links every figure and table to these entries by name.
 
 For the archived V2 study, the [earlier register](../../astra/claims.json) covers the original analyses. See the [literature comparisons](../related/README.md) for claims attributed to other authors. A record check tests arithmetic and correspondence with the archived material. It cannot establish authenticity of a provider, experimental independence or generalization.
 
@@ -1359,3 +1359,140 @@ Counterexamples with arbitrary dependence within each context. The numbers conce
 - [astra_next/reply_law/results.json](../../astra_next/reply_law/results.json) at `/profiles/g`
 
 `python3 -B -S -m paper.astra_next.reply_law.study`
+
+## js_read
+
+The second column and the visible installed output identified the lower-risk action on 112 of 112 Raw prompts. A Boolean edit then preserved 514/560 working and repaired 414/560 faulty tenths.
+
+**14 authored JavaScript adapters using seven released libraries** · 112 Raw situations · construction · checked against local records
+
+Deterministic rule designed on these prompts. The regularity of the schedules makes it possible.
+
+- [astra_next/js_handoff/dispatch.json](../../astra_next/js_handoff/dispatch.json) at `/choices`
+- [astra_next/js_handoff/dispatch.json](../../astra_next/js_handoff/dispatch.json) at `/single`
+- [astra_next/js_handoff/dispatch.json](../../astra_next/js_handoff/dispatch.json) at `/triples`
+
+`python3 -B -S -m paper.astra_next.js_handoff.dispatch`
+
+## js_transfer_t
+
+Qwen3 Edit expected success in tenths moved from 440 to 402 of 1,120 with posterior probabilities. One moved from 560 to 752. On 56 explicit orders Edit satisfied 25 and One 40.
+
+**14 authored JavaScript adapters using seven released libraries** · 112 paired situations per uncertain view · measurement · checked against local records
+
+Guarded results. The 56 single orders do not identify both responses in a confirmation pair.
+
+- [astra_next/js_transfer/results_t.json](../../astra_next/js_transfer/results_t.json) at `/interfaces/one/guarded/raw`
+- [astra_next/js_transfer/results_t.json](../../astra_next/js_transfer/results_t.json) at `/interfaces/one/guarded/posterior`
+- [astra_next/js_transfer/results_t.json](../../astra_next/js_transfer/results_t.json) at `/interfaces/one/guarded/confirmed`
+- [astra_next/js_transfer/results_t.json](../../astra_next/js_transfer/results_t.json) at `/interfaces/edit/guarded/raw`
+- [astra_next/js_transfer/results_t.json](../../astra_next/js_transfer/results_t.json) at `/interfaces/edit/guarded/posterior`
+- [astra_next/js_transfer/results_t.json](../../astra_next/js_transfer/results_t.json) at `/interfaces/edit/guarded/confirmed`
+
+`python3 -B -S -m paper.astra_next.js_transfer.score --profile t`
+
+## js_reply_t
+
+Qwen3 gave identical Edit text in 53 Raw and 51 Posterior pairs out of 56. With Posterior the mode choice and the tool scored 704 tenths versus an Edit reply limit of 600 out of 1,120. The Raw gap was -24 tenths.
+
+**14 authored JavaScript adapters using seven released libraries** · 56 paired contexts per view · measurement · checked against local records
+
+Fixed sample. Only shared context and reply available to the decoder. The prediction was specified after Python and during adapter collection.
+
+- [astra_next/js_handoff/results.json](../../astra_next/js_handoff/results.json) at `/profiles/t/raw`
+- [astra_next/js_handoff/results.json](../../astra_next/js_handoff/results.json) at `/profiles/t/posterior`
+
+`python3 -B -S -m paper.astra_next.js_bound_check --sealed`
+
+## js_ninth_t
+
+Qwen3 submitted 280 parsed files on 280 Edit calls. 214 matched a reference mode on eight inputs. The ninth input removed 0 passes.
+
+**14 authored JavaScript adapters using seven released libraries** · 280 Edit opportunities · measurement · checked against local records
+
+One prespecified probe per task. The primary results still use the original eight examples.
+
+- [astra_next/js_compat/secondary.json.gz](../../astra_next/js_compat/secondary.json.gz) at `/data/summary/by_profile/t/overall`
+
+`python3 -B -S -m paper.astra_next.js_compat.score`
+
+## js_package_t
+
+For Qwen3, adding match counts and probabilities raised expected success in 6 of seven packages with One and 0 with Edit.
+
+**14 authored JavaScript adapters using seven released libraries** · 7 packages · measurement · checked against local records
+
+Each package contributes two authored tasks. Both interfaces change evidence. Scores integrate over the two possible requests.
+
+- [astra_next/js_transfer/results_t.json](../../astra_next/js_transfer/results_t.json) at `/sensitivity`
+
+`python3 -B -S -m paper.astra_next.js_transfer.score --profile t`
+
+## js_transfer_g
+
+Granite Edit expected success in tenths moved from 560 to 552 of 1,120 with posterior probabilities. One moved from 568 to 640. On 56 explicit orders Edit satisfied 29 and One 42.
+
+**14 authored JavaScript adapters using seven released libraries** · 112 paired situations per uncertain view · measurement · checked against local records
+
+Guarded results. The 56 single orders do not identify both responses in a confirmation pair.
+
+- [astra_next/js_transfer/results_g.json](../../astra_next/js_transfer/results_g.json) at `/interfaces/one/guarded/raw`
+- [astra_next/js_transfer/results_g.json](../../astra_next/js_transfer/results_g.json) at `/interfaces/one/guarded/posterior`
+- [astra_next/js_transfer/results_g.json](../../astra_next/js_transfer/results_g.json) at `/interfaces/one/guarded/confirmed`
+- [astra_next/js_transfer/results_g.json](../../astra_next/js_transfer/results_g.json) at `/interfaces/edit/guarded/raw`
+- [astra_next/js_transfer/results_g.json](../../astra_next/js_transfer/results_g.json) at `/interfaces/edit/guarded/posterior`
+- [astra_next/js_transfer/results_g.json](../../astra_next/js_transfer/results_g.json) at `/interfaces/edit/guarded/confirmed`
+
+`python3 -B -S -m paper.astra_next.js_transfer.score --profile g`
+
+## js_reply_g
+
+Granite gave identical Edit text in 55 Raw and 49 Posterior pairs out of 56. With Posterior the mode choice and the tool scored 640 tenths versus an Edit reply limit of 616 out of 1,120. The Raw gap was +0 tenths.
+
+**14 authored JavaScript adapters using seven released libraries** · 56 paired contexts per view · measurement · checked against local records
+
+Fixed sample. Only shared context and reply available to the decoder. The prediction was specified after Python and during adapter collection.
+
+- [astra_next/js_handoff/results.json](../../astra_next/js_handoff/results.json) at `/profiles/g/raw`
+- [astra_next/js_handoff/results.json](../../astra_next/js_handoff/results.json) at `/profiles/g/posterior`
+
+`python3 -B -S -m paper.astra_next.js_bound_check --sealed`
+
+## js_ninth_g
+
+Granite submitted 241 parsed files on 280 Edit calls. 241 matched a reference mode on eight inputs. The ninth input removed 0 passes.
+
+**14 authored JavaScript adapters using seven released libraries** · 280 Edit opportunities · measurement · checked against local records
+
+One prespecified probe per task. The primary results still use the original eight examples.
+
+- [astra_next/js_compat/secondary.json.gz](../../astra_next/js_compat/secondary.json.gz) at `/data/summary/by_profile/g/overall`
+
+`python3 -B -S -m paper.astra_next.js_compat.score`
+
+## js_package_g
+
+For Granite, adding match counts and probabilities raised expected success in 5 of seven packages with One and 0 with Edit.
+
+**14 authored JavaScript adapters using seven released libraries** · 7 packages · measurement · checked against local records
+
+Each package contributes two authored tasks. Both interfaces change evidence. Scores integrate over the two possible requests.
+
+- [astra_next/js_transfer/results_g.json](../../astra_next/js_transfer/results_g.json) at `/sensitivity`
+
+`python3 -B -S -m paper.astra_next.js_transfer.score --profile g`
+
+## js_import
+
+Restoring the installed import in 66 incomplete Qwen3 submissions yielded 46 reference modules. Compared with keeping the installation on those same calls it produced 7 more expected repairs and preserved 17 fewer working starts.
+
+**14 authored JavaScript adapters using seven released libraries** · 280 Qwen3 Edit opportunities · measurement · checked against local records
+
+Post hoc syntax rule. All 20 C23 restorations used a third array format. Five unique restored modules were evaluated.
+
+- [astra_next/js_import/results.json](../../astra_next/js_import/results.json) at `/profiles/t/all`
+- [astra_next/js_import/results.json](../../astra_next/js_import/results.json) at `/profiles/t/views`
+- [astra_next/js_import/results.json](../../astra_next/js_import/results.json) at `/profiles/t/tasks/C23`
+- [astra_next/js_import/results.json](../../astra_next/js_import/results.json) at `/executions`
+
+`python3 -B -S -m paper.astra_next.js_import.study`

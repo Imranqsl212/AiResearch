@@ -315,7 +315,7 @@ def results(verbose=False):
                        ('balanced_history.study',()),('shortcuts.study',('cycle',)),
                        ('balanced_history.pairing',()),('exchange_check',('--sealed',)),('rule_check',('cycle',)),
                        ('js_transfer.grade',()),('js_transfer.score',()),('js_compat.score',()),
-                       ('js_handoff.score',()),('js_bound_check',('--sealed',)),
+                       ('js_handoff.score',()),('js_bound_check',('--sealed',)),('js_import.study',()),
                        ('crossed.score',())]:
         child(name,*flags,verbose=verbose)
     child('ninth_check/verify.py','--sealed',script=True,verbose=verbose)

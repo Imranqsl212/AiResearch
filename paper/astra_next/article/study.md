@@ -6,7 +6,7 @@ Imran Zakirov, Nuriya Iosifova, Anna Kramich
 
 ### Abstract
 
-A truthful execution log can favor the wrong requirement. When should a coding assistant keep a program, change it or ask the client? In 3,072 historical choices, changing the runner's record usually changed the displayed output too. After rematching, three of four settings still showed large shifts. A rule using three positions and a display dictionary could reproduce such shifts. We derive a sharp limit for rules reading four positions and test new histories on three local models. In a ten-project Python pilot, revealing the record improved neither preservation nor repair for two models asked to replace functions. When the client explicitly requested the alternative, Qwen3 and Granite repaired none of 40 starts each. Opposite orders elicited identical replies in 36 and 40 of 40 pairs, respectively. A perfect implementer given only those replies and fixed context could satisfy at most 44 and 40 of 80 orders. Asking for a mode separately and applying a tool satisfied 50 and 45. At equal expected demand for changes, the benefit of asking exceeded its fee on every project with perfect execution and on none with the delivered files. The tool and clarification comparisons are exploratory.
+A truthful execution log can favor the wrong requirement. When should a coding assistant keep a program, change it or ask the client? In 3,072 historical choices, changing the runner's record usually changed the displayed output too. After rematching, three of four settings still showed large shifts. Three positions and a display dictionary suffice for such shifts. We bound four-position rules and test three local models. In a ten-project Python pilot, revealing the record improved neither preservation nor repair for two models asked to replace functions. When the client explicitly requested the alternative, Qwen3 and Granite repaired none of 40 starts each. Opposite orders elicited identical replies in 36 and 40 of 40 pairs, respectively. A perfect implementer given only those replies and fixed context could satisfy at most 44 and 40 of 80 orders. Asking for a mode separately and applying a tool satisfied 50 and 45. On JavaScript adapters they repaired 13 and six of 28 starts. At equal expected demand for changes, the benefit of asking exceeded its fee on every project with perfect execution and on none with the delivered files. The tool and clarification comparisons are exploratory.
 
 ## 1   The maintainer's decision
 
@@ -158,6 +158,8 @@ $$
 Dividing the two weighted sums separately by total working and faulty mass gives preservation and repair. Each denominator is 100 expected starts in Raw (200 calls) and 20 in Masked (40 calls). Each confirmation has a known target. No sampled client labels enter these endpoints.
 
 Before collection we selected guarded Edit on Qwen3 for the primary exploratory comparison. A useful point estimate would preserve at least five additional working starts per hundred with Raw compared with Masked while losing strictly fewer than five repairs per hundred. We also check a 2.5-point repair margin. These are design choices. We expected a smaller one-to-nine change in producer following in Edit than in Pair. We retain every assignment including malformed responses. We weight projects equally and examine equal owner weights and owner deletions. Nine owners cannot establish population noninferiority here.
+
+Separately, we used two authored JavaScript adapters per package for seven packages, excluding a prior panel task. Each of 56 contexts pairs one and nine matches in Raw and Posterior. A further call supplies one explicit order. One selects a reference mode. Edit returns KEEP or a complete module, tested on the visible input and seven hidden examples.
 
 ### 4.7   A paid question and a separate change order
 
@@ -374,23 +376,23 @@ A common cost per change cancels. The calculation requires the same implementati
 | Granite | Ideal | 12.632 | 12.632 | 17.500 | +7.764 |
 | Granite | Files | 2.876 | 0.000 | 17.500 | -14.624 |
 
-With perfect delivery the paid policy wins on every project. With the files it loses on every project (Table 8). Even when a file fails both contracts, the client prevents its use on a working start. That saving alone need not pay for the question. The gross gain is nonnegative. It is the fee that can exceed it.
+The paid policy wins on every project with perfect delivery and loses on every project with the files (Table 8). Even when the change fails both contracts, a timely answer protects working installations. This saving can fall short of the fee.
 
 ### 7.6   When a third release fits the example
 
-The Pydantic pilot compares 2.5.3 with 2.6.4, earlier than the opening example. Only 2.6.4 returns `xml_parser` for `XMLParser` in this pair. We later installed the function from 2.8.0 into both pilot revisions. It produced the same display and passed all 71 selected project tests, including the 35 calling it. Its digit rule still made it disagree with 2.6.4 on 11 of the 37 client calls. It also failed 14 calls for 2.5.3. In the later 2.8.1 test file, one of 24 direct cases detects the difference from 2.8.0.
+Only Pydantic 2.6.4 returns `xml_parser` for `XMLParser` in our 2.5.3 versus 2.6.4 pilot. The function from 2.8.0 gives the same display in both pilot revisions and passes all 71 selected project tests, including 35 calls. Yet its digit rule disagrees with 2.6.4 on 11 of 37 client calls and with 2.5.3 on 14. Only one of 24 direct cases in 2.8.1 exposes the change from 2.8.0.
 
-Adding that third behavior can reverse the recommendation. Assume equal priors and a runner that honors a request with probability 0.4 and otherwise chooses uniformly among the remaining behaviors. With two behaviors the display favors 2.5.3 by 0.6 to 0.4. With three the probabilities in release order are 0.30, 0.35 and 0.35. It is worth checking which programs could have run before counting how often a runner complied.
+Suppose a runner honors a request with probability 0.4 and otherwise chooses uniformly among alternatives. With equal priors and two releases the display favors 2.5.3 by 0.6 to 0.4. Adding the third reverses the recommendation. Probabilities in release order become 0.30, 0.35 and 0.35.
 
 ### 7.7   When the project and client tests disagree
 
-In Python-Markdown the upstream criterion alone identifies the alternative in 60 model responses. All 60 raise an exception on the displayed string `"None"`. The alternative reference already fails an upstream test for Boolean parsing. An edit that fails the same test can still be compatible with that reference by our rule. Conversely, 36 rejected responses in more-itertools repeat one partial import. If we retain the original imports and take just the function, it implements the opposite default on 29 of 29 calls. It also reverses the meaning of a flag, failing 16 of 34 explicit calls and the selected project test. We ran this recovery separately and kept the original grades.
+In Python-Markdown 60 responses match the alternative on the selected upstream tests alone but raise on the displayed string `"None"`. The alternative itself fails an upstream test. Sharing that failure can satisfy this part of our rule. In more-itertools, 36 rejected responses repeat a partial import. Retaining the original imports and taking just the function implements the opposite default on 29 of 29 calls but reverses a flag, failing 16 of 34 explicit calls and the project test. We retained the primary grades.
 
 In a further control, substituting a published function from another release of Django, packaging, Rich or tabulate failed a selected test in six of eight installations. In Rich the only calling test in each release rejects the opposite version. Preserving every old test rejects the intended migration. Excusing the failure leaves no calling test in this selection.
 
 ### 7.8   A file can pass and still be wrong
 
-PROBE uses variants that survive the original suite to design tests for generated patches [35]. For every project we created changes such as dropping an explicit option, mishandling a boundary or silently changing numeric precision. Their intended targets were known, and additional inputs establish that every change is faulty. We chose the changes after inspecting the tests and before evaluating model submissions. Fig. 4 reports which survived.
+PROBE uses surviving variants to design tests for generated patches [35]. After inspecting tests and before grading replies we constructed faults in every project, including option loss, boundary errors and precision changes (Fig. 4). Each has a known target and an additional failing input.
 
 ![Figure 4. Number of deliberately faulty functions still accepted as successive checks are added. The 100 edits were designed with access to the original tests. The last two layers catch 25 and two further faults respectively.](figures/faults.png)
 
@@ -398,21 +400,29 @@ PROBE uses variants that survive the original suite to design tests for generate
 
 On the single visible call 93 of 100 survived. Even the combined requirements left 21 across nine functions. Both Pydantic references turn `phase2go` into `phase_2go`. Inserting a separator between the digit and the next letter produces `phase_2_go` and passes the original checks on both versions. The selected upstream tests did add value. They caught loss of decimal integer precision in Jinja and counting bytes in a slug length check that the input suites missed.
 
-We constructed another 68 disjoint calls. Both references produced the predicted values on all 136 runs. Thirteen of those inputs suffice to expose the 21 surviving faults. This minimal subset was chosen to catch them. We also added the full set to the accepted pilot files for their respective functions. All 502 Qwen3 and 576 Granite responses that passed a full contract under strict grading still passed. Many repeat the original code. This check gives no population error rate.
+Both references passed another 68 disjoint calls, 136 runs in all. A minimal subset of 13 chosen to catch the 21 surviving faults exposes them all. Under strict grading all 502 Qwen3 and 576 Granite responses passing a full contract still passed with every extra call for their function. Many repeat the original code.
 
 The supplement counts compatible rules and gives short tests to separate them [36]. In one family of Pydantic digit rules, 12 of 45 binary choices remain free after the original checks. Two new names totaling 24 characters suffice. Six ways to truncate Click help text survive. Identifying either release takes two further calls, distinguishing all six takes three.
 
+### 7.9   Do the results carry over to JavaScript?
+
+With explicit orders, Qwen3 repaired 13 of 28 faulty adapters and Granite six. Their files preserved 12 and 23 of 28 working starts. Adding counts and probabilities to Raw raised expected One success on six and five of seven packages respectively. Neither gained on any package with Edit. For both models, the choice advantage was smaller on Raw than with explicit orders. Difficulty reading the log cannot explain the latter gap.
+
+During collection, before reading adapter replies, we predicted that One plus a Boolean edit would beat the Posterior reply limit. The tool flips a unique Boolean option or keeps the adapter. A pair of identical replies costs the ideal decoder 0.8 expected successes. This happened in 51 of 56 pairs for Qwen3 and 49 for Granite. Qwen3 scored 70.4 expected successes against a limit of 60 per 112. Granite scored 64 against 61.6, tying after removing either Papa Parse or Prettier. Neither beat the Raw limit. A rule using the second column and the visible return from running the installation chose optimally on all 112 Raw situations.
+
+A ninth input removed none of 455 passing files. All 66 files with exceptions lacked an import. Restoring it after inspection recovered 46 reference modules. The other 20 used a third array format. Compared with keeping the installation on these same submissions, restoration added seven expected repairs but sacrificed 17 preservations.
+
 ## 8   Implications and limits
 
-The first practical question is whether the example is binding. Keep a client's explicit instruction available to the tool that applies the change. If the only evidence is an execution trace, record how the program was selected. A truthful display alone gives no calibrated value for $q$. To evaluate a handoff between systems, reverse the requested behavior with everything else held fixed. Check whether the downstream system can distinguish the resulting messages before crediting it with the ability to act. Clarification and selective prediction already separate asking or withholding from acting [21, 37]. A deployment study also needs to charge for delay and failed implementation.
+Keep a client's instruction available to the tool applying a change. For a trace, record how the program was selected. A display alone gives no calibrated value for $q$. Reverse the required behavior and check whether the downstream system can distinguish the resulting messages. Clarification and selective prediction separate asking or withholding from acting [21, 37]. Charge for delay and failed implementation too.
 
-**Internal validity.** In the historical study, selection after screening, reused examples, changing producers and separate time blocks all narrow the interpretation. The same-display comparison addresses one of those problems. Dropping any single interface or the largest original configuration contrast still leaves positive original contrasts for at least two settings on every retained interface. Dropping all retrospective analyses removes the large same-display comparison. The small initial panel remains.
+**Internal validity.** Rematching controls the display. Screening, example reuse and separate time blocks remain. Dropping one interface or the largest configuration contrast still leaves positive original contrasts for two or more settings on each retained interface. Without retrospective comparisons the large same-display result disappears. The small initial panel remains.
 
-**Construct and external validity.** These execution histories simulate a selection procedure with two possible requirements. The procedures are explicit, and hidden tests encode the specified behaviors. Real reports may leave the selector unidentified. A model can exploit a familiar output or simple log statistics. A passed suite may miss an unintended interaction. No localization, interactive debugging, repository maintenance or user benefit is measured by the historical menus. The ten upstream functions are purposive cases and include eight counterfactual defaults. The two-person review of requirement plausibility remains pending.
+**Construct and external validity.** The runner and both requirements are explicit here. Real reports may omit the selection process. Familiar outputs and simple counts admit shortcuts. Passing tests can hide unintended interactions. Menus omit localization and debugging. Our purposive Python cases include eight counterfactual defaults. Adapter size and task also change across languages. Two-person review of requirement plausibility remains pending.
 
 **Overlap.** Our broader source inventory has 64 task pairs across 29 projects. Six adapters repeat earlier pilot material. Although all pairs differ, three of the 128 individual programs repeat another task's implementation. Click and Jinja share a repository owner. The inventory counts available material. Each comparison above uses a smaller subset.
 
-**Statistical validity.** Repeated prompts within a history do not create new sampled projects. A complete enumeration of a schedule can certify an error floor for a class of rules. It does not measure the prevalence of those rules among models. The development screens have eight trials in each start class per cell and time varies across profiles. Treat them as calibration checks.
+**Statistical validity.** More prompts within a history add no projects. Enumeration certifies limits for restricted rules. It cannot establish their prevalence. Each development cell has only eight trials per start class, collected at different times across profiles.
 
 ## 9   Conclusion
 

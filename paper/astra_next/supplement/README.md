@@ -8,7 +8,7 @@ Run these commands from the checkout or review root. The first two use only the 
 
 ~~~sh
 python3 -B -S -m paper.astra_next.supplement.compose
-python3 -B -S -m unittest paper.astra_next.supplement.test_supplement paper.astra_next.supplement.test_diagnostics
+python3 -B -S -m unittest paper.astra_next.supplement.test_supplement paper.astra_next.supplement.test_diagnostics paper.astra_next.supplement.test_adapters
 python -B -m paper.astra_next.supplement.render --details
 ~~~
 

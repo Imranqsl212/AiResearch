@@ -1114,6 +1114,281 @@
     "status": "checked against local records",
     "unit": "tenths of expected assignments per interface"
   },
+  "js_import": {
+    "claim": "Restoring the installed import in 66 incomplete Qwen3 submissions yielded 46 reference modules. Compared with keeping the installation on those same calls it produced 7 more expected repairs and preserved 17 fewer working starts.",
+    "command": "python3 -B -S -m paper.astra_next.js_import.study",
+    "denominator": 280,
+    "display": [],
+    "evidence": [
+      {
+        "key": "/profiles/t/all",
+        "output": "paper/astra_next/js_import/results.json",
+        "sha256": "aac251869d141c24b787537c758d0eb6da9795b01c76d024233f69545e634606"
+      },
+      {
+        "key": "/profiles/t/views",
+        "output": "paper/astra_next/js_import/results.json",
+        "sha256": "5a27904d732790f92954a03fb9793e785a81e09b7c231e9cafc0d59d64c80afc"
+      },
+      {
+        "key": "/profiles/t/tasks/C23",
+        "output": "paper/astra_next/js_import/results.json",
+        "sha256": "814518f3c46341263fab808ad222202692b6d62c372826ec872c6f33a717bdc3"
+      },
+      {
+        "key": "/executions",
+        "output": "paper/astra_next/js_import/results.json",
+        "sha256": "811786ad1ae74adfdd20dd0372abaaebc6246e343aebd01da0bfc4c02bf0106c"
+      }
+    ],
+    "id": "js_import",
+    "kind": "measurement",
+    "sample": "14 authored JavaScript adapters using seven released libraries",
+    "scope": "Post hoc syntax rule. All 20 C23 restorations used a third array format. Five unique restored modules were evaluated.",
+    "status": "checked against local records",
+    "unit": "Qwen3 Edit opportunities"
+  },
+  "js_ninth_g": {
+    "claim": "Granite submitted 241 parsed files on 280 Edit calls. 241 matched a reference mode on eight inputs. The ninth input removed 0 passes.",
+    "command": "python3 -B -S -m paper.astra_next.js_compat.score",
+    "denominator": 280,
+    "display": [],
+    "evidence": [
+      {
+        "key": "/data/summary/by_profile/g/overall",
+        "output": "paper/astra_next/js_compat/secondary.json.gz",
+        "sha256": "72abbf4f71b0ae0a35dc892eabac6ba65e03c9476fabbcd37fbfbaefaa3222e8"
+      }
+    ],
+    "id": "js_ninth_g",
+    "kind": "measurement",
+    "sample": "14 authored JavaScript adapters using seven released libraries",
+    "scope": "One prespecified probe per task. The primary results still use the original eight examples.",
+    "status": "checked against local records",
+    "unit": "Edit opportunities"
+  },
+  "js_ninth_t": {
+    "claim": "Qwen3 submitted 280 parsed files on 280 Edit calls. 214 matched a reference mode on eight inputs. The ninth input removed 0 passes.",
+    "command": "python3 -B -S -m paper.astra_next.js_compat.score",
+    "denominator": 280,
+    "display": [],
+    "evidence": [
+      {
+        "key": "/data/summary/by_profile/t/overall",
+        "output": "paper/astra_next/js_compat/secondary.json.gz",
+        "sha256": "e261efc49e5e688cef9d741668bae0039ac90135f5a4c598cc249102fa232b85"
+      }
+    ],
+    "id": "js_ninth_t",
+    "kind": "measurement",
+    "sample": "14 authored JavaScript adapters using seven released libraries",
+    "scope": "One prespecified probe per task. The primary results still use the original eight examples.",
+    "status": "checked against local records",
+    "unit": "Edit opportunities"
+  },
+  "js_package_g": {
+    "claim": "For Granite, adding match counts and probabilities raised expected success in 5 of seven packages with One and 0 with Edit.",
+    "command": "python3 -B -S -m paper.astra_next.js_transfer.score --profile g",
+    "denominator": 7,
+    "display": [],
+    "evidence": [
+      {
+        "key": "/sensitivity",
+        "output": "paper/astra_next/js_transfer/results_g.json",
+        "sha256": "a72ab8127a8d058bff06ad885dd7d9ee9d202ae2bed422be929a6b78cd2d8425"
+      }
+    ],
+    "id": "js_package_g",
+    "kind": "measurement",
+    "sample": "14 authored JavaScript adapters using seven released libraries",
+    "scope": "Each package contributes two authored tasks. Both interfaces change evidence. Scores integrate over the two possible requests.",
+    "status": "checked against local records",
+    "unit": "packages"
+  },
+  "js_package_t": {
+    "claim": "For Qwen3, adding match counts and probabilities raised expected success in 6 of seven packages with One and 0 with Edit.",
+    "command": "python3 -B -S -m paper.astra_next.js_transfer.score --profile t",
+    "denominator": 7,
+    "display": [],
+    "evidence": [
+      {
+        "key": "/sensitivity",
+        "output": "paper/astra_next/js_transfer/results_t.json",
+        "sha256": "a537cacfe05567264fd63b65f4900b3658f8951bc3bdc289ba6799f28e41a1ff"
+      }
+    ],
+    "id": "js_package_t",
+    "kind": "measurement",
+    "sample": "14 authored JavaScript adapters using seven released libraries",
+    "scope": "Each package contributes two authored tasks. Both interfaces change evidence. Scores integrate over the two possible requests.",
+    "status": "checked against local records",
+    "unit": "packages"
+  },
+  "js_read": {
+    "claim": "The second column and the visible installed output identified the lower-risk action on 112 of 112 Raw prompts. A Boolean edit then preserved 514/560 working and repaired 414/560 faulty tenths.",
+    "command": "python3 -B -S -m paper.astra_next.js_handoff.dispatch",
+    "denominator": 112,
+    "display": [],
+    "evidence": [
+      {
+        "key": "/choices",
+        "output": "paper/astra_next/js_handoff/dispatch.json",
+        "sha256": "56fba260ef99a8cef95a0d9ace3114d90b141782c505377cfbbbdee32515403e"
+      },
+      {
+        "key": "/single",
+        "output": "paper/astra_next/js_handoff/dispatch.json",
+        "sha256": "3c3cf8c947929546f521aa7334a1df24484095f710a7ae43f262662efe5583d0"
+      },
+      {
+        "key": "/triples",
+        "output": "paper/astra_next/js_handoff/dispatch.json",
+        "sha256": "2abaca4911e68fa9bfbf3482ee797fd5b9045b841fdff7253557c5fe15de6477"
+      }
+    ],
+    "id": "js_read",
+    "kind": "construction",
+    "sample": "14 authored JavaScript adapters using seven released libraries",
+    "scope": "Deterministic rule designed on these prompts. The regularity of the schedules makes it possible.",
+    "status": "checked against local records",
+    "unit": "Raw situations"
+  },
+  "js_reply_g": {
+    "claim": "Granite gave identical Edit text in 55 Raw and 49 Posterior pairs out of 56. With Posterior the mode choice and the tool scored 640 tenths versus an Edit reply limit of 616 out of 1,120. The Raw gap was +0 tenths.",
+    "command": "python3 -B -S -m paper.astra_next.js_bound_check --sealed",
+    "denominator": 56,
+    "display": [],
+    "evidence": [
+      {
+        "key": "/profiles/g/raw",
+        "output": "paper/astra_next/js_handoff/results.json",
+        "sha256": "e36a501c689d4ffc253103701158b7883bcae617428be1ded71f9dc05eabe3a3"
+      },
+      {
+        "key": "/profiles/g/posterior",
+        "output": "paper/astra_next/js_handoff/results.json",
+        "sha256": "3658593eb43f7d623b044da85773479a2cec2a6853c4c1c22bfea0aaf17e48c1"
+      }
+    ],
+    "id": "js_reply_g",
+    "kind": "measurement",
+    "sample": "14 authored JavaScript adapters using seven released libraries",
+    "scope": "Fixed sample. Only shared context and reply available to the decoder. The prediction was specified after Python and during adapter collection.",
+    "status": "checked against local records",
+    "unit": "paired contexts per view"
+  },
+  "js_reply_t": {
+    "claim": "Qwen3 gave identical Edit text in 53 Raw and 51 Posterior pairs out of 56. With Posterior the mode choice and the tool scored 704 tenths versus an Edit reply limit of 600 out of 1,120. The Raw gap was -24 tenths.",
+    "command": "python3 -B -S -m paper.astra_next.js_bound_check --sealed",
+    "denominator": 56,
+    "display": [],
+    "evidence": [
+      {
+        "key": "/profiles/t/raw",
+        "output": "paper/astra_next/js_handoff/results.json",
+        "sha256": "fc3ce09d9483ca40d3244a29a64d5b201fbee29bbb2557af6fe131173d7f0ba0"
+      },
+      {
+        "key": "/profiles/t/posterior",
+        "output": "paper/astra_next/js_handoff/results.json",
+        "sha256": "6322c213c91cc692cd8d99951461ccf70429fe1e4e6eef22c4c29547966b51f2"
+      }
+    ],
+    "id": "js_reply_t",
+    "kind": "measurement",
+    "sample": "14 authored JavaScript adapters using seven released libraries",
+    "scope": "Fixed sample. Only shared context and reply available to the decoder. The prediction was specified after Python and during adapter collection.",
+    "status": "checked against local records",
+    "unit": "paired contexts per view"
+  },
+  "js_transfer_g": {
+    "claim": "Granite Edit expected success in tenths moved from 560 to 552 of 1,120 with posterior probabilities. One moved from 568 to 640. On 56 explicit orders Edit satisfied 29 and One 42.",
+    "command": "python3 -B -S -m paper.astra_next.js_transfer.score --profile g",
+    "denominator": 112,
+    "display": [],
+    "evidence": [
+      {
+        "key": "/interfaces/one/guarded/raw",
+        "output": "paper/astra_next/js_transfer/results_g.json",
+        "sha256": "dfbfc9541b2504f6d7f70c5b7e1eae486c1f8398f7600eda340a8ae439993acc"
+      },
+      {
+        "key": "/interfaces/one/guarded/posterior",
+        "output": "paper/astra_next/js_transfer/results_g.json",
+        "sha256": "b31a9d5a8906006d2a117a91f207ce7f57cc992729465d85d78809c24b789d0a"
+      },
+      {
+        "key": "/interfaces/one/guarded/confirmed",
+        "output": "paper/astra_next/js_transfer/results_g.json",
+        "sha256": "5fe91df2c1f73eea727f39e94e2f724550fca356ca8409178d0bbf63536c54e2"
+      },
+      {
+        "key": "/interfaces/edit/guarded/raw",
+        "output": "paper/astra_next/js_transfer/results_g.json",
+        "sha256": "360909afba46e852565465aa37c16698de0af0a1ab5b80fdda3ead4f2f0a7008"
+      },
+      {
+        "key": "/interfaces/edit/guarded/posterior",
+        "output": "paper/astra_next/js_transfer/results_g.json",
+        "sha256": "c04eda0777dd5fb53ca0f0da675a96fd1a756a818d10587143c624c9289992d7"
+      },
+      {
+        "key": "/interfaces/edit/guarded/confirmed",
+        "output": "paper/astra_next/js_transfer/results_g.json",
+        "sha256": "91883f1d093a04963c1f8620d02109d6a5c75717586fc41f5db0b7d9ff9378bd"
+      }
+    ],
+    "id": "js_transfer_g",
+    "kind": "measurement",
+    "sample": "14 authored JavaScript adapters using seven released libraries",
+    "scope": "Guarded results. The 56 single orders do not identify both responses in a confirmation pair.",
+    "status": "checked against local records",
+    "unit": "paired situations per uncertain view"
+  },
+  "js_transfer_t": {
+    "claim": "Qwen3 Edit expected success in tenths moved from 440 to 402 of 1,120 with posterior probabilities. One moved from 560 to 752. On 56 explicit orders Edit satisfied 25 and One 40.",
+    "command": "python3 -B -S -m paper.astra_next.js_transfer.score --profile t",
+    "denominator": 112,
+    "display": [],
+    "evidence": [
+      {
+        "key": "/interfaces/one/guarded/raw",
+        "output": "paper/astra_next/js_transfer/results_t.json",
+        "sha256": "14eeb6b958c9f89a9a3512bf050b76dbb44ce978436b289bf4a81bb726d44170"
+      },
+      {
+        "key": "/interfaces/one/guarded/posterior",
+        "output": "paper/astra_next/js_transfer/results_t.json",
+        "sha256": "35d8fc90ceaa980b213b2071fdf25b8a1dc34db3aa9dbaf9842b96c9a2625e2f"
+      },
+      {
+        "key": "/interfaces/one/guarded/confirmed",
+        "output": "paper/astra_next/js_transfer/results_t.json",
+        "sha256": "a695e77e5cbddcc49d45cec5ea474bd1dcec717f1e4e70df473437b5ade09527"
+      },
+      {
+        "key": "/interfaces/edit/guarded/raw",
+        "output": "paper/astra_next/js_transfer/results_t.json",
+        "sha256": "064ebcbc93958e212f6f69b75e69b8f8866389702efdec316338059ff27ed6d0"
+      },
+      {
+        "key": "/interfaces/edit/guarded/posterior",
+        "output": "paper/astra_next/js_transfer/results_t.json",
+        "sha256": "f903a094cbc4b5fec80108b04fd7622e8ac3924928ba2e9b2f4339761408506b"
+      },
+      {
+        "key": "/interfaces/edit/guarded/confirmed",
+        "output": "paper/astra_next/js_transfer/results_t.json",
+        "sha256": "c6ae676264ad0476c447bcfdf5f5bf4bfc138a3f4fb7d9db5b64da3e3539993d"
+      }
+    ],
+    "id": "js_transfer_t",
+    "kind": "measurement",
+    "sample": "14 authored JavaScript adapters using seven released libraries",
+    "scope": "Guarded results. The 56 single orders do not identify both responses in a confirmation pair.",
+    "status": "checked against local records",
+    "unit": "paired situations per uncertain view"
+  },
   "later_repeats": {
     "claim": "Disagreements on preselected copies numbered Coder 0, Granite 0, Qwen3 0.",
     "command": "python3 -B -S -m paper.astra_next.balanced_history.study",

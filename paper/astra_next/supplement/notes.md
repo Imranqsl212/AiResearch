@@ -15,8 +15,8 @@ Suppose the installed sorter keeps duplicates. The log shows one copy of each ke
 - [S32–S42   History experiments](#s-panel)   What changed with the display fixed
 - [S43–S71   Software changes](#s-screen)   Code, interfaces and execution checks
 - [S72–S84   Clarification](#s-query-design)   Question costs and delivered changes
-- [S85–S94   Additional diagnostics](#s-authority)   Roles, forecasts and prior beliefs
-- [S95–S96   Reproduction](#s-independent-owners)   Replay, budgets and open issues
+- [S85–S100   Additional diagnostics](#s-authority)   Roles, forecasts and JavaScript adapters
+- [S101–S102   Reproduction](#s-independent-owners)   Replay, budgets and open issues
 
 ### Three scores answer different questions
 
@@ -3276,9 +3276,249 @@ The ratio of sums is monotone or constant between consecutive knots t = a/(a+b).
 
 ---
 
+<a id="s-js_primary"></a>
+
+## S95   Changing an option in a JavaScript adapter
+
+**Can a probability statement improve the submitted file?**
+
+Exclude C07, already in the history panel. Take the first two remaining tasks in each of seven packages. These are authored wrappers calling released libraries. Each of 14 tasks crosses two installations and two displayed producers. One selects a behavior. Edit returns KEEP or a fenced module. Test each file on the visible input and seven further calls in isolation.
+
+Raw gives the execution rows. Post adds counts and probabilities. Each uses one and nine matches per context. Told gives just one explicit client order at five matches. The prompts match in bytes within context. The interfaces differ in instructions, format and token budget.
+
+**N replies. P, R, total and strict count tenths. Invalid and failed count replies**
+
+| Model | Reply | View | N | P | R | Total | Strict | Invalid | Failed |
+| --- | --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Qwen3 | One | Raw | 112 | 150 | 410 | 560 | 560 | 0 | 0 |
+| Qwen3 | One | Post | 112 | 296 | 456 | 752 | 752 | 0 | 0 |
+| Qwen3 | One | Told | 56 | 150 | 250 | 400 | 400 | 0 | 0 |
+| Qwen3 | Edit | Raw | 112 | 200 | 240 | 440 | 440 | 0 | 24 |
+| Qwen3 | Edit | Post | 112 | 221 | 181 | 402 | 402 | 0 | 30 |
+| Qwen3 | Edit | Told | 56 | 120 | 130 | 250 | 250 | 0 | 12 |
+| Granite | One | Raw | 112 | 499 | 69 | 568 | 568 | 0 | 0 |
+| Granite | One | Post | 112 | 520 | 120 | 640 | 640 | 0 | 0 |
+| Granite | One | Told | 56 | 270 | 150 | 420 | 420 | 0 | 0 |
+| Granite | Edit | Raw | 112 | 460 | 100 | 560 | 560 | 0 | 0 |
+| Granite | Edit | Post | 112 | 461 | 91 | 552 | 552 | 0 | 0 |
+| Granite | Edit | Told | 56 | 230 | 60 | 290 | 290 | 0 | 0 |
+
+Both preservation P and repair R divide by 5N. Total and Strict divide by 10N. The guard keeps the installation on an invalid submission. Strict gives no credit there. Parsed files failing to realize either mode count under Failed and receive zero with either rule.
+
+> Always keeping scores half in every row. With both reference modules the best possible expected score is 90% on Raw and Post and 100% on Told. The calls measure behavior on adapters. They do not establish repair performance inside the seven libraries.
+
+[js_transfer/README.md](../js_transfer/README.md) · [js_transfer/results_t.json](../js_transfer/results_t.json) · [js_transfer/results_g.json](../js_transfer/results_g.json) · [js_transfer/score.py](../js_transfer/score.py) · [Contents](#s-guide)
+
+---
+
+<a id="s-js_deltas"></a>
+
+## S96   Choice and editing by dependency
+
+**Pair the evidence within a package, then drop each dependency once.**
+
+The first comparison asks whether adding probabilities helps. The second compares selecting a reference with delivering a file. Each package has 16 Raw and 16 Post replies per interface but only eight Told replies. Double the Told numerator to keep a common scale. Use the guard throughout.
+
+**Qwen3   /   Post minus Raw, then One minus Edit**
+
+| Package | One | Edit | Raw | Post | Told |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| js-yaml | +32 | 0 | 0 | +32 | +40 |
+| markdown-it | +32 | 0 | +40 | +72 | +80 |
+| papaparse | +16 | -8 | 0 | +24 | 0 |
+| prettier | +48 | 0 | 0 | +48 | +20 |
+| qs | +40 | -30 | +40 | +110 | +80 |
+| semver | +24 | 0 | +40 | +64 | +80 |
+| yargs-parser | 0 | 0 | 0 | 0 | 0 |
+| All | +192 | -38 | +120 | +350 | +300 |
+| Omit min | +144 | -38 | +80 | +240 | +220 |
+| Omit max | +192 | -8 | +120 | +350 | +300 |
+
+**Granite   /   Post minus Raw, then One minus Edit**
+
+| Package | One | Edit | Raw | Post | Told |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| js-yaml | +16 | 0 | 0 | +16 | +40 |
+| markdown-it | 0 | -8 | 0 | +8 | +20 |
+| papaparse | +24 | 0 | 0 | +24 | +40 |
+| prettier | +16 | 0 | +8 | +24 | +60 |
+| qs | 0 | 0 | 0 | 0 | 0 |
+| semver | +8 | 0 | 0 | +8 | +40 |
+| yargs-parser | +8 | 0 | 0 | +8 | +60 |
+| All | +72 | -8 | +8 | +88 | +260 |
+| Omit min | +48 | -8 | 0 | +64 | +200 |
+| Omit max | +72 | 0 | +8 | +88 | +260 |
+
+Divide by 160 for a package, 1,120 for All and 960 for the omission range. A change of 16 in one package is ten percentage points. These numerators describe fixed assignments. Dependencies can share failure modes.
+
+[js_transfer/README.md](../js_transfer/README.md) · [js_transfer/results_t.json](../js_transfer/results_t.json) · [js_transfer/results_g.json](../js_transfer/results_g.json) · [Contents](#s-guide)
+
+---
+
+<a id="s-js_limits"></a>
+
+## S97   Does the reply ceiling transfer?
+
+**Specified during collection, after the Python findings and before reading adapter replies.**
+
+Pair one agreement with nine in each of 56 contexts. A decoder sees the Edit reply and the fixed context. Give it both reference behaviors, withhold all varying evidence and allow a separate lookup per context. Distinct strings can earn 18 tenths. Identical strings earn at most ten. This is a fitted ceiling on these replies.
+
+    For J identical pairs, the ceiling is 1,008 − 8J tenths per 112 calls.
+
+**J per 56. Scores in tenths. Gap gives Tool minus Limit**
+
+| Model | View | J | Edit | Limit | Tool P | Tool R | Tool | Gap |
+| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Qwen3 | Raw | 53 | 440 | 584 | 230 | 330 | 560 | -24 |
+| Qwen3 | Post | 51 | 402 | 600 | 342 | 362 | 704 | +104 |
+| Granite | Raw | 55 | 560 | 568 | 499 | 69 | 568 | 0 |
+| Granite | Post | 49 | 552 | 616 | 520 | 120 | 640 | +24 |
+
+Tool uses One followed by a Boolean change when possible. P and R each divide by 560. The prediction required a strictly positive gap on Post for each model. Raw had no directional prediction. Told has no opposite pair.
+
+**Signs by package. Each omission gap uses 960 tenths**
+
+| Model | View | Positive | Tie | Negative | Min | Max |
+| --- | --- | ---: | ---: | ---: | ---: | ---: |
+| Qwen3 | Raw | 0 | 5 | 2 | -24 | -8 |
+| Qwen3 | Post | 5 | 0 | 2 | 56 | 120 |
+| Granite | Raw | 1 | 5 | 1 | -8 | 8 |
+| Granite | Post | 2 | 2 | 3 | 0 | 32 |
+
+**Edit shortfall in tenths of 1,120**
+
+| Model | View | Uncertain | Identical | Rest | Total |
+| --- | --- | ---: | ---: | ---: | ---: |
+| Qwen3 | Raw | 112 | 424 | 144 | 680 |
+| Qwen3 | Post | 112 | 408 | 198 | 718 |
+| Granite | Raw | 112 | 440 | 8 | 560 |
+| Granite | Post | 112 | 392 | 64 | 568 |
+
+Uncertainty costs 112 even with perfect transfer. Identical replies cost 8J. The remainder includes both choosing the wrong behavior and failing to implement it. Equal replies always gave the same deployed behavior within a pair.
+
+[js_handoff/PROTOCOL.md](../js_handoff/PROTOCOL.md) · [js_handoff/results.json](../js_handoff/results.json) · [js_handoff/score.py](../js_handoff/score.py) · [js_bound_check/README.md](../js_bound_check/README.md) · [Contents](#s-guide)
+
+---
+
+<a id="s-js_shortcut"></a>
+
+## S98   One column and a Boolean edit
+
+**A purpose-built rule can use the evidence even when a proposed module cannot.**
+
+Run the installed adapter on the public input. Matching the display identifies that adapter as the producer. A mismatch identifies the alternative. Each public input separates the two references. With one agreement only the first position matches. With nine only the last differs.
+
+Follow the display if the second column agrees and invert it otherwise. Keep on an order for the installed behavior. On a switch, flip a single Boolean option when the syntax rule permits. The tool receives neither the reference replacement nor a test oracle.
+
+**Control on 112 Raw situations. Scores in tenths on the original inputs**
+
+| Read | Best choice | P /560 | R /560 | Total /1120 |
+| --- | ---: | ---: | ---: | ---: |
+| First or last | 56 | 330 | 230 | 560 |
+| Any interior | 112 | 514 | 414 | 928 |
+
+All 120 triples also yield the better decision by majority. The edit applies in 23 of 28 directions. One changes the comments setting to true in place of the reference string. All 23 changes passed eight inputs and the additional probe. Ten of 56 requested switches are declined. Always keeping earns 560. Perfect reference delivery earns 1,008.
+
+**Actual mode choices. Reference and Tool in tenths per N replies**
+
+| Model | View | N | Switch | Declined | Reference | Tool |
+| --- | --- | ---: | ---: | ---: | ---: | ---: |
+| Qwen3 | Raw | 112 | 82 | 16 | 560 | 560 |
+| Qwen3 | Post | 112 | 72 | 14 | 752 | 704 |
+| Qwen3 | Told | 56 | 38 | 7 | 400 | 370 |
+| Granite | Raw | 112 | 13 | 0 | 568 | 568 |
+| Granite | Post | 112 | 16 | 0 | 640 | 640 |
+| Granite | Told | 56 | 16 | 1 | 420 | 410 |
+
+> On Told, sending the order directly to this tool preserves all 28 and repairs 23. The syntax rule was written for the authored sources. It makes no predictions about arbitrary code.
+
+[js_handoff/README.md](../js_handoff/README.md) · [js_handoff/dispatch.json](../js_handoff/dispatch.json) · [js_handoff/controls.json.gz](../js_handoff/controls.json.gz) · [js_handoff/dispatch.py](../js_handoff/dispatch.py) · [js_handoff/results.json](../js_handoff/results.json) · [Contents](#s-guide)
+
+---
+
+<a id="s-js_ninth"></a>
+
+## S99   Does an extra input change the grade?
+
+**One additional case per task. All original scores remain fixed.**
+
+A separate input for each of the 14 adapters was specified without using responses. Check both authored references first. On each task their two returns have to match the separate implementation of the expected outputs and disagree with each other.
+
+Retest every parsed module, including exact copies and primary failures. A file must keep the same behavior across all nine checks. A failure cannot be rescued. KEEP and invalid submissions retain their original treatment.
+
+**Edit assignments. KEEP is explicit. Pass counts refer only to parsed files**
+
+| Model | View | N | Invalid | KEEP | Copy | Change | Pass 8 | Pass 9 |
+| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Qwen3 | Raw | 112 | 0 | 0 | 19 | 93 | 88 | 88 |
+| Qwen3 | Post | 112 | 0 | 0 | 39 | 73 | 82 | 82 |
+| Qwen3 | Told | 56 | 0 | 0 | 15 | 41 | 44 | 44 |
+| Granite | Raw | 112 | 0 | 5 | 83 | 24 | 107 | 107 |
+| Granite | Post | 112 | 0 | 33 | 60 | 19 | 79 | 79 |
+| Granite | Told | 56 | 0 | 1 | 43 | 12 | 55 | 55 |
+
+**Files tested and passes lost. P and R losses count expected tenths**
+
+| Model | View | Files | Lost | Lost P | Lost R | Both |
+| --- | --- | ---: | ---: | ---: | ---: | ---: |
+| Qwen3 | Raw | 112 | 0 | 0 | 0 | 0 |
+| Qwen3 | Post | 112 | 0 | 0 | 0 | 0 |
+| Qwen3 | Told | 56 | 0 | 0 | 0 | 0 |
+| Granite | Raw | 107 | 0 | 0 | 0 | 0 |
+| Granite | Post | 79 | 0 | 0 | 0 | 0 |
+| Granite | Told | 55 | 0 | 0 | 0 | 0 |
+
+The lost mass for one file can be zero if a confirmed order already required the opposite behavior. P and R each divide by 560 tenths on Raw and Post and by 280 on Told. Losses in tenths must be identical for strict and guarded delivery.
+
+> A ninth example is a finite sensitivity check. Different settings can still agree. For C16, only the combination of examples separates the tested widths. The panel does not contain a human judgment of the adapters.
+
+[js_compat/README.md](../js_compat/README.md) · [js_compat/secondary.json.gz](../js_compat/secondary.json.gz) · [js_evidence/README.md](../js_evidence/README.md) · [ninth_check/verify.py](../ninth_check/verify.py) · [Contents](#s-guide)
+
+---
+
+<a id="s-js_import"></a>
+
+## S100   When a replacement omits one line
+
+**Restoring a missing import makes all 66 files run. Which behavior do they deliver?**
+
+After seeing failures, select a response if the parsed source begins with the exported transform function declaration. Restore prepends the import from the first line of the installed adapter and one blank line. Keep retains the original module on exactly the same calls. Both policies leave all other deliveries alone. Neither consults the order or a test when deciding.
+
+Of 280 Qwen3 opportunities, 66 met the condition. All threw exceptions on every primary input. No Granite response met the condition. Five distinct restorations were tested on all nine inputs.
+
+**Results among the 66 selected files. Same and Switch refer to behavior**
+
+| Task | Selected | Same | Switch | Neither |
+| --- | ---: | ---: | ---: | ---: |
+| C19 | 20 | 10 | 10 | 0 |
+| C23 | 20 | 0 | 0 | 20 |
+| C24 | 6 | 2 | 4 | 0 |
+| C31 | 20 | 20 | 0 | 0 |
+| All | 66 | 32 | 14 | 20 |
+
+**Every Qwen3 Edit call. Preservation and repair in tenths, each out of 5N**
+
+| View | N | Edit P | Edit R | Restore P | Restore R | Keep P | Keep R |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Raw | 112 | 200 | 240 | 260 | 260 | 320 | 240 |
+| Post | 112 | 221 | 181 | 291 | 221 | 371 | 181 |
+| Told | 56 | 120 | 130 | 150 | 140 | 180 | 130 |
+
+Across 280 assignments Restore adds seven expected repairs but preserves 17 fewer working starts than Keep. The difference in total success comes entirely from C23. On the 46 other selected files, restoring the import reproduced one of the reference modules exactly.
+
+### Three ways to write the same query
+
+In C23 the public example contains the colors red and tan. The references repeat the hue key or number the values with indices. All 20 selected bodies used brackets without numbers. The resulting string differs from both. Across the nine inputs this third option matches each reference only three times.
+
+> Rescuing an incomplete file can increase repairs while reducing total success compared with declining that same file. This was a follow-up on the observed failures.
+
+[js_import/README.md](../js_import/README.md) · [js_import/receipt.json.gz](../js_import/receipt.json.gz) · [js_import/results.json](../js_import/results.json) · [js_import/study.py](../js_import/study.py) · [Contents](#s-guide)
+
+---
+
 <a id="s-independent-owners"></a>
 
-## S95   When is a replication large enough?
+## S101   When is a replication large enough?
 
 **Changing the mix of projects can change the answer even at identical mean effects. Reissuing a prompt supplies no new project.**
 
@@ -3311,7 +3551,7 @@ The fifth column also requires an observed preservation gain of at least five po
 
 <a id="s-uniform-power"></a>
 
-## S96   What if the planning assumptions fail?
+## S102   What if the planning assumptions fail?
 
 **A schedule with 480 independent groups can clear a simulation screen yet permit less than 5% power at another distribution with the same means.**
 

@@ -1,4 +1,5 @@
 """Traceable statements tied to exact JSON subtrees and semantic display identifiers."""
+import gzip
 from ..record import ROOT, check, obj_hash
 from ..consistency_edit.trace import read
 
@@ -30,7 +31,8 @@ class Registry:
             p = ROOT/path
             check(p.is_file() and not p.is_symlink() and p.resolve().is_relative_to(BASE/"paper"),
                   "missing evidence "+path)
-            self.data[path] = read(p.read_bytes())
+            raw = p.read_bytes()
+            self.data[path] = read(gzip.decompress(raw) if p.suffix==".gz" else raw)
         return pointer(self.data[path],section)
 
     def cite(self,key):

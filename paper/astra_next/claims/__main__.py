@@ -17,6 +17,7 @@ def markdown(rows):
              "Each entry specifies the sample, counting unit, scope and the command that checks the source. "
              "Run commands from the checkout or extracted review root. The [machine-readable catalog](ledger.json) "
              "includes a SHA-256 digest of each referenced JSON value after canonical serialization. "
+             "For .json.gz records, decompress the file before following the path. "
              "The [article index](../article/index.json) links every figure and table to these entries by name.",
              "For the archived V2 study, the [earlier register](../../astra/claims.json) covers the original analyses. "
              "See the [literature comparisons](../related/README.md) for claims attributed to other authors. "

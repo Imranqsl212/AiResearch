@@ -1,5 +1,6 @@
 """Validate machine-readable evidence and text exports with corruption controls."""
 from copy import deepcopy
+import gzip
 from pathlib import Path
 import re
 from urllib.parse import unquote
@@ -32,7 +33,9 @@ class Claims(TestCase):
                 path = ROOT.parents[1]/e["output"]
                 self.assertTrue(path.is_file() and path.is_relative_to(ROOT.parent))
                 if path not in with_paths:
-                    with_paths[path] = read(path.read_bytes())
+                    opener = gzip.open if path.name.endswith(".json.gz") else open
+                    with opener(path,"rb") as fp:
+                        with_paths[path] = read(fp.read())
                 self.assertEqual(obj_hash(pointer(with_paths[path],e["key"])),e["sha256"])
         links = re.findall(r"\]\(([^)]+)\)",markdown(self.rows))
         self.assertGreater(len(links),len(self.rows))

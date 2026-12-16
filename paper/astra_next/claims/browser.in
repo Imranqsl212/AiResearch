@@ -140,7 +140,7 @@ footer{border-top:1px solid var(--line);color:var(--muted);flex-wrap:wrap}
   <details class="tips" id="reading">
     <summary>How to verify a claim</summary>
     <p>Run the command from the directory that contains the paper folder. These checks use saved records. They require Python 3.11 or later and no model account. The page never runs a command for you.</p>
-    <p>For each source, follow the link to its file and read the indicated JSON path. Array positions start at zero. A digest covers the selected value after canonical serialization. It does not certify who collected it.</p>
+    <p>For each source, follow the file link and read the indicated JSON path after decompressing any .json.gz file. Array positions start at zero. A digest covers the selected value after canonical serialization. It does not certify who collected it.</p>
     <p>Use <code>python3 -B -S -m paper.astra_next.claims --show raw_policy</code> to inspect one record or substitute any row’s identifier. The paper filter uses the numbering in the current study. Use the row identifier for comparisons between revisions.</p>
     <p><a href="README.md">Read the text edition</a> · <a href="ledger.json">Open all records in JSON</a> · <a href="../README.md">Study guide</a></p>
   </details>

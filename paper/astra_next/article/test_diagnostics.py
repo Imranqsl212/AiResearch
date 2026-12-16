@@ -66,8 +66,13 @@ class Prose(unittest.TestCase):
             for v in ("preservation", "repair"):
                 full = outcomes[k]["interfaces"]["edit"]["guarded"]
                 self.assertLessEqual(full["raw"][v],full["masked"][v])
-        self.compare("A truthful execution log", ["3,072", n, *equal, n, *limit, 2*n, *tools],
-                     ["repaired none", "improved neither preservation nor repair"])
+        js = [read("js_transfer/results_"+k+".json")["interfaces"]["edit"]["guarded"]["confirmed"]
+              for k in "tg"]
+        self.compare("A truthful execution log",
+                     ["3,072", n, *equal, n, *limit, 2*n, *tools,
+                      js[0]["repaired_mass"]//10,js[0]["faulty_mass"]//10],
+                     ["repaired none","improved neither preservation nor repair",
+                      "and "+words(js[1]["repaired_mass"]//10)+" of"])
         self.compare("After observing zero repairs", [n, *equal],
                      ["changed "+" and ".join(sensitive)+" of those replies"])
         self.assertEqual(equal[1], n)
@@ -133,6 +138,49 @@ class Prose(unittest.TestCase):
             hits[0], z["rows"], hits[1], best["price"]//20, *asks, ticket["rows"],
             *cost, int(best["mean_loss"]), *oracle, 50],
             ["on "+repairs[0]+" of", "Granite on "+repairs[1]])
+
+    def test_adapter_transfer(self):
+        js = [read("js_transfer/results_"+k+".json") for k in "tg"]
+        p,r,counts = [],[],[]
+        for row in js:
+            called = row["interfaces"]["edit"]["guarded"]["confirmed"]
+            self.assertEqual(called["faulty_mass"],called["working_mass"])
+            self.assertEqual(called["rows"],56)
+            p.append(called["kept_mass"]//10)
+            r.append(called["repaired_mass"]//10)
+            by = row["sensitivity"]
+            self.assertEqual(len(by),7)
+            for mode in ("one","edit"):
+                counts.append(sum(x["project"]["posterior_minus_raw"][mode]["success"]>0
+                                  for x in by.values()))
+            gap = row["guarded"]["one_minus_edit"]
+            self.assertLess(gap["raw"]["success"],gap["confirmed"]["success"])
+        self.assertEqual(counts,[6,0,5,0])
+        self.compare("With explicit orders, Qwen3",[r[0],28,*p,28],
+                     ["Granite "+words(r[1]),"six and five of seven packages","Neither gained",
+                      "smaller on Raw"])
+        q,g = (read("js_handoff/results.json")["profiles"][k] for k in "tg")
+        a,b = [x["posterior"]["all"] for x in (q,g)]
+        self.assertTrue(all(d["raw"]["all"]["bound"]["gap"]<=0 for d in (q,g)))
+        self.assertEqual({k for k,d in g["posterior"]["leave_out"].items() if d["bound"]["gap"]==0},
+                         {"papaparse","prettier"})
+        short = read("js_handoff/dispatch.json")["choices"]
+        self.compare("During collection, before reading adapter replies",
+                     [0.8,a["bound"]["same"],a["bound"]["pairs"],b["bound"]["same"],
+                      sum(a["tool"])/10,a["bound"]["text_cap"]//10,a["calls"],sum(b["tool"])//10,
+                      b["bound"]["text_cap"]/10,short["optimal"]],["Neither beat","Papa Parse or Prettier"])
+        self.assertEqual(short["calls"],short["optimal"])
+        import gzip,json
+        h = json.loads(gzip.decompress((ROOT/"js_compat/secondary.json.gz").read_bytes()))
+        checks = h["data"]["summary"]["overall"]
+        z = read("js_import/results.json")["profiles"]["t"]["all"]
+        self.assertEqual(checks["losses"],0)
+        self.assertEqual(z["exceptions_before"],checks["files"]-checks["passed_8"])
+        delta = [v-w for v,w in zip(z["restored"],z["fallback"])]
+        self.assertEqual(delta[1],70)
+        self.compare("A ninth input removed",[checks["passed_8"],z["exceptions_before"],
+                     z["equals_reference"],z["transitions"]["neither_neither"],-delta[0]//10],
+                     ["removed none","added seven expected repairs"])
 
     def test_transcription_error(self):
         for wrong in ("Qwen3 got 102 of 200", "Qwen3 got 101 of 199", "Qwen3 got 101 of 200.0"):
