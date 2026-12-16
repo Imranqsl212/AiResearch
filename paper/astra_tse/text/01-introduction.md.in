@@ -8,7 +8,7 @@ That is a useful edit if the client needs compatibility with the reader. It defe
 
 An automated maintenance system can lose the distinction twice. At the point of decision, it can give the same answer to opposite requests. At the point of verification, its chosen test can give the same verdict on the original and edited files. A record of passing tests alone cannot locate the failure. This is a small instance of the test oracle problem [@barr15]. Here we can enumerate the alternatives on both sides.
 
-We study an assistant that selects a default and a tool that applies it. We fix the location, supply both choices and cross two opposite orders with two assignments of the choice labels. This makes a stringent positive control possible. Copying the explicit ticket is sufficient for the letter interface. Next we withhold the ticket. We change how an observed binding was selected while keeping the displayed value and installed signature fixed. The more likely request now reverses ([[fig:decision]]). The runner and client are experimental constructions. Actual package executions enter a separate check of the selected files.
+We study an assistant that selects a default and a tool that applies it. We fix the location, supply both choices and cross two opposite orders with two assignments of the choice labels. This makes a stringent positive control possible. Copying the explicit ticket is sufficient for the letter interface. In a second condition we withhold the ticket. We change how an observed binding was selected while keeping the displayed value and installed signature fixed. The more likely request now reverses ([[fig:decision]]). The runner and client are experimental constructions. Actual package executions enter a separate check of the selected files.
 
 @figure decision
 
@@ -18,7 +18,7 @@ We ask three questions.
 
 **RQ1.** Does the proposed edit follow an explicit order to preserve or change a default under both assignments of the labels? How often does that result change when the interface requests a literal instead of a letter?
 
-**RQ2.** At the same installation, does changing the source of an observation reverse the choice as required? How much could a different interpretation of the recorded reply recover?
+**RQ2.** Does the choice reverse when the same observation favors the other request? Can a tool rely on agreement across labels or recover a better decision from the reply?
 
 **RQ3.** When the tool copies the requested default, which caller observations distinguish the resulting file from the original, and when does the result agree with the other release?
 

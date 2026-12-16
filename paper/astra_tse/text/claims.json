@@ -37,7 +37,6 @@
     "display": "20",
     "operation": "identity",
     "sections": [
-      "Abstract",
       "RQ2. Inferring the request"
     ],
     "source": "matched.json#pickrelease_t.all.patterns.evidence.only_B",
@@ -204,7 +203,6 @@
     "display": "48",
     "operation": "identity",
     "sections": [
-      "Abstract",
       "RQ2. Inferring the request",
       "RQ2. Inferring the request"
     ],
@@ -452,7 +450,6 @@
     "display": "28",
     "operation": "identity",
     "sections": [
-      "Abstract",
       "RQ2. Inferring the request"
     ],
     "source": "matched.json#pickrelease_t.all.patterns.evidence.first_target",
@@ -731,6 +728,7 @@
     "sections": [
       "RQ2. Inferring the request",
       "RQ2. Inferring the request",
+      "RQ2. Inferring the request",
       "RQ2. Inferring the request"
     ],
     "source": "summary.json#profiles.pickrelease_t.all.evidence.both",
@@ -742,6 +740,7 @@
     "display": "13",
     "operation": "pairs - exact",
     "sections": [
+      "RQ2. Inferring the request",
       "RQ2. Inferring the request"
     ],
     "source": "summary.json#profiles.pickrelease_t.all.evidence",
@@ -993,6 +992,67 @@
     "unit": "selected sites",
     "value": 37
   },
+  "letter_deck_best": {
+    "denominator": 67,
+    "display": "33",
+    "operation": "identity",
+    "sections": [
+      "Abstract",
+      "RQ2. Inferring the request"
+    ],
+    "source": "agreement.json#pickrelease_t.evidence.labels.right",
+    "unit": "optimal choices among retained conditions",
+    "value": 33
+  },
+  "letter_deck_kept": {
+    "denominator": 120,
+    "display": "67",
+    "operation": "identity",
+    "sections": [
+      "Abstract",
+      "RQ2. Inferring the request",
+      "Conclusion"
+    ],
+    "source": "agreement.json#pickrelease_t.evidence.labels.covered",
+    "unit": "conditions with a common choice",
+    "value": 67
+  },
+  "letter_deck_wrong": {
+    "denominator": 67,
+    "display": "34",
+    "operation": "identity",
+    "sections": [
+      "RQ2. Inferring the request",
+      "Conclusion"
+    ],
+    "source": "agreement.json#pickrelease_t.evidence.labels.reversed",
+    "unit": "suboptimal retained conditions",
+    "value": 34
+  },
+  "letter_order_best": {
+    "denominator": 109,
+    "display": "109",
+    "operation": "identity",
+    "sections": [
+      "RQ2. Inferring the request"
+    ],
+    "source": "agreement.json#pickrelease_t.direct.labels.right",
+    "unit": "optimal choices among retained conditions",
+    "value": 109
+  },
+  "letter_order_kept": {
+    "denominator": 120,
+    "display": "109",
+    "operation": "identity",
+    "sections": [
+      "Abstract",
+      "RQ2. Inferring the request",
+      "Conclusion"
+    ],
+    "source": "agreement.json#pickrelease_t.direct.labels.covered",
+    "unit": "conditions with a common choice",
+    "value": 109
+  },
   "limit": {
     "denominator": null,
     "display": "24",
@@ -1003,6 +1063,61 @@
     "source": "summary.json#inventory.pickrelease_t.options.num_predict",
     "unit": "tokens",
     "value": 24
+  },
+  "literal_deck_best": {
+    "denominator": 52,
+    "display": "27",
+    "operation": "identity",
+    "sections": [
+      "RQ2. Inferring the request"
+    ],
+    "source": "agreement.json#release_t.evidence.labels.right",
+    "unit": "optimal choices among retained conditions",
+    "value": 27
+  },
+  "literal_deck_kept": {
+    "denominator": 120,
+    "display": "52",
+    "operation": "identity",
+    "sections": [
+      "RQ2. Inferring the request"
+    ],
+    "source": "agreement.json#release_t.evidence.labels.covered",
+    "unit": "conditions with a common choice",
+    "value": 52
+  },
+  "literal_order_best": {
+    "denominator": 85,
+    "display": "82",
+    "operation": "identity",
+    "sections": [
+      "RQ2. Inferring the request"
+    ],
+    "source": "agreement.json#release_t.direct.labels.right",
+    "unit": "optimal choices among retained conditions",
+    "value": 82
+  },
+  "literal_order_kept": {
+    "denominator": 120,
+    "display": "85",
+    "operation": "identity",
+    "sections": [
+      "RQ2. Inferring the request"
+    ],
+    "source": "agreement.json#release_t.direct.labels.covered",
+    "unit": "conditions with a common choice",
+    "value": 85
+  },
+  "literal_order_wrong": {
+    "denominator": 85,
+    "display": "3",
+    "operation": "identity",
+    "sections": [
+      "RQ2. Inferring the request"
+    ],
+    "source": "agreement.json#release_t.direct.labels.reversed",
+    "unit": "wrong retained orders",
+    "value": 3
   },
   "local_distinct": {
     "denominator": 26,
@@ -1244,6 +1359,8 @@
       "Study design",
       "RQ1. Following explicit orders",
       "RQ1. Following explicit orders",
+      "RQ2. Inferring the request",
+      "RQ2. Inferring the request",
       "RQ2. Inferring the request",
       "RQ2. Inferring the request",
       "RQ2. Inferring the request",

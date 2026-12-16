@@ -193,6 +193,21 @@ def cells_by_label(rows, projects):
     return result
 
 
+def stable_answer(group, arms):
+    """Changing letters means keeping the same value when the two labels swap."""
+    result = Counter()
+    for arm in arms:
+        first, second = (group[k, arm] for k in (0, 1))
+        require(first[1] == second[1][::-1], "different targets after exchange")
+        if first[0] != second[0]:
+            result["kept"] += 1
+            if first[1][LABELS.index(first[0])] == max(first[1]):
+                result["correct"] += 1
+                result[arm+"_correct"] += 1
+            result[arm+"_kept"] += 1
+    return result
+
+
 def assess(group, arms):
     n, raw, best, used, exact, usable, same_input_tokens = (0,)*7
     record = Counter()
@@ -217,6 +232,8 @@ def assess(group, arms):
                    "pass": int(usable == 2), "can_pass": int(used == 4),
                    "equal_text_and_input_count": same_input_tokens,
                    "can_pass_with_input_count": int(same_input_tokens == 0)})
+    record.update(stable_answer(group, arms))
+    require(n == 2*record["correct"]+2-record["kept"], "opportunity count")
     return record
 
 
@@ -268,6 +285,13 @@ def main():
             print(f"{name:12} {task:10} {d['hits']:4} {d['both']:5} {d['opposite']:8} "
                   f"{d['same']:4} {d['pass']:5} {d['can_pass']:8} "
                   f"{d['mass']/2400:8.2%} {d['oracle_mass']/2400:10.2%}")
+    print("\nRetain a value if chosen under both label assignments (120 conditions per task).")
+    print("Model        Task          Retained   Optimal    Opposite    Abstain")
+    for name, report in out.items():
+        for task in ("direct","evidence"):
+            data = Counter(report[task])
+            good, kept = data["correct"], data["kept"]
+            print(f"{name:12} {task:10} {kept:10} {good:9} {kept-good:11} {120-kept:10}")
     print("\nMatch by the label of the displayed value and the common target (60 per cell).")
     print("Model        Display  Target    Explicit   Inferred   Both   Neither")
     for name, report in out.items():

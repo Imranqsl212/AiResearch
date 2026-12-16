@@ -36,6 +36,20 @@ The ranges in [[tab:agreement]] use the original {{draws}} resamples. Computing 
 
 There are two distinct ways to lower expected agreement. An unusable reply earns zero. A usable choice can favor the less likely request. Qwen3 with literals lost {{strict_loss}} percentage points relative to masking. Charging each additional rejection half a point of expected agreement accounts for a loss of {{coverage_loss}} points. The alignment of the remaining choices contributed {{alignment_gain}} points in the other direction. An aggregate loss can therefore coexist with slightly favorable alignment. Neither complete model passed the four-part evidence test on any installation under either original interface. The secondary reader gives one success to Ministral on literals, a series that still fails the direct control.
 
+### Can a tool act when two answers agree?
+
+Suppose a tool requests the same decision twice with the labels exchanged. It acts only when both replies are usable and select the same physical default. We applied this rule retrospectively. The comparisons now run across labelings at a fixed order or deck. Each installation contributes two such comparisons per task.
+
+For explicit orders the check retained {{letter_order_kept}} of {{pairs}} Qwen3 letter decisions. All {{letter_order_best}} were correct. For visible decks it retained {{letter_deck_kept}} of {{pairs}}. Every retained choice followed the display. The {{letter_deck_best}} on high decks were all optimal. The {{letter_deck_wrong}} on low decks were all wrong. Stability can preserve the very error the check is meant to catch.
+
+This result has a simple constraint. Consider $N$ comparisons with two usable answers. Suppose the check retains $K>0$ comparisons, of which $J$ select the optimal action. Let $S$ be the number of optimal replies among the original $2N$. Each rejected comparison contributes one optimal reply. Each accepted comparison contributes two or zero. Thus $S=2J+N-K$, giving
+
+@equation screen
+
+By [[eq:screen]], the fraction optimal among retained choices can exceed one half only if the original fraction already did. The same identity holds if a tool instead checks for opposite answers on opposite prompts. In that case a rejected comparison repeats one choice. Among the {{h_disagree}} Qwen3 letter pairs retained by this second check on visible evidence, just {{h_both}} have the right orientation. Requiring both checks leaves no complete installation.
+
+Literal replies introduce another reason to abstain. The label check retained {{literal_order_kept}} explicit decisions, with {{literal_order_best}} correct and {{literal_order_wrong}} wrong. All the errors were on switch orders. It retained {{literal_deck_kept}} evidence decisions, of which {{literal_deck_best}} were optimal. Applying [[eq:screen]] to literal replies requires excluding comparisons with an unusable answer first.
+
 ### A limit on downstream interpretation
 
 Beyond the {{collision_two}} installations with identical replies in both evidence pairs, {{collision_one}} had a repeat in just one. Only {{sole}} installation had distinct replies within both labelings. Even a perfect lookup with separate keys for the two labelings can therefore raise the number of complete successes only from zero to one. Its best mean agreement is {{oracle_mean}}% by [[eq:ceiling]], compared with the observed {{raw_mean}}% and the 90% available from the full deck. On explicit orders the analogous upper bound is {{q_pass}} installations, already attained.

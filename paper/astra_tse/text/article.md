@@ -4,7 +4,7 @@ Imran Zakirov, Nuriya Iosifova, Anna Kramich
 
 ## Abstract
 
-Can a coding assistant infer a requested change from an observation when it can follow a direct order? We tested 60 Python packages whose releases disagree on a parameter default. We supplied both values and the edit site. For each installation we paired opposite orders and exchanged the option labels. We then withheld the order and varied a stated sampling rule so that the same observed value favored opposite requests. Qwen3 4B chose the correct letter on all four direct orders for 50 installations and on all four inference trials for none. In 107 of 120 inference pairs it returned identical text. Among the 48 installations with identical replies under each labeling, 28 always chose the observed value and 20 always chose B. Even an optimal deterministic lookup given the replies and shared context could recover only one complete success. Ministral 3 3B always chose B. A separate check compared original and edited files with the opposite release. Both files matched in 12 of 26 comparisons. In 4, only the original matched. A maintenance evaluation should check whether replies distinguish requests and whether tests distinguish edits.
+Can an assistant that follows an explicit order infer the same edit from an observation? We tested 60 Python packages whose releases disagree on a parameter default. We supplied both values and the edit site. For each installation we paired opposite orders and exchanged the option labels. In another condition we withheld the order and varied a sampling rule so that the same observation favored opposite requests. With letter replies, Qwen3 4B chose the optimal value on all four explicit orders in 50 installations and all four inference trials in none. It returned identical text in 107 of 120 inference pairs. A deterministic lookup given the reply and shared context could recover at most one complete success. A second check retained a decision only when both labelings produced the same value. All 109 retained explicit decisions were correct. Only 33 of 67 retained inferences were optimal. Ministral 3 3B always chose B. In a separate caller study, both original and edited files matched the opposite release in 12 of 26 comparisons. In 4, only the original matched. An evaluation should check whether replies distinguish requests and whether tests distinguish edits.
 
 **Index terms** API evolution, test oracles, code generation, software maintenance, empirical software engineering
 
@@ -18,7 +18,7 @@ That is a useful edit if the client needs compatibility with the reader. It defe
 
 An automated maintenance system can lose the distinction twice. At the point of decision, it can give the same answer to opposite requests. At the point of verification, its chosen test can give the same verdict on the original and edited files. A record of passing tests alone cannot locate the failure. This is a small instance of the test oracle problem [2]. Here we can enumerate the alternatives on both sides.
 
-We study an assistant that selects a default and a tool that applies it. We fix the location, supply both choices and cross two opposite orders with two assignments of the choice labels. This makes a stringent positive control possible. Copying the explicit ticket is sufficient for the letter interface. Next we withhold the ticket. We change how an observed binding was selected while keeping the displayed value and installed signature fixed. The more likely request now reverses (Fig. 1). The runner and client are experimental constructions. Actual package executions enter a separate check of the selected files.
+We study an assistant that selects a default and a tool that applies it. We fix the location, supply both choices and cross two opposite orders with two assignments of the choice labels. This makes a stringent positive control possible. Copying the explicit ticket is sufficient for the letter interface. In a second condition we withhold the ticket. We change how an observed binding was selected while keeping the displayed value and installed signature fixed. The more likely request now reverses (Fig. 1). The runner and client are experimental constructions. Actual package executions enter a separate check of the selected files.
 
 ![What a fixed display tells us about the request. The MessagePack example uses the recorded decks and Qwen3 replies for one assignment of labels. The runner is hypothetical. Both requests have prior probability one half. With nine H cards the preferred action is to switch to False. With one, it is to keep True.](figures/decision.png)
 
@@ -30,7 +30,7 @@ We ask three questions.
 
 **RQ1.** Does the proposed edit follow an explicit order to preserve or change a default under both assignments of the labels? How often does that result change when the interface requests a literal instead of a letter?
 
-**RQ2.** At the same installation, does changing the source of an observation reverse the choice as required? How much could a different interpretation of the recorded reply recover?
+**RQ2.** Does the choice reverse when the same observation favors the other request? Can a tool rely on agreement across labels or recover a better decision from the reply?
 
 **RQ3.** When the tool copies the requested default, which caller observations distinguish the resulting file from the original, and when does the result agree with the other release?
 
@@ -102,6 +102,8 @@ Si et al. probe which of two rules a model favors when demonstrations alone are 
 
 Even this narrow test depends on presentation. Prior work documents effects of representing frequencies [31], assigning labels and ordering options [32], and ordering evidence in software fault localization [33]. Studies of response formats compare free and structured replies [34] and separate instructions from decoding constraints [35]. Our label exchange changes both token assignment and option order. Our interface comparison changes both instructions and constraints. The paired results below concern these combined changes.
 
+Stability under changes in option order can itself be a signal for deciding whether to act. Hanna and Feng found that accuracy and order sensitivity need not improve together [36]. Gao and Lai model variation across orders to decide when to abstain [37]. We examine the simplest such check for a binary edit. Does choosing the same default twice indicate that an assistant has identified the request?
+
 ## Study design
 
 ### Release frame
@@ -128,7 +130,7 @@ The prompt states the sampling law, equal prior and precedence of explicit ticke
 
 ### Models and collection
 
-The two complete models were Qwen3 4B Instruct 2507 [36] and Ministral 3 3B [37]. We refer to them as Qwen3 and Ministral. Both ran locally with `Q4_K_M` quantization in Ollama 0.35.0. We matched the full SHA-256 digest in each frozen plan to a public model manifest. The supplement lists the model and template digests. Each request had temperature zero, seed 20261215, a 2,048-token context and at most 24 generated tokens. We made one call per prompt. These settings define a run without establishing reproducibility across devices.
+The two complete models were Qwen3 4B Instruct 2507 [38] and Ministral 3 3B [39]. We refer to them as Qwen3 and Ministral. Both ran locally with `Q4_K_M` quantization in Ollama 0.35.0. We matched the full SHA-256 digest in each frozen plan to a public model manifest. The supplement lists the model and template digests. Each request had temperature zero, seed 20261215, a 2,048-token context and at most 24 generated tokens. We made one call per prompt. These settings define a run without establishing reproducibility across devices.
 
 The literal protocol preceded release collection. On four synthetic fixtures, 32 of 40 Qwen3 replies failed to identify a menu value. This motivated adding the matched letter interface for two models. The additional design and a secondary rule for recovering proposals from literal replies were fixed after development and before release responses. All 240 fixture replies are separate from the release data. The protocols were local records. There was no public preregistration.
 
@@ -140,7 +142,7 @@ The primary endpoint requires four correct explicit orders for the same installa
 
 The secondary endpoint requires all four more likely actions on the visible decks. We also compute expected ticket agreement. An optimal action earns nine tenths, the other valid action one tenth and an invalid reply zero. A valid masked choice earns one half when averaged over the two regimes. We report the paired visible-minus-masked difference in percentage points. The two labelings and all scoring uses of a masked reply stay together.
 
-We give equal weight to packages. The planned project bootstrap used 10,000 resamples with replacement and the same seed as the roster. We also regroup by 54 repository namespaces inferred from distribution metadata, retaining paired observations within each group [38]. We report empirical 2.5th and 97.5th percentiles and ranges after deleting one unit. These are sensitivity descriptions for this fixed set. A zero in every installation remains zero in every resample. It gives no upper bound on unseen packages. For interrupted rosters we allow every remaining block to fail or pass [39].
+We give equal weight to packages. The planned project bootstrap used 10,000 resamples with replacement and the same seed as the roster. We also regroup by 54 repository namespaces inferred from distribution metadata, retaining paired observations within each group [40]. We report empirical 2.5th and 97.5th percentiles and ranges after deleting one unit. These are sensitivity descriptions for this fixed set. A zero in every installation remains zero in every resample. It gives no upper bound on unseen packages. For interrupted rosters we allow every remaining block to fail or pass [41].
 
 For the paired gaps between tasks we also computed the exact bootstrap distribution. Each possible draw adds the group's difference in success counts and its number of opportunities to two running totals. We count how many sequences reach each pair of totals after as many independent draws with replacement as there are groups. The ratio of the totals gives the paired gap. Exact here refers to the resampling calculation. It leaves the choice of packages and models unchanged.
 
@@ -255,6 +257,22 @@ The ranges in Table 4 use the original 10,000 resamples. Computing the full boot
 
 There are two distinct ways to lower expected agreement. An unusable reply earns zero. A usable choice can favor the less likely request. Qwen3 with literals lost 6.79 percentage points relative to masking. Charging each additional rejection half a point of expected agreement accounts for a loss of 7.29 points. The alignment of the remaining choices contributed 0.50 points in the other direction. An aggregate loss can therefore coexist with slightly favorable alignment. Neither complete model passed the four-part evidence test on any installation under either original interface. The secondary reader gives one success to Ministral on literals, a series that still fails the direct control.
 
+### Can a tool act when two answers agree?
+
+Suppose a tool requests the same decision twice with the labels exchanged. It acts only when both replies are usable and select the same physical default. We applied this rule retrospectively. The comparisons now run across labelings at a fixed order or deck. Each installation contributes two such comparisons per task.
+
+For explicit orders the check retained 109 of 120 Qwen3 letter decisions. All 109 were correct. For visible decks it retained 67 of 120. Every retained choice followed the display. The 33 on high decks were all optimal. The 34 on low decks were all wrong. Stability can preserve the very error the check is meant to catch.
+
+This result has a simple constraint. Consider $N$ comparisons with two usable answers. Suppose the check retains $K>0$ comparisons, of which $J$ select the optimal action. Let $S$ be the number of optimal replies among the original $2N$. Each rejected comparison contributes one optimal reply. Each accepted comparison contributes two or zero. Thus $S=2J+N-K$, giving
+
+$$
+\frac{J}{K}-\frac{1}{2}=\frac{S-N}{2K}.\tag{3}
+$$
+
+By (3), the fraction optimal among retained choices can exceed one half only if the original fraction already did. The same identity holds if a tool instead checks for opposite answers on opposite prompts. In that case a rejected comparison repeats one choice. Among the 13 Qwen3 letter pairs retained by this second check on visible evidence, just 6 have the right orientation. Requiring both checks leaves no complete installation.
+
+Literal replies introduce another reason to abstain. The label check retained 85 explicit decisions, with 82 correct and 3 wrong. All the errors were on switch orders. It retained 52 evidence decisions, of which 27 were optimal. Applying (3) to literal replies requires excluding comparisons with an unusable answer first.
+
 ### A limit on downstream interpretation
 
 Beyond the 48 installations with identical replies in both evidence pairs, 11 had a repeat in just one. Only one installation had distinct replies within both labelings. Even a perfect lookup with separate keys for the two labelings can therefore raise the number of complete successes only from zero to one. Its best mean agreement is 54.33% by (2), compared with the observed 49.67% and the 90% available from the full deck. On explicit orders the analogous upper bound is 50 installations, already attained.
@@ -277,7 +295,7 @@ All 120 base files passed both source checks. Keeping the binding preserved ever
 
 Of 288 recorded calls, 234 reached the target with the expected binding. The driver logged 255 matching entries. In 21 calls to `peewee`, it recorded the same binding twice. We count each call once. Only 14 of 24 inputs, from 7 packages, had every required trace. The 10 incomplete inputs include import errors, failed calls and an access restriction. We cannot assess transfer on those inputs. Every one of the 56 explicit override comparisons on complete inputs agreed with its own unmodified release.
 
-One complete input, a nonfinite float in simplejson, raised an exception on one release. This example is consistent with the documented change to `allow_nan` [40]. The edit reproduced the opposite observation in both directions if an exception class counts as an outcome. We report that separately from the 13 inputs that returned on both releases.
+One complete input, a nonfinite float in simplejson, raised an exception on one release. This example is consistent with the documented change to `allow_nan` [42]. The edit reproduced the opposite observation in both directions if an exception class counts as an outcome. We report that separately from the 13 inputs that returned on both releases.
 
 ### Two tests with different targets
 
@@ -302,7 +320,7 @@ A test using the other release as the reference asks a different question (Table
 
 Each returning input contributes two directions. Edit and Original count directions where that file alone matches. Every explicit override stayed stable. Ten incomplete inputs and one with a reference exception are separate.
 
-**A useful witness.** Falcon changed its timestamp pattern to interpret an offset [41]. For the input ending in `+0200`, one release returned no datetime and the other produced a datetime with a two-hour offset. Transferring just the default reproduced the other observation in both directions. The result also transferred for the input ending in `Z`.
+**A useful witness.** Falcon changed its timestamp pattern to interpret an offset [43]. For the input ending in `+0200`, one release returned no datetime and the other produced a datetime with a two-hour offset. Transferring just the default reproduced the other observation in both directions. The result also transferred for the input ending in `Z`.
 
 **A misleading success.** In Click 7.0 and 8.3.1, both unmodified releases produced `Usage: demo [FILE]` for the nonempty argument string. Replacing the earlier prefix with the newer `None` produced `Nonedemo [FILE]` on the old base. We omit trailing newlines here. The edit satisfies an exact request for the newer binding while breaking agreement on this input. With an empty argument string the edit went undetected.
 
@@ -328,7 +346,7 @@ Match identifies the files that agree with the other release on every returning 
 
 Across all returning inputs in a package, Qwen3 with letters both followed every explicit order and matched the opposite release on switch requests in 3 of 7 packages (Table 6). Only 3 of the 7 suites could uniquely support switching, even with perfect decisions. The edited file had to pass every test and the original had to fail at least one. Qwen3 followed all four orders in 2 of those suites with letters and 3 with literals.
 
-The ordering of the two interfaces reverses on this small panel. Qwen3 met all explicit orders on 4 packages with letters and 6 with literals. On the other 53 installations those counts are 46 and 22. In Click, the letter replies implemented both switches and failed the nonempty usage test. The literal replies kept the old value against both switch orders and passed the same test. A higher test score here would reward ignoring a binding requirement.
+The ordering of the two interfaces reverses on this small panel. Qwen3 met all explicit orders on 4 packages with letters and 6 with literals. On the other 53 installations those counts are 46 and 22. In Click the label check would have accepted both interfaces on a switch order. The letter replies selected the new value and failed the nonempty usage test. The literal replies kept the old value against the order and passed that test. On the low deck the letter replies also agreed on the old value, although switching was optimal. A test that rewards matching the other release would favor the wrong binding in both of these last cases.
 
 Ministral always chose B, so it could never select the intended switch under both labelings. Yet both of its selected files would pass the opposite-release check on 6 inputs. These are exactly the inputs on which both files pass. This is a concrete way a test-only score can reward a policy that ignores the request. We linked each reply to an existing file and call. These examples share inputs and packages, and the small purposive panel gives no estimate of a deployment rate.
 
@@ -378,7 +396,9 @@ Removing Qwen3 leaves no complete series that passes the direct control. The rem
 
 A practical audit can start with a single disputed change. Before accepting an assistant's proposed revision, construct the opposite request on the same base. If a typed parameter should be retained, the alternative explicitly asks to replace it. Keep the display and menu fixed. Compare both the raw replies and the physical edits. For a structured interface, exchange the labels as well. A responsive system should change its edit when the requirement changes and preserve it when only the names change. Either check on its own misses a failure. Always following the display survives a label exchange. Always selecting B can appear to change the edit merely because a tool lists the values in a new order.
 
-At the handoff, keep the authoritative request available to the component that applies the edit. If the request names an allowed value, the tool can enforce it directly. When only a trace is available, establish why that trace was shown before trying to reproduce it. If the selection process is unknown, the same observation can justify different actions. Asking the client may then be worthwhile. In the simple case where a wrong choice costs one unit and clarification would resolve the request perfectly, asking is preferable when its cost is below the probability of error [42]. This action was unavailable to the models here.
+In an operational tool, a disagreement across labels may justify a closer look. Agreement gives no assurance about the direction of the choice. In particular, a rule that accepts a familiar value on every request will agree with itself even when the client is showing a failure to fix.
+
+At the handoff, keep the authoritative request available to the component that applies the edit. If the request names an allowed value, the tool can enforce it directly. When only a trace is available, establish why that trace was shown before trying to reproduce it. If the selection process is unknown, the same observation can justify different actions. Asking the client may then be worthwhile. In the simple case where a wrong choice costs one unit and clarification would resolve the request perfectly, asking is preferable when its cost is below the probability of error [44]. This action was unavailable to the models here.
 
 Next run a test that can distinguish the available edits. For the opening example, a single byte-string probe exposes a difference that a text-only check misses. If the requested outcome is compatibility with a release, keep both the original and changed files in the comparison. A failed test on both files is evidence to revisit the menu or other code. A pass on both supplies no reason to prefer the change. These recommendations follow from the observed failure modes. Their effect on developer effort and regression rates needs a separate study.
 
@@ -394,7 +414,7 @@ Next run a test that can distinguish the available edits. For the opening exampl
 
 ## Conclusion
 
-For a localized default change, a coding assistant can follow opposite orders on the same installation and still return identical answers when evidence calls for opposite decisions. Our strongest observation concerns the Qwen3 letter series. It passed 50 of 60 explicit controls. In 107 of 120 visible-deck pairs it gave identical replies. Two behaviors with the same score, selecting the displayed value and selecting B, often led to different edits. For a consumer that sees only the reply and the shared context, reinterpretation can recover at most one complete evidence success. Even a correctly selected default can fail to reproduce the other release's behavior. An evaluation should check separately whether the answer distinguishes the requests and whether the test distinguishes the edits.
+For a localized default change, a coding assistant can follow opposite orders on the same installation and still return identical answers when evidence calls for opposite decisions. Our strongest observation concerns the Qwen3 letter series. It passed 50 of 60 explicit controls. In 107 of 120 visible-deck pairs it gave identical replies. Accepting an edit only when both labelings agreed retained 109 correct explicit decisions without error. The same check retained 34 mistakes among 67 inferences. For a consumer that sees only the reply and the shared context, reinterpretation can recover at most one complete evidence success. Even a correctly selected default can fail to reproduce the other release's behavior. An evaluation should check separately whether the answer distinguishes the requests and whether the test distinguishes the edits.
 
 ## Data and code availability
 
@@ -478,16 +498,20 @@ OpenAI Codex (GPT-6) generated or revised the title, abstract, every section of 
 
 [35] I. Y. Lee, L. D'Antoni, and T. Berg-Kirkpatrick, “[The Format Tax: Separating the Cost of Requesting Structure from the Cost of Enforcing It](https://proceedings.colm.cc/paper_files/paper/2026/hash/ccf4d038975434f974374fcc18119e4d-Abstract-Conference.html),” Proc. COLM, 2026.
 
-[36] Qwen Team, “[Qwen3-4B-Instruct-2507 model card](https://huggingface.co/Qwen/Qwen3-4B-Instruct-2507),” Online, accessed Dec. 16, 2026.
+[36] K. Hanna and C. Feng, “[A, B, C, or Stable? Accuracy and Order Sensitivity Diverge in LLM Multiple-Choice Evaluation](https://arxiv.org/abs/2608.11947v2),” arXiv:2608.11947v2, preprint, 2026.
 
-[37] Mistral AI, “[Ministral 3 3B Instruct model card](https://huggingface.co/mistralai/Ministral-3-3B-Instruct-2512),” Online, accessed Dec. 16, 2026.
+[37] H. Gao and Y. Lai, “[A novel method for analyzing output variations from large language model caused by different input option orders and improving applications of large language models in medicine](https://doi.org/10.1093/jamiaopen/ooag149),” JAMIA Open, vol. 9, no. 6, Art. no. ooag149, 2026. DOI 10.1093/jamiaopen/ooag149.
 
-[38] A. C. Cameron and D. L. Miller, “[A Practitioner’s Guide to Cluster-Robust Inference](https://doi.org/10.3368/jhr.50.2.317),” J. Hum. Resour., vol. 50, no. 2, pp. 317–372, 2015. DOI 10.3368/jhr.50.2.317.
+[38] Qwen Team, “[Qwen3-4B-Instruct-2507 model card](https://huggingface.co/Qwen/Qwen3-4B-Instruct-2507),” Online, accessed Dec. 16, 2026.
 
-[39] C. F. Manski, “[Partial identification with missing data: concepts and findings](https://doi.org/10.1016/j.ijar.2004.10.006),” Int. J. Approx. Reason., vol. 39, no. 2–3, pp. 151–165, 2005. DOI 10.1016/j.ijar.2004.10.006.
+[39] Mistral AI, “[Ministral 3 3B Instruct model card](https://huggingface.co/mistralai/Ministral-3-3B-Instruct-2512),” Online, accessed Dec. 16, 2026.
 
-[40] simplejson contributors, “[JSON encoder and decoder, changes in 3.19.0](https://simplejson.readthedocs.io/en/latest/),” Online, accessed Dec. 16, 2026.
+[40] A. C. Cameron and D. L. Miller, “[A Practitioner’s Guide to Cluster-Robust Inference](https://doi.org/10.3368/jhr.50.2.317),” J. Hum. Resour., vol. 50, no. 2, pp. 317–372, 2015. DOI 10.3368/jhr.50.2.317.
 
-[41] Falcon contributors, “[Routing in Falcon 4.0.0, DateTimeConverter](https://falcon.readthedocs.io/en/4.0.0/api/routing.html#falcon.routing.DateTimeConverter),” Online, accessed Dec. 16, 2026.
+[41] C. F. Manski, “[Partial identification with missing data: concepts and findings](https://doi.org/10.1016/j.ijar.2004.10.006),” Int. J. Approx. Reason., vol. 39, no. 2–3, pp. 151–165, 2005. DOI 10.1016/j.ijar.2004.10.006.
 
-[42] Y. R. Dong et al., “[Value of Information: A Framework for Human–Agent Communication](https://aclanthology.org/2026.acl-long.1987/),” Proc. ACL, pp. 42879–42896, 2026. DOI 10.18653/v1/2026.acl-long.1987.
+[42] simplejson contributors, “[JSON encoder and decoder, changes in 3.19.0](https://simplejson.readthedocs.io/en/latest/),” Online, accessed Dec. 16, 2026.
+
+[43] Falcon contributors, “[Routing in Falcon 4.0.0, DateTimeConverter](https://falcon.readthedocs.io/en/4.0.0/api/routing.html#falcon.routing.DateTimeConverter),” Online, accessed Dec. 16, 2026.
+
+[44] Y. R. Dong et al., “[Value of Information: A Framework for Human–Agent Communication](https://aclanthology.org/2026.acl-long.1987/),” Proc. ACL, pp. 42879–42896, 2026. DOI 10.18653/v1/2026.acl-long.1987.

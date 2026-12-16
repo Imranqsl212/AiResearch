@@ -2,7 +2,7 @@
 
 Checked on 16 December 2026. This is a targeted comparison for the article, without a systematic review or a priority claim. Each entry links to a record or text, identifies the part used and limits the inference. Numbers follow the article. The source of every measured count is separate from this guide. See the [claim register](../text/claims.json) and the [tables](../text/index.json).
 
-Crossref supplied bibliographic metadata for the 25 DOI records. The [snapshot](crossref.json) retains only citation fields. The check allows author spellings on the paper for Mário S. Alvim and Antonio Ruiz-Cortés, the given names A. Colin for Cameron, and omission of the parenthetical nickname of Tse-Hsun Chen. We ignore title-final periods and DOI case. The journal locator 112460 is an article number. The [editable bibliography](../text/article.bib) also includes the conference records, preprints and documentation.
+Crossref supplied bibliographic metadata for the 26 DOI records. The [snapshot](crossref.json) retains only citation fields. The check allows author spellings on the paper for Mário S. Alvim and Antonio Ruiz-Cortés, the given names A. Colin for Cameron, and omission of the parenthetical nickname of Tse-Hsun Chen. We ignore title-final periods and DOI case. The journal locator 112460 is an article number. The [editable bibliography](../text/article.bib) also includes the conference records, preprints and documentation.
 
 The 2026 COLM index labels its listings as pre-proceedings. The PDFs of FixedBench and The Format Tax identify themselves as conference papers. The bylines use the PDFs for Mark Müller, Ivan Yee Lee and Loris D’Antoni. The LibEvoBench project and version 2 report acceptance. The other arXiv citations without a publication venue identify the versions read. No review status is inferred from an arXiv record alone.
 
@@ -286,7 +286,23 @@ Abstract and experimental design. The authors separate requesting a format in th
 
 Used in “Relation to existing evaluations”.
 
-## 36. Qwen Team · Documentation
+## 36. Hanna · Preprint 2026
+
+[A, B, C, or Stable? Accuracy and Order Sensitivity Diverge in LLM Multiple-Choice Evaluation](https://arxiv.org/abs/2608.11947v2).
+
+Tables 1 and 2, order sensitivity versus accuracy. Order sensitivity and accuracy can move differently in general multiple-choice tests. This preprint motivates reporting the direction of decisions on the subset that survives a label exchange.
+
+Used in “Relation to existing evaluations”.
+
+## 37. Gao · JAMIA Open 2026
+
+[A novel method for analyzing output variations from large language model caused by different input option orders and improving applications of large language models in medicine](https://doi.org/10.1093/jamiaopen/ooag149). [Additional source](https://pubmed.ncbi.nlm.nih.gov/43142108/).
+
+Abstract, materials and methods. Gao and Lai use conditional probabilities from Gaussian mixtures over option orders to study abstention. Here the rule requires equality of two physical values and uses no probabilities from a model.
+
+Used in “Relation to existing evaluations”.
+
+## 38. Qwen Team · Documentation
 
 [Qwen3-4B-Instruct-2507 model card](https://huggingface.co/Qwen/Qwen3-4B-Instruct-2507).
 
@@ -294,7 +310,7 @@ Model card, model overview. The developer identifies the 4B Instruct 2507 model.
 
 Used in “Study design”.
 
-## 37. Mistral AI · Documentation
+## 39. Mistral AI · Documentation
 
 [Ministral 3 3B Instruct model card](https://huggingface.co/mistralai/Ministral-3-3B-Instruct-2512).
 
@@ -302,7 +318,7 @@ Official family card. Mistral describes the 3B Instruct family. The recorded Oll
 
 Used in “Study design”.
 
-## 38. Cameron · J. Hum. Resour. 2015
+## 40. Cameron · J. Hum. Resour. 2015
 
 [A Practitioner’s Guide to Cluster-Robust Inference](https://doi.org/10.3368/jhr.50.2.317). [Additional source](https://www.econ.ucdavis.edu/faculty/cameron/research/Cameron_Miller_JHR_2014_July_09.pdf#page=12).
 
@@ -310,7 +326,7 @@ Pairs cluster bootstrap discussion. Sampling intact groups preserves dependence 
 
 Used in “Study design”.
 
-## 39. Manski · Int. J. Approx. Reason. 2005
+## 41. Manski · Int. J. Approx. Reason. 2005
 
 [Partial identification with missing data: concepts and findings](https://doi.org/10.1016/j.ijar.2004.10.006). [Additional source](https://www.sciencedirect.com/science/article/pii/S0888613X04001124).
 
@@ -318,7 +334,7 @@ Abstract and introduction. Incomplete outcomes can leave a range of compatible v
 
 Used in “Study design”.
 
-## 40. simplejson contributors · Documentation
+## 42. simplejson contributors · Documentation
 
 [JSON encoder and decoder, changes in 3.19.0](https://simplejson.readthedocs.io/en/latest/).
 
@@ -326,7 +342,7 @@ Encoder options, changes in 3.19.0. The documented default for allow_nan changed
 
 Used in “RQ3. What would a caller test establish?”.
 
-## 41. Falcon contributors · Documentation
+## 43. Falcon contributors · Documentation
 
 [Routing in Falcon 4.0.0, DateTimeConverter](https://falcon.readthedocs.io/en/4.0.0/api/routing.html#falcon.routing.DateTimeConverter).
 
@@ -334,7 +350,7 @@ Routing, DateTimeConverter, changes in 4.0. The documentation identifies the cha
 
 Used in “RQ3. What would a caller test establish?”.
 
-## 42. Dong · Proc. ACL 2026
+## 44. Dong · Proc. ACL 2026
 
 [Value of Information: A Framework for Human–Agent Communication](https://aclanthology.org/2026.acl-long.1987/).
 

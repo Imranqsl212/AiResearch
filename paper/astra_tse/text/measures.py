@@ -12,6 +12,7 @@ I = "resampling.json"
 R = "subsets.json"
 MATRIX = "matched.json"
 FINITE = "finite.json"
+SCREEN = "agreement.json"
 Q = "pickrelease_t"
 M = "pickrelease_m"
 LIT = "release_t"
@@ -37,7 +38,7 @@ def load(name):
 
 class Ledger:
     def __init__(self):
-        self.sources = {name: load(name) for name in (S, I, R, MATRIX, FINITE, "installations.csv", "callers.csv")}
+        self.sources = {name: load(name) for name in (S, I, R, MATRIX, FINITE, SCREEN, "installations.csv", "callers.csv")}
         self.items = {}
 
     def get(self, filename, path):
@@ -195,6 +196,31 @@ def evidence(book):
          dict(first_card="first.both", single_min="both_range.0", single_max="both_range.1"), n)
 
 
+def screening(book):
+    bind = book.bind
+    for series, tag in ((Q, "letter"), (LIT, "literal")):
+        for task, unit in (("direct", "order"), ("evidence", "deck")):
+            base = series+"."+task+".labels"
+            count = book.get(SCREEN, base+".groups")
+            require(count == book.items["pairs"]["value"], "one label comparison per condition")
+            prefix = tag+"_"+unit
+            bind(base, "conditions with a common choice", {prefix+"_kept": "covered"},
+                 count, filename=SCREEN)
+            bind(base, "optimal choices among retained conditions", {prefix+"_best": "right"},
+                 book.get(SCREEN, base+".covered"), filename=SCREEN)
+    stable = book.get(SCREEN, Q+".evidence.labels.components")
+    require(stable["high"]["reversed"] == stable["low"]["right"] == 0,
+            "agreement selects the display")
+    require(book.get(SCREEN, Q+".direct.labels.reversed") == 0, "accepted direct orders")
+    bind(Q+".evidence.labels", "suboptimal retained conditions", dict(letter_deck_wrong="reversed"),
+         book.get(SCREEN, Q+".evidence.labels.covered"), filename=SCREEN)
+    incorrect = book.get(SCREEN, LIT+".direct.labels")
+    require(incorrect["reversed"] == incorrect["components"]["change"]["reversed"],
+            "literal errors occur on switches")
+    bind(LIT+".direct.labels", "wrong retained orders", dict(literal_order_wrong="reversed"),
+         incorrect["covered"], filename=SCREEN)
+
+
 def execution(book):
     bind, add = book.bind, book.add
     traces = book.sources["callers.csv"]
@@ -285,6 +311,6 @@ def composition(book):
 
 def facts():
     book = Ledger()
-    for fill in (population, explicit, evidence, execution, composition):
+    for fill in (population, explicit, evidence, screening, execution, composition):
         fill(book)
     return book.items

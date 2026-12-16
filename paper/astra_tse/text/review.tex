@@ -12,7 +12,7 @@
 \markboth{Research manuscript, December 2026}{Requests and observations in Python maintenance}
 \title{Can a Model Infer a Requested Default?\\ Paired Tests on 60 Python Packages}
 \author{Anonymous authors}
-\IEEEtitleabstractindextext{\begin{abstract}Can a coding assistant infer a requested change from an observation when it can follow a direct order? We tested 60 Python packages whose releases disagree on a parameter default. We supplied both values and the edit site. For each installation we paired opposite orders and exchanged the option labels. We then withheld the order and varied a stated sampling rule so that the same observed value favored opposite requests. Qwen3 4B chose the correct letter on all four direct orders for 50 installations and on all four inference trials for none. In 107 of 120 inference pairs it returned identical text. Among the 48 installations with identical replies under each labeling, 28 always chose the observed value and 20 always chose B. Even an optimal deterministic lookup given the replies and shared context could recover only one complete success. Ministral 3 3B always chose B. A separate check compared original and edited files with the opposite release. Both files matched in 12 of 26 comparisons. In 4, only the original matched. A maintenance evaluation should check whether replies distinguish requests and whether tests distinguish edits.\end{abstract}
+\IEEEtitleabstractindextext{\begin{abstract}Can an assistant that follows an explicit order infer the same edit from an observation? We tested 60 Python packages whose releases disagree on a parameter default. We supplied both values and the edit site. For each installation we paired opposite orders and exchanged the option labels. In another condition we withheld the order and varied a sampling rule so that the same observation favored opposite requests. With letter replies, Qwen3 4B chose the optimal value on all four explicit orders in 50 installations and all four inference trials in none. It returned identical text in 107 of 120 inference pairs. A deterministic lookup given the reply and shared context could recover at most one complete success. A second check retained a decision only when both labelings produced the same value. All 109 retained explicit decisions were correct. Only 33 of 67 retained inferences were optimal. Ministral 3 3B always chose B. In a separate caller study, both original and edited files matched the opposite release in 12 of 26 comparisons. In 4, only the original matched. An evaluation should check whether replies distinguish requests and whether tests distinguish edits.\end{abstract}
 \begin{IEEEkeywords}API evolution, test oracles, code generation, software maintenance, empirical software engineering\end{IEEEkeywords}}
 \maketitle
 \IEEEdisplaynontitleabstractindextext
@@ -27,7 +27,7 @@ That is a useful edit if the client needs compatibility with the reader. It defe
 
 An automated maintenance system can lose the distinction twice. At the point of decision, it can give the same answer to opposite requests. At the point of verification, its chosen test can give the same verdict on the original and edited files. A record of passing tests alone cannot locate the failure. This is a small instance of the test oracle problem \cite{barr15}. Here we can enumerate the alternatives on both sides.
 
-We study an assistant that selects a default and a tool that applies it. We fix the location, supply both choices and cross two opposite orders with two assignments of the choice labels. This makes a stringent positive control possible. Copying the explicit ticket is sufficient for the letter interface. Next we withhold the ticket. We change how an observed binding was selected while keeping the displayed value and installed signature fixed. The more likely request now reverses (Fig.~\ref{fig:decision}). The runner and client are experimental constructions. Actual package executions enter a separate check of the selected files.
+We study an assistant that selects a default and a tool that applies it. We fix the location, supply both choices and cross two opposite orders with two assignments of the choice labels. This makes a stringent positive control possible. Copying the explicit ticket is sufficient for the letter interface. In a second condition we withhold the ticket. We change how an observed binding was selected while keeping the displayed value and installed signature fixed. The more likely request now reverses (Fig.~\ref{fig:decision}). The runner and client are experimental constructions. Actual package executions enter a separate check of the selected files.
 
 \begin{figure*}[!tb]
 \centering
@@ -41,7 +41,7 @@ We ask three questions.
 
 \textbf{RQ1.} Does the proposed edit follow an explicit order to preserve or change a default under both assignments of the labels? How often does that result change when the interface requests a literal instead of a letter?
 
-\textbf{RQ2.} At the same installation, does changing the source of an observation reverse the choice as required? How much could a different interpretation of the recorded reply recover?
+\textbf{RQ2.} Does the choice reverse when the same observation favors the other request? Can a tool rely on agreement across labels or recover a better decision from the reply?
 
 \textbf{RQ3.} When the tool copies the requested default, which caller observations distinguish the resulting file from the original, and when does the result agree with the other release?
 
@@ -112,6 +112,8 @@ Sampling assumptions can change the inferences people draw from identical exampl
 Si et al. probe which of two rules a model favors when demonstrations alone are ambiguous \cite{si23}. Ambig-SWE lets an agent ask for clarification of an underspecified issue \cite{ambig26}. ExPairT-LLM uses pairwise questions to select a candidate program \cite{yuviler2026expairt}. Our experiment admits one response and no question. A user can therefore inspect both the decision and the information left in that response.
 
 Even this narrow test depends on presentation. Prior work documents effects of representing frequencies \cite{pournemat2026uncertainty}, assigning labels and ordering options \cite{wei24}, and ordering evidence in software fault localization \cite{rafi2026order}. Studies of response formats compare free and structured replies \cite{tam2024speak} and separate instructions from decoding constraints \cite{lee2026format}. Our label exchange changes both token assignment and option order. Our interface comparison changes both instructions and constraints. The paired results below concern these combined changes.
+
+Stability under changes in option order can itself be a signal for deciding whether to act. Hanna and Feng found that accuracy and order sensitivity need not improve together \cite{hanna26}. Gao and Lai model variation across orders to decide when to abstain \cite{gao26}. We examine the simplest such check for a binary edit. Does choosing the same default twice indicate that an assistant has identified the request?
 
 \section{Study design}
 
@@ -300,6 +302,22 @@ The ranges in Table~\ref{tab:agreement} use the original 10,000 resamples. Compu
 
 There are two distinct ways to lower expected agreement. An unusable reply earns zero. A usable choice can favor the less likely request. Qwen3 with literals lost 6.79 percentage points relative to masking. Charging each additional rejection half a point of expected agreement accounts for a loss of 7.29 points. The alignment of the remaining choices contributed 0.50 points in the other direction. An aggregate loss can therefore coexist with slightly favorable alignment. Neither complete model passed the four-part evidence test on any installation under either original interface. The secondary reader gives one success to Ministral on literals, a series that still fails the direct control.
 
+\subsection{Can a tool act when two answers agree?}
+
+Suppose a tool requests the same decision twice with the labels exchanged. It acts only when both replies are usable and select the same physical default. We applied this rule retrospectively. The comparisons now run across labelings at a fixed order or deck. Each installation contributes two such comparisons per task.
+
+For explicit orders the check retained 109 of 120 Qwen3 letter decisions. All 109 were correct. For visible decks it retained 67 of 120. Every retained choice followed the display. The 33 on high decks were all optimal. The 34 on low decks were all wrong. Stability can preserve the very error the check is meant to catch.
+
+This result has a simple constraint. Consider $N$ comparisons with two usable answers. Suppose the check retains $K>0$ comparisons, of which $J$ select the optimal action. Let $S$ be the number of optimal replies among the original $2N$. Each rejected comparison contributes one optimal reply. Each accepted comparison contributes two or zero. Thus $S=2J+N-K$, giving
+
+\begin{equation}\label{eq:screen}
+\frac{J}{K}-\frac{1}{2}=\frac{S-N}{2K}.
+\end{equation}
+
+By \eqref{eq:screen}, the fraction optimal among retained choices can exceed one half only if the original fraction already did. The same identity holds if a tool instead checks for opposite answers on opposite prompts. In that case a rejected comparison repeats one choice. Among the 13 Qwen3 letter pairs retained by this second check on visible evidence, just 6 have the right orientation. Requiring both checks leaves no complete installation.
+
+Literal replies introduce another reason to abstain. The label check retained 85 explicit decisions, with 82 correct and 3 wrong. All the errors were on switch orders. It retained 52 evidence decisions, of which 27 were optimal. Applying \eqref{eq:screen} to literal replies requires excluding comparisons with an unusable answer first.
+
 \subsection{A limit on downstream interpretation}
 
 Beyond the 48 installations with identical replies in both evidence pairs, 11 had a repeat in just one. Only one installation had distinct replies within both labelings. Even a perfect lookup with separate keys for the two labelings can therefore raise the number of complete successes only from zero to one. Its best mean agreement is 54.33\% by \eqref{eq:ceiling}, compared with the observed 49.67\% and the 90\% available from the full deck. On explicit orders the analogous upper bound is 50 installations, already attained.
@@ -386,7 +404,7 @@ simplejson & New & 1 & Both & No & Yes \\
 
 Across all returning inputs in a package, Qwen3 with letters both followed every explicit order and matched the opposite release on switch requests in 3 of 7 packages (Table~\ref{tab:suites}). Only 3 of the 7 suites could uniquely support switching, even with perfect decisions. The edited file had to pass every test and the original had to fail at least one. Qwen3 followed all four orders in 2 of those suites with letters and 3 with literals.
 
-The ordering of the two interfaces reverses on this small panel. Qwen3 met all explicit orders on 4 packages with letters and 6 with literals. On the other 53 installations those counts are 46 and 22. In Click, the letter replies implemented both switches and failed the nonempty usage test. The literal replies kept the old value against both switch orders and passed the same test. A higher test score here would reward ignoring a binding requirement.
+The ordering of the two interfaces reverses on this small panel. Qwen3 met all explicit orders on 4 packages with letters and 6 with literals. On the other 53 installations those counts are 46 and 22. In Click the label check would have accepted both interfaces on a switch order. The letter replies selected the new value and failed the nonempty usage test. The literal replies kept the old value against the order and passed that test. On the low deck the letter replies also agreed on the old value, although switching was optimal. A test that rewards matching the other release would favor the wrong binding in both of these last cases.
 
 Ministral always chose B, so it could never select the intended switch under both labelings. Yet both of its selected files would pass the opposite-release check on 6 inputs. These are exactly the inputs on which both files pass. This is a concrete way a test-only score can reward a policy that ignores the request. We linked each reply to an existing file and call. These examples share inputs and packages, and the small purposive panel gives no estimate of a deployment rate.
 
@@ -447,6 +465,8 @@ Removing Qwen3 leaves no complete series that passes the direct control. The rem
 
 A practical audit can start with a single disputed change. Before accepting an assistant's proposed revision, construct the opposite request on the same base. If a typed parameter should be retained, the alternative explicitly asks to replace it. Keep the display and menu fixed. Compare both the raw replies and the physical edits. For a structured interface, exchange the labels as well. A responsive system should change its edit when the requirement changes and preserve it when only the names change. Either check on its own misses a failure. Always following the display survives a label exchange. Always selecting B can appear to change the edit merely because a tool lists the values in a new order.
 
+In an operational tool, a disagreement across labels may justify a closer look. Agreement gives no assurance about the direction of the choice. In particular, a rule that accepts a familiar value on every request will agree with itself even when the client is showing a failure to fix.
+
 At the handoff, keep the authoritative request available to the component that applies the edit. If the request names an allowed value, the tool can enforce it directly. When only a trace is available, establish why that trace was shown before trying to reproduce it. If the selection process is unknown, the same observation can justify different actions. Asking the client may then be worthwhile. In the simple case where a wrong choice costs one unit and clarification would resolve the request perfectly, asking is preferable when its cost is below the probability of error \cite{dong26}. This action was unavailable to the models here.
 
 Next run a test that can distinguish the available edits. For the opening example, a single byte-string probe exposes a difference that a text-only check misses. If the requested outcome is compatibility with a release, keep both the original and changed files in the comparison. A failed test on both files is evidence to revisit the menu or other code. A pass on both supplies no reason to prefer the change. These recommendations follow from the observed failure modes. Their effect on developer effort and regression rates needs a separate study.
@@ -463,7 +483,7 @@ Next run a test that can distinguish the available edits. For the opening exampl
 
 \section{Conclusion}
 
-For a localized default change, a coding assistant can follow opposite orders on the same installation and still return identical answers when evidence calls for opposite decisions. Our strongest observation concerns the Qwen3 letter series. It passed 50 of 60 explicit controls. In 107 of 120 visible-deck pairs it gave identical replies. Two behaviors with the same score, selecting the displayed value and selecting B, often led to different edits. For a consumer that sees only the reply and the shared context, reinterpretation can recover at most one complete evidence success. Even a correctly selected default can fail to reproduce the other release's behavior. An evaluation should check separately whether the answer distinguishes the requests and whether the test distinguishes the edits.
+For a localized default change, a coding assistant can follow opposite orders on the same installation and still return identical answers when evidence calls for opposite decisions. Our strongest observation concerns the Qwen3 letter series. It passed 50 of 60 explicit controls. In 107 of 120 visible-deck pairs it gave identical replies. Accepting an edit only when both labelings agreed retained 109 correct explicit decisions without error. The same check retained 34 mistakes among 67 inferences. For a consumer that sees only the reply and the shared context, reinterpretation can recover at most one complete evidence success. Even a correctly selected default can fail to reproduce the other release's behavior. An evaluation should check separately whether the answer distinguishes the requests and whether the test distinguishes the edits.
 
 \section*{Data and code availability}
 
@@ -475,7 +495,7 @@ The byline-free companion includes the exact source records used here.
 
 OpenAI Codex (GPT-6) generated or revised the title, abstract, every section of this article and the supplement. Its work included study design, prompt construction, data collection code, statistical analysis, interpretation, table and figure generation, reference preparation and internal AI review. The local models described in the methods supplied the evaluated replies. No independent human ratings enter the reported results.
 
-\IEEEtriggeratref{22}
+\IEEEtriggeratref{35}
 
 \begin{thebibliography}{99}\raggedright\interlinepenalty=10000\relax
 
@@ -548,6 +568,10 @@ OpenAI Codex (GPT-6) generated or revised the title, abstract, every section of 
 \bibitem{tam2024speak}Z. R. Tam, C.-K. Wu, Y.-L. Tsai, C.-Y. Lin, H.-Y. Lee, and Y.-N. Chen, ``\href{https://aclanthology.org/2024.emnlp-industry.91/}{Let Me Speak Freely? A Study On The Impact Of Format Restrictions On Large Language Model Performance},'' \emph{Proc. EMNLP Industry Track}, pp. 1218--1236, 2024. DOI \nolinkurl{10.18653/v1/2024.emnlp-industry.91}.
 
 \bibitem{lee2026format}I. Y. Lee, L. D'Antoni, and T. Berg-Kirkpatrick, ``\href{https://proceedings.colm.cc/paper_files/paper/2026/hash/ccf4d038975434f974374fcc18119e4d-Abstract-Conference.html}{The Format Tax: Separating the Cost of Requesting Structure from the Cost of Enforcing It},'' \emph{Proc. COLM}, 2026.
+
+\bibitem{hanna26}K. Hanna and C. Feng, ``\href{https://arxiv.org/abs/2608.11947v2}{A, B, C, or Stable? Accuracy and Order Sensitivity Diverge in LLM Multiple-Choice Evaluation},'' arXiv:2608.11947v2, preprint, 2026.
+
+\bibitem{gao26}H. Gao and Y. Lai, ``\href{https://doi.org/10.1093/jamiaopen/ooag149}{A novel method for analyzing output variations from large language model caused by different input option orders and improving applications of large language models in medicine},'' \emph{JAMIA Open}, vol. 9, no. 6, Art. no. ooag149, 2026. DOI \nolinkurl{10.1093/jamiaopen/ooag149}.
 
 \bibitem{qwen}Qwen Team, ``\href{https://huggingface.co/Qwen/Qwen3-4B-Instruct-2507}{Qwen3-4B-Instruct-2507 model card},'' Online, accessed Dec. 16, 2026. \url{https://huggingface.co/Qwen/Qwen3-4B-Instruct-2507}.
 

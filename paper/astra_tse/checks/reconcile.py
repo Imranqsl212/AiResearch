@@ -96,7 +96,7 @@ def check_panels(wave, run, method, summary):
     return {task: read[key]["all_four_bounds"] for task, key in TASKS.items()}
 
 
-def check_letters(wave, blocks, summary, matched):
+def check_letters(wave, blocks, summary, matched, screens):
     report = headline.reconstruct(wave[-1])
     for name, sub in report["projects"].items():
         by_case = blocks[name]
@@ -109,6 +109,13 @@ def check_letters(wave, blocks, summary, matched):
     for task in TASKS:
         oracle = summary["decoder"][wave][task]["maps"]
         stats = report[task]
+        by_label = screens[wave][task]['labels']
+        equal([stats.get('kept', 0), stats.get('correct', 0)],
+              [by_label['covered'], by_label['right']], (wave, task, 'relabeling'))
+        for name, details in by_label['components'].items():
+            arm = 'retain' if name == 'keep' else name
+            equal([stats.get(arm+'_kept', 0), stats.get(arm+'_correct', 0)],
+                  [details['covered'], details['right']], (wave, arm, 'relabeling'))
         equal([oracle["label"][k] for k in ("hits", "mass", "projects")],
               [stats["oracle_hits"], stats["oracle_mass"], stats["can_pass"]],
               (wave, task, "exhaustive lookup"))
@@ -133,6 +140,7 @@ def verify():
     folder = ROOT/"results"
     summary = json.loads((folder/"summary.json").read_bytes())
     matched = json.loads((folder/"matched.json").read_bytes())
+    screens = json.loads((folder/"agreement.json").read_bytes())
     with (folder/"pairs.csv").open(encoding="utf-8", newline="") as f:
         pairs = list(csv.DictReader(f))
     with (folder/"projects.csv").open(encoding="utf-8", newline="") as f:
@@ -160,7 +168,7 @@ def verify():
             lookup = {}
             for row in (r for r in projects if r["series"] == wave):
                 lookup.setdefault(row["project"], {})[row["task"]] = row
-            result["short_reader"] = check_letters(wave, lookup, summary, matched)
+            result["short_reader"] = check_letters(wave, lookup, summary, matched, screens)
         output["rosters"][wave] = result
         totals.update({k: result[k] for k in ("planned", "observed", "unresolved", "unstarted")})
         totals["literal_decisions_rescored"] += 0 if labels else len(recorded)
