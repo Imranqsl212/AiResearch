@@ -8,7 +8,7 @@ The apparent advantage of letters over literals is more sensitive. Where `None` 
 
 @table subsets
 
-Grouping packages matters because five distributions share the Pallets namespace, and two other namespaces each occur twice. Giving each namespace equal weight yields {{group_mean}}% explicit success for Qwen3 with letters. Removing one entire namespace at a time yields {{group_low}}% to {{group_high}}%. The visible-minus-masked difference ranges from {{gap_low}} to {{gap_high}} points under the same deletions. A repository namespace is an imperfect proxy for shared maintainers, code or development practices.
+Grouping packages matters because five distributions share the Pallets namespace, and two other namespaces each occur twice. Giving each namespace equal weight yields {{group_mean}}% explicit success for Qwen3 with letters. Removing one entire namespace at a time yields {{group_low}}% to {{group_high}}%. The visible-minus-masked difference ranges from {{gap_low}} to {{gap_high}} points under the same deletions. A shared namespace need not imply shared maintainers. Giving each of the {{string_n}} distinct high and low deck pairs equal weight yields {{string_score}}% explicit successes and zero evidence successes ([[sup:deck-weights]]).
 
 ### Preserving the base and following the display
 

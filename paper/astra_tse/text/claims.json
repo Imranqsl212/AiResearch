@@ -43,6 +43,17 @@
     "unit": "installations",
     "value": 40
   },
+  "attempted_control": {
+    "denominator": 12,
+    "display": "8",
+    "operation": "identity",
+    "sections": [
+      "RQ3. What would a caller test establish?"
+    ],
+    "source": "selection.json#control.marks.attempted.counts.pickrelease_t",
+    "unit": "installations attempted for execution",
+    "value": 8
+  },
   "b_always": {
     "denominator": 60,
     "display": "20",
@@ -115,7 +126,8 @@
     "display": "12",
     "operation": "distinct",
     "sections": [
-      "Study design"
+      "Study design",
+      "RQ3. What would a caller test establish?"
     ],
     "source": "callers.csv#project",
     "unit": "packages",
@@ -214,7 +226,6 @@
     "display": "48",
     "operation": "identity",
     "sections": [
-      "RQ2. Inferring the request",
       "RQ2. Inferring the request"
     ],
     "source": "summary.json#profiles.pickrelease_t.all.evidence.two_collisions",
@@ -461,7 +472,7 @@
     "display": "26",
     "operation": "identity",
     "sections": [
-      "Abstract",
+      "RQ3. What would a caller test establish?",
       "RQ3. What would a caller test establish?"
     ],
     "source": "summary.json#callers.outcomes.n",
@@ -1082,6 +1093,30 @@
     "unit": "packages with a returning input",
     "value": 3
   },
+  "joint_mean": {
+    "denominator": null,
+    "display": "58",
+    "operation": "identity",
+    "sections": [
+      "RQ2. Inferring the request"
+    ],
+    "source": "combined.json#pickrelease_t.evidence.fitted.text.mean_pct",
+    "unit": "percent expected agreement",
+    "value": 58.0
+  },
+  "joint_sites": {
+    "denominator": 60,
+    "display": "12",
+    "operation": "identity",
+    "sections": [
+      "Abstract",
+      "RQ2. Inferring the request",
+      "Conclusion"
+    ],
+    "source": "combined.json#pickrelease_t.evidence.fitted.text.complete",
+    "unit": "installations with two optimal decisions",
+    "value": 12
+  },
   "layout": {
     "denominator": 60,
     "display": "37",
@@ -1098,7 +1133,6 @@
     "display": "33",
     "operation": "identity",
     "sections": [
-      "Abstract",
       "RQ2. Inferring the request"
     ],
     "source": "agreement.json#pickrelease_t.evidence.labels.right",
@@ -1110,7 +1144,6 @@
     "display": "67",
     "operation": "identity",
     "sections": [
-      "Abstract",
       "RQ2. Inferring the request",
       "Conclusion"
     ],
@@ -1146,7 +1179,7 @@
     "display": "109",
     "operation": "identity",
     "sections": [
-      "Abstract",
+      "RQ2. Inferring the request",
       "RQ2. Inferring the request",
       "Conclusion"
     ],
@@ -1304,11 +1337,12 @@
     "operation": "identity",
     "sections": [
       "Abstract",
+      "Abstract",
+      "Abstract",
       "The maintenance decision",
       "Study design",
       "RQ1. Following explicit orders",
       "RQ1. Following explicit orders",
-      "RQ2. Inferring the request",
       "RQ2. Inferring the request",
       "Alternative explanations",
       "Implications and limits",
@@ -1350,6 +1384,277 @@
     "source": "summary.json#interfaces.pickrelease_t_vs_release_t.direct.all.neither",
     "unit": "installations",
     "value": 2
+  },
+  "new_both": {
+    "denominator": 112,
+    "display": "42",
+    "operation": "identity",
+    "sections": [
+      "RQ4. Using a result to guide migration"
+    ],
+    "source": "holdout.json#migration.both",
+    "unit": "reference contracts",
+    "value": 42
+  },
+  "new_calls": {
+    "denominator": 336,
+    "display": "336",
+    "operation": "identity",
+    "sections": [
+      "RQ4. Using a result to guide migration"
+    ],
+    "source": "holdout.json#dispatch.received",
+    "unit": "new invocations",
+    "value": 336
+  },
+  "new_cells": {
+    "denominator": null,
+    "display": "2,240",
+    "operation": "identity",
+    "sections": [
+      "RQ4. Using a result to guide migration"
+    ],
+    "source": "holdout.json#migration.denominator",
+    "unit": "equally weighted cases",
+    "value": 2240
+  },
+  "new_chosen": {
+    "denominator": null,
+    "display": "30.36",
+    "operation": "percent of mismatches per trial with four inputs and ten requests",
+    "sections": [
+      "RQ4. Using a result to guide migration"
+    ],
+    "source": "projection.json#policies.pickrelease_t.evidence.local",
+    "unit": "percent expected local mismatch",
+    "value": 30.357142857142858
+  },
+  "new_contracts": {
+    "denominator": null,
+    "display": "112",
+    "operation": "two reference settings for each input and direction",
+    "sections": [
+      "RQ4. Using a result to guide migration"
+    ],
+    "source": "holdout.json#migration.n",
+    "unit": "reference contracts",
+    "value": 112
+  },
+  "new_delete_high": {
+    "denominator": null,
+    "display": "11.67",
+    "operation": "max of percentages after omitting each package",
+    "sections": [
+      "RQ4. Using a result to guide migration"
+    ],
+    "source": "holdout.json#migration.delete",
+    "unit": "percentage points",
+    "value": 11.666666666666666
+  },
+  "new_delete_low": {
+    "denominator": null,
+    "display": "6.67",
+    "operation": "min of percentages after omitting each package",
+    "sections": [
+      "RQ4. Using a result to guide migration"
+    ],
+    "source": "holdout.json#migration.delete",
+    "unit": "percentage points",
+    "value": 6.666666666666667
+  },
+  "new_errors": {
+    "denominator": 336,
+    "display": "12",
+    "operation": "identity",
+    "sections": [
+      "RQ4. Using a result to guide migration"
+    ],
+    "source": "holdout.json#dispatch.status.error",
+    "unit": "calls with exceptions",
+    "value": 12
+  },
+  "new_fixed": {
+    "denominator": null,
+    "display": "25",
+    "operation": "100 times exact fraction",
+    "sections": [
+      "Abstract",
+      "RQ4. Using a result to guide migration"
+    ],
+    "source": "holdout.json#migration.rates.fixed",
+    "unit": "percent mismatch",
+    "value": 25.0
+  },
+  "new_gain": {
+    "denominator": null,
+    "display": "10",
+    "operation": "100 times exact fraction",
+    "sections": [
+      "RQ4. Using a result to guide migration",
+      "Conclusion"
+    ],
+    "source": "holdout.json#migration.gain",
+    "unit": "percentage points",
+    "value": 10.0
+  },
+  "new_gain_normal": {
+    "denominator": null,
+    "display": "7.69",
+    "operation": "100 times exact fraction",
+    "sections": [
+      "RQ4. Using a result to guide migration"
+    ],
+    "source": "holdout.json#migration.normal_returns.gain",
+    "unit": "percentage points",
+    "value": 7.6923076923076925
+  },
+  "new_group_fixed": {
+    "denominator": null,
+    "display": "50",
+    "operation": "weighted losses divided by group units",
+    "sections": [
+      "RQ4. Using a result to guide migration"
+    ],
+    "source": "projection.json#groups.migration.both.loss.fixed",
+    "unit": "percent mismatch",
+    "value": 50.0
+  },
+  "new_group_signal": {
+    "denominator": null,
+    "display": "10",
+    "operation": "weighted losses divided by group units",
+    "sections": [
+      "RQ4. Using a result to guide migration"
+    ],
+    "source": "projection.json#groups.migration.both.loss.signal",
+    "unit": "percent mismatch",
+    "value": 10.0
+  },
+  "new_likely": {
+    "denominator": null,
+    "display": "6.07",
+    "operation": "percent of mismatches per trial with four inputs and ten requests",
+    "sections": [
+      "RQ4. Using a result to guide migration"
+    ],
+    "source": "projection.json#policies.likely.evidence.local",
+    "unit": "percent expected local mismatch",
+    "value": 6.071428571428571
+  },
+  "new_literal": {
+    "denominator": null,
+    "display": "22.14",
+    "operation": "100 times exact fraction",
+    "sections": [
+      "RQ4. Using a result to guide migration"
+    ],
+    "source": "holdout.json#migration.rates.literal",
+    "unit": "percent mismatch",
+    "value": 22.142857142857142
+  },
+  "new_neither": {
+    "denominator": 112,
+    "display": "14",
+    "operation": "identity",
+    "sections": [
+      "RQ4. Using a result to guide migration"
+    ],
+    "source": "holdout.json#migration.neither",
+    "unit": "reference contracts",
+    "value": 14
+  },
+  "new_normal": {
+    "denominator": 56,
+    "display": "52",
+    "operation": "identity",
+    "sections": [
+      "RQ4. Using a result to guide migration"
+    ],
+    "source": "holdout.json#migration.normal_returns.n",
+    "unit": "input-directions",
+    "value": 52
+  },
+  "new_one": {
+    "denominator": 112,
+    "display": "56",
+    "operation": "identity",
+    "sections": [
+      "RQ4. Using a result to guide migration"
+    ],
+    "source": "holdout.json#migration.only_one",
+    "unit": "reference contracts",
+    "value": 56
+  },
+  "new_pairs": {
+    "denominator": 14,
+    "display": "14",
+    "operation": "identity",
+    "sections": [
+      "RQ4. Using a result to guide migration"
+    ],
+    "source": "projection.json#policies.pickrelease_t.same_files.pairs",
+    "unit": "orderings of the installed values",
+    "value": 14
+  },
+  "new_quarter": {
+    "denominator": 56,
+    "display": "14",
+    "operation": "common count in the four nonempty classes",
+    "sections": [
+      "Abstract",
+      "RQ4. Using a result to guide migration",
+      "Conclusion"
+    ],
+    "source": "projection.json#groups.migration.*.n",
+    "unit": "input-directions in each group",
+    "value": 14
+  },
+  "new_reverse": {
+    "denominator": null,
+    "display": "35",
+    "operation": "100 times exact fraction",
+    "sections": [
+      "RQ4. Using a result to guide migration"
+    ],
+    "source": "holdout.json#migration.rates.wrong_law",
+    "unit": "percent mismatch",
+    "value": 35.0
+  },
+  "new_same": {
+    "denominator": 14,
+    "display": "14",
+    "operation": "identity",
+    "sections": [
+      "RQ4. Using a result to guide migration"
+    ],
+    "source": "projection.json#policies.pickrelease_t.same_files.all_three",
+    "unit": "orderings of the installed values",
+    "value": 14
+  },
+  "new_signal": {
+    "denominator": null,
+    "display": "15",
+    "operation": "100 times exact fraction",
+    "sections": [
+      "Abstract",
+      "RQ4. Using a result to guide migration"
+    ],
+    "source": "holdout.json#migration.rates.signal",
+    "unit": "percent mismatch",
+    "value": 15.0
+  },
+  "new_tests": {
+    "denominator": 56,
+    "display": "56",
+    "operation": "identity",
+    "sections": [
+      "Abstract",
+      "RQ4. Using a result to guide migration",
+      "Conclusion"
+    ],
+    "source": "holdout.json#migration.n",
+    "unit": "input-directions",
+    "value": 56
   },
   "none": {
     "denominator": 60,
@@ -1439,6 +1744,28 @@
     "unit": "version",
     "value": "0.35.0"
   },
+  "omit_inputs": {
+    "denominator": null,
+    "display": "11",
+    "operation": "identity",
+    "sections": [
+      "RQ3. What would a caller test establish?"
+    ],
+    "source": "selection.json#proxy.delete.click.inputs",
+    "unit": "returning inputs without Click",
+    "value": 11
+  },
+  "omit_match": {
+    "denominator": 11,
+    "display": "10",
+    "operation": "identity",
+    "sections": [
+      "RQ3. What would a caller test establish?"
+    ],
+    "source": "selection.json#proxy.delete.click.results.switch.matched.inputs",
+    "unit": "matching inputs without Click",
+    "value": 10
+  },
   "oracle_mean": {
     "denominator": null,
     "display": "54.33",
@@ -1505,6 +1832,10 @@
       "Study design",
       "RQ1. Following explicit orders",
       "RQ1. Following explicit orders",
+      "RQ2. Inferring the request",
+      "RQ2. Inferring the request",
+      "RQ2. Inferring the request",
+      "RQ2. Inferring the request",
       "RQ2. Inferring the request",
       "RQ2. Inferring the request",
       "RQ2. Inferring the request",
@@ -1597,6 +1928,17 @@
     "source": "summary.json#partial.release_c.direct.1",
     "unit": "installations",
     "value": 36
+  },
+  "perfect_b": {
+    "denominator": 120,
+    "display": "120",
+    "operation": "identity",
+    "sections": [
+      "RQ2. Inferring the request"
+    ],
+    "source": "combined.json#pickrelease_t.direct.shared.label_hits.B",
+    "unit": "orders with B as target",
+    "value": 120
   },
   "physical_mean": {
     "denominator": null,
@@ -1697,6 +2039,28 @@
     "unit": "release trials",
     "value": 3600
   },
+  "pooled_hits": {
+    "denominator": 120,
+    "display": "61",
+    "operation": "identity",
+    "sections": [
+      "RQ2. Inferring the request"
+    ],
+    "source": "combined.json#pickrelease_t.evidence.shared.all_best.hits.max",
+    "unit": "optimal outputs",
+    "value": 61
+  },
+  "pooled_sites": {
+    "denominator": 60,
+    "display": "6",
+    "operation": "identity",
+    "sections": [
+      "RQ2. Inferring the request"
+    ],
+    "source": "combined.json#pickrelease_t.evidence.shared.all_best.complete.max",
+    "unit": "installations with two optimal decisions",
+    "value": 6
+  },
   "preserve_loss": {
     "denominator": null,
     "display": "1.58",
@@ -1729,6 +2093,39 @@
     "source": "stakes.json#series.pickrelease_t.prior.1/5.gap",
     "unit": "percentage points",
     "value": 0.4166666666666667
+  },
+  "proxy_keep": {
+    "denominator": 13,
+    "display": "8",
+    "operation": "identity",
+    "sections": [
+      "RQ3. What would a caller test establish?"
+    ],
+    "source": "selection.json#proxy.full.results.keep.matched.inputs",
+    "unit": "matching inputs",
+    "value": 8
+  },
+  "proxy_literal": {
+    "denominator": 13,
+    "display": "12",
+    "operation": "identity",
+    "sections": [
+      "RQ3. What would a caller test establish?"
+    ],
+    "source": "selection.json#proxy.full.results.release_t.matched.inputs",
+    "unit": "matching inputs",
+    "value": 12
+  },
+  "proxy_switch": {
+    "denominator": 13,
+    "display": "11",
+    "operation": "identity",
+    "sections": [
+      "RQ3. What would a caller test establish?"
+    ],
+    "source": "selection.json#proxy.full.results.switch.matched.inputs",
+    "unit": "matching inputs",
+    "value": 11
   },
   "q_change": {
     "denominator": 120,
@@ -1811,6 +2208,17 @@
     "source": "summary.json#profiles.release_t_read.all.direct.passed",
     "unit": "installations",
     "value": 32
+  },
+  "random_menu": {
+    "denominator": null,
+    "display": "95.42",
+    "operation": "percent of individual replies under uniform labeling",
+    "sections": [
+      "RQ2. Inferring the request"
+    ],
+    "source": "summary.json#profiles.pickrelease_t.all.direct.hits",
+    "unit": "percent optimal under random labeling",
+    "value": 95.41666666666667
   },
   "raw_mean": {
     "denominator": null,
@@ -1905,6 +2313,7 @@
     "display": "13",
     "operation": "identity",
     "sections": [
+      "RQ3. What would a caller test establish?",
       "RQ3. What would a caller test establish?",
       "RQ3. What would a caller test establish?"
     ],
@@ -2050,6 +2459,7 @@
     "display": "one",
     "operation": "identity",
     "sections": [
+      "Abstract",
       "RQ2. Inferring the request"
     ],
     "source": "summary.json#profiles.pickrelease_t.all.evidence.no_collision",
@@ -2099,6 +2509,28 @@
     "source": "summary.json#profiles.release_t.all.evidence.difference_pp",
     "unit": "percentage points lost",
     "value": 6.791667
+  },
+  "string_n": {
+    "denominator": null,
+    "display": "41",
+    "operation": "identity",
+    "sections": [
+      "Alternative explanations"
+    ],
+    "source": "selection.json#deck.pickrelease_t.keys",
+    "unit": "distinct ordered deck pairs",
+    "value": 41
+  },
+  "string_score": {
+    "denominator": null,
+    "display": "83.94",
+    "operation": "equal weight per distinct pair of strings",
+    "sections": [
+      "Alternative explanations"
+    ],
+    "source": "selection.json#deck.pickrelease_t.per_key.direct",
+    "unit": "percent explicit successes",
+    "value": 83.9430894308943
   },
   "suite_both": {
     "denominator": 14,
@@ -2171,7 +2603,7 @@
     "display": "12",
     "operation": "identity",
     "sections": [
-      "Abstract"
+      "RQ3. What would a caller test establish?"
     ],
     "source": "summary.json#callers.outcomes.both",
     "unit": "input-direction combinations",
@@ -2182,11 +2614,33 @@
     "display": "4",
     "operation": "identity",
     "sections": [
-      "Abstract"
+      "RQ3. What would a caller test establish?"
     ],
     "source": "summary.json#callers.outcomes.keep_only",
     "unit": "input-direction combinations",
     "value": 4
+  },
+  "tie_direct": {
+    "denominator": 120,
+    "display": "119",
+    "operation": "identity",
+    "sections": [
+      "RQ2. Inferring the request"
+    ],
+    "source": "combined.json#pickrelease_t.direct.shared.rules.ODOO.hits",
+    "unit": "orders with both responses",
+    "value": 119
+  },
+  "tie_evidence": {
+    "denominator": 120,
+    "display": "59",
+    "operation": "identity",
+    "sections": [
+      "RQ2. Inferring the request"
+    ],
+    "source": "combined.json#pickrelease_t.evidence.shared.rules.ODOO.hits",
+    "unit": "decks with both responses",
+    "value": 59
   },
   "traced": {
     "denominator": 288,
@@ -2325,9 +2779,12 @@
     "display": "7",
     "operation": "identity",
     "sections": [
+      "Abstract",
       "RQ3. What would a caller test establish?",
       "RQ3. What would a caller test establish?",
-      "RQ3. What would a caller test establish?"
+      "RQ3. What would a caller test establish?",
+      "RQ3. What would a caller test establish?",
+      "RQ4. Using a result to guide migration"
     ],
     "source": "summary.json#joined.pickrelease_t.packages",
     "unit": "packages with a returning input",

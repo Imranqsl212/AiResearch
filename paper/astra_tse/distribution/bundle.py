@@ -14,6 +14,8 @@ NEW = "paper/astra_tse/"
 OLD = "paper/astra_next/"
 EARLIER = "paper/astra/"
 OUTPUT = ROOT/"output"
+PUBLIC_FILES = ("article.pdf","review.pdf","supplement.pdf","supplement-review.pdf",
+                "headline.zip","study.zip","study-review.zip")
 # These unpinned historical guides cross-reference earlier projects outside the package.
 # Keep their text and identify each such path explicitly instead of leaving a broken link.
 OUTSIDE = {
@@ -225,6 +227,9 @@ def main():
         save_or_compare(OUTPUT/(name+".zip"),raw,args.write)
         if args.extract:
             export(args.extract/name,{**entries,MANIFEST:inventory(entries)})
+    # Keep the two archive digests external to their manifests.
+    fingerprints = inventory({name:(OUTPUT/name).read_bytes() for name in PUBLIC_FILES})
+    save_or_compare(OUTPUT/MANIFEST,fingerprints,args.write)
 
 
 if __name__=="__main__":

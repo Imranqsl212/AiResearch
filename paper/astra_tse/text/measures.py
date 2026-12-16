@@ -19,6 +19,10 @@ FORMATTING = "formatting.json"
 FALLBACK = "fallback.json"
 MENUS = "menus.json"
 FRESH = "fresh.json"
+JOINT = "combined.json"
+SELECTION = "selection.json"
+HOLDOUT = "holdout.json"
+PROJECTION = "projection.json"
 Q = "pickrelease_t"
 M = "pickrelease_m"
 LIT = "release_t"
@@ -45,7 +49,8 @@ def load(name):
 class Ledger:
     def __init__(self):
         self.sources = {name: load(name) for name in (S, I, R, MATRIX, FINITE, SCREEN, STAKES,
-                                                       FORMATTING, FALLBACK, MENUS, FRESH, "installations.csv", "callers.csv")}
+                                                       FORMATTING, FALLBACK, MENUS, FRESH, JOINT, SELECTION, HOLDOUT, PROJECTION,
+                                                       "installations.csv", "callers.csv")}
         self.items = {}
 
     def get(self, filename, path):
@@ -326,6 +331,114 @@ def execution(book):
     bind("joined.pickrelease_m", "returning inputs", dict(min_match="both_match"), total)
 
 
+def followup(book):
+    bind,add = book.bind,book.add
+    n, pairs = (book.items[x]["value"] for x in ("n","pairs"))
+    exp,vis = Q+".direct.shared",Q+".evidence.shared"
+    require(book.get(JOINT,exp+".label_hits.B")==pairs and
+            book.get(JOINT,exp+".label_hits.A")==book.items["letter_order_kept"]["value"] and
+            book.get(JOINT,exp+".agreed_wrong")==0,"perfect B results fix selective accuracy")
+    bind(exp+".label_hits","orders with B as target",dict(perfect_b="B"),pairs,JOINT)
+    path = "profiles."+Q+".all.direct.hits"
+    add("random_menu",100*book.get(S,path)/(pairs*2),"percent optimal under random labeling",
+        S+"#"+path,fmt=2,rule="percent of individual replies under uniform labeling")
+    bind(exp+".rules.ODOO","orders with both responses",dict(tie_direct="hits"),pairs,JOINT)
+    bind(vis+".rules.ODOO","decks with both responses",dict(tie_evidence="hits"),pairs,JOINT)
+    bind(Q+".evidence.fitted.text","installations with two optimal decisions",
+         dict(joint_sites="complete"),n,JOINT)
+    bind(Q+".evidence.fitted.text","percent expected agreement",dict(joint_mean="mean_pct"),
+         filename=JOINT,fmt=0)
+    bind(vis+".all_best","installations with two optimal decisions",
+         dict(pooled_sites="complete.max"),n,JOINT)
+    bind(vis+".all_best","optimal outputs",dict(pooled_hits="hits.max"),pairs,JOINT)
+    require(book.get(JOINT,vis+".all_best.hits.max")==book.get(JOINT,vis+".votes_best.hits.max") and
+            book.items["joint_sites"]["value"]==1+book.items["collision_one"]["value"],
+            "ordered vector scores")
+    prefix = "control.marks.attempted"
+    bind(prefix+".counts","installations attempted for execution",dict(attempted_control=Q),
+         book.get(SELECTION,prefix+".n"),SELECTION)
+    require(book.get(SELECTION,prefix+".counts."+Q)==book.get(SELECTION,prefix+".counts."+LIT)
+            and book.get(SELECTION,prefix+".n")==book.items["caller_packages"]["value"],"attempts tie")
+    for kind in ("full","delete.click"):
+        root = "proxy."+kind
+        limit = book.get(SELECTION,root+".inputs")
+        if kind!="full":
+            bind(root,"returning inputs without Click",dict(omit_inputs="inputs"),filename=SELECTION)
+            require(book.get(SELECTION,root+".results.switch.matched") ==
+                    book.get(SELECTION,root+".results."+LIT+".matched"),"Click concentration")
+            bind(root+".results.switch.matched","matching inputs without Click",
+                 dict(omit_match="inputs"),limit,SELECTION)
+        else:
+            bind(root+".results","matching inputs",dict(proxy_keep="keep.matched.inputs",
+                 proxy_switch="switch.matched.inputs",proxy_literal=LIT+".matched.inputs"),limit,SELECTION)
+    path = "deck."+Q
+    bind(path,"distinct ordered deck pairs",dict(string_n="keys"),filename=SELECTION)
+    require(book.get(SELECTION,path+".per_key.evidence")=="0","no weighted successes")
+    add("string_score",float(Fraction(book.get(SELECTION,path+".per_key.direct"))*100),
+        "percent explicit successes",SELECTION+"#"+path+".per_key.direct",fmt=2,
+        rule="equal weight per distinct pair of strings")
+
+
+def transfer(book):
+    h = book.sources[HOLDOUT]
+    d = h["migration"]
+    n = d["n"]
+    require(n==d["planned"]==56 and n==8*book.items["working_packages"]["value"],
+            "fresh panel must be complete")
+    require(d["denominator"]==40*n and d["rates"]["neutral"]==d["rates"]["fixed"]==d["rates"]["mask"],
+            "fresh panel design")
+    book.bind("dispatch","new invocations",dict(new_calls="received"),h["dispatch"]["planned"],HOLDOUT)
+    book.bind("migration","input-directions",dict(new_tests="n",new_normal="normal_returns.n"),n,HOLDOUT)
+    book.bind("migration","reference contracts",dict(new_one="only_one",new_both="both",new_neither="neither"),
+              2*n,HOLDOUT)
+    book.add("new_contracts",2*n,"reference contracts",HOLDOUT+"#migration.n",
+             rule="two reference settings for each input and direction")
+    book.bind("migration","equally weighted cases",dict(new_cells="denominator"),filename=HOLDOUT,fmt="commas")
+    for name,path in (("new_fixed","rates.fixed"),("new_signal","rates.signal"),
+                      ("new_reverse","rates.wrong_law"),("new_literal","rates.literal"),
+                      ("new_gain","gain"),("new_gain_normal","normal_returns.gain")):
+        unit = "percentage points" if "gain" in name else "percent mismatch"
+        exact = Fraction(book.get(HOLDOUT,"migration."+path))*100
+        book.add(name,float(exact),unit,HOLDOUT+"#migration."+path,
+                 fmt=0 if exact.denominator==1 else 2,rule="100 times exact fraction")
+    omit = [Fraction(lo) for lo,hi in d["delete"].values() if lo==hi]
+    require(len(omit)==7,"complete deletions")
+    for fn,which in ((min,"low"),(max,"high")):
+        book.add("new_delete_"+which,float(fn(omit)*100),"percentage points",HOLDOUT+"#migration.delete",
+                 fmt=2,rule=fn.__name__+" of percentages after omitting each package")
+
+
+    book.bind("dispatch.status","calls with exceptions",dict(new_errors="error"),
+              h["dispatch"]["received"],HOLDOUT)
+    codes = ("file","same","setting","both")
+    project = book.sources[PROJECTION]
+    groups = project["groups"]["migration"]
+    share, = {groups[c]["n"] for c in codes}
+    require(share*4==n and groups["partial"]["n"]==groups["disjoint"]["n"]==0,
+            "all observed result sets overlap and nest")
+    book.add("new_quarter",share,"input-directions in each group",PROJECTION+"#groups.migration.*.n",
+             n,rule="common count in the four nonempty classes")
+    for key,label in (("fixed","new_group_fixed"),("signal","new_group_signal")):
+        part = groups["both"]
+        book.add(label,100*part["loss"][key]/part["units"],"percent mismatch",
+                 PROJECTION+"#groups.migration.both.loss."+key,fmt=0,
+                 rule="weighted losses divided by group units")
+    require(all(groups[g]["loss"]["signal"]==groups[g]["loss"]["fixed"] for g in codes[:-1]),
+            "gain comes from one group")
+    name = "policies."+Q+".same_files"
+    check = book.get(PROJECTION,name)
+    require(check["pairs"]==check["high_low"]==check["all_three"],"three common files")
+    book.bind(name,"orderings of the installed values",dict(new_pairs="pairs",new_same="all_three"),
+              check["pairs"],PROJECTION)
+    for action,label in ((Q,"new_chosen"),("likely","new_likely")):
+        path = "policies."+action+".evidence"
+        block = book.get(PROJECTION,path)
+        require(block["missing"]==0,"all prompt decisions usable")
+        book.add(label,100*block["local"]/(40*block["trials"]),"percent expected local mismatch",
+                 PROJECTION+"#"+path+".local",fmt=2,
+                 rule="percent of mismatches per trial with four inputs and ten requests")
+
+
 def composition(book):
     bind, add = book.bind, book.add
     n = book.get(S, "frame.n")
@@ -376,6 +489,6 @@ def composition(book):
 
 def facts():
     book = Ledger()
-    for fill in (population, explicit, evidence, screening, loss_sensitivity, execution, composition):
+    for fill in (population, explicit, evidence, screening, loss_sensitivity, execution, followup, transfer, composition):
         fill(book)
     return book.items

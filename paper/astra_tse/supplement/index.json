@@ -37,8 +37,11 @@
     "analysis/agreement.md": "7be941d5b0aa9b04c27fb56f6d0a5177ba12d5bd84c662fdbdcdc033d0b79a05",
     "analysis/agreement.py": "7cae2b42be244a926eb8a4cd9c6a7898c49fe9c00e1b2287e6a928de97cf3d80",
     "analysis/archive.py": "28219cac63ccdc730f7873a5ac29ea7553b53ac7fa72cc4192d411be8d24e473",
+    "analysis/behavior_value.md": "fdc5f8566e822e3daf3e3b14811a829beed7827193fa4e7494a687bd7fd86102",
+    "analysis/behavior_value.py": "513a27116f9db1079332bc32a8fdfd2fe31bcd55f06b8f173dcef71169cf36dd",
     "analysis/caller_design.md": "4be8501ddfcd23c899d0981cf8d46b8972962a7d459aad6d4f324194c61e3719",
     "analysis/callers.py": "6e68971be3fa5bf2a5eb59c310e8dea2184af1da83c93a753e1f1f775dd8a196",
+    "analysis/combined.py": "4943bd73251888736a092fdfc0a1a43ba53ae32943e7b549efc3754d09b465d7",
     "analysis/decoder.md": "bc02090b097196da94612ec02bb42daf8e5fa54b4dc956f573e5d2546c05fdc8",
     "analysis/decoders.py": "d76f4aef6e359912d4a33121d07a36b0a99061b8b3b6d5b806841f25f634efeb",
     "analysis/diagnostics.py": "28ac54e5d444213a209b46a5bf46769b91afe63222a7ce3df72f0582c2f74061",
@@ -53,33 +56,53 @@
     "analysis/menus.py": "d81a1ef6d02c46785ec727ba4a584989a578f9c902407f5891567cfdcff92aff",
     "analysis/paired.md": "7f2107f054e5810f18a3595db4740cb81575105fd6a6956c739f77a35ff54283",
     "analysis/pairs.py": "e4e2032148ac7d51c16d567a6b55235204623d52c73182640c718cc34a845019",
+    "analysis/predictions.md": "2c3294d209fcfe0c17d575a90dbd04abde2f8a983db9fb13029f316a831c799c",
     "analysis/produce.py": "4d7b35409192f8f3ec201486900df74096daf3d616849197d3c449fe771b8257",
+    "analysis/projection.py": "21d8e5f3bbc9ee1d73517909c1bc5d49149bb30a60585923713a8f76c3e210fb",
     "analysis/sampling.py": "eb10946f334da8ef6f3a55d0dfdfba1db35fd3fda44d59664dbee36dc7f51b96",
+    "analysis/selection.md": "931d91eebf2b4fa47f648f76abe338b02a3828651ba1662f678635d5b8c2134a",
+    "analysis/selection.py": "655a664f467a2b98c4ce61803e053b99304cef583a4638dce05d6c4d49e27a68",
     "analysis/source_design.md": "5a0268e6f4347a6c8c5bd582c04688afc694cf12c86eb85eac8ccd625dd1ebc8",
     "analysis/stakes.md": "7f797a55c5d10d1eddd7867bb9752c7ecc052d3ba3586011a1d5bf3139541d9e",
     "analysis/stakes.py": "8fd18a30d5e4b1ab97504c732ef042621440f811c9b78e68b069cb819b5868aa",
+    "analysis/two_replies.md": "5fb4c7229f054b98be09093f1603ef54c228b78a6b0aa0db6c9f3cdb729a8f5d",
     "checks/agreement.py": "1208fbc7e9ce75c7285be2ccfd237b152c261296f158c9a34c3a0f3ae3150689",
     "checks/behavior.py": "06d9be127ceb59a1ae1d6a62576a038eab4bf487541290d31ad4d0b7faa409e3",
     "checks/bootstrap.py": "d5339319e606f3ff8e27c3424c5bfbf94049d36b1d1f81be97e64440067da320",
+    "checks/combined.py": "771f8e25e73c863c40a89e12039c22a820869c1a43a36ebe8a4018d28fb86c27",
     "checks/crosstab.py": "d7fc4c2f5b85b0078458ce7cc92bb332d472f1493fa4b1120a2754c4cfa52b12",
     "checks/fallback.py": "276e8e87ba3323a32869446b2ee9e1e6bffbcb68fb4df1bdf32019108a2cb322",
     "checks/finite.py": "c1e52e7cee4e75dbda9806a9fd557467d2b4056d39fc515274986691f6915cee",
     "checks/formatting.py": "ed919eae6e9e73819fb9d2acdb775c9afe7947a544effa9d7bec9307659cb924",
     "checks/fresh.py": "d986d874aed5492b50ab53dac77296d22d5bbb764339cd68ac13bf3f8e7cae36",
-    "checks/headline.py": "ab5a10f2b2325b1348526192da7d8096adfba4f3e5305c9cf43fe4c67df30756",
+    "checks/headline.py": "1129d08960d64771280b4d0ec56ee0d64e38a1c605e058ea793273caccc006db",
     "checks/history.py": "2afa0366c6bc021f247c68c1a4cef2458dfe14ae19efc532b05c61ddaa9e6daf",
+    "checks/holdout.py": "ba35297e82c43467a31e21b3124aecf9490d810a9ddf0e591b7784f8e1536e20",
     "checks/menus.py": "3e56250632bea5e07d3d80d52ceffa190763a1e19bdbf2089c1be03894206a24",
+    "checks/projection.py": "ab0f5514bb2326c48be349f900263c3954f56bca5227f4ba905eac19512bb8f1",
     "checks/provenance.py": "62f7a4e0a6a65c2a4906fd5dfb240763e8d21b021f200a5174d55aafd0874918",
-    "checks/reconcile.py": "cde6cb106a100c3e91cfa3e9708978aaccf26537a147259f8335a6a6afe2bbbf",
+    "checks/reconcile.py": "4e907719e37208051a6a8235ca3a55d4010bd66146e0784daa09db2f1aa159b0",
     "checks/recount.py": "20b9d7244f72b4b0464020b4d4c11798091ae36889c7167dde6a072baa7bfe17",
+    "checks/selection.py": "4c711266844eb6b5470dbb1ac75590a662d5353d0737742bef655c8b1ac68136",
     "checks/source_audit.py": "18223d564a07c7749641501d1f7eec68f3b6f660326860bca6e4f87ad6f8455c",
     "checks/stakes.py": "e94219a9d8291630e332c1b26f5bd9c4ac7aabde3d0145ae71c3548da7ad5588",
+    "checks/test_behavior_value.py": "43f9143bf0b65e961fb3977801691c571f60285e2797d5965ec3650973cf34a3",
     "checks/verified_sources.json": "983a9ad1711041fbb6801fedfc42fd377723f895e6a8dc2e43e4d23cf55b4d73",
-    "distribution/QUICK.md": "05bd18e4fe4d007928c660de7eb0e6bd2abbc0ecd7ca68fd8a7ddab4311b0386",
+    "distribution/QUICK.md": "e0f4862565a6a4adcb682127b10c6335137644555a202f889174ec85bc756c5a",
     "distribution/SOURCES.md": "74db5c6d0c4adac0c7ba279b0d24f3d3bb1f6d005120e395d931e81c8583e500",
     "distribution/archives.csv": "7f27c4aae0539071db291e2e0f9e067a84f4c8e4db65e28a258401f8a94b220b",
+    "holdout/audit.py": "e67d969ae00eb4452608914a65321e009ddefa3c866ad9545a0e14ff581b9093",
+    "holdout/calibration.json": "a44e0c07a8ef2af65906931e1cace2dc49538217b1100eed7aa7c226e1dfd81b",
+    "holdout/calls.jsonl.gz": "1ae60985f7a7471633dcdaaebb59ba10c439ec2db399252137d35fc5f08a5921",
+    "holdout/collect.py": "d80944076deadc16e5896d33e47139b34de4c227b632969cf6160b2be8c33195",
+    "holdout/decision.py": "c410599067f9728ceb6b53543950f31fa067ea9e738e343fcbc0d3c500314659",
+    "holdout/design.json": "edabf4733f56218db4cf68987f3ab6c07de0aa5acb6b2f9b28712aa00e7a9608",
+    "holdout/one_call.py": "e36bd7ace88dc41cfc751be5db197932632698e101b4e6de56000bf2c84de6e9",
+    "holdout/plan.py": "5e28c71eedc8c0d97529bdeaece2a0a090e0a4c737afb2015edc5b44adfc2062",
+    "holdout/protocol.md": "c63a9b6b5232934b7b7d3b9affdcb0451c42060b5032875fe07f699da9546ac5",
+    "holdout/score.py": "5fa100ca5fb9c7f761ef55dc23557b25cc2aae4a845026a4b9ea1cb6c38adfe4",
     "reference/MODELS.md": "cda157ec829c7febff2c3ac9e3740769a8aa2c7ddb1ef3e947c5912eb533afb6",
-    "reference/READINGS.md": "2f481fa3a1728160ca0d165b24eb2cae335510df2b45e1b3e557ddf4459ac711",
+    "reference/READINGS.md": "ab5e9e581cbe44330042a3236561cdfb02d7b1378977366d0510b36688eb32e3",
     "reference/checkpoints.json": "60bd0d9909f8a079e5ea9af455dcecf09be857e22901ade6b9fba40e6ffb71c2",
     "reference/releases.json": "f3c1d95e7099b68353b72138dbbbeec0baf33716054e7181918f749f409330de",
     "reference/score-before-release.txt": "4694eb745b3eef4e666514c83cb3d9b9cecb06d18d27dec3b7a7c980dd3d5e4c",
@@ -90,7 +113,10 @@
     "replay/protocol.md": "c0be8226eacc3cd4301003e5853a3b4e8450e57f1cad0666407dc6b3260730e8",
     "results/agreement.csv": "f01e7e52b3896fc751649a585d16ed81d654dce342f514bc5ea66aa43c317324",
     "results/agreement.json": "e6e07fdf89eebb31c8d3a30d52e7aa10be99b6af36dcd4f1df5a095f937f08c4",
+    "results/behavior_value.csv": "d66fc2a8340493ad4521294d40bf668d79d58c37c943638eb46a7d6293d80664",
     "results/callers.csv": "bb4ae42919915bd28bbd5c85a9dd909e0ffef5b2a39b8c96cc50ca3359a4f051",
+    "results/combined.csv": "aeaa2f4f991b4ac7d832848f6db5a051fe04da2bd1471d178bce0c05ebcdd36b",
+    "results/combined.json": "e93a063025786ccbe8f778125d525ddd3090155a03c685d6cb2d4f78492ef8d3",
     "results/fallback.csv": "a726251c1d400763cd2dd784873902e38482a0f2564c1d640f085b8be0868d5a",
     "results/fallback.json": "24202f0deab9130377ae15057cdc7a8e4dc030f5f2d31f881398ae4dc753e094",
     "results/finite.json": "f7070f629b1a60282d92d6dafd6c507a7e80731de055a7a5bc43ab8cc1d6dfe8",
@@ -98,6 +124,10 @@
     "results/formatting.json": "69ca31441e0f607533d882f9736c97bc7ccafa1a7159f2413e0c80b9cd3074dc",
     "results/fresh.csv": "398bb7f464312496cf988c3f9d1c1eca94c919997d1a00aae947d1e62aa71993",
     "results/fresh.json": "68609c4098498d12ab2f3e8f500d8fdcca6b1de7817a2ffec91f4f9e05097c7d",
+    "results/holdout.csv": "e29931d176c11c83acfa4fcee89fc34b194b1554aedcee82876497f48bfde818",
+    "results/holdout.json": "32294d7b41d0b199429ffc249dee5546ab226a40e9cfd8917057d0df5502dff4",
+    "results/holdout_calls.csv": "a5f816bcd6b9cbb9b9d96d340b3de39ddcfd56dcca531fa48f61829cbb0fdcc2",
+    "results/holdout_checks.csv": "313bd390d0d66f17e31959f5e928491150d7b0b123d61682368199a67653ec35",
     "results/installations.csv": "9ec74ea492ebec68e594fca58a3e93f0034dd3c15bd9c1fa696dad1854692358",
     "results/local.csv": "e0c379514450d172088ce6e3b7f262ef9a6a7681ff03bfe5af677b4e1204de4b",
     "results/matched.csv": "e9a9611ac4c93c1284dd6bef15c8bd83f84d335e2012ee4403cd15c4fa78b1ea",
@@ -106,36 +136,88 @@
     "results/menus.json": "06078d19806262e7e476c8a189a62c4ca98dbdb220db887872da7c015d005f67",
     "results/package_directions.csv": "970f438a45ad39e4bdaa6dd75d4bf2a646eae78a854a41c859d90f0649943379",
     "results/pairs.csv": "0735d7fd8aa383570567c04044b40165eb6dc0f25a61ebb12d584caaad30e422",
+    "results/projection.csv": "90b61b87fab5c3430bac6ce3af4f5b69f613a33067f2a9fd445065af7b77953e",
+    "results/projection.json": "10de54886ac116cddce8096c54f6a5544bcf3976e58d4cc29af288b710a559e7",
     "results/projects.csv": "ac454fd0490ee8faa4bb867959f4d067a541428f3fe7c0db4a95c52ad2d4f20f",
     "results/resampling.json": "5f93ce210fddd432a1dc2b47b96c5b5410afb159cc974d179fa64648211c7626",
     "results/selected.csv": "43ea0079f972e2fd8010f69de3ea637ae2903fd33469e49798b746e9f6eee130",
+    "results/selection.csv": "f311111b702104434e6a3510852a2a9f3f5b179078248b48c7b3bc083c8700d1",
+    "results/selection.json": "ad3719a615adb4172493206e4257e16cd19a31fff119ec95090022a754b053f4",
     "results/stakes.json": "886581a55a7b9e31adec1c56eacddeb70d01f2bd1b220b67ab791df47af42eca",
     "results/subsets.json": "ca1e843016cfe3b8ebb9f9ce4891a81b0ab236def170c00ac4f924b54894bdf5",
     "results/suites.csv": "55985d1e09bf552ae09cb63e21f432a3f43d02b726dd2f9d2fdd8bb21fb6f9cb",
     "results/summary.json": "5c5043b22a98fbc8878cedf6974888a2b17a7110dfe10036f80b8d586a4d6d8d",
+    "results/support.csv": "4e92a5d3ad114957aac904e762bc4871cf83b43080e1a25dbd8814f49dfbf950",
     "review/recount.json": "eb6c1abf55b795cbdceced8435a12f622210fd779367b222efed69856316cbe9",
     "review/resampling.json": "90cd0a4c3074b322085bdff1fdf70acd45dc37e7c0a8fdccd23753658902aa1f"
   },
-  "markdown_sha256": "345701e1417635a7ea9d9b14d36f95b857a61fbdbd0925d5e4143f87b742c3c3",
+  "markdown_sha256": "a238d25aa5926145befa13aefad5ca7cb5513a67213349165fdce60ca8101d16",
   "pages": {
+    "caller-selection": {
+      "label": "S51",
+      "record_sha256": "45a738cfa49e8e11568ff03d628225f284211442f042505392d8da2b7b6c79dc",
+      "section": "Source and behavior",
+      "sources": [
+        "analysis/selection.md",
+        "analysis/selection.py",
+        "results/selection.csv",
+        "results/selection.json",
+        "checks/selection.py",
+        "results/suites.csv"
+      ],
+      "tables": [
+        {
+          "columns": [
+            "Panel",
+            "Sites",
+            "Qwen3 A/B",
+            "Qwen3 lit.",
+            "Min. A/B",
+            "Min. lit."
+          ],
+          "rows": 4,
+          "title": "All four orders correct, by caller status"
+        },
+        {
+          "columns": [
+            "Policy",
+            "Inputs",
+            "Suites",
+            "With order, inputs",
+            "With order, suites"
+          ],
+          "rows": 6,
+          "title": "Would both responses to a switch request pass the release test?"
+        }
+      ],
+      "title": "What changes when a caller is available?"
+    },
     "contents": {
       "label": "S1",
-      "record_sha256": "c36c6f83c95a0a4ff0e4378b0516d21256f81dc590c245c2d937e9b00a71deec",
-      "section": "Contents  /  1 of 2",
+      "record_sha256": "6cb5681a207c7db83fe8c54b2e2f2aa163e3f1420c200c1a2b5b35ab64243f40",
+      "section": "Contents  /  1 of 3",
       "sources": [],
       "tables": [],
       "title": "Can a Model Infer a Requested Default? Paired Tests on 60 Python Packages"
     },
-    "contents-more": {
-      "label": "S2",
-      "record_sha256": "8f502167843e00ea0e2b24c8f45599a0ad291460a5d8781743873da044d05b88",
-      "section": "Contents  /  2 of 2",
+    "contents-last": {
+      "label": "S3",
+      "record_sha256": "8452291b1b20feb3a07288518bab14bba6b54f2714b477cd0ff1846d3400c81e",
+      "section": "Contents  /  3 of 3",
       "sources": [],
       "tables": [],
-      "title": "Analysis, callers and reproduction"
+      "title": "Source files, callers and reproduction"
+    },
+    "contents-more": {
+      "label": "S2",
+      "record_sha256": "86ad7155e2119c5f9f31d9b9254d37d307c368cee26c0aae40e86e518959f1b9",
+      "section": "Contents  /  2 of 3",
+      "sources": [],
+      "tables": [],
+      "title": "Decision rules and sensitivity"
     },
     "contrast": {
-      "label": "S26",
+      "label": "S29",
       "record_sha256": "f074272d2f7e51c89ff0a640146b66c53e7d823a7b6e6f1d930871b0ae457f90",
       "section": "Decision analysis",
       "sources": [
@@ -165,7 +247,7 @@
       "title": "If the tool also checks the opposite request"
     },
     "contrasts": {
-      "label": "S35",
+      "label": "S38",
       "record_sha256": "5d9f13d70ac6511459d54fdf64b8ecf785d9aa74722c29c16b01afc235acd2c1",
       "section": "Statistical sensitivity",
       "sources": [
@@ -192,7 +274,7 @@
       "title": "Exact gaps between orders and inferences"
     },
     "coverage": {
-      "label": "S40",
+      "label": "S44",
       "record_sha256": "56a4cf97e5734c091e37146904d0374ffc0ac59a6c9c1f13ff893754e50ad09e",
       "section": "Source and behavior",
       "sources": [
@@ -230,7 +312,7 @@
       "title": "Where a caller comparison is possible"
     },
     "cutoffs": {
-      "label": "S36",
+      "label": "S39",
       "record_sha256": "663cdbc4eae95bb5b568c80297cadfa17072963f63dd9378ef789a82faadc4cf",
       "section": "Statistical sensitivity",
       "sources": [
@@ -257,8 +339,50 @@
       ],
       "title": "Exact limits and a discrete cutoff"
     },
+    "deck-weights": {
+      "label": "S41",
+      "record_sha256": "5f9b392ef2ac419ce308101744701d0ce4211d79c25e2ac39baf0767761f8df0",
+      "section": "Statistical sensitivity",
+      "sources": [
+        "analysis/selection.md",
+        "analysis/selection.py",
+        "results/selection.csv",
+        "results/selection.json",
+        "checks/selection.py"
+      ],
+      "tables": [
+        {
+          "columns": [
+            "Interface",
+            "Unit",
+            "Exp.",
+            "Inf.",
+            "Repeat",
+            "One",
+            "Two",
+            "Gap"
+          ],
+          "rows": 8,
+          "title": "Means by unit of weighting"
+        },
+        {
+          "columns": [
+            "Removed",
+            "Sites",
+            "Exp.",
+            "Inf.",
+            "Repeat",
+            "One",
+            "Two"
+          ],
+          "rows": 5,
+          "title": "Example deletions, Qwen3 letters"
+        }
+      ],
+      "title": "Does the repetition of card strings matter?"
+    },
     "displays": {
-      "label": "S21",
+      "label": "S22",
       "record_sha256": "e48fbeba46c2429f21caee887573880954c6c8bc380c8b011663cde7c6cd62d4",
       "section": "Matched decisions",
       "sources": [
@@ -284,7 +408,7 @@
       "title": "How often does the label swap matter?"
     },
     "earlier": {
-      "label": "S48",
+      "label": "S63",
       "record_sha256": "4d864eec19ab6353cfdeb2cb82bb9ec8922645a8339ef0f036ce309f6e89b700",
       "section": "Earlier studies",
       "sources": [
@@ -318,7 +442,7 @@
       "title": "Which results informed development?"
     },
     "example": {
-      "label": "S11",
+      "label": "S12",
       "record_sha256": "5e78413dd729e11b85de08f28ac43e14c8a0f6d482a8875a3556103891741cac",
       "section": "Design and records",
       "sources": [
@@ -347,7 +471,7 @@
       "title": "One prompt and all ten replies"
     },
     "fallback": {
-      "label": "S17",
+      "label": "S18",
       "record_sha256": "f4134fa54018284f0cdd9a65ceef9e77730ed5771ec379e897d53af7a97286e5",
       "section": "Responses and scoring",
       "sources": [
@@ -376,7 +500,7 @@
       "title": "If the tool leaves the file alone"
     },
     "fees": {
-      "label": "S27",
+      "label": "S30",
       "record_sha256": "b57846ca9ca19ab3040f49cb49d25d57b30f5ff67e77bf6c037f155feffbd395",
       "section": "Decision analysis",
       "sources": [
@@ -412,7 +536,7 @@
       "title": "Would it help to ask on a disagreement?"
     },
     "frame": {
-      "label": "S5",
+      "label": "S6",
       "record_sha256": "f5dc99655f50557aede378460beafd51689269fdaa4d22cb7b8c97e65352b96d",
       "section": "Design and records",
       "sources": [
@@ -439,7 +563,7 @@
       "title": "How 240 packages became 60 sites"
     },
     "history": {
-      "label": "S4",
+      "label": "S5",
       "record_sha256": "4a54b599449f57b1f61a8cd1373f4177feb4dba3e4f1d5ad1f050df325329ef8",
       "section": "Design and records",
       "sources": [
@@ -465,7 +589,7 @@
       "title": "What the local history can establish"
     },
     "interfaces": {
-      "label": "S18",
+      "label": "S19",
       "record_sha256": "cfc5b3a1ea1cca63b89d8fc126b4d9c3801e04b45fa8cc69edf8cfda316e5fe0",
       "section": "Responses and scoring",
       "sources": [
@@ -505,7 +629,7 @@
       "title": "Where the two interfaces disagree"
     },
     "interruption": {
-      "label": "S12",
+      "label": "S13",
       "record_sha256": "19036555259f1e91ef84074a634e092f4e7fbc1e71d3119627e7822d70fe2b8e",
       "section": "Responses and scoring",
       "sources": [
@@ -546,7 +670,7 @@
       "title": "What is missing after the stop?"
     },
     "joins": {
-      "label": "S44",
+      "label": "S48",
       "record_sha256": "ebe521e582248acfcd0b07fe3fbb3b15ae908545818672ba991208dc3acd7136",
       "section": "Source and behavior",
       "sources": [
@@ -589,7 +713,7 @@
       "title": "When passing and following diverge"
     },
     "law": {
-      "label": "S34",
+      "label": "S37",
       "record_sha256": "439340e7aac2813c55c9c43e73af00dda47519de72de2f202054741962efc026",
       "section": "Statistical sensitivity",
       "sources": [
@@ -615,7 +739,7 @@
       "title": "What changes in a resample?"
     },
     "linked-sites": {
-      "label": "S45",
+      "label": "S49",
       "record_sha256": "29b2a421f411add50cbd87d1ac2969f2308893c8fa4da2a4585ac7ee65190b60",
       "section": "Source and behavior",
       "sources": [
@@ -642,7 +766,7 @@
       "title": "Which file would each reply select?"
     },
     "mappings": {
-      "label": "S23",
+      "label": "S24",
       "record_sha256": "5dcf334ed6bc174b092b115271953cffedf1f407b92f075c4e0ab9fec8c35cf8",
       "section": "Matched decisions",
       "sources": [
@@ -670,7 +794,7 @@
       "title": "How much can a lookup recover?"
     },
     "match": {
-      "label": "S19",
+      "label": "S20",
       "record_sha256": "4e12defd39b5b7488cd2d5300d51d88b12275e413be1f3a69cea45cbb93fe0f0",
       "section": "Matched decisions",
       "sources": [
@@ -711,8 +835,303 @@
       ],
       "title": "Fix the desired physical edit"
     },
+    "migration-ask": {
+      "label": "S59",
+      "record_sha256": "56df74c4463b706a69f0bbf617a32479b216710dd54ee25a31acea80bf49a017",
+      "section": "New migration inputs",
+      "sources": [
+        "holdout/score.py",
+        "holdout/audit.py",
+        "results/holdout.csv",
+        "results/holdout.json",
+        "checks/holdout.py",
+        "holdout/decision.py"
+      ],
+      "tables": [
+        {
+          "columns": [
+            "Test",
+            "Policy",
+            "Ask %",
+            "Error %",
+            "Total per 100"
+          ],
+          "rows": 10,
+          "title": "What the client would pay"
+        }
+      ],
+      "title": "When does a perfect answer change the file?"
+    },
+    "migration-assigned": {
+      "label": "S61",
+      "record_sha256": "7b101e3c9f76b3d826a24c29dd20be9eef6a60faf8cecdc0e84c92e908e9ac02",
+      "section": "New migration inputs",
+      "sources": [
+        "analysis/predictions.md",
+        "analysis/projection.py",
+        "checks/projection.py",
+        "results/projection.json",
+        "results/projection.csv",
+        "results/installations.csv",
+        "results/holdout_calls.csv"
+      ],
+      "tables": [
+        {
+          "columns": [
+            "Interface",
+            "Order",
+            "Loss %",
+            "Deck",
+            "Loss %",
+            "Mask",
+            "Loss %"
+          ],
+          "rows": 4,
+          "title": "Missing files and binding errors"
+        },
+        {
+          "columns": [
+            "Package",
+            "Base",
+            "Q L",
+            "Q M",
+            "Likely L",
+            "Likely M",
+            "Cal. L",
+            "Cal. M"
+          ],
+          "rows": 7,
+          "title": "Four visible deck replies per site and four inputs per decision"
+        }
+      ],
+      "title": "Which choices work on the assigned release?"
+    },
+    "migration-controls": {
+      "label": "S57",
+      "record_sha256": "7297cc862f466920034de4904d3e1e298a15409fe731aa07d10f35c60728a4c9",
+      "section": "New migration inputs",
+      "sources": [
+        "holdout/score.py",
+        "holdout/audit.py",
+        "results/holdout.csv",
+        "results/holdout.json",
+        "checks/holdout.py"
+      ],
+      "tables": [
+        {
+          "columns": [
+            "Policy",
+            "Cross loss",
+            "Cross %",
+            "Local loss",
+            "Local %"
+          ],
+          "rows": 15,
+          "title": "Mismatches over the full design"
+        }
+      ],
+      "title": "Policies and negative controls"
+    },
+    "migration-decisions": {
+      "label": "S53",
+      "record_sha256": "90c32949833c3bbe23cf11a6e58acc73954ce8a4df4a8a42fad698e87c8c9878",
+      "section": "New migration inputs",
+      "sources": [
+        "holdout/protocol.md",
+        "holdout/decision.py",
+        "holdout/design.json",
+        "holdout/calibration.json",
+        "holdout/plan.py"
+      ],
+      "tables": [
+        {
+          "columns": [
+            "Project",
+            "Base",
+            "Probe",
+            "Diff.",
+            "Z old",
+            "Z new",
+            "Fixed",
+            "Old",
+            "New"
+          ],
+          "rows": 14,
+          "title": "Reference is always the opposite release"
+        }
+      ],
+      "title": "Decisions fixed before the new calls"
+    },
+    "migration-evidence": {
+      "label": "S55",
+      "record_sha256": "f318d2af833a85b53008b9871d6a7e61409178e027550220361d0123e5b54eec",
+      "section": "New migration inputs",
+      "sources": [
+        "holdout/score.py",
+        "holdout/audit.py",
+        "results/holdout.csv",
+        "results/holdout.json",
+        "checks/holdout.py"
+      ],
+      "tables": [
+        {
+          "columns": [
+            "Package",
+            "Ref.",
+            "None",
+            "One",
+            "Both",
+            "Fixed",
+            "Signal",
+            "Gain",
+            "Local"
+          ],
+          "rows": 14,
+          "title": "New inputs by reference release"
+        }
+      ],
+      "title": "Where does the record help?"
+    },
+    "migration-inputs": {
+      "label": "S54",
+      "record_sha256": "4e941ef96a6c0df32faa2ed52fe6adff1b2637346ed874ca6bdf8c60d6ef0836",
+      "section": "New migration inputs",
+      "sources": [
+        "holdout/one_call.py",
+        "holdout/collect.py",
+        "holdout/calls.jsonl.gz",
+        "results/holdout_calls.csv",
+        "results/holdout_checks.csv"
+      ],
+      "tables": [
+        {
+          "columns": [
+            "Package",
+            "Observation",
+            "Inputs"
+          ],
+          "rows": 7,
+          "title": "Within each row, probes run from 0 through 3"
+        }
+      ],
+      "title": "Four new inputs per package"
+    },
+    "migration-overlap": {
+      "label": "S56",
+      "record_sha256": "2453a8c9c992c395e973772956eafeae046fccbd731302445c07c161171ca262",
+      "section": "New migration inputs",
+      "sources": [
+        "analysis/predictions.md",
+        "analysis/projection.py",
+        "checks/projection.py",
+        "results/projection.json",
+        "results/projection.csv",
+        "results/support.csv",
+        "results/holdout_calls.csv"
+      ],
+      "tables": [
+        {
+          "columns": [
+            "Reference / files",
+            "N",
+            "Pkgs",
+            "Local",
+            "Fixed",
+            "Signal",
+            "Wrong",
+            "Known"
+          ],
+          "rows": 6,
+          "title": "Same or different results under the two reference settings / two files"
+        }
+      ],
+      "title": "When must the file change with the setting?"
+    },
+    "migration-plan": {
+      "label": "S52",
+      "record_sha256": "58ab1cee3b3c126262b63ba0bf8068c2b54335538b3f16da0c47198b25a90248",
+      "section": "New migration inputs",
+      "sources": [
+        "holdout/protocol.md",
+        "holdout/decision.py",
+        "holdout/design.json",
+        "holdout/calibration.json",
+        "holdout/plan.py"
+      ],
+      "tables": [
+        {
+          "columns": [
+            "Stage",
+            "Available",
+            "Withheld"
+          ],
+          "rows": 3,
+          "title": "Three pieces of information, available in this order"
+        }
+      ],
+      "title": "What is the maintainer trying to preserve?"
+    },
+    "migration-projection": {
+      "label": "S60",
+      "record_sha256": "4b1c5d978a49dc8e8a0b621b2a9145d8592e55fb39dd6f7f755e8cdaf1ba1069",
+      "section": "New migration inputs",
+      "sources": [
+        "analysis/predictions.md",
+        "analysis/projection.py",
+        "checks/projection.py",
+        "results/projection.json",
+        "results/projection.csv",
+        "results/pairs.csv"
+      ],
+      "tables": [
+        {
+          "columns": [
+            "Rule",
+            "Ord. L",
+            "Ord. M",
+            "Deck L",
+            "Deck M",
+            "Mask L",
+            "Mask M"
+          ],
+          "rows": 9,
+          "title": "Failing to deliver the requested behavior, in percent"
+        }
+      ],
+      "title": "What would the selected files do?"
+    },
+    "migration-value": {
+      "label": "S58",
+      "record_sha256": "1d6f43daf53dfa9b9047de8988ab0f10bac31e9d100bd3bc15ad649efab2dc22",
+      "section": "New migration inputs",
+      "sources": [
+        "analysis/behavior_value.md",
+        "analysis/behavior_value.py",
+        "results/behavior_value.csv",
+        "results/holdout.csv",
+        "checks/test_behavior_value.py"
+      ],
+      "tables": [
+        {
+          "columns": [
+            "Package",
+            "Ref.",
+            "m",
+            "v",
+            "r above",
+            "Fitted",
+            "Fixed +",
+            "Signal +",
+            "Actual"
+          ],
+          "rows": 14,
+          "title": "Test-fitted advantage and the cost of calibration"
+        }
+      ],
+      "title": "When is knowing the producer useful?"
+    },
     "models": {
-      "label": "S10",
+      "label": "S11",
       "record_sha256": "bef369c23f2ef8a088835d6e4f2f808224b4a84ee2cdcd4f40b4e4928efec416",
       "section": "Design and records",
       "sources": [
@@ -747,7 +1166,7 @@
       "title": "Model files, settings and token counts"
     },
     "new-model": {
-      "label": "S52",
+      "label": "S67",
       "record_sha256": "3d78c005e9fc2cd0131553fc7ac94b5e2cfc368f44cdd96a34d51ea15ee19a77",
       "section": "Reproduction",
       "sources": [
@@ -770,7 +1189,7 @@
       "title": "How to score another model separately"
     },
     "notes": {
-      "label": "S9",
+      "label": "S10",
       "record_sha256": "47ed64a7e8117e67eb2afad5d30aa80ece96a86e133806dc7acd9db4ff58218e",
       "section": "Design and records",
       "sources": [
@@ -795,7 +1214,7 @@
       "title": "Which changes do maintainers describe?"
     },
     "optimistic": {
-      "label": "S16",
+      "label": "S17",
       "record_sha256": "c268a4bded58c6f9f1f80fe388afa52487af4be88f9dce7d74550823411753c3",
       "section": "Responses and scoring",
       "sources": [
@@ -822,7 +1241,7 @@
       "title": "Could correcting every rejection suffice?"
     },
     "other-base": {
-      "label": "S42",
+      "label": "S46",
       "record_sha256": "a91d796587c63ee0451d39ec0e40edb366cd0428a82b899839b4e75986f6dee5",
       "section": "Source and behavior",
       "sources": [
@@ -848,7 +1267,7 @@
       "title": "What the caller actually returned"
     },
     "parsing": {
-      "label": "S15",
+      "label": "S16",
       "record_sha256": "90b9f6a1f2abb540b8d7a10b21436edfc400d30589837cb5df7b077b3d4a0189",
       "section": "Responses and scoring",
       "sources": [
@@ -880,8 +1299,8 @@
       "title": "Which literal responses count?"
     },
     "paths": {
-      "label": "S50",
-      "record_sha256": "41a1ace68b6bf4ec078e5bdf39d8985c9a1b5509b85fcea1406356f91d04b4cd",
+      "label": "S65",
+      "record_sha256": "972c222f2cc6a7f4fd3add83dc98089025fa76deac1d23b5c3b6f75cbc04a1f9",
       "section": "Reproduction",
       "sources": [
         "results/installations.csv",
@@ -889,7 +1308,9 @@
         "results/matched.csv",
         "results/projects.csv",
         "checks/recount.py",
-        "analysis/archive.py"
+        "analysis/archive.py",
+        "results/holdout.csv",
+        "results/behavior_value.csv"
       ],
       "tables": [
         {
@@ -898,14 +1319,14 @@
             "Rows",
             "Unit"
           ],
-          "rows": 10,
+          "rows": 12,
           "title": "How to read the results directory"
         }
       ],
       "title": "Follow one observation through the files"
     },
     "patterns": {
-      "label": "S14",
+      "label": "S15",
       "record_sha256": "543e6c7b7129e6a22258e5d6bd1d7e8b4f35a35975653dd2bc9d7ed81c7a083c",
       "section": "Responses and scoring",
       "sources": [
@@ -948,7 +1369,7 @@
       "title": "Two answers under the same menu"
     },
     "precedent": {
-      "label": "S47",
+      "label": "S62",
       "record_sha256": "a3005c8b74d1bada2b900c9a394c47d4819e63317050dc5abd0158253954b46a",
       "section": "Earlier studies",
       "sources": [
@@ -982,7 +1403,7 @@
       "title": "How much does a stopping rule explain?"
     },
     "priors": {
-      "label": "S28",
+      "label": "S31",
       "record_sha256": "907746fbea1eeb84ca6da09e3a1ad978e03bc5b7d19a86aa7c827bf1ef386938",
       "section": "Decision analysis",
       "sources": [
@@ -1018,7 +1439,7 @@
       "title": "What changes with a different prior?"
     },
     "probes": {
-      "label": "S39",
+      "label": "S43",
       "record_sha256": "32863f0a487977008698d21421dcc21c0787bb880ded0e5a4538b898fa705f8b",
       "section": "Source and behavior",
       "sources": [
@@ -1043,8 +1464,8 @@
       "title": "Twelve callers and their observations"
     },
     "rebuild": {
-      "label": "S49",
-      "record_sha256": "f891d7257c3e7c9e79be0ede4f3a629684a4f9d3fba653c4fef2832026ae80cf",
+      "label": "S64",
+      "record_sha256": "cf0247cd80327d8c0b99fc761753078f378c60009bebe9ba450c06b0e2bd5ce9",
       "section": "Reproduction",
       "sources": [
         "distribution/QUICK.md",
@@ -1058,7 +1479,7 @@
       "title": "How to check the central comparison"
     },
     "replication": {
-      "label": "S46",
+      "label": "S50",
       "record_sha256": "c0f8697d6d7074c45ce560140f4fd3924749e28baa23d7b98a8b619b91188ddd",
       "section": "Source and behavior",
       "sources": [
@@ -1087,7 +1508,7 @@
       "title": "Does the result depend on process reuse?"
     },
     "risks": {
-      "label": "S29",
+      "label": "S32",
       "record_sha256": "b7201c451a046539575ef69126e5ca081a8f65e411de6941cbb28dff255e5bbc",
       "section": "Decision analysis",
       "sources": [
@@ -1126,7 +1547,7 @@
       "title": "When the best decision changes"
     },
     "same-base": {
-      "label": "S41",
+      "label": "S45",
       "record_sha256": "5bfc39a9fbb8bb626a874765618a2a8d382bd8c0cbc1b994eb2c8fbdb71be3f2",
       "section": "Source and behavior",
       "sources": [
@@ -1155,7 +1576,7 @@
       "title": "Does the edit matter on its own base?"
     },
     "screen": {
-      "label": "S25",
+      "label": "S28",
       "record_sha256": "ff9a0034efa55b472b69253195f2421dae6a8ab21dea7ce403f60208366d283e",
       "section": "Decision analysis",
       "sources": [
@@ -1185,7 +1606,7 @@
       "title": "If the tool requires agreement across labels"
     },
     "shapes": {
-      "label": "S20",
+      "label": "S21",
       "record_sha256": "86a771e6dbf3850eb4031e2e3cb6d03577a329431f97a84a1e4a2dd33b5180c3",
       "section": "Matched decisions",
       "sources": [
@@ -1227,8 +1648,48 @@
       ],
       "title": "Distinguishing a value from its name"
     },
+    "shared-rules": {
+      "label": "S27",
+      "record_sha256": "251e0729b10937463fa4919d0df0ddcd71c0a7a9539469c90416f3c0b2699283",
+      "section": "Matched decisions",
+      "sources": [
+        "analysis/two_replies.md",
+        "analysis/combined.py",
+        "results/combined.csv",
+        "results/combined.json",
+        "checks/combined.py"
+      ],
+      "tables": [
+        {
+          "columns": [
+            "Replies",
+            "Votes",
+            "Order D",
+            "Order O",
+            "High (D)",
+            "Low (O)"
+          ],
+          "rows": 4,
+          "title": "The first presentation calls the display A, the second B"
+        },
+        {
+          "columns": [
+            "Rule",
+            "Votes only",
+            "Exp. hits",
+            "Exp. sites",
+            "Inf. hits",
+            "Inf. sites",
+            "Mean %"
+          ],
+          "rows": 16,
+          "title": "All common rules, outputs in the order AA, AB, BA, BB"
+        }
+      ],
+      "title": "A rule shared by all installations"
+    },
     "shortcuts": {
-      "label": "S24",
+      "label": "S25",
       "record_sha256": "c0420e688f62b5fccac3b0adb96f7d2810810660446c4eb584f7be3a4af2129f",
       "section": "Matched decisions",
       "sources": [
@@ -1257,8 +1718,8 @@
       "title": "Length, card order and private randomness"
     },
     "simulation": {
-      "label": "S37",
-      "record_sha256": "b08ac718bb8ee1f01720c6bab273417688f631ac70991d9d9ed27fb3402d9053",
+      "label": "S40",
+      "record_sha256": "33a824239c2225a6aeaa6faef412997c86be2d057b102ede251264be31e32f24",
       "section": "Statistical sensitivity",
       "sources": [
         "analysis/sampling.py",
@@ -1283,7 +1744,7 @@
       "title": "Simulated ranges and single deletions"
     },
     "sites1": {
-      "label": "S6",
+      "label": "S7",
       "record_sha256": "4a0ddbc5c7f5386f2136c5349c02e375591ecce4c20b58e40a29e50698893141",
       "section": "Design and records",
       "sources": [
@@ -1311,7 +1772,7 @@
       "title": "Selected sites from R001 to R020"
     },
     "sites2": {
-      "label": "S7",
+      "label": "S8",
       "record_sha256": "9bf3140125c4961d086986b420d10e023999e5002740be3ccf12472e04d99c30",
       "section": "Design and records",
       "sources": [
@@ -1339,7 +1800,7 @@
       "title": "Selected sites from R021 to R040"
     },
     "sites3": {
-      "label": "S8",
+      "label": "S9",
       "record_sha256": "8502bbf98e3b30db495768db7111639212dfc80fbf226ce75220e4500fb5a281",
       "section": "Design and records",
       "sources": [
@@ -1367,7 +1828,7 @@
       "title": "Selected sites from R041 to R060"
     },
     "source-files": {
-      "label": "S38",
+      "label": "S42",
       "record_sha256": "16a10cd55d2ec7415290edd6f05b073a70a609b2ea3acc8b06b1e7e4b58475c1",
       "section": "Source and behavior",
       "sources": [
@@ -1409,8 +1870,8 @@
       "title": "What the tool can verify from source"
     },
     "sources": {
-      "label": "S51",
-      "record_sha256": "be526cb96d2125a45d47ca89032cf8e8fb55140933e4595b4afe6d8a24c4bfe5",
+      "label": "S66",
+      "record_sha256": "07b0a1875ccd0cf7923319eaa5c0e206e41ae33609f206be8940a3bbb95b121d",
       "section": "Reproduction",
       "sources": [
         "distribution/archives.csv",
@@ -1423,7 +1884,7 @@
       "title": "Two levels of source verification"
     },
     "subsets": {
-      "label": "S33",
+      "label": "S36",
       "record_sha256": "93c503c3da65f55fb096d2e9d11bb863024590fdd24ea3c1cf420192da76ba45",
       "section": "Statistical sensitivity",
       "sources": [
@@ -1453,7 +1914,7 @@
       "title": "How much do panel restrictions matter?"
     },
     "suites": {
-      "label": "S43",
+      "label": "S47",
       "record_sha256": "f1f8aea47373f433bc7b7e88aa1bac061099c0baff09d971873ae25c5d9c7f3c",
       "section": "Source and behavior",
       "sources": [
@@ -1492,7 +1953,7 @@
       "title": "What would the test accept?"
     },
     "timeline": {
-      "label": "S3",
+      "label": "S4",
       "record_sha256": "18b7bfa3357d5969b5b5dc5ea67063a23275c78ea5115894f258f8ef97ba8363",
       "section": "Design and records",
       "sources": [
@@ -1521,7 +1982,7 @@
       "title": "When the design changed"
     },
     "totals": {
-      "label": "S13",
+      "label": "S14",
       "record_sha256": "f19ba60d30055de07ab6f6b070f0872f1d836207dfc02cbe8de179315898e4bb",
       "section": "Responses and scoring",
       "sources": [
@@ -1564,8 +2025,36 @@
       ],
       "title": "All completed series under both readings"
     },
+    "two-answers": {
+      "label": "S26",
+      "record_sha256": "2c262c4452259a6be31164c72a6a7f68372228661d58172f84dcd6b4b251de98",
+      "section": "Matched decisions",
+      "sources": [
+        "analysis/two_replies.md",
+        "analysis/combined.py",
+        "results/combined.csv",
+        "results/combined.json",
+        "checks/combined.py"
+      ],
+      "tables": [
+        {
+          "columns": [
+            "Interface",
+            "Task",
+            "Text",
+            "Parsed",
+            "Votes",
+            "Hits",
+            "Mean %"
+          ],
+          "rows": 8,
+          "title": "How many sites permit two optimal outputs?"
+        }
+      ],
+      "title": "One decision from two labelings"
+    },
     "type-targets": {
-      "label": "S32",
+      "label": "S35",
       "record_sha256": "0f83e5e919fbfb6fe4ae1ee88b664c7e78755f0ce9434cbd4bff97233f312a7d",
       "section": "Statistical sensitivity",
       "sources": [
@@ -1606,7 +2095,7 @@
       "title": "Requesting the same value under both labels"
     },
     "types": {
-      "label": "S31",
+      "label": "S34",
       "record_sha256": "eb2ac8359e31deed9a3b0806f34e8e63f5d57980d25e1253b367348b2b27a9aa",
       "section": "Statistical sensitivity",
       "sources": [
@@ -1650,7 +2139,7 @@
       "title": "When one option is None"
     },
     "values": {
-      "label": "S30",
+      "label": "S33",
       "record_sha256": "9004e3652112c21e1b3f4e1cad1bb3842fdf2bc6d3fb1181456b4ce355d0197e",
       "section": "Decision analysis",
       "sources": [
@@ -1684,7 +2173,7 @@
       "title": "Which fraction of the possible gain remains?"
     },
     "weighted": {
-      "label": "S22",
+      "label": "S23",
       "record_sha256": "8589ae81b90e07159a8974b38f47ec5b119a137f8dbc003667d2eb32ea729c3e",
       "section": "Matched decisions",
       "sources": [
@@ -1728,6 +2217,7 @@
   "sequence": [
     "contents",
     "contents-more",
+    "contents-last",
     "timeline",
     "history",
     "frame",
@@ -1750,6 +2240,8 @@
     "weighted",
     "mappings",
     "shortcuts",
+    "two-answers",
+    "shared-rules",
     "screen",
     "contrast",
     "fees",
@@ -1763,6 +2255,7 @@
     "contrasts",
     "cutoffs",
     "simulation",
+    "deck-weights",
     "source-files",
     "probes",
     "coverage",
@@ -1772,6 +2265,17 @@
     "joins",
     "linked-sites",
     "replication",
+    "caller-selection",
+    "migration-plan",
+    "migration-decisions",
+    "migration-inputs",
+    "migration-evidence",
+    "migration-overlap",
+    "migration-controls",
+    "migration-value",
+    "migration-ask",
+    "migration-projection",
+    "migration-assigned",
     "precedent",
     "earlier",
     "rebuild",

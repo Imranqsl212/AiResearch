@@ -6,97 +6,121 @@ Can a Model Infer a Requested Default? Paired Tests on 60 Python Packages
 
 ## S1. Can a Model Infer a Requested Default? Paired Tests on 60 Python Packages
 
-This guide accompanies the article. Start with the sample and the individual decisions below. The next page lists sensitivity checks, caller results and instructions for reproducing the findings offline.
+Start here for the sampling frame, prompts and decisions. The next two contents pages link to the analysis and to the executable evidence.
 
 ### Continue
 
-* [S2 · Analysis, callers and reproduction](#contents-more)
+* [S2 · Decision rules and sensitivity](#contents-more)
+* [S3 · Source files, callers and reproduction](#contents-last)
 
 ### Design and records
 
-* [S3 · When the design changed](#timeline)
-* [S4 · What the local history can establish](#history)
-* [S5 · How 240 packages became 60 sites](#frame)
-* [S6 · Selected sites from R001 to R020](#sites1)
-* [S7 · Selected sites from R021 to R040](#sites2)
-* [S8 · Selected sites from R041 to R060](#sites3)
-* [S9 · Which changes do maintainers describe?](#notes)
-* [S10 · Model files, settings and token counts](#models)
-* [S11 · One prompt and all ten replies](#example)
+* [S4 · When the design changed](#timeline)
+* [S5 · What the local history can establish](#history)
+* [S6 · How 240 packages became 60 sites](#frame)
+* [S7 · Selected sites from R001 to R020](#sites1)
+* [S8 · Selected sites from R021 to R040](#sites2)
+* [S9 · Selected sites from R041 to R060](#sites3)
+* [S10 · Which changes do maintainers describe?](#notes)
+* [S11 · Model files, settings and token counts](#models)
+* [S12 · One prompt and all ten replies](#example)
 
 ### Responses and scoring
 
-* [S12 · What is missing after the stop?](#interruption)
-* [S13 · All completed series under both readings](#totals)
-* [S14 · Two answers under the same menu](#patterns)
-* [S15 · Which literal responses count?](#parsing)
-* [S16 · Could correcting every rejection suffice?](#optimistic)
-* [S17 · If the tool leaves the file alone](#fallback)
-* [S18 · Where the two interfaces disagree](#interfaces)
+* [S13 · What is missing after the stop?](#interruption)
+* [S14 · All completed series under both readings](#totals)
+* [S15 · Two answers under the same menu](#patterns)
+* [S16 · Which literal responses count?](#parsing)
+* [S17 · Could correcting every rejection suffice?](#optimistic)
+* [S18 · If the tool leaves the file alone](#fallback)
+* [S19 · Where the two interfaces disagree](#interfaces)
 
-### Matched decisions
-
-* [S19 · Fix the desired physical edit](#match)
-* [S20 · Distinguishing a value from its name](#shapes)
-* [S21 · How often does the label swap matter?](#displays)
-* [S22 · Scoring agreement with a hidden ticket](#weighted)
-* [S23 · How much can a lookup recover?](#mappings)
-* [S24 · Length, card order and private randomness](#shortcuts)
-
-> File paths in the footers start at paper/astra_tse. A path beginning with two dots starts in the parent paper directory. Each Contents link returns to the index for that page.
+> File paths in footers start at paper/astra_tse. A path beginning with two dots starts in the parent paper directory. Each Contents link returns to the index for that page.
 
 <a id="contents-more"></a>
 
-## S2. Analysis, callers and reproduction
+## S2. Decision rules and sensitivity
 
-The final section gives commands for reading the saved data on a clean system.
+These pages track how a result changes with the information supplied to a downstream tool and the unit used to count a success.
+
+### Matched decisions
+
+* [S20 · Fix the desired physical edit](#match)
+* [S21 · Distinguishing a value from its name](#shapes)
+* [S22 · How often does the label swap matter?](#displays)
+* [S23 · Scoring agreement with a hidden ticket](#weighted)
+* [S24 · How much can a lookup recover?](#mappings)
+* [S25 · Length, card order and private randomness](#shortcuts)
+* [S26 · One decision from two labelings](#two-answers)
+* [S27 · A rule shared by all installations](#shared-rules)
 
 ### Decision analysis
 
-* [S25 · If the tool requires agreement across labels](#screen)
-* [S26 · If the tool also checks the opposite request](#contrast)
-* [S27 · Would it help to ask on a disagreement?](#fees)
-* [S28 · What changes with a different prior?](#priors)
-* [S29 · When the best decision changes](#risks)
-* [S30 · Which fraction of the possible gain remains?](#values)
+* [S28 · If the tool requires agreement across labels](#screen)
+* [S29 · If the tool also checks the opposite request](#contrast)
+* [S30 · Would it help to ask on a disagreement?](#fees)
+* [S31 · What changes with a different prior?](#priors)
+* [S32 · When the best decision changes](#risks)
+* [S33 · Which fraction of the possible gain remains?](#values)
 
 ### Statistical sensitivity
 
-* [S31 · When one option is None](#types)
-* [S32 · Requesting the same value under both labels](#type-targets)
-* [S33 · How much do panel restrictions matter?](#subsets)
-* [S34 · What changes in a resample?](#law)
-* [S35 · Exact gaps between orders and inferences](#contrasts)
-* [S36 · Exact limits and a discrete cutoff](#cutoffs)
-* [S37 · Simulated ranges and single deletions](#simulation)
+* [S34 · When one option is None](#types)
+* [S35 · Requesting the same value under both labels](#type-targets)
+* [S36 · How much do panel restrictions matter?](#subsets)
+* [S37 · What changes in a resample?](#law)
+* [S38 · Exact gaps between orders and inferences](#contrasts)
+* [S39 · Exact limits and a discrete cutoff](#cutoffs)
+* [S40 · Simulated ranges and single deletions](#simulation)
+* [S41 · Does the repetition of card strings matter?](#deck-weights)
+
+<a id="contents-last"></a>
+
+## S3. Source files, callers and reproduction
+
+The final section gives commands for reading the saved data on a clean system.
 
 ### Source and behavior
 
-* [S38 · What the tool can verify from source](#source-files)
-* [S39 · Twelve callers and their observations](#probes)
-* [S40 · Where a caller comparison is possible](#coverage)
-* [S41 · Does the edit matter on its own base?](#same-base)
-* [S42 · What the caller actually returned](#other-base)
-* [S43 · What would the test accept?](#suites)
-* [S44 · When passing and following diverge](#joins)
-* [S45 · Which file would each reply select?](#linked-sites)
-* [S46 · Does the result depend on process reuse?](#replication)
+* [S42 · What the tool can verify from source](#source-files)
+* [S43 · Twelve callers and their observations](#probes)
+* [S44 · Where a caller comparison is possible](#coverage)
+* [S45 · Does the edit matter on its own base?](#same-base)
+* [S46 · What the caller actually returned](#other-base)
+* [S47 · What would the test accept?](#suites)
+* [S48 · When passing and following diverge](#joins)
+* [S49 · Which file would each reply select?](#linked-sites)
+* [S50 · Does the result depend on process reuse?](#replication)
+* [S51 · What changes when a caller is available?](#caller-selection)
+
+### New migration inputs
+
+* [S52 · What is the maintainer trying to preserve?](#migration-plan)
+* [S53 · Decisions fixed before the new calls](#migration-decisions)
+* [S54 · Four new inputs per package](#migration-inputs)
+* [S55 · Where does the record help?](#migration-evidence)
+* [S56 · When must the file change with the setting?](#migration-overlap)
+* [S57 · Policies and negative controls](#migration-controls)
+* [S58 · When is knowing the producer useful?](#migration-value)
+* [S59 · When does a perfect answer change the file?](#migration-ask)
+* [S60 · What would the selected files do?](#migration-projection)
+* [S61 · Which choices work on the assigned release?](#migration-assigned)
 
 ### Earlier studies
 
-* [S47 · How much does a stopping rule explain?](#precedent)
-* [S48 · Which results informed development?](#earlier)
+* [S62 · How much does a stopping rule explain?](#precedent)
+* [S63 · Which results informed development?](#earlier)
 
 ### Reproduction
 
-* [S49 · How to check the central comparison](#rebuild)
-* [S50 · Follow one observation through the files](#paths)
-* [S51 · Two levels of source verification](#sources)
-* [S52 · How to score another model separately](#new-model)
+* [S64 · How to check the central comparison](#rebuild)
+* [S65 · Follow one observation through the files](#paths)
+* [S66 · Two levels of source verification](#sources)
+* [S67 · How to score another model separately](#new-model)
 
 <a id="timeline"></a>
 
-## S3. When the design changed
+## S4. When the design changed
 
 The release plans preceded the first release request. Development replies had already influenced the interface. The journal questions came later still.
 
@@ -131,7 +155,7 @@ Evidence · [../astra_next/binding/protocol.md](../../astra_next/binding/protoco
 
 <a id="history"></a>
 
-## S4. What the local history can establish
+## S5. What the local history can establish
 
 Each trial records the request and response times. Git dates the commits containing those records and the code. Both sources depend on local clocks.
 
@@ -166,7 +190,7 @@ Evidence · [checks/history.py](../checks/history.py) · [reference/checkpoints.
 
 <a id="frame"></a>
 
-## S5. How 240 packages became 60 sites
+## S6. How 240 packages became 60 sites
 
 A distribution supplied at most one installation. The two discovery lists and all screening decisions remain available, including the unused sixty-first eligible site.
 
@@ -198,7 +222,7 @@ Evidence · [analysis/frame.py](../analysis/frame.py) · [../astra_next/release_
 
 <a id="sites1"></a>
 
-## S6. Selected sites from R001 to R020
+## S7. Selected sites from R001 to R020
 
 O denotes the older release and N the newer one. Base and shown identify the installed and displayed defaults. The two scores count optimal Qwen3 letter decisions out of four in each task.
 
@@ -243,7 +267,7 @@ Evidence · [results/installations.csv](../results/installations.csv) · [result
 
 <a id="sites2"></a>
 
-## S7. Selected sites from R021 to R040
+## S8. Selected sites from R021 to R040
 
 O denotes the older release and N the newer one. Base and shown identify the installed and displayed defaults. The two scores count optimal Qwen3 letter decisions out of four in each task.
 
@@ -288,7 +312,7 @@ Evidence · [results/installations.csv](../results/installations.csv) · [result
 
 <a id="sites3"></a>
 
-## S8. Selected sites from R041 to R060
+## S9. Selected sites from R041 to R060
 
 O denotes the older release and N the newer one. Base and shown identify the installed and displayed defaults. The two scores count optimal Qwen3 letter decisions out of four in each task.
 
@@ -333,7 +357,7 @@ Evidence · [results/installations.csv](../results/installations.csv) · [result
 
 <a id="notes"></a>
 
-## S9. Which changes do maintainers describe?
+## S10. Which changes do maintainers describe?
 
 The archive search considered all 60 newer distributions. The examples below illustrate distinctions that affect what a default change means to a caller.
 
@@ -368,7 +392,7 @@ Evidence · [analysis/source_design.md](../analysis/source_design.md) · [refere
 
 <a id="models"></a>
 
-## S10. Model files, settings and token counts
+## S11. Model files, settings and token counts
 
 One mutable registry tag can identify different versions over time. The archived manifest responses and the plans agree on all 64 hexadecimal digits for each model.
 
@@ -407,7 +431,7 @@ Evidence · [reference/MODELS.md](../reference/MODELS.md) · [checks/provenance.
 
 <a id="example"></a>
 
-## S11. One prompt and all ten replies
+## S12. One prompt and all ten replies
 
 At msgpack (R027), the installed literal is True and the displayed binding is False. Qwen3 answers all four explicit tickets correctly. With a hidden ticket it always answers B. The physical meaning of B changes when the menu is reversed.
 
@@ -447,7 +471,7 @@ Evidence · [checks/headline.py](../checks/headline.py) · [../astra_next/bindin
 
 <a id="interruption"></a>
 
-## S12. What is missing after the stop?
+## S13. What is missing after the stop?
 
 Collection stopped because of concern about the load on the host. Of 3,600 planned release requests, 2,670 have replies, 1 has an unknown outcome and 929 never started. No reply was imputed or requested again.
 
@@ -489,7 +513,7 @@ Evidence · [../astra_next/binding/closure.json](../../astra_next/binding/closur
 
 <a id="totals"></a>
 
-## S13. All completed series under both readings
+## S14. All completed series under both readings
 
 Each row has 60 installations. A/B denotes a constrained letter. Lit. denotes the strict literal. Rec. is a second reading of the same literal replies. There are four completed series, six rows here and one reply per planned trial in each completed series.
 
@@ -529,7 +553,7 @@ Evidence · [results/summary.json](../results/summary.json) · [results/projects
 
 <a id="patterns"></a>
 
-## S14. Two answers under the same menu
+## S15. Two answers under the same menu
 
 A pair holds the installation, menu and display fixed. The two targets are opposites. The first four outcome columns partition the pairs. The last three columns describe overlapping properties.
 
@@ -571,7 +595,7 @@ Evidence · [results/summary.json](../results/summary.json) · [results/projects
 
 <a id="parsing"></a>
 
-## S15. Which literal responses count?
+## S16. Which literal responses count?
 
 The primary reader compares the value and its type with both menu entries. A secondary reader can extract a proposed literal from a longer response. Its additional matches include both right and wrong choices.
 
@@ -607,7 +631,7 @@ Evidence · [../astra_next/binding/plan.py](../../astra_next/binding/plan.py) ·
 
 <a id="optimistic"></a>
 
-## S16. Could correcting every rejection suffice?
+## S17. Could correcting every rejection suffice?
 
 We allow an unrealistically favorable reading of each rejection to bound how far formatting alone could move the count. The scoring rules in the article remain fixed.
 
@@ -642,7 +666,7 @@ Evidence · [analysis/formatting.md](../analysis/formatting.md) · [results/form
 
 <a id="fallback"></a>
 
-## S17. If the tool leaves the file alone
+## S18. If the tool leaves the file alone
 
 Keeping the installed value after a rejection changes the decision even though the model produced no usable proposal. We apply three rules to each saved rejection. Every other choice stays the same.
 
@@ -679,7 +703,7 @@ Evidence · [analysis/fallback.md](../analysis/fallback.md) · [analysis/fallbac
 
 <a id="interfaces"></a>
 
-## S18. Where the two interfaces disagree
+## S19. Where the two interfaces disagree
 
 Each comparison uses the same 60 installations. An installation passes a task only if both opposing choices succeed under both menu assignments. The order of the two series in each row determines how the middle columns read.
 
@@ -717,7 +741,7 @@ Evidence · [analysis/diagnostics.py](../analysis/diagnostics.py) · [results/su
 
 <a id="match"></a>
 
-## S19. Fix the desired physical edit
+## S20. Fix the desired physical edit
 
 For each order, find the visible deck whose more likely request is the same physical value. Hold the site, installation, menu, display and optimal action fixed. The deck and ticket change together.
 
@@ -760,7 +784,7 @@ Evidence · [analysis/paired.md](../analysis/paired.md) · [results/matched.json
 
 <a id="shapes"></a>
 
-## S20. Distinguishing a value from its name
+## S21. Distinguishing a value from its name
 
 An invariant physical choice changes letters under relabeling. A fixed letter changes the physical choice instead. The following partition examines all four unmasked responses to one task at each installation.
 
@@ -802,7 +826,7 @@ Evidence · [analysis/paired.md](../analysis/paired.md) · [results/matched.json
 
 <a id="displays"></a>
 
-## S21. How often does the label swap matter?
+## S22. How often does the label swap matter?
 
 Each condition appears twice at an installation. Both presentations use the same ticket intent or the same evidence, with the labels and the order of the two values exchanged. This comparison cannot separate name and position effects.
 
@@ -842,7 +866,7 @@ Evidence · [analysis/paired.md](../analysis/paired.md) · [results/matched.json
 
 <a id="weighted"></a>
 
-## S22. Scoring agreement with a hidden ticket
+## S23. Scoring agreement with a hidden ticket
 
 A visible choice can be optimal and still disagree with the hidden request. Under equal priors the better value gets nine units of credit, the worse one gets one and an unusable reply gets zero. Each visible prompt contributes ten units.
 
@@ -882,7 +906,7 @@ Evidence · [results/summary.json](../results/summary.json) · [results/pairs.cs
 
 <a id="mappings"></a>
 
-## S23. How much can a lookup recover?
+## S24. How much can a lookup recover?
 
 Keep the recorded response and progressively change the information available to a deterministic decoder. For each lookup we fit the best mapping on exactly the observations being scored. No rows below represent new model calls.
 
@@ -919,7 +943,7 @@ Evidence · [analysis/decoders.py](../analysis/decoders.py) · [analysis/decoder
 
 <a id="shortcuts"></a>
 
-## S24. Length, card order and private randomness
+## S25. Length, card order and private randomness
 
 The preceding limits apply to specific observations. Even a small change in the information a rule receives can change its maximum. Here the raw prompts also admit shortcuts that require no understanding of Python.
 
@@ -950,9 +974,84 @@ A repeated string that yields one answer with probability r and its opposite wit
 
 Evidence · [analysis/decoder.md](../analysis/decoder.md) · [analysis/diagnostics.py](../analysis/diagnostics.py) · [analysis/decoders.py](../analysis/decoders.py) · [results/summary.json](../results/summary.json) · [results/installations.csv](../results/installations.csv) · [checks/headline.py](../checks/headline.py)
 
+<a id="two-answers"></a>
+
+## S26. One decision from two labelings
+
+A consumer can request both labelings of one condition. It returns one binding. Two outputs per site must now be optimal. The earlier criterion required four correct outputs, each decoded alone.
+
+### An exact fitted limit
+
+Order the replies by the menu. The first presentation calls the displayed binding A and the second calls it B. The tool has no access to the changing order or deck, query metadata or replies to the opposite request. Allow it a separate fitted table for every site and task. The table can exploit any difference in the two response vectors, including a difference between two rejected literal replies.
+
+**How many sites permit two optimal outputs?**
+
+| Interface | Task | Text | Parsed | Votes | Hits | Mean % |
+| --- | --- | ---: | ---: | ---: | ---: | ---: |
+| Qwen3 A/B | Order | 59 | 59 | 59 | 119 | 99.17 |
+| Qwen3 A/B | Evidence | 12 | 12 | 11 | 72 | 58.00 |
+| Qwen3 lit. | Order | 58 | 52 | 52 | 118 | 98.33 |
+| Qwen3 lit. | Evidence | 17 | 11 | 11 | 77 | 61.33 |
+| Ministral A/B | Order | 0 | 0 | 0 | 60 | 50.00 |
+| Ministral A/B | Evidence | 0 | 0 | 0 | 60 | 50.00 |
+| Ministral lit. | Order | 34 | 0 | 0 | 94 | 78.33 |
+| Ministral lit. | Evidence | 14 | 0 | 0 | 74 | 59.33 |
+
+Text keeps the exact strings. Parsed replaces each reply by the binding or a rejection symbol. Votes drops order after parsing. Hits count optimal actions out of 120 with text. Mean is the corresponding agreement rate.
+
+Let D of N sites have distinct response vectors for the opposing conditions. A lookup can make both choices correctly on those D sites. On each remaining site it can make one correct choice. The optimal action count is N + D. With credit p for a correct choice and 1 − p for the other, the best mean is 0.5 + (p − 0.5)D/N.
+
+> In Qwen3 letters the evidence replies differ under neither labeling at 48 sites, under one labeling at 11 and under both at 1. Giving a lookup both replies increases the fitted site limit from 1 to 12. Replacing the pair by a tally loses pytest. Both its AA and BB vectors split the vote.
+
+Evidence · [analysis/two_replies.md](../analysis/two_replies.md) · [analysis/combined.py](../analysis/combined.py) · [results/combined.csv](../results/combined.csv) · [results/combined.json](../results/combined.json) · [checks/combined.py](../checks/combined.py)
+
+<a id="shared-rules"></a>
+
+## S27. A rule shared by all installations
+
+Each Qwen3 letter vector has two possible outputs. D chooses the display. O chooses the other binding. We enumerate all 16 rules on the observed vectors. Eight treat AA and BB alike.
+
+**The first presentation calls the display A, the second B**
+
+| Replies | Votes | Order D | Order O | High (D) | Low (O) |
+| --- | --- | ---: | ---: | ---: | ---: |
+| AA | split | 0 | 0 | 1 | 0 |
+| AB | both D | 59 | 0 | 33 | 34 |
+| BA | both O | 0 | 50 | 0 | 0 |
+| BB | split | 1 | 10 | 26 | 26 |
+
+The last four columns count one vector per site for each optimal action. Each sums to 60. A high deck favors the display.
+
+**All common rules, outputs in the order AA, AB, BA, BB**
+
+| Rule | Votes only | Exp. hits | Exp. sites | Inf. hits | Inf. sites | Mean % |
+| --- | --- | ---: | ---: | ---: | ---: | ---: |
+| DDDD | Yes | 60 | 0 | 60 | 0 | 50.00 |
+| DDDO | No | 69 | 9 | 60 | 6 | 50.00 |
+| DDOD | Yes | 110 | 50 | 60 | 0 | 50.00 |
+| DDOO | No | 119 | 59 | 60 | 6 | 50.00 |
+| DODD | Yes | 1 | 0 | 61 | 6 | 50.67 |
+| DODO | No | 10 | 0 | 61 | 1 | 50.67 |
+| DOOD | Yes | 51 | 0 | 61 | 6 | 50.67 |
+| DOOO | No | 60 | 0 | 61 | 1 | 50.67 |
+| ODDD | No | 60 | 0 | 59 | 0 | 49.33 |
+| ODDO | Yes | 69 | 9 | 59 | 5 | 49.33 |
+| ODOD | No | 110 | 50 | 59 | 0 | 49.33 |
+| ODOO | Yes | 119 | 59 | 59 | 5 | 49.33 |
+| OODD | No | 1 | 0 | 60 | 6 | 50.00 |
+| OODO | Yes | 10 | 0 | 60 | 0 | 50.00 |
+| OOOD | No | 51 | 0 | 60 | 6 | 50.00 |
+| OOOO | Yes | 60 | 0 | 60 | 0 | 50.00 |
+
+Hits count optimal actions out of 120. Sites require both actions to be optimal. Mean is expected evidence agreement. All entries use the same records. Choosing a best rule on them is retrospective.
+
+> DDOD keeps agreement and resolves a split in favor of D. ODOO resolves it in favor of O. The best order policy need not help on evidence. Ministral returns BB throughout, so every common rule has 60 hits and zero complete sites.
+
+Evidence · [analysis/two_replies.md](../analysis/two_replies.md) · [analysis/combined.py](../analysis/combined.py) · [results/combined.csv](../results/combined.csv) · [results/combined.json](../results/combined.json) · [checks/combined.py](../checks/combined.py)
+
 <a id="screen"></a>
 
-## S25. If the tool requires agreement across labels
+## S28. If the tool requires agreement across labels
 
 Compare two presentations of one decision. Translate letters into physical values first. Accept only identical usable values. The comparison sees the two menus and replies. It needs neither the correct answer nor a caller test.
 
@@ -989,7 +1088,7 @@ Evidence · [analysis/agreement.md](../analysis/agreement.md) · [results/agreem
 
 <a id="contrast"></a>
 
-## S26. If the tool also checks the opposite request
+## S29. If the tool also checks the opposite request
 
 An opposite pair passes when the values differ. A full site passes the check when both opposing pairs differ and both exchanges of labels preserve the chosen values. These checks require corresponding prompts on both sides.
 
@@ -1026,7 +1125,7 @@ Evidence · [analysis/agreement.md](../analysis/agreement.md) · [results/agreem
 
 <a id="fees"></a>
 
-## S27. Would it help to ask on a disagreement?
+## S30. Would it help to ask on a disagreement?
 
 Suppose a client resolves any question perfectly for a fee c. Charge a wrong or unusable decision one unit. Ignore latency and generation cost. The archived models had no way to ask. The policies below are analytic comparisons.
 
@@ -1069,7 +1168,7 @@ Evidence · [analysis/agreement.md](../analysis/agreement.md) · [results/agreem
 
 <a id="priors"></a>
 
-## S28. What changes with a different prior?
+## S31. What changes with a different prior?
 
 We hold the Qwen3 letter replies fixed at the values recorded under equal priors. The table changes the weight given to keep and switch requests. The models did not receive any of these alternative priors.
 
@@ -1108,7 +1207,7 @@ Evidence · [analysis/stakes.md](../analysis/stakes.md) · [analysis/stakes.py](
 
 <a id="risks"></a>
 
-## S29. When the best decision changes
+## S32. When the best decision changes
 
 Suppose a missed switch costs one unit, an unwanted switch costs h and a perfect clarification costs c. Let p be the keep prior. Keep ties between actions. The same loss table applies at all sites in each illustration.
 
@@ -1152,7 +1251,7 @@ Evidence · [analysis/stakes.md](../analysis/stakes.md) · [analysis/stakes.py](
 
 <a id="values"></a>
 
-## S30. Which fraction of the possible gain remains?
+## S33. Which fraction of the possible gain remains?
 
 Suppose there are N pairs of visible prompts and C pairs produce identical strings. Within each pair the tool knows the shared context. It sees one reply but has no other information distinguishing the two decks.
 
@@ -1190,7 +1289,7 @@ Evidence · [analysis/stakes.md](../analysis/stakes.md) · [analysis/stakes.py](
 
 <a id="types"></a>
 
-## S31. When one option is None
+## S34. When one option is None
 
 The overall comparison on explicit orders depends on which packages enter it. We examined the type pairs after seeing the result for the subset without None. These splits do not isolate the effect of a type.
 
@@ -1229,7 +1328,7 @@ Evidence · [analysis/menus.md](../analysis/menus.md) · [analysis/menus.py](../
 
 <a id="type-targets"></a>
 
-## S32. Requesting the same value under both labels
+## S35. Requesting the same value under both labels
 
 At every installation with None on the menu, one order requests None and one requests its partner. Presenting each of these under both assignments gives 72 orders per target category. The two presentations share the same installation.
 
@@ -1265,7 +1364,7 @@ Evidence · [analysis/menus.md](../analysis/menus.md) · [analysis/menus.py](../
 
 <a id="subsets"></a>
 
-## S33. How much do panel restrictions matter?
+## S36. How much do panel restrictions matter?
 
 Each row starts from the same 60 installations. Rows overlap. The restrictions describe this convenience frame and do not create independent replications.
 
@@ -1302,7 +1401,7 @@ Evidence · [results/subsets.json](../results/subsets.json) · [analysis/diagnos
 
 <a id="law"></a>
 
-## S34. What changes in a resample?
+## S37. What changes in a resample?
 
 One installation contributes the entire set of prompts for that package, including both labelings, both tasks, the shared masks and all interfaces. Each resample draws whole groups with replacement. A difference uses the same draws on both sides.
 
@@ -1332,7 +1431,7 @@ Evidence · [analysis/paired.md](../analysis/paired.md) · [analysis/finite.py](
 
 <a id="contrasts"></a>
 
-## S35. Exact gaps between orders and inferences
+## S38. Exact gaps between orders and inferences
 
 Within each installation subtract the fraction of optimal inferences from the fraction of correct explicit orders. These are differences in best actions, in percentage points. The two tasks have different maximum expected agreement.
 
@@ -1371,7 +1470,7 @@ Evidence · [analysis/paired.md](../analysis/paired.md) · [analysis/finite.py](
 
 <a id="cutoffs"></a>
 
-## S36. Exact limits and a discrete cutoff
+## S39. Exact limits and a discrete cutoff
 
 The same empirical resampling law also covers interface differences, repeated strings and the change in expected agreement when the cards become visible.
 
@@ -1406,7 +1505,7 @@ Evidence · [analysis/paired.md](../analysis/paired.md) · [analysis/finite.py](
 
 <a id="simulation"></a>
 
-## S37. Simulated ranges and single deletions
+## S40. Simulated ranges and single deletions
 
 For each statistic the same package or cluster draws carry every reply of a site. A separate check deletes one package or one namespace at a time. It recomputes the denominator after each deletion.
 
@@ -1431,15 +1530,54 @@ For each statistic the same package or cluster draws carry every reply of a site
 
 Package and Cluster are central 95% ranges over 10,000 draws. Drop one and Drop group give the extreme deletion scores. The three gains are signed differences in points. Other entries are percentages.
 
-Keep and switch each cover 120 orders. Orders and inferences count hits in 240 decisions per task. Pair and repeat measures use 120 opposing pairs. All orders and all decks require four hits on an installation. Agreement weights each visible deck by its conditional request probabilities. Lookup gives the best agreement with the reply and menu as input.
+Keep and switch each cover 120 orders. Orders and inferences count hits in 240 decisions per task. Pair and repeat measures use 120 opposing pairs. All orders and all decks require four hits on an installation. Agreement weights each visible deck by its conditional request probabilities. Lookup fits a function of one reply for each installation and labeling.
 
 > Each gain compares visible with masked agreement. Keep gain and switch gain condition on the type of request. The two conditional gains have opposite signs. Their deletion ranges preserve those signs. Both simulated package ranges for the conditional gains span zero. The deletion check is local to this sample.
 
 Evidence · [analysis/sampling.py](../analysis/sampling.py) · [results/resampling.json](../results/resampling.json) · [checks/bootstrap.py](../checks/bootstrap.py) · [review/resampling.json](../review/resampling.json)
 
+<a id="deck-weights"></a>
+
+## S41. Does the repetition of card strings matter?
+
+Group installations by the ordered pair of high and low strings. First average within each group. Then give each distinct pair of strings equal weight. We retain the menu, display and all answers from each installation.
+
+The 60 installations use 41 distinct pairs. Of these, 29 occur once, 8 occur twice, 1 occurs three times and 3 occur four times. Identical strings across projects do not establish shared origins.
+
+**Means by unit of weighting**
+
+| Interface | Unit | Exp. | Inf. | Repeat | One | Two | Gap |
+| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Qwen3 A/B | Site | 83.33 | 0.00 | 89.17 | 1.67 | 20.00 | -0.33 |
+| Qwen3 A/B | Strings | 83.94 | 0.00 | 87.80 | 1.22 | 23.17 | -0.73 |
+| Qwen3 lit. | Site | 46.67 | 0.00 | 83.33 | 5.00 | 28.33 | -6.79 |
+| Qwen3 lit. | Strings | 48.37 | 0.00 | 82.62 | 5.49 | 29.27 | -6.99 |
+| Ministral A/B | Site | 0.00 | 0.00 | 100.00 | 0.00 | 0.00 | 0.00 |
+| Ministral A/B | Strings | 0.00 | 0.00 | 100.00 | 0.00 | 0.00 | 0.00 |
+| Ministral lit. | Site | 0.00 | 0.00 | 85.00 | 6.67 | 23.33 | 0.00 |
+| Ministral lit. | Strings | 0.00 | 0.00 | 85.57 | 6.10 | 22.76 | 0.00 |
+
+Exp. and Inf. are percentages of complete successes. Repeat is the share of identical evidence pairs in percent. One and Two are percentages of sites recoverable by fitted text lookups when decoding a single reply and two replies respectively. Gap is visible minus masked agreement in points.
+
+**Example deletions, Qwen3 letters**
+
+| Removed | Sites | Exp. | Inf. | Repeat | One | Two |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| None | 60 | 50 | 0 | 107 | 1 | 12 |
+| msgpack | 59 | 49 | 0 | 105 | 1 | 12 |
+| pytest | 59 | 49 | 0 | 107 | 0 | 11 |
+| click | 59 | 49 | 0 | 105 | 1 | 12 |
+| rich | 59 | 50 | 0 | 105 | 1 | 12 |
+
+Raw counts. There are two repeat opportunities per installation. One and Two count evidence sites. The data file gives every single deletion.
+
+> These variations describe the original panel. The experiment supplies the strings. They need not represent independent histories. Equalizing them cannot create within-site variation in the displayed binding.
+
+Evidence · [analysis/selection.md](../analysis/selection.md) · [analysis/selection.py](../analysis/selection.py) · [results/selection.csv](../results/selection.csv) · [results/selection.json](../results/selection.json) · [checks/selection.py](../checks/selection.py)
+
 <a id="source-files"></a>
 
-## S38. What the tool can verify from source
+## S42. What the tool can verify from source
 
 A valid decision chooses one of two typed values. A deterministic tool maps it to one of two files on the installed base. A correct location is supplied to the tool, so the evidence concerns the choice at that location.
 
@@ -1473,7 +1611,7 @@ Evidence · [../astra_next/release_expansion/cases.json](../../astra_next/releas
 
 <a id="probes"></a>
 
-## S39. Twelve callers and their observations
+## S43. Twelve callers and their observations
 
 The study selected examples that looked feasible using local Python source and the standard library. No service received a request. The table defines what each probe observes. It leaves unmeasured behavior outside the comparison.
 
@@ -1508,7 +1646,7 @@ Evidence · [../astra_next/runtime_pairs/child.py](../../astra_next/runtime_pair
 
 <a id="coverage"></a>
 
-## S40. Where a caller comparison is possible
+## S44. Where a caller comparison is possible
 
 One input needs all three settings on all four files. A complete input can still raise an exception after entry. To compare returning releases we additionally require the two unedited omissions to return.
 
@@ -1550,7 +1688,7 @@ Evidence · [../astra_next/runtime_pairs/calls.json](../../astra_next/runtime_pa
 
 <a id="same-base"></a>
 
-## S41. Does the edit matter on its own base?
+## S45. Does the edit matter on its own base?
 
 On one input and one release, a local test needs only the original and edited files. This permits six-call comparisons even when a different release fails to import. We developed this check after inspecting the original results.
 
@@ -1586,7 +1724,7 @@ Evidence · [results/local.csv](../results/local.csv) · [../astra_next/runtime_
 
 <a id="other-base"></a>
 
-## S42. What the caller actually returned
+## S46. What the caller actually returned
 
 Read the first pair of results as the two unmodified releases. Compare the old file after editing with the new original. Then reverse direction and compare the new file after editing with the old original. All four calls omit the argument.
 
@@ -1623,7 +1761,7 @@ Evidence · [../astra_next/runtime_pairs/calls.json](../../astra_next/runtime_pa
 
 <a id="suites"></a>
 
-## S43. What would the test accept?
+## S47. What would the test accept?
 
 A pass requires the result from the other unedited release. Edit means only the edited file passes. Original means only the unchanged file passes. Both and neither give the same verdict for the two actions.
 
@@ -1667,7 +1805,7 @@ Evidence · [results/callers.csv](../results/callers.csv) · [results/package_di
 
 <a id="joins"></a>
 
-## S44. When passing and following diverge
+## S48. When passing and following diverge
 
 The model received a request for the other default. We look up the caller observation on the selected file for each labeling. We then compare the two results with the opposite release, a separate engineering objective.
 
@@ -1707,7 +1845,7 @@ Evidence · [results/suites.csv](../results/suites.csv) · [results/selected.csv
 
 <a id="linked-sites"></a>
 
-## S45. Which file would each reply select?
+## S49. Which file would each reply select?
 
 Compare the two Qwen3 interfaces on all twelve attempted packages. A correct pair is KS under either labeling. The suite column shows what the caller would accept on the assigned base. No new model responses enter the join.
 
@@ -1742,7 +1880,7 @@ Evidence · [results/suites.csv](../results/suites.csv) · [results/selected.csv
 
 <a id="replication"></a>
 
-## S46. Does the result depend on process reuse?
+## S50. Does the result depend on process reuse?
 
 The first driver made six calls per source tree in a shared interpreter. We knew the recorded results before planning this check. We repeated each call in a fresh CPython interpreter and scratch directory on the same macOS host.
 
@@ -1776,9 +1914,369 @@ Dispatch began at 2026-12-16 18:48:55 UTC. The last response was recorded at 202
 
 Evidence · [replay/protocol.md](../replay/protocol.md) · [replay/design.json](../replay/design.json) · [replay/calls.jsonl.gz](../replay/calls.jsonl.gz) · [results/fresh.csv](../results/fresh.csv) · [results/fresh.json](../results/fresh.json) · [replay/README.md](../replay/README.md) · [checks/fresh.py](../checks/fresh.py)
 
+<a id="caller-selection"></a>
+
+## S51. What changes when a caller is available?
+
+An explicit control score exists for all 60 sites. A caller test requires results from both releases. We can therefore examine selection even on packages that never returned a usable observation.
+
+**All four orders correct, by caller status**
+
+| Panel | Sites | Qwen3 A/B | Qwen3 lit. | Min. A/B | Min. lit. |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Full study | 60 | 50 | 28 | 0 | 0 |
+| Caller attempted | 12 | 8 | 8 | 0 | 0 |
+| Returning | 7 | 4 | 6 | 0 | 0 |
+| No returning input | 5 | 4 | 2 | 0 | 0 |
+
+The last two rows partition the 12 attempted packages. Returning requires at least one usable between-release input. Min. denotes Ministral.
+
+Across all 792 subsets of seven attempted packages, the Qwen3 letter advantage on the control ranges from -4 to 4 sites. The subset with returning calls gives a difference of -2. The subset was determined by execution, so counting these subsets supplies no significance test.
+
+**Would both responses to a switch request pass the release test?**
+
+| Policy | Inputs | Suites | With order, inputs | With order, suites |
+| --- | ---: | ---: | ---: | ---: |
+| Always keep | 8 | 4 | 0 | 0 |
+| Always switch | 11 | 5 | 11 | 5 |
+| Qwen3 A/B | 9 | 4 | 7 | 3 |
+| Qwen3 lit. | 12 | 6 | 10 | 5 |
+| Ministral A/B | 6 | 2 | 0 | 0 |
+| Ministral lit. | 0 | 0 | 0 | 0 |
+
+There are 13 inputs and seven package suites. The last two columns also require both labelings to select the intended edit. An unusable response fails. A suite requires every returning input to pass.
+
+> Without Click, Qwen3 literals and always switching both match on 10 of 11 inputs and 5 of 6 suites. Click accounts for the apparent advantage of literals over always switching. There the literal answer kept the file despite the request to change it.
+
+Evidence · [analysis/selection.md](../analysis/selection.md) · [analysis/selection.py](../analysis/selection.py) · [results/selection.csv](../results/selection.csv) · [results/selection.json](../results/selection.json) · [checks/selection.py](../checks/selection.py) · [results/suites.csv](../results/suites.csv)
+
+<a id="migration-plan"></a>
+
+## S52. What is the maintainer trying to preserve?
+
+Suppose an application moves from one release to another. Its client wants the behavior of the reference code under one particular setting. The maintainer must select a destination file before seeing the new inputs.
+
+### A small, fully specified decision
+
+The reference setting Z is the old or new literal with equal probability. It stays fixed across inputs. For each setting and action, take both calibration inputs. Compare the reference caller with Z explicitly supplied to the destination caller with its argument omitted. Count mismatches on the recorded result. A later input can expose a different mismatch pattern.
+
+**Three pieces of information, available in this order**
+
+| Stage | Available | Withheld |
+| --- | --- | --- |
+| Calibration | Both reference overrides and both file outcomes on two known inputs | All test inputs and their outputs |
+| Recording | One probe input, its observed reference result and the stated law | The producer and the client's preferred setting |
+| Scoring | Results on four new inputs for the fixed actions and both possible contracts | No choice is updated from these results |
+
+### How to read a recorded result
+
+Use the first calibration input whose reference results differ between settings, falling back to input 0. The runner uses the preferred setting with probability q and the other with probability 1 − q. Half the trials use q = 0.9 and half use q = 0.1. Equal outputs tell the maintainer nothing about Z. Otherwise, the result identifies the producer and that setting has posterior probability q.
+
+Minimize the posterior-weighted calibration losses. Keep on a tie. For the control, choose using a uniform prior and the same calibration table. Both policies can use different actions for different packages and migration directions.
+
+> The archived model task displayed a binding. This separate experiment uses a real caller output and a deterministic rule. The two regimes, client and probabilities are stipulated. The software outputs are measured.
+
+Evidence · [holdout/protocol.md](../holdout/protocol.md) · [holdout/decision.py](../holdout/decision.py) · [holdout/design.json](../holdout/design.json) · [holdout/calibration.json](../holdout/calibration.json) · [holdout/plan.py](../holdout/plan.py)
+
+<a id="migration-decisions"></a>
+
+## S53. Decisions fixed before the new calls
+
+The plan identifies the earlier inputs and results needed to reconstruct the tables. Both policies use the same two calibration inputs. Each cell of the loss matrix is a count out of two.
+
+**Reference is always the opposite release**
+
+| Project | Base | Probe | Diff. | Z old | Z new | Fixed | Old | New |
+| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Click | New | 1 | Yes | 0 / 0 | 1 / 1 | K | K | K |
+| Click | Old | 0 | No | 0 / 1 | 0 / 1 | K | K | K |
+| Falcon | New | 0 | Yes | 2 / 0 | 0 / 2 | K | S | K |
+| Falcon | Old | 0 | Yes | 0 / 2 | 2 / 0 | K | K | S |
+| Marshmallow | New | 0 | No | 2 / 0 | 2 / 0 | S | S | S |
+| Marshmallow | Old | 0 | Yes | 0 / 0 | 2 / 2 | K | K | K |
+| msgpack | New | 0 | Yes | 1 / 0 | 0 / 1 | K | S | K |
+| msgpack | Old | 0 | Yes | 0 / 1 | 1 / 0 | K | K | S |
+| Peewee | New | 0 | No | 0 / 1 | 0 / 1 | K | K | K |
+| Peewee | Old | 1 | Yes | 1 / 1 | 0 / 0 | K | K | K |
+| PyMySQL | New | 0 | No | 0 / 2 | 0 / 2 | K | K | K |
+| PyMySQL | Old | 0 | Yes | 2 / 2 | 0 / 0 | K | K | K |
+| simplejson | New | 0 | Yes | 1 / 0 | 0 / 1 | K | S | K |
+| simplejson | Old | 0 | Yes | 0 / 1 | 1 / 0 | K | K | S |
+
+Diff. says whether the selected probe distinguishes the reference settings. Z old and Z new give keep / switch losses. K keeps, S switches. Fixed ignores the signal. Old and New use q = 0.9 for each producer. For q = 0.1 exchange these two columns. If the results coincide, both columns give the fixed action.
+
+### Which cases can change the decision?
+
+Calibration predicts a strict reduction in error on new inputs in each direction for Falcon, msgpack and simplejson. It is a conjunction. A single failure to improve refutes it. In the eight remaining directions, the two calibrated policies select the same file. Any equality of scores there follows by construction.
+
+> A distinguishable result can matter for identifying the setting while leaving the best action unchanged. For example, on a new Click base the two candidate files have identical losses on both calibration inputs for each setting.
+
+Evidence · [holdout/protocol.md](../holdout/protocol.md) · [holdout/decision.py](../holdout/decision.py) · [holdout/design.json](../holdout/design.json) · [holdout/calibration.json](../holdout/calibration.json) · [holdout/plan.py](../holdout/plan.py)
+
+<a id="migration-inputs"></a>
+
+## S54. Four new inputs per package
+
+The seven packages each supplied at least one complete returning input in the earlier panel. Within a package the same caller and result projection apply on both releases and both edits. This table summarizes the fixed new inputs.
+
+**Within each row, probes run from 0 through 3**
+
+| Package | Observation | Inputs |
+| --- | --- | --- |
+| Click | Usage text | A format option and PATH at width 72. A longer argument string at width 36. An accented directory argument at width 50. An empty argument string with a long command name at width 42. |
+| Falcon | ISO timestamp or null | Leap day with offset −0430. Offset +05:45. A time with no zone. A second with a fractional part and a final Z. |
+| Marshmallow | Dump of x | Empty list. Two records with x equal to 7 and −5. Record with y only. Empty record and zero record together. Schema Meta.many is true. |
+| msgpack | Hex bytes | Mixed byte and text strings. Text of exactly 32 characters. Empty bytes. A map containing a list of three integers. |
+| Peewee | Dependency count | A parent with no child models. Two models using one nullable and one required link. Two nullable links. Two required links. |
+| PyMySQL | use_unicode | Deferred connections with character set omitted, utf8mb4, ascii and binary. The caller never connects to a database. |
+| simplejson | Encoded text or exception class | A list with positive infinity. A map with negative infinity. Both signs of zero. A map with finite numbers. |
+
+Each input gives 12 calls. Each of two releases supplies the original file and one edit. Each file gets omission and both explicit settings. There are 336 responses for 336 addresses and 399 typed entry events. Repeated generator resumptions count as a single call.
+
+The worker recorded 324 returns, 12 exceptions after entry and 0 calls without a trace. A missing trace removes the input from the primary comparison. A traced exception remains a result.
+
+> For 112 of 112 complete file and input pairs, omission reproduced the matching explicit value on the original file. In 112 of 112 comparisons the edit preserved the result under an override.
+
+Evidence · [holdout/one_call.py](../holdout/one_call.py) · [holdout/collect.py](../holdout/collect.py) · [holdout/calls.jsonl.gz](../holdout/calls.jsonl.gz) · [results/holdout_calls.csv](../results/holdout_calls.csv) · [results/holdout_checks.csv](../results/holdout_checks.csv)
+
+<a id="migration-evidence"></a>
+
+## S55. Where does the record help?
+
+Each direction uses four new inputs. For each input enumerate the preferred reference setting, the sampling regime and the ten equally likely runner draws. Average the resulting 40 mismatches or matches to obtain expected loss.
+
+**New inputs by reference release**
+
+| Package | Ref. | None | One | Both | Fixed | Signal | Gain | Local |
+| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Click | Old | 4 | 0 | 4 | 50.00 | 50.00 | 0.00 | 40.00 |
+| Click | New | 0 | 8 | 0 | 0.00 | 0.00 | 0.00 | 0.00 |
+| Falcon | Old | 0 | 4 | 4 | 25.00 | 5.00 | 20.00 | 20.00 |
+| Falcon | New | 0 | 4 | 4 | 25.00 | 5.00 | 20.00 | 20.00 |
+| Marshmallow | Old | 0 | 8 | 0 | 0.00 | 0.00 | 0.00 | 0.00 |
+| Marshmallow | New | 4 | 0 | 4 | 50.00 | 50.00 | 0.00 | 40.00 |
+| msgpack | Old | 0 | 6 | 2 | 37.50 | 7.50 | 30.00 | 30.00 |
+| msgpack | New | 0 | 6 | 2 | 37.50 | 7.50 | 30.00 | 30.00 |
+| Peewee | Old | 0 | 4 | 4 | 0.00 | 0.00 | 0.00 | 0.00 |
+| Peewee | New | 2 | 0 | 6 | 25.00 | 25.00 | 0.00 | 20.00 |
+| PyMySQL | Old | 0 | 8 | 0 | 0.00 | 0.00 | 0.00 | 0.00 |
+| PyMySQL | New | 4 | 0 | 4 | 50.00 | 50.00 | 0.00 | 40.00 |
+| simplejson | Old | 0 | 4 | 4 | 25.00 | 5.00 | 20.00 | 20.00 |
+| simplejson | New | 0 | 4 | 4 | 25.00 | 5.00 | 20.00 | 20.00 |
+
+None, One and Both count matching files for the eight contracts per direction (four inputs crossed with two settings). Fixed and Signal are mismatch percentages. Gain is Fixed minus Signal in points. Local is the same contrast with the reference release itself as destination.
+
+All 56 input-directions combined give 25.00% mismatch without the record and 15.00% using it. Of the 112 input-specific contracts, 14 have no matching file, 56 have one and 42 have two. These counts do not weight the two settings by observed client frequency.
+
+> With normal returns required in all 12 calls, 52 comparisons remain. The corresponding gain is 7.69 points. This restriction uses the original calibration table, which includes a simplejson exception.
+
+Evidence · [holdout/score.py](../holdout/score.py) · [holdout/audit.py](../holdout/audit.py) · [results/holdout.csv](../results/holdout.csv) · [results/holdout.json](../results/holdout.json) · [checks/holdout.py](../checks/holdout.py)
+
+<a id="migration-overlap"></a>
+
+## S56. When must the file change with the setting?
+
+For one input, form two sets of results. First run the reference with each value explicitly. Then run each destination file with the argument omitted. We classified the resulting pairs of sets after inspecting the test outcomes.
+
+**Same or different results under the two reference settings / two files**
+
+| Reference / files | N | Pkgs | Local | Fixed | Signal | Wrong | Known |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Same / same | 14 | 4 | 28 | 0.0 | 0.0 | 0.0 | 0.0 |
+| Same / different | 14 | 4 | 0 | 0.0 | 0.0 | 0.0 | 0.0 |
+| Different / same | 14 | 4 | 0 | 50.0 | 50.0 | 50.0 | 50.0 |
+| Different / different | 14 | 3 | 28 | 50.0 | 10.0 | 90.0 | 0.0 |
+| One shared result | 0 | 0 | 0 | — | — | — | — |
+| No overlap | 0 | 0 | 0 | — | — | — | — |
+
+N counts migration input-directions. Pkgs counts represented packages. Local counts the same classes with the destination on the reference release. The four rates are migration mismatches in percent, using the fixed action, the calibrated policy, the wrong selection law or a known setting with test fitting.
+
+### Why the four rows have different consequences
+
+In the first four rows one result set contains the other. When both sets contain the same single result, both files pass. When only the files differ, one file always passes. When only the reference settings differ, either file works for one setting and neither works for the other. When both vary over the same two results, a client who changes the setting also changes the required file.
+
+The other two rows are possible in general. If two different two-element sets share just one result, a fixed choice can meet every attainable goal on that input. If the sets are disjoint, no choice succeeds. The calculation checks the sets before using the first four categories.
+
+> The entire migration improvement comes from 14 input-directions in 3 packages. The balanced sizes of the four observed groups are incidental. The inputs were deliberately selected and the rates do not estimate how often each of these situations arises in practice.
+
+Evidence · [analysis/predictions.md](../analysis/predictions.md) · [analysis/projection.py](../analysis/projection.py) · [checks/projection.py](../checks/projection.py) · [results/projection.json](../results/projection.json) · [results/projection.csv](../results/projection.csv) · [results/support.csv](../results/support.csv) · [results/holdout_calls.csv](../results/holdout_calls.csv)
+
+<a id="migration-controls"></a>
+
+## S57. Policies and negative controls
+
+No signal is the best fixed action on the two earlier inputs. Calibrated uses the same losses and adds the observed signal. The test inputs are scored only after these actions have been selected.
+
+**Mismatches over the full design**
+
+| Policy | Cross loss | Cross % | Local loss | Local % |
+| --- | ---: | ---: | ---: | ---: |
+| No signal | 560 | 25.00 | 560 | 25.00 |
+| Calibrated | 336 | 15.00 | 112 | 5.00 |
+| Reverse the law | 784 | 35.00 | 1008 | 45.00 |
+| Install inferred value | 496 | 22.14 | 112 | 5.00 |
+| Follow producer | 720 | 32.14 | 560 | 25.00 |
+| Oppose producer | 720 | 32.14 | 560 | 25.00 |
+| Keep | 720 | 32.14 | 560 | 25.00 |
+| Switch | 960 | 42.86 | 560 | 25.00 |
+| Use first probe | 336 | 15.00 | 208 | 9.29 |
+| Use second probe | 496 | 22.14 | 272 | 12.14 |
+| Hide result | 560 | 25.00 | 560 | 25.00 |
+| Neutral law | 560 | 25.00 | 560 | 25.00 |
+| Fitted fixed | 560 | 25.00 | 560 | 25.00 |
+| Fitted conditional | 336 | 15.00 | 112 | 5.00 |
+| Known setting | 280 | 12.50 | 0 | 0.00 |
+
+Each loss is a count out of 2,240 equally weighted cases. The last three policies fit to the test inputs and use a single file for all four inputs given the available information. They are hindsight limits.
+
+Reverse the law exchanges 0.1 and 0.9. Install inferred value directly copies the more likely setting. Follow and Oppose take the producing setting and its alternative respectively. These three rules keep the file on an uninformative observation. The probes refer to the two calibration inputs in index order.
+
+> With one package removed at a time the gain ranges from 6.67 to 11.67 points. Hiding the observation or using q = 0.5 recovers the no-signal policy. Both equalities hold by construction.
+
+Evidence · [holdout/score.py](../holdout/score.py) · [holdout/audit.py](../holdout/audit.py) · [results/holdout.csv](../results/holdout.csv) · [results/holdout.json](../results/holdout.json) · [checks/holdout.py](../checks/holdout.py)
+
+<a id="migration-value"></a>
+
+## S58. When is knowing the producer useful?
+
+A later calculation asks how much the signal could help if both policies could use all four test inputs for fitting. A file that is best for both settings leaves no room for improvement, even if the producer is obvious.
+
+### The condition for changing a file
+
+Let d be the advantage of switching, measured as keep loss minus switch loss for a given setting. Let m be the mean of d for the two settings, and v half the difference, new minus old. If the probe identifies the producer, set r to the absolute value of 2q − 1. Otherwise set r to zero. The posterior advantages are m + rv and m − rv with equal probability.
+
+The best fixed action saves the positive part of m relative to keeping. The conditional rule saves the mean of the positive parts of the two advantages. Subtracting gives half the positive part of r |v| − |m|. At equality, a tie allows a change without any saving.
+
+**Test-fitted advantage and the cost of calibration**
+
+| Package | Ref. | m | v | r above | Fitted | Fixed + | Signal + | Actual |
+| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Click | Old | 0 | 0 | never | 0.00 | 0.00 | 0.00 | 0.00 |
+| Click | New | -1 | 0 | never | 0.00 | 0.00 | 0.00 | 0.00 |
+| Falcon | Old | 0 | -1/2 | 0 | 20.00 | 0.00 | 0.00 | 20.00 |
+| Falcon | New | 0 | 1/2 | 0 | 20.00 | 0.00 | 0.00 | 20.00 |
+| Marshmallow | Old | 1 | 0 | never | 0.00 | 0.00 | 0.00 | 0.00 |
+| Marshmallow | New | 0 | 0 | never | 0.00 | 0.00 | 0.00 | 0.00 |
+| msgpack | Old | 0 | -3/4 | 0 | 30.00 | 0.00 | 0.00 | 30.00 |
+| msgpack | New | 0 | 3/4 | 0 | 30.00 | 0.00 | 0.00 | 30.00 |
+| Peewee | Old | -1/2 | 0 | never | 0.00 | 0.00 | 0.00 | 0.00 |
+| Peewee | New | 0 | 0 | never | 0.00 | 0.00 | 0.00 | 0.00 |
+| PyMySQL | Old | -1 | 0 | never | 0.00 | 0.00 | 0.00 | 0.00 |
+| PyMySQL | New | 0 | 0 | never | 0.00 | 0.00 | 0.00 | 0.00 |
+| simplejson | Old | 0 | -1/2 | 0 | 20.00 | 0.00 | 0.00 | 20.00 |
+| simplejson | New | 0 | 1/2 | 0 | 20.00 | 0.00 | 0.00 | 20.00 |
+
+r above gives the strict threshold. Never means no value with this probe. The last four columns are percentage points. The study uses r = 0.8 when outputs differ. Fitted compares two rules chosen on test inputs. Each + column measures excess loss from choosing the rule on earlier inputs.
+
+> Actual gain equals fitted gain plus fixed excess minus signal excess. It could exceed the fitted gain if the fixed action transferred badly. This decomposition uses the test results and leaves all predictions unchanged.
+
+Evidence · [analysis/behavior_value.md](../analysis/behavior_value.md) · [analysis/behavior_value.py](../analysis/behavior_value.py) · [results/behavior_value.csv](../results/behavior_value.csv) · [results/holdout.csv](../results/holdout.csv) · [checks/test_behavior_value.py](../checks/test_behavior_value.py)
+
+<a id="migration-ask"></a>
+
+## S59. When does a perfect answer change the file?
+
+A client can reveal the reference setting for a fee of 0.2 times the loss of a mismatch. The answer is perfect. The maintainer still has to choose a single destination file for all four test inputs.
+
+### A threshold chosen from the two calibration inputs
+
+Given the available information, evaluate both immediate actions using the two calibration inputs. Now choose the better action separately under each possible setting and average those risks with the same posterior. Ask if the reduction exceeds 0.2. Break a tie by acting directly. After clarification, choose the file with lower calibration loss for the revealed setting, keeping the file on a tie.
+
+**What the client would pay**
+
+| Test | Policy | Ask % | Error % | Total per 100 |
+| --- | --- | ---: | ---: | ---: |
+| Cross | Fixed, no question | 0.00 | 25.00 | 25.00 |
+| Cross | Signal, no question | 0.00 | 15.00 | 15.00 |
+| Cross | Always ask | 100.00 | 12.50 | 32.50 |
+| Cross | Ask without signal | 42.86 | 12.50 | 21.07 |
+| Cross | Ask with signal | 0.00 | 15.00 | 15.00 |
+| Local | Fixed, no question | 0.00 | 25.00 | 25.00 |
+| Local | Signal, no question | 0.00 | 5.00 | 5.00 |
+| Local | Always ask | 100.00 | 0.00 | 20.00 |
+| Local | Ask without signal | 71.43 | 0.00 | 14.29 |
+| Local | Ask with signal | 0.00 | 5.00 | 5.00 |
+
+Total is the expected number of mismatches plus 0.2 per clarification, scaled to 100 decisions. A question can reduce uncertainty about the setting without improving a file's behavior. Charges are analytical units.
+
+### Why even a free answer might have little value
+
+A disambiguated setting can still leave no matching file for an input. Even if each input admits some match, different inputs may require different files for the same setting. The known-setting hindsight calculation optimizes one common action for each setting across all four test inputs.
+
+> All actions in this experiment come from deterministic policies. No client was consulted and none of the recorded models chose whether to ask.
+
+Evidence · [holdout/score.py](../holdout/score.py) · [holdout/audit.py](../holdout/audit.py) · [results/holdout.csv](../results/holdout.csv) · [results/holdout.json](../results/holdout.json) · [checks/holdout.py](../checks/holdout.py) · [holdout/decision.py](../holdout/decision.py)
+
+<a id="migration-projection"></a>
+
+## S60. What would the selected files do?
+
+A separate retrospective comparison holds each model prompt fixed. Each reply selects a destination file. We look up how that file performed on four new inputs. The model never saw their results.
+
+### A binding is visible even if two outcomes coincide
+
+Use only the original installation and display in each of seven packages. An order specifies a setting. On high and low decks the displayed binding has probability 0.9 and 0.1 of being the requested setting. With the mask it has probability 0.5. These probabilities come from the prompt. The number of producers consistent with a separate caller observation is irrelevant to this comparison.
+
+**Failing to deliver the requested behavior, in percent**
+
+| Rule | Ord. L | Ord. M | Deck L | Deck M | Mask L | Mask M |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Qwen3 A/B | 5.4 | 26.8 | 30.4 | 37.5 | 30.4 | 37.5 |
+| Qwen3 lit. | 7.1 | 17.9 | 46.8 | 43.2 | 30.4 | 33.9 |
+| Ministral A/B | 30.4 | 37.5 | 30.4 | 37.5 | 30.4 | 37.5 |
+| Ministral lit. | 100.0 | 100.0 | 100.0 | 100.0 | 100.0 | 100.0 |
+| Keep | 30.4 | 33.9 | 30.4 | 33.9 | 30.4 | 33.9 |
+| Switch | 30.4 | 41.1 | 30.4 | 41.1 | 30.4 | 41.1 |
+| Follow display | 30.4 | 33.9 | 30.4 | 33.9 | 30.4 | 33.9 |
+| Likely value | 0.0 | 25.0 | 6.1 | 27.5 | 30.4 | 33.9 |
+| Calibration | 0.0 | 7.1 | 6.1 | 9.6 | 30.4 | 19.6 |
+
+Ord. uses 28 explicit orders. Deck uses 28 visible evidence prompts. Mask uses 14 replies, each once. L compares against an explicit setting on the installation. M compares against the same setting on the other release. Unusable replies count as failures to deliver any file.
+
+Likely value copies a ticket or chooses the setting with higher posterior probability. Calibration optimizes each behavioral objective separately using the earlier inputs and the displayed binding. Both rules retain the installed file on a tie. These controls have access to the ticket or deck. Only calibration reads earlier outcomes.
+
+> Qwen3 letters selected identical files on high, low and masked prompts under 14 of 14 package and labeling combinations. The recorded answers contribute no change across those conditions. This comparison reuses the selected packages, four tests per package and existing replies.
+
+Evidence · [analysis/predictions.md](../analysis/predictions.md) · [analysis/projection.py](../analysis/projection.py) · [checks/projection.py](../checks/projection.py) · [results/projection.json](../results/projection.json) · [results/projection.csv](../results/projection.csv) · [results/pairs.csv](../results/pairs.csv)
+
+<a id="migration-assigned"></a>
+
+## S61. Which choices work on the assigned release?
+
+The single installation per package here is fixed by the model roster. These seven directions differ from the fourteen directions in the decision study. All entries refer to the same two files as the source check.
+
+**Missing files and binding errors**
+
+| Interface | Order | Loss % | Deck | Loss % | Mask | Loss % |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Qwen3 A/B | 0 | 10.7 | 0 | 50.0 | 0 | 50.0 |
+| Qwen3 lit. | 0 | 7.1 | 8 | 61.4 | 0 | 50.0 |
+| Ministral A/B | 0 | 50.0 | 0 | 50.0 | 0 | 50.0 |
+| Ministral lit. | 28 | 100.0 | 28 | 100.0 | 14 | 100.0 |
+
+Order, Deck and Mask count missing files among 28, 28 and 14 replies. Loss includes those omissions and the expected share of incorrect bindings. The strict literal parser is used throughout.
+
+**Four visible deck replies per site and four inputs per decision**
+
+| Package | Base | Q L | Q M | Likely L | Likely M | Cal. L | Cal. M |
+| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Click | Old | 50.0 | 0.0 | 10.0 | 50.0 | 10.0 | 0.0 |
+| Falcon | New | 25.0 | 25.0 | 5.0 | 5.0 | 5.0 | 5.0 |
+| Marshmallow | New | 50.0 | 100.0 | 10.0 | 50.0 | 10.0 | 0.0 |
+| msgpack | New | 37.5 | 37.5 | 7.5 | 7.5 | 7.5 | 7.5 |
+| Peewee | New | 25.0 | 25.0 | 5.0 | 25.0 | 5.0 | 0.0 |
+| PyMySQL | Old | 0.0 | 50.0 | 0.0 | 50.0 | 0.0 | 50.0 |
+| simplejson | New | 25.0 | 25.0 | 5.0 | 5.0 | 5.0 | 5.0 |
+
+Q uses Qwen3 letters, Likely uses the more probable binding, and Cal. minimizes earlier mismatch. Each pair reports local and migration loss percentages. The new inputs only contribute to measurement.
+
+> For Marshmallow, selecting a requested binding on the installed release can reproduce the requested local behavior yet disagree with the older release. Each behavioral loss depends on a particular reference.
+
+Evidence · [analysis/predictions.md](../analysis/predictions.md) · [analysis/projection.py](../analysis/projection.py) · [checks/projection.py](../checks/projection.py) · [results/projection.json](../results/projection.json) · [results/projection.csv](../results/projection.csv) · [results/installations.csv](../results/installations.csv) · [results/holdout_calls.csv](../results/holdout_calls.csv)
+
 <a id="precedent"></a>
 
-## S47. How much does a stopping rule explain?
+## S62. How much does a stopping rule explain?
 
 This earlier evaluation followed Qwen3 4B after it had already submitted a program that passed a finite check. It studied feedback on selected starts. Every number on this page belongs to the earlier program experiment.
 
@@ -1817,7 +2315,7 @@ Evidence · [../astra_next/cohort/trace.json](../../astra_next/cohort/trace.json
 
 <a id="earlier"></a>
 
-## S48. Which results informed development?
+## S63. Which results informed development?
 
 The December screens concerned choices between two implementations of an API. A separate pilot allowed complete files. Neither task supplies observations for the 60-package study.
 
@@ -1856,7 +2354,7 @@ Evidence · [../astra/audit.json](../../astra/audit.json) · [../astra/stat.json
 
 <a id="rebuild"></a>
 
-## S49. How to check the central comparison
+## S64. How to check the central comparison
 
 There are two starting points. For a quick check of the letter series, use the small ZIP directly. Use the full extracted companion to inspect the individual decisions, every denominator and the statistical summaries.
 
@@ -1870,7 +2368,7 @@ python3 -I -B -S headline.zip --json
 
 Use Python 3.11 with its standard library. Inspect the program by extracting the ZIP and opening __main__.py. It reads the two original series, checks the saved records and reconstructs the decisions from prompt fields. No supplementary table serves as an input to this reader.
 
-> Look for the rows for Qwen3. Under explicit orders, Pass is 50 of 60. For the visible evidence pairs, Both is 6 of 120, Same is 107 of 120 and Pass is 0 of 60. Possible is 1 of 60. The answer-only bound assumes the same decision rule within a pair. It cannot use a feature of the varying input.
+> Look for the rows for Qwen3. Under explicit orders, Pass is 50 of 60. For the visible evidence pairs, Both is 6 of 120, Same is 107 of 120 and Pass is 0 of 60. Possible is 1 of 60. The 54.33% ceiling uses one reply, the installation, display and labeling. The lookup can differ across labelings. It lacks the deck and the other reply. Giving it both replies raises the ceiling to 58%.
 
 ### From the root of the extracted companion
 
@@ -1884,13 +2382,13 @@ The first command runs the offline checks. The next two isolate particular compa
 
 ### Interpreting a mismatch
 
-Check the archive digest and interpreter version before changing any inputs. Keep the observed difference and the original files. A byte mismatch can signal a different build environment. A changed prompt, assignment, grade or count requires investigation even if the final percentages still round to the published values.
+Check the ZIP against the separately supplied SHA256SUMS and confirm the interpreter version. Keep the observed difference and the original files. A byte mismatch can signal a different build environment. A changed prompt, assignment, grade or count requires investigation even if the final percentages still round to the reported values.
 
 Evidence · [distribution/QUICK.md](../distribution/QUICK.md) · [checks/headline.py](../checks/headline.py) · [checks/recount.py](../checks/recount.py) · [checks/reconcile.py](../checks/reconcile.py) · [review/recount.json](../review/recount.json) · [analysis/produce.py](../analysis/produce.py)
 
 <a id="paths"></a>
 
-## S50. Follow one observation through the files
+## S65. Follow one observation through the files
 
 The case ID identifies the selected declaration. A trial ID identifies a prompt within one series. The trial ID and the series together locate a reply. An input index identifies one of two calls in the separate runtime study.
 
@@ -1914,18 +2412,20 @@ Under ../astra_next/binding/runs, open the series directory. Read the plan and e
 | selected.csv | 96 | Caller input on the model's assigned base and series |
 | suites.csv | 48 | Package and series on the assigned base |
 | fresh.csv | 288 | One repeat of an archived call in a fresh process |
+| holdout.csv | 112 | One new input and migration or local direction |
+| behavior_value.csv | 28 | Fitted and calibrated gains per direction |
 
 Several files encode different comparisons on the same replies. The sum of these row counts is not a sample size. Some rows also retain missing outcomes or alternative decoding rules.
 
 > For a caller join, use only the assigned base. A variant ending in _patch is the copy edited on that base. Its digest differs from the file shipped in the opposite release. Never substitute the latter for the edit.
 
-Evidence · [results/installations.csv](../results/installations.csv) · [results/pairs.csv](../results/pairs.csv) · [results/matched.csv](../results/matched.csv) · [results/projects.csv](../results/projects.csv) · [checks/recount.py](../checks/recount.py) · [analysis/archive.py](../analysis/archive.py)
+Evidence · [results/installations.csv](../results/installations.csv) · [results/pairs.csv](../results/pairs.csv) · [results/matched.csv](../results/matched.csv) · [results/projects.csv](../results/projects.csv) · [checks/recount.py](../checks/recount.py) · [analysis/archive.py](../analysis/archive.py) · [results/holdout.csv](../results/holdout.csv) · [results/behavior_value.csv](../results/behavior_value.csv)
 
 <a id="sources"></a>
 
-## S51. Two levels of source verification
+## S66. Two levels of source verification
 
-Scoring the decisions needs only the published records. Reviewing the byte positions or repeating the calls requires the indicated historical source distributions as well. Acquisition is separate from every offline check.
+Scoring the decisions needs only the saved records. Reviewing the byte positions or repeating the calls requires the indicated historical source distributions as well. Acquisition is separate from every offline check.
 
 ### 1   Inspect the code without running it
 
@@ -1948,13 +2448,20 @@ python3.11 -B -S -m paper.astra_tse.checks.fresh
 
 These commands use saved records and require no source cache. They check the call addresses, per-call logic, hashes and comparison tables. The independent reader also checks the model decision tables against the repeated observations.
 
+### 3   Check migration decisions on new inputs
+
+~~~text
+python3.11 -B -S -m paper.astra_tse.holdout.audit
+python3.11 -B -S -m paper.astra_tse.checks.holdout
+~~~
+
 > Re-executing third-party code is a separate, optional step. The replay guide specifies macOS and CPython 3.11.18, a source tree check, an empty interpreter preflight and an explicit execution mode. Preserve any incomplete dispatch and use a new directory for an independent repeat. A rerun has its own times and hashes. Compare the traces and observations at each address.
 
 Evidence · [distribution/archives.csv](../distribution/archives.csv) · [distribution/SOURCES.md](../distribution/SOURCES.md) · [checks/source_audit.py](../checks/source_audit.py) · [replay/README.md](../replay/README.md) · [replay/protocol.md](../replay/protocol.md)
 
 <a id="new-model"></a>
 
-## S52. How to score another model separately
+## S67. How to score another model separately
 
 The historical laboratory exports the visible prompts and grades one complete set of replies. These commands demonstrate the format with a deterministic control. They issue no requests to an inference service.
 

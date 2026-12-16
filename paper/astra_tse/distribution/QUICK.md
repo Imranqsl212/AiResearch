@@ -33,6 +33,14 @@ collection dates are inside the records.
 * The second table compares the two labelings of a fixed order or deck. Retained
   means both replies chose the same physical default. The fractions optimal among
   retained choices have no value when no comparison was retained.
+* The third table uses both replies to a single condition together. It orders
+  them by putting the menu in which A denotes the display first. The program
+  tries each of 16 binary rules on AA, AB, BA and BB. The site columns optimize
+  separately at each installation. The shared columns optimize over one rule
+  for all sites. Each maximum is taken separately. This task has two outputs
+  per installation. The JSON field `together` includes every rule, with D for
+  the displayed binding and O for the opposite one. The lookup scores are
+  descriptive upper limits fitted to the same data used to measure them.
 * The last table matches orders and decks that favor the same action. Display
   is the letter referring to the observation. Target is the common optimal
   letter. The four rows per model use the same sixty cases.
@@ -44,7 +52,7 @@ collection dates are inside the records.
 
 ## Scope and provenance
 
-The published experiment recorded two complete 600-prompt letter series. The
+The original experiment recorded two complete 600-prompt letter series. The
 reader checks pinned record digests, chain order, prompt and answer hashes, the
 two protocol documents and model manifests. It derives targets from the text
 by enumerating the two requests and ten possible card positions. It reads no

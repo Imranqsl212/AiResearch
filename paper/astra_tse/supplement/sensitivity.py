@@ -269,8 +269,8 @@ def simulation():
     p.p("Keep and switch each cover 120 orders. Orders and inferences count hits in 240 "
         "decisions per task. Pair and repeat measures use 120 opposing pairs. All orders and "
         "all decks require four hits on an installation. Agreement weights each visible deck by "
-        "its conditional request probabilities. Lookup gives the best agreement with the "
-        "reply and menu as input.")
+        "its conditional request probabilities. Lookup fits a function of one reply for each "
+        "installation and labeling.")
     p.note("Each gain compares visible with masked agreement. Keep gain and switch gain "
            "condition on the type of request. The two conditional gains have opposite signs. "
            "Their deletion ranges preserve those signs. Both simulated package ranges for "

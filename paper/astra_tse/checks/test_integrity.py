@@ -1,0 +1,76 @@
+"""Falsification checks for assignment, target separation, transport and arithmetic."""
+from collections import Counter
+from hashlib import sha256
+from pathlib import Path
+from tempfile import TemporaryDirectory
+from unittest import TestCase
+from unittest.mock import patch
+
+from paper.astra_next.binding import lab
+from ..analysis import pairs
+from ..distribution.packing import inventory,safe
+from ..verify import check_package
+
+
+class Integrity(TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.plan = list(lab.export("switch"))
+        cls.replies = [lab.simple(row) for row in cls.plan]
+
+    def test_target_separation(self):
+        for prompts in (self.plan,list(lab.export("literal"))):
+            self.assertEqual(len(prompts),600)
+            self.assertEqual(len({x["trial_id"] for x in prompts}),600)
+            for r in prompts:
+                self.assertEqual(set(r),{"trial_id","prompt","prompt_sha256","options","schema"})
+                self.assertEqual(sha256(r["prompt"].encode()).hexdigest(),r["prompt_sha256"])
+                self.assertEqual(set(r["options"]),{"seed","num_ctx","num_predict","temperature"})
+                self.assertFalse(set(r) & {"meta","correct","arm","target","decision"})
+
+    def test_reject_swaps_and_repeats(self):
+        a,b,*rest = self.replies
+        with patch.object(lab,"intervals",side_effect=AssertionError("reached scoring")):
+            for sequence in ([b,a,*rest],[a,a,*rest],[dict(a,prompt_sha256=b["prompt_sha256"]),b,*rest],
+                             [dict(a,model="other"),b,*rest],[dict(a,target="A"),b,*rest],
+                             self.replies[:-1],self.replies+[a]):
+                with self.assertRaises(ValueError):
+                    lab.grade("switch",sequence)
+
+    def test_duplicate_answer_field(self):
+        with TemporaryDirectory() as d:
+            p = Path(d)/"replies"
+            p.write_text('{"response":"A","response":"B"}\n',encoding="utf-8")
+            with self.assertRaises(ValueError):
+                list(lab.read_rows(p))
+
+    def test_wrong_pair_denominator(self):
+        incomplete = Counter(projects=1,pairs=1,both=1)
+        with self.assertRaisesRegex(ValueError,"pair partition"):
+            pairs.summarize([incomplete],"direct")
+        extra = Counter(projects=1,pairs=2,both=1,opposite=1,same=1)
+        with self.assertRaisesRegex(ValueError,"pair partition"):
+            pairs.summarize([extra],"evidence")
+
+    def test_root_manifest_content_and_paths(self):
+        with TemporaryDirectory() as d:
+            root = Path(d)
+            name = "paper/astra_tse/verify.py"
+            (root/name).parent.mkdir(parents=True)
+            (root/name).write_bytes(b"first")
+            text = inventory({name:b"first"})
+            index = root/"SHA256SUMS"
+            index.write_bytes(text)
+            check_package(root)
+            (root/name).write_bytes(b"second")
+            with self.assertRaisesRegex(ValueError,"Manifest mismatch"):
+                check_package(root)
+            (root/name).write_bytes(b"first")
+            index.write_bytes(text+text)
+            with self.assertRaisesRegex(ValueError,"Manifest mismatch"):
+                check_package(root)
+            with self.assertRaises(ValueError):
+                inventory({"one":b"a","ONE":b"b"})
+            for path in ("../result","doc/../result","/result","C:/result","a\\file","a//file"):
+                with self.assertRaises(ValueError):
+                    safe(path)

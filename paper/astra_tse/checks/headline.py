@@ -160,6 +160,35 @@ def decoder_bounds(cells):
     return max(results)
 
 
+def combine(records,contexts,arms):
+    """Enumerate 16 rules on two simultaneous answers with no access to the changing field."""
+    rules = {"".join(policy):Counter() for policy in product("DO",repeat=4)}
+    fitted = Counter()
+    for name,g in records.items():
+        _,display = contexts[name]
+        cases = []
+        for arm in arms:
+            # Under this ordering the first answer comes from the menu where A is the display.
+            left = g[display,arm]
+            right = g[1-display,arm]
+            require(left[1]==right[1][::-1],"intent differs between labelings")
+            slot = 2*LABELS.index(left[0])+LABELS.index(right[0])
+            cases.append((slot,left[1]))
+        require(cases[0][1]==cases[1][1][::-1], "opposed optimal actions")
+        best = []
+        for rule,box in rules.items():
+            credit = [weights[int(rule[slot]=="O")] for slot,weights in cases]
+            hits = sum(amount==max(weights) for amount,(_,weights) in zip(credit,cases))
+            stats = Counter(complete=int(hits==2),hits=hits,mass=sum(credit))
+            best.append(stats)
+            box.update(stats)
+        for measure in ("complete","hits","mass"):
+            fitted[measure] += max(x[measure] for x in best)
+        require(max(v["complete"] for v in best)==int(cases[0][0]!=cases[1][0]),"vector limit")
+    shared = {k:max(x[k] for x in rules.values()) for k in fitted}
+    return {"site":dict(fitted),"common":shared,"policies":{k:dict(x) for k,x in rules.items()}}
+
+
 def same_goal(rows, name, g):
     """Match by maximizing the enumerated ticket mass, using neither arm metadata nor grades."""
     direct, hidden = {}, {}
@@ -295,6 +324,8 @@ def reconstruct(key, read=files, site=None):
         rows[name] = {"direct": dict(d), "evidence": dict(e)}
     report = dict(direct=dict(direct), evidence=dict(evidence), passing_direct=dict(restricted),
                   projects=rows, matched=cells_by_label(matched, rows), sequence=sequence.hexdigest())
+    report["together"] = dict(direct=combine(records,contexts,("retain","change")),
+                             evidence=combine(records,contexts,("high","low")))
     if site:
         report["site"] = timeline
     return report
@@ -337,7 +368,7 @@ def main():
         print(json.dumps(out,sort_keys=True,indent=2))
         return
     print("Each row covers 60 installations, 120 pairs and 240 decisions.")
-    print("Possible is the maximum number of installations a lookup could pass with context and reply.")
+    print("Possible and Best mean fit a lookup per installation and labeling, using one reply at a time.")
     print("Mean is expected ticket success under the stipulated request law.")
     print("Model        Task       Hits  Both Opposite Same  Pass Possible     Mean  Best mean")
     for name, report in out.items():
@@ -353,6 +384,15 @@ def main():
             data = Counter(report[task])
             good, kept = data["correct"], data["kept"]
             print(f"{name:12} {task:10} {kept:10} {good:9} {kept-good:11} {120-kept:10}")
+    print("\nRead both replies per condition. Site-specific and shared lookup limits are fitted.")
+    print("A complete site needs two optimal outputs. Hit and mean denominators are 120 conditions.")
+    print("Model        Task        Sites  Hits   Best mean    Shared sites  Shared hits")
+    for name, report in out.items():
+        for task in ("direct","evidence"):
+            entry = report["together"][task]
+            site,common = entry["site"],entry["common"]
+            print(f"{name:12} {task:10} {site['complete']:6} {site['hits']:5} {site['mass']/1200:11.2%}"
+                  f" {common['complete']:15} {common['hits']:12}")
     print("\nMatch by the label of the displayed value and the common target (60 per cell).")
     print("Model        Display  Target    Explicit   Inferred   Both   Neither")
     for name, report in out.items():

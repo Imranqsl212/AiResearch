@@ -60,18 +60,21 @@ def records(write):
     print("Historical selection and argument check",replay())
     cli("cohort.recount",base=OLD)
     cli("binding.closure",base=OLD)
+    cli("binding.diagnostics",base=OLD)
     cli("runtime_pairs.score",base=OLD)
     cli("checks.history")
     cli("distribution.sources",write)
     cli("distribution.quick",write)
     cli("replay.plan")
     cli("replay.audit")
+    cli("holdout.plan")
+    cli("holdout.audit",write)
 
 
 def tables(write):
     from .analysis import produce
     produce.run(write)
-    for task in ("agreement","stakes","formatting","fallback","menus","combined","selection"):
+    for task in ("agreement","stakes","formatting","fallback","menus","combined","selection","behavior_value","projection"):
         cli("analysis."+task,write)
 
 
@@ -83,14 +86,16 @@ def estimates(write):
 
 
 def independent(write):
-    from .checks import agreement, behavior, fresh, stakes
+    from .checks import agreement, behavior, combined, fresh, holdout, projection, selection, stakes
     cli("checks.reconcile",write)
     print("Independent check of",agreement.run(),"agreement decisions.")
     print("Checked",stakes.run(),"configurations with different error costs.")
     for task in ("formatting","fallback","menus"):
         cli("checks."+task)
-    cli("checks.combined")
-    cli("checks.selection")
+    combined.verify()
+    selection.verify()
+    holdout.verify()
+    projection.verify()
     behavior.verify()
     print("Independent check of the fresh interpreters",dict(fresh.verify(*fresh.data())))
 
@@ -102,6 +107,7 @@ def article(write):
     compose.build(write)
     cli("checks.provenance",write)
     supplement.verify(supplement.contents(),write)
+    cli("demo.build",write)
     saved = ROOT/"artwork"/"values.json"
     raw = (json.dumps(data(),indent=2,sort_keys=True,ensure_ascii=False)+"\n").encode()
     if write:

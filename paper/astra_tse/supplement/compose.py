@@ -6,29 +6,31 @@ from itertools import groupby
 import json
 import re
 
-from . import callers, comparison, decision, outcomes, reproduction, sensitivity, setup
+from . import callers, comparison, decision, followup, outcomes, reproduction, sensitivity, setup, transfer
 from .model import HERE, Page, data_digest, index_by_key, markdown, require, text_file
 
 
 def contents():
-    sections = [module.pages() for module in
-                (setup,outcomes,comparison,decision,sensitivity,callers,reproduction)]
+    sections = [setup.pages(), outcomes.pages(), comparison.pages()+[followup.two(),followup.pooled()],
+                decision.pages(),sensitivity.pages()+[followup.strings()],
+                callers.pages()+[followup.selection()],transfer.pages(),reproduction.pages()]
     numbered = [page for group in sections for page in group]
-    title = text_file("metadata.json")["title"]
-    first = Page("contents","Contents  /  1 of 2",title,
-                 "This guide accompanies the article. Start with the sample and the individual "
-                 "decisions below. The next page lists sensitivity checks, caller results "
-                 "and instructions for reproducing the findings offline.",[])
-    second = Page("contents-more","Contents  /  2 of 2","Analysis, callers and reproduction",
-                  "The final section gives commands for reading the saved data on a clean system.",[])
-    first.link("Continue",[(second.key,second.title)])
+    first = Page("contents","Contents  /  1 of 3",text_file("metadata.json")["title"],
+                 "Start here for the sampling frame, prompts and decisions. The next two "
+                 "contents pages link to the analysis and to the executable evidence.",[])
+    second = Page("contents-more","Contents  /  2 of 3","Decision rules and sensitivity",
+                  "These pages track how a result changes with the information supplied "
+                  "to a downstream tool and the unit used to count a success.",[])
+    third = Page("contents-last","Contents  /  3 of 3","Source files, callers and reproduction",
+                 "The final section gives commands for reading the saved data on a clean system.",[])
+    first.link("Continue",[(second.key,second.title),(third.key,third.title)])
     for n,(section,pages) in enumerate(groupby(numbered,lambda p: p.section)):
-        target = first if n < 3 else second
+        target = first if n < 2 else second if n < 5 else third
         target.link(section,[(page.key,page.title) for page in pages])
-    first.note("File paths in the footers start at paper/astra_tse. A path beginning "
-               "with two dots starts in the parent paper directory. Each Contents link "
-               "returns to the index for that page.")
-    return [first,second,*numbered]
+    first.note("File paths in footers start at paper/astra_tse. A path beginning with two "
+               "dots starts in the parent paper directory. Each Contents link returns to "
+               "the index for that page.")
+    return [first,second,third,*numbered]
 
 
 def links(page):
@@ -36,7 +38,7 @@ def links(page):
 
 
 def ancestors(pages):
-    return {entry:key for key in (0,1) for entry in links(pages[key])}
+    return {entry:key for key in (0,1,2) for entry in links(pages[key])}
 
 
 def encoded(data):
@@ -46,7 +48,7 @@ def encoded(data):
 def assemble(pages):
     index = index_by_key(pages)
     require(all(re.fullmatch(r"[a-z0-9-]+",key) for key in index), "portable identifiers")
-    require(links(pages[0])+links(pages[1]) == list(index)[1:], "contents coverage and order")
+    require(links(pages[0])+links(pages[1])+links(pages[2]) == list(index)[1:], "contents coverage and order")
     require(len({page.title for page in pages})==len(pages), "duplicate title")
     sources = {}
     on_page = {}

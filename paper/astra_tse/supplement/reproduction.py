@@ -114,8 +114,9 @@ def rerun():
         "serves as an input to this reader.")
     p.note("Look for the rows for Qwen3. Under explicit orders, Pass is 50 of 60. For the "
            "visible evidence pairs, Both is 6 of 120, Same is 107 of 120 and Pass is 0 of 60. "
-           "Possible is 1 of 60. The answer-only bound assumes the same decision rule "
-           "within a pair. It cannot use a feature of the varying input.")
+           "Possible is 1 of 60. The 54.33% ceiling uses one reply, the installation, "
+           "display and labeling. The lookup can differ across labelings. It lacks the "
+           "deck and the other reply. Giving it both replies raises the ceiling to 58%.")
     p.h("From the root of the extracted companion")
     p.code("python3.11 -B -S -m paper.astra_tse.verify",
            "python3.11 -B -S -m paper.astra_tse.checks.reconcile",
@@ -126,10 +127,10 @@ def rerun():
         "the caller observations with the selected defaults. None makes model requests, "
         "downloads files or imports any of the historical packages.")
     p.h("Interpreting a mismatch")
-    p.p("Check the archive digest and interpreter version before changing any inputs. "
+    p.p("Check the ZIP against the separately supplied SHA256SUMS and confirm the interpreter version. "
         "Keep the observed difference and the original files. A byte mismatch can signal a "
         "different build environment. A changed prompt, assignment, grade or count requires "
-        "investigation even if the final percentages still round to the published values.")
+        "investigation even if the final percentages still round to the reported values.")
     return p
 
 
@@ -139,7 +140,8 @@ def tables():
              "prompt within one series. The trial ID and the series together locate a reply. "
              "An input index identifies one of two calls in the separate runtime study.",
              ["results/installations.csv","results/pairs.csv","results/matched.csv","results/projects.csv",
-              "checks/recount.py","analysis/archive.py"])
+              "checks/recount.py","analysis/archive.py","results/holdout.csv",
+              "results/behavior_value.csv"])
     p.h("From a prompt to a physical choice")
     p.p("Start in results/installations.csv. For R027 find the base, display and decks. "
         "In results/pairs.csv select the same case and one series. The mode_A column gives "
@@ -161,7 +163,9 @@ def tables():
             ("callers","One input and direction with the opposite reference"),
             ("selected","Caller input on the model's assigned base and series"),
             ("suites","Package and series on the assigned base"),
-            ("fresh","One repeat of an archived call in a fresh process")]:
+            ("fresh","One repeat of an archived call in a fresh process"),
+            ("holdout","One new input and migration or local direction"),
+            ("behavior_value","Fitted and calibrated gains per direction")]:
         rows.append([key+".csv",len(tab(key)),meaning])
     p.table("How to read the results directory",["File","Rows","Unit"],rows,
             [121,56,339],left=3,density="compact",
@@ -177,7 +181,7 @@ def tables():
 def source():
     files = read("distribution/archives.csv")
     p = Page("sources",SECTION,"Two levels of source verification",
-             "Scoring the decisions needs only the published records. Reviewing the byte "
+             "Scoring the decisions needs only the saved records. Reviewing the byte "
              "positions or repeating the calls requires the indicated historical source "
              "distributions as well. Acquisition is separate from every offline check.",
              ["distribution/archives.csv","distribution/SOURCES.md","checks/source_audit.py",
@@ -202,6 +206,9 @@ def source():
     p.p("These commands use saved records and require no source cache. They check the "
         "call addresses, per-call logic, hashes and comparison tables. The independent "
         "reader also checks the model decision tables against the repeated observations.")
+    p.h("3   Check migration decisions on new inputs")
+    p.code("python3.11 -B -S -m paper.astra_tse.holdout.audit",
+           "python3.11 -B -S -m paper.astra_tse.checks.holdout")
     p.note("Re-executing third-party code is a separate, optional step. The replay guide "
            "specifies macOS and CPython 3.11.18, a source tree check, an empty interpreter "
            "preflight and an explicit execution mode. Preserve any incomplete dispatch "

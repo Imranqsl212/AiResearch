@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en" data-type="software">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="page-type" content="software">
+<meta name="site-kind" content="software">
+<meta name="description" content="Choose a Python default, then check it against measured caller results and a stated sampling law.">
+<meta name="theme-color" content="#f7f6f1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; base-uri 'none'; connect-src 'none'; form-action 'none'">
+<title>Which default should ship? · Python migration study</title>
+<style>@CSS@</style>
+</head>
+<body>
+<a href="#decision" class="skip">Skip to the exercise</a>
+<header><div class="wrap bar">
+  <span class="wordmark"><span class="mark" aria-hidden="true"></span> Python migration study</span>
+  <nav aria-label="Study"><a href="#how">Calculation</a><a href="#recorded">Model data</a></nav>
+</div></header>
+<main>
+<section class="wrap" id="decision" aria-labelledby="title">
+  <div class="heading">
+    <div><h1 id="title">Which default should ship?</h1>
+      <p class="dek">A client wants to preserve behavior from another release. One result survives. How was it chosen?</p></div>
+    <button type="button" id="reset" class="secondary">Reset example</button>
+  </div>
+  <div class="workspace">
+    <div class="inputs">
+      <div class="pair">
+        <label>Package<select id="project"></select></label>
+        <label>Migration<select id="direction"></select></label>
+      </div>
+      <div class="trace">
+        <div class="file" id="file"></div>
+        <div class="diff"><span id="original"></span><span id="replacement"></span></div>
+        <div class="line"><span>Reference run</span><span id="sourceRelease"></span></div>
+        <label class="detail">Test input<select id="probe"></select></label>
+        <label class="detail">Observed result<select id="result"></select></label>
+        <div class="record"><code id="shown"></code><span id="match"></span></div>
+      </div>
+      <fieldset><legend>Who picked the setting?</legend>
+        <p class="explain">The active runner draws one of ten cards. A filled card selects the client's setting. An empty card selects the other.</p>
+        <div id="runners">
+        <div class="runner">
+          <label><input type="radio" name="source" value="0" checked> Iris</label>
+          <div class="deck" aria-hidden="true" id="deck0"></div>
+          <label class="stepper"><span class="sr">Iris matching cards</span><select id="q0"></select></label>
+        </div>
+        <div class="runner">
+          <label><input type="radio" name="source" value="1"> Jade</label>
+          <div class="deck" aria-hidden="true" id="deck1"></div>
+          <label class="stepper"><span class="sr">Jade matching cards</span><select id="q1"></select></label>
+        </div>
+        </div>
+      </fieldset>
+    </div>
+    <div class="answer">
+      <h2>Choose a file or ask the client</h2>
+      <p id="scenario" class="explain"></p>
+      <div role="group" aria-label="Your action" class="actions">
+        <button type="button" data-pick="KEEP" aria-pressed="false">KEEP</button>
+        <button type="button" data-pick="SWITCH" aria-pressed="false">SWITCH</button>
+        <button type="button" data-pick="ASK" aria-pressed="false">ASK</button>
+      </div>
+      <div class="outcome" role="status" aria-atomic="true"><strong id="verdict">Make your choice</strong><p id="reason">Compare the expected costs below. Smaller is better.</p></div>
+      <div class="risk">
+        <div class="line"><h3>Expected cost</h3><span>points per input</span></div>
+        <div class="meter" id="keepRisk"><span>Keep</span><div><i></i></div><output></output></div>
+        <div class="meter" id="switchRisk"><span>Switch</span><div><i></i></div><output></output></div>
+        <div class="meter" id="askRisk"><span>Ask</span><div><i></i></div><output></output></div>
+      </div>
+      <div class="line prior"><label for="fee">Question fee</label><output for="fee" id="feeValue"></output></div>
+      <input type="range" id="fee" min="0" max="100" step="1" value="12">
+      <p class="explain" id="threshold"></p>
+      <details id="settings"><summary>Prior and costs of errors</summary>
+        <div class="line"><label for="priorOld">Prior on older setting</label><output id="priorOldValue" for="priorOld"></output></div>
+        <input type="range" id="priorOld" min="0" max="100" step="5" value="50">
+        <div class="line"><label for="keepCost">Mismatch after keeping</label><output id="keepCostValue" for="keepCost"></output></div>
+        <input type="range" id="keepCost" min="0" max="250" step="5" value="100">
+        <div class="line"><label for="switchCost">Mismatch after switching</label><output id="switchCostValue" for="switchCost"></output></div>
+        <input type="range" id="switchCost" min="0" max="250" step="5" value="100">
+      </details>
+    </div>
+  </div>
+</section>
+<section id="how" class="band">
+  <div class="wrap"><h2>How the result changes the decision</h2>
+  <div class="twocol">
+    <article><h3>Two possible contracts</h3>
+      <p id="posterior"></p>
+      <table><caption id="calLabel"></caption><thead><tr><th scope="col">Setting</th><th scope="col">Keep</th><th scope="col">Switch</th></tr></thead><tbody id="cal"></tbody></table>
+      <p>Each cell counts mismatches on two earlier inputs. If the file uses the right value, other changes in the library can still alter a result.</p>
+    </article>
+    <article><h3>When is a question worthwhile?</h3>
+      <p>Weight each row by the updated probability of its setting. Multiply the fraction of mismatches by the cost for that action. For ASK, select the cheaper file within each row before averaging, then add the fee.</p>
+      <p id="question"></p>
+      <h3>Four new inputs</h3>
+      <p id="heldout"></p>
+    </article>
+  </div>
+  </div>
+</section>
+<section id="recorded" class="wrap">
+  <h2>What did the models choose?</h2>
+  <p class="dek">The models saw a binding and a visible or hidden deck. They never saw the caller result above, a second runner, adjustable costs or the option to ask.</p>
+  <div class="pair filters">
+    <label>Observed conditions<select id="regime"><option value="high">9 matching cards</option><option value="low">1 matching card</option><option value="hidden">Cards hidden</option></select></label>
+    <label>Installation sample<select id="sample"><option value="all">All 60 packages</option><option value="site">Selected package</option></select></label>
+  </div>
+  <p id="scope"></p>
+  <table class="models"><caption>Recorded choices under both labelings</caption>
+    <thead><tr><th scope="col">Model and reply</th><th scope="col">Keep</th><th scope="col">Switch</th><th scope="col">Invalid</th></tr></thead>
+    <tbody id="replies"></tbody>
+  </table>
+  <p class="explain">An invalid literal earns no credit. The rates use all recorded replies in each row. These frequencies stay fixed when you adjust the exercise.</p>
+</section>
+</main>
+<footer><div class="wrap bar"><span>Local exercise · No answers saved</span><a href="#decision">Back to the decision</a></div></footer>
+<noscript>Enable local JavaScript to use the exercise.</noscript>
+<script type="application/json" id="evidence">@DATA@</script>
+<script>@LOGIC@</script>
+<script>@VIEW@</script>
+</body>
+</html>

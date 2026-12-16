@@ -1,6 +1,8 @@
 # Paths within paper/astra_tse. The article edition and the prior evidence are added separately.
 . __init__.py verify.py
 analysis __init__.py agreement.md agreement.py alternatives.md archive.py caller_design.md callers.py
+analysis predictions.md projection.py
+analysis behavior_value.md behavior_value.py
 analysis selection.md selection.py
 analysis combined.py two_replies.md
 analysis decisions.md decoder.md decoders.py diagnostics.py fallback.md fallback.py finite.py
@@ -8,19 +10,28 @@ analysis formatting.md formatting.py frame.py matched.py menus.md menus.py paire
 analysis produce.py sampling.py source_design.md stakes.md stakes.py
 artwork __init__.py draw.py values.json values.py VERA-NOTICE.txt
 checks __init__.py agreement.py behavior.py bootstrap.py crosstab.py fallback.py finite.py formatting.py
+checks holdout.py test_holdout.py
+checks projection.py test_projection.py
+checks test_behavior_value.py test_integrity.py
 checks selection.py test_selection.py
 checks combined.py test_combined.py
 checks fresh.py headline.py history.py layout.py menus.py provenance.py reconcile.py recount.py
 checks source_audit.py stakes.py units.py verified_sources.json
 checks test_agreement.py test_fallback.py test_finite.py test_formatting.py test_fresh.py
 checks test_match.py test_menus.py test_quick.py test_sources.py test_stakes.py
+demo README.md __init__.py build.py check.cjs demo.css index.html index.html.in logic.js test.cjs view.js
 distribution __init__.py archives.csv packing.py quick.py sources.py QUICK.md SOURCES.md
+holdout README.md __init__.py audit.py calibration.json calls.jsonl.gz collect.py decision.py
+holdout design.json one_call.py plan.py protocol.md score.py
 output headline.zip
 reference COMPARISON.md MODELS.md READINGS.md checkpoints.json crossref.json literature.json
 reference readings.json releases.json score-before-release.txt sensitivity-before-stop.txt
 reference/models release_c.json release_g.json release_m.json release_t.json
 replay README.md __init__.py audit.py calls.jsonl.gz collect.py design.json one_call.py plan.py protocol.md worker.py
 results agreement.csv agreement.json callers.csv fallback.csv fallback.json finite.json formatting.csv
+results holdout.json holdout.csv holdout_calls.csv holdout_checks.csv
+results support.csv projection.csv projection.json
+results behavior_value.csv
 results selection.csv selection.json
 results combined.csv combined.json
 results formatting.json fresh.csv fresh.json installations.csv local.csv matched.csv matched.json menus.csv
@@ -28,9 +39,10 @@ results menus.json package_directions.csv pairs.csv projects.csv resampling.json
 results subsets.json suites.csv summary.json
 review RECOUNT.md recount.json resampling.json
 supplement __init__.py callers.py comparison.py compose.py decision.py guide.md index.json
-supplement layout.py model.py outcomes.py pdf.py reproduction.py sensitivity.py setup.py
+supplement transfer.py
+supplement followup.py layout.py model.py outcomes.py pdf.py reproduction.py sensitivity.py setup.py
 text 01-introduction.md.in 02-design.md.in 03-related.md.in 04-methods.md.in
-text 05-explicit.md.in 06-evidence.md.in 07-callers.md.in 08-robustness.md.in
+text 05-explicit.md.in 06-evidence.md.in 07-callers.md.in 07-migration.md.in 08-robustness.md.in
 text 09-discussion.md.in 10-endmatter.md.in
 text __init__.py abstract.md.in article.bib claims.json compose.py index.json measures.py metadata.json
 text pdf.py references.py tables.py typeset.py

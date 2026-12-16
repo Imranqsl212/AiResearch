@@ -98,6 +98,7 @@ def check_panels(wave, run, method, summary):
 
 def check_letters(wave, blocks, summary, matched, screens):
     report = headline.reconstruct(wave[-1])
+    joint = json.loads((ROOT/"results/combined.json").read_bytes())[wave]
     for name, sub in report["projects"].items():
         by_case = blocks[name]
         for task, stats in sub.items():
@@ -110,6 +111,16 @@ def check_letters(wave, blocks, summary, matched, screens):
         oracle = summary["decoder"][wave][task]["maps"]
         stats = report[task]
         by_label = screens[wave][task]['labels']
+        recomputed = report["together"][task]
+        together = joint[task]
+        for quantity in ("complete","hits","mass"):
+            equal(recomputed["site"][quantity],together["fitted"]["text"][quantity],
+                  (wave,task,"two replies",quantity))
+            original = {key:value[quantity] for key,value in together["shared"]["rules"].items()}
+            observed = {key:value[quantity] for key,value in recomputed["policies"].items()}
+            equal(original,observed,(wave,task,"common rules",quantity))
+            equal(max(original.values()),recomputed["common"][quantity],
+                  (wave,task,"shared maximum",quantity))
         equal([stats.get('kept', 0), stats.get('correct', 0)],
               [by_label['covered'], by_label['right']], (wave, task, 'relabeling'))
         for name, details in by_label['components'].items():

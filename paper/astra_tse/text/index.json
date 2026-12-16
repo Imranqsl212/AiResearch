@@ -44,6 +44,9 @@
     "https://doi.org/10.1016/j.jss.2025.112460",
     "https://aclanthology.org/2025.naacl-long.348/",
     "https://arxiv.org/abs/2606.25402v2",
+    "https://doi.org/10.1145/3377811.3380436",
+    "https://doi.org/10.1145/3643782",
+    "https://doi.org/10.1109/ICSME64153.2025.00081",
     "https://www.cs.tufts.edu/comp/150FP/archive/bill-mckeeman/DifferentailTesting.pdf",
     "https://doi.org/10.1109/TSE.2010.62",
     "https://doi.org/10.1145/2771783.2771791",
@@ -72,51 +75,54 @@
     "https://aclanthology.org/2026.acl-long.1987/"
   ],
   "names": {
-    "alister26": 27,
+    "alister26": 30,
     "alvim2012gain": 3,
-    "ambig26": 30,
+    "ambig26": 33,
     "barr15": 2,
-    "bbc26": 24,
+    "bbc26": 27,
     "blackwell51": 5,
-    "cam15": 41,
-    "chen26": 25,
+    "cam15": 44,
+    "chen20": 20,
+    "chen26": 28,
     "chou26": 10,
-    "dong26": 45,
+    "dong26": 48,
     "du22": 16,
-    "falcon": 44,
-    "gao26": 38,
+    "falcon": 47,
+    "gao26": 41,
     "gloaguen2026fixedbench": 15,
-    "hanna26": 37,
+    "hanna26": 40,
     "honarvar25": 9,
-    "jia11": 21,
+    "jayasuriya24": 21,
+    "jia11": 24,
     "jin26": 12,
     "kuhar25": 18,
-    "lee2026format": 36,
+    "lee2026format": 39,
     "liang26": 6,
     "libevo26": 19,
     "luo2025details": 13,
-    "manski05": 42,
-    "mckeeman98": 20,
-    "ministral": 40,
+    "manski05": 45,
+    "mckeeman98": 23,
+    "ministral": 43,
+    "monce25": 22,
     "montandon25": 17,
     "msgpack": 1,
     "nielsen14": 4,
-    "pournemat2026uncertainty": 32,
-    "pradel26": 23,
-    "pu20": 28,
-    "qi15": 22,
-    "qwen": 39,
-    "rafi2026order": 34,
+    "pournemat2026uncertainty": 35,
+    "pradel26": 26,
+    "pu20": 31,
+    "qi15": 25,
+    "qwen": 42,
+    "rafi2026order": 37,
     "ribeiro20": 8,
     "segura16": 7,
-    "shafto14": 26,
-    "si23": 29,
-    "simplejson": 43,
+    "shafto14": 29,
+    "si23": 32,
+    "simplejson": 46,
     "singhal2024nofuneval": 14,
     "specpath26": 11,
-    "tam2024speak": 35,
-    "wei24": 33,
-    "yuviler2026expairt": 31
+    "tam2024speak": 38,
+    "wei24": 36,
+    "yuviler2026expairt": 34
   },
   "ordinal": {
     "eq": {
@@ -135,8 +141,9 @@
       "callers": 5,
       "explicit": 1,
       "matched": 3,
+      "migration": 7,
       "patterns": 2,
-      "subsets": 7,
+      "subsets": 8,
       "suites": 6
     }
   },
@@ -161,6 +168,9 @@
     ],
     "cam15": [
       "Study design"
+    ],
+    "chen20": [
+      "Relation to existing evaluations"
     ],
     "chen26": [
       "Relation to existing evaluations"
@@ -187,6 +197,9 @@
       "Relation to existing evaluations"
     ],
     "honarvar25": [
+      "Relation to existing evaluations"
+    ],
+    "jayasuriya24": [
       "Relation to existing evaluations"
     ],
     "jia11": [
@@ -218,6 +231,9 @@
     ],
     "ministral": [
       "Study design"
+    ],
+    "monce25": [
+      "Relation to existing evaluations"
     ],
     "montandon25": [
       "Relation to existing evaluations"
@@ -278,176 +294,245 @@
     ]
   },
   "supplement": {
+    "caller-selection": {
+      "label": "S51",
+      "sections": [
+        "RQ3. What would a caller test establish?"
+      ]
+    },
     "contrast": {
-      "label": "S26",
+      "label": "S29",
       "sections": [
         "RQ2. Inferring the request"
       ]
     },
+    "deck-weights": {
+      "label": "S41",
+      "sections": [
+        "Alternative explanations"
+      ]
+    },
     "example": {
-      "label": "S11",
-      "sections": [
-        "Study design"
-      ]
-    },
-    "fallback": {
-      "label": "S17",
-      "sections": [
-        "RQ1. Following explicit orders"
-      ]
-    },
-    "fees": {
-      "label": "S27",
-      "sections": [
-        "Implications and limits"
-      ]
-    },
-    "frame": {
-      "label": "S5",
-      "sections": [
-        "Study design"
-      ]
-    },
-    "history": {
-      "label": "S4",
-      "sections": [
-        "Study design"
-      ]
-    },
-    "interruption": {
       "label": "S12",
       "sections": [
         "Study design"
       ]
     },
-    "joins": {
-      "label": "S44",
-      "sections": [
-        "RQ3. What would a caller test establish?"
-      ]
-    },
-    "law": {
-      "label": "S34",
-      "sections": [
-        "Study design"
-      ]
-    },
-    "linked-sites": {
-      "label": "S45",
-      "sections": [
-        "RQ3. What would a caller test establish?"
-      ]
-    },
-    "mappings": {
-      "label": "S23",
-      "sections": [
-        "RQ2. Inferring the request"
-      ]
-    },
-    "match": {
-      "label": "S19",
-      "sections": [
-        "RQ2. Inferring the request"
-      ]
-    },
-    "models": {
-      "label": "S10",
-      "sections": [
-        "Study design"
-      ]
-    },
-    "new-model": {
-      "label": "S52",
-      "sections": [
-        "Data and code availability"
-      ]
-    },
-    "optimistic": {
-      "label": "S16",
+    "fallback": {
+      "label": "S18",
       "sections": [
         "RQ1. Following explicit orders"
       ]
     },
-    "other-base": {
-      "label": "S42",
+    "fees": {
+      "label": "S30",
       "sections": [
-        "RQ3. What would a caller test establish?"
+        "RQ2. Inferring the request",
+        "Implications and limits"
       ]
     },
-    "parsing": {
-      "label": "S15",
-      "sections": [
-        "RQ1. Following explicit orders"
-      ]
-    },
-    "priors": {
-      "label": "S28",
-      "sections": [
-        "Alternative explanations"
-      ]
-    },
-    "probes": {
-      "label": "S39",
-      "sections": [
-        "Study design"
-      ]
-    },
-    "rebuild": {
-      "label": "S49",
-      "sections": [
-        "Data and code availability"
-      ]
-    },
-    "replication": {
-      "label": "S46",
-      "sections": [
-        "Study design"
-      ]
-    },
-    "simulation": {
-      "label": "S37",
-      "sections": [
-        "Study design"
-      ]
-    },
-    "sites1": {
+    "frame": {
       "label": "S6",
       "sections": [
         "Study design"
       ]
     },
-    "sites3": {
-      "label": "S8",
+    "history": {
+      "label": "S5",
       "sections": [
         "Study design"
       ]
     },
-    "source-files": {
-      "label": "S38",
+    "interruption": {
+      "label": "S13",
+      "sections": [
+        "Study design"
+      ]
+    },
+    "joins": {
+      "label": "S48",
       "sections": [
         "RQ3. What would a caller test establish?"
       ]
     },
-    "timeline": {
-      "label": "S3",
+    "law": {
+      "label": "S37",
       "sections": [
         "Study design"
       ]
     },
-    "type-targets": {
-      "label": "S32",
+    "linked-sites": {
+      "label": "S49",
       "sections": [
-        "Alternative explanations"
+        "RQ3. What would a caller test establish?"
       ]
     },
-    "types": {
+    "mappings": {
+      "label": "S24",
+      "sections": [
+        "RQ2. Inferring the request"
+      ]
+    },
+    "match": {
+      "label": "S20",
+      "sections": [
+        "RQ2. Inferring the request"
+      ]
+    },
+    "migration-ask": {
+      "label": "S59",
+      "sections": [
+        "RQ4. Using a result to guide migration",
+        "Implications and limits"
+      ]
+    },
+    "migration-assigned": {
+      "label": "S61",
+      "sections": [
+        "RQ4. Using a result to guide migration"
+      ]
+    },
+    "migration-controls": {
+      "label": "S57",
+      "sections": [
+        "RQ4. Using a result to guide migration"
+      ]
+    },
+    "migration-inputs": {
+      "label": "S54",
+      "sections": [
+        "RQ4. Using a result to guide migration"
+      ]
+    },
+    "migration-overlap": {
+      "label": "S56",
+      "sections": [
+        "RQ4. Using a result to guide migration"
+      ]
+    },
+    "migration-plan": {
+      "label": "S52",
+      "sections": [
+        "RQ4. Using a result to guide migration"
+      ]
+    },
+    "migration-projection": {
+      "label": "S60",
+      "sections": [
+        "RQ4. Using a result to guide migration"
+      ]
+    },
+    "models": {
+      "label": "S11",
+      "sections": [
+        "Study design"
+      ]
+    },
+    "new-model": {
+      "label": "S67",
+      "sections": [
+        "Data and code availability"
+      ]
+    },
+    "optimistic": {
+      "label": "S17",
+      "sections": [
+        "RQ1. Following explicit orders"
+      ]
+    },
+    "other-base": {
+      "label": "S46",
+      "sections": [
+        "RQ3. What would a caller test establish?"
+      ]
+    },
+    "parsing": {
+      "label": "S16",
+      "sections": [
+        "RQ1. Following explicit orders"
+      ]
+    },
+    "priors": {
       "label": "S31",
       "sections": [
         "Alternative explanations"
       ]
     },
+    "probes": {
+      "label": "S43",
+      "sections": [
+        "Study design"
+      ]
+    },
+    "rebuild": {
+      "label": "S64",
+      "sections": [
+        "Data and code availability"
+      ]
+    },
+    "replication": {
+      "label": "S50",
+      "sections": [
+        "Study design"
+      ]
+    },
+    "shared-rules": {
+      "label": "S27",
+      "sections": [
+        "RQ2. Inferring the request"
+      ]
+    },
+    "simulation": {
+      "label": "S40",
+      "sections": [
+        "Study design"
+      ]
+    },
+    "sites1": {
+      "label": "S7",
+      "sections": [
+        "Study design"
+      ]
+    },
+    "sites3": {
+      "label": "S9",
+      "sections": [
+        "Study design"
+      ]
+    },
+    "source-files": {
+      "label": "S42",
+      "sections": [
+        "RQ3. What would a caller test establish?"
+      ]
+    },
+    "timeline": {
+      "label": "S4",
+      "sections": [
+        "Study design"
+      ]
+    },
+    "two-answers": {
+      "label": "S26",
+      "sections": [
+        "Relation to existing evaluations",
+        "RQ2. Inferring the request"
+      ]
+    },
+    "type-targets": {
+      "label": "S35",
+      "sections": [
+        "Alternative explanations"
+      ]
+    },
+    "types": {
+      "label": "S34",
+      "sections": [
+        "Alternative explanations"
+      ]
+    },
     "values": {
-      "label": "S30",
+      "label": "S33",
       "sections": [
         "Alternative explanations"
       ]
@@ -713,6 +798,85 @@
       ],
       "sources": [
         "matched.json#pickrelease_t.all.{cells,pooled}"
+      ],
+      "wide": false
+    },
+    "migration": {
+      "caption": "Mismatch on four new inputs per package",
+      "columns": [
+        "Package",
+        "Up, fixed",
+        "Signal",
+        "Down, fixed",
+        "Signal"
+      ],
+      "left": 1,
+      "note": "Up migrates from the older release to the newer one. Down reverses that direction. Each pair of columns gives mismatch percentages without and with the recorded result and sampling rule. Each package has equal weight. A traced exception counts as an observation.",
+      "pad": 2,
+      "rows": [
+        [
+          "click",
+          "50.0",
+          "50.0",
+          "0.0",
+          "0.0"
+        ],
+        [
+          "falcon",
+          "25.0",
+          "5.0",
+          "25.0",
+          "5.0"
+        ],
+        [
+          "marshmallow",
+          "0.0",
+          "0.0",
+          "50.0",
+          "50.0"
+        ],
+        [
+          "msgpack",
+          "37.5",
+          "7.5",
+          "37.5",
+          "7.5"
+        ],
+        [
+          "peewee",
+          "0.0",
+          "0.0",
+          "25.0",
+          "25.0"
+        ],
+        [
+          "pymysql",
+          "0.0",
+          "0.0",
+          "50.0",
+          "50.0"
+        ],
+        [
+          "simplejson",
+          "25.0",
+          "5.0",
+          "25.0",
+          "5.0"
+        ],
+        [
+          "Total",
+          "19.6",
+          "9.6",
+          "30.4",
+          "20.4"
+        ]
+      ],
+      "rules": [
+        7
+      ],
+      "sources": [
+        "holdout.json#migration.directions.*",
+        "holdout.json#migration.counts"
       ],
       "wide": false
     },

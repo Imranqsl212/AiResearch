@@ -1,7 +1,8 @@
 """Units, labels and values for each artifact used by the article."""
 from collections import Counter, defaultdict
+from fractions import Fraction
 
-from .measures import I, LIT, M, MATRIX, MENUS, Q, R, S, load, require, show
+from .measures import HOLDOUT, I, LIT, M, MATRIX, MENUS, Q, R, S, load, require, show
 
 SERIES = {
     Q: ("Qwen3", "Letter", "structured_t"),
@@ -125,6 +126,35 @@ def suites():
         pad=1.65)
 
 
+def migration():
+    data = load(HOLDOUT)["migration"]
+    directions = data["directions"]
+    fields = ("fixed","signal")
+    rows = []
+    totals = Counter()
+    size = 0
+    for name, panels in sorted(directions.items()):
+        cells = []
+        require(len(panels)==2, "both migration directions")
+        for j, block in enumerate(panels):
+            require(block["n"]==4 and block["denominator"]==160, "complete direction")
+            size += block["denominator"]
+            for key in fields:
+                totals[j,key] += block["counts"][key]
+                cells.append(show(float(Fraction(block["rates"][key])*100),1))
+        rows.append([name,*cells])
+    require(size==data["denominator"] and all(
+        totals[0,key]+totals[1,key]==data["counts"][key] for key in fields),"migration sums")
+    rows.append(["Total",*[show(200*totals[j,key]/size,1) for j in (0,1) for key in fields]])
+    return tab("Mismatch on four new inputs per package",
+        ["Package","Up, fixed","Signal","Down, fixed","Signal"],rows,1,
+        [HOLDOUT+"#migration.directions.*",HOLDOUT+"#migration.counts"],
+        "Up migrates from the older release to the newer one. Down reverses that direction. "
+        "Each pair of columns gives mismatch percentages without and with the recorded "
+        "result and sampling rule. Each package has equal weight. A traced exception "
+        "counts as an observation.",rules=(len(directions),),pad=2)
+
+
 def restrictions():
     data = load(R)
     keys = {"all": "All", "no_overlap": "No earlier name", "same_layout": "Same layout",
@@ -155,7 +185,7 @@ def restrictions():
 def tables():
     summary = load(S)
     return dict(models(summary, load(I)), matched=match_labels(), callers=callers(summary), suites=suites(),
-                subsets=restrictions())
+                migration=migration(), subsets=restrictions())
 
 
 FIGURES = {

@@ -1,25 +1,27 @@
 ## The maintenance decision
 
-Consider a Python service that sends a two-byte key to a legacy reader. Suppose a developer upgrades the MessagePack library and runs the serialization tests. The test for the string `'ab'` passes. The test for the byte string `b'ab'` fails. Should a coding assistant change the packer's default?
+Suppose a developer upgrades the MessagePack library in a service that sends keys to a legacy reader. A test for the string `'ab'` passes. A test for the byte string `b'ab'` fails. Should a coding assistant change the packer's default?
 
-The example uses two real releases of `msgpack`. Version {{msg_old}} sets `use_bin_type` to `False` in its Python packer. Version {{msg_new}} sets it to `True`. The maintainers describe the transition in the upgrade notes [@msgpack]. In our recorded calls, the two releases encode the string as `a2 61 62`. For the byte string, the older release produces those same three bytes and the newer one produces `c4 02 61 62`. Copying the old default into the new file restores the old encoding on this input.
+We ran these inputs on two releases of `msgpack`. The Python packer changed `use_bin_type` from `False` in version {{msg_old}} to `True` in {{msg_new}} [@msgpack]. Both releases encoded the string as `a2 61 62`. For the byte string, the older packer produced those same three bytes and the newer one produced `c4 02 61 62`. Copying the old default into the new file restored the old encoding on this input.
 
-That is a useful edit if the client needs compatibility with the reader. It defeats a request to distinguish bytes from text. Even an accurate trace of the older encoding leaves a question open. Did someone select that run to show the desired behavior, or to demonstrate the problem?
+The change helps a client who needs compatibility with the reader. It defeats a request to distinguish bytes from text. Even a faithful record of the old encoding leaves a question open. Did the client select that run to show what should happen, or to demonstrate a bug?
 
-An automated maintenance system can lose the distinction twice. At the point of decision, it can give the same answer to opposite requests. At the point of verification, its chosen test can give the same verdict on the original and edited files. A record of passing tests alone cannot locate the failure. This is a small instance of the test oracle problem [@barr15]. Here we can enumerate the alternatives on both sides.
+Two distinctions matter. An assistant can give the same answer to opposite requests. A test can give the same verdict on opposite edits. Passing a test alone cannot locate either failure. This small instance of the test oracle problem [@barr15] lets us enumerate the alternatives at both steps.
 
-We study an assistant that selects a default and a tool that applies it. We fix the location, supply both choices and cross two opposite orders with two assignments of the choice labels. This makes a stringent positive control possible. Copying the explicit ticket is sufficient for the letter interface. In a second condition we withhold the ticket. We change how an observed binding was selected while keeping the displayed value and installed signature fixed. The more likely request now reverses ([[fig:decision]]). The runner and client are experimental constructions. Actual package executions enter a separate check of the selected files.
+We study an assistant that chooses a default and a tool that applies it. At each site we supply the location and both values. We cross two opposite orders with two assignments of the choice labels. With letter replies, copying the ticket suffices. Next we withhold the ticket and change how a displayed binding was selected. The binding and installed signature stay fixed while the more likely request reverses ([[fig:decision]]).
 
 @figure decision
 
-With the letter interface Qwen3 4B passed the entire explicit control on {{q_pass}} of {{n}} installations. It never chose the more likely request on all four evidence prompts for an installation. The zero alone is hard to interpret. A single error under either assignment defeats the four-part criterion. Matching the two tasks by their optimal edits reveals a specific failure. Whenever B denoted the displayed value and A was more likely, Qwen3 chose B. The individual pairs also show how much a tool could recover. On {{h_equal}} of {{pairs}} evidence pairs the entire reply was identical when the optimal choice changed. A downstream tool given only that reply and the shared context lacks the information to get both right.
+With letter replies Qwen3 4B followed all four orders at {{q_pass}} of {{n}} installations. It never chose the more likely request on all four inference prompts at an installation. A single error defeats this strict criterion. The paired answers reveal why a change of scoring alone would be insufficient. In {{h_equal}} of {{pairs}} pairs Qwen3 gave identical replies when the optimal choice changed. A tool given only that reply and the common context cannot recover both choices.
 
-We ask three questions.
+Neither task requires code comprehension. We therefore test the files separately. We compare the selected edits with caller observations on both releases, then ask whether the source of an observation can help select a file for other inputs. The first contrast is retrospective. We fixed the additional inputs and file choices before executing those tests.
 
-**RQ1.** Does the proposed edit follow an explicit order to preserve or change a default under both assignments of the labels? How often does that result change when the interface requests a literal instead of a letter?
+**RQ1.** Does the assistant follow explicit orders under both labelings? How do results differ between letter and literal replies?
 
-**RQ2.** Does the choice reverse when the same observation favors the other request? Can a tool rely on agreement across labels or recover a better decision from the reply?
+**RQ2.** Does the choice reverse when the same display favors the other request? What can a tool recover from one reply or from both labelings?
 
-**RQ3.** When the tool copies the requested default, which caller observations distinguish the resulting file from the original, and when does the result agree with the other release?
+**RQ3.** When do caller tests distinguish the two files and confirm agreement with the other release?
 
-Our contributions are a paired test on real edit sites, an exact limit on what a tool could recover from the stored replies, and a check of whether caller tests can verify the selected change. The first two analyses use a package and one installed signature as the unit. The last uses selected inputs on both source versions. We make no inference about how often clients request each behavior.
+**RQ4.** Can a rule using a recorded caller result and its selection probability reduce mismatches on new inputs?
+
+The model study measures decisions. The caller studies measure behavior on selected inputs. At the sites they share, each valid reply selects one of the two tested files. We make no assumption that a correct choice of binding guarantees compatibility.

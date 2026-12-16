@@ -75,6 +75,21 @@ class SealedRecords(TestCase):
                         with self.assertRaises(ValueError):
                             headline.identify(prompt.replace(deck, "FFFFFFFFFF"), index)
 
+    def test_one_or_both(self):
+        data = quick.verify(self.bundle)["t"]
+        for task in ("direct","evidence"):
+            sites = data["projects"].values()
+            first = sum(r[task].get("same",0)==0 for r in sites)
+            either = sum(r[task].get("same",0)<2 for r in sites)
+            self.assertEqual(data[task]["can_pass"],first)
+            stats = data["together"][task]
+            self.assertEqual(stats["site"]["complete"],either)
+            self.assertEqual(stats["site"]["hits"],60+either)
+            self.assertEqual(len(stats["policies"]),16)
+            self.assertLessEqual(stats["common"]["complete"],either)
+            for key in ("DDDD","OOOO"):
+                self.assertEqual(stats["policies"][key],dict(complete=0,hits=60,mass=600))
+
     def test_manifest(self):
         with self.assertRaises(ValueError):
             packing.package({"NOTE": b"m", "Note": b"n"})
