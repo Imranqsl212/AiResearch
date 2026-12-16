@@ -135,6 +135,8 @@ def plans(verbose=False):
     child('retry_audit/verify.py',script=True,verbose=verbose)
     child('release_check/verify.py',script=True,verbose=verbose)
     child('js_compat.score','--check-design',verbose=verbose)
+    for name in ('js_handoff.tool','js_handoff.dispatch','js_bound_check'):
+        child(name,verbose=verbose)
     child('ninth_check/verify.py','--self-test',script=True,verbose=verbose)
     child('parameter_check/check.py','--self-test',script=True,verbose=verbose)
     child('related_update/verify.py',script=True,verbose=verbose)
@@ -313,6 +315,7 @@ def results(verbose=False):
                        ('balanced_history.study',()),('shortcuts.study',('cycle',)),
                        ('balanced_history.pairing',()),('exchange_check',('--sealed',)),('rule_check',('cycle',)),
                        ('js_transfer.grade',()),('js_transfer.score',()),('js_compat.score',()),
+                       ('js_handoff.score',()),('js_bound_check',('--sealed',)),
                        ('crossed.score',())]:
         child(name,*flags,verbose=verbose)
     child('ninth_check/verify.py','--sealed',script=True,verbose=verbose)
