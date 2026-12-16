@@ -1,0 +1,316 @@
+{
+  "calibration_observations": {
+    "distinct_flips": 8,
+    "distinct_other": 6,
+    "shared_flips": 4,
+    "shared_other": 10
+  },
+  "capacity_including_prompt_and_template": 12156928,
+  "data_sha256": {
+    "frame.json": "4273b2a11f8089a7a4b0c0f364cb2f52f3a0f00265125cb0c7eaa18dabaf06b7",
+    "outcomes.json": "b8f7471f16de9d5f16486d1cd878f3242ba645811f13da4bb9635f2bf1ecdeb9"
+  },
+  "distinct_prompts_per_arm": {
+    "abstract": 168,
+    "ask": 756,
+    "code": 672,
+    "history": 168,
+    "neutral": 84,
+    "order_code": 224,
+    "order_table": 224,
+    "table": 672
+  },
+  "evaluation_widths": {
+    "1x1": 14,
+    "1x2": 14,
+    "2x1": 14,
+    "2x2": 14
+  },
+  "generation_settings": {
+    "num_ctx": 2048,
+    "num_predict": 16,
+    "seed": 20261217,
+    "temperature": 0
+  },
+  "independent_file_loss_checks": 5796,
+  "max_bytes": 1449,
+  "min_bytes": 443,
+  "model_dispatches": 0,
+  "paired_code_keys_missing_one_field": {
+    "deployment": 128,
+    "labels": 64,
+    "rate": 128
+  },
+  "planned_attempts": 5936,
+  "power": {
+    "current_informative_projects": 3,
+    "minimum_two_sided_p": 0.25,
+    "scenarios": [
+      {
+        "rejection_probabilities": {
+          "100": 0.0352,
+          "15": 0.035156,
+          "150": 0.040868,
+          "200": 0.040037,
+          "3": 0.0,
+          "30": 0.042774,
+          "60": 0.02734,
+          "7": 0.015625
+        },
+        "tie_pct": 0,
+        "two_sided_alpha": 0.05,
+        "win_given_difference_pct": 50
+      },
+      {
+        "rejection_probabilities": {
+          "100": 0.827585,
+          "15": 0.173175,
+          "150": 0.955222,
+          "200": 0.988436,
+          "3": 0.0,
+          "30": 0.357641,
+          "60": 0.559034,
+          "7": 0.049666
+        },
+        "tie_pct": 0,
+        "two_sided_alpha": 0.05,
+        "win_given_difference_pct": 65
+      },
+      {
+        "rejection_probabilities": {
+          "100": 0.999313,
+          "15": 0.461299,
+          "150": 0.999996,
+          "200": 1.0,
+          "3": 0.0,
+          "30": 0.803407,
+          "60": 0.970199,
+          "7": 0.133545
+        },
+        "tie_pct": 0,
+        "two_sided_alpha": 0.05,
+        "win_given_difference_pct": 75
+      },
+      {
+        "rejection_probabilities": {
+          "100": 1.0,
+          "15": 0.822655,
+          "150": 1.0,
+          "200": 1.0,
+          "3": 0.0,
+          "30": 0.990342,
+          "60": 0.999969,
+          "7": 0.320579
+        },
+        "tie_pct": 0,
+        "two_sided_alpha": 0.05,
+        "win_given_difference_pct": 85
+      },
+      {
+        "rejection_probabilities": {
+          "100": 0.037658,
+          "15": 0.023912,
+          "150": 0.039884,
+          "200": 0.041201,
+          "3": 0.0,
+          "30": 0.028935,
+          "60": 0.036208,
+          "7": 0.011819
+        },
+        "tie_pct": 25,
+        "two_sided_alpha": 0.05,
+        "win_given_difference_pct": 50
+      },
+      {
+        "rejection_probabilities": {
+          "100": 0.709517,
+          "15": 0.10128,
+          "150": 0.879712,
+          "200": 0.9546,
+          "3": 0.0,
+          "30": 0.222059,
+          "60": 0.473893,
+          "7": 0.030692
+        },
+        "tie_pct": 25,
+        "two_sided_alpha": 0.05,
+        "win_given_difference_pct": 65
+      },
+      {
+        "rejection_probabilities": {
+          "100": 0.993342,
+          "15": 0.283345,
+          "150": 0.999795,
+          "200": 0.999995,
+          "3": 0.0,
+          "30": 0.603353,
+          "60": 0.921031,
+          "7": 0.073336
+        },
+        "tie_pct": 25,
+        "two_sided_alpha": 0.05,
+        "win_given_difference_pct": 75
+      },
+      {
+        "rejection_probabilities": {
+          "100": 0.999999,
+          "15": 0.599801,
+          "150": 1.0,
+          "200": 1.0,
+          "3": 0.0,
+          "30": 0.930793,
+          "60": 0.99924,
+          "7": 0.160264
+        },
+        "tie_pct": 25,
+        "two_sided_alpha": 0.05,
+        "win_given_difference_pct": 85
+      },
+      {
+        "rejection_probabilities": {
+          "100": 0.020979,
+          "15": 0.007385,
+          "150": 0.017598,
+          "200": 0.019397,
+          "3": 0.0,
+          "30": 0.016125,
+          "60": 0.013489,
+          "7": 0.015625
+        },
+        "tie_pct": 0,
+        "two_sided_alpha": 0.025,
+        "win_given_difference_pct": 50
+      },
+      {
+        "rejection_probabilities": {
+          "100": 0.769871,
+          "15": 0.061791,
+          "150": 0.913552,
+          "200": 0.976279,
+          "3": 0.0,
+          "30": 0.224717,
+          "60": 0.451561,
+          "7": 0.049666
+        },
+        "tie_pct": 0,
+        "two_sided_alpha": 0.025,
+        "win_given_difference_pct": 65
+      },
+      {
+        "rejection_probabilities": {
+          "100": 0.9986,
+          "15": 0.236089,
+          "150": 0.999982,
+          "200": 1.0,
+          "3": 0.0,
+          "30": 0.673599,
+          "60": 0.945856,
+          "7": 0.133545
+        },
+        "tie_pct": 0,
+        "two_sided_alpha": 0.025,
+        "win_given_difference_pct": 75
+      },
+      {
+        "rejection_probabilities": {
+          "100": 1.0,
+          "15": 0.604225,
+          "150": 1.0,
+          "200": 1.0,
+          "3": 0.0,
+          "30": 0.972222,
+          "60": 0.999899,
+          "7": 0.320579
+        },
+        "tie_pct": 0,
+        "two_sided_alpha": 0.025,
+        "win_given_difference_pct": 85
+      },
+      {
+        "rejection_probabilities": {
+          "100": 0.018779,
+          "15": 0.012952,
+          "150": 0.019709,
+          "200": 0.020005,
+          "3": 0.0,
+          "30": 0.014118,
+          "60": 0.016752,
+          "7": 0.002086
+        },
+        "tie_pct": 25,
+        "two_sided_alpha": 0.025,
+        "win_given_difference_pct": 50
+      },
+      {
+        "rejection_probabilities": {
+          "100": 0.608586,
+          "15": 0.065514,
+          "150": 0.813774,
+          "200": 0.919564,
+          "3": 0.0,
+          "30": 0.148619,
+          "60": 0.355773,
+          "7": 0.00663
+        },
+        "tie_pct": 25,
+        "two_sided_alpha": 0.025,
+        "win_given_difference_pct": 65
+      },
+      {
+        "rejection_probabilities": {
+          "100": 0.98583,
+          "15": 0.206733,
+          "150": 0.999414,
+          "200": 0.999982,
+          "3": 0.0,
+          "30": 0.489818,
+          "60": 0.864704,
+          "7": 0.017826
+        },
+        "tie_pct": 25,
+        "two_sided_alpha": 0.025,
+        "win_given_difference_pct": 75
+      },
+      {
+        "rejection_probabilities": {
+          "100": 0.999996,
+          "15": 0.49601,
+          "150": 1.0,
+          "200": 1.0,
+          "3": 0.0,
+          "30": 0.879495,
+          "60": 0.997852,
+          "7": 0.042792
+        },
+        "tie_pct": 25,
+        "two_sided_alpha": 0.025,
+        "win_given_difference_pct": 85
+      }
+    ],
+    "unit": "independent project"
+  },
+  "primary_blocks": 64,
+  "primary_prompts_by_package_per_arm": {
+    "falcon": 128,
+    "msgpack": 64,
+    "simplejson": 64
+  },
+  "prompt_sha256_in_order": "ac02c5dbd089251c8ef6cdfece8459a1fa68fee8fb8cc3ce07ae4363a1ba2806",
+  "prompts_per_profile": 2968,
+  "reserved_generation_tokens_ceiling": 94976,
+  "scope": "two planned profiles, one scheduled attempt per profile and prompt",
+  "status": "prospective instrument only",
+  "tied_optima": {
+    "abstract": 72,
+    "ask": 308,
+    "code": 288,
+    "history": 72,
+    "neutral": 68,
+    "table": 288
+  },
+  "unique_ask_optima_by_fee_in_fortieths": {
+    "1": 120,
+    "24": 0,
+    "8": 56
+  }
+}
