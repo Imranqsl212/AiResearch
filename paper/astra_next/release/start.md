@@ -40,7 +40,7 @@ The --quick check covers controls and document composition. Use the independent 
 
 ## Trace a claim
 
-The [full collection index](paper/astra_next/disposition/series.md) lists 49 scheduled rosters and explains which results require both profiles to close. The [trace calculator](paper/astra_next/observability/README.md) covers executions that leave the program unidentified. The [tag experiment](paper/astra_next/identity/README.md) alters only one character in each matched pair.
+The [full collection index](paper/astra_next/disposition/series.md) lists the scheduled rosters and explains which results require both profiles to close. The [trace calculator](paper/astra_next/observability/README.md) covers executions that leave the program unidentified. The [single-character plan](paper/astra_next/identity/README.md) did not run. Its prerequisite failed to start. The [module study](paper/astra_next/module_scope/RESULTS.md) and [search control](paper/astra_next/open_control/README.md) ask when a wrong path costs a repair.
 
 Use the [research guide](paper/astra_next/README.md) to choose an experiment or run a new model. Search the [claim register](paper/astra_next/claims/index.html) for denominators, limits, commands and exact data keys.
 

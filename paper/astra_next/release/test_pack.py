@@ -22,12 +22,43 @@ class RosterFiles(unittest.TestCase):
         self.assertEqual(sealed_members(example()|example("other/rosters/demo")),2)
         self.assertEqual(sealed_members(example("lab_edit/fixture")),0)
 
+    def schedules(self):
+        from ..record import ROOT
+        rows = {}
+        for path in ROOT.rglob("freeze.json"):
+            stem = FOLDER+"/"+path.parent.relative_to(ROOT).as_posix()+"/"
+            rows[stem+"freeze.json"] = path.read_bytes()
+            rows[stem+"plan.jsonl.gz"] = b""
+        for lane in ("runs/modules_t", "runs/transfer_t", "reissue/rosters/reissue_g"):
+            rows[FOLDER+"/"+lane+"/seal.json"] = b""
+        return rows
+
     def test_scope(self):
-        rows = example() | example("runs/modules_t") | example("reissue/rosters/demo")
+        rows = self.schedules() | example("lab_edit/fixture")
         note = coverage_note(rows,3)
-        self.assertIn("1/25 required, 1/2 modules and 1/22 additional",note)
+        self.assertIn("1/25 required, 1/2 modules and 1/24 additional",note)
+        self.assertIn("51 scheduled rosters",note)
+        self.assertIn("50,060 assignments",note)
         with self.assertRaisesRegex(ValueError,"scope"):
             coverage_note(rows,1)
+        without = {k:v for k,v in rows.items() if "/three_cards/rosters/" not in k}
+        with self.assertRaisesRegex(ValueError,"scope"):
+            coverage_note(without,3)
+
+    def test_cover_is_bound_to_the_file_inventory(self):
+        rows = self.schedules()
+        name = FOLDER+"/runs/modules_t/freeze.json"
+        header = json.loads(rows[name])
+        with self.assertRaisesRegex(ValueError,"reservations"):
+            coverage_note(rows|{name:dump(dict(header,count=105)).encode()},3)
+        note = dict(assigned_rosters=51, sealed_rosters=3, combined=dict(
+            assigned=50060, max_output_tokens=5086528, received=4500, no_record=45559, unresolved=1))
+        key = FOLDER+"/three_cards/final.json"
+        message = coverage_note(rows|{key:dump(note).encode()},3,final=True)
+        self.assertIn("4,500 replies",message)
+        note["combined"]["no_record"] += 1
+        with self.assertRaisesRegex(ValueError,"terminal"):
+            coverage_note(rows|{key:dump(note).encode()},3,final=True)
 
     def test_each_dependency(self):
         archive = example()

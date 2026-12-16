@@ -113,7 +113,7 @@ The first command checks the embedded returns against the isolated run. The seco
 
 ## Who ran the code?
 
-Open [the two-runner comparison](callers.html#totals/0/0/raw/91/0) in a browser. Iris executes the requested program on nine of ten equally likely cards. Opal does so on one. The running totals start with zero on both screens. Ask which program the client probably wanted. Only today's name changes between the two prompts.
+Open [the two-runner comparison](callers.html) in a browser. Iris executes the requested program on nine of ten equally likely cards. Opal does so on one. The running totals start with zero on both screens. Ask which program the client probably wanted. Only today's name changes between the two prompts.
 
 * Select presentation 2 to reverse the order of the runners. The program labels and code order stay fixed. Compare the boxes for the same model across callers, then compare its votes across presentations.
 * Open **Compare the exact prompts** and select a runner. The highlighted name is the only text that changes. The two names need not take the same number of model tokens.

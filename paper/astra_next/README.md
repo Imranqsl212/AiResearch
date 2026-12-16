@@ -38,7 +38,7 @@ The [study schedule](disposition/series.md) separates planned work from measured
 
 ### Would a different runner change the decision?
 
-[Compare two otherwise identical requests](demo/callers.html#totals/0/0/raw/91/0). When the logs imply opposite actions, switching to the more reliable runner should change the decision from inverting to following its output. In 256 Raw pairs per profile, Qwen3 made 6 forward and 5 reverse changes. Granite made 27 and 29. [All eight presentations voted](layout_vote/RESULTS.md) for each of 64 conflict decisions. Each profile got 32 right. The [paired report](readout/crossing.md) and [four-way check](caller_test/RESULTS.md) use the same replies.
+[Compare two otherwise identical requests](demo/callers.html). When the logs imply opposite actions, switching to the more reliable runner should change the decision from inverting to following its output. In 256 Raw pairs per profile, Qwen3 made 6 forward and 5 reverse changes. Granite made 27 and 29. [All eight presentations voted](layout_vote/RESULTS.md) for each of 64 conflict decisions. Each profile got 32 right. The [paired report](readout/crossing.md) and [four-way check](caller_test/RESULTS.md) use the same replies.
 
 Reordering the same ten records per runner changed **972/1,024** Qwen3 choices. [Reading only the first requested letter](log_cues/README.md) predicts 1,996/2,048 replies across those two presentations but only half the lower-risk choices. Seven more rules give exactly the same predictions. This pattern was identified after seeing the choices.
 

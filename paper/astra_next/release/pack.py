@@ -161,18 +161,55 @@ def sealed_members(files):
     return len(batches)
 
 
-def coverage_note(files, n_closed):
-    folders = [PurePosixPath(name).relative_to(FOLDER) for name in files
-               if name.startswith(FOLDER+"/") and name.endswith("/seal.json")]
-    original = [p for p in folders if p.parts[0]=="runs"]
-    n_core = sum(not p.parent.name.startswith("modules_") for p in original)
-    n_extra = n_closed-len(original)
-    n_modules = len(original)-n_core
-    check(0<=n_core<=25 and 0<=n_modules<=2 and 0<=n_extra<=22,"unexpected roster scope")
-    return (f"The [49 scheduled rosters](paper/astra_next/disposition/series.md) include 25 required "
-            f"rosters and two module studies in the [initial 27](paper/astra_next/usage/plans.md). "
-            f"This copy contains {n_closed} sealed rosters ({n_core}/25 required, {n_modules}/2 modules "
-            f"and {n_extra}/22 additional). A missing journal by itself does not establish zero dispatches.")
+def coverage_note(files, n_closed, final=False):
+    """Count just assignment rosters, excluding the sealed laboratory examples."""
+    def groups(suffix):
+        out = {"core":set(), "modules":set(), "extra":set()}
+        for key in files:
+            if not key.startswith(FOLDER+"/") or not key.endswith("/"+suffix):
+                continue
+            p = PurePosixPath(key).relative_to(FOLDER)
+            if len(p.parts)==3 and p.parts[0]=="runs":
+                group = "modules" if p.parent.name.startswith("modules_") else "core"
+            elif len(p.parts)==4 and p.parts[1]=="rosters":
+                group = "extra"
+            else:
+                continue
+            out[group].add(str(p.parent))
+        return out
+    plans, seals = groups("freeze.json"), groups("seal.json")
+    planned = {k:len(v) for k,v in plans.items()}
+    closed = {k:len(v) for k,v in seals.items()}
+    total = sum(planned.values())
+    check(planned==dict(core=25,modules=2,extra=24) and n_closed==sum(closed.values())
+          and all(seals[k]<=plans[k] for k in plans), "unexpected roster scope")
+    headers = []
+    for folder in sorted(set.union(*plans.values())):
+        stem = FOLDER+"/"+folder+"/"
+        header = json.loads(files[stem+"freeze.json"])
+        check(header["wave"]==PurePosixPath(folder).name and stem+"plan.jsonl.gz" in files,
+              "unpaired schedule "+folder)
+        headers.append(header)
+    assignments = sum(h["count"] for h in headers)
+    budget = sum(h["maximum_output_tokens"] for h in headers)
+    check(len({h["wave"] for h in headers})==total and (assignments,budget)==(50060,5086528),
+          "roster reservations")
+    note = (f"The [{total} scheduled rosters](paper/astra_next/disposition/series.md) "
+            f"list {assignments:,} assignments including conditional work. This copy contains "
+            f"{n_closed} sealed rosters ({closed['core']}/{planned['core']} required, "
+            f"{closed['modules']}/{planned['modules']} modules and "
+            f"{closed['extra']}/{planned['extra']} additional).")
+    if not final:
+        return note+" A missing journal by itself does not establish zero dispatches."
+    ledger = json.loads(files[FOLDER+"/three_cards/final.json"])
+    c = ledger["combined"]
+    check((ledger["assigned_rosters"],ledger["sealed_rosters"])==(total,n_closed) and
+          (c["assigned"],c["max_output_tokens"])==(assignments,budget) and
+          c["assigned"]==c["received"]+c["no_record"]+c["unresolved"],
+          "terminal roster accounting")
+    return (note+f" The [final ledger](paper/astra_next/three_cards/final.json) records "
+            f"{c['received']:,} replies, {c['no_record']:,} assignments without dispatch records "
+            f"and {c['unresolved']:,} unresolved sends.")
 
 
 def study(label,preview):
@@ -209,7 +246,7 @@ def study(label,preview):
               "Active collection logs are excluded. The final disposition remains open." if preview else
               "**Local review edition.** The supplementary methods and results are in the "
               "[supplement](paper/astra_next/output/pdf/supplement.pdf).")
-    notice += " "+coverage_note(included,n_closed)
+    notice += " "+coverage_note(included,n_closed,final=not preview)
     verification = ("This development check tests the controls and table sources. The complete-results "
                     "command requires closed experiments." if preview else
                     "This checks every file and replays the measurements from the archived responses. "
