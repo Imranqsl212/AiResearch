@@ -1,0 +1,33 @@
+## Requests, observations and replies
+
+### The source of an observation
+
+A **request** specifies the value that a Python parameter should receive on an omitted argument. A **binding** is the value declared at that parameter before the body interprets it. We restrict the menu to the two distinct scalar values found in the selected releases. Let the installed binding be $s$. A decision either keeps $s$ or switches to the other value. Which value a caller eventually observes can depend on the body, other arguments and dependencies.
+
+An explicit ticket has authority over the edit. A ticket naming mode A requires A, even if the observation shows B. When the ticket is absent, the task specifies how to interpret a display. A runner draws one of ten cards uniformly. An H card runs the requested mode and an F card runs the other. The displayed value $z$ always reports the binding of the mode that ran. An F card produces a truthful observation from the alternative mode.
+
+Let $h$ be the fraction of H cards. With equally likely requests the likelihood of seeing $z$ is $h$ when the request is $z$ and $1-h$ when it is the alternative. Bayes' rule therefore gives
+
+@equation posterior
+
+With nine H cards, choose the display. With one, choose its complement. The optimal action agrees with the unobserved request with probability 0.9 in either case. A controller that always follows the display is optimal on exactly half of these prompts. Averaged over the two regimes, its expected agreement is 0.5. If the cards are hidden, the equally weighted mixture gives the two modes equal mass. We make one such masked query per labeling.
+
+We score the decision under the stipulated distribution conditional on the displayed binding. We did not sample clients, run a hidden service or observe an individual latent ticket. Each display occurs with probability one half under either regime. Holding it fixed across a pair isolates the change in what the observation favors. Changing the deck also changes the surface form and possibly the number of input tokens.
+
+### How much can the reply preserve?
+
+Suppose a controller receives the reply and a key identifying the package, installation, displayed binding, task family, interface and label assignment. Two prompts sharing the key differ in the requested ticket or the deck. The controller has no access to that changing field, trial number, history, timing or token counts. It must choose one of the two values. We allow it a different lookup table for every key and even let it fit the table to the answers being scored. This intentionally favorable comparison asks whether reinterpreting a stored reply could suffice.
+
+Take $N$ pairs with opposite optimal actions. Let $C$ count pairs with exactly the same reply string. Write $p$ for the probability of satisfying the ticket with the optimal action. Here $p$ equals one for explicit orders and 0.9 for visible decks. With equal prompt weights the highest attainable mean agreement is
+
+@equation ceiling
+
+**Reason.** With an identical reply, the lookup must give the same answer twice. Its two scores are $p$ and $1-p$, so the mean is one half. Randomizing the answer cannot improve the expectation. With distinct replies the table can assign the optimal action to each. Averaging gives [[eq:ceiling]]. The argument covers arbitrary reply strings, including an invalid literal that the deployed parser would reject. It is an application of optimal decisions conditional on an observed message [@alvim2012gain].
+
+For the project criterion a deterministic lookup needs distinct replies within each of the two labelings. That condition is also sufficient because the two keys differ. A collision under either key rules out a complete success. This bound applies to a specific handoff between components. A controller with the ticket or full deck can solve the problem directly. Fresh model calls can yield different replies.
+
+### What could falsify the diagnosis?
+
+If poor compliance stemmed mainly from interpreting a distinct response the wrong way, a favorable lookup would have ample room to improve. If most replies were identical across opposite requests, this room would be small. The lookup calculation measures the room left in these records. It cannot establish why a model emitted a particular string. We introduced this diagnostic after inspecting the release results.
+
+A different loss can occur at verification. For each input compare the two files obtained by keeping and switching, using the opposite release's observation as a reference. If just the switched file matches, this test favors the transfer. If just the original matches, the transfer spoils agreement. If both or neither match, this pass/fail test cannot choose between the actions. This four-way classification concerns observations. A client can still require a specific binding even when the test cannot distinguish it.

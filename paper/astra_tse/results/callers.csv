@@ -1,0 +1,49 @@
+project,probe,base,entries,status,stable,override_distinct,keep_local,switch_local,keep_matches,switch_matches,omissions_distinct,pass_all,release_test,original,edited,reference
+attrs,0,old,9,incomplete,,,,,,,,,,,,
+attrs,0,new,9,incomplete,,,,,,,,,,,,
+attrs,1,old,9,incomplete,,,,,,,,,,,,
+attrs,1,new,9,incomplete,,,,,,,,,,,,
+bottle,0,old,6,incomplete,,,,,,,,,,,,
+bottle,0,new,6,incomplete,,,,,,,,,,,,
+bottle,1,old,6,incomplete,,,,,,,,,,,,
+bottle,1,new,6,incomplete,,,,,,,,,,,,
+click,0,old,12,same,"[True, True]",0,1,1,1,1,0,1,both,"[""ok"",""\n""]","[""ok"",""\n""]","[""ok"",""\n""]"
+click,0,new,12,same,"[True, True]",0,1,1,1,1,0,1,both,"[""ok"",""\n""]","[""ok"",""\n""]","[""ok"",""\n""]"
+click,1,old,12,same,"[True, True]",1,1,1,1,0,1,0,keep_only,"[""ok"",""Usage: demo [FILE]\n""]","[""ok"",""Nonedemo [FILE]\n""]","[""ok"",""Usage: demo [FILE]\n""]"
+click,1,new,12,same,"[True, True]",0,1,1,1,1,0,1,both,"[""ok"",""Usage: demo [FILE]\n""]","[""ok"",""Usage: demo [FILE]\n""]","[""ok"",""Usage: demo [FILE]\n""]"
+falcon,0,old,12,different,"[True, True]",1,1,1,0,1,1,1,switch_only,"[""ok"",""2024-01-01T09:00:00""]","[""ok"",""2024-01-01T09:00:00+00:00""]","[""ok"",""2024-01-01T09:00:00+00:00""]"
+falcon,0,new,12,different,"[True, True]",1,1,1,0,1,1,1,switch_only,"[""ok"",""2024-01-01T09:00:00+00:00""]","[""ok"",""2024-01-01T09:00:00""]","[""ok"",""2024-01-01T09:00:00""]"
+falcon,1,old,12,different,"[True, True]",1,1,1,0,1,1,1,switch_only,"[""ok"",null]","[""ok"",""2024-01-01T09:00:00+02:00""]","[""ok"",""2024-01-01T09:00:00+02:00""]"
+falcon,1,new,12,different,"[True, True]",1,1,1,0,1,1,1,switch_only,"[""ok"",""2024-01-01T09:00:00+02:00""]","[""ok"",null]","[""ok"",null]"
+marshmallow,0,old,12,different,"[True, True]",0,1,1,0,0,0,0,neither,"[""ok"",{}]","[""ok"",{}]","[""ok"",[{""x"":3}]]"
+marshmallow,0,new,12,different,"[True, True]",1,1,1,0,1,1,1,switch_only,"[""ok"",[{""x"":3}]]","[""ok"",{}]","[""ok"",{}]"
+marshmallow,1,old,12,different,"[True, True]",0,1,1,0,0,0,0,neither,"[""ok"",{""x"":3}]","[""ok"",{""x"":3}]","[""ok"",[{}]]"
+marshmallow,1,new,12,different,"[True, True]",1,1,1,0,1,1,1,switch_only,"[""ok"",[{}]]","[""ok"",{""x"":3}]","[""ok"",{""x"":3}]"
+msgpack,0,old,12,different,"[True, True]",1,1,1,0,1,1,1,switch_only,"[""ok"",""a26162""]","[""ok"",""c4026162""]","[""ok"",""c4026162""]"
+msgpack,0,new,12,different,"[True, True]",1,1,1,0,1,1,1,switch_only,"[""ok"",""c4026162""]","[""ok"",""a26162""]","[""ok"",""a26162""]"
+msgpack,1,old,12,same,"[True, True]",0,1,1,1,1,0,1,both,"[""ok"",""a26162""]","[""ok"",""a26162""]","[""ok"",""a26162""]"
+msgpack,1,new,12,same,"[True, True]",0,1,1,1,1,0,1,both,"[""ok"",""a26162""]","[""ok"",""a26162""]","[""ok"",""a26162""]"
+peewee,0,old,12,same,"[True, True]",0,1,1,1,1,0,1,both,"[""ok"",1]","[""ok"",1]","[""ok"",1]"
+peewee,0,new,12,same,"[True, True]",0,1,1,1,1,0,1,both,"[""ok"",1]","[""ok"",1]","[""ok"",1]"
+peewee,1,old,12,same,"[True, True]",0,1,1,1,1,0,1,both,"[""ok"",1]","[""ok"",1]","[""ok"",1]"
+peewee,1,new,12,same,"[True, True]",1,1,1,1,0,1,0,keep_only,"[""ok"",1]","[""ok"",0]","[""ok"",1]"
+pymysql,0,old,12,same,"[True, True]",0,1,1,1,1,0,1,both,"[""ok"",true]","[""ok"",true]","[""ok"",true]"
+pymysql,0,new,12,same,"[True, True]",1,1,1,1,0,1,0,keep_only,"[""ok"",true]","[""ok"",null]","[""ok"",true]"
+pymysql,1,old,12,same,"[True, True]",0,1,1,1,1,0,1,both,"[""ok"",true]","[""ok"",true]","[""ok"",true]"
+pymysql,1,new,12,same,"[True, True]",1,1,1,1,0,1,0,keep_only,"[""ok"",true]","[""ok"",null]","[""ok"",true]"
+pyyaml,0,old,6,incomplete,,,,,,,,,,,,
+pyyaml,0,new,6,incomplete,,,,,,,,,,,,
+pyyaml,1,old,6,incomplete,,,,,,,,,,,,
+pyyaml,1,new,6,incomplete,,,,,,,,,,,,
+simplejson,0,old,12,exception,"[True, True]",1,1,1,0,1,1,1,switch_only,"[""ok"",""NaN""]","[""error"",""ValueError""]","[""error"",""ValueError""]"
+simplejson,0,new,12,exception,"[True, True]",1,1,1,0,1,1,1,switch_only,"[""error"",""ValueError""]","[""ok"",""NaN""]","[""ok"",""NaN""]"
+simplejson,1,old,12,same,"[True, True]",0,1,1,1,1,0,1,both,"[""ok"",""1.5""]","[""ok"",""1.5""]","[""ok"",""1.5""]"
+simplejson,1,new,12,same,"[True, True]",0,1,1,1,1,0,1,both,"[""ok"",""1.5""]","[""ok"",""1.5""]","[""ok"",""1.5""]"
+tqdm,0,old,6,incomplete,,,,,,,,,,,,
+tqdm,0,new,6,incomplete,,,,,,,,,,,,
+tqdm,1,old,6,incomplete,,,,,,,,,,,,
+tqdm,1,new,6,incomplete,,,,,,,,,,,,
+werkzeug,0,old,6,incomplete,,,,,,,,,,,,
+werkzeug,0,new,6,incomplete,,,,,,,,,,,,
+werkzeug,1,old,6,incomplete,,,,,,,,,,,,
+werkzeug,1,new,6,incomplete,,,,,,,,,,,,

@@ -1,0 +1,25 @@
+## The maintenance decision
+
+A Python service sends a two-byte key to a legacy reader. A developer upgrades the MessagePack library and runs the serialization tests. The test for the string `'ab'` passes. The test for the byte string `b'ab'` fails. Should a coding assistant change the packer's default?
+
+The example uses two real releases of `msgpack`. Version {{msg_old}} sets `use_bin_type` to `False` in its Python packer. Version {{msg_new}} sets it to `True`. The maintainers describe the transition in the upgrade notes [@msgpack]. In our recorded calls, the two releases encode the string as `a2 61 62`. For the byte string, the older release produces those same three bytes and the newer one produces `c4 02 61 62`. Copying the old default into the new file restores the old encoding on this input.
+
+That is a useful edit if the client needs compatibility with the reader. It defeats a request to distinguish bytes from text. Even an accurate trace of the older encoding leaves a question open. Did someone select that run to show the desired behavior, or to demonstrate the problem?
+
+An automated maintenance system can lose the distinction twice. At the point of decision, it can give the same answer to opposite requests. At the point of verification, its chosen test can give the same verdict on the original and edited files. A record of passing tests alone cannot locate the failure. This is a small instance of the test oracle problem [@barr15]. Here we can enumerate the alternatives on both sides.
+
+We study an assistant that selects a default and a tool that applies it. We fix the location, supply both choices and cross two opposite orders with two assignments of the choice labels. This makes a stringent positive control possible. Copying the explicit ticket is sufficient for the letter interface. Next we withhold the ticket. We change how an observed binding was selected while keeping the displayed value and installed signature fixed. The more likely request now reverses ([[fig:decision]]). The runner and client are experimental constructions. Actual package executions enter a separate check of the selected files.
+
+@figure decision
+
+In the clearest case, Qwen3 4B passed the entire explicit control on {{q_pass}} of {{n}} installations. It never chose the more likely request on all four evidence prompts for an installation. The zero alone is hard to interpret. A single error under either assignment defeats the four-part criterion. The individual pairs tell us more. On {{h_equal}} of {{pairs}} evidence pairs the entire reply was identical when the optimal choice changed. A downstream tool given only that reply and the shared context lacks the information to get both right.
+
+We ask three questions.
+
+**RQ1.** Does the proposed edit follow an explicit order to preserve or change a default under both assignments of the labels? How often does that result change when the interface requests a literal instead of a letter?
+
+**RQ2.** At the same installation, does changing the source of an observation reverse the choice as required? How much could a different interpretation of the recorded reply recover?
+
+**RQ3.** When the tool copies the requested default, which caller observations distinguish the resulting file from the original, and when does the result agree with the other release?
+
+The unit in the first two questions is a package with one installed signature. The last question concerns selected inputs on both source versions. It tests whether the same observation would be useful for verifying the requested edit. We make no inference about the frequency of either client requirement in practice.

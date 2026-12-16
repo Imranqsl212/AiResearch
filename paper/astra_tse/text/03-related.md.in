@@ -1,0 +1,23 @@
+## Relation to existing evaluations
+
+### Defaults, releases and client behavior
+
+A library can change an omitted argument without changing the name of a function. Du and Ma model Python APIs to detect breaking changes [@du22]. Montandon et al. studied 93 default argument changes across three data science libraries and examined their impact on clients [@montandon25]. Their results motivate separating an observable declaration change from an impact on a particular call. We fix a pair of declarations and vary which binding the client requests. We include both forward and backward transfers. Neither direction is intrinsically a repair.
+
+LibEvolutionEval tests version-specific code completion over eight libraries [@kuhar25]. LibEvoBench studies consistency across API versions [@libevo26]. Such tasks require the model to use the right interface for a release. Our design supplies the installed signature and both candidate values. A model with perfect recall of the latest release would still need to select the older value on some tickets.
+
+Comparing executions of related programs follows the logic of differential testing [@mckeeman98]. Mutation testing asks whether tests can distinguish a variant from its progenitor [@jia11]. Studies of automated repair have shown why passing a validation suite is insufficient to establish patch correctness [@qi15]. Here the candidate change comes from another release, so either version can be useful. We separately check the literal at the selected site, the argument on entry and the recorded caller observation.
+
+### Sensitivity to changed and unchanged requirements
+
+Metamorphic testing relates executions under transformations of the input [@segura16]. CheckList distinguishes tests of invariance from tests with a directional expectation [@ribeiro20]. Honarvar et al. generate neighborhoods of related programming questions from templates, use an associated oracle and evaluate consistent correctness [@honarvar25]. MuCoCo searches for inconsistent code behavior after meaning-preserving mutations [@chou26]. SpecPath studies different histories that resolve to the same active requirement [@specpath26]. In our tests, exchanging labels should preserve the physical choice. Changing the ticket or the observation mechanism should reverse it.
+
+CTF-Code is especially close in aiming for small changes to problem statements with substantial changes to the expected output [@luo2025details]. NoFunEval examines code editing and classification under additional requirements [@singhal2024nofuneval]. FixedBench tests coding agents on tasks that call for leaving code alone [@gloaguen2026fixedbench]. We put a no-change request and a change request on the very same installation. The version, visible options and observed value cannot explain different targets within a pair. A one-character change suffices in the explicit control.
+
+### Selection and evidence
+
+ExPairT-LLM uses pairwise questions to select among candidate programs [@yuviler2026expairt]. In pragmatic synthesis, the process by which someone chooses examples informs the inferred target [@pu20]. Our runner makes the selection probabilities explicit. The choice can reverse without any change in the observed binding. Work on discrete probabilistic reasoning shows that how frequencies are represented can matter [@pournemat2026uncertainty]. We use a single representation with an unusually easy shortcut, described below.
+
+Multiple-choice studies distinguish the effects of label tokens and option order [@wei24]. Input order also affects software fault localization [@rafi2026order]. We exchange both the mapping and the order of values, so our two presentations measure sensitivity to the combination. Format studies compare free and constrained responses [@tam2024speak] and separate the effects of instructions from decoding constraints [@lee2026format]. Our change of interface combines both factors.
+
+These precedents motivate three contributions. We pair an explicit control with an inference test on the same real edit sites. We measure which failed decisions a deterministic consumer of the reply could still recover. Finally, we connect the choices to verified source destinations and use paired caller observations to expose both informative and uninformative tests. The last two analyses explain where a request or a useful behavioral distinction can be lost.

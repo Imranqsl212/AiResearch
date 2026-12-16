@@ -1,5 +1,5 @@
 """Recover the frozen prompts and literal destinations without importing a model client."""
-from collections import Counter, defaultdict
+from collections import Counter
 from dataclasses import dataclass
 from datetime import datetime
 import gzip
@@ -109,12 +109,39 @@ def interpret(row, end, case):
     return Answer(raw, side, recovered, end["finish"], end["input_tokens"], row["trial_id"], row["position"])
 
 
+def development(pairs, reference):
+    """Keep the synthetic fixtures separate even when the same menus recur."""
+    cases = {c["id"]: c for c in plan.development()}
+    answers, collisions = {}, {}
+    totals = Counter(keep=0, change=0, both=0, both_labels=0, unmatched=0)
+    for row, reply in pairs:
+        m = row["meta"]
+        case, flip, arm = m["case"], m["flip"], m["arm"]
+        answer = interpret(row, reply, cases[case])
+        totals["unmatched"] += answer.value == INVALID
+        if arm in ("keep", "change"):
+            k = case, flip, arm
+            check(k not in answers, "duplicate development order")
+            answers[k] = answer.value == m["start"] ^ int(arm == "change")
+            totals[arm] += answers[k]
+            collisions[k] = answer.raw
+    for case in cases:
+        both = [answers[case, f, "change"] and answers[case, f, "keep"] for f in (0, 1)]
+        totals["both"] += sum(both)
+        totals["both_labels"] += all(both)
+        totals["collision"] += sum(collisions[case, f, "change"] == collisions[case, f, "keep"]
+                                   for f in (0, 1))
+    check(all(v == reference[k] for k, v in totals.items()), "fixture totals")
+    return dict(totals)
+
+
 def load():
     """Read completed trials only. Preserve an unresolved start and an unstarted roster."""
     frame = read_frame()
     check({p.name for p in FOLDER.iterdir() if p.is_dir() and not p.name.startswith(".")} ==
           set(NONRELEASE + COMPLETE + (PARTIAL, EMPTY)), "roster inventory")
     inventory, models, waves = {}, {}, {}
+    prior = read("binding/results.json")
     base_order = None
     for wave in NONRELEASE + COMPLETE + (PARTIAL, EMPTY):
         folder = FOLDER / wave
@@ -144,10 +171,16 @@ def load():
             length=sum(e["finish"] == "length" for e in elapsed),
             input_tokens=sum(e["input_tokens"] for e in elapsed),
             output_tokens=sum(e["output_tokens"] for e in elapsed))
+        if wave in prior:
+            previous = prior[wave]["usage"]
+            check(all(inventory[wave][k] == previous[k] for k in
+                      ("responses", "input_tokens", "output_tokens")) and
+                  inventory[wave]["length"] == previous["truncated"], "usage ledger")
         if dev:
+            inventory[wave]["fixtures"] = development(pairs, prior[wave]["counts"])
             continue
         # Allow just the reply instruction and schema to vary by interface.
-        order = [(r["meta"], *r["prompt"].rsplit("\n",2)[::2], r["options"]) for r in roster]
+        order = [(r["meta"], *r["prompt"].rsplit("\n", 2)[::2], r["options"]) for r in roster]
         if base_order is None:
             base_order = order
         check(order == base_order, "different roster assignment")
@@ -180,6 +213,8 @@ def load():
           "release collection before freeze")
     check(sum(v["responses"] for k,v in inventory.items() if k in NONRELEASE) == 240,
           "development count")
+    check(max(inventory[k]["last"] for k in NONRELEASE) <
+          min(v["first"] for v in releases if v["first"]), "release calls predate development")
     totals = {k:sum(v[k] for v in releases) for k in ("planned","responses","unresolved","unstarted")}
     check((totals["planned"],totals["responses"],totals["unresolved"],totals["unstarted"]) ==
           (3600,2670,1,929), "release ledger")
