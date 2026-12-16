@@ -36,7 +36,7 @@ A [separate check on reply length](response_count/README.md) finds the same grou
 
 ### Can these editors ever repair a file?
 
-On [14 JavaScript adapters](js_transfer/RESULTS.md), Qwen3 repaired 13 of 28 explicitly requested changes and Granite repaired six. Stating request probabilities helped select ready implementations but did not improve editing on any of the seven packages. The [import experiment](js_import/README.md) tests why a program can start running and still miss both contracts.
+On [14 JavaScript adapters](js_transfer/RESULTS.md), Qwen3 repaired 13 of 28 explicitly requested changes and Granite repaired six. Stating request probabilities helped select ready implementations but did not improve editing on any of the seven packages. A [matched analysis](coupled_modes/README.md) shows what comparing the same contexts can establish. The [import experiment](js_import/README.md) tests why a program can start running and still miss both contracts.
 
 ### Routes through the evidence
 

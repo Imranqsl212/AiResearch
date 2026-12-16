@@ -81,3 +81,18 @@ def adapters(r):
           design,a["n"],"Qwen3 Edit opportunities",RUN+"js_import.study",
           [path+"/all",path+"/views",path+"/tasks/C23","js_import/results.json#/executions"],
           "Post hoc syntax rule. All 20 C23 restorations used a third array format. Five unique restored modules were evaluated.")
+    for k,name in MODEL.items():
+        path = "joint_pairs/counts.json#/javascript/"+k+"/posterior_1_9"
+        row = r.get(path)
+        q = "coupled_modes/results.json#/js_"+k+"/posterior_1/"
+        a,b = r.get(q+"counts"),r.get(q+"tasks")
+        lo,observed,hi = b["repeat"]
+        check(row["one_same"]==observed==a["repeat"] and row["pairs"]==a["all"]==56 and
+              row["one_good"]==a["one"] and b["both"]==[0,0,0],"reversal alignment")
+        r.add("js_reversals_"+k,
+              f'{name} chose both lower-risk modes on {row["one_good"]} of 56 Posterior pairs. '
+              f'Of these, {observed} gave identical Edit replies. Task counts alone require '
+              f'between {lo} and {hi} such repetitions.',
+              design,56,"paired contexts",RUN+"coupled_modes.study",
+              [path,q+"tasks",q+"counts"],
+              "Post hoc pairing of four separate requests per context. No information passed from One to Edit. Bounds are for binary tables with these marginal counts.")

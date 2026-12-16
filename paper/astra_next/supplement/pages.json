@@ -51,14 +51,14 @@
           [
             "authority",
             87,
-            102,
+            103,
             "Additional diagnostics",
             "Roles, forecasts and JavaScript adapters"
           ],
           [
             "independent-owners",
-            103,
             104,
+            105,
             "Reproduction",
             "Replay, budgets and open issues"
           ]
@@ -12514,6 +12514,172 @@
     "page": 99
   },
   {
+    "id": "js_reversals",
+    "group": "other",
+    "label": "Additional diagnostics",
+    "title": "Which reversals reached the file?",
+    "lead": "Post hoc. Pair One and Edit at both evidence levels, giving four separate calls per context.",
+    "blocks": [
+      {
+        "kind": "paragraph",
+        "text": "A good pair inverts at the lower match count and follows at the higher one. For opposite client orders place the order to invert first. One and Edit count good pairs. Within good One pairs, Same counts identical Edit replies. The interval fixes marginal counts by task."
+      },
+      {
+        "kind": "table",
+        "title": "JS per 56, Python per 40. All Python views are in the linked report",
+        "data": [
+          [
+            "Set",
+            "Model",
+            "View",
+            "One",
+            "Edit",
+            "Same",
+            "Range",
+            "Apply",
+            "Fit"
+          ],
+          [
+            "JS",
+            "Qwen3",
+            "Raw 1/9",
+            "0",
+            "0",
+            "0",
+            "0–0",
+            "0",
+            "0"
+          ],
+          [
+            "JS",
+            "Qwen3",
+            "Post 1/9",
+            "24",
+            "1",
+            "23",
+            "22–24",
+            "18",
+            "0"
+          ],
+          [
+            "JS",
+            "Granite",
+            "Raw 1/9",
+            "1",
+            "0",
+            "1",
+            "1–1",
+            "1",
+            "0"
+          ],
+          [
+            "JS",
+            "Granite",
+            "Post 1/9",
+            "10",
+            "0",
+            "9",
+            "8–10",
+            "10",
+            "1"
+          ],
+          [
+            "PY",
+            "Qwen3",
+            "Post 1/9",
+            "14",
+            "0",
+            "11",
+            "10–13",
+            "10",
+            "1"
+          ],
+          [
+            "PY",
+            "Qwen3",
+            "Post 4/6",
+            "6",
+            "0",
+            "6",
+            "5–6",
+            "3",
+            "0"
+          ],
+          [
+            "PY",
+            "Qwen3",
+            "Told",
+            "16",
+            "0",
+            "14",
+            "13–16",
+            "10",
+            "2"
+          ],
+          [
+            "PY",
+            "Granite",
+            "Post 1/9",
+            "7",
+            "0",
+            "7",
+            "7–7",
+            "5",
+            "0"
+          ],
+          [
+            "PY",
+            "Granite",
+            "Post 4/6",
+            "6",
+            "0",
+            "6",
+            "6–6",
+            "4",
+            "0"
+          ],
+          [
+            "PY",
+            "Granite",
+            "Told",
+            "8",
+            "0",
+            "8",
+            "8–8",
+            "5",
+            "0"
+          ]
+        ],
+        "left": 3,
+        "groups": [
+          3,
+          5,
+          8
+        ],
+        "compact": true
+      },
+      {
+        "kind": "paragraph",
+        "text": "Apply counts good One pairs implemented by the tool. Fit counts good One pairs where some decoder of Edit replies alone could achieve both actions with the same tool and context. Fit requires distinct text and an available switch. The decoder can exploit meaningless changes in formatting."
+      },
+      {
+        "kind": "paragraph",
+        "text": "For two events occurring a and b times among m contexts of one task, the intersection ranges from max(0, a + b − m) to min(a, b). Assign the events to opposite or coincident ends of a list. Sum these bounds over tasks."
+      },
+      {
+        "kind": "takeaway",
+        "text": "The only correct Edit reversal involved camel-case expansion in C27. The selector followed the producer twice. In fact no One pair was good there with Posterior. Those task counts alone force zero overlap, even if we rearrange event labels within tasks."
+      }
+    ],
+    "sources": [
+      "coupled_modes/README.md",
+      "coupled_modes/results.json",
+      "joint_pairs/counts.json",
+      "joint_pairs/verify.py"
+    ],
+    "page": 100
+  },
+  {
     "id": "js_shortcut",
     "group": "other",
     "label": "Additional diagnostics",
@@ -12648,7 +12814,7 @@
       "js_handoff/dispatch.py",
       "js_handoff/results.json"
     ],
-    "page": 100
+    "page": 101
   },
   {
     "id": "js_ninth",
@@ -12842,7 +13008,7 @@
       "js_evidence/README.md",
       "ninth_check/verify.py"
     ],
-    "page": 101
+    "page": 102
   },
   {
     "id": "js_import",
@@ -12984,7 +13150,7 @@
       "js_import/results.json",
       "js_import/study.py"
     ],
-    "page": 102
+    "page": 103
   },
   {
     "id": "independent-owners",
@@ -13093,7 +13259,7 @@
       "power_limits/controls.py",
       "power_limits/bounds.json"
     ],
-    "page": 103
+    "page": 104
   },
   {
     "id": "uniform-power",
@@ -13171,6 +13337,6 @@
       "worst_check/README.md",
       "worst_check/certificate.json"
     ],
-    "page": 104
+    "page": 105
   }
 ]

@@ -15,8 +15,8 @@ Suppose the installed sorter keeps duplicates. The log shows one copy of each ke
 - [S32–S42   History experiments](#s-panel)   What changed with the display fixed
 - [S43–S73   Software changes](#s-screen)   Code, interfaces and execution checks
 - [S74–S86   Clarification](#s-query-design)   Question costs and delivered changes
-- [S87–S102   Additional diagnostics](#s-authority)   Roles, forecasts and JavaScript adapters
-- [S103–S104   Reproduction](#s-independent-owners)   Replay, budgets and open issues
+- [S87–S103   Additional diagnostics](#s-authority)   Roles, forecasts and JavaScript adapters
+- [S104–S105   Reproduction](#s-independent-owners)   Replay, budgets and open issues
 
 ### Three scores answer different questions
 
@@ -3473,9 +3473,42 @@ Uncertainty costs 112 even with perfect transfer. Identical replies cost 8J. The
 
 ---
 
+<a id="s-js_reversals"></a>
+
+## S100   Which reversals reached the file?
+
+**Post hoc. Pair One and Edit at both evidence levels, giving four separate calls per context.**
+
+A good pair inverts at the lower match count and follows at the higher one. For opposite client orders place the order to invert first. One and Edit count good pairs. Within good One pairs, Same counts identical Edit replies. The interval fixes marginal counts by task.
+
+**JS per 56, Python per 40. All Python views are in the linked report**
+
+| Set | Model | View | One | Edit | Same | Range | Apply | Fit |
+| --- | --- | --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| JS | Qwen3 | Raw 1/9 | 0 | 0 | 0 | 0–0 | 0 | 0 |
+| JS | Qwen3 | Post 1/9 | 24 | 1 | 23 | 22–24 | 18 | 0 |
+| JS | Granite | Raw 1/9 | 1 | 0 | 1 | 1–1 | 1 | 0 |
+| JS | Granite | Post 1/9 | 10 | 0 | 9 | 8–10 | 10 | 1 |
+| PY | Qwen3 | Post 1/9 | 14 | 0 | 11 | 10–13 | 10 | 1 |
+| PY | Qwen3 | Post 4/6 | 6 | 0 | 6 | 5–6 | 3 | 0 |
+| PY | Qwen3 | Told | 16 | 0 | 14 | 13–16 | 10 | 2 |
+| PY | Granite | Post 1/9 | 7 | 0 | 7 | 7–7 | 5 | 0 |
+| PY | Granite | Post 4/6 | 6 | 0 | 6 | 6–6 | 4 | 0 |
+| PY | Granite | Told | 8 | 0 | 8 | 8–8 | 5 | 0 |
+
+Apply counts good One pairs implemented by the tool. Fit counts good One pairs where some decoder of Edit replies alone could achieve both actions with the same tool and context. Fit requires distinct text and an available switch. The decoder can exploit meaningless changes in formatting.
+
+For two events occurring a and b times among m contexts of one task, the intersection ranges from max(0, a + b − m) to min(a, b). Assign the events to opposite or coincident ends of a list. Sum these bounds over tasks.
+
+> The only correct Edit reversal involved camel-case expansion in C27. The selector followed the producer twice. In fact no One pair was good there with Posterior. Those task counts alone force zero overlap, even if we rearrange event labels within tasks.
+
+[coupled_modes/README.md](../coupled_modes/README.md) · [coupled_modes/results.json](../coupled_modes/results.json) · [joint_pairs/counts.json](../joint_pairs/counts.json) · [joint_pairs/verify.py](../joint_pairs/verify.py) · [Contents](#s-guide)
+
+---
+
 <a id="s-js_shortcut"></a>
 
-## S100   One column and a Boolean edit
+## S101   One column and a Boolean edit
 
 **A purpose-built rule can use the evidence even when a proposed module cannot.**
 
@@ -3511,7 +3544,7 @@ All 120 triples also yield the better decision by majority. The edit applies in 
 
 <a id="s-js_ninth"></a>
 
-## S101   Does an extra input change the grade?
+## S102   Does an extra input change the grade?
 
 **One additional case per task. All original scores remain fixed.**
 
@@ -3551,7 +3584,7 @@ The lost mass for one file can be zero if a confirmed order already required the
 
 <a id="s-js_import"></a>
 
-## S102   When a replacement omits one line
+## S103   When a replacement omits one line
 
 **Restoring a missing import makes all 66 files run. Which behavior do they deliver?**
 
@@ -3591,7 +3624,7 @@ In C23 the public example contains the colors red and tan. The references repeat
 
 <a id="s-independent-owners"></a>
 
-## S103   When is a replication large enough?
+## S104   When is a replication large enough?
 
 **Changing the mix of projects can change the answer even at identical mean effects. Reissuing a prompt supplies no new project.**
 
@@ -3624,7 +3657,7 @@ The fifth column also requires an observed preservation gain of at least five po
 
 <a id="s-uniform-power"></a>
 
-## S104   What if the planning assumptions fail?
+## S105   What if the planning assumptions fail?
 
 **A schedule with 480 independent groups can clear a simulation screen yet permit less than 5% power at another distribution with the same means.**
 

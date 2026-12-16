@@ -170,6 +170,16 @@ class Prose(unittest.TestCase):
                       sum(a["tool"])/10,a["bound"]["text_cap"]//10,a["calls"],sum(b["tool"])//10,
                       b["bound"]["text_cap"]/10,short["optimal"]],["Neither beat","Papa Parse or Prettier"])
         self.assertEqual(short["calls"],short["optimal"])
+        paired = read("joint_pairs/counts.json")["javascript"]
+        good = [paired[k]["posterior_1_9"] for k in "tg"]
+        self.assertEqual(sum(a["edit_good"] for a in good),1)
+        self.assertEqual(sum(a["both_good"] for a in good),0)
+        for k in "tg":
+            self.assertEqual(read("coupled_modes/results.json")["js_"+k]["posterior_1"]["tasks"]["both"],[0,0,0])
+        self.compare("**Which decisions transferred?",
+                     [good[0]["one_good"],good[0]["pairs"],good[0]["one_same"]],
+                     ["and "+words(good[1]["one_good"])+" Granite pairs",
+                      "and "+words(good[1]["one_same"])+" of those pairs","just once","force zero overlap"])
         import gzip,json
         h = json.loads(gzip.decompress((ROOT/"js_compat/secondary.json.gz").read_bytes()))
         checks = h["data"]["summary"]["overall"]

@@ -198,7 +198,7 @@ def materials():
 
 def adapters():
     study,hand,extra = materials()
-    return [primary(study), differences(study), limits(hand,study), deployment(hand),
+    return [primary(study), differences(study), limits(hand,study), paired_interfaces(), deployment(hand),
             compatibility(study,extra),missing_line()]
 
 def missing_line():
@@ -228,4 +228,37 @@ def missing_line():
     p.h("Three ways to write the same query")
     p.p("In C23 the public example contains the colors red and tan. The references repeat the hue key or number the values with indices. All 20 selected bodies used brackets without numbers. The resulting string differs from both. Across the nine inputs this third option matches each reference only three times.")
     p.call("Rescuing an incomplete file can increase repairs while reducing total success compared with declining that same file. This was a follow-up on the observed failures.")
+    return p
+
+def paired_interfaces():
+    p = Sheet("js_reversals","other","Which reversals reached the file?",
+              "Post hoc. Pair One and Edit at both evidence levels, giving four separate calls per context.",
+              ["coupled_modes/README.md","coupled_modes/results.json","joint_pairs/counts.json",
+               "joint_pairs/verify.py"])
+    p.p("A good pair inverts at the lower match count and follows at the higher one. For opposite client orders place the order to invert first. One and Edit count good pairs. Within good One pairs, Same counts identical Edit replies. The interval fixes marginal counts by task.")
+    rows = []
+    table = read("coupled_modes/results.json")
+    other = read("joint_pairs/counts.json")
+    for prefix,language,modes in (("js","javascript",("raw_1","posterior_1")),
+                                  ("py","python",("posterior_1","posterior_4","confirmed_0"))):
+        for k,model in MODEL.items():
+            for cell in modes:
+                v,n = cell.split("_")
+                key = cell+"_"+str(10-int(n)) if n!="0" else "confirmed"
+                view = ({"raw":"Raw","posterior":"Post","confirmed":"Told"}[v]
+                        +(" "+n+"/"+str(10-int(n)) if n!="0" else ""))
+                a = other[language][k][key]
+                x = table[prefix+"_"+k][cell]
+                b = x["counts"]
+                lo,y,hi = x["tasks"]["repeat"]
+                check(x["tasks"]["both"]==[0,0,0] and y==a["one_same"] and
+                      (a["one_good"],a["edit_good"],a["one_decoder"])==
+                      (b["one"],b["edit"],b["decoder_tool"]),"pairing inputs")
+                rows.append([prefix.upper(),model,view,a["one_good"],a["edit_good"],
+                             y,f"{lo}–{hi}",a["one_tool"],a["one_decoder"]])
+    p.table("JS per 56, Python per 40. All Python views are in the linked report",
+            ["Set","Model","View","One","Edit","Same","Range","Apply","Fit"],rows,3,[3,5,8],True)
+    p.p("Apply counts good One pairs implemented by the tool. Fit counts good One pairs where some decoder of Edit replies alone could achieve both actions with the same tool and context. Fit requires distinct text and an available switch. The decoder can exploit meaningless changes in formatting.")
+    p.p("For two events occurring a and b times among m contexts of one task, the intersection ranges from max(0, a + b − m) to min(a, b). Assign the events to opposite or coincident ends of a list. Sum these bounds over tasks.")
+    p.call("The only correct Edit reversal involved camel-case expansion in C27. The selector followed the producer twice. In fact no One pair was good there with Posterior. Those task counts alone force zero overlap, even if we rearrange event labels within tasks.")
     return p

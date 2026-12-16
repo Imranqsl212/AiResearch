@@ -320,6 +320,8 @@ def results(verbose=False):
         child(name,*flags,verbose=verbose)
     child('ninth_check/verify.py','--sealed',script=True,verbose=verbose)
     child('js_import_audit/verify.py',script=True,verbose=verbose)
+    child('joint_pairs/verify.py',script=True,verbose=verbose)
+    child('coupled_modes.study',verbose=verbose)
     checks = [
         ('attribution.study',('--sealed',),'attribution/results.json'),
         ('alignment.study',('--sealed',),'alignment/results.json'),

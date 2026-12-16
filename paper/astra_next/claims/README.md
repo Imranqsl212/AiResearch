@@ -1497,6 +1497,34 @@ Post hoc syntax rule. All 20 C23 restorations used a third array format. Five un
 
 `python3 -B -S -m paper.astra_next.js_import.study`
 
+## js_reversals_t
+
+Qwen3 chose both lower-risk modes on 24 of 56 Posterior pairs. Of these, 23 gave identical Edit replies. Task counts alone require between 22 and 24 such repetitions.
+
+**14 authored JavaScript adapters using seven released libraries** · 56 paired contexts · measurement · checked against local records
+
+Post hoc pairing of four separate requests per context. No information passed from One to Edit. Bounds are for binary tables with these marginal counts.
+
+- [astra_next/joint_pairs/counts.json](../../astra_next/joint_pairs/counts.json) at `/javascript/t/posterior_1_9`
+- [astra_next/coupled_modes/results.json](../../astra_next/coupled_modes/results.json) at `/js_t/posterior_1/tasks`
+- [astra_next/coupled_modes/results.json](../../astra_next/coupled_modes/results.json) at `/js_t/posterior_1/counts`
+
+`python3 -B -S -m paper.astra_next.coupled_modes.study`
+
+## js_reversals_g
+
+Granite chose both lower-risk modes on 10 of 56 Posterior pairs. Of these, 9 gave identical Edit replies. Task counts alone require between 8 and 10 such repetitions.
+
+**14 authored JavaScript adapters using seven released libraries** · 56 paired contexts · measurement · checked against local records
+
+Post hoc pairing of four separate requests per context. No information passed from One to Edit. Bounds are for binary tables with these marginal counts.
+
+- [astra_next/joint_pairs/counts.json](../../astra_next/joint_pairs/counts.json) at `/javascript/g/posterior_1_9`
+- [astra_next/coupled_modes/results.json](../../astra_next/coupled_modes/results.json) at `/js_g/posterior_1/tasks`
+- [astra_next/coupled_modes/results.json](../../astra_next/coupled_modes/results.json) at `/js_g/posterior_1/counts`
+
+`python3 -B -S -m paper.astra_next.coupled_modes.study`
+
 ## reply_size
 
 The number of output tokens alone separated the same replies as the full text in 396 of 400 groups. Adding both token counts and the finish flag to the text changed none of the partitions.

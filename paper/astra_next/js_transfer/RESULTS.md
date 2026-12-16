@@ -30,6 +30,8 @@ Preserved and Repaired refer to Confirmed only. Always keeping scores 56, 56 and
 
 Each equal pair costs 0.8 expected successes relative to 100.8. Neither model beat that limit on Raw. On Posterior, both exceeded it as predicted. Qwen3 kept a positive difference under every single-package omission. Granite tied after excluding either Papa Parse or Prettier and won in only two of seven package-level comparisons. The [one-column dispatch rule](../js_handoff/README.md) has access to varying evidence and exceeds both model pipelines on Raw. A controller receiving the original client order directly can bypass a bound on Edit replies.
 
+**Where did the direction change?** With Posterior, One chose the lower-risk program on both sides in 24 of 56 Qwen3 pairs and ten Granite pairs. Edit repeated exactly in 23 and nine of those cases. The one correct reversal by Edit came on a task where One never reversed correctly. [Pair every call](../coupled_modes/README.md) and [check 18 comparisons](../joint_pairs/README.md).
+
 **Which files actually worked?** A ninth input preserved all 214 Qwen3 and 241 Granite file passes. Granite also returned KEEP 39 times. [Reinstating an omitted import](../js_import/README.md) recovered the exact bytes of one of the two reference modules on 46 of Qwen3’s 66 failures. The remaining 20 all returned a third query-string format on the public example. Both the successful restorations and this counterexample were found after the primary evaluation.
 
 ## Offline verification

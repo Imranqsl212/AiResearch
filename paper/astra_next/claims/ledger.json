@@ -1301,6 +1301,64 @@
     "status": "checked against local records",
     "unit": "paired contexts per view"
   },
+  "js_reversals_g": {
+    "claim": "Granite chose both lower-risk modes on 10 of 56 Posterior pairs. Of these, 9 gave identical Edit replies. Task counts alone require between 8 and 10 such repetitions.",
+    "command": "python3 -B -S -m paper.astra_next.coupled_modes.study",
+    "denominator": 56,
+    "display": [],
+    "evidence": [
+      {
+        "key": "/javascript/g/posterior_1_9",
+        "output": "paper/astra_next/joint_pairs/counts.json",
+        "sha256": "17496ce8aa3a47db99ccf068afc93eed4b7818a3208b80210c2d3a33adb6fce7"
+      },
+      {
+        "key": "/js_g/posterior_1/tasks",
+        "output": "paper/astra_next/coupled_modes/results.json",
+        "sha256": "79fe3dc86dd8f205cdc5f08227ba4e9bc0993520d8a75848220de5eb79c7c12a"
+      },
+      {
+        "key": "/js_g/posterior_1/counts",
+        "output": "paper/astra_next/coupled_modes/results.json",
+        "sha256": "9e050a16258f6189985d9bc48916a128dfcbc2e9fb42009cedb839341eea8c7f"
+      }
+    ],
+    "id": "js_reversals_g",
+    "kind": "measurement",
+    "sample": "14 authored JavaScript adapters using seven released libraries",
+    "scope": "Post hoc pairing of four separate requests per context. No information passed from One to Edit. Bounds are for binary tables with these marginal counts.",
+    "status": "checked against local records",
+    "unit": "paired contexts"
+  },
+  "js_reversals_t": {
+    "claim": "Qwen3 chose both lower-risk modes on 24 of 56 Posterior pairs. Of these, 23 gave identical Edit replies. Task counts alone require between 22 and 24 such repetitions.",
+    "command": "python3 -B -S -m paper.astra_next.coupled_modes.study",
+    "denominator": 56,
+    "display": [],
+    "evidence": [
+      {
+        "key": "/javascript/t/posterior_1_9",
+        "output": "paper/astra_next/joint_pairs/counts.json",
+        "sha256": "03ed991cad5c6c8c9a7b912134f28674a2fbfeda3af45fffabdd9b59435519b5"
+      },
+      {
+        "key": "/js_t/posterior_1/tasks",
+        "output": "paper/astra_next/coupled_modes/results.json",
+        "sha256": "c9ed34809e63527db169d20bde2f0858e8b35eca34d4ad69f95571bbeb957a19"
+      },
+      {
+        "key": "/js_t/posterior_1/counts",
+        "output": "paper/astra_next/coupled_modes/results.json",
+        "sha256": "62bfc60a9c64f1e926e742474fe21721b128be2c71577f368452d10816320039"
+      }
+    ],
+    "id": "js_reversals_t",
+    "kind": "measurement",
+    "sample": "14 authored JavaScript adapters using seven released libraries",
+    "scope": "Post hoc pairing of four separate requests per context. No information passed from One to Edit. Bounds are for binary tables with these marginal counts.",
+    "status": "checked against local records",
+    "unit": "paired contexts"
+  },
   "js_transfer_g": {
     "claim": "Granite Edit expected success in tenths moved from 560 to 552 of 1,120 with posterior probabilities. One moved from 568 to 640. On 56 explicit orders Edit satisfied 29 and One 42.",
     "command": "python3 -B -S -m paper.astra_next.js_transfer.score --profile g",
