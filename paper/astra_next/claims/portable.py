@@ -112,3 +112,32 @@ def portable(r):
           [impact+"transfer_t",impact+"transfer_g",ex+"by_wave/transfer_t"],
           "Post hoc. Raw uses 1,000 tenths of expected working starts and Masked uses 200. "
           "The original criterion and scores are unchanged.")
+    ctl = "optin/controls.json#/totals/"
+    independent = "optin_audit/controls.json#/"
+    keys = [ctl+s for s in "AB"]+[independent+"policies",independent+"distinct"]
+    for s,miss in zip("AB",(199,204),strict=True):
+        a = r.get(ctl+s)
+        b = r.get(independent+"policies/"+s)
+        check(a["projects"]["passed"]==b["project"]["passed"]==562 and
+              a["calls"]["calls"]==b["ordinary"]["calls"]==561 and
+              a["calls"]["new_errors"]==b["ordinary"]["migrating_errors"]==0 and
+              a["calls"]["legacy_errors"]==b["ordinary"]["legacy_errors"]==150 and
+              a["additional"]["calls"]==b["grid"]["calls"]==6701 and
+              a["additional"]["new_errors"]==b["grid"]["migrating_errors"]==miss,"overfit control")
+    r.add("incumbent_tests","Two fitted policies preserved all 562 tests and all 561 migrating "
+          "calls. Each missed 150 legacy requirements on identical arguments.",
+          "Eight Python option projects, two authored policies sharing seven functions",
+          561,"legacy calls per policy",RUN+"optin.control",keys,
+          "Existence example after test inspection. Their sentinel changes introspection. "
+          "These constructed programs are outside the model comparison.",kind="construction")
+    k = independent+"two_digit"
+    ans = r.get(k)
+    left,right = (len(ans[s+"_only_old"]) for s in "AB")
+    check([left,right,ans["different_outside"],ans["outside"]]==[4,61,65,86] and
+          len(ans["both_old"])+len(ans["both_new"])==25,"decimal disagreement")
+    r.add("discriminating_inputs",f"Only {left*right} distinct unordered input pairs identify all "
+          "four parsing rules. A single input can reject both fitted edits under a hexadecimal request.",
+          "Jinja, 90 strings from 10 to 99, two fixed bases and two fitted rules",90*89//2,
+          "pairs of distinct strings",RUN+"demo.clients",[k,"optin/controls.json#/cases/U06/two_digits"],
+          "Finite domain, fixed four implementations. Identifying the implementation alone does not "
+          "identify the intended client behavior.",kind="construction")

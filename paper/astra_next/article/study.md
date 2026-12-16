@@ -333,7 +333,7 @@ Changing a named default passed in 15 of 16 directions on eight tasks. In `camel
 
 Without the name, the tool tried Boolean and base changes. Require a different result on the visible input and match the display if the installation disagrees. This singled out 15 switches. On `[3, 5, 5, 7]` descending and strict ascending order both return false. A strictly increasing pair separates them. Neither release task yielded a candidate. Excluding the ten names, private paths and names and overloads left 861 top-level definitions in these packages. The tool proposed changes for 79. We designed it on pilot code.
 
-**Who needs the new default?** We paired two clients on 561 inputs across the eight option projects. They required different results on 150. Given client and option, passing a keyword only for the migrating client satisfied all 1,122 requests and kept all 562 selected tests passing. Changing the library default broke 15 of the 45 tests reaching these functions. In two constructed callbacks the outer keyword alone failed to reproduce the global change.
+**Who needs the new default?** We paired two clients on 561 inputs across the eight option projects. They required different results on 150. Given client and option, passing a keyword only for the migrating client satisfied all 1,122 requests and kept all 562 selected tests passing. Changing the library default broke 15 of the 45 tests reaching these functions. In two constructed callbacks we had to forward the option to a nested call. Two rules fitted after inspection passed all selected tests and all migrating calls while failing the old client on every conflict.
 
 ### 7.4   How much of the request reaches the implementer?
 

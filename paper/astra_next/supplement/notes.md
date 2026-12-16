@@ -2234,7 +2234,7 @@ Each project contributes 20 Raw calls and four Masked controls per model. M deno
 
 **Passing the option at the boundary served both callers. Unidentified users still got the installed default.**
 
-A legacy and a migrating client both ask Jinja to parse the string 20. One needs 20 and the other 32. A single global default fails one of them. Knowing the label, we can pass base 16 just for the migrating client. This post hoc control uses eight libraries with known option names, values and client labels.
+Parsing the string 20 in Jinja, one client needs 20 and the other 32. Supply base 16 just for the latter. This post hoc experiment assumes known options and client labels.
 
 **Two requests per input. Reached counts selected project tests that called the function.**
 
@@ -2250,7 +2250,7 @@ A legacy and a migrating client both ask Jinja to parse the string 20. One needs
 | boltons | 69 | 32 | 22 | 5 | 5 | 2 |
 | Overall | 561 | 263 | 150 | 562 | 45 | 15 |
 
-Lost counts incumbent tests broken by the revised default. Conflict counts inputs demanding opposite results. Of 561 inputs, 263 omit the option. We preserve all explicit arguments. Any function of input and project alone must miss at least one request per conflict. Both fixed installations attain that minimum.
+Lost counts tests broken by the revised default. Of 561 calls, 263 omit the option. We preserve explicit arguments. A function of input and project alone must miss at least one client per conflict. Both defaults attain this minimum.
 
 **Errors by client and test. A project must pass every check to count in the last column.**
 
@@ -2260,12 +2260,15 @@ Lost counts incumbent tests broken by the revised default. Conflict counts input
 | Global | 150 | 0 | 15 | 0 |
 | Opt-in | 0 | 0 | 0 | 8 |
 | Compatibility | 0 | 0 | 15 | 2 |
+| Fitted A or B | 150 | 0 | 0 | 0 |
 
-Keep and Global use the released and revised defaults. Opt-in keeps the release and explicitly routes the migrating client. Compatibility reverses these roles. Unlabelled project tests use the installed library in every policy. Reversing the order of tests, clients and fixtures left the results unchanged.
+Opt-in routes the new client on the release. Compatibility routes the old one on the revision. Project tests call the library directly. Reversing the order of tests and clients gave identical results for the first four rows.
 
-> A boundary option can be lost on re-entry. In two constructed callbacks it took forwarding the client label into the nested call to reproduce both requested behaviors. These stress tests are separate from the 561 inputs.
+Two rules fitted after inspection use only argument properties. Both meet every migration check and incumbent test, yet fail on all legacy conflicts. Only Jinja differs. They disagree on 65 of 90 two-digit strings. Try 13 and 60 in demo/clients.html.
 
-[optin/DESIGN.md](../optin/DESIGN.md) · [optin/results.json](../optin/results.json) · [optin/witnesses.md](../optin/witnesses.md) · [optin_audit/verify.py](../optin_audit/verify.py) · [Contents](#s-guide)
+> Two extra examples require passing the option into a nested call from a callback. Supplying the option only at the outer call fails.
+
+[optin/DESIGN.md](../optin/DESIGN.md) · [optin/results.json](../optin/results.json) · [optin/witnesses.md](../optin/witnesses.md) · [optin_audit/verify.py](../optin_audit/verify.py) · [optin/CONTROL-RESULTS.md](../optin/CONTROL-RESULTS.md) · [Contents](#s-guide)
 
 ---
 

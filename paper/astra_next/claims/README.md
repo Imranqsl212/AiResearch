@@ -1704,3 +1704,31 @@ Post hoc. Raw uses 1,000 tenths of expected working starts and Masked uses 200. 
 - [astra_next/extra_checks/example_returns.json](../../astra_next/extra_checks/example_returns.json) at `/by_wave/transfer_t`
 
 `python3 -B -S -m paper.astra_next.extra_checks.impact`
+
+## incumbent_tests
+
+Two fitted policies preserved all 562 tests and all 561 migrating calls. Each missed 150 legacy requirements on identical arguments.
+
+**Eight Python option projects, two authored policies sharing seven functions** · 561 legacy calls per policy · construction · checked against local records
+
+Existence example after test inspection. Their sentinel changes introspection. These constructed programs are outside the model comparison.
+
+- [astra_next/optin/controls.json](../../astra_next/optin/controls.json) at `/totals/A`
+- [astra_next/optin/controls.json](../../astra_next/optin/controls.json) at `/totals/B`
+- [astra_next/optin_audit/controls.json](../../astra_next/optin_audit/controls.json) at `/policies`
+- [astra_next/optin_audit/controls.json](../../astra_next/optin_audit/controls.json) at `/distinct`
+
+`python3 -B -S -m paper.astra_next.optin.control`
+
+## discriminating_inputs
+
+Only 244 distinct unordered input pairs identify all four parsing rules. A single input can reject both fitted edits under a hexadecimal request.
+
+**Jinja, 90 strings from 10 to 99, two fixed bases and two fitted rules** · 4,005 pairs of distinct strings · construction · checked against local records
+
+Finite domain, fixed four implementations. Identifying the implementation alone does not identify the intended client behavior.
+
+- [astra_next/optin_audit/controls.json](../../astra_next/optin_audit/controls.json) at `/two_digit`
+- [astra_next/optin/controls.json](../../astra_next/optin/controls.json) at `/cases/U06/two_digits`
+
+`python3 -B -S -m paper.astra_next.demo.clients`

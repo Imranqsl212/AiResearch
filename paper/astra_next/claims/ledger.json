@@ -578,6 +578,30 @@
     "status": "checked against local records",
     "unit": "scheduled choices"
   },
+  "discriminating_inputs": {
+    "claim": "Only 244 distinct unordered input pairs identify all four parsing rules. A single input can reject both fitted edits under a hexadecimal request.",
+    "command": "python3 -B -S -m paper.astra_next.demo.clients",
+    "denominator": 4005,
+    "display": [],
+    "evidence": [
+      {
+        "key": "/two_digit",
+        "output": "paper/astra_next/optin_audit/controls.json",
+        "sha256": "12fa06dca0d9622a20d8ddc05ac7f86b2ea68af7c098c561b5b2f96c3e9a7880"
+      },
+      {
+        "key": "/cases/U06/two_digits",
+        "output": "paper/astra_next/optin/controls.json",
+        "sha256": "f58e2e9bb48f01c9aa879ff1a3b7cae802121ce21fc01aaca2040694acb14a8a"
+      }
+    ],
+    "id": "discriminating_inputs",
+    "kind": "construction",
+    "sample": "Jinja, 90 strings from 10 to 99, two fixed bases and two fitted rules",
+    "scope": "Finite domain, fixed four implementations. Identifying the implementation alone does not identify the intended client behavior.",
+    "status": "checked against local records",
+    "unit": "pairs of distinct strings"
+  },
   "display": {
     "claim": "The displayed output changed on 110 current endpoint pairs in each setting.",
     "command": "python3 -B -S -m paper.astra.replay",
@@ -1096,6 +1120,40 @@
     "scope": "Assumes known return maps, equal priors, symmetric errors, no question option and inputs independent of the runner and request.",
     "status": "checked against local records",
     "unit": "pairs"
+  },
+  "incumbent_tests": {
+    "claim": "Two fitted policies preserved all 562 tests and all 561 migrating calls. Each missed 150 legacy requirements on identical arguments.",
+    "command": "python3 -B -S -m paper.astra_next.optin.control",
+    "denominator": 561,
+    "display": [],
+    "evidence": [
+      {
+        "key": "/totals/A",
+        "output": "paper/astra_next/optin/controls.json",
+        "sha256": "2c0fd215e5934b9c8615b940474a35ab72a0766a3e01bee3e5d7efd5ed0172a7"
+      },
+      {
+        "key": "/totals/B",
+        "output": "paper/astra_next/optin/controls.json",
+        "sha256": "def3dee0c41e9a623da546f6365d553c37e37992101e8c5f48a2964d8c138861"
+      },
+      {
+        "key": "/policies",
+        "output": "paper/astra_next/optin_audit/controls.json",
+        "sha256": "4aac009d494ca5782825a41a53058625e079c815300887ce8dee885afda33042"
+      },
+      {
+        "key": "/distinct",
+        "output": "paper/astra_next/optin_audit/controls.json",
+        "sha256": "2f391be94c39d5947e1fa192a9039bbcb9533e249e786ec42876e0d1da82d339"
+      }
+    ],
+    "id": "incumbent_tests",
+    "kind": "construction",
+    "sample": "Eight Python option projects, two authored policies sharing seven functions",
+    "scope": "Existence example after test inspection. Their sentinel changes introspection. These constructed programs are outside the model comparison.",
+    "status": "checked against local records",
+    "unit": "legacy calls per policy"
   },
   "information_g": {
     "claim": "Granite ordered 69.76 expected changes. Paying for information gained +7.764 points per decision with perfect delivery and -14.624 with files. Every project showed the same reversal.",

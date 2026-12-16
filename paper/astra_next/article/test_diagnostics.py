@@ -45,9 +45,13 @@ class Prose(unittest.TestCase):
         self.assertEqual(p["optin"]["joint_projects"],8)
         self.assertEqual(p["optin"]["outer_errors"],2)
         self.assertEqual(p["optin"]["forward_errors"],0)
+        for z in read("optin/controls.json")["totals"].values():
+            self.assertEqual(z["calls"]["new_errors"],0)
+            self.assertEqual(z["calls"]["legacy_errors"],x["distinguishing"])
+            self.assertEqual(z["projects"]["passed"],x["selected_tests"])
         self.compare("**Who needs the new default?",[x["calls"],x["distinguishing"],
                      f'{2*x["calls"]:,}',x["selected_tests"],p["global"]["test_losses"],x["called_tests"]],
-                     ["eight option projects","migrating client","two constructed callbacks"])
+                     ["eight option projects","migrating client","two constructed callbacks","fitted after inspection"])
 
     def test_histogram(self):
         summaries = read("balanced_history/results.json")
