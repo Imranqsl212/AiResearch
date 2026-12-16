@@ -54,6 +54,17 @@ class FinalCounts(TestCase):
             self.assertEqual([js[letter+"_one"]["gain"] for letter in "AB"],
                              [1,23] if k=="t" else [-1,10])
 
+    def test_project_gains(self):
+        gains = {p:[z["python"][f"U{i:02}"]["surplus"] for i in range(1,11)]
+                 for p,z in self.data.items()}
+        self.assertEqual(gains["t"],[0,0,0,2,2,2,1,0,0,-1])
+        self.assertEqual(gains["g"],[0,0,2,0,0,0,0,1,2,0])
+        self.assertFalse(any(x>0 and y>0 for x,y in zip(gains["t"],gains["g"])))
+        article = (HERE.parent/"article/blind.md").read_text()
+        self.assertIn("U04–U07 for Qwen3 and U03, U08 and U09 for Granite",article)
+        self.assertIn("Qwen3 loses on U10",article)
+        self.assertIn("[−11.1, +44.4] for Luna low and [+72.2, +127.8] for Luna high",article)
+
     def test_ask(self):
         for k in "tg":
             tickets = edit.read("ticket_audit/results.json")["profiles"][k]["tickets"]

@@ -561,6 +561,12 @@ def tools(r):
         r.add("always_ask_"+k,f"Always asking saves 9.120 points with perfect delivery and loses {-cost:.3f} with {label} files.",
               "Standard against a free coin matching demand for changes",200,"decisions",cmd,[q],
               "Reuses twenty tickets. With perfect changes the best immediate decision costs 30 points on average.",kind="construction")
+    projects = [e+k+"/python/U"+f"{i:02}" for k in "tg" for i in range(1,11)]
+    scores = [r.get(p)["surplus"] for p in projects]
+    check(scores==[0,0,0,2,2,2,1,0,0,-1, 0,0,2,0,0,0,0,1,2,0],"project signs")
+    r.add("tool_overlap","One plus the tool beats the Edit reply limit on four projects for Qwen3 and three for Granite. No project gains for both profiles.",
+          "Eight orders per project and profile",10,"Python projects",cmd,projects,
+          "Post hoc. Qwen3 loses one on U10. All other differences outside the seven gains are zero.",("handoff",))
     tile = e+"g/tiles"
     check(r.get(tile)["changed_to_a"]==r.get(tile)["changed"]==9,"format positions")
     r.add("format_letter","Granite changed nine decisions, all to A. Always A produces eight violations and eight correct decisions.",

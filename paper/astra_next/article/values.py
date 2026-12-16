@@ -10,7 +10,7 @@ DIR = Path(__file__).resolve().parent
 FIGURES = {
     "decision": (True, "The same sorter and the same true display. Each history lists one use of each card by the active runner. A dark square is a match to the request above it. Only two letters change places. The preferred program reverses under equal prior odds, a fresh uniform draw and equal costs. This is a constructed illustration."),
     "effects": (True, "Original V2 change in following the producer by task and requested configuration. Each estimate uses 32 sets from 16 histories. Lines show conditional 95% percentile intervals from the paired history resampling. A line can collapse onto the point. The displayed value can change in this analysis."),
-    "handoff": (True, "Binding client requests on ten Python projects. Each pair differs in one letter. Squares show deployed Edit outcomes. An implementer with only that reply and the common prompt cannot cross the diagonal, even with perfect implementation. Circles use the separate One choice and a default-changing tool. Triangles use the client letter directly with that tool. Coordinates give preservation and repair counts. Post hoc comparison."),
+    "handoff": (True, "Binding orders on ten Python projects. Squares show Edit deliveries. Given only that reply and fixed context, even a perfect implementer cannot cross the diagonal. The tool uses One (circles) or the client letter (triangles). Compared with the Edit limit, One plus the tool gains on U04–U07 for Qwen3 and U03, U08 and U09 for Granite. Qwen3 loses on U10. All other comparisons tie. Post hoc counts."),
     "faults": (False, "Number of deliberately faulty functions still accepted as successive checks are added. The 100 edits were designed with access to the original tests. The last two layers catch 25 and two further faults respectively.")
 }
 EQUATIONS = {
@@ -52,7 +52,7 @@ def old():
             a,u,v,w = c['followed']
             check(abs(b['estimate_pp']-100*(u-a-w+v)/c['n'])<1e-6,"wrong contrast")
             rows.append([tag,label,c["n"],*c["followed"],interval(b)])
-    return table("V2 producer selections by pairing. Each of the four counts uses the indicated number of sets per setting. Intervals condition on retained histories. Only the first pairing was planned.",rows,"../astra/stat.json",wide=True,left=2,pad=6.8,separators=(4,7,10))
+    return table("V2 producer selections per indicated set count. Only the first pairing was planned. Intervals condition on interface and assignment pattern. For the 18 sets from nine histories, conditioning on interface alone gives [−11.1, +44.4] for Luna low and [+72.2, +127.8] for Luna high.",rows,"../astra/stat.json",wide=True,left=2,pad=6.8,separators=(4,7,10))
 
 
 def screen():

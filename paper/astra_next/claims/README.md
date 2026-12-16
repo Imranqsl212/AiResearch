@@ -858,6 +858,37 @@ Reuses twenty tickets. With perfect changes the best immediate decision costs 30
 
 `python3 -B -S -m paper.astra_next.referee_checks.edit`
 
+## tool_overlap
+
+One plus the tool beats the Edit reply limit on four projects for Qwen3 and three for Granite. No project gains for both profiles.
+
+**Eight orders per project and profile** · 10 Python projects · measurement · checked against local records
+
+Post hoc. Qwen3 loses one on U10. All other differences outside the seven gains are zero.
+
+- [astra_next/referee_checks/edit.json](../../astra_next/referee_checks/edit.json) at `/t/python/U01`
+- [astra_next/referee_checks/edit.json](../../astra_next/referee_checks/edit.json) at `/t/python/U02`
+- [astra_next/referee_checks/edit.json](../../astra_next/referee_checks/edit.json) at `/t/python/U03`
+- [astra_next/referee_checks/edit.json](../../astra_next/referee_checks/edit.json) at `/t/python/U04`
+- [astra_next/referee_checks/edit.json](../../astra_next/referee_checks/edit.json) at `/t/python/U05`
+- [astra_next/referee_checks/edit.json](../../astra_next/referee_checks/edit.json) at `/t/python/U06`
+- [astra_next/referee_checks/edit.json](../../astra_next/referee_checks/edit.json) at `/t/python/U07`
+- [astra_next/referee_checks/edit.json](../../astra_next/referee_checks/edit.json) at `/t/python/U08`
+- [astra_next/referee_checks/edit.json](../../astra_next/referee_checks/edit.json) at `/t/python/U09`
+- [astra_next/referee_checks/edit.json](../../astra_next/referee_checks/edit.json) at `/t/python/U10`
+- [astra_next/referee_checks/edit.json](../../astra_next/referee_checks/edit.json) at `/g/python/U01`
+- [astra_next/referee_checks/edit.json](../../astra_next/referee_checks/edit.json) at `/g/python/U02`
+- [astra_next/referee_checks/edit.json](../../astra_next/referee_checks/edit.json) at `/g/python/U03`
+- [astra_next/referee_checks/edit.json](../../astra_next/referee_checks/edit.json) at `/g/python/U04`
+- [astra_next/referee_checks/edit.json](../../astra_next/referee_checks/edit.json) at `/g/python/U05`
+- [astra_next/referee_checks/edit.json](../../astra_next/referee_checks/edit.json) at `/g/python/U06`
+- [astra_next/referee_checks/edit.json](../../astra_next/referee_checks/edit.json) at `/g/python/U07`
+- [astra_next/referee_checks/edit.json](../../astra_next/referee_checks/edit.json) at `/g/python/U08`
+- [astra_next/referee_checks/edit.json](../../astra_next/referee_checks/edit.json) at `/g/python/U09`
+- [astra_next/referee_checks/edit.json](../../astra_next/referee_checks/edit.json) at `/g/python/U10`
+
+`python3 -B -S -m paper.astra_next.referee_checks.edit`
+
 ## format_letter
 
 Granite changed nine decisions, all to A. Always A produces eight violations and eight correct decisions.

@@ -4322,6 +4322,122 @@
     "status": "checked against local records",
     "unit": "matched choices"
   },
+  "tool_overlap": {
+    "claim": "One plus the tool beats the Edit reply limit on four projects for Qwen3 and three for Granite. No project gains for both profiles.",
+    "command": "python3 -B -S -m paper.astra_next.referee_checks.edit",
+    "denominator": 10,
+    "display": [
+      "handoff"
+    ],
+    "evidence": [
+      {
+        "key": "/t/python/U01",
+        "output": "paper/astra_next/referee_checks/edit.json",
+        "sha256": "a4a1b9bb95f369c340be2b1b7296a36b36a9ad64f9addf179330b605ebf2eca1"
+      },
+      {
+        "key": "/t/python/U02",
+        "output": "paper/astra_next/referee_checks/edit.json",
+        "sha256": "a4a1b9bb95f369c340be2b1b7296a36b36a9ad64f9addf179330b605ebf2eca1"
+      },
+      {
+        "key": "/t/python/U03",
+        "output": "paper/astra_next/referee_checks/edit.json",
+        "sha256": "6a41ccb7eeacf63fe215faa3fe4bf2d3dbe53dfd65712cde453bcc97470a7b5c"
+      },
+      {
+        "key": "/t/python/U04",
+        "output": "paper/astra_next/referee_checks/edit.json",
+        "sha256": "70a8d612b10a34c9e488d939ded5cbe2400f8fee0a9cd3cc4438953754741956"
+      },
+      {
+        "key": "/t/python/U05",
+        "output": "paper/astra_next/referee_checks/edit.json",
+        "sha256": "178bbf8b506bac8a3a1985c3aa3f5122efded8cc8c899b10ca3466c574fbd23f"
+      },
+      {
+        "key": "/t/python/U06",
+        "output": "paper/astra_next/referee_checks/edit.json",
+        "sha256": "178bbf8b506bac8a3a1985c3aa3f5122efded8cc8c899b10ca3466c574fbd23f"
+      },
+      {
+        "key": "/t/python/U07",
+        "output": "paper/astra_next/referee_checks/edit.json",
+        "sha256": "4c0343f61272f808b86be2944bec87a58cdbdd9985fcc42d038a0920de0a357e"
+      },
+      {
+        "key": "/t/python/U08",
+        "output": "paper/astra_next/referee_checks/edit.json",
+        "sha256": "6a41ccb7eeacf63fe215faa3fe4bf2d3dbe53dfd65712cde453bcc97470a7b5c"
+      },
+      {
+        "key": "/t/python/U09",
+        "output": "paper/astra_next/referee_checks/edit.json",
+        "sha256": "20e2d4a5c779460864a57ce5c15be07936ee16a8c7f771bbd4e2f5b5bd141449"
+      },
+      {
+        "key": "/t/python/U10",
+        "output": "paper/astra_next/referee_checks/edit.json",
+        "sha256": "9635d6a4a4e59b38452bbf1d97e9a250d3139ba234e332b9b3b26ecba65c95bb"
+      },
+      {
+        "key": "/g/python/U01",
+        "output": "paper/astra_next/referee_checks/edit.json",
+        "sha256": "a4a1b9bb95f369c340be2b1b7296a36b36a9ad64f9addf179330b605ebf2eca1"
+      },
+      {
+        "key": "/g/python/U02",
+        "output": "paper/astra_next/referee_checks/edit.json",
+        "sha256": "d51e889ea6cd79422e8535a4a43860f0057bb24e6f07485111396152189b9b1b"
+      },
+      {
+        "key": "/g/python/U03",
+        "output": "paper/astra_next/referee_checks/edit.json",
+        "sha256": "178bbf8b506bac8a3a1985c3aa3f5122efded8cc8c899b10ca3466c574fbd23f"
+      },
+      {
+        "key": "/g/python/U04",
+        "output": "paper/astra_next/referee_checks/edit.json",
+        "sha256": "c6ddc0c713faf45324b9f49712c56fdc3303450388541c157ffe1ba7e45b5828"
+      },
+      {
+        "key": "/g/python/U05",
+        "output": "paper/astra_next/referee_checks/edit.json",
+        "sha256": "c6ddc0c713faf45324b9f49712c56fdc3303450388541c157ffe1ba7e45b5828"
+      },
+      {
+        "key": "/g/python/U06",
+        "output": "paper/astra_next/referee_checks/edit.json",
+        "sha256": "c6ddc0c713faf45324b9f49712c56fdc3303450388541c157ffe1ba7e45b5828"
+      },
+      {
+        "key": "/g/python/U07",
+        "output": "paper/astra_next/referee_checks/edit.json",
+        "sha256": "c6ddc0c713faf45324b9f49712c56fdc3303450388541c157ffe1ba7e45b5828"
+      },
+      {
+        "key": "/g/python/U08",
+        "output": "paper/astra_next/referee_checks/edit.json",
+        "sha256": "945aa4ec60aa0e69d8cb2d10b1317b1e427e17b39661ce70546121c44b2ff46e"
+      },
+      {
+        "key": "/g/python/U09",
+        "output": "paper/astra_next/referee_checks/edit.json",
+        "sha256": "178bbf8b506bac8a3a1985c3aa3f5122efded8cc8c899b10ca3466c574fbd23f"
+      },
+      {
+        "key": "/g/python/U10",
+        "output": "paper/astra_next/referee_checks/edit.json",
+        "sha256": "c6ddc0c713faf45324b9f49712c56fdc3303450388541c157ffe1ba7e45b5828"
+      }
+    ],
+    "id": "tool_overlap",
+    "kind": "measurement",
+    "sample": "Eight orders per project and profile",
+    "scope": "Post hoc. Qwen3 loses one on U10. All other differences outside the seven gains are zero.",
+    "status": "checked against local records",
+    "unit": "Python projects"
+  },
   "transfer_sites": {
     "claim": "All 12 variants with insensitive internal lookup passed. The reverse migration needed three changed sites and the forward migration two.",
     "command": "python3 -B -S -m paper.astra_next.release_calls.caller",

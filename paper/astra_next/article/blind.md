@@ -100,7 +100,7 @@ The difference of changes can range from −200 to 200. The original comparison 
 
 We report conditional percentile intervals from 20,000 whole-history resamples with seed 20261213. We stratify by task and assignment pattern and keep the same draw across settings. Original strata have just four histories. Matching may leave one or none. The intervals describe sensitivity to the empirical mix of retained histories. They exclude service variation and generalization beyond the four interfaces. The project count for these interfaces is one.
 
-**Table 1.** V2 producer selections by pairing. Each of the four counts uses the indicated number of sets per setting. Intervals condition on retained histories. Only the first pairing was planned.
+**Table 1.** V2 producer selections per indicated set count. Only the first pairing was planned. Intervals condition on interface and assignment pattern. For the 18 sets from nine histories, conditioning on interface alone gives [−11.1, +44.4] for Luna low and [+72.2, +127.8] for Luna high.
 
 | Setting | Pairing | Sets | C1 | C9 | O1 | O9 | D in points [95% interval] |
 | --- | --- | ---: | ---: | ---: | ---: | ---: | ---: |
@@ -179,7 +179,7 @@ In the original V2 comparison, the producer changed in 110 of 128 C1 to C9 pairs
 
 **Figure 2.** Original V2 change in following the producer by task and requested configuration. Each estimate uses 32 sets from 16 histories. Lines show conditional 95% percentile intervals from the paired history resampling. A line can collapse onto the point. The displayed value can change in this analysis.
 
-Only two of ten card positions can keep the producer fixed at both extremes. Holding request and display fixed leaves 18 sets from nine histories. All nine ran the opposite of the request. Seven of eight resampling strata are singletons. For Luna low, resampling histories within interface alone widens the interval from [+11.1, +22.2] to [−11.1, +44.4] points. For Luna high the point interval at +100 becomes [+72.2, +127.8].
+Only two of ten card positions can keep the producer fixed at both extremes. Holding request and display fixed leaves 18 sets from nine histories. All nine ran the opposite of the request. Seven of eight resampling strata are singletons. Resampling within interface alone gives 6,912 ordered draws and an interval spanning zero for Luna low (Table 1).
 
 Rematching retains all 32 histories with one start and six of 32 with two. In each of 76 sets just the varied runner's execution row changes within endpoint pairs. Three estimates range from +98.7 to +100.0 points. Luna low has −1.3. The request changes in 58 sets. These contrasts measure movement on the same display but cannot score a gain for one fixed customer.
 
@@ -349,13 +349,13 @@ After observing zero repairs, we asked what a better parser, veto or rewrite cou
 
 Give a perfect implementer only the reply and fixed prompt, withholding the varying character, call order and metadata. With identical replies in $J$ of $n$ pairs, even a lookup fitted per context on the scored replies can satisfy at most $2n-J$ orders. The bound is attainable with one success per identical pair and two per distinct pair. Requiring at least $h$ preservations allows at most $\min(n,2n-J-h)$ repairs. Randomization cannot improve the expected total.
 
-![Figure 3. Binding client requests on ten Python projects. Each pair differs in one letter. Squares show deployed Edit outcomes. An implementer with only that reply and the common prompt cannot cross the diagonal, even with perfect implementation. Circles use the separate One choice and a default-changing tool. Triangles use the client letter directly with that tool. Coordinates give preservation and repair counts. Post hoc comparison.](figures/handoff.png)
+![Figure 3. Binding orders on ten Python projects. Squares show Edit deliveries. Given only that reply and fixed context, even a perfect implementer cannot cross the diagonal. The tool uses One (circles) or the client letter (triangles). Compared with the Edit limit, One plus the tool gains on U04–U07 for Qwen3 and U03, U08 and U09 for Granite. Qwen3 loses on U10. All other comparisons tie. Post hoc counts.](figures/handoff.png)
 
-**Figure 3.** Binding client requests on ten Python projects. Each pair differs in one letter. Squares show deployed Edit outcomes. An implementer with only that reply and the common prompt cannot cross the diagonal, even with perfect implementation. Circles use the separate One choice and a default-changing tool. Triangles use the client letter directly with that tool. Coordinates give preservation and repair counts. Post hoc comparison.
+**Figure 3.** Binding orders on ten Python projects. Squares show Edit deliveries. Given only that reply and fixed context, even a perfect implementer cannot cross the diagonal. The tool uses One (circles) or the client letter (triangles). Compared with the Edit limit, One plus the tool gains on U04–U07 for Qwen3 and U03, U08 and U09 for Granite. Qwen3 loses on U10. All other comparisons tie. Post hoc counts.
 
 We applied a unique qualifying default change when One requested a switch, withholding the designated parameter and client letter from the tool. Qwen3 preserved 34 and repaired 16. Granite preserved 39 and repaired six. At those preservation counts an ideal decoder of Edit could repair at most ten and one respectively (Fig. 3). Sending the client letter directly to the tool preserves 40 and repairs 30.
 
-On the two release projects each profile with the tool tied the Edit bound at 8/16, with zero repairs. All gains came from constructed defaults. The aggregate advantage survives all 36 two-owner deletions. Each profile ties on one of 84 three-owner deletions. With damage priced at $r$ per missed repair, best Edit loss is $J\min(r,1)$. The tool loses $6r+24$ or $r+34$. Both beat their bounds exactly when $34/39<r<2$ at equal project weights.
+On the two release projects each profile with the tool tied the Edit bound at 8/16, with zero repairs. All gains came from constructed defaults. No project gained for both profiles. The aggregate advantage survives all 36 two-owner deletions. Each profile ties on one of 84 three-owner deletions. With damage priced at $r$ per missed repair, best Edit loss is $J\min(r,1)$. The tool loses $6r+24$ or $r+34$. Both beat their bounds exactly when $34/39<r<2$ at equal project weights.
 
 **Could the mean advantage be zero?** In eight contexts Qwen3 with the tool satisfied both orders while Edit repeated itself. A hypothetical service independently repeats each quartet with probability $3/4$. Otherwise it gives two wrong selections and distinguishable Edit replies. Fix other contexts. The tool and best decoder tie at 46 expected successes, yet all 160 replies repeat with probability $(3/4)^8>0.10$.
 
