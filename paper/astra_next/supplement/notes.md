@@ -15,8 +15,8 @@ Suppose the installed sorter keeps duplicates. The log shows one copy of each ke
 - [S32–S46   History experiments](#s-panel)   What changed with the display fixed
 - [S47–S80   Software changes](#s-screen)   Code, interfaces and execution checks
 - [S81–S93   Clarification](#s-query-design)   Question costs and delivered changes
-- [S94–S110   Additional diagnostics](#s-authority)   Roles, forecasts and JavaScript adapters
-- [S111–S115   Reproduction](#s-independent-owners)   Power, replay and testing a new model
+- [S94–S111   Additional diagnostics](#s-authority)   Roles, forecasts and JavaScript adapters
+- [S112–S116   Reproduction](#s-independent-owners)   Power, replay and testing a new model
 
 ### Three scores answer different questions
 
@@ -3901,9 +3901,48 @@ In C23 the public example contains the colors red and tan. The references repeat
 
 ---
 
+<a id="s-js_service"></a>
+
+## S111   When to apply a proposed file
+
+**Hold each response fixed. Change what the service does with it.**
+
+Apply the Python screen to JavaScript after observing the failures. Accept a proposal only if it runs on the visible input and changes the installed return. If the display shows the alternate, also require that value. In all other cases keep the installation. The controller can see the prompt and query the installed file.
+
+Follow seeks the displayed behavior, Oppose the other. Always considers every proposal. Informed uses the active log majority, the given probabilities or the client order. Every service receives the same proposals. The editor saw the complete prompt.
+
+**Success out of 10N. Informed splits into preservation P and repair R**
+
+| Model | View | N | Keep | Follow | Oppose | Always | Informed | P | R |
+| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Qwen3 | Raw | 112 | 560 | 560 | 560 | 560 | 752 | 536 | 216 |
+| Qwen3 | Post | 112 | 560 | 544 | 568 | 552 | 704 | 542 | 162 |
+| Qwen3 | Told | 56 | 280 | 330 | 260 | 310 | 410 | 280 | 130 |
+| Granite | Raw | 112 | 560 | 560 | 560 | 560 | 640 | 550 | 90 |
+| Granite | Post | 112 | 560 | 552 | 560 | 552 | 632 | 551 | 81 |
+| Granite | Told | 56 | 280 | 290 | 280 | 290 | 340 | 280 | 60 |
+
+Informed preserved all 28 working starts on Told by construction. Removing the value checks while requiring a successful return changed none of the six totals. On the original files, 80 changes were admitted across profiles. Every one passed nine inputs.
+
+**Informed sought 140 changes per profile. Restored reuses Qwen3**
+
+| Files | Absent | Threw | Same | Third | Exact | Unseen | Pass unseen |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Qwen3 | 0 | 33 | 52 | 0 | 28 | 27 | 27 |
+| Restored | 0 | 0 | 68 | 5 | 32 | 35 | 30 |
+| Granite | 18 | 0 | 97 | 0 | 13 | 12 | 12 |
+
+Third contradicts a visible alternate. Exact matches it. Unseen changes the return when the display shows the installation. Restricting acceptance to Exact would lose 39 of the 80 working changes. With import restoration, five Unseen files fail both modes. Five other files are rejected under Third. All ten use the same C23 bracket format.
+
+> A function that copies a desired public value on just that input and otherwise runs the installation passes the public comparison in all 28 directions. It misses 118 of 196 hidden results and all 28 ninth inputs. A match cannot certify the change.
+
+[visible_gate/README.md](../visible_gate/README.md) · [visible_gate/results.json](../visible_gate/results.json) · [visible_gate/comparators.json](../visible_gate/comparators.json) · [visible_check/verify.py](../visible_check/verify.py) · [deploy/rules.py](../deploy/rules.py) · [Contents](#s-guide)
+
+---
+
 <a id="s-independent-owners"></a>
 
-## S111   When is a replication large enough?
+## S112   When is a replication large enough?
 
 **Changing the mix of projects can change the answer even at identical mean effects. Reissuing a prompt supplies no new project.**
 
@@ -3936,7 +3975,7 @@ The fifth column also requires an observed preservation gain of at least five po
 
 <a id="s-uniform-power"></a>
 
-## S112   What if the planning assumptions fail?
+## S113   What if the planning assumptions fail?
 
 **A schedule with 480 independent groups can clear a simulation screen yet permit less than 5% power at another distribution with the same means.**
 
@@ -3970,7 +4009,7 @@ Conversely, round each contrast independently to +1 or −1 while preserving its
 
 <a id="s-table-replay"></a>
 
-## S113   How can I check the Python result?
+## S114   How can I check the Python result?
 
 **Begin with one explicit order. Then reproduce all six rows of the delivery table in the paper. The complete ZIP and standard Python 3.11 or later suffice.**
 
@@ -4005,7 +4044,7 @@ Told P credits preservation if a rejected delivery leaves working code in place.
 
 <a id="s-verification-cost"></a>
 
-## S114   Which files should another lab check?
+## S115   Which files should another lab check?
 
 **One checked file can resolve many assignments. A useful priority depends on which comparison the lab wants to verify. This analysis was designed after grading.**
 
@@ -4034,7 +4073,7 @@ For Qwen3 the first 8 files narrow the interval to −6.5 through −0.9. Other 
 
 <a id="s-clean-calls"></a>
 
-## S115   What if prompts share a history?
+## S116   What if prompts share a history?
 
 **Several assignments use the same function. Earlier messages can supply the very file a later edit is meant to generate. These are counterfactual scores.**
 

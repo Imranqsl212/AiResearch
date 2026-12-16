@@ -5,6 +5,7 @@ import gzip
 import json
 from pathlib import Path
 
+from ..deploy import rules
 from ..js_compat import score as ninth
 from ..js_grading.libraries import BY_CASE, PACKAGES
 from ..js_handoff import dispatch
@@ -25,6 +26,10 @@ def observe(request, current, trial):
     """The router gets the prompt and two results for the one input it names."""
     change = request.seek_change(current)
     choices = route(change, current, request.display, trial)
+    witness = rules.Evidence([request.x], request.display, current, request.matches)
+    if trial is not None:
+        check(choices["contrast"] == (change and rules.screen(witness, trial) == "pass"),
+              "different from the original visible-example rule")
     check(not choices["exact"] or choices["contrast"], "lost positive witness")
     check(not choices["contrast"] or choices["blind"], "candidate required")
     return change, choices

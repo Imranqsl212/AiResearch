@@ -51,14 +51,14 @@
           [
             "authority",
             94,
-            110,
+            111,
             "Additional diagnostics",
             "Roles, forecasts and JavaScript adapters"
           ],
           [
             "independent-owners",
-            111,
-            115,
+            112,
+            116,
             "Reproduction",
             "Power, replay and testing a new model"
           ]
@@ -14288,6 +14288,189 @@
     "page": 110
   },
   {
+    "id": "js_service",
+    "group": "other",
+    "label": "Additional diagnostics",
+    "title": "When to apply a proposed file",
+    "lead": "Hold each response fixed. Change what the service does with it.",
+    "blocks": [
+      {
+        "kind": "paragraph",
+        "text": "Apply the Python screen to JavaScript after observing the failures. Accept a proposal only if it runs on the visible input and changes the installed return. If the display shows the alternate, also require that value. In all other cases keep the installation. The controller can see the prompt and query the installed file."
+      },
+      {
+        "kind": "paragraph",
+        "text": "Follow seeks the displayed behavior, Oppose the other. Always considers every proposal. Informed uses the active log majority, the given probabilities or the client order. Every service receives the same proposals. The editor saw the complete prompt."
+      },
+      {
+        "kind": "table",
+        "title": "Success out of 10N. Informed splits into preservation P and repair R",
+        "data": [
+          [
+            "Model",
+            "View",
+            "N",
+            "Keep",
+            "Follow",
+            "Oppose",
+            "Always",
+            "Informed",
+            "P",
+            "R"
+          ],
+          [
+            "Qwen3",
+            "Raw",
+            "112",
+            "560",
+            "560",
+            "560",
+            "560",
+            "752",
+            "536",
+            "216"
+          ],
+          [
+            "Qwen3",
+            "Post",
+            "112",
+            "560",
+            "544",
+            "568",
+            "552",
+            "704",
+            "542",
+            "162"
+          ],
+          [
+            "Qwen3",
+            "Told",
+            "56",
+            "280",
+            "330",
+            "260",
+            "310",
+            "410",
+            "280",
+            "130"
+          ],
+          [
+            "Granite",
+            "Raw",
+            "112",
+            "560",
+            "560",
+            "560",
+            "560",
+            "640",
+            "550",
+            "90"
+          ],
+          [
+            "Granite",
+            "Post",
+            "112",
+            "560",
+            "552",
+            "560",
+            "552",
+            "632",
+            "551",
+            "81"
+          ],
+          [
+            "Granite",
+            "Told",
+            "56",
+            "280",
+            "290",
+            "280",
+            "290",
+            "340",
+            "280",
+            "60"
+          ]
+        ],
+        "left": 2,
+        "groups": [
+          3
+        ],
+        "compact": true
+      },
+      {
+        "kind": "paragraph",
+        "text": "Informed preserved all 28 working starts on Told by construction. Removing the value checks while requiring a successful return changed none of the six totals. On the original files, 80 changes were admitted across profiles. Every one passed nine inputs."
+      },
+      {
+        "kind": "table",
+        "title": "Informed sought 140 changes per profile. Restored reuses Qwen3",
+        "data": [
+          [
+            "Files",
+            "Absent",
+            "Threw",
+            "Same",
+            "Third",
+            "Exact",
+            "Unseen",
+            "Pass unseen"
+          ],
+          [
+            "Qwen3",
+            "0",
+            "33",
+            "52",
+            "0",
+            "28",
+            "27",
+            "27"
+          ],
+          [
+            "Restored",
+            "0",
+            "0",
+            "68",
+            "5",
+            "32",
+            "35",
+            "30"
+          ],
+          [
+            "Granite",
+            "18",
+            "0",
+            "97",
+            "0",
+            "13",
+            "12",
+            "12"
+          ]
+        ],
+        "left": 1,
+        "groups": [
+          2
+        ],
+        "compact": true
+      },
+      {
+        "kind": "paragraph",
+        "text": "Third contradicts a visible alternate. Exact matches it. Unseen changes the return when the display shows the installation. Restricting acceptance to Exact would lose 39 of the 80 working changes. With import restoration, five Unseen files fail both modes. Five other files are rejected under Third. All ten use the same C23 bracket format."
+      },
+      {
+        "kind": "takeaway",
+        "text": "A function that copies a desired public value on just that input and otherwise runs the installation passes the public comparison in all 28 directions. It misses 118 of 196 hidden results and all 28 ninth inputs. A match cannot certify the change."
+      }
+    ],
+    "sources": [
+      "visible_gate/README.md",
+      "visible_gate/results.json",
+      "visible_gate/comparators.json",
+      "visible_check/verify.py",
+      "deploy/rules.py"
+    ],
+    "page": 111
+  },
+  {
     "id": "independent-owners",
     "group": "audit",
     "label": "Reproduction",
@@ -14394,7 +14577,7 @@
       "power_limits/controls.py",
       "power_limits/bounds.json"
     ],
-    "page": 111
+    "page": 112
   },
   {
     "id": "uniform-power",
@@ -14472,7 +14655,7 @@
       "worst_check/README.md",
       "worst_check/certificate.json"
     ],
-    "page": 112
+    "page": 113
   },
   {
     "id": "table-replay",
@@ -14576,7 +14759,7 @@
       "claims/README.md",
       "replay.py"
     ],
-    "page": 113
+    "page": 114
   },
   {
     "id": "verification-cost",
@@ -14655,7 +14838,7 @@
       "lab_js/verify.py",
       "lab_js/bounds.py"
     ],
-    "page": 114
+    "page": 115
   },
   {
     "id": "clean-calls",
@@ -14800,6 +14983,6 @@
       "lab_js/README.md",
       "record.py"
     ],
-    "page": 115
+    "page": 116
   }
 ]

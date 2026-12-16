@@ -1512,6 +1512,44 @@
     "status": "checked against local records",
     "unit": "tenths of expected assignments per interface"
   },
+  "js_decision_g": {
+    "claim": "On the same Granite Raw proposals, following the display achieved 560 and using the runner log achieved 640 expected tenths of 1,120. With the log, requiring just a successful return matched the score with value comparisons.",
+    "command": "python3 -B -S -m paper.astra_next.visible_gate.comparators",
+    "denominator": 112,
+    "display": [],
+    "evidence": [
+      {
+        "key": "/g/as_is/raw",
+        "output": "paper/astra_next/visible_gate/comparators.json",
+        "sha256": "8d3e1a87009c5c0d9764921e624e9c0e2699202e8d39bc68c3109542ab252cf1"
+      }
+    ],
+    "id": "js_decision_g",
+    "kind": "construction",
+    "sample": "14 authored JavaScript adapters using seven released libraries",
+    "scope": "Post hoc replay. Only the service’s rule changes. The model saw the entire message in both cases.",
+    "status": "checked against local records",
+    "unit": "Raw Edit opportunities"
+  },
+  "js_decision_t": {
+    "claim": "On the same Qwen3 Raw proposals, following the display achieved 560 and using the runner log achieved 752 expected tenths of 1,120. With the log, requiring just a successful return matched the score with value comparisons.",
+    "command": "python3 -B -S -m paper.astra_next.visible_gate.comparators",
+    "denominator": 112,
+    "display": [],
+    "evidence": [
+      {
+        "key": "/t/as_is/raw",
+        "output": "paper/astra_next/visible_gate/comparators.json",
+        "sha256": "4b31b18d6b4bb3f473d7e94b19027ec43557f64923fd21d04aec498a88940aca"
+      }
+    ],
+    "id": "js_decision_t",
+    "kind": "construction",
+    "sample": "14 authored JavaScript adapters using seven released libraries",
+    "scope": "Post hoc replay. Only the service’s rule changes. The model saw the entire message in both cases.",
+    "status": "checked against local records",
+    "unit": "Raw Edit opportunities"
+  },
   "js_import": {
     "claim": "Restoring the installed import in 66 incomplete Qwen3 submissions yielded 46 reference modules. Compared with keeping the installation on those same calls it produced 7 more expected repairs and preserved 17 fewer working starts.",
     "command": "python3 -B -S -m paper.astra_next.js_import.study",
@@ -1621,6 +1659,35 @@
     "scope": "Each package contributes two authored tasks. Both interfaces change evidence. Scores integrate over the two possible requests.",
     "status": "checked against local records",
     "unit": "packages"
+  },
+  "js_public_miss": {
+    "claim": "After import restoration, 5 of 35 Qwen3 replacements admitted on a different return when the alternate was unseen satisfied neither contract. All failures were on C23.",
+    "command": "python3 -B -S -m paper.astra_next.visible_gate.study",
+    "denominator": 35,
+    "display": [],
+    "evidence": [
+      {
+        "key": "/witnesses/t/raw/restore/different",
+        "output": "paper/astra_next/visible_gate/results.json",
+        "sha256": "3bebae03b19ce54493b574644405efc7c4de9ebae4eeb6cd111e50a51b4d6a7b"
+      },
+      {
+        "key": "/witnesses/t/posterior/restore/different",
+        "output": "paper/astra_next/visible_gate/results.json",
+        "sha256": "bbc1b3959d5c394c4b08ca6b8e8636e8a52c3d2c5711b254128f5406e8ad8593"
+      },
+      {
+        "key": "/witnesses/t/confirmed/restore/different",
+        "output": "paper/astra_next/visible_gate/results.json",
+        "sha256": "5bfd66a2d066b9bfa602703e4981348d9bccf80eba0bbb41921ecfde7bd82b94"
+      }
+    ],
+    "id": "js_public_miss",
+    "kind": "construction",
+    "sample": "14 authored JavaScript adapters using seven released libraries",
+    "scope": "Conditional on a requested change under the replay policy. Repeated deployments of one third format.",
+    "status": "checked against local records",
+    "unit": "admitted changes with unshown target"
   },
   "js_read": {
     "claim": "The second column and the visible installed output identified the lower-risk action on 112 of 112 Raw prompts. A Boolean edit then preserved 514/560 working and repaired 414/560 faulty tenths.",

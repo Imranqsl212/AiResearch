@@ -96,3 +96,33 @@ def adapters(r):
               design,56,"paired contexts",RUN+"coupled_modes.study",
               [path,q+"tasks",q+"counts"],
               "Post hoc pairing of four separate requests per context. No information passed from One to Edit. Bounds are for binary tables with these marginal counts.")
+    for k, name in MODEL.items():
+        path = f"visible_gate/comparators.json#/{k}/as_is/raw"
+        comp = r.get(path)
+        rules = comp["strategies"]
+        def earned(z):
+            return z["p"] + z["r"]
+        follow = earned(rules["follow"])
+        aware = earned(rules["informed"])
+        check(earned(comp["probes"]["returned"]) == aware == earned(comp["probes"]["contrast"]) and
+              all(c["n"] == 112 for c in rules.values()), "decision replay")
+        r.add("js_decision_"+k,
+              f'On the same {name} Raw proposals, following the display achieved {follow} and '
+              f'using the runner log achieved {aware} expected tenths of 1,120. With the log, '
+              'requiring just a successful return matched the score with value comparisons.',
+              design,112,"Raw Edit opportunities",RUN+"visible_gate.comparators",[path],
+              "Post hoc replay. Only the service’s rule changes. The model saw the entire message in both cases.",
+              kind="construction")
+    base = "visible_gate/results.json#/witnesses/t/"
+    links = [base + view + "/restore/different" for view in ("raw","posterior","confirmed")]
+    cells = [r.get(s) for s in links]
+    accepted = sum(c["accepted"] for c in cells)
+    missed = sum(c["accepted"]-c["passed"] for c in cells)
+    check(0 < missed == sum(c["failed_by_task"]["C23"] for c in cells) and
+          all(c["passed"] == c["passed9"] for c in cells), "third output")
+    r.add("js_public_miss",f'After import restoration, {missed} of {accepted} Qwen3 replacements '
+          'admitted on a different return when the alternate was unseen satisfied neither contract. '
+          'All failures were on C23.', design,accepted,"admitted changes with unshown target",
+          RUN+"visible_gate.study",links,
+          "Conditional on a requested change under the replay policy. Repeated deployments of one third format.",
+          kind="construction")

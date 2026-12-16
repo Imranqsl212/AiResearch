@@ -2,6 +2,8 @@
 
 **On these JavaScript adapters, changing the decision about when to edit mattered more than checking the value returned by the proposed file.** Given exactly the same 112 Qwen3 Raw replies, a service that followed the display achieved 56 expected successes. One that counted the active runner’s matches achieved 75.2. For Granite the corresponding counts were 56 and 64. Once the service had made its decision, just requiring the file to run gave the same success as comparing values. A [separate intervention](../js_import/README.md) exposes a case where that shortcut fails.
 
+The rule for checking a possible change comes from the [Python deployment screen](../deploy/README.md). Its use here and the comparisons against simpler checks were chosen after seeing the JavaScript replies.
+
 This is a post hoc policy replay of [560 Edit assignments](../js_transfer/RESULTS.md) on 14 authored adapters from seven packages. All original answers and grades stand. The editor already saw the full prompt, including the history. Changing what the service reads leaves that proposal fixed. These are estimates for a deterministic service using recorded outputs, with neither new model answers nor a claim about how a model made its decision.
 
 ## Hold the proposals and the public check fixed

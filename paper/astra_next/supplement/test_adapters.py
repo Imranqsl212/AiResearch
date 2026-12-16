@@ -103,3 +103,18 @@ class AdapterPages(TestCase):
         x["by_profile"]["t"]["by_condition"]["posterior"]["passed_9"] += 1
         with self.assertRaises(ValueError):
             compatibility(self.study,x)
+
+    def test_seeking_and_shipping(self):
+        decisions, proposals = self.pages["js_service"]
+        self.assertEqual(len(decisions), 6)
+        for _, _, n, keep, follow, opposite, always, informed, p, r in decisions:
+            self.assertEqual(int(n)*5, int(keep))
+            self.assertEqual(int(follow)+int(opposite), int(keep)+int(always))
+            self.assertEqual(int(p)+int(r), int(informed))
+        sent = []
+        for _, *cells in proposals:
+            counts = list(map(int, cells))
+            self.assertEqual(sum(counts[:-1]), 140)
+            self.assertLessEqual(counts[-1], counts[-2])
+            sent.append(counts[-3]+counts[-2])
+        self.assertEqual(sent, [55,67,25])

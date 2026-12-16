@@ -1525,6 +1525,44 @@ Post hoc pairing of four separate requests per context. No information passed fr
 
 `python3 -B -S -m paper.astra_next.coupled_modes.study`
 
+## js_decision_t
+
+On the same Qwen3 Raw proposals, following the display achieved 560 and using the runner log achieved 752 expected tenths of 1,120. With the log, requiring just a successful return matched the score with value comparisons.
+
+**14 authored JavaScript adapters using seven released libraries** · 112 Raw Edit opportunities · construction · checked against local records
+
+Post hoc replay. Only the service’s rule changes. The model saw the entire message in both cases.
+
+- [astra_next/visible_gate/comparators.json](../../astra_next/visible_gate/comparators.json) at `/t/as_is/raw`
+
+`python3 -B -S -m paper.astra_next.visible_gate.comparators`
+
+## js_decision_g
+
+On the same Granite Raw proposals, following the display achieved 560 and using the runner log achieved 640 expected tenths of 1,120. With the log, requiring just a successful return matched the score with value comparisons.
+
+**14 authored JavaScript adapters using seven released libraries** · 112 Raw Edit opportunities · construction · checked against local records
+
+Post hoc replay. Only the service’s rule changes. The model saw the entire message in both cases.
+
+- [astra_next/visible_gate/comparators.json](../../astra_next/visible_gate/comparators.json) at `/g/as_is/raw`
+
+`python3 -B -S -m paper.astra_next.visible_gate.comparators`
+
+## js_public_miss
+
+After import restoration, 5 of 35 Qwen3 replacements admitted on a different return when the alternate was unseen satisfied neither contract. All failures were on C23.
+
+**14 authored JavaScript adapters using seven released libraries** · 35 admitted changes with unshown target · construction · checked against local records
+
+Conditional on a requested change under the replay policy. Repeated deployments of one third format.
+
+- [astra_next/visible_gate/results.json](../../astra_next/visible_gate/results.json) at `/witnesses/t/raw/restore/different`
+- [astra_next/visible_gate/results.json](../../astra_next/visible_gate/results.json) at `/witnesses/t/posterior/restore/different`
+- [astra_next/visible_gate/results.json](../../astra_next/visible_gate/results.json) at `/witnesses/t/confirmed/restore/different`
+
+`python3 -B -S -m paper.astra_next.visible_gate.study`
+
 ## reply_size
 
 The number of output tokens alone separated the same replies as the full text in 396 of 400 groups. Adding both token counts and the finish flag to the text changed none of the partitions.

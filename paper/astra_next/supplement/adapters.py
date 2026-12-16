@@ -199,7 +199,7 @@ def materials():
 def adapters():
     study,hand,extra = materials()
     return [primary(study), differences(study), limits(hand,study), paired_interfaces(), deployment(hand),
-            compatibility(study,extra),missing_line()]
+            compatibility(study,extra),missing_line(),service()]
 
 def missing_line():
     p = Sheet("js_import","other","When a replacement omits one line",
@@ -261,4 +261,47 @@ def paired_interfaces():
     p.p("Apply counts good One pairs implemented by the tool. Fit counts good One pairs where some decoder of Edit replies alone could achieve both actions with the same tool and context. Fit requires distinct text and an available switch. The decoder can exploit meaningless changes in formatting.")
     p.p("For two events occurring a and b times among m contexts of one task, the intersection ranges from max(0, a + b − m) to min(a, b). Assign the events to opposite or coincident ends of a list. Sum these bounds over tasks.")
     p.call("The only correct Edit reversal involved camel-case expansion in C27. The selector followed the producer twice. In fact no One pair was good there with Posterior. Those task counts alone force zero overlap, even if we rearrange event labels within tasks.")
+    return p
+
+
+def service():
+    p = Sheet("js_service","other","When to apply a proposed file",
+              "Hold each response fixed. Change what the service does with it.",
+              ["visible_gate/README.md","visible_gate/results.json","visible_gate/comparators.json",
+               "visible_check/verify.py","deploy/rules.py"])
+    d = read("visible_gate/comparators.json")
+    w = read("visible_gate/results.json")["witnesses"]
+    p.p("Apply the Python screen to JavaScript after observing the failures. Accept a proposal only if it runs on the visible input and changes the installed return. If the display shows the alternate, also require that value. In all other cases keep the installation. The controller can see the prompt and query the installed file.")
+    p.p("Follow seeks the displayed behavior, Oppose the other. Always considers every proposal. Informed uses the active log majority, the given probabilities or the client order. Every service receives the same proposals. The editor saw the complete prompt.")
+    rows = []
+    def mass(c):
+        return c["p"] + c["r"]
+    for k, model in MODEL.items():
+        for v, label in VIEWS.items():
+            part = d[k]["as_is"][v]
+            rules = part["strategies"]
+            n = rules["keep"]["n"]
+            a = rules["informed"]
+            check(a["seek"]*2 == n and mass(a) == mass(part["probes"]["returned"]) and
+                  rules["keep"]["p"] == 5*n, "service totals")
+            rows.append([model,label,n,*[mass(rules[j]) for j in
+                        ("keep","follow","oppose","always","informed")],a["p"],a["r"]])
+    p.table("Success out of 10N. Informed splits into preservation P and repair R",
+            ["Model","View","N","Keep","Follow","Oppose","Always","Informed","P","R"],
+            rows,2,[3],compact=True)
+    p.p("Informed preserved all 28 working starts on Told by construction. Removing the value checks while requiring a successful return changed none of the six totals. On the original files, 80 changes were admitted across profiles. Every one passed nine inputs.")
+    rows = []
+    for k, e, label in (("t","as_is","Qwen3"),("t","restore","Restored"),("g","as_is","Granite")):
+        groups = [d[k][e][v]["sought"] for v in VIEWS]
+        counts = [sum(g.get(key,0) for g in groups) for key in ("absent","error","same","third")]
+        pairs = [w[k][v][e] for v in VIEWS]
+        both = [sum(g[key]["accepted"] for g in pairs) for key in ("known","different")]
+        check(sum(counts+both) == 140 and all(g["known"]["failed9_by_task"] == {} for g in pairs),
+              "observation margins")
+        rows.append([label,*counts,*both,sum(g["different"]["passed9"] for g in pairs)])
+    p.table("Informed sought 140 changes per profile. Restored reuses Qwen3",
+            ["Files","Absent","Threw","Same","Third","Exact","Unseen","Pass unseen"],
+            rows,1,[2],compact=True)
+    p.p("Third contradicts a visible alternate. Exact matches it. Unseen changes the return when the display shows the installation. Restricting acceptance to Exact would lose 39 of the 80 working changes. With import restoration, five Unseen files fail both modes. Five other files are rejected under Third. All ten use the same C23 bracket format.")
+    p.call("A function that copies a desired public value on just that input and otherwise runs the installation passes the public comparison in all 28 directions. It misses 118 of 196 hidden results and all 28 ninth inputs. A match cannot certify the change.")
     return p
