@@ -1,0 +1,17 @@
+# Does process sharing account for any recorded observations?
+
+Local replication plan, 16 December 2026 UTC. The 288 original observations, comparisons and all primary analysis are already known. The original [harness](../../astra_next/runtime_pairs/child.py) used one interpreter for six calls to each source variant, in a fixed order. Imports and process-local state can persist. Changing this is a sensitivity check on those observations. It cannot independently validate the choice of tasks, probes, test oracles or packages. This plan has no external timestamp.
+
+## Population and comparison
+
+Freeze the original input [records](../../astra_next/runtime_pairs/calls.json), SHA-256 `ec8af579be6c94e4b1efe363c82402292c4cde58f9a4f55d570a9b941f65bda8`. Include all 12 attempted packages, including the incomplete ones. Each has two releases and two corresponding single-default edits. For each file use the original two fixed probes in index order. For each probe use omission, explicit old and explicit new in order. This defines 288 addressable calls on 48 source trees.
+
+Execute one call at a time, each with its own source copy, scratch directory and CPython 3.11 interpreter. Reuse the exact caller and isolation functions. Preserve the parameter values, the entry criterion, the interpreter arguments, the minimal environment and the observation projection. Verify all source archives, file hashes and tree hashes against the original runs before importing a package. Do not download, install or execute generated text. Use only local cached source. The child must enter the original system isolation policy before importing a distribution. The test command requires an explicit execution flag.
+
+## Fixed outcomes and stopping
+
+Compare the complete ordered sequence of typed parameter sightings and the normalized observation separately and jointly for each address. Compare serialized JSON values including types. Count a generator resumption twice in the list of sightings if it appears twice, and once in the number of calls. Include all failures before function entry in the comparison. Matching failures do not establish option behavior. The primary count is the number of calls with exact agreement on **both** fields, out of 288. Also give package counts, complete inputs, changed statuses and the effect of any discrepancies on the original directional comparisons. Report differences at their individual addresses. Preserve the original analysis regardless of this result.
+
+Execute only if isolation is available and resources permit. Check isolation on a separate empty example. Run serially at low priority. Throttle between calls, use a child time and memory limit, and pause on host pressure. No parallel distribution processes. Stop on an infrastructure failure and retain the completed receipts. A host deferral before dispatch does not consume a trial. A stopped or uncertain dispatch remains unresolved. Never change inputs to obtain a successful import or rerun an observation because of the result. For an incomplete follow-up show the range from zero to all remaining calls matching. If an observation differs, inspect the cause without overwriting either version. A subsequent diagnostic is separate from this comparison.
+
+This study adds no model calls, no client requests, no new client inputs and no new independent packages. Its evidence concerns reproducibility under isolation of the existing calls. A match cannot establish that other invocation orders, operating systems or package environments would give the same result.
