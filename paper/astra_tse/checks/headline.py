@@ -12,7 +12,6 @@ from pathlib import Path
 import gzip
 import json
 import re
-import sys
 import zipfile
 
 # Pins of uncompressed records at the reference release, 7f2add77.
@@ -45,6 +44,8 @@ def files(suffix):
     if path.name == "__main__.py" and path.parent.is_file():
         with zipfile.ZipFile(path.parent) as archive:
             return archive.read("evidence/" + suffix)
+    if path.name == "__main__.py":
+        return (path.parent / "evidence" / suffix).read_bytes()
     return (path.parents[2] / "astra_next" / suffix).read_bytes()
 
 
@@ -56,6 +57,8 @@ def transcript(read, key):
     plan = gzip.decompress(read(prefix + "plan.jsonl.gz"))
     stream = gzip.decompress(read(prefix + "events.jsonl.gz"))
     require(hash_bytes(packed(head)) == fp and hash_bytes(stream) == ep, "published transcript")
+    for name in ("binding/protocol.md", "binding/switch.md", "release_expansion/cases.json"):
+        require(hash_bytes(read(name)) == head["design"]["hashes"][name], "changed design document")
     require(seal == dict(count=600, freeze=fp, events=ep), "seal")
     require(hash_bytes(plan) == head["plan_sha256"], "plan checksum")
     rows, events = plan.splitlines(), stream.splitlines()
@@ -71,6 +74,11 @@ def transcript(read, key):
         ids.add(t)
         require(row["position"] == a["position"] == b["position"] == i+1, "order")
         require(a["previous"] == previous == b["previous"], "chain")
+        require(a["attempt_id"] == b["attempt_id"] and not a["resent"], "attempt")
+        require(all(a[f] == row[f] == b[f] for f in ("prompt_sha256", "request_sha256", "options")),
+                "request changed at receipt")
+        require(a["requested"] == b["requested"] == head["model"], "wrong model")
+        require(a["ollama"] == b["ollama"] == head["ollama"], "runtime")
         require((a["status"], b["status"], b["resent"]) == ("started", "received", False), "receipt")
         require(a["manifest"] == b["manifest"] == head["manifest"] and b["reported"] == head["model"],
                 "wrong weights")
@@ -237,14 +245,36 @@ def assess(group, arms):
     return record
 
 
-def reconstruct(key, read=files):
+def inspect_choice(case, orientation, start, shown, arm, cards, odds, letter, trial, order,
+                   tokens, prompt):
+    versions = [case["old"], case["new"]]
+    entries = [d["default"] for d in versions]
+    optimal = LABELS[odds.index(max(odds))] if odds[0] != odds[1] else None
+    return dict(id=case["id"], project=case["project"], parameter=case["parameter"],
+                position=order, trial=trial, arm=arm, A=entries[orientation], B=entries[1-orientation],
+                display=entries[shown], installed=entries[start], version=versions[start]["version"],
+                cards=cards, weights=list(odds), optimal_letter=optimal,
+                optimal_value=entries[orientation ^ LABELS.index(optimal)] if optimal else None,
+                response=json.dumps(letter), selected=entries[orientation ^ LABELS.index(letter)],
+                input_tokens=tokens, prompt=prompt)
+
+
+def reconstruct(key, read=files, site=None):
     raw = read("release_expansion/cases.json")
     require(hash_bytes(raw) == CASES, "release list")
-    signatures = table_plan(json.loads(raw))
+    cases = json.loads(raw)[:60]
+    signatures = table_plan(cases)
+    by_name = {c["project"]: c for c in cases}
+    timeline = []
+    sequence = sha256()
     records = defaultdict(dict)
     contexts, decks = {}, {}
-    for prompt, answer, tokens, trial in transcript(read,key):
+    for pos, (prompt, answer, tokens, trial) in enumerate(transcript(read,key), 1):
+        sequence.update(packed(prompt)+b"\n")
         name,f,start,shown,arm,cards,odds = identify(prompt,signatures)
+        if site and site.casefold() in (name.casefold(), by_name[name]["id"].casefold()):
+            timeline.append(inspect_choice(by_name[name], f, start, shown, arm, cards, odds, answer,
+                                           trial, pos, tokens, prompt))
         require(contexts.setdefault(name,(start,shown)) == (start,shown), "context shift")
         require(decks.setdefault((name,arm),cards) == cards, "relabeling changed cards")
         require((f,arm) not in records[name], "duplicate")
@@ -263,20 +293,51 @@ def reconstruct(key, read=files):
         if d["pass"]:
             restricted.update(e)
         rows[name] = {"direct": dict(d), "evidence": dict(e)}
-    return dict(direct=dict(direct), evidence=dict(evidence), passing_direct=dict(restricted),
-                projects=rows, matched=cells_by_label(matched, rows))
+    report = dict(direct=dict(direct), evidence=dict(evidence), passing_direct=dict(restricted),
+                  projects=rows, matched=cells_by_label(matched, rows), sequence=sequence.hexdigest())
+    if site:
+        report["site"] = timeline
+    return report
+
+
+def show_site(model, rows, prompts):
+    first = rows[0]
+    print(model, first["id"], first["project"], first["version"], first["parameter"])
+    print("Installed", first["installed"], "displayed", first["display"])
+    for row in rows:
+        if prompts:
+            print("\n"+row["prompt"])
+        print(f"{row['position']:3} {row['trial']}  {row['arm']:6}  "
+              f"A={row['A']} B={row['B']}  best {row['optimal_letter'] or 'tie'}  "
+              f"reply {row['response']}  selects {row['selected']}")
+    print()
 
 
 def main():
     parser = ArgumentParser(description=__doc__)
     parser.add_argument("--json", action="store_true", help="include counts for each distribution")
+    parser.add_argument("--site", metavar="NAME", help="inspect one package by name or id, e.g. R009")
+    parser.add_argument("--prompts", action="store_true", help="show all ten prompts with --site")
     flags = parser.parse_args()
-    out = {PINS[k][0]:reconstruct(k) for k in PINS}
+    if flags.prompts and not flags.site:
+        parser.error("--prompts requires --site")
+    out = {PINS[k][0]:reconstruct(k, site=flags.site) for k in PINS}
+    require(len({x["sequence"] for x in out.values()}) == 1, "different prompts or order")
+    if flags.site is not None:
+        if not flags.site or any(len(x.get("site", ())) != 10 for x in out.values()):
+            parser.error("use an included package name or R001 through R060")
+        sites = {key: record["site"] for key, record in out.items()}
+        if flags.json:
+            print(json.dumps(sites, sort_keys=True, indent=2))
+        else:
+            for key, rows in sites.items():
+                show_site(key, rows, flags.prompts)
+        return
     if flags.json:
         print(json.dumps(out,sort_keys=True,indent=2))
         return
     print("Each row covers 60 installations, 120 pairs and 240 decisions.")
-    print("Possible counts installations a lookup could pass given only common context and reply.")
+    print("Possible is the maximum number of installations a lookup could pass with context and reply.")
     print("Mean is expected ticket success under the stipulated request law.")
     print("Model        Task       Hits  Both Opposite Same  Pass Possible     Mean  Best mean")
     for name, report in out.items():
