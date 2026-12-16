@@ -319,6 +319,8 @@ def results(verbose=False):
                        ('version_space.replay',('transfer',)),('usage_evidence.deliveries',()),
                        ('deploy.study',()),('reply_law.study',()),('clarify.score',()),('extra_checks.study',('clarify',)),
                        ('version_space.replay',('clarify',)),
+                       ('extra_checks.material',()),('extra_checks.examples',()),
+                       ('extra_checks.impact',()),('extra_checks.positions',()),
                        ('deploy.study',('--tickets',)),('card_law.report',('--sealed',)),('forecast.study',()),
                        ('forecast_value.study',('--sealed',)),('forecast_value.paired',()),
                        ('priors.replay',()),
@@ -328,6 +330,8 @@ def results(verbose=False):
                        ('js_handoff.score',()),('js_bound_check',('--sealed',)),('js_import.study',()),
                        ('crossed.score',())]:
         child(name,*flags,verbose=verbose)
+    child('extra_checks/recount_examples.py','--sealed',script=True,verbose=verbose)
+    child('extra_checks/storage.py',script=True,verbose=verbose)
     child('caller_test','--sealed',verbose=verbose)
     child('caller_test.reconcile','--sealed',verbose=verbose)
     child('ninth_check/verify.py','--sealed',script=True,verbose=verbose)

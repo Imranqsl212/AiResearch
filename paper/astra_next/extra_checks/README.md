@@ -1,5 +1,7 @@
 # Can a passing change still fail on a new input?
 
+The additional 68 probes below changed no strict passes. A [later check of accepted files](READERS.md) distinguishes a correct return, an accurate example and the cost of implementing a mode.
+
 15 December 2026. Secondary sensitivity protocol specified before the Python transfer trials and after independent [fault construction](../suite_strength/README.md). The primary [grading rule](../transfer/README.md) stays fixed.
 
 We verified both reference outputs on every new probe in the original isolated evaluator. All 68 calls are disjoint from each project's earlier calls. Eighteen distinguish the two targets and fifty check shared behavior. The [smaller subset](../suite_strength/supplement.json) has thirteen probes selected to catch the constructed faults. Its success on those faults is an in-sample check.
