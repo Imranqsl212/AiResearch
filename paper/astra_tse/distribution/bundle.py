@@ -116,7 +116,8 @@ def materials(blind):
         files[name] = path.read_bytes()
     meta_id = NEW+"text/metadata.json"
     meta = json.loads(files[meta_id])
-    require(meta["authors"] and meta["repository"],"assemble from the named checkout")
+    require(meta["authors"] and meta["repository"] and "distributed_edition" not in meta,
+            "assemble from the named checkout")
     files["README.md"] = start(meta,blind)
     for name in OUTSIDE:
         files[name] = external_paths(name,files[name])
@@ -127,8 +128,9 @@ def materials(blind):
         token = f"[{label}]({addr})".encode("utf-8")
         require(files[notes].count(token)==1,"original archive link")
         files[notes] = files[notes].replace(token, label.encode("ascii"))
-        cleared = dict(meta,authors=[],repository="")
-        files[meta_id] = (json.dumps(cleared,ensure_ascii=False,indent=2)+"\n").encode()
+        meta = dict(meta,authors=[],repository="")
+    meta["distributed_edition"] = "review" if blind else "article"
+    files[meta_id] = (json.dumps(meta,ensure_ascii=False,indent=2)+"\n").encode()
     return files
 
 

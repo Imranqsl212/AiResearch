@@ -74,3 +74,28 @@ class Integrity(TestCase):
             for path in ("../result","doc/../result","/result","C:/result","a\\file","a//file"):
                 with self.assertRaises(ValueError):
                     safe(path)
+
+    def test_declared_edition(self):
+        from ..text.measures import editions
+        named = {"authors":["Sample"],"repository":"example"}
+        blank = {"authors":[],"repository":""}
+        self.assertEqual(editions(named),("article","review"))
+        for name,valid,invalid in (("article",named,blank),("review",blank,named)):
+            self.assertEqual(editions(dict(valid,distributed_edition=name)),(name,))
+            with self.assertRaises(ValueError):
+                editions(dict(invalid,distributed_edition=name))
+        for malformed in (blank,dict(named,distributed_edition="wrong"),
+                          dict(blank,repository="example",distributed_edition="review")):
+            with self.assertRaises(ValueError):
+                editions(malformed)
+
+    def test_present_files_agree_with_edition(self):
+        import json
+        from ..text.measures import HERE,ROOT,editions
+        meta = json.loads((HERE/"metadata.json").read_bytes())
+        expected = set(editions(meta))
+        self.assertEqual("distributed_edition" in meta,(ROOT.parents[1]/"SHA256SUMS").is_file())
+        for name,supplement in (("article","supplement"),("review","supplement-review")):
+            for file in (HERE/(name+".md"),HERE/(name+".tex"),
+                         ROOT/"output"/(name+".pdf"),ROOT/"output"/(supplement+".pdf")):
+                self.assertEqual(file.is_file(),name in expected,str(file))

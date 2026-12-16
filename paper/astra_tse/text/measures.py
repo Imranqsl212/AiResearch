@@ -35,6 +35,16 @@ def require(ok, why):
         raise ValueError(why)
 
 
+def editions(meta):
+    """Require both editions in a checkout and exactly the declared one in an export."""
+    version = meta.get("distributed_edition")
+    require(version in (None,"article","review"),"unknown distributed edition")
+    named = version!="review"
+    require(bool(meta["authors"])==named and bool(meta["repository"])==named,
+            "inconsistent byline or project URL")
+    return ("article","review") if version is None else (version,)
+
+
 def show(x, digits=2):
     number = Decimal(str(x)).quantize(Decimal(1).scaleb(-digits), rounding=ROUND_HALF_UP)
     return f"{number:.{digits}f}"

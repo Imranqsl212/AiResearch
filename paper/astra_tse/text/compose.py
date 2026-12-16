@@ -4,7 +4,7 @@ from collections import defaultdict
 import json
 import re
 
-from .measures import HERE, facts, require
+from .measures import HERE, editions, facts, require
 from .references import bib_record, entry, escape, records, url
 from .tables import FIGURES, tables
 
@@ -246,8 +246,8 @@ def sources():
     from ..supplement.model import index_by_key
     guide = index_by_key(contents())
     data = {}
-    byline = json.loads((HERE/"metadata.json").read_bytes())["authors"]
-    for name in (("article", "review") if byline else ("review",)):
+    meta = json.loads((HERE/"metadata.json").read_bytes())
+    for name in editions(meta):
         md, tex, bib, idx, measures = Article(name == "review", guide).produce()
         data[name+".md"] = md
         data[name+".tex"] = tex

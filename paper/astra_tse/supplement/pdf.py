@@ -11,6 +11,7 @@ from . import compose
 from .layout import Book, HEIGHT, WIDTH
 from .model import ROOT, require
 from ..checks.layout import resources
+from ..text.measures import editions
 
 
 def characters(s):
@@ -69,9 +70,11 @@ def main():
     pages = compose.contents()
     compose.verify(pages)
     out = {}
-    for name,blind in (("supplement",False),("supplement-review",True)):
-        if not blind and (args.review_only or not compose.text_file("metadata.json")["authors"]):
-            continue
+    versions = editions(compose.text_file("metadata.json"))
+    require(not args.review_only or "review" in versions, "edition absent from this companion")
+    for edition in (("review",) if args.review_only else versions):
+        blind = edition=="review"
+        name = "supplement-review" if blind else "supplement"
         book = Book(pages,blind,preview=bool(args.preview))
         raw,info = book.render()
         target = ROOT/"output"/(name+".pdf")

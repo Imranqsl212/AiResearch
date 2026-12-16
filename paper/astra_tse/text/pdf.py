@@ -5,7 +5,7 @@ from pathlib import Path
 from tempfile import TemporaryDirectory
 
 from .compose import build
-from .measures import HERE, ROOT, require
+from .measures import HERE, ROOT, editions, require
 from .typeset import compile_tex
 from ..checks.layout import check_article
 
@@ -47,8 +47,8 @@ def handle(args, folder, targets, inspect):
 def main():
     args = arguments(__doc__)
     build()
-    byline = json.loads((HERE/"metadata.json").read_bytes())["authors"]
-    targets = {"article":"article","review":"review"} if byline else {"review":"review"}
+    meta = json.loads((HERE/"metadata.json").read_bytes())
+    targets = {name:name for name in editions(meta)}
     require(not args.edition or args.edition in targets,"edition absent from this companion")
     handle(args, HERE, targets, check_article)
 
