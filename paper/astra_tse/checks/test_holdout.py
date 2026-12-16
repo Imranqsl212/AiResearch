@@ -92,6 +92,22 @@ class Choice(TestCase):
                     changes.append(package)
         self.assertEqual(sorted(changes),sorted(["falcon","msgpack","simplejson"]*2))
 
+    def test_independent_deck_enumeration(self):
+        from .holdout import block
+        for informative in (True,False):
+            raw = synthetic(informative)
+            plain = {}
+            for (b,a,y,c),value in raw.items():
+                file = ("old","new")[b]+("_patch" if b!=a else "")
+                plain[file,y,c] = value
+            for source,dest in product(range(2),repeat=2):
+                plan = decision.rulebook(raw,source,dest)
+                primary = score.unit(plan,raw,range(4))
+                serial = json.loads(dump(plan))
+                rows = block(plain,plain,("old","new")[source],("old","new")[dest],serial)
+                self.assertEqual(list(rows),[{k:v for k,v in r.items() if k not in ("kind","source","base")}
+                                             for r in primary])
+
     def test_chain_and_missing_observations(self):
         info,book,records = prepare()
         self.assertEqual(len(records),336)
