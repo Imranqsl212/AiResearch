@@ -1,0 +1,120 @@
+"""Check quantitative prose in the two public Markdown renders, separately from the tables."""
+import re
+import unittest
+
+from ..supplement.schema import ROOT, read
+
+
+def numeric(doc, opening, expected, phrases=()):
+    rows = [s for s in doc.split("\n\n") if s.startswith(opening)]
+    if len(rows) != 1:
+        raise ValueError(f"{opening} must occur in one paragraph")
+    # Keep decimal precision and thousands separators. Do not count the 3 in Qwen3.
+    got = re.findall(r"(?<![\w.])\d+(?:,\d{3})*(?:\.\d+)?", rows[0])
+    if got != list(map(str, expected)) or not all(p in rows[0] for p in phrases):
+        raise ValueError(f"{opening} prose {got}, records {expected}")
+
+
+def words(x):
+    return {0:"none", 1:"one", 2:"two", 6:"six", 9:"nine", 10:"ten"}[x]
+
+
+class Prose(unittest.TestCase):
+    def compare(self, *args):
+        for name in ("study.md", "blind.md"):
+            with self.subTest(article=name, paragraph=args[0]):
+                numeric((ROOT/"article"/name).read_text(encoding="utf-8"), *args)
+
+    def test_client(self):
+        x = read("mailbox_control/results.json")
+        outcomes = read("transfer/results.json")["by_profile"]
+        equal, limit, tools, sensitive = [], [], [], []
+        for k in "tg":
+            a = x[k]["confirmed"]["sensitivity"]["all"]
+            c = x[k]["views"]["confirmed"]
+            b = outcomes[k]["interfaces"]["edit"]["guarded"]["confirmed"]
+            n, r = a["pairs"], c["replies"]["edit"]
+            self.assertEqual(b["faulty_mass"], 10*n)
+            self.assertEqual(b["rows"], 2*n)
+            self.assertEqual(b["repaired_mass"], 0)
+            self.assertEqual(r["ceiling"], 10*(2*n-r["constant"]))
+            equal.append(r["constant"])
+            limit.append(r["ceiling"]//10)
+            sensitive.append(words(a["counts"]["same_only_when_told"]))
+            m = c["policies"]["one"]["unique"]
+            tools.append((m["kept"]+m["repaired"])//10)
+            for v in ("preservation", "repair"):
+                full = outcomes[k]["interfaces"]["edit"]["guarded"]
+                self.assertLessEqual(full["raw"][v],full["masked"][v])
+        self.compare("A truthful execution log", ["3,072", n, *equal, n, *limit, 2*n, *tools],
+                     ["repaired none", "improved neither preservation nor repair"])
+        self.compare("After observing zero repairs", [n, *equal],
+                     ["changed "+" and ".join(sensitive)+" of those replies"])
+        self.assertEqual(equal[1], n)
+
+    def test_forecast(self):
+        x = read("forecast_value/orientation.json")
+        brier = []
+        for k in "tg":
+            for name in ("raw","count"):
+                cell = x[k]["tables"][name]["all"]
+                n = cell["n"]
+                self.assertEqual(n, cell["valid"])
+                brier.append(f'{cell["Brier100"]/(100*n):.5f}')
+        self.assertEqual(len(x["g"]["projects"]),10)
+        for project in x["g"]["projects"].values():
+            self.assertGreater(sum(r["hundredths"] for r in project.values()), 0)
+        a = x["g"]["tables"]
+        b = a["count"]["producers"]["B"]
+        tie = a["count"]["by_producer_rate"]["B"]["5"]
+        self.compare("**What did a match count mean?", [
+            n, *brier, a["count"]["all"]["exact"], a["raw"]["all"]["exact"],
+            a["count"]["all"]["copied"], b["n"]-tie["n"]],
+            ["every project", "Only "+words(b["exact"]-tie["exact"])+" of"])
+
+    def test_decisions(self):
+        d = read("priors/results.json")
+        a = read("authority/results.json")
+        cap = read("pivots/old.json")["total"]
+        hits = []
+        for k in "tg":
+            t = d[k]["pooled"]
+            hits.append(words(t["pairs"]["both_optimal"]))
+            self.assertEqual(t["physical"],dict(n=cap["contexts"],all_four_optimal=0))
+            self.assertEqual(t["choices"]["n"],cap["rows"])
+            self.assertEqual(2*t["pairs"]["n"],cap["rows"])
+            p = a[k]["python"]
+            self.assertEqual(p["code_four"],dict(n=40,correct=0))
+            counts = [sum(p[v][field] for v in ("code_decides", "code_advises"))
+                      for field in ("correct","n")]
+            self.compare("Authority was difficult", [p["code_four"]["n"], *counts], ["Neither solved"])
+        self.compare("**Changing one character.", [cap["contexts"], cap["rows"]//2,
+                     cap["correct"], cap["rows"]],
+                     [f"of {hits[0]} pairs, Granite on {hits[1]}", "Neither profile succeeded"])
+
+    def test_paid(self):
+        a = read("ticket_audit/results.json")["profiles"]
+        hits, asks, repairs, cost, oracle = [], [], [], [], []
+        for k in "tg":
+            choices = a[k]["arms"]
+            z = choices["standard"]
+            hits.append(z["optimal"])
+            asks.extend(choices[v]["actions"]["ASK"] for v in ("standard", "unavailable"))
+            ticket = a[k]["controls"]["switch"]
+            repairs.append(words(ticket["guarded"]))
+            best = z["selection"]["threshold"]
+            # Standard costs 20 points per ASK, no other fee under the threshold policy.
+            self.assertEqual(best["price"], 20*120)
+            self.assertEqual(best["mean_loss"], 22)
+            self.assertEqual(z["selection"]["keep"]["mean_loss"],50)
+            cost.extend(f'{z[v]["observed"]["mean_loss"]:.2f}' for v in ("selection", "implementation"))
+            oracle.append(f'{z["implementation"]["threshold"]["mean_loss"]:.2f}')
+        self.compare("In Standard, Qwen3 chose", [
+            hits[0], z["rows"], hits[1], best["price"]//20, *asks, ticket["rows"],
+            *cost, int(best["mean_loss"]), *oracle, 50],
+            ["on "+repairs[0]+" of", "Granite on "+repairs[1]])
+
+    def test_transcription_error(self):
+        for wrong in ("Qwen3 got 102 of 200", "Qwen3 got 101 of 199", "Qwen3 got 101 of 200.0"):
+            with self.assertRaisesRegex(ValueError,"prose"):
+                numeric(wrong, "Qwen3", [101,200])
