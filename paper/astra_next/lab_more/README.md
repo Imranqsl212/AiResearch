@@ -37,9 +37,17 @@ PY
 python3 -B -S -m paper.astra_next.lab_more score "$work/mine"
 ~~~
 
+In `scores.arms.standard.all`, this always-ASK rule gets 120 of 200 decisions right under the optimal-action criterion. Its `selection.observed.mean_loss` is 30 and `selection_direct_coverage.rows` is zero. The fixed A row above refers to the separate demo rule.
+
 The public export contains only manifest.json and requests.jsonl. For a separate machine, copy those files plus [adapter.py](adapter.py) and the [original adapter](../lab/adapter.py) renamed to base_adapter.py. Place the two Python files side by side and import collect from adapter. Use a clean environment without the study files. The callback boundary limits the fields provided, but cannot isolate an untrusted program from its environment.
 
-With another runtime, save responses.jsonl with exactly one row per request ID. Order is unrestricted. Use the returned text verbatim in response and either stop or length in finish. For example, substitute the actual ID into this illustrative record.
+For a different runtime, export a new forecast set.
+
+~~~sh
+python3 -B -S -m paper.astra_next.lab_more export forecast "$work/external"
+~~~
+
+Inside that directory save responses.jsonl with exactly one row per request ID. Order is unrestricted. Use the returned text verbatim in response and either stop or length in finish. For example, substitute the actual ID into this illustrative record.
 
 ~~~json
 {"id":"request-id","response":"{\"answer\":\"5\"}","finish":"stop"}
@@ -49,6 +57,7 @@ Seal once with the following command, then run score on the same directory. The 
 
 ~~~sh
 python3 -B -S -m paper.astra_next.lab_more seal "$work/external" --model "name-and-revision"
+python3 -B -S -m paper.astra_next.lab_more score "$work/external"
 ~~~
 
 ## Interpret the scores
@@ -57,4 +66,4 @@ python3 -B -S -m paper.astra_next.lab_more seal "$work/external" --model "name-a
 - **Forecast** accepts the eleven strings from "0" to "10". Read expected_Brier on valid reports together with validity, calibration bins and coverage_penalized, which charges one for invalid responses. The secondary realized Brier check uses the original simulated clients.
 - **Priors** groups by the underlying behavior even when letters swap. Inspect optimal counts, paired reversals, all-four agreement and regret bounds that allow either mode for invalid actions.
 
-A length finish is invalid even for well-formed text. Malformed output stays in the report. Missing or repeated response IDs, changed exports and changed sealed files block scoring. Collection stops at an exception, preserves partial output and never automatically retries. A hash checks consistency of locally recorded files. It cannot authenticate the supplied model name or establish independent sampling. The public order differs from collection timing and service rotation.
+A length finish is invalid even for well-formed text. Malformed output stays in the report. Missing or repeated response IDs, changed exports and changed sealed files block scoring. Collection stops at an exception, preserves partial output and never automatically retries. A hash checks consistency of locally recorded files. It cannot authenticate the supplied `receipt.model` or establish independent sampling. Record the predictor revision, configuration and whether this was a control or a model run alongside the hash. A constant forecast of five can reproduce the demo scores without running a model. The public order differs from collection timing and service rotation.

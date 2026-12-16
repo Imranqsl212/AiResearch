@@ -189,11 +189,33 @@ def walkthrough():
         return report
 
 
+def exposure(requests):
+    """Count earlier appearances of the withheld source in a hypothetical shared session."""
+    seen, paired = set(), set()
+    edits = prior = prior_pair = 0
+    library = corpus()
+    for row in requests:
+        m = row["meta"]
+        uid,s = m["uid"],m["start"]
+        text = library[uid][0]["files"]
+        shown = {j for j,file in enumerate(text) if file.strip() in row["prompt"]}
+        check(shown==({0,1} if m["mode"]=="pair" else {s}),"unexpected listing in prompt")
+        if m["mode"]=="edit":
+            edits += 1
+            prior += (uid,1-s) in seen
+            prior_pair += uid in paired
+        if len(shown)==2:
+            paired.add(uid)
+        seen.update((uid,j) for j in shown)
+    return dict(edits=edits,earlier_alternative=prior,earlier_pair=prior_pair)
+
+
 def exercise():
     """Two sample inventories, two baseline reports and a byte comparison with the study."""
     check(len(adapter.TRUST)==2,"expected two scopes")
     _,original = frozen(RUNS/"transfer_t")
     results = {}
+    ids = {}
     for scope in ("mini","matched"):
         head,raw,key = verified(scope)
         sample = [x for x in original if scope=="matched" or (
@@ -202,7 +224,19 @@ def exercise():
         for item,x in zip(key.values(),sample,strict=True):
             check(all(item[field]==x[field] for field in ("meta","prompt","schema","options")),
                   "public export changed")
-        results[scope] = dict(n=head["count"],maximum=head["maximum_generated_tokens"])
+        ids[scope] = set(key)
+        counts = exposure(key.values())
+        expected = (32,24,24) if scope=="mini" else (720,630,630)
+        check((counts["edits"],counts["earlier_alternative"],counts["earlier_pair"])==expected,
+              "order exposure changed")
+        results[scope] = dict(n=head["count"],maximum=head["maximum_generated_tokens"],
+                              shared_session_risk=counts)
+    from ..lab.study import bundle
+    transfer = set(bundle("transfer")[2])
+    check(ids["mini"] < ids["matched"] and len(ids["mini"] & transfer)==64 and len(transfer)==1440 and
+          transfer=={i for i,x in key.items() if x["meta"]["mode"]!="edit"},"overlapping exports")
+    results["matched_overlap"] = dict(mini=len(ids["mini"]),transfer=len(transfer),
+                                      common_to_all=len(ids["mini"] & transfer))
     with tempfile.TemporaryDirectory() as tmp:
         for name,rule in (("always_keep",adapter.keep),("worked",adapter.example)):
             p = Path(tmp)/name

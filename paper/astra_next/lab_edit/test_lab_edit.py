@@ -26,6 +26,15 @@ class Lab(TestCase):
         with self.assertRaises(FileExistsError):
             s.export("matched",self.p)
 
+    def test_no_shared_history(self):
+        rows = list(s.verified("mini")[2].values())
+        self.assertEqual(s.exposure(rows),dict(edits=32,earlier_alternative=24,earlier_pair=24))
+        pair,edit = (next(x for x in rows if x["meta"]["mode"]==k) for k in ("pair","edit"))
+        self.assertEqual(s.exposure([pair,edit])["earlier_alternative"],1)
+        self.assertEqual(s.exposure([edit,pair])["earlier_alternative"],0)
+        with self.assertRaisesRegex(ValueError,"listing"):
+            s.exposure([dict(edit,prompt=pair["prompt"])])
+
     def test_example(self):
         calls = []
         def fn(prompt,schema,options):
