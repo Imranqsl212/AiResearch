@@ -1,12 +1,12 @@
 # Distribution and replay
 
-**Both the named and blinded packages are private, local review copies.** Both include sanitized evidence receipts and require human review before any external distribution. This inventory records upstream terms and provenance. It grants no license for study materials or generated answers and makes no legal determination.
+**The named and byline-free packages are alternative research drafts for offline review.** Both include archived evidence receipts. The repository connects these materials with their authors. Removing names from a copy cannot prevent identification by content. This inventory records upstream terms and provenance. It grants no license for study materials or generated answers and makes no legal determination.
 
-## Before sharing
+## Before journal submission, deposit or reuse
 
 1. Have the rights holder specify terms for the study's code, prompts, authored fixtures, text and data. Keep the [notice index](NOTICES.md), [ten license files](../upstream/notices/) and [commit records](../upstream/provenance.json) with the excerpts in either edition. Keep required upstream credits visible when blinding. Check the venue's anonymity rules separately.
 2. Inspect the actual staged files, including decompressed content, exports, attachments and document metadata. Check for identifying paths, personal information, secrets, third-party quotations and code in responses that needs separate clearance. Withhold unresolved items. Keep completed human forms, reviewer identities, raw service logs, caches, weights, dependencies, toolchains and third-party papers outside both packages. Link to publications.
-3. Keep original frozen files private and byte-identical. The [record format](../record.py) binds plans, prompts, requests, responses and event order by hashes. A change inside a prompt or response breaks the chain. Put notices alongside the files. If something must be withheld, publish only a separately identified, reviewed derivative with its own manifest and a list of unavailable replay steps. Never present such a derivative as the original sealed record.
+3. Keep original frozen files byte-identical. Keep private service logs and local working data separate. The [record format](../record.py) binds plans, prompts, requests, responses and event order by hashes. A change inside a prompt or response breaks the chain. Put notices alongside the files. If something must be withheld, publish only a separately identified, reviewed derivative with its own manifest and a list of unavailable replay steps. Never present such a derivative as the original sealed record.
 
 ## What carries third-party material
 

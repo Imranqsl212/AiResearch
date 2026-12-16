@@ -19,7 +19,10 @@ FILES = {
                    "test_decision.py test_draw.py roster.template.csv grades.template.csv",
     "planning":"__init__.py README.md pilot.py power.py tables.py synthetic.md",
     "planning_audit":"__init__.py README.md tables.md verify.py test_finite.py",
-    "power_limits":"__init__.py README.md bounds.json controls.py overlap.py bernoulli.py report.py test_limits.py",
+    "power_limits":"__init__.py README.md bounds.json controls.py overlap.py bernoulli.py report.py test_limits.py "
+                   "sharp.py integer.json geometry.py geometry.json",
+    "triple":"README.md verify.py certificate.json",
+    "owner_limit":"README.md fourier.md certificate.json verify.py kernels.py curves.py enclose.py",
     "worst_check":"verify.py certificate.json README.md",
     "floor_check":"verify.py records.json README.md",
     "order_check":"verify_slots.py",
@@ -43,7 +46,7 @@ def adapt(name,value,files):
     parent = posixpath.dirname(name)
     def link(m):
         label,url = m.groups()
-        if url.startswith("https://"):
+        if url.startswith(("https://","#")):
             return m.group()
         destination = posixpath.normpath(posixpath.join(parent,url.split("#")[0]))
         if destination in files:

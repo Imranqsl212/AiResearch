@@ -192,8 +192,9 @@ def content():
     title, subtitle, authors = article.strip().split("\n\n")[:3]
     check(title == "# " + slides[0]["title"] and
           authors == "Imran Zakirov, Nuriya Iosifova, Anna Kramich", "Review title and author order")
-    for phrase in ["3,072", "110 of 128", "For 58 of the 76 sets", "all 120 triples yield +100 points",
-                   "76 sets from 38 histories", "4/10 to 6/10"]:
+    for phrase in ["3,072", "110 of 128", "The request changes in 58 sets", "In each of 76 sets",
+                   "Any three columns suffice for +100 points", "The 120 triples score",
+                   "38 retained histories** · 76 paired sets", "4/10 to 6/10"]:
         check(phrase in article or phrase in claims, f"Check source for {phrase}")
     for phrase in ["15 of 16 directions", "all 16 directions", "stale claims or examples in eight",
                    "same string", "eight projects"]:

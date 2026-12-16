@@ -2,7 +2,7 @@
 
 Can a coding assistant preserve more working programs without losing too many repairs? This is a local rehearsal with a blank grade table. No experiment is registered, authorized or run by opening it.
 
-**Start with the [proposed design](paper/astra_next/registration/README.md).** The [sampling guide](paper/astra_next/registration/DRAW.md) shows how to rehearse the draw. The [power analysis](paper/astra_next/power_limits/README.md) distinguishes assumptions about the distribution of projects from uniform guarantees. None of the earlier 64 source pairs are eligible. There are no new enrolled projects.
+**Start with the [proposed design](paper/astra_next/registration/README.md).** The [sampling guide](paper/astra_next/registration/DRAW.md) shows how to rehearse the draw. The [power analysis](paper/astra_next/power_limits/README.md) distinguishes assumptions about the distribution of projects from uniform guarantees. The exact minimum of 4,126 for the unrestricted complete-grade problem concerns an alternative randomized test. The draft has no such guarantee. None of the earlier 64 source pairs are eligible. There are no new enrolled projects.
 
 ## Verify a fresh extraction
 

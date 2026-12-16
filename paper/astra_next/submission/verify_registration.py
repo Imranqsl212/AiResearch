@@ -37,9 +37,12 @@ def verify(full):
     run("-m","unittest","-q","paper.astra_next.power_limits.test_limits",
         "paper.astra_next.planning_audit.test_finite")
     run(STUDY/"order_check"/"verify_slots.py")
+    run("-m","paper.astra_next.power_limits.geometry")
+    run("-m","paper.astra_next.power_limits.sharp")
     run("-m","paper.astra_next.power_limits.report")
     run(STUDY/"planning_audit"/"verify.py","--check")
-    for folder,filename in [("floor_check","records.json"),("worst_check","certificate.json")]:
+    for folder,filename in [("floor_check","records.json"),("worst_check","certificate.json"),
+                            ("triple","certificate.json"),("owner_limit","certificate.json")]:
         output = run(STUDY/folder/"verify.py",capture=True)
         check(output.replace(b"\r\n",b"\n")== (STUDY/folder/filename).read_bytes(),"numerical certificate")
     with tempfile.TemporaryDirectory() as tmp:

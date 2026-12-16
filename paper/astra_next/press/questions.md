@@ -26,7 +26,7 @@ On 960 paired Qwen3 decisions, replacing the programs with their known outputs c
 
 ## 7. How far can ten projects take us?
 
-They describe these ten functions. Eight cases change a documented default. Two compare releases. One owner supplies two projects. Hundreds of prompts per model can improve coverage within these cases but cannot add another project. We show the owner weighting, the two strata and what changes if each owner is omitted. Even a favorable point result would need a [new independent study](../registration/README.md).
+They describe these ten functions. Eight cases change a documented default. Two compare releases. One owner supplies two projects. Both profiles with the tool tie the reply bound on the two release projects. The separate choice also favors one direction. Qwen3 chose the requested change on 20/20 A to B orders and 2/20 B to A orders. The directions involve different physical changes. Hundreds of prompts per model can improve coverage within these cases but cannot add another project. We show the owner weighting, the two strata and what changes if each owner is omitted. Even a favorable point result would need a [new independent study](../registration/README.md).
 
 ## 8. Hasn't the choice versus editing comparison already been done?
 
@@ -38,4 +38,4 @@ Charge for the interruption, the timeout and the delivered change. In the ten-pr
 
 ## 10. Can a laboratory check the central table without your accounts?
 
-Extract the full review copy and run `python3 -I -B -S paper/astra_next/table_check/verify.py` from its root. This checks Table 6 against 4,320 saved grades using standard Python. It cannot tell you whether a program deserved a grade. Run `python3 -B -S -m paper.astra_next.replay` to go back to archived replies and execution receipts without executing submitted code. A fresh execution requires the pinned projects, test environment and isolation. A new sample of model responses is a separate experiment.
+Extract the full review copy and run `python3 -I -B -S paper/astra_next/table_check/verify.py` from its root. This reconstructs Table 6 from 4,320 responses and recorded execution observations using standard Python. It recalculates grades without running submitted programs. Run `python3 -B -S -m paper.astra_next.replay` to go back to archived replies and execution receipts without executing submitted code. A fresh execution requires the pinned projects, test environment and isolation. A new sample of model responses is a separate experiment.

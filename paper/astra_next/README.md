@@ -132,4 +132,4 @@ The panel command rebuilds local history results from the closed responses. The 
 
 Use a working checkout for rebuilding. Do not generate files inside an extracted packet that verifies every file. The [Makefile](Makefile) separates computation from publication builds. See [PDF resources](article/README.md), [distribution notes](distribution/README.md) and [integrity checks](integrity/README.md). Complete source trees, model weights, private paths and Git history are excluded from the review packages. Replaying recorded execution outcomes verifies their relation to the answers. It does not rerun untrusted files or establish the identity of an external provider.
 
-The paper and both review editions are local drafts. Human validation, rights review, authorship declarations and external registration require separate decisions.
+The paper and both review editions are research drafts. Public source history can identify the authors of the byline-free copy. Human validation, rights review, authorship declarations and external registration require separate decisions.
