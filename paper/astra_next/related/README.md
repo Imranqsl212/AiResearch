@@ -10,6 +10,8 @@ The [question and deployment comparison](asking.md) connects clarification for s
 
 The [compatibility comparison](compatibility.md) examines release changes, intent, downstream breakage and the effect of added tests on previously accepted edits. It includes a counterexample with three Pydantic releases.
 
+The [order and admission comparison](order.md) distinguishes record permutations, candidate order, file choice and selection after a file becomes runnable. It covers six additional sources, with the inspection level for each.
+
 Five prior results especially constrain the paper.
 
 * [Singhal et al.](https://arxiv.org/html/2401.15963v3) already compared choosing between snippets and editing the corresponding code. Sometimes editing scored higher. Their classification score required success in both orders.

@@ -2,6 +2,8 @@
 
 15 December 2026 · [Comparisons](../related/README.md) · [Design](../related/design.md) · [Bibliography](../related/sources.bib)
 
+For the 16 December follow-up on presentation and file admission, see [six further source checks](../related/order.md). The original audit below covers 28 entries.
+
 All 28 entries have identifiable source texts. The numerical comparisons agree with the specified versions, including the corrected Kim denominators. **Farrag's estimate changes with adjudication.** Both estimates belong together. **Lee and Gao have conference records** that can replace the preprint or program-only citations. No external experiment was rerun.
 
 The check covered author order, title, date, venue or manuscript version, available identifiers, claim locations and reported units. Three titles also occur in the [earlier bibliography](../../astra/related/sources.bib) under `pu24`, `zhang26cue` and `gloaguen26`. Count each study once. For FixedBench use the later conference paper.
