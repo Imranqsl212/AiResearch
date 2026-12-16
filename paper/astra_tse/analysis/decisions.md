@@ -1,0 +1,23 @@
+# What was fixed, what was known and what this edition adds
+
+## Source and status
+
+The preceding manuscript, the release experiment and its receipts are preserved at commit [7f2add77](https://github.com/Imranqsl212/AiResearch/tree/7f2add772386d7574539f4e7be00d926339ef4be/paper/astra_next). This is a retrospective journal analysis of the same observations. No new release prompts, external judgments or newly executed programs enter it. The timestamp of this note does not make these analyses prospective.
+
+The [literal protocol](../../astra_next/binding/protocol.md) set the project endpoint, explicit control, weighted hidden decisions and partial-run policy. The [letter protocol](../../astra_next/binding/switch.md) and [secondary decoder](../../astra_next/binding/recovery.md) followed synthetic development and preceded release responses. Those files are local commitments. There was no public registration. The [closure record](../../astra_next/binding/closure.json) documents an operational stop. The first report restricted paired descriptions to the four complete series. Its original sensitivity implementation would have required all six. We retain that deviation. A complete-case inference over the planned model set would be unjustified.
+
+A project contributes one signature and one displayed value. All four explicit orders must succeed for the primary project endpoint. Both high and low evidence choices under both label assignments form the secondary project endpoint. The 75% control concerns the two marginal explicit success rates. Changing either the response grammar or the displayed information changes the task. We make no causal estimate for a grammar, model family or ability to repair a repository.
+
+## Journal questions after inspection
+
+On 16 December 2026 the editorial pass began with all published outcomes available. These included Qwen3's 50/60 and 0/60 projects, 229/240 explicit hits, 119/240 optimal evidence choices, six fully correct evidence pairs and the results under exclusions. A preliminary look restricted to the 50 direct successes had already shown four fully correct evidence pairs out of 100. Caller results were known in aggregate and by package. These facts motivated the choice of focus. Selection on these results prevents treating the contrast as a confirmatory test.
+
+The following checks are explanatory. They neither change the planned endpoint nor choose a new scoring rule for the main table.
+
+1. Compare *pairs* at a fixed installation, labeling and displayed value. Tabulate two successes, two reversed responses, identical choices and unusable outputs. Distinguish exact text from decoded values. For a binary interface, connect the counts algebraically to expected contract success and the highest score attainable by a downstream component that lacks the changing prompt field. Check where a more permissive reading could matter.
+2. Check sensitivity to retaining just the installations that passed the direct control on all four trials, to moving between old and new defaults, and to project composition. Report the four complete profiles even when unusable. Do not promote the truncated series to a measured result on sixty projects. Avoid significance tests and causal attribution. Use the supplied paired project and namespace summaries as descriptive stability checks.
+3. Trace the link from a request to a local source change and then to an observation in the fixed caller panel. Join only identical package, default, release direction and source records. Verify that a matched destination actually has a receipt. Keep missing and exceptional observations visible. Do not assign a human intent to matching an opposite release. Count a reused call only once as a distinct source of runtime evidence.
+4. Ask whether simple rules that copy a ticket, follow the display, always preserve or inspect only three cards could pass. State what code, domain knowledge and metadata each baseline can see. A benchmark solved by shallow rules can diagnose a particular failure without certifying broad competence.
+5. Check every numerator against the protocol and at least one independent reconstruction. Document any differences, ambiguities or follow-up choices. Keep machine-readable project and caller records, including negative findings.
+
+The named author record and the human evaluation are separate matters. No author endorsement, independent human plausibility score or user acceptance is inferred from an automated check.
