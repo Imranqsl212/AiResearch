@@ -4,15 +4,17 @@
 
 Excluding previously used packages, changed parameter layouts and repeated namespaces leaves {{restricted}} installations. Qwen3 with letters passed all four orders at {{restricted_pass}} and all four inferences at none. It repeated {{restricted_equal}} of {{restricted_pairs}} paired replies. The contrast persists without `None` in the menu ([[tab:subsets]]).
 
-The apparent advantage of letters over literals is more sensitive. Where `None` was an option, Qwen3 passed {{null_let}} of {{null_n}} explicit controls with letters and {{null_lit}} with literals. Of {{wrong_valid}} usable but incorrect literals across the panel, {{null_wrong}} answered requests for `None`. On the other {{plain_n}} sites, letters trailed literals by one full success ({{plain_let}} versus {{plain_lit}}). Deleting one namespace can reverse this small difference. On individual orders letters still led {{plain_hits}} to {{plain_values}} out of {{plain_total}}. Errors clustered more tightly for literals, with all four orders missed at {{plain_complete_loss}} sites. This retrospective split cannot isolate a type effect ([[sup:types]]–[[sup:type-targets]]).
+The advantage of letters varies across menus. Where `None` was an option, Qwen3 passed {{null_let}} of {{null_n}} explicit controls with letters and {{null_lit}} with literals. Of {{wrong_valid}} usable but incorrect literals across the panel, {{null_wrong}} answered requests for `None`. On the other {{plain_n}} sites, letters trailed literals by one full success ({{plain_let}} versus {{plain_lit}}). Deleting one namespace can reverse this small difference. On individual orders letters still led {{plain_hits}} to {{plain_values}} out of {{plain_total}}. Errors clustered more tightly for literals, with all four orders missed at {{plain_complete_loss}} sites. This retrospective split cannot isolate a type effect ([[sup:types]]–[[sup:type-targets]]).
 
 @table subsets
 
-Grouping packages matters because five distributions share the Pallets namespace, and two other namespaces each occur twice. Giving each namespace equal weight yields {{group_mean}}% explicit success for Qwen3 with letters. Removing one entire namespace at a time yields {{group_low}}% to {{group_high}}%. The visible-minus-masked difference ranges from {{gap_low}} to {{gap_high}} points under the same deletions. A shared namespace need not imply shared maintainers. Giving each of the {{string_n}} distinct high and low deck pairs equal weight yields {{string_score}}% explicit successes and zero evidence successes ([[sup:deck-weights]]).
+Five distributions share the Pallets namespace. Two other namespaces occur twice. Giving each namespace equal weight yields {{group_mean}}% explicit success for Qwen3 with letters. Removing one entire namespace at a time yields {{group_low}}% to {{group_high}}%. The visible-minus-masked difference ranges from {{gap_low}} to {{gap_high}} points under the same deletions. A shared namespace need not imply shared maintainers. Equal weights for the {{string_n}} distinct deck pairs give {{string_score}}% explicit success and zero inference successes ([[sup:deck-weights]]).
 
 ### Preserving the base and following the display
 
-Always keeping the base fulfills half the orders and fails every pair. This cannot explain the two direct margins for Qwen3 with letters. Of {{direct_n}} inferences, {{h_preserves}} matched the installed binding and {{h_follows}} matched the display.
+Keeping the base fulfills half the orders but fails every pair. Of {{direct_n}} Qwen3 letter inferences, {{h_preserves}} matched the installation and {{h_follows}} the display.
+
+When the display matched the base, Qwen3 kept it on {{high_match}} of {{n}} high prompts and {{low_match}} of {{n}} low prompts. Otherwise it kept the base on {{high_differ}} and {{low_differ}}, respectively. The optimal rule reverses this ordering on low prompts ([[sup:allocation]]).
 
 @figure tradeoff
 

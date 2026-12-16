@@ -62,6 +62,18 @@ distributions](../results/finite.json) conditions on the three repeated
 namespaces and verifies every endpoint and threshold mass. These checks
 were written with access to the results. See the [procedure](../analysis/paired.md).
 
+## Rechecking the display groups and the masked comparisons
+
+[One analysis](../analysis/display.py) reads the installation and pair tables.
+[A second calculation](../checks/display.py) shares a parser with the joint
+reply audit. It reconstructs each five-prompt menu from prompt text and saved
+events, enumerates the ten equally likely cases for each visible deck and
+verifies every row of the [menu table](../results/display.csv). It checks the
+changes against the masked decisions and all 30 package contrasts per condition.
+This additional calculation was written with knowledge of the results. It reuses
+the prompts and responses. A comparison between packages cannot establish how
+one package would fare with the other display.
+
 ## How to check
 
 Run these commands from the root of the reproduction directory with Python 3.11.
@@ -71,6 +83,7 @@ python3.11 -B -S -m paper.astra_tse.checks.recount
 python3.11 -B -S -m paper.astra_tse.checks.reconcile
 python3.11 -B -S -m paper.astra_tse.checks.bootstrap
 python3.11 -B -S -m paper.astra_tse.checks.finite
+python3.11 -B -S -m paper.astra_tse.checks.display
 ```
 
 [recount.json](recount.json) holds the comparison, including the full paired

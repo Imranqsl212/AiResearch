@@ -4,6 +4,10 @@ analysis __init__.py agreement.md agreement.py alternatives.md archive.py caller
 analysis predictions.md projection.py
 analysis behavior_value.md behavior_value.py
 analysis reliability.md reliability.py
+analysis display.md display.py
+checks display.py test_display.py
+results display.csv display.json
+supplement display.py
 checks reliability.py test_reliability.py
 results reliability.csv reliability.json
 analysis selection.md selection.py
@@ -33,6 +37,7 @@ checks fresh.py headline.py history.py layout.py menus.py provenance.py reconcil
 checks source_audit.py stakes.py units.py verified_sources.json
 checks test_agreement.py test_fallback.py test_finite.py test_formatting.py test_fresh.py
 checks test_match.py test_menus.py test_quick.py test_sources.py test_stakes.py
+demo decisions.html decisions.html.in decisions.css decisions.js decisions.py test-decisions.cjs test-reader.cjs
 demo README.md __init__.py build.py check.cjs demo.css index.html index.html.in logic.js test.cjs view.js
 distribution __init__.py archives.csv packing.py quick.py sources.py QUICK.md SOURCES.md
 holdout README.md __init__.py audit.py calibration.json calls.jsonl.gz collect.py decision.py

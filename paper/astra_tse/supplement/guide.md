@@ -6,12 +6,12 @@ Can a Model Infer a Requested Default? Paired Tests on 60 Python Packages
 
 ## S1. Can a Model Infer a Requested Default? Paired Tests on 60 Python Packages
 
-Start here for the sampling frame, prompts and decisions. The next two contents pages link to the analysis and to the executable evidence.
+This index spans three pages. Start here for the design and paired decisions.
 
 ### Continue
 
-* [S2 · Decision rules and sensitivity](#contents-more)
-* [S3 · Source files, callers and reproduction](#contents-last)
+* [S2 · Decision rules, sensitivity and callers](#contents-more)
+* [S3 · Migration, reproduction and follow-up](#contents-last)
 
 ### Design and records
 
@@ -35,14 +35,6 @@ Start here for the sampling frame, prompts and decisions. The next two contents 
 * [S18 · If the tool leaves the file alone](#fallback)
 * [S19 · Where the two interfaces disagree](#interfaces)
 
-> File paths in footers start at paper/astra_tse. A path beginning with two dots starts in the parent paper directory. Each Contents link returns to the index for that page.
-
-<a id="contents-more"></a>
-
-## S2. Decision rules and sensitivity
-
-These pages track how a result changes with the information supplied to a downstream tool and the unit used to count a success.
-
 ### Matched decisions
 
 * [S20 · Fix the desired physical edit](#match)
@@ -53,6 +45,14 @@ These pages track how a result changes with the information supplied to a downst
 * [S25 · Length, card order and private randomness](#shortcuts)
 * [S26 · One decision from two labelings](#two-answers)
 * [S27 · A rule shared by all installations](#shared-rules)
+
+> File paths in footers start at paper/astra_tse. A path beginning with two dots starts in the parent paper directory. Each Contents link returns to the index for that page.
+
+<a id="contents-more"></a>
+
+## S2. Decision rules, sensitivity and callers
+
+Follow the decision through changes in information, scoring and the inputs on which each file is tested.
 
 ### Decision analysis
 
@@ -74,12 +74,6 @@ These pages track how a result changes with the information supplied to a downst
 * [S40 · Simulated ranges and single deletions](#simulation)
 * [S41 · Does the repetition of card strings matter?](#deck-weights)
 
-<a id="contents-last"></a>
-
-## S3. Source files, callers and reproduction
-
-Find the offline commands and the follow-up on tests shipped with libraries.
-
 ### Source and behavior
 
 * [S42 · What the tool can verify from source](#source-files)
@@ -92,6 +86,12 @@ Find the offline commands and the follow-up on tests shipped with libraries.
 * [S49 · Which file would each reply select?](#linked-sites)
 * [S50 · Does the result depend on process reuse?](#replication)
 * [S51 · What changes when a caller is available?](#caller-selection)
+
+<a id="contents-last"></a>
+
+## S3. Migration, reproduction and follow-up
+
+Find the offline checks, library tests and comparisons with the masked prompt.
 
 ### New migration inputs
 
@@ -126,6 +126,11 @@ Find the offline commands and the follow-up on tests shipped with libraries.
 * [S71 · Which literals appear in distributed tests?](#test-usage)
 * [S72 · Equal part sizes can hide different rows](#shard)
 * [S73 · When both sides use the same default](#buffer)
+
+### Display and masking
+
+* [S74 · When the display matches the installation](#allocation)
+* [S75 · Which choices change when the deck is visible?](#mask-changes)
 
 <a id="timeline"></a>
 
@@ -2736,3 +2741,88 @@ Pass counts among usable choices on the assigned new base. Omit the buffer argum
 > One example selected after inspection. The upstream comparison checks a buffer. Its authors need not have intended to test a default.
 
 Evidence · [witness/protocol.md](../witness/protocol.md) · [witness/design.json](../witness/design.json) · [witness/calls.jsonl.gz](../witness/calls.jsonl.gz) · [results/buffer.csv](../results/buffer.csv) · [results/buffer_checks.csv](../results/buffer_checks.csv) · [results/buffer_choices.csv](../results/buffer_choices.csv)
+
+<a id="allocation"></a>
+
+## S74. When the display matches the installation
+
+Each group of four packages received all combinations of two base releases and two displays. We paired packages with the same base within each group.
+
+The 15 groups give 30 pairs. Each side contributes 60 prompts per condition across two labelings. Keep means selecting the installed value, right or wrong.
+
+**Qwen3 letters. Keeps and differences by allocation**
+
+| Condition | Match | Differ | Gap | More | Tie | Fewer | Drop one |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Nine H | 51 | 18 | 33 | 25 | 5 | 0 | 29 to 33 |
+| One H | 48 | 14 | 34 | 24 | 6 | 0 | 30 to 34 |
+| Masked | 52 | 15 | 37 | 25 | 5 | 0 | 33 to 37 |
+| Order to keep | 60 | 58 | 2 | 2 | 28 | 0 | 1 to 2 |
+| Order to switch | 8 | 1 | 7 | 8 | 21 | 1 | 5 to 8 |
+
+Gap is Match minus Differ out of 60. More, Tie and Fewer compare keeps on the matching side with the other side in each pair. Drop one gives gaps out of 56 after removing one group of four.
+
+**Separating keeps, invalid responses and the two base releases**
+
+| Series | Deck | K+ | K− | X+ | X− | Old gap | New gap |
+| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Qwen3 A/B | Nine H | 51 | 18 | 0 | 0 | 16 | 17 |
+| Qwen3 A/B | One H | 48 | 14 | 0 | 0 | 17 | 17 |
+| Qwen3 A/B | Masked | 52 | 15 | 0 | 0 | 18 | 19 |
+| Qwen3 lit. | Nine H | 38 | 24 | 19 | 16 | 6 | 8 |
+| Qwen3 lit. | One H | 33 | 24 | 22 | 12 | 5 | 4 |
+| Qwen3 lit. | Masked | 47 | 24 | 11 | 6 | 11 | 12 |
+| Ministral A/B | Nine H | 30 | 30 | 0 | 0 | 0 | 0 |
+| Ministral A/B | One H | 30 | 30 | 0 | 0 | 0 | 0 |
+| Ministral A/B | Masked | 30 | 30 | 0 | 0 | 0 | 0 |
+| Ministral lit. | Nine H | 0 | 0 | 60 | 60 | 0 | 0 |
+| Ministral lit. | One H | 0 | 0 | 60 | 60 | 0 | 0 |
+| Ministral lit. | Masked | 0 | 0 | 60 | 60 | 0 | 0 |
+
+Plus and minus denote matching and differing displays. K counts keeps and X invalid replies, out of 60 in each column. The two base gaps have denominator 30 apiece and add to the overall difference in counts.
+
+For letters, the keep gap equals the count following the display minus 60. The optimal rule yields a positive gap with nine H cards and a negative gap with one.
+
+> These are different APIs. The two decks for a single API hold the display fixed.
+
+Evidence · [analysis/display.md](../analysis/display.md) · [results/display.csv](../results/display.csv) · [results/display.json](../results/display.json) · [analysis/display.py](../analysis/display.py) · [checks/display.py](../checks/display.py) · [results/installations.csv](../results/installations.csv) · [../astra_next/binding/plan.py](../../astra_next/binding/plan.py)
+
+<a id="mask-changes"></a>
+
+## S75. Which choices change when the deck is visible?
+
+Compare each visible answer with its own masked answer. Within an installation and labeling, the display stays fixed across these three prompts. Scoring one mask under both regimes creates two comparisons from one recorded choice.
+
+**Changes from the masked decision in 120 triples per series**
+
+| Series | Neither | High only | Low only | Both | Incomplete |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Qwen3 A/B | 103 | 6 | 7 | 4 | 0 |
+| Qwen3 lit. | 72 | 1 | 3 | 4 | 40 |
+| Ministral A/B | 120 | 0 | 0 | 0 | 0 |
+| Ministral lit. | 0 | 0 | 0 | 0 | 120 |
+
+High has nine H cards and low has one. Both means that the two visible choices agree with each other but differ from the mask. Incomplete means that at least one answer fails the primary reader.
+
+Of the 107 Qwen3 letter pairs with the same visible reply, 103 retained the masked decision on both decks. The other 4 changed it twice. These double changes give one gain and one loss apiece.
+
+**From one masked answer to a visible answer for each of 120 menus**
+
+| Series | Deck | K/S | S/K | Lose | Gain | Up | Down | Net |
+| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Qwen3 A/B | Nine H | 4 | 6 | 0 | 0 | 3 | 7 | -32 |
+| Qwen3 A/B | One H | 8 | 3 | 0 | 0 | 7 | 4 | 24 |
+| Qwen3 lit. | Nine H | 2 | 3 | 21 | 3 | 5 | 24 | -170 |
+| Qwen3 lit. | One H | 4 | 3 | 19 | 2 | 7 | 21 | 7 |
+| Ministral A/B | Nine H | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| Ministral A/B | One H | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| Ministral lit. | Nine H | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| Ministral lit. | One H | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+
+K/S changes keep to switch and S/K the reverse. Lose and Gain count loss or recovery of a valid answer. Up and Down count increases and decreases in expected agreement with the request. Net sums these changes in tenths.
+
+A more likely action earns nine tenths, the opposite choice one tenth and an invalid answer zero. To get the visible minus masked difference in probability, add the two Net entries for a series and divide by 2,400.
+
+> For Qwen3 letters, 10 improvements and 11 losses give -8 tenths overall. The changes describe the saved replies. They do not identify which feature of the prompt triggered a change.
+
+Evidence · [analysis/display.md](../analysis/display.md) · [results/display.csv](../results/display.csv) · [results/display.json](../results/display.json) · [analysis/display.py](../analysis/display.py) · [checks/display.py](../checks/display.py) · [results/pairs.csv](../results/pairs.csv) · [results/summary.json](../results/summary.json)

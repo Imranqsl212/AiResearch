@@ -14,7 +14,7 @@ Reconstruct the two complete letter series from the original prompts and replies
 python3.11 -I -B -S paper/astra_tse/output/headline.zip
 ~~~
 
-[Open the offline exercise](paper/astra_tse/demo/index.html) · [Trace a number](paper/astra_tse/text/claims.json) · [Read the article in Markdown](paper/astra_tse/text/article.md) · [See what remains open](paper/astra_tse/author/DECISION.md)
+[Inspect individual prompts and replies](paper/astra_tse/demo/decisions.html) · [Try the offline exercise](paper/astra_tse/demo/index.html) · [Trace a number](paper/astra_tse/text/claims.json) · [Read the article in Markdown](paper/astra_tse/text/article.md) · [See what remains open](paper/astra_tse/author/DECISION.md)
 
 **Research draft, 17 December 2026.** The article separates recorded choices from the additional caller experiments. A deterministic rule saw the new caller observations. No evaluated model saw them. The [proposed model study](paper/astra_tse/future/PROTOCOL.md) has no collected responses. The [citation for this edition](paper/astra_tse/CITATION.cff) is separate from the repository's earlier record.
 

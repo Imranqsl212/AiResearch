@@ -47,6 +47,8 @@
     "analysis/decoder.md": "bc02090b097196da94612ec02bb42daf8e5fa54b4dc956f573e5d2546c05fdc8",
     "analysis/decoders.py": "d76f4aef6e359912d4a33121d07a36b0a99061b8b3b6d5b806841f25f634efeb",
     "analysis/diagnostics.py": "28ac54e5d444213a209b46a5bf46769b91afe63222a7ce3df72f0582c2f74061",
+    "analysis/display.md": "2d5090782c8b6270fe7ce9236f4969b53d9037cd5520be017add4c3a9adef77e",
+    "analysis/display.py": "b53bf35870be83217505a4f76708911f67f34456d8fb0c3822e08b1935ba1a85",
     "analysis/fallback.md": "e89742ddd6d35958ece64e38ebb3abd81e046bf81e219f65e14bb316e65c2acf",
     "analysis/fallback.py": "2bbf747b9f235c6a6ea4fef5f44619d6e58125825d3e1d57cefb71441af2ae9f",
     "analysis/finite.py": "0f21aeaf6e1bc369943fa8f8de7688979d67ab10dce84d3fed461833fcaf9829",
@@ -76,6 +78,7 @@
     "checks/combined.py": "771f8e25e73c863c40a89e12039c22a820869c1a43a36ebe8a4018d28fb86c27",
     "checks/crosstab.py": "d7fc4c2f5b85b0078458ce7cc92bb332d472f1493fa4b1120a2754c4cfa52b12",
     "checks/cues.py": "a0f1df5117aa5ec717020828c1e144834ea1178f832520ab5da146cb918ee81a",
+    "checks/display.py": "63986c86da68d7b699f7172c287e487e0d83f9ee6a7ee52cd286e18aba17c5a0",
     "checks/extract_cues.py": "311d9250e668db0864f9a3c4b04e849373b07548644fe975612e9ffe13dc2c00",
     "checks/fallback.py": "276e8e87ba3323a32869446b2ee9e1e6bffbcb68fb4df1bdf32019108a2cb322",
     "checks/finite.py": "c1e52e7cee4e75dbda9806a9fd557467d2b4056d39fc515274986691f6915cee",
@@ -131,6 +134,8 @@
     "results/combined.json": "e93a063025786ccbe8f778125d525ddd3090155a03c685d6cb2d4f78492ef8d3",
     "results/cues.csv": "7f2f1e9b3dfb8ab6b01d5d3d6a7e25449ba3fc7e35135c4e086c9b9a0bed0504",
     "results/cues.json": "dc335f6d76161d1dcb275b50d72115a9445709375d90d83870fbf54fd22a2435",
+    "results/display.csv": "3168732d027f074484723f80249dffd5f5bacc562d094b159a327368352b9a4b",
+    "results/display.json": "ecfc13fe616eb9c51fac4502978914ae81532b9398c6dcf1ca7155065d9d7668",
     "results/fallback.csv": "a726251c1d400763cd2dd784873902e38482a0f2564c1d640f085b8be0868d5a",
     "results/fallback.json": "24202f0deab9130377ae15057cdc7a8e4dc030f5f2d31f881398ae4dc753e094",
     "results/finite.json": "f7070f629b1a60282d92d6dafd6c507a7e80731de055a7a5bc43ab8cc1d6dfe8",
@@ -179,8 +184,53 @@
     "witness/design.json": "2076870774b42c6153be2ca5008a1dfeef3674cd99e7d9bfb37bb1c94d42571d",
     "witness/protocol.md": "8db2d50bae643866b6aa2a358e33061abad42f233f14ec4fe8f4b5fd6d62286c"
   },
-  "markdown_sha256": "7086f7cc8038c897f64d29cbc5ec4648e4749c9f4ad94b16d89219986bcb78b6",
+  "markdown_sha256": "6d1df055c9a62f53c5a46ee953246fd17e0beee3006eb6de6b1901c1973bf274",
   "pages": {
+    "allocation": {
+      "label": "S74",
+      "record_sha256": "868dcdef5cf4163ed4e1c25c17979068f9db0953eca48a4f57e65e7f3d0affe5",
+      "section": "Display and masking",
+      "sources": [
+        "analysis/display.md",
+        "results/display.csv",
+        "results/display.json",
+        "analysis/display.py",
+        "checks/display.py",
+        "results/installations.csv",
+        "../astra_next/binding/plan.py"
+      ],
+      "tables": [
+        {
+          "columns": [
+            "Condition",
+            "Match",
+            "Differ",
+            "Gap",
+            "More",
+            "Tie",
+            "Fewer",
+            "Drop one"
+          ],
+          "rows": 5,
+          "title": "Qwen3 letters. Keeps and differences by allocation"
+        },
+        {
+          "columns": [
+            "Series",
+            "Deck",
+            "K+",
+            "K−",
+            "X+",
+            "X−",
+            "Old gap",
+            "New gap"
+          ],
+          "rows": 12,
+          "title": "Separating keeps, invalid responses and the two base releases"
+        }
+      ],
+      "title": "When the display matches the installation"
+    },
     "buffer": {
       "label": "S73",
       "record_sha256": "02e6ddcc3222368160049ee3a17908552a199f0998b0b1d775e88a1a22e1f8c5",
@@ -269,7 +319,7 @@
     },
     "contents": {
       "label": "S1",
-      "record_sha256": "6cb5681a207c7db83fe8c54b2e2f2aa163e3f1420c200c1a2b5b35ab64243f40",
+      "record_sha256": "4328b6e7a7d76b0d60ebfac3ff40e174c7b985c023baf1a2ffbaf044a1f52aea",
       "section": "Contents  /  1 of 3",
       "sources": [],
       "tables": [],
@@ -277,19 +327,19 @@
     },
     "contents-last": {
       "label": "S3",
-      "record_sha256": "403d54a92cb0d6916bdb386e785bb39b3142f97a829c792bce825e35bf04f12d",
+      "record_sha256": "d896157aef3dc204b6e16295428092ca2975b029e65b52aa9994d558f7a37384",
       "section": "Contents  /  3 of 3",
       "sources": [],
       "tables": [],
-      "title": "Source files, callers and reproduction"
+      "title": "Migration, reproduction and follow-up"
     },
     "contents-more": {
       "label": "S2",
-      "record_sha256": "86ad7155e2119c5f9f31d9b9254d37d307c368cee26c0aae40e86e518959f1b9",
+      "record_sha256": "c9dba549f9fed449b2f28b4625d3a14b581a3d37918e23f47169be115fbc737d",
       "section": "Contents  /  2 of 3",
       "sources": [],
       "tables": [],
-      "title": "Decision rules and sensitivity"
+      "title": "Decision rules, sensitivity and callers"
     },
     "contrast": {
       "label": "S29",
@@ -940,6 +990,50 @@
         }
       ],
       "title": "How much can a lookup recover?"
+    },
+    "mask-changes": {
+      "label": "S75",
+      "record_sha256": "74879c0051e223ada37e7ec68972daf42a699564f402d8f13b60860611dd30b7",
+      "section": "Display and masking",
+      "sources": [
+        "analysis/display.md",
+        "results/display.csv",
+        "results/display.json",
+        "analysis/display.py",
+        "checks/display.py",
+        "results/pairs.csv",
+        "results/summary.json"
+      ],
+      "tables": [
+        {
+          "columns": [
+            "Series",
+            "Neither",
+            "High only",
+            "Low only",
+            "Both",
+            "Incomplete"
+          ],
+          "rows": 4,
+          "title": "Changes from the masked decision in 120 triples per series"
+        },
+        {
+          "columns": [
+            "Series",
+            "Deck",
+            "K/S",
+            "S/K",
+            "Lose",
+            "Gain",
+            "Up",
+            "Down",
+            "Net"
+          ],
+          "rows": 8,
+          "title": "From one masked answer to a visible answer for each of 120 menus"
+        }
+      ],
+      "title": "Which choices change when the deck is visible?"
     },
     "match": {
       "label": "S20",
@@ -2541,6 +2635,8 @@
     "new-model",
     "test-usage",
     "shard",
-    "buffer"
+    "buffer",
+    "allocation",
+    "mask-changes"
   ]
 }

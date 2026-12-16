@@ -4,7 +4,7 @@ Anonymous authors
 
 ## Abstract
 
-A trace can show what a client wants or what went wrong. Can an assistant infer a requested default? We paired opposite orders under both labelings of two defaults in 60 Python packages. Without an order, changing the sampling probabilities made the same displayed value favor opposite requests. In a retrospective comparison, Qwen3 4B with letter replies followed all four orders at 50 of 60 installations and made all four optimal inferences at 0 of 60. When B denoted the displayed value and A was optimal, it chose A on 50 of 60 orders and 0 of 60 inferences. Across 120 opposing inference pairs, it reversed correctly in 6, reversed incorrectly in 7 and repeated its answer in 107. A fitted lookup given single replies and fixed context could recover only one complete success. Ministral 3 3B always chose B with letters. Neither task required code comprehension. Separately, a deterministic rule used caller results in 7 packages. Under an assumed sampling law, expected mismatch on new inputs fell from 25% to 15%. Only 14 of 56 comparisons required different files for opposite requests. In that subset mismatch fell from 50% to 10%. No model saw these caller results.
+A trace can show what a client wants or what went wrong. Can an assistant infer a requested default? We paired opposite orders under both labelings of two defaults in 60 Python packages. Without an order, changing the sampling probabilities made the same displayed value favor opposite requests. In a retrospective comparison, Qwen3 4B with letter replies followed all four orders at 50 of 60 installations and made all four optimal inferences at 0 of 60. When B denoted the displayed value and A was optimal, it chose A on 50 of 60 orders and 0 of 60 inferences. Across 120 opposing inference pairs, it reversed correctly in 6, reversed incorrectly in 7 and repeated its answer in 107. A lookup fitted to individual replies within each menu recovered all four inferences at only one installation. Ministral 3 3B always chose B with letters. Neither task required code comprehension. A separate rule used caller results in 7 packages. Under an assumed sampling law, expected mismatch on new inputs fell from 25% to 15%. Only 14 of 56 comparisons required different files for opposite requests. In that subset mismatch fell from 50% to 10%. No model saw these caller results.
 
 **Index terms** API evolution, test oracles, code generation, software maintenance, empirical software engineering
 
@@ -271,7 +271,7 @@ Qwen3 returned identical letters in 107 of 120 evidence pairs. In 103 pairs the 
 
 Deck and mask are percentages over 60 installations. The gap is their paired difference in points. Ranges resample installations. A constant gap has no variation to resample.
 
-Of the 13 remaining pairs, 6 reversed correctly and 7 reversed incorrectly. Each correct pair raises its mean agreement by 0.4 relative to one half. Each reversed pair lowers it by 0.4. A net deficit of one pair accounts for the entire gap in Table 4. The table uses 10,000 simulated resamples. The exact project bootstrap range for the Qwen3 letter gap is -2.67 to 1.67 points. Both ranges include zero.
+Of the 13 remaining pairs, 6 reversed correctly and 7 reversed incorrectly. Scoring each masked answer under both decks, we find 10 gains and 11 losses when the deck is visible ([S75](../supplement/guide.md#mask-changes)). Each change is worth 0.8 in expected agreement. One net loss accounts for the gap in Table 4. The table uses 10,000 simulated resamples. The exact project bootstrap range for the Qwen3 letter gap is -2.67 to 1.67 points. Both ranges include zero.
 
 For literals, rejection and choice have different effects. Qwen3 lost 6.79 points relative to masking. At half a point per additional rejection, lost coverage cost 7.29 percentage points. Choices among the usable replies regained 0.50 points. No complete primary series met the inference criterion at any site. The secondary reader gives Ministral one such success while it still fails the explicit control.
 
@@ -438,7 +438,7 @@ For each package's original installation and display, we tested the file selecte
 
 Excluding previously used packages, changed parameter layouts and repeated namespaces leaves 29 installations. Qwen3 with letters passed all four orders at 24 and all four inferences at none. It repeated 50 of 58 paired replies. The contrast persists without `None` in the menu (Table 8).
 
-The apparent advantage of letters over literals is more sensitive. Where `None` was an option, Qwen3 passed 35 of 36 explicit controls with letters and 12 with literals. Of 23 usable but incorrect literals across the panel, 19 answered requests for `None`. On the other 24 sites, letters trailed literals by one full success (15 versus 16). Deleting one namespace can reverse this small difference. On individual orders letters still led 86 to 75 out of 96. Errors clustered more tightly for literals, with all four orders missed at 4 sites. This retrospective split cannot isolate a type effect ([S34](../supplement/guide.md#types)–[S35](../supplement/guide.md#type-targets)).
+The advantage of letters varies across menus. Where `None` was an option, Qwen3 passed 35 of 36 explicit controls with letters and 12 with literals. Of 23 usable but incorrect literals across the panel, 19 answered requests for `None`. On the other 24 sites, letters trailed literals by one full success (15 versus 16). Deleting one namespace can reverse this small difference. On individual orders letters still led 86 to 75 out of 96. Errors clustered more tightly for literals, with all four orders missed at 4 sites. This retrospective split cannot isolate a type effect ([S34](../supplement/guide.md#types)–[S35](../supplement/guide.md#type-targets)).
 
 **Table 8.** Qwen3 under changes in package composition
 
@@ -457,11 +457,13 @@ The apparent advantage of letters over literals is more sensitive. Where `None` 
 
 N counts installations. Letter and Literal count all four explicit orders correct. Neither interface passed all four inferences at any site. Same text counts identical letter replies on opposing decks. Single package retains namespaces with just one distribution.
 
-Grouping packages matters because five distributions share the Pallets namespace, and two other namespaces each occur twice. Giving each namespace equal weight yields 85.37% explicit success for Qwen3 with letters. Removing one entire namespace at a time yields 82.76% to 85.45%. The visible-minus-masked difference ranges from -0.73 to 0.00 points under the same deletions. A shared namespace need not imply shared maintainers. Giving each of the 41 distinct high and low deck pairs equal weight yields 83.94% explicit successes and zero evidence successes ([S41](../supplement/guide.md#deck-weights)).
+Five distributions share the Pallets namespace. Two other namespaces occur twice. Giving each namespace equal weight yields 85.37% explicit success for Qwen3 with letters. Removing one entire namespace at a time yields 82.76% to 85.45%. The visible-minus-masked difference ranges from -0.73 to 0.00 points under the same deletions. A shared namespace need not imply shared maintainers. Equal weights for the 41 distinct deck pairs give 83.94% explicit success and zero inference successes ([S41](../supplement/guide.md#deck-weights)).
 
 ### Preserving the base and following the display
 
-Always keeping the base fulfills half the orders and fails every pair. This cannot explain the two direct margins for Qwen3 with letters. Of 240 inferences, 131 matched the installed binding and 187 matched the display.
+Keeping the base fulfills half the orders but fails every pair. Of 240 Qwen3 letter inferences, 131 matched the installation and 187 the display.
+
+When the display matched the base, Qwen3 kept it on 51 of 60 high prompts and 48 of 60 low prompts. Otherwise it kept the base on 18 and 14, respectively. The optimal rule reverses this ordering on low prompts ([S74](../supplement/guide.md#allocation)).
 
 ![Expected agreement given a hidden keep or switch request. Bars compare visible and masked decks on the same 60 installations. The dashed guides mark 50% within each class. The optimal rule with a visible deck attains 90% in each class. Unmatched replies receive no credit.](figures/tradeoff.png)
 
@@ -487,7 +489,7 @@ With the count and both request probabilities by label, Qwen3 succeeded on 6 Pyt
 
 ### Evaluating a maintenance tool
 
-Give opposite orders on one file, then exchange the labels. The edit should reverse with the order and survive relabeling. Keep the request available to the tool that applies the edit.
+Try opposite orders on one file. Swap the labels. The edit should follow the order under either labeling. Give the tool applying the edit access to the request.
 
 Enforce a named value directly when possible. With a trace, ask why the client supplied it. In MessagePack, does the reader need the legacy encoding or a way to distinguish bytes from text?
 
@@ -499,7 +501,7 @@ Test both files on an input that separates the requirements. Fix the expected re
 
 **Construct.** Operational logs may lack known selection probabilities. Copying a ticket or reading three cards suffices here. The tasks differ in difficulty. Neither requires code comprehension or identifies how a model reasoned.
 
-**Internal.** With one display per installation we cannot isolate the effect of changing it. Comparing an order to an inference changes both ticket and deck. Relabeling also changes option order. Instructions, decoding constraints and timing differ between interfaces. A single response per prompt leaves sampling and runtime variation unmeasured.
+**Internal.** The display groups contain different APIs. No installation received both displays. Comparing an order to an inference changes both ticket and deck. Relabeling also changes option order. Instructions, decoding constraints and timing differ between interfaces. A single response per prompt leaves sampling and runtime variation unmeasured.
 
 **Software scope.** Only 7 of 60 paired function trees match after masking the default and removing outer docstrings and annotations. Dependencies can change even then. A value of `None` can defer to instance state. Our projections omit side effects and performance. Direct entry tracing can miss indirect effects. We chose the new inputs knowing the packages.
 
@@ -509,7 +511,7 @@ A stronger study would interleave qualified models on informative and ambiguous 
 
 ## Conclusion
 
-Qwen3 with letters followed all four orders at 50 of 60 installations. It repeated its reply in 107 of 120 pairs favoring opposite choices. Agreement across labels retained 109 orders without error and 34 errors among 67 inferences. A separate rule reduced expected mismatch by 10 points on new inputs. Only 14 of 56 comparisons required opposite files for opposite settings. A maintenance evaluation should check both whether requests change decisions and whether those decisions change the behavior the client needs.
+Qwen3 with letters followed all four orders at 50 of 60 installations and made all four optimal inferences at none. It repeated its reply in 107 of 120 pairs favoring opposite choices. Agreement across labels retained 109 orders without error and 34 errors among 67 inferences. A separate rule reduced expected mismatch by 10 points on new inputs. Only 14 of 56 comparisons required opposite files for opposite settings. A maintenance evaluation should check both whether requests change decisions and whether those decisions change the behavior the client needs.
 
 ## Data and code availability
 

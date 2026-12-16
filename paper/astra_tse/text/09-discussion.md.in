@@ -2,7 +2,7 @@
 
 ### Evaluating a maintenance tool
 
-Give opposite orders on one file, then exchange the labels. The edit should reverse with the order and survive relabeling. Keep the request available to the tool that applies the edit.
+Try opposite orders on one file. Swap the labels. The edit should follow the order under either labeling. Give the tool applying the edit access to the request.
 
 Enforce a named value directly when possible. With a trace, ask why the client supplied it. In MessagePack, does the reader need the legacy encoding or a way to distinguish bytes from text?
 
@@ -14,7 +14,7 @@ Test both files on an input that separates the requirements. Fix the expected re
 
 **Construct.** Operational logs may lack known selection probabilities. Copying a ticket or reading three cards suffices here. The tasks differ in difficulty. Neither requires code comprehension or identifies how a model reasoned.
 
-**Internal.** With one display per installation we cannot isolate the effect of changing it. Comparing an order to an inference changes both ticket and deck. Relabeling also changes option order. Instructions, decoding constraints and timing differ between interfaces. A single response per prompt leaves sampling and runtime variation unmeasured.
+**Internal.** The display groups contain different APIs. No installation received both displays. Comparing an order to an inference changes both ticket and deck. Relabeling also changes option order. Instructions, decoding constraints and timing differ between interfaces. A single response per prompt leaves sampling and runtime variation unmeasured.
 
 **Software scope.** Only {{tree}} of {{n}} paired function trees match after masking the default and removing outer docstrings and annotations. Dependencies can change even then. A value of `None` can defer to instance state. Our projections omit side effects and performance. Direct entry tracing can miss indirect effects. We chose the new inputs knowing the packages.
 
@@ -24,4 +24,4 @@ A stronger study would interleave qualified models on informative and ambiguous 
 
 ## Conclusion
 
-Qwen3 with letters followed all four orders at {{q_pass}} of {{n}} installations. It repeated its reply in {{h_equal}} of {{pairs}} pairs favoring opposite choices. Agreement across labels retained {{letter_order_kept}} orders without error and {{letter_deck_wrong}} errors among {{letter_deck_kept}} inferences. A separate rule reduced expected mismatch by {{new_gain}} points on new inputs. Only {{new_quarter}} of {{new_tests}} comparisons required opposite files for opposite settings. A maintenance evaluation should check both whether requests change decisions and whether those decisions change the behavior the client needs.
+Qwen3 with letters followed all four orders at {{q_pass}} of {{n}} installations and made all four optimal inferences at none. It repeated its reply in {{h_equal}} of {{pairs}} pairs favoring opposite choices. Agreement across labels retained {{letter_order_kept}} orders without error and {{letter_deck_wrong}} errors among {{letter_deck_kept}} inferences. A separate rule reduced expected mismatch by {{new_gain}} points on new inputs. Only {{new_quarter}} of {{new_tests}} comparisons required opposite files for opposite settings. A maintenance evaluation should check both whether requests change decisions and whether those decisions change the behavior the client needs.

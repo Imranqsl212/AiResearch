@@ -89,7 +89,7 @@ def tables(write):
     produce.run(write)
     cli("test_usage.summarize",write)
     cli("test_usage.shard",write)
-    for task in ("agreement","stakes","formatting","fallback","menus","combined","selection","behavior_value","projection","cues","reliability"):
+    for task in ("agreement","stakes","formatting","fallback","menus","combined","selection","behavior_value","projection","cues","reliability","display"):
         cli("analysis."+task,write)
     cli("witness.link",write)
 
@@ -102,7 +102,7 @@ def estimates(write):
 
 
 def independent(write):
-    from .checks import agreement, behavior, combined, cues, fresh, holdout, projection, reliability, selection, stakes
+    from .checks import agreement, behavior, combined, cues, display, fresh, holdout, projection, reliability, selection, stakes
     cli("checks.reconcile",write)
     print("Independent check of",agreement.run(),"agreement decisions.")
     print("Checked",stakes.run(),"configurations with different error costs.")
@@ -110,6 +110,7 @@ def independent(write):
         cli("checks."+task)
     combined.verify()
     cues.verify()
+    display.verify()
     selection.verify()
     holdout.verify()
     reliability.verify()
@@ -126,6 +127,7 @@ def article(write):
     cli("checks.provenance",write)
     supplement.verify(supplement.contents(),write)
     cli("demo.build",write)
+    cli("demo.decisions",write)
     saved = ROOT/"artwork"/"values.json"
     raw = (json.dumps(data(),indent=2,sort_keys=True,ensure_ascii=False)+"\n").encode()
     if write:

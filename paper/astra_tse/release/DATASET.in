@@ -42,7 +42,8 @@ paper/astra_tse/results/                   Summary files and individual decision
 paper/astra_tse/replay/                    Separate interpreter checks
 paper/astra_tse/holdout/                   File decisions and further calls
 paper/astra_tse/test_usage/                Static evidence from package tests
-paper/astra_tse/demo/                      Local decision exercise
+paper/astra_tse/witness/                   MessagePack test and file comparison
+paper/astra_tse/demo/                      Offline exercise and response reader
 paper/astra_tse/distribution/              Archive identifiers and instructions
 paper/astra_next/ and paper/astra/         Bounded historical evidence
 
@@ -72,8 +73,10 @@ RUN
 
    python3.11 -B -S -m paper.astra_tse.verify
 
-3. For optional inspection open paper/astra_tse/demo/index.html locally or
-   consult the supplement. See paper/astra_tse/distribution/SOURCES.md for
+3. To inspect an individual prompt, open paper/astra_tse/demo/decisions.html
+   in a browser with JavaScript enabled. Use paper/astra_tse/demo/index.html
+   to explore the costs of keeping, switching and asking a client. Both files
+   work locally. See paper/astra_tse/distribution/SOURCES.md for
    retrieval of the separate source distributions. Do not run model replies.
 
 OUTPUT

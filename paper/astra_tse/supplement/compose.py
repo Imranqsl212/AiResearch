@@ -6,26 +6,26 @@ from itertools import groupby
 import json
 import re
 
-from . import buffer, callers, comparison, decision, followup, outcomes, reproduction, sensitivity, setup, transfer, usage
+from . import buffer, callers, comparison, decision, display, followup, outcomes, reproduction, sensitivity, setup, transfer, usage
 from .model import HERE, Page, data_digest, index_by_key, markdown, require, text_file
 
 
 def contents():
     sections = [setup.pages(), outcomes.pages(), comparison.pages()+[followup.two(),followup.pooled()],
                 decision.pages(),sensitivity.pages()+[followup.strings()],
-                callers.pages()+[followup.selection()],transfer.pages(),reproduction.pages(),usage.pages()+[buffer.page()]]
+                callers.pages()+[followup.selection()],transfer.pages(),reproduction.pages(),usage.pages()+[buffer.page()],
+                display.pages()]
     numbered = [page for group in sections for page in group]
     first = Page("contents","Contents  /  1 of 3",text_file("metadata.json")["title"],
-                 "Start here for the sampling frame, prompts and decisions. The next two "
-                 "contents pages link to the analysis and to the executable evidence.",[])
-    second = Page("contents-more","Contents  /  2 of 3","Decision rules and sensitivity",
-                  "These pages track how a result changes with the information supplied "
-                  "to a downstream tool and the unit used to count a success.",[])
-    third = Page("contents-last","Contents  /  3 of 3","Source files, callers and reproduction",
-                 "Find the offline commands and the follow-up on tests shipped with libraries.",[])
+                 "This index spans three pages. Start here for the design and paired decisions.",[])
+    second = Page("contents-more","Contents  /  2 of 3","Decision rules, sensitivity and callers",
+                  "Follow the decision through changes in information, scoring and the "
+                  "inputs on which each file is tested.",[])
+    third = Page("contents-last","Contents  /  3 of 3","Migration, reproduction and follow-up",
+                 "Find the offline checks, library tests and comparisons with the masked prompt.",[])
     first.link("Continue",[(second.key,second.title),(third.key,third.title)])
     for n,(section,pages) in enumerate(groupby(numbered,lambda p: p.section)):
-        target = first if n < 2 else second if n < 5 else third
+        target = first if n < 3 else second if n < 6 else third
         target.link(section,[(page.key,page.title) for page in pages])
     first.note("File paths in footers start at paper/astra_tse. A path beginning with two "
                "dots starts in the parent paper directory. Each Contents link returns to "

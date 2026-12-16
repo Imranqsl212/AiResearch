@@ -28,6 +28,39 @@ def details():
     return meta, authors, md[3]
 
 
+def audit_numbers(abstract, letter, decision, journal, note, claims):
+    """Read whole counts at the named endpoints. A zero can also be the suffix of 50."""
+    def check(text, pattern, *keys):
+        hits = re.findall(pattern, " ".join(text.split()))
+        expected = tuple(str(claims[name][field]) for name, field in keys)
+        require(hits == [expected], "check numeric statement for "+str(keys))
+    def both(a,b):
+        return ((a,"value"),(a,"denominator"),(b,"value"),(b,"denominator"))
+    count = r"(?<![\w.])(\d+)(?!\w|\.\d)"
+    tally = count+" of "+count
+    fraction = count+"/"+count
+    for text in (abstract, letter):
+        check(text,r"followed all four (?:explicit )?orders at "+tally+
+              " installations and made all four optimal inferences at "+tally,*both("q_pass","h_pass"))
+    check(abstract,"it chose A on "+tally+" orders and "+tally+" inferences",*both("ba_order","ba_evidence"))
+    check(abstract,"Across "+count+" opposing inference pairs, it reversed correctly in "+count+
+          ", reversed incorrectly in "+count+" and repeated its answer in "+count,
+          ("h_equal","denominator"),("h_both","value"),("h_wrong","value"),("h_equal","value"))
+    check(letter,"repeated its answer in "+tally+" opposing pairs",
+          ("h_equal","value"),("h_equal","denominator"))
+    for text in (abstract,letter):
+        check(text,tally+r" (?:comparisons|combinations of input and migration direction)",
+              ("new_quarter","value"),("new_quarter","denominator"))
+    check(decision,"At "+fraction+" sites all four orders succeed, versus "+fraction+
+          " for inference",*both("q_pass","h_pass"))
+    check(decision,"a gain in "+count+" comparisons against the mask and a loss in "+count,
+          ("mask_gain","value"),("mask_loss","value"))
+    check(note,"all four explicit orders at "+fraction+
+          " installations and all four optimal inferences at "+fraction,*both("q_pass","h_pass"))
+    words = re.findall(count+"-word abstract",journal)
+    require(words == [str(len(abstract.split()))],"journal checklist abstract count")
+
+
 def cff(meta, authors):
     quote = json.dumps
     lines = ["cff-version: 1.2.0",
@@ -79,6 +112,11 @@ def main():
     args = parser.parse_args()
     meta, authors, abstract = details()
     archive, note = describe("study.zip")
+    author = ROOT/"author"
+    audit_numbers(abstract, (author/"COVER-LETTER.md").read_text(encoding="utf-8"),
+                  (author/"DECISION.md").read_text(encoding="utf-8"),
+                  (author/"JOURNALS.md").read_text(encoding="utf-8"), note.decode("utf-8"),
+                  json.loads((TEXT/"claims.json").read_bytes()))
     draft = dict(status="Local metadata proposal. No deposit or DOI. Confirm reuse terms before upload.",
                  resourceType="Research software and accompanying study records",
                  title=meta["title"], creators=authors, language="en", subjects=meta["keywords"],

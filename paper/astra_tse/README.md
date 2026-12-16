@@ -15,6 +15,8 @@ python3.11 -I -B -S paper/astra_tse/output/headline.zip
 python3.11 -I -B -S paper/astra_tse/output/headline.zip --site R027 --prompts
 ~~~
 
+[Inspect all 2,400 prompts and replies from the complete series](demo/decisions.html). Filter by outcome, exchange the labels and trace any count to a trial. This browser file uses the primary scoring rules.
+
 [Try the offline exercise](demo/index.html) to decide whether to keep, switch or ask. Open the downloaded HTML in a browser. The [exercise guide](demo/README.md) explains which settings have actual observations.
 
 [Seven slides](talk/default-decisions.pptx) · [One-page guide for developers](talk/developer.pdf) · [Speaker notes, sources and checks](talk/README.md)
@@ -50,7 +52,7 @@ do
 done
 ~~~
 
-Append `--only` followed by any of `records tables estimates independent article tests` to narrow the check. The full pass validates six stages, including 100 regression tests. The [separate recount](review/RECOUNT.md) documents which calculations were written independently and which inputs and assumptions they share. Within-file consistency cannot establish provenance, infer missing responses or substitute for a new replication.
+Append `--only` followed by any of `records tables estimates independent article tests` to narrow the check. The full pass validates six stages, including 107 regression tests. The [separate recount](review/RECOUNT.md) documents which calculations were written independently and which inputs and assumptions they share. Within-file consistency cannot establish provenance, infer missing responses or substitute for a new replication.
 
 ### Full checkout commands
 
@@ -77,6 +79,7 @@ make -f paper/astra_tse/Makefile full
 | What was selected after collection? | [Decision history](analysis/decisions.md), [study boundaries](analysis/selection.md) and [earlier release collection](../astra_next/binding/README.md#collection-boundary) |
 | Which observations support a number? | [Claim register](text/claims.json), [table and figure index](text/index.json), [supplement](supplement/guide.md) and [machine-readable supplement index](supplement/index.json) |
 | Can downstream software recover the right choice from an answer? | [Single reply](analysis/decoder.md), [joint replies](analysis/two_replies.md) and [relabeling controls](analysis/agreement.md) |
+| Do the choices track the displayed value or the deck? | [Assignment and interpretation](analysis/display.md), [within-site choices](results/display.csv) and [all four complete series](results/display.json) |
 | Do the files actually differ for a caller? | [Caller design](analysis/caller_design.md), [fresh-interpreter replay](replay/README.md), [distributed tests](test_usage/README.md) and [MessagePack buffer comparison](witness/README.md) |
 | When is an observation valuable? | [Locally fixed plan](holdout/README.md), [file losses](results/holdout.csv), [best achievable comparisons](analysis/behavior_value.md) and [sensitivity to client mix and reporting](analysis/reliability.md) |
 | How does this relate to previous work? | [Novelty comparison](reference/COMPARISON.md), [literature checks](reference/READINGS.md), [model identity](reference/MODELS.md) and [bibliography](text/article.bib) |

@@ -1078,6 +1078,28 @@
     "unit": "evidence pairs",
     "value": 7
   },
+  "high_differ": {
+    "denominator": 60,
+    "display": "18",
+    "operation": "identity",
+    "sections": [
+      "Alternative explanations"
+    ],
+    "source": "display.json#pickrelease_t.conditions.high.different.K",
+    "unit": "decisions per display group",
+    "value": 18
+  },
+  "high_match": {
+    "denominator": 60,
+    "display": "51",
+    "operation": "identity",
+    "sections": [
+      "Alternative explanations"
+    ],
+    "source": "display.json#pickrelease_t.conditions.high.aligned.K",
+    "unit": "decisions per display group",
+    "value": 51
+  },
   "incomplete": {
     "denominator": 24,
     "display": "10",
@@ -1391,6 +1413,50 @@
     "unit": "installations",
     "value": 8
   },
+  "low_differ": {
+    "denominator": 60,
+    "display": "14",
+    "operation": "identity",
+    "sections": [
+      "Alternative explanations"
+    ],
+    "source": "display.json#pickrelease_t.conditions.low.different.K",
+    "unit": "decisions per display group",
+    "value": 14
+  },
+  "low_match": {
+    "denominator": 60,
+    "display": "48",
+    "operation": "identity",
+    "sections": [
+      "Alternative explanations"
+    ],
+    "source": "display.json#pickrelease_t.conditions.low.aligned.K",
+    "unit": "decisions per display group",
+    "value": 48
+  },
+  "mask_gain": {
+    "denominator": 240,
+    "display": "10",
+    "operation": "identity",
+    "sections": [
+      "RQ2. Inferring the request"
+    ],
+    "source": "display.json#pickrelease_t.mask.better",
+    "unit": "visible decisions compared with the masked reply",
+    "value": 10
+  },
+  "mask_loss": {
+    "denominator": 240,
+    "display": "11",
+    "operation": "identity",
+    "sections": [
+      "RQ2. Inferring the request"
+    ],
+    "source": "display.json#pickrelease_t.mask.worse",
+    "unit": "visible decisions compared with the masked reply",
+    "value": 11
+  },
   "matched_order_only": {
     "denominator": 240,
     "display": "110",
@@ -1461,6 +1527,8 @@
       "RQ1. Following explicit orders",
       "RQ1. Following explicit orders",
       "RQ2. Inferring the request",
+      "Alternative explanations",
+      "Alternative explanations",
       "Alternative explanations",
       "Implications and limits",
       "Conclusion"

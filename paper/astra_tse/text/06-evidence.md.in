@@ -30,7 +30,7 @@ Qwen3 returned identical letters in {{h_equal}} of {{pairs}} evidence pairs. In 
 
 @table agreement
 
-Of the {{h_disagree}} remaining pairs, {{h_both}} reversed correctly and {{h_wrong}} reversed incorrectly. Each correct pair raises its mean agreement by 0.4 relative to one half. Each reversed pair lowers it by 0.4. A net deficit of one pair accounts for the entire gap in [[tab:agreement]]. The table uses {{draws}} simulated resamples. The exact project bootstrap range for the Qwen3 letter gap is {{ex_lo}} to {{ex_hi}} points. Both ranges include zero.
+Of the {{h_disagree}} remaining pairs, {{h_both}} reversed correctly and {{h_wrong}} reversed incorrectly. Scoring each masked answer under both decks, we find {{mask_gain}} gains and {{mask_loss}} losses when the deck is visible ([[sup:mask-changes]]). Each change is worth 0.8 in expected agreement. One net loss accounts for the gap in [[tab:agreement]]. The table uses {{draws}} simulated resamples. The exact project bootstrap range for the Qwen3 letter gap is {{ex_lo}} to {{ex_hi}} points. Both ranges include zero.
 
 For literals, rejection and choice have different effects. Qwen3 lost {{strict_loss}} points relative to masking. At half a point per additional rejection, lost coverage cost {{coverage_loss}} percentage points. Choices among the usable replies regained {{alignment_gain}} points. No complete primary series met the inference criterion at any site. The secondary reader gives Ministral one such success while it still fails the explicit control.
 

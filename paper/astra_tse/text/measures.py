@@ -28,6 +28,7 @@ RELIABILITY = "reliability.json"
 USAGE = "test_usage.json"
 BUFFER = "buffer.json"
 BUFFER_LINK = "buffer_choices.csv"
+DISPLAY = "display.json"
 Q = "pickrelease_t"
 M = "pickrelease_m"
 LIT = "release_t"
@@ -65,7 +66,7 @@ class Ledger:
     def __init__(self):
         self.sources = {name: load(name) for name in (S, I, R, MATRIX, FINITE, SCREEN, STAKES,
                                                        FORMATTING, FALLBACK, MENUS, FRESH, JOINT, SELECTION, HOLDOUT, PROJECTION, CUES, RELIABILITY, USAGE,
-                                                       BUFFER, BUFFER_LINK,
+                                                       BUFFER, BUFFER_LINK, DISPLAY,
                                                        "installations.csv", "callers.csv")}
         self.items = {}
 
@@ -219,6 +220,11 @@ def evidence(book):
     bind(e, "prompt decisions", dict(h_hits="hits", h_preserves="preserves", h_follows="follows"),
          2*count)
     bind(e, "prompts per deck condition", dict(h_high="first", h_low="second"), count)
+    bind(Q+".mask", "visible decisions compared with the masked reply",
+         dict(mask_gain="better", mask_loss="worse"), 2*count, filename=DISPLAY)
+    for condition in ("high", "low"):
+        bind(Q+".conditions."+condition, "decisions per display group",
+             {condition+"_match":"aligned.K", condition+"_differ":"different.K"}, n, filename=DISPLAY)
     bind(e, "evidence pairs", dict(h_both="both", h_wrong="opposite", h_equal="exact",
                                    h_mask="same_text_mask"), count)
     add("h_disagree", count-book.get(S, e+".exact"), "evidence pairs", S+"#"+e, count,

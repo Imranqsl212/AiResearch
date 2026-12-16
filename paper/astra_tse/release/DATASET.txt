@@ -13,9 +13,9 @@ experiment uses a deterministic rule. No model was tested on its new inputs.
 SIZE AND IDENTITY
 
 File  study.zip
-Size  8.521 MB for delivery (8521020 bytes)
-Expanded size  8.462 MB in 385 files including SHA256SUMS
-SHA-256  9fa2c849ec6c763d6a78209d42db14b3023766c38f7e0a8c4c34566bfc72cdbe
+Size  9.033 MB for delivery (9032876 bytes)
+Expanded size  8.972 MB in 399 files including SHA256SUMS
+SHA-256  ebdc4c73c4c4eac8afff60a36bd5a98caad2c0b79262ffb125bd58a867391452
 
 The archive stores its members without further compression. Some underlying
 ledgers use gzip. Sizes use decimal megabytes. Two PDFs inside the ZIP are
@@ -42,7 +42,8 @@ paper/astra_tse/results/                   Summary files and individual decision
 paper/astra_tse/replay/                    Separate interpreter checks
 paper/astra_tse/holdout/                   File decisions and further calls
 paper/astra_tse/test_usage/                Static evidence from package tests
-paper/astra_tse/demo/                      Local decision exercise
+paper/astra_tse/witness/                   MessagePack test and file comparison
+paper/astra_tse/demo/                      Offline exercise and response reader
 paper/astra_tse/distribution/              Archive identifiers and instructions
 paper/astra_next/ and paper/astra/         Bounded historical evidence
 
@@ -72,8 +73,10 @@ RUN
 
    python3.11 -B -S -m paper.astra_tse.verify
 
-3. For optional inspection open paper/astra_tse/demo/index.html locally or
-   consult the supplement. See paper/astra_tse/distribution/SOURCES.md for
+3. To inspect an individual prompt, open paper/astra_tse/demo/decisions.html
+   in a browser with JavaScript enabled. Use paper/astra_tse/demo/index.html
+   to explore the costs of keeping, switching and asking a client. Both files
+   work locally. See paper/astra_tse/distribution/SOURCES.md for
    retrieval of the separate source distributions. Do not run model replies.
 
 OUTPUT

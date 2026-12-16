@@ -31,6 +31,8 @@ tests:
 demo:
 	$(OFF).demo.build
 	$(NODE) $(J)/demo/check.cjs
+	$(OFF).demo.decisions
+	$(NODE) $(J)/demo/test-decisions.cjs
 
 pilot:
 	$(OFF).future.prepare

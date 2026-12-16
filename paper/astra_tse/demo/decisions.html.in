@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en" data-type="software">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="page-type" content="software">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-@@SCRIPTHASH@@'; style-src 'sha256-@@STYLEHASH@@'; base-uri 'none'; form-action 'none'">
+<title>Which choices reversed? · Default decisions</title>
+<style>@@STYLES@@</style>
+</head>
+<body>
+<a class="skip" href="#trial">Skip to the record</a>
+<header><div class="bound mast"><b><i aria-hidden="true"></i>Default decisions</b><nav><a href="#panels">Results</a><a href="#example">Package</a><a href="#notes">Method</a></nav></div></header>
+<main class="bound">
+  <section aria-labelledby="question" id="panels">
+    <p class="over">Paired tests &nbsp; / &nbsp; Saved responses</p>
+    <h1 id="question">Which choices reversed?</h1>
+    <p class="lead">Change a request, then swap the labels. See when a model chooses the right default in both directions under both labelings.</p>
+    <noscript>This offline file uses JavaScript to display its records.</noscript>
+    <div class="row filters">
+      <label>Model and reply format<select id="profile"></select></label>
+      <label>Package filter<select id="filter">
+        <option value="all">All 60 packages</option>
+        <option value="control">All four orders succeeded</option>
+        <option value="failed">At least one order failed</option>
+        <option value="reversal">At least one inference pair succeeded</option>
+        <option value="fixed">Choices repeat in both inference pairs</option>
+        <option value="mask">A usable choice differs from the masked one</option>
+        <option value="reject">At least one reply was unusable</option>
+        <option value="matches">The display matches the installation</option>
+        <option value="other">The display differs from the installation</option>
+      </select></label>
+      <button id="reset" type="button">Reset</button>
+    </div>
+    <div id="scope" role="status" aria-atomic="true"></div>
+    <div id="counts" hidden>
+      <div class="summary">
+        <table id="totals">
+          <caption>Correct at each level</caption>
+          <thead><tr><th scope="col">Unit</th><th scope="col">Order</th><th scope="col">Inference</th></tr></thead>
+          <tbody></tbody>
+        </table>
+        <div class="outcomes">
+          <h2>Opposing inferences</h2>
+          <div class="meter" id="bar" aria-hidden="true"></div>
+          <ul id="patterns"></ul>
+        </div>
+      </div>
+      <p id="cell"></p>
+    </div>
+  </section>
+  <section id="example" hidden aria-labelledby="package-title">
+    <h2 id="package-title">Inspect a package</h2>
+    <div class="row pick">
+      <label>Installation<select id="site"></select></label>
+      <div class="steps"><button id="back" type="button">Previous</button><button id="forward" type="button">Next</button></div>
+    </div>
+    <div id="site-info" aria-live="polite" aria-atomic="true"></div>
+    <fieldset><legend>Which value has label A?</legend><div class="toggle">
+      <label><input type="radio" name="first" value="old" checked>Earlier release</label>
+      <label><input type="radio" name="first" value="new">Later release</label>
+    </div></fieldset>
+    <p id="assign"></p>
+    <p class="hint">Choose a condition to read its prompt and response.</p>
+    <table id="menu">
+      <caption class="visually-hidden">Five responses for the selected installation and labeling</caption>
+      <thead><tr><th scope="col">Condition</th><th scope="col">Best</th><th scope="col">Choice</th><th scope="col">Result</th></tr></thead>
+      <tbody></tbody>
+    </table>
+    <article id="trial" aria-labelledby="trial-name" tabindex="-1">
+      <h3 id="trial-name"></h3>
+      <div id="detail" aria-live="polite" aria-atomic="true"></div>
+      <details id="full"><summary>Original prompt and trial identifier</summary>
+        <p id="identity"></p>
+        <p>Response as a JSON string</p><pre id="quoted"></pre>
+        <p>Prompt</p>
+        <pre id="prompt"></pre>
+      </details>
+    </article>
+  </section>
+  <section aria-labelledby="notes" class="explain">
+    <h2 id="notes">Reading the results</h2>
+    <div>
+      <p>Each package has one installed value and one displayed value. Keep selects the installed value. Switch selects the other. The two labels exchange places without changing either value.</p>
+      <p>An order states the requested letter. With a question mark, the display comes from a runner. H uses the requested value and F the other. With equally likely requests, nine H cards favor the display. One H favors the alternative. A hidden deck gives a tie.</p>
+      <p>A pair requires two correct choices on opposite requests under one labeling. An installation requires both pairs. An unusable reply fails its prompt. A repeated answer in the chart means the same usable choice twice. Neither order nor inference totals count the masked prompts.</p>
+      <p>Filters select whole packages. All counts describe the selected records, including responses used in the filter. Model comparisons should use the same packages. The four complete series share 60 packages. The 270 replies in the interrupted series are outside this view.</p>
+      <p>The displayed binding is supplied in every prompt. These trials do not measure what the model would do with an observed caller result. No model is running in this file.</p>
+    </div>
+  </section>
+</main>
+<footer><div class="bound mast"><span>Offline reader &nbsp; / &nbsp; Primary scoring</span><a href="#panels">Back to results ↑</a></div></footer>
+<script type="application/json" id="archive">@@RECORDS@@</script>
+<script>@@LOGIC@@</script>
+</body>
+</html>

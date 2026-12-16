@@ -18,7 +18,24 @@ The fixed four-input rates come from the [migration follow-up](../holdout/README
 
 The table at the bottom summarizes the earlier [model pairs](../results/pairs.csv) only. The recorded models saw a displayed binding and a description of its selection. That experiment did not supply a reference output, charge the cost of an error, or allow questions. The display and installed value in those prompts do not change when the exercise moves to another direction. Rows include both label assignments and every invalid response.
 
-## Rebuild and check
+## Inspect the original decisions
+
+Open [decisions.html](decisions.html) to inspect any of the 2,400 saved replies in the four complete series. This file is separate from the exercise. It reads no files or websites. The browser applies filters and updates denominators without making any model requests.
+
+1. Start with Qwen3 letters. Each of 60 packages contributes four orders, four inferences and two masked replies. Compare individual prompts, pairs within a labeling and success across both labelings. The highlighted sentence compares the single order with the single inference where B denotes the displayed value and A is optimal.
+2. Select the packages with all four orders correct. All their inference pairs still count, including failures. Switch to the filter for at least one successful inference pair to locate exceptions. Reset before comparing models. A filter selected on outcomes can select different packages for each model.
+3. In the package view, compare the two visible decks with the mask. Exchange A and B and check the selected value as well as the raw answer. Open the prompt to recover the exact trial identifier and saved response as a JSON string. Find the matching series and position in its files. For Qwen3 letters see the [roster](../../astra_next/binding/runs/pickrelease_t/plan.jsonl.gz) and [events](../../astra_next/binding/runs/pickrelease_t/events.jsonl.gz).
+4. Try Ministral literal replies. An unusable reply earns no credit. A pair with either reply unusable goes into its own category even if both raw strings happen to be equal. The page follows the primary parser throughout. The interrupted series appears separately in the [research results](../results/summary.json).
+
+[The builder](decisions.py) reads stored rosters and events using the second reader, checks identifiers, responses and choices against [pairs](../results/pairs.csv) and [menus](../results/display.csv), then verifies that every original prompt can be reconstructed from the shared lines. A JavaScript check independently aggregates those choices and compares them with the study tables. To check the reader from a checkout or extracted archive, run the first two commands below. The last command needs Playwright and Chromium.
+
+~~~sh
+python3.11 -B -S -m paper.astra_tse.demo.decisions
+node paper/astra_tse/demo/test-decisions.cjs
+node paper/astra_tse/demo/test-reader.cjs
+~~~
+
+## Rebuild and check the exercise
 
 Run from the checkout or the root of the extracted study. The first command is included in the standard-library verification. Add `--write` only when rebuilding in a checkout.
 

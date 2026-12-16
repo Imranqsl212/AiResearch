@@ -106,10 +106,31 @@ class EditorialRecord(unittest.TestCase):
             value = claims[name]["value"]
             n = claims[name]["denominator"]
             self.assertIn(f"{value}/{n}", decision)
-            if value:
-                self.assertIn(f"{value} of {n}", letter)
-        self.assertIn("50 of 60", metadata.details()[-1])
-        self.assertIn("0 of 60", metadata.details()[-1])
+            self.assertRegex(letter, rf"(?<!\d){value} of {n}(?!\d)")
+        self.assertRegex(metadata.details()[-1], r"(?<!\d)50 of 60(?!\d)")
+        self.assertRegex(metadata.details()[-1], r"(?<!\d)0 of 60(?!\d)")
+
+    def test_reported_endpoints_are_not_substrings_or_other_claims(self):
+        def authored(filename):
+            return read(ROOT/"author"/filename)
+        values = dict(abstract=metadata.details()[-1],letter=authored("COVER-LETTER.md"),
+                      decision=authored("DECISION.md"),journal=authored("JOURNALS.md"),
+                      note=read(HERE/"DATASET.txt"),claims=json.loads(read(TEXT/"claims.json")))
+        metadata.audit_numbers(**values)
+        for field,old,new in [
+                ("abstract","inferences at 0 of 60","inferences at 50 of 60"),
+                ("abstract","50 of 60 orders","50 of 600 orders"),
+                ("abstract","correctly in 6,","correctly in 16,"),
+                ("letter","inferences at 0 of 60","inferences at 1 of 60"),
+                ("letter","107 of 120","107 of 119"),("letter","14 of 56","14 of 55"),
+                ("journal","199-word abstract","198-word abstract"),
+                ("decision","versus 0/60","versus 50/60"),("decision","a loss in 11","a loss in 10"),
+                ("note","inferences at 0/60","inferences at 20/60")]:
+            with self.subTest(field=field,text=new):
+                self.assertIn(old,values[field])
+                changed = values[field].replace(old,new)
+                with self.assertRaisesRegex(ValueError, "numeric statement|checklist"):
+                    metadata.audit_numbers(**{**values,field:changed})
 
     def test_author_files_and_pilot_excluded(self):
         for blind in (False, True):
