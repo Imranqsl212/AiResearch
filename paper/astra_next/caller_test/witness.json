@@ -1,0 +1,434 @@
+{
+  "scope": "Synthetic complete, uniformly weighted conflict cubes. No observed responses.",
+  "bits": "z = producer index, c = 0 for Iris, h = 0 for Iris good and Opal bad, l = label swap. Physical target z XOR c XOR h. Letter target z XOR c XOR h XOR l.",
+  "cube_order_low_bit_first": [
+    [
+      "c",
+      "h"
+    ],
+    [
+      "z",
+      "c",
+      "h"
+    ],
+    [
+      "z",
+      "c",
+      "h",
+      "l"
+    ]
+  ],
+  "conventions": "Each omitted factor is fixed within a cube. A fixed target flip negates the witness. Output bit 0 means positive. Bit v of a labeling mask is the output at vertex v. Coefficient index S denotes the product over bits j of S of (-1)^v_j. Index 0 is the intercept.",
+  "deterministic": "Each fixed layout may use its own degree-bounded polynomial and threshold, with a common tie decision across its vertices. The degree restriction is on the specified bits.",
+  "stochastic": "If the probability of output 0 is a common monotone function of that score on a cube, its expected accuracy obeys the same bound. Integrate the deterministic upper level sets over a uniform cutoff. No independence is needed. Strictly interior probabilities give a strict inequality since some cutoffs yield constant decisions. Independent draws may exceed the bound in a realized table.",
+  "dimensions": [
+    {
+      "dimension": 2,
+      "vertices": 4,
+      "labelings_checked": 16,
+      "target_mask": 6,
+      "degree_d_minus_one": {
+        "impossible_masks": [
+          6,
+          9
+        ],
+        "feasible": 14,
+        "feasible_by_number_correct": [
+          0,
+          4,
+          6,
+          4,
+          0
+        ]
+      },
+      "sharp_bounds": [
+        {
+          "degree": 0,
+          "faces": 4,
+          "minimum_errors": 2,
+          "maximum_correct": 2,
+          "coefficients": [
+            1,
+            0,
+            0,
+            0
+          ],
+          "scores": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "error_vertices": [
+            1,
+            2
+          ]
+        },
+        {
+          "degree": 1,
+          "faces": 1,
+          "minimum_errors": 1,
+          "maximum_correct": 3,
+          "coefficients": [
+            -1,
+            -1,
+            -1,
+            0
+          ],
+          "scores": [
+            -3,
+            -1,
+            -1,
+            1
+          ],
+          "error_vertices": [
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "dimension": 3,
+      "vertices": 8,
+      "labelings_checked": 256,
+      "target_mask": 150,
+      "degree_d_minus_one": {
+        "impossible_masks": [
+          105,
+          150
+        ],
+        "feasible": 254,
+        "feasible_by_number_correct": [
+          0,
+          8,
+          28,
+          56,
+          70,
+          56,
+          28,
+          8,
+          0
+        ]
+      },
+      "sharp_bounds": [
+        {
+          "degree": 0,
+          "faces": 12,
+          "minimum_errors": 4,
+          "maximum_correct": 4,
+          "coefficients": [
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "scores": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "error_vertices": [
+            1,
+            2,
+            4,
+            7
+          ]
+        },
+        {
+          "degree": 1,
+          "faces": 6,
+          "minimum_errors": 2,
+          "maximum_correct": 6,
+          "coefficients": [
+            0,
+            -1,
+            -1,
+            0,
+            -1,
+            0,
+            0,
+            0
+          ],
+          "scores": [
+            -3,
+            -1,
+            -1,
+            1,
+            -1,
+            1,
+            1,
+            3
+          ],
+          "error_vertices": [
+            0,
+            7
+          ]
+        },
+        {
+          "degree": 2,
+          "faces": 1,
+          "minimum_errors": 1,
+          "maximum_correct": 7,
+          "coefficients": [
+            -1,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1,
+            0
+          ],
+          "scores": [
+            -7,
+            -1,
+            -1,
+            1,
+            -1,
+            1,
+            1,
+            -1
+          ],
+          "error_vertices": [
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "dimension": 4,
+      "vertices": 16,
+      "labelings_checked": 65536,
+      "target_mask": 27030,
+      "degree_d_minus_one": {
+        "impossible_masks": [
+          27030,
+          38505
+        ],
+        "feasible": 65534,
+        "feasible_by_number_correct": [
+          0,
+          16,
+          120,
+          560,
+          1820,
+          4368,
+          8008,
+          11440,
+          12870,
+          11440,
+          8008,
+          4368,
+          1820,
+          560,
+          120,
+          16,
+          0
+        ]
+      },
+      "sharp_bounds": [
+        {
+          "degree": 0,
+          "faces": 32,
+          "minimum_errors": 8,
+          "maximum_correct": 8,
+          "coefficients": [
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "scores": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "error_vertices": [
+            1,
+            2,
+            4,
+            7,
+            8,
+            11,
+            13,
+            14
+          ]
+        },
+        {
+          "degree": 1,
+          "faces": 24,
+          "minimum_errors": 5,
+          "maximum_correct": 11,
+          "coefficients": [
+            1,
+            -1,
+            -1,
+            0,
+            -1,
+            0,
+            0,
+            0,
+            -1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "scores": [
+            -3,
+            -1,
+            -1,
+            1,
+            -1,
+            1,
+            1,
+            3,
+            -1,
+            1,
+            1,
+            3,
+            1,
+            3,
+            3,
+            5
+          ],
+          "error_vertices": [
+            0,
+            7,
+            11,
+            13,
+            14
+          ]
+        },
+        {
+          "degree": 2,
+          "faces": 8,
+          "minimum_errors": 2,
+          "maximum_correct": 14,
+          "coefficients": [
+            -1,
+            0,
+            0,
+            -1,
+            0,
+            -1,
+            -1,
+            0,
+            0,
+            -1,
+            -1,
+            0,
+            -1,
+            0,
+            0,
+            0
+          ],
+          "scores": [
+            -7,
+            -1,
+            -1,
+            1,
+            -1,
+            1,
+            1,
+            -1,
+            -1,
+            1,
+            1,
+            -1,
+            1,
+            -1,
+            -1,
+            -7
+          ],
+          "error_vertices": [
+            0,
+            15
+          ]
+        },
+        {
+          "degree": 3,
+          "faces": 1,
+          "minimum_errors": 1,
+          "maximum_correct": 15,
+          "coefficients": [
+            -1,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1,
+            0
+          ],
+          "scores": [
+            -15,
+            -1,
+            -1,
+            1,
+            -1,
+            1,
+            1,
+            -1,
+            -1,
+            1,
+            1,
+            -1,
+            1,
+            -1,
+            -1,
+            1
+          ],
+          "error_vertices": [
+            0
+          ]
+        }
+      ]
+    }
+  ]
+}

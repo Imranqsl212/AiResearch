@@ -123,6 +123,10 @@ def plans(verbose=False):
     child('option_census/census.py',script=True,verbose=verbose)
     child('upstream/verify.py','--check',script=True,verbose=verbose)
     child('paired_design',verbose=verbose)
+    child('caller_test',verbose=verbose)
+    child('caller_test.reconcile',verbose=verbose)
+    witness = child('caller_test/witness.py',script=True,verbose=verbose)
+    check(witness.encode()==(ROOT/'caller_test/witness.json').read_bytes(),"threshold witnesses")
     child('balanced_history.pairing','--design',verbose=verbose)
     child('exchange_check',verbose=verbose)
     child('js_evidence/audit.py',script=True,verbose=verbose)
@@ -321,6 +325,8 @@ def results(verbose=False):
                        ('js_handoff.score',()),('js_bound_check',('--sealed',)),('js_import.study',()),
                        ('crossed.score',())]:
         child(name,*flags,verbose=verbose)
+    child('caller_test','--sealed',verbose=verbose)
+    child('caller_test.reconcile','--sealed',verbose=verbose)
     child('ninth_check/verify.py','--sealed',script=True,verbose=verbose)
     child('js_import_audit/verify.py',script=True,verbose=verbose)
     child('joint_pairs/verify.py',script=True,verbose=verbose)
