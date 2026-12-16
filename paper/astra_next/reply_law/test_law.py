@@ -122,10 +122,11 @@ class Repeat(TestCase):
             verify([2,1],F(5,2),[1,F(1,2)])
 
     def test_paper(self):
-        from ..article.test_diagnostics import editions, numeric, words
+        from ..article.test_diagnostics import editions, numeric
         w = PRODUCT["profiles"]["t"]["context_witness"]
         x = 1-F(w["alternative"])
         count = len(w["contexts"])
+        self.assertEqual(count, 8)
         mass = x**count
         self.assertEqual(mass, F(w["mass"]))
         self.assertGreater(mass, F(1,10))
@@ -133,7 +134,7 @@ class Repeat(TestCase):
             text = (ROOT/"article"/f).read_text()
             numeric(text, "These bounds describe saved texts.",
                     [x.numerator, x.denominator, "0.10"],
-                    ["stochastic service", words(count)+" favorable quartets independently",
+                    ["stochastic service", "eight favorable quartets independently",
                      "tie the tool in expectation", "probability above 0.10"])
 
         # The shorter paper puts the expected score and full reply count in the supplement.
