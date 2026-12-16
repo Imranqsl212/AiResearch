@@ -122,6 +122,7 @@ def plans(verbose=False):
     child('mech_audit/audit.py',script=True,verbose=verbose)
     child('option_census/census.py',script=True,verbose=verbose)
     child('upstream/verify.py','--check',script=True,verbose=verbose)
+    child('paired_design',verbose=verbose)
     child('balanced_history.pairing','--design',verbose=verbose)
     child('exchange_check',verbose=verbose)
     child('js_evidence/audit.py',script=True,verbose=verbose)
@@ -249,6 +250,7 @@ def panel(verbose=False):
     child('recount_panel/recount.py','--sealed','--compare','paper/astra_next/recount_panel/results.json',
           script=True,verbose=verbose)
     child('shortcuts.study','panel',verbose=verbose)
+    child('rule_check','panel',verbose=verbose)
     child('transpositions.study',verbose=verbose)
     child('transposition_audit/verify.py','--sealed',script=True,verbose=verbose)
     child('integrity.agreement',verbose=verbose)
@@ -309,7 +311,7 @@ def results(verbose=False):
                        ('forecast_value.study',('--sealed',)),('forecast_value.paired',()),
                        ('priors.replay',()),
                        ('balanced_history.study',()),('shortcuts.study',('cycle',)),
-                       ('balanced_history.pairing',()),('exchange_check',('--sealed',)),
+                       ('balanced_history.pairing',()),('exchange_check',('--sealed',)),('rule_check',('cycle',)),
                        ('js_transfer.grade',()),('js_transfer.score',()),('js_compat.score',()),
                        ('crossed.score',())]:
         child(name,*flags,verbose=verbose)
