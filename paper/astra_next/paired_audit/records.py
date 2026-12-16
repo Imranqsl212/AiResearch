@@ -34,7 +34,8 @@ def wording_prefix(profile):
     path = ROOT / 'wording' / 'rosters' / wave
     header, plan = frozen(path)
     seal = read('wording/final.json')['wording']['profiles'][wave]
-    data = (path / 'events.jsonl').read_bytes()
+    # The tracked prefix is present in clean checkouts and both review archives.
+    data = (ROOT / 'wording' / (wave + '.jsonl')).read_bytes()
     check(seal['status'] == 'prefix' and seal['unresolved'] == 0, 'unclosed wording run')
     check(seal['freeze_sha256'] == obj_hash(header) and seal['events_sha256'] == digest(data),
           'wording seal drift')
