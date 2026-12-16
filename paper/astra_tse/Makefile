@@ -12,7 +12,7 @@ P = paper.astra_tse
 OFF = $(PYTHON) -B -S -m $(P)
 DOC = $(RENDER) -B -m $(P)
 
-.PHONY: verify quick central tests project-checks demo full pilot history history-c5 cache-check \
+.PHONY: verify quick central tests project-checks demo talk full pilot history history-c5 cache-check \
         tables sources figures pdf check-pdf compare-pdf packets check-packets metadata \
         check-metadata check-links rebuild all
 
@@ -36,6 +36,10 @@ pilot:
 	$(OFF).future.prepare
 	$(OFF).future.package
 	$(PYTHON) -I -B -S $(J)/future/caller-pilot.zip verify
+
+talk:
+	$(OFF).talk.evidence
+	$(OFF).talk.audit
 
 project-checks:
 	$(PYTHON) -B -S -m unittest $(P).release.test_editorial
@@ -75,6 +79,7 @@ check-pdf:
 	$(DOC).text.pdf
 	$(DOC).supplement.pdf
 	$(DOC).distribution.media
+	$(DOC).talk.developer
 
 compare-pdf:
 	$(DOC).artwork.draw
@@ -104,7 +109,7 @@ check-metadata:
 check-links:
 	$(OFF).release.links
 
-full: verify project-checks check-packets check-metadata pilot demo check-links
+full: verify project-checks check-packets check-metadata pilot demo talk check-links
 
 # Rebuild only in a working checkout. Every writer is followed by a check.
 rebuild: tables sources figures pdf packets metadata full check-pdf

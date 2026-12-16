@@ -17,6 +17,8 @@ python3.11 -I -B -S paper/astra_tse/output/headline.zip --site R027 --prompts
 
 [Try the offline exercise](demo/index.html) to decide whether to keep, switch or ask. Open the downloaded HTML in a browser. The [exercise guide](demo/README.md) explains which settings have actual observations.
 
+[Seven slides](talk/default-decisions.pptx) · [One-page guide for developers](talk/developer.pdf) · [Speaker notes, sources and checks](talk/README.md)
+
 ## What the scores count
 
 Each installation has one release, one argument, two candidate defaults and a fixed displayed binding. Swapping the labels should preserve the chosen file. Reversing the request should change it. Under inference the scored choice maximizes agreement with a hidden request under the stipulated sampling rule. An optimal choice can still disagree with that particular request.

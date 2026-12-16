@@ -1,0 +1,118 @@
+{
+  "buffer": {
+    "bytes_by_setting": {
+      "bytes": [
+        "92 01 a1 32",
+        "92 01 c4 01 32"
+      ],
+      "integer": [
+        "92 01 02",
+        "92 01 02"
+      ],
+      "text": [
+        "92 01 a1 32",
+        "92 01 a1 32"
+      ]
+    },
+    "fixed": 2,
+    "operations": 72,
+    "shared": 4
+  },
+  "letters": {
+    "denominators": [
+      240,
+      120,
+      60
+    ],
+    "direct": {
+      "ba": 50,
+      "both_wrong": 0,
+      "correct": [
+        229,
+        109,
+        50
+      ],
+      "same": 11
+    },
+    "evidence": {
+      "ba": 0,
+      "both_wrong": 7,
+      "correct": [
+        119,
+        6,
+        0
+      ],
+      "same": 107
+    },
+    "example": [
+      [
+        "high",
+        "A",
+        "B"
+      ],
+      [
+        "low",
+        "B",
+        "B"
+      ]
+    ],
+    "versions": [
+      "0.6.2",
+      "1.1.2"
+    ]
+  },
+  "migration": {
+    "actions": [
+      "fixed",
+      "signal",
+      "wrong_law"
+    ],
+    "all": {
+      "n": 2240,
+      "rates": [
+        "1/4",
+        "3/20",
+        "7/20"
+      ],
+      "rows": 56,
+      "totals": [
+        560,
+        336,
+        784
+      ]
+    },
+    "opposite": {
+      "n": 560,
+      "rates": [
+        "1/2",
+        "1/10",
+        "9/10"
+      ],
+      "rows": 14,
+      "totals": [
+        280,
+        56,
+        504
+      ]
+    },
+    "projects": [
+      "falcon",
+      "msgpack",
+      "simplejson"
+    ],
+    "remaining": {
+      "n": 1680,
+      "rates": [
+        "1/6",
+        "1/6",
+        "1/6"
+      ],
+      "rows": 42,
+      "totals": [
+        280,
+        280,
+        280
+      ]
+    }
+  }
+}
