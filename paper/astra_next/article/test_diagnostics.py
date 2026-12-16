@@ -25,6 +25,17 @@ class Prose(unittest.TestCase):
             with self.subTest(article=name, paragraph=args[0]):
                 numeric((ROOT/"article"/name).read_text(encoding="utf-8"), *args)
 
+    def test_options(self):
+        data = read("optin/results.json")
+        x,p = data["inputs"],data["policies"]
+        self.assertEqual(len(data["cases"]),8)
+        self.assertEqual(p["optin"]["joint_projects"],8)
+        self.assertEqual(p["optin"]["outer_errors"],2)
+        self.assertEqual(p["optin"]["forward_errors"],0)
+        self.compare("**Who needs the new default?",[x["calls"],x["distinguishing"],
+                     f'{2*x["calls"]:,}',x["selected_tests"],p["global"]["test_losses"],x["called_tests"]],
+                     ["eight option projects","migrating client","two constructed callbacks"])
+
     def test_histogram(self):
         summaries = read("balanced_history/results.json")
         paired = read("balanced_history/pairing.json")

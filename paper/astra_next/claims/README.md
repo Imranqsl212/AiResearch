@@ -1618,3 +1618,31 @@ Prior user messages only. The prepared requests each carry one message. No carry
 - [astra_next/carryover/results.json](../../astra_next/carryover/results.json) at `/waves/js_transfer_g`
 
 `python3 -B -S -m paper.astra_next.carryover.verify`
+
+## known_client
+
+Serving both labels required different results for 150 of 561 inputs. A keyword on the new side served all 1,122 requests and preserved every selected test.
+
+**Two clients per input across eight known Python options** · 1,122 requests · construction · checked against local records
+
+Post hoc. The adapter knows the option name, settings and client. Outer-only forwarding failed on two extra callbacks.
+
+- [astra_next/optin/results.json](../../astra_next/optin/results.json) at `/inputs`
+- [astra_next/optin/results.json](../../astra_next/optin/results.json) at `/policies`
+- [astra_next/optin/results.json](../../astra_next/optin/results.json) at `/cases`
+
+`python3 -B -S -m paper.astra_next.optin.study`
+
+## other_callers
+
+A global change failed 15 of 45 calling tests. Explicit compatibility for the old client still failed 15.
+
+**562 selected tests, including those without exposure** · 45 tests reaching the function · construction · checked against local records
+
+These project tests called the library directly. Only the two named clients used the adapter. This new workload neither changes pilot grades nor estimates the cost of updating callers.
+
+- [astra_next/optin/results.json](../../astra_next/optin/results.json) at `/inputs`
+- [astra_next/optin/results.json](../../astra_next/optin/results.json) at `/policies`
+- [astra_next/optin/results.json](../../astra_next/optin/results.json) at `/cases`
+
+`python3 -B -S -m paper.astra_next.optin.study`

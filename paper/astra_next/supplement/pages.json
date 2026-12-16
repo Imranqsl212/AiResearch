@@ -37,28 +37,28 @@
           [
             "screen",
             43,
-            73,
+            74,
             "Software changes",
             "Code, interfaces and execution checks"
           ],
           [
             "query-design",
-            74,
-            86,
+            75,
+            87,
             "Clarification",
             "Question costs and delivered changes"
           ],
           [
             "authority",
-            87,
-            103,
+            88,
+            104,
             "Additional diagnostics",
             "Roles, forecasts and JavaScript adapters"
           ],
           [
             "independent-owners",
-            104,
-            108,
+            105,
+            109,
             "Reproduction",
             "Power, replay and testing a new model"
           ]
@@ -7372,6 +7372,183 @@
     "page": 66
   },
   {
+    "id": "optin",
+    "group": "engineering",
+    "label": "Software changes",
+    "title": "Which client needs the new default?",
+    "lead": "Passing the option at the boundary served both callers. Unidentified users still got the installed default.",
+    "blocks": [
+      {
+        "kind": "paragraph",
+        "text": "A legacy and a migrating client both ask Jinja to parse the string 20. One needs 20 and the other 32. A single global default fails one of them. Knowing the label, we can pass base 16 just for the migrating client. This post hoc control uses eight libraries with known option names, values and client labels."
+      },
+      {
+        "kind": "table",
+        "title": "Two requests per input. Reached counts selected project tests that called the function.",
+        "data": [
+          [
+            "Project",
+            "Inputs",
+            "Omitted",
+            "Conflict",
+            "Tests",
+            "Reached",
+            "Lost"
+          ],
+          [
+            "inflection",
+            "69",
+            "33",
+            "26",
+            "455",
+            "6",
+            "5"
+          ],
+          [
+            "more-itertools",
+            "73",
+            "37",
+            "16",
+            "1",
+            "1",
+            "0"
+          ],
+          [
+            "Python-Markdown",
+            "70",
+            "33",
+            "15",
+            "2",
+            "2",
+            "1"
+          ],
+          [
+            "Jinja",
+            "69",
+            "31",
+            "17",
+            "9",
+            "9",
+            "4"
+          ],
+          [
+            "TextBlob",
+            "71",
+            "33",
+            "20",
+            "3",
+            "3",
+            "1"
+          ],
+          [
+            "colour",
+            "70",
+            "33",
+            "16",
+            "5",
+            "4",
+            "2"
+          ],
+          [
+            "python-slugify",
+            "70",
+            "31",
+            "18",
+            "82",
+            "15",
+            "0"
+          ],
+          [
+            "boltons",
+            "69",
+            "32",
+            "22",
+            "5",
+            "5",
+            "2"
+          ],
+          [
+            "Overall",
+            "561",
+            "263",
+            "150",
+            "562",
+            "45",
+            "15"
+          ]
+        ],
+        "left": 1,
+        "groups": [
+          8
+        ],
+        "compact": false
+      },
+      {
+        "kind": "paragraph",
+        "text": "Lost counts incumbent tests broken by the revised default. Conflict counts inputs demanding opposite results. Of 561 inputs, 263 omit the option. We preserve all explicit arguments. Any function of input and project alone must miss at least one request per conflict. Both fixed installations attain that minimum."
+      },
+      {
+        "kind": "table",
+        "title": "Errors by client and test. A project must pass every check to count in the last column.",
+        "data": [
+          [
+            "Policy",
+            "Legacy / 561",
+            "New / 561",
+            "Lost / 562",
+            "Pass / 8"
+          ],
+          [
+            "Keep",
+            "0",
+            "150",
+            "0",
+            "0"
+          ],
+          [
+            "Global",
+            "150",
+            "0",
+            "15",
+            "0"
+          ],
+          [
+            "Opt-in",
+            "0",
+            "0",
+            "0",
+            "8"
+          ],
+          [
+            "Compatibility",
+            "0",
+            "0",
+            "15",
+            "2"
+          ]
+        ],
+        "left": 1,
+        "groups": [],
+        "compact": false
+      },
+      {
+        "kind": "paragraph",
+        "text": "Keep and Global use the released and revised defaults. Opt-in keeps the release and explicitly routes the migrating client. Compatibility reverses these roles. Unlabelled project tests use the installed library in every policy. Reversing the order of tests, clients and fixtures left the results unchanged."
+      },
+      {
+        "kind": "takeaway",
+        "text": "A boundary option can be lost on re-entry. In two constructed callbacks it took forwarding the client label into the nested call to reproduce both requested behaviors. These stress tests are separate from the 561 inputs."
+      }
+    ],
+    "sources": [
+      "optin/DESIGN.md",
+      "optin/results.json",
+      "optin/witnesses.md",
+      "optin_audit/verify.py"
+    ],
+    "page": 67
+  },
+  {
     "id": "reply-limit",
     "group": "engineering",
     "label": "Software changes",
@@ -7528,7 +7705,7 @@
       "article/handoff.py",
       "mechanical/README.md"
     ],
-    "page": 67
+    "page": 68
   },
   {
     "id": "reply-costs",
@@ -7665,7 +7842,7 @@
       "mailbox_control/prices.json",
       "mailbox_control/test_prices.py"
     ],
-    "page": 68
+    "page": 69
   },
   {
     "id": "hidden-order",
@@ -7783,7 +7960,7 @@
       "transfer/results.json",
       "mechanical/controls.json"
     ],
-    "page": 69
+    "page": 70
   },
   {
     "id": "file-exceptions",
@@ -7907,7 +8084,7 @@
       "file_audit/verify.py",
       "file_audit/recover.py"
     ],
-    "page": 70
+    "page": 71
   },
   {
     "id": "reply-law",
@@ -8021,7 +8198,7 @@
       "reply_law/law.py",
       "reply_law/test_law.py"
     ],
-    "page": 71
+    "page": 72
   },
   {
     "id": "reply-sizes",
@@ -8163,7 +8340,7 @@
       "response_count/result.json",
       "mailbox_control/results.json"
     ],
-    "page": 72
+    "page": 73
   },
   {
     "id": "client-bit",
@@ -8307,7 +8484,7 @@
       "client_bit/test_loss.py",
       "mailbox_control/prices.json"
     ],
-    "page": 73
+    "page": 74
   },
   {
     "id": "query-design",
@@ -8422,7 +8599,7 @@
       "clarify/delivery.py",
       "clarify/clients.json"
     ],
-    "page": 74
+    "page": 75
   },
   {
     "id": "query-choices",
@@ -8674,7 +8851,7 @@
       "clarify/results.json.gz",
       "ticket_audit/results.json"
     ],
-    "page": 75
+    "page": 76
   },
   {
     "id": "query-paths",
@@ -8940,7 +9117,7 @@
       "ticket_audit/mass.py",
       "ticket_audit/results.json"
     ],
-    "page": 76
+    "page": 77
   },
   {
     "id": "query-delivery",
@@ -9057,7 +9234,7 @@
       "version_space/clarify.json",
       "runs/clarify_t/events.jsonl.gz"
     ],
-    "page": 77
+    "page": 78
   },
   {
     "id": "query-policies",
@@ -9213,7 +9390,7 @@
       "ticket_audit/results.json",
       "ticket_audit/mass.py"
     ],
-    "page": 78
+    "page": 79
   },
   {
     "id": "query-control",
@@ -9351,7 +9528,7 @@
       "query_recount/verify.py",
       "query_recount/README.md"
     ],
-    "page": 79
+    "page": 80
   },
   {
     "id": "query-values",
@@ -9430,7 +9607,7 @@
       "coherence_audit/verify.py",
       "coherence_audit/panel.py"
     ],
-    "page": 80
+    "page": 81
   },
   {
     "id": "query-consistency",
@@ -9596,7 +9773,7 @@
       "menu_order/trigger.json",
       "menu_order/PROTOCOL.md"
     ],
-    "page": 81
+    "page": 82
   },
   {
     "id": "order-matching",
@@ -9674,7 +9851,7 @@
       "shadow_audit/results.json",
       "related/asking.md"
     ],
-    "page": 82
+    "page": 83
   },
   {
     "id": "question-value",
@@ -9845,7 +10022,7 @@
       "shadow_audit/README.md",
       "ticket_audit/results.json"
     ],
-    "page": 83
+    "page": 84
   },
   {
     "id": "question-savings",
@@ -9998,7 +10175,7 @@
       "fee_audit/README.md",
       "shadow_audit/results.json"
     ],
-    "page": 84
+    "page": 85
   },
   {
     "id": "question-threshold",
@@ -10117,7 +10294,7 @@
       "fee_value/threshold.json",
       "fee_value/check_subsets.py"
     ],
-    "page": 85
+    "page": 86
   },
   {
     "id": "question-reuse",
@@ -10307,7 +10484,7 @@
       "card_law/report.py",
       "card_law/readout.json"
     ],
-    "page": 86
+    "page": 87
   },
   {
     "id": "authority",
@@ -10458,7 +10635,7 @@
       "role_paths/README.md",
       "role_audit/verify.py"
     ],
-    "page": 87
+    "page": 88
   },
   {
     "id": "tiles",
@@ -10602,7 +10779,7 @@
       "role_paths/results.json",
       "role_audit/verify.py"
     ],
-    "page": 88
+    "page": 89
   },
   {
     "id": "forecast",
@@ -10726,7 +10903,7 @@
       "dual_audit/verify.py",
       "forecast_value/ORIENTATION.md"
     ],
-    "page": 89
+    "page": 90
   },
   {
     "id": "forecast-bins",
@@ -10883,7 +11060,7 @@
       "clarify/clients.json",
       "forecast_value/orientation.json"
     ],
-    "page": 90
+    "page": 91
   },
   {
     "id": "orientation",
@@ -11026,7 +11203,7 @@
       "dual_audit/verify.py",
       "dual_tally/PROTOCOL.md"
     ],
-    "page": 91
+    "page": 92
   },
   {
     "id": "forecast-cost",
@@ -11206,7 +11383,7 @@
       "price_audit/README.md",
       "price_audit/audit.py"
     ],
-    "page": 92
+    "page": 93
   },
   {
     "id": "prior-factors",
@@ -11310,7 +11487,7 @@
       "decision/README.md",
       "pivot_audit/README.md"
     ],
-    "page": 93
+    "page": 94
   },
   {
     "id": "prior-pairs",
@@ -11546,7 +11723,7 @@
       "recount_aux/priors.py",
       "consistency_aux/results.json"
     ],
-    "page": 94
+    "page": 95
   },
   {
     "id": "prior-loss",
@@ -11757,7 +11934,7 @@
       "pivot_audit/README.md",
       "pivots/PROTOCOL.md"
     ],
-    "page": 95
+    "page": 96
   },
   {
     "id": "hidden-byte",
@@ -11890,7 +12067,7 @@
       "parameter_check/check.py",
       "related/handoff.md"
     ],
-    "page": 96
+    "page": 97
   },
   {
     "id": "js_primary",
@@ -12091,7 +12268,7 @@
       "js_transfer/results_g.json",
       "js_transfer/score.py"
     ],
-    "page": 97
+    "page": 98
   },
   {
     "id": "js_deltas",
@@ -12312,7 +12489,7 @@
       "js_transfer/results_t.json",
       "js_transfer/results_g.json"
     ],
-    "page": 98
+    "page": 99
   },
   {
     "id": "js_limits",
@@ -12511,7 +12688,7 @@
       "js_handoff/score.py",
       "js_bound_check/README.md"
     ],
-    "page": 99
+    "page": 100
   },
   {
     "id": "js_reversals",
@@ -12677,7 +12854,7 @@
       "joint_pairs/counts.json",
       "joint_pairs/verify.py"
     ],
-    "page": 100
+    "page": 101
   },
   {
     "id": "js_shortcut",
@@ -12814,7 +12991,7 @@
       "js_handoff/dispatch.py",
       "js_handoff/results.json"
     ],
-    "page": 101
+    "page": 102
   },
   {
     "id": "js_ninth",
@@ -13008,7 +13185,7 @@
       "js_evidence/README.md",
       "ninth_check/verify.py"
     ],
-    "page": 102
+    "page": 103
   },
   {
     "id": "js_import",
@@ -13150,7 +13327,7 @@
       "js_import/results.json",
       "js_import/study.py"
     ],
-    "page": 103
+    "page": 104
   },
   {
     "id": "independent-owners",
@@ -13259,7 +13436,7 @@
       "power_limits/controls.py",
       "power_limits/bounds.json"
     ],
-    "page": 104
+    "page": 105
   },
   {
     "id": "uniform-power",
@@ -13337,7 +13514,7 @@
       "worst_check/README.md",
       "worst_check/certificate.json"
     ],
-    "page": 105
+    "page": 106
   },
   {
     "id": "table-replay",
@@ -13441,7 +13618,7 @@
       "claims/README.md",
       "replay.py"
     ],
-    "page": 106
+    "page": 107
   },
   {
     "id": "verification-cost",
@@ -13520,7 +13697,7 @@
       "lab_js/verify.py",
       "lab_js/bounds.py"
     ],
-    "page": 107
+    "page": 108
   },
   {
     "id": "clean-calls",
@@ -13665,6 +13842,6 @@
       "lab_js/README.md",
       "record.py"
     ],
-    "page": 108
+    "page": 109
   }
 ]

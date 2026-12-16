@@ -44,3 +44,24 @@ def portable(r):
           "edit requests",RUN+"carryover.verify",paths,
           "Prior user messages only. The prepared requests each carry one message. No carryover in actual decisions is inferred.",
           kind="construction")
+    opt = "optin/results.json#/"
+    inputs,policy = [r.get(opt+item) for item in ("inputs","policies")]
+    n,x = inputs["calls"],inputs["distinguishing"]
+    check([n,x,inputs["called_tests"],inputs["selected_tests"]]==[561,150,45,562] and
+          [policy[k]["joint_projects"] for k in ("keep","global","optin","compat")]==[0,0,8,2] and
+          policy["optin"]["outer_errors"]==2 and policy["optin"]["forward_errors"]==0,
+          "two-client workload")
+    r.add("known_client",f"Serving both labels required different results for {x} of {n} inputs. "
+          f"A keyword on the new side served all {2*n:,} requests and preserved every selected test.",
+          "Two clients per input across eight known Python options",2*n,"requests",RUN+"optin.study",
+          [opt+"inputs",opt+"policies",opt+"cases"],
+          "Post hoc. The adapter knows the option name, settings and client. Outer-only forwarding failed on two extra callbacks.",
+          kind="construction")
+    g = policy["global"]
+    r.add("other_callers",f'A global change failed {g["test_losses"]} of {inputs["called_tests"]} '
+          f'calling tests. Explicit compatibility for the old client still failed {policy["compat"]["test_losses"]}.',
+          f'{inputs["selected_tests"]} selected tests, including those without exposure',inputs["called_tests"],
+          "tests reaching the function",RUN+"optin.study",[opt+"inputs",opt+"policies",opt+"cases"],
+          "These project tests called the library directly. Only the two named clients used the adapter. "
+          "This new workload neither changes pilot grades nor estimates the cost of updating callers.",
+          kind="construction")

@@ -1481,6 +1481,35 @@
     "status": "checked against local records",
     "unit": "paired situations per uncertain view"
   },
+  "known_client": {
+    "claim": "Serving both labels required different results for 150 of 561 inputs. A keyword on the new side served all 1,122 requests and preserved every selected test.",
+    "command": "python3 -B -S -m paper.astra_next.optin.study",
+    "denominator": 1122,
+    "display": [],
+    "evidence": [
+      {
+        "key": "/inputs",
+        "output": "paper/astra_next/optin/results.json",
+        "sha256": "2da511877486466381301ddbffc2e9a6d86330f038a288edc57b0f36a926b012"
+      },
+      {
+        "key": "/policies",
+        "output": "paper/astra_next/optin/results.json",
+        "sha256": "da2ebcb1e76e244e5425a581d5e97c8e0ce4c25bf099ff21d52e3259c0debee6"
+      },
+      {
+        "key": "/cases",
+        "output": "paper/astra_next/optin/results.json",
+        "sha256": "210009035a551addf6bfd33d14d15f62473803a85d40cf763e17fe66cd01716d"
+      }
+    ],
+    "id": "known_client",
+    "kind": "construction",
+    "sample": "Two clients per input across eight known Python options",
+    "scope": "Post hoc. The adapter knows the option name, settings and client. Outer-only forwarding failed on two extra callbacks.",
+    "status": "checked against local records",
+    "unit": "requests"
+  },
   "later_repeats": {
     "claim": "Disagreements on preselected copies numbered Coder 0, Granite 0, Qwen3 0.",
     "command": "python3 -B -S -m paper.astra_next.balanced_history.study",
@@ -1791,6 +1820,35 @@
     "scope": "Post hoc construction. Same chance of revealing either order. These are expected counts on a fixed distribution with ideal delivery.",
     "status": "checked against local records",
     "unit": "orders"
+  },
+  "other_callers": {
+    "claim": "A global change failed 15 of 45 calling tests. Explicit compatibility for the old client still failed 15.",
+    "command": "python3 -B -S -m paper.astra_next.optin.study",
+    "denominator": 45,
+    "display": [],
+    "evidence": [
+      {
+        "key": "/inputs",
+        "output": "paper/astra_next/optin/results.json",
+        "sha256": "2da511877486466381301ddbffc2e9a6d86330f038a288edc57b0f36a926b012"
+      },
+      {
+        "key": "/policies",
+        "output": "paper/astra_next/optin/results.json",
+        "sha256": "da2ebcb1e76e244e5425a581d5e97c8e0ce4c25bf099ff21d52e3259c0debee6"
+      },
+      {
+        "key": "/cases",
+        "output": "paper/astra_next/optin/results.json",
+        "sha256": "210009035a551addf6bfd33d14d15f62473803a85d40cf763e17fe66cd01716d"
+      }
+    ],
+    "id": "other_callers",
+    "kind": "construction",
+    "sample": "562 selected tests, including those without exposure",
+    "scope": "These project tests called the library directly. Only the two named clients used the adapter. This new workload neither changes pilot grades nor estimates the cost of updating callers.",
+    "status": "checked against local records",
+    "unit": "tests reaching the function"
   },
   "outside_pair": {
     "claim": "At an honor rate of 0.4, adding a third released behavior can reduce the request probability for 2.5.3 from 0.6 to 0.3 on exactly the same display.",
