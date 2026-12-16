@@ -18,6 +18,7 @@ STAKES = "stakes.json"
 FORMATTING = "formatting.json"
 FALLBACK = "fallback.json"
 MENUS = "menus.json"
+FRESH = "fresh.json"
 Q = "pickrelease_t"
 M = "pickrelease_m"
 LIT = "release_t"
@@ -44,7 +45,7 @@ def load(name):
 class Ledger:
     def __init__(self):
         self.sources = {name: load(name) for name in (S, I, R, MATRIX, FINITE, SCREEN, STAKES,
-                                                       FORMATTING, FALLBACK, MENUS, "installations.csv", "callers.csv")}
+                                                       FORMATTING, FALLBACK, MENUS, FRESH, "installations.csv", "callers.csv")}
         self.items = {}
 
     def get(self, filename, path):
@@ -273,6 +274,10 @@ def execution(book):
     bind("callers.coverage", "calls", dict(calls="calls"))
     coverage = book.sources[S]["callers"]["coverage"]
     require(coverage["calls"] % len(paired) == 0, "calls per input")
+    bind("", "fresh processes", dict(fresh_n="completed"), filename=FRESH)
+    bind("", "fresh processes", dict(fresh_equal="exact"), book.get(FRESH,"completed"), filename=FRESH)
+    require(coverage["calls"] == book.get(FRESH,"planned") == book.get(FRESH,"completed"),
+            "replication denominator")
     add("cells", coverage["calls"]//len(paired), "calls per input", S+"#callers.coverage.calls",
         rule="divide by distinct input count")
     bind("callers.coverage", "calls", dict(traced="traced"), coverage["calls"])

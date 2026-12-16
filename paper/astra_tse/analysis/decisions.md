@@ -2,7 +2,7 @@
 
 ## Source and status
 
-The preceding manuscript, the release experiment and its receipts are preserved at commit [7f2add77](https://github.com/Imranqsl212/AiResearch/tree/7f2add772386d7574539f4e7be00d926339ef4be/paper/astra_next). This is a retrospective journal analysis of the same observations. No new release prompts, external judgments or newly executed programs enter it. The timestamp of this note does not make these analyses prospective.
+The preceding manuscript, the release experiment and its receipts are preserved at commit [7f2add77](https://github.com/Imranqsl212/AiResearch/tree/7f2add772386d7574539f4e7be00d926339ef4be/paper/astra_next). This edition reanalyzes those observations. The original journal analysis used no new program executions. A later check, documented below, repeats the same caller inputs. Neither part adds model responses or external judgments. The timestamp of this note does not make the decisions below prospective.
 
 The [literal protocol](../../astra_next/binding/protocol.md) set the project endpoint, explicit control, weighted hidden decisions and partial-run policy. The [letter protocol](../../astra_next/binding/switch.md) and [secondary decoder](../../astra_next/binding/recovery.md) followed synthetic development and preceded release responses. Those files are local commitments. There was no public registration. The [closure record](../../astra_next/binding/closure.json) documents an operational stop. The first report restricted paired descriptions to the four complete series. Its original sensitivity implementation would have required all six. We retain that deviation. A complete-case inference over the planned model set would be unjustified.
 
@@ -21,3 +21,9 @@ The following checks are explanatory. They neither change the planned endpoint n
 5. Check every numerator against the protocol and at least one independent reconstruction. Document any differences, ambiguities or follow-up choices. Keep machine-readable project and caller records, including negative findings.
 
 The named author record and the human evaluation are separate matters. No author endorsement, independent human plausibility score or user acceptance is inferred from an automated check.
+
+## Subsequent check of process reuse
+
+The original harness shared one interpreter across six calls on a file. Module state, initialization and caches could carry information across those calls. We knew the earlier observations when we raised this concern. We fixed a [separate protocol](../replay/protocol.md) at local revision `0064e2ed` and pinned the [addresses and implementation](../replay/design.json) at `6a469bf1` before issuing the first new call. Neither timestamp constitutes external registration.
+
+The replication compares one fresh interpreter per call with the archived results, including errors before function entry. All input choices, observation projections and source trees remain fixed. The new receipts are a check on a procedural choice within one environment. They contribute no new projects, behavioral test cases, model outputs or human ratings. The original recorded calls remain the basis of all links to model decisions.
