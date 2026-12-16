@@ -26,7 +26,7 @@ For arithmetic on the grades alone, download the [small ZIP](paper/astra_next/ou
 
 ## When does a question pay for itself?
 
-A selector could ask a simulated client for 20 points. A reply arrived in time with probability 0.8. An error cost 100. We compared paying for the answer with placing the same expected number of change orders independently of the actual client. With perfect execution the paid policy saved 6.976 points per decision for Qwen3 and 7.764 for Granite. Using the actual files it cost 11.856 and 14.624 points extra. Each estimate covers 200 decisions per profile and reuses 20 change tickets. The [calculation](paper/astra_next/fee_value/README.md) is exploratory. It does not price a real person's time.
+A selector could ask a simulated client for 20 points. A reply arrived in time with probability 0.8. An error cost 100. We compared paying for the answer with placing the same expected number of change orders independently of the actual client. With perfect execution the paid policy saved 6.976 points per decision for Qwen3 and 7.764 for Granite. Using the actual files it cost 11.856 and 14.624 points extra. Each estimate covers 200 decisions per profile and reuses 20 change tickets. [Try making any subset of the files perfect](paper/astra_next/demo/ask.html). The [calculation](paper/astra_next/fee_value/README.md) is exploratory. It does not price a real person's time.
 
 ## What happens between the request and the code?
 

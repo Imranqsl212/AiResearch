@@ -1,0 +1,190 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'">
+<title>What is a correct answer worth? · Execution logs</title>
+<style>
+:root{--ink:#182f32;--deep:#154840;--muted:#526461;--green:#126759;--light:#e1efe7;--rust:#9f381e;--paper:#fbfaf5;--rule:#c5d0c6;--blue:#3e607a;--mono:ui-monospace,Menlo,Consolas,monospace}
+*{box-sizing:border-box}html{font:16px/1.52 -apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;color:var(--ink);background:var(--paper);font-variant-numeric:tabular-nums}
+body,h1,h2,p,figure,dl,dd{margin:0}header,main,footer{width:min(1120px,92%);margin:auto}
+header{padding:21px 0 15px;border-bottom:1px solid var(--ink);display:flex;align-items:center;justify-content:space-between;gap:9px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:11px;font-weight:660}.mark{display:inline-flex;gap:3px;align-items:end;height:19px}
+.mark i{background:var(--green);width:5px;height:19px}.mark i:nth-child(2){height:10px}.mark i:nth-child(3){height:15px}
+.tag,legend{font:600 12px/1.5 var(--mono);letter-spacing:.055em;text-transform:uppercase;color:var(--muted)}
+h1,h2,#net{font-family:Georgia,"Times New Roman",serif;font-weight:500;line-height:1.03;letter-spacing:-.04em}
+h1{font-size:clamp(39px,5.1vw,72px);margin:33px 0 15px}
+h2{font-size:clamp(31px,3.7vw,46px);margin-bottom:14px}
+.hero p{font-size:clamp(16px,1.6vw,20px);max-width:880px;color:#354e4a}
+a{color:var(--green);text-underline-offset:3px}a:hover{text-decoration-thickness:2px}
+input,select,button{font:inherit;color:inherit}select,button{background:white;border:1px solid #81948b;border-radius:5px;min-height:44px;padding:9px 13px;cursor:pointer}
+select{max-width:100%;width:100%;text-overflow:ellipsis}
+button:disabled{opacity:.42;cursor:default}button:hover:enabled,select:hover{border-color:var(--green);box-shadow:0 0 0 1px var(--green)}
+:focus-visible{outline:3px solid #c34f1b;outline-offset:4px}
+fieldset{border:0;min-width:0;padding:0;margin:0}legend,.offer .tag{display:block;padding:0 0 6px}
+#options{display:grid;grid-template-columns:minmax(220px,1fr) minmax(280px,1.5fr) auto auto;gap:20px;align-items:end;border-block:1px solid var(--rule);margin-top:28px;padding:20px 0}
+#options>*{min-width:0}.segments{display:flex}
+.segments label{position:relative;cursor:pointer;flex:1}
+.segments span{display:block;text-align:center;font-weight:570;border:1px solid #8e9c96;padding:9px 4px;background:white}
+.segments label:first-child span{border-radius:5px 0 0 5px}
+.segments label:last-child span{border-radius:0 5px 5px 0}
+.segments input{position:absolute;inset:0;opacity:0;margin:0;width:100%;height:100%;cursor:pointer}
+.segments input:focus-visible+span{outline:3px solid #c34f1b;outline-offset:4px;position:relative;z-index:1}
+.segments input:checked+span,#all{color:white;background:var(--deep);border-color:var(--deep)}
+#reset{background:none}#all{min-width:183px}#all,#none,#smallest{font-weight:590}
+.split{display:grid;grid-template-columns:minmax(0,.87fr) minmax(0,1.35fr);gap:5%;padding:32px 0}
+#net{font-size:clamp(58px,6vw,82px);color:var(--green);font-variant-numeric:lining-nums;display:block;margin:12px 0 3px}
+#net[data-sign="loss"]{color:var(--rust)}#verdict{font-weight:650}
+.lhs h2{font-size:clamp(27px,2.7vw,39px);margin:8px 0 0}
+dl{margin:23px 0 14px}dl div{display:flex;justify-content:space-between;gap:10px;padding:6px 0;border-bottom:1px solid var(--rule)}
+dd{font-weight:620}.note,footer{color:var(--muted);font-size:14px}
+figure{background:#eef2ec;border:1px solid #d7e1d7;padding:24px 26px}
+figcaption{font-size:22px;font-weight:650;letter-spacing:-.02em}
+.legend{display:flex;gap:8px 18px;flex-wrap:wrap;margin:9px 0 18px}
+.legend span{font-size:14px;display:flex;align-items:center;gap:6px}
+.legend i{height:13px;width:13px;display:inline-block}
+input[type=checkbox]{accent-color:var(--green);margin:0;min-width:18px;height:18px}
+.miss{background:var(--blue)}.break{background:#b15837}.charge{background:repeating-linear-gradient(125deg,#94702c 0 3px,#f2da97 3px 6px)}
+.label{display:flex;align-items:baseline;justify-content:space-between;gap:8px;margin:12px 0 7px;font-weight:600}
+.track{display:flex;position:relative;height:18px;background:#d2ded2}
+.track:after{position:absolute;content:"";height:24px;top:-3px;border-left:1px dashed var(--ink);left:33.33333%}
+.axis{display:flex;justify-content:space-between;font:12px/1.7 var(--mono);color:var(--muted);margin-top:4px}
+#vsKeep{font-size:14px;line-height:1.45;margin:5px 0 15px}
+table{width:100%;border-collapse:collapse;font-size:14px;line-height:1.35}
+th,td{font-weight:400;text-align:right;padding:5px 0 5px 5px;border-top:1px solid var(--rule)}
+th{font-weight:580}th:first-child{text-align:left;padding-left:0}
+details{border-block:1px solid var(--rule);padding:15px 0}
+summary{font-weight:650;color:var(--green);cursor:pointer}
+details p{max-width:840px;margin-top:13px}
+.edit{border-top:1px solid var(--ink);margin-top:40px;display:grid;grid-template-columns:.87fr 1.35fr;gap:5%;padding-top:30px}
+.edit>*{min-width:0}.edit p{margin:14px 0;color:#364f4b}#how{font-weight:600;color:var(--ink)}
+.scrollhead{position:sticky;top:0;z-index:1;background:var(--paper)}#summary{display:flex;justify-content:space-between;align-items:center;gap:5px;background:var(--deep);color:white;padding:9px 12px;font-size:14px}
+#local{font-size:19px}#items label{scroll-margin-top:106px}#items input{scroll-margin-top:106px}
+.ticket,.tickethead{display:grid;grid-template-columns:1.05fr 1fr 1fr;gap:10px;align-items:center;padding:7px 0;border-bottom:1px solid var(--rule)}
+.tickethead{font-size:14px;font-weight:650}.tickethead span:not(:first-child){text-align:center}
+.ticket label{cursor:pointer;display:flex;align-items:center;gap:9px;min-height:51px;padding:6px 10px;background:white;border:1px solid var(--rule);border-radius:5px}
+.ticket label:hover,.ticket label:has(:checked){border-color:var(--green);background:var(--light)}
+.ticket small,.ticket strong,code{display:block}
+.project{overflow-wrap:anywhere;font-weight:630;font-size:15px}
+.ticket small,code{color:var(--muted);font:13px/1.36 var(--mono)}
+.ticket small{font-family:inherit}.ticket strong{font-weight:590;line-height:1.25}
+.ticket label:has(:checked) strong{color:var(--green)}
+.legendbar{display:flex;flex-wrap:wrap;gap:8px;margin:22px 0 11px}
+#which{display:block;font:600 14px/1.5 var(--mono)}
+footer{margin:35px auto;border-top:1px solid var(--ink);padding:21px 0 32px;display:grid;grid-template-columns:1fr 1fr;gap:5%}
+.hide{position:absolute;clip:rect(0 0 0 0);clip-path:inset(50%);overflow:hidden;height:1px;width:1px;white-space:nowrap}
+@media(min-width:891px){.stick{position:sticky;top:20px}}
+@media(max-width:970px){#options{grid-template-columns:1fr 1.25fr auto auto;gap:12px}}
+@media(max-width:890px){#options{grid-template-columns:1fr 1.6fr}#reset,#all{justify-self:start}
+.split,.edit{grid-template-columns:1fr;gap:25px}.ticket label{justify-content:center}dl{max-width:490px}.ticket label span{min-width:78px}}
+@media(max-width:570px){#options{grid-template-columns:1fr auto;gap:14px}.offer,fieldset{grid-column:1/-1}#reset{justify-self:end}
+#all{min-width:0;justify-self:stretch}header{padding-top:13px}h1{margin-top:24px}
+figure{padding:16px 13px}figcaption{font-size:20px}footer{grid-template-columns:1fr;gap:14px}
+.tag,legend{font-size:11px}.ticket,.tickethead{gap:5px;grid-template-columns:1fr .97fr .97fr}
+.ticket label{flex-direction:column;gap:4px;padding:7px 2px;text-align:center}.project{font-size:14px}
+.ticket label span{min-width:0}.ticket strong{font-size:14px}code{font-size:11px}
+.tickethead{font-size:12px}th,td{font-size:13px}.edit{margin-top:25px}}
+@media print{body{background:white}.stick{position:static}#options{display:none}.ticket,figure{break-inside:avoid}}
+</style>
+</head>
+<body>
+<header>
+<div class="brand"><span class="mark" aria-hidden="true"><i></i><i></i><i></i></span>Execution logs</div>
+<div class="tag">Python pilot &nbsp; / &nbsp; 10 projects</div>
+</header>
+<main>
+<div class="hero">
+<h1>What is a correct answer worth?</h1>
+<p>Asking the client can prevent a bad change. It cannot guarantee a good one. Try the files two models returned, then give them perfect switches. Both policies order equally many changes in expectation. Only one pays to learn when a change is needed.</p>
+</div>
+<div id="options">
+<fieldset><legend>Model</legend>
+<div class="segments">
+<label><input type="radio" name="profile" value="t" id="qwen" checked><span>Qwen3</span></label>
+<label><input type="radio" name="profile" value="g"><span>Granite</span></label>
+</div>
+</fieldset>
+<label class="offer"><span class="tag">Recorded offer · price and reply chance</span>
+<select id="offer">
+<option value="standard">Standard · 20 points, 80%</option>
+<option value="cheap">Cheap · 5 points, 80%</option>
+<option value="expensive">Expensive · 45 points, 80%</option>
+<option value="unavailable">Unavailable · 20 points, 0%</option>
+<option value="open">Raw history · 20 points, 80%</option>
+</select></label>
+<button type="button" id="all">Try perfect switches</button>
+<button type="button" id="reset">Reset</button>
+</div>
+<p id="live" class="hide" role="status" aria-atomic="true"></p>
+<section class="split" aria-label="Expected costs">
+<div class="lhs">
+<span class="tag" id="scenario"></span>
+<h2>Savings from asking</h2>
+<output id="net"></output>
+<p><span id="verdict"></span> Points per decision.</p>
+<dl>
+<div><dt>Avoided regressions</dt><dd id="keep"></dd></div>
+<div><dt>Additional repairs</dt><dd id="repair"></dd></div>
+<div><dt>Subtract question fees</dt><dd id="fee"></dd></div>
+</dl>
+<p class="note" id="count"></p>
+<p class="note">In 200 decisions, the model asked the client <b id="asks"></b> times and repeated the log <b id="logs"></b> times. Both policies expect <b id="orders"></b> change orders.</p>
+</div>
+<figure aria-labelledby="costs">
+<figcaption id="costs">Expected cost per decision</figcaption>
+<div class="legend" aria-hidden="true">
+<span><i class="miss"></i>Missed repair</span>
+<span><i class="break"></i>Regression</span>
+<span><i class="charge"></i>Fees</span></div>
+<div class="label"><span>Pay for answers</span><b id="paidCost"></b></div>
+<div class="track" aria-hidden="true"><i id="paid0" class="miss"></i><i id="paid1" class="break"></i><i id="paid2" class="charge"></i></div>
+<div class="label"><span>Free independent orders</span><b id="freeCost"></b></div>
+<div class="track" aria-hidden="true"><i id="free0" class="miss"></i><i id="free1" class="break"></i><i id="free2" class="charge"></i></div>
+<div class="axis" aria-hidden="true"><span>0</span><span>50</span><span>100</span><span>150</span></div>
+<p id="vsKeep"></p>
+<table aria-label="Expected points per decision and successful outcomes">
+<thead><tr><th scope="col">Cost or outcome</th><th scope="col">Paid</th><th scope="col">Free</th></tr></thead>
+<tbody>
+<tr><th scope="row">Missed repair</th><td id="paid0v"></td><td id="free0v"></td></tr>
+<tr><th scope="row">Regression</th><td id="paid1v"></td><td id="free1v"></td></tr>
+<tr><th scope="row">Fees</th><td id="paid2v"></td><td id="free2v"></td></tr>
+<tr><th scope="row">Repaired / 100 faulty</th><td id="paidFix"></td><td id="freeFix"></td></tr>
+<tr><th scope="row">Kept / 100 working</th><td id="paidKept"></td><td id="freeKept"></td></tr>
+</tbody>
+</table>
+</figure>
+</section>
+<details>
+<summary>How can a policy place the same number of orders for free?</summary>
+<p>Both policies keep the model’s direct choices. When the model asks the client, the paid policy follows a timely, correct answer. Otherwise it keeps the installation. Asking the runner simply repeats the same log and keeps the code. Both questions carry a fee, even on timeout. Every mistake costs 100 points.</p>
+<p>The free policy replaces a client question with an independent draw. It sends the same change order with the same probability in that situation. It also cancels any log request and keeps the code instead. For a 40% chance of a fault and an 80% chance of a timely reply, each policy orders a switch 32% of the time in expectation. The paid policy sends it only when the installation is faulty. The independent draw can send it on a working start.</p>
+<p>The comparison isolates the benefit of directing a fixed expected volume of changes. The free policy knows the experimental probabilities. It need not be the best immediate policy. Always keeping costs 50 points on this balanced set, shown by the dashed line.</p>
+</details>
+<section class="edit" aria-labelledby="edits">
+<div>
+<div class="stick">
+<h2 id="edits">Which files matter?</h2>
+<p>Each project has two possible changes, one in each direction. A switch ticket is the file the model returned when ordered to change that starting version. Each ticket is available for ten decisions.</p>
+<p>Tick a direction to substitute a perfect file every time either policy requests it. Its number shows the change in net savings per decision. A file marked “Neither” met neither requirement.</p>
+<p id="how"></p>
+<div class="legendbar"><button id="smallest" type="button"></button><button id="none" type="button">Restore files</button></div>
+<span id="which"></span>
+<p class="note">With the submitted files, paying costs <b id="zeroCost"></b> points per decision. With perfect switches it costs <b id="idealCost"></b>. Improving the relative value of a question can still increase total cost if the selector orders an unnecessary change.</p>
+</div>
+</div>
+<div>
+<div class="scrollhead"><div id="summary"><span>Net savings per decision</span><b id="local"></b></div>
+<div class="tickethead" aria-hidden="true"><span>Project</span><span>1 → 2</span><span>2 → 1</span></div></div>
+<div id="items"></div>
+</div>
+</section>
+</main>
+<footer>
+<p>Exploratory simulation using 2,000 recorded choices and 40 graded changes. The model assumed perfect delivery when choosing. The probabilities, fees and client are simulated. Changing model or offer restores that panel’s actual files.</p>
+<p>Only the raw history offer withholds the request probabilities. Version numbers indicate the order of the two behaviors in the local case file. Explore the <a href="../fee_value/README.md">arithmetic</a>, <a href="../clarify/README.md">protocol</a> and <a href="orders.html">opposite orders</a>.</p>
+</footer>
+<script id="observations" type="application/json">@DATA@</script>
+<script>@CODE@</script>
+</body>
+</html>

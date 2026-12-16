@@ -2,7 +2,7 @@
 
 An execution log describes what ran. When should that change a working program?
 
-[Read the paper](paper/astra_next/output/pdf/@edition.pdf) · [View the text](paper/astra_next/article/@edition.md) · [Inspect the LaTeX](paper/astra_next/article/@edition.tex) · [Try the decision](paper/astra_next/demo/index.html) · [One-page guide](paper/astra_next/fieldguide/developer.pdf)
+[Read the paper](paper/astra_next/output/pdf/@edition.pdf) · [View the text](paper/astra_next/article/@edition.md) · [Inspect the LaTeX](paper/astra_next/article/@edition.tex) · [Try the decision](paper/astra_next/demo/index.html) · [Price a clarification](paper/astra_next/demo/ask.html) · [One-page guide](paper/astra_next/fieldguide/developer.pdf)
 
 @notice
 

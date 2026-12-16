@@ -81,3 +81,19 @@ node paper/astra_next/demo/check_orders.cjs
 ~~~
 
 The first command rechecks data, source and the generated page. The Node check evaluates 676 prices in each of ten owner settings for each profile, 13,520 comparisons, and verifies 320 individual answer links. The optional [browser check](test_orders.cjs) uses Playwright and a local Chromium browser.
+
+## What is a correct answer worth?
+
+Open [ask.html](ask.html). The starting point uses Qwen3 in Standard. For the same expected 73.68 change orders over 200 situations, asking the client prevents 2.816 points of damage per decision and saves another 0.728 by repairing more faults. The 15.4 points of fees leave a net loss of 11.856. Try perfect switches. The number of orders stays fixed. The net becomes a gain of 6.976. These are the [matched-order comparison](../fee_value/README.md) in Table 8.
+
+Change the model or the offer to inspect another set of recorded decisions. Each change restores the graded files for that comparison. A tick replaces one change in both policies every time either would order it. Hover over a direction for the target behavior or focus the checkbox to read the accessible name. The first column changes version one to two, the second does the reverse. They follow the fixed order of the contracts in the [case file](../upstream/cases.json) even when their letters move.
+
+**Try the best 9** shows one smallest set making payment worthwhile for Qwen3 in Standard. A different set of nine may fail. With Granite it takes at least eleven. The choices are frozen while changing the implementation, and the replacement subsets are retrospective. The exercise makes no prediction about a developer’s performance or time.
+
+~~~sh
+python3 -B -S -m paper.astra_next.demo.ask
+node paper/astra_next/demo/check_ask.cjs
+node paper/astra_next/demo/test_ask.cjs
+~~~
+
+The first command checks the page against all 2,000 selector decisions and 40 switch files. The second uses Node alone to verify 4,240 sets of switches against independent outcome accounting, including all 84 extreme Standard bounds. The last command requires the same local browser setup as the sorter and checks five offers at 18 widths plus keyboard and touch.

@@ -346,6 +346,7 @@ def results(verbose=False):
     child('query_value.study',verbose=verbose)
     child('query_recount/verify.py','--sealed',script=True,verbose=verbose)
     child('fee_value.study',verbose=verbose)
+    child('demo.ask',verbose=verbose)
     child('fee_audit/verify.py',script=True,verbose=verbose)
     waived = child('shadow_audit/verify.py','--sealed',script=True,verbose=verbose)
     check(json.loads(waived)==json.loads((ROOT/'shadow_audit/results.json').read_bytes()),
