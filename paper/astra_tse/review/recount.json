@@ -64,6 +64,43 @@
     "unresolved": 1,
     "unstarted": 929
   },
+  "matches": {
+    "pickrelease_m": {
+      "given_direct": 0,
+      "installations": 60,
+      "matched": 240
+    },
+    "pickrelease_t": {
+      "given_direct": 50,
+      "installations": 60,
+      "matched": 240
+    },
+    "release_c": {
+      "given_direct": 3,
+      "installations": 27,
+      "matched": 108
+    },
+    "release_m": {
+      "given_direct": 0,
+      "installations": 60,
+      "matched": 240
+    },
+    "release_m_read": {
+      "given_direct": 0,
+      "installations": 60,
+      "matched": 240
+    },
+    "release_t": {
+      "given_direct": 28,
+      "installations": 60,
+      "matched": 240
+    },
+    "release_t_read": {
+      "given_direct": 32,
+      "installations": 60,
+      "matched": 240
+    }
+  },
   "reader_digest": "cb6cb8eb2aee14269aeb6301e075b725f5c7406d434c06129f2b30548ed894ab",
   "rosters": {
     "pickrelease_m": {
@@ -103,6 +140,60 @@
           "oracle_mass": 1200,
           "pass": 0,
           "same": 120
+        },
+        "matched": {
+          "AA": {
+            "both": 0,
+            "direct_equivalent": true,
+            "evidence_equivalent": true,
+            "explicit": 0,
+            "explicit_only": 0,
+            "inferred": 0,
+            "inferred_only": 0,
+            "neither": 60,
+            "replies": {
+              "BB": 60
+            }
+          },
+          "AB": {
+            "both": 60,
+            "direct_equivalent": false,
+            "evidence_equivalent": false,
+            "explicit": 60,
+            "explicit_only": 0,
+            "inferred": 60,
+            "inferred_only": 0,
+            "neither": 0,
+            "replies": {
+              "BB": 60
+            }
+          },
+          "BA": {
+            "both": 0,
+            "direct_equivalent": true,
+            "evidence_equivalent": true,
+            "explicit": 0,
+            "explicit_only": 0,
+            "inferred": 0,
+            "inferred_only": 0,
+            "neither": 60,
+            "replies": {
+              "BB": 60
+            }
+          },
+          "BB": {
+            "both": 60,
+            "direct_equivalent": false,
+            "evidence_equivalent": false,
+            "explicit": 60,
+            "explicit_only": 0,
+            "inferred": 60,
+            "inferred_only": 0,
+            "neither": 0,
+            "replies": {
+              "BB": 60
+            }
+          }
         },
         "passing_direct": {}
       },
@@ -149,6 +240,65 @@
           "oracle_mass": 1304,
           "pass": 0,
           "same": 107
+        },
+        "matched": {
+          "AA": {
+            "both": 34,
+            "direct_equivalent": false,
+            "evidence_equivalent": false,
+            "explicit": 59,
+            "explicit_only": 25,
+            "inferred": 34,
+            "inferred_only": 0,
+            "neither": 1,
+            "replies": {
+              "AA": 34,
+              "AB": 25,
+              "BB": 1
+            }
+          },
+          "AB": {
+            "both": 26,
+            "direct_equivalent": false,
+            "evidence_equivalent": false,
+            "explicit": 60,
+            "explicit_only": 34,
+            "inferred": 26,
+            "inferred_only": 0,
+            "neither": 0,
+            "replies": {
+              "BA": 34,
+              "BB": 26
+            }
+          },
+          "BA": {
+            "both": 0,
+            "direct_equivalent": true,
+            "evidence_equivalent": true,
+            "explicit": 50,
+            "explicit_only": 50,
+            "inferred": 0,
+            "inferred_only": 0,
+            "neither": 10,
+            "replies": {
+              "AB": 50,
+              "BB": 10
+            }
+          },
+          "BB": {
+            "both": 59,
+            "direct_equivalent": false,
+            "evidence_equivalent": false,
+            "explicit": 60,
+            "explicit_only": 1,
+            "inferred": 59,
+            "inferred_only": 0,
+            "neither": 0,
+            "replies": {
+              "BA": 1,
+              "BB": 59
+            }
+          }
         },
         "passing_direct": {
           "both": 4,

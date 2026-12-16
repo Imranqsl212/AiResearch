@@ -12,7 +12,7 @@ We study an assistant that selects a default and a tool that applies it. We fix 
 
 @figure decision
 
-With the letter interface Qwen3 4B passed the entire explicit control on {{q_pass}} of {{n}} installations. It never chose the more likely request on all four evidence prompts for an installation. The zero alone is hard to interpret. A single error under either assignment defeats the four-part criterion. The individual pairs tell us more. On {{h_equal}} of {{pairs}} evidence pairs the entire reply was identical when the optimal choice changed. A downstream tool given only that reply and the shared context lacks the information to get both right.
+With the letter interface Qwen3 4B passed the entire explicit control on {{q_pass}} of {{n}} installations. It never chose the more likely request on all four evidence prompts for an installation. The zero alone is hard to interpret. A single error under either assignment defeats the four-part criterion. Matching the two tasks by their optimal edits reveals a specific failure. Whenever B denoted the displayed value and A was more likely, Qwen3 chose B. The individual pairs also show how much a tool could recover. On {{h_equal}} of {{pairs}} evidence pairs the entire reply was identical when the optimal choice changed. A downstream tool given only that reply and the shared context lacks the information to get both right.
 
 We ask three questions.
 

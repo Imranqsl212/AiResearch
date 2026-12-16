@@ -1,4 +1,26 @@
 {
+  "ab_evidence": {
+    "denominator": 60,
+    "display": "26",
+    "operation": "identity",
+    "sections": [
+      "RQ2. Inferring the request"
+    ],
+    "source": "matched.json#pickrelease_t.all.cells.AB.inferred",
+    "unit": "matched installations",
+    "value": 26
+  },
+  "ab_order": {
+    "denominator": 60,
+    "display": "60",
+    "operation": "identity",
+    "sections": [
+      "RQ2. Inferring the request"
+    ],
+    "source": "matched.json#pickrelease_t.all.cells.AB.explicit",
+    "unit": "matched installations",
+    "value": 60
+  },
   "alignment_gain": {
     "denominator": null,
     "display": "0.50",
@@ -9,6 +31,63 @@
     "source": "summary.json#profiles.release_t.all.evidence.alignment_pp",
     "unit": "percentage points",
     "value": 0.5
+  },
+  "b_always": {
+    "denominator": 60,
+    "display": "20",
+    "operation": "identity",
+    "sections": [
+      "Abstract",
+      "RQ2. Inferring the request"
+    ],
+    "source": "matched.json#pickrelease_t.all.patterns.evidence.only_B",
+    "unit": "installations",
+    "value": 20
+  },
+  "ba_evidence": {
+    "denominator": 60,
+    "display": "0",
+    "operation": "identity",
+    "sections": [
+      "RQ2. Inferring the request"
+    ],
+    "source": "matched.json#pickrelease_t.all.cells.BA.inferred",
+    "unit": "matched installations",
+    "value": 0
+  },
+  "ba_keep": {
+    "denominator": 60,
+    "display": "30",
+    "operation": "identity",
+    "sections": [
+      "RQ2. Inferring the request"
+    ],
+    "source": "matched.json#pickrelease_t.all.cells.BA.orders.keep",
+    "unit": "matched installations",
+    "value": 30
+  },
+  "ba_order": {
+    "denominator": 60,
+    "display": "50",
+    "operation": "identity",
+    "sections": [
+      "RQ2. Inferring the request",
+      "RQ2. Inferring the request"
+    ],
+    "source": "matched.json#pickrelease_t.all.cells.BA.explicit",
+    "unit": "matched installations",
+    "value": 50
+  },
+  "ba_switch": {
+    "denominator": 60,
+    "display": "30",
+    "operation": "identity",
+    "sections": [
+      "RQ2. Inferring the request"
+    ],
+    "source": "matched.json#pickrelease_t.all.cells.BA.orders.change",
+    "unit": "matched installations",
+    "value": 30
   },
   "both_interfaces": {
     "denominator": 60,
@@ -125,6 +204,8 @@
     "display": "48",
     "operation": "identity",
     "sections": [
+      "Abstract",
+      "RQ2. Inferring the request",
       "RQ2. Inferring the request"
     ],
     "source": "summary.json#profiles.pickrelease_t.all.evidence.two_collisions",
@@ -365,6 +446,18 @@
     "source": "summary.json#callers.outcomes.n",
     "unit": "input-direction combinations",
     "value": 26
+  },
+  "display_always": {
+    "denominator": 60,
+    "display": "28",
+    "operation": "identity",
+    "sections": [
+      "Abstract",
+      "RQ2. Inferring the request"
+    ],
+    "source": "matched.json#pickrelease_t.all.patterns.evidence.first_target",
+    "unit": "installations",
+    "value": 28
   },
   "draws": {
     "denominator": null,
@@ -811,6 +904,17 @@
     "source": "summary.json#interfaces.pickrelease_t_vs_release_t.direct.all.loss",
     "unit": "installations",
     "value": 8
+  },
+  "matched_order_only": {
+    "denominator": 240,
+    "display": "110",
+    "operation": "identity",
+    "sections": [
+      "RQ2. Inferring the request"
+    ],
+    "source": "matched.json#pickrelease_t.all.pooled.explicit_only",
+    "unit": "matched decisions",
+    "value": 110
   },
   "methods": {
     "denominator": 60,
@@ -1295,7 +1399,6 @@
     "display": "13",
     "operation": "identity",
     "sections": [
-      "Abstract",
       "RQ3. What would a caller test establish?",
       "RQ3. What would a caller test establish?"
     ],
@@ -1633,6 +1736,39 @@
     "source": "summary.json#interfaces.pickrelease_t_vs_release_t.direct.all_usable.gain",
     "unit": "installations",
     "value": 17
+  },
+  "value_ba_both": {
+    "denominator": 60,
+    "display": "13",
+    "operation": "identity",
+    "sections": [
+      "RQ2. Inferring the request"
+    ],
+    "source": "matched.json#release_t.all.cells.BA.both",
+    "unit": "matched installations",
+    "value": 13
+  },
+  "value_ba_direct": {
+    "denominator": 60,
+    "display": "33",
+    "operation": "identity",
+    "sections": [
+      "RQ2. Inferring the request"
+    ],
+    "source": "matched.json#release_t.all.cells.BA.explicit",
+    "unit": "matched installations",
+    "value": 33
+  },
+  "value_ba_inferred": {
+    "denominator": 60,
+    "display": "14",
+    "operation": "identity",
+    "sections": [
+      "RQ2. Inferring the request"
+    ],
+    "source": "matched.json#release_t.all.cells.BA.inferred",
+    "unit": "matched installations",
+    "value": 14
   },
   "witness_inputs": {
     "denominator": 13,

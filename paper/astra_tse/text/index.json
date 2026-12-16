@@ -1,5 +1,5 @@
 {
-  "abstract_words": 191,
+  "abstract_words": 186,
   "figures": {
     "breakdown": {
       "caption": "Success on one prompt, both prompts in a pair and all four prompts at one installation. Denominators per series and task are 240, 120 and 60, respectively. Intervals span the central 95% of estimates from resampling repository namespaces with package weights. Some intervals fit inside the symbols.",
@@ -123,12 +123,13 @@
       "tradeoff": 3
     },
     "tab": {
-      "agreement": 3,
-      "callers": 4,
+      "agreement": 4,
+      "callers": 5,
       "explicit": 1,
+      "matched": 3,
       "patterns": 2,
-      "subsets": 6,
-      "suites": 5
+      "subsets": 7,
+      "suites": 6
     }
   },
   "references": {
@@ -456,6 +457,69 @@
       ],
       "sources": [
         "summary.json#profiles.*.all.direct"
+      ],
+      "wide": false
+    },
+    "matched": {
+      "caption": "Qwen3 letters for the same optimal action",
+      "columns": [
+        "Shown",
+        "Best",
+        "Explicit",
+        "Inferred",
+        "Both",
+        "Neither"
+      ],
+      "left": 2,
+      "note": "Shown identifies the letter assigned to the observed value. Best is the optimal letter in both tasks. Each row counts 60 installations. The last two columns count matches to Best on both tasks or on neither. Totals pool four decisions per installation.",
+      "pad": 1.9,
+      "rows": [
+        [
+          "A",
+          "A",
+          "59",
+          "34",
+          "34",
+          "1"
+        ],
+        [
+          "A",
+          "B",
+          "60",
+          "26",
+          "26",
+          "0"
+        ],
+        [
+          "B",
+          "A",
+          "50",
+          "0",
+          "0",
+          "10"
+        ],
+        [
+          "B",
+          "B",
+          "60",
+          "59",
+          "59",
+          "0"
+        ],
+        [
+          "Total",
+          "",
+          "229",
+          "119",
+          "119",
+          "11"
+        ]
+      ],
+      "rules": [
+        4
+      ],
+      "sources": [
+        "matched.json#pickrelease_t.all.{cells,pooled}"
       ],
       "wide": false
     },

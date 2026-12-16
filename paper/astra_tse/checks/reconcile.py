@@ -6,7 +6,7 @@ from hashlib import sha256
 import json
 from pathlib import Path
 
-from . import headline, recount
+from . import crosstab, headline, recount
 from ..analysis import archive
 
 
@@ -96,7 +96,7 @@ def check_panels(wave, run, method, summary):
     return {task: read[key]["all_four_bounds"] for task, key in TASKS.items()}
 
 
-def check_letters(wave, blocks, summary):
+def check_letters(wave, blocks, summary, matched):
     report = headline.reconstruct(wave[-1])
     for name, sub in report["projects"].items():
         by_case = blocks[name]
@@ -114,7 +114,15 @@ def check_letters(wave, blocks, summary):
               (wave, task, "exhaustive lookup"))
         equal(oracle["tokens"]["projects"], stats["can_pass_with_input_count"],
               (wave, task, "input count"))
-    return {key: report[key] for key in ("direct", "evidence", "passing_direct")}
+    for code, counts in report["matched"].items():
+        stored = matched[wave]["all"]["cells"][code]
+        for key in ("explicit", "inferred", "both", "explicit_only", "inferred_only", "neither",
+                    "replies"):
+            equal(counts[key], stored[key], (wave, "match", code, key))
+        for task, key in (("direct", "explicit"), ("evidence", "inferred")):
+            passed = summary["profiles"][wave]["all"][task]["passed"]
+            equal(counts[task+"_equivalent"], counts[key] == passed, (wave, code, task, "sets"))
+    return {key: report[key] for key in ("direct", "evidence", "passing_direct", "matched")}
 
 
 def verify():
@@ -124,6 +132,7 @@ def verify():
     output = {"reader_digest": stable_hash(independent), "rosters": {}, "contrasts": {}}
     folder = ROOT/"results"
     summary = json.loads((folder/"summary.json").read_bytes())
+    matched = json.loads((folder/"matched.json").read_bytes())
     with (folder/"pairs.csv").open(encoding="utf-8", newline="") as f:
         pairs = list(csv.DictReader(f))
     with (folder/"projects.csv").open(encoding="utf-8", newline="") as f:
@@ -151,7 +160,7 @@ def verify():
             lookup = {}
             for row in (r for r in projects if r["series"] == wave):
                 lookup.setdefault(row["project"], {})[row["task"]] = row
-            result["short_reader"] = check_letters(wave, lookup, summary)
+            result["short_reader"] = check_letters(wave, lookup, summary, matched)
         output["rosters"][wave] = result
         totals.update({k: result[k] for k in ("planned", "observed", "unresolved", "unstarted")})
         totals["literal_decisions_rescored"] += 0 if labels else len(recorded)
@@ -168,6 +177,7 @@ def verify():
                           "both": cell["passed_both"], "neither": cell["failed_both"]}
                 equal(values, summary["interfaces"][var][task]["all"], (var, task, "transition"))
                 output["contrasts"][var][task] = values
+    output["matches"] = crosstab.run(independent)
     output["counts"] = dict(totals)
     return output
 

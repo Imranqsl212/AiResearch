@@ -4,7 +4,7 @@ Imran Zakirov, Nuriya Iosifova, Anna Kramich
 
 ## Abstract
 
-A coding assistant can copy a requested change yet fail to infer the same change from an observation. We tested this distinction on 60 Python packages in which two releases define different defaults for the same parameter. Each prompt identified the edit site and supplied both values. We paired opposite explicit requests and exchanged the option labels. In a second test, the displayed binding stayed fixed while a stated sampling rule reversed which request was more likely. With a two-letter interface, Qwen3 4B satisfied all four explicit orders in 50 packages and all four evidence-based decisions in none. It returned identical text in 107 of 120 evidence pairs with opposite optimal actions. A deterministic decoder given just the replies and shared context could recover at most one complete success. Ministral 3 3B always chose the same letter. Caller tests compared the edited and original files with the other release on 13 inputs in both directions. Both files matched in 12 of 26 comparisons. Only the original matched in 4. These findings motivate paired checks of what a reply preserves and whether a test can distinguish the proposed edit from the original.
+Can a coding assistant infer a requested change from an observation when it can follow a direct order? We tested 60 Python packages whose releases disagree on a parameter default. We supplied both values and the edit site. For each installation we paired opposite orders and exchanged the option labels. We then withheld the order and varied a stated sampling rule so that the same observed value favored opposite requests. Qwen3 4B chose the correct letter on all four direct orders for 50 installations and on all four inference trials for none. In 107 of 120 inference pairs it returned identical text. Among the 48 installations with identical replies under each labeling, 28 always chose the observed value and 20 always chose B. Even an optimal deterministic lookup given the replies and shared context could recover only one complete success. Ministral 3 3B always chose B. A separate check compared original and edited files with the opposite release. Both files matched in 12 of 26 comparisons. In 4, only the original matched. A maintenance evaluation should check whether replies distinguish requests and whether tests distinguish edits.
 
 **Index terms** API evolution, test oracles, code generation, software maintenance, empirical software engineering
 
@@ -24,7 +24,7 @@ We study an assistant that selects a default and a tool that applies it. We fix 
 
 **Figure 1.** What a fixed display tells us about the request. The MessagePack example uses the recorded decks and Qwen3 replies for one assignment of labels. The runner is hypothetical. Both requests have prior probability one half. With nine H cards the preferred action is to switch to False. With one, it is to keep True.
 
-With the letter interface Qwen3 4B passed the entire explicit control on 50 of 60 installations. It never chose the more likely request on all four evidence prompts for an installation. The zero alone is hard to interpret. A single error under either assignment defeats the four-part criterion. The individual pairs tell us more. On 107 of 120 evidence pairs the entire reply was identical when the optimal choice changed. A downstream tool given only that reply and the shared context lacks the information to get both right.
+With the letter interface Qwen3 4B passed the entire explicit control on 50 of 60 installations. It never chose the more likely request on all four evidence prompts for an installation. The zero alone is hard to interpret. A single error under either assignment defeats the four-part criterion. Matching the two tasks by their optimal edits reveals a specific failure. Whenever B denoted the displayed value and A was more likely, Qwen3 chose B. The individual pairs also show how much a tool could recover. On 107 of 120 evidence pairs the entire reply was identical when the optimal choice changed. A downstream tool given only that reply and the shared context lacks the information to get both right.
 
 We ask three questions.
 
@@ -210,11 +210,33 @@ Under a single labeling, the model solved 109 of 120 explicit pairs and 6 of 120
 
 Consider just the 50 installations where all explicit orders succeeded. Among their 100 evidence pairs, 4 solved both choices, 7 reversed both and 89 gave the same reply twice. The resulting expected agreement with the hidden request was 48.8%. The restriction selects on observed control performance. It shows that failures on the remaining installations cannot account for the pattern.
 
+### Holding the correct action fixed
+
+Where does a correct explicit choice become a mistake? After seeing the results, we matched each order to the visible deck that favors exactly the same action. The signature, menu, display and optimal letter agree within a match. The ticket and deck differ. An explicit order requires the target with certainty. The visible deck favors it with probability 0.9.
+
+**Table 3.** Qwen3 letters for the same optimal action
+
+| Shown | Best | Explicit | Inferred | Both | Neither |
+| --- | --- | ---: | ---: | ---: | ---: |
+| A | A | 59 | 34 | 34 | 1 |
+| A | B | 60 | 26 | 26 | 0 |
+| B | A | 50 | 0 | 0 | 10 |
+| B | B | 60 | 59 | 59 | 0 |
+| Total |  | 229 | 119 | 119 | 11 |
+
+Shown identifies the letter assigned to the observed value. Best is the optimal letter in both tasks. Each row counts 60 installations. The last two columns count matches to Best on both tasks or on neither. Totals pool four decisions per installation.
+
+The third row of Table 3 alone reproduces the installation result. When B named the displayed value and A was optimal, Qwen3 returned A on 50 explicit orders and 0 inferred requests. The 50 direct successes were exactly the installations that passed all four orders. The model returned B on every corresponding low deck. This row includes 30 keep and 30 switch decisions. With the same physical choices under the opposite labeling, the counts were 60 and 26. Every correct inference had a matching correct order. The converse failed on 110 decisions. The label exchange also swaps the order of the values. We cannot separate these two changes.
+
+The zero in this row is specific to the letter series. With literal replies in the same condition, Qwen3 chose the value assigned to A on 33 explicit orders and 14 inferred requests. It succeeded on both in 13 installations. The four-part criterion conceals this difference between interfaces.
+
+The letter replies reveal two ways to miss the reversal. Of the 48 installations with repeated answers in both evidence pairs, 28 took the displayed value on all four prompts. The other 20 always took B, changing the physical value when the labels were exchanged. Each pattern earns half the available correct decisions. They disagree about which edit to make whenever the display maps to A.
+
 ### What changed when the evidence changed?
 
-For Qwen3 with letters, 107 of 120 pairs produced identical replies. On 103 pairs the same reply also appeared when the cards were masked. Of the 13 pairs with different replies, 6 pointed in the right direction and 7 in the wrong direction. Repeated replies achieve one half on average. Each correct pair adds 0.4 to its own mean relative to one half, and each reversed pair subtracts 0.4. The net difference of one pair explains the small gap between visible and masked evidence in Table 3.
+For Qwen3 with letters, 107 of 120 pairs produced identical replies. On 103 pairs the same reply also appeared when the cards were masked. Of the 13 pairs with different replies, 6 pointed in the right direction and 7 in the wrong direction. Repeated replies achieve one half on average. Each correct pair adds 0.4 to its own mean relative to one half, and each reversed pair subtracts 0.4. The net difference of one pair explains the small gap between visible and masked evidence in Table 4.
 
-**Table 3.** Expected agreement with a hidden request
+**Table 4.** Expected agreement with a hidden request
 
 | Model | Reply | Deck | Mask | Gap | 95% range |
 | --- | --- | ---: | ---: | ---: | ---: |
@@ -229,7 +251,7 @@ There are two distinct ways to lower expected agreement. An unusable reply earns
 
 ### A limit on downstream interpretation
 
-For the Qwen3 letter series, 48 installations had identical replies in both evidence pairs and 11 in just one. Only one installation had distinct replies within both labelings. Even a perfect lookup with separate keys for the two labelings can therefore raise the number of complete successes only from zero to one. Its best mean agreement is 54.33% by (2), compared with the observed 49.67% and the 90% available from the full deck. On explicit orders the analogous upper bound is 50 installations, already attained.
+Beyond the 48 installations with identical replies in both evidence pairs, 11 had a repeat in just one. Only one installation had distinct replies within both labelings. Even a perfect lookup with separate keys for the two labelings can therefore raise the number of complete successes only from zero to one. Its best mean agreement is 54.33% by (2), compared with the observed 49.67% and the 90% available from the full deck. On explicit orders the analogous upper bound is 50 installations, already attained.
 
 The one exception comes from `pytest`. Its test case method `addUnexpectedSuccess` declares `None` as the default for `reason`. The display shows the alternative, an empty string. Under both labelings Qwen3 answered A on the high deck and B on the low deck. Exchanging labels preserves the letter pattern but reverses its meaning. Both choices are correct under one assignment and wrong under the other. A lookup that sees the package and the selected physical value but must treat both labelings alike cannot fix this example. That restriction lowers the best expected agreement to 53.67% and the maximum complete count to zero.
 
@@ -257,9 +279,9 @@ Each returning input can be checked starting from either release. On all 26 inpu
 
 The local comparison requires only six calls on one base. This lets us recover 10 comparisons for which the other base lacks traces. Counting exceptions by class, the two settings yield different results on 20 of 38 complete local comparisons. Restricting this check to the 35 with six normal returns leaves 18 that distinguish the values. In every complete comparison the edited omission agreed with the explicit alternative on the original base.
 
-A test using the other release as the reference asks a different question (Table 4). The two released observations differed on 5 inputs. Switching matched the other release in 8 of 10 directions. The two released observations agreed on 8 inputs. Switching spoiled that agreement in 4 of 16 directions. Aggregating each package's returning inputs into a suite yields 5 package-directions where only the edited file passes, 3 where only the original passes, 5 where both pass and 1 where neither passes.
+A test using the other release as the reference asks a different question (Table 5). The two released observations differed on 5 inputs. Switching matched the other release in 8 of 10 directions. The two released observations agreed on 8 inputs. Switching spoiled that agreement in 4 of 16 directions. Aggregating each package's returning inputs into a suite yields 5 package-directions where only the edited file passes, 3 where only the original passes, 5 where both pass and 1 where neither passes.
 
-**Table 4.** Which file matches the other release?
+**Table 5.** Which file matches the other release?
 
 | Package | Inputs | Edit | Original | Both | Neither |
 | --- | ---: | ---: | ---: | ---: | ---: |
@@ -284,7 +306,7 @@ Each returning input contributes two directions. Edit and Original count directi
 
 The model had one assigned base per package. This leaves 13 returning inputs for a direct join, with no duplication for labelings. On 8 of these inputs Qwen3 with letters selected the intended switch under both labels. On 9 inputs both selected files would match the opposite release. Only 7 satisfied both conditions. On just 3 of these inputs the model also met the keep orders and the test rejected the original file.
 
-**Table 5.** Qwen3 orders and tests on the assigned release
+**Table 6.** Qwen3 orders and tests on the assigned release
 
 | Package | Base | Inputs | Match | Letter | Literal |
 | --- | --- | ---: | ---: | ---: | ---: |
@@ -298,7 +320,7 @@ The model had one assigned base per package. This leaves 13 returning inputs for
 
 Match identifies the files that agree with the other release on every returning input. Yes means the model satisfied all four explicit orders. A test supports the switch alone only in rows marked Edit. Each model decision is reused for every input on that base.
 
-Across all returning inputs in a package, Qwen3 with letters both followed every explicit order and matched the opposite release on switch requests in 3 of 7 packages (Table 5). Only 3 of the 7 suites could uniquely support switching, even with perfect decisions. The edited file had to pass every test and the original had to fail at least one. Qwen3 followed all four orders in 2 of those suites with letters and 3 with literals.
+Across all returning inputs in a package, Qwen3 with letters both followed every explicit order and matched the opposite release on switch requests in 3 of 7 packages (Table 6). Only 3 of the 7 suites could uniquely support switching, even with perfect decisions. The edited file had to pass every test and the original had to fail at least one. Qwen3 followed all four orders in 2 of those suites with letters and 3 with literals.
 
 The ordering of the two interfaces reverses on this small panel. Qwen3 met all explicit orders on 4 packages with letters and 6 with literals. On the other 53 installations those counts are 46 and 22. In Click, the letter replies implemented both switches and failed the nonempty usage test. The literal replies kept the old value against both switch orders and passed the same test. A higher test score here would reward ignoring a binding requirement.
 
@@ -308,9 +330,9 @@ Ministral always chose B, so it could never select the intended switch under bot
 
 ### Dependence on the selected packages
 
-The Qwen3 letter series satisfies all four explicit orders on 24 of 29 installations when we simultaneously exclude names used in earlier tasks, changes in parameter layout and packages from repeated repository namespaces. It makes all four optimal evidence decisions on zero installations in this subset. It returns identical replies on 50 of 58 evidence pairs. The contrast also remains when we remove all pairs involving `None` (Table 6). Both restrictions draw on the original sample.
+The Qwen3 letter series satisfies all four explicit orders on 24 of 29 installations when we simultaneously exclude names used in earlier tasks, changes in parameter layout and packages from repeated repository namespaces. It makes all four optimal evidence decisions on zero installations in this subset. It returns identical replies on 50 of 58 evidence pairs. The contrast also remains when we remove all pairs involving `None` (Table 7). Both restrictions draw on the original sample.
 
-**Table 6.** Qwen3 letter results under restrictions
+**Table 7.** Qwen3 letter results under restrictions
 
 | Subset | N | Explicit | Inferred | Same text |
 | --- | ---: | ---: | ---: | ---: |
@@ -348,7 +370,7 @@ Removing Qwen3 leaves no complete series that passes the direct control. The rem
 
 ### Evaluating a maintenance tool
 
-A practical audit can start with a single disputed change. Before accepting an assistant's proposed revision, construct the opposite request on the same base. If a typed parameter should be retained, the alternative explicitly asks to replace it. Keep the display and menu fixed. Compare both the raw replies and the physical edits. For a structured interface, exchange the labels as well. A perfectly responsive system should change its edit when the requirement changes and preserve it when only the names change.
+A practical audit can start with a single disputed change. Before accepting an assistant's proposed revision, construct the opposite request on the same base. If a typed parameter should be retained, the alternative explicitly asks to replace it. Keep the display and menu fixed. Compare both the raw replies and the physical edits. For a structured interface, exchange the labels as well. A responsive system should change its edit when the requirement changes and preserve it when only the names change. Either check on its own misses a failure. Always following the display survives a label exchange. Always selecting B can appear to change the edit merely because a tool lists the values in a new order.
 
 At the handoff, keep the authoritative request available to the component that applies the edit. If the request names an allowed value, the tool can enforce it directly. When only a trace is available, establish why that trace was shown before trying to reproduce it. If the selection process is unknown, the same observation can justify different actions. Asking the client may then be worthwhile. In the simple case where a wrong choice costs one unit and clarification would resolve the request perfectly, asking is preferable when its cost is below the probability of error [42]. This action was unavailable to the models here.
 
@@ -366,7 +388,7 @@ Next run a test that can distinguish the available edits. For the opening exampl
 
 ## Conclusion
 
-For a localized default change, a coding assistant can follow opposite orders on the same installation and still return identical answers when evidence calls for opposite decisions. Our strongest observation concerns the Qwen3 letter series. It passed 50 of 60 explicit controls, yet 107 of 120 visible-deck pairs produced identical replies. For a consumer that sees only the reply and the shared context, reinterpretation can recover at most one complete evidence success. Even a correctly selected default can fail to reproduce the other release's behavior. An evaluation should check separately whether the answer distinguishes the requests and whether the test distinguishes the edits.
+For a localized default change, a coding assistant can follow opposite orders on the same installation and still return identical answers when evidence calls for opposite decisions. Our strongest observation concerns the Qwen3 letter series. It passed 50 of 60 explicit controls. In 107 of 120 visible-deck pairs it gave identical replies. Two behaviors with the same score, selecting the displayed value and selecting B, often led to different edits. For a consumer that sees only the reply and the shared context, reinterpretation can recover at most one complete evidence success. Even a correctly selected default can fail to reproduce the other release's behavior. An evaluation should check separately whether the answer distinguishes the requests and whether the test distinguishes the edits.
 
 ## Data and code availability
 

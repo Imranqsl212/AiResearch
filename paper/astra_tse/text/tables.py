@@ -1,7 +1,7 @@
 """Units, labels and values for each artifact used by the article."""
 from collections import Counter, defaultdict
 
-from .measures import I, M, Q, R, S, load, require, show
+from .measures import I, M, MATRIX, Q, R, S, load, require, show
 
 SERIES = {
     Q: ("Qwen3", "Letter", "structured_t"),
@@ -60,6 +60,25 @@ def models(summary, limits):
             "Deck and mask are percentages over 60 installations. The gap is their paired difference "
             "in points. Ranges resample installations. A constant gap has no variation to resample.",
             rules=(2,), pad=1.7))
+
+
+def match_labels():
+    source = load(MATRIX)[Q]["all"]
+    fields = ("explicit", "inferred", "both", "neither")
+    cell = source["cells"]
+    keys = ("AA", "AB", "BA", "BB")
+    require(set(cell) == set(keys) and all(r["n"] == 60 for r in cell.values()), "label cells")
+    rows = [[code[0], code[1], *(cell[code][f] for f in fields)] for code in keys]
+    total = [source["pooled"][f] for f in fields]
+    require(total == [sum(col) for col in list(zip(*rows))[2:]], "label totals")
+    rows.append(["Total", "", *total])
+    return tab("Qwen3 letters for the same optimal action",
+        ["Shown", "Best", "Explicit", "Inferred", "Both", "Neither"], rows, 2,
+        [MATRIX+"#pickrelease_t.all.{cells,pooled}"],
+        "Shown identifies the letter assigned to the observed value. Best is the optimal letter "
+        "in both tasks. Each row counts 60 installations. The last two columns count matches "
+        "to Best on both tasks or on neither. Totals pool four decisions per installation.",
+        rules=(4,), pad=1.9)
 
 
 def callers(summary):
@@ -127,7 +146,7 @@ def restrictions():
 
 def tables():
     summary = load(S)
-    return dict(models(summary, load(I)), callers=callers(summary), suites=suites(),
+    return dict(models(summary, load(I)), matched=match_labels(), callers=callers(summary), suites=suites(),
                 subsets=restrictions())
 
 

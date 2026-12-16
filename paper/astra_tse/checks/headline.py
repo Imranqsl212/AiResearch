@@ -152,6 +152,47 @@ def decoder_bounds(cells):
     return max(results)
 
 
+def same_goal(rows, name, g):
+    """Match by maximizing the enumerated ticket mass, using neither arm metadata nor grades."""
+    direct, hidden = {}, {}
+    for (f, arm), (answer, mass, _, trial) in g.items():
+        if max(mass) == 5:
+            continue
+        label = LABELS[mass.index(max(mass))]
+        groups = direct if max(mass) == 10 else hidden
+        require((f, label) not in groups, "reused target")
+        groups[f, label] = (answer, trial)
+    require(len(direct) == 4 and direct.keys() == hidden.keys(), "unpaired optimal actions")
+    for flip in (0, 1):
+        # In the high deck H is the majority, so its unique optimal label denotes the display.
+        follows = g[flip, "high"][1]
+        displayed = LABELS[follows.index(9)]
+        for wanted in LABELS:
+            left, right = direct[flip, wanted], hidden[flip, wanted]
+            require(left[1] != right[1], "paired a trial with itself")
+            code = displayed+wanted
+            row = rows[code]
+            require(name not in row, "repeat within one matched cell")
+            row[name] = left[0]+right[0]
+
+
+def cells_by_label(rows, projects):
+    result = {}
+    for code, cases in sorted(rows.items()):
+        require(set(cases) == set(projects), "matched case coverage")
+        target = code[1]
+        a = {k for k, v in cases.items() if v[0] == target}
+        b = {k for k, v in cases.items() if v[1] == target}
+        c = {k for k, v in projects.items() if v["direct"]["pass"]}
+        d = {k for k, v in projects.items() if v["evidence"]["pass"]}
+        require(c <= a and d <= b, "full pass must imply cell pass")
+        result[code] = dict(explicit=len(a), inferred=len(b), both=len(a & b),
+                            explicit_only=len(a-b), inferred_only=len(b-a),
+                            neither=len(cases)-len(a|b), replies=dict(Counter(cases.values())),
+                            direct_equivalent=a == c, evidence_equivalent=b == d)
+    return result
+
+
 def assess(group, arms):
     n, raw, best, used, exact, usable, same_input_tokens = (0,)*7
     record = Counter()
@@ -193,18 +234,20 @@ def reconstruct(key, read=files):
         records[name][f,arm] = answer,odds,tokens,trial
     require(len(records) == 60, "wrong project count")
     rows, direct, evidence, restricted = {}, Counter(), Counter(), Counter()
+    matched = {a+b: {} for a, b in product(LABELS, repeat=2)}
     for name,g in sorted(records.items()):
         require(len(g) == 10 and decks[name,"retain"] == decks[name,"change"], "block")
         require(sum(x!=y for x,y in zip(decks[name,"low"],decks[name,"high"])) == 8,"rate contrast")
         d = assess(g, ("retain","change"))
         e = assess(g, ("high","low"))
+        same_goal(matched, name, g)
         direct.update(d)
         evidence.update(e)
         if d["pass"]:
             restricted.update(e)
         rows[name] = {"direct": dict(d), "evidence": dict(e)}
     return dict(direct=dict(direct), evidence=dict(evidence), passing_direct=dict(restricted),
-                projects=rows)
+                projects=rows, matched=cells_by_label(matched, rows))
 
 
 def main():
@@ -216,7 +259,7 @@ def main():
         print(json.dumps(out,sort_keys=True,indent=2))
         return
     print("Each row covers 60 installations, 120 pairs and 240 decisions.")
-    print("Possible counts projects an oracle decoder could pass given only common context and reply.")
+    print("Possible counts installations a lookup could pass given only common context and reply.")
     print("Mean is expected ticket success under the stipulated request law.")
     print("Model        Task       Hits  Both Opposite Same  Pass Possible     Mean  Best mean")
     for name, report in out.items():
@@ -225,6 +268,12 @@ def main():
             print(f"{name:12} {task:10} {d['hits']:4} {d['both']:5} {d['opposite']:8} "
                   f"{d['same']:4} {d['pass']:5} {d['can_pass']:8} "
                   f"{d['mass']/2400:8.2%} {d['oracle_mass']/2400:10.2%}")
+    print("\nMatch by the label of the displayed value and the common target (60 per cell).")
+    print("Model        Display  Target    Explicit   Inferred   Both   Neither")
+    for name, report in out.items():
+        for code, cells in report["matched"].items():
+            print(f"{name:12} {code[0]:>6}    {code[1]:>4}    {cells['explicit']:8}  "
+                  f"{cells['inferred']:9}   {cells['both']:4}   {cells['neither']:7}")
 
 
 if __name__ == "__main__":

@@ -5,7 +5,7 @@ from io import StringIO
 from itertools import product
 import json
 
-from . import archive, callers, decoders, diagnostics, frame as screening, pairs, sampling
+from . import archive, callers, decoders, diagnostics, frame as screening, matched, pairs, sampling
 from .archive import EDITION, SIDS, check
 
 TARGET = EDITION / "results"
@@ -104,6 +104,7 @@ def assignments(frame, waves):
 def compute():
     frame, inventory, waves = archive.load()
     reports = diagnostics.all_reports(waves)
+    grids, matches = matched.analyze(waves, reports)
     audit = diagnostics.profiles(waves, reports)
     readers = decoders.evaluate(waves, reports)
     traces = callers.analyze(waves)
@@ -128,6 +129,8 @@ def compute():
     check(sum("masked_id" in row for row in observed) == 534, "mask reuse")
     return {
         "summary.json": json_bytes(estimates),
+        "matched.json": json_bytes(grids),
+        "matched.csv": csv_bytes(matches),
         "resampling.json": json_bytes(limits),
         "subsets.json": json_bytes(restrictions),
         "installations.csv": csv_bytes(assignments(frame, waves)),

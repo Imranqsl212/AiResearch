@@ -10,6 +10,7 @@ RESULTS = ROOT / "results"
 S = "summary.json"
 I = "resampling.json"
 R = "subsets.json"
+MATRIX = "matched.json"
 Q = "pickrelease_t"
 M = "pickrelease_m"
 LIT = "release_t"
@@ -35,7 +36,7 @@ def load(name):
 
 class Ledger:
     def __init__(self):
-        self.sources = {name: load(name) for name in (S, I, R, "installations.csv", "callers.csv")}
+        self.sources = {name: load(name) for name in (S, I, R, MATRIX, "installations.csv", "callers.csv")}
         self.items = {}
 
     def get(self, filename, path):
@@ -140,6 +141,25 @@ def evidence(book):
     sub = "profiles." + Q + ".given_direct.evidence"
     n, count = book.get(S, e+".projects"), book.get(S, e+".pairs")
     bind, add = book.bind, book.add
+    root = Q+".all"
+    bind(root+".cells.BA", "matched installations", dict(ba_order="explicit", ba_evidence="inferred",
+         ba_keep="orders.keep", ba_switch="orders.change"), n, filename=MATRIX)
+    bind(root+".cells.AB", "matched installations", dict(ab_order="explicit", ab_evidence="inferred"),
+         n, filename=MATRIX)
+    bind(LIT+".all.cells.BA", "matched installations", dict(value_ba_direct="explicit",
+         value_ba_inferred="inferred", value_ba_both="both"), n, filename=MATRIX)
+    bind(root+".pooled", "matched decisions", dict(matched_order_only="explicit_only"),
+         2*count, filename=MATRIX)
+    require(book.get(MATRIX, root+".pooled.inferred_only") == 0, "nested successes")
+    bind(root+".patterns.evidence", "installations", dict(display_always="first_target",
+         b_always="only_B"), n, filename=MATRIX)
+    require(book.get(MATRIX, root+".cells.BA.explicit_only_cell_pass") == 0 and
+            book.get(MATRIX, root+".cells.BA.explicit") == book.get(S, "profiles."+Q+".all.direct.passed")
+            and book.get(MATRIX, root+".cells.BA.replies.BB") +
+            book.get(MATRIX, root+".cells.BA.replies.AB") == n, "display B, best A")
+    require(book.get(MATRIX, root+".patterns.evidence.first_target") +
+            book.get(MATRIX, root+".patterns.evidence.only_B") == book.get(S, e+".two_collisions"),
+            "forms of repeated response")
     bind(e, "prompt decisions", dict(h_hits="hits", h_preserves="preserves", h_follows="follows"),
          2*count)
     bind(e, "prompts per deck condition", dict(h_high="first", h_low="second"), count)
