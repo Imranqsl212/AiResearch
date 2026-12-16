@@ -20,7 +20,7 @@ python3.11 -B -S -m unittest paper.astra_tse.checks.test_fresh
 
 ## Optional execution with the same local source
 
-This section imports third-party code. The preceding commands do not. Use a macOS test environment with CPython 3.11.18, system sandbox support and permission to read the worker's resident memory. No network access, installed packages or model weights are required. Supply directories of [pinned source archives](../../astra_next/release_expansion/README.md). Each compressed source must have the filename `<sha256>.tar.gz`. The study used the historical source subtrees, even when the released distribution offered another implementation.
+This section imports third-party code. The preceding commands do not. Use a macOS test environment with CPython 3.11.18, system sandbox support and permission to read the worker's resident memory. No network access, installed packages or model weights are required. Supply directories of [pinned source archives](../distribution/archives.csv). See the [cache instructions](../distribution/SOURCES.md). Each compressed source must have the filename `<sha256>.tar.gz`. The study used the historical source subtrees, even when the released distribution offered another implementation.
 
 ```sh
 python3.11 -B -S -m paper.astra_tse.replay.collect "$cache" --check-trees
