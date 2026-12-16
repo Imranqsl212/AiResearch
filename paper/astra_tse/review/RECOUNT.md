@@ -50,6 +50,18 @@ control and 0 to 33 in the evidence task on the planned 60 installations.
 No result can be estimated for Granite. A missing response contributes no
 observed success or failure.
 
+## Further checks in this edition
+
+The [matched comparison](../checks/crosstab.py) joins the two tasks on the
+installed and displayed values, option assignment and best physical target.
+It verifies all 1,068 match rows and both complete secondary summaries.
+The resampling audit uses these prompt readers and separately counts raw
+answer equivalence. It checks all 1,800 numbers for 360 estimates against
+the stored intervals and deletion ranges. A second check of [the exact
+distributions](../results/finite.json) conditions on the three repeated
+namespaces and verifies every endpoint and threshold mass. These checks
+were written with access to the results. See the [procedure](../analysis/paired.md).
+
 ## How to check
 
 Run these commands from the root of the reproduction directory with Python 3.11.
@@ -57,6 +69,8 @@ Run these commands from the root of the reproduction directory with Python 3.11.
 ```sh
 python3.11 -B -S -m paper.astra_tse.checks.recount
 python3.11 -B -S -m paper.astra_tse.checks.reconcile
+python3.11 -B -S -m paper.astra_tse.checks.bootstrap
+python3.11 -B -S -m paper.astra_tse.checks.finite
 ```
 
 [recount.json](recount.json) holds the comparison, including the full paired

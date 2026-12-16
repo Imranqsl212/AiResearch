@@ -10,6 +10,8 @@ Under a single labeling, the model solved {{d_both}} of {{pairs}} explicit pairs
 
 @figure breakdown
 
+Even for a single decision, Qwen3 chose the optimal letter {{ex_prompt}} percentage points more often on explicit orders than on inferred requests. The exact central 95% range under namespace resampling is {{ex_prompt_lo}} to {{ex_prompt_hi}} points. Requiring success on a pair gives a gap of {{ex_pair}} points ({{ex_pair_lo}} to {{ex_pair_hi}}). Requiring all four gives {{ex_installation}} points ({{ex_installation_lo}} to {{ex_installation_hi}}). The gap widens most when both opposing prompts must be correct.
+
 Consider just the {{q_pass}} installations where all explicit orders succeeded. Among their {{conditional_n}} evidence pairs, {{conditional_both}} solved both choices, {{conditional_wrong}} reversed both and {{conditional_same}} gave the same reply twice. The resulting expected agreement with the hidden request was {{conditional_mean}}%. The restriction selects on observed control performance. It shows that failures on the remaining installations cannot account for the pattern.
 
 ### Holding the correct action fixed
@@ -29,6 +31,8 @@ The letter replies reveal two ways to miss the reversal. Of the {{collision_two}
 For Qwen3 with letters, {{h_equal}} of {{pairs}} pairs produced identical replies. On {{h_mask}} pairs the same reply also appeared when the cards were masked. Of the {{h_disagree}} pairs with different replies, {{h_both}} pointed in the right direction and {{h_wrong}} in the wrong direction. Repeated replies achieve one half on average. Each correct pair adds 0.4 to its own mean relative to one half, and each reversed pair subtracts 0.4. The net difference of one pair explains the small gap between visible and masked evidence in [[tab:agreement]].
 
 @table agreement
+
+The ranges in [[tab:agreement]] use the original {{draws}} resamples. Computing the full bootstrap distribution for the Qwen3 letter gap gives endpoints of {{ex_lo}} and {{ex_hi}} points. At a discrete cutoff, sampling error can move an endpoint by a full step. Both ranges include zero.
 
 There are two distinct ways to lower expected agreement. An unusable reply earns zero. A usable choice can favor the less likely request. Qwen3 with literals lost {{strict_loss}} percentage points relative to masking. Charging each additional rejection half a point of expected agreement accounts for a loss of {{coverage_loss}} points. The alignment of the remaining choices contributed {{alignment_gain}} points in the other direction. An aggregate loss can therefore coexist with slightly favorable alignment. Neither complete model passed the four-part evidence test on any installation under either original interface. The secondary reader gives one success to Ministral on literals, a series that still fails the direct control.
 

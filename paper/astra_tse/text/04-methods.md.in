@@ -38,6 +38,8 @@ The secondary endpoint requires all four more likely actions on the visible deck
 
 We give equal weight to packages. The planned project bootstrap used {{draws}} resamples with replacement and the same seed as the roster. We also regroup by {{namespaces}} repository namespaces inferred from distribution metadata, retaining paired observations within each group [@cam15]. We report empirical 2.5th and 97.5th percentiles and ranges after deleting one unit. These are sensitivity descriptions for this fixed set. A zero in every installation remains zero in every resample. It gives no upper bound on unseen packages. For interrupted rosters we allow every remaining block to fail or pass [@manski05].
 
+For the paired gaps between tasks we also computed the exact bootstrap distribution. Each possible draw adds the group's difference in success counts and its number of opportunities to two running totals. We count how many sequences reach each pair of totals after as many independent draws with replacement as there are groups. The ratio of the totals gives the paired gap. Exact here refers to the resampling calculation. It leaves the choice of packages and models unchanged.
+
 The choice to foreground the contrast between explicit and inferred orders followed inspection of all available results. Pair classifications, decoder limits, analyses restricted to successful installations and links from decisions to calls are retrospective. We keep the original primary criterion and report each complete model and interface.
 
 ### Source and caller checks

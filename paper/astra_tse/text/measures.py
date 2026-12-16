@@ -11,6 +11,7 @@ S = "summary.json"
 I = "resampling.json"
 R = "subsets.json"
 MATRIX = "matched.json"
+FINITE = "finite.json"
 Q = "pickrelease_t"
 M = "pickrelease_m"
 LIT = "release_t"
@@ -36,7 +37,7 @@ def load(name):
 
 class Ledger:
     def __init__(self):
-        self.sources = {name: load(name) for name in (S, I, R, MATRIX, "installations.csv", "callers.csv")}
+        self.sources = {name: load(name) for name in (S, I, R, MATRIX, FINITE, "installations.csv", "callers.csv")}
         self.items = {}
 
     def get(self, filename, path):
@@ -141,6 +142,12 @@ def evidence(book):
     sub = "profiles." + Q + ".given_direct.evidence"
     n, count = book.get(S, e+".projects"), book.get(S, e+".pairs")
     bind, add = book.bind, book.add
+    for stat in ("prompt", "pair", "installation"):
+        bind(Q+"_"+stat+".namespace", "percentage points", {
+            "ex_"+stat: "estimate", "ex_"+stat+"_lo": "percentiles.0",
+            "ex_"+stat+"_hi": "percentiles.1"}, filename=FINITE, fmt=2)
+    bind(Q+"_gain.project", "percentage points", dict(ex_lo="percentiles.0", ex_hi="percentiles.1"),
+         filename=FINITE, fmt=2)
     root = Q+".all"
     bind(root+".cells.BA", "matched installations", dict(ba_order="explicit", ba_evidence="inferred",
          ba_keep="orders.keep", ba_switch="orders.change"), n, filename=MATRIX)

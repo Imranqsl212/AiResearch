@@ -464,7 +464,8 @@
     "display": "10,000",
     "operation": "identity",
     "sections": [
-      "Study design"
+      "Study design",
+      "RQ2. Inferring the request"
     ],
     "source": "summary.json#draws",
     "unit": "bootstrap samples",
@@ -480,6 +481,127 @@
     "source": "summary.json#frame.eligible",
     "unit": "distributions",
     "value": 61
+  },
+  "ex_hi": {
+    "denominator": null,
+    "display": "1.67",
+    "operation": "identity",
+    "sections": [
+      "RQ2. Inferring the request"
+    ],
+    "source": "finite.json#pickrelease_t_gain.project.percentiles.1",
+    "unit": "percentage points",
+    "value": 1.6667
+  },
+  "ex_installation": {
+    "denominator": null,
+    "display": "83.33",
+    "operation": "identity",
+    "sections": [
+      "RQ2. Inferring the request"
+    ],
+    "source": "finite.json#pickrelease_t_installation.namespace.estimate",
+    "unit": "percentage points",
+    "value": 83.3333
+  },
+  "ex_installation_hi": {
+    "denominator": null,
+    "display": "92.73",
+    "operation": "identity",
+    "sections": [
+      "RQ2. Inferring the request"
+    ],
+    "source": "finite.json#pickrelease_t_installation.namespace.percentiles.1",
+    "unit": "percentage points",
+    "value": 92.7273
+  },
+  "ex_installation_lo": {
+    "denominator": null,
+    "display": "74.14",
+    "operation": "identity",
+    "sections": [
+      "RQ2. Inferring the request"
+    ],
+    "source": "finite.json#pickrelease_t_installation.namespace.percentiles.0",
+    "unit": "percentage points",
+    "value": 74.1379
+  },
+  "ex_lo": {
+    "denominator": null,
+    "display": "-2.67",
+    "operation": "identity",
+    "sections": [
+      "RQ2. Inferring the request"
+    ],
+    "source": "finite.json#pickrelease_t_gain.project.percentiles.0",
+    "unit": "percentage points",
+    "value": -2.6667
+  },
+  "ex_pair": {
+    "denominator": null,
+    "display": "85.83",
+    "operation": "identity",
+    "sections": [
+      "RQ2. Inferring the request"
+    ],
+    "source": "finite.json#pickrelease_t_pair.namespace.estimate",
+    "unit": "percentage points",
+    "value": 85.8333
+  },
+  "ex_pair_hi": {
+    "denominator": null,
+    "display": "92.37",
+    "operation": "identity",
+    "sections": [
+      "RQ2. Inferring the request"
+    ],
+    "source": "finite.json#pickrelease_t_pair.namespace.percentiles.1",
+    "unit": "percentage points",
+    "value": 92.3729
+  },
+  "ex_pair_lo": {
+    "denominator": null,
+    "display": "79.31",
+    "operation": "identity",
+    "sections": [
+      "RQ2. Inferring the request"
+    ],
+    "source": "finite.json#pickrelease_t_pair.namespace.percentiles.0",
+    "unit": "percentage points",
+    "value": 79.3103
+  },
+  "ex_prompt": {
+    "denominator": null,
+    "display": "45.83",
+    "operation": "identity",
+    "sections": [
+      "RQ2. Inferring the request"
+    ],
+    "source": "finite.json#pickrelease_t_prompt.namespace.estimate",
+    "unit": "percentage points",
+    "value": 45.8333
+  },
+  "ex_prompt_hi": {
+    "denominator": null,
+    "display": "50.00",
+    "operation": "identity",
+    "sections": [
+      "RQ2. Inferring the request"
+    ],
+    "source": "finite.json#pickrelease_t_prompt.namespace.percentiles.1",
+    "unit": "percentage points",
+    "value": 50.0
+  },
+  "ex_prompt_lo": {
+    "denominator": null,
+    "display": "41.80",
+    "operation": "identity",
+    "sections": [
+      "RQ2. Inferring the request"
+    ],
+    "source": "finite.json#pickrelease_t_prompt.namespace.percentiles.0",
+    "unit": "percentage points",
+    "value": 41.7969
   },
   "first_card": {
     "denominator": 60,

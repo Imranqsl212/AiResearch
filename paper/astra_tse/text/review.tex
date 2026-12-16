@@ -155,6 +155,8 @@ The secondary endpoint requires all four more likely actions on the visible deck
 
 We give equal weight to packages. The planned project bootstrap used 10,000 resamples with replacement and the same seed as the roster. We also regroup by 54 repository namespaces inferred from distribution metadata, retaining paired observations within each group \cite{cam15}. We report empirical 2.5th and 97.5th percentiles and ranges after deleting one unit. These are sensitivity descriptions for this fixed set. A zero in every installation remains zero in every resample. It gives no upper bound on unseen packages. For interrupted rosters we allow every remaining block to fail or pass \cite{manski05}.
 
+For the paired gaps between tasks we also computed the exact bootstrap distribution. Each possible draw adds the group's difference in success counts and its number of opportunities to two running totals. We count how many sequences reach each pair of totals after as many independent draws with replacement as there are groups. The ratio of the totals gives the paired gap. Exact here refers to the resampling calculation. It leaves the choice of packages and models unchanged.
+
 The choice to foreground the contrast between explicit and inferred orders followed inspection of all available results. Pair classifications, decoder limits, analyses restricted to successful installations and links from decisions to calls are retrospective. We keep the original primary criterion and report each complete model and interface.
 
 \subsection{Source and caller checks}
@@ -239,6 +241,8 @@ Under a single labeling, the model solved 109 of 120 explicit pairs and 6 of 120
 \caption{Success on one prompt, both prompts in a pair and all four prompts at one installation. Denominators per series and task are 240, 120 and 60, respectively. Intervals span the central 95\% of estimates from resampling repository namespaces with package weights. Some intervals fit inside the symbols.}\label{fig:breakdown}
 \end{figure*}
 
+Even for a single decision, Qwen3 chose the optimal letter 45.83 percentage points more often on explicit orders than on inferred requests. The exact central 95\% range under namespace resampling is 41.80 to 50.00 points. Requiring success on a pair gives a gap of 85.83 points (79.31 to 92.37). Requiring all four gives 83.33 points (74.14 to 92.73). The gap widens most when both opposing prompts must be correct.
+
 Consider just the 50 installations where all explicit orders succeeded. Among their 100 evidence pairs, 4 solved both choices, 7 reversed both and 89 gave the same reply twice. The resulting expected agreement with the hidden request was 48.8\%. The restriction selects on observed control performance. It shows that failures on the remaining installations cannot account for the pattern.
 
 \subsection{Holding the correct action fixed}
@@ -291,6 +295,8 @@ Ministral & Literal & 0.00 & 0.00 & 0.00 & constant \\
 \end{tabular*}\par\vspace{2pt}
 \parbox{\linewidth}{\footnotesize\raggedright Deck and mask are percentages over 60 installations. The gap is their paired difference in points. Ranges resample installations. A constant gap has no variation to resample.}
 \end{table}
+
+The ranges in Table~\ref{tab:agreement} use the original 10,000 resamples. Computing the full bootstrap distribution for the Qwen3 letter gap gives endpoints of -2.67 and 1.67 points. At a discrete cutoff, sampling error can move an endpoint by a full step. Both ranges include zero.
 
 There are two distinct ways to lower expected agreement. An unusable reply earns zero. A usable choice can favor the less likely request. Qwen3 with literals lost 6.79 percentage points relative to masking. Charging each additional rejection half a point of expected agreement accounts for a loss of 7.29 points. The alignment of the remaining choices contributed 0.50 points in the other direction. An aggregate loss can therefore coexist with slightly favorable alignment. Neither complete model passed the four-part evidence test on any installation under either original interface. The secondary reader gives one success to Ministral on literals, a series that still fails the direct control.
 
@@ -469,7 +475,7 @@ The byline-free companion includes the exact source records used here.
 
 OpenAI Codex (GPT-6) generated or revised the title, abstract, every section of this article and the supplement. Its work included study design, prompt construction, data collection code, statistical analysis, interpretation, table and figure generation, reference preparation and internal AI review. The local models described in the methods supplied the evaluated replies. No independent human ratings enter the reported results.
 
-\IEEEtriggeratref{26}
+\IEEEtriggeratref{22}
 
 \begin{thebibliography}{99}\raggedright\interlinepenalty=10000\relax
 
