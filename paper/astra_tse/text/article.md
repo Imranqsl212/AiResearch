@@ -4,7 +4,7 @@ Imran Zakirov, Nuriya Iosifova, Anna Kramich
 
 ## Abstract
 
-An execution trace can illustrate a requirement or a bug. Can its selection process tell an assistant which behavior to preserve? We tested choices between two defaults in 60 Python packages. Explicit tickets named the target. Without a ticket, reversing the sampling probabilities made the same displayed binding favor opposite requests. We crossed opposite optimal actions with two label assignments. In a retrospective comparison, Qwen3 4B with letter replies followed all four orders at 50 of 60 installations and made all four optimal inferences at 0 of 60. Across 120 inference pairs, it chose both optimal actions in 6, chose neither in 7 and repeated its answer in 107. A lookup fitted separately to each installation and labeling could recover only one complete success from single replies. Ministral 3 3B always chose B with letter replies. Neither task required reading code. Separately, a deterministic rule used caller results to select files in 7 packages. Under an assumed sampling law, using this evidence reduced expected mismatch on new inputs from 25% to 15%. Only 14 of 56 comparisons required different files for opposite requests. In that subset mismatch fell from 50% to 10%. No model saw these caller observations.
+A trace can show what a client wants or what went wrong. Can an assistant infer a requested default? We paired opposite orders under both labelings of two defaults in 60 Python packages. Without an order, changing the sampling probabilities made the same displayed value favor opposite requests. In a retrospective comparison, Qwen3 4B with letter replies followed all four orders at 50 of 60 installations and made all four optimal inferences at 0 of 60. When B denoted the displayed value and A was optimal, it chose A on 50 of 60 orders and 0 of 60 inferences. Across 120 opposing inference pairs, it reversed correctly in 6, reversed incorrectly in 7 and repeated its answer in 107. A fitted lookup given single replies and fixed context could recover only one complete success. Ministral 3 3B always chose B with letters. Neither task required code comprehension. Separately, a deterministic rule used caller results in 7 packages. Under an assumed sampling law, expected mismatch on new inputs fell from 25% to 15%. Only 14 of 56 comparisons required different files for opposite requests. In that subset mismatch fell from 50% to 10%. No model saw these caller results.
 
 **Index terms** API evolution, test oracles, code generation, software maintenance, empirical software engineering
 
@@ -187,7 +187,7 @@ Qwen3 with the letter interface was the only complete primary series to pass bot
 
 Keep and switch each count hits out of 120. All four counts installations. Invalid counts replies outside the menu among the 240 explicit orders.
 
-The high project count follows in part from the margins. Across 240 replies the model made 11 errors. Even if each error affected a different installation, at least 49 would still pass. The observed count tells us little about a special capacity for consistency beyond following the individual letters. Indeed, copying the final ticket character would score perfectly without inspecting a single line of code.
+The 50 complete successes follow closely from the individual answers. Qwen3 made 11 errors in 240 replies. Even if each error affected a different installation, at least 49 would pass. The count offers little additional evidence of consistency. Copying the last ticket character would give a perfect score without inspecting the signature.
 
 When Qwen3 had to emit a literal, 28 installations passed. Of the 60 matched installations, 30 passed only with letters, 8 only with literals, 20 with both and 2 with neither. The paired difference was 36.67 percentage points. Its simulated central 95% range under namespace resampling was 20.97 to 52.63 points.
 
@@ -258,7 +258,7 @@ The zero in this cell depends on the interface. With literals, Qwen3 chose the v
 
 ### What information survives in the answer?
 
-Qwen3 returned identical letters in 107 of 120 evidence pairs. In 103 pairs the masked prompt also received that answer. Of 48 installations with repeats under both labelings, 28 always chose the display and 20 always chose B. Both patterns earn half credit. They select different edits whenever the display is A.
+Qwen3 returned identical letters in 107 of 120 evidence pairs. In 103 pairs the masked prompt also received that answer. At 48 installations the answer repeated under both labelings. Qwen3 always chose the display at 28 and always chose B at 20. Both patterns earn half credit. They select different edits whenever the display is A.
 
 **Table 4.** Expected agreement with a hidden request
 
@@ -273,7 +273,7 @@ Deck and mask are percentages over 60 installations. The gap is their paired dif
 
 Of the 13 remaining pairs, 6 reversed correctly and 7 reversed incorrectly. Each correct pair raises its mean agreement by 0.4 relative to one half. Each reversed pair lowers it by 0.4. A net deficit of one pair accounts for the entire gap in Table 4. The table uses 10,000 simulated resamples. The exact project bootstrap range for the Qwen3 letter gap is -2.67 to 1.67 points. Both ranges include zero.
 
-For literals, rejection and choice have different effects. Qwen3 lost 6.79 points relative to masking. Extra rejections at half credit forgone each cost 7.29 points. Alignment among usable choices added 0.50 points. Neither complete model passed the evidence criterion at any site under either primary interface. The secondary reader gives Ministral one such success while it still fails the explicit control.
+For literals, rejection and choice have different effects. Qwen3 lost 6.79 points relative to masking. At half a point per additional rejection, lost coverage cost 7.29 percentage points. Choices among the usable replies regained 0.50 points. No complete primary series met the inference criterion at any site. The secondary reader gives Ministral one such success while it still fails the explicit control.
 
 ### What does agreement certify?
 
@@ -287,13 +287,13 @@ $$
 \frac{J}{K}-\frac{1}{2}=\frac{S-N}{2K}.\tag{4}
 $$
 
-By (4), filtering cannot move a fraction from below one half to above it. The identity also holds when a test instead requires different choices on opposite prompts. Only 6 of 13 such Qwen3 evidence pairs have the right orientation. No installation passes both checks ([S29](../supplement/guide.md#contrast)).
+By (4), filtering cannot move a fraction from below one half to above it. The identity also holds when a test instead requires different choices on opposite prompts. Only 6 of 13 such Qwen3 evidence pairs reversed in the right direction. No installation passes both checks ([S29](../supplement/guide.md#contrast)).
 
 For literals the label check retained 85 orders. It got 82 right and 3 switch orders wrong. Of 52 retained inferences, 27 were optimal. The identity applies after excluding comparisons with an unusable reply.
 
 ### How many decisions could a lookup recover?
 
-**One reply at a time.** At 11 additional installations the replies repeat under one labeling. Only one installation has distinct replies under both. A fitted lookup keyed by installation and labeling can therefore recover one complete evidence success and at most 54.33% expected agreement by (2). The observed mean is 49.67% and the full deck permits 90%. For orders the limit is 50 installations, already attained ([S24](../supplement/guide.md#mappings)).
+**One reply at a time.** Qwen3 repeated its letter under both labelings at 48 sites and under just one at 11. Only one site had distinct replies under both. A fitted lookup keyed by installation and labeling can therefore recover one complete evidence success and at most 54.33% expected agreement by (2). The observed mean is 49.67% and the full deck permits 90%. For orders the limit is 50 installations, already attained ([S24](../supplement/guide.md#mappings)).
 
 The exception is `pytest`. In `addUnexpectedSuccess`, the installed default for `reason` is `None`. The display shows the alternative, an empty string. Qwen3 answered A on the high deck and B on the low deck under both menus. Exchanging labels reverses the meaning of both answers. A lookup given the installation and proposed physical value without the labeling recovers zero complete sites and at most 53.67% agreement. The best single mapping from letters to letters across sites exchanges A and B and reaches 50.33%.
 
@@ -311,21 +311,23 @@ A controller reading just three fixed cards can always recover the majority on t
 
 ### From a selected binding to a file
 
-All 120 base files passed both source checks ([S42](../supplement/guide.md#source-files)). Keeping the binding preserved every byte. Switching inserted the opposite release's scalar. The checker rejected all 240 comparisons against the wrong requested value. These results establish a destination for every valid decision, including a valid decision that violates its ticket.
+All 120 base files passed both source checks ([S42](../supplement/guide.md#source-files)). Keeping preserved every byte. Switching replaced the default with the other release's literal. The checker rejected all 240 deliberately wrong targets. Thus every usable choice selects a verified file, even when it violates the ticket.
 
-We searched the distributed tests for calls matching the function or class name and the keyword ([S71](../supplement/guide.md#test-usage)). In 10 packages we found at least one of the two literals. There Qwen3 satisfied all four orders at 8 installations with letters and 8 with literals. Across the remaining 50 installations the counts were 42 and 20. This retrospective screen misses aliases and positional arguments. A matching name need not identify the same method.
+We searched distributed tests for the same callee name and keyword ([S71](../supplement/guide.md#test-usage)). In the 10 packages with either literal, Qwen3 satisfied all four orders at 8 sites with letters and 8 with literals. The other 50 sites gave 42 and 20. This retrospective screen misses aliases and positional arguments. Names alone cannot establish which method ran.
 
-Only one package contained both literals. In Datasets, an upstream test sets `contiguous` both ways when splitting rows ([S72](../supplement/guide.md#shard)). Changing the default leaves these explicit calls unchanged. Under omission, the settings yield identical part sizes for every valid split. One rule groups consecutive rows. The other takes every $s$-th row for $s$ parts. Checking row identities can reveal the difference.
+Only one package showed both literals. In Datasets a test sets `contiguous` both ways ([S72](../supplement/guide.md#shard)). Splitting rows into $s$ parts gives identical sizes whether each part takes consecutive rows or every $s$-th row. Under omission a change can affect membership while leaving every size check intact.
+
+A MessagePack test compares buffered output with `packb` on `[1, 2]`. Both sides specify `True`. We reconstructed the two sides in 72 calls ([S73](../supplement/guide.md#buffer)). With the buffer argument omitted, neither the integers nor `[1, '2']` exposed the edit. On `[1, b'2']` a fixed reference distinguished the files in both releases. If both sides used the default, the expected bytes changed with the program. With that shared default, 4 of four Qwen3 letter choices on visible decks passed. A reference fixed to the more likely setting accepted 2.
 
 ### Which calls reached the declaration?
 
-Of 288 recorded calls, 234 reached the target with the expected binding. The driver logged 255 matching entries. In 21 calls to `peewee`, it recorded the same binding twice. We count each call once. Only 14 of 24 inputs, from 7 packages, had every required trace. The 10 incomplete inputs include import errors, failed calls and an access restriction. A fresh interpreter reproduced the full sequence of typed entries and the recorded result or exception in 288 of 288 calls. Repeating failures left the same inputs unavailable. All 56 explicit override comparisons on complete inputs agreed with their own unmodified release.
+Of 288 calls, 234 reached the target with the expected binding. The 255 matching entries include 21 calls to `peewee` with two entries each. The 14 of 24 inputs with complete traces came from 7 packages. Import errors, failed calls and an access restriction left 10 incomplete. Fresh interpreters reproduced the typed traces and results or exceptions in 288 of 288 calls, including the failures. All 56 explicit overrides on complete inputs agreed with their unmodified release.
 
-One complete input, a nonfinite float in simplejson, raised an exception on one release. This example is consistent with the documented change to `allow_nan` [46]. The edit reproduced the opposite observation in both directions if an exception class counts as an outcome. We report that separately from the 13 inputs that returned on both releases.
+A nonfinite float raised an exception on one release of simplejson, consistent with the documented change to `allow_nan` [46]. Counting the exception class as an outcome, the edit matched the other release in both directions. We separate this case from the 13 inputs returning on both releases.
 
 ### Two tests with different targets
 
-Each returning input can be checked starting from either release. On all 26 input-direction combinations, omission in the original file reproduced the result of passing its own default explicitly. Omission in the edited file reproduced the result of passing the other value explicitly on that same base. Yet on only 12 combinations did the explicit settings produce distinct observations. A local test on the other combinations could not detect the selected default change from the recorded result.
+For each returning input we tested both migration directions. In all 26 comparisons, omitting the argument before and after editing reproduced the results of explicitly passing the original and alternative values on that base, respectively. Only 12 comparisons produced distinct outcomes. Elsewhere a local result could not reveal the edit.
 
 The local comparison requires only six calls on one base. This lets us recover 10 comparisons for which the other base lacks traces. Counting exceptions by class, the two settings yield different results on 20 of 38 complete local comparisons. Restricting this check to the 35 with six normal returns leaves 18 that distinguish the values. In every complete comparison the edited omission agreed with the explicit alternative on the original base.
 
@@ -346,15 +348,15 @@ Using the other release as a reference changes the question (Table 5). Both file
 
 Each returning input contributes two directions. Edit and Original count directions where that file alone matches. Every explicit override stayed stable. Ten incomplete inputs and one with a reference exception are separate.
 
-**A useful witness.** Falcon changed its timestamp pattern to interpret an offset [47]. For the input ending in `+0200`, one release returned no datetime and the other produced a datetime with a two-hour offset. Transferring just the default reproduced the other observation in both directions. The result also transferred for the input ending in `Z`.
+**A useful witness.** Falcon changed its timestamp pattern [47]. On a string ending in `+0200`, one release returned no datetime and the other returned a datetime with a two-hour offset. Transferring the default reproduced the opposite observation in each direction, also on a string ending in `Z`.
 
 **A misleading success.** In Click 7.0 and 8.3.1, both unmodified releases produced `Usage: demo [FILE]` for the nonempty argument string. Replacing the earlier prefix with the newer `None` produced `Nonedemo [FILE]` on the old base. Page [S46](../supplement/guide.md#other-base) lists all four results. We omit final newlines here. The edit satisfies an exact request for the newer binding while breaking agreement on this input. With an empty argument string the edit went undetected.
 
-**A transfer with no matching file.** For the older Marshmallow base in our collection example, both available settings yielded the same result. Neither reproduced the newer release. In the reverse direction the transfer worked on both inputs. The two-literal menu is too small to express some behavioral requests.
+**Neither file works.** On the older Marshmallow base both settings gave the same result. Neither matched the newer release. In reverse the edit worked on both inputs. Some behavioral requests exceed this menu of two literals.
 
 ### Joining the recorded choices to the tests
 
-The model saw one base per package ([S48](../supplement/guide.md#joins)–[S49](../supplement/guide.md#linked-sites)). This leaves 13 returning inputs for a direct join, with no duplication for labelings. On 8 of these inputs Qwen3 with letters selected the intended switch under both labels. On 9 inputs both selected files would match the opposite release. Only 7 satisfied both conditions. On just 3 of these inputs the model also met the keep orders and the test rejected the original file.
+On the assigned base we linked choices to 13 returning inputs ([S48](../supplement/guide.md#joins)–[S49](../supplement/guide.md#linked-sites)). Qwen3 with letters selected the requested switch under both labelings on 8 inputs. Both selected files matched the opposite release on 9. Only 7 met both criteria. Requiring correct keep orders and a test that rejects the original file leaves 3.
 
 **Table 6.** Qwen3 orders and tests on the assigned release
 
@@ -376,7 +378,7 @@ Selection changes the interface ranking. Among all 12 attempted packages, Qwen3 
 
 Consider scoring only agreement with the opposite release on switch requests. Always keeping passes 8 inputs and always switching passes 11 of 13. Qwen3 literals pass 12. The apparent gain over always switching comes from Click. Both literal replies kept the old value against the order, passing the nonempty usage test. Both letters implemented the switch and failed that test. Without Click, literals and always switching each pass 10 of 11 inputs.
 
-Ministral always chose B, so it could never select the intended switch under both labelings. Yet both of its selected files would pass the opposite-release check on 6 inputs. These are exactly the inputs on which both files pass. This is a concrete way a test-only score can reward a policy that ignores the request. We linked each reply to an existing file and call. These examples share inputs and packages, and the small purposive panel gives no estimate of a deployment rate.
+With letter replies Ministral always chose B and never switched under both labelings. Yet both choices passed the opposite-release test on 6 inputs, precisely those accepting either file. A test-only score can reward ignoring the request. These file comparisons reuse calls within a small purposive sample.
 
 ## RQ4. Using a result to guide migration
 
@@ -485,13 +487,13 @@ With the count and both request probabilities by label, Qwen3 succeeded on 6 Pyt
 
 ### Evaluating a maintenance tool
 
-Issue opposite requests on the same file, then exchange the labels. The edit should reverse with the order and survive relabeling. Following the display ignores the order. Always choosing B changes the edit when the menu changes.
+Give opposite orders on one file, then exchange the labels. The edit should reverse with the order and survive relabeling. Keep the request available to the tool that applies the edit.
 
-Keep the request available to the tool applying the edit. Enforce a named value directly when possible. For a trace, establish why the client selected it. In the MessagePack example, ask whether a reader should accept the old encoding of a byte string or distinguish bytes from text.
+Enforce a named value directly when possible. With a trace, ask why the client supplied it. In MessagePack, does the reader need the legacy encoding or a way to distinguish bytes from text?
 
 What is clarification worth [48]? If a perfect answer avoids a unit loss, ask when the error probability exceeds the fee ([S30](../supplement/guide.md#fees)). When neither file may work, compare the fee with the attainable loss reduction. At a fee of 0.2 per input the informed migration rule never asked ([S59](../supplement/guide.md#migration-ask)). The models could not ask.
 
-Run both files on an input where the requests imply different results. The MessagePack byte string qualifies. If neither file passes, look beyond the declaration. Whether these checks save developer time remains open.
+Test both files on an input that separates the requirements. Fix the expected result independently of the default. If neither file passes, look beyond the declaration. Any time savings remain unmeasured.
 
 ### Threats to validity
 

@@ -1,0 +1,79 @@
+{
+  "comparisons": {
+    "False-False": {
+      "comparable": 6,
+      "detections": [],
+      "edited_pass": 6,
+      "original_pass": 6
+    },
+    "False-True": {
+      "comparable": 6,
+      "detections": [],
+      "edited_pass": 4,
+      "original_pass": 4
+    },
+    "False-omit": {
+      "comparable": 6,
+      "detections": [
+        "new/bytes",
+        "old/bytes"
+      ],
+      "edited_pass": 5,
+      "original_pass": 5
+    },
+    "True-False": {
+      "comparable": 6,
+      "detections": [],
+      "edited_pass": 4,
+      "original_pass": 4
+    },
+    "True-True": {
+      "comparable": 6,
+      "detections": [],
+      "edited_pass": 6,
+      "original_pass": 6
+    },
+    "True-omit": {
+      "comparable": 6,
+      "detections": [
+        "new/bytes",
+        "old/bytes"
+      ],
+      "edited_pass": 5,
+      "original_pass": 5
+    },
+    "omit-False": {
+      "comparable": 6,
+      "detections": [
+        "new/bytes",
+        "old/bytes"
+      ],
+      "edited_pass": 5,
+      "original_pass": 5
+    },
+    "omit-True": {
+      "comparable": 6,
+      "detections": [
+        "new/bytes",
+        "old/bytes"
+      ],
+      "edited_pass": 5,
+      "original_pass": 5
+    },
+    "omit-omit": {
+      "comparable": 6,
+      "detections": [],
+      "edited_pass": 6,
+      "original_pass": 6
+    }
+  },
+  "format_disagreements": [],
+  "last": "e0ad646af7bae49c34bf9994099f02c2f208c569e3257f69aee933f8107de94d",
+  "plan": "bcde9fd438c940ed0c7067ab4f2fe4a09d89d2bbe0044b6dc626413841abf0c6",
+  "planned": 72,
+  "received": 72,
+  "started": 72,
+  "unavailable": [],
+  "unresolved": 0,
+  "usable": 72
+}

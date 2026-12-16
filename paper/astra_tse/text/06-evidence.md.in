@@ -26,13 +26,13 @@ The zero in this cell depends on the interface. With literals, Qwen3 chose the v
 
 ### What information survives in the answer?
 
-Qwen3 returned identical letters in {{h_equal}} of {{pairs}} evidence pairs. In {{h_mask}} pairs the masked prompt also received that answer. Of {{collision_two}} installations with repeats under both labelings, {{display_always}} always chose the display and {{b_always}} always chose B. Both patterns earn half credit. They select different edits whenever the display is A.
+Qwen3 returned identical letters in {{h_equal}} of {{pairs}} evidence pairs. In {{h_mask}} pairs the masked prompt also received that answer. At {{collision_two}} installations the answer repeated under both labelings. Qwen3 always chose the display at {{display_always}} and always chose B at {{b_always}}. Both patterns earn half credit. They select different edits whenever the display is A.
 
 @table agreement
 
 Of the {{h_disagree}} remaining pairs, {{h_both}} reversed correctly and {{h_wrong}} reversed incorrectly. Each correct pair raises its mean agreement by 0.4 relative to one half. Each reversed pair lowers it by 0.4. A net deficit of one pair accounts for the entire gap in [[tab:agreement]]. The table uses {{draws}} simulated resamples. The exact project bootstrap range for the Qwen3 letter gap is {{ex_lo}} to {{ex_hi}} points. Both ranges include zero.
 
-For literals, rejection and choice have different effects. Qwen3 lost {{strict_loss}} points relative to masking. Extra rejections at half credit forgone each cost {{coverage_loss}} points. Alignment among usable choices added {{alignment_gain}} points. Neither complete model passed the evidence criterion at any site under either primary interface. The secondary reader gives Ministral one such success while it still fails the explicit control.
+For literals, rejection and choice have different effects. Qwen3 lost {{strict_loss}} points relative to masking. At half a point per additional rejection, lost coverage cost {{coverage_loss}} percentage points. Choices among the usable replies regained {{alignment_gain}} points. No complete primary series met the inference criterion at any site. The secondary reader gives Ministral one such success while it still fails the explicit control.
 
 ### What does agreement certify?
 
@@ -44,13 +44,13 @@ Among $N$ comparisons with two usable answers, suppose the tool accepts $K>0$ an
 
 @equation screen
 
-By [[eq:screen]], filtering cannot move a fraction from below one half to above it. The identity also holds when a test instead requires different choices on opposite prompts. Only {{h_both}} of {{h_disagree}} such Qwen3 evidence pairs have the right orientation. No installation passes both checks ([[sup:contrast]]).
+By [[eq:screen]], filtering cannot move a fraction from below one half to above it. The identity also holds when a test instead requires different choices on opposite prompts. Only {{h_both}} of {{h_disagree}} such Qwen3 evidence pairs reversed in the right direction. No installation passes both checks ([[sup:contrast]]).
 
 For literals the label check retained {{literal_order_kept}} orders. It got {{literal_order_best}} right and {{literal_order_wrong}} switch orders wrong. Of {{literal_deck_kept}} retained inferences, {{literal_deck_best}} were optimal. The identity applies after excluding comparisons with an unusable reply.
 
 ### How many decisions could a lookup recover?
 
-**One reply at a time.** At {{collision_one}} additional installations the replies repeat under one labeling. Only {{sole}} installation has distinct replies under both. A fitted lookup keyed by installation and labeling can therefore recover one complete evidence success and at most {{oracle_mean}}% expected agreement by [[eq:ceiling]]. The observed mean is {{raw_mean}}% and the full deck permits 90%. For orders the limit is {{q_pass}} installations, already attained ([[sup:mappings]]).
+**One reply at a time.** Qwen3 repeated its letter under both labelings at {{collision_two}} sites and under just one at {{collision_one}}. Only {{sole}} site had distinct replies under both. A fitted lookup keyed by installation and labeling can therefore recover one complete evidence success and at most {{oracle_mean}}% expected agreement by [[eq:ceiling]]. The observed mean is {{raw_mean}}% and the full deck permits 90%. For orders the limit is {{q_pass}} installations, already attained ([[sup:mappings]]).
 
 The exception is `pytest`. In `addUnexpectedSuccess`, the installed default for `reason` is `None`. The display shows the alternative, an empty string. Qwen3 answered A on the high deck and B on the low deck under both menus. Exchanging labels reverses the meaning of both answers. A lookup given the installation and proposed physical value without the labeling recovers zero complete sites and at most {{physical_mean}}% agreement. The best single mapping from letters to letters across sites exchanges A and B and reaches {{global_mean}}%.
 

@@ -26,6 +26,8 @@ PROJECTION = "projection.json"
 CUES = "cues.json"
 RELIABILITY = "reliability.json"
 USAGE = "test_usage.json"
+BUFFER = "buffer.json"
+BUFFER_LINK = "buffer_choices.csv"
 Q = "pickrelease_t"
 M = "pickrelease_m"
 LIT = "release_t"
@@ -63,6 +65,7 @@ class Ledger:
     def __init__(self):
         self.sources = {name: load(name) for name in (S, I, R, MATRIX, FINITE, SCREEN, STAKES,
                                                        FORMATTING, FALLBACK, MENUS, FRESH, JOINT, SELECTION, HOLDOUT, PROJECTION, CUES, RELIABILITY, USAGE,
+                                                       BUFFER, BUFFER_LINK,
                                                        "installations.csv", "callers.csv")}
         self.items = {}
 
@@ -221,6 +224,7 @@ def evidence(book):
     add("h_disagree", count-book.get(S, e+".exact"), "evidence pairs", S+"#"+e, count,
         rule="pairs - exact")
     bind(e, "installations", dict(collision_one="one_collision", collision_two="two_collisions"), n)
+    bind(e, "installations", dict(h_pass="passed"), n)
     bind(e, "installations", dict(sole="no_collision"), n, fmt="one")
     bind(e, "percent expected agreement", dict(oracle_mean="ceiling_mass_pp", raw_mean="raw_mass_pp"),
          fmt=2)
@@ -301,6 +305,13 @@ def execution(book):
             if voice=="letter" and label=="outside":
                 bind(key,"packages",dict(usage_rest="installed"),n,filename=USAGE)
             bind(key,"packages",{"usage_"+label+"_"+voice:"passes"},size,filename=USAGE)
+    limit = book.get(BUFFER,"planned")
+    bind("", "MessagePack invocations", dict(buffer_calls="usable"), limit, filename=BUFFER)
+    choices = [r for r in book.sources[BUFFER_LINK] if r["series"]==Q and r["task"]=="evidence"]
+    require(len(choices)==4 and all(r["file"] for r in choices),"four linked letter replies")
+    for name,key in (("buffer_shared","shared"),("buffer_fixed","bytes")):
+        add(name, sum(int(r[key]) for r in choices), "accepted file choices",
+            BUFFER_LINK+"#"+key, len(choices), rule="sum for Qwen3 letters on visible decks")
     bind("callers.coverage", "calls", dict(calls="calls"))
     coverage = book.sources[S]["callers"]["coverage"]
     require(coverage["calls"] % len(paired) == 0, "calls per input")

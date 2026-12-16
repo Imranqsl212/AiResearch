@@ -2,13 +2,13 @@
 
 ### Evaluating a maintenance tool
 
-Issue opposite requests on the same file, then exchange the labels. The edit should reverse with the order and survive relabeling. Following the display ignores the order. Always choosing B changes the edit when the menu changes.
+Give opposite orders on one file, then exchange the labels. The edit should reverse with the order and survive relabeling. Keep the request available to the tool that applies the edit.
 
-Keep the request available to the tool applying the edit. Enforce a named value directly when possible. For a trace, establish why the client selected it. In the MessagePack example, ask whether a reader should accept the old encoding of a byte string or distinguish bytes from text.
+Enforce a named value directly when possible. With a trace, ask why the client supplied it. In MessagePack, does the reader need the legacy encoding or a way to distinguish bytes from text?
 
 What is clarification worth [@dong26]? If a perfect answer avoids a unit loss, ask when the error probability exceeds the fee ([[sup:fees]]). When neither file may work, compare the fee with the attainable loss reduction. At a fee of 0.2 per input the informed migration rule never asked ([[sup:migration-ask]]). The models could not ask.
 
-Run both files on an input where the requests imply different results. The MessagePack byte string qualifies. If neither file passes, look beyond the declaration. Whether these checks save developer time remains open.
+Test both files on an input that separates the requirements. Fix the expected result independently of the default. If neither file passes, look beyond the declaration. Any time savings remain unmeasured.
 
 ### Threats to validity
 

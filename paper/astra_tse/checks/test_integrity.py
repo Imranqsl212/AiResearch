@@ -75,6 +75,28 @@ class Integrity(TestCase):
                 with self.assertRaises(ValueError):
                     safe(path)
 
+    def test_archive_manifest_cannot_silently_shrink(self):
+        import json
+        with TemporaryDirectory() as folder:
+            root = Path(folder)
+            meta = "paper/astra_tse/text/metadata.json"
+            files = {meta:b"", "paper/astra_tse/verify.py":b"check", "data":b"input"}
+            names = "".join(name+"\n" for name in sorted(files)).encode()
+            files[meta] = json.dumps(dict(distributed_edition="review",
+                member_list_sha256=sha256(names).hexdigest())).encode()
+            for name,raw in files.items():
+                (root/name).parent.mkdir(parents=True,exist_ok=True)
+                (root/name).write_bytes(raw)
+            with self.assertRaisesRegex(ValueError,"missing SHA256SUMS"):
+                check_package(root)
+            index = root/"SHA256SUMS"
+            index.write_bytes(inventory(files))
+            check_package(root)
+            del files["data"]
+            index.write_bytes(inventory(files))
+            with self.assertRaisesRegex(ValueError,"member list"):
+                check_package(root)
+
     def test_declared_edition(self):
         from ..text.measures import editions
         named = {"authors":["Sample"],"repository":"example"}

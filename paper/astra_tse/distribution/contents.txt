@@ -14,7 +14,10 @@ results cues.csv cues.json
 test_usage __init__.py README.md plan.md scan.py audit_tokens.py shard.py summarize.py locations.jsonl
 checks test_source_usage.py test_usage_records.py
 results test_usage.csv test_usage.json shard.json
-supplement usage.py
+supplement usage.py buffer.py
+witness __init__.py README.md protocol.md plan.py design.json collect.py one_call.py score.py link.py calls.jsonl.gz test_protocol.py
+checks test_buffer.py
+results buffer.json buffer.csv buffer_checks.csv buffer_choices.csv
 analysis combined.py two_replies.md
 analysis decisions.md decoder.md decoders.py diagnostics.py fallback.md fallback.py finite.py
 analysis formatting.md formatting.py frame.py matched.py menus.md menus.py paired.md pairs.py

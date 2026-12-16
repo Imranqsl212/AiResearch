@@ -24,9 +24,15 @@ def check_package(root):
     """A delivered ZIP adds the root manifest. A development checkout does not need it."""
     from .distribution.packing import safe
     index = root/"SHA256SUMS"
+    metadata = "paper/astra_tse/text/metadata.json"
+    meta = json.loads((root/metadata).read_bytes()) if (root/metadata).is_file() else {}
+    distributed = "distributed_edition" in meta
     if not index.exists():
+        if distributed:
+            raise ValueError("Distributed copy missing SHA256SUMS")
         return
     names = set()
+    members = []
     for line in index.read_text(encoding="utf-8").splitlines():
         value,name = line.split("  ",1)
         path = root/safe(name)
@@ -34,8 +40,13 @@ def check_package(root):
                 name.casefold() in names or sha256(path.read_bytes()).hexdigest()!=value):
             raise ValueError("Manifest mismatch for "+name)
         names.add(name.casefold())
+        members.append(name)
     if "paper/astra_tse/verify.py" not in names:
         raise ValueError("Missing verifier from package manifest")
+    if distributed:
+        roster = "".join(name+"\n" for name in sorted(members)).encode("utf-8")
+        if metadata not in members or sha256(roster).hexdigest()!=meta.get("member_list_sha256"):
+            raise ValueError("Distributed member list differs from the declared edition")
     print(len(names),"distributed files match the root manifest.")
 
 
@@ -69,6 +80,8 @@ def records(write):
     cli("replay.audit")
     cli("holdout.plan")
     cli("holdout.audit",write)
+    cli("witness.plan")
+    cli("witness.score",write)
 
 
 def tables(write):
@@ -78,6 +91,7 @@ def tables(write):
     cli("test_usage.shard",write)
     for task in ("agreement","stakes","formatting","fallback","menus","combined","selection","behavior_value","projection","cues","reliability"):
         cli("analysis."+task,write)
+    cli("witness.link",write)
 
 
 def estimates(write):
@@ -124,6 +138,7 @@ def article(write):
 def tests(write):
     modules = sorted((ROOT/"checks").glob("test_*.py"))
     names = [HERE+".checks."+p.stem for p in modules]
+    names.append(HERE+".witness.test_protocol")
     suite = unittest.defaultTestLoader.loadTestsFromNames(names)
     result = unittest.TextTestRunner(verbosity=1,stream=sys.stdout,failfast=True).run(suite)
     if result.testsRun < len(modules) or result.skipped or not result.wasSuccessful():

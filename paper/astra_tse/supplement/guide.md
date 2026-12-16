@@ -125,6 +125,7 @@ Find the offline commands and the follow-up on tests shipped with libraries.
 
 * [S71 · Which literals appear in distributed tests?](#test-usage)
 * [S72 · Equal part sizes can hide different rows](#shard)
+* [S73 · When both sides use the same default](#buffer)
 
 <a id="timeline"></a>
 
@@ -2691,3 +2692,47 @@ We checked that both source bodies have the same parsed statements after the doc
 Out of four each. Pair each optimal setting with its upstream example. Rows check membership under omission. Size accepts any valid choice. The models saw a signature and a binding. They never saw these tests.
 
 Evidence · [test_usage/README.md](../test_usage/README.md) · [test_usage/shard.py](../test_usage/shard.py) · [results/shard.json](../results/shard.json) · [results/test_usage.csv](../results/test_usage.csv) · [distribution/archives.csv](../distribution/archives.csv)
+
+<a id="buffer"></a>
+
+## S73. When both sides use the same default
+
+In both msgpack distributions, test_get_buffer compares a buffered result with packb on the list [1, 2]. Both sides specify True. We adapted this comparison to ask when it could detect a change in the default.
+
+We verified the syntax of the test in both releases and reconstructed the two operands separately using the Python implementation. We fixed the variants locally after examining the tests and earlier results. Each of two releases contributed two files, three lists, two operands and three argument choices. All 72 fresh interpreters reached the expected constructor with the intended value.
+
+**Bytes produced for a list beginning with the integer 1**
+
+| Second element | Effective False | Effective True |
+| --- | ---: | ---: |
+| 2 (original) | 92 01 02 | 92 01 02 |
+| "2" (text) | 92 01 a1 32 | 92 01 a1 32 |
+| b"2" (bytes) | 92 01 a1 32 | 92 01 c4 01 32 |
+
+Each cell represents 12 invocations. The original list comes from the distributed test. We supplied the two variations.
+
+**Releases in which editing the declaration changes the test verdict**
+
+| Buffer | packb | Integer | Text | Bytes |
+| --- | --- | ---: | ---: | ---: |
+| True | True | 0 | 0 | 0 |
+| omit | True | 0 | 0 | 2 |
+| omit | False | 0 | 0 | 2 |
+| omit | omit | 0 | 0 | 0 |
+
+Out of two per cell. On the byte list, a fixed True reference accepts only the edited old file and the unedited new file. False reverses the verdicts. With both arguments omitted, the expected bytes change with the file.
+
+**Files selected on four visible decks per series**
+
+| Series | Valid | Integer | Bytes, fixed | Bytes, shared |
+| --- | ---: | ---: | ---: | ---: |
+| Qwen3 A/B | 4 | 4 | 2 | 4 |
+| Qwen3 lit. | 4 | 4 | 2 | 4 |
+| Ministral A/B | 4 | 4 | 2 | 4 |
+| Ministral lit. | 0 | — | — | — |
+
+Pass counts among usable choices on the assigned new base. Omit the buffer argument. Set the reference to the more likely value or let it share the default. These replies predate this exercise. No model saw either operand.
+
+> One example selected after inspection. The upstream comparison checks a buffer. Its authors need not have intended to test a default.
+
+Evidence · [witness/protocol.md](../witness/protocol.md) · [witness/design.json](../witness/design.json) · [witness/calls.jsonl.gz](../witness/calls.jsonl.gz) · [results/buffer.csv](../results/buffer.csv) · [results/buffer_checks.csv](../results/buffer_checks.csv) · [results/buffer_choices.csv](../results/buffer_choices.csv)

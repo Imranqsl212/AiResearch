@@ -130,6 +130,7 @@ def materials(blind):
         files[notes] = files[notes].replace(token, label.encode("ascii"))
         meta = dict(meta,authors=[],repository="")
     meta["distributed_edition"] = "review" if blind else "article"
+    meta["member_list_sha256"] = key("".join(s+"\n" for s in sorted(files)).encode("utf-8"))
     files[meta_id] = (json.dumps(meta,ensure_ascii=False,indent=2)+"\n").encode()
     return files
 

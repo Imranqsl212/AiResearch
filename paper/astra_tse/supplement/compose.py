@@ -6,14 +6,14 @@ from itertools import groupby
 import json
 import re
 
-from . import callers, comparison, decision, followup, outcomes, reproduction, sensitivity, setup, transfer, usage
+from . import buffer, callers, comparison, decision, followup, outcomes, reproduction, sensitivity, setup, transfer, usage
 from .model import HERE, Page, data_digest, index_by_key, markdown, require, text_file
 
 
 def contents():
     sections = [setup.pages(), outcomes.pages(), comparison.pages()+[followup.two(),followup.pooled()],
                 decision.pages(),sensitivity.pages()+[followup.strings()],
-                callers.pages()+[followup.selection()],transfer.pages(),reproduction.pages(),usage.pages()]
+                callers.pages()+[followup.selection()],transfer.pages(),reproduction.pages(),usage.pages()+[buffer.page()]]
     numbered = [page for group in sections for page in group]
     first = Page("contents","Contents  /  1 of 3",text_file("metadata.json")["title"],
                  "Start here for the sampling frame, prompts and decisions. The next two "

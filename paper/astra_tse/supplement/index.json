@@ -123,6 +123,9 @@
     "results/agreement.csv": "f01e7e52b3896fc751649a585d16ed81d654dce342f514bc5ea66aa43c317324",
     "results/agreement.json": "e6e07fdf89eebb31c8d3a30d52e7aa10be99b6af36dcd4f1df5a095f937f08c4",
     "results/behavior_value.csv": "d66fc2a8340493ad4521294d40bf668d79d58c37c943638eb46a7d6293d80664",
+    "results/buffer.csv": "5c2deb792cb430ef70e02feb3fddb69a005710ee1f17350adc355da81f4838ca",
+    "results/buffer_checks.csv": "4b971bf8b8d494d0dad94121565276abb1e057b20f030dbef06372cb8039e2b7",
+    "results/buffer_choices.csv": "164ca62974d246c71cadfd313c76490958eb3fd0c4647529d64463882c344cb1",
     "results/callers.csv": "bb4ae42919915bd28bbd5c85a9dd909e0ffef5b2a39b8c96cc50ca3359a4f051",
     "results/combined.csv": "aeaa2f4f991b4ac7d832848f6db5a051fe04da2bd1471d178bce0c05ebcdd36b",
     "results/combined.json": "e93a063025786ccbe8f778125d525ddd3090155a03c685d6cb2d4f78492ef8d3",
@@ -171,10 +174,60 @@
     "test_usage/locations.jsonl": "d78cdde61aef162129ce46786f49b869ece8a138a8936e5c9dafa45a6859dd42",
     "test_usage/plan.md": "46c49d80c7e35a4f9a52cb48ae96f7205d73b02e6e4a6a3e8f72355f334d50af",
     "test_usage/scan.py": "50e71b14bc7140038331118a3b6e7df491fd7c2bd600f7c037a7eec01cb7c4de",
-    "test_usage/shard.py": "7a773858e395e2a517389e16bbcb1ef548d459d32741c1f4bd126cce8c728c29"
+    "test_usage/shard.py": "7a773858e395e2a517389e16bbcb1ef548d459d32741c1f4bd126cce8c728c29",
+    "witness/calls.jsonl.gz": "88c28789be464b8e647ea1f31cb894a15b97be43c4d9fc7e5999f7ef9d379e28",
+    "witness/design.json": "2076870774b42c6153be2ca5008a1dfeef3674cd99e7d9bfb37bb1c94d42571d",
+    "witness/protocol.md": "8db2d50bae643866b6aa2a358e33061abad42f233f14ec4fe8f4b5fd6d62286c"
   },
-  "markdown_sha256": "c21cc4bcc13739228d5afeea4925857c6c23c81fd2d4acb2707054e88c1249e1",
+  "markdown_sha256": "7086f7cc8038c897f64d29cbc5ec4648e4749c9f4ad94b16d89219986bcb78b6",
   "pages": {
+    "buffer": {
+      "label": "S73",
+      "record_sha256": "02e6ddcc3222368160049ee3a17908552a199f0998b0b1d775e88a1a22e1f8c5",
+      "section": "Test source",
+      "sources": [
+        "witness/protocol.md",
+        "witness/design.json",
+        "witness/calls.jsonl.gz",
+        "results/buffer.csv",
+        "results/buffer_checks.csv",
+        "results/buffer_choices.csv"
+      ],
+      "tables": [
+        {
+          "columns": [
+            "Second element",
+            "Effective False",
+            "Effective True"
+          ],
+          "rows": 3,
+          "title": "Bytes produced for a list beginning with the integer 1"
+        },
+        {
+          "columns": [
+            "Buffer",
+            "packb",
+            "Integer",
+            "Text",
+            "Bytes"
+          ],
+          "rows": 4,
+          "title": "Releases in which editing the declaration changes the test verdict"
+        },
+        {
+          "columns": [
+            "Series",
+            "Valid",
+            "Integer",
+            "Bytes, fixed",
+            "Bytes, shared"
+          ],
+          "rows": 4,
+          "title": "Files selected on four visible decks per series"
+        }
+      ],
+      "title": "When both sides use the same default"
+    },
     "caller-selection": {
       "label": "S51",
       "record_sha256": "45a738cfa49e8e11568ff03d628225f284211442f042505392d8da2b7b6c79dc",
@@ -224,7 +277,7 @@
     },
     "contents-last": {
       "label": "S3",
-      "record_sha256": "e3c003099d2f0146f23bd72f480254728086fe39db3362f85d784c229b54ffdd",
+      "record_sha256": "403d54a92cb0d6916bdb386e785bb39b3142f97a829c792bce825e35bf04f12d",
       "section": "Contents  /  3 of 3",
       "sources": [],
       "tables": [],
@@ -2487,6 +2540,7 @@
     "sources",
     "new-model",
     "test-usage",
-    "shard"
+    "shard",
+    "buffer"
   ]
 }

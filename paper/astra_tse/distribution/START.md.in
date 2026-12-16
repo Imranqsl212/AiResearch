@@ -21,7 +21,7 @@ python3.11 -B -S -m paper.astra_tse.verify
 
 This checks the root manifest, archived plans, replies, missing records, decision counts, resampling, caller results, figure inputs, article and supplement sources and regression tests. It runs serially. It requires no model weights, external account, local cache, network, TeX or PDF software. Do not use Python's optimization flag because some independent checks use assertions. To diagnose a particular step use `--only records`, `--only tables`, `--only estimates`, `--only independent`, `--only article` or `--only tests`.
 
-The root [manifest](SHA256SUMS) names every other member. Verify the ZIP digest against a separately supplied checksum before relying on the manifest. The internal hashes test consistency with the distributed bytes and cannot establish who collected them. ZIP timestamps are set to a constant for reproducibility.
+The root [manifest](SHA256SUMS) names every other member. The edition metadata also pins the list of names, so omitting one line fails the check. Verify the ZIP digest against a separately supplied checksum before relying on the manifest. The internal hashes test consistency with the distributed bytes and cannot establish who collected them. ZIP timestamps are set to a constant for reproducibility.
 
 ## Read the results
 
@@ -33,6 +33,7 @@ The root [manifest](SHA256SUMS) names every other member. Verify the ZIP digest 
 * The [migration follow-up](paper/astra_tse/holdout/README.md) uses 28 additional inputs for deterministic policies. [Open the offline exercise](paper/astra_tse/demo/index.html) to change its assumptions and compare them with [recorded replies](paper/astra_tse/demo/README.md).
 * [Which choices would change a measured result?](paper/astra_tse/analysis/predictions.md) links the selected files to new inputs and [separates the value of evidence from calibration](paper/astra_tse/analysis/behavior_value.md). [Varying the assumed request and reporting rates](paper/astra_tse/analysis/reliability.md) can reverse the measured advantage.
 * [Calls in the distributed tests](paper/astra_tse/test_usage/README.md) give a second source of examples for the choice of setting. A [source ledger](paper/astra_tse/test_usage/locations.jsonl) and [an index calculation](paper/astra_tse/results/shard.json) separate static evidence from actual calls.
+* [One MessagePack test](paper/astra_tse/witness/README.md) illustrates how changing the expected bytes along with the file can hide a default change. Compare the [72 recorded operands](paper/astra_tse/results/buffer.csv) to the [earlier choices](paper/astra_tse/results/buffer_choices.csv).
 * The [source archive index](paper/astra_tse/distribution/archives.csv) and [cache instructions](paper/astra_tse/distribution/SOURCES.md) support a separate, optional check. The pinned third-party packages are absent from this ZIP. Executing them requires a separate, explicit step. Never execute the model responses.
 
 ## Scope

@@ -43,3 +43,7 @@ The [historical comparison](cues.md) revisits all choices made from the installe
 ## Client mix and incorrect reports
 
 We also asked [when the original migration rule could hurt](reliability.md). This is a sensitivity analysis on all 56 measured input-direction combinations. It varies the frequency of the two desired settings and the reliability of the regime label. The original rules stay fixed. A second comparison allows both policies to know the rates and test losses. Neither calculation adds client observations or independent samples.
+
+## One test from the distributed sources
+
+The [static screen](../test_usage/plan.md) followed the main analysis and internal reviews. Only MessagePack occurred both among the seven packages with returning inputs and among the ten with matching literal calls. We read its tests and knew earlier byte and string results before selecting the example. We fixed the [buffer protocol](../witness/protocol.md), predictions, source trees and [plan](../witness/design.json) locally before the 72 operand calls. The same test syntax occurs in both releases. The second and third inputs and the omissions are our variants. Only after seeing the results did we [join the file hashes](../witness/link.py) to the original decisions. The byte-list experiment does not enlarge the model sample or the migration panel.

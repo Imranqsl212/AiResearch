@@ -70,6 +70,7 @@
     "display": "0",
     "operation": "identity",
     "sections": [
+      "Abstract",
       "RQ2. Inferring the request"
     ],
     "source": "matched.json#pickrelease_t.all.cells.BA.inferred",
@@ -92,6 +93,7 @@
     "display": "50",
     "operation": "identity",
     "sections": [
+      "Abstract",
       "RQ2. Inferring the request",
       "RQ2. Inferring the request"
     ],
@@ -120,6 +122,39 @@
     "source": "summary.json#interfaces.pickrelease_t_vs_release_t.direct.all.both",
     "unit": "installations",
     "value": 20
+  },
+  "buffer_calls": {
+    "denominator": 72,
+    "display": "72",
+    "operation": "identity",
+    "sections": [
+      "RQ3. What would a caller test establish?"
+    ],
+    "source": "buffer.json#usable",
+    "unit": "MessagePack invocations",
+    "value": 72
+  },
+  "buffer_fixed": {
+    "denominator": 4,
+    "display": "2",
+    "operation": "sum for Qwen3 letters on visible decks",
+    "sections": [
+      "RQ3. What would a caller test establish?"
+    ],
+    "source": "buffer_choices.csv#bytes",
+    "unit": "accepted file choices",
+    "value": 2
+  },
+  "buffer_shared": {
+    "denominator": 4,
+    "display": "4",
+    "operation": "sum for Qwen3 letters on visible decks",
+    "sections": [
+      "RQ3. What would a caller test establish?"
+    ],
+    "source": "buffer_choices.csv#shared",
+    "unit": "accepted file choices",
+    "value": 4
   },
   "caller_packages": {
     "denominator": null,
@@ -226,6 +261,7 @@
     "display": "48",
     "operation": "identity",
     "sections": [
+      "RQ2. Inferring the request",
       "RQ2. Inferring the request"
     ],
     "source": "summary.json#profiles.pickrelease_t.all.evidence.two_collisions",
@@ -1007,6 +1043,17 @@
     "unit": "installations",
     "value": 3
   },
+  "h_pass": {
+    "denominator": 60,
+    "display": "0",
+    "operation": "identity",
+    "sections": [
+      "Abstract"
+    ],
+    "source": "summary.json#profiles.pickrelease_t.all.evidence.passed",
+    "unit": "installations",
+    "value": 0
+  },
   "h_preserves": {
     "denominator": 240,
     "display": "131",
@@ -1404,6 +1451,8 @@
     "display": "60",
     "operation": "identity",
     "sections": [
+      "Abstract",
+      "Abstract",
       "Abstract",
       "Abstract",
       "Abstract",
@@ -2273,6 +2322,7 @@
     "sections": [
       "Abstract",
       "The maintenance decision",
+      "RQ1. Following explicit orders",
       "RQ1. Following explicit orders",
       "RQ2. Inferring the request",
       "RQ2. Inferring the request",
