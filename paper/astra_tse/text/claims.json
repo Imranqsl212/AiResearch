@@ -1179,8 +1179,7 @@
     "display": "12",
     "operation": "identity",
     "sections": [
-      "RQ2. Inferring the request",
-      "Conclusion"
+      "RQ2. Inferring the request"
     ],
     "source": "combined.json#pickrelease_t.evidence.fitted.text.complete",
     "unit": "installations with two optimal decisions",
@@ -1953,7 +1952,6 @@
     "display": "3",
     "operation": "identity",
     "sections": [
-      "Alternative explanations",
       "Alternative explanations"
     ],
     "source": "summary.json#partial.release_c.direct.0",
@@ -2793,6 +2791,83 @@
     "source": "summary.json#interfaces.pickrelease_t_vs_release_t.direct.all_usable.gain",
     "unit": "installations",
     "value": 17
+  },
+  "usage_inside_letter": {
+    "denominator": 10,
+    "display": "8",
+    "operation": "identity",
+    "sections": [
+      "RQ3. What would a caller test establish?"
+    ],
+    "source": "test_usage.json#series.either.pickrelease_t.direct.passes",
+    "unit": "packages",
+    "value": 8
+  },
+  "usage_inside_literal": {
+    "denominator": 10,
+    "display": "8",
+    "operation": "identity",
+    "sections": [
+      "RQ3. What would a caller test establish?"
+    ],
+    "source": "test_usage.json#series.either.release_t.direct.passes",
+    "unit": "packages",
+    "value": 8
+  },
+  "usage_n": {
+    "denominator": 60,
+    "display": "10",
+    "operation": "identity",
+    "sections": [
+      "RQ3. What would a caller test establish?"
+    ],
+    "source": "test_usage.json#pooled.either",
+    "unit": "packages",
+    "value": 10
+  },
+  "usage_outside_letter": {
+    "denominator": 50,
+    "display": "42",
+    "operation": "identity",
+    "sections": [
+      "RQ3. What would a caller test establish?"
+    ],
+    "source": "test_usage.json#series.neither.pickrelease_t.direct.passes",
+    "unit": "packages",
+    "value": 42
+  },
+  "usage_outside_literal": {
+    "denominator": 50,
+    "display": "20",
+    "operation": "identity",
+    "sections": [
+      "RQ3. What would a caller test establish?"
+    ],
+    "source": "test_usage.json#series.neither.release_t.direct.passes",
+    "unit": "packages",
+    "value": 20
+  },
+  "usage_rest": {
+    "denominator": 60,
+    "display": "50",
+    "operation": "identity",
+    "sections": [
+      "RQ3. What would a caller test establish?"
+    ],
+    "source": "test_usage.json#series.neither.pickrelease_t.direct.installed",
+    "unit": "packages",
+    "value": 50
+  },
+  "usage_two": {
+    "denominator": 60,
+    "display": "one",
+    "operation": "identity",
+    "sections": [
+      "RQ3. What would a caller test establish?"
+    ],
+    "source": "test_usage.json#pooled.both",
+    "unit": "packages",
+    "value": 1
   },
   "value_ba_both": {
     "denominator": 60,

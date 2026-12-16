@@ -74,6 +74,8 @@ def records(write):
 def tables(write):
     from .analysis import produce
     produce.run(write)
+    cli("test_usage.summarize",write)
+    cli("test_usage.shard",write)
     for task in ("agreement","stakes","formatting","fallback","menus","combined","selection","behavior_value","projection","cues","reliability"):
         cli("analysis."+task,write)
 

@@ -1,0 +1,647 @@
+{
+  "new": {
+    "both": 1,
+    "calls": 88,
+    "either": 8,
+    "failed": 0,
+    "matched_files": 30,
+    "matches": 18,
+    "new_only": 3,
+    "no_bytes": 3457,
+    "old_only": 4,
+    "other": 71,
+    "parsed": 437,
+    "releases_with_tests": 51,
+    "rows": 60,
+    "tests": 3894,
+    "typed_new": 5,
+    "typed_old": 12
+  },
+  "old": {
+    "both": 0,
+    "calls": 36,
+    "either": 6,
+    "failed": 3,
+    "matched_files": 16,
+    "matches": 14,
+    "new_only": 4,
+    "no_bytes": 1926,
+    "old_only": 2,
+    "other": 26,
+    "parsed": 264,
+    "releases_with_tests": 48,
+    "rows": 60,
+    "tests": 2193,
+    "typed_new": 6,
+    "typed_old": 4
+  },
+  "packages_both_suites": 44,
+  "packages_with_tests": 55,
+  "pooled": {
+    "both": 1,
+    "calls": 124,
+    "either": 10,
+    "failed": 3,
+    "matched_files": 46,
+    "matches": 19,
+    "new_only": 5,
+    "no_bytes": 5383,
+    "old_only": 4,
+    "other": 97,
+    "parsed": 701,
+    "releases_with_tests": 99,
+    "rows": 120,
+    "tests": 6087,
+    "typed_new": 11,
+    "typed_old": 16
+  },
+  "qwen_concordance": {
+    "all": {
+      "both": [
+        "R001",
+        "R003",
+        "R004",
+        "R012",
+        "R013",
+        "R014",
+        "R015",
+        "R021",
+        "R025",
+        "R027",
+        "R032",
+        "R034",
+        "R038",
+        "R044",
+        "R053",
+        "R054",
+        "R055",
+        "R056",
+        "R057",
+        "R060"
+      ],
+      "letter_only": [
+        "R002",
+        "R005",
+        "R006",
+        "R007",
+        "R009",
+        "R010",
+        "R016",
+        "R017",
+        "R019",
+        "R022",
+        "R023",
+        "R024",
+        "R028",
+        "R030",
+        "R033",
+        "R035",
+        "R036",
+        "R037",
+        "R039",
+        "R040",
+        "R041",
+        "R042",
+        "R045",
+        "R046",
+        "R047",
+        "R048",
+        "R050",
+        "R051",
+        "R052",
+        "R058"
+      ],
+      "literal_only": [
+        "R011",
+        "R018",
+        "R020",
+        "R026",
+        "R031",
+        "R043",
+        "R049",
+        "R059"
+      ],
+      "neither": [
+        "R008",
+        "R029"
+      ]
+    },
+    "both": {
+      "both": [],
+      "letter_only": [],
+      "literal_only": [
+        "R011"
+      ],
+      "neither": []
+    },
+    "either": {
+      "both": [
+        "R014",
+        "R015",
+        "R027",
+        "R054",
+        "R056",
+        "R057"
+      ],
+      "letter_only": [
+        "R017",
+        "R037"
+      ],
+      "literal_only": [
+        "R011",
+        "R020"
+      ],
+      "neither": []
+    },
+    "neither": {
+      "both": [
+        "R001",
+        "R003",
+        "R004",
+        "R012",
+        "R013",
+        "R021",
+        "R025",
+        "R032",
+        "R034",
+        "R038",
+        "R044",
+        "R053",
+        "R055",
+        "R060"
+      ],
+      "letter_only": [
+        "R002",
+        "R005",
+        "R006",
+        "R007",
+        "R009",
+        "R010",
+        "R016",
+        "R019",
+        "R022",
+        "R023",
+        "R024",
+        "R028",
+        "R030",
+        "R033",
+        "R035",
+        "R036",
+        "R039",
+        "R040",
+        "R041",
+        "R042",
+        "R045",
+        "R046",
+        "R047",
+        "R048",
+        "R050",
+        "R051",
+        "R052",
+        "R058"
+      ],
+      "literal_only": [
+        "R018",
+        "R026",
+        "R031",
+        "R043",
+        "R049",
+        "R059"
+      ],
+      "neither": [
+        "R008",
+        "R029"
+      ]
+    }
+  },
+  "same_release": 1,
+  "selection": {
+    "all": [
+      "R001",
+      "R002",
+      "R003",
+      "R004",
+      "R005",
+      "R006",
+      "R007",
+      "R008",
+      "R009",
+      "R010",
+      "R011",
+      "R012",
+      "R013",
+      "R014",
+      "R015",
+      "R016",
+      "R017",
+      "R018",
+      "R019",
+      "R020",
+      "R021",
+      "R022",
+      "R023",
+      "R024",
+      "R025",
+      "R026",
+      "R027",
+      "R028",
+      "R029",
+      "R030",
+      "R031",
+      "R032",
+      "R033",
+      "R034",
+      "R035",
+      "R036",
+      "R037",
+      "R038",
+      "R039",
+      "R040",
+      "R041",
+      "R042",
+      "R043",
+      "R044",
+      "R045",
+      "R046",
+      "R047",
+      "R048",
+      "R049",
+      "R050",
+      "R051",
+      "R052",
+      "R053",
+      "R054",
+      "R055",
+      "R056",
+      "R057",
+      "R058",
+      "R059",
+      "R060"
+    ],
+    "both": [
+      "R011"
+    ],
+    "either": [
+      "R011",
+      "R014",
+      "R015",
+      "R017",
+      "R020",
+      "R027",
+      "R037",
+      "R054",
+      "R056",
+      "R057"
+    ],
+    "neither": [
+      "R001",
+      "R002",
+      "R003",
+      "R004",
+      "R005",
+      "R006",
+      "R007",
+      "R008",
+      "R009",
+      "R010",
+      "R012",
+      "R013",
+      "R016",
+      "R018",
+      "R019",
+      "R021",
+      "R022",
+      "R023",
+      "R024",
+      "R025",
+      "R026",
+      "R028",
+      "R029",
+      "R030",
+      "R031",
+      "R032",
+      "R033",
+      "R034",
+      "R035",
+      "R036",
+      "R038",
+      "R039",
+      "R040",
+      "R041",
+      "R042",
+      "R043",
+      "R044",
+      "R045",
+      "R046",
+      "R047",
+      "R048",
+      "R049",
+      "R050",
+      "R051",
+      "R052",
+      "R053",
+      "R055",
+      "R058",
+      "R059",
+      "R060"
+    ]
+  },
+  "series": {
+    "all": {
+      "pickrelease_m": {
+        "direct": {
+          "hits": 120,
+          "installed": 60,
+          "pairs": 120,
+          "passes": 0,
+          "replies": 240,
+          "same": 120
+        },
+        "evidence": {
+          "hits": 120,
+          "installed": 60,
+          "pairs": 120,
+          "passes": 0,
+          "replies": 240,
+          "same": 120
+        }
+      },
+      "pickrelease_t": {
+        "direct": {
+          "hits": 229,
+          "installed": 60,
+          "pairs": 120,
+          "passes": 50,
+          "replies": 240,
+          "same": 11
+        },
+        "evidence": {
+          "hits": 119,
+          "installed": 60,
+          "pairs": 120,
+          "passes": 0,
+          "replies": 240,
+          "same": 107
+        }
+      },
+      "release_m": {
+        "direct": {
+          "hits": 0,
+          "installed": 60,
+          "pairs": 120,
+          "passes": 0,
+          "replies": 240,
+          "same": 67
+        },
+        "evidence": {
+          "hits": 0,
+          "installed": 60,
+          "pairs": 120,
+          "passes": 0,
+          "replies": 240,
+          "same": 102
+        }
+      },
+      "release_t": {
+        "direct": {
+          "hits": 186,
+          "installed": 60,
+          "pairs": 120,
+          "passes": 28,
+          "replies": 240,
+          "same": 23
+        },
+        "evidence": {
+          "hits": 87,
+          "installed": 60,
+          "pairs": 120,
+          "passes": 0,
+          "replies": 240,
+          "same": 100
+        }
+      }
+    },
+    "both": {
+      "pickrelease_m": {
+        "direct": {
+          "hits": 2,
+          "installed": 1,
+          "pairs": 2,
+          "passes": 0,
+          "replies": 4,
+          "same": 2
+        },
+        "evidence": {
+          "hits": 2,
+          "installed": 1,
+          "pairs": 2,
+          "passes": 0,
+          "replies": 4,
+          "same": 2
+        }
+      },
+      "pickrelease_t": {
+        "direct": {
+          "hits": 3,
+          "installed": 1,
+          "pairs": 2,
+          "passes": 0,
+          "replies": 4,
+          "same": 1
+        },
+        "evidence": {
+          "hits": 2,
+          "installed": 1,
+          "pairs": 2,
+          "passes": 0,
+          "replies": 4,
+          "same": 2
+        }
+      },
+      "release_m": {
+        "direct": {
+          "hits": 0,
+          "installed": 1,
+          "pairs": 2,
+          "passes": 0,
+          "replies": 4,
+          "same": 0
+        },
+        "evidence": {
+          "hits": 0,
+          "installed": 1,
+          "pairs": 2,
+          "passes": 0,
+          "replies": 4,
+          "same": 0
+        }
+      },
+      "release_t": {
+        "direct": {
+          "hits": 4,
+          "installed": 1,
+          "pairs": 2,
+          "passes": 1,
+          "replies": 4,
+          "same": 0
+        },
+        "evidence": {
+          "hits": 2,
+          "installed": 1,
+          "pairs": 2,
+          "passes": 0,
+          "replies": 4,
+          "same": 2
+        }
+      }
+    },
+    "either": {
+      "pickrelease_m": {
+        "direct": {
+          "hits": 20,
+          "installed": 10,
+          "pairs": 20,
+          "passes": 0,
+          "replies": 40,
+          "same": 20
+        },
+        "evidence": {
+          "hits": 20,
+          "installed": 10,
+          "pairs": 20,
+          "passes": 0,
+          "replies": 40,
+          "same": 20
+        }
+      },
+      "pickrelease_t": {
+        "direct": {
+          "hits": 38,
+          "installed": 10,
+          "pairs": 20,
+          "passes": 8,
+          "replies": 40,
+          "same": 2
+        },
+        "evidence": {
+          "hits": 19,
+          "installed": 10,
+          "pairs": 20,
+          "passes": 0,
+          "replies": 40,
+          "same": 19
+        }
+      },
+      "release_m": {
+        "direct": {
+          "hits": 0,
+          "installed": 10,
+          "pairs": 20,
+          "passes": 0,
+          "replies": 40,
+          "same": 3
+        },
+        "evidence": {
+          "hits": 0,
+          "installed": 10,
+          "pairs": 20,
+          "passes": 0,
+          "replies": 40,
+          "same": 16
+        }
+      },
+      "release_t": {
+        "direct": {
+          "hits": 38,
+          "installed": 10,
+          "pairs": 20,
+          "passes": 8,
+          "replies": 40,
+          "same": 0
+        },
+        "evidence": {
+          "hits": 18,
+          "installed": 10,
+          "pairs": 20,
+          "passes": 0,
+          "replies": 40,
+          "same": 19
+        }
+      }
+    },
+    "neither": {
+      "pickrelease_m": {
+        "direct": {
+          "hits": 100,
+          "installed": 50,
+          "pairs": 100,
+          "passes": 0,
+          "replies": 200,
+          "same": 100
+        },
+        "evidence": {
+          "hits": 100,
+          "installed": 50,
+          "pairs": 100,
+          "passes": 0,
+          "replies": 200,
+          "same": 100
+        }
+      },
+      "pickrelease_t": {
+        "direct": {
+          "hits": 191,
+          "installed": 50,
+          "pairs": 100,
+          "passes": 42,
+          "replies": 200,
+          "same": 9
+        },
+        "evidence": {
+          "hits": 100,
+          "installed": 50,
+          "pairs": 100,
+          "passes": 0,
+          "replies": 200,
+          "same": 88
+        }
+      },
+      "release_m": {
+        "direct": {
+          "hits": 0,
+          "installed": 50,
+          "pairs": 100,
+          "passes": 0,
+          "replies": 200,
+          "same": 64
+        },
+        "evidence": {
+          "hits": 0,
+          "installed": 50,
+          "pairs": 100,
+          "passes": 0,
+          "replies": 200,
+          "same": 86
+        }
+      },
+      "release_t": {
+        "direct": {
+          "hits": 148,
+          "installed": 50,
+          "pairs": 100,
+          "passes": 20,
+          "replies": 200,
+          "same": 23
+        },
+        "evidence": {
+          "hits": 69,
+          "installed": 50,
+          "pairs": 100,
+          "passes": 0,
+          "replies": 200,
+          "same": 81
+        }
+      }
+    }
+  }
+}

@@ -256,7 +256,7 @@ class Book:
                 self.label(self.number[key], X, self.y, 33, Face(STRONG, 9.6, 13, TEAL))
                 self.label(title, X+36, self.y, COL-36, Face(BODY, 9.9, 13.4, HEADING))
                 self.jump(key, X, self.y-1, COL, 15)
-                self.y += 17
+                self.y += 15.6 if self.page=="contents-last" else 17
             self.y += 7
         elif kind == "table":
             self.table(b)

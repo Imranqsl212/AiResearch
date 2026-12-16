@@ -78,7 +78,7 @@ These pages track how a result changes with the information supplied to a downst
 
 ## S3. Source files, callers and reproduction
 
-The final section gives commands for reading the saved data on a clean system.
+Find the offline commands and the follow-up on tests shipped with libraries.
 
 ### Source and behavior
 
@@ -120,6 +120,11 @@ The final section gives commands for reading the saved data on a clean system.
 * [S68 · Follow one observation through the files](#paths)
 * [S69 · Two levels of source verification](#sources)
 * [S70 · How to score another model separately](#new-model)
+
+### Test source
+
+* [S71 · Which literals appear in distributed tests?](#test-usage)
+* [S72 · Equal part sizes can hide different rows](#shard)
 
 <a id="timeline"></a>
 
@@ -2605,3 +2610,84 @@ Send only the prompt to the model in an empty conversation. Use the options and 
 > A separate model has no reason to match the historical time, tokenizer or constraint implementation. Report those differences, retries and missingness. The grader counts declared unavailable rows as misses. It must not be used to replace the bounds on the interrupted historical series.
 
 Evidence · [../astra_next/binding/lab.py](../../astra_next/binding/lab.py) · [../astra_next/binding/test_lab.py](../../astra_next/binding/test_lab.py) · [../astra_next/binding/protocol.md](../../astra_next/binding/protocol.md) · [../astra_next/binding/switch.md](../../astra_next/binding/switch.md) · [../astra_next/binding/score.py](../../astra_next/binding/score.py)
+
+<a id="test-usage"></a>
+
+## S71. Which literals appear in distributed tests?
+
+After the model runs and a documentation audit, we checked how often the tests in the selected distributions spelled out either of the two defaults. The file and call filters were fixed before counting matches. This is a retrospective subset.
+
+**Test paths, parsed files, calls and packages**
+
+| Measure | Older | Newer | Pooled |
+| --- | ---: | ---: | ---: |
+| Archives with tests | 48 | 51 | 99 |
+| Candidate files | 2,193 | 3,894 | 6,087 |
+| No keyword bytes | 1,926 | 3,457 | 5,383 |
+| Failed to parse | 3 | 0 | 3 |
+| Parsed files | 264 | 437 | 701 |
+| Files with a matching call | 16 | 30 | 46 |
+| Calls matching both names | 36 | 88 | 124 |
+| Calls with the old literal | 4 | 12 | 16 |
+| Calls with the new literal | 6 | 5 | 11 |
+| Packages with either literal | 6 | 8 | 10 |
+| Packages with both | 0 | 1 | 1 |
+
+Each column starts from 60 packages. Pooled combines both archives per package. A package counts once in a row even when the tests recur.
+
+Test paths occurred for 55 packages. We parsed Python files of at most 2 MiB after checking for the parameter bytes. A call must match the terminal function or constructor name and the explicit keyword. A literal must match in type and value. Of 124 calls in 19 packages, 97 used some other literal or expression.
+
+**Does the interface contrast persist in this subset?**
+
+| Series | Orders | Inferred | Same | Other orders | Other same |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Qwen3 A/B | 8 | 0 | 19 | 42 | 88 |
+| Qwen3 lit. | 8 | 0 | 19 | 20 | 81 |
+| Ministral A/B | 0 | 0 | 20 | 0 | 100 |
+| Ministral lit. | 0 | 0 | 16 | 0 | 86 |
+
+First three scores cover 10 packages and 20 inference pairs. Other covers the remaining 50 and 100 pairs. Orders and Inferred count complete installations. Same counts identical raw replies. No series passed all four inferences elsewhere.
+
+On these ten packages Qwen3 passed with both interfaces at 6, only letters at 2, only literals at 2 and neither at 0.
+
+> Matching names cannot identify an object's class. Aliases, wrappers, positional values and missing tests can hide uses. This check cannot establish client demand.
+
+Evidence · [test_usage/plan.md](../test_usage/plan.md) · [test_usage/locations.jsonl](../test_usage/locations.jsonl) · [test_usage/scan.py](../test_usage/scan.py) · [test_usage/audit_tokens.py](../test_usage/audit_tokens.py) · [results/test_usage.json](../results/test_usage.json) · [checks/test_usage_records.py](../checks/test_usage_records.py)
+
+<a id="shard"></a>
+
+## S72. Equal part sizes can hide different rows
+
+Only Datasets passed the two-literal screen. One upstream test calls Dataset.shard with both settings of contiguous. We inspected this example after the screen. The analysis below predicts selected indices without executing the package.
+
+### Ten rows in the test shipped with Datasets 4.4.2
+
+In tests/test_arrow_dataset.py, test_shard checks row identifiers on lines 2798 and 2807. Both calls set the keyword. Editing its default leaves those explicit values intact. Consider a caller who omits the keyword instead.
+
+**Row membership under the two defaults**
+
+| Line | Parts | Part | Test sets | Expected | False | True |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| 2795 | 8 | 1 | False | 1, 9 | 1, 9 | 2, 3 |
+| 2805 | 3 | 0 | True | 0, 1, 2, 3 | 0, 3, 6, 9 | 0, 1, 2, 3 |
+
+Indices start at zero. Line gives the explicit keyword position. Last two columns give the rows selected under omission. The size check on lines 2811–2817 expects 4, 3, 3. Both policies have exactly those sizes.
+
+### Why sizes cannot identify the mode
+
+Write n = qs + r for n rows split into s parts, with 0 ≤ r < s. Taking every s-th row from i gives q rows plus one if i < r. Consecutive blocks have exactly these lengths and start at iq + min(i, r). Row positions agree for s = 1 or n ≤ s. Otherwise a part of length at least two has a different step. A singleton then requires q = 1 and i ≥ r > 0, with starting positions i and i + r.
+
+We checked that both source bodies have the same parsed statements after the docstring. Neither a cache nor the returned dataset was tested. Identical row values could still conceal a change in row identity.
+
+**Original choices on this installation**
+
+| Series | Order rows | Order size | Inferred rows | Inferred size |
+| --- | ---: | ---: | ---: | ---: |
+| Qwen3 A/B | 3 | 4 | 2 | 4 |
+| Qwen3 lit. | 4 | 4 | 2 | 4 |
+| Ministral A/B | 2 | 4 | 2 | 4 |
+| Ministral lit. | 0 | 0 | 0 | 0 |
+
+Out of four each. Pair each optimal setting with its upstream example. Rows check membership under omission. Size accepts any valid choice. The models saw a signature and a binding. They never saw these tests.
+
+Evidence · [test_usage/README.md](../test_usage/README.md) · [test_usage/shard.py](../test_usage/shard.py) · [results/shard.json](../results/shard.json) · [results/test_usage.csv](../results/test_usage.csv) · [distribution/archives.csv](../distribution/archives.csv)

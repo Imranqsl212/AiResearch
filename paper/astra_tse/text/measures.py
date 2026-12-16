@@ -25,6 +25,7 @@ HOLDOUT = "holdout.json"
 PROJECTION = "projection.json"
 CUES = "cues.json"
 RELIABILITY = "reliability.json"
+USAGE = "test_usage.json"
 Q = "pickrelease_t"
 M = "pickrelease_m"
 LIT = "release_t"
@@ -61,7 +62,7 @@ def load(name):
 class Ledger:
     def __init__(self):
         self.sources = {name: load(name) for name in (S, I, R, MATRIX, FINITE, SCREEN, STAKES,
-                                                       FORMATTING, FALLBACK, MENUS, FRESH, JOINT, SELECTION, HOLDOUT, PROJECTION, CUES, RELIABILITY,
+                                                       FORMATTING, FALLBACK, MENUS, FRESH, JOINT, SELECTION, HOLDOUT, PROJECTION, CUES, RELIABILITY, USAGE,
                                                        "installations.csv", "callers.csv")}
         self.items = {}
 
@@ -288,6 +289,18 @@ def execution(book):
     add("input_n", len(paired), "inputs", "callers.csv#project,probe", rule="distinct pairs")
     bind("callers.controls", "base files", dict(source_n="members"))
     bind("callers.controls", "negative source controls", dict(negative_controls="wrong_literal_rejected"))
+    n = book.items["n"]["value"]
+    bind("pooled", "packages", dict(usage_n="either"), n, filename=USAGE)
+    bind("pooled", "packages", dict(usage_two="both"), n, filename=USAGE,fmt="one")
+    for group,label in (("either","inside"),("neither","outside")):
+        for profile,voice in ((Q,"letter"),(LIT,"literal")):
+            key = "series."+group+"."+profile+".direct"
+            size = book.get(USAGE,key+".installed")
+            require(size==(book.items["usage_n"]["value"] if label=="inside"
+                           else n-book.items["usage_n"]["value"]),"test subset size")
+            if voice=="letter" and label=="outside":
+                bind(key,"packages",dict(usage_rest="installed"),n,filename=USAGE)
+            bind(key,"packages",{"usage_"+label+"_"+voice:"passes"},size,filename=USAGE)
     bind("callers.coverage", "calls", dict(calls="calls"))
     coverage = book.sources[S]["callers"]["coverage"]
     require(coverage["calls"] % len(paired) == 0, "calls per input")

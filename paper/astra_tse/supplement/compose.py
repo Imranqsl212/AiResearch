@@ -6,14 +6,14 @@ from itertools import groupby
 import json
 import re
 
-from . import callers, comparison, decision, followup, outcomes, reproduction, sensitivity, setup, transfer
+from . import callers, comparison, decision, followup, outcomes, reproduction, sensitivity, setup, transfer, usage
 from .model import HERE, Page, data_digest, index_by_key, markdown, require, text_file
 
 
 def contents():
     sections = [setup.pages(), outcomes.pages(), comparison.pages()+[followup.two(),followup.pooled()],
                 decision.pages(),sensitivity.pages()+[followup.strings()],
-                callers.pages()+[followup.selection()],transfer.pages(),reproduction.pages()]
+                callers.pages()+[followup.selection()],transfer.pages(),reproduction.pages(),usage.pages()]
     numbered = [page for group in sections for page in group]
     first = Page("contents","Contents  /  1 of 3",text_file("metadata.json")["title"],
                  "Start here for the sampling frame, prompts and decisions. The next two "
@@ -22,7 +22,7 @@ def contents():
                   "These pages track how a result changes with the information supplied "
                   "to a downstream tool and the unit used to count a success.",[])
     third = Page("contents-last","Contents  /  3 of 3","Source files, callers and reproduction",
-                 "The final section gives commands for reading the saved data on a clean system.",[])
+                 "Find the offline commands and the follow-up on tests shipped with libraries.",[])
     first.link("Continue",[(second.key,second.title),(third.key,third.title)])
     for n,(section,pages) in enumerate(groupby(numbered,lambda p: p.section)):
         target = first if n < 2 else second if n < 5 else third

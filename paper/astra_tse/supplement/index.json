@@ -94,6 +94,7 @@
     "checks/source_audit.py": "18223d564a07c7749641501d1f7eec68f3b6f660326860bca6e4f87ad6f8455c",
     "checks/stakes.py": "e94219a9d8291630e332c1b26f5bd9c4ac7aabde3d0145ae71c3548da7ad5588",
     "checks/test_behavior_value.py": "43f9143bf0b65e961fb3977801691c571f60285e2797d5965ec3650973cf34a3",
+    "checks/test_usage_records.py": "65b877b724708b6d830e1fa3c3abe178b9742c2a905b7c11749a3f9596f9e8f5",
     "checks/verified_sources.json": "983a9ad1711041fbb6801fedfc42fd377723f895e6a8dc2e43e4d23cf55b4d73",
     "distribution/QUICK.md": "e0f4862565a6a4adcb682127b10c6335137644555a202f889174ec85bc756c5a",
     "distribution/SOURCES.md": "74db5c6d0c4adac0c7ba279b0d24f3d3bb1f6d005120e395d931e81c8583e500",
@@ -155,15 +156,24 @@
     "results/selected.csv": "43ea0079f972e2fd8010f69de3ea637ae2903fd33469e49798b746e9f6eee130",
     "results/selection.csv": "f311111b702104434e6a3510852a2a9f3f5b179078248b48c7b3bc083c8700d1",
     "results/selection.json": "ad3719a615adb4172493206e4257e16cd19a31fff119ec95090022a754b053f4",
+    "results/shard.json": "9ac834faa47cb9eac5f1edf39000d48648b1ff8f92ccd100fcec8e8bab5b6e0d",
     "results/stakes.json": "886581a55a7b9e31adec1c56eacddeb70d01f2bd1b220b67ab791df47af42eca",
     "results/subsets.json": "ca1e843016cfe3b8ebb9f9ce4891a81b0ab236def170c00ac4f924b54894bdf5",
     "results/suites.csv": "55985d1e09bf552ae09cb63e21f432a3f43d02b726dd2f9d2fdd8bb21fb6f9cb",
     "results/summary.json": "5c5043b22a98fbc8878cedf6974888a2b17a7110dfe10036f80b8d586a4d6d8d",
     "results/support.csv": "4e92a5d3ad114957aac904e762bc4871cf83b43080e1a25dbd8814f49dfbf950",
+    "results/test_usage.csv": "e9b4fc5ca23a70ed0a1ce7eacb7f278d40ebb64706d3e38efa5c8bbe4a15dd4f",
+    "results/test_usage.json": "04edc008f1e70eb1951cb99df09fcb851b790fc6c11a46313e7b3065934f4bd2",
     "review/recount.json": "eb6c1abf55b795cbdceced8435a12f622210fd779367b222efed69856316cbe9",
-    "review/resampling.json": "90cd0a4c3074b322085bdff1fdf70acd45dc37e7c0a8fdccd23753658902aa1f"
+    "review/resampling.json": "90cd0a4c3074b322085bdff1fdf70acd45dc37e7c0a8fdccd23753658902aa1f",
+    "test_usage/README.md": "9041ccf2bb3e3ecd7c3c88c6cfaba7c9cc39f8c64b83f2a03d28b81f36894e05",
+    "test_usage/audit_tokens.py": "2a718432ab2e5cfeb0ecf190c0c2a1697062fc7feeb2b3aeaeeace38b65be155",
+    "test_usage/locations.jsonl": "d78cdde61aef162129ce46786f49b869ece8a138a8936e5c9dafa45a6859dd42",
+    "test_usage/plan.md": "46c49d80c7e35a4f9a52cb48ae96f7205d73b02e6e4a6a3e8f72355f334d50af",
+    "test_usage/scan.py": "50e71b14bc7140038331118a3b6e7df491fd7c2bd600f7c037a7eec01cb7c4de",
+    "test_usage/shard.py": "7a773858e395e2a517389e16bbcb1ef548d459d32741c1f4bd126cce8c728c29"
   },
-  "markdown_sha256": "c06ccb42d11467d161df260a583d84a5b9893109aad4b2611ae9b155fb75cd97",
+  "markdown_sha256": "c21cc4bcc13739228d5afeea4925857c6c23c81fd2d4acb2707054e88c1249e1",
   "pages": {
     "caller-selection": {
       "label": "S51",
@@ -214,7 +224,7 @@
     },
     "contents-last": {
       "label": "S3",
-      "record_sha256": "8fb4d4ab79bd05be309bf1529a2461a95378de6dbd362f9ba445c7fc3206707b",
+      "record_sha256": "e3c003099d2f0146f23bd72f480254728086fe39db3362f85d784c229b54ffdd",
       "section": "Contents  /  3 of 3",
       "sources": [],
       "tables": [],
@@ -1762,6 +1772,45 @@
       ],
       "title": "Distinguishing a value from its name"
     },
+    "shard": {
+      "label": "S72",
+      "record_sha256": "89a044944636da09fd0eb4eb243002166200526585b4c85f7a63de95c4f97038",
+      "section": "Test source",
+      "sources": [
+        "test_usage/README.md",
+        "test_usage/shard.py",
+        "results/shard.json",
+        "results/test_usage.csv",
+        "distribution/archives.csv"
+      ],
+      "tables": [
+        {
+          "columns": [
+            "Line",
+            "Parts",
+            "Part",
+            "Test sets",
+            "Expected",
+            "False",
+            "True"
+          ],
+          "rows": 2,
+          "title": "Row membership under the two defaults"
+        },
+        {
+          "columns": [
+            "Series",
+            "Order rows",
+            "Order size",
+            "Inferred rows",
+            "Inferred size"
+          ],
+          "rows": 4,
+          "title": "Original choices on this installation"
+        }
+      ],
+      "title": "Equal part sizes can hide different rows"
+    },
     "shared-rules": {
       "label": "S27",
       "record_sha256": "251e0729b10937463fa4919d0df0ddcd71c0a7a9539469c90416f3c0b2699283",
@@ -2065,6 +2114,44 @@
         }
       ],
       "title": "What would the test accept?"
+    },
+    "test-usage": {
+      "label": "S71",
+      "record_sha256": "d58571b816a4bb71a798933ec0f03db099f980b10249e229ea995188ab053a6f",
+      "section": "Test source",
+      "sources": [
+        "test_usage/plan.md",
+        "test_usage/locations.jsonl",
+        "test_usage/scan.py",
+        "test_usage/audit_tokens.py",
+        "results/test_usage.json",
+        "checks/test_usage_records.py"
+      ],
+      "tables": [
+        {
+          "columns": [
+            "Measure",
+            "Older",
+            "Newer",
+            "Pooled"
+          ],
+          "rows": 11,
+          "title": "Test paths, parsed files, calls and packages"
+        },
+        {
+          "columns": [
+            "Series",
+            "Orders",
+            "Inferred",
+            "Same",
+            "Other orders",
+            "Other same"
+          ],
+          "rows": 4,
+          "title": "Does the interface contrast persist in this subset?"
+        }
+      ],
+      "title": "Which literals appear in distributed tests?"
     },
     "timeline": {
       "label": "S4",
@@ -2398,6 +2485,8 @@
     "rebuild",
     "paths",
     "sources",
-    "new-model"
+    "new-model",
+    "test-usage",
+    "shard"
   ]
 }
