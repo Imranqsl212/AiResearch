@@ -60,3 +60,66 @@ def account():
                 ("forward_any","At least one forward proposal"),("forward_full","Forward syntax matched"))])
     p.call("None of the 30 changed parameters required a Boolean flip or base exchange. The editor could not reach any target even with perfect selection. Its accuracy when an eligible edit exists remains unknown. Syntax alone cannot establish behavior.")
     yield p
+
+def checks():
+    data = read("referee_checks/history.json")
+    p = Sheet("nine","audit","Nine histories behind eighteen sets",
+              "The strict V2 restriction holds both the request and display fixed. Table 1 conditions on assignment patterns. These retrospective checks vary that choice.",
+              ["referee_checks/history.py","referee_checks/history.json","referee_checks/README.md"])
+    p.p("For each history sum C9 + O1 − C1 − O9 over both assignments, scoring producer choices as one. Multiply the total by 100/18. Columns name replicates of configparser, decimal, statistics and textwrap.")
+    groups = data["same_request_and_display"]
+    rows, intervals = [], []
+    for name,r in groups.items():
+        nums = r["joint_numerator_by_api_replicate_start_target"]
+        check(r["sets"]==18 and len(nums)==9,"joint histories")
+        rows.append([name.replace("_"," "), *nums.values(),sum(nums.values())])
+        first,second = r["api_and_pattern"],r["api_only"]
+        check((first["ordered_draws"],second["ordered_draws"])==(4,6912),"ordered draws")
+        intervals.append([name.replace("_"," "),f'{r["estimate_pp"]:+.1f}',
+                          *(f'[{a:+.1f}, {b:+.1f}]' for a,b in
+                            (first["interval95_pp"],second["interval95_pp"]))])
+    p.table("Contributions to the signed numerator, by history",
+            ["Setting","cfg1","cfg10","cfg15","dec4","st5","st6","st8","st15","txt14","Sum"],rows)
+    p.p("Seven singletons and one pair yield four ordered whole-history resamples. Keeping only interface sizes 3, 1, 4 and 1 gives 27 × 256 = 6,912. We used the first values reaching 2.5% and 97.5% cumulative mass.")
+    p.table("Conditional 95% intervals in percentage points",
+            ["Setting","Estimate","Interface and pattern","Interface only"],intervals)
+    p.h("How much can a fixed rule score without the rows?")
+    p.p("Delete the indicated rows, retaining every other prompt byte. Use one action per distinct remaining text. Its control terms cancel either way. Maximizing separately for each text attains the upper bound, minimizing the lower.")
+    short = [data["drop_requested_and_executed"],data["drop_executed"]]
+    p.table("Rows removed for both runners, same 128 sets",
+            ["Removed","Texts","Minimum","Maximum"],
+            [[name,x["residual_prompts"],x["min_numerator"],x["max_numerator"]]
+             for name,x in zip(("Requests and executions","Executions"),short)])
+    p.call("Singleton strata can give narrow intervals. Bounds for fixed rules do not measure behavior on new trials.")
+    yield p
+
+    d = read("referee_checks/edit.json")
+    p = Sheet("directions","audit","Which change was requested?",
+              "We split Python order pairs by starting letter and source. Each pair includes a keep and a change order. These comparisons are retrospective.",
+              ["referee_checks/edit.py","referee_checks/edit.json","mechanical/controls.json",
+               "ticket_audit/results.json","referee_checks/README.md"])
+    rows,js = [],[]
+    for k,model in (("t","Qwen3"),("g","Granite")):
+        z = d[k]["python"]
+        for group,label in (("A","A to B"),("B","B to A"),("release","Releases"),("default","Defaults")):
+            c = z[group]
+            rows.append([model,label,c["n"],c["one_changed"],c["tool_kept"],c["tool_changed"],
+                         c["tool_total"],c["ceiling"],f'{c["surplus"]:+d}'])
+        for a in "AB":
+            c,f = (d[k]["javascript"][a+"_"+i] for i in ("one","edit"))
+            js.append([model,a,c["raw"],c["posterior"],f["raw"],f["posterior"]])
+    p.table("One counts correct change selections. Keep, fix and sum count tool deliveries",
+            ["Model","Split","Pairs","One","Keep","Fix","Sum","Limit","Gain"],rows,
+            left=2,groups=[3,5,7],compact=True)
+    p.p("Gain compares the sum with the limit from Edit and fixed context. Each model’s two partitions cover the same 40 pairs. Neither release task offers a qualifying tool change. Within project, direction fixes both letter and operation.")
+    p.h("Which letter minimizes expected loss on adapters?")
+    p.table("Lower-risk decisions per 56 JavaScript assignments, with fallback",
+            ["Model","Target","One raw","One post.","Edit raw","Edit post."],js,left=2,groups=[3])
+    p.p("Posterior adds counts and probabilities. The One gain concentrates on B. A letter effect would require switching labels at fixed operation.")
+    p.h("Always asking under the Standard offer")
+    q,g = [d[k]["always_ask"] for k in "tg"]
+    check(all(v["perfect_net"]>0>v["delivered_net"] for r in (q,g) for v in r["by_project"].values()),
+          "fixed ask signs")
+    p.p("Against the matched coin, always asking saves 9.120 points with perfect changes but loses 16.360 for Qwen3 and 15.632 for Granite with the files. Signs hold on all ten projects. With no repairs, gross savings cannot exceed 100 × 0.8 × 0.25 = 20, the price.")
+    p.call("Among immediate decisions, choosing the less costly action with perfect changes costs 30 points on average. Beating the matched coin alone does not establish a reason to ask.")
+    yield p

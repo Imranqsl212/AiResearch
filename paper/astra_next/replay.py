@@ -457,6 +457,8 @@ def results(verbose=False):
         child('compact.score',verbose=verbose)
         if states['compact']=='complete':
             child('compact_check','--sealed',verbose=verbose)
+    child('referee_checks/history.py',script=True,verbose=verbose)
+    child('referee_checks.edit',verbose=verbose)
     child('forecast_value.orientation',verbose=verbose)
     orientation = json.loads((ROOT/'forecast_value/orientation.json').read_bytes())
     two = child('dual_audit/verify.py','--retrospective',script=True,verbose=verbose)

@@ -516,3 +516,53 @@ def tools(r):
               "First five projects in the scheduled instruction study, guarded scoring",10,"observed orders per goal and cell",
               RUN+"wording_audit.audit --sealed",items+[base+"repair/guarded/focus",base+"preserve/guarded/focus"],
               "Ten other orders per cell and goal remain missing. No direction is established on the full schedule.")
+
+    hc = "referee_checks/history.json#/"
+    h = hc+"same_request_and_display/"
+    low,high = (r.get(h+"Luna_"+effort) for effort in ("low","high"))
+    check(low["api_only"]["ordered_draws"]==6912 and
+          low["api_only"]["interval95_pp"]==[-11.1,44.4] and
+          high["api_only"]["interval95_pp"]==[72.2,127.8],"resample intervals")
+    r.add("history_strata","Resampling within interface alone gives 95% intervals of −11.1 to +44.4 points for Luna low and +72.2 to +127.8 for Luna high.",
+          "V2 with the same request and display",9,"histories contributing two sets each",
+          RUN+"referee_checks.history",[hc+"same_request_and_display"],
+          "Exact inverse empirical quantiles over 6,912 ordered resamples. Assignment pattern counts may vary. Retrospective sensitivity.")
+    bounds = [hc+"drop_requested_and_executed",hc+"drop_executed"]
+    check([r.get(p)["max_numerator"] for p in bounds]==[4,52],"residual bounds")
+    r.add("stable_text","The maximum signed contrast is 4/128 after removing all runner rows and 52/128 after removing executions only.",
+          "Original V2 endpoint assignments",128,"sets per setting",RUN+"referee_checks.history",bounds,
+          "One stable action per exact remaining prompt. A retrospective restriction on decisions.",kind="bound")
+    e = "referee_checks/edit.json#/"
+    for k,label,a,b,j,l,cost in (("t","Qwen3",20,2,1,23,-16.360),("g","Granite",9,0,-1,10,-15.632)):
+        cmd = RUN+"referee_checks.edit"
+        base = e+k+"/"
+        z = base+"python/"
+        check([r.get(z+m)["one_changed"] for m in "AB"]==[a,b] and not r.get(z+"strict_changed"),
+              "direction or strict outcome")
+        r.add("one_direction_"+k,f"{label} One selected {a} requested changes from A and {b} from B.",
+              "Explicit Python changes, by installed letter",20,"orders per direction",cmd,
+              [z+"A",z+"B"],"Letter and physical direction are not separated within project. Retrospective split.")
+        release = r.get(z+"release")
+        check(release["ceiling"]==release["tool_total"]==8 and release["tool_changed"]==0,"releases")
+        r.add("release_split_"+k,f"{label} One with the tool tied the Edit limit at 8 correct orders on the two release projects.",
+              "Python release changes",16,"orders",cmd,[z+"release",z+"default"],
+              "There is no eligible default change on those projects. The aggregate gain concerns constructed defaults only.")
+        r.add("same_action_"+k,f"{label} had the same strict behavioral grade under Masked and the five Raw rates in each context.",
+              "Python Edit",40,"project, start and producer contexts",cmd,
+              [z+"strict_changed",z+"guarded_changed"],"Same grade allows distinct replies and different reasons for failing.")
+        js = [base+"javascript/"+m+"_one" for m in "AB"]
+        check([r.get(p)["gain"] for p in js]==[j,l],"JS order")
+        r.add("adapter_direction_"+k,f"{label} One gained {j:+d} lower-risk decisions for target A and {l:+d} for B with Posterior versus Raw.",
+              "JavaScript adapters",56,"assignments per preferred letter",cmd,js,
+              "The split is retrospective. It does not identify an independent letter effect.")
+        q = base+"always_ask"
+        means = r.get(q)["mean"]
+        check((means["immediate_cost"],means["perfect_net"],means["delivered_net"])==(30,9.12,cost),"fixed action")
+        r.add("always_ask_"+k,f"Always asking saves 9.120 points with perfect delivery and loses {-cost:.3f} with {label} files.",
+              "Standard against a free coin matching demand for changes",200,"decisions",cmd,[q],
+              "Reuses twenty tickets. With perfect changes the best immediate decision costs 30 points on average.",kind="construction")
+    tile = e+"g/tiles"
+    check(r.get(tile)["changed_to_a"]==r.get(tile)["changed"]==9,"format positions")
+    r.add("format_letter","Granite changed nine decisions, all to A. Always A produces eight violations and eight correct decisions.",
+          "Fictional format task",32,"paired choices",RUN+"referee_checks.edit",[tile,e+"t/tiles"],
+          "Two tiles. The observed change does not establish rule comprehension.")

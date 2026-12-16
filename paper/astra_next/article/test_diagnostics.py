@@ -19,9 +19,18 @@ def words(x):
     return {0:"none", 1:"one", 2:"two", 6:"six", 9:"nine", 10:"ten"}[x]
 
 
+def editions():
+    # Only the anonymous packet intentionally omits named sources.
+    if (ROOT.parents[1]/"SHA256SUMS").is_file() and not (ROOT/"article/authors.txt").exists():
+        if (ROOT/"article/study.md").exists() or (ROOT.parents[1]/"CITATION.cff").exists():
+            raise ValueError("inconsistent anonymous packet")
+        return ("blind.md",)
+    return ("study.md","blind.md")
+
+
 class Prose(unittest.TestCase):
     def compare(self, *args):
-        for name in ("study.md", "blind.md"):
+        for name in editions():
             with self.subTest(article=name, paragraph=args[0]):
                 numeric((ROOT/"article"/name).read_text(encoding="utf-8"), *args)
 
@@ -140,9 +149,10 @@ class Prose(unittest.TestCase):
         js = [read("js_transfer/results_"+k+".json")["interfaces"]["edit"]["guarded"]["confirmed"]
               for k in "tg"]
         self.compare("A truthful execution log",
-                     ["3,072", n, *equal, n, *limit, 2*n, *tools,
-                      js[0]["repaired_mass"]//10,js[0]["faulty_mass"]//10],
+                     [n, *equal, n, *limit, 2*n, *tools,
+                      js[0]["repaired_mass"]//10,js[0]["faulty_mass"]//10,"3,072"],
                      ["repaired none","improved neither preservation nor repair",
+                      "rejected edits on one project", "All gains came from constructed defaults",
                       "and "+words(js[1]["repaired_mass"]//10)+" of"])
         self.compare("After observing zero repairs", [n, *equal],
                      ["changed "+" and ".join(sensitive)+" of those replies"])

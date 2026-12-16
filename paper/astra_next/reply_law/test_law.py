@@ -122,10 +122,10 @@ class Repeat(TestCase):
             verify([2,1],F(5,2),[1,F(1,2)])
 
     def test_paper(self):
-        from ..article.test_diagnostics import numeric
+        from ..article.test_diagnostics import editions, numeric
         w = PRODUCT["profiles"]["t"]["context_witness"]
         x = 1-F(w["alternative"])
-        for f in ("blind.md","study.md"):
+        for f in editions():
             text = (ROOT/"article"/f).read_text()
             numeric(text,"**Could the mean advantage be zero?",[
                 x.numerator,x.denominator,w["each_mean"],160,x.numerator,

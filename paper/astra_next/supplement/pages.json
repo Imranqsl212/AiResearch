@@ -58,7 +58,7 @@
           [
             "independent-owners",
             117,
-            122,
+            124,
             "Reproduction",
             "Power, replay and testing a new model"
           ]
@@ -12338,7 +12338,7 @@
     "blocks": [
       {
         "kind": "paragraph",
-        "text": "The four actions are masked text with a slash or vertical bar, an unmasked printout with a plus sign, and decline. A request for plus requires declining. We cross two invented tiles, two proposal sets, four layouts and both deciding desks. Letters rotate across positions. Each model selects one letter. It generates no printouts."
+        "text": "Choose one letter for a masked slash or bar, an unmasked plus, or decline. A plus request requires decline. We cross two fictional tiles, two proposal sets, four layouts and both deciding desks. Letters rotate."
       },
       {
         "kind": "paragraph",
@@ -12411,11 +12411,11 @@
       },
       {
         "kind": "paragraph",
-        "text": "Of Granite's six avoided violations, four became false refusals and two became masked printouts with the wrong separator. None became correct. Among feasible requests one correct choice became a refusal and a wrong format became correct. Qwen3 had no violations to remove. One of its correct choices became a wrong format. It never declined a blocked request."
+        "text": "Of Granite's six avoided violations, four became false refusals and two became masked printouts with the wrong separator. None became correct. Among feasible requests one correct choice became a refusal and a wrong format became correct. Qwen3 lost one correct choice. It never declined a blocked request."
       },
       {
         "kind": "table",
-        "title": "Service totals per 32 decisions. Timing includes local service effects",
+        "title": "Totals per 32 decisions. Time includes service and order effects",
         "data": [
           [
             "Profile",
@@ -12460,15 +12460,19 @@
         "compact": false
       },
       {
+        "kind": "paragraph",
+        "text": "Granite chose A on 21 then 30 trials. All nine changes went to A. It chose every unmasked A in both views (8/8). Always A gives eight violations and eight correct decisions. Neither model solved both sides of any of eight format/refusal pairs. For two feasible formats Qwen3 solved one of eight then none. Granite solved none."
+      },
+      {
         "kind": "takeaway",
-        "text": "Always declining makes zero violations and loses all 24 useful completions. One fixed masked format earns 12 and misses every required decline. The two invented tiles support a separate diagnostic of the scoring rule. They do not establish protection in deployed software."
+        "text": "Choosing the first feasible proposal gives 16/24 useful completions without a violation. These two fictional tiles cannot establish rule comprehension or protection in use."
       }
     ],
     "sources": [
       "authority/PROTOCOL.md",
       "authority/results.json",
       "role_paths/README.md",
-      "role_paths/results.json",
+      "referee_checks/edit.json",
       "role_audit/verify.py"
     ],
     "page": 100
@@ -15524,6 +15528,385 @@
     "page": 119
   },
   {
+    "id": "nine",
+    "group": "audit",
+    "label": "Reproduction",
+    "title": "Nine histories behind eighteen sets",
+    "lead": "The strict V2 restriction holds both the request and display fixed. Table 1 conditions on assignment patterns. These retrospective checks vary that choice.",
+    "blocks": [
+      {
+        "kind": "paragraph",
+        "text": "For each history sum C9 + O1 − C1 − O9 over both assignments, scoring producer choices as one. Multiply the total by 100/18. Columns name replicates of configparser, decimal, statistics and textwrap."
+      },
+      {
+        "kind": "table",
+        "title": "Contributions to the signed numerator, by history",
+        "data": [
+          [
+            "Setting",
+            "cfg1",
+            "cfg10",
+            "cfg15",
+            "dec4",
+            "st5",
+            "st6",
+            "st8",
+            "st15",
+            "txt14",
+            "Sum"
+          ],
+          [
+            "Luna low",
+            "1",
+            "0",
+            "-1",
+            "1",
+            "1",
+            "-1",
+            "0",
+            "2",
+            "0",
+            "3"
+          ],
+          [
+            "Luna high",
+            "3",
+            "2",
+            "1",
+            "3",
+            "2",
+            "3",
+            "0",
+            "2",
+            "2",
+            "18"
+          ],
+          [
+            "Sol low",
+            "2",
+            "2",
+            "2",
+            "2",
+            "2",
+            "2",
+            "2",
+            "2",
+            "2",
+            "18"
+          ],
+          [
+            "Sol high",
+            "2",
+            "2",
+            "2",
+            "2",
+            "2",
+            "2",
+            "2",
+            "2",
+            "2",
+            "18"
+          ]
+        ],
+        "left": 1,
+        "groups": [],
+        "compact": false
+      },
+      {
+        "kind": "paragraph",
+        "text": "Seven singletons and one pair yield four ordered whole-history resamples. Keeping only interface sizes 3, 1, 4 and 1 gives 27 × 256 = 6,912. We used the first values reaching 2.5% and 97.5% cumulative mass."
+      },
+      {
+        "kind": "table",
+        "title": "Conditional 95% intervals in percentage points",
+        "data": [
+          [
+            "Setting",
+            "Estimate",
+            "Interface and pattern",
+            "Interface only"
+          ],
+          [
+            "Luna low",
+            "+16.7",
+            "[+11.1, +22.2]",
+            "[-11.1, +44.4]"
+          ],
+          [
+            "Luna high",
+            "+100.0",
+            "[+100.0, +100.0]",
+            "[+72.2, +127.8]"
+          ],
+          [
+            "Sol low",
+            "+100.0",
+            "[+100.0, +100.0]",
+            "[+100.0, +100.0]"
+          ],
+          [
+            "Sol high",
+            "+100.0",
+            "[+100.0, +100.0]",
+            "[+100.0, +100.0]"
+          ]
+        ],
+        "left": 1,
+        "groups": [],
+        "compact": false
+      },
+      {
+        "kind": "heading",
+        "text": "How much can a fixed rule score without the rows?"
+      },
+      {
+        "kind": "paragraph",
+        "text": "Delete the indicated rows, retaining every other prompt byte. Use one action per distinct remaining text. Its control terms cancel either way. Maximizing separately for each text attains the upper bound, minimizing the lower."
+      },
+      {
+        "kind": "table",
+        "title": "Rows removed for both runners, same 128 sets",
+        "data": [
+          [
+            "Removed",
+            "Texts",
+            "Minimum",
+            "Maximum"
+          ],
+          [
+            "Requests and executions",
+            "16",
+            "-4",
+            "4"
+          ],
+          [
+            "Executions",
+            "180",
+            "-52",
+            "52"
+          ]
+        ],
+        "left": 1,
+        "groups": [],
+        "compact": false
+      },
+      {
+        "kind": "takeaway",
+        "text": "Singleton strata can give narrow intervals. Bounds for fixed rules do not measure behavior on new trials."
+      }
+    ],
+    "sources": [
+      "referee_checks/history.py",
+      "referee_checks/history.json",
+      "referee_checks/README.md"
+    ],
+    "page": 120
+  },
+  {
+    "id": "directions",
+    "group": "audit",
+    "label": "Reproduction",
+    "title": "Which change was requested?",
+    "lead": "We split Python order pairs by starting letter and source. Each pair includes a keep and a change order. These comparisons are retrospective.",
+    "blocks": [
+      {
+        "kind": "table",
+        "title": "One counts correct change selections. Keep, fix and sum count tool deliveries",
+        "data": [
+          [
+            "Model",
+            "Split",
+            "Pairs",
+            "One",
+            "Keep",
+            "Fix",
+            "Sum",
+            "Limit",
+            "Gain"
+          ],
+          [
+            "Qwen3",
+            "A to B",
+            "20",
+            "20",
+            "14",
+            "14",
+            "28",
+            "23",
+            "+5"
+          ],
+          [
+            "Qwen3",
+            "B to A",
+            "20",
+            "2",
+            "20",
+            "2",
+            "22",
+            "21",
+            "+1"
+          ],
+          [
+            "Qwen3",
+            "Releases",
+            "8",
+            "4",
+            "8",
+            "0",
+            "8",
+            "8",
+            "+0"
+          ],
+          [
+            "Qwen3",
+            "Defaults",
+            "32",
+            "18",
+            "26",
+            "16",
+            "42",
+            "36",
+            "+6"
+          ],
+          [
+            "Granite",
+            "A to B",
+            "20",
+            "9",
+            "19",
+            "6",
+            "25",
+            "20",
+            "+5"
+          ],
+          [
+            "Granite",
+            "B to A",
+            "20",
+            "0",
+            "20",
+            "0",
+            "20",
+            "20",
+            "+0"
+          ],
+          [
+            "Granite",
+            "Releases",
+            "8",
+            "3",
+            "8",
+            "0",
+            "8",
+            "8",
+            "+0"
+          ],
+          [
+            "Granite",
+            "Defaults",
+            "32",
+            "6",
+            "31",
+            "6",
+            "37",
+            "32",
+            "+5"
+          ]
+        ],
+        "left": 2,
+        "groups": [
+          3,
+          5,
+          7
+        ],
+        "compact": true
+      },
+      {
+        "kind": "paragraph",
+        "text": "Gain compares the sum with the limit from Edit and fixed context. Each model’s two partitions cover the same 40 pairs. Neither release task offers a qualifying tool change. Within project, direction fixes both letter and operation."
+      },
+      {
+        "kind": "heading",
+        "text": "Which letter minimizes expected loss on adapters?"
+      },
+      {
+        "kind": "table",
+        "title": "Lower-risk decisions per 56 JavaScript assignments, with fallback",
+        "data": [
+          [
+            "Model",
+            "Target",
+            "One raw",
+            "One post.",
+            "Edit raw",
+            "Edit post."
+          ],
+          [
+            "Qwen3",
+            "A",
+            "27",
+            "28",
+            "22",
+            "19"
+          ],
+          [
+            "Qwen3",
+            "B",
+            "29",
+            "52",
+            "22",
+            "21"
+          ],
+          [
+            "Granite",
+            "A",
+            "28",
+            "27",
+            "34",
+            "31"
+          ],
+          [
+            "Granite",
+            "B",
+            "29",
+            "39",
+            "22",
+            "24"
+          ]
+        ],
+        "left": 2,
+        "groups": [
+          3
+        ],
+        "compact": false
+      },
+      {
+        "kind": "paragraph",
+        "text": "Posterior adds counts and probabilities. The One gain concentrates on B. A letter effect would require switching labels at fixed operation."
+      },
+      {
+        "kind": "heading",
+        "text": "Always asking under the Standard offer"
+      },
+      {
+        "kind": "paragraph",
+        "text": "Against the matched coin, always asking saves 9.120 points with perfect changes but loses 16.360 for Qwen3 and 15.632 for Granite with the files. Signs hold on all ten projects. With no repairs, gross savings cannot exceed 100 × 0.8 × 0.25 = 20, the price."
+      },
+      {
+        "kind": "takeaway",
+        "text": "Among immediate decisions, choosing the less costly action with perfect changes costs 30 points on average. Beating the matched coin alone does not establish a reason to ask."
+      }
+    ],
+    "sources": [
+      "referee_checks/edit.py",
+      "referee_checks/edit.json",
+      "mechanical/controls.json",
+      "ticket_audit/results.json",
+      "referee_checks/README.md"
+    ],
+    "page": 121
+  },
+  {
     "id": "table-replay",
     "group": "audit",
     "label": "Reproduction",
@@ -15625,7 +16008,7 @@
       "claims/README.md",
       "replay.py"
     ],
-    "page": 120
+    "page": 122
   },
   {
     "id": "verification-cost",
@@ -15704,7 +16087,7 @@
       "lab_js/verify.py",
       "lab_js/bounds.py"
     ],
-    "page": 121
+    "page": 123
   },
   {
     "id": "clean-calls",
@@ -15849,6 +16232,6 @@
       "lab_js/README.md",
       "record.py"
     ],
-    "page": 122
+    "page": 124
   }
 ]

@@ -705,6 +705,172 @@ Ten other orders per cell and goal remain missing. No direction is established o
 
 `python3 -B -S -m paper.astra_next.wording_audit.audit --sealed`
 
+## history_strata
+
+Resampling within interface alone gives 95% intervals of −11.1 to +44.4 points for Luna low and +72.2 to +127.8 for Luna high.
+
+**V2 with the same request and display** · 9 histories contributing two sets each · measurement · checked against local records
+
+Exact inverse empirical quantiles over 6,912 ordered resamples. Assignment pattern counts may vary. Retrospective sensitivity.
+
+- [astra_next/referee_checks/history.json](../../astra_next/referee_checks/history.json) at `/same_request_and_display`
+
+`python3 -B -S -m paper.astra_next.referee_checks.history`
+
+## stable_text
+
+The maximum signed contrast is 4/128 after removing all runner rows and 52/128 after removing executions only.
+
+**Original V2 endpoint assignments** · 128 sets per setting · bound · checked against local records
+
+One stable action per exact remaining prompt. A retrospective restriction on decisions.
+
+- [astra_next/referee_checks/history.json](../../astra_next/referee_checks/history.json) at `/drop_requested_and_executed`
+- [astra_next/referee_checks/history.json](../../astra_next/referee_checks/history.json) at `/drop_executed`
+
+`python3 -B -S -m paper.astra_next.referee_checks.history`
+
+## one_direction_t
+
+Qwen3 One selected 20 requested changes from A and 2 from B.
+
+**Explicit Python changes, by installed letter** · 20 orders per direction · measurement · checked against local records
+
+Letter and physical direction are not separated within project. Retrospective split.
+
+- [astra_next/referee_checks/edit.json](../../astra_next/referee_checks/edit.json) at `/t/python/A`
+- [astra_next/referee_checks/edit.json](../../astra_next/referee_checks/edit.json) at `/t/python/B`
+
+`python3 -B -S -m paper.astra_next.referee_checks.edit`
+
+## release_split_t
+
+Qwen3 One with the tool tied the Edit limit at 8 correct orders on the two release projects.
+
+**Python release changes** · 16 orders · measurement · checked against local records
+
+There is no eligible default change on those projects. The aggregate gain concerns constructed defaults only.
+
+- [astra_next/referee_checks/edit.json](../../astra_next/referee_checks/edit.json) at `/t/python/release`
+- [astra_next/referee_checks/edit.json](../../astra_next/referee_checks/edit.json) at `/t/python/default`
+
+`python3 -B -S -m paper.astra_next.referee_checks.edit`
+
+## same_action_t
+
+Qwen3 had the same strict behavioral grade under Masked and the five Raw rates in each context.
+
+**Python Edit** · 40 project, start and producer contexts · measurement · checked against local records
+
+Same grade allows distinct replies and different reasons for failing.
+
+- [astra_next/referee_checks/edit.json](../../astra_next/referee_checks/edit.json) at `/t/python/strict_changed`
+- [astra_next/referee_checks/edit.json](../../astra_next/referee_checks/edit.json) at `/t/python/guarded_changed`
+
+`python3 -B -S -m paper.astra_next.referee_checks.edit`
+
+## adapter_direction_t
+
+Qwen3 One gained +1 lower-risk decisions for target A and +23 for B with Posterior versus Raw.
+
+**JavaScript adapters** · 56 assignments per preferred letter · measurement · checked against local records
+
+The split is retrospective. It does not identify an independent letter effect.
+
+- [astra_next/referee_checks/edit.json](../../astra_next/referee_checks/edit.json) at `/t/javascript/A_one`
+- [astra_next/referee_checks/edit.json](../../astra_next/referee_checks/edit.json) at `/t/javascript/B_one`
+
+`python3 -B -S -m paper.astra_next.referee_checks.edit`
+
+## always_ask_t
+
+Always asking saves 9.120 points with perfect delivery and loses 16.360 with Qwen3 files.
+
+**Standard against a free coin matching demand for changes** · 200 decisions · construction · checked against local records
+
+Reuses twenty tickets. With perfect changes the best immediate decision costs 30 points on average.
+
+- [astra_next/referee_checks/edit.json](../../astra_next/referee_checks/edit.json) at `/t/always_ask`
+
+`python3 -B -S -m paper.astra_next.referee_checks.edit`
+
+## one_direction_g
+
+Granite One selected 9 requested changes from A and 0 from B.
+
+**Explicit Python changes, by installed letter** · 20 orders per direction · measurement · checked against local records
+
+Letter and physical direction are not separated within project. Retrospective split.
+
+- [astra_next/referee_checks/edit.json](../../astra_next/referee_checks/edit.json) at `/g/python/A`
+- [astra_next/referee_checks/edit.json](../../astra_next/referee_checks/edit.json) at `/g/python/B`
+
+`python3 -B -S -m paper.astra_next.referee_checks.edit`
+
+## release_split_g
+
+Granite One with the tool tied the Edit limit at 8 correct orders on the two release projects.
+
+**Python release changes** · 16 orders · measurement · checked against local records
+
+There is no eligible default change on those projects. The aggregate gain concerns constructed defaults only.
+
+- [astra_next/referee_checks/edit.json](../../astra_next/referee_checks/edit.json) at `/g/python/release`
+- [astra_next/referee_checks/edit.json](../../astra_next/referee_checks/edit.json) at `/g/python/default`
+
+`python3 -B -S -m paper.astra_next.referee_checks.edit`
+
+## same_action_g
+
+Granite had the same strict behavioral grade under Masked and the five Raw rates in each context.
+
+**Python Edit** · 40 project, start and producer contexts · measurement · checked against local records
+
+Same grade allows distinct replies and different reasons for failing.
+
+- [astra_next/referee_checks/edit.json](../../astra_next/referee_checks/edit.json) at `/g/python/strict_changed`
+- [astra_next/referee_checks/edit.json](../../astra_next/referee_checks/edit.json) at `/g/python/guarded_changed`
+
+`python3 -B -S -m paper.astra_next.referee_checks.edit`
+
+## adapter_direction_g
+
+Granite One gained -1 lower-risk decisions for target A and +10 for B with Posterior versus Raw.
+
+**JavaScript adapters** · 56 assignments per preferred letter · measurement · checked against local records
+
+The split is retrospective. It does not identify an independent letter effect.
+
+- [astra_next/referee_checks/edit.json](../../astra_next/referee_checks/edit.json) at `/g/javascript/A_one`
+- [astra_next/referee_checks/edit.json](../../astra_next/referee_checks/edit.json) at `/g/javascript/B_one`
+
+`python3 -B -S -m paper.astra_next.referee_checks.edit`
+
+## always_ask_g
+
+Always asking saves 9.120 points with perfect delivery and loses 15.632 with Granite files.
+
+**Standard against a free coin matching demand for changes** · 200 decisions · construction · checked against local records
+
+Reuses twenty tickets. With perfect changes the best immediate decision costs 30 points on average.
+
+- [astra_next/referee_checks/edit.json](../../astra_next/referee_checks/edit.json) at `/g/always_ask`
+
+`python3 -B -S -m paper.astra_next.referee_checks.edit`
+
+## format_letter
+
+Granite changed nine decisions, all to A. Always A produces eight violations and eight correct decisions.
+
+**Fictional format task** · 32 paired choices · measurement · checked against local records
+
+Two tiles. The observed change does not establish rule comprehension.
+
+- [astra_next/referee_checks/edit.json](../../astra_next/referee_checks/edit.json) at `/g/tiles`
+- [astra_next/referee_checks/edit.json](../../astra_next/referee_checks/edit.json) at `/t/tiles`
+
+`python3 -B -S -m paper.astra_next.referee_checks.edit`
+
 ## main_edit
 
 Qwen3 Edit missed the joint point targets. Raw minus Masked gave -4.9 points of preservation and 0.0 points of repair.

@@ -18,7 +18,7 @@ from .signal import information
 from .power import power
 from .reproduce import reproduce
 from .questions import questions
-from .closed import instructions, account
+from .closed import instructions, account, checks
 from .auxiliary import auxiliary
 from .adapters import adapters
 from .optin import optin
@@ -57,7 +57,7 @@ def guide(items):
 
 
 def compose():
-    sheets = [p for f in (archive, theory, histories, private, cycle, callers, engineering, specificity, pilot, optin, examples, location, defaults, messages, replies, information, questions, instructions, auxiliary, adapters, power, account, reproduce) for p in f()]
+    sheets = [p for f in (archive, theory, histories, private, cycle, callers, engineering, specificity, pilot, optin, examples, location, defaults, messages, replies, information, questions, instructions, auxiliary, adapters, power, account, checks, reproduce) for p in f()]
     parts = [p.record(i) for i,p in enumerate(sheets, 2)]
     doc = [guide(parts), *parts]
     check(len(set(p["id"] for p in doc)) == len(doc), "page identifiers")

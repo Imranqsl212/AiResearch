@@ -33,6 +33,54 @@
     "status": "checked against local records",
     "unit": "scheduled assignments"
   },
+  "adapter_direction_g": {
+    "claim": "Granite One gained -1 lower-risk decisions for target A and +10 for B with Posterior versus Raw.",
+    "command": "python3 -B -S -m paper.astra_next.referee_checks.edit",
+    "denominator": 56,
+    "display": [],
+    "evidence": [
+      {
+        "key": "/g/javascript/A_one",
+        "output": "paper/astra_next/referee_checks/edit.json",
+        "sha256": "798e14ca76268fffa0258fb30d599cd8b6bacdc49334ffdd63788d8c26cae351"
+      },
+      {
+        "key": "/g/javascript/B_one",
+        "output": "paper/astra_next/referee_checks/edit.json",
+        "sha256": "ffa4fc1dc497b74c12dc820d1670607923105f2a15a090e06cea9a9a7f130fb9"
+      }
+    ],
+    "id": "adapter_direction_g",
+    "kind": "measurement",
+    "sample": "JavaScript adapters",
+    "scope": "The split is retrospective. It does not identify an independent letter effect.",
+    "status": "checked against local records",
+    "unit": "assignments per preferred letter"
+  },
+  "adapter_direction_t": {
+    "claim": "Qwen3 One gained +1 lower-risk decisions for target A and +23 for B with Posterior versus Raw.",
+    "command": "python3 -B -S -m paper.astra_next.referee_checks.edit",
+    "denominator": 56,
+    "display": [],
+    "evidence": [
+      {
+        "key": "/t/javascript/A_one",
+        "output": "paper/astra_next/referee_checks/edit.json",
+        "sha256": "ea190a07b62557a28533b702f28741f04d4ebc3b1f26499b567ff360894718db"
+      },
+      {
+        "key": "/t/javascript/B_one",
+        "output": "paper/astra_next/referee_checks/edit.json",
+        "sha256": "a6a6b14cc1bd21d28224560010c1d9c109060678323d7249b7fa40a12aa4d30b"
+      }
+    ],
+    "id": "adapter_direction_t",
+    "kind": "measurement",
+    "sample": "JavaScript adapters",
+    "scope": "The split is retrospective. It does not identify an independent letter effect.",
+    "status": "checked against local records",
+    "unit": "assignments per preferred letter"
+  },
   "adaptive_eight": {
     "claim": "The smallest test forcing one error from an adaptive eight-read tree has 98 histories. Every history in the construction can be its sole error.",
     "command": "python3 -B -S -m paper.astra_next.replay --design",
@@ -164,6 +212,44 @@
     "scope": "Guarded delivery. For preservation and repair the respective numerators in tenths are 850 and 0 per 1,000 in Raw, 170 and 0 per 200 in Masked. Eligibility requires at least +5 points and strictly above −5 points respectively. No population test.",
     "status": "checked against local records",
     "unit": "paired projects"
+  },
+  "always_ask_g": {
+    "claim": "Always asking saves 9.120 points with perfect delivery and loses 15.632 with Granite files.",
+    "command": "python3 -B -S -m paper.astra_next.referee_checks.edit",
+    "denominator": 200,
+    "display": [],
+    "evidence": [
+      {
+        "key": "/g/always_ask",
+        "output": "paper/astra_next/referee_checks/edit.json",
+        "sha256": "f43ee0638a64ab0c2f399cd658047e79e9bba727ed07b5c5078baa08e4e15421"
+      }
+    ],
+    "id": "always_ask_g",
+    "kind": "construction",
+    "sample": "Standard against a free coin matching demand for changes",
+    "scope": "Reuses twenty tickets. With perfect changes the best immediate decision costs 30 points on average.",
+    "status": "checked against local records",
+    "unit": "decisions"
+  },
+  "always_ask_t": {
+    "claim": "Always asking saves 9.120 points with perfect delivery and loses 16.360 with Qwen3 files.",
+    "command": "python3 -B -S -m paper.astra_next.referee_checks.edit",
+    "denominator": 200,
+    "display": [],
+    "evidence": [
+      {
+        "key": "/t/always_ask",
+        "output": "paper/astra_next/referee_checks/edit.json",
+        "sha256": "7a798d845856722deee0e38b674df644c50ac20a80fefeb72ab0a505e55e204a"
+      }
+    ],
+    "id": "always_ask_t",
+    "kind": "construction",
+    "sample": "Standard against a free coin matching demand for changes",
+    "scope": "Reuses twenty tickets. With perfect changes the best immediate decision costs 30 points on average.",
+    "status": "checked against local records",
+    "unit": "decisions"
   },
   "arguments": {
     "claim": "The visible-output filter admitted one correct change in 508 scenarios and two candidates in 40.",
@@ -1266,6 +1352,30 @@
     "status": "checked against local records",
     "unit": "situation pairs"
   },
+  "format_letter": {
+    "claim": "Granite changed nine decisions, all to A. Always A produces eight violations and eight correct decisions.",
+    "command": "python3 -B -S -m paper.astra_next.referee_checks.edit",
+    "denominator": 32,
+    "display": [],
+    "evidence": [
+      {
+        "key": "/g/tiles",
+        "output": "paper/astra_next/referee_checks/edit.json",
+        "sha256": "0929bd55388ecb9ab6f140ae54910b8baebe0b43c7d5b57c822ff701bac1bdb2"
+      },
+      {
+        "key": "/t/tiles",
+        "output": "paper/astra_next/referee_checks/edit.json",
+        "sha256": "dbe491227e9435f480b733495a6effef5730d113e59e2a9cccf91c9ac883b6ce"
+      }
+    ],
+    "id": "format_letter",
+    "kind": "measurement",
+    "sample": "Fictional format task",
+    "scope": "Two tiles. The observed change does not establish rule comprehension.",
+    "status": "checked against local records",
+    "unit": "paired choices"
+  },
   "four_reads": {
     "claim": "At most 40 decisions can match the lower-risk policy under four binary reads per row, even with adaptive choice of positions.",
     "command": "python3 -B -S -m paper.astra_next.replay --design",
@@ -1431,6 +1541,25 @@
     "scope": "Both executable programs were supplied. These are selections.",
     "status": "checked against local records",
     "unit": "assignments per start class"
+  },
+  "history_strata": {
+    "claim": "Resampling within interface alone gives 95% intervals of −11.1 to +44.4 points for Luna low and +72.2 to +127.8 for Luna high.",
+    "command": "python3 -B -S -m paper.astra_next.referee_checks.history",
+    "denominator": 9,
+    "display": [],
+    "evidence": [
+      {
+        "key": "/same_request_and_display",
+        "output": "paper/astra_next/referee_checks/history.json",
+        "sha256": "b1204a92639c7916bef176ef0ac3ab50f7166c14f2142ddd65d05a06ff521447"
+      }
+    ],
+    "id": "history_strata",
+    "kind": "measurement",
+    "sample": "V2 with the same request and display",
+    "scope": "Exact inverse empirical quantiles over 6,912 ordered resamples. Assignment pattern counts may vary. Retrospective sensitivity.",
+    "status": "checked against local records",
+    "unit": "histories contributing two sets each"
   },
   "id_value": {
     "claim": "Across five rates a free producer label raises expected optimal accuracy by 19,351/268,800, about 7.2 percentage points.",
@@ -2547,6 +2676,54 @@
     "status": "checked against local records",
     "unit": "actions"
   },
+  "one_direction_g": {
+    "claim": "Granite One selected 9 requested changes from A and 0 from B.",
+    "command": "python3 -B -S -m paper.astra_next.referee_checks.edit",
+    "denominator": 20,
+    "display": [],
+    "evidence": [
+      {
+        "key": "/g/python/A",
+        "output": "paper/astra_next/referee_checks/edit.json",
+        "sha256": "72414d6c96505ffbcead63027719e196ff747710e333385618d21358a16c459d"
+      },
+      {
+        "key": "/g/python/B",
+        "output": "paper/astra_next/referee_checks/edit.json",
+        "sha256": "186c280291217aaf193492c8926612dc395aac11e20b3cf8c9ce65ddaf90fbf5"
+      }
+    ],
+    "id": "one_direction_g",
+    "kind": "measurement",
+    "sample": "Explicit Python changes, by installed letter",
+    "scope": "Letter and physical direction are not separated within project. Retrospective split.",
+    "status": "checked against local records",
+    "unit": "orders per direction"
+  },
+  "one_direction_t": {
+    "claim": "Qwen3 One selected 20 requested changes from A and 2 from B.",
+    "command": "python3 -B -S -m paper.astra_next.referee_checks.edit",
+    "denominator": 20,
+    "display": [],
+    "evidence": [
+      {
+        "key": "/t/python/A",
+        "output": "paper/astra_next/referee_checks/edit.json",
+        "sha256": "390c567b9c5c96ffc9e40675def66d2a93d76c52c367796c0e7507b8e9ae5fac"
+      },
+      {
+        "key": "/t/python/B",
+        "output": "paper/astra_next/referee_checks/edit.json",
+        "sha256": "fff176140039255800062745a4dde6c9cd2caa9b4534b052a5238bf66bab1042"
+      }
+    ],
+    "id": "one_direction_t",
+    "kind": "measurement",
+    "sample": "Explicit Python changes, by installed letter",
+    "scope": "Letter and physical direction are not separated within project. Retrospective split.",
+    "status": "checked against local records",
+    "unit": "orders per direction"
+  },
   "order_field_g": {
     "claim": "An ideal receiver given the Granite Edit text and fixed prompt could match 39 preservations and 6 repairs if an extra field revealed the order with probability 1/8 on tied pairs. Restricting changes to 30 contexts increases that minimum probability to 1/6.",
     "command": "python3 -B -S -m paper.astra_next.client_bit.study",
@@ -3281,6 +3458,54 @@
     "status": "checked against local records",
     "unit": "directions"
   },
+  "release_split_g": {
+    "claim": "Granite One with the tool tied the Edit limit at 8 correct orders on the two release projects.",
+    "command": "python3 -B -S -m paper.astra_next.referee_checks.edit",
+    "denominator": 16,
+    "display": [],
+    "evidence": [
+      {
+        "key": "/g/python/release",
+        "output": "paper/astra_next/referee_checks/edit.json",
+        "sha256": "5f752f7ff2b0538b3201f15ff9060b76f36f6c8eed14a522a1e941a75e43fdd7"
+      },
+      {
+        "key": "/g/python/default",
+        "output": "paper/astra_next/referee_checks/edit.json",
+        "sha256": "e25645a9bd76f8d332f59d44de5546d014b90008b180d07791abf9b129cbd24d"
+      }
+    ],
+    "id": "release_split_g",
+    "kind": "measurement",
+    "sample": "Python release changes",
+    "scope": "There is no eligible default change on those projects. The aggregate gain concerns constructed defaults only.",
+    "status": "checked against local records",
+    "unit": "orders"
+  },
+  "release_split_t": {
+    "claim": "Qwen3 One with the tool tied the Edit limit at 8 correct orders on the two release projects.",
+    "command": "python3 -B -S -m paper.astra_next.referee_checks.edit",
+    "denominator": 16,
+    "display": [],
+    "evidence": [
+      {
+        "key": "/t/python/release",
+        "output": "paper/astra_next/referee_checks/edit.json",
+        "sha256": "dcf4154b59e68f99ff25af7109aebf859c4118b85959d623115b88d12fed0a97"
+      },
+      {
+        "key": "/t/python/default",
+        "output": "paper/astra_next/referee_checks/edit.json",
+        "sha256": "c598f5142e05e39d43a9108c7f2568d9db715d024bb1eb34a1510fc629779bff"
+      }
+    ],
+    "id": "release_split_t",
+    "kind": "measurement",
+    "sample": "Python release changes",
+    "scope": "There is no eligible default change on those projects. The aggregate gain concerns constructed defaults only.",
+    "status": "checked against local records",
+    "unit": "orders"
+  },
   "released_scope": {
     "claim": "Among 21 changed functions in ten packages, none of 30 changed parameters used either supported edit. No proposal reproduced a full target in either direction.",
     "command": "python3 -B -S -m paper.astra_next.release_defaults.report",
@@ -3574,6 +3799,54 @@
     "status": "checked against local records",
     "unit": "client calls"
   },
+  "same_action_g": {
+    "claim": "Granite had the same strict behavioral grade under Masked and the five Raw rates in each context.",
+    "command": "python3 -B -S -m paper.astra_next.referee_checks.edit",
+    "denominator": 40,
+    "display": [],
+    "evidence": [
+      {
+        "key": "/g/python/strict_changed",
+        "output": "paper/astra_next/referee_checks/edit.json",
+        "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+      },
+      {
+        "key": "/g/python/guarded_changed",
+        "output": "paper/astra_next/referee_checks/edit.json",
+        "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+      }
+    ],
+    "id": "same_action_g",
+    "kind": "measurement",
+    "sample": "Python Edit",
+    "scope": "Same grade allows distinct replies and different reasons for failing.",
+    "status": "checked against local records",
+    "unit": "project, start and producer contexts"
+  },
+  "same_action_t": {
+    "claim": "Qwen3 had the same strict behavioral grade under Masked and the five Raw rates in each context.",
+    "command": "python3 -B -S -m paper.astra_next.referee_checks.edit",
+    "denominator": 40,
+    "display": [],
+    "evidence": [
+      {
+        "key": "/t/python/strict_changed",
+        "output": "paper/astra_next/referee_checks/edit.json",
+        "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+      },
+      {
+        "key": "/t/python/guarded_changed",
+        "output": "paper/astra_next/referee_checks/edit.json",
+        "sha256": "c829ac00f737cd47da97f2cc9626907175b5b9288d6097619dd8b2e8dbeac73d"
+      }
+    ],
+    "id": "same_action_t",
+    "kind": "measurement",
+    "sample": "Python Edit",
+    "scope": "Same grade allows distinct replies and different reasons for failing.",
+    "status": "checked against local records",
+    "unit": "project, start and producer contexts"
+  },
   "search_path": {
     "claim": "Lexical retrieval placed the implementation first on 3/20 path-only lists and 14/20 when given the full source in the installed release.",
     "command": "python3 -B -S -m paper.astra_next.open_control.search",
@@ -3724,6 +3997,30 @@
     "scope": "All cases come from one Python-Markdown direction. The reference already fails a test for Boolean parsing.",
     "status": "checked against local records",
     "unit": "Edit replies"
+  },
+  "stable_text": {
+    "claim": "The maximum signed contrast is 4/128 after removing all runner rows and 52/128 after removing executions only.",
+    "command": "python3 -B -S -m paper.astra_next.referee_checks.history",
+    "denominator": 128,
+    "display": [],
+    "evidence": [
+      {
+        "key": "/drop_requested_and_executed",
+        "output": "paper/astra_next/referee_checks/history.json",
+        "sha256": "51b4b908fcddca172a64e9ccdd54c437c695fa0abdc0e47a4701b233df4477f2"
+      },
+      {
+        "key": "/drop_executed",
+        "output": "paper/astra_next/referee_checks/history.json",
+        "sha256": "a52534e1f39016606f93e300764b639e2c82474661e669d7cb4a131c6968b8ff"
+      }
+    ],
+    "id": "stable_text",
+    "kind": "bound",
+    "sample": "Original V2 endpoint assignments",
+    "scope": "One stable action per exact remaining prompt. A retrospective restriction on decisions.",
+    "status": "checked against local records",
+    "unit": "sets per setting"
   },
   "stale": {
     "claim": "After preserving recursion, eight directions retain a wrong example or an explicit claim about the previous default.",
