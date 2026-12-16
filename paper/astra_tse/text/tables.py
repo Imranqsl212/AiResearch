@@ -1,7 +1,7 @@
 """Units, labels and values for each artifact used by the article."""
 from collections import Counter, defaultdict
 
-from .measures import I, M, MATRIX, Q, R, S, load, require, show
+from .measures import I, LIT, M, MATRIX, MENUS, Q, R, S, load, require, show
 
 SERIES = {
     Q: ("Qwen3", "Letter", "structured_t"),
@@ -129,19 +129,27 @@ def restrictions():
     data = load(R)
     keys = {"all": "All", "no_overlap": "No earlier name", "same_layout": "Same layout",
             "singletons": "Single package", "combined": "All three",
-            "without_none": "No null option", "matched_tree": "Same syntax",
+            "with_none": "With None", "without_none": "Without None", "matched_tree": "Same syntax",
             "old_base": "Older base", "new_base": "Newer base"}
     rows = []
     for key, label in keys.items():
-        sub = data[key]["series"][Q]
-        n = sub["n"]
-        rows.append([label, n, sub["direct"], sub["evidence"], f"{sub['exact']}/{2*n}"])
-    return tab("Qwen3 letter results under restrictions",
-        ["Subset", "N", "Explicit", "Inferred", "Same text"], rows, 1,
-        [R+"#*.series.pickrelease_t"],
-        "N counts installations. The next two columns require all four choices. Same text counts "
-        "identical replies within evidence pairs. Single package retains namespaces represented by "
-        "one distribution. The last two rows partition the panel.", rules=(1, 5, 7), pad=2)
+        if key == "with_none":
+            group = load(MENUS)["strata"][key]
+            n = group["sites"]
+            first, second = (group["direct"][k]["passed"] for k in (Q, LIT))
+            same = data["all"]["series"][Q]["exact"] - data["without_none"]["series"][Q]["exact"]
+        else:
+            a, b = (data[key]["series"][k] for k in (Q,LIT))
+            n, first, second, same = a["n"], a["direct"], b["direct"], a["exact"]
+            require(b["n"] == n and a["evidence"] == b["evidence"] == 0, key)
+        rows.append([label, n, first, second, f"{same}/{2*n}"])
+    return tab("Qwen3 under changes in package composition",
+        ["Subset", "N", "Letter", "Literal", "Same text"], rows, 1,
+        [R+"#*.series.pickrelease_t", R+"#*.series.release_t", MENUS+"#strata.with_none"],
+        "N counts installations. Letter and Literal count all four explicit orders correct. "
+        "Neither interface passed all four inferences at any site. Same text counts identical "
+        "letter replies on opposing decks. Single package retains namespaces with just one "
+        "distribution.", rules=(1, 5, 7, 8), pad=2)
 
 
 def tables():

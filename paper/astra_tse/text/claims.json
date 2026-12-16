@@ -1340,6 +1340,50 @@
     "unit": "selected sites",
     "value": 36
   },
+  "null_let": {
+    "denominator": 36,
+    "display": "35",
+    "operation": "identity",
+    "sections": [
+      "Alternative explanations"
+    ],
+    "source": "menus.json#strata.with_none.direct.pickrelease_t.passed",
+    "unit": "installations",
+    "value": 35
+  },
+  "null_lit": {
+    "denominator": 36,
+    "display": "12",
+    "operation": "identity",
+    "sections": [
+      "Alternative explanations"
+    ],
+    "source": "menus.json#strata.with_none.direct.release_t.passed",
+    "unit": "installations",
+    "value": 12
+  },
+  "null_n": {
+    "denominator": 60,
+    "display": "36",
+    "operation": "identity",
+    "sections": [
+      "Alternative explanations"
+    ],
+    "source": "menus.json#strata.with_none.sites",
+    "unit": "installations",
+    "value": 36
+  },
+  "null_wrong": {
+    "denominator": 23,
+    "display": "19",
+    "operation": "identity",
+    "sections": [
+      "Alternative explanations"
+    ],
+    "source": "menus.json#strata.with_none.direct.release_t.targets.null.wrong",
+    "unit": "wrong accepted literals",
+    "value": 19
+  },
   "observed": {
     "denominator": null,
     "display": "2,670",
@@ -1542,6 +1586,83 @@
     "source": "summary.json#decoder.pickrelease_t.evidence.maps.value.mean",
     "unit": "percent expected agreement",
     "value": 53.666667
+  },
+  "plain_complete_loss": {
+    "denominator": 24,
+    "display": "4",
+    "operation": "identity",
+    "sections": [
+      "Alternative explanations"
+    ],
+    "source": "menus.json#strata.without_none.direct.release_t.errors_per_site.4",
+    "unit": "installations",
+    "value": 4
+  },
+  "plain_hits": {
+    "denominator": 96,
+    "display": "86",
+    "operation": "identity",
+    "sections": [
+      "Alternative explanations"
+    ],
+    "source": "menus.json#strata.without_none.direct.pickrelease_t.hits",
+    "unit": "orders",
+    "value": 86
+  },
+  "plain_let": {
+    "denominator": 24,
+    "display": "15",
+    "operation": "identity",
+    "sections": [
+      "Alternative explanations"
+    ],
+    "source": "menus.json#strata.without_none.direct.pickrelease_t.passed",
+    "unit": "installations",
+    "value": 15
+  },
+  "plain_lit": {
+    "denominator": 24,
+    "display": "16",
+    "operation": "identity",
+    "sections": [
+      "Alternative explanations"
+    ],
+    "source": "menus.json#strata.without_none.direct.release_t.passed",
+    "unit": "installations",
+    "value": 16
+  },
+  "plain_n": {
+    "denominator": 60,
+    "display": "24",
+    "operation": "identity",
+    "sections": [
+      "Alternative explanations"
+    ],
+    "source": "menus.json#strata.without_none.sites",
+    "unit": "installations",
+    "value": 24
+  },
+  "plain_total": {
+    "denominator": null,
+    "display": "96",
+    "operation": "four per installation",
+    "sections": [
+      "Alternative explanations"
+    ],
+    "source": "menus.json#strata.without_none.sites",
+    "unit": "orders",
+    "value": 96
+  },
+  "plain_values": {
+    "denominator": 96,
+    "display": "75",
+    "operation": "identity",
+    "sections": [
+      "Alternative explanations"
+    ],
+    "source": "menus.json#strata.without_none.direct.release_t.hits",
+    "unit": "orders",
+    "value": 75
   },
   "planned": {
     "denominator": null,
@@ -2195,7 +2316,8 @@
     "display": "23",
     "operation": "identity",
     "sections": [
-      "RQ1. Following explicit orders"
+      "RQ1. Following explicit orders",
+      "Alternative explanations"
     ],
     "source": "formatting.json#release_t.direct.primary.errors",
     "unit": "recognized but incorrect literals",

@@ -17,6 +17,7 @@ SCREEN = "agreement.json"
 STAKES = "stakes.json"
 FORMATTING = "formatting.json"
 FALLBACK = "fallback.json"
+MENUS = "menus.json"
 Q = "pickrelease_t"
 M = "pickrelease_m"
 LIT = "release_t"
@@ -43,7 +44,7 @@ def load(name):
 class Ledger:
     def __init__(self):
         self.sources = {name: load(name) for name in (S, I, R, MATRIX, FINITE, SCREEN, STAKES,
-                                                       FORMATTING, FALLBACK, "installations.csv", "callers.csv")}
+                                                       FORMATTING, FALLBACK, MENUS, "installations.csv", "callers.csv")}
         self.items = {}
 
     def get(self, filename, path):
@@ -329,6 +330,27 @@ def composition(book):
     bind(key, "installations", dict(restricted_pass="direct"), reduced, filename=R)
     add("restricted_pairs", 2*reduced, "evidence pairs", R+"#"+key+".n", rule="2 * installations")
     bind(key, "evidence pairs", dict(restricted_equal="exact"), 2*reduced, filename=R)
+    for key, prefix in (("with_none","null"), ("without_none","plain")):
+        root = "strata."+key
+        sites = book.get(MENUS, root+".sites")
+        bind(root, "installations", {prefix+"_n":"sites"}, n, filename=MENUS)
+        bind(root+".direct", "installations", {prefix+"_let":Q+".passed", prefix+"_lit":LIT+".passed"},
+             sites, filename=MENUS)
+    q = "strata.with_none.direct."+LIT+".targets.null"
+    bind(q, "wrong accepted literals", dict(null_wrong="wrong"),
+         book.items["wrong_valid"]["value"], filename=MENUS)
+    p = "strata.without_none.direct"
+    count = 4*book.items["plain_n"]["value"]
+    add("plain_total", count, "orders", MENUS+"#strata.without_none.sites", rule="four per installation")
+    bind(p, "orders", dict(plain_hits=Q+".hits", plain_values=LIT+".hits"), count, filename=MENUS)
+    bind(p+"."+LIT, "installations", dict(plain_complete_loss="errors_per_site.4"),
+         book.items["plain_n"]["value"], filename=MENUS)
+    require(book.items["null_n"]["value"] + book.items["plain_n"]["value"] == n and
+            book.items["null_let"]["value"] + book.items["plain_let"]["value"] == book.items["q_pass"]["value"]
+            and book.items["null_lit"]["value"] + book.items["plain_lit"]["value"] ==
+            book.items["q_literal"]["value"], "site strata")
+    lo,hi = book.get(MENUS, "contrasts."+LIT+".direct.without_none.site.deletion")
+    require(Fraction(lo) < 0 < Fraction(hi), "sign sensitivity")
     bind("structured_t.all_four", "percent", dict(group_mean="equal_namespace.estimate",
          group_low="namespace.leave_one_out.0", group_high="namespace.leave_one_out.1"),
          filename=I, fmt=2)

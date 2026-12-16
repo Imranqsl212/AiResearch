@@ -430,31 +430,35 @@ Ministral always chose B, so it could never select the intended switch under bot
 
 \subsection{Dependence on the selected packages}
 
-The Qwen3 letter series satisfies all four explicit orders on 24 of 29 installations when we simultaneously exclude names used in earlier tasks, changes in parameter layout and packages from repeated repository namespaces. It makes all four optimal evidence decisions on zero installations in this subset. It returns identical replies on 50 of 58 evidence pairs. The contrast also remains when we remove all pairs involving \texttt{None} (Table~\ref{tab:subsets}). Both restrictions draw on the original sample.
+The Qwen3 letter series satisfies all four explicit orders on 24 of 29 installations when we simultaneously exclude names used in earlier tasks, changes in parameter layout and packages from repeated repository namespaces. It makes all four optimal evidence decisions on zero installations in this subset. It returns identical replies on 50 of 58 evidence pairs. The contrast persists without \texttt{None} in the menu (Table~\ref{tab:subsets}).
+
+The apparent advantage of letters over literals is more sensitive. Where \texttt{None} was an option, Qwen3 passed 35 of 36 explicit controls with letters and 12 with literals. Of 23 usable but incorrect literals across the panel, 19 answered requests for \texttt{None}. On the other 24 sites, letters trailed literals by one full success (15 versus 16). Deleting one namespace can reverse this small difference. On individual orders letters still led 86 to 75 out of 96. Errors clustered more tightly for literals, with all four orders missed at 4 sites. We examined this split after seeing the results. It cannot isolate a type effect.
 
 \begin{table}[!tb]
 \centering
-\caption{Qwen3 letter results under restrictions}\label{tab:subsets}
+\caption{Qwen3 under changes in package composition}\label{tab:subsets}
 \footnotesize\setlength{\tabcolsep}{2pt}\renewcommand{\arraystretch}{1.12}
 \begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrr@{}}
 \toprule
-\textbf{Subset} & \textbf{N} & \textbf{Explicit} & \textbf{Inferred} & \textbf{Same text} \\
+\textbf{Subset} & \textbf{N} & \textbf{Letter} & \textbf{Literal} & \textbf{Same text} \\
 \midrule
-All & 60 & 50 & 0 & 107/120 \\
+All & 60 & 50 & 28 & 107/120 \\
 \midrule
-No earlier name & 56 & 47 & 0 & 99/112 \\
-Same layout & 37 & 31 & 0 & 65/74 \\
-Single package & 51 & 44 & 0 & 90/102 \\
-All three & 29 & 24 & 0 & 50/58 \\
+No earlier name & 56 & 47 & 27 & 99/112 \\
+Same layout & 37 & 31 & 12 & 65/74 \\
+Single package & 51 & 44 & 24 & 90/102 \\
+All three & 29 & 24 & 10 & 50/58 \\
 \midrule
-No null option & 24 & 15 & 0 & 45/48 \\
-Same syntax & 7 & 4 & 0 & 12/14 \\
+With None & 36 & 35 & 12 & 62/72 \\
+Without None & 24 & 15 & 16 & 45/48 \\
 \midrule
-Older base & 30 & 26 & 0 & 53/60 \\
-Newer base & 30 & 24 & 0 & 54/60 \\
+Same syntax & 7 & 4 & 4 & 12/14 \\
+\midrule
+Older base & 30 & 26 & 13 & 53/60 \\
+Newer base & 30 & 24 & 15 & 54/60 \\
 \bottomrule
 \end{tabular*}\par\vspace{2pt}
-\parbox{\linewidth}{\footnotesize\raggedright N counts installations. The next two columns require all four choices. Same text counts identical replies within evidence pairs. Single package retains namespaces represented by one distribution. The last two rows partition the panel.}
+\parbox{\linewidth}{\footnotesize\raggedright N counts installations. Letter and Literal count all four explicit orders correct. Neither interface passed all four inferences at any site. Same text counts identical letter replies on opposing decks. Single package retains namespaces with just one distribution.}
 \end{table}
 
 Grouping packages matters because five distributions share the Pallets namespace, and two other namespaces each occur twice. Giving each namespace equal weight yields 85.37\% explicit success for Qwen3 with letters. Removing one entire namespace at a time yields 82.76\% to 85.45\%. The visible-minus-masked difference ranges from -0.73 to 0.00 points under the same deletions. A repository namespace is an imperfect proxy for shared maintainers, code or development practices.
@@ -515,7 +519,7 @@ The byline-free companion includes the exact source records used here.
 
 OpenAI Codex (GPT-6) generated or revised the title, abstract, every section of this article and the supplement. Its work included study design, prompt construction, data collection code, statistical analysis, interpretation, table and figure generation, reference preparation and internal AI review. The local models described in the methods supplied the evaluated replies. No independent human ratings enter the reported results.
 
-\IEEEtriggeratref{27}
+\IEEEtriggeratref{25}
 
 \begin{thebibliography}{99}\raggedright\interlinepenalty=10000\relax
 

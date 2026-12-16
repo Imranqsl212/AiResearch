@@ -657,89 +657,99 @@
       "wide": true
     },
     "subsets": {
-      "caption": "Qwen3 letter results under restrictions",
+      "caption": "Qwen3 under changes in package composition",
       "columns": [
         "Subset",
         "N",
-        "Explicit",
-        "Inferred",
+        "Letter",
+        "Literal",
         "Same text"
       ],
       "left": 1,
-      "note": "N counts installations. The next two columns require all four choices. Same text counts identical replies within evidence pairs. Single package retains namespaces represented by one distribution. The last two rows partition the panel.",
+      "note": "N counts installations. Letter and Literal count all four explicit orders correct. Neither interface passed all four inferences at any site. Same text counts identical letter replies on opposing decks. Single package retains namespaces with just one distribution.",
       "pad": 2,
       "rows": [
         [
           "All",
           "60",
           "50",
-          "0",
+          "28",
           "107/120"
         ],
         [
           "No earlier name",
           "56",
           "47",
-          "0",
+          "27",
           "99/112"
         ],
         [
           "Same layout",
           "37",
           "31",
-          "0",
+          "12",
           "65/74"
         ],
         [
           "Single package",
           "51",
           "44",
-          "0",
+          "24",
           "90/102"
         ],
         [
           "All three",
           "29",
           "24",
-          "0",
+          "10",
           "50/58"
         ],
         [
-          "No null option",
+          "With None",
+          "36",
+          "35",
+          "12",
+          "62/72"
+        ],
+        [
+          "Without None",
           "24",
           "15",
-          "0",
+          "16",
           "45/48"
         ],
         [
           "Same syntax",
           "7",
           "4",
-          "0",
+          "4",
           "12/14"
         ],
         [
           "Older base",
           "30",
           "26",
-          "0",
+          "13",
           "53/60"
         ],
         [
           "Newer base",
           "30",
           "24",
-          "0",
+          "15",
           "54/60"
         ]
       ],
       "rules": [
         1,
         5,
-        7
+        7,
+        8
       ],
       "sources": [
-        "subsets.json#*.series.pickrelease_t"
+        "subsets.json#*.series.pickrelease_t",
+        "subsets.json#*.series.release_t",
+        "menus.json#strata.with_none"
       ],
       "wide": false
     },
