@@ -89,7 +89,7 @@ def tables(write):
     produce.run(write)
     cli("test_usage.summarize",write)
     cli("test_usage.shard",write)
-    for task in ("agreement","stakes","formatting","fallback","menus","combined","selection","behavior_value","projection","cues","reliability","display"):
+    for task in ("agreement","stakes","formatting","fallback","menus","combined","selection","behavior_value","projection","cues","reliability","display","replacements"):
         cli("analysis."+task,write)
     cli("witness.link",write)
 
@@ -102,7 +102,7 @@ def estimates(write):
 
 
 def independent(write):
-    from .checks import agreement, behavior, combined, cues, display, fresh, holdout, projection, reliability, selection, stakes
+    from .checks import agreement, behavior, combined, cues, display, fresh, holdout, projection, reliability, replacements, selection, stakes
     cli("checks.reconcile",write)
     print("Independent check of",agreement.run(),"agreement decisions.")
     print("Checked",stakes.run(),"configurations with different error costs.")
@@ -111,6 +111,7 @@ def independent(write):
     combined.verify()
     cues.verify()
     display.verify()
+    replacements.verify()
     selection.verify()
     holdout.verify()
     reliability.verify()

@@ -29,6 +29,7 @@ USAGE = "test_usage.json"
 BUFFER = "buffer.json"
 BUFFER_LINK = "buffer_choices.csv"
 DISPLAY = "display.json"
+CHANGES = "replacements.json"
 Q = "pickrelease_t"
 M = "pickrelease_m"
 LIT = "release_t"
@@ -66,7 +67,7 @@ class Ledger:
     def __init__(self):
         self.sources = {name: load(name) for name in (S, I, R, MATRIX, FINITE, SCREEN, STAKES,
                                                        FORMATTING, FALLBACK, MENUS, FRESH, JOINT, SELECTION, HOLDOUT, PROJECTION, CUES, RELIABILITY, USAGE,
-                                                       BUFFER, BUFFER_LINK, DISPLAY,
+                                                       BUFFER, BUFFER_LINK, DISPLAY, CHANGES,
                                                        "installations.csv", "callers.csv")}
         self.items = {}
 
@@ -220,6 +221,12 @@ def evidence(book):
     bind(e, "prompt decisions", dict(h_hits="hits", h_preserves="preserves", h_follows="follows"),
          2*count)
     bind(e, "prompts per deck condition", dict(h_high="first", h_low="second"), count)
+    bind(Q+".sites", "installations missing one inference", dict(one_miss="histogram.1"),
+         n, filename=CHANGES)
+    bind(Q+".sites", "visible evidence answers to correct", dict(to_match="minimum"),
+         2*count, filename=CHANGES)
+    require(book.get(CHANGES,Q+".sites.target")==book.items["q_pass"]["value"],
+            "wrong explicit target in correction calculation")
     bind(Q+".mask", "visible decisions compared with the masked reply",
          dict(mask_gain="better", mask_loss="worse"), 2*count, filename=DISPLAY)
     for condition in ("high", "low"):

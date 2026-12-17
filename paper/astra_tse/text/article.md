@@ -226,7 +226,7 @@ Qwen3 with letters chose the optimal value on 119 of 240 evidence prompts. It fo
 
 The first four counts partition the pairs. Same value requires two usable replies. Unusable means at least one rejection. Same text counts exact matches independently of usability. All four counts installations out of 60. For inferred requests, right means the more likely action.
 
-Under a single labeling, Qwen3 solved 109 of 120 explicit pairs and 6 of 120 evidence pairs (Table 2). At least one labeling succeeded at 59 and 6 installations respectively. Even the most favorable allocation of the 6 evidence successes could yield at most 3 complete installations. The observed zero therefore adds little to the pair counts.
+Under a single labeling, Qwen3 solved 109 of 120 explicit pairs and 6 of 120 evidence pairs (Table 2). At least one labeling succeeded at 59 and 6 installations respectively. Even the most favorable allocation of the 6 evidence successes could yield at most 3 complete installations. Qwen3 missed just one inference at each of 5 installations. Correcting any one of those misses would yield a complete success. Matching the 50 explicit successes would require at least 95 corrections among the 240 visible replies ([S76](../supplement/guide.md#replacements)).
 
 ![Success on one prompt, both prompts in a pair and all four prompts at one installation. Denominators per series and task are 240, 120 and 60, respectively. Intervals span the central 95% of estimates from resampling repository namespaces with package weights. Some intervals fit inside the symbols.](figures/breakdown.png)
 

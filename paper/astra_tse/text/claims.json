@@ -551,6 +551,7 @@
       "RQ1. Following explicit orders",
       "RQ1. Following explicit orders",
       "RQ2. Inferring the request",
+      "RQ2. Inferring the request",
       "Alternative explanations"
     ],
     "source": "summary.json#profiles.pickrelease_t.all.direct.pairs",
@@ -1956,6 +1957,17 @@
     "unit": "matching inputs without Click",
     "value": 10
   },
+  "one_miss": {
+    "denominator": 60,
+    "display": "5",
+    "operation": "identity",
+    "sections": [
+      "RQ2. Inferring the request"
+    ],
+    "source": "replacements.json#pickrelease_t.sites.histogram.1",
+    "unit": "installations missing one inference",
+    "value": 5
+  },
   "oracle_mean": {
     "denominator": null,
     "display": "54.33",
@@ -2392,6 +2404,7 @@
       "The maintenance decision",
       "RQ1. Following explicit orders",
       "RQ1. Following explicit orders",
+      "RQ2. Inferring the request",
       "RQ2. Inferring the request",
       "RQ2. Inferring the request",
       "Conclusion"
@@ -2854,6 +2867,17 @@
     "source": "combined.json#pickrelease_t.evidence.shared.rules.ODOO.hits",
     "unit": "decks with both responses",
     "value": 59
+  },
+  "to_match": {
+    "denominator": 240,
+    "display": "95",
+    "operation": "identity",
+    "sections": [
+      "RQ2. Inferring the request"
+    ],
+    "source": "replacements.json#pickrelease_t.sites.minimum",
+    "unit": "visible evidence answers to correct",
+    "value": 95
   },
   "traced": {
     "denominator": 288,

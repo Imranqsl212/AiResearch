@@ -6,7 +6,7 @@ Qwen3 with letters chose the optimal value on {{h_hits}} of {{direct_n}} evidenc
 
 @table patterns
 
-Under a single labeling, Qwen3 solved {{d_both}} of {{pairs}} explicit pairs and {{h_both}} of {{pairs}} evidence pairs ([[tab:patterns]]). At least one labeling succeeded at {{d_any}} and {{h_any}} installations respectively. Even the most favorable allocation of the {{h_both}} evidence successes could yield at most {{h_pack_max}} complete installations. The observed zero therefore adds little to the pair counts.
+Under a single labeling, Qwen3 solved {{d_both}} of {{pairs}} explicit pairs and {{h_both}} of {{pairs}} evidence pairs ([[tab:patterns]]). At least one labeling succeeded at {{d_any}} and {{h_any}} installations respectively. Even the most favorable allocation of the {{h_both}} evidence successes could yield at most {{h_pack_max}} complete installations. Qwen3 missed just one inference at each of {{one_miss}} installations. Correcting any one of those misses would yield a complete success. Matching the {{q_pass}} explicit successes would require at least {{to_match}} corrections among the {{direct_n}} visible replies ([[sup:replacements]]).
 
 @figure breakdown
 

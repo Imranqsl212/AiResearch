@@ -125,6 +125,9 @@ class EditorialRecord(unittest.TestCase):
                 ("letter","107 of 120","107 of 119"),("letter","14 of 56","14 of 55"),
                 ("journal","199-word abstract","198-word abstract"),
                 ("decision","versus 0/60","versus 50/60"),("decision","a loss in 11","a loss in 10"),
+                ("decision","5 of 60 sites","15 of 60 sites"),
+                ("decision","at least 95","at least 59"),
+                ("decision","of the 240 visible","of the 120 visible"),
                 ("note","inferences at 0/60","inferences at 20/60")]:
             with self.subTest(field=field,text=new):
                 self.assertIn(old,values[field])
@@ -138,6 +141,7 @@ class EditorialRecord(unittest.TestCase):
             for item in agenda:
                 self.assertFalse(any(s in item for s in (
                     "/author/", "/review/internal/", "/future/", "/astra_tse/release/",
+                    "/astra_tse/human/", "/astra_tse/planning/", "/review/verification/",
                     "/.git/", "/.research-state/")), item)
         draft = json.loads((HERE/"deposit-draft.json").read_bytes())
         self.assertEqual(draft["file"]["sha256"], key((OUTPUT/"study.zip").read_bytes()))

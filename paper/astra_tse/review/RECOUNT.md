@@ -74,6 +74,16 @@ This additional calculation was written with knowledge of the results. It reuses
 the prompts and responses. A comparison between packages cannot establish how
 one package would fare with the other display.
 
+## What an individual correction can change
+
+The [first calculation](../analysis/replacements.py) sorts the number of
+wrong replies per unit and adds the cheapest corrections. The [second
+calculation](../checks/replacements.py) reconstructs the original targets
+from prompt text. It considers leaving or correcting each unit and retains
+the minimum cost at every target. This checks the entire curve and the
+two direct margins under each interface. Neither calculation estimates
+the probability of different outputs on a second run.
+
 ## How to check
 
 Run these commands from the root of the reproduction directory with Python 3.11.
@@ -84,6 +94,7 @@ python3.11 -B -S -m paper.astra_tse.checks.reconcile
 python3.11 -B -S -m paper.astra_tse.checks.bootstrap
 python3.11 -B -S -m paper.astra_tse.checks.finite
 python3.11 -B -S -m paper.astra_tse.checks.display
+python3.11 -B -S -m paper.astra_tse.checks.replacements
 ```
 
 [recount.json](recount.json) holds the comparison, including the full paired

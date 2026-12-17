@@ -132,6 +132,10 @@ Find the offline checks, library tests and comparisons with the masked prompt.
 * [S74 · When the display matches the installation](#allocation)
 * [S75 · Which choices change when the deck is visible?](#mask-changes)
 
+### Response sensitivity
+
+* [S76 · How easily could the zero change?](#replacements)
+
 <a id="timeline"></a>
 
 ## S4. When the design changed
@@ -2826,3 +2830,41 @@ A more likely action earns nine tenths, the opposite choice one tenth and an inv
 > For Qwen3 letters, 10 improvements and 11 losses give -8 tenths overall. The changes describe the saved replies. They do not identify which feature of the prompt triggered a change.
 
 Evidence · [analysis/display.md](../analysis/display.md) · [results/display.csv](../results/display.csv) · [results/display.json](../results/display.json) · [analysis/display.py](../analysis/display.py) · [checks/display.py](../checks/display.py) · [results/pairs.csv](../results/pairs.csv) · [results/summary.json](../results/summary.json)
+
+<a id="replacements"></a>
+
+## S76. How easily could the zero change?
+
+Keep the orders fixed. Replace individual visible inference replies with optimal answers. Choose the most favorable locations. The first table counts installations by the number of replacements needed for complete success.
+
+**Installations by number of missed inferences**
+
+| Series | None | One | Two | Three | Four |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Qwen3 A/B | 0 | 5 | 49 | 6 | 0 |
+| Qwen3 lit. | 0 | 3 | 33 | 12 | 12 |
+| Ministral A/B | 0 | 0 | 60 | 0 | 0 |
+| Ministral lit. | 0 | 0 | 0 | 0 | 60 |
+
+Unusable replies count as misses. An installation contributes four visible decisions. A masked response never counts toward the four.
+
+For Qwen3 letters, 5 installations missed just one inference. One correction would break the zero. To match the 50 successes on orders, first correct those 5 misses. Then choose 45 of the 49 sites that missed two. This costs 95 replacements altogether.
+
+**Minimum corrections to reach each explicit score**
+
+| Series | Orders | Cost | Pairs | Cost | Sites | Cost |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Qwen3 A/B | 229 | 110 | 109 | 103 | 50 | 95 |
+| Qwen3 lit. | 186 | 99 | 77 | 74 | 28 | 53 |
+| Ministral A/B | 120 | 0 | 0 | 0 | 0 | 0 |
+| Ministral lit. | 0 | 0 | 0 | 0 | 0 | 0 |
+
+Orders, Pairs and Sites give the explicit successes out of 240, 120 and 60. Each Cost is in individual replies. A zero cost means the inference score already reaches that explicit score, even if both scores are zero.
+
+At any one level the units are disjoint. Each missed decision in a unit must be corrected for it to pass. Sorting the units by misses and taking the cheapest ones gives the exact minimum. Each column solves a separate problem.
+
+Now vary the explicit replies instead. Qwen3 letters passed 118 keep and 111 switch orders out of 120 each. The screen requires 90 on each margin. Losing 22 correct switch replies would remove qualification.
+
+> These are targeted changes to a fixed record. One answer per prompt gives no estimate of how often an answer would differ on another run.
+
+Evidence · [analysis/replacements.md](../analysis/replacements.md) · [results/replacements.csv](../results/replacements.csv) · [results/replacements.json](../results/replacements.json) · [analysis/replacements.py](../analysis/replacements.py) · [checks/replacements.py](../checks/replacements.py)

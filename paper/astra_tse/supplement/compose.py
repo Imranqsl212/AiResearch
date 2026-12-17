@@ -6,7 +6,7 @@ from itertools import groupby
 import json
 import re
 
-from . import buffer, callers, comparison, decision, display, followup, outcomes, reproduction, sensitivity, setup, transfer, usage
+from . import buffer, callers, comparison, decision, display, followup, outcomes, replacements, reproduction, sensitivity, setup, transfer, usage
 from .model import HERE, Page, data_digest, index_by_key, markdown, require, text_file
 
 
@@ -14,7 +14,7 @@ def contents():
     sections = [setup.pages(), outcomes.pages(), comparison.pages()+[followup.two(),followup.pooled()],
                 decision.pages(),sensitivity.pages()+[followup.strings()],
                 callers.pages()+[followup.selection()],transfer.pages(),reproduction.pages(),usage.pages()+[buffer.page()],
-                display.pages()]
+                display.pages(),[replacements.page()]]
     numbered = [page for group in sections for page in group]
     first = Page("contents","Contents  /  1 of 3",text_file("metadata.json")["title"],
                  "This index spans three pages. Start here for the design and paired decisions.",[])

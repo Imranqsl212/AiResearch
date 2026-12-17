@@ -55,6 +55,11 @@ def audit_numbers(abstract, letter, decision, journal, note, claims):
           " for inference",*both("q_pass","h_pass"))
     check(decision,"a gain in "+count+" comparisons against the mask and a loss in "+count,
           ("mask_gain","value"),("mask_loss","value"))
+    check(decision,tally+r" sites\]\(\.\./results/replacements\.csv\) missed one inference",
+          ("one_miss","value"),("one_miss","denominator"))
+    check(decision,"Matching "+count+" complete sites would require changing at least "+count+
+          " of the "+count+" visible replies",("q_pass","value"),
+          ("to_match","value"),("to_match","denominator"))
     check(note,"all four explicit orders at "+fraction+
           " installations and all four optimal inferences at "+fraction,*both("q_pass","h_pass"))
     words = re.findall(count+"-word abstract",journal)
@@ -87,8 +92,10 @@ def describe(filename):
             "wrong supplement")
     require(files["paper/astra_tse/text/article.md"] == (TEXT/"article.md").read_bytes(),
             "wrong manuscript")
-    require(not any("/author/" in f or "/review/internal/" in f for f in files),
-            "private notes entered the archive")
+    require(not any(part in f for f in files for part in (
+            "/author/", "/review/internal/", "/review/verification/", "/astra_tse/human/",
+            "/astra_tse/future/", "/astra_tse/planning/")),
+            "author notes or future study files entered the archive")
     sha = key(raw)
     sums = (OUTPUT/"SHA256SUMS").read_text(encoding="utf-8").splitlines()
     require(sha+"  "+filename in sums, "wrong external digest")

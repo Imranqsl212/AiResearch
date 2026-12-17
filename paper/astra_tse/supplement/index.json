@@ -65,6 +65,8 @@
     "analysis/projection.py": "21d8e5f3bbc9ee1d73517909c1bc5d49149bb30a60585923713a8f76c3e210fb",
     "analysis/reliability.md": "d29ce55a98f152b75181352327e00080edb20d5784e98fc154652a79bf491fff",
     "analysis/reliability.py": "6f558aa45daed0f1ec5b17ab12f69df5cf6dc435ddcc6c1f1040656b8ee2df9e",
+    "analysis/replacements.md": "76db563b716e490ce932282d55c09fb602c116f7b09cae59f781223f21a2f43d",
+    "analysis/replacements.py": "5a2ee5ce330652fb4952d18c2ae033a0a7550d0e40bd23fde38595244ac1a927",
     "analysis/sampling.py": "eb10946f334da8ef6f3a55d0dfdfba1db35fd3fda44d59664dbee36dc7f51b96",
     "analysis/selection.md": "931d91eebf2b4fa47f648f76abe338b02a3828651ba1662f678635d5b8c2134a",
     "analysis/selection.py": "655a664f467a2b98c4ce61803e053b99304cef583a4638dce05d6c4d49e27a68",
@@ -93,6 +95,7 @@
     "checks/reconcile.py": "4e907719e37208051a6a8235ca3a55d4010bd66146e0784daa09db2f1aa159b0",
     "checks/recount.py": "20b9d7244f72b4b0464020b4d4c11798091ae36889c7167dde6a072baa7bfe17",
     "checks/reliability.py": "a085a73a18d2ea1113ab5423867c4e850ad36f1ba17ff83d94813ee40ed26f16",
+    "checks/replacements.py": "72b621ebb9ea2c99d516dc5ac7e9ada4a47d511b4044e91e18fa6e573cbec847",
     "checks/selection.py": "4c711266844eb6b5470dbb1ac75590a662d5353d0737742bef655c8b1ac68136",
     "checks/source_audit.py": "18223d564a07c7749641501d1f7eec68f3b6f660326860bca6e4f87ad6f8455c",
     "checks/stakes.py": "e94219a9d8291630e332c1b26f5bd9c4ac7aabde3d0145ae71c3548da7ad5588",
@@ -160,6 +163,8 @@
     "results/projects.csv": "ac454fd0490ee8faa4bb867959f4d067a541428f3fe7c0db4a95c52ad2d4f20f",
     "results/reliability.csv": "ffb59008675e8004d57d76d01d3b6e7e7cd68acd3db0b67278cdc76f869d500a",
     "results/reliability.json": "8f22266e42aa3d03094aeef5a6963f800e1aa5c3bebb7e74e05fef5d477fdfd6",
+    "results/replacements.csv": "a63b527d565258630c8c64b87fb139b6eff8876af2a7dcfae5964b8d3567ccdb",
+    "results/replacements.json": "f9c97fbff459690a0880d1374a81146cb86bc5f2ee3eb2fdbd37fc81a133c60d",
     "results/resampling.json": "5f93ce210fddd432a1dc2b47b96c5b5410afb159cc974d179fa64648211c7626",
     "results/selected.csv": "43ea0079f972e2fd8010f69de3ea637ae2903fd33469e49798b746e9f6eee130",
     "results/selection.csv": "f311111b702104434e6a3510852a2a9f3f5b179078248b48c7b3bc083c8700d1",
@@ -184,7 +189,7 @@
     "witness/design.json": "2076870774b42c6153be2ca5008a1dfeef3674cd99e7d9bfb37bb1c94d42571d",
     "witness/protocol.md": "8db2d50bae643866b6aa2a358e33061abad42f233f14ec4fe8f4b5fd6d62286c"
   },
-  "markdown_sha256": "6d1df055c9a62f53c5a46ee953246fd17e0beee3006eb6de6b1901c1973bf274",
+  "markdown_sha256": "4a69ec2a1b6bcdb02e768b6abba43b9a3c802cd70368cd4effab9ad6c54b33a8",
   "pages": {
     "allocation": {
       "label": "S74",
@@ -327,7 +332,7 @@
     },
     "contents-last": {
       "label": "S3",
-      "record_sha256": "d896157aef3dc204b6e16295428092ca2975b029e65b52aa9994d558f7a37384",
+      "record_sha256": "75662aa28141033b065f8d1c8727eecc1fc8a3ba70ad452a89f699aed80008cf",
       "section": "Contents  /  3 of 3",
       "sources": [],
       "tables": [],
@@ -1749,6 +1754,46 @@
       "tables": [],
       "title": "How to check the central comparison"
     },
+    "replacements": {
+      "label": "S76",
+      "record_sha256": "3039db8b275803aa851549c876371d7ef1a222b003dda76ad984b63b003dfa1d",
+      "section": "Response sensitivity",
+      "sources": [
+        "analysis/replacements.md",
+        "results/replacements.csv",
+        "results/replacements.json",
+        "analysis/replacements.py",
+        "checks/replacements.py"
+      ],
+      "tables": [
+        {
+          "columns": [
+            "Series",
+            "None",
+            "One",
+            "Two",
+            "Three",
+            "Four"
+          ],
+          "rows": 4,
+          "title": "Installations by number of missed inferences"
+        },
+        {
+          "columns": [
+            "Series",
+            "Orders",
+            "Cost",
+            "Pairs",
+            "Cost",
+            "Sites",
+            "Cost"
+          ],
+          "rows": 4,
+          "title": "Minimum corrections to reach each explicit score"
+        }
+      ],
+      "title": "How easily could the zero change?"
+    },
     "replication": {
       "label": "S50",
       "record_sha256": "c0f8697d6d7074c45ce560140f4fd3924749e28baa23d7b98a8b619b91188ddd",
@@ -2637,6 +2682,7 @@
     "shard",
     "buffer",
     "allocation",
-    "mask-changes"
+    "mask-changes",
+    "replacements"
   ]
 }

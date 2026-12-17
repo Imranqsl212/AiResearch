@@ -51,3 +51,7 @@ The [static screen](../test_usage/plan.md) followed the main analysis and intern
 ## Display allocation and decisions under masking
 
 The [display analysis](display.md) follows the original assignment in groups of four. Before writing the code we knew the aggregate counts following the display and the counts repeating an answer. We then [tabulated the choices](../results/display.csv) by base version, display and labeling. For fully usable replies the between-group gap in keeping is determined by the count following the display. Pairing packages shows how that difference is distributed. The high, low and masked answers for a given menu also locate gains and losses behind the average. These are retrospective decompositions. They add no independent observations, test no new significance hypothesis and do not identify a causal effect of changing the display.
+
+## Replacing individual decisions
+
+The [reply sensitivity calculation](replacements.md) was motivated by the absence of repeated model calls. The Qwen3 letter error histogram and minimum of 95 corrections appeared in an initial inspection. Sorting error counts and a separate calculation from raw prompts check those results and extend them to all scoring levels in the four complete series. These minimum distances describe targeted changes. No model was asked to repeat a decision.

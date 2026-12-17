@@ -31,7 +31,7 @@ Each installation has one release, one argument, two candidate defaults and a fi
 | Both answers correct under one labeling | 109 / 120 | 6 / 120 |
 | All four answers correct across both labelings | 50 / 60 | 0 / 60 |
 
-The 120 inference pairs comprise 6 correct reversals, 7 wrong reversals and 107 repeats. With B displayed and A preferred, the corresponding **single** decision was right in 50 of 60 orders and 0 of 60 inferences. That contrast does not depend on an all-four scoring rule. See the [paired design](analysis/paired.md), [installation records](results/projects.csv), [matched cells](results/matched.csv) and [alternatives](analysis/alternatives.md).
+The 120 inference pairs comprise 6 correct reversals, 7 wrong reversals and 107 repeats. With B displayed and A preferred, the corresponding **single** decision was right in 50 of 60 orders and 0 of 60 inferences. That contrast does not depend on an all-four scoring rule. At five sites Qwen3 missed just one of the four inference prompts. A single correction at any of them would erase the zero. Even perfectly targeted corrections would need to change at least 95 of 240 visible replies to match the 50 explicit successes. The [sensitivity calculation](analysis/replacements.md) holds the orders fixed. It leaves the stability of a new run unknown. See the [paired design](analysis/paired.md), [installation records](results/projects.csv), [matched cells](results/matched.csv) and [alternatives](analysis/alternatives.md).
 
 ## Verify the full study
 
@@ -52,7 +52,7 @@ do
 done
 ~~~
 
-Append `--only` followed by any of `records tables estimates independent article tests` to narrow the check. The full pass validates six stages, including 107 regression tests. The [separate recount](review/RECOUNT.md) documents which calculations were written independently and which inputs and assumptions they share. Within-file consistency cannot establish provenance, infer missing responses or substitute for a new replication.
+Append `--only` followed by any of `records tables estimates independent article tests` to narrow the check. The full pass validates six stages, including 114 regression tests. The [separate recount](review/RECOUNT.md) documents which calculations were written independently and which inputs and assumptions they share. Within-file consistency cannot establish provenance, infer missing responses or substitute for a new replication.
 
 ### Full checkout commands
 
@@ -68,6 +68,8 @@ make -f paper/astra_tse/Makefile full
 | Read the original letter decisions, test receipt integrity and check the buffer example | `quick` |
 | Reproduce all results, verify the publication and pilot kits, test the exercise and check links | `full` |
 | Check an optional local collection of 120 source distributions without importing them | `cache-check CACHE="$cache"` and [archive instructions](distribution/SOURCES.md) |
+| Check the [two blank forms](human/README.md) and the comparison code with synthetic responses | `forms` |
+| Reconstruct scenarios for a future two-family study on independent projects | `planning` and [assumptions](planning/assumptions.md) |
 | Check the preceding projects under their own environments | `history` and `history-c5` with `OLDPYTHON` set to the corresponding interpreter |
 | Inspect the PDFs or compare the complete typeset files byte for byte | `check-pdf` and `compare-pdf` using the [rendering guide](release/README.md) |
 | Replace derived files in a working revision | `tables`, `sources`, `figures`, `pdf`, `packets`, `metadata` in sequence, or `rebuild` with the rendering environment |
@@ -79,6 +81,7 @@ make -f paper/astra_tse/Makefile full
 | What was selected after collection? | [Decision history](analysis/decisions.md), [study boundaries](analysis/selection.md) and [earlier release collection](../astra_next/binding/README.md#collection-boundary) |
 | Which observations support a number? | [Claim register](text/claims.json), [table and figure index](text/index.json), [supplement](supplement/guide.md) and [machine-readable supplement index](supplement/index.json) |
 | Can downstream software recover the right choice from an answer? | [Single reply](analysis/decoder.md), [joint replies](analysis/two_replies.md) and [relabeling controls](analysis/agreement.md) |
+| How fragile is the zero? | [Minimum corrections](analysis/replacements.md), [ranked installations](results/replacements.csv) and [an independent calculation](checks/replacements.py) |
 | Do the choices track the displayed value or the deck? | [Assignment and interpretation](analysis/display.md), [within-site choices](results/display.csv) and [all four complete series](results/display.json) |
 | Do the files actually differ for a caller? | [Caller design](analysis/caller_design.md), [fresh-interpreter replay](replay/README.md), [distributed tests](test_usage/README.md) and [MessagePack buffer comparison](witness/README.md) |
 | When is an observation valuable? | [Locally fixed plan](holdout/README.md), [file losses](results/holdout.csv), [best achievable comparisons](analysis/behavior_value.md) and [sensitivity to client mix and reporting](analysis/reliability.md) |
@@ -88,10 +91,10 @@ The saved collection contains 2,670 responses from 3,600 planned attempts, one u
 
 ## Separate next experiment
 
-[Protocol](future/PROTOCOL.md) · [Offline kit](future/caller-pilot.zip) · [Worked instructions](future/README.md) · [Model and record schema](future/SCHEMA.md)
+[Two blank forms for a face validity check](human/README.md) · [Protocol](future/PROTOCOL.md) · [Offline kit](future/caller-pilot.zip) · [Worked instructions](future/README.md) · [Model and record schema](future/SCHEMA.md) · [Larger study and resource scenarios](planning/README.md)
 
 The proposed two-family comparison has **no model results**. The instrument checks 2,968 prompts per profile, compares two implementations of the target logic and grades supplied logs. The primary comparison has only three informative packages. It is a pilot for a larger independent panel. Inspect the tasks with `python3.11 -I -B -S paper/astra_tse/future/caller-pilot.zip example --arm code`. Neither this command nor the verifier can call a model.
 
 ## Editorial status
 
-This is a local journal draft. The [editorial assessment](author/DECISION.md), [internal AI reviews](review/internal/round-one.md), [responses](review/internal/responses.md) and [last assessment](review/internal/final-reader.md) describe unresolved objections. The [author sheet](author/CONFIRMATIONS.md) holds all unconfirmed details. Read the [venue review](author/JOURNALS.md) and [rights inventory](release/RIGHTS.md) before any distribution. The [citation](CITATION.cff) describes this edition. The [earlier broader study](../astra_next/README.md) remains a separate archived project.
+This is a local journal draft. The [editorial assessment](author/DECISION.md), [empirical reporting review](author/REPORTING.md), [internal AI reviews](review/internal/round-one.md), [responses](review/internal/responses.md) and [last assessment](review/internal/final-reader.md) describe unresolved objections. The [author sheet](author/CONFIRMATIONS.md) holds all unconfirmed details. Read the [venue review](author/JOURNALS.md) and [rights inventory](release/RIGHTS.md) before any distribution. The [citation](CITATION.cff) describes this edition. The [earlier broader study](../astra_next/README.md) remains a separate archived project.

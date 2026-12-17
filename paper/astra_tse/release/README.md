@@ -15,15 +15,15 @@ This is a local draft for technical and editorial review. No deposit, release ta
 
 Each source ZIP contains one TeX file in the root, three vector figures in `figures/`, the [font notice](../artwork/VERA-NOTICE.txt) and a checksum file. The reference list is inline. Neither BibTeX nor a checkout is required to typeset an extracted source. Use a working IEEEtran installation. The [bibliographic database](../text/article.bib) is also available separately. For revisions in this repository edit the section templates and regenerate the TeX and Markdown together.
 
-Each research archive has its own README and manifest. It contains the corresponding paper, supplement, editable sources, study evidence and verification code. Neither archive contains author correspondence, the prospective pilot, internal reviewer reports or Git history. The byline-free copies remove the authors and project link. They retain design details, version identifiers and public records that can make the work identifiable. Use the [journal guidance](../author/JOURNALS.md) to select a version.
+Each research archive has its own README and manifest. It contains the corresponding paper, supplement, editable sources, study evidence and verification code. Both archives omit author correspondence, human review materials, future study plans, internal reviewer reports and Git history. The byline-free copies remove the authors and project link. They retain design details, version identifiers and public records that can make the work identifiable. Use the [journal guidance](../author/JOURNALS.md) to select a version.
 
 ## Verify saved files
 
 Run from the checkout root. The following commands read the local files and use the standard library of CPython 3.11. In a shell with `shasum`, the first two checks work even without Python. For an independent comparison, obtain a trusted copy of each checksum list separately.
 
 ~~~sh
-(cd paper/astra_tse/output && shasum -a 256 -c SHA256SUMS)
-(cd paper/astra_tse/release && shasum -a 256 -c SOURCES.sha256)
+(cd paper/astra_tse/output && env LC_ALL=C LANG=C shasum -a 256 -c SHA256SUMS)
+(cd paper/astra_tse/release && env LC_ALL=C LANG=C shasum -a 256 -c SOURCES.sha256)
 make -f paper/astra_tse/Makefile check-packets check-metadata project-checks
 ~~~
 

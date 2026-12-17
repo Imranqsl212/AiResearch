@@ -12,7 +12,7 @@ P = paper.astra_tse
 OFF = $(PYTHON) -B -S -m $(P)
 DOC = $(RENDER) -B -m $(P)
 
-.PHONY: verify quick central tests project-checks demo talk full pilot history history-c5 cache-check \
+.PHONY: verify quick central tests project-checks demo talk full pilot planning forms history history-c5 cache-check \
         tables sources figures pdf check-pdf compare-pdf packets check-packets metadata \
         check-metadata check-links rebuild all
 
@@ -43,6 +43,14 @@ talk:
 	$(OFF).talk.evidence
 	$(OFF).talk.audit
 
+planning:
+	$(OFF).planning.joint
+	$(PYTHON) -B -S -m unittest $(P).planning.test_joint
+
+forms:
+	$(OFF).human.forms
+	$(PYTHON) -B -S -m unittest $(P).human.test_forms
+
 project-checks:
 	$(PYTHON) -B -S -m unittest $(P).release.test_editorial
 
@@ -66,6 +74,7 @@ cache-check:
 
 tables:
 	$(OFF).verify --only records tables estimates independent --write
+	$(OFF).planning.joint --write
 
 sources:
 	$(OFF).verify --only article --write
@@ -94,6 +103,7 @@ packets:
 	$(OFF).distribution.bundle --write
 	$(OFF).release.source --write
 	$(OFF).future.package --write
+	$(OFF).human.forms --write
 
 check-packets:
 	$(OFF).distribution.quick
@@ -111,7 +121,7 @@ check-metadata:
 check-links:
 	$(OFF).release.links
 
-full: verify project-checks check-packets check-metadata pilot demo talk check-links
+full: verify project-checks check-packets check-metadata pilot planning forms demo talk check-links
 
 # Rebuild only in a working checkout. Every writer is followed by a check.
 rebuild: tables sources figures pdf packets metadata full check-pdf
