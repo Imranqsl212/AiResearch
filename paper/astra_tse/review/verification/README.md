@@ -6,15 +6,33 @@
 
 Each ZIP was extracted to a different empty directory outside the checkout. Each check started in a fresh CPython 3.11.18 process in that directory with no site packages, no Python path overrides and assertions enabled. The verifier reads records and blocks network operations. A local wrapper reduced the CPU duty cycle, checked memory and thermal conditions and appended the last line to each transcript. Durations include pauses. The same Mac was used for both archives. These are local verification records. There was no independent laboratory, new model inference or hosted CI run.
 
-| Separate invocation after extraction | [Named archive](../../output/study.zip) | [Review archive](../../output/study-review.zip) |
+| Verification stage | [Named archive](../../output/study.zip) | [Review archive](../../output/study-review.zip) |
 | --- | --- | --- |
-| `--only records` | [Passed](study-2.txt) | [Passed](study-review-2.txt) |
-| `--only article` | [Passed](study-1.txt) | [Passed](study-review-1.txt) |
-| `--only tests` | [114 passed](study-3.txt) | [114 passed](study-review-3.txt) |
+| `records` | [Passed](study-2.txt) | [Passed](study-review-2.txt) |
+| `tables` | [Passed](study-4.txt) | [Passed](study-review-4.txt) |
+| `estimates` | [Passed](study-4.txt) | [Passed](study-review-4.txt) |
+| `independent` | [Passed](study-4.txt) | [Passed](study-review-4.txt) |
+| `article` | [Passed](study-1.txt) | [Passed](study-review-1.txt) |
+| `tests` | [114 passed](study-3.txt) | [114 passed](study-review-3.txt) |
 
 Each invocation rechecked the 405 files in its manifest. Both editions report 275 mapped facts, 48 references and 199 abstract words. The supplement contains 76 pages and 103 tables. The 114 tests are the same suite in each directory. Running it twice supplies no new observations.
 
-**Scope.** These records cover three of the six stages. They exclude `tables`, `estimates` and `independent`. The host had elevated thermal activity and intermittent memory pressure. We restricted final checks to short, serial operations. One attempt at the review record check stopped at a small per-process CPU allotment. The successful repetition ran from the beginning. The [index](runs.json) binds successful outputs to both ZIP digests and both manifest digests. It lists omissions explicitly. These records cannot authenticate the original execution or establish the validity of the experimental design.
+**Scope.** All six stages passed in both directories. On a warm host with intermittent memory pressure, we initially ran only the records, article and test checks. Once temperature and memory indicators returned to normal, we ran the remaining work in a separate pass. A shared transcript link means that stages were checked together in one invocation. One attempt at the review record check stopped at a small per-process CPU allotment. The successful repetition ran from the beginning. The [index](runs.json) binds successful outputs to both ZIP digests and both manifest digests. It lists omissions explicitly. These records cannot authenticate the original execution or establish the validity of the experimental design.
+
+### Cost of checking the extracted copies
+
+Each line represents one process. Elapsed time includes deliberate pauses. Peak RSS is the maximum resident memory reported for that process. The stages on a shared line were timed together. Timings describe this execution and include no model or library experiments.
+
+| Archive | Stages | Elapsed (s) | CPU (s) | Peak RSS (MiB) |
+| --- | --- | ---: | ---: | ---: |
+| study | [records](study-2.txt) | 42.07 | 1.443 | 48.9 |
+| study | [article](study-1.txt) | 27.72 | 1.143 | 68.2 |
+| study | [tests](study-3.txt) | 42.86 | 1.844 | 80.9 |
+| study | [tables, estimates, independent](study-4.txt) | 227.76 | 33.658 | 108.3 |
+| study-review | [records](study-review-2.txt) | 33.84 | 1.401 | 48.6 |
+| study-review | [article](study-review-1.txt) | 25.79 | 0.816 | 71.4 |
+| study-review | [tests](study-review-3.txt) | 55.82 | 1.866 | 76.2 |
+| study-review | [tables, estimates, independent](study-review-4.txt) | 297.11 | 43.954 | 113.0 |
 
 ## What carried forward
 
@@ -40,4 +58,4 @@ python3.11 -B -S -m unittest paper.astra_tse.release.test_receipts
 node paper/astra_tse/review/verification/quantiles.cjs
 ~~~
 
-The optional argument `--require-all` on the first command rejects a partial record. It is expected to reject these three-stage transcripts. It does not launch the missing stages. The transcripts live outside both ZIPs so their digests refer to fixed files. These checks apply to the indicated revision. A later release needs new records and a reassessment of the recorded scope.
+The optional argument `--require-all` on the first command rejects a partial record. Both archived records meet that requirement. It does not launch the missing stages. The transcripts live outside both ZIPs so their digests refer to fixed files. These checks apply to the indicated revision. A later release needs new records and a reassessment of the recorded scope.
