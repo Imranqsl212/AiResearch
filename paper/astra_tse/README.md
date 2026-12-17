@@ -52,7 +52,7 @@ do
 done
 ~~~
 
-Append `--only` followed by any of `records tables estimates independent article tests` to narrow the check. The full pass validates six stages, including 114 regression tests. The [separate recount](review/RECOUNT.md) documents which calculations were written independently and which inputs and assumptions they share. Within-file consistency cannot establish provenance, infer missing responses or substitute for a new replication.
+Append `--only` followed by any of `records tables estimates independent article tests` to narrow the check. The full pass validates six stages, including 114 regression tests. The [saved verification records](review/verification/README.md) list each stage run on the two current ZIPs separately from the earlier replay. The [separate recount](review/RECOUNT.md) documents which calculations were written independently and which inputs and assumptions they share. Within-file consistency cannot establish provenance, infer missing responses or substitute for a new replication.
 
 ### Full checkout commands
 

@@ -17,6 +17,8 @@ Each source ZIP contains one TeX file in the root, three vector figures in `figu
 
 Each research archive has its own README and manifest. It contains the corresponding paper, supplement, editable sources, study evidence and verification code. Both archives omit author correspondence, human review materials, future study plans, internal reviewer reports and Git history. The byline-free copies remove the authors and project link. They retain design details, version identifiers and public records that can make the work identifiable. Use the [journal guidance](../author/JOURNALS.md) to select a version.
 
+The [local verification record](../review/verification/README.md) lists the checks run separately on each extracted copy, with a comparison to the preceding review archive. Its additional [exact interval check](../review/verification/quantiles.cjs) can be run from this checkout.
+
 ## Verify saved files
 
 Run from the checkout root. The following commands read the local files and use the standard library of CPython 3.11. In a shell with `shasum`, the first two checks work even without Python. For an independent comparison, obtain a trusted copy of each checksum list separately.

@@ -1,0 +1,80 @@
+{
+  "exports": {
+    "study": {
+      "sha256": "24e7c118355d695769c862b7662addb2c6352e6213e9ddc3e56da6c14f7d239a",
+      "manifest_sha256": "a429bd11a8a2ad537f077b1a2becc3aa3a5160905b42d03de106400258900454",
+      "successful_runs": [
+        {
+          "transcript": "study-1.txt",
+          "stages": [
+            "article"
+          ],
+          "finished_utc": "2026-12-17T00:13:41+00:00",
+          "exit_code": 0,
+          "sha256": "4bb2ecd535439f382ce1747525d3c4c333f43ff3b57cee64b31342c636ac1272"
+        },
+        {
+          "transcript": "study-2.txt",
+          "stages": [
+            "records"
+          ],
+          "finished_utc": "2026-12-17T00:11:24+00:00",
+          "exit_code": 0,
+          "sha256": "8b8a3fc99f49cd6a378650b0829047834cc3cf87e4083bdb6113ca6440241a67"
+        },
+        {
+          "transcript": "study-3.txt",
+          "stages": [
+            "tests"
+          ],
+          "finished_utc": "2026-12-17T00:15:00+00:00",
+          "exit_code": 0,
+          "sha256": "242e85b05982bc75ea724cfb0ba9e8f0aaa246a230c86d39c9260a25ccc6d588"
+        }
+      ],
+      "not_verified_in_these_runs": [
+        "tables",
+        "estimates",
+        "independent"
+      ]
+    },
+    "study-review": {
+      "sha256": "f9f1ccf32e77e4ad6c789904e561bb70fe92f2ce99f6a9949cae99c520bea01c",
+      "manifest_sha256": "838c4b5c5e6dfacf49b14745ca2e852f7a8bc40c29b1e13e48cbc4b7fbd87baf",
+      "successful_runs": [
+        {
+          "transcript": "study-review-1.txt",
+          "stages": [
+            "article"
+          ],
+          "finished_utc": "2026-12-17T00:14:15+00:00",
+          "exit_code": 0,
+          "sha256": "ba9a8dc579a7a30af725da0d7ad280c5e3ddf1fd071fda5380b50d378683497a"
+        },
+        {
+          "transcript": "study-review-2.txt",
+          "stages": [
+            "records"
+          ],
+          "finished_utc": "2026-12-17T00:13:11+00:00",
+          "exit_code": 0,
+          "sha256": "c674fa831dc1dd087226d429b7a3ee3e1fe6884720c199be27f705fede937d08"
+        },
+        {
+          "transcript": "study-review-3.txt",
+          "stages": [
+            "tests"
+          ],
+          "finished_utc": "2026-12-17T00:15:58+00:00",
+          "exit_code": 0,
+          "sha256": "70bf6646e67e003796212250a799866b1b6845785e95d0d2abd83b730514bf4c"
+        }
+      ],
+      "not_verified_in_these_runs": [
+        "tables",
+        "estimates",
+        "independent"
+      ]
+    }
+  }
+}
