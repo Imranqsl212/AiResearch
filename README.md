@@ -90,3 +90,9 @@ python3 -B -S -m paper.astra.replay
 ### Historical edition
 
 The [December 9 manuscript](submission/when-should-a-model-put-the-bug-back.pdf) and [c5 verifier](paper/c5/README.md) retain their original numbering and data bindings at commit `ca29be66cf3802ceb87cb189f480e16bf27c57e9`. Earlier agent-stopping, retrieval and other project records do not contribute to the new denominators.
+
+### November 2026 research materials
+
+* The [literature review](review_2026-11-16/README.txt) covers 150 publications and the November manuscript. [Download the searchable offline report and bibliography](research_review_2026-11-16.zip).
+* The [evidence-sensitive repair protocol](docs/EVIDENCE_SENSITIVE_REPAIR_20261116.md) records how the evaluator handled 64 scripted cases. These checks are excluded from the model results.
+* The [research showcase](showcase/2026-11-08/README.md) includes the poster, slides and speaking notes for the earlier checker study.
