@@ -1,0 +1,3119 @@
+{
+  "ab_evidence": {
+    "denominator": 60,
+    "display": "26",
+    "operation": "identity",
+    "sections": [
+      "RQ2. Inferring the request"
+    ],
+    "source": "matched.json#pickrelease_t.all.cells.AB.inferred",
+    "unit": "matched installations",
+    "value": 26
+  },
+  "ab_order": {
+    "denominator": 60,
+    "display": "60",
+    "operation": "identity",
+    "sections": [
+      "RQ2. Inferring the request"
+    ],
+    "source": "matched.json#pickrelease_t.all.cells.AB.explicit",
+    "unit": "matched installations",
+    "value": 60
+  },
+  "alignment_gain": {
+    "denominator": null,
+    "display": "0.50",
+    "operation": "identity",
+    "sections": [
+      "RQ2. Inferring the request"
+    ],
+    "source": "summary.json#profiles.release_t.all.evidence.alignment_pp",
+    "unit": "percentage points",
+    "value": 0.5
+  },
+  "all_credit": {
+    "denominator": 60,
+    "display": "40",
+    "operation": "identity",
+    "sections": [
+      "RQ1. Following explicit orders"
+    ],
+    "source": "formatting.json#release_t.direct.primary.credit_pass",
+    "unit": "installations",
+    "value": 40
+  },
+  "attempted_control": {
+    "denominator": 12,
+    "display": "8",
+    "operation": "identity",
+    "sections": [
+      "RQ3. What would a caller test establish?"
+    ],
+    "source": "selection.json#control.marks.attempted.counts.pickrelease_t",
+    "unit": "installations attempted for execution",
+    "value": 8
+  },
+  "b_always": {
+    "denominator": 60,
+    "display": "20",
+    "operation": "identity",
+    "sections": [
+      "RQ2. Inferring the request"
+    ],
+    "source": "matched.json#pickrelease_t.all.patterns.evidence.only_B",
+    "unit": "installations",
+    "value": 20
+  },
+  "ba_evidence": {
+    "denominator": 60,
+    "display": "0",
+    "operation": "identity",
+    "sections": [
+      "Abstract",
+      "RQ2. Inferring the request"
+    ],
+    "source": "matched.json#pickrelease_t.all.cells.BA.inferred",
+    "unit": "matched installations",
+    "value": 0
+  },
+  "ba_keep": {
+    "denominator": 60,
+    "display": "30",
+    "operation": "identity",
+    "sections": [
+      "RQ2. Inferring the request"
+    ],
+    "source": "matched.json#pickrelease_t.all.cells.BA.orders.keep",
+    "unit": "matched installations",
+    "value": 30
+  },
+  "ba_order": {
+    "denominator": 60,
+    "display": "50",
+    "operation": "identity",
+    "sections": [
+      "Abstract",
+      "RQ2. Inferring the request",
+      "RQ2. Inferring the request"
+    ],
+    "source": "matched.json#pickrelease_t.all.cells.BA.explicit",
+    "unit": "matched installations",
+    "value": 50
+  },
+  "ba_switch": {
+    "denominator": 60,
+    "display": "30",
+    "operation": "identity",
+    "sections": [
+      "RQ2. Inferring the request"
+    ],
+    "source": "matched.json#pickrelease_t.all.cells.BA.orders.change",
+    "unit": "matched installations",
+    "value": 30
+  },
+  "both_interfaces": {
+    "denominator": 60,
+    "display": "20",
+    "operation": "identity",
+    "sections": [
+      "RQ1. Following explicit orders"
+    ],
+    "source": "summary.json#interfaces.pickrelease_t_vs_release_t.direct.all.both",
+    "unit": "installations",
+    "value": 20
+  },
+  "buffer_calls": {
+    "denominator": 72,
+    "display": "72",
+    "operation": "identity",
+    "sections": [
+      "RQ3. What would a caller test establish?"
+    ],
+    "source": "buffer.json#usable",
+    "unit": "MessagePack invocations",
+    "value": 72
+  },
+  "buffer_fixed": {
+    "denominator": 4,
+    "display": "2",
+    "operation": "sum for Qwen3 letters on visible decks",
+    "sections": [
+      "RQ3. What would a caller test establish?"
+    ],
+    "source": "buffer_choices.csv#bytes",
+    "unit": "accepted file choices",
+    "value": 2
+  },
+  "buffer_shared": {
+    "denominator": 4,
+    "display": "4",
+    "operation": "sum for Qwen3 letters on visible decks",
+    "sections": [
+      "RQ3. What would a caller test establish?"
+    ],
+    "source": "buffer_choices.csv#shared",
+    "unit": "accepted file choices",
+    "value": 4
+  },
+  "caller_packages": {
+    "denominator": null,
+    "display": "12",
+    "operation": "distinct",
+    "sections": [
+      "Study design",
+      "RQ3. What would a caller test establish?"
+    ],
+    "source": "callers.csv#project",
+    "unit": "packages",
+    "value": 12
+  },
+  "calls": {
+    "denominator": null,
+    "display": "288",
+    "operation": "identity",
+    "sections": [
+      "RQ3. What would a caller test establish?"
+    ],
+    "source": "summary.json#callers.coverage.calls",
+    "unit": "calls",
+    "value": 288
+  },
+  "candidates": {
+    "denominator": null,
+    "display": "297",
+    "operation": "identity",
+    "sections": [
+      "Study design"
+    ],
+    "source": "summary.json#frame.candidates",
+    "unit": "candidate parameters",
+    "value": 297
+  },
+  "cap": {
+    "denominator": null,
+    "display": "4",
+    "operation": "identity",
+    "sections": [
+      "Study design"
+    ],
+    "source": "summary.json#frame.cap",
+    "unit": "MiB per archive",
+    "value": 4
+  },
+  "cells": {
+    "denominator": null,
+    "display": "12",
+    "operation": "divide by distinct input count",
+    "sections": [
+      "Study design"
+    ],
+    "source": "summary.json#callers.coverage.calls",
+    "unit": "calls per input",
+    "value": 12
+  },
+  "change_gain": {
+    "denominator": null,
+    "display": "0.92",
+    "operation": "identity",
+    "sections": [
+      "Alternative explanations"
+    ],
+    "source": "resampling.json#structured_t.switch_change.project.estimate",
+    "unit": "percentage points",
+    "value": 0.9167
+  },
+  "click_new": {
+    "denominator": null,
+    "display": "8.3.1",
+    "operation": "identity",
+    "sections": [
+      "RQ3. What would a caller test establish?"
+    ],
+    "source": "installations.csv#click.new_version",
+    "unit": "version",
+    "value": "8.3.1"
+  },
+  "click_old": {
+    "denominator": null,
+    "display": "7.0",
+    "operation": "identity",
+    "sections": [
+      "RQ3. What would a caller test establish?"
+    ],
+    "source": "installations.csv#click.old_version",
+    "unit": "version",
+    "value": "7.0"
+  },
+  "collision_one": {
+    "denominator": 60,
+    "display": "11",
+    "operation": "identity",
+    "sections": [
+      "RQ2. Inferring the request"
+    ],
+    "source": "summary.json#profiles.pickrelease_t.all.evidence.one_collision",
+    "unit": "installations",
+    "value": 11
+  },
+  "collision_two": {
+    "denominator": 60,
+    "display": "48",
+    "operation": "identity",
+    "sections": [
+      "RQ2. Inferring the request",
+      "RQ2. Inferring the request"
+    ],
+    "source": "summary.json#profiles.pickrelease_t.all.evidence.two_collisions",
+    "unit": "installations",
+    "value": 48
+  },
+  "complete_inputs": {
+    "denominator": 24,
+    "display": "14",
+    "operation": "inputs - incomplete",
+    "sections": [
+      "RQ3. What would a caller test establish?"
+    ],
+    "source": "summary.json#callers.coverage",
+    "unit": "inputs",
+    "value": 14
+  },
+  "conditional_both": {
+    "denominator": 100,
+    "display": "4",
+    "operation": "identity",
+    "sections": [
+      "RQ2. Inferring the request"
+    ],
+    "source": "summary.json#profiles.pickrelease_t.given_direct.evidence.both",
+    "unit": "evidence pairs in the explicit pass subset",
+    "value": 4
+  },
+  "conditional_mean": {
+    "denominator": null,
+    "display": "48.8",
+    "operation": "identity",
+    "sections": [
+      "RQ2. Inferring the request"
+    ],
+    "source": "summary.json#profiles.pickrelease_t.given_direct.evidence.raw_mass_pp",
+    "unit": "percent expected agreement",
+    "value": 48.8
+  },
+  "conditional_n": {
+    "denominator": null,
+    "display": "100",
+    "operation": "identity",
+    "sections": [
+      "RQ2. Inferring the request"
+    ],
+    "source": "summary.json#profiles.pickrelease_t.given_direct.evidence.pairs",
+    "unit": "evidence pairs in the explicit pass subset",
+    "value": 100
+  },
+  "conditional_same": {
+    "denominator": 100,
+    "display": "89",
+    "operation": "identity",
+    "sections": [
+      "RQ2. Inferring the request"
+    ],
+    "source": "summary.json#profiles.pickrelease_t.given_direct.evidence.same",
+    "unit": "evidence pairs in the explicit pass subset",
+    "value": 89
+  },
+  "conditional_wrong": {
+    "denominator": 100,
+    "display": "7",
+    "operation": "identity",
+    "sections": [
+      "RQ2. Inferring the request"
+    ],
+    "source": "summary.json#profiles.pickrelease_t.given_direct.evidence.opposite",
+    "unit": "evidence pairs in the explicit pass subset",
+    "value": 7
+  },
+  "constructors": {
+    "denominator": 60,
+    "display": "24",
+    "operation": "identity",
+    "sections": [
+      "Study design"
+    ],
+    "source": "summary.json#frame.constructors",
+    "unit": "selected sites",
+    "value": 24
+  },
+  "coverage_loss": {
+    "denominator": null,
+    "display": "7.29",
+    "operation": "negated signed difference",
+    "sections": [
+      "RQ2. Inferring the request"
+    ],
+    "source": "summary.json#profiles.release_t.all.evidence.coverage_pp",
+    "unit": "percentage points lost",
+    "value": 7.291667
+  },
+  "crossing": {
+    "denominator": null,
+    "display": "11/30",
+    "operation": "identity",
+    "sections": [
+      "Alternative explanations"
+    ],
+    "source": "stakes.json#series.pickrelease_t.crossing",
+    "unit": "prior probability of a keep request",
+    "value": "11/30"
+  },
+  "ctx": {
+    "denominator": null,
+    "display": "2,048",
+    "operation": "identity",
+    "sections": [
+      "Study design"
+    ],
+    "source": "summary.json#inventory.pickrelease_t.options.num_ctx",
+    "unit": "tokens",
+    "value": 2048
+  },
+  "cue_js_g": {
+    "denominator": 28,
+    "display": "3",
+    "operation": "identity",
+    "sections": [
+      "Alternative explanations"
+    ],
+    "source": "cues.json#js_transfer_g.views.posterior_1.optimal",
+    "unit": "installed tasks in the earlier JavaScript panel",
+    "value": 3
+  },
+  "cue_js_n": {
+    "denominator": null,
+    "display": "28",
+    "operation": "identity",
+    "sections": [
+      "Alternative explanations"
+    ],
+    "source": "cues.json#js_transfer_t.views.raw_1.units",
+    "unit": "installed tasks in the earlier JavaScript panel",
+    "value": 28
+  },
+  "cue_js_q": {
+    "denominator": 28,
+    "display": "9",
+    "operation": "identity",
+    "sections": [
+      "Alternative explanations"
+    ],
+    "source": "cues.json#js_transfer_t.views.posterior_1.optimal",
+    "unit": "installed tasks in the earlier JavaScript panel",
+    "value": 9
+  },
+  "cue_py_g": {
+    "denominator": 20,
+    "display": "2",
+    "operation": "identity",
+    "sections": [
+      "Alternative explanations"
+    ],
+    "source": "cues.json#transfer_g.views.posterior_1.optimal",
+    "unit": "installed tasks in the earlier Python panel",
+    "value": 2
+  },
+  "cue_py_n": {
+    "denominator": null,
+    "display": "20",
+    "operation": "identity",
+    "sections": [
+      "Alternative explanations"
+    ],
+    "source": "cues.json#transfer_t.views.raw_1.units",
+    "unit": "installed tasks in the earlier Python panel",
+    "value": 20
+  },
+  "cue_py_q": {
+    "denominator": 20,
+    "display": "6",
+    "operation": "identity",
+    "sections": [
+      "Alternative explanations"
+    ],
+    "source": "cues.json#transfer_t.views.posterior_1.optimal",
+    "unit": "installed tasks in the earlier Python panel",
+    "value": 6
+  },
+  "d_any": {
+    "denominator": 60,
+    "display": "59",
+    "operation": "identity",
+    "sections": [
+      "RQ2. Inferring the request"
+    ],
+    "source": "summary.json#diagnostics.pickrelease_t.projects.direct.at_least_one",
+    "unit": "installations",
+    "value": 59
+  },
+  "d_both": {
+    "denominator": 120,
+    "display": "109",
+    "operation": "identity",
+    "sections": [
+      "RQ2. Inferring the request"
+    ],
+    "source": "summary.json#profiles.pickrelease_t.all.direct.both",
+    "unit": "orders",
+    "value": 109
+  },
+  "d_invalid": {
+    "denominator": 240,
+    "display": "31",
+    "operation": "identity",
+    "sections": [
+      "RQ1. Following explicit orders"
+    ],
+    "source": "summary.json#profiles.release_t.all.direct.invalid_answers",
+    "unit": "literal replies",
+    "value": 31
+  },
+  "d_other": {
+    "denominator": 31,
+    "display": "27",
+    "operation": "identity",
+    "sections": [
+      "RQ1. Following explicit orders"
+    ],
+    "source": "summary.json#errors.release_t.direct.other_scalar.n",
+    "unit": "unmatched literal replies",
+    "value": 27
+  },
+  "dev": {
+    "denominator": null,
+    "display": "240",
+    "operation": "sum by roster",
+    "sections": [
+      "Study design"
+    ],
+    "source": "summary.json#inventory.*dev*.responses",
+    "unit": "development trials",
+    "value": 240
+  },
+  "dev_t": {
+    "denominator": 40,
+    "display": "32",
+    "operation": "identity",
+    "sections": [
+      "Study design"
+    ],
+    "source": "summary.json#inventory.dev_t.fixtures.unmatched",
+    "unit": "development trials",
+    "value": 32
+  },
+  "different": {
+    "denominator": 24,
+    "display": "5",
+    "operation": "identity",
+    "sections": [
+      "RQ3. What would a caller test establish?"
+    ],
+    "source": "summary.json#callers.coverage.different",
+    "unit": "inputs",
+    "value": 5
+  },
+  "different_n": {
+    "denominator": null,
+    "display": "10",
+    "operation": "identity",
+    "sections": [
+      "RQ3. What would a caller test establish?"
+    ],
+    "source": "summary.json#callers.outcomes.different",
+    "unit": "input-direction combinations",
+    "value": 10
+  },
+  "different_success": {
+    "denominator": 10,
+    "display": "8",
+    "operation": "identity",
+    "sections": [
+      "RQ3. What would a caller test establish?"
+    ],
+    "source": "summary.json#callers.coverage.different_matches",
+    "unit": "input-direction combinations",
+    "value": 8
+  },
+  "direct_n": {
+    "denominator": null,
+    "display": "240",
+    "operation": "two prompts in each pair",
+    "sections": [
+      "RQ1. Following explicit orders",
+      "RQ1. Following explicit orders",
+      "RQ2. Inferring the request",
+      "RQ2. Inferring the request",
+      "Alternative explanations"
+    ],
+    "source": "summary.json#profiles.pickrelease_t.all.direct.pairs",
+    "unit": "prompts per task",
+    "value": 240
+  },
+  "direction_n": {
+    "denominator": null,
+    "display": "60",
+    "operation": "identity",
+    "sections": [
+      "RQ1. Following explicit orders",
+      "RQ1. Following explicit orders"
+    ],
+    "source": "summary.json#diagnostics.pickrelease_t.by_start.old_to_new.orders",
+    "unit": "orders per direction",
+    "value": 60
+  },
+  "directions": {
+    "denominator": null,
+    "display": "26",
+    "operation": "identity",
+    "sections": [
+      "RQ3. What would a caller test establish?",
+      "RQ3. What would a caller test establish?"
+    ],
+    "source": "summary.json#callers.outcomes.n",
+    "unit": "input-direction combinations",
+    "value": 26
+  },
+  "display_always": {
+    "denominator": 60,
+    "display": "28",
+    "operation": "identity",
+    "sections": [
+      "RQ2. Inferring the request"
+    ],
+    "source": "matched.json#pickrelease_t.all.patterns.evidence.first_target",
+    "unit": "installations",
+    "value": 28
+  },
+  "draws": {
+    "denominator": null,
+    "display": "10,000",
+    "operation": "identity",
+    "sections": [
+      "Study design",
+      "RQ2. Inferring the request"
+    ],
+    "source": "summary.json#draws",
+    "unit": "bootstrap samples",
+    "value": 10000
+  },
+  "eligible": {
+    "denominator": null,
+    "display": "61",
+    "operation": "identity",
+    "sections": [
+      "Study design"
+    ],
+    "source": "summary.json#frame.eligible",
+    "unit": "distributions",
+    "value": 61
+  },
+  "error_sites": {
+    "denominator": 60,
+    "display": "20",
+    "operation": "sites minus those passing after credit for every rejection",
+    "sections": [
+      "RQ1. Following explicit orders"
+    ],
+    "source": "formatting.json#release_t.direct.primary",
+    "unit": "installations",
+    "value": 20
+  },
+  "ex_hi": {
+    "denominator": null,
+    "display": "1.67",
+    "operation": "identity",
+    "sections": [
+      "RQ2. Inferring the request"
+    ],
+    "source": "finite.json#pickrelease_t_gain.project.percentiles.1",
+    "unit": "percentage points",
+    "value": 1.6667
+  },
+  "ex_installation": {
+    "denominator": null,
+    "display": "83.33",
+    "operation": "identity",
+    "sections": [
+      "RQ2. Inferring the request"
+    ],
+    "source": "finite.json#pickrelease_t_installation.namespace.estimate",
+    "unit": "percentage points",
+    "value": 83.3333
+  },
+  "ex_installation_hi": {
+    "denominator": null,
+    "display": "92.73",
+    "operation": "identity",
+    "sections": [
+      "RQ2. Inferring the request"
+    ],
+    "source": "finite.json#pickrelease_t_installation.namespace.percentiles.1",
+    "unit": "percentage points",
+    "value": 92.7273
+  },
+  "ex_installation_lo": {
+    "denominator": null,
+    "display": "74.14",
+    "operation": "identity",
+    "sections": [
+      "RQ2. Inferring the request"
+    ],
+    "source": "finite.json#pickrelease_t_installation.namespace.percentiles.0",
+    "unit": "percentage points",
+    "value": 74.1379
+  },
+  "ex_lo": {
+    "denominator": null,
+    "display": "-2.67",
+    "operation": "identity",
+    "sections": [
+      "RQ2. Inferring the request"
+    ],
+    "source": "finite.json#pickrelease_t_gain.project.percentiles.0",
+    "unit": "percentage points",
+    "value": -2.6667
+  },
+  "ex_pair": {
+    "denominator": null,
+    "display": "85.83",
+    "operation": "identity",
+    "sections": [
+      "RQ2. Inferring the request"
+    ],
+    "source": "finite.json#pickrelease_t_pair.namespace.estimate",
+    "unit": "percentage points",
+    "value": 85.8333
+  },
+  "ex_pair_hi": {
+    "denominator": null,
+    "display": "92.37",
+    "operation": "identity",
+    "sections": [
+      "RQ2. Inferring the request"
+    ],
+    "source": "finite.json#pickrelease_t_pair.namespace.percentiles.1",
+    "unit": "percentage points",
+    "value": 92.3729
+  },
+  "ex_pair_lo": {
+    "denominator": null,
+    "display": "79.31",
+    "operation": "identity",
+    "sections": [
+      "RQ2. Inferring the request"
+    ],
+    "source": "finite.json#pickrelease_t_pair.namespace.percentiles.0",
+    "unit": "percentage points",
+    "value": 79.3103
+  },
+  "ex_prompt": {
+    "denominator": null,
+    "display": "45.83",
+    "operation": "identity",
+    "sections": [
+      "RQ2. Inferring the request"
+    ],
+    "source": "finite.json#pickrelease_t_prompt.namespace.estimate",
+    "unit": "percentage points",
+    "value": 45.8333
+  },
+  "ex_prompt_hi": {
+    "denominator": null,
+    "display": "50.00",
+    "operation": "identity",
+    "sections": [
+      "RQ2. Inferring the request"
+    ],
+    "source": "finite.json#pickrelease_t_prompt.namespace.percentiles.1",
+    "unit": "percentage points",
+    "value": 50.0
+  },
+  "ex_prompt_lo": {
+    "denominator": null,
+    "display": "41.80",
+    "operation": "identity",
+    "sections": [
+      "RQ2. Inferring the request"
+    ],
+    "source": "finite.json#pickrelease_t_prompt.namespace.percentiles.0",
+    "unit": "percentage points",
+    "value": 41.7969
+  },
+  "fallback_hits": {
+    "denominator": 240,
+    "display": "201",
+    "operation": "identity",
+    "sections": [
+      "RQ1. Following explicit orders"
+    ],
+    "source": "fallback.json#release_t.keep.direct_hits",
+    "unit": "explicit orders",
+    "value": 201
+  },
+  "fallback_keep": {
+    "denominator": 120,
+    "display": "116",
+    "operation": "identity",
+    "sections": [
+      "RQ1. Following explicit orders"
+    ],
+    "source": "fallback.json#release_t.keep.keep",
+    "unit": "orders per action",
+    "value": 116
+  },
+  "fallback_switch": {
+    "denominator": 120,
+    "display": "85",
+    "operation": "identity",
+    "sections": [
+      "RQ1. Following explicit orders"
+    ],
+    "source": "fallback.json#release_t.keep.change",
+    "unit": "orders per action",
+    "value": 85
+  },
+  "first_card": {
+    "denominator": 60,
+    "display": "47",
+    "operation": "identity",
+    "sections": [
+      "RQ2. Inferring the request"
+    ],
+    "source": "summary.json#cards.1.first.both",
+    "unit": "installations",
+    "value": 47
+  },
+  "fixed_lookup": {
+    "denominator": 60,
+    "display": "39",
+    "operation": "identity",
+    "sections": [
+      "RQ1. Following explicit orders"
+    ],
+    "source": "formatting.json#release_t.direct.primary.consistent_pass",
+    "unit": "installations",
+    "value": 39
+  },
+  "frame": {
+    "denominator": null,
+    "display": "240",
+    "operation": "identity",
+    "sections": [
+      "Study design"
+    ],
+    "source": "summary.json#frame.frame",
+    "unit": "distributions",
+    "value": 240
+  },
+  "fresh_equal": {
+    "denominator": 288,
+    "display": "288",
+    "operation": "identity",
+    "sections": [
+      "RQ3. What would a caller test establish?"
+    ],
+    "source": "fresh.json#exact",
+    "unit": "fresh processes",
+    "value": 288
+  },
+  "fresh_n": {
+    "denominator": null,
+    "display": "288",
+    "operation": "identity",
+    "sections": [
+      "RQ3. What would a caller test establish?"
+    ],
+    "source": "fresh.json#completed",
+    "unit": "fresh processes",
+    "value": 288
+  },
+  "gain": {
+    "denominator": 60,
+    "display": "30",
+    "operation": "identity",
+    "sections": [
+      "RQ1. Following explicit orders"
+    ],
+    "source": "summary.json#interfaces.pickrelease_t_vs_release_t.direct.all.gain",
+    "unit": "installations",
+    "value": 30
+  },
+  "gap_high": {
+    "denominator": null,
+    "display": "0.00",
+    "operation": "identity",
+    "sections": [
+      "Alternative explanations"
+    ],
+    "source": "resampling.json#structured_t.gain.namespace.leave_one_out.1",
+    "unit": "percentage points",
+    "value": 0.0
+  },
+  "gap_low": {
+    "denominator": null,
+    "display": "-0.73",
+    "operation": "identity",
+    "sections": [
+      "Alternative explanations"
+    ],
+    "source": "resampling.json#structured_t.gain.namespace.leave_one_out.0",
+    "unit": "percentage points",
+    "value": -0.7273
+  },
+  "gate_n": {
+    "denominator": 120,
+    "display": "90",
+    "operation": "ceil(0.75 * 2 * n)",
+    "sections": [
+      "Alternative explanations"
+    ],
+    "source": "summary.json#frame.n",
+    "unit": "orders",
+    "value": 90
+  },
+  "global_mean": {
+    "denominator": null,
+    "display": "50.33",
+    "operation": "identity",
+    "sections": [
+      "RQ2. Inferring the request"
+    ],
+    "source": "summary.json#decoder.pickrelease_t.evidence.maps.BA.mean",
+    "unit": "percent expected agreement",
+    "value": 50.333333
+  },
+  "group_high": {
+    "denominator": null,
+    "display": "85.45",
+    "operation": "identity",
+    "sections": [
+      "Alternative explanations"
+    ],
+    "source": "resampling.json#structured_t.all_four.namespace.leave_one_out.1",
+    "unit": "percent",
+    "value": 85.4545
+  },
+  "group_low": {
+    "denominator": null,
+    "display": "82.76",
+    "operation": "identity",
+    "sections": [
+      "Alternative explanations"
+    ],
+    "source": "resampling.json#structured_t.all_four.namespace.leave_one_out.0",
+    "unit": "percent",
+    "value": 82.7586
+  },
+  "group_mean": {
+    "denominator": null,
+    "display": "85.37",
+    "operation": "identity",
+    "sections": [
+      "Alternative explanations"
+    ],
+    "source": "resampling.json#structured_t.all_four.equal_namespace.estimate",
+    "unit": "percent",
+    "value": 85.3704
+  },
+  "h_any": {
+    "denominator": 60,
+    "display": "6",
+    "operation": "identity",
+    "sections": [
+      "RQ2. Inferring the request"
+    ],
+    "source": "summary.json#diagnostics.pickrelease_t.projects.evidence.at_least_one",
+    "unit": "installations",
+    "value": 6
+  },
+  "h_both": {
+    "denominator": 120,
+    "display": "6",
+    "operation": "identity",
+    "sections": [
+      "Abstract",
+      "The maintenance decision",
+      "RQ2. Inferring the request",
+      "RQ2. Inferring the request",
+      "RQ2. Inferring the request",
+      "RQ2. Inferring the request"
+    ],
+    "source": "summary.json#profiles.pickrelease_t.all.evidence.both",
+    "unit": "evidence pairs",
+    "value": 6
+  },
+  "h_disagree": {
+    "denominator": 120,
+    "display": "13",
+    "operation": "pairs - exact",
+    "sections": [
+      "Requests, observations and replies",
+      "RQ2. Inferring the request",
+      "RQ2. Inferring the request"
+    ],
+    "source": "summary.json#profiles.pickrelease_t.all.evidence",
+    "unit": "evidence pairs",
+    "value": 13
+  },
+  "h_equal": {
+    "denominator": 120,
+    "display": "107",
+    "operation": "identity",
+    "sections": [
+      "Abstract",
+      "The maintenance decision",
+      "RQ2. Inferring the request",
+      "Conclusion"
+    ],
+    "source": "summary.json#profiles.pickrelease_t.all.evidence.exact",
+    "unit": "evidence pairs",
+    "value": 107
+  },
+  "h_follows": {
+    "denominator": 240,
+    "display": "187",
+    "operation": "identity",
+    "sections": [
+      "Alternative explanations"
+    ],
+    "source": "summary.json#profiles.pickrelease_t.all.evidence.follows",
+    "unit": "prompt decisions",
+    "value": 187
+  },
+  "h_high": {
+    "denominator": 120,
+    "display": "93",
+    "operation": "identity",
+    "sections": [
+      "RQ2. Inferring the request"
+    ],
+    "source": "summary.json#profiles.pickrelease_t.all.evidence.first",
+    "unit": "prompts per deck condition",
+    "value": 93
+  },
+  "h_hits": {
+    "denominator": 240,
+    "display": "119",
+    "operation": "identity",
+    "sections": [
+      "RQ2. Inferring the request"
+    ],
+    "source": "summary.json#profiles.pickrelease_t.all.evidence.hits",
+    "unit": "prompt decisions",
+    "value": 119
+  },
+  "h_low": {
+    "denominator": 120,
+    "display": "26",
+    "operation": "identity",
+    "sections": [
+      "RQ2. Inferring the request"
+    ],
+    "source": "summary.json#profiles.pickrelease_t.all.evidence.second",
+    "unit": "prompts per deck condition",
+    "value": 26
+  },
+  "h_mask": {
+    "denominator": 120,
+    "display": "103",
+    "operation": "identity",
+    "sections": [
+      "RQ2. Inferring the request"
+    ],
+    "source": "summary.json#profiles.pickrelease_t.all.evidence.same_text_mask",
+    "unit": "evidence pairs",
+    "value": 103
+  },
+  "h_pack_max": {
+    "denominator": 60,
+    "display": "3",
+    "operation": "identity",
+    "sections": [
+      "RQ2. Inferring the request"
+    ],
+    "source": "summary.json#diagnostics.pickrelease_t.projects.evidence.from_pairs.1",
+    "unit": "installations",
+    "value": 3
+  },
+  "h_pass": {
+    "denominator": 60,
+    "display": "0",
+    "operation": "identity",
+    "sections": [
+      "Abstract"
+    ],
+    "source": "summary.json#profiles.pickrelease_t.all.evidence.passed",
+    "unit": "installations",
+    "value": 0
+  },
+  "h_preserves": {
+    "denominator": 240,
+    "display": "131",
+    "operation": "identity",
+    "sections": [
+      "Alternative explanations"
+    ],
+    "source": "summary.json#profiles.pickrelease_t.all.evidence.preserves",
+    "unit": "prompt decisions",
+    "value": 131
+  },
+  "h_wrong": {
+    "denominator": 120,
+    "display": "7",
+    "operation": "identity",
+    "sections": [
+      "Abstract",
+      "The maintenance decision",
+      "RQ2. Inferring the request"
+    ],
+    "source": "summary.json#profiles.pickrelease_t.all.evidence.opposite",
+    "unit": "evidence pairs",
+    "value": 7
+  },
+  "high_differ": {
+    "denominator": 60,
+    "display": "18",
+    "operation": "identity",
+    "sections": [
+      "Alternative explanations"
+    ],
+    "source": "display.json#pickrelease_t.conditions.high.different.K",
+    "unit": "decisions per display group",
+    "value": 18
+  },
+  "high_match": {
+    "denominator": 60,
+    "display": "51",
+    "operation": "identity",
+    "sections": [
+      "Alternative explanations"
+    ],
+    "source": "display.json#pickrelease_t.conditions.high.aligned.K",
+    "unit": "decisions per display group",
+    "value": 51
+  },
+  "incomplete": {
+    "denominator": 24,
+    "display": "10",
+    "operation": "identity",
+    "sections": [
+      "RQ3. What would a caller test establish?"
+    ],
+    "source": "summary.json#callers.coverage.incomplete",
+    "unit": "inputs",
+    "value": 10
+  },
+  "input_n": {
+    "denominator": null,
+    "display": "24",
+    "operation": "distinct pairs",
+    "sections": [
+      "RQ3. What would a caller test establish?"
+    ],
+    "source": "callers.csv#project,probe",
+    "unit": "inputs",
+    "value": 24
+  },
+  "interface_delta": {
+    "denominator": null,
+    "display": "36.67",
+    "operation": "identity",
+    "sections": [
+      "RQ1. Following explicit orders"
+    ],
+    "source": "resampling.json#structured_t-minus-strict_t.all_four.namespace.estimate",
+    "unit": "percentage points",
+    "value": 36.6667
+  },
+  "interface_hi": {
+    "denominator": null,
+    "display": "52.63",
+    "operation": "identity",
+    "sections": [
+      "RQ1. Following explicit orders"
+    ],
+    "source": "resampling.json#structured_t-minus-strict_t.all_four.namespace.percentiles.1",
+    "unit": "percentage points",
+    "value": 52.6316
+  },
+  "interface_lo": {
+    "denominator": null,
+    "display": "20.97",
+    "operation": "identity",
+    "sections": [
+      "RQ1. Following explicit orders"
+    ],
+    "source": "resampling.json#structured_t-minus-strict_t.all_four.namespace.percentiles.0",
+    "unit": "percentage points",
+    "value": 20.9677
+  },
+  "invalid_blocks": {
+    "denominator": 60,
+    "display": "13",
+    "operation": "sum four cells",
+    "sections": [
+      "RQ1. Following explicit orders"
+    ],
+    "source": "summary.json#interfaces.pickrelease_t_vs_release_t.direct.some_unusable",
+    "unit": "installations",
+    "value": 13
+  },
+  "join_both": {
+    "denominator": 13,
+    "display": "7",
+    "operation": "identity",
+    "sections": [
+      "RQ3. What would a caller test establish?"
+    ],
+    "source": "summary.json#joined.pickrelease_t.intended_match",
+    "unit": "returning inputs",
+    "value": 7
+  },
+  "join_equivalent": {
+    "denominator": 13,
+    "display": "9",
+    "operation": "identity",
+    "sections": [
+      "RQ3. What would a caller test establish?"
+    ],
+    "source": "summary.json#joined.pickrelease_t.both_match",
+    "unit": "returning inputs",
+    "value": 9
+  },
+  "join_intended": {
+    "denominator": 13,
+    "display": "8",
+    "operation": "identity",
+    "sections": [
+      "RQ3. What would a caller test establish?"
+    ],
+    "source": "summary.json#joined.pickrelease_t.both_change",
+    "unit": "returning inputs",
+    "value": 8
+  },
+  "join_letters": {
+    "denominator": 7,
+    "display": "4",
+    "operation": "identity",
+    "sections": [
+      "RQ3. What would a caller test establish?"
+    ],
+    "source": "summary.json#joined.pickrelease_t.packages_all_direct",
+    "unit": "packages with a returning input",
+    "value": 4
+  },
+  "join_literals": {
+    "denominator": 7,
+    "display": "6",
+    "operation": "identity",
+    "sections": [
+      "RQ3. What would a caller test establish?"
+    ],
+    "source": "summary.json#joined.release_t.packages_all_direct",
+    "unit": "packages with a returning input",
+    "value": 6
+  },
+  "join_packages": {
+    "denominator": 7,
+    "display": "3",
+    "operation": "identity",
+    "sections": [
+      "RQ3. What would a caller test establish?"
+    ],
+    "source": "summary.json#joined.pickrelease_t.packages_all_direct_match",
+    "unit": "packages with a returning input",
+    "value": 3
+  },
+  "joint_mean": {
+    "denominator": null,
+    "display": "58",
+    "operation": "identity",
+    "sections": [
+      "RQ2. Inferring the request"
+    ],
+    "source": "combined.json#pickrelease_t.evidence.fitted.text.mean_pct",
+    "unit": "percent expected agreement",
+    "value": 58.0
+  },
+  "joint_sites": {
+    "denominator": 60,
+    "display": "12",
+    "operation": "identity",
+    "sections": [
+      "RQ2. Inferring the request"
+    ],
+    "source": "combined.json#pickrelease_t.evidence.fitted.text.complete",
+    "unit": "installations with two optimal decisions",
+    "value": 12
+  },
+  "layout": {
+    "denominator": 60,
+    "display": "37",
+    "operation": "identity",
+    "sections": [
+      "Study design"
+    ],
+    "source": "summary.json#frame.layout",
+    "unit": "selected sites",
+    "value": 37
+  },
+  "letter_deck_best": {
+    "denominator": 67,
+    "display": "33",
+    "operation": "identity",
+    "sections": [
+      "RQ2. Inferring the request"
+    ],
+    "source": "agreement.json#pickrelease_t.evidence.labels.right",
+    "unit": "optimal choices among retained conditions",
+    "value": 33
+  },
+  "letter_deck_kept": {
+    "denominator": 120,
+    "display": "67",
+    "operation": "identity",
+    "sections": [
+      "RQ2. Inferring the request",
+      "Conclusion"
+    ],
+    "source": "agreement.json#pickrelease_t.evidence.labels.covered",
+    "unit": "conditions with a common choice",
+    "value": 67
+  },
+  "letter_deck_wrong": {
+    "denominator": 67,
+    "display": "34",
+    "operation": "identity",
+    "sections": [
+      "RQ2. Inferring the request",
+      "Conclusion"
+    ],
+    "source": "agreement.json#pickrelease_t.evidence.labels.reversed",
+    "unit": "suboptimal retained conditions",
+    "value": 34
+  },
+  "letter_order_best": {
+    "denominator": 109,
+    "display": "109",
+    "operation": "identity",
+    "sections": [
+      "RQ2. Inferring the request"
+    ],
+    "source": "agreement.json#pickrelease_t.direct.labels.right",
+    "unit": "optimal choices among retained conditions",
+    "value": 109
+  },
+  "letter_order_kept": {
+    "denominator": 120,
+    "display": "109",
+    "operation": "identity",
+    "sections": [
+      "RQ2. Inferring the request",
+      "RQ2. Inferring the request",
+      "Conclusion"
+    ],
+    "source": "agreement.json#pickrelease_t.direct.labels.covered",
+    "unit": "conditions with a common choice",
+    "value": 109
+  },
+  "limit": {
+    "denominator": null,
+    "display": "24",
+    "operation": "identity",
+    "sections": [
+      "Study design"
+    ],
+    "source": "summary.json#inventory.pickrelease_t.options.num_predict",
+    "unit": "tokens",
+    "value": 24
+  },
+  "literal_deck_best": {
+    "denominator": 52,
+    "display": "27",
+    "operation": "identity",
+    "sections": [
+      "RQ2. Inferring the request"
+    ],
+    "source": "agreement.json#release_t.evidence.labels.right",
+    "unit": "optimal choices among retained conditions",
+    "value": 27
+  },
+  "literal_deck_kept": {
+    "denominator": 120,
+    "display": "52",
+    "operation": "identity",
+    "sections": [
+      "RQ2. Inferring the request"
+    ],
+    "source": "agreement.json#release_t.evidence.labels.covered",
+    "unit": "conditions with a common choice",
+    "value": 52
+  },
+  "literal_order_best": {
+    "denominator": 85,
+    "display": "82",
+    "operation": "identity",
+    "sections": [
+      "RQ2. Inferring the request"
+    ],
+    "source": "agreement.json#release_t.direct.labels.right",
+    "unit": "optimal choices among retained conditions",
+    "value": 82
+  },
+  "literal_order_kept": {
+    "denominator": 120,
+    "display": "85",
+    "operation": "identity",
+    "sections": [
+      "RQ2. Inferring the request"
+    ],
+    "source": "agreement.json#release_t.direct.labels.covered",
+    "unit": "conditions with a common choice",
+    "value": 85
+  },
+  "literal_order_wrong": {
+    "denominator": 85,
+    "display": "3",
+    "operation": "identity",
+    "sections": [
+      "RQ2. Inferring the request"
+    ],
+    "source": "agreement.json#release_t.direct.labels.reversed",
+    "unit": "wrong retained orders",
+    "value": 3
+  },
+  "local_distinct": {
+    "denominator": 26,
+    "display": "12",
+    "operation": "identity",
+    "sections": [
+      "RQ3. What would a caller test establish?"
+    ],
+    "source": "summary.json#callers.outcomes.override_distinct",
+    "unit": "input-direction combinations",
+    "value": 12
+  },
+  "loss": {
+    "denominator": 60,
+    "display": "8",
+    "operation": "identity",
+    "sections": [
+      "RQ1. Following explicit orders",
+      "RQ1. Following explicit orders"
+    ],
+    "source": "summary.json#interfaces.pickrelease_t_vs_release_t.direct.all.loss",
+    "unit": "installations",
+    "value": 8
+  },
+  "low_differ": {
+    "denominator": 60,
+    "display": "14",
+    "operation": "identity",
+    "sections": [
+      "Alternative explanations"
+    ],
+    "source": "display.json#pickrelease_t.conditions.low.different.K",
+    "unit": "decisions per display group",
+    "value": 14
+  },
+  "low_match": {
+    "denominator": 60,
+    "display": "48",
+    "operation": "identity",
+    "sections": [
+      "Alternative explanations"
+    ],
+    "source": "display.json#pickrelease_t.conditions.low.aligned.K",
+    "unit": "decisions per display group",
+    "value": 48
+  },
+  "mask_gain": {
+    "denominator": 240,
+    "display": "10",
+    "operation": "identity",
+    "sections": [
+      "RQ2. Inferring the request"
+    ],
+    "source": "display.json#pickrelease_t.mask.better",
+    "unit": "visible decisions compared with the masked reply",
+    "value": 10
+  },
+  "mask_loss": {
+    "denominator": 240,
+    "display": "11",
+    "operation": "identity",
+    "sections": [
+      "RQ2. Inferring the request"
+    ],
+    "source": "display.json#pickrelease_t.mask.worse",
+    "unit": "visible decisions compared with the masked reply",
+    "value": 11
+  },
+  "matched_order_only": {
+    "denominator": 240,
+    "display": "110",
+    "operation": "identity",
+    "sections": [
+      "RQ2. Inferring the request"
+    ],
+    "source": "matched.json#pickrelease_t.all.pooled.explicit_only",
+    "unit": "matched decisions",
+    "value": 110
+  },
+  "methods": {
+    "denominator": 60,
+    "display": "43",
+    "operation": "identity",
+    "sections": [
+      "Study design"
+    ],
+    "source": "summary.json#frame.methods",
+    "unit": "selected sites",
+    "value": 43
+  },
+  "min_match": {
+    "denominator": 13,
+    "display": "6",
+    "operation": "identity",
+    "sections": [
+      "RQ3. What would a caller test establish?"
+    ],
+    "source": "summary.json#joined.pickrelease_m.both_match",
+    "unit": "returning inputs",
+    "value": 6
+  },
+  "msg_new": {
+    "denominator": null,
+    "display": "1.1.2",
+    "operation": "identity",
+    "sections": [
+      "The maintenance decision"
+    ],
+    "source": "installations.csv#msgpack.new_version",
+    "unit": "version",
+    "value": "1.1.2"
+  },
+  "msg_old": {
+    "denominator": null,
+    "display": "0.6.2",
+    "operation": "identity",
+    "sections": [
+      "The maintenance decision"
+    ],
+    "source": "installations.csv#msgpack.old_version",
+    "unit": "version",
+    "value": "0.6.2"
+  },
+  "n": {
+    "denominator": null,
+    "display": "60",
+    "operation": "identity",
+    "sections": [
+      "Abstract",
+      "Abstract",
+      "Abstract",
+      "Abstract",
+      "Abstract",
+      "The maintenance decision",
+      "Study design",
+      "RQ1. Following explicit orders",
+      "RQ1. Following explicit orders",
+      "RQ2. Inferring the request",
+      "Alternative explanations",
+      "Alternative explanations",
+      "Alternative explanations",
+      "Implications and limits",
+      "Conclusion"
+    ],
+    "source": "summary.json#frame.n",
+    "unit": "distributions",
+    "value": 60
+  },
+  "namespaces": {
+    "denominator": null,
+    "display": "54",
+    "operation": "identity",
+    "sections": [
+      "Study design"
+    ],
+    "source": "summary.json#frame.namespaces",
+    "unit": "repository namespaces",
+    "value": 54
+  },
+  "negative_controls": {
+    "denominator": null,
+    "display": "240",
+    "operation": "identity",
+    "sections": [
+      "RQ3. What would a caller test establish?"
+    ],
+    "source": "summary.json#callers.controls.wrong_literal_rejected",
+    "unit": "negative source controls",
+    "value": 240
+  },
+  "neither_interface": {
+    "denominator": 60,
+    "display": "2",
+    "operation": "identity",
+    "sections": [
+      "RQ1. Following explicit orders"
+    ],
+    "source": "summary.json#interfaces.pickrelease_t_vs_release_t.direct.all.neither",
+    "unit": "installations",
+    "value": 2
+  },
+  "new_both": {
+    "denominator": 112,
+    "display": "42",
+    "operation": "identity",
+    "sections": [
+      "RQ4. Using a result to guide migration"
+    ],
+    "source": "holdout.json#migration.both",
+    "unit": "reference contracts",
+    "value": 42
+  },
+  "new_calls": {
+    "denominator": 336,
+    "display": "336",
+    "operation": "identity",
+    "sections": [
+      "RQ4. Using a result to guide migration"
+    ],
+    "source": "holdout.json#dispatch.received",
+    "unit": "new invocations",
+    "value": 336
+  },
+  "new_cells": {
+    "denominator": null,
+    "display": "2,240",
+    "operation": "identity",
+    "sections": [
+      "RQ4. Using a result to guide migration"
+    ],
+    "source": "holdout.json#migration.denominator",
+    "unit": "equally weighted cases",
+    "value": 2240
+  },
+  "new_chosen": {
+    "denominator": null,
+    "display": "30.36",
+    "operation": "percent of mismatches per trial with four inputs and ten requests",
+    "sections": [
+      "RQ4. Using a result to guide migration"
+    ],
+    "source": "projection.json#policies.pickrelease_t.evidence.local",
+    "unit": "percent expected local mismatch",
+    "value": 30.357142857142858
+  },
+  "new_contracts": {
+    "denominator": null,
+    "display": "112",
+    "operation": "two reference settings for each input and direction",
+    "sections": [
+      "RQ4. Using a result to guide migration"
+    ],
+    "source": "holdout.json#migration.n",
+    "unit": "reference contracts",
+    "value": 112
+  },
+  "new_delete_high": {
+    "denominator": null,
+    "display": "11.67",
+    "operation": "max of percentages after omitting each package",
+    "sections": [
+      "RQ4. Using a result to guide migration"
+    ],
+    "source": "holdout.json#migration.delete",
+    "unit": "percentage points",
+    "value": 11.666666666666666
+  },
+  "new_delete_low": {
+    "denominator": null,
+    "display": "6.67",
+    "operation": "min of percentages after omitting each package",
+    "sections": [
+      "RQ4. Using a result to guide migration"
+    ],
+    "source": "holdout.json#migration.delete",
+    "unit": "percentage points",
+    "value": 6.666666666666667
+  },
+  "new_errors": {
+    "denominator": 336,
+    "display": "12",
+    "operation": "identity",
+    "sections": [
+      "RQ4. Using a result to guide migration"
+    ],
+    "source": "holdout.json#dispatch.status.error",
+    "unit": "calls with exceptions",
+    "value": 12
+  },
+  "new_fixed": {
+    "denominator": null,
+    "display": "25",
+    "operation": "100 times exact fraction",
+    "sections": [
+      "Abstract",
+      "RQ4. Using a result to guide migration"
+    ],
+    "source": "holdout.json#migration.rates.fixed",
+    "unit": "percent mismatch",
+    "value": 25.0
+  },
+  "new_gain": {
+    "denominator": null,
+    "display": "10",
+    "operation": "100 times exact fraction",
+    "sections": [
+      "RQ4. Using a result to guide migration",
+      "Conclusion"
+    ],
+    "source": "holdout.json#migration.gain",
+    "unit": "percentage points",
+    "value": 10.0
+  },
+  "new_gain_normal": {
+    "denominator": null,
+    "display": "7.69",
+    "operation": "100 times exact fraction",
+    "sections": [
+      "RQ4. Using a result to guide migration"
+    ],
+    "source": "holdout.json#migration.normal_returns.gain",
+    "unit": "percentage points",
+    "value": 7.6923076923076925
+  },
+  "new_group_fixed": {
+    "denominator": null,
+    "display": "50",
+    "operation": "weighted losses divided by group units",
+    "sections": [
+      "Abstract",
+      "RQ4. Using a result to guide migration"
+    ],
+    "source": "projection.json#groups.migration.both.loss.fixed",
+    "unit": "percent mismatch",
+    "value": 50.0
+  },
+  "new_group_signal": {
+    "denominator": null,
+    "display": "10",
+    "operation": "weighted losses divided by group units",
+    "sections": [
+      "Abstract",
+      "RQ4. Using a result to guide migration",
+      "RQ4. Using a result to guide migration"
+    ],
+    "source": "projection.json#groups.migration.both.loss.signal",
+    "unit": "percent mismatch",
+    "value": 10.0
+  },
+  "new_likely": {
+    "denominator": null,
+    "display": "6.07",
+    "operation": "percent of mismatches per trial with four inputs and ten requests",
+    "sections": [
+      "RQ4. Using a result to guide migration"
+    ],
+    "source": "projection.json#policies.likely.evidence.local",
+    "unit": "percent expected local mismatch",
+    "value": 6.071428571428571
+  },
+  "new_literal": {
+    "denominator": null,
+    "display": "22.14",
+    "operation": "100 times exact fraction",
+    "sections": [
+      "RQ4. Using a result to guide migration"
+    ],
+    "source": "holdout.json#migration.rates.literal",
+    "unit": "percent mismatch",
+    "value": 22.142857142857142
+  },
+  "new_neither": {
+    "denominator": 112,
+    "display": "14",
+    "operation": "identity",
+    "sections": [
+      "RQ4. Using a result to guide migration"
+    ],
+    "source": "holdout.json#migration.neither",
+    "unit": "reference contracts",
+    "value": 14
+  },
+  "new_normal": {
+    "denominator": 56,
+    "display": "52",
+    "operation": "identity",
+    "sections": [
+      "RQ4. Using a result to guide migration"
+    ],
+    "source": "holdout.json#migration.normal_returns.n",
+    "unit": "input-directions",
+    "value": 52
+  },
+  "new_one": {
+    "denominator": 112,
+    "display": "56",
+    "operation": "identity",
+    "sections": [
+      "RQ4. Using a result to guide migration"
+    ],
+    "source": "holdout.json#migration.only_one",
+    "unit": "reference contracts",
+    "value": 56
+  },
+  "new_pairs": {
+    "denominator": 14,
+    "display": "14",
+    "operation": "identity",
+    "sections": [
+      "RQ4. Using a result to guide migration"
+    ],
+    "source": "projection.json#policies.pickrelease_t.same_files.pairs",
+    "unit": "orderings of the installed values",
+    "value": 14
+  },
+  "new_quarter": {
+    "denominator": 56,
+    "display": "14",
+    "operation": "common count in the four nonempty classes",
+    "sections": [
+      "Abstract",
+      "RQ4. Using a result to guide migration",
+      "RQ4. Using a result to guide migration",
+      "Conclusion"
+    ],
+    "source": "projection.json#groups.migration.*.n",
+    "unit": "input-directions in each group",
+    "value": 14
+  },
+  "new_reverse": {
+    "denominator": null,
+    "display": "35",
+    "operation": "100 times exact fraction",
+    "sections": [
+      "RQ4. Using a result to guide migration"
+    ],
+    "source": "holdout.json#migration.rates.wrong_law",
+    "unit": "percent mismatch",
+    "value": 35.0
+  },
+  "new_same": {
+    "denominator": 14,
+    "display": "14",
+    "operation": "identity",
+    "sections": [
+      "RQ4. Using a result to guide migration"
+    ],
+    "source": "projection.json#policies.pickrelease_t.same_files.all_three",
+    "unit": "orderings of the installed values",
+    "value": 14
+  },
+  "new_signal": {
+    "denominator": null,
+    "display": "15",
+    "operation": "100 times exact fraction",
+    "sections": [
+      "Abstract",
+      "RQ4. Using a result to guide migration"
+    ],
+    "source": "holdout.json#migration.rates.signal",
+    "unit": "percent mismatch",
+    "value": 15.0
+  },
+  "new_tests": {
+    "denominator": 56,
+    "display": "56",
+    "operation": "identity",
+    "sections": [
+      "Abstract",
+      "RQ4. Using a result to guide migration",
+      "RQ4. Using a result to guide migration",
+      "Conclusion"
+    ],
+    "source": "holdout.json#migration.n",
+    "unit": "input-directions",
+    "value": 56
+  },
+  "none": {
+    "denominator": 60,
+    "display": "36",
+    "operation": "identity",
+    "sections": [
+      "Study design"
+    ],
+    "source": "summary.json#frame.none",
+    "unit": "selected sites",
+    "value": 36
+  },
+  "null_let": {
+    "denominator": 36,
+    "display": "35",
+    "operation": "identity",
+    "sections": [
+      "Alternative explanations"
+    ],
+    "source": "menus.json#strata.with_none.direct.pickrelease_t.passed",
+    "unit": "installations",
+    "value": 35
+  },
+  "null_lit": {
+    "denominator": 36,
+    "display": "12",
+    "operation": "identity",
+    "sections": [
+      "Alternative explanations"
+    ],
+    "source": "menus.json#strata.with_none.direct.release_t.passed",
+    "unit": "installations",
+    "value": 12
+  },
+  "null_n": {
+    "denominator": 60,
+    "display": "36",
+    "operation": "identity",
+    "sections": [
+      "Alternative explanations"
+    ],
+    "source": "menus.json#strata.with_none.sites",
+    "unit": "installations",
+    "value": 36
+  },
+  "null_wrong": {
+    "denominator": 23,
+    "display": "19",
+    "operation": "identity",
+    "sections": [
+      "Alternative explanations"
+    ],
+    "source": "menus.json#strata.with_none.direct.release_t.targets.null.wrong",
+    "unit": "wrong accepted literals",
+    "value": 19
+  },
+  "observed": {
+    "denominator": null,
+    "display": "2,670",
+    "operation": "sum by roster",
+    "sections": [
+      "Study design"
+    ],
+    "source": "summary.json#inventory.*release*.responses",
+    "unit": "release trials",
+    "value": 2670
+  },
+  "observed_entries": {
+    "denominator": null,
+    "display": "255",
+    "operation": "identity",
+    "sections": [
+      "RQ3. What would a caller test establish?"
+    ],
+    "source": "summary.json#callers.local_totals.events",
+    "unit": "recorded target entries",
+    "value": 255
+  },
+  "ollama": {
+    "denominator": null,
+    "display": "0.35.0",
+    "operation": "identity",
+    "sections": [
+      "Study design"
+    ],
+    "source": "summary.json#inventory.pickrelease_t.runtime",
+    "unit": "version",
+    "value": "0.35.0"
+  },
+  "omit_inputs": {
+    "denominator": null,
+    "display": "11",
+    "operation": "identity",
+    "sections": [
+      "RQ3. What would a caller test establish?"
+    ],
+    "source": "selection.json#proxy.delete.click.inputs",
+    "unit": "returning inputs without Click",
+    "value": 11
+  },
+  "omit_match": {
+    "denominator": 11,
+    "display": "10",
+    "operation": "identity",
+    "sections": [
+      "RQ3. What would a caller test establish?"
+    ],
+    "source": "selection.json#proxy.delete.click.results.switch.matched.inputs",
+    "unit": "matching inputs without Click",
+    "value": 10
+  },
+  "one_miss": {
+    "denominator": 60,
+    "display": "5",
+    "operation": "identity",
+    "sections": [
+      "RQ2. Inferring the request"
+    ],
+    "source": "replacements.json#pickrelease_t.sites.histogram.1",
+    "unit": "installations missing one inference",
+    "value": 5
+  },
+  "oracle_mean": {
+    "denominator": null,
+    "display": "54.33",
+    "operation": "identity",
+    "sections": [
+      "RQ2. Inferring the request"
+    ],
+    "source": "summary.json#profiles.pickrelease_t.all.evidence.ceiling_mass_pp",
+    "unit": "percent expected agreement",
+    "value": 54.333333
+  },
+  "other_prior": {
+    "denominator": null,
+    "display": "5",
+    "operation": "100 times the recorded fraction",
+    "sections": [
+      "RQ4. Using a result to guide migration",
+      "RQ4. Using a result to guide migration"
+    ],
+    "source": "reliability.json#cases.rare.alternate",
+    "unit": "percent of hypothetical clients",
+    "value": 5.0
+  },
+  "outside": {
+    "denominator": null,
+    "display": "53",
+    "operation": "identity",
+    "sections": [
+      "RQ3. What would a caller test establish?"
+    ],
+    "source": "summary.json#joined.pickrelease_t.outside",
+    "unit": "remaining packages",
+    "value": 53
+  },
+  "outside_letter": {
+    "denominator": 53,
+    "display": "46",
+    "operation": "identity",
+    "sections": [
+      "RQ3. What would a caller test establish?"
+    ],
+    "source": "summary.json#joined.pickrelease_t.outside_direct",
+    "unit": "remaining packages",
+    "value": 46
+  },
+  "outside_literal": {
+    "denominator": 53,
+    "display": "22",
+    "operation": "identity",
+    "sections": [
+      "RQ3. What would a caller test establish?"
+    ],
+    "source": "summary.json#joined.release_t.outside_direct",
+    "unit": "remaining packages",
+    "value": 22
+  },
+  "pair_frame": {
+    "denominator": null,
+    "display": "202",
+    "operation": "identity",
+    "sections": [
+      "Study design"
+    ],
+    "source": "summary.json#frame.pairs",
+    "unit": "distributions",
+    "value": 202
+  },
+  "pairs": {
+    "denominator": null,
+    "display": "120",
+    "operation": "identity",
+    "sections": [
+      "Abstract",
+      "The maintenance decision",
+      "Requests, observations and replies",
+      "Study design",
+      "RQ1. Following explicit orders",
+      "RQ1. Following explicit orders",
+      "RQ2. Inferring the request",
+      "RQ2. Inferring the request",
+      "RQ2. Inferring the request",
+      "RQ2. Inferring the request",
+      "RQ2. Inferring the request",
+      "RQ2. Inferring the request",
+      "RQ2. Inferring the request",
+      "RQ2. Inferring the request",
+      "RQ2. Inferring the request",
+      "RQ2. Inferring the request",
+      "RQ2. Inferring the request",
+      "RQ2. Inferring the request",
+      "Alternative explanations",
+      "Conclusion"
+    ],
+    "source": "summary.json#profiles.pickrelease_t.all.direct.pairs",
+    "unit": "opposite-order pairs",
+    "value": 120
+  },
+  "partial_cap": {
+    "denominator": 120,
+    "display": "88",
+    "operation": "identity",
+    "sections": [
+      "Alternative explanations"
+    ],
+    "source": "summary.json#partial.release_c.change.1",
+    "unit": "switch orders",
+    "value": 88
+  },
+  "partial_direct": {
+    "denominator": 60,
+    "display": "3",
+    "operation": "identity",
+    "sections": [
+      "Alternative explanations"
+    ],
+    "source": "summary.json#partial.release_c.direct.0",
+    "unit": "installations",
+    "value": 3
+  },
+  "partial_missing": {
+    "denominator": 60,
+    "display": "33",
+    "operation": "identity",
+    "sections": [
+      "Alternative explanations"
+    ],
+    "source": "summary.json#partial.release_c.missing",
+    "unit": "installations",
+    "value": 33
+  },
+  "partial_n": {
+    "denominator": 60,
+    "display": "27",
+    "operation": "identity",
+    "sections": [
+      "Alternative explanations"
+    ],
+    "source": "summary.json#partial.release_c.completed",
+    "unit": "installations",
+    "value": 27
+  },
+  "partial_remaining": {
+    "denominator": 120,
+    "display": "66",
+    "operation": "two switch orders per missing installation",
+    "sections": [
+      "Alternative explanations"
+    ],
+    "source": "summary.json#partial.release_c.missing",
+    "unit": "orders",
+    "value": 66
+  },
+  "partial_switch": {
+    "denominator": 120,
+    "display": "22",
+    "operation": "identity",
+    "sections": [
+      "Alternative explanations"
+    ],
+    "source": "summary.json#partial.release_c.change.0",
+    "unit": "switch orders",
+    "value": 22
+  },
+  "partial_upper": {
+    "denominator": 60,
+    "display": "36",
+    "operation": "identity",
+    "sections": [
+      "Alternative explanations"
+    ],
+    "source": "summary.json#partial.release_c.direct.1",
+    "unit": "installations",
+    "value": 36
+  },
+  "perfect_b": {
+    "denominator": 120,
+    "display": "120",
+    "operation": "identity",
+    "sections": [
+      "RQ2. Inferring the request"
+    ],
+    "source": "combined.json#pickrelease_t.direct.shared.label_hits.B",
+    "unit": "orders with B as target",
+    "value": 120
+  },
+  "physical_mean": {
+    "denominator": null,
+    "display": "53.67",
+    "operation": "identity",
+    "sections": [
+      "RQ2. Inferring the request"
+    ],
+    "source": "summary.json#decoder.pickrelease_t.evidence.maps.value.mean",
+    "unit": "percent expected agreement",
+    "value": 53.666667
+  },
+  "plain_complete_loss": {
+    "denominator": 24,
+    "display": "4",
+    "operation": "identity",
+    "sections": [
+      "Alternative explanations"
+    ],
+    "source": "menus.json#strata.without_none.direct.release_t.errors_per_site.4",
+    "unit": "installations",
+    "value": 4
+  },
+  "plain_hits": {
+    "denominator": 96,
+    "display": "86",
+    "operation": "identity",
+    "sections": [
+      "Alternative explanations"
+    ],
+    "source": "menus.json#strata.without_none.direct.pickrelease_t.hits",
+    "unit": "orders",
+    "value": 86
+  },
+  "plain_let": {
+    "denominator": 24,
+    "display": "15",
+    "operation": "identity",
+    "sections": [
+      "Alternative explanations"
+    ],
+    "source": "menus.json#strata.without_none.direct.pickrelease_t.passed",
+    "unit": "installations",
+    "value": 15
+  },
+  "plain_lit": {
+    "denominator": 24,
+    "display": "16",
+    "operation": "identity",
+    "sections": [
+      "Alternative explanations"
+    ],
+    "source": "menus.json#strata.without_none.direct.release_t.passed",
+    "unit": "installations",
+    "value": 16
+  },
+  "plain_n": {
+    "denominator": 60,
+    "display": "24",
+    "operation": "identity",
+    "sections": [
+      "Alternative explanations"
+    ],
+    "source": "menus.json#strata.without_none.sites",
+    "unit": "installations",
+    "value": 24
+  },
+  "plain_total": {
+    "denominator": null,
+    "display": "96",
+    "operation": "four per installation",
+    "sections": [
+      "Alternative explanations"
+    ],
+    "source": "menus.json#strata.without_none.sites",
+    "unit": "orders",
+    "value": 96
+  },
+  "plain_values": {
+    "denominator": 96,
+    "display": "75",
+    "operation": "identity",
+    "sections": [
+      "Alternative explanations"
+    ],
+    "source": "menus.json#strata.without_none.direct.release_t.hits",
+    "unit": "orders",
+    "value": 75
+  },
+  "planned": {
+    "denominator": null,
+    "display": "3,600",
+    "operation": "sum by roster",
+    "sections": [
+      "Study design"
+    ],
+    "source": "summary.json#inventory.*release*.planned",
+    "unit": "release trials",
+    "value": 3600
+  },
+  "pooled_hits": {
+    "denominator": 120,
+    "display": "61",
+    "operation": "identity",
+    "sections": [
+      "RQ2. Inferring the request"
+    ],
+    "source": "combined.json#pickrelease_t.evidence.shared.all_best.hits.max",
+    "unit": "optimal outputs",
+    "value": 61
+  },
+  "pooled_sites": {
+    "denominator": 60,
+    "display": "6",
+    "operation": "identity",
+    "sections": [
+      "RQ2. Inferring the request"
+    ],
+    "source": "combined.json#pickrelease_t.evidence.shared.all_best.complete.max",
+    "unit": "installations with two optimal decisions",
+    "value": 6
+  },
+  "preserve_loss": {
+    "denominator": null,
+    "display": "1.58",
+    "operation": "negated signed difference",
+    "sections": [
+      "Alternative explanations"
+    ],
+    "source": "resampling.json#structured_t.preserve_change.project.estimate",
+    "unit": "percentage points lost",
+    "value": 1.5833
+  },
+  "prior_often": {
+    "denominator": null,
+    "display": "-1.08",
+    "operation": "convert rational to percentage points",
+    "sections": [
+      "Alternative explanations"
+    ],
+    "source": "stakes.json#series.pickrelease_t.prior.4/5.gap",
+    "unit": "percentage points",
+    "value": -1.0833333333333333
+  },
+  "prior_rare": {
+    "denominator": null,
+    "display": "0.42",
+    "operation": "convert rational to percentage points",
+    "sections": [
+      "Alternative explanations"
+    ],
+    "source": "stakes.json#series.pickrelease_t.prior.1/5.gap",
+    "unit": "percentage points",
+    "value": 0.4166666666666667
+  },
+  "proxy_keep": {
+    "denominator": 13,
+    "display": "8",
+    "operation": "identity",
+    "sections": [
+      "RQ3. What would a caller test establish?"
+    ],
+    "source": "selection.json#proxy.full.results.keep.matched.inputs",
+    "unit": "matching inputs",
+    "value": 8
+  },
+  "proxy_literal": {
+    "denominator": 13,
+    "display": "12",
+    "operation": "identity",
+    "sections": [
+      "RQ3. What would a caller test establish?"
+    ],
+    "source": "selection.json#proxy.full.results.release_t.matched.inputs",
+    "unit": "matching inputs",
+    "value": 12
+  },
+  "proxy_switch": {
+    "denominator": 13,
+    "display": "11",
+    "operation": "identity",
+    "sections": [
+      "RQ3. What would a caller test establish?"
+    ],
+    "source": "selection.json#proxy.full.results.switch.matched.inputs",
+    "unit": "matching inputs",
+    "value": 11
+  },
+  "q_change": {
+    "denominator": 120,
+    "display": "111",
+    "operation": "identity",
+    "sections": [
+      "RQ1. Following explicit orders"
+    ],
+    "source": "summary.json#profiles.pickrelease_t.all.direct.second",
+    "unit": "orders",
+    "value": 111
+  },
+  "q_errors": {
+    "denominator": 240,
+    "display": "11",
+    "operation": "2 * pairs - hits",
+    "sections": [
+      "RQ1. Following explicit orders"
+    ],
+    "source": "summary.json#profiles.pickrelease_t.all.direct",
+    "unit": "orders",
+    "value": 11
+  },
+  "q_forced": {
+    "denominator": 60,
+    "display": "49",
+    "operation": "identity",
+    "sections": [
+      "RQ1. Following explicit orders"
+    ],
+    "source": "summary.json#diagnostics.pickrelease_t.from_margins.0",
+    "unit": "installations",
+    "value": 49
+  },
+  "q_keep": {
+    "denominator": 120,
+    "display": "118",
+    "operation": "identity",
+    "sections": [
+      "RQ1. Following explicit orders"
+    ],
+    "source": "summary.json#profiles.pickrelease_t.all.direct.first",
+    "unit": "orders",
+    "value": 118
+  },
+  "q_literal": {
+    "denominator": 60,
+    "display": "28",
+    "operation": "identity",
+    "sections": [
+      "RQ1. Following explicit orders"
+    ],
+    "source": "summary.json#profiles.release_t.all.direct.passed",
+    "unit": "installations",
+    "value": 28
+  },
+  "q_pass": {
+    "denominator": 60,
+    "display": "50",
+    "operation": "identity",
+    "sections": [
+      "Abstract",
+      "The maintenance decision",
+      "RQ1. Following explicit orders",
+      "RQ1. Following explicit orders",
+      "RQ2. Inferring the request",
+      "RQ2. Inferring the request",
+      "RQ2. Inferring the request",
+      "Conclusion"
+    ],
+    "source": "summary.json#profiles.pickrelease_t.all.direct.passed",
+    "unit": "installations",
+    "value": 50
+  },
+  "q_recovered": {
+    "denominator": 60,
+    "display": "32",
+    "operation": "identity",
+    "sections": [
+      "RQ1. Following explicit orders"
+    ],
+    "source": "summary.json#profiles.release_t_read.all.direct.passed",
+    "unit": "installations",
+    "value": 32
+  },
+  "random_menu": {
+    "denominator": null,
+    "display": "95.42",
+    "operation": "percent of individual replies under uniform labeling",
+    "sections": [
+      "RQ2. Inferring the request"
+    ],
+    "source": "summary.json#profiles.pickrelease_t.all.direct.hits",
+    "unit": "percent optimal under random labeling",
+    "value": 95.41666666666667
+  },
+  "rare_harm": {
+    "denominator": null,
+    "display": "1.25",
+    "operation": "-100 times the recorded fraction",
+    "sections": [
+      "RQ4. Using a result to guide migration"
+    ],
+    "source": "reliability.json#cases.rare.gain",
+    "unit": "percentage points",
+    "value": 1.25
+  },
+  "raw_mean": {
+    "denominator": null,
+    "display": "49.67",
+    "operation": "identity",
+    "sections": [
+      "RQ2. Inferring the request"
+    ],
+    "source": "summary.json#profiles.pickrelease_t.all.evidence.raw_mass_pp",
+    "unit": "percent expected agreement",
+    "value": 49.666667
+  },
+  "read_keep": {
+    "denominator": 120,
+    "display": "109",
+    "operation": "identity",
+    "sections": [
+      "RQ1. Following explicit orders"
+    ],
+    "source": "summary.json#profiles.release_t_read.all.direct.first",
+    "unit": "orders per action",
+    "value": 109
+  },
+  "read_switch": {
+    "denominator": 120,
+    "display": "92",
+    "operation": "identity",
+    "sections": [
+      "RQ1. Following explicit orders"
+    ],
+    "source": "summary.json#profiles.release_t_read.all.direct.second",
+    "unit": "orders per action",
+    "value": 92
+  },
+  "repeated_entries": {
+    "denominator": 234,
+    "display": "21",
+    "operation": "identity",
+    "sections": [
+      "RQ3. What would a caller test establish?"
+    ],
+    "source": "summary.json#callers.local_totals.multiple",
+    "unit": "calls",
+    "value": 21
+  },
+  "restricted": {
+    "denominator": null,
+    "display": "29",
+    "operation": "identity",
+    "sections": [
+      "Alternative explanations"
+    ],
+    "source": "subsets.json#combined.series.pickrelease_t.n",
+    "unit": "installations",
+    "value": 29
+  },
+  "restricted_equal": {
+    "denominator": 58,
+    "display": "50",
+    "operation": "identity",
+    "sections": [
+      "Alternative explanations"
+    ],
+    "source": "subsets.json#combined.series.pickrelease_t.exact",
+    "unit": "evidence pairs",
+    "value": 50
+  },
+  "restricted_pairs": {
+    "denominator": null,
+    "display": "58",
+    "operation": "2 * installations",
+    "sections": [
+      "Alternative explanations"
+    ],
+    "source": "subsets.json#combined.series.pickrelease_t.n",
+    "unit": "evidence pairs",
+    "value": 58
+  },
+  "restricted_pass": {
+    "denominator": 29,
+    "display": "24",
+    "operation": "identity",
+    "sections": [
+      "Alternative explanations"
+    ],
+    "source": "subsets.json#combined.series.pickrelease_t.direct",
+    "unit": "installations",
+    "value": 24
+  },
+  "returning": {
+    "denominator": null,
+    "display": "13",
+    "operation": "identity",
+    "sections": [
+      "RQ3. What would a caller test establish?",
+      "RQ3. What would a caller test establish?",
+      "RQ3. What would a caller test establish?"
+    ],
+    "source": "summary.json#joined.pickrelease_t.returning_inputs",
+    "unit": "returning inputs",
+    "value": 13
+  },
+  "same": {
+    "denominator": 24,
+    "display": "8",
+    "operation": "identity",
+    "sections": [
+      "RQ3. What would a caller test establish?"
+    ],
+    "source": "summary.json#callers.coverage.same",
+    "unit": "inputs",
+    "value": 8
+  },
+  "same_n": {
+    "denominator": null,
+    "display": "16",
+    "operation": "identity",
+    "sections": [
+      "RQ3. What would a caller test establish?"
+    ],
+    "source": "summary.json#callers.outcomes.same",
+    "unit": "input-direction combinations",
+    "value": 16
+  },
+  "secondary_delta": {
+    "denominator": null,
+    "display": "30.00",
+    "operation": "identity",
+    "sections": [
+      "RQ1. Following explicit orders"
+    ],
+    "source": "resampling.json#structured_t-minus-recovered_t.all_four.namespace.estimate",
+    "unit": "percentage points",
+    "value": 30.0
+  },
+  "seed": {
+    "denominator": null,
+    "display": "20261215",
+    "operation": "identity",
+    "sections": [
+      "Study design"
+    ],
+    "source": "summary.json#seed",
+    "unit": "seed",
+    "value": 20261215
+  },
+  "series_n": {
+    "denominator": null,
+    "display": "600",
+    "operation": "identity",
+    "sections": [
+      "RQ1. Following explicit orders",
+      "RQ1. Following explicit orders"
+    ],
+    "source": "summary.json#inventory.pickrelease_t.planned",
+    "unit": "trials per complete series",
+    "value": 600
+  },
+  "single_max": {
+    "denominator": 60,
+    "display": "53",
+    "operation": "identity",
+    "sections": [
+      "RQ2. Inferring the request"
+    ],
+    "source": "summary.json#cards.1.both_range.1",
+    "unit": "installations",
+    "value": 53
+  },
+  "single_min": {
+    "denominator": 60,
+    "display": "40",
+    "operation": "identity",
+    "sections": [
+      "RQ2. Inferring the request"
+    ],
+    "source": "summary.json#cards.1.both_range.0",
+    "unit": "installations",
+    "value": 40
+  },
+  "six_cells": {
+    "denominator": null,
+    "display": "38",
+    "operation": "identity",
+    "sections": [
+      "RQ3. What would a caller test establish?"
+    ],
+    "source": "summary.json#callers.local_totals.all_sides",
+    "unit": "one-base comparisons",
+    "value": 38
+  },
+  "six_distinct": {
+    "denominator": null,
+    "display": "20",
+    "operation": "identity",
+    "sections": [
+      "RQ3. What would a caller test establish?"
+    ],
+    "source": "summary.json#callers.local_totals.all_distinct",
+    "unit": "one-base comparisons",
+    "value": 20
+  },
+  "six_extra": {
+    "denominator": null,
+    "display": "10",
+    "operation": "identity",
+    "sections": [
+      "RQ3. What would a caller test establish?"
+    ],
+    "source": "summary.json#callers.local_totals.extra_sides",
+    "unit": "one-base comparisons",
+    "value": 10
+  },
+  "six_return_hits": {
+    "denominator": null,
+    "display": "18",
+    "operation": "identity",
+    "sections": [
+      "RQ3. What would a caller test establish?"
+    ],
+    "source": "summary.json#callers.local_totals.returns_distinct",
+    "unit": "one-base comparisons with six normal returns",
+    "value": 18
+  },
+  "six_returns": {
+    "denominator": null,
+    "display": "35",
+    "operation": "identity",
+    "sections": [
+      "RQ3. What would a caller test establish?"
+    ],
+    "source": "summary.json#callers.local_totals.returns",
+    "unit": "one-base comparisons with six normal returns",
+    "value": 35
+  },
+  "sole": {
+    "denominator": 60,
+    "display": "one",
+    "operation": "identity",
+    "sections": [
+      "Abstract",
+      "RQ2. Inferring the request"
+    ],
+    "source": "summary.json#profiles.pickrelease_t.all.evidence.no_collision",
+    "unit": "installations",
+    "value": 1
+  },
+  "source_n": {
+    "denominator": null,
+    "display": "120",
+    "operation": "identity",
+    "sections": [
+      "RQ3. What would a caller test establish?"
+    ],
+    "source": "summary.json#callers.controls.members",
+    "unit": "base files",
+    "value": 120
+  },
+  "spoiled": {
+    "denominator": 16,
+    "display": "4",
+    "operation": "2 * same - same_matches",
+    "sections": [
+      "RQ3. What would a caller test establish?"
+    ],
+    "source": "summary.json#callers.coverage",
+    "unit": "input-direction combinations",
+    "value": 4
+  },
+  "stable": {
+    "denominator": 56,
+    "display": "56",
+    "operation": "identity",
+    "sections": [
+      "RQ3. What would a caller test establish?"
+    ],
+    "source": "summary.json#callers.coverage.stable_overrides",
+    "unit": "override comparisons",
+    "value": 56
+  },
+  "strict_loss": {
+    "denominator": null,
+    "display": "6.79",
+    "operation": "negated signed difference",
+    "sections": [
+      "RQ2. Inferring the request"
+    ],
+    "source": "summary.json#profiles.release_t.all.evidence.difference_pp",
+    "unit": "percentage points lost",
+    "value": 6.791667
+  },
+  "string_n": {
+    "denominator": null,
+    "display": "41",
+    "operation": "identity",
+    "sections": [
+      "Alternative explanations"
+    ],
+    "source": "selection.json#deck.pickrelease_t.keys",
+    "unit": "distinct ordered deck pairs",
+    "value": 41
+  },
+  "string_score": {
+    "denominator": null,
+    "display": "83.94",
+    "operation": "equal weight per distinct pair of strings",
+    "sections": [
+      "Alternative explanations"
+    ],
+    "source": "selection.json#deck.pickrelease_t.per_key.direct",
+    "unit": "percent explicit successes",
+    "value": 83.9430894308943
+  },
+  "suite_both": {
+    "denominator": 14,
+    "display": "5",
+    "operation": "identity",
+    "sections": [
+      "RQ3. What would a caller test establish?"
+    ],
+    "source": "summary.json#callers.outcomes.unit_both",
+    "unit": "package-directions",
+    "value": 5
+  },
+  "suite_keep": {
+    "denominator": 14,
+    "display": "3",
+    "operation": "identity",
+    "sections": [
+      "RQ3. What would a caller test establish?"
+    ],
+    "source": "summary.json#callers.outcomes.unit_keep_only",
+    "unit": "package-directions",
+    "value": 3
+  },
+  "suite_neither": {
+    "denominator": 14,
+    "display": "1",
+    "operation": "identity",
+    "sections": [
+      "RQ3. What would a caller test establish?"
+    ],
+    "source": "summary.json#callers.outcomes.unit_neither",
+    "unit": "package-directions",
+    "value": 1
+  },
+  "suite_switch": {
+    "denominator": 14,
+    "display": "5",
+    "operation": "identity",
+    "sections": [
+      "RQ3. What would a caller test establish?"
+    ],
+    "source": "summary.json#callers.outcomes.unit_switch_only",
+    "unit": "package-directions",
+    "value": 5
+  },
+  "switch_back": {
+    "denominator": 60,
+    "display": "54",
+    "operation": "identity",
+    "sections": [
+      "RQ1. Following explicit orders"
+    ],
+    "source": "summary.json#diagnostics.pickrelease_t.by_start.new_to_old.change",
+    "unit": "switch orders",
+    "value": 54
+  },
+  "switch_forward": {
+    "denominator": 60,
+    "display": "57",
+    "operation": "identity",
+    "sections": [
+      "RQ1. Following explicit orders"
+    ],
+    "source": "summary.json#diagnostics.pickrelease_t.by_start.old_to_new.change",
+    "unit": "switch orders",
+    "value": 57
+  },
+  "test_both": {
+    "denominator": 26,
+    "display": "12",
+    "operation": "identity",
+    "sections": [
+      "RQ3. What would a caller test establish?"
+    ],
+    "source": "summary.json#callers.outcomes.both",
+    "unit": "input-direction combinations",
+    "value": 12
+  },
+  "test_keep": {
+    "denominator": 26,
+    "display": "4",
+    "operation": "identity",
+    "sections": [
+      "RQ3. What would a caller test establish?"
+    ],
+    "source": "summary.json#callers.outcomes.keep_only",
+    "unit": "input-direction combinations",
+    "value": 4
+  },
+  "tie_direct": {
+    "denominator": 120,
+    "display": "119",
+    "operation": "identity",
+    "sections": [
+      "RQ2. Inferring the request"
+    ],
+    "source": "combined.json#pickrelease_t.direct.shared.rules.ODOO.hits",
+    "unit": "orders with both responses",
+    "value": 119
+  },
+  "tie_evidence": {
+    "denominator": 120,
+    "display": "59",
+    "operation": "identity",
+    "sections": [
+      "RQ2. Inferring the request"
+    ],
+    "source": "combined.json#pickrelease_t.evidence.shared.rules.ODOO.hits",
+    "unit": "decks with both responses",
+    "value": 59
+  },
+  "to_match": {
+    "denominator": 240,
+    "display": "95",
+    "operation": "identity",
+    "sections": [
+      "RQ2. Inferring the request"
+    ],
+    "source": "replacements.json#pickrelease_t.sites.minimum",
+    "unit": "visible evidence answers to correct",
+    "value": 95
+  },
+  "traced": {
+    "denominator": 288,
+    "display": "234",
+    "operation": "identity",
+    "sections": [
+      "RQ3. What would a caller test establish?"
+    ],
+    "source": "summary.json#callers.coverage.traced",
+    "unit": "calls",
+    "value": 234
+  },
+  "tree": {
+    "denominator": 60,
+    "display": "7",
+    "operation": "identity",
+    "sections": [
+      "Implications and limits"
+    ],
+    "source": "summary.json#frame.tree",
+    "unit": "selected sites",
+    "value": 7
+  },
+  "unstarted": {
+    "denominator": null,
+    "display": "929",
+    "operation": "sum by roster",
+    "sections": [
+      "Study design"
+    ],
+    "source": "summary.json#inventory.*release*.unstarted",
+    "unit": "release trials",
+    "value": 929
+  },
+  "usable_blocks": {
+    "denominator": 60,
+    "display": "47",
+    "operation": "sum four cells",
+    "sections": [
+      "RQ1. Following explicit orders"
+    ],
+    "source": "summary.json#interfaces.pickrelease_t_vs_release_t.direct.all_usable",
+    "unit": "installations",
+    "value": 47
+  },
+  "usable_gains": {
+    "denominator": 47,
+    "display": "17",
+    "operation": "identity",
+    "sections": [
+      "RQ1. Following explicit orders"
+    ],
+    "source": "summary.json#interfaces.pickrelease_t_vs_release_t.direct.all_usable.gain",
+    "unit": "installations",
+    "value": 17
+  },
+  "usage_inside_letter": {
+    "denominator": 10,
+    "display": "8",
+    "operation": "identity",
+    "sections": [
+      "RQ3. What would a caller test establish?"
+    ],
+    "source": "test_usage.json#series.either.pickrelease_t.direct.passes",
+    "unit": "packages",
+    "value": 8
+  },
+  "usage_inside_literal": {
+    "denominator": 10,
+    "display": "8",
+    "operation": "identity",
+    "sections": [
+      "RQ3. What would a caller test establish?"
+    ],
+    "source": "test_usage.json#series.either.release_t.direct.passes",
+    "unit": "packages",
+    "value": 8
+  },
+  "usage_n": {
+    "denominator": 60,
+    "display": "10",
+    "operation": "identity",
+    "sections": [
+      "RQ3. What would a caller test establish?"
+    ],
+    "source": "test_usage.json#pooled.either",
+    "unit": "packages",
+    "value": 10
+  },
+  "usage_outside_letter": {
+    "denominator": 50,
+    "display": "42",
+    "operation": "identity",
+    "sections": [
+      "RQ3. What would a caller test establish?"
+    ],
+    "source": "test_usage.json#series.neither.pickrelease_t.direct.passes",
+    "unit": "packages",
+    "value": 42
+  },
+  "usage_outside_literal": {
+    "denominator": 50,
+    "display": "20",
+    "operation": "identity",
+    "sections": [
+      "RQ3. What would a caller test establish?"
+    ],
+    "source": "test_usage.json#series.neither.release_t.direct.passes",
+    "unit": "packages",
+    "value": 20
+  },
+  "usage_rest": {
+    "denominator": 60,
+    "display": "50",
+    "operation": "identity",
+    "sections": [
+      "RQ3. What would a caller test establish?"
+    ],
+    "source": "test_usage.json#series.neither.pickrelease_t.direct.installed",
+    "unit": "packages",
+    "value": 50
+  },
+  "usage_two": {
+    "denominator": 60,
+    "display": "one",
+    "operation": "identity",
+    "sections": [
+      "RQ3. What would a caller test establish?"
+    ],
+    "source": "test_usage.json#pooled.both",
+    "unit": "packages",
+    "value": 1
+  },
+  "value_ba_both": {
+    "denominator": 60,
+    "display": "13",
+    "operation": "identity",
+    "sections": [
+      "RQ2. Inferring the request"
+    ],
+    "source": "matched.json#release_t.all.cells.BA.both",
+    "unit": "matched installations",
+    "value": 13
+  },
+  "value_ba_direct": {
+    "denominator": 60,
+    "display": "33",
+    "operation": "identity",
+    "sections": [
+      "RQ2. Inferring the request"
+    ],
+    "source": "matched.json#release_t.all.cells.BA.explicit",
+    "unit": "matched installations",
+    "value": 33
+  },
+  "value_ba_inferred": {
+    "denominator": 60,
+    "display": "14",
+    "operation": "identity",
+    "sections": [
+      "RQ2. Inferring the request"
+    ],
+    "source": "matched.json#release_t.all.cells.BA.inferred",
+    "unit": "matched installations",
+    "value": 14
+  },
+  "witness_inputs": {
+    "denominator": 13,
+    "display": "3",
+    "operation": "identity",
+    "sections": [
+      "RQ3. What would a caller test establish?"
+    ],
+    "source": "summary.json#joined.pickrelease_t.witnessed",
+    "unit": "returning inputs",
+    "value": 3
+  },
+  "witness_lit": {
+    "denominator": 7,
+    "display": "3",
+    "operation": "identity",
+    "sections": [
+      "RQ3. What would a caller test establish?"
+    ],
+    "source": "summary.json#joined.release_t.packages_witnessed",
+    "unit": "packages with a returning input",
+    "value": 3
+  },
+  "witness_suites": {
+    "denominator": 7,
+    "display": "3",
+    "operation": "identity",
+    "sections": [
+      "RQ3. What would a caller test establish?"
+    ],
+    "source": "summary.json#joined.pickrelease_t.packages_possible",
+    "unit": "packages with a returning input",
+    "value": 3
+  },
+  "witness_yes": {
+    "denominator": 7,
+    "display": "2",
+    "operation": "identity",
+    "sections": [
+      "RQ3. What would a caller test establish?"
+    ],
+    "source": "summary.json#joined.pickrelease_t.packages_witnessed",
+    "unit": "packages with a returning input",
+    "value": 2
+  },
+  "working_packages": {
+    "denominator": null,
+    "display": "7",
+    "operation": "identity",
+    "sections": [
+      "Abstract",
+      "RQ3. What would a caller test establish?",
+      "RQ3. What would a caller test establish?",
+      "RQ3. What would a caller test establish?",
+      "RQ3. What would a caller test establish?",
+      "RQ4. Using a result to guide migration"
+    ],
+    "source": "summary.json#joined.pickrelease_t.packages",
+    "unit": "packages with a returning input",
+    "value": 7
+  },
+  "wrong_valid": {
+    "denominator": 240,
+    "display": "23",
+    "operation": "identity",
+    "sections": [
+      "RQ1. Following explicit orders",
+      "Alternative explanations"
+    ],
+    "source": "formatting.json#release_t.direct.primary.errors",
+    "unit": "recognized but incorrect literals",
+    "value": 23
+  }
+}

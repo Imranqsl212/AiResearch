@@ -1,0 +1,29 @@
+## Relation to existing evaluations
+
+### Opposite requests for the same program
+
+Liang et al. [@liang26] give a code model two sets of expected outputs for the same inputs. Success requires implementing both rules on unseen inputs. Descriptions of each rule control for implementation ability. Here even the observed binding stays fixed. What changes is how the observation was selected. Supplying the candidate edits exposes errors before code generation.
+
+Metamorphic testing relates executions under input transformations [@segura16]. CheckList separates invariance from directional change [@ribeiro20]. Our edit should survive relabeling and reverse with the request. Honarvar et al. [@honarvar25] test consistent correctness in neighborhoods of programming questions. MuCoCo [@chou26] uses meaning-preserving mutations. SpecPath [@specpath26] varies the history leading to the same active requirement. Jin and Chen [@jin26] test reviewers on correct and buggy implementations of a fixed requirement. Our explicit control varies the requirement for a fixed implementation.
+
+In CTF-Code small wording changes can alter the target substantially [@luo2025details]. NoFunEval tests editing and classification under additional requirements [@singhal2024nofuneval]. FixedBench asks whether agents can leave code alone when warranted [@gloaguen2026fixedbench]. Pairing orders makes unconditional action and unconditional inaction equally unsuccessful at every site.
+
+### Which edits preserve behavior?
+
+Du and Ma [@du22] model Python APIs to detect breaking changes. Montandon et al. [@montandon25] examine client impact for 93 default changes in three data science libraries. LibEvolutionEval [@kuhar25] and LibEvoBench [@libevo26] test code models on evolving libraries. Here both values are supplied. Even perfect recall of the newest release leaves the request open.
+
+DeBBI prioritizes clients for detecting behavioral incompatibilities [@chen20]. Jayasuriya et al. compare client tests across dependency updates [@jayasuriya24]. Gilesi compares snapshots of API interactions [@monce25]. A snapshot can illustrate either intended or unwanted behavior. We ask whether knowing how it was selected helps preserve the intended behavior on new inputs.
+
+Our comparison draws on differential testing [@mckeeman98], mutation testing [@jia11] and evidence that passing tests need not imply patch correctness [@qi15]. Testora judges observed differences against pull request intent [@pradel26]. BBCBench includes upgrades where restoring previous behavior would be wrong [@bbc26]. X. Chen et al. [@chen26] compare release checks with hidden client obligations for candidate migration repairs. We test the same file against two obligations. A correct transfer of a declared default can fail an explicit comparison with another release.
+
+### Selection and presentation of evidence
+
+Sampling assumptions change what people infer from identical examples [@shafto14]. Alister et al. [@alister26] held target clues fixed while varying information about the provider. Pragmatic synthesis models example selection to identify the intended program [@pu20]. Here the likelihood ratio for the displayed binding moves from nine to one ninth.
+
+Si et al. [@si23] probe preferences between rules consistent with ambiguous demonstrations. Ambig-SWE [@ambig26] allows clarification of an underspecified issue. ExPairT-LLM [@yuviler2026expairt] uses pairwise questions to select programs. Our model experiment allows one response. We examine how much information that response preserves and separately evaluate the value of a perfect answer.
+
+Presentation matters for frequencies [@pournemat2026uncertainty], option labels and positions [@wei24], and ordering evidence in fault localization [@rafi2026order]. Prior studies compare free and structured replies [@tam2024speak] and disentangle instructions from decoding constraints [@lee2026format]. Our relabeling changes token assignment and option order together. Our interfaces change instructions and constraints together.
+
+Hanna and Feng [@hanna26] found that accuracy and order sensitivity need not improve together. Gao and Lai [@gao26] use variation across orders to decide when to abstain. We test a binary version of that idea. Does choosing the same default under both labelings identify a reliable action?
+
+Three comparisons address what these evaluations leave open. We match orders to inferences requiring the same edit ([[tab:matched]]), bound how many distinctions a tool can recover from one or two replies ([[eq:ceiling]], [[sup:two-answers]]) and test on new inputs whether the source of a caller result can change a migration outcome ([[tab:migration]]).

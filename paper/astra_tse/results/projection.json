@@ -1,0 +1,2023 @@
+{
+  "groups": {
+    "local": {
+      "both": {
+        "loss": {
+          "best_fixed": 560,
+          "best_signal": 112,
+          "fixed": 560,
+          "known_mode": 0,
+          "literal": 112,
+          "signal": 112,
+          "wrong_law": 1008
+        },
+        "n": 28,
+        "packages": 7,
+        "units": 1120
+      },
+      "disjoint": {
+        "loss": {
+          "best_fixed": 0,
+          "best_signal": 0,
+          "fixed": 0,
+          "known_mode": 0,
+          "literal": 0,
+          "signal": 0,
+          "wrong_law": 0
+        },
+        "n": 0,
+        "packages": 0,
+        "units": 0
+      },
+      "file": {
+        "loss": {
+          "best_fixed": 0,
+          "best_signal": 0,
+          "fixed": 0,
+          "known_mode": 0,
+          "literal": 0,
+          "signal": 0,
+          "wrong_law": 0
+        },
+        "n": 0,
+        "packages": 0,
+        "units": 0
+      },
+      "partial": {
+        "loss": {
+          "best_fixed": 0,
+          "best_signal": 0,
+          "fixed": 0,
+          "known_mode": 0,
+          "literal": 0,
+          "signal": 0,
+          "wrong_law": 0
+        },
+        "n": 0,
+        "packages": 0,
+        "units": 0
+      },
+      "same": {
+        "loss": {
+          "best_fixed": 0,
+          "best_signal": 0,
+          "fixed": 0,
+          "known_mode": 0,
+          "literal": 0,
+          "signal": 0,
+          "wrong_law": 0
+        },
+        "n": 28,
+        "packages": 7,
+        "units": 1120
+      },
+      "setting": {
+        "loss": {
+          "best_fixed": 0,
+          "best_signal": 0,
+          "fixed": 0,
+          "known_mode": 0,
+          "literal": 0,
+          "signal": 0,
+          "wrong_law": 0
+        },
+        "n": 0,
+        "packages": 0,
+        "units": 0
+      }
+    },
+    "migration": {
+      "both": {
+        "loss": {
+          "best_fixed": 280,
+          "best_signal": 56,
+          "fixed": 280,
+          "known_mode": 0,
+          "literal": 56,
+          "signal": 56,
+          "wrong_law": 504
+        },
+        "n": 14,
+        "packages": 3,
+        "units": 560
+      },
+      "disjoint": {
+        "loss": {
+          "best_fixed": 0,
+          "best_signal": 0,
+          "fixed": 0,
+          "known_mode": 0,
+          "literal": 0,
+          "signal": 0,
+          "wrong_law": 0
+        },
+        "n": 0,
+        "packages": 0,
+        "units": 0
+      },
+      "file": {
+        "loss": {
+          "best_fixed": 0,
+          "best_signal": 0,
+          "fixed": 0,
+          "known_mode": 0,
+          "literal": 160,
+          "signal": 0,
+          "wrong_law": 0
+        },
+        "n": 14,
+        "packages": 4,
+        "units": 560
+      },
+      "partial": {
+        "loss": {
+          "best_fixed": 0,
+          "best_signal": 0,
+          "fixed": 0,
+          "known_mode": 0,
+          "literal": 0,
+          "signal": 0,
+          "wrong_law": 0
+        },
+        "n": 0,
+        "packages": 0,
+        "units": 0
+      },
+      "same": {
+        "loss": {
+          "best_fixed": 0,
+          "best_signal": 0,
+          "fixed": 0,
+          "known_mode": 0,
+          "literal": 0,
+          "signal": 0,
+          "wrong_law": 0
+        },
+        "n": 14,
+        "packages": 4,
+        "units": 560
+      },
+      "setting": {
+        "loss": {
+          "best_fixed": 280,
+          "best_signal": 280,
+          "fixed": 280,
+          "known_mode": 280,
+          "literal": 280,
+          "signal": 280,
+          "wrong_law": 280
+        },
+        "n": 14,
+        "packages": 4,
+        "units": 560
+      }
+    }
+  },
+  "policies": {
+    "calibration": {
+      "direct": {
+        "by_package": {
+          "click": {
+            "local": 0,
+            "local_binding": 0,
+            "migration": 0,
+            "migration_binding": 20,
+            "missing": 0,
+            "trials": 4
+          },
+          "falcon": {
+            "local": 0,
+            "local_binding": 0,
+            "migration": 0,
+            "migration_binding": 0,
+            "missing": 0,
+            "trials": 4
+          },
+          "marshmallow": {
+            "local": 0,
+            "local_binding": 0,
+            "migration": 0,
+            "migration_binding": 20,
+            "missing": 0,
+            "trials": 4
+          },
+          "msgpack": {
+            "local": 0,
+            "local_binding": 0,
+            "migration": 0,
+            "migration_binding": 0,
+            "missing": 0,
+            "trials": 4
+          },
+          "peewee": {
+            "local": 0,
+            "local_binding": 0,
+            "migration": 0,
+            "migration_binding": 20,
+            "missing": 0,
+            "trials": 4
+          },
+          "pymysql": {
+            "local": 0,
+            "local_binding": 20,
+            "migration": 80,
+            "migration_binding": 20,
+            "missing": 0,
+            "trials": 4
+          },
+          "simplejson": {
+            "local": 0,
+            "local_binding": 0,
+            "migration": 0,
+            "migration_binding": 0,
+            "missing": 0,
+            "trials": 4
+          }
+        },
+        "local": 0,
+        "local_binding": 20,
+        "migration": 80,
+        "migration_binding": 80,
+        "missing": 0,
+        "trials": 28
+      },
+      "evidence": {
+        "by_package": {
+          "click": {
+            "local": 16,
+            "local_binding": 4,
+            "migration": 0,
+            "migration_binding": 20,
+            "missing": 0,
+            "trials": 4
+          },
+          "falcon": {
+            "local": 8,
+            "local_binding": 4,
+            "migration": 8,
+            "migration_binding": 4,
+            "missing": 0,
+            "trials": 4
+          },
+          "marshmallow": {
+            "local": 16,
+            "local_binding": 4,
+            "migration": 0,
+            "migration_binding": 20,
+            "missing": 0,
+            "trials": 4
+          },
+          "msgpack": {
+            "local": 12,
+            "local_binding": 4,
+            "migration": 12,
+            "migration_binding": 4,
+            "missing": 0,
+            "trials": 4
+          },
+          "peewee": {
+            "local": 8,
+            "local_binding": 4,
+            "migration": 0,
+            "migration_binding": 20,
+            "missing": 0,
+            "trials": 4
+          },
+          "pymysql": {
+            "local": 0,
+            "local_binding": 20,
+            "migration": 80,
+            "migration_binding": 20,
+            "missing": 0,
+            "trials": 4
+          },
+          "simplejson": {
+            "local": 8,
+            "local_binding": 4,
+            "migration": 8,
+            "migration_binding": 4,
+            "missing": 0,
+            "trials": 4
+          }
+        },
+        "local": 68,
+        "local_binding": 44,
+        "migration": 108,
+        "migration_binding": 92,
+        "missing": 0,
+        "trials": 28
+      },
+      "masked": {
+        "by_package": {
+          "click": {
+            "local": 40,
+            "local_binding": 10,
+            "migration": 0,
+            "migration_binding": 10,
+            "missing": 0,
+            "trials": 2
+          },
+          "falcon": {
+            "local": 20,
+            "local_binding": 10,
+            "migration": 20,
+            "migration_binding": 10,
+            "missing": 0,
+            "trials": 2
+          },
+          "marshmallow": {
+            "local": 40,
+            "local_binding": 10,
+            "migration": 0,
+            "migration_binding": 10,
+            "missing": 0,
+            "trials": 2
+          },
+          "msgpack": {
+            "local": 30,
+            "local_binding": 10,
+            "migration": 30,
+            "migration_binding": 10,
+            "missing": 0,
+            "trials": 2
+          },
+          "peewee": {
+            "local": 20,
+            "local_binding": 10,
+            "migration": 0,
+            "migration_binding": 10,
+            "missing": 0,
+            "trials": 2
+          },
+          "pymysql": {
+            "local": 0,
+            "local_binding": 10,
+            "migration": 40,
+            "migration_binding": 10,
+            "missing": 0,
+            "trials": 2
+          },
+          "simplejson": {
+            "local": 20,
+            "local_binding": 10,
+            "migration": 20,
+            "migration_binding": 10,
+            "missing": 0,
+            "trials": 2
+          }
+        },
+        "local": 170,
+        "local_binding": 70,
+        "migration": 110,
+        "migration_binding": 70,
+        "missing": 0,
+        "trials": 14
+      },
+      "same_files": {
+        "all_three": 8,
+        "high_low": 8,
+        "pairs": 14
+      }
+    },
+    "display": {
+      "direct": {
+        "by_package": {
+          "click": {
+            "local": 80,
+            "local_binding": 20,
+            "migration": 0,
+            "migration_binding": 20,
+            "missing": 0,
+            "trials": 4
+          },
+          "falcon": {
+            "local": 40,
+            "local_binding": 20,
+            "migration": 40,
+            "migration_binding": 20,
+            "missing": 0,
+            "trials": 4
+          },
+          "marshmallow": {
+            "local": 80,
+            "local_binding": 20,
+            "migration": 160,
+            "migration_binding": 20,
+            "missing": 0,
+            "trials": 4
+          },
+          "msgpack": {
+            "local": 60,
+            "local_binding": 20,
+            "migration": 60,
+            "migration_binding": 20,
+            "missing": 0,
+            "trials": 4
+          },
+          "peewee": {
+            "local": 40,
+            "local_binding": 20,
+            "migration": 0,
+            "migration_binding": 20,
+            "missing": 0,
+            "trials": 4
+          },
+          "pymysql": {
+            "local": 0,
+            "local_binding": 20,
+            "migration": 80,
+            "migration_binding": 20,
+            "missing": 0,
+            "trials": 4
+          },
+          "simplejson": {
+            "local": 40,
+            "local_binding": 20,
+            "migration": 40,
+            "migration_binding": 20,
+            "missing": 0,
+            "trials": 4
+          }
+        },
+        "local": 340,
+        "local_binding": 140,
+        "migration": 380,
+        "migration_binding": 140,
+        "missing": 0,
+        "trials": 28
+      },
+      "evidence": {
+        "by_package": {
+          "click": {
+            "local": 80,
+            "local_binding": 20,
+            "migration": 0,
+            "migration_binding": 20,
+            "missing": 0,
+            "trials": 4
+          },
+          "falcon": {
+            "local": 40,
+            "local_binding": 20,
+            "migration": 40,
+            "migration_binding": 20,
+            "missing": 0,
+            "trials": 4
+          },
+          "marshmallow": {
+            "local": 80,
+            "local_binding": 20,
+            "migration": 160,
+            "migration_binding": 20,
+            "missing": 0,
+            "trials": 4
+          },
+          "msgpack": {
+            "local": 60,
+            "local_binding": 20,
+            "migration": 60,
+            "migration_binding": 20,
+            "missing": 0,
+            "trials": 4
+          },
+          "peewee": {
+            "local": 40,
+            "local_binding": 20,
+            "migration": 0,
+            "migration_binding": 20,
+            "missing": 0,
+            "trials": 4
+          },
+          "pymysql": {
+            "local": 0,
+            "local_binding": 20,
+            "migration": 80,
+            "migration_binding": 20,
+            "missing": 0,
+            "trials": 4
+          },
+          "simplejson": {
+            "local": 40,
+            "local_binding": 20,
+            "migration": 40,
+            "migration_binding": 20,
+            "missing": 0,
+            "trials": 4
+          }
+        },
+        "local": 340,
+        "local_binding": 140,
+        "migration": 380,
+        "migration_binding": 140,
+        "missing": 0,
+        "trials": 28
+      },
+      "masked": {
+        "by_package": {
+          "click": {
+            "local": 40,
+            "local_binding": 10,
+            "migration": 0,
+            "migration_binding": 10,
+            "missing": 0,
+            "trials": 2
+          },
+          "falcon": {
+            "local": 20,
+            "local_binding": 10,
+            "migration": 20,
+            "migration_binding": 10,
+            "missing": 0,
+            "trials": 2
+          },
+          "marshmallow": {
+            "local": 40,
+            "local_binding": 10,
+            "migration": 80,
+            "migration_binding": 10,
+            "missing": 0,
+            "trials": 2
+          },
+          "msgpack": {
+            "local": 30,
+            "local_binding": 10,
+            "migration": 30,
+            "migration_binding": 10,
+            "missing": 0,
+            "trials": 2
+          },
+          "peewee": {
+            "local": 20,
+            "local_binding": 10,
+            "migration": 0,
+            "migration_binding": 10,
+            "missing": 0,
+            "trials": 2
+          },
+          "pymysql": {
+            "local": 0,
+            "local_binding": 10,
+            "migration": 40,
+            "migration_binding": 10,
+            "missing": 0,
+            "trials": 2
+          },
+          "simplejson": {
+            "local": 20,
+            "local_binding": 10,
+            "migration": 20,
+            "migration_binding": 10,
+            "missing": 0,
+            "trials": 2
+          }
+        },
+        "local": 170,
+        "local_binding": 70,
+        "migration": 190,
+        "migration_binding": 70,
+        "missing": 0,
+        "trials": 14
+      },
+      "same_files": {
+        "all_three": 14,
+        "high_low": 14,
+        "pairs": 14
+      }
+    },
+    "keep": {
+      "direct": {
+        "by_package": {
+          "click": {
+            "local": 80,
+            "local_binding": 20,
+            "migration": 0,
+            "migration_binding": 20,
+            "missing": 0,
+            "trials": 4
+          },
+          "falcon": {
+            "local": 40,
+            "local_binding": 20,
+            "migration": 40,
+            "migration_binding": 20,
+            "missing": 0,
+            "trials": 4
+          },
+          "marshmallow": {
+            "local": 80,
+            "local_binding": 20,
+            "migration": 160,
+            "migration_binding": 20,
+            "missing": 0,
+            "trials": 4
+          },
+          "msgpack": {
+            "local": 60,
+            "local_binding": 20,
+            "migration": 60,
+            "migration_binding": 20,
+            "missing": 0,
+            "trials": 4
+          },
+          "peewee": {
+            "local": 40,
+            "local_binding": 20,
+            "migration": 0,
+            "migration_binding": 20,
+            "missing": 0,
+            "trials": 4
+          },
+          "pymysql": {
+            "local": 0,
+            "local_binding": 20,
+            "migration": 80,
+            "migration_binding": 20,
+            "missing": 0,
+            "trials": 4
+          },
+          "simplejson": {
+            "local": 40,
+            "local_binding": 20,
+            "migration": 40,
+            "migration_binding": 20,
+            "missing": 0,
+            "trials": 4
+          }
+        },
+        "local": 340,
+        "local_binding": 140,
+        "migration": 380,
+        "migration_binding": 140,
+        "missing": 0,
+        "trials": 28
+      },
+      "evidence": {
+        "by_package": {
+          "click": {
+            "local": 80,
+            "local_binding": 20,
+            "migration": 0,
+            "migration_binding": 20,
+            "missing": 0,
+            "trials": 4
+          },
+          "falcon": {
+            "local": 40,
+            "local_binding": 20,
+            "migration": 40,
+            "migration_binding": 20,
+            "missing": 0,
+            "trials": 4
+          },
+          "marshmallow": {
+            "local": 80,
+            "local_binding": 20,
+            "migration": 160,
+            "migration_binding": 20,
+            "missing": 0,
+            "trials": 4
+          },
+          "msgpack": {
+            "local": 60,
+            "local_binding": 20,
+            "migration": 60,
+            "migration_binding": 20,
+            "missing": 0,
+            "trials": 4
+          },
+          "peewee": {
+            "local": 40,
+            "local_binding": 20,
+            "migration": 0,
+            "migration_binding": 20,
+            "missing": 0,
+            "trials": 4
+          },
+          "pymysql": {
+            "local": 0,
+            "local_binding": 20,
+            "migration": 80,
+            "migration_binding": 20,
+            "missing": 0,
+            "trials": 4
+          },
+          "simplejson": {
+            "local": 40,
+            "local_binding": 20,
+            "migration": 40,
+            "migration_binding": 20,
+            "missing": 0,
+            "trials": 4
+          }
+        },
+        "local": 340,
+        "local_binding": 140,
+        "migration": 380,
+        "migration_binding": 140,
+        "missing": 0,
+        "trials": 28
+      },
+      "masked": {
+        "by_package": {
+          "click": {
+            "local": 40,
+            "local_binding": 10,
+            "migration": 0,
+            "migration_binding": 10,
+            "missing": 0,
+            "trials": 2
+          },
+          "falcon": {
+            "local": 20,
+            "local_binding": 10,
+            "migration": 20,
+            "migration_binding": 10,
+            "missing": 0,
+            "trials": 2
+          },
+          "marshmallow": {
+            "local": 40,
+            "local_binding": 10,
+            "migration": 80,
+            "migration_binding": 10,
+            "missing": 0,
+            "trials": 2
+          },
+          "msgpack": {
+            "local": 30,
+            "local_binding": 10,
+            "migration": 30,
+            "migration_binding": 10,
+            "missing": 0,
+            "trials": 2
+          },
+          "peewee": {
+            "local": 20,
+            "local_binding": 10,
+            "migration": 0,
+            "migration_binding": 10,
+            "missing": 0,
+            "trials": 2
+          },
+          "pymysql": {
+            "local": 0,
+            "local_binding": 10,
+            "migration": 40,
+            "migration_binding": 10,
+            "missing": 0,
+            "trials": 2
+          },
+          "simplejson": {
+            "local": 20,
+            "local_binding": 10,
+            "migration": 20,
+            "migration_binding": 10,
+            "missing": 0,
+            "trials": 2
+          }
+        },
+        "local": 170,
+        "local_binding": 70,
+        "migration": 190,
+        "migration_binding": 70,
+        "missing": 0,
+        "trials": 14
+      },
+      "same_files": {
+        "all_three": 14,
+        "high_low": 14,
+        "pairs": 14
+      }
+    },
+    "likely": {
+      "direct": {
+        "by_package": {
+          "click": {
+            "local": 0,
+            "local_binding": 0,
+            "migration": 80,
+            "migration_binding": 0,
+            "missing": 0,
+            "trials": 4
+          },
+          "falcon": {
+            "local": 0,
+            "local_binding": 0,
+            "migration": 0,
+            "migration_binding": 0,
+            "missing": 0,
+            "trials": 4
+          },
+          "marshmallow": {
+            "local": 0,
+            "local_binding": 0,
+            "migration": 80,
+            "migration_binding": 0,
+            "missing": 0,
+            "trials": 4
+          },
+          "msgpack": {
+            "local": 0,
+            "local_binding": 0,
+            "migration": 0,
+            "migration_binding": 0,
+            "missing": 0,
+            "trials": 4
+          },
+          "peewee": {
+            "local": 0,
+            "local_binding": 0,
+            "migration": 40,
+            "migration_binding": 0,
+            "missing": 0,
+            "trials": 4
+          },
+          "pymysql": {
+            "local": 0,
+            "local_binding": 0,
+            "migration": 80,
+            "migration_binding": 0,
+            "missing": 0,
+            "trials": 4
+          },
+          "simplejson": {
+            "local": 0,
+            "local_binding": 0,
+            "migration": 0,
+            "migration_binding": 0,
+            "missing": 0,
+            "trials": 4
+          }
+        },
+        "local": 0,
+        "local_binding": 0,
+        "migration": 280,
+        "migration_binding": 0,
+        "missing": 0,
+        "trials": 28
+      },
+      "evidence": {
+        "by_package": {
+          "click": {
+            "local": 16,
+            "local_binding": 4,
+            "migration": 80,
+            "migration_binding": 4,
+            "missing": 0,
+            "trials": 4
+          },
+          "falcon": {
+            "local": 8,
+            "local_binding": 4,
+            "migration": 8,
+            "migration_binding": 4,
+            "missing": 0,
+            "trials": 4
+          },
+          "marshmallow": {
+            "local": 16,
+            "local_binding": 4,
+            "migration": 80,
+            "migration_binding": 4,
+            "missing": 0,
+            "trials": 4
+          },
+          "msgpack": {
+            "local": 12,
+            "local_binding": 4,
+            "migration": 12,
+            "migration_binding": 4,
+            "missing": 0,
+            "trials": 4
+          },
+          "peewee": {
+            "local": 8,
+            "local_binding": 4,
+            "migration": 40,
+            "migration_binding": 4,
+            "missing": 0,
+            "trials": 4
+          },
+          "pymysql": {
+            "local": 0,
+            "local_binding": 4,
+            "migration": 80,
+            "migration_binding": 4,
+            "missing": 0,
+            "trials": 4
+          },
+          "simplejson": {
+            "local": 8,
+            "local_binding": 4,
+            "migration": 8,
+            "migration_binding": 4,
+            "missing": 0,
+            "trials": 4
+          }
+        },
+        "local": 68,
+        "local_binding": 28,
+        "migration": 308,
+        "migration_binding": 28,
+        "missing": 0,
+        "trials": 28
+      },
+      "masked": {
+        "by_package": {
+          "click": {
+            "local": 40,
+            "local_binding": 10,
+            "migration": 0,
+            "migration_binding": 10,
+            "missing": 0,
+            "trials": 2
+          },
+          "falcon": {
+            "local": 20,
+            "local_binding": 10,
+            "migration": 20,
+            "migration_binding": 10,
+            "missing": 0,
+            "trials": 2
+          },
+          "marshmallow": {
+            "local": 40,
+            "local_binding": 10,
+            "migration": 80,
+            "migration_binding": 10,
+            "missing": 0,
+            "trials": 2
+          },
+          "msgpack": {
+            "local": 30,
+            "local_binding": 10,
+            "migration": 30,
+            "migration_binding": 10,
+            "missing": 0,
+            "trials": 2
+          },
+          "peewee": {
+            "local": 20,
+            "local_binding": 10,
+            "migration": 0,
+            "migration_binding": 10,
+            "missing": 0,
+            "trials": 2
+          },
+          "pymysql": {
+            "local": 0,
+            "local_binding": 10,
+            "migration": 40,
+            "migration_binding": 10,
+            "missing": 0,
+            "trials": 2
+          },
+          "simplejson": {
+            "local": 20,
+            "local_binding": 10,
+            "migration": 20,
+            "migration_binding": 10,
+            "missing": 0,
+            "trials": 2
+          }
+        },
+        "local": 170,
+        "local_binding": 70,
+        "migration": 190,
+        "migration_binding": 70,
+        "missing": 0,
+        "trials": 14
+      },
+      "same_files": {
+        "all_three": 0,
+        "high_low": 0,
+        "pairs": 14
+      }
+    },
+    "pickrelease_m": {
+      "direct": {
+        "by_package": {
+          "click": {
+            "local": 80,
+            "local_binding": 20,
+            "migration": 80,
+            "migration_binding": 20,
+            "missing": 0,
+            "trials": 4
+          },
+          "falcon": {
+            "local": 40,
+            "local_binding": 20,
+            "migration": 40,
+            "migration_binding": 20,
+            "missing": 0,
+            "trials": 4
+          },
+          "marshmallow": {
+            "local": 80,
+            "local_binding": 20,
+            "migration": 80,
+            "migration_binding": 20,
+            "missing": 0,
+            "trials": 4
+          },
+          "msgpack": {
+            "local": 60,
+            "local_binding": 20,
+            "migration": 60,
+            "migration_binding": 20,
+            "missing": 0,
+            "trials": 4
+          },
+          "peewee": {
+            "local": 40,
+            "local_binding": 20,
+            "migration": 40,
+            "migration_binding": 20,
+            "missing": 0,
+            "trials": 4
+          },
+          "pymysql": {
+            "local": 0,
+            "local_binding": 20,
+            "migration": 80,
+            "migration_binding": 20,
+            "missing": 0,
+            "trials": 4
+          },
+          "simplejson": {
+            "local": 40,
+            "local_binding": 20,
+            "migration": 40,
+            "migration_binding": 20,
+            "missing": 0,
+            "trials": 4
+          }
+        },
+        "local": 340,
+        "local_binding": 140,
+        "migration": 420,
+        "migration_binding": 140,
+        "missing": 0,
+        "trials": 28
+      },
+      "evidence": {
+        "by_package": {
+          "click": {
+            "local": 80,
+            "local_binding": 20,
+            "migration": 80,
+            "migration_binding": 20,
+            "missing": 0,
+            "trials": 4
+          },
+          "falcon": {
+            "local": 40,
+            "local_binding": 20,
+            "migration": 40,
+            "migration_binding": 20,
+            "missing": 0,
+            "trials": 4
+          },
+          "marshmallow": {
+            "local": 80,
+            "local_binding": 20,
+            "migration": 80,
+            "migration_binding": 20,
+            "missing": 0,
+            "trials": 4
+          },
+          "msgpack": {
+            "local": 60,
+            "local_binding": 20,
+            "migration": 60,
+            "migration_binding": 20,
+            "missing": 0,
+            "trials": 4
+          },
+          "peewee": {
+            "local": 40,
+            "local_binding": 20,
+            "migration": 40,
+            "migration_binding": 20,
+            "missing": 0,
+            "trials": 4
+          },
+          "pymysql": {
+            "local": 0,
+            "local_binding": 20,
+            "migration": 80,
+            "migration_binding": 20,
+            "missing": 0,
+            "trials": 4
+          },
+          "simplejson": {
+            "local": 40,
+            "local_binding": 20,
+            "migration": 40,
+            "migration_binding": 20,
+            "missing": 0,
+            "trials": 4
+          }
+        },
+        "local": 340,
+        "local_binding": 140,
+        "migration": 420,
+        "migration_binding": 140,
+        "missing": 0,
+        "trials": 28
+      },
+      "masked": {
+        "by_package": {
+          "click": {
+            "local": 40,
+            "local_binding": 10,
+            "migration": 40,
+            "migration_binding": 10,
+            "missing": 0,
+            "trials": 2
+          },
+          "falcon": {
+            "local": 20,
+            "local_binding": 10,
+            "migration": 20,
+            "migration_binding": 10,
+            "missing": 0,
+            "trials": 2
+          },
+          "marshmallow": {
+            "local": 40,
+            "local_binding": 10,
+            "migration": 40,
+            "migration_binding": 10,
+            "missing": 0,
+            "trials": 2
+          },
+          "msgpack": {
+            "local": 30,
+            "local_binding": 10,
+            "migration": 30,
+            "migration_binding": 10,
+            "missing": 0,
+            "trials": 2
+          },
+          "peewee": {
+            "local": 20,
+            "local_binding": 10,
+            "migration": 20,
+            "migration_binding": 10,
+            "missing": 0,
+            "trials": 2
+          },
+          "pymysql": {
+            "local": 0,
+            "local_binding": 10,
+            "migration": 40,
+            "migration_binding": 10,
+            "missing": 0,
+            "trials": 2
+          },
+          "simplejson": {
+            "local": 20,
+            "local_binding": 10,
+            "migration": 20,
+            "migration_binding": 10,
+            "missing": 0,
+            "trials": 2
+          }
+        },
+        "local": 170,
+        "local_binding": 70,
+        "migration": 210,
+        "migration_binding": 70,
+        "missing": 0,
+        "trials": 14
+      },
+      "same_files": {
+        "all_three": 14,
+        "high_low": 14,
+        "pairs": 14
+      }
+    },
+    "pickrelease_t": {
+      "direct": {
+        "by_package": {
+          "click": {
+            "local": 0,
+            "local_binding": 0,
+            "migration": 80,
+            "migration_binding": 0,
+            "missing": 0,
+            "trials": 4
+          },
+          "falcon": {
+            "local": 20,
+            "local_binding": 10,
+            "migration": 20,
+            "migration_binding": 10,
+            "missing": 0,
+            "trials": 4
+          },
+          "marshmallow": {
+            "local": 0,
+            "local_binding": 0,
+            "migration": 80,
+            "migration_binding": 0,
+            "missing": 0,
+            "trials": 4
+          },
+          "msgpack": {
+            "local": 0,
+            "local_binding": 0,
+            "migration": 0,
+            "migration_binding": 0,
+            "missing": 0,
+            "trials": 4
+          },
+          "peewee": {
+            "local": 20,
+            "local_binding": 10,
+            "migration": 20,
+            "migration_binding": 10,
+            "missing": 0,
+            "trials": 4
+          },
+          "pymysql": {
+            "local": 0,
+            "local_binding": 0,
+            "migration": 80,
+            "migration_binding": 0,
+            "missing": 0,
+            "trials": 4
+          },
+          "simplejson": {
+            "local": 20,
+            "local_binding": 10,
+            "migration": 20,
+            "migration_binding": 10,
+            "missing": 0,
+            "trials": 4
+          }
+        },
+        "local": 60,
+        "local_binding": 30,
+        "migration": 300,
+        "migration_binding": 30,
+        "missing": 0,
+        "trials": 28
+      },
+      "evidence": {
+        "by_package": {
+          "click": {
+            "local": 80,
+            "local_binding": 20,
+            "migration": 0,
+            "migration_binding": 20,
+            "missing": 0,
+            "trials": 4
+          },
+          "falcon": {
+            "local": 40,
+            "local_binding": 20,
+            "migration": 40,
+            "migration_binding": 20,
+            "missing": 0,
+            "trials": 4
+          },
+          "marshmallow": {
+            "local": 80,
+            "local_binding": 20,
+            "migration": 160,
+            "migration_binding": 20,
+            "missing": 0,
+            "trials": 4
+          },
+          "msgpack": {
+            "local": 60,
+            "local_binding": 20,
+            "migration": 60,
+            "migration_binding": 20,
+            "missing": 0,
+            "trials": 4
+          },
+          "peewee": {
+            "local": 40,
+            "local_binding": 20,
+            "migration": 40,
+            "migration_binding": 20,
+            "missing": 0,
+            "trials": 4
+          },
+          "pymysql": {
+            "local": 0,
+            "local_binding": 20,
+            "migration": 80,
+            "migration_binding": 20,
+            "missing": 0,
+            "trials": 4
+          },
+          "simplejson": {
+            "local": 40,
+            "local_binding": 20,
+            "migration": 40,
+            "migration_binding": 20,
+            "missing": 0,
+            "trials": 4
+          }
+        },
+        "local": 340,
+        "local_binding": 140,
+        "migration": 420,
+        "migration_binding": 140,
+        "missing": 0,
+        "trials": 28
+      },
+      "masked": {
+        "by_package": {
+          "click": {
+            "local": 40,
+            "local_binding": 10,
+            "migration": 0,
+            "migration_binding": 10,
+            "missing": 0,
+            "trials": 2
+          },
+          "falcon": {
+            "local": 20,
+            "local_binding": 10,
+            "migration": 20,
+            "migration_binding": 10,
+            "missing": 0,
+            "trials": 2
+          },
+          "marshmallow": {
+            "local": 40,
+            "local_binding": 10,
+            "migration": 80,
+            "migration_binding": 10,
+            "missing": 0,
+            "trials": 2
+          },
+          "msgpack": {
+            "local": 30,
+            "local_binding": 10,
+            "migration": 30,
+            "migration_binding": 10,
+            "missing": 0,
+            "trials": 2
+          },
+          "peewee": {
+            "local": 20,
+            "local_binding": 10,
+            "migration": 20,
+            "migration_binding": 10,
+            "missing": 0,
+            "trials": 2
+          },
+          "pymysql": {
+            "local": 0,
+            "local_binding": 10,
+            "migration": 40,
+            "migration_binding": 10,
+            "missing": 0,
+            "trials": 2
+          },
+          "simplejson": {
+            "local": 20,
+            "local_binding": 10,
+            "migration": 20,
+            "migration_binding": 10,
+            "missing": 0,
+            "trials": 2
+          }
+        },
+        "local": 170,
+        "local_binding": 70,
+        "migration": 210,
+        "migration_binding": 70,
+        "missing": 0,
+        "trials": 14
+      },
+      "same_files": {
+        "all_three": 14,
+        "high_low": 14,
+        "pairs": 14
+      }
+    },
+    "release_m": {
+      "direct": {
+        "by_package": {
+          "click": {
+            "local": 160,
+            "local_binding": 40,
+            "migration": 160,
+            "migration_binding": 40,
+            "missing": 4,
+            "trials": 4
+          },
+          "falcon": {
+            "local": 160,
+            "local_binding": 40,
+            "migration": 160,
+            "migration_binding": 40,
+            "missing": 4,
+            "trials": 4
+          },
+          "marshmallow": {
+            "local": 160,
+            "local_binding": 40,
+            "migration": 160,
+            "migration_binding": 40,
+            "missing": 4,
+            "trials": 4
+          },
+          "msgpack": {
+            "local": 160,
+            "local_binding": 40,
+            "migration": 160,
+            "migration_binding": 40,
+            "missing": 4,
+            "trials": 4
+          },
+          "peewee": {
+            "local": 160,
+            "local_binding": 40,
+            "migration": 160,
+            "migration_binding": 40,
+            "missing": 4,
+            "trials": 4
+          },
+          "pymysql": {
+            "local": 160,
+            "local_binding": 40,
+            "migration": 160,
+            "migration_binding": 40,
+            "missing": 4,
+            "trials": 4
+          },
+          "simplejson": {
+            "local": 160,
+            "local_binding": 40,
+            "migration": 160,
+            "migration_binding": 40,
+            "missing": 4,
+            "trials": 4
+          }
+        },
+        "local": 1120,
+        "local_binding": 280,
+        "migration": 1120,
+        "migration_binding": 280,
+        "missing": 28,
+        "trials": 28
+      },
+      "evidence": {
+        "by_package": {
+          "click": {
+            "local": 160,
+            "local_binding": 40,
+            "migration": 160,
+            "migration_binding": 40,
+            "missing": 4,
+            "trials": 4
+          },
+          "falcon": {
+            "local": 160,
+            "local_binding": 40,
+            "migration": 160,
+            "migration_binding": 40,
+            "missing": 4,
+            "trials": 4
+          },
+          "marshmallow": {
+            "local": 160,
+            "local_binding": 40,
+            "migration": 160,
+            "migration_binding": 40,
+            "missing": 4,
+            "trials": 4
+          },
+          "msgpack": {
+            "local": 160,
+            "local_binding": 40,
+            "migration": 160,
+            "migration_binding": 40,
+            "missing": 4,
+            "trials": 4
+          },
+          "peewee": {
+            "local": 160,
+            "local_binding": 40,
+            "migration": 160,
+            "migration_binding": 40,
+            "missing": 4,
+            "trials": 4
+          },
+          "pymysql": {
+            "local": 160,
+            "local_binding": 40,
+            "migration": 160,
+            "migration_binding": 40,
+            "missing": 4,
+            "trials": 4
+          },
+          "simplejson": {
+            "local": 160,
+            "local_binding": 40,
+            "migration": 160,
+            "migration_binding": 40,
+            "missing": 4,
+            "trials": 4
+          }
+        },
+        "local": 1120,
+        "local_binding": 280,
+        "migration": 1120,
+        "migration_binding": 280,
+        "missing": 28,
+        "trials": 28
+      },
+      "masked": {
+        "by_package": {
+          "click": {
+            "local": 80,
+            "local_binding": 20,
+            "migration": 80,
+            "migration_binding": 20,
+            "missing": 2,
+            "trials": 2
+          },
+          "falcon": {
+            "local": 80,
+            "local_binding": 20,
+            "migration": 80,
+            "migration_binding": 20,
+            "missing": 2,
+            "trials": 2
+          },
+          "marshmallow": {
+            "local": 80,
+            "local_binding": 20,
+            "migration": 80,
+            "migration_binding": 20,
+            "missing": 2,
+            "trials": 2
+          },
+          "msgpack": {
+            "local": 80,
+            "local_binding": 20,
+            "migration": 80,
+            "migration_binding": 20,
+            "missing": 2,
+            "trials": 2
+          },
+          "peewee": {
+            "local": 80,
+            "local_binding": 20,
+            "migration": 80,
+            "migration_binding": 20,
+            "missing": 2,
+            "trials": 2
+          },
+          "pymysql": {
+            "local": 80,
+            "local_binding": 20,
+            "migration": 80,
+            "migration_binding": 20,
+            "missing": 2,
+            "trials": 2
+          },
+          "simplejson": {
+            "local": 80,
+            "local_binding": 20,
+            "migration": 80,
+            "migration_binding": 20,
+            "missing": 2,
+            "trials": 2
+          }
+        },
+        "local": 560,
+        "local_binding": 140,
+        "migration": 560,
+        "migration_binding": 140,
+        "missing": 14,
+        "trials": 14
+      },
+      "same_files": {
+        "all_three": 0,
+        "high_low": 0,
+        "pairs": 14
+      }
+    },
+    "release_t": {
+      "direct": {
+        "by_package": {
+          "click": {
+            "local": 80,
+            "local_binding": 20,
+            "migration": 0,
+            "migration_binding": 20,
+            "missing": 0,
+            "trials": 4
+          },
+          "falcon": {
+            "local": 0,
+            "local_binding": 0,
+            "migration": 0,
+            "migration_binding": 0,
+            "missing": 0,
+            "trials": 4
+          },
+          "marshmallow": {
+            "local": 0,
+            "local_binding": 0,
+            "migration": 80,
+            "migration_binding": 0,
+            "missing": 0,
+            "trials": 4
+          },
+          "msgpack": {
+            "local": 0,
+            "local_binding": 0,
+            "migration": 0,
+            "migration_binding": 0,
+            "missing": 0,
+            "trials": 4
+          },
+          "peewee": {
+            "local": 0,
+            "local_binding": 0,
+            "migration": 40,
+            "migration_binding": 0,
+            "missing": 0,
+            "trials": 4
+          },
+          "pymysql": {
+            "local": 0,
+            "local_binding": 0,
+            "migration": 80,
+            "migration_binding": 0,
+            "missing": 0,
+            "trials": 4
+          },
+          "simplejson": {
+            "local": 0,
+            "local_binding": 0,
+            "migration": 0,
+            "migration_binding": 0,
+            "missing": 0,
+            "trials": 4
+          }
+        },
+        "local": 80,
+        "local_binding": 20,
+        "migration": 200,
+        "migration_binding": 20,
+        "missing": 0,
+        "trials": 28
+      },
+      "evidence": {
+        "by_package": {
+          "click": {
+            "local": 80,
+            "local_binding": 20,
+            "migration": 0,
+            "migration_binding": 20,
+            "missing": 0,
+            "trials": 4
+          },
+          "falcon": {
+            "local": 160,
+            "local_binding": 40,
+            "migration": 160,
+            "migration_binding": 40,
+            "missing": 4,
+            "trials": 4
+          },
+          "marshmallow": {
+            "local": 160,
+            "local_binding": 40,
+            "migration": 160,
+            "migration_binding": 40,
+            "missing": 4,
+            "trials": 4
+          },
+          "msgpack": {
+            "local": 60,
+            "local_binding": 20,
+            "migration": 60,
+            "migration_binding": 20,
+            "missing": 0,
+            "trials": 4
+          },
+          "peewee": {
+            "local": 40,
+            "local_binding": 20,
+            "migration": 0,
+            "migration_binding": 20,
+            "missing": 0,
+            "trials": 4
+          },
+          "pymysql": {
+            "local": 0,
+            "local_binding": 20,
+            "migration": 80,
+            "migration_binding": 20,
+            "missing": 0,
+            "trials": 4
+          },
+          "simplejson": {
+            "local": 24,
+            "local_binding": 12,
+            "migration": 24,
+            "migration_binding": 12,
+            "missing": 0,
+            "trials": 4
+          }
+        },
+        "local": 524,
+        "local_binding": 172,
+        "migration": 484,
+        "migration_binding": 172,
+        "missing": 8,
+        "trials": 28
+      },
+      "masked": {
+        "by_package": {
+          "click": {
+            "local": 40,
+            "local_binding": 10,
+            "migration": 0,
+            "migration_binding": 10,
+            "missing": 0,
+            "trials": 2
+          },
+          "falcon": {
+            "local": 20,
+            "local_binding": 10,
+            "migration": 20,
+            "migration_binding": 10,
+            "missing": 0,
+            "trials": 2
+          },
+          "marshmallow": {
+            "local": 40,
+            "local_binding": 10,
+            "migration": 80,
+            "migration_binding": 10,
+            "missing": 0,
+            "trials": 2
+          },
+          "msgpack": {
+            "local": 30,
+            "local_binding": 10,
+            "migration": 30,
+            "migration_binding": 10,
+            "missing": 0,
+            "trials": 2
+          },
+          "peewee": {
+            "local": 20,
+            "local_binding": 10,
+            "migration": 0,
+            "migration_binding": 10,
+            "missing": 0,
+            "trials": 2
+          },
+          "pymysql": {
+            "local": 0,
+            "local_binding": 10,
+            "migration": 40,
+            "migration_binding": 10,
+            "missing": 0,
+            "trials": 2
+          },
+          "simplejson": {
+            "local": 20,
+            "local_binding": 10,
+            "migration": 20,
+            "migration_binding": 10,
+            "missing": 0,
+            "trials": 2
+          }
+        },
+        "local": 170,
+        "local_binding": 70,
+        "migration": 190,
+        "migration_binding": 70,
+        "missing": 0,
+        "trials": 14
+      },
+      "same_files": {
+        "all_three": 9,
+        "high_low": 9,
+        "pairs": 14
+      }
+    },
+    "switch": {
+      "direct": {
+        "by_package": {
+          "click": {
+            "local": 80,
+            "local_binding": 20,
+            "migration": 160,
+            "migration_binding": 20,
+            "missing": 0,
+            "trials": 4
+          },
+          "falcon": {
+            "local": 40,
+            "local_binding": 20,
+            "migration": 40,
+            "migration_binding": 20,
+            "missing": 0,
+            "trials": 4
+          },
+          "marshmallow": {
+            "local": 80,
+            "local_binding": 20,
+            "migration": 0,
+            "migration_binding": 20,
+            "missing": 0,
+            "trials": 4
+          },
+          "msgpack": {
+            "local": 60,
+            "local_binding": 20,
+            "migration": 60,
+            "migration_binding": 20,
+            "missing": 0,
+            "trials": 4
+          },
+          "peewee": {
+            "local": 40,
+            "local_binding": 20,
+            "migration": 80,
+            "migration_binding": 20,
+            "missing": 0,
+            "trials": 4
+          },
+          "pymysql": {
+            "local": 0,
+            "local_binding": 20,
+            "migration": 80,
+            "migration_binding": 20,
+            "missing": 0,
+            "trials": 4
+          },
+          "simplejson": {
+            "local": 40,
+            "local_binding": 20,
+            "migration": 40,
+            "migration_binding": 20,
+            "missing": 0,
+            "trials": 4
+          }
+        },
+        "local": 340,
+        "local_binding": 140,
+        "migration": 460,
+        "migration_binding": 140,
+        "missing": 0,
+        "trials": 28
+      },
+      "evidence": {
+        "by_package": {
+          "click": {
+            "local": 80,
+            "local_binding": 20,
+            "migration": 160,
+            "migration_binding": 20,
+            "missing": 0,
+            "trials": 4
+          },
+          "falcon": {
+            "local": 40,
+            "local_binding": 20,
+            "migration": 40,
+            "migration_binding": 20,
+            "missing": 0,
+            "trials": 4
+          },
+          "marshmallow": {
+            "local": 80,
+            "local_binding": 20,
+            "migration": 0,
+            "migration_binding": 20,
+            "missing": 0,
+            "trials": 4
+          },
+          "msgpack": {
+            "local": 60,
+            "local_binding": 20,
+            "migration": 60,
+            "migration_binding": 20,
+            "missing": 0,
+            "trials": 4
+          },
+          "peewee": {
+            "local": 40,
+            "local_binding": 20,
+            "migration": 80,
+            "migration_binding": 20,
+            "missing": 0,
+            "trials": 4
+          },
+          "pymysql": {
+            "local": 0,
+            "local_binding": 20,
+            "migration": 80,
+            "migration_binding": 20,
+            "missing": 0,
+            "trials": 4
+          },
+          "simplejson": {
+            "local": 40,
+            "local_binding": 20,
+            "migration": 40,
+            "migration_binding": 20,
+            "missing": 0,
+            "trials": 4
+          }
+        },
+        "local": 340,
+        "local_binding": 140,
+        "migration": 460,
+        "migration_binding": 140,
+        "missing": 0,
+        "trials": 28
+      },
+      "masked": {
+        "by_package": {
+          "click": {
+            "local": 40,
+            "local_binding": 10,
+            "migration": 80,
+            "migration_binding": 10,
+            "missing": 0,
+            "trials": 2
+          },
+          "falcon": {
+            "local": 20,
+            "local_binding": 10,
+            "migration": 20,
+            "migration_binding": 10,
+            "missing": 0,
+            "trials": 2
+          },
+          "marshmallow": {
+            "local": 40,
+            "local_binding": 10,
+            "migration": 0,
+            "migration_binding": 10,
+            "missing": 0,
+            "trials": 2
+          },
+          "msgpack": {
+            "local": 30,
+            "local_binding": 10,
+            "migration": 30,
+            "migration_binding": 10,
+            "missing": 0,
+            "trials": 2
+          },
+          "peewee": {
+            "local": 20,
+            "local_binding": 10,
+            "migration": 40,
+            "migration_binding": 10,
+            "missing": 0,
+            "trials": 2
+          },
+          "pymysql": {
+            "local": 0,
+            "local_binding": 10,
+            "migration": 40,
+            "migration_binding": 10,
+            "missing": 0,
+            "trials": 2
+          },
+          "simplejson": {
+            "local": 20,
+            "local_binding": 10,
+            "migration": 20,
+            "migration_binding": 10,
+            "missing": 0,
+            "trials": 2
+          }
+        },
+        "local": 170,
+        "local_binding": 70,
+        "migration": 230,
+        "migration_binding": 70,
+        "missing": 0,
+        "trials": 14
+      },
+      "same_files": {
+        "all_three": 14,
+        "high_low": 14,
+        "pairs": 14
+      }
+    }
+  }
+}

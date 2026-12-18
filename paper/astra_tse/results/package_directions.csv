@@ -1,0 +1,15 @@
+project,base,probes,release_test,override_distinct
+click,new,2,both,0
+click,old,2,keep_only,1
+falcon,new,2,switch_only,1
+falcon,old,2,switch_only,1
+marshmallow,new,2,switch_only,1
+marshmallow,old,2,neither,0
+msgpack,new,2,switch_only,1
+msgpack,old,2,switch_only,1
+peewee,new,2,keep_only,1
+peewee,old,2,both,0
+pymysql,new,2,keep_only,1
+pymysql,old,2,both,0
+simplejson,new,1,both,0
+simplejson,old,1,both,0

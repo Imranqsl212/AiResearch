@@ -1,0 +1,49 @@
+## Study design
+
+### Release frame
+
+We screened {{frame}} Python distributions chosen for convenience ([[sup:frame]]). At each January 1 cutoff in 2020, 2023 and 2026 we selected the highest eligible dotted numeric release uploaded before that date. We required a non-yanked source tarball in the specified format. If an archive exceeded {{cap}} MiB, we skipped that snapshot without substituting an older release. For {{pair_frame}} packages we could compare distinct earliest and latest snapshots. These releases need not be consecutive.
+
+We matched a module path, function or direct class method, and keyword-addressable parameter by name. Constructors and asynchronous definitions qualified. Both defaults had to be finite numbers, Booleans, short strings or `None`, unequal under Python equality. An integer one and floating-point one alone would not qualify. After inspecting candidates but before any release prompts, the study excluded three parameters in two packages to avoid policy decisions. This left {{candidates}} candidates in {{eligible}} distributions.
+
+Within packages we preferred, in order, unchanged parameter layouts, two non-null values, matching literal types, undecorated definitions, no ellipses and shorter signatures. Names broke ties. We took one site per package for the first {{n}} distributions in normalized alphabetical order under the planned cap. XGBoost was the unused final case. An **installation** denotes the package, site and assigned base release ([[sup:sites1]]–[[sup:sites3]]). We did not install these distributions.
+
+The sample includes {{methods}} methods and {{constructors}} constructors among them. Names, kinds and required arguments have the same layout in {{layout}} pairs. In {{none}} pairs one default is `None`. Our spelling filter admits a Celery integration fixture and a method internal to pip. A public-looking name cannot establish API support or client impact.
+
+### Paired prompts
+
+We shuffled packages with a fixed seed. In each block of four we randomly assigned each combination of installed and displayed release once. Thus the display matched the installation half the time. Ten randomly ordered prompts per installation crossed both labelings with five conditions. The signature preserved parameter order, removed annotations and used ellipses for unrendered defaults. We supplied no body, tests, documentation or release history.
+
+Each labeling contributed five fresh chats ([[sup:example]]).
+
+* **Keep and switch.** Show a neutral deck with five H cards. Change only the ticket's final character to request the current or alternative binding.
+* **High and low.** Replace the ticket with a question mark. Show nine or one H cards. Use the same permutation of positions so eight characters differ. Hold the displayed binding fixed.
+* **Masked.** Replace all ten cards with question marks. Reuse this single reply as a control for both visible regimes.
+
+Prompts state the sampling law, equal prior and precedence of explicit tickets. The literal interface requests one Python literal. A bounded parser checks both type and value against the menu. The letter interface changes the instruction and constrains generation to the JSON strings `"A"` and `"B"`. The tool maps letters to trusted literals. Unmatched replies earn zero. We never execute model text.
+
+### Models and collection
+
+Qwen3 4B Instruct 2507 [@qwen] and Ministral 3 3B [@ministral] completed both interfaces. Both ran locally with `Q4_K_M` quantization in Ollama {{ollama}}. We matched full SHA-256 digests in the plans to public model manifests ([[sup:models]]). Each prompt received one request with temperature zero, seed {{seed}}, a {{ctx}}-token context and at most {{limit}} generated tokens. These settings do not guarantee reproducibility across devices.
+
+On four synthetic fixtures, {{dev_t}} of 40 Qwen3 literal replies failed to identify a menu value. This motivated adding the matched letter interface for two models. A local commit about ten seconds before the first release request contains both protocols, a secondary reader for literal proposals and six release plans ([[sup:timeline]]–[[sup:history]]). We exclude all {{dev}} fixture replies. There was no public preregistration.
+
+The six rosters planned {{planned}} calls. Collection ran serially on December 16, 2026, in blocks for Qwen3 literal, Ministral letter, Ministral literal, Qwen3 letter and Qwen2.5-Coder 7B literal. A host-load stop left {{observed}} replies, one request with unknown outcome and {{unstarted}} unstarted assignments. We did not retry. Granite 4 Micro never began ([[sup:interruption]]). Departing from the sensitivity code's requirement for all six rosters, we describe the four complete blocks and bound the missing results separately.
+
+### Endpoints and sensitivity
+
+The primary endpoint requires four correct orders at an installation. Each interface has {{pairs}} keep orders and as many switch orders. The protocol requires at least 75% correct on each margin to interpret an inference failure as selective. This engineering screen has no significance level.
+
+The secondary endpoint requires all four more likely actions on visible decks. For expected ticket agreement, the optimal action earns 0.9, the other valid action 0.1 and an invalid reply zero. Averaged over regimes a valid masked choice earns 0.5. We report paired visible-minus-masked differences in percentage points, keeping both labelings and all uses of a masked reply together.
+
+We weight packages equally. The planned bootstrap used {{draws}} package resamples with replacement and the roster seed. We also group by {{namespaces}} repository namespaces inferred from distribution metadata [@cam15]. We report 2.5th and 97.5th percentiles and ranges after deleting one unit. For paired gaps we additionally computed exact bootstrap distributions. Each draw contributes a group's success difference and opportunity count. We count all sequences reaching each pair of totals after as many draws as groups, then take ratios ([[sup:law]]–[[sup:simulation]]). These ranges describe sensitivity to weighting. An all-zero panel stays zero in every resample and supplies no upper bound for unseen packages. For interruptions we allow each missing block to fail or pass [@manski05].
+
+We selected the contrast between orders and inferences after inspecting the results. Pair classifications, fitted limits, subsets defined by performance and links to calls are retrospective. We retain the planned primary criterion for every complete interface.
+
+### Source and caller checks
+
+The edit tool kept the original bytes or inserted the opposite literal in the pinned file. Checks required unchanged surrounding bytes and an unchanged syntax tree after masking that literal. A separate reader located the declaration, compared typed defaults, rebuilt both files from archived spans and verified hashes.
+
+We selected {{caller_packages}} packages that appeared to support local calls from source ([[sup:probes]]). For two inputs per package the driver omitted the argument or supplied either value, on both releases and both edited copies. Each input required {{cells}} calls. The harness recorded typed argument bindings at entry and the projected result or exception class. The original study repeated the panel after excluding indirect entries. Its driver shared one interpreter across six calls per file. We later specified a repeat with one fresh process per call on the same host ([[sup:replication]]).
+
+Completeness requires entry on every call with the intended binding throughout. The main comparison also requires normal returns for both released omissions. We check each explicit override for stability after editing. Local comparisons require only the six traces on one base. To link decisions to tests we look up the selected file by hash on the assigned base. Reusing a result adds no call. We assess compatibility per input and across each package's returning inputs. This requirement is separate from the ticket for a binding.

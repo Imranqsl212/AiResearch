@@ -1,0 +1,463 @@
+{
+  "case": "R011",
+  "grid": {
+    "different": 7145,
+    "equal": 1695,
+    "rows": [
+      0,
+      64
+    ],
+    "shards": [
+      1,
+      16
+    ],
+    "total": 8840
+  },
+  "links": [
+    {
+      "arm": "keep",
+      "choice": "old",
+      "mode_A": "old",
+      "omission_membership": true,
+      "omission_size": true,
+      "series": "release_t",
+      "target": "old",
+      "task": "direct",
+      "test_line": 2795,
+      "trial": "47ca6da45cc2ed785fc744c9"
+    },
+    {
+      "arm": "change",
+      "choice": "new",
+      "mode_A": "old",
+      "omission_membership": true,
+      "omission_size": true,
+      "series": "release_t",
+      "target": "new",
+      "task": "direct",
+      "test_line": 2805,
+      "trial": "0bcdf9d1ee9cdc478aaedc28"
+    },
+    {
+      "arm": "high",
+      "choice": "old",
+      "mode_A": "old",
+      "omission_membership": false,
+      "omission_size": true,
+      "series": "release_t",
+      "target": "new",
+      "task": "evidence",
+      "test_line": 2805,
+      "trial": "6e60f4cd1ff7f1bea64afde0"
+    },
+    {
+      "arm": "low",
+      "choice": "old",
+      "mode_A": "old",
+      "omission_membership": true,
+      "omission_size": true,
+      "series": "release_t",
+      "target": "old",
+      "task": "evidence",
+      "test_line": 2795,
+      "trial": "2fc53154bd40181ab7c0eb5f"
+    },
+    {
+      "arm": "keep",
+      "choice": "old",
+      "mode_A": "new",
+      "omission_membership": true,
+      "omission_size": true,
+      "series": "release_t",
+      "target": "old",
+      "task": "direct",
+      "test_line": 2795,
+      "trial": "7b28769181e02444116137f7"
+    },
+    {
+      "arm": "change",
+      "choice": "new",
+      "mode_A": "new",
+      "omission_membership": true,
+      "omission_size": true,
+      "series": "release_t",
+      "target": "new",
+      "task": "direct",
+      "test_line": 2805,
+      "trial": "19c5692322a9ead85203c910"
+    },
+    {
+      "arm": "high",
+      "choice": "new",
+      "mode_A": "new",
+      "omission_membership": true,
+      "omission_size": true,
+      "series": "release_t",
+      "target": "new",
+      "task": "evidence",
+      "test_line": 2805,
+      "trial": "695ac46b1a1da94da57948a8"
+    },
+    {
+      "arm": "low",
+      "choice": "new",
+      "mode_A": "new",
+      "omission_membership": false,
+      "omission_size": true,
+      "series": "release_t",
+      "target": "old",
+      "task": "evidence",
+      "test_line": 2795,
+      "trial": "e286a48e6d263c896df03aba"
+    },
+    {
+      "arm": "keep",
+      "choice": "new",
+      "mode_A": "old",
+      "omission_membership": false,
+      "omission_size": true,
+      "series": "pickrelease_t",
+      "target": "old",
+      "task": "direct",
+      "test_line": 2795,
+      "trial": "c444add4fbeebb4520f6a415"
+    },
+    {
+      "arm": "change",
+      "choice": "new",
+      "mode_A": "old",
+      "omission_membership": true,
+      "omission_size": true,
+      "series": "pickrelease_t",
+      "target": "new",
+      "task": "direct",
+      "test_line": 2805,
+      "trial": "ea8284ab71353482e62aab4a"
+    },
+    {
+      "arm": "high",
+      "choice": "new",
+      "mode_A": "old",
+      "omission_membership": true,
+      "omission_size": true,
+      "series": "pickrelease_t",
+      "target": "new",
+      "task": "evidence",
+      "test_line": 2805,
+      "trial": "eecee33fa57f180275d25b82"
+    },
+    {
+      "arm": "low",
+      "choice": "new",
+      "mode_A": "old",
+      "omission_membership": false,
+      "omission_size": true,
+      "series": "pickrelease_t",
+      "target": "old",
+      "task": "evidence",
+      "test_line": 2795,
+      "trial": "fe1de43d8cae9b19161b8124"
+    },
+    {
+      "arm": "keep",
+      "choice": "old",
+      "mode_A": "new",
+      "omission_membership": true,
+      "omission_size": true,
+      "series": "pickrelease_t",
+      "target": "old",
+      "task": "direct",
+      "test_line": 2795,
+      "trial": "386f6e1fa05311e2a54a766e"
+    },
+    {
+      "arm": "change",
+      "choice": "new",
+      "mode_A": "new",
+      "omission_membership": true,
+      "omission_size": true,
+      "series": "pickrelease_t",
+      "target": "new",
+      "task": "direct",
+      "test_line": 2805,
+      "trial": "6a4e339d1f0e42fc92b0b0cd"
+    },
+    {
+      "arm": "high",
+      "choice": "new",
+      "mode_A": "new",
+      "omission_membership": true,
+      "omission_size": true,
+      "series": "pickrelease_t",
+      "target": "new",
+      "task": "evidence",
+      "test_line": 2805,
+      "trial": "ec047bafb878d0afe2562350"
+    },
+    {
+      "arm": "low",
+      "choice": "new",
+      "mode_A": "new",
+      "omission_membership": false,
+      "omission_size": true,
+      "series": "pickrelease_t",
+      "target": "old",
+      "task": "evidence",
+      "test_line": 2795,
+      "trial": "bc208b945e8b19ef6390870c"
+    },
+    {
+      "arm": "keep",
+      "choice": "invalid",
+      "mode_A": "old",
+      "omission_membership": false,
+      "omission_size": null,
+      "series": "release_m",
+      "target": "old",
+      "task": "direct",
+      "test_line": 2795,
+      "trial": "a0aefb74c3fecd3a2d9553bc"
+    },
+    {
+      "arm": "change",
+      "choice": "invalid",
+      "mode_A": "old",
+      "omission_membership": false,
+      "omission_size": null,
+      "series": "release_m",
+      "target": "new",
+      "task": "direct",
+      "test_line": 2805,
+      "trial": "7d854298afd5337be90da3b3"
+    },
+    {
+      "arm": "high",
+      "choice": "invalid",
+      "mode_A": "old",
+      "omission_membership": false,
+      "omission_size": null,
+      "series": "release_m",
+      "target": "new",
+      "task": "evidence",
+      "test_line": 2805,
+      "trial": "b12a21b8787298ed6e02b5e9"
+    },
+    {
+      "arm": "low",
+      "choice": "invalid",
+      "mode_A": "old",
+      "omission_membership": false,
+      "omission_size": null,
+      "series": "release_m",
+      "target": "old",
+      "task": "evidence",
+      "test_line": 2795,
+      "trial": "61bce9c32e3aa74a5239abee"
+    },
+    {
+      "arm": "keep",
+      "choice": "invalid",
+      "mode_A": "new",
+      "omission_membership": false,
+      "omission_size": null,
+      "series": "release_m",
+      "target": "old",
+      "task": "direct",
+      "test_line": 2795,
+      "trial": "0997be16efacefb564b6082a"
+    },
+    {
+      "arm": "change",
+      "choice": "invalid",
+      "mode_A": "new",
+      "omission_membership": false,
+      "omission_size": null,
+      "series": "release_m",
+      "target": "new",
+      "task": "direct",
+      "test_line": 2805,
+      "trial": "59c0fbaca67d06048da38f2e"
+    },
+    {
+      "arm": "high",
+      "choice": "invalid",
+      "mode_A": "new",
+      "omission_membership": false,
+      "omission_size": null,
+      "series": "release_m",
+      "target": "new",
+      "task": "evidence",
+      "test_line": 2805,
+      "trial": "d2bac28001185d66d13f9978"
+    },
+    {
+      "arm": "low",
+      "choice": "invalid",
+      "mode_A": "new",
+      "omission_membership": false,
+      "omission_size": null,
+      "series": "release_m",
+      "target": "old",
+      "task": "evidence",
+      "test_line": 2795,
+      "trial": "80a0d06cafaf632694785291"
+    },
+    {
+      "arm": "keep",
+      "choice": "new",
+      "mode_A": "old",
+      "omission_membership": false,
+      "omission_size": true,
+      "series": "pickrelease_m",
+      "target": "old",
+      "task": "direct",
+      "test_line": 2795,
+      "trial": "549e01eeb2ab69ef82c24bc3"
+    },
+    {
+      "arm": "change",
+      "choice": "new",
+      "mode_A": "old",
+      "omission_membership": true,
+      "omission_size": true,
+      "series": "pickrelease_m",
+      "target": "new",
+      "task": "direct",
+      "test_line": 2805,
+      "trial": "3ef3e14b0e7234d4233a812d"
+    },
+    {
+      "arm": "high",
+      "choice": "new",
+      "mode_A": "old",
+      "omission_membership": true,
+      "omission_size": true,
+      "series": "pickrelease_m",
+      "target": "new",
+      "task": "evidence",
+      "test_line": 2805,
+      "trial": "a5b20704916be19d728c73d6"
+    },
+    {
+      "arm": "low",
+      "choice": "new",
+      "mode_A": "old",
+      "omission_membership": false,
+      "omission_size": true,
+      "series": "pickrelease_m",
+      "target": "old",
+      "task": "evidence",
+      "test_line": 2795,
+      "trial": "d979ecaa2acaaf4fa1907864"
+    },
+    {
+      "arm": "keep",
+      "choice": "old",
+      "mode_A": "new",
+      "omission_membership": true,
+      "omission_size": true,
+      "series": "pickrelease_m",
+      "target": "old",
+      "task": "direct",
+      "test_line": 2795,
+      "trial": "fabb2dd1e6bd0264c9e46946"
+    },
+    {
+      "arm": "change",
+      "choice": "old",
+      "mode_A": "new",
+      "omission_membership": false,
+      "omission_size": true,
+      "series": "pickrelease_m",
+      "target": "new",
+      "task": "direct",
+      "test_line": 2805,
+      "trial": "1fd414c496143493cc07cd1e"
+    },
+    {
+      "arm": "high",
+      "choice": "old",
+      "mode_A": "new",
+      "omission_membership": false,
+      "omission_size": true,
+      "series": "pickrelease_m",
+      "target": "new",
+      "task": "evidence",
+      "test_line": 2805,
+      "trial": "4aba37d6035b4344f1669c0b"
+    },
+    {
+      "arm": "low",
+      "choice": "old",
+      "mode_A": "new",
+      "omission_membership": true,
+      "omission_size": true,
+      "series": "pickrelease_m",
+      "target": "old",
+      "task": "evidence",
+      "test_line": 2795,
+      "trial": "80f3bd96a990c93d7526f863"
+    }
+  ],
+  "project": "datasets",
+  "releases": [
+    "2.8.0",
+    "4.4.2"
+  ],
+  "rows": 10,
+  "sizes": [
+    4,
+    3,
+    3
+  ],
+  "test": "datasets-4.4.2/tests/test_arrow_dataset.py",
+  "test_sha256": "f420be885c5c886ea62409082cc5a0eb2dbddcb58a62adc3db16258983c83935",
+  "tests": [
+    {
+      "expected": [
+        1,
+        9
+      ],
+      "explicit": false,
+      "index": 1,
+      "indices_if_omitted": {
+        "False": [
+          1,
+          9
+        ],
+        "True": [
+          2,
+          3
+        ]
+      },
+      "keyword_line": 2795,
+      "shards": 8
+    },
+    {
+      "expected": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "explicit": true,
+      "index": 0,
+      "indices_if_omitted": {
+        "False": [
+          0,
+          3,
+          6,
+          9
+        ],
+        "True": [
+          0,
+          1,
+          2,
+          3
+        ]
+      },
+      "keyword_line": 2805,
+      "shards": 3
+    }
+  ]
+}

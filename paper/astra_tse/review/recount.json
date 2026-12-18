@@ -1,0 +1,449 @@
+{
+  "contrasts": {
+    "pickrelease_m_vs_release_m": {
+      "direct": {
+        "both": 0,
+        "gain": 0,
+        "loss": 0,
+        "neither": 60
+      },
+      "evidence": {
+        "both": 0,
+        "gain": 0,
+        "loss": 0,
+        "neither": 60
+      }
+    },
+    "pickrelease_m_vs_release_m_read": {
+      "direct": {
+        "both": 0,
+        "gain": 0,
+        "loss": 0,
+        "neither": 60
+      },
+      "evidence": {
+        "both": 0,
+        "gain": 0,
+        "loss": 1,
+        "neither": 59
+      }
+    },
+    "pickrelease_t_vs_release_t": {
+      "direct": {
+        "both": 20,
+        "gain": 30,
+        "loss": 8,
+        "neither": 2
+      },
+      "evidence": {
+        "both": 0,
+        "gain": 0,
+        "loss": 0,
+        "neither": 60
+      }
+    },
+    "pickrelease_t_vs_release_t_read": {
+      "direct": {
+        "both": 24,
+        "gain": 26,
+        "loss": 8,
+        "neither": 2
+      },
+      "evidence": {
+        "both": 0,
+        "gain": 0,
+        "loss": 0,
+        "neither": 60
+      }
+    }
+  },
+  "counts": {
+    "literal_decisions_rescored": 1470,
+    "observed": 2670,
+    "planned": 3600,
+    "unresolved": 1,
+    "unstarted": 929
+  },
+  "matches": {
+    "pickrelease_m": {
+      "given_direct": 0,
+      "installations": 60,
+      "matched": 240
+    },
+    "pickrelease_t": {
+      "given_direct": 50,
+      "installations": 60,
+      "matched": 240
+    },
+    "release_c": {
+      "given_direct": 3,
+      "installations": 27,
+      "matched": 108
+    },
+    "release_m": {
+      "given_direct": 0,
+      "installations": 60,
+      "matched": 240
+    },
+    "release_m_read": {
+      "given_direct": 0,
+      "installations": 60,
+      "matched": 240
+    },
+    "release_t": {
+      "given_direct": 28,
+      "installations": 60,
+      "matched": 240
+    },
+    "release_t_read": {
+      "given_direct": 32,
+      "installations": 60,
+      "matched": 240
+    }
+  },
+  "reader_digest": "cb6cb8eb2aee14269aeb6301e075b725f5c7406d434c06129f2b30548ed894ab",
+  "rosters": {
+    "pickrelease_m": {
+      "differences": 0,
+      "letter": {
+        "direct": [
+          0,
+          0
+        ],
+        "evidence": [
+          0,
+          0
+        ]
+      },
+      "observed": 600,
+      "observed_digest": "a57faed241ed840f1492b2a5d009fa6f71f2e471f4076f6ba2c4be5ca60382e3",
+      "planned": 600,
+      "short_reader": {
+        "direct": {
+          "can_pass": 0,
+          "can_pass_with_input_count": 0,
+          "equal_text_and_input_count": 120,
+          "hits": 120,
+          "mass": 1200,
+          "oracle_hits": 120,
+          "oracle_mass": 1200,
+          "pass": 0,
+          "same": 120
+        },
+        "evidence": {
+          "can_pass": 0,
+          "can_pass_with_input_count": 54,
+          "equal_text_and_input_count": 12,
+          "hits": 120,
+          "mass": 1200,
+          "oracle_hits": 120,
+          "oracle_mass": 1200,
+          "pass": 0,
+          "same": 120
+        },
+        "matched": {
+          "AA": {
+            "both": 0,
+            "direct_equivalent": true,
+            "evidence_equivalent": true,
+            "explicit": 0,
+            "explicit_only": 0,
+            "inferred": 0,
+            "inferred_only": 0,
+            "neither": 60,
+            "replies": {
+              "BB": 60
+            }
+          },
+          "AB": {
+            "both": 60,
+            "direct_equivalent": false,
+            "evidence_equivalent": false,
+            "explicit": 60,
+            "explicit_only": 0,
+            "inferred": 60,
+            "inferred_only": 0,
+            "neither": 0,
+            "replies": {
+              "BB": 60
+            }
+          },
+          "BA": {
+            "both": 0,
+            "direct_equivalent": true,
+            "evidence_equivalent": true,
+            "explicit": 0,
+            "explicit_only": 0,
+            "inferred": 0,
+            "inferred_only": 0,
+            "neither": 60,
+            "replies": {
+              "BB": 60
+            }
+          },
+          "BB": {
+            "both": 60,
+            "direct_equivalent": false,
+            "evidence_equivalent": false,
+            "explicit": 60,
+            "explicit_only": 0,
+            "inferred": 60,
+            "inferred_only": 0,
+            "neither": 0,
+            "replies": {
+              "BB": 60
+            }
+          }
+        },
+        "passing_direct": {}
+      },
+      "unresolved": 0,
+      "unstarted": 0
+    },
+    "pickrelease_t": {
+      "differences": 0,
+      "letter": {
+        "direct": [
+          50,
+          50
+        ],
+        "evidence": [
+          0,
+          0
+        ]
+      },
+      "observed": 600,
+      "observed_digest": "8730c9e8128365577c27109f4942f2360581994f35bcb8408c1a1047193254b7",
+      "planned": 600,
+      "short_reader": {
+        "direct": {
+          "both": 109,
+          "can_pass": 50,
+          "can_pass_with_input_count": 50,
+          "change_correct": 51,
+          "change_kept": 51,
+          "correct": 109,
+          "equal_text_and_input_count": 11,
+          "hits": 229,
+          "kept": 109,
+          "mass": 2290,
+          "oracle_hits": 229,
+          "oracle_mass": 2290,
+          "pass": 50,
+          "retain_correct": 58,
+          "retain_kept": 58,
+          "same": 11
+        },
+        "evidence": {
+          "both": 6,
+          "can_pass": 1,
+          "can_pass_with_input_count": 60,
+          "correct": 33,
+          "equal_text_and_input_count": 0,
+          "high_correct": 33,
+          "high_kept": 33,
+          "hits": 119,
+          "kept": 67,
+          "low_kept": 34,
+          "mass": 1192,
+          "opposite": 7,
+          "oracle_hits": 133,
+          "oracle_mass": 1304,
+          "pass": 0,
+          "same": 107
+        },
+        "matched": {
+          "AA": {
+            "both": 34,
+            "direct_equivalent": false,
+            "evidence_equivalent": false,
+            "explicit": 59,
+            "explicit_only": 25,
+            "inferred": 34,
+            "inferred_only": 0,
+            "neither": 1,
+            "replies": {
+              "AA": 34,
+              "AB": 25,
+              "BB": 1
+            }
+          },
+          "AB": {
+            "both": 26,
+            "direct_equivalent": false,
+            "evidence_equivalent": false,
+            "explicit": 60,
+            "explicit_only": 34,
+            "inferred": 26,
+            "inferred_only": 0,
+            "neither": 0,
+            "replies": {
+              "BA": 34,
+              "BB": 26
+            }
+          },
+          "BA": {
+            "both": 0,
+            "direct_equivalent": true,
+            "evidence_equivalent": true,
+            "explicit": 50,
+            "explicit_only": 50,
+            "inferred": 0,
+            "inferred_only": 0,
+            "neither": 10,
+            "replies": {
+              "AB": 50,
+              "BB": 10
+            }
+          },
+          "BB": {
+            "both": 59,
+            "direct_equivalent": false,
+            "evidence_equivalent": false,
+            "explicit": 60,
+            "explicit_only": 1,
+            "inferred": 59,
+            "inferred_only": 0,
+            "neither": 0,
+            "replies": {
+              "BA": 1,
+              "BB": 59
+            }
+          }
+        },
+        "passing_direct": {
+          "both": 4,
+          "can_pass": 1,
+          "can_pass_with_input_count": 50,
+          "correct": 27,
+          "equal_text_and_input_count": 0,
+          "high_correct": 27,
+          "high_kept": 27,
+          "hits": 97,
+          "kept": 57,
+          "low_kept": 30,
+          "mass": 976,
+          "opposite": 7,
+          "oracle_hits": 111,
+          "oracle_mass": 1088,
+          "pass": 0,
+          "same": 89
+        }
+      },
+      "unresolved": 0,
+      "unstarted": 0
+    },
+    "release_c": {
+      "differences": 0,
+      "observed": 270,
+      "observed_digest": "4998231c2fac6b6bbc5abae14526849d394773843d010c5743f745db119fcf03",
+      "planned": 600,
+      "recovery": {
+        "direct": [
+          8,
+          41
+        ],
+        "evidence": [
+          0,
+          33
+        ]
+      },
+      "strict": {
+        "direct": [
+          3,
+          36
+        ],
+        "evidence": [
+          0,
+          33
+        ]
+      },
+      "unresolved": 1,
+      "unstarted": 329
+    },
+    "release_g": {
+      "differences": 0,
+      "observed": 0,
+      "observed_digest": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+      "planned": 600,
+      "recovery": {
+        "direct": [
+          0,
+          60
+        ],
+        "evidence": [
+          0,
+          60
+        ]
+      },
+      "strict": {
+        "direct": [
+          0,
+          60
+        ],
+        "evidence": [
+          0,
+          60
+        ]
+      },
+      "unresolved": 0,
+      "unstarted": 600
+    },
+    "release_m": {
+      "differences": 0,
+      "observed": 600,
+      "observed_digest": "e62bd85cae687d7cac8f81ee7fc476d29c165b45721b14b25767ed5e0969880f",
+      "planned": 600,
+      "recovery": {
+        "direct": [
+          0,
+          0
+        ],
+        "evidence": [
+          1,
+          1
+        ]
+      },
+      "strict": {
+        "direct": [
+          0,
+          0
+        ],
+        "evidence": [
+          0,
+          0
+        ]
+      },
+      "unresolved": 0,
+      "unstarted": 0
+    },
+    "release_t": {
+      "differences": 0,
+      "observed": 600,
+      "observed_digest": "fd2b5662aa6ae541066e4084fa369957ed688d4636603254e627a2e3aca1856b",
+      "planned": 600,
+      "recovery": {
+        "direct": [
+          32,
+          32
+        ],
+        "evidence": [
+          0,
+          0
+        ]
+      },
+      "strict": {
+        "direct": [
+          28,
+          28
+        ],
+        "evidence": [
+          0,
+          0
+        ]
+      },
+      "unresolved": 0,
+      "unstarted": 0
+    }
+  }
+}

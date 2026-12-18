@@ -1,0 +1,65 @@
+## RQ2. Inferring the request
+
+### How much does the unit matter?
+
+Qwen3 with letters chose the optimal value on {{h_hits}} of {{direct_n}} evidence prompts. It followed the display on {{h_high}} of {{pairs}} high prompts and chose the alternative on {{h_low}} of {{pairs}} low prompts. Following the display throughout would succeed on every high prompt and fail on every low one.
+
+@table patterns
+
+Under a single labeling, Qwen3 solved {{d_both}} of {{pairs}} explicit pairs and {{h_both}} of {{pairs}} evidence pairs ([[tab:patterns]]). At least one labeling succeeded at {{d_any}} and {{h_any}} installations respectively. Even the most favorable allocation of the {{h_both}} evidence successes could yield at most {{h_pack_max}} complete installations. Qwen3 missed just one inference at each of {{one_miss}} installations. Correcting any one of those misses would yield a complete success. Matching the {{q_pass}} explicit successes would require at least {{to_match}} corrections among the {{direct_n}} visible replies ([[sup:replacements]]).
+
+@figure breakdown
+
+The gap between orders and evidence grows most when success requires both opposing choices ([[fig:breakdown]]). It is {{ex_prompt}} percentage points per reply, {{ex_pair}} per pair and {{ex_installation}} per installation. The corresponding exact central 95% ranges under namespace resampling are {{ex_prompt_lo}} to {{ex_prompt_hi}}, {{ex_pair_lo}} to {{ex_pair_hi}} and {{ex_installation_lo}} to {{ex_installation_hi}} points.
+
+The {{q_pass}} installations that passed every order provide {{conditional_n}} evidence pairs. Qwen3 solved {{conditional_both}}, reversed {{conditional_wrong}} and repeated its answer on {{conditional_same}}. Expected agreement with the hidden request was {{conditional_mean}}%. This subset conditions on observed control performance. Failures outside it cannot explain the pattern.
+
+### Holding the optimal edit fixed
+
+After collection we matched each order to the deck favoring the same action. The signature, menu, display and optimal letter agree. The ticket and deck change ([[sup:match]]). An explicit ticket requires the action with certainty. The deck favors it with probability 0.9.
+
+@table matched
+
+One cell in [[tab:matched]] accounts for the installation result. When B denoted the display and A was optimal, Qwen3 chose A on {{ba_order}} explicit orders and {{ba_evidence}} inferences. The {{ba_order}} were exactly the installations passing all four orders. This cell spans {{ba_keep}} keep and {{ba_switch}} switch decisions. With the labels exchanged, the corresponding counts were {{ab_order}} and {{ab_evidence}}. Every optimal inference had a matching correct order. The converse failed on {{matched_order_only}} decisions. Label and option position changed together.
+
+The zero in this cell depends on the interface. With literals, Qwen3 chose the value assigned to A on {{value_ba_direct}} orders and {{value_ba_inferred}} inferences, succeeding on both at {{value_ba_both}} installations.
+
+### What information survives in the answer?
+
+Qwen3 returned identical letters in {{h_equal}} of {{pairs}} evidence pairs. In {{h_mask}} pairs the masked prompt also received that answer. At {{collision_two}} installations the answer repeated under both labelings. Qwen3 always chose the display at {{display_always}} and always chose B at {{b_always}}. Both patterns earn half credit. They select different edits whenever the display is A.
+
+@table agreement
+
+Of the {{h_disagree}} remaining pairs, {{h_both}} reversed correctly and {{h_wrong}} reversed incorrectly. Scoring each masked answer under both decks, we find {{mask_gain}} gains and {{mask_loss}} losses when the deck is visible ([[sup:mask-changes]]). Each change is worth 0.8 in expected agreement. One net loss accounts for the gap in [[tab:agreement]]. The table uses {{draws}} simulated resamples. The exact project bootstrap range for the Qwen3 letter gap is {{ex_lo}} to {{ex_hi}} points. Both ranges include zero.
+
+For literals, rejection and choice have different effects. Qwen3 lost {{strict_loss}} points relative to masking. At half a point per additional rejection, lost coverage cost {{coverage_loss}} percentage points. Choices among the usable replies regained {{alignment_gain}} points. No complete primary series met the inference criterion at any site. The secondary reader gives Ministral one such success while it still fails the explicit control.
+
+### What does agreement certify?
+
+Consider a tool that requests both labelings of one order or deck. It acts only on two usable answers selecting the same physical default. Applied retrospectively to Qwen3 letters, it returned {{letter_order_kept}} of {{pairs}} explicit decisions. All {{letter_order_best}} were correct. This follows from a margin. One presentation of each order has B as its target, and Qwen3 got all {{perfect_b}} such presentations right. Whenever the other answer agrees, it must also be correct.
+
+With abstentions counted as unfilled orders, the tool completes {{letter_order_kept}} of {{pairs}} correctly. Choosing a labeling uniformly at random would give {{random_menu}}% correct in expectation. The cost of unresolved requests matters ([[sup:fees]]). On evidence the check retained {{letter_deck_kept}} of {{pairs}} decisions. Every retained choice followed the display. All {{letter_deck_best}} high choices were optimal and all {{letter_deck_wrong}} low choices were wrong.
+
+Among $N$ comparisons with two usable answers, suppose the tool accepts $K>0$ and gets $J$ of these right. Each rejection contributes one optimal reply and each acceptance two or zero. The original $2N$ replies contain $S=2J+N-K$ optimal choices. Hence
+
+@equation screen
+
+By [[eq:screen]], filtering cannot move a fraction from below one half to above it. The identity also holds when a test instead requires different choices on opposite prompts. Only {{h_both}} of {{h_disagree}} such Qwen3 evidence pairs reversed in the right direction. No installation passes both checks ([[sup:contrast]]).
+
+For literals the label check retained {{literal_order_kept}} orders. It got {{literal_order_best}} right and {{literal_order_wrong}} switch orders wrong. Of {{literal_deck_kept}} retained inferences, {{literal_deck_best}} were optimal. The identity applies after excluding comparisons with an unusable reply.
+
+### How many decisions could a lookup recover?
+
+**One reply at a time.** Qwen3 repeated its letter under both labelings at {{collision_two}} sites and under just one at {{collision_one}}. Only {{sole}} site had distinct replies under both. A fitted lookup keyed by installation and labeling can therefore recover one complete evidence success and at most {{oracle_mean}}% expected agreement by [[eq:ceiling]]. The observed mean is {{raw_mean}}% and the full deck permits 90%. For orders the limit is {{q_pass}} installations, already attained ([[sup:mappings]]).
+
+The exception is `pytest`. In `addUnexpectedSuccess`, the installed default for `reason` is `None`. The display shows the alternative, an empty string. Qwen3 answered A on the high deck and B on the low deck under both menus. Exchanging labels reverses the meaning of both answers. A lookup given the installation and proposed physical value without the labeling recovers zero complete sites and at most {{physical_mean}}% agreement. The best single mapping from letters to letters across sites exchanges A and B and reaches {{global_mean}}%.
+
+**Both replies together.** Now give the tool both presentations of the same condition. It returns one binding per condition. A separate fitted lookup per site can choose correctly for both conditions whenever at least one labeling distinguishes them. The upper bound rises to {{joint_sites}} of {{n}} sites and {{joint_mean}}% agreement ([[sup:two-answers]]).
+
+A practical distinction is whether one rule can work across packages. Put the reply from the menu naming the display A first. There are four ordered reply vectors and 16 binary rules. Even the best shared rule solves at most {{pooled_sites}} sites or {{pooled_hits}} of {{pairs}} individual evidence decisions. Retaining agreements and choosing against the display on disagreements gives {{tie_direct}} of {{pairs}} correct orders and {{tie_evidence}} of {{pairs}} optimal inferences ([[sup:shared-rules]]). We examined these rules after seeing the records. Fitted scores do not predict performance on new calls.
+
+### Where the limit ends
+
+For Qwen3 the high prompt always used one to four more input tokens than its low counterpart. A lookup additionally given that count can distinguish all {{pairs}} pairs in sample. Simultaneous access to both counts suffices to identify the longer prompt. Direct pairs had equal counts throughout.
+
+A controller reading just three fixed cards can always recover the majority on these decks. The first card alone solves both conditions at {{first_card}} installations. Across positions this ranges from {{single_min}} to {{single_max}}. The task can reveal a failure of a binary decision interface. Passing it requires neither code comprehension nor general probabilistic reasoning.

@@ -1,5 +1,13 @@
 # Project changes
 
+## 17 December 2026 — requested defaults and caller tests
+
+* Added a [standalone journal edition](paper/astra_tse/README.md). The earlier study and its root citation remain unchanged.
+* Matched opposite requests at fixed displays, bounded recovery from replies and separated correct file choices from test outcomes. See the [analysis history](paper/astra_tse/analysis/decisions.md).
+* Repeated 288 earlier calls in fresh interpreters, recorded 336 calls on additional inputs, screened test sources from 120 distributions and checked 72 operands of a MessagePack buffer comparison. The [supplement](paper/astra_tse/supplement/guide.md) gives the units and limitations.
+* Assessed the [sensitivity to changing individual replies](paper/astra_tse/analysis/replacements.md), prepared [blank forms](paper/astra_tse/human/README.md) and examined [possible project counts](paper/astra_tse/planning/README.md) for a future two-family study. No forms were sent.
+* Added the [letter reader](paper/astra_tse/output/headline.zip), [interactive record of 2,400 trials](paper/astra_tse/demo/decisions.html), [offline exercise](paper/astra_tse/demo/index.html), independent checks and [two research archives](paper/astra_tse/release/README.md). The future caller study remains unrun. No new model replies or human ratings enter the article.
+
 ## 16 December 2026 — selection, evidence and executable changes
 
 * Added an [independent study directory](paper/astra_next/README.md) with its own paper, tests, offline replay, [sources](paper/astra_next/claims/README.md), demonstrations and local model adapters. The prior [study](paper/astra/README-local.md), c5 artifacts and historical responses retain their original formats.

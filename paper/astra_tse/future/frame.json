@@ -1,0 +1,520 @@
+[
+  {
+    "dst": "7.0",
+    "function": "HelpFormatter.write_usage",
+    "key": "R009-old",
+    "loss": [
+      [
+        0,
+        1
+      ],
+      [
+        0,
+        1
+      ]
+    ],
+    "package": "click",
+    "parameter": "prefix",
+    "probes": [
+      "Empty arguments",
+      "[FILE]"
+    ],
+    "projection": "Usage text for demo at width 80",
+    "ref": "8.3.1",
+    "results": [
+      [
+        "[\"ok\",\"\\n\"]",
+        "[\"ok\",\"\\n\"]"
+      ],
+      [
+        "[\"ok\",\"Usage: demo [FILE]\\n\"]",
+        "[\"ok\",\"Usage: demo [FILE]\\n\"]"
+      ]
+    ],
+    "values": [
+      "'Usage: '",
+      "None"
+    ]
+  },
+  {
+    "dst": "8.3.1",
+    "function": "HelpFormatter.write_usage",
+    "key": "R009-new",
+    "loss": [
+      [
+        1,
+        1
+      ],
+      [
+        0,
+        0
+      ]
+    ],
+    "package": "click",
+    "parameter": "prefix",
+    "probes": [
+      "Empty arguments",
+      "[FILE]"
+    ],
+    "projection": "Usage text for demo at width 80",
+    "ref": "7.0",
+    "results": [
+      [
+        "[\"ok\",\"\\n\"]",
+        "[\"ok\",\"\\n\"]"
+      ],
+      [
+        "[\"ok\",\"Nonedemo [FILE]\\n\"]",
+        "[\"ok\",\"Usage: demo [FILE]\\n\"]"
+      ]
+    ],
+    "values": [
+      "None",
+      "'Usage: '"
+    ]
+  },
+  {
+    "dst": "2.0.0",
+    "function": "DateTimeConverter.__init__",
+    "key": "R018-old",
+    "loss": [
+      [
+        0,
+        2
+      ],
+      [
+        2,
+        0
+      ]
+    ],
+    "package": "falcon",
+    "parameter": "format_string",
+    "probes": [
+      "Timestamp with Z",
+      "Same time, +0200"
+    ],
+    "projection": "ISO string or null after conversion",
+    "ref": "4.2.0",
+    "results": [
+      [
+        "[\"ok\",\"2024-01-01T09:00:00\"]",
+        "[\"ok\",\"2024-01-01T09:00:00+00:00\"]"
+      ],
+      [
+        "[\"ok\",null]",
+        "[\"ok\",\"2024-01-01T09:00:00+02:00\"]"
+      ]
+    ],
+    "values": [
+      "'%Y-%m-%dT%H:%M:%SZ'",
+      "'%Y-%m-%dT%H:%M:%S%z'"
+    ]
+  },
+  {
+    "dst": "4.2.0",
+    "function": "DateTimeConverter.__init__",
+    "key": "R018-new",
+    "loss": [
+      [
+        0,
+        2
+      ],
+      [
+        2,
+        0
+      ]
+    ],
+    "package": "falcon",
+    "parameter": "format_string",
+    "probes": [
+      "Timestamp with Z",
+      "Same time, +0200"
+    ],
+    "projection": "ISO string or null after conversion",
+    "ref": "2.0.0",
+    "results": [
+      [
+        "[\"ok\",\"2024-01-01T09:00:00+00:00\"]",
+        "[\"ok\",\"2024-01-01T09:00:00\"]"
+      ],
+      [
+        "[\"ok\",\"2024-01-01T09:00:00+02:00\"]",
+        "[\"ok\",null]"
+      ]
+    ],
+    "values": [
+      "'%Y-%m-%dT%H:%M:%S%z'",
+      "'%Y-%m-%dT%H:%M:%SZ'"
+    ]
+  },
+  {
+    "dst": "3.3.0",
+    "function": "Schema.__init__",
+    "key": "R025-old",
+    "loss": [
+      [
+        0,
+        0
+      ],
+      [
+        2,
+        2
+      ]
+    ],
+    "package": "marshmallow",
+    "parameter": "many",
+    "probes": [
+      "List of one record",
+      "One record"
+    ],
+    "projection": "Dump x = 3 with schema Meta.many set to True",
+    "ref": "4.1.2",
+    "results": [
+      [
+        "[\"ok\",{}]",
+        "[\"ok\",[{\"x\":3}]]"
+      ],
+      [
+        "[\"ok\",{\"x\":3}]",
+        "[\"ok\",[{}]]"
+      ]
+    ],
+    "values": [
+      "False",
+      "None"
+    ]
+  },
+  {
+    "dst": "4.1.2",
+    "function": "Schema.__init__",
+    "key": "R025-new",
+    "loss": [
+      [
+        2,
+        0
+      ],
+      [
+        2,
+        0
+      ]
+    ],
+    "package": "marshmallow",
+    "parameter": "many",
+    "probes": [
+      "List of one record",
+      "One record"
+    ],
+    "projection": "Dump x = 3 with schema Meta.many set to True",
+    "ref": "3.3.0",
+    "results": [
+      [
+        "[\"ok\",{}]",
+        "[\"ok\",{}]"
+      ],
+      [
+        "[\"ok\",{\"x\":3}]",
+        "[\"ok\",{\"x\":3}]"
+      ]
+    ],
+    "values": [
+      "None",
+      "False"
+    ]
+  },
+  {
+    "dst": "0.6.2",
+    "function": "Packer.__init__",
+    "key": "R027-old",
+    "loss": [
+      [
+        0,
+        1
+      ],
+      [
+        1,
+        0
+      ]
+    ],
+    "package": "msgpack",
+    "parameter": "use_bin_type",
+    "probes": [
+      "Bytes b'ab'",
+      "String 'ab'"
+    ],
+    "projection": "Hex bytes produced by the Python packer",
+    "ref": "1.1.2",
+    "results": [
+      [
+        "[\"ok\",\"a26162\"]",
+        "[\"ok\",\"c4026162\"]"
+      ],
+      [
+        "[\"ok\",\"a26162\"]",
+        "[\"ok\",\"a26162\"]"
+      ]
+    ],
+    "values": [
+      "False",
+      "True"
+    ]
+  },
+  {
+    "dst": "1.1.2",
+    "function": "Packer.__init__",
+    "key": "R027-new",
+    "loss": [
+      [
+        0,
+        1
+      ],
+      [
+        1,
+        0
+      ]
+    ],
+    "package": "msgpack",
+    "parameter": "use_bin_type",
+    "probes": [
+      "Bytes b'ab'",
+      "String 'ab'"
+    ],
+    "projection": "Hex bytes produced by the Python packer",
+    "ref": "0.6.2",
+    "results": [
+      [
+        "[\"ok\",\"c4026162\"]",
+        "[\"ok\",\"a26162\"]"
+      ],
+      [
+        "[\"ok\",\"a26162\"]",
+        "[\"ok\",\"a26162\"]"
+      ]
+    ],
+    "values": [
+      "True",
+      "False"
+    ]
+  },
+  {
+    "dst": "3.13.1",
+    "function": "Model.dependencies",
+    "key": "R031-old",
+    "loss": [
+      [
+        1,
+        1
+      ],
+      [
+        0,
+        0
+      ]
+    ],
+    "package": "peewee",
+    "parameter": "search_nullable",
+    "probes": [
+      "Required parent",
+      "Nullable parent"
+    ],
+    "projection": "Dependency count for parent 1",
+    "ref": "3.18.3",
+    "results": [
+      [
+        "[\"ok\",1]",
+        "[\"ok\",1]"
+      ],
+      [
+        "[\"ok\",0]",
+        "[\"ok\",1]"
+      ]
+    ],
+    "values": [
+      "False",
+      "True"
+    ]
+  },
+  {
+    "dst": "3.18.3",
+    "function": "Model.dependencies",
+    "key": "R031-new",
+    "loss": [
+      [
+        0,
+        1
+      ],
+      [
+        0,
+        1
+      ]
+    ],
+    "package": "peewee",
+    "parameter": "search_nullable",
+    "probes": [
+      "Required parent",
+      "Nullable parent"
+    ],
+    "projection": "Dependency count for parent 1",
+    "ref": "3.13.1",
+    "results": [
+      [
+        "[\"ok\",1]",
+        "[\"ok\",1]"
+      ],
+      [
+        "[\"ok\",1]",
+        "[\"ok\",1]"
+      ]
+    ],
+    "values": [
+      "True",
+      "False"
+    ]
+  },
+  {
+    "dst": "0.9.3",
+    "function": "Connection.__init__",
+    "key": "R038-old",
+    "loss": [
+      [
+        2,
+        2
+      ],
+      [
+        0,
+        0
+      ]
+    ],
+    "package": "pymysql",
+    "parameter": "use_unicode",
+    "probes": [
+      "utf8",
+      "latin1"
+    ],
+    "projection": "use_unicode on a deferred connection",
+    "ref": "1.1.2",
+    "results": [
+      [
+        "[\"ok\",null]",
+        "[\"ok\",true]"
+      ],
+      [
+        "[\"ok\",null]",
+        "[\"ok\",true]"
+      ]
+    ],
+    "values": [
+      "None",
+      "True"
+    ]
+  },
+  {
+    "dst": "1.1.2",
+    "function": "Connection.__init__",
+    "key": "R038-new",
+    "loss": [
+      [
+        0,
+        2
+      ],
+      [
+        0,
+        2
+      ]
+    ],
+    "package": "pymysql",
+    "parameter": "use_unicode",
+    "probes": [
+      "utf8",
+      "latin1"
+    ],
+    "projection": "use_unicode on a deferred connection",
+    "ref": "0.9.3",
+    "results": [
+      [
+        "[\"ok\",true]",
+        "[\"ok\",true]"
+      ],
+      [
+        "[\"ok\",true]",
+        "[\"ok\",true]"
+      ]
+    ],
+    "values": [
+      "True",
+      "None"
+    ]
+  },
+  {
+    "dst": "3.17.0",
+    "function": "JSONEncoder.__init__",
+    "key": "R049-old",
+    "loss": [
+      [
+        0,
+        1
+      ],
+      [
+        1,
+        0
+      ]
+    ],
+    "package": "simplejson",
+    "parameter": "allow_nan",
+    "probes": [
+      "Nonfinite NaN",
+      "Finite 1.5"
+    ],
+    "projection": "Encoded text or exception class",
+    "ref": "3.20.2",
+    "results": [
+      [
+        "[\"ok\",\"NaN\"]",
+        "[\"error\",\"ValueError\"]"
+      ],
+      [
+        "[\"ok\",\"1.5\"]",
+        "[\"ok\",\"1.5\"]"
+      ]
+    ],
+    "values": [
+      "True",
+      "False"
+    ]
+  },
+  {
+    "dst": "3.20.2",
+    "function": "JSONEncoder.__init__",
+    "key": "R049-new",
+    "loss": [
+      [
+        0,
+        1
+      ],
+      [
+        1,
+        0
+      ]
+    ],
+    "package": "simplejson",
+    "parameter": "allow_nan",
+    "probes": [
+      "Nonfinite NaN",
+      "Finite 1.5"
+    ],
+    "projection": "Encoded text or exception class",
+    "ref": "3.17.0",
+    "results": [
+      [
+        "[\"error\",\"ValueError\"]",
+        "[\"ok\",\"NaN\"]"
+      ],
+      [
+        "[\"ok\",\"1.5\"]",
+        "[\"ok\",\"1.5\"]"
+      ]
+    ],
+    "values": [
+      "False",
+      "True"
+    ]
+  }
+]

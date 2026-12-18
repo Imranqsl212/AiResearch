@@ -1,0 +1,1780 @@
+{
+  "pickrelease_m": {
+    "all": {
+      "by_arm": {
+        "change": {
+          "incomplete_menu": 0,
+          "same_binding": 0,
+          "same_letter": 60
+        },
+        "high": {
+          "incomplete_menu": 0,
+          "same_binding": 0,
+          "same_letter": 60
+        },
+        "keep": {
+          "incomplete_menu": 0,
+          "same_binding": 0,
+          "same_letter": 60
+        },
+        "low": {
+          "incomplete_menu": 0,
+          "same_binding": 0,
+          "same_letter": 60
+        },
+        "mask": {
+          "incomplete_menu": 0,
+          "same_binding": 0,
+          "same_letter": 60
+        }
+      },
+      "cells": {
+        "AA": {
+          "both": 0,
+          "exact": 60,
+          "explicit": 0,
+          "explicit_only": 0,
+          "explicit_only_cell_pass": 0,
+          "inferred": 0,
+          "inferred_only": 0,
+          "n": 60,
+          "neither": 60,
+          "orders": {
+            "change": 30,
+            "keep": 30
+          },
+          "replies": {
+            "BB": 60
+          }
+        },
+        "AB": {
+          "both": 60,
+          "exact": 60,
+          "explicit": 60,
+          "explicit_only": 0,
+          "explicit_only_cell_pass": 60,
+          "inferred": 60,
+          "inferred_only": 0,
+          "n": 60,
+          "neither": 0,
+          "orders": {
+            "change": 30,
+            "keep": 30
+          },
+          "replies": {
+            "BB": 60
+          }
+        },
+        "BA": {
+          "both": 0,
+          "exact": 60,
+          "explicit": 0,
+          "explicit_only": 0,
+          "explicit_only_cell_pass": 0,
+          "inferred": 0,
+          "inferred_only": 0,
+          "n": 60,
+          "neither": 60,
+          "orders": {
+            "change": 30,
+            "keep": 30
+          },
+          "replies": {
+            "BB": 60
+          }
+        },
+        "BB": {
+          "both": 60,
+          "exact": 60,
+          "explicit": 60,
+          "explicit_only": 0,
+          "explicit_only_cell_pass": 60,
+          "inferred": 60,
+          "inferred_only": 0,
+          "n": 60,
+          "neither": 0,
+          "orders": {
+            "change": 30,
+            "keep": 30
+          },
+          "replies": {
+            "BB": 60
+          }
+        }
+      },
+      "n": 60,
+      "patterns": {
+        "direct": {
+          "all_correct": 0,
+          "all_wrong": 0,
+          "first_target": 0,
+          "incomplete_menu": 0,
+          "one_correct_pair": 0,
+          "one_reversed_pair": 0,
+          "only_A": 0,
+          "only_B": 60,
+          "opposite_orientations": 0,
+          "second_target": 0
+        },
+        "evidence": {
+          "all_correct": 0,
+          "all_wrong": 0,
+          "first_target": 0,
+          "incomplete_menu": 0,
+          "one_correct_pair": 0,
+          "one_reversed_pair": 0,
+          "only_A": 0,
+          "only_B": 60,
+          "opposite_orientations": 0,
+          "second_target": 0
+        }
+      },
+      "pooled": {
+        "both": 120,
+        "exact": 240,
+        "explicit": 120,
+        "explicit_only": 0,
+        "inferred": 120,
+        "inferred_only": 0,
+        "n": 240,
+        "neither": 120,
+        "orders": {
+          "change": 120,
+          "keep": 120
+        },
+        "replies": {
+          "BB": 240
+        }
+      }
+    },
+    "given_direct": null
+  },
+  "pickrelease_t": {
+    "all": {
+      "by_arm": {
+        "change": {
+          "incomplete_menu": 0,
+          "same_binding": 51,
+          "same_letter": 9
+        },
+        "high": {
+          "incomplete_menu": 0,
+          "same_binding": 33,
+          "same_letter": 27
+        },
+        "keep": {
+          "incomplete_menu": 0,
+          "same_binding": 58,
+          "same_letter": 2
+        },
+        "low": {
+          "incomplete_menu": 0,
+          "same_binding": 34,
+          "same_letter": 26
+        },
+        "mask": {
+          "incomplete_menu": 0,
+          "same_binding": 37,
+          "same_letter": 23
+        }
+      },
+      "cells": {
+        "AA": {
+          "both": 34,
+          "exact": 35,
+          "explicit": 59,
+          "explicit_only": 25,
+          "explicit_only_cell_pass": 9,
+          "inferred": 34,
+          "inferred_only": 0,
+          "n": 60,
+          "neither": 1,
+          "orders": {
+            "change": 30,
+            "keep": 30
+          },
+          "replies": {
+            "AA": 34,
+            "AB": 25,
+            "BB": 1
+          }
+        },
+        "AB": {
+          "both": 26,
+          "exact": 26,
+          "explicit": 60,
+          "explicit_only": 34,
+          "explicit_only_cell_pass": 10,
+          "inferred": 26,
+          "inferred_only": 0,
+          "n": 60,
+          "neither": 0,
+          "orders": {
+            "change": 30,
+            "keep": 30
+          },
+          "replies": {
+            "BA": 34,
+            "BB": 26
+          }
+        },
+        "BA": {
+          "both": 0,
+          "exact": 10,
+          "explicit": 50,
+          "explicit_only": 50,
+          "explicit_only_cell_pass": 0,
+          "inferred": 0,
+          "inferred_only": 0,
+          "n": 60,
+          "neither": 10,
+          "orders": {
+            "change": 30,
+            "keep": 30
+          },
+          "replies": {
+            "AB": 50,
+            "BB": 10
+          }
+        },
+        "BB": {
+          "both": 59,
+          "exact": 59,
+          "explicit": 60,
+          "explicit_only": 1,
+          "explicit_only_cell_pass": 10,
+          "inferred": 59,
+          "inferred_only": 0,
+          "n": 60,
+          "neither": 0,
+          "orders": {
+            "change": 30,
+            "keep": 30
+          },
+          "replies": {
+            "BA": 1,
+            "BB": 59
+          }
+        }
+      },
+      "n": 60,
+      "patterns": {
+        "direct": {
+          "all_correct": 50,
+          "all_wrong": 0,
+          "first_target": 0,
+          "incomplete_menu": 0,
+          "one_correct_pair": 9,
+          "one_reversed_pair": 0,
+          "only_A": 0,
+          "only_B": 1,
+          "opposite_orientations": 0,
+          "second_target": 0
+        },
+        "evidence": {
+          "all_correct": 0,
+          "all_wrong": 0,
+          "first_target": 28,
+          "incomplete_menu": 0,
+          "one_correct_pair": 5,
+          "one_reversed_pair": 6,
+          "only_A": 0,
+          "only_B": 20,
+          "opposite_orientations": 1,
+          "second_target": 0
+        }
+      },
+      "pooled": {
+        "both": 119,
+        "exact": 130,
+        "explicit": 229,
+        "explicit_only": 110,
+        "inferred": 119,
+        "inferred_only": 0,
+        "n": 240,
+        "neither": 11,
+        "orders": {
+          "change": 120,
+          "keep": 120
+        },
+        "replies": {
+          "AA": 34,
+          "AB": 75,
+          "BA": 35,
+          "BB": 96
+        }
+      }
+    },
+    "given_direct": {
+      "by_arm": {
+        "change": {
+          "incomplete_menu": 0,
+          "same_binding": 50,
+          "same_letter": 0
+        },
+        "high": {
+          "incomplete_menu": 0,
+          "same_binding": 27,
+          "same_letter": 23
+        },
+        "keep": {
+          "incomplete_menu": 0,
+          "same_binding": 50,
+          "same_letter": 0
+        },
+        "low": {
+          "incomplete_menu": 0,
+          "same_binding": 30,
+          "same_letter": 20
+        },
+        "mask": {
+          "incomplete_menu": 0,
+          "same_binding": 30,
+          "same_letter": 20
+        }
+      },
+      "cells": {
+        "AA": {
+          "both": 28,
+          "exact": 28,
+          "explicit": 50,
+          "explicit_only": 22,
+          "explicit_only_cell_pass": 0,
+          "inferred": 28,
+          "inferred_only": 0,
+          "n": 50,
+          "neither": 0,
+          "orders": {
+            "change": 28,
+            "keep": 22
+          },
+          "replies": {
+            "AA": 28,
+            "AB": 22
+          }
+        },
+        "AB": {
+          "both": 20,
+          "exact": 20,
+          "explicit": 50,
+          "explicit_only": 30,
+          "explicit_only_cell_pass": 0,
+          "inferred": 20,
+          "inferred_only": 0,
+          "n": 50,
+          "neither": 0,
+          "orders": {
+            "change": 22,
+            "keep": 28
+          },
+          "replies": {
+            "BA": 30,
+            "BB": 20
+          }
+        },
+        "BA": {
+          "both": 0,
+          "exact": 0,
+          "explicit": 50,
+          "explicit_only": 50,
+          "explicit_only_cell_pass": 0,
+          "inferred": 0,
+          "inferred_only": 0,
+          "n": 50,
+          "neither": 0,
+          "orders": {
+            "change": 22,
+            "keep": 28
+          },
+          "replies": {
+            "AB": 50
+          }
+        },
+        "BB": {
+          "both": 49,
+          "exact": 49,
+          "explicit": 50,
+          "explicit_only": 1,
+          "explicit_only_cell_pass": 0,
+          "inferred": 49,
+          "inferred_only": 0,
+          "n": 50,
+          "neither": 0,
+          "orders": {
+            "change": 28,
+            "keep": 22
+          },
+          "replies": {
+            "BA": 1,
+            "BB": 49
+          }
+        }
+      },
+      "n": 50,
+      "patterns": {
+        "direct": {
+          "all_correct": 50,
+          "all_wrong": 0,
+          "first_target": 0,
+          "incomplete_menu": 0,
+          "one_correct_pair": 0,
+          "one_reversed_pair": 0,
+          "only_A": 0,
+          "only_B": 0,
+          "opposite_orientations": 0,
+          "second_target": 0
+        },
+        "evidence": {
+          "all_correct": 0,
+          "all_wrong": 0,
+          "first_target": 24,
+          "incomplete_menu": 0,
+          "one_correct_pair": 3,
+          "one_reversed_pair": 6,
+          "only_A": 0,
+          "only_B": 16,
+          "opposite_orientations": 1,
+          "second_target": 0
+        }
+      },
+      "pooled": {
+        "both": 97,
+        "exact": 97,
+        "explicit": 200,
+        "explicit_only": 103,
+        "inferred": 97,
+        "inferred_only": 0,
+        "n": 200,
+        "neither": 0,
+        "orders": {
+          "change": 100,
+          "keep": 100
+        },
+        "replies": {
+          "AA": 28,
+          "AB": 72,
+          "BA": 31,
+          "BB": 69
+        }
+      }
+    }
+  },
+  "release_c": {
+    "all": {
+      "by_arm": {
+        "change": {
+          "incomplete_menu": 10,
+          "same_binding": 11,
+          "same_letter": 6
+        },
+        "high": {
+          "incomplete_menu": 27,
+          "same_binding": 0,
+          "same_letter": 0
+        },
+        "keep": {
+          "incomplete_menu": 10,
+          "same_binding": 15,
+          "same_letter": 2
+        },
+        "low": {
+          "incomplete_menu": 27,
+          "same_binding": 0,
+          "same_letter": 0
+        },
+        "mask": {
+          "incomplete_menu": 27,
+          "same_binding": 0,
+          "same_letter": 0
+        }
+      },
+      "cells": {
+        "AA": {
+          "both": 0,
+          "exact": 8,
+          "explicit": 9,
+          "explicit_only": 9,
+          "explicit_only_cell_pass": 6,
+          "inferred": 0,
+          "inferred_only": 0,
+          "n": 27,
+          "neither": 18,
+          "orders": {
+            "change": 14,
+            "keep": 13
+          },
+          "replies": {
+            "AX": 9,
+            "BX": 9,
+            "XX": 9
+          }
+        },
+        "AB": {
+          "both": 0,
+          "exact": 0,
+          "explicit": 20,
+          "explicit_only": 20,
+          "explicit_only_cell_pass": 17,
+          "inferred": 0,
+          "inferred_only": 0,
+          "n": 27,
+          "neither": 7,
+          "orders": {
+            "change": 13,
+            "keep": 14
+          },
+          "replies": {
+            "AX": 3,
+            "BX": 20,
+            "XX": 4
+          }
+        },
+        "BA": {
+          "both": 0,
+          "exact": 8,
+          "explicit": 13,
+          "explicit_only": 13,
+          "explicit_only_cell_pass": 10,
+          "inferred": 0,
+          "inferred_only": 0,
+          "n": 27,
+          "neither": 14,
+          "orders": {
+            "change": 13,
+            "keep": 14
+          },
+          "replies": {
+            "AX": 13,
+            "BX": 4,
+            "XX": 10
+          }
+        },
+        "BB": {
+          "both": 0,
+          "exact": 1,
+          "explicit": 17,
+          "explicit_only": 17,
+          "explicit_only_cell_pass": 14,
+          "inferred": 0,
+          "inferred_only": 0,
+          "n": 27,
+          "neither": 10,
+          "orders": {
+            "change": 14,
+            "keep": 13
+          },
+          "replies": {
+            "AX": 5,
+            "BX": 17,
+            "XX": 5
+          }
+        }
+      },
+      "n": 27,
+      "patterns": {
+        "direct": {
+          "all_correct": 3,
+          "all_wrong": 0,
+          "first_target": 4,
+          "incomplete_menu": 12,
+          "one_correct_pair": 8,
+          "one_reversed_pair": 0,
+          "only_A": 0,
+          "only_B": 0,
+          "opposite_orientations": 0,
+          "second_target": 0
+        },
+        "evidence": {
+          "all_correct": 0,
+          "all_wrong": 0,
+          "first_target": 0,
+          "incomplete_menu": 27,
+          "one_correct_pair": 0,
+          "one_reversed_pair": 0,
+          "only_A": 0,
+          "only_B": 0,
+          "opposite_orientations": 0,
+          "second_target": 0
+        }
+      },
+      "pooled": {
+        "both": 0,
+        "exact": 17,
+        "explicit": 59,
+        "explicit_only": 59,
+        "inferred": 0,
+        "inferred_only": 0,
+        "n": 108,
+        "neither": 49,
+        "orders": {
+          "change": 54,
+          "keep": 54
+        },
+        "replies": {
+          "AX": 30,
+          "BX": 50,
+          "XX": 28
+        }
+      }
+    },
+    "given_direct": {
+      "by_arm": {
+        "change": {
+          "incomplete_menu": 0,
+          "same_binding": 3,
+          "same_letter": 0
+        },
+        "high": {
+          "incomplete_menu": 3,
+          "same_binding": 0,
+          "same_letter": 0
+        },
+        "keep": {
+          "incomplete_menu": 0,
+          "same_binding": 3,
+          "same_letter": 0
+        },
+        "low": {
+          "incomplete_menu": 3,
+          "same_binding": 0,
+          "same_letter": 0
+        },
+        "mask": {
+          "incomplete_menu": 3,
+          "same_binding": 0,
+          "same_letter": 0
+        }
+      },
+      "cells": {
+        "AA": {
+          "both": 0,
+          "exact": 0,
+          "explicit": 3,
+          "explicit_only": 3,
+          "explicit_only_cell_pass": 0,
+          "inferred": 0,
+          "inferred_only": 0,
+          "n": 3,
+          "neither": 0,
+          "orders": {
+            "keep": 3
+          },
+          "replies": {
+            "AX": 3
+          }
+        },
+        "AB": {
+          "both": 0,
+          "exact": 0,
+          "explicit": 3,
+          "explicit_only": 3,
+          "explicit_only_cell_pass": 0,
+          "inferred": 0,
+          "inferred_only": 0,
+          "n": 3,
+          "neither": 0,
+          "orders": {
+            "change": 3
+          },
+          "replies": {
+            "BX": 3
+          }
+        },
+        "BA": {
+          "both": 0,
+          "exact": 0,
+          "explicit": 3,
+          "explicit_only": 3,
+          "explicit_only_cell_pass": 0,
+          "inferred": 0,
+          "inferred_only": 0,
+          "n": 3,
+          "neither": 0,
+          "orders": {
+            "change": 3
+          },
+          "replies": {
+            "AX": 3
+          }
+        },
+        "BB": {
+          "both": 0,
+          "exact": 0,
+          "explicit": 3,
+          "explicit_only": 3,
+          "explicit_only_cell_pass": 0,
+          "inferred": 0,
+          "inferred_only": 0,
+          "n": 3,
+          "neither": 0,
+          "orders": {
+            "keep": 3
+          },
+          "replies": {
+            "BX": 3
+          }
+        }
+      },
+      "n": 3,
+      "patterns": {
+        "direct": {
+          "all_correct": 3,
+          "all_wrong": 0,
+          "first_target": 0,
+          "incomplete_menu": 0,
+          "one_correct_pair": 0,
+          "one_reversed_pair": 0,
+          "only_A": 0,
+          "only_B": 0,
+          "opposite_orientations": 0,
+          "second_target": 0
+        },
+        "evidence": {
+          "all_correct": 0,
+          "all_wrong": 0,
+          "first_target": 0,
+          "incomplete_menu": 3,
+          "one_correct_pair": 0,
+          "one_reversed_pair": 0,
+          "only_A": 0,
+          "only_B": 0,
+          "opposite_orientations": 0,
+          "second_target": 0
+        }
+      },
+      "pooled": {
+        "both": 0,
+        "exact": 0,
+        "explicit": 12,
+        "explicit_only": 12,
+        "inferred": 0,
+        "inferred_only": 0,
+        "n": 12,
+        "neither": 0,
+        "orders": {
+          "change": 6,
+          "keep": 6
+        },
+        "replies": {
+          "AX": 6,
+          "BX": 6
+        }
+      }
+    }
+  },
+  "release_m": {
+    "all": {
+      "by_arm": {
+        "change": {
+          "incomplete_menu": 60,
+          "same_binding": 0,
+          "same_letter": 0
+        },
+        "high": {
+          "incomplete_menu": 60,
+          "same_binding": 0,
+          "same_letter": 0
+        },
+        "keep": {
+          "incomplete_menu": 60,
+          "same_binding": 0,
+          "same_letter": 0
+        },
+        "low": {
+          "incomplete_menu": 60,
+          "same_binding": 0,
+          "same_letter": 0
+        },
+        "mask": {
+          "incomplete_menu": 60,
+          "same_binding": 0,
+          "same_letter": 0
+        }
+      },
+      "cells": {
+        "AA": {
+          "both": 0,
+          "exact": 49,
+          "explicit": 0,
+          "explicit_only": 0,
+          "explicit_only_cell_pass": 0,
+          "inferred": 0,
+          "inferred_only": 0,
+          "n": 60,
+          "neither": 60,
+          "orders": {
+            "change": 30,
+            "keep": 30
+          },
+          "replies": {
+            "XX": 60
+          }
+        },
+        "AB": {
+          "both": 0,
+          "exact": 40,
+          "explicit": 0,
+          "explicit_only": 0,
+          "explicit_only_cell_pass": 0,
+          "inferred": 0,
+          "inferred_only": 0,
+          "n": 60,
+          "neither": 60,
+          "orders": {
+            "change": 30,
+            "keep": 30
+          },
+          "replies": {
+            "XX": 60
+          }
+        },
+        "BA": {
+          "both": 0,
+          "exact": 42,
+          "explicit": 0,
+          "explicit_only": 0,
+          "explicit_only_cell_pass": 0,
+          "inferred": 0,
+          "inferred_only": 0,
+          "n": 60,
+          "neither": 60,
+          "orders": {
+            "change": 30,
+            "keep": 30
+          },
+          "replies": {
+            "XX": 60
+          }
+        },
+        "BB": {
+          "both": 0,
+          "exact": 34,
+          "explicit": 0,
+          "explicit_only": 0,
+          "explicit_only_cell_pass": 0,
+          "inferred": 0,
+          "inferred_only": 0,
+          "n": 60,
+          "neither": 60,
+          "orders": {
+            "change": 30,
+            "keep": 30
+          },
+          "replies": {
+            "XX": 60
+          }
+        }
+      },
+      "n": 60,
+      "patterns": {
+        "direct": {
+          "all_correct": 0,
+          "all_wrong": 0,
+          "first_target": 0,
+          "incomplete_menu": 60,
+          "one_correct_pair": 0,
+          "one_reversed_pair": 0,
+          "only_A": 0,
+          "only_B": 0,
+          "opposite_orientations": 0,
+          "second_target": 0
+        },
+        "evidence": {
+          "all_correct": 0,
+          "all_wrong": 0,
+          "first_target": 0,
+          "incomplete_menu": 60,
+          "one_correct_pair": 0,
+          "one_reversed_pair": 0,
+          "only_A": 0,
+          "only_B": 0,
+          "opposite_orientations": 0,
+          "second_target": 0
+        }
+      },
+      "pooled": {
+        "both": 0,
+        "exact": 165,
+        "explicit": 0,
+        "explicit_only": 0,
+        "inferred": 0,
+        "inferred_only": 0,
+        "n": 240,
+        "neither": 240,
+        "orders": {
+          "change": 120,
+          "keep": 120
+        },
+        "replies": {
+          "XX": 240
+        }
+      }
+    },
+    "given_direct": null
+  },
+  "release_m_read": {
+    "all": {
+      "by_arm": {
+        "change": {
+          "incomplete_menu": 31,
+          "same_binding": 19,
+          "same_letter": 10
+        },
+        "high": {
+          "incomplete_menu": 30,
+          "same_binding": 19,
+          "same_letter": 11
+        },
+        "keep": {
+          "incomplete_menu": 35,
+          "same_binding": 17,
+          "same_letter": 8
+        },
+        "low": {
+          "incomplete_menu": 31,
+          "same_binding": 20,
+          "same_letter": 9
+        },
+        "mask": {
+          "incomplete_menu": 32,
+          "same_binding": 20,
+          "same_letter": 8
+        }
+      },
+      "cells": {
+        "AA": {
+          "both": 10,
+          "exact": 49,
+          "explicit": 11,
+          "explicit_only": 1,
+          "explicit_only_cell_pass": 11,
+          "inferred": 12,
+          "inferred_only": 2,
+          "n": 60,
+          "neither": 47,
+          "orders": {
+            "change": 30,
+            "keep": 30
+          },
+          "replies": {
+            "AA": 10,
+            "AX": 1,
+            "BA": 1,
+            "BB": 16,
+            "BX": 2,
+            "XA": 1,
+            "XB": 5,
+            "XX": 24
+          }
+        },
+        "AB": {
+          "both": 23,
+          "exact": 40,
+          "explicit": 30,
+          "explicit_only": 7,
+          "explicit_only_cell_pass": 30,
+          "inferred": 23,
+          "inferred_only": 0,
+          "n": 60,
+          "neither": 30,
+          "orders": {
+            "change": 30,
+            "keep": 30
+          },
+          "replies": {
+            "AA": 8,
+            "AX": 5,
+            "BA": 2,
+            "BB": 23,
+            "BX": 5,
+            "XA": 2,
+            "XX": 15
+          }
+        },
+        "BA": {
+          "both": 7,
+          "exact": 42,
+          "explicit": 10,
+          "explicit_only": 3,
+          "explicit_only_cell_pass": 10,
+          "inferred": 8,
+          "inferred_only": 1,
+          "n": 60,
+          "neither": 49,
+          "orders": {
+            "change": 30,
+            "keep": 30
+          },
+          "replies": {
+            "AA": 7,
+            "AB": 2,
+            "AX": 1,
+            "BB": 18,
+            "BX": 2,
+            "XA": 1,
+            "XB": 4,
+            "XX": 25
+          }
+        },
+        "BB": {
+          "both": 23,
+          "exact": 34,
+          "explicit": 39,
+          "explicit_only": 16,
+          "explicit_only_cell_pass": 39,
+          "inferred": 27,
+          "inferred_only": 4,
+          "n": 60,
+          "neither": 17,
+          "orders": {
+            "change": 30,
+            "keep": 30
+          },
+          "replies": {
+            "AA": 4,
+            "AB": 1,
+            "BA": 2,
+            "BB": 23,
+            "BX": 14,
+            "XA": 2,
+            "XB": 3,
+            "XX": 11
+          }
+        }
+      },
+      "n": 60,
+      "patterns": {
+        "direct": {
+          "all_correct": 0,
+          "all_wrong": 0,
+          "first_target": 4,
+          "incomplete_menu": 37,
+          "one_correct_pair": 4,
+          "one_reversed_pair": 0,
+          "only_A": 0,
+          "only_B": 5,
+          "opposite_orientations": 0,
+          "second_target": 10
+        },
+        "evidence": {
+          "all_correct": 1,
+          "all_wrong": 0,
+          "first_target": 11,
+          "incomplete_menu": 33,
+          "one_correct_pair": 0,
+          "one_reversed_pair": 0,
+          "only_A": 0,
+          "only_B": 9,
+          "opposite_orientations": 0,
+          "second_target": 6
+        }
+      },
+      "pooled": {
+        "both": 63,
+        "exact": 165,
+        "explicit": 90,
+        "explicit_only": 27,
+        "inferred": 70,
+        "inferred_only": 7,
+        "n": 240,
+        "neither": 143,
+        "orders": {
+          "change": 120,
+          "keep": 120
+        },
+        "replies": {
+          "AA": 29,
+          "AB": 3,
+          "AX": 7,
+          "BA": 5,
+          "BB": 80,
+          "BX": 23,
+          "XA": 6,
+          "XB": 12,
+          "XX": 75
+        }
+      }
+    },
+    "given_direct": null
+  },
+  "release_t": {
+    "all": {
+      "by_arm": {
+        "change": {
+          "incomplete_menu": 11,
+          "same_binding": 37,
+          "same_letter": 12
+        },
+        "high": {
+          "incomplete_menu": 23,
+          "same_binding": 27,
+          "same_letter": 10
+        },
+        "keep": {
+          "incomplete_menu": 8,
+          "same_binding": 48,
+          "same_letter": 4
+        },
+        "low": {
+          "incomplete_menu": 22,
+          "same_binding": 25,
+          "same_letter": 13
+        },
+        "mask": {
+          "incomplete_menu": 11,
+          "same_binding": 36,
+          "same_letter": 13
+        }
+      },
+      "cells": {
+        "AA": {
+          "both": 31,
+          "exact": 36,
+          "explicit": 50,
+          "explicit_only": 19,
+          "explicit_only_cell_pass": 22,
+          "inferred": 32,
+          "inferred_only": 1,
+          "n": 60,
+          "neither": 9,
+          "orders": {
+            "change": 30,
+            "keep": 30
+          },
+          "replies": {
+            "AA": 31,
+            "AB": 8,
+            "AX": 11,
+            "BB": 4,
+            "XA": 1,
+            "XB": 2,
+            "XX": 3
+          }
+        },
+        "AB": {
+          "both": 14,
+          "exact": 15,
+          "explicit": 52,
+          "explicit_only": 38,
+          "explicit_only_cell_pass": 24,
+          "inferred": 15,
+          "inferred_only": 1,
+          "n": 60,
+          "neither": 7,
+          "orders": {
+            "change": 30,
+            "keep": 30
+          },
+          "replies": {
+            "AA": 1,
+            "BA": 27,
+            "BB": 14,
+            "BX": 11,
+            "XA": 2,
+            "XB": 1,
+            "XX": 4
+          }
+        },
+        "BA": {
+          "both": 13,
+          "exact": 24,
+          "explicit": 33,
+          "explicit_only": 20,
+          "explicit_only_cell_pass": 5,
+          "inferred": 14,
+          "inferred_only": 1,
+          "n": 60,
+          "neither": 26,
+          "orders": {
+            "change": 30,
+            "keep": 30
+          },
+          "replies": {
+            "AA": 13,
+            "AB": 13,
+            "AX": 7,
+            "BB": 12,
+            "BX": 4,
+            "XA": 1,
+            "XB": 2,
+            "XX": 8
+          }
+        },
+        "BB": {
+          "both": 25,
+          "exact": 26,
+          "explicit": 51,
+          "explicit_only": 26,
+          "explicit_only_cell_pass": 23,
+          "inferred": 26,
+          "inferred_only": 1,
+          "n": 60,
+          "neither": 8,
+          "orders": {
+            "change": 30,
+            "keep": 30
+          },
+          "replies": {
+            "AA": 2,
+            "BA": 11,
+            "BB": 25,
+            "BX": 15,
+            "XB": 1,
+            "XX": 6
+          }
+        }
+      },
+      "n": 60,
+      "patterns": {
+        "direct": {
+          "all_correct": 28,
+          "all_wrong": 0,
+          "first_target": 3,
+          "incomplete_menu": 13,
+          "one_correct_pair": 16,
+          "one_reversed_pair": 0,
+          "only_A": 0,
+          "only_B": 0,
+          "opposite_orientations": 0,
+          "second_target": 0
+        },
+        "evidence": {
+          "all_correct": 0,
+          "all_wrong": 0,
+          "first_target": 19,
+          "incomplete_menu": 23,
+          "one_correct_pair": 3,
+          "one_reversed_pair": 1,
+          "only_A": 6,
+          "only_B": 3,
+          "opposite_orientations": 0,
+          "second_target": 5
+        }
+      },
+      "pooled": {
+        "both": 83,
+        "exact": 101,
+        "explicit": 186,
+        "explicit_only": 103,
+        "inferred": 87,
+        "inferred_only": 4,
+        "n": 240,
+        "neither": 50,
+        "orders": {
+          "change": 120,
+          "keep": 120
+        },
+        "replies": {
+          "AA": 47,
+          "AB": 21,
+          "AX": 18,
+          "BA": 38,
+          "BB": 55,
+          "BX": 30,
+          "XA": 4,
+          "XB": 6,
+          "XX": 21
+        }
+      }
+    },
+    "given_direct": {
+      "by_arm": {
+        "change": {
+          "incomplete_menu": 0,
+          "same_binding": 28,
+          "same_letter": 0
+        },
+        "high": {
+          "incomplete_menu": 6,
+          "same_binding": 15,
+          "same_letter": 7
+        },
+        "keep": {
+          "incomplete_menu": 0,
+          "same_binding": 28,
+          "same_letter": 0
+        },
+        "low": {
+          "incomplete_menu": 6,
+          "same_binding": 15,
+          "same_letter": 7
+        },
+        "mask": {
+          "incomplete_menu": 2,
+          "same_binding": 17,
+          "same_letter": 9
+        }
+      },
+      "cells": {
+        "AA": {
+          "both": 18,
+          "exact": 17,
+          "explicit": 28,
+          "explicit_only": 10,
+          "explicit_only_cell_pass": 0,
+          "inferred": 18,
+          "inferred_only": 0,
+          "n": 28,
+          "neither": 0,
+          "orders": {
+            "change": 17,
+            "keep": 11
+          },
+          "replies": {
+            "AA": 18,
+            "AB": 7,
+            "AX": 3
+          }
+        },
+        "AB": {
+          "both": 8,
+          "exact": 7,
+          "explicit": 28,
+          "explicit_only": 20,
+          "explicit_only_cell_pass": 0,
+          "inferred": 8,
+          "inferred_only": 0,
+          "n": 28,
+          "neither": 0,
+          "orders": {
+            "change": 11,
+            "keep": 17
+          },
+          "replies": {
+            "BA": 16,
+            "BB": 8,
+            "BX": 4
+          }
+        },
+        "BA": {
+          "both": 11,
+          "exact": 11,
+          "explicit": 28,
+          "explicit_only": 17,
+          "explicit_only_cell_pass": 0,
+          "inferred": 11,
+          "inferred_only": 0,
+          "n": 28,
+          "neither": 0,
+          "orders": {
+            "change": 11,
+            "keep": 17
+          },
+          "replies": {
+            "AA": 11,
+            "AB": 12,
+            "AX": 5
+          }
+        },
+        "BB": {
+          "both": 12,
+          "exact": 12,
+          "explicit": 28,
+          "explicit_only": 16,
+          "explicit_only_cell_pass": 0,
+          "inferred": 12,
+          "inferred_only": 0,
+          "n": 28,
+          "neither": 0,
+          "orders": {
+            "change": 17,
+            "keep": 11
+          },
+          "replies": {
+            "BA": 10,
+            "BB": 12,
+            "BX": 6
+          }
+        }
+      },
+      "n": 28,
+      "patterns": {
+        "direct": {
+          "all_correct": 28,
+          "all_wrong": 0,
+          "first_target": 0,
+          "incomplete_menu": 0,
+          "one_correct_pair": 0,
+          "one_reversed_pair": 0,
+          "only_A": 0,
+          "only_B": 0,
+          "opposite_orientations": 0,
+          "second_target": 0
+        },
+        "evidence": {
+          "all_correct": 0,
+          "all_wrong": 0,
+          "first_target": 10,
+          "incomplete_menu": 6,
+          "one_correct_pair": 2,
+          "one_reversed_pair": 0,
+          "only_A": 5,
+          "only_B": 1,
+          "opposite_orientations": 0,
+          "second_target": 4
+        }
+      },
+      "pooled": {
+        "both": 49,
+        "exact": 47,
+        "explicit": 112,
+        "explicit_only": 63,
+        "inferred": 49,
+        "inferred_only": 0,
+        "n": 112,
+        "neither": 0,
+        "orders": {
+          "change": 56,
+          "keep": 56
+        },
+        "replies": {
+          "AA": 29,
+          "AB": 19,
+          "AX": 8,
+          "BA": 26,
+          "BB": 20,
+          "BX": 10
+        }
+      }
+    }
+  },
+  "release_t_read": {
+    "all": {
+      "by_arm": {
+        "change": {
+          "incomplete_menu": 7,
+          "same_binding": 40,
+          "same_letter": 13
+        },
+        "high": {
+          "incomplete_menu": 12,
+          "same_binding": 31,
+          "same_letter": 17
+        },
+        "keep": {
+          "incomplete_menu": 4,
+          "same_binding": 52,
+          "same_letter": 4
+        },
+        "low": {
+          "incomplete_menu": 10,
+          "same_binding": 31,
+          "same_letter": 19
+        },
+        "mask": {
+          "incomplete_menu": 6,
+          "same_binding": 39,
+          "same_letter": 15
+        }
+      },
+      "cells": {
+        "AA": {
+          "both": 35,
+          "exact": 36,
+          "explicit": 53,
+          "explicit_only": 18,
+          "explicit_only_cell_pass": 21,
+          "inferred": 36,
+          "inferred_only": 1,
+          "n": 60,
+          "neither": 6,
+          "orders": {
+            "change": 30,
+            "keep": 30
+          },
+          "replies": {
+            "AA": 35,
+            "AB": 12,
+            "AX": 6,
+            "BB": 4,
+            "XA": 1,
+            "XB": 1,
+            "XX": 1
+          }
+        },
+        "AB": {
+          "both": 17,
+          "exact": 15,
+          "explicit": 57,
+          "explicit_only": 40,
+          "explicit_only_cell_pass": 25,
+          "inferred": 18,
+          "inferred_only": 1,
+          "n": 60,
+          "neither": 2,
+          "orders": {
+            "change": 30,
+            "keep": 30
+          },
+          "replies": {
+            "AA": 1,
+            "BA": 36,
+            "BB": 17,
+            "BX": 4,
+            "XA": 1,
+            "XB": 1
+          }
+        },
+        "BA": {
+          "both": 13,
+          "exact": 24,
+          "explicit": 37,
+          "explicit_only": 24,
+          "explicit_only_cell_pass": 5,
+          "inferred": 14,
+          "inferred_only": 1,
+          "n": 60,
+          "neither": 22,
+          "orders": {
+            "change": 30,
+            "keep": 30
+          },
+          "replies": {
+            "AA": 13,
+            "AB": 21,
+            "AX": 3,
+            "BB": 13,
+            "BX": 3,
+            "XA": 1,
+            "XB": 3,
+            "XX": 3
+          }
+        },
+        "BB": {
+          "both": 35,
+          "exact": 26,
+          "explicit": 54,
+          "explicit_only": 19,
+          "explicit_only_cell_pass": 22,
+          "inferred": 36,
+          "inferred_only": 1,
+          "n": 60,
+          "neither": 5,
+          "orders": {
+            "change": 30,
+            "keep": 30
+          },
+          "replies": {
+            "AA": 2,
+            "BA": 11,
+            "BB": 35,
+            "BX": 8,
+            "XB": 1,
+            "XX": 3
+          }
+        }
+      },
+      "n": 60,
+      "patterns": {
+        "direct": {
+          "all_correct": 32,
+          "all_wrong": 0,
+          "first_target": 3,
+          "incomplete_menu": 8,
+          "one_correct_pair": 17,
+          "one_reversed_pair": 0,
+          "only_A": 0,
+          "only_B": 0,
+          "opposite_orientations": 0,
+          "second_target": 0
+        },
+        "evidence": {
+          "all_correct": 0,
+          "all_wrong": 0,
+          "first_target": 22,
+          "incomplete_menu": 13,
+          "one_correct_pair": 3,
+          "one_reversed_pair": 1,
+          "only_A": 6,
+          "only_B": 10,
+          "opposite_orientations": 0,
+          "second_target": 5
+        }
+      },
+      "pooled": {
+        "both": 100,
+        "exact": 101,
+        "explicit": 201,
+        "explicit_only": 101,
+        "inferred": 104,
+        "inferred_only": 4,
+        "n": 240,
+        "neither": 35,
+        "orders": {
+          "change": 120,
+          "keep": 120
+        },
+        "replies": {
+          "AA": 51,
+          "AB": 33,
+          "AX": 9,
+          "BA": 47,
+          "BB": 69,
+          "BX": 15,
+          "XA": 3,
+          "XB": 6,
+          "XX": 7
+        }
+      }
+    },
+    "given_direct": {
+      "by_arm": {
+        "change": {
+          "incomplete_menu": 0,
+          "same_binding": 32,
+          "same_letter": 0
+        },
+        "high": {
+          "incomplete_menu": 4,
+          "same_binding": 17,
+          "same_letter": 11
+        },
+        "keep": {
+          "incomplete_menu": 0,
+          "same_binding": 32,
+          "same_letter": 0
+        },
+        "low": {
+          "incomplete_menu": 2,
+          "same_binding": 19,
+          "same_letter": 11
+        },
+        "mask": {
+          "incomplete_menu": 1,
+          "same_binding": 19,
+          "same_letter": 12
+        }
+      },
+      "cells": {
+        "AA": {
+          "both": 21,
+          "exact": 19,
+          "explicit": 32,
+          "explicit_only": 11,
+          "explicit_only_cell_pass": 0,
+          "inferred": 21,
+          "inferred_only": 0,
+          "n": 32,
+          "neither": 0,
+          "orders": {
+            "change": 20,
+            "keep": 12
+          },
+          "replies": {
+            "AA": 21,
+            "AB": 10,
+            "AX": 1
+          }
+        },
+        "AB": {
+          "both": 10,
+          "exact": 8,
+          "explicit": 32,
+          "explicit_only": 22,
+          "explicit_only_cell_pass": 0,
+          "inferred": 10,
+          "inferred_only": 0,
+          "n": 32,
+          "neither": 0,
+          "orders": {
+            "change": 12,
+            "keep": 20
+          },
+          "replies": {
+            "BA": 22,
+            "BB": 10
+          }
+        },
+        "BA": {
+          "both": 11,
+          "exact": 11,
+          "explicit": 32,
+          "explicit_only": 21,
+          "explicit_only_cell_pass": 0,
+          "inferred": 11,
+          "inferred_only": 0,
+          "n": 32,
+          "neither": 0,
+          "orders": {
+            "change": 12,
+            "keep": 20
+          },
+          "replies": {
+            "AA": 11,
+            "AB": 19,
+            "AX": 2
+          }
+        },
+        "BB": {
+          "both": 18,
+          "exact": 12,
+          "explicit": 32,
+          "explicit_only": 14,
+          "explicit_only_cell_pass": 0,
+          "inferred": 18,
+          "inferred_only": 0,
+          "n": 32,
+          "neither": 0,
+          "orders": {
+            "change": 20,
+            "keep": 12
+          },
+          "replies": {
+            "BA": 10,
+            "BB": 18,
+            "BX": 4
+          }
+        }
+      },
+      "n": 32,
+      "patterns": {
+        "direct": {
+          "all_correct": 32,
+          "all_wrong": 0,
+          "first_target": 0,
+          "incomplete_menu": 0,
+          "one_correct_pair": 0,
+          "one_reversed_pair": 0,
+          "only_A": 0,
+          "only_B": 0,
+          "opposite_orientations": 0,
+          "second_target": 0
+        },
+        "evidence": {
+          "all_correct": 0,
+          "all_wrong": 0,
+          "first_target": 12,
+          "incomplete_menu": 4,
+          "one_correct_pair": 2,
+          "one_reversed_pair": 0,
+          "only_A": 5,
+          "only_B": 5,
+          "opposite_orientations": 0,
+          "second_target": 4
+        }
+      },
+      "pooled": {
+        "both": 60,
+        "exact": 50,
+        "explicit": 128,
+        "explicit_only": 68,
+        "inferred": 60,
+        "inferred_only": 0,
+        "n": 128,
+        "neither": 0,
+        "orders": {
+          "change": 64,
+          "keep": 64
+        },
+        "replies": {
+          "AA": 32,
+          "AB": 29,
+          "AX": 3,
+          "BA": 32,
+          "BB": 28,
+          "BX": 4
+        }
+      }
+    }
+  }
+}

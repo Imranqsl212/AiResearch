@@ -1,0 +1,35 @@
+## Alternative explanations
+
+### Dependence on the selected packages
+
+Excluding previously used packages, changed parameter layouts and repeated namespaces leaves {{restricted}} installations. Qwen3 with letters passed all four orders at {{restricted_pass}} and all four inferences at none. It repeated {{restricted_equal}} of {{restricted_pairs}} paired replies. The contrast persists without `None` in the menu ([[tab:subsets]]).
+
+The advantage of letters varies across menus. Where `None` was an option, Qwen3 passed {{null_let}} of {{null_n}} explicit controls with letters and {{null_lit}} with literals. Of {{wrong_valid}} usable but incorrect literals across the panel, {{null_wrong}} answered requests for `None`. On the other {{plain_n}} sites, letters trailed literals by one full success ({{plain_let}} versus {{plain_lit}}). Deleting one namespace can reverse this small difference. On individual orders letters still led {{plain_hits}} to {{plain_values}} out of {{plain_total}}. Errors clustered more tightly for literals, with all four orders missed at {{plain_complete_loss}} sites. This retrospective split cannot isolate a type effect ([[sup:types]]–[[sup:type-targets]]).
+
+@table subsets
+
+Five distributions share the Pallets namespace. Two other namespaces occur twice. Giving each namespace equal weight yields {{group_mean}}% explicit success for Qwen3 with letters. Removing one entire namespace at a time yields {{group_low}}% to {{group_high}}%. The visible-minus-masked difference ranges from {{gap_low}} to {{gap_high}} points under the same deletions. A shared namespace need not imply shared maintainers. Equal weights for the {{string_n}} distinct deck pairs give {{string_score}}% explicit success and zero inference successes ([[sup:deck-weights]]).
+
+### Preserving the base and following the display
+
+Keeping the base fulfills half the orders but fails every pair. Of {{direct_n}} Qwen3 letter inferences, {{h_preserves}} matched the installation and {{h_follows}} the display.
+
+When the display matched the base, Qwen3 kept it on {{high_match}} of {{n}} high prompts and {{low_match}} of {{n}} low prompts. Otherwise it kept the base on {{high_differ}} and {{low_differ}}, respectively. The optimal rule reverses this ordering on low prompts ([[sup:allocation]]).
+
+@figure tradeoff
+
+Showing the deck reduced expected agreement on keep requests by {{preserve_loss}} points and increased it on switch requests by {{change_gain}} points ([[fig:tradeoff]]). The design weights these classes equally. Neither sign is stable under package resampling.
+
+Under the reweighting in [[eq:value]], expected agreement on the saved replies is linear in the keep prior. For Qwen3 letters the visible-minus-masked gap crosses zero at $\pi={{crossing}}$. It is {{prior_rare}} points at a keep prior of 0.2 and {{prior_often}} points at 0.8. The optimal actions with equal error costs remain opposite for every prior strictly between 0.1 and 0.9. This calculation holds the replies fixed ([[sup:priors]]–[[sup:values]]).
+
+### Incomplete and negative evidence
+
+Qwen2.5-Coder completed {{partial_n}} installations before interruption. On all {{n}} the strict success bounds are {{partial_direct}} to {{partial_upper}} for orders and zero to {{partial_missing}} for inferences. Even adding all {{partial_remaining}} missing switches to its {{partial_switch}} correct ones gives {{partial_cap}} of {{pairs}}, short of the required {{gate_n}}.
+
+Without Qwen3, no complete series clears the direct control. Ministral shows that a valid letter can carry no ticket information. A selective inference failure is then untestable. Granite supplied no release replies.
+
+### When the probabilities are supplied
+
+We revisited two earlier studies of prompts that showed an installed function or adapter ([[sup:earlier-cues]]–[[sup:earlier-contrast]]). For each installation we crossed two diagnostic outputs with two logs. The requested and executed modes matched once or nine times in ten trials. Labels stayed fixed. With logs alone, neither Qwen3 nor Granite made all four optimal choices on any of {{cue_py_n}} Python or {{cue_js_n}} JavaScript installations. Adding just the count in Python left this unchanged.
+
+With the count and both request probabilities by label, Qwen3 succeeded on {{cue_py_q}} Python and {{cue_js_q}} JavaScript installations. Granite succeeded on {{cue_py_g}} and {{cue_js_g}}. A rule can then choose the label with the larger probability. Both studies used different tasks and response formats from the release experiment. Neither model met both control margins in either study.

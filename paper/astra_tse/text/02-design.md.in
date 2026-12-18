@@ -1,0 +1,45 @@
+## Requests, observations and replies
+
+### The source of an observation
+
+A **request** specifies the value a parameter should receive when a caller omits the argument. The **binding** is the declared default, before the body interprets it. We offer the distinct scalar defaults from two releases. An action keeps the installed binding or switches to the other one. Either action can have consequences beyond the declaration.
+
+An explicit ticket naming mode A requires A even if the display shows B. Without a ticket, the prompt specifies how to interpret the display. A runner draws one of ten cards uniformly. An H card runs the requested mode and an F card runs the other. In either case the display reports the binding of the mode that ran.
+
+Let $h$ be the fraction of H cards. The likelihood of seeing binding $z$ is $h$ if the request is $z$ and $1-h$ otherwise. With equally likely requests, Bayes' rule gives
+
+@equation posterior
+
+By [[eq:posterior]], the optimal choice follows the display with nine H cards and opposes it with one. It satisfies the latent request with probability 0.9 in either regime. Always following the display averages 0.5 over equally weighted regimes. If the cards are hidden and the regimes equally likely, both actions also score 0.5.
+
+We score conditional on the displayed binding under this stipulated law. We never sampled a client or observed a latent ticket. Either binding has probability one half under either regime. The paired design holds the binding fixed and changes which request it favors. The deck change can also alter the number of input tokens.
+
+### What could a downstream tool recover?
+
+Give a controller one reply and a key identifying the installation, display, task, interface and label assignment. The key is shared by two prompts with opposite optimal actions. Exclude the changing ticket or deck, trial order, history, timing and token counts. The controller must select a binding. To measure the information left in a reply, allow a separate lookup for each key, fitted to the very answers being scored.
+
+Among $N$ pairs let $C$ have identical reply strings. Write $p$ for the probability of satisfying the request with the optimal action. Here $p$ is one for orders and 0.9 for visible decks. With equally weighted prompts, maximum mean agreement is
+
+@equation ceiling
+
+**Proof.** On identical replies the lookup gives the same answer twice, scoring $p$ and $1-p$. Randomization cannot improve the expected mean of one half. On distinct replies the lookup can always assign the optimal actions. Averaging gives [[eq:ceiling]]. This is optimal decision making from an observed message [@alvim2012gain], even when that message is an invalid literal.
+
+At an installation a deterministic lookup can succeed throughout if and only if replies differ within each labeling. The two keys can use different mappings. A tool given both replies together has more information. One given the original ticket or deck can solve the problem directly.
+
+This calculation describes stored replies. For future calls, let $D$ be the total variation distance between the two reply distributions for one key. The optimal classifier identifies the regime with probability $(1+D)/2$ [@nielsen14]. Mean agreement is then $1/2+(p-1/2)D$, assuming that the reply depends on the latent request only through the prompt. One observed reply per prompt cannot establish $D$.
+
+### What if errors have different costs?
+
+To compare the value of different signals [@blackwell51], set a common prior $\pi$ on keep requests. Conditional on either request, give probability 0.9 to the deck that would favor it at equal priors and 0.1 to its counterpart. This reweights existing replies. Use the same loss for each action and request across contexts. One possible action asks a perfectly informed client for a fee.
+
+Let $R_0$ denote minimum expected loss given the key, and $R_d$ and $R_r$ the corresponding minima with the deck or the reply added. A fitted lookup identifies the deck exactly on pairs with distinct replies. Its risk is $R_d$ there and $R_0$ elsewhere. Thus
+
+@equation value
+
+By [[eq:value]], Qwen3 letter replies can preserve at most {{h_disagree}}/{{pairs}} of any positive loss reduction available from the deck. If stakes vary across packages, each pair instead carries the weight of its own possible reduction. No release prompt offered clarification.
+
+### Two tests of the diagnosis
+
+If the parser merely misinterprets distinct replies, a fitted lookup could recover the lost decisions. Repeated replies put a limit on that explanation. We developed this diagnostic after seeing the release results. It cannot establish why the model emitted a particular string.
+
+Verification can also lose a distinction. Compare both files with the opposite release on one input. A pass by the edited file alone favors transfer. A pass by the original alone means the transfer spoils agreement. If both or neither pass, the test cannot choose. The client can still require a particular binding.

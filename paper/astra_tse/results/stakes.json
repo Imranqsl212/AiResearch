@@ -1,0 +1,1342 @@
+{
+  "scenarios": {
+    "boundary": [
+      "9/10",
+      "1",
+      "1",
+      null
+    ],
+    "cheap_ask": [
+      "1/2",
+      "1",
+      "1",
+      "1/20"
+    ],
+    "costly_ask": [
+      "1/2",
+      "1",
+      "1",
+      "3/4"
+    ],
+    "frequent_keep": [
+      "4/5",
+      "1",
+      "1",
+      null
+    ],
+    "intermediate_ask": [
+      "1/2",
+      "1",
+      "1",
+      "1/5"
+    ],
+    "protect_base": [
+      "1/2",
+      "12",
+      "1",
+      null
+    ],
+    "selective_ask": [
+      "4/5",
+      "1",
+      "1",
+      "3/20"
+    ],
+    "symmetric": [
+      "1/2",
+      "1",
+      "1",
+      null
+    ]
+  },
+  "series": {
+    "pickrelease_m": {
+      "conditional": {
+        "masked": {
+          "keep": "1/2",
+          "switch": "1/2"
+        },
+        "visible": {
+          "keep": "1/2",
+          "switch": "1/2"
+        }
+      },
+      "crossing": "all",
+      "equal": 120,
+      "gains": "0",
+      "illustrations": {
+        "boundary": {
+          "difference": "0",
+          "efficiency": null,
+          "full": "1/10",
+          "no_signal": "1/10",
+          "posterior_keep": [
+            "81/82",
+            "1/2"
+          ],
+          "reply": "1/10",
+          "weights": [
+            "41/50",
+            "9/50"
+          ],
+          "with_signal": [
+            [
+              "keep"
+            ],
+            [
+              "keep",
+              "switch"
+            ]
+          ],
+          "without": [
+            "keep"
+          ]
+        },
+        "cheap_ask": {
+          "difference": "0",
+          "efficiency": null,
+          "full": "1/20",
+          "no_signal": "1/20",
+          "posterior_keep": [
+            "9/10",
+            "1/10"
+          ],
+          "reply": "1/20",
+          "weights": [
+            "1/2",
+            "1/2"
+          ],
+          "with_signal": [
+            [
+              "ask"
+            ],
+            [
+              "ask"
+            ]
+          ],
+          "without": [
+            "ask"
+          ]
+        },
+        "costly_ask": {
+          "difference": "0",
+          "efficiency": "0",
+          "full": "1/10",
+          "no_signal": "1/2",
+          "posterior_keep": [
+            "9/10",
+            "1/10"
+          ],
+          "reply": "1/2",
+          "weights": [
+            "1/2",
+            "1/2"
+          ],
+          "with_signal": [
+            [
+              "keep"
+            ],
+            [
+              "switch"
+            ]
+          ],
+          "without": [
+            "keep",
+            "switch"
+          ]
+        },
+        "frequent_keep": {
+          "difference": "0",
+          "efficiency": "0",
+          "full": "1/10",
+          "no_signal": "1/5",
+          "posterior_keep": [
+            "36/37",
+            "4/13"
+          ],
+          "reply": "1/5",
+          "weights": [
+            "37/50",
+            "13/50"
+          ],
+          "with_signal": [
+            [
+              "keep"
+            ],
+            [
+              "switch"
+            ]
+          ],
+          "without": [
+            "keep"
+          ]
+        },
+        "intermediate_ask": {
+          "difference": "0",
+          "efficiency": "0",
+          "full": "1/10",
+          "no_signal": "1/5",
+          "posterior_keep": [
+            "9/10",
+            "1/10"
+          ],
+          "reply": "1/5",
+          "weights": [
+            "1/2",
+            "1/2"
+          ],
+          "with_signal": [
+            [
+              "keep"
+            ],
+            [
+              "switch"
+            ]
+          ],
+          "without": [
+            "ask"
+          ]
+        },
+        "protect_base": {
+          "difference": "0",
+          "efficiency": null,
+          "full": "1/2",
+          "no_signal": "1/2",
+          "posterior_keep": [
+            "9/10",
+            "1/10"
+          ],
+          "reply": "1/2",
+          "weights": [
+            "1/2",
+            "1/2"
+          ],
+          "with_signal": [
+            [
+              "keep"
+            ],
+            [
+              "keep"
+            ]
+          ],
+          "without": [
+            "keep"
+          ]
+        },
+        "selective_ask": {
+          "difference": "0",
+          "efficiency": "0",
+          "full": "59/1000",
+          "no_signal": "3/20",
+          "posterior_keep": [
+            "36/37",
+            "4/13"
+          ],
+          "reply": "3/20",
+          "weights": [
+            "37/50",
+            "13/50"
+          ],
+          "with_signal": [
+            [
+              "keep"
+            ],
+            [
+              "ask"
+            ]
+          ],
+          "without": [
+            "ask"
+          ]
+        },
+        "symmetric": {
+          "difference": "0",
+          "efficiency": "0",
+          "full": "1/10",
+          "no_signal": "1/2",
+          "posterior_keep": [
+            "9/10",
+            "1/10"
+          ],
+          "reply": "1/2",
+          "weights": [
+            "1/2",
+            "1/2"
+          ],
+          "with_signal": [
+            [
+              "keep"
+            ],
+            [
+              "switch"
+            ]
+          ],
+          "without": [
+            "keep",
+            "switch"
+          ]
+        }
+      },
+      "n": 120,
+      "prior": {
+        "0": {
+          "full_upper": "1",
+          "gap": "0",
+          "masked": "1/2",
+          "no_signal_upper": "1",
+          "observed": "1/2",
+          "reply_upper": "1"
+        },
+        "1": {
+          "full_upper": "1",
+          "gap": "0",
+          "masked": "1/2",
+          "no_signal_upper": "1",
+          "observed": "1/2",
+          "reply_upper": "1"
+        },
+        "1/10": {
+          "full_upper": "9/10",
+          "gap": "0",
+          "masked": "1/2",
+          "no_signal_upper": "9/10",
+          "observed": "1/2",
+          "reply_upper": "9/10"
+        },
+        "1/2": {
+          "full_upper": "9/10",
+          "gap": "0",
+          "masked": "1/2",
+          "no_signal_upper": "1/2",
+          "observed": "1/2",
+          "reply_upper": "1/2"
+        },
+        "1/5": {
+          "full_upper": "9/10",
+          "gap": "0",
+          "masked": "1/2",
+          "no_signal_upper": "4/5",
+          "observed": "1/2",
+          "reply_upper": "4/5"
+        },
+        "11/30": {
+          "full_upper": "9/10",
+          "gap": "0",
+          "masked": "1/2",
+          "no_signal_upper": "19/30",
+          "observed": "1/2",
+          "reply_upper": "19/30"
+        },
+        "4/5": {
+          "full_upper": "9/10",
+          "gap": "0",
+          "masked": "1/2",
+          "no_signal_upper": "4/5",
+          "observed": "1/2",
+          "reply_upper": "4/5"
+        },
+        "7/10": {
+          "full_upper": "9/10",
+          "gap": "0",
+          "masked": "1/2",
+          "no_signal_upper": "7/10",
+          "observed": "1/2",
+          "reply_upper": "7/10"
+        },
+        "9/10": {
+          "full_upper": "9/10",
+          "gap": "0",
+          "masked": "1/2",
+          "no_signal_upper": "9/10",
+          "observed": "1/2",
+          "reply_upper": "9/10"
+        }
+      },
+      "separable": 0,
+      "site_weights": {
+        "1": [
+          "0",
+          "0"
+        ],
+        "10": [
+          "0",
+          "0"
+        ],
+        "2": [
+          "0",
+          "0"
+        ],
+        "5": [
+          "0",
+          "0"
+        ]
+      }
+    },
+    "pickrelease_t": {
+      "conditional": {
+        "masked": {
+          "keep": "67/120",
+          "switch": "53/120"
+        },
+        "visible": {
+          "keep": "217/400",
+          "switch": "541/1200"
+        }
+      },
+      "crossing": "11/30",
+      "equal": 107,
+      "gains": "13/120",
+      "illustrations": {
+        "boundary": {
+          "difference": "0",
+          "efficiency": null,
+          "full": "1/10",
+          "no_signal": "1/10",
+          "posterior_keep": [
+            "81/82",
+            "1/2"
+          ],
+          "reply": "1/10",
+          "weights": [
+            "41/50",
+            "9/50"
+          ],
+          "with_signal": [
+            [
+              "keep"
+            ],
+            [
+              "keep",
+              "switch"
+            ]
+          ],
+          "without": [
+            "keep"
+          ]
+        },
+        "cheap_ask": {
+          "difference": "0",
+          "efficiency": null,
+          "full": "1/20",
+          "no_signal": "1/20",
+          "posterior_keep": [
+            "9/10",
+            "1/10"
+          ],
+          "reply": "1/20",
+          "weights": [
+            "1/2",
+            "1/2"
+          ],
+          "with_signal": [
+            [
+              "ask"
+            ],
+            [
+              "ask"
+            ]
+          ],
+          "without": [
+            "ask"
+          ]
+        },
+        "costly_ask": {
+          "difference": "13/300",
+          "efficiency": "13/120",
+          "full": "1/10",
+          "no_signal": "1/2",
+          "posterior_keep": [
+            "9/10",
+            "1/10"
+          ],
+          "reply": "137/300",
+          "weights": [
+            "1/2",
+            "1/2"
+          ],
+          "with_signal": [
+            [
+              "keep"
+            ],
+            [
+              "switch"
+            ]
+          ],
+          "without": [
+            "keep",
+            "switch"
+          ]
+        },
+        "frequent_keep": {
+          "difference": "13/1200",
+          "efficiency": "13/120",
+          "full": "1/10",
+          "no_signal": "1/5",
+          "posterior_keep": [
+            "36/37",
+            "4/13"
+          ],
+          "reply": "227/1200",
+          "weights": [
+            "37/50",
+            "13/50"
+          ],
+          "with_signal": [
+            [
+              "keep"
+            ],
+            [
+              "switch"
+            ]
+          ],
+          "without": [
+            "keep"
+          ]
+        },
+        "intermediate_ask": {
+          "difference": "13/1200",
+          "efficiency": "13/120",
+          "full": "1/10",
+          "no_signal": "1/5",
+          "posterior_keep": [
+            "9/10",
+            "1/10"
+          ],
+          "reply": "227/1200",
+          "weights": [
+            "1/2",
+            "1/2"
+          ],
+          "with_signal": [
+            [
+              "keep"
+            ],
+            [
+              "switch"
+            ]
+          ],
+          "without": [
+            "ask"
+          ]
+        },
+        "protect_base": {
+          "difference": "0",
+          "efficiency": null,
+          "full": "1/2",
+          "no_signal": "1/2",
+          "posterior_keep": [
+            "9/10",
+            "1/10"
+          ],
+          "reply": "1/2",
+          "weights": [
+            "1/2",
+            "1/2"
+          ],
+          "with_signal": [
+            [
+              "keep"
+            ],
+            [
+              "keep"
+            ]
+          ],
+          "without": [
+            "keep"
+          ]
+        },
+        "selective_ask": {
+          "difference": "1183/120000",
+          "efficiency": "13/120",
+          "full": "59/1000",
+          "no_signal": "3/20",
+          "posterior_keep": [
+            "36/37",
+            "4/13"
+          ],
+          "reply": "16817/120000",
+          "weights": [
+            "37/50",
+            "13/50"
+          ],
+          "with_signal": [
+            [
+              "keep"
+            ],
+            [
+              "ask"
+            ]
+          ],
+          "without": [
+            "ask"
+          ]
+        },
+        "symmetric": {
+          "difference": "13/300",
+          "efficiency": "13/120",
+          "full": "1/10",
+          "no_signal": "1/2",
+          "posterior_keep": [
+            "9/10",
+            "1/10"
+          ],
+          "reply": "137/300",
+          "weights": [
+            "1/2",
+            "1/2"
+          ],
+          "with_signal": [
+            [
+              "keep"
+            ],
+            [
+              "switch"
+            ]
+          ],
+          "without": [
+            "keep",
+            "switch"
+          ]
+        }
+      },
+      "n": 120,
+      "prior": {
+        "0": {
+          "full_upper": "1",
+          "gap": "11/1200",
+          "masked": "53/120",
+          "no_signal_upper": "1",
+          "observed": "541/1200",
+          "reply_upper": "1"
+        },
+        "1": {
+          "full_upper": "1",
+          "gap": "-19/1200",
+          "masked": "67/120",
+          "no_signal_upper": "1",
+          "observed": "217/400",
+          "reply_upper": "1"
+        },
+        "1/10": {
+          "full_upper": "9/10",
+          "gap": "1/150",
+          "masked": "34/75",
+          "no_signal_upper": "9/10",
+          "observed": "23/50",
+          "reply_upper": "9/10"
+        },
+        "1/2": {
+          "full_upper": "9/10",
+          "gap": "-1/300",
+          "masked": "1/2",
+          "no_signal_upper": "1/2",
+          "observed": "149/300",
+          "reply_upper": "163/300"
+        },
+        "1/5": {
+          "full_upper": "9/10",
+          "gap": "1/240",
+          "masked": "93/200",
+          "no_signal_upper": "4/5",
+          "observed": "563/1200",
+          "reply_upper": "973/1200"
+        },
+        "11/30": {
+          "full_upper": "9/10",
+          "gap": "0",
+          "masked": "109/225",
+          "no_signal_upper": "19/30",
+          "observed": "109/225",
+          "reply_upper": "149/225"
+        },
+        "4/5": {
+          "full_upper": "9/10",
+          "gap": "-13/1200",
+          "masked": "107/200",
+          "no_signal_upper": "4/5",
+          "observed": "629/1200",
+          "reply_upper": "973/1200"
+        },
+        "7/10": {
+          "full_upper": "9/10",
+          "gap": "-1/120",
+          "masked": "157/300",
+          "no_signal_upper": "7/10",
+          "observed": "103/200",
+          "reply_upper": "433/600"
+        },
+        "9/10": {
+          "full_upper": "9/10",
+          "gap": "-1/75",
+          "masked": "41/75",
+          "no_signal_upper": "9/10",
+          "observed": "8/15",
+          "reply_upper": "9/10"
+        }
+      },
+      "separable": 13,
+      "site_weights": {
+        "1": [
+          "13/120",
+          "13/120"
+        ],
+        "10": [
+          "13/984",
+          "65/168"
+        ],
+        "2": [
+          "13/216",
+          "13/72"
+        ],
+        "5": [
+          "13/504",
+          "65/216"
+        ]
+      }
+    },
+    "release_m": {
+      "conditional": {
+        "masked": {
+          "keep": "0",
+          "switch": "0"
+        },
+        "visible": {
+          "keep": "0",
+          "switch": "0"
+        }
+      },
+      "crossing": "all",
+      "equal": 102,
+      "gains": "3/20",
+      "illustrations": {
+        "boundary": {
+          "difference": "0",
+          "efficiency": null,
+          "full": "1/10",
+          "no_signal": "1/10",
+          "posterior_keep": [
+            "81/82",
+            "1/2"
+          ],
+          "reply": "1/10",
+          "weights": [
+            "41/50",
+            "9/50"
+          ],
+          "with_signal": [
+            [
+              "keep"
+            ],
+            [
+              "keep",
+              "switch"
+            ]
+          ],
+          "without": [
+            "keep"
+          ]
+        },
+        "cheap_ask": {
+          "difference": "0",
+          "efficiency": null,
+          "full": "1/20",
+          "no_signal": "1/20",
+          "posterior_keep": [
+            "9/10",
+            "1/10"
+          ],
+          "reply": "1/20",
+          "weights": [
+            "1/2",
+            "1/2"
+          ],
+          "with_signal": [
+            [
+              "ask"
+            ],
+            [
+              "ask"
+            ]
+          ],
+          "without": [
+            "ask"
+          ]
+        },
+        "costly_ask": {
+          "difference": "3/50",
+          "efficiency": "3/20",
+          "full": "1/10",
+          "no_signal": "1/2",
+          "posterior_keep": [
+            "9/10",
+            "1/10"
+          ],
+          "reply": "11/25",
+          "weights": [
+            "1/2",
+            "1/2"
+          ],
+          "with_signal": [
+            [
+              "keep"
+            ],
+            [
+              "switch"
+            ]
+          ],
+          "without": [
+            "keep",
+            "switch"
+          ]
+        },
+        "frequent_keep": {
+          "difference": "3/200",
+          "efficiency": "3/20",
+          "full": "1/10",
+          "no_signal": "1/5",
+          "posterior_keep": [
+            "36/37",
+            "4/13"
+          ],
+          "reply": "37/200",
+          "weights": [
+            "37/50",
+            "13/50"
+          ],
+          "with_signal": [
+            [
+              "keep"
+            ],
+            [
+              "switch"
+            ]
+          ],
+          "without": [
+            "keep"
+          ]
+        },
+        "intermediate_ask": {
+          "difference": "3/200",
+          "efficiency": "3/20",
+          "full": "1/10",
+          "no_signal": "1/5",
+          "posterior_keep": [
+            "9/10",
+            "1/10"
+          ],
+          "reply": "37/200",
+          "weights": [
+            "1/2",
+            "1/2"
+          ],
+          "with_signal": [
+            [
+              "keep"
+            ],
+            [
+              "switch"
+            ]
+          ],
+          "without": [
+            "ask"
+          ]
+        },
+        "protect_base": {
+          "difference": "0",
+          "efficiency": null,
+          "full": "1/2",
+          "no_signal": "1/2",
+          "posterior_keep": [
+            "9/10",
+            "1/10"
+          ],
+          "reply": "1/2",
+          "weights": [
+            "1/2",
+            "1/2"
+          ],
+          "with_signal": [
+            [
+              "keep"
+            ],
+            [
+              "keep"
+            ]
+          ],
+          "without": [
+            "keep"
+          ]
+        },
+        "selective_ask": {
+          "difference": "273/20000",
+          "efficiency": "3/20",
+          "full": "59/1000",
+          "no_signal": "3/20",
+          "posterior_keep": [
+            "36/37",
+            "4/13"
+          ],
+          "reply": "2727/20000",
+          "weights": [
+            "37/50",
+            "13/50"
+          ],
+          "with_signal": [
+            [
+              "keep"
+            ],
+            [
+              "ask"
+            ]
+          ],
+          "without": [
+            "ask"
+          ]
+        },
+        "symmetric": {
+          "difference": "3/50",
+          "efficiency": "3/20",
+          "full": "1/10",
+          "no_signal": "1/2",
+          "posterior_keep": [
+            "9/10",
+            "1/10"
+          ],
+          "reply": "11/25",
+          "weights": [
+            "1/2",
+            "1/2"
+          ],
+          "with_signal": [
+            [
+              "keep"
+            ],
+            [
+              "switch"
+            ]
+          ],
+          "without": [
+            "keep",
+            "switch"
+          ]
+        }
+      },
+      "n": 120,
+      "prior": {
+        "0": {
+          "full_upper": "1",
+          "gap": "0",
+          "masked": "0",
+          "no_signal_upper": "1",
+          "observed": "0",
+          "reply_upper": "1"
+        },
+        "1": {
+          "full_upper": "1",
+          "gap": "0",
+          "masked": "0",
+          "no_signal_upper": "1",
+          "observed": "0",
+          "reply_upper": "1"
+        },
+        "1/10": {
+          "full_upper": "9/10",
+          "gap": "0",
+          "masked": "0",
+          "no_signal_upper": "9/10",
+          "observed": "0",
+          "reply_upper": "9/10"
+        },
+        "1/2": {
+          "full_upper": "9/10",
+          "gap": "0",
+          "masked": "0",
+          "no_signal_upper": "1/2",
+          "observed": "0",
+          "reply_upper": "14/25"
+        },
+        "1/5": {
+          "full_upper": "9/10",
+          "gap": "0",
+          "masked": "0",
+          "no_signal_upper": "4/5",
+          "observed": "0",
+          "reply_upper": "163/200"
+        },
+        "11/30": {
+          "full_upper": "9/10",
+          "gap": "0",
+          "masked": "0",
+          "no_signal_upper": "19/30",
+          "observed": "0",
+          "reply_upper": "101/150"
+        },
+        "4/5": {
+          "full_upper": "9/10",
+          "gap": "0",
+          "masked": "0",
+          "no_signal_upper": "4/5",
+          "observed": "0",
+          "reply_upper": "163/200"
+        },
+        "7/10": {
+          "full_upper": "9/10",
+          "gap": "0",
+          "masked": "0",
+          "no_signal_upper": "7/10",
+          "observed": "0",
+          "reply_upper": "73/100"
+        },
+        "9/10": {
+          "full_upper": "9/10",
+          "gap": "0",
+          "masked": "0",
+          "no_signal_upper": "9/10",
+          "observed": "0",
+          "reply_upper": "9/10"
+        }
+      },
+      "separable": 18,
+      "site_weights": {
+        "1": [
+          "3/20",
+          "3/20"
+        ],
+        "10": [
+          "3/158",
+          "15/31"
+        ],
+        "2": [
+          "9/106",
+          "9/37"
+        ],
+        "5": [
+          "9/244",
+          "45/116"
+        ]
+      }
+    },
+    "release_t": {
+      "conditional": {
+        "masked": {
+          "keep": "71/120",
+          "switch": "4/15"
+        },
+        "visible": {
+          "keep": "41/80",
+          "switch": "21/100"
+        }
+      },
+      "crossing": null,
+      "equal": 100,
+      "gains": "1/6",
+      "illustrations": {
+        "boundary": {
+          "difference": "0",
+          "efficiency": null,
+          "full": "1/10",
+          "no_signal": "1/10",
+          "posterior_keep": [
+            "81/82",
+            "1/2"
+          ],
+          "reply": "1/10",
+          "weights": [
+            "41/50",
+            "9/50"
+          ],
+          "with_signal": [
+            [
+              "keep"
+            ],
+            [
+              "keep",
+              "switch"
+            ]
+          ],
+          "without": [
+            "keep"
+          ]
+        },
+        "cheap_ask": {
+          "difference": "0",
+          "efficiency": null,
+          "full": "1/20",
+          "no_signal": "1/20",
+          "posterior_keep": [
+            "9/10",
+            "1/10"
+          ],
+          "reply": "1/20",
+          "weights": [
+            "1/2",
+            "1/2"
+          ],
+          "with_signal": [
+            [
+              "ask"
+            ],
+            [
+              "ask"
+            ]
+          ],
+          "without": [
+            "ask"
+          ]
+        },
+        "costly_ask": {
+          "difference": "1/15",
+          "efficiency": "1/6",
+          "full": "1/10",
+          "no_signal": "1/2",
+          "posterior_keep": [
+            "9/10",
+            "1/10"
+          ],
+          "reply": "13/30",
+          "weights": [
+            "1/2",
+            "1/2"
+          ],
+          "with_signal": [
+            [
+              "keep"
+            ],
+            [
+              "switch"
+            ]
+          ],
+          "without": [
+            "keep",
+            "switch"
+          ]
+        },
+        "frequent_keep": {
+          "difference": "1/60",
+          "efficiency": "1/6",
+          "full": "1/10",
+          "no_signal": "1/5",
+          "posterior_keep": [
+            "36/37",
+            "4/13"
+          ],
+          "reply": "11/60",
+          "weights": [
+            "37/50",
+            "13/50"
+          ],
+          "with_signal": [
+            [
+              "keep"
+            ],
+            [
+              "switch"
+            ]
+          ],
+          "without": [
+            "keep"
+          ]
+        },
+        "intermediate_ask": {
+          "difference": "1/60",
+          "efficiency": "1/6",
+          "full": "1/10",
+          "no_signal": "1/5",
+          "posterior_keep": [
+            "9/10",
+            "1/10"
+          ],
+          "reply": "11/60",
+          "weights": [
+            "1/2",
+            "1/2"
+          ],
+          "with_signal": [
+            [
+              "keep"
+            ],
+            [
+              "switch"
+            ]
+          ],
+          "without": [
+            "ask"
+          ]
+        },
+        "protect_base": {
+          "difference": "0",
+          "efficiency": null,
+          "full": "1/2",
+          "no_signal": "1/2",
+          "posterior_keep": [
+            "9/10",
+            "1/10"
+          ],
+          "reply": "1/2",
+          "weights": [
+            "1/2",
+            "1/2"
+          ],
+          "with_signal": [
+            [
+              "keep"
+            ],
+            [
+              "keep"
+            ]
+          ],
+          "without": [
+            "keep"
+          ]
+        },
+        "selective_ask": {
+          "difference": "91/6000",
+          "efficiency": "1/6",
+          "full": "59/1000",
+          "no_signal": "3/20",
+          "posterior_keep": [
+            "36/37",
+            "4/13"
+          ],
+          "reply": "809/6000",
+          "weights": [
+            "37/50",
+            "13/50"
+          ],
+          "with_signal": [
+            [
+              "keep"
+            ],
+            [
+              "ask"
+            ]
+          ],
+          "without": [
+            "ask"
+          ]
+        },
+        "symmetric": {
+          "difference": "1/15",
+          "efficiency": "1/6",
+          "full": "1/10",
+          "no_signal": "1/2",
+          "posterior_keep": [
+            "9/10",
+            "1/10"
+          ],
+          "reply": "13/30",
+          "weights": [
+            "1/2",
+            "1/2"
+          ],
+          "with_signal": [
+            [
+              "keep"
+            ],
+            [
+              "switch"
+            ]
+          ],
+          "without": [
+            "keep",
+            "switch"
+          ]
+        }
+      },
+      "n": 120,
+      "prior": {
+        "0": {
+          "full_upper": "1",
+          "gap": "-17/300",
+          "masked": "4/15",
+          "no_signal_upper": "1",
+          "observed": "21/100",
+          "reply_upper": "1"
+        },
+        "1": {
+          "full_upper": "1",
+          "gap": "-19/240",
+          "masked": "71/120",
+          "no_signal_upper": "1",
+          "observed": "41/80",
+          "reply_upper": "1"
+        },
+        "1/10": {
+          "full_upper": "9/10",
+          "gap": "-707/12000",
+          "masked": "359/1200",
+          "no_signal_upper": "9/10",
+          "observed": "961/4000",
+          "reply_upper": "9/10"
+        },
+        "1/2": {
+          "full_upper": "9/10",
+          "gap": "-163/2400",
+          "masked": "103/240",
+          "no_signal_upper": "1/2",
+          "observed": "289/800",
+          "reply_upper": "17/30"
+        },
+        "1/5": {
+          "full_upper": "9/10",
+          "gap": "-367/6000",
+          "masked": "199/600",
+          "no_signal_upper": "4/5",
+          "observed": "541/2000",
+          "reply_upper": "49/60"
+        },
+        "11/30": {
+          "full_upper": "9/10",
+          "gap": "-779/12000",
+          "masked": "463/1200",
+          "no_signal_upper": "19/30",
+          "observed": "3851/12000",
+          "reply_upper": "61/90"
+        },
+        "4/5": {
+          "full_upper": "9/10",
+          "gap": "-28/375",
+          "masked": "79/150",
+          "no_signal_upper": "4/5",
+          "observed": "113/250",
+          "reply_upper": "49/60"
+        },
+        "7/10": {
+          "full_upper": "9/10",
+          "gap": "-869/12000",
+          "masked": "593/1200",
+          "no_signal_upper": "7/10",
+          "observed": "1687/4000",
+          "reply_upper": "11/15"
+        },
+        "9/10": {
+          "full_upper": "9/10",
+          "gap": "-923/12000",
+          "masked": "671/1200",
+          "no_signal_upper": "9/10",
+          "observed": "1929/4000",
+          "reply_upper": "9/10"
+        }
+      },
+      "separable": 20,
+      "site_weights": {
+        "1": [
+          "1/6",
+          "1/6"
+        ],
+        "10": [
+          "10/447",
+          "100/213"
+        ],
+        "2": [
+          "10/103",
+          "20/77"
+        ],
+        "5": [
+          "5/116",
+          "25/64"
+        ]
+      }
+    }
+  }
+}

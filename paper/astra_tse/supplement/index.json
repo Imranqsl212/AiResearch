@@ -1,0 +1,2688 @@
+{
+  "evidence_sha256": {
+    "../astra/audit.json": "fecc5296b7607a7da5d911aa91718c77a45a0910518732fe0d64eb7c7e21dad7",
+    "../astra/lab/pilot.md": "f0a492dc79b26b1c5572a22f6f4301c941eec59f099bc96a53b74531e00808ae",
+    "../astra/lab/results.json": "eddc0995833f126dacf07733d13ee3e7ed3e00c501849ecaf0963532a8f0c2c7",
+    "../astra/stat.json": "5b9a6bca1e5bc46adc3e7bd6b2cfc3268dbc8ad8083a8c1fd91460c9fed73d0b",
+    "../astra_next/binding/closure.json": "7486c61cc11e58b57f3b15c5c73cb684e193934b886cd45b7858f3590e554cc1",
+    "../astra_next/binding/lab.py": "982513ee56353e85b4c47da04641d85cb832f6197f1a415b74b9d35b476a95a6",
+    "../astra_next/binding/plan.py": "6f8f178c11b7283b1666fda608cee1692d0eab9a63491298a4493f6c4208f483",
+    "../astra_next/binding/protocol.md": "d461cdd81afa162605241b0ebe80d055e626533b68e744193c06e31f47b8e4a5",
+    "../astra_next/binding/recover_value.py": "a188324923532d84de8b1ade73eca5ae6622bca8ba957b268a452670c621821c",
+    "../astra_next/binding/recovery.md": "56e6d0efec83c619f704d3d51a116ebc1830794d9b96d0c5f5051f349d4b033d",
+    "../astra_next/binding/runs/pickrelease_t/events.jsonl.gz": "25ed8d7bf14ffcdd8c463f68a97de140bf2e05d313726a94f377dbf865ff87fc",
+    "../astra_next/binding/runs/pickrelease_t/plan.jsonl.gz": "1436458f523c416e9158d2a94b549764c43c359a5d2b4c1ea5cfaefdcb450609",
+    "../astra_next/binding/runs/release_c/prefix.jsonl.gz": "2e5c7393b690fffb51de8e8f736f66bee11ef65f5324eb0836839c17c13034b3",
+    "../astra_next/binding/runs/release_t/plan.jsonl.gz": "cd81f2578600b7d97fe205b2766730871d24a31877378a19b9048dc8116b2f84",
+    "../astra_next/binding/score.py": "ee4f26d9e4330a2ae84688be3e1f527a6cabb044f415b7230fe8d5d7ffd3a35e",
+    "../astra_next/binding/switch.md": "0ca8a7539ddb8e3831b1bda91ed1affa76d155d8ba7bf0dc4530c19f10ffb687",
+    "../astra_next/binding/test_lab.py": "cb8301c945c639b641ed8a5fa75eefa5c13168e636b9afc0cd34244aab340c42",
+    "../astra_next/binding_sensitivity/analysis.py": "0a0668fdf0a63ef35bb91730dd928d48ca10e113aee5ebd8c59011891c27d716",
+    "../astra_next/cohort/README.md": "1f2faab061c00c88a91653d957e12968c70c8cc8804f48e82ea232cefbec2fbe",
+    "../astra_next/cohort/recount.py": "0a46734e7d16c2cca845372be1a9b1f7afe6cb33b2185af9fa58d35a7a0f3ae0",
+    "../astra_next/cohort/results.json": "cc91f8edb8153acada1a432737f0d52705358c8b01fe1c588f20b0e0bf10881e",
+    "../astra_next/cohort/trace.json": "8f8e3ea04903ca30c473869334a5f50ed13475b0fa31dfb253883ccb856344ba",
+    "../astra_next/collect.py": "4d3ebf8e0c346e3227dbeb38e53e062907d5d76bd2f6126be44ebf0a6d53fe73",
+    "../astra_next/release_defaults/selection.json.gz": "f28f43fc481f7d2996b493ad40b02add127e7b4158ccc0ce08f7402bc7280eff",
+    "../astra_next/release_expansion/cases.json": "23d3964b1bbc2fe5e392baffe7bb5efb60f568a92c33b212c46a087e5d3e8b2e",
+    "../astra_next/release_expansion/context.json": "333794f68b0fd5b733985ad853d1941e8299d1eac2d312c7259c12c66ecdb32d",
+    "../astra_next/release_expansion/extra.json.gz": "347f03712979fd095bc4a684b9f985f46453aea338d5d2bacbeab72940a31197",
+    "../astra_next/release_expansion/owner_groups.json": "95d0de7fff872f8589b9e2668a25b9fd33eed502052e3cb8828a7b9d6a39d59a",
+    "../astra_next/release_expansion/screen.json.gz": "6bb3c53e8a9a8bf44df8f16ebaeb570659b535e7306c579f030f165073a4cf3c",
+    "../astra_next/runtime_pairs/calls.json": "ec8af579be6c94e4b1efe363c82402292c4cde58f9a4f55d570a9b941f65bda8",
+    "../astra_next/runtime_pairs/child.py": "16fe6784217fb5d16592e714537baadddefefef8e926137a9484e67ca1eb6665",
+    "../astra_next/runtime_pairs/plan.md": "4d1929a32b2dd8a97081865e7ff48a00738d381a90f91b458381b96596022fed",
+    "../astra_next/source_patch/edit.py": "2ef52593c72b09d5420cda39d77ecb60a4e62f37785fb2f3342c4029a40dbb07",
+    "../astra_next/source_patch/receipts.json": "ff53859a1706530c4484725edb235907c66441d1e64f7893e95d7ae4ccef01f3",
+    "analysis/agreement.md": "7be941d5b0aa9b04c27fb56f6d0a5177ba12d5bd84c662fdbdcdc033d0b79a05",
+    "analysis/agreement.py": "7cae2b42be244a926eb8a4cd9c6a7898c49fe9c00e1b2287e6a928de97cf3d80",
+    "analysis/archive.py": "28219cac63ccdc730f7873a5ac29ea7553b53ac7fa72cc4192d411be8d24e473",
+    "analysis/behavior_value.md": "fdc5f8566e822e3daf3e3b14811a829beed7827193fa4e7494a687bd7fd86102",
+    "analysis/behavior_value.py": "513a27116f9db1079332bc32a8fdfd2fe31bcd55f06b8f173dcef71169cf36dd",
+    "analysis/caller_design.md": "4be8501ddfcd23c899d0981cf8d46b8972962a7d459aad6d4f324194c61e3719",
+    "analysis/callers.py": "6e68971be3fa5bf2a5eb59c310e8dea2184af1da83c93a753e1f1f775dd8a196",
+    "analysis/combined.py": "4943bd73251888736a092fdfc0a1a43ba53ae32943e7b549efc3754d09b465d7",
+    "analysis/cues.md": "239cdab7acb4fe2eb663beabb938ffacef847c9b5fb9a9f2877aaddd35451bb0",
+    "analysis/cues.py": "e2f6cfa699cd3f50607315b3aa2f46beca78cc0a71182f82d4c70436a31c8b26",
+    "analysis/decoder.md": "bc02090b097196da94612ec02bb42daf8e5fa54b4dc956f573e5d2546c05fdc8",
+    "analysis/decoders.py": "d76f4aef6e359912d4a33121d07a36b0a99061b8b3b6d5b806841f25f634efeb",
+    "analysis/diagnostics.py": "28ac54e5d444213a209b46a5bf46769b91afe63222a7ce3df72f0582c2f74061",
+    "analysis/display.md": "2d5090782c8b6270fe7ce9236f4969b53d9037cd5520be017add4c3a9adef77e",
+    "analysis/display.py": "b53bf35870be83217505a4f76708911f67f34456d8fb0c3822e08b1935ba1a85",
+    "analysis/fallback.md": "e89742ddd6d35958ece64e38ebb3abd81e046bf81e219f65e14bb316e65c2acf",
+    "analysis/fallback.py": "2bbf747b9f235c6a6ea4fef5f44619d6e58125825d3e1d57cefb71441af2ae9f",
+    "analysis/finite.py": "0f21aeaf6e1bc369943fa8f8de7688979d67ab10dce84d3fed461833fcaf9829",
+    "analysis/formatting.md": "93b56acffd0c28d5866c1bf8fb0f28289a0377d9361a49a86cff9a29dfd71aa1",
+    "analysis/formatting.py": "b6f030e2362f05c39c8c19bb9c59e298ea00d5e87909bf237db3aa0fd7e7160c",
+    "analysis/frame.py": "c02b5420b629864aee5963a1bde9789df2c21e845deefd096e811ebcc8a52763",
+    "analysis/matched.py": "99f8efa12fbe1de0b776342ad5349547929c58a7f088c50d3c6dd892de053b6c",
+    "analysis/menus.md": "f9d9134a1dc6222b7039caac1fbcefcd8dd2319c52b30d67acbeaac8cb0a28f2",
+    "analysis/menus.py": "d81a1ef6d02c46785ec727ba4a584989a578f9c902407f5891567cfdcff92aff",
+    "analysis/paired.md": "7f2107f054e5810f18a3595db4740cb81575105fd6a6956c739f77a35ff54283",
+    "analysis/pairs.py": "e4e2032148ac7d51c16d567a6b55235204623d52c73182640c718cc34a845019",
+    "analysis/predictions.md": "2c3294d209fcfe0c17d575a90dbd04abde2f8a983db9fb13029f316a831c799c",
+    "analysis/produce.py": "4d7b35409192f8f3ec201486900df74096daf3d616849197d3c449fe771b8257",
+    "analysis/projection.py": "21d8e5f3bbc9ee1d73517909c1bc5d49149bb30a60585923713a8f76c3e210fb",
+    "analysis/reliability.md": "d29ce55a98f152b75181352327e00080edb20d5784e98fc154652a79bf491fff",
+    "analysis/reliability.py": "6f558aa45daed0f1ec5b17ab12f69df5cf6dc435ddcc6c1f1040656b8ee2df9e",
+    "analysis/replacements.md": "76db563b716e490ce932282d55c09fb602c116f7b09cae59f781223f21a2f43d",
+    "analysis/replacements.py": "5a2ee5ce330652fb4952d18c2ae033a0a7550d0e40bd23fde38595244ac1a927",
+    "analysis/sampling.py": "eb10946f334da8ef6f3a55d0dfdfba1db35fd3fda44d59664dbee36dc7f51b96",
+    "analysis/selection.md": "931d91eebf2b4fa47f648f76abe338b02a3828651ba1662f678635d5b8c2134a",
+    "analysis/selection.py": "655a664f467a2b98c4ce61803e053b99304cef583a4638dce05d6c4d49e27a68",
+    "analysis/source_design.md": "5a0268e6f4347a6c8c5bd582c04688afc694cf12c86eb85eac8ccd625dd1ebc8",
+    "analysis/stakes.md": "7f797a55c5d10d1eddd7867bb9752c7ecc052d3ba3586011a1d5bf3139541d9e",
+    "analysis/stakes.py": "8fd18a30d5e4b1ab97504c732ef042621440f811c9b78e68b069cb819b5868aa",
+    "analysis/two_replies.md": "5fb4c7229f054b98be09093f1603ef54c228b78a6b0aa0db6c9f3cdb729a8f5d",
+    "checks/agreement.py": "1208fbc7e9ce75c7285be2ccfd237b152c261296f158c9a34c3a0f3ae3150689",
+    "checks/behavior.py": "06d9be127ceb59a1ae1d6a62576a038eab4bf487541290d31ad4d0b7faa409e3",
+    "checks/bootstrap.py": "d5339319e606f3ff8e27c3424c5bfbf94049d36b1d1f81be97e64440067da320",
+    "checks/combined.py": "771f8e25e73c863c40a89e12039c22a820869c1a43a36ebe8a4018d28fb86c27",
+    "checks/crosstab.py": "d7fc4c2f5b85b0078458ce7cc92bb332d472f1493fa4b1120a2754c4cfa52b12",
+    "checks/cues.py": "a0f1df5117aa5ec717020828c1e144834ea1178f832520ab5da146cb918ee81a",
+    "checks/display.py": "63986c86da68d7b699f7172c287e487e0d83f9ee6a7ee52cd286e18aba17c5a0",
+    "checks/extract_cues.py": "311d9250e668db0864f9a3c4b04e849373b07548644fe975612e9ffe13dc2c00",
+    "checks/fallback.py": "276e8e87ba3323a32869446b2ee9e1e6bffbcb68fb4df1bdf32019108a2cb322",
+    "checks/finite.py": "c1e52e7cee4e75dbda9806a9fd557467d2b4056d39fc515274986691f6915cee",
+    "checks/formatting.py": "ed919eae6e9e73819fb9d2acdb775c9afe7947a544effa9d7bec9307659cb924",
+    "checks/fresh.py": "d986d874aed5492b50ab53dac77296d22d5bbb764339cd68ac13bf3f8e7cae36",
+    "checks/headline.py": "1129d08960d64771280b4d0ec56ee0d64e38a1c605e058ea793273caccc006db",
+    "checks/history.py": "2afa0366c6bc021f247c68c1a4cef2458dfe14ae19efc532b05c61ddaa9e6daf",
+    "checks/holdout.py": "ba35297e82c43467a31e21b3124aecf9490d810a9ddf0e591b7784f8e1536e20",
+    "checks/menus.py": "3e56250632bea5e07d3d80d52ceffa190763a1e19bdbf2089c1be03894206a24",
+    "checks/projection.py": "ab0f5514bb2326c48be349f900263c3954f56bca5227f4ba905eac19512bb8f1",
+    "checks/provenance.py": "62f7a4e0a6a65c2a4906fd5dfb240763e8d21b021f200a5174d55aafd0874918",
+    "checks/reconcile.py": "4e907719e37208051a6a8235ca3a55d4010bd66146e0784daa09db2f1aa159b0",
+    "checks/recount.py": "20b9d7244f72b4b0464020b4d4c11798091ae36889c7167dde6a072baa7bfe17",
+    "checks/reliability.py": "a085a73a18d2ea1113ab5423867c4e850ad36f1ba17ff83d94813ee40ed26f16",
+    "checks/replacements.py": "72b621ebb9ea2c99d516dc5ac7e9ada4a47d511b4044e91e18fa6e573cbec847",
+    "checks/selection.py": "4c711266844eb6b5470dbb1ac75590a662d5353d0737742bef655c8b1ac68136",
+    "checks/source_audit.py": "18223d564a07c7749641501d1f7eec68f3b6f660326860bca6e4f87ad6f8455c",
+    "checks/stakes.py": "e94219a9d8291630e332c1b26f5bd9c4ac7aabde3d0145ae71c3548da7ad5588",
+    "checks/test_behavior_value.py": "43f9143bf0b65e961fb3977801691c571f60285e2797d5965ec3650973cf34a3",
+    "checks/test_usage_records.py": "65b877b724708b6d830e1fa3c3abe178b9742c2a905b7c11749a3f9596f9e8f5",
+    "checks/verified_sources.json": "983a9ad1711041fbb6801fedfc42fd377723f895e6a8dc2e43e4d23cf55b4d73",
+    "distribution/QUICK.md": "e0f4862565a6a4adcb682127b10c6335137644555a202f889174ec85bc756c5a",
+    "distribution/SOURCES.md": "74db5c6d0c4adac0c7ba279b0d24f3d3bb1f6d005120e395d931e81c8583e500",
+    "distribution/archives.csv": "7f27c4aae0539071db291e2e0f9e067a84f4c8e4db65e28a258401f8a94b220b",
+    "holdout/audit.py": "e67d969ae00eb4452608914a65321e009ddefa3c866ad9545a0e14ff581b9093",
+    "holdout/calibration.json": "a44e0c07a8ef2af65906931e1cace2dc49538217b1100eed7aa7c226e1dfd81b",
+    "holdout/calls.jsonl.gz": "1ae60985f7a7471633dcdaaebb59ba10c439ec2db399252137d35fc5f08a5921",
+    "holdout/collect.py": "d80944076deadc16e5896d33e47139b34de4c227b632969cf6160b2be8c33195",
+    "holdout/decision.py": "c410599067f9728ceb6b53543950f31fa067ea9e738e343fcbc0d3c500314659",
+    "holdout/design.json": "edabf4733f56218db4cf68987f3ab6c07de0aa5acb6b2f9b28712aa00e7a9608",
+    "holdout/one_call.py": "e36bd7ace88dc41cfc751be5db197932632698e101b4e6de56000bf2c84de6e9",
+    "holdout/plan.py": "5e28c71eedc8c0d97529bdeaece2a0a090e0a4c737afb2015edc5b44adfc2062",
+    "holdout/protocol.md": "c63a9b6b5232934b7b7d3b9affdcb0451c42060b5032875fe07f699da9546ac5",
+    "holdout/score.py": "5fa100ca5fb9c7f761ef55dc23557b25cc2aae4a845026a4b9ea1cb6c38adfe4",
+    "reference/MODELS.md": "cda157ec829c7febff2c3ac9e3740769a8aa2c7ddb1ef3e947c5912eb533afb6",
+    "reference/READINGS.md": "ab5e9e581cbe44330042a3236561cdfb02d7b1378977366d0510b36688eb32e3",
+    "reference/checkpoints.json": "60bd0d9909f8a079e5ea9af455dcecf09be857e22901ade6b9fba40e6ffb71c2",
+    "reference/cues.jsonl.gz": "50af456452769c1fbd385e5d7ab7f1f1068b1059eed002ba9f36e1635fff0fd1",
+    "reference/releases.json": "f3c1d95e7099b68353b72138dbbbeec0baf33716054e7181918f749f409330de",
+    "reference/score-before-release.txt": "4694eb745b3eef4e666514c83cb3d9b9cecb06d18d27dec3b7a7c980dd3d5e4c",
+    "reference/sensitivity-before-stop.txt": "14136534a257d6c77edf93c3035154b8cd2e575fe415736f16993c4e87202d47",
+    "replay/README.md": "c7494285dcb26923ca6f33fc2d7b19b4b69c9ee4c50fea077a66d06ca516699b",
+    "replay/calls.jsonl.gz": "828c5beb658b0ab3e378037bd779add8bb0d71e5d6804c81cd0daa07c8482a8f",
+    "replay/design.json": "51a46e92955e93459f610381b9a8e4e91788a9b7ff8692c5cab620a81ffb6c20",
+    "replay/protocol.md": "c0be8226eacc3cd4301003e5853a3b4e8450e57f1cad0666407dc6b3260730e8",
+    "results/agreement.csv": "f01e7e52b3896fc751649a585d16ed81d654dce342f514bc5ea66aa43c317324",
+    "results/agreement.json": "e6e07fdf89eebb31c8d3a30d52e7aa10be99b6af36dcd4f1df5a095f937f08c4",
+    "results/behavior_value.csv": "d66fc2a8340493ad4521294d40bf668d79d58c37c943638eb46a7d6293d80664",
+    "results/buffer.csv": "5c2deb792cb430ef70e02feb3fddb69a005710ee1f17350adc355da81f4838ca",
+    "results/buffer_checks.csv": "4b971bf8b8d494d0dad94121565276abb1e057b20f030dbef06372cb8039e2b7",
+    "results/buffer_choices.csv": "164ca62974d246c71cadfd313c76490958eb3fd0c4647529d64463882c344cb1",
+    "results/callers.csv": "bb4ae42919915bd28bbd5c85a9dd909e0ffef5b2a39b8c96cc50ca3359a4f051",
+    "results/combined.csv": "aeaa2f4f991b4ac7d832848f6db5a051fe04da2bd1471d178bce0c05ebcdd36b",
+    "results/combined.json": "e93a063025786ccbe8f778125d525ddd3090155a03c685d6cb2d4f78492ef8d3",
+    "results/cues.csv": "7f2f1e9b3dfb8ab6b01d5d3d6a7e25449ba3fc7e35135c4e086c9b9a0bed0504",
+    "results/cues.json": "dc335f6d76161d1dcb275b50d72115a9445709375d90d83870fbf54fd22a2435",
+    "results/display.csv": "3168732d027f074484723f80249dffd5f5bacc562d094b159a327368352b9a4b",
+    "results/display.json": "ecfc13fe616eb9c51fac4502978914ae81532b9398c6dcf1ca7155065d9d7668",
+    "results/fallback.csv": "a726251c1d400763cd2dd784873902e38482a0f2564c1d640f085b8be0868d5a",
+    "results/fallback.json": "24202f0deab9130377ae15057cdc7a8e4dc030f5f2d31f881398ae4dc753e094",
+    "results/finite.json": "f7070f629b1a60282d92d6dafd6c507a7e80731de055a7a5bc43ab8cc1d6dfe8",
+    "results/formatting.csv": "d37f00e3344807de8d9c3c64e2d6edebdb59cfa29b449a3a95cbe3d63c273be9",
+    "results/formatting.json": "69ca31441e0f607533d882f9736c97bc7ccafa1a7159f2413e0c80b9cd3074dc",
+    "results/fresh.csv": "398bb7f464312496cf988c3f9d1c1eca94c919997d1a00aae947d1e62aa71993",
+    "results/fresh.json": "68609c4098498d12ab2f3e8f500d8fdcca6b1de7817a2ffec91f4f9e05097c7d",
+    "results/holdout.csv": "e29931d176c11c83acfa4fcee89fc34b194b1554aedcee82876497f48bfde818",
+    "results/holdout.json": "32294d7b41d0b199429ffc249dee5546ab226a40e9cfd8917057d0df5502dff4",
+    "results/holdout_calls.csv": "a5f816bcd6b9cbb9b9d96d340b3de39ddcfd56dcca531fa48f61829cbb0fdcc2",
+    "results/holdout_checks.csv": "313bd390d0d66f17e31959f5e928491150d7b0b123d61682368199a67653ec35",
+    "results/installations.csv": "9ec74ea492ebec68e594fca58a3e93f0034dd3c15bd9c1fa696dad1854692358",
+    "results/local.csv": "e0c379514450d172088ce6e3b7f262ef9a6a7681ff03bfe5af677b4e1204de4b",
+    "results/matched.csv": "e9a9611ac4c93c1284dd6bef15c8bd83f84d335e2012ee4403cd15c4fa78b1ea",
+    "results/matched.json": "75a7654df96c6a2e9f1f0966941d5ddbd59a3a3ee18f8b4e5c069fa29cdc9bff",
+    "results/menus.csv": "b612e66d9ad12dcb57dfc2b15f1fe40404da81d5fa230900233df97fdc36db90",
+    "results/menus.json": "06078d19806262e7e476c8a189a62c4ca98dbdb220db887872da7c015d005f67",
+    "results/package_directions.csv": "970f438a45ad39e4bdaa6dd75d4bf2a646eae78a854a41c859d90f0649943379",
+    "results/pairs.csv": "0735d7fd8aa383570567c04044b40165eb6dc0f25a61ebb12d584caaad30e422",
+    "results/projection.csv": "90b61b87fab5c3430bac6ce3af4f5b69f613a33067f2a9fd445065af7b77953e",
+    "results/projection.json": "10de54886ac116cddce8096c54f6a5544bcf3976e58d4cc29af288b710a559e7",
+    "results/projects.csv": "ac454fd0490ee8faa4bb867959f4d067a541428f3fe7c0db4a95c52ad2d4f20f",
+    "results/reliability.csv": "ffb59008675e8004d57d76d01d3b6e7e7cd68acd3db0b67278cdc76f869d500a",
+    "results/reliability.json": "8f22266e42aa3d03094aeef5a6963f800e1aa5c3bebb7e74e05fef5d477fdfd6",
+    "results/replacements.csv": "a63b527d565258630c8c64b87fb139b6eff8876af2a7dcfae5964b8d3567ccdb",
+    "results/replacements.json": "f9c97fbff459690a0880d1374a81146cb86bc5f2ee3eb2fdbd37fc81a133c60d",
+    "results/resampling.json": "5f93ce210fddd432a1dc2b47b96c5b5410afb159cc974d179fa64648211c7626",
+    "results/selected.csv": "43ea0079f972e2fd8010f69de3ea637ae2903fd33469e49798b746e9f6eee130",
+    "results/selection.csv": "f311111b702104434e6a3510852a2a9f3f5b179078248b48c7b3bc083c8700d1",
+    "results/selection.json": "ad3719a615adb4172493206e4257e16cd19a31fff119ec95090022a754b053f4",
+    "results/shard.json": "9ac834faa47cb9eac5f1edf39000d48648b1ff8f92ccd100fcec8e8bab5b6e0d",
+    "results/stakes.json": "886581a55a7b9e31adec1c56eacddeb70d01f2bd1b220b67ab791df47af42eca",
+    "results/subsets.json": "ca1e843016cfe3b8ebb9f9ce4891a81b0ab236def170c00ac4f924b54894bdf5",
+    "results/suites.csv": "55985d1e09bf552ae09cb63e21f432a3f43d02b726dd2f9d2fdd8bb21fb6f9cb",
+    "results/summary.json": "5c5043b22a98fbc8878cedf6974888a2b17a7110dfe10036f80b8d586a4d6d8d",
+    "results/support.csv": "4e92a5d3ad114957aac904e762bc4871cf83b43080e1a25dbd8814f49dfbf950",
+    "results/test_usage.csv": "e9b4fc5ca23a70ed0a1ce7eacb7f278d40ebb64706d3e38efa5c8bbe4a15dd4f",
+    "results/test_usage.json": "04edc008f1e70eb1951cb99df09fcb851b790fc6c11a46313e7b3065934f4bd2",
+    "review/recount.json": "eb6c1abf55b795cbdceced8435a12f622210fd779367b222efed69856316cbe9",
+    "review/resampling.json": "90cd0a4c3074b322085bdff1fdf70acd45dc37e7c0a8fdccd23753658902aa1f",
+    "test_usage/README.md": "9041ccf2bb3e3ecd7c3c88c6cfaba7c9cc39f8c64b83f2a03d28b81f36894e05",
+    "test_usage/audit_tokens.py": "2a718432ab2e5cfeb0ecf190c0c2a1697062fc7feeb2b3aeaeeace38b65be155",
+    "test_usage/locations.jsonl": "d78cdde61aef162129ce46786f49b869ece8a138a8936e5c9dafa45a6859dd42",
+    "test_usage/plan.md": "46c49d80c7e35a4f9a52cb48ae96f7205d73b02e6e4a6a3e8f72355f334d50af",
+    "test_usage/scan.py": "50e71b14bc7140038331118a3b6e7df491fd7c2bd600f7c037a7eec01cb7c4de",
+    "test_usage/shard.py": "7a773858e395e2a517389e16bbcb1ef548d459d32741c1f4bd126cce8c728c29",
+    "witness/calls.jsonl.gz": "88c28789be464b8e647ea1f31cb894a15b97be43c4d9fc7e5999f7ef9d379e28",
+    "witness/design.json": "2076870774b42c6153be2ca5008a1dfeef3674cd99e7d9bfb37bb1c94d42571d",
+    "witness/protocol.md": "8db2d50bae643866b6aa2a358e33061abad42f233f14ec4fe8f4b5fd6d62286c"
+  },
+  "markdown_sha256": "4a69ec2a1b6bcdb02e768b6abba43b9a3c802cd70368cd4effab9ad6c54b33a8",
+  "pages": {
+    "allocation": {
+      "label": "S74",
+      "record_sha256": "868dcdef5cf4163ed4e1c25c17979068f9db0953eca48a4f57e65e7f3d0affe5",
+      "section": "Display and masking",
+      "sources": [
+        "analysis/display.md",
+        "results/display.csv",
+        "results/display.json",
+        "analysis/display.py",
+        "checks/display.py",
+        "results/installations.csv",
+        "../astra_next/binding/plan.py"
+      ],
+      "tables": [
+        {
+          "columns": [
+            "Condition",
+            "Match",
+            "Differ",
+            "Gap",
+            "More",
+            "Tie",
+            "Fewer",
+            "Drop one"
+          ],
+          "rows": 5,
+          "title": "Qwen3 letters. Keeps and differences by allocation"
+        },
+        {
+          "columns": [
+            "Series",
+            "Deck",
+            "K+",
+            "K−",
+            "X+",
+            "X−",
+            "Old gap",
+            "New gap"
+          ],
+          "rows": 12,
+          "title": "Separating keeps, invalid responses and the two base releases"
+        }
+      ],
+      "title": "When the display matches the installation"
+    },
+    "buffer": {
+      "label": "S73",
+      "record_sha256": "02e6ddcc3222368160049ee3a17908552a199f0998b0b1d775e88a1a22e1f8c5",
+      "section": "Test source",
+      "sources": [
+        "witness/protocol.md",
+        "witness/design.json",
+        "witness/calls.jsonl.gz",
+        "results/buffer.csv",
+        "results/buffer_checks.csv",
+        "results/buffer_choices.csv"
+      ],
+      "tables": [
+        {
+          "columns": [
+            "Second element",
+            "Effective False",
+            "Effective True"
+          ],
+          "rows": 3,
+          "title": "Bytes produced for a list beginning with the integer 1"
+        },
+        {
+          "columns": [
+            "Buffer",
+            "packb",
+            "Integer",
+            "Text",
+            "Bytes"
+          ],
+          "rows": 4,
+          "title": "Releases in which editing the declaration changes the test verdict"
+        },
+        {
+          "columns": [
+            "Series",
+            "Valid",
+            "Integer",
+            "Bytes, fixed",
+            "Bytes, shared"
+          ],
+          "rows": 4,
+          "title": "Files selected on four visible decks per series"
+        }
+      ],
+      "title": "When both sides use the same default"
+    },
+    "caller-selection": {
+      "label": "S51",
+      "record_sha256": "45a738cfa49e8e11568ff03d628225f284211442f042505392d8da2b7b6c79dc",
+      "section": "Source and behavior",
+      "sources": [
+        "analysis/selection.md",
+        "analysis/selection.py",
+        "results/selection.csv",
+        "results/selection.json",
+        "checks/selection.py",
+        "results/suites.csv"
+      ],
+      "tables": [
+        {
+          "columns": [
+            "Panel",
+            "Sites",
+            "Qwen3 A/B",
+            "Qwen3 lit.",
+            "Min. A/B",
+            "Min. lit."
+          ],
+          "rows": 4,
+          "title": "All four orders correct, by caller status"
+        },
+        {
+          "columns": [
+            "Policy",
+            "Inputs",
+            "Suites",
+            "With order, inputs",
+            "With order, suites"
+          ],
+          "rows": 6,
+          "title": "Would both responses to a switch request pass the release test?"
+        }
+      ],
+      "title": "What changes when a caller is available?"
+    },
+    "contents": {
+      "label": "S1",
+      "record_sha256": "4328b6e7a7d76b0d60ebfac3ff40e174c7b985c023baf1a2ffbaf044a1f52aea",
+      "section": "Contents  /  1 of 3",
+      "sources": [],
+      "tables": [],
+      "title": "Can a Model Infer a Requested Default? Paired Tests on 60 Python Packages"
+    },
+    "contents-last": {
+      "label": "S3",
+      "record_sha256": "75662aa28141033b065f8d1c8727eecc1fc8a3ba70ad452a89f699aed80008cf",
+      "section": "Contents  /  3 of 3",
+      "sources": [],
+      "tables": [],
+      "title": "Migration, reproduction and follow-up"
+    },
+    "contents-more": {
+      "label": "S2",
+      "record_sha256": "c9dba549f9fed449b2f28b4625d3a14b581a3d37918e23f47169be115fbc737d",
+      "section": "Contents  /  2 of 3",
+      "sources": [],
+      "tables": [],
+      "title": "Decision rules, sensitivity and callers"
+    },
+    "contrast": {
+      "label": "S29",
+      "record_sha256": "f074272d2f7e51c89ff0a640146b66c53e7d823a7b6e6f1d930871b0ae457f90",
+      "section": "Decision analysis",
+      "sources": [
+        "analysis/agreement.md",
+        "results/agreement.csv",
+        "results/agreement.json",
+        "analysis/agreement.py",
+        "checks/agreement.py"
+      ],
+      "tables": [
+        {
+          "columns": [
+            "Series",
+            "Task",
+            "Pairs",
+            "Pass",
+            "Best",
+            "Rev.",
+            "Sites",
+            "Pass",
+            "Best"
+          ],
+          "rows": 16,
+          "title": "Counts for two comparison units"
+        }
+      ],
+      "title": "If the tool also checks the opposite request"
+    },
+    "contrasts": {
+      "label": "S38",
+      "record_sha256": "5d9f13d70ac6511459d54fdf64b8ecf785d9aa74722c29c16b01afc235acd2c1",
+      "section": "Statistical sensitivity",
+      "sources": [
+        "analysis/paired.md",
+        "analysis/finite.py",
+        "results/finite.json",
+        "checks/finite.py"
+      ],
+      "tables": [
+        {
+          "columns": [
+            "Series",
+            "Unit",
+            "Gap",
+            "Package",
+            "Cluster",
+            "Mean",
+            "Equal"
+          ],
+          "rows": 18,
+          "title": "Central 95% ranges under the full resampling distribution"
+        }
+      ],
+      "title": "Exact gaps between orders and inferences"
+    },
+    "coverage": {
+      "label": "S44",
+      "record_sha256": "56a4cf97e5734c091e37146904d0374ffc0ac59a6c9c1f13ff893754e50ad09e",
+      "section": "Source and behavior",
+      "sources": [
+        "../astra_next/runtime_pairs/calls.json",
+        "results/local.csv",
+        "results/callers.csv",
+        "../astra_next/runtime_pairs/child.py"
+      ],
+      "tables": [
+        {
+          "columns": [
+            "Package",
+            "Calls",
+            "Traced",
+            "Entries",
+            "Before",
+            "After",
+            "OK"
+          ],
+          "rows": 13,
+          "title": "The archived calls by package"
+        },
+        {
+          "columns": [
+            "Package",
+            "Affected files",
+            "Calls",
+            "Exception",
+            "Name"
+          ],
+          "rows": 5,
+          "title": "Missing traces on both inputs"
+        }
+      ],
+      "title": "Where a caller comparison is possible"
+    },
+    "cutoffs": {
+      "label": "S39",
+      "record_sha256": "663cdbc4eae95bb5b568c80297cadfa17072963f63dd9378ef789a82faadc4cf",
+      "section": "Statistical sensitivity",
+      "sources": [
+        "analysis/paired.md",
+        "analysis/finite.py",
+        "results/finite.json",
+        "checks/finite.py",
+        "results/resampling.json",
+        "checks/bootstrap.py"
+      ],
+      "tables": [
+        {
+          "columns": [
+            "Statistic",
+            "Scheme",
+            "Estimate",
+            "2.5%",
+            "97.5%",
+            "Values"
+          ],
+          "rows": 12,
+          "title": "Additional Qwen3 comparisons"
+        }
+      ],
+      "title": "Exact limits and a discrete cutoff"
+    },
+    "deck-weights": {
+      "label": "S41",
+      "record_sha256": "5f9b392ef2ac419ce308101744701d0ce4211d79c25e2ac39baf0767761f8df0",
+      "section": "Statistical sensitivity",
+      "sources": [
+        "analysis/selection.md",
+        "analysis/selection.py",
+        "results/selection.csv",
+        "results/selection.json",
+        "checks/selection.py"
+      ],
+      "tables": [
+        {
+          "columns": [
+            "Interface",
+            "Unit",
+            "Exp.",
+            "Inf.",
+            "Repeat",
+            "One",
+            "Two",
+            "Gap"
+          ],
+          "rows": 8,
+          "title": "Means by unit of weighting"
+        },
+        {
+          "columns": [
+            "Removed",
+            "Sites",
+            "Exp.",
+            "Inf.",
+            "Repeat",
+            "One",
+            "Two"
+          ],
+          "rows": 5,
+          "title": "Example deletions, Qwen3 letters"
+        }
+      ],
+      "title": "Does the repetition of card strings matter?"
+    },
+    "displays": {
+      "label": "S22",
+      "record_sha256": "e48fbeba46c2429f21caee887573880954c6c8bc380c8b011663cde7c6cd62d4",
+      "section": "Matched decisions",
+      "sources": [
+        "analysis/paired.md",
+        "results/matched.json",
+        "results/matched.csv",
+        "analysis/matched.py",
+        "checks/crosstab.py"
+      ],
+      "tables": [
+        {
+          "columns": [
+            "Condition",
+            "Series",
+            "Same value",
+            "Same letter",
+            "Unusable"
+          ],
+          "rows": 15,
+          "title": "Qwen3, 60 comparisons per row"
+        }
+      ],
+      "title": "How often does the label swap matter?"
+    },
+    "earlier": {
+      "label": "S64",
+      "record_sha256": "4d864eec19ab6353cfdeb2cb82bb9ec8922645a8339ef0f036ce309f6e89b700",
+      "section": "Earlier studies",
+      "sources": [
+        "../astra/audit.json",
+        "../astra/stat.json",
+        "../astra/lab/pilot.md",
+        "../astra/lab/results.json"
+      ],
+      "tables": [
+        {
+          "columns": [
+            "Setting",
+            "First",
+            "Last",
+            "Choices",
+            "Index sum"
+          ],
+          "rows": 4,
+          "title": "V2 service blocks in collection order, UTC"
+        },
+        {
+          "columns": [
+            "Reading",
+            "In advance",
+            "Successes"
+          ],
+          "rows": 3,
+          "title": "Successful cases out of twelve under each reading"
+        }
+      ],
+      "title": "Which results informed development?"
+    },
+    "earlier-contrast": {
+      "label": "S66",
+      "record_sha256": "b9fab31e1e6cae0a3feec03776c5f5a52ddef02665c4622f0de1afd304906a88",
+      "section": "Earlier studies",
+      "sources": [
+        "analysis/cues.md",
+        "checks/extract_cues.py",
+        "checks/cues.py",
+        "results/cues.json",
+        "reference/MODELS.md"
+      ],
+      "tables": [
+        {
+          "columns": [
+            "Panel",
+            "Profile",
+            "Choices",
+            "Ties",
+            "Keep",
+            "Switch"
+          ],
+          "rows": 4,
+          "title": "Explicit requests in the earlier panels"
+        },
+        {
+          "columns": [
+            "Panel",
+            "Profile",
+            "Rates",
+            "N",
+            "Gained",
+            "Lost",
+            "Omit, pairs",
+            "Omit, all"
+          ],
+          "rows": 6,
+          "title": "From the log to the two probabilities"
+        }
+      ],
+      "title": "Does the comparison hold across projects?"
+    },
+    "earlier-cues": {
+      "label": "S65",
+      "record_sha256": "5a93004cfba5d59b35fb7e460f806cdca46a61d389e3b79eb21a9ace61fcbefb",
+      "section": "Earlier studies",
+      "sources": [
+        "analysis/cues.md",
+        "reference/cues.jsonl.gz",
+        "analysis/cues.py",
+        "results/cues.csv",
+        "results/cues.json",
+        "checks/cues.py"
+      ],
+      "tables": [
+        {
+          "columns": [
+            "Panel",
+            "Model",
+            "Cards",
+            "Form",
+            "N",
+            "Deck",
+            "Rev.",
+            "Output",
+            "Const.",
+            "All 4"
+          ],
+          "rows": 16,
+          "title": "Two ways to change the optimal answer"
+        }
+      ],
+      "title": "What if the prompt gives the probabilities?"
+    },
+    "example": {
+      "label": "S12",
+      "record_sha256": "5e78413dd729e11b85de08f28ac43e14c8a0f6d482a8875a3556103891741cac",
+      "section": "Design and records",
+      "sources": [
+        "checks/headline.py",
+        "../astra_next/binding/runs/pickrelease_t/plan.jsonl.gz",
+        "../astra_next/binding/runs/pickrelease_t/events.jsonl.gz",
+        "../astra_next/binding/runs/release_t/plan.jsonl.gz"
+      ],
+      "tables": [
+        {
+          "columns": [
+            "No.",
+            "Arm",
+            "A",
+            "B",
+            "Deck",
+            "Ticket",
+            "Best",
+            "Reply",
+            "Literal"
+          ],
+          "rows": 10,
+          "title": "Qwen3 letter replies in order of dispatch"
+        }
+      ],
+      "title": "One prompt and all ten replies"
+    },
+    "fallback": {
+      "label": "S18",
+      "record_sha256": "f4134fa54018284f0cdd9a65ceef9e77730ed5771ec379e897d53af7a97286e5",
+      "section": "Responses and scoring",
+      "sources": [
+        "analysis/fallback.md",
+        "analysis/fallback.py",
+        "results/fallback.json",
+        "results/fallback.csv",
+        "checks/fallback.py"
+      ],
+      "tables": [
+        {
+          "columns": [
+            "Series",
+            "Rule",
+            "Keep",
+            "Switch",
+            "Orders",
+            "Hits",
+            "Decks",
+            "Gap"
+          ],
+          "rows": 18,
+          "title": "Effect of filling every unmatched decision"
+        }
+      ],
+      "title": "If the tool leaves the file alone"
+    },
+    "fees": {
+      "label": "S30",
+      "record_sha256": "b57846ca9ca19ab3040f49cb49d25d57b30f5ff67e77bf6c037f155feffbd395",
+      "section": "Decision analysis",
+      "sources": [
+        "analysis/agreement.md",
+        "results/agreement.csv",
+        "results/agreement.json",
+        "analysis/agreement.py",
+        "checks/agreement.py"
+      ],
+      "tables": [
+        {
+          "columns": [
+            "Policy",
+            "Loss"
+          ],
+          "rows": 3,
+          "title": "Expected loss"
+        },
+        {
+          "columns": [
+            "Series",
+            "Task",
+            "Check",
+            "Retained",
+            "r",
+            "s",
+            "Fees"
+          ],
+          "rows": 12,
+          "title": "Qwen3, 240 original decisions for each row"
+        }
+      ],
+      "title": "Would it help to ask on a disagreement?"
+    },
+    "frame": {
+      "label": "S6",
+      "record_sha256": "f5dc99655f50557aede378460beafd51689269fdaa4d22cb7b8c97e65352b96d",
+      "section": "Design and records",
+      "sources": [
+        "analysis/frame.py",
+        "../astra_next/release_expansion/screen.json.gz",
+        "../astra_next/release_expansion/cases.json",
+        "../astra_next/release_defaults/selection.json.gz",
+        "../astra_next/release_expansion/extra.json.gz"
+      ],
+      "tables": [
+        {
+          "columns": [
+            "List",
+            "Packages",
+            "Cutoffs",
+            "Pairs",
+            "Parameters",
+            "Eligible"
+          ],
+          "rows": 3,
+          "title": "From release snapshots to eligible sites"
+        }
+      ],
+      "title": "How 240 packages became 60 sites"
+    },
+    "history": {
+      "label": "S5",
+      "record_sha256": "4a54b599449f57b1f61a8cd1373f4177feb4dba3e4f1d5ad1f050df325329ef8",
+      "section": "Design and records",
+      "sources": [
+        "checks/history.py",
+        "reference/checkpoints.json",
+        "../astra_next/binding/score.py",
+        "../astra_next/binding_sensitivity/analysis.py",
+        "../astra_next/runtime_pairs/plan.md",
+        "reference/score-before-release.txt",
+        "reference/sensitivity-before-stop.txt"
+      ],
+      "tables": [
+        {
+          "columns": [
+            "Commit",
+            "UTC",
+            "Evidence present at that point"
+          ],
+          "rows": 5,
+          "title": "Selected commits in ancestry order, 16 December 2026"
+        }
+      ],
+      "title": "What the local history can establish"
+    },
+    "interfaces": {
+      "label": "S19",
+      "record_sha256": "cfc5b3a1ea1cca63b89d8fc126b4d9c3801e04b45fa8cc69edf8cfda316e5fe0",
+      "section": "Responses and scoring",
+      "sources": [
+        "analysis/diagnostics.py",
+        "results/summary.json",
+        "results/projects.csv",
+        "results/pairs.csv"
+      ],
+      "tables": [
+        {
+          "columns": [
+            "First",
+            "Second",
+            "First only",
+            "Second only",
+            "Both",
+            "Neither",
+            "Gap"
+          ],
+          "rows": 6,
+          "title": "Explicit orders"
+        },
+        {
+          "columns": [
+            "First",
+            "Second",
+            "First only",
+            "Second only",
+            "Both",
+            "Neither",
+            "Gap"
+          ],
+          "rows": 6,
+          "title": "Visible decks"
+        }
+      ],
+      "title": "Where the two interfaces disagree"
+    },
+    "interruption": {
+      "label": "S13",
+      "record_sha256": "19036555259f1e91ef84074a634e092f4e7fbc1e71d3119627e7822d70fe2b8e",
+      "section": "Responses and scoring",
+      "sources": [
+        "../astra_next/binding/closure.json",
+        "../astra_next/binding/runs/release_c/prefix.jsonl.gz",
+        "analysis/archive.py",
+        "checks/recount.py",
+        "results/summary.json"
+      ],
+      "tables": [
+        {
+          "columns": [
+            "Reader",
+            "Keep",
+            "Switch",
+            "Orders",
+            "High",
+            "Low",
+            "Decks",
+            "Mean %"
+          ],
+          "rows": 2,
+          "title": "Coder prefix, 27 installations"
+        },
+        {
+          "columns": [
+            "Series",
+            "Keep / 120",
+            "Switch / 120",
+            "Orders / 60",
+            "Decks / 60",
+            "Gate possible"
+          ],
+          "rows": 3,
+          "title": "Bounds on the original 60 installations"
+        }
+      ],
+      "title": "What is missing after the stop?"
+    },
+    "joins": {
+      "label": "S48",
+      "record_sha256": "ebe521e582248acfcd0b07fe3fbb3b15ae908545818672ba991208dc3acd7136",
+      "section": "Source and behavior",
+      "sources": [
+        "results/suites.csv",
+        "results/selected.csv",
+        "analysis/callers.py",
+        "checks/behavior.py",
+        "analysis/caller_design.md"
+      ],
+      "tables": [
+        {
+          "columns": [
+            "Series",
+            "N",
+            "Both",
+            "Order only",
+            "Test only",
+            "Neither",
+            "All four",
+            "Unique"
+          ],
+          "rows": 4,
+          "title": "Input as the unit of analysis"
+        },
+        {
+          "columns": [
+            "Series",
+            "N",
+            "Both",
+            "Order only",
+            "Test only",
+            "Neither",
+            "All four",
+            "Unique"
+          ],
+          "rows": 4,
+          "title": "Suite as the unit of analysis"
+        }
+      ],
+      "title": "When passing and following diverge"
+    },
+    "law": {
+      "label": "S37",
+      "record_sha256": "439340e7aac2813c55c9c43e73af00dda47519de72de2f202054741962efc026",
+      "section": "Statistical sensitivity",
+      "sources": [
+        "analysis/paired.md",
+        "analysis/finite.py",
+        "results/finite.json",
+        "checks/finite.py",
+        "analysis/sampling.py",
+        "review/resampling.json"
+      ],
+      "tables": [
+        {
+          "columns": [
+            "Short name",
+            "Draws",
+            "One draw",
+            "How the mean is formed"
+          ],
+          "rows": 3,
+          "title": "Resampling schemes"
+        }
+      ],
+      "title": "What changes in a resample?"
+    },
+    "linked-sites": {
+      "label": "S49",
+      "record_sha256": "29b2a421f411add50cbd87d1ac2969f2308893c8fa4da2a4585ac7ee65190b60",
+      "section": "Source and behavior",
+      "sources": [
+        "results/suites.csv",
+        "results/selected.csv",
+        "analysis/callers.py",
+        "checks/behavior.py",
+        "analysis/caller_design.md"
+      ],
+      "tables": [
+        {
+          "columns": [
+            "ID",
+            "Package",
+            "Base",
+            "A/B",
+            "Literal",
+            "Suite"
+          ],
+          "rows": 12,
+          "title": "Four explicit decisions per interface"
+        }
+      ],
+      "title": "Which file would each reply select?"
+    },
+    "mappings": {
+      "label": "S24",
+      "record_sha256": "5dcf334ed6bc174b092b115271953cffedf1f407b92f075c4e0ab9fec8c35cf8",
+      "section": "Matched decisions",
+      "sources": [
+        "analysis/decoders.py",
+        "analysis/decoder.md",
+        "checks/headline.py",
+        "results/summary.json",
+        "results/pairs.csv"
+      ],
+      "tables": [
+        {
+          "columns": [
+            "Model",
+            "Rule",
+            "Exp. hits",
+            "Exp. sites",
+            "Inf. hits",
+            "Inf. sites",
+            "Mean %"
+          ],
+          "rows": 14,
+          "title": "Decoding letter replies"
+        }
+      ],
+      "title": "How much can a lookup recover?"
+    },
+    "mask-changes": {
+      "label": "S75",
+      "record_sha256": "74879c0051e223ada37e7ec68972daf42a699564f402d8f13b60860611dd30b7",
+      "section": "Display and masking",
+      "sources": [
+        "analysis/display.md",
+        "results/display.csv",
+        "results/display.json",
+        "analysis/display.py",
+        "checks/display.py",
+        "results/pairs.csv",
+        "results/summary.json"
+      ],
+      "tables": [
+        {
+          "columns": [
+            "Series",
+            "Neither",
+            "High only",
+            "Low only",
+            "Both",
+            "Incomplete"
+          ],
+          "rows": 4,
+          "title": "Changes from the masked decision in 120 triples per series"
+        },
+        {
+          "columns": [
+            "Series",
+            "Deck",
+            "K/S",
+            "S/K",
+            "Lose",
+            "Gain",
+            "Up",
+            "Down",
+            "Net"
+          ],
+          "rows": 8,
+          "title": "From one masked answer to a visible answer for each of 120 menus"
+        }
+      ],
+      "title": "Which choices change when the deck is visible?"
+    },
+    "match": {
+      "label": "S20",
+      "record_sha256": "4e12defd39b5b7488cd2d5300d51d88b12275e413be1f3a69cea45cbb93fe0f0",
+      "section": "Matched decisions",
+      "sources": [
+        "analysis/paired.md",
+        "results/matched.json",
+        "results/matched.csv",
+        "analysis/matched.py",
+        "checks/crosstab.py"
+      ],
+      "tables": [
+        {
+          "columns": [
+            "Series",
+            "Key",
+            "Order",
+            "Deck",
+            "Both",
+            "Order only",
+            "Deck only",
+            "Neither"
+          ],
+          "rows": 12,
+          "title": "Qwen3, 60 matches per row"
+        },
+        {
+          "columns": [
+            "Series",
+            "Matches",
+            "Both",
+            "Order only",
+            "Deck only",
+            "Neither",
+            "Exact"
+          ],
+          "rows": 7,
+          "title": "All four keys pooled within a series"
+        }
+      ],
+      "title": "Fix the desired physical edit"
+    },
+    "migration-ask": {
+      "label": "S59",
+      "record_sha256": "56df74c4463b706a69f0bbf617a32479b216710dd54ee25a31acea80bf49a017",
+      "section": "New migration inputs",
+      "sources": [
+        "holdout/score.py",
+        "holdout/audit.py",
+        "results/holdout.csv",
+        "results/holdout.json",
+        "checks/holdout.py",
+        "holdout/decision.py"
+      ],
+      "tables": [
+        {
+          "columns": [
+            "Test",
+            "Policy",
+            "Ask %",
+            "Error %",
+            "Total per 100"
+          ],
+          "rows": 10,
+          "title": "What the client would pay"
+        }
+      ],
+      "title": "When does a perfect answer change the file?"
+    },
+    "migration-assigned": {
+      "label": "S61",
+      "record_sha256": "7b101e3c9f76b3d826a24c29dd20be9eef6a60faf8cecdc0e84c92e908e9ac02",
+      "section": "New migration inputs",
+      "sources": [
+        "analysis/predictions.md",
+        "analysis/projection.py",
+        "checks/projection.py",
+        "results/projection.json",
+        "results/projection.csv",
+        "results/installations.csv",
+        "results/holdout_calls.csv"
+      ],
+      "tables": [
+        {
+          "columns": [
+            "Interface",
+            "Order",
+            "Loss %",
+            "Deck",
+            "Loss %",
+            "Mask",
+            "Loss %"
+          ],
+          "rows": 4,
+          "title": "Missing files and binding errors"
+        },
+        {
+          "columns": [
+            "Package",
+            "Base",
+            "Q L",
+            "Q M",
+            "Likely L",
+            "Likely M",
+            "Cal. L",
+            "Cal. M"
+          ],
+          "rows": 7,
+          "title": "Four visible deck replies per site and four inputs per decision"
+        }
+      ],
+      "title": "Which choices work on the assigned release?"
+    },
+    "migration-controls": {
+      "label": "S57",
+      "record_sha256": "7297cc862f466920034de4904d3e1e298a15409fe731aa07d10f35c60728a4c9",
+      "section": "New migration inputs",
+      "sources": [
+        "holdout/score.py",
+        "holdout/audit.py",
+        "results/holdout.csv",
+        "results/holdout.json",
+        "checks/holdout.py"
+      ],
+      "tables": [
+        {
+          "columns": [
+            "Policy",
+            "Cross loss",
+            "Cross %",
+            "Local loss",
+            "Local %"
+          ],
+          "rows": 15,
+          "title": "Mismatches over the full design"
+        }
+      ],
+      "title": "Policies and negative controls"
+    },
+    "migration-decisions": {
+      "label": "S53",
+      "record_sha256": "90c32949833c3bbe23cf11a6e58acc73954ce8a4df4a8a42fad698e87c8c9878",
+      "section": "New migration inputs",
+      "sources": [
+        "holdout/protocol.md",
+        "holdout/decision.py",
+        "holdout/design.json",
+        "holdout/calibration.json",
+        "holdout/plan.py"
+      ],
+      "tables": [
+        {
+          "columns": [
+            "Project",
+            "Base",
+            "Probe",
+            "Diff.",
+            "Z old",
+            "Z new",
+            "Fixed",
+            "Old",
+            "New"
+          ],
+          "rows": 14,
+          "title": "Reference is always the opposite release"
+        }
+      ],
+      "title": "Decisions fixed before the new calls"
+    },
+    "migration-evidence": {
+      "label": "S55",
+      "record_sha256": "f318d2af833a85b53008b9871d6a7e61409178e027550220361d0123e5b54eec",
+      "section": "New migration inputs",
+      "sources": [
+        "holdout/score.py",
+        "holdout/audit.py",
+        "results/holdout.csv",
+        "results/holdout.json",
+        "checks/holdout.py"
+      ],
+      "tables": [
+        {
+          "columns": [
+            "Package",
+            "Ref.",
+            "None",
+            "One",
+            "Both",
+            "Fixed",
+            "Signal",
+            "Gain",
+            "Local"
+          ],
+          "rows": 14,
+          "title": "New inputs by reference release"
+        }
+      ],
+      "title": "Where does the record help?"
+    },
+    "migration-inputs": {
+      "label": "S54",
+      "record_sha256": "4e941ef96a6c0df32faa2ed52fe6adff1b2637346ed874ca6bdf8c60d6ef0836",
+      "section": "New migration inputs",
+      "sources": [
+        "holdout/one_call.py",
+        "holdout/collect.py",
+        "holdout/calls.jsonl.gz",
+        "results/holdout_calls.csv",
+        "results/holdout_checks.csv"
+      ],
+      "tables": [
+        {
+          "columns": [
+            "Package",
+            "Observation",
+            "Inputs"
+          ],
+          "rows": 7,
+          "title": "Within each row, probes run from 0 through 3"
+        }
+      ],
+      "title": "Four new inputs per package"
+    },
+    "migration-overlap": {
+      "label": "S56",
+      "record_sha256": "2453a8c9c992c395e973772956eafeae046fccbd731302445c07c161171ca262",
+      "section": "New migration inputs",
+      "sources": [
+        "analysis/predictions.md",
+        "analysis/projection.py",
+        "checks/projection.py",
+        "results/projection.json",
+        "results/projection.csv",
+        "results/support.csv",
+        "results/holdout_calls.csv"
+      ],
+      "tables": [
+        {
+          "columns": [
+            "Reference / files",
+            "N",
+            "Pkgs",
+            "Local",
+            "Fixed",
+            "Signal",
+            "Wrong",
+            "Known"
+          ],
+          "rows": 6,
+          "title": "Same or different results under the two reference settings / two files"
+        }
+      ],
+      "title": "When must the file change with the setting?"
+    },
+    "migration-plan": {
+      "label": "S52",
+      "record_sha256": "58ab1cee3b3c126262b63ba0bf8068c2b54335538b3f16da0c47198b25a90248",
+      "section": "New migration inputs",
+      "sources": [
+        "holdout/protocol.md",
+        "holdout/decision.py",
+        "holdout/design.json",
+        "holdout/calibration.json",
+        "holdout/plan.py"
+      ],
+      "tables": [
+        {
+          "columns": [
+            "Stage",
+            "Available",
+            "Withheld"
+          ],
+          "rows": 3,
+          "title": "Three pieces of information, available in this order"
+        }
+      ],
+      "title": "What is the maintainer trying to preserve?"
+    },
+    "migration-projection": {
+      "label": "S60",
+      "record_sha256": "4b1c5d978a49dc8e8a0b621b2a9145d8592e55fb39dd6f7f755e8cdaf1ba1069",
+      "section": "New migration inputs",
+      "sources": [
+        "analysis/predictions.md",
+        "analysis/projection.py",
+        "checks/projection.py",
+        "results/projection.json",
+        "results/projection.csv",
+        "results/pairs.csv"
+      ],
+      "tables": [
+        {
+          "columns": [
+            "Rule",
+            "Ord. L",
+            "Ord. M",
+            "Deck L",
+            "Deck M",
+            "Mask L",
+            "Mask M"
+          ],
+          "rows": 9,
+          "title": "Failing to deliver the requested behavior, in percent"
+        }
+      ],
+      "title": "What would the selected files do?"
+    },
+    "migration-reliability": {
+      "label": "S62",
+      "record_sha256": "f85dc489c0c2205cfdb0624db6665f179df1db4c9cda44b03d33895aae527f89",
+      "section": "New migration inputs",
+      "sources": [
+        "analysis/reliability.md",
+        "analysis/reliability.py",
+        "results/reliability.csv",
+        "results/reliability.json",
+        "checks/reliability.py"
+      ],
+      "tables": [
+        {
+          "columns": [
+            "a %",
+            "d %",
+            "Fixed",
+            "Signal",
+            "Gain",
+            "Best fixed",
+            "Best signal",
+            "Gain"
+          ],
+          "rows": 6,
+          "title": "Original rules and minima when both rates are known"
+        }
+      ],
+      "title": "When would using the result hurt?"
+    },
+    "migration-value": {
+      "label": "S58",
+      "record_sha256": "1d6f43daf53dfa9b9047de8988ab0f10bac31e9d100bd3bc15ad649efab2dc22",
+      "section": "New migration inputs",
+      "sources": [
+        "analysis/behavior_value.md",
+        "analysis/behavior_value.py",
+        "results/behavior_value.csv",
+        "results/holdout.csv",
+        "checks/test_behavior_value.py"
+      ],
+      "tables": [
+        {
+          "columns": [
+            "Package",
+            "Ref.",
+            "m",
+            "v",
+            "r above",
+            "Fitted",
+            "Fixed +",
+            "Signal +",
+            "Actual"
+          ],
+          "rows": 14,
+          "title": "Test-fitted advantage and the cost of calibration"
+        }
+      ],
+      "title": "When is knowing the producer useful?"
+    },
+    "models": {
+      "label": "S11",
+      "record_sha256": "bef369c23f2ef8a088835d6e4f2f808224b4a84ee2cdcd4f40b4e4928efec416",
+      "section": "Design and records",
+      "sources": [
+        "reference/MODELS.md",
+        "checks/provenance.py",
+        "results/summary.json",
+        "../astra_next/collect.py"
+      ],
+      "tables": [
+        {
+          "columns": [
+            "Registry tag",
+            "Manifest",
+            "Model layer",
+            "Template layer"
+          ],
+          "rows": 4,
+          "title": "SHA-256 prefixes from the saved registry responses"
+        },
+        {
+          "columns": [
+            "Series",
+            "Replies",
+            "Input",
+            "Output",
+            "At limit"
+          ],
+          "rows": 7,
+          "title": "Usage on tasks from releases, in collection order"
+        }
+      ],
+      "title": "Model files, settings and token counts"
+    },
+    "new-model": {
+      "label": "S70",
+      "record_sha256": "3d78c005e9fc2cd0131553fc7ac94b5e2cfc368f44cdd96a34d51ea15ee19a77",
+      "section": "Reproduction",
+      "sources": [
+        "../astra_next/binding/lab.py",
+        "../astra_next/binding/test_lab.py",
+        "../astra_next/binding/protocol.md",
+        "../astra_next/binding/switch.md",
+        "../astra_next/binding/score.py"
+      ],
+      "tables": [
+        {
+          "columns": [
+            "Field",
+            "How to fill it"
+          ],
+          "rows": 5,
+          "title": "One answer per exported row, in the original order"
+        }
+      ],
+      "title": "How to score another model separately"
+    },
+    "notes": {
+      "label": "S10",
+      "record_sha256": "47ed64a7e8117e67eb2afad5d30aa80ece96a86e133806dc7acd9db4ff58218e",
+      "section": "Design and records",
+      "sources": [
+        "analysis/source_design.md",
+        "reference/releases.json",
+        "reference/READINGS.md",
+        "checks/source_audit.py"
+      ],
+      "tables": [
+        {
+          "columns": [
+            "Site",
+            "Package",
+            "Since",
+            "Lines",
+            "Reading"
+          ],
+          "rows": 10,
+          "title": "Ten examples of a stated change"
+        }
+      ],
+      "title": "Which changes do maintainers describe?"
+    },
+    "optimistic": {
+      "label": "S17",
+      "record_sha256": "c268a4bded58c6f9f1f80fe388afa52487af4be88f9dce7d74550823411753c3",
+      "section": "Responses and scoring",
+      "sources": [
+        "analysis/formatting.md",
+        "results/formatting.csv",
+        "results/formatting.json",
+        "checks/formatting.py"
+      ],
+      "tables": [
+        {
+          "columns": [
+            "Series",
+            "Task",
+            "Sites",
+            "Score",
+            "Credit",
+            "Fixed",
+            "Free"
+          ],
+          "rows": 12,
+          "title": "Installations passing all four trials"
+        }
+      ],
+      "title": "Could correcting every rejection suffice?"
+    },
+    "other-base": {
+      "label": "S46",
+      "record_sha256": "a91d796587c63ee0451d39ec0e40edb366cd0428a82b899839b4e75986f6dee5",
+      "section": "Source and behavior",
+      "sources": [
+        "../astra_next/runtime_pairs/calls.json",
+        "../astra_next/runtime_pairs/child.py",
+        "results/callers.csv",
+        "analysis/caller_design.md",
+        "checks/behavior.py"
+      ],
+      "tables": [
+        {
+          "columns": [
+            "Package, input",
+            "Old",
+            "New",
+            "Old edited",
+            "New edited"
+          ],
+          "rows": 14,
+          "title": "Complete inputs in the fixed panel"
+        }
+      ],
+      "title": "What the caller actually returned"
+    },
+    "parsing": {
+      "label": "S16",
+      "record_sha256": "90b9f6a1f2abb540b8d7a10b21436edfc400d30589837cb5df7b077b3d4a0189",
+      "section": "Responses and scoring",
+      "sources": [
+        "../astra_next/binding/plan.py",
+        "../astra_next/binding/recover_value.py",
+        "../astra_next/binding/recovery.md",
+        "results/formatting.json",
+        "analysis/formatting.py",
+        "checks/formatting.py"
+      ],
+      "tables": [
+        {
+          "columns": [
+            "Model",
+            "Task",
+            "Copy",
+            "Equiv.",
+            "Scalar",
+            "A/B",
+            "Set",
+            "Call",
+            "Out",
+            "N"
+          ],
+          "rows": 9,
+          "title": "First rule to identify a proposed value"
+        }
+      ],
+      "title": "Which literal responses count?"
+    },
+    "paths": {
+      "label": "S68",
+      "record_sha256": "972c222f2cc6a7f4fd3add83dc98089025fa76deac1d23b5c3b6f75cbc04a1f9",
+      "section": "Reproduction",
+      "sources": [
+        "results/installations.csv",
+        "results/pairs.csv",
+        "results/matched.csv",
+        "results/projects.csv",
+        "checks/recount.py",
+        "analysis/archive.py",
+        "results/holdout.csv",
+        "results/behavior_value.csv"
+      ],
+      "tables": [
+        {
+          "columns": [
+            "File",
+            "Rows",
+            "Unit"
+          ],
+          "rows": 12,
+          "title": "How to read the results directory"
+        }
+      ],
+      "title": "Follow one observation through the files"
+    },
+    "patterns": {
+      "label": "S15",
+      "record_sha256": "543e6c7b7129e6a22258e5d6bd1d7e8b4f35a35975653dd2bc9d7ed81c7a083c",
+      "section": "Responses and scoring",
+      "sources": [
+        "results/summary.json",
+        "results/projects.csv",
+        "results/pairs.csv",
+        "analysis/pairs.py",
+        "analysis/diagnostics.py"
+      ],
+      "tables": [
+        {
+          "columns": [
+            "Series",
+            "Right",
+            "Wrong",
+            "Same",
+            "Out",
+            "Exact",
+            "Any",
+            "All"
+          ],
+          "rows": 8,
+          "title": "Keep and switch"
+        },
+        {
+          "columns": [
+            "Series",
+            "Right",
+            "Wrong",
+            "Same",
+            "Out",
+            "Exact",
+            "Any",
+            "All"
+          ],
+          "rows": 8,
+          "title": "High and low"
+        }
+      ],
+      "title": "Two answers under the same menu"
+    },
+    "precedent": {
+      "label": "S63",
+      "record_sha256": "a3005c8b74d1bada2b900c9a394c47d4819e63317050dc5abd0158253954b46a",
+      "section": "Earlier studies",
+      "sources": [
+        "../astra_next/cohort/trace.json",
+        "../astra_next/cohort/results.json",
+        "../astra_next/cohort/recount.py",
+        "../astra_next/cohort/README.md"
+      ],
+      "tables": [
+        {
+          "columns": [
+            "Event",
+            "Truthful pass",
+            "False failure"
+          ],
+          "rows": 7,
+          "title": "Counts per arm"
+        },
+        {
+          "columns": [
+            "After 2 / after 3",
+            "Neither",
+            "Truth only",
+            "False only",
+            "Both"
+          ],
+          "rows": 4,
+          "title": "Which branch passes at each checkpoint?"
+        }
+      ],
+      "title": "How much does a stopping rule explain?"
+    },
+    "priors": {
+      "label": "S31",
+      "record_sha256": "907746fbea1eeb84ca6da09e3a1ad978e03bc5b7d19a86aa7c827bf1ef386938",
+      "section": "Decision analysis",
+      "sources": [
+        "analysis/stakes.md",
+        "analysis/stakes.py",
+        "results/stakes.json",
+        "checks/stakes.py"
+      ],
+      "tables": [
+        {
+          "columns": [
+            "Signal",
+            "Keep requested",
+            "Switch requested"
+          ],
+          "rows": 2,
+          "title": "Joint mass after fixing the display"
+        },
+        {
+          "columns": [
+            "Keep prior",
+            "Visible",
+            "Masked",
+            "Gap",
+            "Constant",
+            "Lookup",
+            "Deck"
+          ],
+          "rows": 9,
+          "title": "Expected agreement, unit error losses and no clarification"
+        }
+      ],
+      "title": "What changes with a different prior?"
+    },
+    "probes": {
+      "label": "S43",
+      "record_sha256": "32863f0a487977008698d21421dcc21c0787bb880ded0e5a4538b898fa705f8b",
+      "section": "Source and behavior",
+      "sources": [
+        "../astra_next/runtime_pairs/child.py",
+        "../astra_next/runtime_pairs/plan.md",
+        "../astra_next/runtime_pairs/calls.json",
+        "results/installations.csv",
+        "../astra_next/release_expansion/cases.json"
+      ],
+      "tables": [
+        {
+          "columns": [
+            "Site",
+            "Input 0",
+            "Input 1",
+            "Recorded observation"
+          ],
+          "rows": 12,
+          "title": "Two fixed inputs per package"
+        }
+      ],
+      "title": "Twelve callers and their observations"
+    },
+    "rebuild": {
+      "label": "S67",
+      "record_sha256": "cf0247cd80327d8c0b99fc761753078f378c60009bebe9ba450c06b0e2bd5ce9",
+      "section": "Reproduction",
+      "sources": [
+        "distribution/QUICK.md",
+        "checks/headline.py",
+        "checks/recount.py",
+        "checks/reconcile.py",
+        "review/recount.json",
+        "analysis/produce.py"
+      ],
+      "tables": [],
+      "title": "How to check the central comparison"
+    },
+    "replacements": {
+      "label": "S76",
+      "record_sha256": "3039db8b275803aa851549c876371d7ef1a222b003dda76ad984b63b003dfa1d",
+      "section": "Response sensitivity",
+      "sources": [
+        "analysis/replacements.md",
+        "results/replacements.csv",
+        "results/replacements.json",
+        "analysis/replacements.py",
+        "checks/replacements.py"
+      ],
+      "tables": [
+        {
+          "columns": [
+            "Series",
+            "None",
+            "One",
+            "Two",
+            "Three",
+            "Four"
+          ],
+          "rows": 4,
+          "title": "Installations by number of missed inferences"
+        },
+        {
+          "columns": [
+            "Series",
+            "Orders",
+            "Cost",
+            "Pairs",
+            "Cost",
+            "Sites",
+            "Cost"
+          ],
+          "rows": 4,
+          "title": "Minimum corrections to reach each explicit score"
+        }
+      ],
+      "title": "How easily could the zero change?"
+    },
+    "replication": {
+      "label": "S50",
+      "record_sha256": "c0f8697d6d7074c45ce560140f4fd3924749e28baa23d7b98a8b619b91188ddd",
+      "section": "Source and behavior",
+      "sources": [
+        "replay/protocol.md",
+        "replay/design.json",
+        "replay/calls.jsonl.gz",
+        "results/fresh.csv",
+        "results/fresh.json",
+        "replay/README.md",
+        "checks/fresh.py"
+      ],
+      "tables": [
+        {
+          "columns": [
+            "Package",
+            "Calls",
+            "Reached",
+            "Trace",
+            "Result",
+            "Joint"
+          ],
+          "rows": 13,
+          "title": "Agreement with the original observation at each address"
+        }
+      ],
+      "title": "Does the result depend on process reuse?"
+    },
+    "risks": {
+      "label": "S32",
+      "record_sha256": "b7201c451a046539575ef69126e5ca081a8f65e411de6941cbb28dff255e5bbc",
+      "section": "Decision analysis",
+      "sources": [
+        "analysis/stakes.md",
+        "analysis/stakes.py",
+        "results/stakes.json",
+        "checks/stakes.py"
+      ],
+      "tables": [
+        {
+          "columns": [
+            "Case",
+            "p",
+            "h",
+            "c",
+            "No signal",
+            "X favors keep",
+            "X favors switch"
+          ],
+          "rows": 8,
+          "title": "Best actions with the common 90% signal"
+        },
+        {
+          "columns": [
+            "Case",
+            "No signal",
+            "Reply",
+            "Signal",
+            "Saving",
+            "Fraction"
+          ],
+          "rows": 8,
+          "title": "Minimum expected loss in the eight cases"
+        }
+      ],
+      "title": "When the best decision changes"
+    },
+    "same-base": {
+      "label": "S45",
+      "record_sha256": "5bfc39a9fbb8bb626a874765618a2a8d382bd8c0cbc1b994eb2c8fbdb71be3f2",
+      "section": "Source and behavior",
+      "sources": [
+        "results/local.csv",
+        "../astra_next/runtime_pairs/calls.json",
+        "analysis/caller_design.md",
+        "checks/behavior.py"
+      ],
+      "tables": [
+        {
+          "columns": [
+            "Package",
+            "Tried",
+            "Full",
+            "Stable",
+            "Own",
+            "Edit",
+            "Diff.",
+            "OK",
+            "OK diff."
+          ],
+          "rows": 13,
+          "title": "Each unit is one base and one input"
+        }
+      ],
+      "title": "Does the edit matter on its own base?"
+    },
+    "screen": {
+      "label": "S28",
+      "record_sha256": "ff9a0034efa55b472b69253195f2421dae6a8ab21dea7ce403f60208366d283e",
+      "section": "Decision analysis",
+      "sources": [
+        "analysis/agreement.md",
+        "results/agreement.csv",
+        "results/agreement.json",
+        "analysis/agreement.py",
+        "checks/agreement.py"
+      ],
+      "tables": [
+        {
+          "columns": [
+            "Series",
+            "Task",
+            "N",
+            "Take",
+            "Best",
+            "Wrong",
+            "Split",
+            "Out",
+            "Best %"
+          ],
+          "rows": 16,
+          "title": "Count of decisions after comparing two replies"
+        }
+      ],
+      "title": "If the tool requires agreement across labels"
+    },
+    "shapes": {
+      "label": "S21",
+      "record_sha256": "86a771e6dbf3850eb4031e2e3cb6d03577a329431f97a84a1e4a2dd33b5180c3",
+      "section": "Matched decisions",
+      "sources": [
+        "analysis/paired.md",
+        "results/matched.json",
+        "results/matched.csv",
+        "analysis/matched.py",
+        "checks/crosstab.py"
+      ],
+      "tables": [
+        {
+          "columns": [
+            "Physical or letter pattern",
+            "Q A/B",
+            "Q lit.",
+            "Q rec.",
+            "M A/B",
+            "M lit.",
+            "M rec.",
+            "C lit."
+          ],
+          "rows": 10,
+          "title": "Explicit orders"
+        },
+        {
+          "columns": [
+            "Physical or letter pattern",
+            "Q A/B",
+            "Q lit.",
+            "Q rec.",
+            "M A/B",
+            "M lit.",
+            "M rec.",
+            "C lit."
+          ],
+          "rows": 10,
+          "title": "Inferred requests"
+        }
+      ],
+      "title": "Distinguishing a value from its name"
+    },
+    "shard": {
+      "label": "S72",
+      "record_sha256": "89a044944636da09fd0eb4eb243002166200526585b4c85f7a63de95c4f97038",
+      "section": "Test source",
+      "sources": [
+        "test_usage/README.md",
+        "test_usage/shard.py",
+        "results/shard.json",
+        "results/test_usage.csv",
+        "distribution/archives.csv"
+      ],
+      "tables": [
+        {
+          "columns": [
+            "Line",
+            "Parts",
+            "Part",
+            "Test sets",
+            "Expected",
+            "False",
+            "True"
+          ],
+          "rows": 2,
+          "title": "Row membership under the two defaults"
+        },
+        {
+          "columns": [
+            "Series",
+            "Order rows",
+            "Order size",
+            "Inferred rows",
+            "Inferred size"
+          ],
+          "rows": 4,
+          "title": "Original choices on this installation"
+        }
+      ],
+      "title": "Equal part sizes can hide different rows"
+    },
+    "shared-rules": {
+      "label": "S27",
+      "record_sha256": "251e0729b10937463fa4919d0df0ddcd71c0a7a9539469c90416f3c0b2699283",
+      "section": "Matched decisions",
+      "sources": [
+        "analysis/two_replies.md",
+        "analysis/combined.py",
+        "results/combined.csv",
+        "results/combined.json",
+        "checks/combined.py"
+      ],
+      "tables": [
+        {
+          "columns": [
+            "Replies",
+            "Votes",
+            "Order D",
+            "Order O",
+            "High (D)",
+            "Low (O)"
+          ],
+          "rows": 4,
+          "title": "The first presentation calls the display A, the second B"
+        },
+        {
+          "columns": [
+            "Rule",
+            "Votes only",
+            "Exp. hits",
+            "Exp. sites",
+            "Inf. hits",
+            "Inf. sites",
+            "Mean %"
+          ],
+          "rows": 16,
+          "title": "All common rules, outputs in the order AA, AB, BA, BB"
+        }
+      ],
+      "title": "A rule shared by all installations"
+    },
+    "shortcuts": {
+      "label": "S25",
+      "record_sha256": "c0420e688f62b5fccac3b0adb96f7d2810810660446c4eb584f7be3a4af2129f",
+      "section": "Matched decisions",
+      "sources": [
+        "analysis/decoder.md",
+        "analysis/diagnostics.py",
+        "analysis/decoders.py",
+        "results/summary.json",
+        "results/installations.csv",
+        "checks/headline.py"
+      ],
+      "tables": [
+        {
+          "columns": [
+            "Series",
+            "Task",
+            "0",
+            "+1",
+            "+2",
+            "+3",
+            "+4"
+          ],
+          "rows": 4,
+          "title": "Number of pairs by difference in input tokens"
+        }
+      ],
+      "title": "Length, card order and private randomness"
+    },
+    "simulation": {
+      "label": "S40",
+      "record_sha256": "33a824239c2225a6aeaa6faef412997c86be2d057b102ede251264be31e32f24",
+      "section": "Statistical sensitivity",
+      "sources": [
+        "analysis/sampling.py",
+        "results/resampling.json",
+        "checks/bootstrap.py",
+        "review/resampling.json"
+      ],
+      "tables": [
+        {
+          "columns": [
+            "Measure",
+            "Rate",
+            "Package",
+            "Cluster",
+            "Drop one",
+            "Drop group"
+          ],
+          "rows": 14,
+          "title": "Qwen3 letter responses"
+        }
+      ],
+      "title": "Simulated ranges and single deletions"
+    },
+    "sites1": {
+      "label": "S7",
+      "record_sha256": "4a0ddbc5c7f5386f2136c5349c02e375591ecce4c20b58e40a29e50698893141",
+      "section": "Design and records",
+      "sources": [
+        "results/installations.csv",
+        "results/projects.csv",
+        "../astra_next/release_expansion/cases.json"
+      ],
+      "tables": [
+        {
+          "columns": [
+            "ID",
+            "Package",
+            "Parameter",
+            "Older",
+            "Newer",
+            "Base",
+            "Shown",
+            "Exp.",
+            "Inf."
+          ],
+          "rows": 20,
+          "title": "Site, releases and decisions"
+        }
+      ],
+      "title": "Selected sites from R001 to R020"
+    },
+    "sites2": {
+      "label": "S8",
+      "record_sha256": "9bf3140125c4961d086986b420d10e023999e5002740be3ccf12472e04d99c30",
+      "section": "Design and records",
+      "sources": [
+        "results/installations.csv",
+        "results/projects.csv",
+        "../astra_next/release_expansion/cases.json"
+      ],
+      "tables": [
+        {
+          "columns": [
+            "ID",
+            "Package",
+            "Parameter",
+            "Older",
+            "Newer",
+            "Base",
+            "Shown",
+            "Exp.",
+            "Inf."
+          ],
+          "rows": 20,
+          "title": "Site, releases and decisions"
+        }
+      ],
+      "title": "Selected sites from R021 to R040"
+    },
+    "sites3": {
+      "label": "S9",
+      "record_sha256": "8502bbf98e3b30db495768db7111639212dfc80fbf226ce75220e4500fb5a281",
+      "section": "Design and records",
+      "sources": [
+        "results/installations.csv",
+        "results/projects.csv",
+        "../astra_next/release_expansion/cases.json"
+      ],
+      "tables": [
+        {
+          "columns": [
+            "ID",
+            "Package",
+            "Parameter",
+            "Older",
+            "Newer",
+            "Base",
+            "Shown",
+            "Exp.",
+            "Inf."
+          ],
+          "rows": 20,
+          "title": "Site, releases and decisions"
+        }
+      ],
+      "title": "Selected sites from R041 to R060"
+    },
+    "source-files": {
+      "label": "S42",
+      "record_sha256": "16a10cd55d2ec7415290edd6f05b073a70a609b2ea3acc8b06b1e7e4b58475c1",
+      "section": "Source and behavior",
+      "sources": [
+        "../astra_next/release_expansion/cases.json",
+        "../astra_next/source_patch/receipts.json",
+        "checks/verified_sources.json",
+        "analysis/source_design.md",
+        "checks/source_audit.py",
+        "../astra_next/source_patch/edit.py"
+      ],
+      "tables": [
+        {
+          "columns": [
+            "Base",
+            "Files",
+            "Min.",
+            "Max.",
+            "Shorter",
+            "Equal",
+            "Longer"
+          ],
+          "rows": 2,
+          "title": "All files by installed release"
+        },
+        {
+          "columns": [
+            "Release",
+            "Original",
+            "Start",
+            "End",
+            "New end",
+            "Keep",
+            "Switch"
+          ],
+          "rows": 2,
+          "title": "R009  ·  Click, HelpFormatter.write_usage, parameter prefix"
+        }
+      ],
+      "title": "What the tool can verify from source"
+    },
+    "sources": {
+      "label": "S69",
+      "record_sha256": "07b0a1875ccd0cf7923319eaa5c0e206e41ae33609f206be8940a3bbb95b121d",
+      "section": "Reproduction",
+      "sources": [
+        "distribution/archives.csv",
+        "distribution/SOURCES.md",
+        "checks/source_audit.py",
+        "replay/README.md",
+        "replay/protocol.md"
+      ],
+      "tables": [],
+      "title": "Two levels of source verification"
+    },
+    "subsets": {
+      "label": "S36",
+      "record_sha256": "93c503c3da65f55fb096d2e9d11bb863024590fdd24ea3c1cf420192da76ba45",
+      "section": "Statistical sensitivity",
+      "sources": [
+        "results/subsets.json",
+        "analysis/diagnostics.py",
+        "results/installations.csv",
+        "../astra_next/release_expansion/context.json",
+        "../astra_next/release_expansion/owner_groups.json"
+      ],
+      "tables": [
+        {
+          "columns": [
+            "Subset",
+            "N",
+            "A/B",
+            "Lit.",
+            "Best",
+            "Rev.",
+            "Repeat",
+            "Hits",
+            "Mean %"
+          ],
+          "rows": 14,
+          "title": "Qwen3, strict readings"
+        }
+      ],
+      "title": "How much do panel restrictions matter?"
+    },
+    "suites": {
+      "label": "S47",
+      "record_sha256": "f1f8aea47373f433bc7b7e88aa1bac061099c0baff09d971873ae25c5d9c7f3c",
+      "section": "Source and behavior",
+      "sources": [
+        "results/callers.csv",
+        "results/package_directions.csv",
+        "results/installations.csv",
+        "analysis/callers.py"
+      ],
+      "tables": [
+        {
+          "columns": [
+            "Package",
+            "Base",
+            "Assigned",
+            "Input 0",
+            "Input 1",
+            "Suite"
+          ],
+          "rows": 14,
+          "title": "Passes on each returning input and on the full suite"
+        },
+        {
+          "columns": [
+            "Bases",
+            "Unit",
+            "N",
+            "Edit",
+            "Original",
+            "Neither",
+            "Both"
+          ],
+          "rows": 4,
+          "title": "Counts by base and unit"
+        }
+      ],
+      "title": "What would the test accept?"
+    },
+    "test-usage": {
+      "label": "S71",
+      "record_sha256": "d58571b816a4bb71a798933ec0f03db099f980b10249e229ea995188ab053a6f",
+      "section": "Test source",
+      "sources": [
+        "test_usage/plan.md",
+        "test_usage/locations.jsonl",
+        "test_usage/scan.py",
+        "test_usage/audit_tokens.py",
+        "results/test_usage.json",
+        "checks/test_usage_records.py"
+      ],
+      "tables": [
+        {
+          "columns": [
+            "Measure",
+            "Older",
+            "Newer",
+            "Pooled"
+          ],
+          "rows": 11,
+          "title": "Test paths, parsed files, calls and packages"
+        },
+        {
+          "columns": [
+            "Series",
+            "Orders",
+            "Inferred",
+            "Same",
+            "Other orders",
+            "Other same"
+          ],
+          "rows": 4,
+          "title": "Does the interface contrast persist in this subset?"
+        }
+      ],
+      "title": "Which literals appear in distributed tests?"
+    },
+    "timeline": {
+      "label": "S4",
+      "record_sha256": "18b7bfa3357d5969b5b5dc5ea67063a23275c78ea5115894f258f8ef97ba8363",
+      "section": "Design and records",
+      "sources": [
+        "../astra_next/binding/protocol.md",
+        "../astra_next/binding/switch.md",
+        "../astra_next/binding/recovery.md",
+        "../astra_next/binding/closure.json",
+        "results/summary.json"
+      ],
+      "tables": [
+        {
+          "columns": [
+            "Stage",
+            "Model",
+            "Output",
+            "Frozen",
+            "First",
+            "Last",
+            "Replies",
+            "Plan"
+          ],
+          "rows": 12,
+          "title": "Saved times on 16 December 2026, UTC"
+        }
+      ],
+      "title": "When the design changed"
+    },
+    "totals": {
+      "label": "S14",
+      "record_sha256": "f19ba60d30055de07ab6f6b070f0872f1d836207dfc02cbe8de179315898e4bb",
+      "section": "Responses and scoring",
+      "sources": [
+        "results/summary.json",
+        "results/projects.csv",
+        "results/pairs.csv",
+        "../astra_next/binding/protocol.md",
+        "../astra_next/binding/switch.md",
+        "analysis/pairs.py"
+      ],
+      "tables": [
+        {
+          "columns": [
+            "Series",
+            "Keep",
+            "Switch",
+            "Hits",
+            "Pairs",
+            "Sites",
+            "Out",
+            "Gate"
+          ],
+          "rows": 6,
+          "title": "Explicit orders"
+        },
+        {
+          "columns": [
+            "Series",
+            "High",
+            "Low",
+            "Hits",
+            "Pairs",
+            "Sites",
+            "Out",
+            "Mask out"
+          ],
+          "rows": 6,
+          "title": "Inferred requests"
+        }
+      ],
+      "title": "All completed series under both readings"
+    },
+    "two-answers": {
+      "label": "S26",
+      "record_sha256": "2c262c4452259a6be31164c72a6a7f68372228661d58172f84dcd6b4b251de98",
+      "section": "Matched decisions",
+      "sources": [
+        "analysis/two_replies.md",
+        "analysis/combined.py",
+        "results/combined.csv",
+        "results/combined.json",
+        "checks/combined.py"
+      ],
+      "tables": [
+        {
+          "columns": [
+            "Interface",
+            "Task",
+            "Text",
+            "Parsed",
+            "Votes",
+            "Hits",
+            "Mean %"
+          ],
+          "rows": 8,
+          "title": "How many sites permit two optimal outputs?"
+        }
+      ],
+      "title": "One decision from two labelings"
+    },
+    "type-targets": {
+      "label": "S35",
+      "record_sha256": "0f83e5e919fbfb6fe4ae1ee88b664c7e78755f0ce9434cbd4bff97233f312a7d",
+      "section": "Statistical sensitivity",
+      "sources": [
+        "analysis/menus.md",
+        "analysis/menus.py",
+        "results/menus.json",
+        "results/menus.csv",
+        "checks/menus.py"
+      ],
+      "tables": [
+        {
+          "columns": [
+            "Series",
+            "Target",
+            "A",
+            "B",
+            "Both",
+            "Hits",
+            "Wrong",
+            "Out"
+          ],
+          "rows": 6,
+          "title": "Qwen3 at the 36 menus offering None"
+        },
+        {
+          "columns": [
+            "Literal rule",
+            "None",
+            "Groups",
+            "Orders",
+            "Sites",
+            "Delete one group"
+          ],
+          "rows": 4,
+          "title": "Qwen3 letters minus the stated literal reading, percentage points"
+        }
+      ],
+      "title": "Requesting the same value under both labels"
+    },
+    "types": {
+      "label": "S34",
+      "record_sha256": "eb2ac8359e31deed9a3b0806f34e8e63f5d57980d25e1253b367348b2b27a9aa",
+      "section": "Statistical sensitivity",
+      "sources": [
+        "analysis/menus.md",
+        "analysis/menus.py",
+        "results/menus.json",
+        "results/menus.csv",
+        "checks/menus.py"
+      ],
+      "tables": [
+        {
+          "columns": [
+            "Values",
+            "N",
+            "A/B",
+            "Hits",
+            "Lit.",
+            "Hits",
+            "Rec.",
+            "Hits"
+          ],
+          "rows": 9,
+          "title": "Qwen3 explicit orders by unordered pair of literal types"
+        },
+        {
+          "columns": [
+            "None",
+            "Series",
+            "N",
+            "0",
+            "1",
+            "2",
+            "3",
+            "4",
+            "Hits"
+          ],
+          "rows": 6,
+          "title": "How individual failures accumulate"
+        }
+      ],
+      "title": "When one option is None"
+    },
+    "values": {
+      "label": "S33",
+      "record_sha256": "9004e3652112c21e1b3f4e1cad1bb3842fdf2bc6d3fb1181456b4ce355d0197e",
+      "section": "Decision analysis",
+      "sources": [
+        "analysis/stakes.md",
+        "analysis/stakes.py",
+        "results/stakes.json",
+        "checks/stakes.py"
+      ],
+      "tables": [
+        {
+          "columns": [
+            "Series",
+            "Pairs",
+            "Repeats",
+            "Distinct",
+            "Fraction %"
+          ],
+          "rows": 4,
+          "title": "Recovery of a common positive reduction in loss"
+        },
+        {
+          "columns": [
+            "Maximum weight",
+            "Lowest %",
+            "Highest %"
+          ],
+          "rows": 4,
+          "title": "Qwen3 letters under bounded site weights"
+        }
+      ],
+      "title": "Which fraction of the possible gain remains?"
+    },
+    "weighted": {
+      "label": "S23",
+      "record_sha256": "8589ae81b90e07159a8974b38f47ec5b119a137f8dbc003667d2eb32ea729c3e",
+      "section": "Matched decisions",
+      "sources": [
+        "results/summary.json",
+        "results/pairs.csv",
+        "analysis/diagnostics.py",
+        "analysis/pairs.py",
+        "checks/recount.py"
+      ],
+      "tables": [
+        {
+          "columns": [
+            "Series",
+            "Keep V",
+            "Switch V",
+            "All V",
+            "Keep M",
+            "Switch M",
+            "All M"
+          ],
+          "rows": 6,
+          "title": "Weighted counts, conditional on the actual request"
+        },
+        {
+          "columns": [
+            "Series",
+            "Valid V",
+            "Valid M",
+            "Best",
+            "Usability",
+            "Choice",
+            "Gap"
+          ],
+          "rows": 6,
+          "title": "Visible minus masked agreement, percentage points"
+        }
+      ],
+      "title": "Scoring agreement with a hidden ticket"
+    }
+  },
+  "sequence": [
+    "contents",
+    "contents-more",
+    "contents-last",
+    "timeline",
+    "history",
+    "frame",
+    "sites1",
+    "sites2",
+    "sites3",
+    "notes",
+    "models",
+    "example",
+    "interruption",
+    "totals",
+    "patterns",
+    "parsing",
+    "optimistic",
+    "fallback",
+    "interfaces",
+    "match",
+    "shapes",
+    "displays",
+    "weighted",
+    "mappings",
+    "shortcuts",
+    "two-answers",
+    "shared-rules",
+    "screen",
+    "contrast",
+    "fees",
+    "priors",
+    "risks",
+    "values",
+    "types",
+    "type-targets",
+    "subsets",
+    "law",
+    "contrasts",
+    "cutoffs",
+    "simulation",
+    "deck-weights",
+    "source-files",
+    "probes",
+    "coverage",
+    "same-base",
+    "other-base",
+    "suites",
+    "joins",
+    "linked-sites",
+    "replication",
+    "caller-selection",
+    "migration-plan",
+    "migration-decisions",
+    "migration-inputs",
+    "migration-evidence",
+    "migration-overlap",
+    "migration-controls",
+    "migration-value",
+    "migration-ask",
+    "migration-projection",
+    "migration-assigned",
+    "migration-reliability",
+    "precedent",
+    "earlier",
+    "earlier-cues",
+    "earlier-contrast",
+    "rebuild",
+    "paths",
+    "sources",
+    "new-model",
+    "test-usage",
+    "shard",
+    "buffer",
+    "allocation",
+    "mask-changes",
+    "replacements"
+  ]
+}

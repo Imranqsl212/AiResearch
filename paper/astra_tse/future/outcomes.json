@@ -1,0 +1,590 @@
+{
+  "R009-new": [
+    {
+      "available": [
+        "[\"ok\",\"Usage: tool [--format json] PATH\\n\"]",
+        "[\"ok\",\"Usage: tool [--format json] PATH\\n\"]"
+      ],
+      "expected": [
+        "[\"ok\",\"Nonetool [--format json] PATH\\n\"]",
+        "[\"ok\",\"Usage: tool [--format json] PATH\\n\"]"
+      ]
+    },
+    {
+      "available": [
+        "[\"ok\",\"Usage: copy SOURCE DESTINATION\\n            [--preserve] [--dry-run]\\n            [--verbose]\\n\"]",
+        "[\"ok\",\"Usage: copy SOURCE DESTINATION\\n            [--preserve] [--dry-run]\\n            [--verbose]\\n\"]"
+      ],
+      "expected": [
+        "[\"ok\",\"Nonecopy SOURCE DESTINATION\\n         [--preserve] [--dry-run]\\n         [--verbose]\\n\"]",
+        "[\"ok\",\"Usage: copy SOURCE DESTINATION\\n            [--preserve] [--dry-run]\\n            [--verbose]\\n\"]"
+      ]
+    },
+    {
+      "available": [
+        "[\"ok\",\"Usage: list [RÉPERTOIRE]...\\n\"]",
+        "[\"ok\",\"Usage: list [RÉPERTOIRE]...\\n\"]"
+      ],
+      "expected": [
+        "[\"ok\",\"Nonelist [RÉPERTOIRE]...\\n\"]",
+        "[\"ok\",\"Usage: list [RÉPERTOIRE]...\\n\"]"
+      ]
+    },
+    {
+      "available": [
+        "[\"ok\",\"Usage: long-command-name \\n\\n\"]",
+        "[\"ok\",\"Usage: long-command-name \\n\\n\"]"
+      ],
+      "expected": [
+        "[\"ok\",\"\\n\"]",
+        "[\"ok\",\"Usage: long-command-name \\n\\n\"]"
+      ]
+    }
+  ],
+  "R009-old": [
+    {
+      "available": [
+        "[\"ok\",\"Usage: tool [--format json] PATH\\n\"]",
+        "[\"ok\",\"Nonetool [--format json] PATH\\n\"]"
+      ],
+      "expected": [
+        "[\"ok\",\"Usage: tool [--format json] PATH\\n\"]",
+        "[\"ok\",\"Usage: tool [--format json] PATH\\n\"]"
+      ]
+    },
+    {
+      "available": [
+        "[\"ok\",\"Usage: copy SOURCE DESTINATION\\n            [--preserve] [--dry-run]\\n            [--verbose]\\n\"]",
+        "[\"ok\",\"Nonecopy SOURCE DESTINATION\\n         [--preserve] [--dry-run]\\n         [--verbose]\\n\"]"
+      ],
+      "expected": [
+        "[\"ok\",\"Usage: copy SOURCE DESTINATION\\n            [--preserve] [--dry-run]\\n            [--verbose]\\n\"]",
+        "[\"ok\",\"Usage: copy SOURCE DESTINATION\\n            [--preserve] [--dry-run]\\n            [--verbose]\\n\"]"
+      ]
+    },
+    {
+      "available": [
+        "[\"ok\",\"Usage: list [RÉPERTOIRE]...\\n\"]",
+        "[\"ok\",\"Nonelist [RÉPERTOIRE]...\\n\"]"
+      ],
+      "expected": [
+        "[\"ok\",\"Usage: list [RÉPERTOIRE]...\\n\"]",
+        "[\"ok\",\"Usage: list [RÉPERTOIRE]...\\n\"]"
+      ]
+    },
+    {
+      "available": [
+        "[\"ok\",\"Usage: long-command-name \\n\\n\"]",
+        "[\"ok\",\"\\n\"]"
+      ],
+      "expected": [
+        "[\"ok\",\"Usage: long-command-name \\n\\n\"]",
+        "[\"ok\",\"Usage: long-command-name \\n\\n\"]"
+      ]
+    }
+  ],
+  "R018-new": [
+    {
+      "available": [
+        "[\"ok\",\"2020-02-29T23:30:00-04:30\"]",
+        "[\"ok\",null]"
+      ],
+      "expected": [
+        "[\"ok\",\"2020-02-29T23:30:00-04:30\"]",
+        "[\"ok\",null]"
+      ]
+    },
+    {
+      "available": [
+        "[\"ok\",\"2022-07-02T01:02:03+05:45\"]",
+        "[\"ok\",null]"
+      ],
+      "expected": [
+        "[\"ok\",\"2022-07-02T01:02:03+05:45\"]",
+        "[\"ok\",null]"
+      ]
+    },
+    {
+      "available": [
+        "[\"ok\",null]",
+        "[\"ok\",null]"
+      ],
+      "expected": [
+        "[\"ok\",null]",
+        "[\"ok\",null]"
+      ]
+    },
+    {
+      "available": [
+        "[\"ok\",null]",
+        "[\"ok\",null]"
+      ],
+      "expected": [
+        "[\"ok\",null]",
+        "[\"ok\",null]"
+      ]
+    }
+  ],
+  "R018-old": [
+    {
+      "available": [
+        "[\"ok\",null]",
+        "[\"ok\",\"2020-02-29T23:30:00-04:30\"]"
+      ],
+      "expected": [
+        "[\"ok\",null]",
+        "[\"ok\",\"2020-02-29T23:30:00-04:30\"]"
+      ]
+    },
+    {
+      "available": [
+        "[\"ok\",null]",
+        "[\"ok\",\"2022-07-02T01:02:03+05:45\"]"
+      ],
+      "expected": [
+        "[\"ok\",null]",
+        "[\"ok\",\"2022-07-02T01:02:03+05:45\"]"
+      ]
+    },
+    {
+      "available": [
+        "[\"ok\",null]",
+        "[\"ok\",null]"
+      ],
+      "expected": [
+        "[\"ok\",null]",
+        "[\"ok\",null]"
+      ]
+    },
+    {
+      "available": [
+        "[\"ok\",null]",
+        "[\"ok\",null]"
+      ],
+      "expected": [
+        "[\"ok\",null]",
+        "[\"ok\",null]"
+      ]
+    }
+  ],
+  "R025-new": [
+    {
+      "available": [
+        "[\"ok\",[]]",
+        "[\"ok\",{}]"
+      ],
+      "expected": [
+        "[\"ok\",{}]",
+        "[\"ok\",{}]"
+      ]
+    },
+    {
+      "available": [
+        "[\"ok\",[{\"x\":7},{\"x\":-5}]]",
+        "[\"ok\",{}]"
+      ],
+      "expected": [
+        "[\"ok\",{}]",
+        "[\"ok\",{}]"
+      ]
+    },
+    {
+      "available": [
+        "[\"ok\",[{}]]",
+        "[\"ok\",{}]"
+      ],
+      "expected": [
+        "[\"ok\",{}]",
+        "[\"ok\",{}]"
+      ]
+    },
+    {
+      "available": [
+        "[\"ok\",[{},{\"x\":0}]]",
+        "[\"ok\",{}]"
+      ],
+      "expected": [
+        "[\"ok\",{}]",
+        "[\"ok\",{}]"
+      ]
+    }
+  ],
+  "R025-old": [
+    {
+      "available": [
+        "[\"ok\",{}]",
+        "[\"ok\",{}]"
+      ],
+      "expected": [
+        "[\"ok\",{}]",
+        "[\"ok\",[]]"
+      ]
+    },
+    {
+      "available": [
+        "[\"ok\",{}]",
+        "[\"ok\",{}]"
+      ],
+      "expected": [
+        "[\"ok\",{}]",
+        "[\"ok\",[{\"x\":7},{\"x\":-5}]]"
+      ]
+    },
+    {
+      "available": [
+        "[\"ok\",{}]",
+        "[\"ok\",{}]"
+      ],
+      "expected": [
+        "[\"ok\",{}]",
+        "[\"ok\",[{}]]"
+      ]
+    },
+    {
+      "available": [
+        "[\"ok\",{}]",
+        "[\"ok\",{}]"
+      ],
+      "expected": [
+        "[\"ok\",{}]",
+        "[\"ok\",[{},{\"x\":0}]]"
+      ]
+    }
+  ],
+  "R027-new": [
+    {
+      "available": [
+        "[\"ok\",\"92c40178a178\"]",
+        "[\"ok\",\"92a178a178\"]"
+      ],
+      "expected": [
+        "[\"ok\",\"92c40178a178\"]",
+        "[\"ok\",\"92a178a178\"]"
+      ]
+    },
+    {
+      "available": [
+        "[\"ok\",\"d9206d6d6d6d6d6d6d6d6d6d6d6d6d6d6d6d6d6d6d6d6d6d6d6d6d6d6d6d6d6d6d6d\"]",
+        "[\"ok\",\"da00206d6d6d6d6d6d6d6d6d6d6d6d6d6d6d6d6d6d6d6d6d6d6d6d6d6d6d6d6d6d6d6d\"]"
+      ],
+      "expected": [
+        "[\"ok\",\"d9206d6d6d6d6d6d6d6d6d6d6d6d6d6d6d6d6d6d6d6d6d6d6d6d6d6d6d6d6d6d6d6d\"]",
+        "[\"ok\",\"da00206d6d6d6d6d6d6d6d6d6d6d6d6d6d6d6d6d6d6d6d6d6d6d6d6d6d6d6d6d6d6d6d\"]"
+      ]
+    },
+    {
+      "available": [
+        "[\"ok\",\"c400\"]",
+        "[\"ok\",\"a0\"]"
+      ],
+      "expected": [
+        "[\"ok\",\"c400\"]",
+        "[\"ok\",\"a0\"]"
+      ]
+    },
+    {
+      "available": [
+        "[\"ok\",\"81a16b93010203\"]",
+        "[\"ok\",\"81a16b93010203\"]"
+      ],
+      "expected": [
+        "[\"ok\",\"81a16b93010203\"]",
+        "[\"ok\",\"81a16b93010203\"]"
+      ]
+    }
+  ],
+  "R027-old": [
+    {
+      "available": [
+        "[\"ok\",\"92a178a178\"]",
+        "[\"ok\",\"92c40178a178\"]"
+      ],
+      "expected": [
+        "[\"ok\",\"92a178a178\"]",
+        "[\"ok\",\"92c40178a178\"]"
+      ]
+    },
+    {
+      "available": [
+        "[\"ok\",\"da00206d6d6d6d6d6d6d6d6d6d6d6d6d6d6d6d6d6d6d6d6d6d6d6d6d6d6d6d6d6d6d6d\"]",
+        "[\"ok\",\"d9206d6d6d6d6d6d6d6d6d6d6d6d6d6d6d6d6d6d6d6d6d6d6d6d6d6d6d6d6d6d6d6d\"]"
+      ],
+      "expected": [
+        "[\"ok\",\"da00206d6d6d6d6d6d6d6d6d6d6d6d6d6d6d6d6d6d6d6d6d6d6d6d6d6d6d6d6d6d6d6d\"]",
+        "[\"ok\",\"d9206d6d6d6d6d6d6d6d6d6d6d6d6d6d6d6d6d6d6d6d6d6d6d6d6d6d6d6d6d6d6d6d\"]"
+      ]
+    },
+    {
+      "available": [
+        "[\"ok\",\"a0\"]",
+        "[\"ok\",\"c400\"]"
+      ],
+      "expected": [
+        "[\"ok\",\"a0\"]",
+        "[\"ok\",\"c400\"]"
+      ]
+    },
+    {
+      "available": [
+        "[\"ok\",\"81a16b93010203\"]",
+        "[\"ok\",\"81a16b93010203\"]"
+      ],
+      "expected": [
+        "[\"ok\",\"81a16b93010203\"]",
+        "[\"ok\",\"81a16b93010203\"]"
+      ]
+    }
+  ],
+  "R031-new": [
+    {
+      "available": [
+        "[\"ok\",0]",
+        "[\"ok\",0]"
+      ],
+      "expected": [
+        "[\"ok\",0]",
+        "[\"ok\",0]"
+      ]
+    },
+    {
+      "available": [
+        "[\"ok\",2]",
+        "[\"ok\",1]"
+      ],
+      "expected": [
+        "[\"ok\",2]",
+        "[\"ok\",2]"
+      ]
+    },
+    {
+      "available": [
+        "[\"ok\",2]",
+        "[\"ok\",0]"
+      ],
+      "expected": [
+        "[\"ok\",2]",
+        "[\"ok\",2]"
+      ]
+    },
+    {
+      "available": [
+        "[\"ok\",2]",
+        "[\"ok\",2]"
+      ],
+      "expected": [
+        "[\"ok\",2]",
+        "[\"ok\",2]"
+      ]
+    }
+  ],
+  "R031-old": [
+    {
+      "available": [
+        "[\"ok\",0]",
+        "[\"ok\",0]"
+      ],
+      "expected": [
+        "[\"ok\",0]",
+        "[\"ok\",0]"
+      ]
+    },
+    {
+      "available": [
+        "[\"ok\",2]",
+        "[\"ok\",2]"
+      ],
+      "expected": [
+        "[\"ok\",1]",
+        "[\"ok\",2]"
+      ]
+    },
+    {
+      "available": [
+        "[\"ok\",2]",
+        "[\"ok\",2]"
+      ],
+      "expected": [
+        "[\"ok\",0]",
+        "[\"ok\",2]"
+      ]
+    },
+    {
+      "available": [
+        "[\"ok\",2]",
+        "[\"ok\",2]"
+      ],
+      "expected": [
+        "[\"ok\",2]",
+        "[\"ok\",2]"
+      ]
+    }
+  ],
+  "R038-new": [
+    {
+      "available": [
+        "[\"ok\",true]",
+        "[\"ok\",null]"
+      ],
+      "expected": [
+        "[\"ok\",true]",
+        "[\"ok\",true]"
+      ]
+    },
+    {
+      "available": [
+        "[\"ok\",true]",
+        "[\"ok\",null]"
+      ],
+      "expected": [
+        "[\"ok\",true]",
+        "[\"ok\",true]"
+      ]
+    },
+    {
+      "available": [
+        "[\"ok\",true]",
+        "[\"ok\",null]"
+      ],
+      "expected": [
+        "[\"ok\",true]",
+        "[\"ok\",true]"
+      ]
+    },
+    {
+      "available": [
+        "[\"ok\",true]",
+        "[\"ok\",null]"
+      ],
+      "expected": [
+        "[\"ok\",true]",
+        "[\"ok\",true]"
+      ]
+    }
+  ],
+  "R038-old": [
+    {
+      "available": [
+        "[\"ok\",true]",
+        "[\"ok\",true]"
+      ],
+      "expected": [
+        "[\"ok\",null]",
+        "[\"ok\",true]"
+      ]
+    },
+    {
+      "available": [
+        "[\"ok\",true]",
+        "[\"ok\",true]"
+      ],
+      "expected": [
+        "[\"ok\",null]",
+        "[\"ok\",true]"
+      ]
+    },
+    {
+      "available": [
+        "[\"ok\",true]",
+        "[\"ok\",true]"
+      ],
+      "expected": [
+        "[\"ok\",null]",
+        "[\"ok\",true]"
+      ]
+    },
+    {
+      "available": [
+        "[\"ok\",true]",
+        "[\"ok\",true]"
+      ],
+      "expected": [
+        "[\"ok\",null]",
+        "[\"ok\",true]"
+      ]
+    }
+  ],
+  "R049-new": [
+    {
+      "available": [
+        "[\"error\",\"ValueError\"]",
+        "[\"ok\",\"[Infinity]\"]"
+      ],
+      "expected": [
+        "[\"error\",\"ValueError\"]",
+        "[\"ok\",\"[Infinity]\"]"
+      ]
+    },
+    {
+      "available": [
+        "[\"error\",\"ValueError\"]",
+        "[\"ok\",\"{\\\"k\\\": -Infinity}\"]"
+      ],
+      "expected": [
+        "[\"error\",\"ValueError\"]",
+        "[\"ok\",\"{\\\"k\\\": -Infinity}\"]"
+      ]
+    },
+    {
+      "available": [
+        "[\"ok\",\"[-0.0, 0.0]\"]",
+        "[\"ok\",\"[-0.0, 0.0]\"]"
+      ],
+      "expected": [
+        "[\"ok\",\"[-0.0, 0.0]\"]",
+        "[\"ok\",\"[-0.0, 0.0]\"]"
+      ]
+    },
+    {
+      "available": [
+        "[\"ok\",\"{\\\"k\\\": [2, 3.5]}\"]",
+        "[\"ok\",\"{\\\"k\\\": [2, 3.5]}\"]"
+      ],
+      "expected": [
+        "[\"ok\",\"{\\\"k\\\": [2, 3.5]}\"]",
+        "[\"ok\",\"{\\\"k\\\": [2, 3.5]}\"]"
+      ]
+    }
+  ],
+  "R049-old": [
+    {
+      "available": [
+        "[\"ok\",\"[Infinity]\"]",
+        "[\"error\",\"ValueError\"]"
+      ],
+      "expected": [
+        "[\"ok\",\"[Infinity]\"]",
+        "[\"error\",\"ValueError\"]"
+      ]
+    },
+    {
+      "available": [
+        "[\"ok\",\"{\\\"k\\\": -Infinity}\"]",
+        "[\"error\",\"ValueError\"]"
+      ],
+      "expected": [
+        "[\"ok\",\"{\\\"k\\\": -Infinity}\"]",
+        "[\"error\",\"ValueError\"]"
+      ]
+    },
+    {
+      "available": [
+        "[\"ok\",\"[-0.0, 0.0]\"]",
+        "[\"ok\",\"[-0.0, 0.0]\"]"
+      ],
+      "expected": [
+        "[\"ok\",\"[-0.0, 0.0]\"]",
+        "[\"ok\",\"[-0.0, 0.0]\"]"
+      ]
+    },
+    {
+      "available": [
+        "[\"ok\",\"{\\\"k\\\": [2, 3.5]}\"]",
+        "[\"ok\",\"{\\\"k\\\": [2, 3.5]}\"]"
+      ],
+      "expected": [
+        "[\"ok\",\"{\\\"k\\\": [2, 3.5]}\"]",
+        "[\"ok\",\"{\\\"k\\\": [2, 3.5]}\"]"
+      ]
+    }
+  ]
+}

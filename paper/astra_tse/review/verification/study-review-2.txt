@@ -1,0 +1,23 @@
+405 distributed files match the root manifest.
+
+Checking records
+Historical selection and argument check {'projects': 240, 'paired': 202, 'duplicate_path': 0, 'files': 20294, 'parsed': 20243, 'excluded_parameters': 3, 'changed_projects_before_exclusions': 63, 'changed_parameters': 297, 'unreadable': 51, 'eligible': 61, 'binding_checks': 732, 'same_shape': 38, 'method': 44, 'has_none': 36, 'decorated': 5, 'placeholder': 8, 'selected': 61, 'owner_proxies': 55}
+Historical cohorts verified 14 [3, 2] 40
+{'planned': 3600, 'received': 2670, 'unresolved': 1, 'unstarted': 929} {'both_labels': [3, 36, 60], 'reversal': [0, 33, 60], 'keep': [37, 103, 120], 'change': [22, 88, 120], 'collision': [20, 86, 120]}
+Verified shortcut controls, coverage decomposition and length stops.
+{'calls': 288, 'traced': 234, 'incomplete': 10, 'same': 8, 'same_matches': 12, 'stable_overrides': 56, 'tested_overrides': 56, 'different': 5, 'different_matches': 8, 'exception': 1, 'exception_matches': 2}
+Checked 65 file references and two earlier sources. 5 primary and 7 sensitivity definitions. Used archived object identifiers.
+120 pinned archives, 88081501 compressed bytes.
+headline.zip 545176 bytes 238b6040051c330270bb493bd5f1a3a6ce607ba2d8c71afb9f79659f46eb5c39
+Verified 288 addresses and the per-call logic. b31a6b7b75a519e90f012a1dd2059de2746ab1a73a50ffe73aa36af85a4c9a55
+{"bounds": [288, 288], "completed": 288, "cpu_with_monitor": 43.7946, "exact": 288, "identical_packages": 12, "input_status": {"different": 5, "exception": 1, "incomplete": 10, "same": 8}, "peak_worker_kib": 54608, "same_result": 288, "same_trace": 288, "unresolved": 0, "unstarted": 0}
+48 directions assessed for changes, including failures. 0 differences.
+336 addresses and 28 calibration tables c7c8a579931516973fe46e5ff4c184de5ce6f6f40d30762d8bb3aa387ef63502
+Dispatch {'design': 'c7c8a579931516973fe46e5ff4c184de5ce6f6f40d30762d8bb3aa387ef63502', 'last_receipt': '059cc64d3b186547a080c701fc43ab23595b7fd02c5a4df03e998f5250d7a80a', 'planned': 336, 'received': 336, 'unresolved': 0, 'unstarted': 0, 'events': 399, 'status': {'ok': 324, 'error': 12}, 'cpu_with_monitor': 54.6534, 'peak_worker_kib': 58032}
+Migration gain bounds ['1/10', '1/10']
+112 directed tests including same-release controls. {'files': 112, 'stable': 112, 'agree': 112}
+72 MessagePack operands bcde9fd438c940ed0c7067ab4f2fe4a09d89d2bbe0044b6dc626413841abf0c6
+{'plan': 'bcde9fd438c940ed0c7067ab4f2fe4a09d89d2bbe0044b6dc626413841abf0c6', 'last': 'e0ad646af7bae49c34bf9994099f02c2f208c569e3257f69aee933f8107de94d', 'planned': 72, 'started': 72, 'unresolved': 0, 'received': 72, 'usable': 72, 'format_disagreements': [], 'unavailable': []}
+
+Offline verification complete in 31.9 seconds.
+Local guard 33.84 s, 1.401 CPU s, 48.6 MiB, thermal 1 memory Q 51

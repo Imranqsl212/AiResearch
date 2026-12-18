@@ -235,3 +235,29 @@ jobs:
             python3 -m zipfile -e "paper/astra/dist/$name.zip" "$output"
             (cd "$output" && python3 -B -S -m paper.astra.replay)
           done
+
+  journal-default-decisions:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v7
+        with:
+          python-version: '3.11'
+      - name: Check reply identity, duplicate receipts, denominators, hash changes and hidden targets
+        run: |
+          python3 -B -S -m unittest -v paper.astra_tse.checks.test_integrity paper.astra_tse.witness.test_protocol
+          python3 -I -B -S paper/astra_tse/output/headline.zip
+      - name: Reconstruct the journal study and verify the archive and pilot instruments
+        run: make -f paper/astra_tse/Makefile full PYTHON=python3
+      - name: Recompute both study copies in empty directories without site packages
+        run: |
+          for name in study study-review; do
+            fresh="$RUNNER_TEMP/tse-$name"
+            python3 -I -B -S -m zipfile -e "paper/astra_tse/output/$name.zip" "$fresh"
+            (cd "$fresh" && env -u PYTHONPATH -u PYTHONHOME python3 -B -S -m paper.astra_tse.verify)
+          done
+      - name: Confirm that verification left all tracked sources unchanged
+        run: git diff --exit-code

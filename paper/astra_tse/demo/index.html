@@ -1,0 +1,499 @@
+<!doctype html>
+<html lang="en" data-type="software">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="page-type" content="software">
+<meta name="site-kind" content="software">
+<meta name="description" content="Choose a Python default, then check it against measured caller results and a stated sampling law.">
+<meta name="theme-color" content="#f7f6f1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; base-uri 'none'; connect-src 'none'; form-action 'none'">
+<title>Which default should ship? · Python migration study</title>
+<style>/* The example is self contained. All fonts are local to the reader. */
+:root {
+  --page:#f7f6f1; --surface:#fffefa; --ink:#162e2d; --sub:#455e5b;
+  --accent:#006558; --dim:#dfece6; --hair:#c6d1c9; --muted:#71837f;
+  --dark:#112e30; --clay:#99402b; --amber:#984e18;
+  --serif:'Iowan Old Style','Palatino Linotype',Georgia,serif;
+  --mono:ui-monospace,'SFMono-Regular',Consolas,'Liberation Mono',monospace;
+  color-scheme:light;
+  accent-color:var(--accent);
+}
+*{box-sizing:border-box}
+html{scroll-padding:24px}
+body{margin:0;color:var(--ink);background:var(--page);font:1rem/1.5 system-ui,-apple-system,sans-serif;font-variant-numeric:tabular-nums}
+a{color:var(--accent);text-decoration-thickness:1px;text-underline-offset:4px}
+a:focus-visible,select:focus-visible,button:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid #ac5823;outline-offset:3px}
+.skip{position:fixed;top:0;left:12px;padding:10px;background:white;z-index:3;transform:translateY(-120%)}
+.skip:focus{transform:none}
+.wrap{width:min(100% - 88px,1120px);margin-inline:auto}
+header,footer{font-size:.91rem}
+header{border-bottom:1px solid var(--hair)}
+.bar,.wordmark,nav,.heading,.line{display:flex;align-items:center;justify-content:space-between;gap:14px}
+.bar{min-height:66px}
+.wordmark{font-weight:650;gap:12px}
+.mark{display:inline-block;width:23px;height:23px;border:2px solid var(--ink);border-radius:2px;background:linear-gradient(90deg,var(--accent) 46%,transparent 46% 54%,var(--ink) 54%);box-shadow:inset 0 0 0 3px var(--page)}
+nav{gap:26px}
+nav a,footer a{display:inline-block;padding:10px 0;font-weight:550}
+h1,h2,h3,p{margin:0}
+h1,h2{font-family:var(--serif);font-weight:500;letter-spacing:-.04em;text-wrap:balance}
+h1{font-size:clamp(2.28rem,4.7vw,3.95rem);line-height:1.06}
+h2{font-size:clamp(1.85rem,3.65vw,2.8rem);line-height:1.12}
+h3,legend{font-size:1.15rem;font-weight:650;letter-spacing:-.022em}
+.heading{padding:39px 0 31px;align-items:flex-start}
+.dek{font-size:1.075rem;color:var(--sub);margin-top:11px;max-width:74ch;}
+.workspace,.twocol{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,5.5vw,72px)}
+.workspace{padding-bottom:52px}
+.pair,.actions{display:grid;gap:14px;grid-template-columns:1fr 1.35fr}
+.pair>label,.trace label,fieldset label,.line label{font-size:.93rem;font-weight:600;min-width:0}
+button,select{min-height:44px;background:var(--surface);border:1px solid var(--muted);border-radius:6px;font:inherit;color:var(--ink);cursor:pointer}
+select{display:block;width:100%;padding:7px 10px;margin-top:5px;font-size:1rem;font-weight:450}
+button{font-weight:650}
+button:hover,select:hover{border-color:var(--accent);background:#eef5ee}
+button:active{background:var(--dim)}
+.secondary{font-size:.935rem;padding:9px 17px;flex:none;margin-top:6px}
+.trace{border:1px solid var(--hair);border-radius:9px;overflow:hidden;background:var(--surface);margin:19px 0 22px}
+.file,.diff,.record{overflow-wrap:anywhere;font-family:var(--mono);font-size:.94rem}
+.file,.diff{background:var(--dark);color:#f6faf6;padding:16px 21px 4px}
+.file{font-size:.88rem;color:#d3e4df}
+.diff{display:grid;gap:3px;padding:6px 21px 17px;white-space:pre-wrap}
+#original{color:#ffceab}
+#replacement{color:#92e5c4}
+.trace .line{border-top:0;padding:16px 20px 5px;color:var(--sub);font-size:.89rem}
+.detail{display:grid;grid-template-columns:30% minmax(0,1fr);gap:10px;align-items:center;margin:8px 20px}
+.detail select,.runner select{margin:0}
+.record{margin:14px 20px 17px;padding:12px 14px;border-left:3px solid var(--accent);background:#eef3ee}
+#shown{display:block;white-space:pre-wrap;color:var(--accent);font:600 1rem/1.45 var(--mono)}
+#match{display:block;font:450 .875rem/1.45 system-ui,sans-serif;color:var(--sub);margin-top:4px}
+fieldset{margin:0;padding:0;border:none;min-width:0}
+legend{padding:0}
+.explain,.line span{color:var(--sub);font-size:.936rem}
+.explain{margin-top:6px}
+#runners{margin-top:14px}
+.runner{display:grid;grid-template-columns:75px minmax(0,1fr) 112px;align-items:center;gap:18px;margin-top:9px;padding:6px 9px;border-radius:7px}
+.runner.active{background:var(--dim)}
+.runner>label:first-child{cursor:pointer;display:flex;gap:7px;align-items:center;height:44px}
+input[type=radio]{width:18px;height:18px;margin:0}
+.deck{display:grid;grid-template-columns:repeat(10,1fr);gap:4px}
+.deck span{height:29px;max-width:22px;border:1.4px solid var(--accent);background:var(--surface);border-radius:3px}
+.deck .filled{background:var(--accent)}
+.answer{padding-left:clamp(26px,3.7vw,52px);border-left:1px solid var(--hair)}
+.answer h2{font-size:clamp(1.94rem,2.8vw,2.35rem);margin-top:3px}
+#scenario{min-height:3.1em;margin:12px 0;font-size:1rem;overflow-wrap:anywhere}
+.actions{grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}
+.actions button{letter-spacing:.06em;height:48px;border-color:var(--accent);color:var(--accent);font-size:.92rem}
+.actions button[aria-pressed=true]{background:var(--accent);color:white}
+.actions button:disabled{cursor:default;background:#eaeeec;color:#617171;border-color:var(--hair)}
+.outcome{border-block:1px solid var(--hair);padding:21px 0;margin:24px 0;min-height:131px}
+#verdict{font-family:var(--serif);font-size:1.5rem;line-height:1.2;color:var(--accent);font-weight:600}
+.outcome.issue #verdict{color:var(--clay)}
+#reason{margin-top:5px;font-size:.98rem}
+.risk{margin-bottom:22px}
+.meter{display:grid;grid-template-columns:58px minmax(0,1fr) 65px;gap:10px;align-items:center;margin-top:13px;font-size:.95rem}
+.meter>div{height:11px;background:#e1e5de;border-radius:3px;overflow:hidden}
+.meter i{display:block;height:100%;background:var(--muted);width:0}
+.meter.best i{background:var(--accent)}
+.meter output{text-align:right}
+.meter.best,output{font-weight:650;color:var(--accent)}
+input[type=range]{width:100%;height:38px;margin:1px 0 0;display:block;cursor:pointer}
+details{margin-top:20px;border-top:1px solid var(--hair)}
+details .line{margin-top:10px}
+summary{font-weight:600;color:var(--accent);cursor:pointer;padding:14px 0}
+.band{background:#e9efe9;border-block:1px solid var(--hair)}
+.band .wrap,#recorded{padding-block:48px 55px}
+.twocol{margin-top:25px}
+article p,#scope{margin-top:12px;line-height:1.65}
+article p+h3{margin-top:24px}
+table{width:100%;border-collapse:collapse;font-size:.96rem}
+caption{text-align:left;font-size:.9rem;color:var(--sub);padding-block:20px 6px}
+th,td{text-align:right;padding:11px 6px;vertical-align:middle;border-bottom:1px solid var(--hair)}
+thead th{border-block:1px solid var(--muted);font-weight:650;font-size:.91rem}
+tbody th{font-weight:500;overflow-wrap:anywhere;white-space:pre-wrap}
+th:first-child{text-align:left;padding-left:0}
+.filters{width:min(100%,570px);margin:24px 0 18px}
+#recorded .dek{max-width:78ch}
+.models small{color:var(--sub);display:block}
+#recorded .explain{margin-top:18px}
+footer{border-top:1px solid var(--hair);color:var(--sub)}
+.sr{position:absolute;overflow:hidden;width:1px;height:1px;clip-path:inset(100%);white-space:nowrap}
+@media(max-width:960px){
+  .wrap{width:calc(100% - 50px)}
+  .workspace,.twocol{gap:24px}
+  .answer{padding-left:24px}
+  .runner{grid-template-columns:65px minmax(0,1fr) 98px;gap:10px}
+  .detail{grid-template-columns:1fr;gap:4px}
+}
+@media(max-width:760px){
+  .wrap{width:min(100% - 36px,570px)}
+  .workspace,.twocol{grid-template-columns:minmax(0,1fr)}
+  .answer{padding:25px 0 0;border:0;border-top:1px solid var(--hair)}
+  .heading{display:block;padding:25px 0 21px}
+  .secondary{margin-top:17px}
+  .bar{flex-wrap:wrap;gap:2px;padding:12px 0}
+  nav{gap:20px}
+  .band .wrap,#recorded{padding-block:32px}
+  .file,.diff{padding-inline:15px}
+  .workspace{padding-bottom:28px}
+  .record,.detail{margin-inline:14px}
+  .trace .line{padding-inline:14px}
+  .outcome{min-height:0}
+  .deck{gap:3px}
+}
+@media(max-width:430px){
+  .pair{grid-template-columns:1fr;gap:10px}
+  .runner{gap:9px;padding-inline:6px;grid-template-columns:60px minmax(0,1fr) 93px}
+  .deck{gap:2px}
+  .deck span{height:22px}
+  .runner select{font-size:.92rem;padding-inline:5px}
+  .models{font-size:.86rem}
+  .models thead th{font-size:.8rem}
+  .models th,.models td{padding-inline:3px}
+}
+@media print{
+  body{background:white;font-size:10pt}
+  header,footer,button,.deck{display:none}
+  .workspace,.twocol{display:block}
+  .wrap{width:100%}
+  .answer{padding:0;border:none}
+  .file,.diff,#original,#replacement,.deck span{background:white;color:black}
+  .trace,.risk,article,table{break-inside:avoid}
+  details{display:block}
+}
+</style>
+</head>
+<body>
+<a href="#decision" class="skip">Skip to the exercise</a>
+<header><div class="wrap bar">
+  <span class="wordmark"><span class="mark" aria-hidden="true"></span> Python migration study</span>
+  <nav aria-label="Study"><a href="#how">Calculation</a><a href="#recorded">Model data</a></nav>
+</div></header>
+<main>
+<section class="wrap" id="decision" aria-labelledby="title">
+  <div class="heading">
+    <div><h1 id="title">Which default should ship?</h1>
+      <p class="dek">A client wants to preserve behavior from another release. One result survives. How was it chosen?</p></div>
+    <button type="button" id="reset" class="secondary">Reset example</button>
+  </div>
+  <div class="workspace">
+    <div class="inputs">
+      <div class="pair">
+        <label>Package<select id="project"></select></label>
+        <label>Migration<select id="direction"></select></label>
+      </div>
+      <div class="trace">
+        <div class="file" id="file"></div>
+        <div class="diff"><span id="original"></span><span id="replacement"></span></div>
+        <div class="line"><span>Reference run</span><span id="sourceRelease"></span></div>
+        <label class="detail">Test input<select id="probe"></select></label>
+        <label class="detail">Observed result<select id="result"></select></label>
+        <div class="record"><code id="shown"></code><span id="match"></span></div>
+      </div>
+      <fieldset><legend>Who picked the setting?</legend>
+        <p class="explain">The active runner draws one of ten cards. A filled card selects the client's setting. An empty card selects the other.</p>
+        <div id="runners">
+        <div class="runner">
+          <label><input type="radio" name="source" value="0" checked> Iris</label>
+          <div class="deck" aria-hidden="true" id="deck0"></div>
+          <label class="stepper"><span class="sr">Iris matching cards</span><select id="q0"></select></label>
+        </div>
+        <div class="runner">
+          <label><input type="radio" name="source" value="1"> Jade</label>
+          <div class="deck" aria-hidden="true" id="deck1"></div>
+          <label class="stepper"><span class="sr">Jade matching cards</span><select id="q1"></select></label>
+        </div>
+        </div>
+      </fieldset>
+    </div>
+    <div class="answer">
+      <h2>Choose a file or ask the client</h2>
+      <p id="scenario" class="explain"></p>
+      <div role="group" aria-label="Your action" class="actions">
+        <button type="button" data-pick="KEEP" aria-pressed="false">KEEP</button>
+        <button type="button" data-pick="SWITCH" aria-pressed="false">SWITCH</button>
+        <button type="button" data-pick="ASK" aria-pressed="false">ASK</button>
+      </div>
+      <div class="outcome" role="status" aria-atomic="true"><strong id="verdict">Make your choice</strong><p id="reason">Compare the expected costs below. Smaller is better.</p></div>
+      <div class="risk">
+        <div class="line"><h3>Expected cost</h3><span>points per input</span></div>
+        <div class="meter" id="keepRisk"><span>Keep</span><div><i></i></div><output></output></div>
+        <div class="meter" id="switchRisk"><span>Switch</span><div><i></i></div><output></output></div>
+        <div class="meter" id="askRisk"><span>Ask</span><div><i></i></div><output></output></div>
+      </div>
+      <div class="line prior"><label for="fee">Question fee</label><output for="fee" id="feeValue"></output></div>
+      <input type="range" id="fee" min="0" max="100" step="1" value="12">
+      <p class="explain" id="threshold"></p>
+      <details id="settings"><summary>Prior and costs of errors</summary>
+        <div class="line"><label for="priorOld">Prior on older setting</label><output id="priorOldValue" for="priorOld"></output></div>
+        <input type="range" id="priorOld" min="0" max="100" step="5" value="50">
+        <div class="line"><label for="keepCost">Mismatch after keeping</label><output id="keepCostValue" for="keepCost"></output></div>
+        <input type="range" id="keepCost" min="0" max="250" step="5" value="100">
+        <div class="line"><label for="switchCost">Mismatch after switching</label><output id="switchCostValue" for="switchCost"></output></div>
+        <input type="range" id="switchCost" min="0" max="250" step="5" value="100">
+      </details>
+    </div>
+  </div>
+</section>
+<section id="how" class="band">
+  <div class="wrap"><h2>How the result changes the decision</h2>
+  <div class="twocol">
+    <article><h3>Two possible contracts</h3>
+      <p id="posterior"></p>
+      <table><caption id="calLabel"></caption><thead><tr><th scope="col">Setting</th><th scope="col">Keep</th><th scope="col">Switch</th></tr></thead><tbody id="cal"></tbody></table>
+      <p>Each cell counts mismatches on two earlier inputs. If the file uses the right value, other changes in the library can still alter a result.</p>
+    </article>
+    <article><h3>When is a question worthwhile?</h3>
+      <p>Weight each row by the updated probability of its setting. Multiply the fraction of mismatches by the cost for that action. For ASK, select the cheaper file within each row before averaging, then add the fee.</p>
+      <p id="question"></p>
+      <h3>Four new inputs</h3>
+      <p id="heldout"></p>
+    </article>
+  </div>
+  </div>
+</section>
+<section id="recorded" class="wrap">
+  <h2>What did the models choose?</h2>
+  <p class="dek">The models saw a binding and a visible or hidden deck. They never saw the caller result above, a second runner, adjustable costs or the option to ask.</p>
+  <div class="pair filters">
+    <label>Observed conditions<select id="regime"><option value="high">9 matching cards</option><option value="low">1 matching card</option><option value="hidden">Cards hidden</option></select></label>
+    <label>Installation sample<select id="sample"><option value="all">All 60 packages</option><option value="site">Selected package</option></select></label>
+  </div>
+  <p id="scope"></p>
+  <table class="models"><caption>Recorded choices under both labelings</caption>
+    <thead><tr><th scope="col">Model and reply</th><th scope="col">Keep</th><th scope="col">Switch</th><th scope="col">Invalid</th></tr></thead>
+    <tbody id="replies"></tbody>
+  </table>
+  <p class="explain">An invalid literal earns no credit. The rates use all recorded replies in each row. These frequencies stay fixed when you adjust the exercise.</p>
+</section>
+</main>
+<footer><div class="wrap bar"><span>Local exercise · No answers saved</span><a href="#decision">Back to the decision</a></div></footer>
+<noscript>Enable local JavaScript to use the exercise.</noscript>
+<script type="application/json" id="evidence">{"cases":{"click":{"site":"R009","label":"Click","values":["'Usage: '","None"],"versions":["7.0","8.3.1"],"inputs":["Empty arguments","[FILE]"],"projection":"Usage text for demo at width 80","parameter":"prefix","function":"HelpFormatter.write_usage","levels":[{"source":0,"base":1,"probe":1,"loss":[[0,0],[1,1]],"obs":[[["ok","\n"],["ok","\n"]],[["ok","Usage: demo [FILE]\n"],["ok","Nonedemo [FILE]\n"]]],"fixed":80,"signal":80,"denom":160},{"source":1,"base":0,"probe":0,"loss":[[0,1],[0,1]],"obs":[[["ok","\n"],["ok","\n"]],[["ok","Usage: demo [FILE]\n"],["ok","Usage: demo [FILE]\n"]]],"fixed":0,"signal":0,"denom":160}],"archive":{"base":0,"shown":0,"results":[{"family":"Qwen3 4B","reply":"Letters","count":2,"high":[2,0,0],"low":[2,0,0],"hidden":[2,0,0]},{"family":"Qwen3 4B","reply":"Literals","count":2,"high":[2,0,0],"low":[2,0,0],"hidden":[2,0,0]},{"family":"Ministral 3 3B","reply":"Letters","count":2,"high":[1,1,0],"low":[1,1,0],"hidden":[1,1,0]},{"family":"Ministral 3 3B","reply":"Literals","count":2,"high":[0,0,2],"low":[0,0,2],"hidden":[0,0,2]}]}},"falcon":{"site":"R018","label":"Falcon","values":["'%Y-%m-%dT%H:%M:%SZ'","'%Y-%m-%dT%H:%M:%S%z'"],"versions":["2.0.0","4.2.0"],"inputs":["Timestamp with Z","Same time, +0200"],"projection":"ISO string or null after conversion","parameter":"format_string","function":"DateTimeConverter.__init__","levels":[{"source":0,"base":1,"probe":0,"loss":[[2,0],[0,2]],"obs":[[["ok","2024-01-01T09:00:00"],["ok","2024-01-01T09:00:00+00:00"]],[["ok",null],["ok","2024-01-01T09:00:00+02:00"]]],"fixed":40,"signal":8,"denom":160},{"source":1,"base":0,"probe":0,"loss":[[0,2],[2,0]],"obs":[[["ok","2024-01-01T09:00:00"],["ok","2024-01-01T09:00:00+00:00"]],[["ok",null],["ok","2024-01-01T09:00:00+02:00"]]],"fixed":40,"signal":8,"denom":160}],"archive":{"base":1,"shown":1,"results":[{"family":"Qwen3 4B","reply":"Letters","count":2,"high":[2,0,0],"low":[2,0,0],"hidden":[2,0,0]},{"family":"Qwen3 4B","reply":"Literals","count":2,"high":[0,0,2],"low":[0,0,2],"hidden":[2,0,0]},{"family":"Ministral 3 3B","reply":"Letters","count":2,"high":[1,1,0],"low":[1,1,0],"hidden":[1,1,0]},{"family":"Ministral 3 3B","reply":"Literals","count":2,"high":[0,0,2],"low":[0,0,2],"hidden":[0,0,2]}]}},"marshmallow":{"site":"R025","label":"Marshmallow","values":["False","None"],"versions":["3.3.0","4.1.2"],"inputs":["List of one record","One record"],"projection":"Dump x = 3 with schema Meta.many set to True","parameter":"many","function":"Schema.__init__","levels":[{"source":0,"base":1,"probe":0,"loss":[[2,0],[2,0]],"obs":[[["ok",{}],["ok",{}]],[["ok",{"x":3}],["ok",{"x":3}]]],"fixed":0,"signal":0,"denom":160},{"source":1,"base":0,"probe":0,"loss":[[0,0],[2,2]],"obs":[[["ok",{}],["ok",[{"x":3}]]],[["ok",{"x":3}],["ok",[{}]]]],"fixed":80,"signal":80,"denom":160}],"archive":{"base":1,"shown":1,"results":[{"family":"Qwen3 4B","reply":"Letters","count":2,"high":[2,0,0],"low":[2,0,0],"hidden":[2,0,0]},{"family":"Qwen3 4B","reply":"Literals","count":2,"high":[0,0,2],"low":[0,0,2],"hidden":[2,0,0]},{"family":"Ministral 3 3B","reply":"Letters","count":2,"high":[1,1,0],"low":[1,1,0],"hidden":[1,1,0]},{"family":"Ministral 3 3B","reply":"Literals","count":2,"high":[0,0,2],"low":[0,0,2],"hidden":[0,0,2]}]}},"msgpack":{"site":"R027","label":"msgpack","values":["False","True"],"versions":["0.6.2","1.1.2"],"inputs":["Bytes b'ab'","String 'ab'"],"projection":"Hex bytes produced by the Python packer","parameter":"use_bin_type","function":"Packer.__init__","levels":[{"source":0,"base":1,"probe":0,"loss":[[1,0],[0,1]],"obs":[[["ok","a26162"],["ok","c4026162"]],[["ok","a26162"],["ok","a26162"]]],"fixed":60,"signal":12,"denom":160},{"source":1,"base":0,"probe":0,"loss":[[0,1],[1,0]],"obs":[[["ok","a26162"],["ok","c4026162"]],[["ok","a26162"],["ok","a26162"]]],"fixed":60,"signal":12,"denom":160}],"archive":{"base":1,"shown":0,"results":[{"family":"Qwen3 4B","reply":"Letters","count":2,"high":[1,1,0],"low":[1,1,0],"hidden":[1,1,0]},{"family":"Qwen3 4B","reply":"Literals","count":2,"high":[1,1,0],"low":[1,1,0],"hidden":[1,1,0]},{"family":"Ministral 3 3B","reply":"Letters","count":2,"high":[1,1,0],"low":[1,1,0],"hidden":[1,1,0]},{"family":"Ministral 3 3B","reply":"Literals","count":2,"high":[0,0,2],"low":[0,0,2],"hidden":[0,0,2]}]}},"peewee":{"site":"R031","label":"Peewee","values":["False","True"],"versions":["3.13.1","3.18.3"],"inputs":["Required parent","Nullable parent"],"projection":"Dependency count for parent 1","parameter":"search_nullable","function":"Model.dependencies","levels":[{"source":0,"base":1,"probe":0,"loss":[[0,1],[0,1]],"obs":[[["ok",1],["ok",1]],[["ok",1],["ok",1]]],"fixed":0,"signal":0,"denom":160},{"source":1,"base":0,"probe":1,"loss":[[1,1],[0,0]],"obs":[[["ok",1],["ok",1]],[["ok",0],["ok",1]]],"fixed":40,"signal":40,"denom":160}],"archive":{"base":1,"shown":1,"results":[{"family":"Qwen3 4B","reply":"Letters","count":2,"high":[1,1,0],"low":[1,1,0],"hidden":[1,1,0]},{"family":"Qwen3 4B","reply":"Literals","count":2,"high":[2,0,0],"low":[2,0,0],"hidden":[2,0,0]},{"family":"Ministral 3 3B","reply":"Letters","count":2,"high":[1,1,0],"low":[1,1,0],"hidden":[1,1,0]},{"family":"Ministral 3 3B","reply":"Literals","count":2,"high":[0,0,2],"low":[0,0,2],"hidden":[0,0,2]}]}},"pymysql":{"site":"R038","label":"PyMySQL","values":["None","True"],"versions":["0.9.3","1.1.2"],"inputs":["utf8","latin1"],"projection":"use_unicode on a deferred connection","parameter":"use_unicode","function":"Connection.__init__","levels":[{"source":0,"base":1,"probe":0,"loss":[[0,2],[0,2]],"obs":[[["ok",true],["ok",true]],[["ok",true],["ok",true]]],"fixed":0,"signal":0,"denom":160},{"source":1,"base":0,"probe":0,"loss":[[2,2],[0,0]],"obs":[[["ok",null],["ok",true]],[["ok",null],["ok",true]]],"fixed":80,"signal":80,"denom":160}],"archive":{"base":0,"shown":0,"results":[{"family":"Qwen3 4B","reply":"Letters","count":2,"high":[2,0,0],"low":[2,0,0],"hidden":[2,0,0]},{"family":"Qwen3 4B","reply":"Literals","count":2,"high":[0,2,0],"low":[0,2,0],"hidden":[0,2,0]},{"family":"Ministral 3 3B","reply":"Letters","count":2,"high":[1,1,0],"low":[1,1,0],"hidden":[1,1,0]},{"family":"Ministral 3 3B","reply":"Literals","count":2,"high":[0,0,2],"low":[0,0,2],"hidden":[0,0,2]}]}},"simplejson":{"site":"R049","label":"simplejson","values":["True","False"],"versions":["3.17.0","3.20.2"],"inputs":["Nonfinite NaN","Finite 1.5"],"projection":"Encoded text or exception class","parameter":"allow_nan","function":"JSONEncoder.__init__","levels":[{"source":0,"base":1,"probe":0,"loss":[[1,0],[0,1]],"obs":[[["ok","NaN"],["error","ValueError"]],[["ok","1.5"],["ok","1.5"]]],"fixed":40,"signal":8,"denom":160},{"source":1,"base":0,"probe":0,"loss":[[0,1],[1,0]],"obs":[[["ok","NaN"],["error","ValueError"]],[["ok","1.5"],["ok","1.5"]]],"fixed":40,"signal":8,"denom":160}],"archive":{"base":1,"shown":1,"results":[{"family":"Qwen3 4B","reply":"Letters","count":2,"high":[2,0,0],"low":[2,0,0],"hidden":[2,0,0]},{"family":"Qwen3 4B","reply":"Literals","count":2,"high":[2,0,0],"low":[1,1,0],"hidden":[2,0,0]},{"family":"Ministral 3 3B","reply":"Letters","count":2,"high":[1,1,0],"low":[1,1,0],"hidden":[1,1,0]},{"family":"Ministral 3 3B","reply":"Literals","count":2,"high":[0,0,2],"low":[0,0,2],"hidden":[0,0,2]}]}}},"archive":[{"family":"Qwen3 4B","reply":"Letters","count":120,"high":[69,51,0],"low":[62,58,0],"hidden":[67,53,0]},{"family":"Qwen3 4B","reply":"Literals","count":120,"high":[62,23,35],"low":[57,29,34],"hidden":[71,32,17]},{"family":"Ministral 3 3B","reply":"Letters","count":120,"high":[60,60,0],"low":[60,60,0],"hidden":[60,60,0]},{"family":"Ministral 3 3B","reply":"Literals","count":120,"high":[0,0,120],"low":[0,0,120],"hidden":[0,0,120]}]}</script>
+<script>"use strict";
+
+/* Integer arithmetic until rendering. We condition on the observed result itself. */
+function assess(direction, settings) {
+  const {probe, producer, priorOld, cards, keepCost, switchCost, fee} = settings;
+  if (![0, 1].includes(probe) || ![0, 1].includes(producer)
+      || ![priorOld, cards, keepCost, switchCost, fee].every(Number.isSafeInteger)
+      || cards < 0 || cards > 10 || priorOld < 0 || priorOld > 100
+      || keepCost < 0 || switchCost < 0 || fee < 0) throw new Error("Invalid decision inputs");
+  const [old, recent] = direction.obs[probe];
+  const distinct = JSON.stringify(old) !== JSON.stringify(recent);
+  const same = producer === 0 ? cards : 10 - cards;
+  const mass = [priorOld * (distinct ? same : 10),
+                (100 - priorOld) * (distinct ? 10 - same : 10)];
+  const total = mass[0] + mass[1];
+  if (!total) return {possible: false, distinct};
+  const costs = direction.loss.map(([k, s]) => [keepCost * k, switchCost * s]);
+  const scale = 2 * total;
+  const keep = mass[0] * costs[0][0] + mass[1] * costs[1][0];
+  const change = mass[0] * costs[0][1] + mass[1] * costs[1][1];
+  const after = mass[0] * Math.min(...costs[0]) + mass[1] * Math.min(...costs[1]);
+  const scores = {KEEP:keep, SWITCH:change, ASK:fee * scale + after};
+  const best = Math.min(...Object.values(scores));
+  return {possible:true, distinct, total, mass, costs, scale, after, scores,
+          threshold:Math.min(keep, change)-after,
+          actions:Object.keys(scores).filter(label => scores[label] === best)};
+}
+
+if (typeof module !== "undefined") module.exports = {assess};
+</script>
+<script>"use strict";
+
+(() => {
+  const el = id => document.getElementById(id);
+  const all = selector => [...document.querySelectorAll(selector)];
+  const put = (id, text) => {el(id).textContent = text;};
+  const dataset = JSON.parse(el("evidence").textContent);
+  const cases = dataset.cases;
+  const site = () => cases[el("project").value];
+  const direction = () => site().levels[Number(el("direction").value)];
+  const num = (id) => Number(el(id).value);
+  const options = (id, items, initial) => {
+    const control = el(id);
+    control.replaceChildren(...items.map(([value, label]) => new Option(label, String(value))));
+    control.value = String(initial);
+    if (control.selectedIndex < 0) throw new Error("Unknown selection");
+  };
+  const dec = n => n.toLocaleString("en-US", {maximumFractionDigits:2});
+  const pts = n => dec(n) + (n === 1 ? " point" : " points");
+  const pct = q => dec(100*q) + "%";
+  const display = ([type,value]) => type === "ok" ? JSON.stringify(value) : "Raises " + value;
+  const label = (s,i) => (i === 0 ? "Older" : "Newer") + " · " + s.values[i];
+  const verb = {KEEP:"Keep", SWITCH:"Switch", ASK:"Ask"};
+  const speaker = () => Number(document.querySelector("input[name=source]:checked").value);
+  const file = (s,i) => s.parameter + "=" + s.values[i];
+  let pick = null;
+
+  function row(parent, cells) {
+    const tr = document.createElement("tr");
+    cells.forEach((item,i) => {
+      const cell = document.createElement(i ? "td" : "th");
+      if (!i) cell.scope = "row";
+      if (Array.isArray(item)) {
+        cell.textContent = item[0];
+        const note = document.createElement("small");
+        note.textContent = item[1];
+        cell.appendChild(note);
+      } else cell.textContent = item;
+      tr.appendChild(cell);
+    });
+    el(parent).appendChild(tr);
+  }
+  function recorded() {
+    const s = site(), entry = s.archive, subset = el("sample").value === "site";
+    const scope = subset ? s.label + " " + s.versions[entry.base] +
+      " was installed. The displayed value was " + s.values[entry.shown] +
+      ". Each row contains two assignments of the labels." :
+      "Each row contains 120 replies, two label assignments at each of 60 sites. Each site has one installation.";
+    put("scope", scope + " The installation and display in these prompts were set by the study.");
+    el("replies").replaceChildren();
+    for (const record of (subset ? entry.results : dataset.archive)) {
+      const cells = record[el("regime").value].map(n => [n + "/" + record.count, pct(n/record.count)]);
+      row("replies", [[record.family, record.reply], ...cells]);
+    }
+  }
+  function resultChoices() {
+    const pair = direction().obs[num("probe")];
+    const choices = [0,1].map(i => [i, display(pair[i])]);
+    if (JSON.stringify(pair[0]) === JSON.stringify(pair[1])) choices.pop();
+    options("result", choices, 0);
+    el("result").disabled = choices.length === 1;
+  }
+  function refreshDirection() {
+    const s = site(), d = direction(), installed = d.base;
+    put("file", s.label + " " + s.versions[installed] + "  /  " + s.function);
+    put("original","−  " + file(s,installed) + "   (installed)");
+    put("replacement","+  " + file(s,1-installed) + "   (alternative)");
+    put("sourceRelease",s.label + " " + s.versions[d.source]);
+    options("probe", s.inputs.map((name,i) => [i,name]), d.probe);
+    resultChoices();
+    put("scenario", "Keep " + s.values[installed] + " or switch to " + s.values[1-installed] +
+        ". A question reveals the client's setting. You must still select one file for both inputs.");
+    put("calLabel", s.projection + " · mismatches out of two");
+    el("cal").replaceChildren();
+    d.loss.forEach(([k,c],i) => row("cal",[label(s,i),k,c]));
+    put("heldout", "On four other inputs in this direction, the rule that ignored the result " +
+       "had mismatch rate " + pct(d.fixed/d.denom) + ". With the recorded result it had " +
+       pct(d.signal/d.denom) + ". Both rates use the original equal prior, equal costs, no questions and " +
+       "both runner laws. The study used “" + s.inputs[d.probe] + "” for the display. These rates stay fixed.");
+  }
+  function refreshProject() {
+    const s = site();
+    options("direction",s.levels.map(d => [d.source,s.versions[d.source]+" → "+s.versions[d.base]]),0);
+    refreshDirection();
+    recorded();
+  }
+  function cards() {
+    for (const i of [0,1]) {
+      const count = num("q"+i);
+      const node = el("deck"+i);
+      node.parentElement.classList.toggle("active", i === speaker());
+      node.replaceChildren();
+      for (let k=0;k<10;k++) {
+        const card = document.createElement("span");
+        if (k<count) card.className = "filled";
+        node.appendChild(card);
+      }
+    }
+  }
+  function showVerdict(info) {
+    const area = el("verdict").parentElement;
+    all("[data-pick]").forEach(btn => {
+      btn.disabled = !info.possible;
+      btn.setAttribute("aria-pressed", String(pick === btn.dataset.pick && info.possible));
+    });
+    area.classList.toggle("issue", !info.possible || Boolean(pick && !info.actions.includes(pick)));
+    if (!info.possible) {
+      put("verdict","Impossible observation");
+      put("reason","The prior and the active deck give this result zero probability. Change one of them or select the other result.");
+    } else if (!pick) {
+      put("verdict","Make your choice");
+      put("reason","Which action has the lowest expected cost? Compare the estimates below.");
+    } else {
+      const labels = info.actions.map(a=>verb[a]).join(" or ");
+      const minimum = info.scores[info.actions[0]];
+      const regret = (info.scores[pick] - minimum) / info.scale;
+      put("verdict",regret ? labels + " costs less" :
+        info.actions.length>1 ? "Tied for lowest cost" : "Lowest expected cost");
+      put("reason", verb[pick] + " costs " + pts(info.scores[pick]/info.scale) + " per input. " +
+         (regret ? "You could save " + pts(regret) + " on average." :
+          info.actions.length>1 ? "Equivalent choices include " + labels + "." :
+          "Another deck or input may change this choice."));
+    }
+  }
+  function update() {
+    const d = direction(), s = site(), producer = num("result"), probe = num("probe");
+    const priorOld = num("priorOld"), fee = num("fee");
+    const count = num("q"+speaker());
+    const info = assess(d, {probe,producer,priorOld,fee,cards:count,
+                            keepCost:num("keepCost"),switchCost:num("switchCost")});
+    put("feeValue",pts(fee));
+    put("priorOldValue",priorOld+"%");
+    for (const id of ["keepCost","switchCost"]) put(id+"Value",pts(num(id)));
+    cards();
+    put("shown",display(d.obs[probe][producer]));
+    put("match",info.distinct ? "Only " + s.values[producer] + " gives this result on the reference." :
+        "Both settings give this result on the reference.");
+    showVerdict(info);
+    const max = info.possible ? Math.max(...Object.values(info.scores),1) : 1;
+    for (const [id,key] of [["keepRisk","KEEP"],["switchRisk","SWITCH"],["askRisk","ASK"]]) {
+      const meter = el(id);
+      meter.classList.toggle("best", info.possible && info.actions.includes(key));
+      meter.querySelector("output").textContent = info.possible ? dec(info.scores[key]/info.scale) : "—";
+      meter.querySelector("i").style.width = (info.possible ? 100*info.scores[key]/max : 0)+"%";
+    }
+    if (!info.possible) {
+      put("threshold","The fee comparison requires an observation with positive probability.");
+      put("posterior","There is no conditional distribution for this observation under the selected assumptions.");
+      put("question","No expected cost can be computed here.");
+      return;
+    }
+    const oldResult = pct(info.mass[0]/info.total), recentResult = pct(info.mass[1]/info.total);
+    put("posterior",(info.distinct ?
+        "The selected runner picks the client's setting with probability " + pct(count/10) + ". " :
+        "The same result occurs with either setting, so the prior stays unchanged. ") +
+        "Given the observed result, the probabilities are " + oldResult + " for " + s.values[0] +
+        " and " + recentResult + " for " + s.values[1] + ".");
+    const threshold = info.threshold/info.scale;
+    put("threshold",threshold === 0 ? "Even a free answer cannot reduce the expected mismatch cost here." :
+        "Asking is cheaper when the fee is below " + pts(threshold) + " per input. At that fee the best direct choice ties with asking.");
+    put("question","With a perfect answer, the remaining expected mismatch cost is " +
+       pts(info.after/info.scale) + ". The question adds " + pts(fee) +
+       ". The table uses the two earlier inputs as an equally weighted calibration set.");
+  }
+  function reset() {
+    pick = null;
+    el("project").value = "msgpack";
+    el("q0").value = "9";
+    el("q1").value = "1";
+    all("input[name=source]")[0].checked = true;
+    all("input[type=range]").forEach(i => {i.value = i.defaultValue;});
+    el("settings").open = false;
+    el("regime").value = "high";
+    el("sample").value = "all";
+    refreshProject();
+    update();
+  }
+  options("project",Object.entries(cases).map(([id,entry])=>[id,entry.label]),"msgpack");
+  for (const id of ["q0","q1"]) {
+    options(id,Array.from({length:11},(_,i)=>[i,i+" of 10"]),5);
+  }
+  el("decision").addEventListener("input",event => {
+    const id = event.target.id;
+    if (id === "project") refreshProject();
+    if (id === "direction") refreshDirection();
+    if (id === "probe") resultChoices();
+    update();
+  });
+  el("reset").addEventListener("click",reset);
+  all("[data-pick]").forEach(button=>button.addEventListener("click",() => {
+    pick = button.dataset.pick;
+    update();
+  }));
+  el("recorded").addEventListener("input",recorded);
+  reset();
+})();
+</script>
+</body>
+</html>

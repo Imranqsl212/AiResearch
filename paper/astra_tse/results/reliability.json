@@ -1,0 +1,85 @@
+{
+  "cases": {
+    "balanced": {
+      "alternate": "1/2",
+      "background": "1/8",
+      "best_fixed": "1/4",
+      "best_gain": "1/10",
+      "best_informed": "3/20",
+      "channel_error": "1/10",
+      "fixed": "1/4",
+      "gain": "1/10",
+      "informed": "3/20",
+      "mislabel": "0"
+    },
+    "known": {
+      "alternate": "1",
+      "background": "1/14",
+      "best_fixed": "1/14",
+      "best_gain": "0",
+      "best_informed": "1/14",
+      "channel_error": "1/10",
+      "fixed": "9/28",
+      "gain": "9/40",
+      "informed": "27/280",
+      "mislabel": "0"
+    },
+    "quarter_errors": {
+      "alternate": "1/2",
+      "background": "1/8",
+      "best_fixed": "1/4",
+      "best_gain": "1/20",
+      "best_informed": "1/5",
+      "channel_error": "3/10",
+      "fixed": "1/4",
+      "gain": "1/20",
+      "informed": "1/5",
+      "mislabel": "1/4"
+    },
+    "rare": {
+      "alternate": "1/20",
+      "background": "97/560",
+      "best_fixed": "13/70",
+      "best_gain": "0",
+      "best_informed": "13/70",
+      "channel_error": "1/10",
+      "fixed": "13/70",
+      "gain": "-1/80",
+      "informed": "111/560",
+      "mislabel": "0"
+    },
+    "unknown": {
+      "alternate": "1/2",
+      "background": "1/8",
+      "best_fixed": "1/4",
+      "best_gain": "0",
+      "best_informed": "1/4",
+      "channel_error": "1/2",
+      "fixed": "1/4",
+      "gain": "0",
+      "informed": "1/4",
+      "mislabel": "1/2"
+    },
+    "wrong": {
+      "alternate": "1/2",
+      "background": "1/8",
+      "best_fixed": "1/4",
+      "best_gain": "1/10",
+      "best_informed": "3/20",
+      "channel_error": "9/10",
+      "fixed": "1/4",
+      "gain": "-1/10",
+      "informed": "7/20",
+      "mislabel": "1"
+    }
+  },
+  "counts": {
+    "alternate_loss": 4,
+    "default_loss": 10,
+    "invariant": 28,
+    "responsive": 14,
+    "same_file_results": 14,
+    "total": 56,
+    "unavoidable": 0
+  }
+}

@@ -1,0 +1,47 @@
+## RQ3. What would a caller test establish?
+
+### From a selected binding to a file
+
+All {{source_n}} base files passed both source checks ([[sup:source-files]]). Keeping preserved every byte. Switching replaced the default with the other release's literal. The checker rejected all {{negative_controls}} deliberately wrong targets. Thus every usable choice selects a verified file, even when it violates the ticket.
+
+We searched distributed tests for the same callee name and keyword ([[sup:test-usage]]). In the {{usage_n}} packages with either literal, Qwen3 satisfied all four orders at {{usage_inside_letter}} sites with letters and {{usage_inside_literal}} with literals. The other {{usage_rest}} sites gave {{usage_outside_letter}} and {{usage_outside_literal}}. This retrospective screen misses aliases and positional arguments. Names alone cannot establish which method ran.
+
+Only {{usage_two}} package showed both literals. In Datasets a test sets `contiguous` both ways ([[sup:shard]]). Splitting rows into $s$ parts gives identical sizes whether each part takes consecutive rows or every $s$-th row. Under omission a change can affect membership while leaving every size check intact.
+
+A MessagePack test compares buffered output with `packb` on `[1, 2]`. Both sides specify `True`. We reconstructed the two sides in {{buffer_calls}} calls ([[sup:buffer]]). With the buffer argument omitted, neither the integers nor `[1, '2']` exposed the edit. On `[1, b'2']` a fixed reference distinguished the files in both releases. If both sides used the default, the expected bytes changed with the program. With that shared default, {{buffer_shared}} of four Qwen3 letter choices on visible decks passed. A reference fixed to the more likely setting accepted {{buffer_fixed}}.
+
+### Which calls reached the declaration?
+
+Of {{calls}} calls, {{traced}} reached the target with the expected binding. The {{observed_entries}} matching entries include {{repeated_entries}} calls to `peewee` with two entries each. The {{complete_inputs}} of {{input_n}} inputs with complete traces came from {{working_packages}} packages. Import errors, failed calls and an access restriction left {{incomplete}} incomplete. Fresh interpreters reproduced the typed traces and results or exceptions in {{fresh_equal}} of {{fresh_n}} calls, including the failures. All {{stable}} explicit overrides on complete inputs agreed with their unmodified release.
+
+A nonfinite float raised an exception on one release of simplejson, consistent with the documented change to `allow_nan` [@simplejson]. Counting the exception class as an outcome, the edit matched the other release in both directions. We separate this case from the {{returning}} inputs returning on both releases.
+
+### Two tests with different targets
+
+For each returning input we tested both migration directions. In all {{directions}} comparisons, omitting the argument before and after editing reproduced the results of explicitly passing the original and alternative values on that base, respectively. Only {{local_distinct}} comparisons produced distinct outcomes. Elsewhere a local result could not reveal the edit.
+
+The local comparison requires only six calls on one base. This lets us recover {{six_extra}} comparisons for which the other base lacks traces. Counting exceptions by class, the two settings yield different results on {{six_distinct}} of {{six_cells}} complete local comparisons. Restricting this check to the {{six_returns}} with six normal returns leaves {{six_return_hits}} that distinguish the values. In every complete comparison the edited omission agreed with the explicit alternative on the original base.
+
+Using the other release as a reference changes the question ([[tab:callers]]). Both files matched in {{test_both}} of {{directions}} comparisons. Only the original matched in {{test_keep}}. The two released observations differed on {{different}} inputs. Switching matched the other release in {{different_success}} of {{different_n}} directions. The two released observations agreed on {{same}} inputs. Switching spoiled that agreement in {{spoiled}} of {{same_n}} directions. Aggregating each package's returning inputs into a suite yields {{suite_switch}} package-directions where only the edited file passes, {{suite_keep}} where only the original passes, {{suite_both}} where both pass and {{suite_neither}} where neither passes.
+
+@table callers
+
+**A useful witness.** Falcon changed its timestamp pattern [@falcon]. On a string ending in `+0200`, one release returned no datetime and the other returned a datetime with a two-hour offset. Transferring the default reproduced the opposite observation in each direction, also on a string ending in `Z`.
+
+**A misleading success.** In Click {{click_old}} and {{click_new}}, both unmodified releases produced `Usage: demo [FILE]` for the nonempty argument string. Replacing the earlier prefix with the newer `None` produced `Nonedemo [FILE]` on the old base. Page [[sup:other-base]] lists all four results. We omit final newlines here. The edit satisfies an exact request for the newer binding while breaking agreement on this input. With an empty argument string the edit went undetected.
+
+**Neither file works.** On the older Marshmallow base both settings gave the same result. Neither matched the newer release. In reverse the edit worked on both inputs. Some behavioral requests exceed this menu of two literals.
+
+### Joining the recorded choices to the tests
+
+On the assigned base we linked choices to {{returning}} returning inputs ([[sup:joins]]–[[sup:linked-sites]]). Qwen3 with letters selected the requested switch under both labelings on {{join_intended}} inputs. Both selected files matched the opposite release on {{join_equivalent}}. Only {{join_both}} met both criteria. Requiring correct keep orders and a test that rejects the original file leaves {{witness_inputs}}.
+
+@table suites
+
+Across all returning inputs in a package, Qwen3 with letters both followed every explicit order and matched the opposite release on switch requests in {{join_packages}} of {{working_packages}} packages ([[tab:suites]]). Only {{witness_suites}} of the {{working_packages}} suites could uniquely support switching, even with perfect decisions. The edited file had to pass every test and the original had to fail at least one. Qwen3 followed all four orders in {{witness_yes}} of those suites with letters and {{witness_lit}} with literals.
+
+Selection changes the interface ranking. Among all {{caller_packages}} attempted packages, Qwen3 fulfilled every explicit order at {{attempted_control}} with each interface. Restricting to {{working_packages}} with returning inputs leaves {{join_letters}} with letters and {{join_literals}} with literals. On the other {{outside}} installations the counts are {{outside_letter}} and {{outside_literal}} ([[sup:caller-selection]]).
+
+Consider scoring only agreement with the opposite release on switch requests. Always keeping passes {{proxy_keep}} inputs and always switching passes {{proxy_switch}} of {{returning}}. Qwen3 literals pass {{proxy_literal}}. The apparent gain over always switching comes from Click. Both literal replies kept the old value against the order, passing the nonempty usage test. Both letters implemented the switch and failed that test. Without Click, literals and always switching each pass {{omit_match}} of {{omit_inputs}} inputs.
+
+With letter replies Ministral always chose B and never switched under both labelings. Yet both choices passed the opposite-release test on {{min_match}} inputs, precisely those accepting either file. A test-only score can reward ignoring the request. These file comparisons reuse calls within a small purposive sample.
