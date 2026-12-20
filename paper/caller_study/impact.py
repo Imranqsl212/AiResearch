@@ -108,7 +108,7 @@ def collapsed(rows):
     return dict(n=len(rows),by_package=package,**summary,sensitivity=deletion(contributions))
 
 
-def bridge(choices,table):
+def bridge(choices,table,received=None):
     """Conditional mismatch for identical installed directions, without extrapolation."""
     output = panels(table)
     records = []
@@ -125,6 +125,7 @@ def bridge(choices,table):
                 if k is None:
                     condition["model"] = F(1)
             records.append(dict(package=item.name,uid=item.uid,usable=int(k is not None),
+                                missing=received is not None and item.uid not in received,
                                 all={name:F(n,40) for name,n in value.items()},successful=condition,
                                 successes=len(valid_rows)))
     check(len(records)==28,"bridge size")
@@ -135,7 +136,12 @@ def bridge(choices,table):
             return None
         return {k:sum(r[how][k]*weight(r) for r in selected if weight(r))/total
                 for k in ("model","follow_mode","keep","switch")}
+    def bound(select):
+        return mean(select(r["all"]["keep"],r["all"]["switch"]) if r["missing"]
+                    else r["all"]["model"] for r in records)
     return dict(n=len(records),usable=sum(r["usable"] for r in records),penalized=combine(records,"all"),
+                missing=sum(r["missing"] for r in records),best_completion=bound(min),
+                worst_valid_completion=bound(max),
                 valid_only=combine([r for r in records if r["usable"]],"all"),
                 successes=sum(r["successes"] for r in records)//4,success_only=combine(records,"successful"),
                 packages={p:combine([r for r in records if r["package"]==p],"all")

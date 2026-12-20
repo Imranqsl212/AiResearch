@@ -1,0 +1,124 @@
+"""Independent tests of aggregation, expected loss and missing-data handling."""
+import itertools
+from fractions import Fraction as F
+import unittest
+
+from paper.astra_tse.future import grade as G
+from . import decomposition as D, design, endpoints as E, extension as X, impact, replication as R
+from .upstream.run import verify as check_extra
+
+
+class Analysis(unittest.TestCase):
+    def test_analytic_caller_and_grid(self):
+        baseline = impact.earlier()
+        f,checks = impact.fidelity(baseline)
+        summary,directions,outcomes = impact.policy(baseline)
+        self.assertEqual((len(checks),len(directions),len(outcomes)),(112,14,56))
+        self.assertEqual((f["explicit"],f["stable"],f["agree"]),(112,112,112))
+        self.assertEqual(summary["success_only"]["gain"],F(1,13))
+        numbers = {(r["rate"],r["panel"]):r for r in D.selection_grid(impact.panels(baseline))}
+        self.assertEqual(numbers[F(9,10),"selected"]["informed"],F(3,20))
+        self.assertEqual(numbers[F(9,10),"both"]["informed"],F(13,70))
+        self.assertTrue(all(not r["gain"] for r in numbers.values() if r["rate"]==F(1,2)))
+
+    def test_rate_formula_all_binary_mismatch_matrices(self):
+        for bits in itertools.product((0,1),repeat=4):
+            costs = [[F(x) for x in bits[:2]],[F(x) for x in bits[2:]]]
+            for a,b,x in itertools.product((0,1),(0,1),(0,1,None)):
+                midpoint,slope = D.identity(costs,a,b,x)
+                if a==b or x is None:
+                    self.assertEqual(slope,0)
+                self.assertEqual(slope,-D.coefficients(costs,b,a,x)[1])
+
+    def test_archived_primary_checks(self):
+        for name,direct,inferred,same in (("pickrelease_t",229,119,107),("pickrelease_m",120,120,120)):
+            model,rows = R.anchor(name)
+            counter = R.order_profile(rows)
+            self.assertEqual((counter["orders"],counter["inference"],counter["inference_same"]),
+                             (direct,inferred,same))
+            v = impact.bridge(rows,impact.earlier())
+            self.assertEqual(v["penalized"]["model"],F(3,8))
+            self.assertEqual(v["penalized"]["follow_mode"],F(11,40))
+
+    def test_additional_panel(self):
+        info,jobs = check_extra()
+        self.assertEqual(len(jobs),300)
+        self.assertEqual(sum(x["project"]=="simplejson" for x in jobs),24)
+        self.assertEqual(len({(x["case"],x["probe"],x["variant"],x["choice"]) for x in jobs}),300)
+
+    def test_text_only_crosscheck(self):
+        from .analyze import recount
+        items = list(design.releases())
+        raw = {x.uid:dict(reply='"B"',finish="stop") for x in items}
+        raw[items[0].uid]["finish"] = "length"
+        raw[items[1].uid]["reply"] = '"B" extra'
+        raw.pop(items[2].uid)
+        data = [(x,E.reply(x,raw.get(x.uid))) for x in items]
+        summary,_ = R.summarize(data,set(raw))
+        rows = recount("constant",raw,summary)
+        self.assertEqual((summary["usable"],len(rows)),(597,120))
+        self.assertEqual(sum(r["same_setting"] for r in rows),0)
+        self.assertEqual(sum(r["same"] for r in rows),sum(r["opposing_valid"] for r in rows))
+        summary["scores"]["inference_same"]+=1
+        with self.assertRaisesRegex(ValueError,"independent recount"):
+            recount("corrupt",raw,summary)
+
+    def test_missing_contrasts(self):
+        blanks = [(x,None) for x in design.releases()]
+        summary,rows = R.summarize(blanks,set())
+        self.assertEqual((summary["bounds"]["gap_min"],summary["bounds"]["gap_max"]),(-1,1))
+        self.assertEqual(R.conclusion([summary]*3)["decision"],"inconclusive")
+        self.assertEqual(len(rows),60)
+        self.assertFalse(summary["passes"])
+        # Invalid responses are not freely assignable.
+        bad,_ = R.summarize(blanks,{x.uid for x,k in blanks if x.arm!="mask"})
+        self.assertEqual(R.conclusion([bad,bad,summary])["decision"],"not met")
+
+    def test_synthetic_transfer(self):
+        data = [(x,design.c_target(x.meta)) for x in design.transfers()]
+        tests = {x.name:[(0,1),(1,1),(1,0),(0,0)] for x,k in data}
+        panel,_ = X.transfer(data,{x.uid for x,k in data},tests)
+        self.assertTrue(panel["passes"])
+        self.assertEqual(panel["arms"]["raw"]["model"],768)
+        self.assertEqual(panel["arms"]["provided"]["menu_match"],192)
+        self.assertEqual(panel["arms"]["raw"]["label_match"],192)
+        self.assertEqual(panel["arms"]["raw"]["both"],192)
+        self.assertEqual(panel["arms"]["raw"]["loss_on_sensitive_valid"],F(1,10))
+        self.assertEqual(panel["arms"]["raw"]["loss"],F(1,20))
+        self.assertEqual(set(panel["possible_gain"].values()),{0})
+        blanks = [(x,None) for x,k in data]
+        empty,_ = X.transfer(blanks,set(),tests)
+        self.assertEqual(empty["arms"]["raw"]["best_completion"],F(1,20))
+        self.assertEqual(empty["arms"]["raw"]["worst_valid_completion"],F(9,20))
+        self.assertEqual(empty["possible_gain"]["minimum"],-F(19,20))
+        self.assertEqual(empty["possible_gain"]["max_valid"],F(2,5))
+
+    def test_valid_completion(self):
+        replies = [{0:"A",1:None},{0:"B",1:"A"},{0:None,1:None}]
+        bounds = R.agreement_bounds(replies,[{0,1},{0,1},set()])
+        self.assertEqual(bounds,dict(max_unanimous=0,max_pair_same=2))
+        score = impact.bridge([(x,None) for x in design.releases()],impact.earlier(),set())
+        self.assertEqual(score["missing"],28)
+        self.assertLessEqual(score["best_completion"],score["penalized"]["keep"])
+        self.assertLessEqual(score["penalized"]["switch"],score["worst_valid_completion"])
+
+    def test_routing_ties_diagnostics_and_display_mass(self):
+        data = [(x,E.classify(x,None)[0][0]) for x in design.routing()]
+        scores,rows = X.routing(data,{x.uid for x,k in data},G.tests())
+        self.assertTrue(scores["passes"])
+        self.assertFalse(scores["all_positive"])
+        self.assertEqual(scores["observed_blocks"],64)
+        self.assertEqual(scores["loss"]["code"]["weight"],896)
+        self.assertEqual(scores["loss"]["code"]["ties"],288)
+        self.assertEqual(scores["loss"]["table"]["model"],F(13,70))
+        self.assertEqual([r["ask_required"] for r in rows if r["arm"]=="ask"
+                          and r["group"].startswith("fee")],[120,56,0])
+        self.assertEqual(set(scores["possible_gain"].values()),{0})
+        empty,_ = X.routing([(x,None) for x,k in data],set(),G.tests())
+        self.assertEqual(empty["possible_gain"],dict(minimum=-1,maximum=1))
+        self.assertEqual(empty["observed_blocks"],0)
+        self.assertIsNone(empty["loss"]["table"]["valid_only"])
+
+
+if __name__=="__main__":
+    unittest.main()

@@ -11,6 +11,7 @@ import json
 from statistics import mean, median
 
 from . import design as D, endpoints as E, extension, replication as R, impact, decomposition as extra
+from .paired_check import check_scores
 from .execute import validated_calls, read_std
 from .guard import check
 from .ledger import ARCHIVE, audit
@@ -58,10 +59,10 @@ def callers(table,label,tables):
     return dict(trace=stats,policies=base)
 
 
-def bridge(data,label,panels,tables):
+def bridge(data,label,panels,tables,received=None):
     out = {}
     for test,table in panels.items():
-        estimates = impact.bridge(data,table)
+        estimates = impact.bridge(data,table,received)
         decomposition,rows = extra.r_summary(data,impact.panels(table))
         if len(rows)==14:
             check(mean(r["loss"] for r in rows)==estimates["penalized"]["model"],"rate decomposition")
@@ -70,11 +71,22 @@ def bridge(data,label,panels,tables):
     return out
 
 
+def recount(profile,raw,summary):
+    questions = [(x.meta["case"],x.message) for x in D.releases()]
+    parameters = {k:v["parameter"] for k,v in D.projects().items()}
+    return check_scores(questions,raw,parameters,profile,summary)
+
+
 def historical(tabs,panels):
     old = {}
     for name in HISTORICAL:
         model,data = R.anchor(name)
         scores,rows = R.summarize(data,{x.uid for x,k in data})
+        from paper.astra_next.record import finished
+        _,events = finished(D.PLAN.parents[1]/name)
+        raw = {"R-"+row["prompt_sha256"][:24]:dict(reply=end["response"],finish=end["finish"])
+               for row,end in events}
+        tabs["paired_checks"].extend(recount(name,raw,scores))
         tabs["release"].extend(dict(profile=name,**r) for r in rows)
         values = bridge(data,name,panels,tabs)
         old[name] = dict(name=model,release=scores,bridge=values)
@@ -144,7 +156,7 @@ def model(f,stages,received,tests,panels,tables):
     scores,rows = R.summarize(stages["release"],received["release"])
     tables["release"].extend(dict(profile=f,**r) for r in rows)
     result = dict(release=scores,stability=R.repeat_summary(stages,received))
-    result["bridge"] = bridge(stages["release"],f,panels,tables)
+    result["bridge"] = bridge(stages["release"],f,panels,tables,received["release"])
     for name,parts in (("first",("transfer1",)),("full",("transfer1","transfer2"))):
         coverage = set.union(*(received[s] for s in parts))
         summary,rows = extension.transfer([i for s in parts for i in stages[s]],coverage,tests)
@@ -173,6 +185,10 @@ def build(source=ARCHIVE):
     outcomes,failed,meta = receipts(source)
     groups,received = assigned(outcomes,failed,tabs)
     profiles = {f:model(f,groups[f],received[f],std,panels,tabs) for f in D.ABC}
+    for f,profile in profiles.items():
+        prefix = "release."+f+"."
+        raw = {k.removeprefix(prefix):r for k,r in outcomes.items() if k.startswith(prefix)}
+        tabs["paired_checks"].extend(recount(f,raw,profile["release"]))
     overall = R.conclusion([r["release"] for r in profiles.values()])
     summary = dict(lock=seal,ledger=meta,fresh=fresh,callers=caller_data,anchors=anchor,
                    profiles=profiles,primary=overall,stdlib=dict(operations=len(std),inputs=96,calls=192,

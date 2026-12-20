@@ -41,6 +41,9 @@ def transfer(data,seen,tests):
             loss = transfer_loss(x,k,tests[x.name])
             for t in (counter,local):
                 t.update(loss)
+                if x.uid not in seen:
+                    t["recover_best"]+=40-loss["best"]
+                    t["recover_worst"]+=40-loss["opposite"]
                 if k is not None:
                     t["conditional_loss"]+=loss["model"]
                     t["conditional_sensitive"]+=loss["sensitive"]
@@ -69,7 +72,8 @@ def transfer(data,seen,tests):
                  best_accuracy=ratio(count["hits"]+n-count["received"],n))
         if "model" in count:
             d.update(loss=ratio(count["model"],40*n),valid_loss=ratio(count["conditional_loss"],40*v),
-                     best_completion=ratio(count["model"]-40*(n-count["received"]),40*n),
+                     best_completion=ratio(count["model"]-count["recover_best"],40*n),
+                     worst_valid_completion=ratio(count["model"]-count["recover_worst"],40*n),
                      loss_on_sensitive_valid=ratio(count["conditional_loss"],10*count["conditional_sensitive"]),
                      fixed_loss=ratio(count["fixed"],40*n),best_loss=ratio(count["best"],40*n))
         return d
@@ -88,9 +92,14 @@ def transfer(data,seen,tests):
     check(by_arm["raw"]["fixed_loss"]==F(changed,192) and
           by_arm["raw"]["best_loss"]==F(changed,960),"finite C benchmarks")
     passed = complete and min(kval.values())>=goal
+    x,y = by_arm["raw"],by_arm["provided"]
+    gain = dict(minimum=x["best_completion"]-y["loss"],maximum=x["loss"]-y["best_completion"],
+                min_valid=x["best_completion"]-y["worst_valid_completion"],
+                max_valid=x["worst_valid_completion"]-y["best_completion"])
     return dict(complete=complete,assigned=len(data),controls=kval,cutoff=goal,passes=passed,
                 improvement=passed and by_arm["provided"]["loss"]<by_arm["raw"]["loss"],
-                sensitive=changed,arms=by_arm,module_gain=sensitivity(delta) if complete else None),rows
+                sensitive=changed,arms=by_arm,possible_gain=gain,
+                module_gain=sensitivity(delta) if complete else None),rows
 
 
 def b_record(item,k,seen,panels):
@@ -104,6 +113,9 @@ def b_record(item,k,seen,panels):
                 rate=t.rate,fee=t.fee,unit=t.unit(),invert=t.invert)
     if t.ticket<0:
         base.update(routing_loss(item,k,panels))
+        if not base["received"]:
+            possible = [G.test_loss(case,t,a,panels[t.key]) for a in t.actions]
+            base.update(lower=min(possible),upper=max(possible))
         base["asks"] = k=="Q"
         base["ask_required"] = target=="Q"
         base["decisive"] = G.decisive(case,t)
@@ -121,13 +133,22 @@ def deployment_loss(rows):
     ties = sum(r["tie"] for r in rows)
     unique = sum(r["hit"] and not r["tie"] for r in rows)
     value = {name:ratio(sum(r["weight"]*r[name] for r in rows),40*weight) for name in costs}
-    no_reply = sum(r["weight"] for r in rows if not r["received"])
+    def completion(side,allow_failure):
+        def cost(r):
+            if r["received"]:
+                return r["model"]
+            if allow_failure:
+                return max(r["upper"],40) if side=="upper" else min(r["lower"],40)
+            return r[side]
+        return ratio(sum(r["weight"]*cost(r) for r in rows),40*weight)
     return dict(n=len(rows),received=answered,valid=len(ok),weight=weight,valid_weight=valid_w,
                 optimal=sum(r["hit"] for r in rows),ties=ties,strict_hits=unique,
                 strict_trials=len(rows)-ties,ask=sum(r["asks"] for r in rows),
                 ask_required=sum(r["ask_required"] for r in rows),
                 valid_only=ratio(sum(r["weight"]*r["model"] for r in ok),40*valid_w),
-                best_completion=value["model"]-F(no_reply,weight),**value)
+                best_completion=completion("lower",True),worst_completion=completion("upper",True),
+                best_valid_completion=completion("lower",False),
+                worst_valid_completion=completion("upper",False),**value)
 
 
 def routing(data,received,panels):
@@ -153,6 +174,21 @@ def routing(data,received,panels):
         if r["group"]!="order":
             observed[r["unit"]].append(r)
     paired = [g for g in observed.values() if all(r["received"] for r in g)]
+    check(len(observed)==64 and all(len(g)==8 for g in observed.values()),"block coverage")
+    # A tetrad can be completed only if no *received* answer already fails.
+    for g in observed.values():
+        package = members[g[0]["package"]]
+        for arm,sign in (("code",-1),("table",1)):
+            rows = [r for r in g if r["arm"]==arm]
+            check(len(rows)==4,"tetrad coverage")
+            surely = all(r["hit"] for r in rows)
+            possible = all(r["hit"] or not r["received"] for r in rows)
+            for bound,outcome in (("minimum",surely if sign==1 else possible),
+                                  ("maximum",possible if sign==1 else surely)):
+                package[bound]=package.get(bound,0)+sign*int(outcome)
+    for p in members.values():
+        check(p["minimum"]<=p["net"]<=p["maximum"],"tetrad bounds")
+    ranges = {b:ratio(sum(p[b] for p in members.values()),64) for b in ("minimum","maximum")}
     complete_gain = sum(int(all(r["hit"] for r in g if r["arm"]=="table"))-
                         int(all(r["hit"] for r in g if r["arm"]=="code")) for g in paired)
     aggregate = {}
@@ -180,4 +216,4 @@ def routing(data,received,panels):
     return dict(primary_complete=complete,received=sum(r["received"] for r in primary),
                 controls=orders,passes=qualified,packages=members,by_package=deletion(delta),
                 all_positive=qualified and all(x>0 for x,n in delta),observed_blocks=len(paired),
-                paired_gain=ratio(complete_gain,len(paired)),loss=aggregate),records
+                paired_gain=ratio(complete_gain,len(paired)),possible_gain=ranges,loss=aggregate),records
