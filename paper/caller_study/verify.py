@@ -30,6 +30,22 @@ def validate_manifest(root):
     print("Verified",len(seen),"listed file hashes.")
 
 
+def check_checkpoint():
+    import gzip
+    from .ledger import ARCHIVE, prefix
+    from .transport import file_hash
+    path = ARCHIVE.with_name("checkpoint_110.jsonl.gz")
+    if file_hash(path)!="6b20519730e111bddb5444d81f6210d3e2a93300643a512479aeeaa161b2c8a7":
+        raise ValueError("interruption checkpoint changed")
+    if prefix(path)[:2]!=(110,"f061106786f50a53854d68d145710f546f356b2cda6e34b21a2f48b8644b6439"):
+        raise ValueError("incorrect interruption position")
+    earlier = gzip.decompress(path.read_bytes())
+    with gzip.open(ARCHIVE,"rb") as main:
+        if main.read(len(earlier))!=earlier:
+            raise ValueError("resumption changed the initial responses")
+    print("Verified the first 110 launches byte for byte against the interruption checkpoint.")
+
+
 def main():
     cli = ArgumentParser(description=__doc__)
     cli.add_argument("--inputs",action="store_true",help="test the frozen design only")
@@ -50,6 +66,7 @@ def main():
         return
     from .source_index import validate
     print(len(validate()),"source index entries matched to the messages and release catalogue.")
+    check_checkpoint()
     results,summary = build()
     persist(OUTPUT,results,False)
     print("Recreated",len(results),"tables and summaries.")

@@ -25,6 +25,7 @@ All paths below are relative to paper/caller_study unless otherwise stated.
 | design.py and endpoints.py | How are assignments, correct letters, losses and missing responses defined? |
 | artifacts.json | Which exact weights, manifests and ancillary layers are named by the profiles? |
 | records/responses.jsonl.gz | What was attempted, when was it attempted, what did the runtime return and what finished normally? |
+| records/checkpoint_110.jsonl.gz | Did continuation after the requested pause leave the first 110 records untouched? This is a duplicate prefix for integrity checking only. |
 | records/new_calls.jsonl.gz | Which package, file, hash, typed argument and result or exception were observed? |
 | records/stdlib.json | Which held input and output strings were used for each operation? |
 | records/source_index.json | Where does each literal occur in its source distribution, and which menu value does it match? |
