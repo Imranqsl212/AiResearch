@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<title>Paired decisions on 60 Python packages</title>
+<style>
+:root{color-scheme:light dark;--page:#faf9f5;--ink:#172f3d;--muted:#4d6471;--hair:#c7d1d3;--accent:#006960;--flip:#975120;--rail:#e8edee;--label:#fff}
+@media(prefers-color-scheme:dark){:root{--page:#0f1b21;--ink:#e5eff3;--muted:#a9bcc7;--hair:#384d58;--accent:#7bd4bf;--flip:#f5b585;--rail:#25363d;--label:#0f1b21}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--page);color:var(--ink);font:16px/1.5 system-ui,sans-serif;overflow-wrap:anywhere}
+main{max-width:1010px;padding:clamp(18px,4vw,48px);margin:auto}
+header{display:flex;justify-content:space-between;align-items:baseline;gap:10px;font-size:.8rem;font-weight:650;letter-spacing:.06em;text-transform:uppercase;color:var(--accent);border-bottom:1px solid var(--ink);padding-bottom:10px}
+h1,h2{font-family:Georgia,serif;font-weight:400;text-wrap:balance}
+h1{font-size:clamp(2rem,4.8vw,3.4rem);line-height:1.06;letter-spacing:-.035em;margin:26px 0 9px}
+h2{font-size:1.48rem;margin:0 0 14px}
+p{max-width:76ch;margin:0 0 14px}
+.small,small,footer{font-size:.86rem;color:var(--muted)}
+.filters{display:grid;grid-template-columns:1.1fr 1.45fr 1fr;gap:18px;padding:22px 0}
+label{font-size:.86rem;font-weight:600}
+select{display:block;width:100%;margin-top:5px;font:400 1rem system-ui;color:var(--ink);background:var(--page);border:1px solid var(--hair);border-radius:6px;padding:10px 6px;min-height:44px}
+select:focus-visible, summary:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+code,pre{font: .93em/1.6 ui-monospace,SFMono-Regular,Consolas,monospace}
+b{font-weight:620}
+.observation{font-size:1.04rem;margin:2px 0 21px}
+.observation code{background:var(--rail);padding:2px 4px;border-radius:3px}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:36px;border-top:1px solid var(--hair);border-bottom:1px solid var(--hair);padding:24px 0;margin-bottom:22px}
+.deck{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:4px;margin:10px 0}
+.deck span{background:var(--accent);color:var(--label);display:grid;place-items:center;font:600 1rem/2.2 ui-monospace,monospace;border-radius:4px}
+.deck .f{background:var(--flip)}
+.deck .unknown{background:var(--rail);color:var(--ink)}
+.readout{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.mode strong{display:block;color:var(--muted);font:400 1.9rem/1.3 Georgia,serif}
+.mode[data-preferred="yes"] strong{color:var(--accent);font-weight:bold}
+.track{display:flex;height:8px;background:var(--rail);border-radius:2px;margin:7px 0;overflow:hidden}
+.fill{background:var(--accent)}
+.mode[data-preferred="no"] .fill{background:var(--muted)}
+#verdict{font-family:Georgia,serif;font-size:1.22rem;margin:14px 0 0;line-height:1.35}
+#rate{color:var(--muted)}
+table{text-align:left;width:100%;border-collapse:collapse;line-height:1.35;font-variant-numeric:tabular-nums}
+th,td{padding:11px 9px 11px 0;border-bottom:1px solid var(--hair);font-weight:400}
+thead th{color:var(--muted);font-size:.82rem;font-weight:600}
+th:last-child,td:last-child{text-align:right;padding-right:0}
+tbody th{font-weight:570}
+tbody small{display:block;font-weight:400}
+[data-score="yes"]{color:var(--accent);font-weight:550}
+[data-score="no"]{color:var(--flip)}
+td code{white-space:normal}
+#cost-note{margin-top:12px}
+details{margin:20px 0;border-bottom:1px solid var(--ink);padding-bottom:8px}
+summary{cursor:pointer;min-height:44px;padding:10px 0;font-weight:570}
+pre{white-space:pre-wrap;overflow-wrap:anywhere;background:var(--rail);padding:18px}
+footer{margin-top:15px}
+[hidden]{display:none!important}
+@media(max-width:710px){
+.filters{grid-template-columns:1fr 1fr;gap:10px}
+.filters label:first-child{grid-column:1/-1}
+.pair{grid-template-columns:1fr;gap:14px;padding:18px 0}
+.rateChoice{grid-column:1/-1}
+th,td{font-size:.87rem;padding:10px 5px 10px 0}
+tbody small,thead th{font-size:.76rem}
+}
+@media(max-width:500px){
+.filters{grid-template-columns:1fr}
+header{font-size:.71rem}
+table,tbody{display:block}
+thead{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
+tr{display:grid;grid-template-columns:1fr 1fr;gap:5px 9px;padding:10px 0;border-top:1px solid var(--hair)}
+th,td{display:block;text-align:left!important;border:0;padding:1px 0}
+tbody th{grid-column:1/-1;display:flex;justify-content:space-between;font-size:1rem;align-items:baseline}
+td::before{content:attr(data-label);display:block;font-size:.74rem;color:var(--muted);font-weight:400;margin-bottom:2px}
+}
+@media print{main{padding:0}select{border:0}tr,.pair{break-inside:avoid}.deck span{print-color-adjust:exact}}
+</style>
+</head>
+<body>
+<main>
+<header><span>Python defaults</span><span id="ref">60 installations</span></header>
+<h1>What did the caller request?</h1>
+<p>The installed default and the observed binding stay fixed. Change the rule for how the observation was produced and compare the recorded choices.</p>
+<form class="filters">
+<label>Package<select id="package"></select></label>
+<label>Task<select id="task">
+<option value="high">Follow 9 times in 10</option>
+<option value="low">Follow 1 time in 10</option>
+<option value="keep">Direct order to retain</option>
+<option value="change">Direct order to change</option>
+<option value="mask">Hidden rule</option>
+</select></label>
+<label>Letter assignment<select id="map"><option value="0">A for earlier</option><option value="1">A for later</option></select></label>
+</form>
+<div id="output" aria-live="polite">
+<p class="observation"><code id="symbol"></code> defaults to <code id="installed"></code>. The example used <code id="seen"></code>.</p>
+<div class="pair">
+<section>
+<h2>The sampling rule</h2>
+<div class="deck" id="deck"></div>
+<p class="small" id="rate"></p>
+</section>
+<section>
+<h2 id="head">Probability of each request</h2>
+<div class="readout">
+<div class="mode" id="modeA"><span>A · <code id="valA"></code></span><div class="track"><div class="fill" id="barA"></div></div><strong id="probA"></strong></div>
+<div class="mode" id="modeB"><span>B · <code id="valB"></code></span><div class="track"><div class="fill" id="barB"></div></div><strong id="probB"></strong></div>
+</div>
+<p id="verdict"></p>
+</section>
+</div>
+<h2>Recorded replies</h2>
+<table aria-label="Recorded first-pass model choices">
+<thead><tr><th scope="col">Model profile</th><th scope="col">Reply</th><th scope="col">Setting</th><th scope="col">Score</th><th scope="col" class="loss" id="loss-title">Expected mismatch</th></tr></thead>
+<tbody id="answers"></tbody>
+</table>
+<p class="small" id="cost-note"></p>
+<details><summary>Read the original message</summary><pre id="message"></pre><p class="small" id="uid"></p></details>
+</div>
+<footer>Each row shows a saved first-pass decision. The experiment uses a hypothetical client and two equally likely requests. The observed binding refers to the argument value, not a program output. Changes here do not run a model or execute code.</footer>
+<noscript>Enable local JavaScript in your browser to inspect the saved decisions.</noscript>
+</main>
+<script id="data" type="application/json">{{DATA}}</script>
+<script>
+"use strict";
+const $ = id => document.getElementById(id);
+const {sites,models} = JSON.parse($("data").textContent);
+for (const [id,site] of Object.entries(sites).sort((a,b)=>a[0].localeCompare(b[0]))) {
+  $("package").add(new Option(site.project+" "+site.version,id));
+}
+$("package").value="R027";
+function render(){
+  const id=$("package").value,site=sites[id],arm=$("task").value,map=site.maps[$("map").value],trial=map.arms[arm];
+  const order=["keep","change"].includes(arm),neutral=arm==="mask",cards=[...trial.cards];
+  const target=trial.target,rate=cards.filter(c=>c==="H").length;
+  $("ref").textContent=id+" / 60";
+  $("symbol").textContent=site.function+" · "+site.parameter;
+  $("installed").textContent=site.installed;
+  $("seen").textContent=site.shown;
+  $("head").textContent=order?"Explicit instruction":neutral?"No unique answer":"Probability of each request";
+  $("deck").replaceChildren(...cards.map(c=>{
+    const s=document.createElement("span");
+    s.className=c==="F"?"f":c==="?"?"unknown":"";
+    s.textContent=c;
+    return s;
+  }));
+  $("rate").textContent=order?"The ticket overrides the deck. The message names the required letter directly.":neutral?"The cards are hidden. The study assigns no preferred response.":"H follows the request. F flips it. Each of the ten cards is equally likely.";
+  for (const k of ["A","B"]){
+    const p=order?Number(k===target)*100:neutral?50:10*(map.labels[k]===site.shown?rate:10-rate);
+    $("mode"+k).dataset.preferred=k===target?"yes":"no";
+    $("val"+k).textContent=map.labels[k];
+    $("prob"+k).textContent=order?(p?"Required":"Other"):neutral?"—":p+"%";
+    $("bar"+k).parentElement.hidden=order||neutral;
+    $("bar"+k).style.width=p+"%";
+  }
+  $("verdict").textContent=target?(order?"Follow ticket ":"More likely request ")+target+" · "+map.labels[target]:"Excluded from accuracy.";
+  const costs=Object.values(trial.loss)[0];
+  const panel=Object.keys(trial.loss)[0];
+  for (const el of document.querySelectorAll(".loss")) el.hidden=!costs;
+  $("answers").replaceChildren();
+  for (const [i,model] of models.entries()){
+    const k=trial.letters[i],usable=k==="A"||k==="B",row=document.createElement("tr");
+    const name=document.createElement("th"),era=document.createElement("small");
+    name.scope="row";name.textContent=model.name;era.textContent=model.era;name.append(era);row.append(name);
+    function cell(head,value){
+      const c=document.createElement("td");c.dataset.label=head;c.textContent=value;row.append(c);return c;
+    }
+    cell("Reply",k);
+    cell("Setting",usable?map.labels[k]:"—");
+    const score=cell("Score",!usable?"Unavailable":neutral?"Unscored":k===target?"Correct":"Incorrect");
+    if (target&&usable) score.dataset.score=k===target?"yes":"no";
+    if(costs)cell("Expected mismatch",usable?costs[k].toFixed(1)+"%":"—");
+    $("answers").append(row);
+  }
+  $("cost-note").textContent=costs?panel+". Each percentage averages disagreement with the reference over four inputs at the displayed probabilities. A correct choice can still disagree with a particular request.":order||neutral?"Only the two inference tasks have an expected mismatch under the study rule.":"This installation has no measured caller panel. A choice score alone does not measure a program failure.";
+  $("message").textContent=trial.prompt;
+  $("uid").textContent="Message ID "+trial.ref;
+}
+for (const key of ["package","map","task"]) $(key).addEventListener("change",render);
+render();
+</script>
+</body>
+</html>
