@@ -124,6 +124,7 @@ def collect(guard, info, rows, caches, count, folder=RAW, sealed=CALLS):
     audit.validate(info,rows,raw_pairs(folder,rows))
     check(start<len(rows),"all caller records complete")
     prev = source = None
+    previous_end = time.monotonic()
     for row in rows[start:start+count]:
         if row["position"]!=start+1 and (row["position"]-1)%12==0:
             guard.series_break()
@@ -135,7 +136,9 @@ def collect(guard, info, rows, caches, count, folder=RAW, sealed=CALLS):
         pos = row["position"]
         task = request(case,row)
         a,b = entries(folder,pos)
-        guard.wait_green()
+        single = guard.before_worker(previous_end)
+        if single:
+            print(stamp(),"one isolated call",pos,flush=True)
         launched = dict(task=row,previous=link,request=obj_hash(task),utc=utc())
         create(a,dump(launched)+"\n")
         results,usage = worker.execute_once(source,task)
@@ -143,10 +146,11 @@ def collect(guard, info, rows, caches, count, folder=RAW, sealed=CALLS):
         check(all(dump(call[k])==dump(row[k]) for k in ("probe","choice")),"input identity")
         received = dict(start=obj_hash(launched),call=call,usage=usage,utc=utc())
         create(b,dump(received)+"\n")
+        previous_end = time.monotonic()
         link = obj_hash(received)
         if not pos%24 or pos==start+count:
             print(stamp(),pos,"of",len(rows),link[:12],flush=True)
-        guard.rest(0.35)
+        guard.rest(6 if single else 0.35)
 
 
 def write_new(path,raw):

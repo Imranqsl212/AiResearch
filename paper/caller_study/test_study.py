@@ -99,6 +99,31 @@ class Design(unittest.TestCase):
 
 
 class Provenance(unittest.TestCase):
+    def test_cpu_pause_only_without_model(self):
+        from .guard import single_capacity
+        from .transport import Local,Guarded
+        class Solo:
+            singles = True
+        with self.assertRaisesRegex(ValueError,"no model"):
+            Local(Solo())
+        s = dict(ac=True,battery=100,thermal=1,pressure=1,available_pct=48,
+                 free_inactive_mib=1700,out_mib_s=0,busy_pct=64.9,other_max_core_pct=120,
+                 own_rss_mib=0,disk_free_mib=18*1024)
+        self.assertEqual(short_hold(s),["cpu"])
+        self.assertTrue(single_capacity(s,short_hold(s)))
+        self.assertFalse(single_capacity(s,["cpu","stale"]))
+        for k,v in dict(ac=False,battery=29,thermal=2,pressure=2,available_pct=47,
+                        free_inactive_mib=1699,out_mib_s=.01,busy_pct=65,other_max_core_pct=150,
+                        own_rss_mib=1,disk_free_mib=18*1024-1).items():
+            r = {**s,k:v}
+            self.assertFalse(single_capacity(r,short_hold(r)))
+        from unittest.mock import Mock,patch
+        mock_guard = Mock()
+        mock_guard.wait_green.return_value = True
+        with patch("time.monotonic",return_value=12):
+            self.assertTrue(Guarded.before_worker(mock_guard,10))
+        mock_guard.rest.assert_called_once_with(4)
+
     def test_extra_reserve(self):
         from .transport import COLD_FLOOR,room
         for f,(mib,pct) in COLD_FLOOR.items():

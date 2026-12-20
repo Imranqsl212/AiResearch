@@ -144,6 +144,14 @@ def short_critical(s):
             s["out_mib_s"]>8 or s["own_rss_mib"]>=1900 or s["disk_free_mib"]<12*1024)
 
 
+def single_capacity(s,flags):
+    """Additional capacity check for one non-model Python worker during a CPU pause."""
+    return (set(flags)<= {"cpu"} and not short_critical(s) and
+            s["pressure"]==1 and s["available_pct"]>=48 and s["free_inactive_mib"]>=1700 and
+            s["out_mib_s"]==0 and s["disk_free_mib"]>=18*1024 and s["own_rss_mib"]==0 and
+            s["busy_pct"]<65 and s["other_max_core_pct"]<150 and s["ac"] and s["battery"]>=30)
+
+
 if __name__ == "__main__":
     sampler = Mac()
     for _ in range(3):

@@ -14,7 +14,7 @@ import subprocess
 import threading
 import time
 
-from .guard import Mac, check, critical, hold, short_critical, short_hold, stamp
+from .guard import Mac, check, critical, hold, short_critical, short_hold, single_capacity, stamp
 
 FAMILIES = {"s":"smollm2:360m-instruct-q4_K_M", "g":"granite4:350m", "q":"qwen2.5-coder:1.5b"}
 ENGINE_SHA = "cf9b082d34870a20864046d34e9e0c88418eaf3d97e0fe7c0460ca04ceec4edd"
@@ -90,6 +90,11 @@ class Guarded:
         self.health = store/(label+"-health.jsonl")
         self.until = until
         self.short = os.environ.get("ASTRA_SHORT_SERIES")=="1"
+        self.singles = os.environ.get("ASTRA_SINGLE_CALLS")=="1"
+        check(not self.singles or (self.short and label.startswith(("isolated-","source-"))),
+              "single-call mode only for offline Python workers")
+        self.one = False
+        self.admission = None
         self.interval = min(1.25,interval) if self.short else interval
         self.active = None
         self.quit = threading.Event()
@@ -105,6 +110,7 @@ class Guarded:
     def _poll(self):
         previous = None
         consecutive = 0
+        spare = 0
         try:
             while not self.quit.wait(self.interval):
                 server = self.active
@@ -123,16 +129,21 @@ class Guarded:
                     self.go.clear()
                     self.stop_service()
                 consecutive = 0 if flags or self.problem else consecutive+1
+                spare = (spare+1 if self.singles and not self.problem and
+                         single_capacity(sample,flags) else 0)
+                self.one = spare>=10 and consecutive<10
+                self.admission = ("single" if self.one else "normal" if consecutive>=10 else None)
                 self.latest, self.checked_at = sample, current
                 self.recent.append((current,tuple(flags),sample))
-                append(self.health, {**sample, "short":self.short, "hold":flags, "abort":self.problem})
+                append(self.health, {**sample, "short":self.short, "single":self.one,
+                                     "hold":flags, "abort":self.problem})
                 if self.halt.is_set():
                     return
-                if flags:
-                    self.go.clear()
-                elif consecutive >= 10:
+                if self.admission:
                     self.go.set()
-                state = 'hold' if flags else 'ready' if self.go.is_set() else 'cooling'
+                else:
+                    self.go.clear()
+                state = 'single' if self.one else 'hold' if flags else 'ready' if self.go.is_set() else 'cooling'
                 if state != previous and (previous is None or state != "cooling"):
                     print(sample["utc"], state, *flags, "cpu", sample["busy_pct"],"thermal",
                           sample["thermal"], "memory level",sample["pressure"],flush=True)
@@ -154,11 +165,15 @@ class Guarded:
             if self.halt.is_set() or time.time() >= self.until:
                 raise RuntimeError(self.problem or "deadline")
             if self.go.wait(timeout=0.6):
-                if time.monotonic()-self.checked_at < self.interval+2:
-                    return
+                status = self.admission
+                if (status and not self.halt.is_set() and self.go.is_set() and
+                        time.monotonic()-self.checked_at < self.interval+2):
+                    return status=="single"
                 self.go.clear()
 
     def rest(self, seconds):
+        if self.singles and seconds>=1:
+            seconds = max(seconds,6)
         if self.halt.wait(timeout=seconds):
             raise RuntimeError(self.problem)
         self.wait_green()
@@ -179,6 +194,15 @@ class Guarded:
         if self.short:
             self.rest(6)
 
+    def before_worker(self,previous_end):
+        solo = self.wait_green()
+        if solo:
+            gap = 6-(time.monotonic()-previous_end)
+            if gap>0:
+                self.rest(gap)
+            self.wait_green()
+        return solo
+
     def __enter__(self):
         self._watch.start()
         return self
@@ -192,6 +216,7 @@ class Guarded:
 class Local:
     def __init__(self, guard, home=PRIVATE, threads=1, gpu=0):
         self.guard = guard
+        check(not guard.singles,"no model in single-call mode")
         check(threads == 1 and gpu == 0,"one CPU worker only")
         self.home = home
         self.threads = threads
