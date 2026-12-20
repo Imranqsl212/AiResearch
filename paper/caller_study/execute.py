@@ -66,16 +66,37 @@ def run_std(guard,info):
     check(not STD.exists(),"the standard panel is already sealed")
     start = PRIVATE/"stdlib-start.json"
     end = PRIVATE/"stdlib-end.json"
-    check(not start.exists() and not end.exists(),"prior standard attempt")
+    check(not end.exists(),"prior completed standard panel")
     guard.wait_green()
     record = dict(utc=stamp(),config=info,operations=24,attempts=192)
-    create(start,dump(record)+"\n")
+    if not start.exists():
+        create(start,dump(record)+"\n")
+    saved = json.loads(start.read_bytes())
+    check(saved==dict(record,utc=saved["utc"]),"standard start changed")
+    record = saved
     results = []
-    for op in OPS:
+    pieces = PRIVATE/"standard-receipts"
+    pieces.mkdir(exist_ok=True)
+    for k,op in enumerate(OPS):
+        a,b = entries(pieces,k+1)
+        item = dict(panel=obj_hash(record),api=op.api,index=k)
+        if a.exists():
+            check(json.loads(a.read_bytes())==item and b.exists(),"unresolved operation, no retry")
+            results.extend(json.loads(b.read_bytes()))
+            continue
+        check(not b.exists(),"standard result without a start")
+        if k and k%8==0:
+            guard.series_break()
         guard.wait_green()
+        create(a,dump(item)+"\n")
+        batch = []
         for i,x in enumerate(op.tests):
-            results.append(dict(api=op.api,test=i,input=repr(x),
-                                outputs=[op.result(x,j) for j in (0,1)]))
+            batch.append(dict(api=op.api,test=i,input=repr(x),
+                              outputs=[op.result(x,j) for j in (0,1)]))
+        create(b,dump(batch)+"\n")
+        results.extend(batch)
+        if (k+1)%8==0:
+            print(stamp(),len(results)*2,"of 192 setting-input observations",flush=True)
     create(end,dump(dict(start=obj_hash(record),utc=stamp(),results=results))+"\n")
     return record,json.loads(end.read_bytes())
 
@@ -104,6 +125,8 @@ def collect(guard, info, rows, caches, count, folder=RAW, sealed=CALLS):
     check(start<len(rows),"all caller records complete")
     prev = source = None
     for row in rows[start:start+count]:
+        if row["position"]!=start+1 and (row["position"]-1)%12==0:
+            guard.series_break()
         guard.wait_green()
         case = registry[row["case"]]
         if row["tree"]!=prev:

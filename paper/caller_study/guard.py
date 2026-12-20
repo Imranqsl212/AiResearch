@@ -54,6 +54,9 @@ class Mac:
     def swapped(self):
         data = read("/usr/bin/vm_stat")
         page = int(re.search(r"page size of (\d+) bytes", data)[1])
+        free = int(re.search(r"Pages free:\s+(\d+)",data)[1])
+        inactive = int(re.search(r"Pages inactive:\s+(\d+)",data)[1])
+        self.free_inactive = int((free+inactive)*page/MIB)
         return int(re.search(r"Swapouts:\s+(\d+)", data)[1]) * page / MIB
 
     def sysctl(self, name, typ):
@@ -94,6 +97,7 @@ class Mac:
         self.last, self.last_out, self.last_cpu = now, out, cpu
         return dict(utc=stamp(), thermal=thermal, pressure=pressure, available_pct=free,
                     swap_mib=round(swap, 1), out_mib_s=round(rate, 2), busy_pct=round(busy, 1),
+                    free_inactive_mib=self.free_inactive,
                     other_max_core_pct=round(largest, 1), own_cpu_pct=round(mine, 1),
                     own_rss_mib=round(owned / 1024), disk_free_mib=disk, ac=ac,
                     battery=battery, processes=count, interval=round(elapsed, 2))
@@ -119,6 +123,25 @@ def hold(s):
 def critical(s):
     return (s["thermal"] >= 2 or s["pressure"] not in (1, 2) or s["available_pct"] < 18
             or s["out_mib_s"] > 20 or s["own_rss_mib"] >= 2100 or s["disk_free_mib"] < 8192)
+
+
+def short_hold(s):
+    """Owner's revised operating envelope. Allow fair heat only for short, rested series."""
+    flags = hold(s)
+    if s["thermal"]==1:
+        flags.remove("thermal")
+    if (s["available_pct"]<40 or s["free_inactive_mib"]<1400 or s["out_mib_s"]>0) and "memory" not in flags:
+        flags.append("memory")
+    if s["disk_free_mib"]<14*1024 and "disk" not in flags:
+        flags.append("disk")
+    if s["own_rss_mib"]>=1750 and "rss" not in flags:
+        flags.append("rss")
+    return flags
+
+
+def short_critical(s):
+    return (critical(s) or s["available_pct"]<25 or s["free_inactive_mib"]<850 or
+            s["out_mib_s"]>8 or s["own_rss_mib"]>=1900 or s["disk_free_mib"]<12*1024)
 
 
 if __name__ == "__main__":

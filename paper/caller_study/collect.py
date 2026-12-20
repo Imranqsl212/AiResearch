@@ -48,7 +48,13 @@ def benches():
 
 
 def dispatch(runtime,guard,jobs,profile,count,link):
+    batch_start = time.monotonic()
+    series = 0
     for job in jobs:
+        if series>=12 or time.monotonic()-batch_start>=60:
+            guard.series_break()
+            series = 0
+            batch_start = time.monotonic()
         guard.wait_green()
         check(time.time()<DEADLINE,"deadline")
         request = body(job,profile)
@@ -65,6 +71,7 @@ def dispatch(runtime,guard,jobs,profile,count,link):
         validate_outcome(job,profile,result)
         link = digest(end)
         count+=1
+        series+=1
         if count%60==0 or count==1:
             print(stamp(),"receipt",count,job.stage,job.family,link[:12],flush=True)
         guard.rest(max(3,result["ms"]*.0015))

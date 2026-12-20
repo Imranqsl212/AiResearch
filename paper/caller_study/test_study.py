@@ -11,7 +11,7 @@ from . import design as D, endpoints as E, ledger as L
 from .audit.check import reference,check_return,COLUMNS
 from .audit.packet import material,ARCHIVE
 from .execute import panels
-from .guard import hold,critical
+from .guard import hold,critical,short_hold,short_critical
 from .lock import verify
 from .transport import encode,ENGINE_SHA,WEIGHTS,MANIFESTS,FAMILIES
 
@@ -130,6 +130,19 @@ class Provenance(unittest.TestCase):
         for flag,value in dict(thermal=2,pressure=4,available_pct=17,out_mib_s=20.1,
                                own_rss_mib=2100,disk_free_mib=8191).items():
             self.assertTrue(critical({**green,flag:value}))
+
+    def test_bounded_mode_tightens_memory(self):
+        ok = dict(ac=True,battery=82,thermal=1,pressure=1,available_pct=52,
+                  free_inactive_mib=1820,out_mib_s=0,busy_pct=30,other_max_core_pct=80,
+                  own_rss_mib=500,disk_free_mib=20000)
+        self.assertEqual(hold(ok),["thermal"])
+        self.assertFalse(short_hold(ok))
+        for key,value in dict(thermal=2,pressure=2,available_pct=39,free_inactive_mib=1399,
+                              disk_free_mib=14000,own_rss_mib=1750,out_mib_s=0.01,busy_pct=45).items():
+            self.assertTrue(short_hold({**ok,key:value}))
+        for key,value in dict(thermal=2,pressure=4,available_pct=24,free_inactive_mib=849,
+                              disk_free_mib=12000,own_rss_mib=1900,out_mib_s=8.1).items():
+            self.assertTrue(short_critical({**ok,key:value}))
 
 
 if __name__=="__main__":

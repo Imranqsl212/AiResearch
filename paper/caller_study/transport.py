@@ -13,7 +13,7 @@ import subprocess
 import threading
 import time
 
-from .guard import Mac, check, critical, hold, stamp
+from .guard import Mac, check, critical, hold, short_critical, short_hold, stamp
 
 FAMILIES = {"s":"smollm2:360m-instruct-q4_K_M", "g":"granite4:350m", "q":"qwen2.5-coder:1.5b"}
 ENGINE_SHA = "cf9b082d34870a20864046d34e9e0c88418eaf3d97e0fe7c0460ca04ceec4edd"
@@ -77,7 +77,8 @@ class Guarded:
         self.store.mkdir(parents=True, exist_ok=True)
         self.health = store/(label+"-health.jsonl")
         self.until = until
-        self.interval = interval
+        self.short = os.environ.get("ASTRA_SHORT_SERIES")=="1"
+        self.interval = min(1.25,interval) if self.short else interval
         self.active = None
         self.quit = threading.Event()
         self.halt = threading.Event()
@@ -97,12 +98,12 @@ class Guarded:
                 group = server.pid if server and server.poll() is None else None
                 sample = self.sampler.sample(group)
                 current = time.monotonic()
-                flags = hold(sample)
+                flags = short_hold(sample) if self.short else hold(sample)
                 if sample["interval"] > 2*self.interval+3:
                     flags.append("stale")
                 if time.time() >= self.until:
                     self.problem = "hard deadline"
-                if critical(sample):
+                if critical(sample) or (self.short and short_critical(sample)):
                     self.problem = "emergency/" + ",".join(flags)
                 if self.problem:
                     self.halt.set()
@@ -110,7 +111,7 @@ class Guarded:
                     self.stop_service()
                 consecutive = 0 if flags or self.problem else consecutive+1
                 self.latest, self.checked_at = sample, current
-                append(self.health, {**sample, "hold":flags, "abort":self.problem})
+                append(self.health, {**sample, "short":self.short, "hold":flags, "abort":self.problem})
                 if self.halt.is_set():
                     return
                 if flags:
@@ -147,6 +148,10 @@ class Guarded:
         if self.halt.wait(timeout=seconds):
             raise RuntimeError(self.problem)
         self.wait_green()
+
+    def series_break(self):
+        if self.short:
+            self.rest(6)
 
     def __enter__(self):
         self._watch.start()
