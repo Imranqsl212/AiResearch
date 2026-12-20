@@ -193,6 +193,11 @@ def build(source=ARCHIVE):
         prefix = "release."+f+"."
         raw = {k.removeprefix(prefix):r for k,r in outcomes.items() if k.startswith(prefix)}
         tabs["paired_checks"].extend(recount(f,raw,profile["release"]))
+    for name,profile in {**anchor,**profiles}.items():
+        profile["release"]["patterns"] = {
+            task:dict(Counter(row["pattern"] for row in tabs["paired_checks"]
+                              if row["profile"]==name and row["contrast"]==task))
+            for task in ("orders","inference")}
     overall = R.conclusion([r["release"] for r in profiles.values()])
     summary = dict(lock=seal,ledger=meta,fresh=fresh,callers=caller_data,anchors=anchor,
                    profiles=profiles,primary=overall,stdlib=dict(operations=len(std),inputs=96,calls=192,

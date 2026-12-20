@@ -110,10 +110,40 @@ def describe(cell,profile):
             physical = sum(a[1]==b[1] for a,b in cross)
             require(physical==sum(a[0]!=b[0] for a,b in cross),"label swap invariant")
             choices = [x[0] for pair in pairs for x in pair if x[0] is not None]
+            observed = [x[0] for pair in pairs for x in pair]
+            targets = [x[2] for pair in pairs for x in pair]
+            form = pattern(observed,targets)
             rows.append(dict(profile=profile,case=site,contrast=family,valid=len(choices),
+                             letters="".join(x or "-" for x in observed),targets="".join(targets),
+                             pattern=form,
                              a_letters=choices.count("A"),opposing_valid=len(valid),both=both,
                              neither=neither,same=same,relabel_valid=len(cross),same_setting=physical))
     return rows
+
+
+def pattern(letters,targets):
+    """Describe a two-by-two reply pattern, without attributing a mental strategy.
+
+    First two replies have the installed value at A. For each mapping put
+    retain before change or high before low. Both targets reverse when either
+    factor is changed. Inference targets on the first arm are the observed mode.
+    """
+    require(len(letters)==len(targets)==4 and "".join(targets) in ("ABBA","BAAB"),
+            "two factors must each reverse the target")
+    if any(k is None for k in letters):
+        return "unavailable"
+    require(set(letters)<=set("AB"),"unrecognized letter")
+    a,b,c,d = letters
+    if a==b==c==d:
+        return "letter_"+a
+    if a==b and c==d:
+        return "first_setting" if a==targets[0] else "second_setting"
+    if a==c and b==d:
+        return "arm_only"
+    if a==d and b==c:
+        return "all_correct" if a==targets[0] else "all_wrong"
+    require(letters.count("A") in (1,3),"unclassified quartet")
+    return "three_one"
 
 
 def check_scores(questions,answers,parameters,profile,summary):
@@ -121,4 +151,9 @@ def check_scores(questions,answers,parameters,profile,summary):
     expected = {**summary["scores"],"usable":summary["usable"],"received":summary["received"]}
     for key,n in totals.items():
         require(expected[key]==n,profile+" independent recount "+key)
-    return describe(cells,profile)
+    rows = describe(cells,profile)
+    for contrast in ("orders","inference"):
+        parts = Counter(r["pattern"] for r in rows if r["contrast"]==contrast)
+        require(sum(parts.values())==60 and parts["all_correct"]==totals[contrast+"_four"],
+                "quartet recount")
+    return rows

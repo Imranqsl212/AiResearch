@@ -29,3 +29,11 @@
 14. Qwen Team. [Qwen2.5-Coder 1.5B Instruct model card](https://huggingface.co/Qwen/Qwen2.5-Coder-1.5B-Instruct). [Ollama distribution d7372fd82851](https://ollama.com/library/qwen2.5-coder:1.5b). Accessed 20 Dec 2026.
 
 15. Ollama. [Structured outputs](https://docs.ollama.com/capabilities/structured-outputs). Software documentation. Accessed 20 Dec 2026.
+
+16. Honarvar S, Rei M, Donaldson A. The “question neighbourhood” approach for systematic evaluation of code-generating LLMs. IEEE Trans Softw Eng. 2025, 51, 3138-3167. [doi 10.1109/TSE.2025.3612251](https://doi.org/10.1109/TSE.2025.3612251).
+
+17. Chen L, Hassan F, Wang X, Zhang L. Taming behavioral backward incompatibilities via cross-project testing and analysis. In: Proceedings of the 42nd International Conference on Software Engineering. ACM. 2020. pp. 112-124. [doi 10.1145/3377811.3380436](https://doi.org/10.1145/3377811.3380436).
+
+18. Jayasuriya D, Terragni V, Dietrich J, Blincoe K. Understanding the impact of APIs behavioral breaking changes on client applications. Proc ACM Softw Eng. 2024, 1, FSE, Article 56. [doi 10.1145/3643782](https://doi.org/10.1145/3643782).
+
+19. Pradel M. Testora: using natural language intent to detect behavioral regressions. In: Proceedings of the 48th International Conference on Software Engineering. ACM. 2026. pp. 3169-3181. [doi 10.1145/3744916.3764527](https://doi.org/10.1145/3744916.3764527).

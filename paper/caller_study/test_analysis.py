@@ -9,6 +9,26 @@ from .upstream.run import verify as check_extra
 
 
 class Analysis(unittest.TestCase):
+    def test_all_letter_patterns_and_deck_variation(self):
+        from collections import Counter, defaultdict
+        from .paired_check import pattern
+        for targets in ("ABBA","BAAB"):
+            freq = Counter(pattern(choice,targets) for choice in itertools.product("AB",repeat=4))
+            self.assertEqual(freq,dict(letter_A=1,letter_B=1,first_setting=1,second_setting=1,
+                                       arm_only=2,all_correct=1,all_wrong=1,three_one=8))
+            self.assertEqual(pattern(targets,targets),"all_correct")
+            self.assertEqual(pattern(targets[0]*2+targets[2]*2,targets),"first_setting")
+            self.assertEqual(pattern([None,*targets[1:]],targets),"unavailable")
+        decks = defaultdict(dict)
+        for x in design.releases():
+            decks[x.name][x.meta["flip"],x.arm] = x.message.split("Cards: ")[1].split(".")[0]
+        self.assertEqual(len(decks),60)
+        for values in decks.values():
+            for arm in design.MARGINS:
+                self.assertEqual(values[0,arm],values[1,arm])
+            self.assertEqual(values[0,"keep"],values[0,"change"])
+            self.assertNotEqual(values[0,"high"].index("F"),values[0,"low"].index("H"))
+
     def test_attainable_displays_and_missing_results(self):
         from .attainable import group, minima
         example = ("red", "blue")
@@ -85,6 +105,32 @@ class Analysis(unittest.TestCase):
             v = impact.bridge(rows,impact.earlier())
             self.assertEqual(v["penalized"]["model"],F(3,8))
             self.assertEqual(v["penalized"]["follow_mode"],F(11,40))
+
+    def test_binding_comparator_relabels_and_uses_only_calibration(self):
+        # Independently reconstruct a posterior using the visible cards, then
+        # sum the costs of both files under the compatible requests.
+        from .paired_check import parse
+        identities = {}
+        for item in design.releases():
+            site = item.meta["case"]
+            info = design.projects()[site]
+            key = site+"-"+info["base"]
+            if key not in design.cases() or item.arm not in ("high","low"):
+                continue
+            active,arm,_,modes,display = parse(item.message,info["parameter"])
+            deck = item.message.split("Cards: ")[1].split(".")[0]
+            installed = modes[active]
+            expected = [0,0]
+            for requested in modes.values():
+                for card in deck:
+                    if (card=="H")==(requested==display):
+                        for f in (0,1):
+                            expected[f]+=design.cases()[key]["loss"][int(requested!=installed)][f]
+            change = expected[1]<expected[0]
+            action = impact.binding_action(item,key)
+            self.assertEqual(action!=active,change)
+            self.assertEqual(identities.setdefault((site,arm),modes[action]),modes[action])
+        self.assertEqual(len(identities),14)
 
     def test_additional_panel(self):
         info,jobs = check_extra()

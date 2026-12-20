@@ -108,6 +108,19 @@ def collapsed(rows):
     return dict(n=len(rows),by_package=package,**summary,sensitivity=deletion(contributions))
 
 
+def binding_action(item, key, informed=True):
+    """Exploratory comparator. Optimize the historical output costs for a visible binding."""
+    m = item.meta
+    costs = cases()[key]["loss"]
+    modal = m["shown"] ^ m["start"] ^ int(item.arm=="low")
+    check(item.arm in ("high","low") and key==m["case"]+"-"+("old","new")[m["start"]],
+          "wrong binding address")
+    weights = [9 if z==modal else 1 for z in (0,1)] if informed else [1,1]
+    losses = [sum(costs[z][a]*weights[z] for z in (0,1)) for a in (0,1)]
+    action = int(losses[1]<losses[0])
+    return "AB"[action ^ m["start"] ^ m["flip"]]
+
+
 def bridge(choices,table,received=None):
     """Conditional mismatch for identical installed directions, without extrapolation."""
     output = panels(table)
@@ -116,11 +129,17 @@ def bridge(choices,table,received=None):
         m = item.meta
         address = m["case"]+"-"+("old","new")[m["start"]]
         if item.arm in ("high","low") and address in output:
-            value = release_call(item,k,output)
+            def evaluate(inputs):
+                costs = release_call(item,k,inputs)
+                for rule in ("calibrated","blind"):
+                    choice = binding_action(item,address,rule=="calibrated")
+                    costs[rule] = release_call(item,choice,inputs)["model"]
+                return costs
+            value = evaluate(output)
             valid_rows = [row for row in output[address] if not errors(row)]
             condition = None
             if valid_rows:
-                value_ok = release_call(item,k,{address:valid_rows})
+                value_ok = evaluate({address:valid_rows})
                 condition = {name:F(n,10*len(valid_rows)) for name,n in value_ok.items()}
                 if k is None:
                     condition["model"] = F(1)
@@ -135,7 +154,7 @@ def bridge(choices,table,received=None):
         if not total:
             return None
         return {k:sum(r[how][k]*weight(r) for r in selected if weight(r))/total
-                for k in ("model","follow_mode","keep","switch")}
+                for k in ("model","follow_mode","keep","switch","calibrated","blind")}
     def bound(select):
         return mean(select(r["all"]["keep"],r["all"]["switch"]) if r["missing"]
                     else r["all"]["model"] for r in records)

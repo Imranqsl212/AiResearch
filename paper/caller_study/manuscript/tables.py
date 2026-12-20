@@ -100,7 +100,8 @@ def bridge(s):
             if new["missing"]:
                 vals = ["NA"]*4
             rows.append([name,*vals])
-    for key,label in (("keep","Keep"),("switch","Switch"),("follow_mode","Most likely mode")):
+    for key,label in (("keep","Keep"),("switch","Switch"),("follow_mode","Most likely mode"),
+                      ("blind","Fixed by calibration"),("calibrated","Informed by binding")):
         rows.append([label,"",pct(before[key]),pct(after[key]),pct(new["success_only"][key])])
     return table(["Profile or rule","Usable","Earlier (%)","New (%)","New returns only (%)"],rows,"lrrrr")
 
@@ -129,7 +130,8 @@ def compile_text(folder=ROOT/"manuscript"):
     parts = [(folder/(name+".md")).read_text(encoding="utf-8").strip()
              for name in ("opening","study","findings","references","supporting")]
     doc = "\n\n".join(parts)+"\n"
-    doc = doc.replace("{{execution}}",(folder/"execution.md").read_text(encoding="utf-8").strip())
+    for part in ("execution","binding","interpretation"):
+        doc = doc.replace("{{"+part+"}}",(folder/(part+".md")).read_text(encoding="utf-8").strip())
     tables = build(s)
     tables["early_transfer"] = transfer(s,"first")
     for key,content in tables.items():
