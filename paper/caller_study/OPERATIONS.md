@@ -19,3 +19,9 @@ The original emergency stop always applies, including while waiting. Also abort 
 ## Interruption at the host owner's request and resumption
 
 At 08:55 UTC on 20 December 2026 the host owner requested an expedited finish. The collector stopped between requests at 08:56 UTC. The complete 110-launch prefix was closed under a temporary seal limited to the exact terminal digest f061106786f50a53854d68d145710f546f356b2cda6e34b21a2f48b8644b6439. Before analysis, the owner clarified that the planned experiments should continue. We preserved that seal as records/checkpoint_110.jsonl.gz, compared it byte for byte with the live prefix and restored the original sealing rule. The study continued from job 111 in the same order with the original cutoff. No scores were consulted and no response was replaced or counted twice.
+
+## End of Mac collection and independent Linux study
+
+The owner paused Mac inference at 09:12 UTC, after 127 SmolLM2 replies, and chose a separate Linux experiment at 09:28 UTC. The original schedule had reached only part of its first 200-item group. Its earliest 110 launches are preserved for comparison with the full CPU checkpoint. The Mac study therefore stopped early by operational decision. We do not count it as a completed replication. The anonymized monitoring summary covers all 127 starts and records two protective stops. No research reply was lost on either stop. Passive telemetry and the local model service ended before the Linux study.
+
+The additional protocol in kaggle/PROTOCOL.md was fixed locally at 499c2b0e before the first Linux research reply. Two prior technical versions checked device and download availability and issued no study queries. Version 3 ran the separate experiment with two Tesla T4 devices. Model services used loopback within a private notebook. No caller output tables or historical replies were sent to the service.

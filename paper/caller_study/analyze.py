@@ -15,7 +15,9 @@ from .paired_check import check_scores
 from .attainable import decomposition
 from .execute import validated_calls, read_std
 from .guard import check
-from .ledger import ARCHIVE, audit
+from .ledger import audit
+from .kaggle import audit as linux
+from .transitions import paired
 from .lock import verify
 from .transport import file_hash
 from .upstream import run as upstream
@@ -97,7 +99,7 @@ def historical(tabs,panels):
     return old
 
 
-def receipts(source):
+def local_receipts(source):
     """Response data indexed by planned id, separate from status and schedule."""
     outcomes = {}
     failed = {}
@@ -163,7 +165,11 @@ def model(f,stages,received,tests,panels,tables):
     result["bridge"] = bridge(stages["release"],f,panels,tables,received["release"])
     for name,parts in (("first",("transfer1",)),("full",("transfer1","transfer2"))):
         coverage = set.union(*(received[s] for s in parts))
-        summary,rows = extension.transfer([i for s in parts for i in stages[s]],coverage,tests)
+        subset = [i for s in parts for i in stages[s]]
+        summary,rows = extension.transfer(subset,coverage,tests)
+        if name=="full":
+            summary["changes"],pairs = paired(subset,tests,summary)
+            tables["transitions"].extend(dict(family=f,**r) for r in pairs)
         result["transfer_"+name] = summary
         tables["modules"].extend(dict(family=f,analysis=name,**r) for r in rows)
     parts = ("routing","other","diagnostic")
@@ -177,7 +183,38 @@ def model(f,stages,received,tests,panels,tables):
     return result
 
 
-def build(source=ARCHIVE):
+def local_summary(outcomes,tables):
+    local,failed,meta = local_receipts(D.HERE/"records/checkpoint_127.jsonl.gz")
+    check(meta["launched"]==meta["received"]==127 and not failed,"local prefix changed")
+    lookup = {}
+    for job in D.schedule():
+        if job.key in local:
+            check(job.stage=="release" and job.family=="s","unexpected CPU overlap")
+            lookup[job.key] = job.item
+    check(set(lookup)==set(local),"unmapped Mac launch")
+    for key,x in lookup.items():
+        a = E.reply(x,local[key])
+        b = E.reply(x,outcomes.get(key))
+        tables["platform_overlap"].append(dict(key=key,case=x.meta["case"],arm=x.arm,
+             label_flip=x.meta["flip"],target=D.release_target(x.meta),cpu=a,gpu=b,
+             gpu_received=key in outcomes,both_valid=a is not None and b is not None,
+             exact_match=a is not None and a==b))
+    cpu = {}
+    for f in D.ABC:
+        prefix = "release."+f+"."
+        raw = {k[len(prefix):]:r for k,r in local.items() if k.startswith(prefix)}
+        scores,_ = R.summarize([(x,E.reply(x,raw.get(x.uid))) for x in D.releases()],set(raw))
+        recount(f,raw,scores)
+        cpu[f]=scores
+    matched = tables["platform_overlap"]
+    counts = {k:sum(r[k] for r in matched) for k in ("gpu_received","both_valid","exact_match")}
+    health = json.loads((D.HERE/"records/mac_health.json").read_bytes())
+    check(health["checked"]==health["launches"]==127 and not health["flags"],"Mac monitoring")
+    return dict(design="Mac-only CPU prefix",ledger=meta,health=health,overlap=counts,release=cpu,
+                primary=R.conclusion(cpu.values()))
+
+
+def build(source=linux.ARCHIVE):
     seal = verify()
     tabs = defaultdict(list)
     fresh,calls = validated_calls()
@@ -186,7 +223,11 @@ def build(source=ARCHIVE):
     panels = {"archive":impact.earlier(),"fresh":calls}
     caller_data = {k:callers(t,k,tabs) for k,t in panels.items()}
     anchor = historical(tabs,panels)
-    outcomes,failed,meta = receipts(source)
+    outcomes,failed,meta = linux.receipts(source)
+    local = local_summary(outcomes,tabs)
+    for k in ("manifest","layers","template","tokenizer","version","quant"):
+        check(local["ledger"]["profiles"]["s"][k]==meta["profiles"]["s"][k],
+              "SmolLM2 cross-platform mismatch in "+k)
     groups,received = assigned(outcomes,failed,tabs)
     profiles = {f:model(f,groups[f],received[f],std,panels,tabs) for f in D.ABC}
     for f,profile in profiles.items():
@@ -199,7 +240,7 @@ def build(source=ARCHIVE):
                               if row["profile"]==name and row["contrast"]==task))
             for task in ("orders","inference")}
     overall = R.conclusion([r["release"] for r in profiles.values()])
-    summary = dict(lock=seal,ledger=meta,fresh=fresh,callers=caller_data,anchors=anchor,
+    summary = dict(lock=seal,ledger=meta,local=local,fresh=fresh,callers=caller_data,anchors=anchor,
                    profiles=profiles,primary=overall,stdlib=dict(operations=len(std),inputs=96,calls=192,
                    sensitive=sum(a!=b for pairs in std.values() for a,b in pairs)),
                    planned=sum(D.PER_PROFILE)*len(D.ABC))

@@ -24,10 +24,13 @@ TRACKED = ("__init__.py","PROTOCOL.md","OPERATIONS.md","lock.py","lock.json","de
            "upstream/__init__.py","upstream/PROTOCOL.md","upstream/arguments.json","upstream/driver.py",
            "upstream/plan.json","upstream/select.py","upstream/run.py","NOTICE.md",
            "source_index.py","records/source_index.json","records/checkpoint_110.jsonl.gz",
-           "records/responses.jsonl.gz","records/new_calls.jsonl.gz","records/stdlib.json")
+           "records/checkpoint_127.jsonl.gz","records/mac_health.json","records/new_calls.jsonl.gz","records/stdlib.json",
+           "kaggle/PROTOCOL.md","kaggle/__init__.py","kaggle/worker.py","kaggle/pack.py","kaggle/audit.py",
+           "kaggle/test_audit.py","transitions.py")
+LINUX = ("machine.json","outcome.json","s.json","s.jsonl.gz","g.json","g.jsonl.gz","q.json","q.jsonl.gz")
 TABLES = ("coverage.csv","bridge.csv","attainable.csv","caller_consistency.csv","caller_directions.csv",
           "caller_individual.csv","caller_sensitivity.csv","decisions.csv.gz","deployment.csv",
-          "fresh_calls.csv","modules.csv","release.csv","paired_checks.csv","summary.json")
+          "fresh_calls.csv","modules.csv","release.csv","paired_checks.csv","platform_overlap.csv","transitions.csv","summary.json")
 COMMON = ("__init__.py","future/__init__.py","future/PROTOCOL.md","future/SCHEMA.md",
           "analysis/__init__.py","analysis/archive.py","analysis/callers.py","analysis/pairs.py",
           "analysis/decoders.py","analysis/diagnostics.py","analysis/frame.py","analysis/matched.py",
@@ -51,6 +54,7 @@ def paths(preview=False):
         for part in ("plan.jsonl.gz","freeze.json","events.jsonl.gz","seal.json"):
             result.add(PREVIOUS/"binding/runs"/wave/part)
     if not preview:
+        result.update(HERE/"records/kaggle"/name for name in LINUX)
         result.update(HERE/"results"/file for file in TABLES)
         if (HERE/"records/source_calls.jsonl.gz").exists():
             result.update([HERE/"records/source_calls.jsonl.gz",HERE/"results/source_calls.csv",

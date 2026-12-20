@@ -8,7 +8,7 @@ from pathlib import Path
 from zipfile import ZIP_DEFLATED,ZipFile,ZipInfo
 
 from ..design import HERE,ABC,releases
-from ..ledger import audit,ARCHIVE
+from ..kaggle.audit import release_events
 from ..guard import check
 from ..transport import encode,sha
 
@@ -21,7 +21,7 @@ def aliases():
 
 
 def output():
-    raw = {job.key:b for job,a,b in audit(ARCHIVE) if job.stage=="release"}
+    raw = {job.key:b for job,b in release_events()}
     questions,answers = [],[]
     names = aliases()
     for x in sorted(releases(),key=lambda v:v.uid):

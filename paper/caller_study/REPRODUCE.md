@@ -4,7 +4,7 @@ The primary record is the raw ledger. The CSV and JSON tables are derived. This 
 
 ## One command
 
-Extract S1_File.zip to an empty directory and run this command in the directory containing this README. Use CPython 3.11 in a POSIX environment. The original environment used CPython 3.11.18 on macOS with an Apple M1. The verification path imports POSIX modules including fcntl and resource. Fresh measurements use additional macOS facilities.
+Extract S1_File.zip to an empty directory and run this command in the directory containing this README. Use CPython 3.11 in a POSIX environment. CPython 3.11.18 on macOS with an Apple M1 ran the caller measurements and analysis. Two NVIDIA Tesla T4 GPUs on Kaggle ran the separate Linux replication. The verification path imports POSIX modules including fcntl and resource. It requires no GPU.
 
 ~~~sh
 python3.11 -B -S -m paper.caller_study.verify
@@ -24,19 +24,25 @@ All paths below are relative to paper/caller_study unless otherwise stated.
 | OPERATIONS.md | When were short series and stricter memory limits introduced during the study? |
 | design.py and endpoints.py | How are assignments, correct letters, losses and missing responses defined? |
 | artifacts.json | Which exact weights, manifests and ancillary layers are named by the profiles? |
-| records/responses.jsonl.gz | What was attempted, when was it attempted, what did the runtime return and what finished normally? |
+| kaggle/PROTOCOL.md | Why was a separate experiment conducted on Linux and how did it differ from the Mac run? |
+| records/kaggle/{s,g,q}.jsonl.gz | When did each Linux request start, what did it return and which requests finished normally? |
+| records/kaggle/{s,g,q}.json | Which fingerprints, options and technical test replies apply to each lane? |
+| records/kaggle/machine.json and outcome.json | Which devices ran the job and do the raw ledgers agree with the run summary? |
+| records/checkpoint_127.jsonl.gz and records/mac_health.json | Which requests were completed in the separate Mac study, and how many passed the monitored launch checks? |
+| results/platform_overlap.csv | Do the CPU and GPU choices agree on the 127 common SmolLM2 assignments? |
 | records/checkpoint_110.jsonl.gz | Did continuation after the requested pause leave the first 110 records untouched? This is a duplicate prefix for integrity checking only. |
 | records/new_calls.jsonl.gz | Which package, file, hash, typed argument and result or exception were observed? |
 | records/stdlib.json | Which held input and output strings were used for each operation? |
 | records/source_index.json | Where does each literal occur in its source distribution, and which menu value does it match? |
 | upstream/arguments.json | Which upstream literal expressions, file hashes and source locations supplied the exploratory data? |
 | results/summary.json | What are the exact counts and rounded estimates for the manuscript? |
-| results/coverage.csv | How many assignments were valid, invalid, lost or not started for each stage and family? |
+| results/coverage.csv | How many Linux assignments were valid, invalid, lost or not started for each stage and family? |
 | results/decisions.csv.gz | How does each planned job map to a response, target and score? |
 | results/release.csv | What does each installation contribute? Historical series have names beginning with pickrelease. |
 | results/paired_checks.csv | How do opposite tasks and swapped letters behave in a separate recount from the message text? |
 | results/bridge.csv | How does the selection on a pair of binding prompts translate to a change in the expected caller loss? |
 | results/modules.csv | Does the answer and the loss depend on whether the prompt supplies posterior probabilities? |
+| results/transitions.csv | Which of 384 matched pairs per profile become correct or incorrect with assistance? What is the paired cost difference? |
 | results/deployment.csv | What changes by presentation, result stratum, package and diagnostic? |
 | results/fresh_calls.csv and results/caller_consistency.csv | Do omitted and explicit bindings agree? Does the explicit response survive the edit? |
 | results/caller_directions.csv and results/caller_individual.csv | Which directions and individual test inputs account for a difference? |
@@ -49,6 +55,8 @@ The supplementary source-argument experiment in records/source_calls.jsonl.gz an
 After observing the caller tables, we added a decomposition in attainable.py. Its CSV reports counts out of 40 for each input and direction. The selector knows all four test outputs. The blind minimum takes a single best action for this input. The signal minimum permits a different action for each displayed calibration result and reliability. The request minimum permits a different action for each actual request. For each information set we sum errors for each file within each allowed group of worlds, take the smaller sum in each group and add the minima. These hindsight bounds have access to the test input. The actual policies were selected using calibration data alone. The recount reads the calls by address and uses another implementation of the decision rules. The patterns in the CSV identify identical outputs, distinct aligned outputs, sensitivity in one release only and a residual category. Counts in summary.json are unweighted totals. The distinct and frequency results in the same file give packages equal weight before averaging across packages.
 
 ## Units and status
+
+An additional descriptive check was specified during the Linux run, before viewing the answers. The script transitions.py matches each raw task to the assisted version that differs in just the probabilities line. A gain means only the assisted reply is correct. A loss means only the raw reply is correct. A pair with either answer unusable is separate. The script enumerates ten runner cards on each of four held inputs and checks the cost totals against the formula in endpoints.py. The number of mistakes prevented by assistance can be negative. These are within-panel descriptions and leave the pre-existing control thresholds unchanged.
 
 The R panel uses a single installed side for each of 60 packages. C uses 24 separate standard-library operations. B uses 14 directions for seven packages. A repeated answer is assessed between two opposing rates under one label assignment. It differs from repeating the identical prompt on a later pass. The conditional labels X and Y in B denote the destination's original setting and the alternative, respectively.
 
@@ -72,7 +80,7 @@ For loss, best_completion fills each unobserved choice at its cheapest test cost
 
 ## Reconstructing the requests
 
-The following command prints the release requests for one configuration. It does not dispatch anything. The s, g and q profiles refer to SmolLM2, Granite and Qwen2.5-Coder. Omit the two filters to emit the complete schedule. The original runtime may normalize the capitalization of a tag. Use the recorded reported tag for byte-level matching.
+The following command prints the CPU release requests for one configuration. It does not dispatch anything. The s, g and q profiles refer to SmolLM2, Granite and Qwen2.5-Coder. Omit the two filters to emit the complete schedule. For the GPU payload use the reported model tag and set options.num_gpu to 99. The audit rebuilds each payload and verifies its SHA-256 against a saved launch. Every receipt contains the index of its start in the original schedule and a within-family index. The three Linux ledgers are ordered within model, with different models permitted to run concurrently.
 
 ~~~sh
 python3.11 -B -S -m paper.caller_study.inventory export --family s --stage release
@@ -96,7 +104,15 @@ The manually selected Peewee example under manual_example records a source for t
 
 Recomputation and a new measurement are distinct. For an independent new experiment, first make a separate copy, assign a new protocol identifier and future collection window, choose a private destination for all new receipts, and publish or timestamp that study's plan before observations. Do not append to these records. The collector in the recorded study deliberately refuses runs past its original deadline or against an already sealed record. Its Mac-specific resource limits should not be relaxed. The plan export gives a portable input interface. Record your own model packaging, runtime and any changes and compare outcomes only after the new schedule closes.
 
-The original runner used a private localhost-only service, a pinned version digest, CPU-only options and no conversational state. Model files are not distributed. To inspect a profile's provenance, concatenate its registry URL with a slash and manifest_path in artifacts.json. Each layer is identified by its full digest. A tag can move. A mismatched manifest is a different configuration. Private application logs, machine identifiers, cache files, credentials and service keys are excluded.
+The Mac runner used a localhost-only service with a pinned binary, CPU-only options and no conversational state. The 127 replies are retained under the local field of summary.json, including missing-data bounds for the unfinished CPU study. The profiles, primary, ledger, and per-job tables outside that field describe the independent Linux run. Neither of the two copies of the first 110 local replies contributes to the Linux scores.
+
+To rebuild the Linux notebook without executing it, replace USERNAME with a valid Kaggle handle and use a new output directory. This command creates a private notebook specification locally. Opening the notebook and running its cells is a new experiment and consumes accelerator quota.
+
+~~~sh
+python3.11 -B -S -m paper.caller_study.kaggle.pack new-copy --user USERNAME
+~~~
+
+The packed input is a compressed JSON object containing the model catalogue, ordered assignments, preflight checks, message dictionary and settings. Its SHA-256 is 1ddadf3fb7dfdad15ccd39e3ec8122641ed6d87863c75ee1e4b9506138406f4e. The notebook verifies that the decoded addresses agree with the original order. It then downloads the versioned Linux release of Ollama and public model layers, verifies all digests, and performs the preflight. Weights and software binaries are excluded here. Concatenate the registry URL and manifest_path with a slash in artifacts.json to find the manifest. A tag can move. A different digest means a different configuration. We exclude private application logs, machine identifiers, cache files, credentials and service keys.
 
 For a source-only reconstruction, use the files named by their SHA-256 plus .tar.gz and check the 28 variants with the following command, replacing SOURCE_CACHE with that private folder. The optional upstream extractor verifies arguments without executing test files.
 

@@ -5,7 +5,7 @@ from . import design as D,replication as R,impact
 from .endpoints import reply,release_call
 from .execute import panels,validated_calls
 from .guard import check
-from .ledger import ARCHIVE,audit
+from .kaggle.audit import release_events
 from .paired_check import parse
 from .transport import PRIVATE,sha
 
@@ -26,10 +26,9 @@ def evidence(preview=False):
         calls = {"New inputs":panels(validated_calls()[1]),**calls}
         for tag in NEW:
             models[tag] = {}
-        for job,a,b in audit(ARCHIVE):
-            if job.stage=="release":
-                k = reply(job.item,b["result"])
-                models[job.family][job.item.uid] = k or ("Lost" if b["result"] is None else "Invalid")
+        for job,b in release_events():
+            k = reply(job.item,b["result"])
+            models[job.family][job.item.uid] = k or ("Lost" if b["result"] is None else "Invalid")
     rows = {**models,**prior}
     names = [{ "id":tag,"name":NEW[tag] if tag in NEW else OLD[tag],"era":"Earlier" if tag in OLD else "New"}
              for tag in rows]

@@ -88,7 +88,7 @@ def write(folder,user,test_only=False,accelerator="NvidiaTeslaT4"):
     folder.mkdir(parents=True,exist_ok=False)
     for name,content in [("run.ipynb",package),("kernel-metadata.json",metadata)]:
         blob = encode(content)+b"\n"
-        check(b"/Users/" not in blob and b"/private/tmp" not in blob,"private location")
+        check(b"/users/" not in blob.lower() and b"/private/tmp" not in blob,"private location")
         (folder/name).write_bytes(blob)
         print(name,len(blob),sha(blob))
     print("Assignment plan",len(data["jobs"]),sha(encode(data)))
