@@ -129,6 +129,7 @@ def compile_text(folder=ROOT/"manuscript"):
     parts = [(folder/(name+".md")).read_text(encoding="utf-8").strip()
              for name in ("opening","study","findings","references","supporting")]
     doc = "\n\n".join(parts)+"\n"
+    doc = doc.replace("{{execution}}",(folder/"execution.md").read_text(encoding="utf-8").strip())
     tables = build(s)
     tables["early_transfer"] = transfer(s,"first")
     for key,content in tables.items():

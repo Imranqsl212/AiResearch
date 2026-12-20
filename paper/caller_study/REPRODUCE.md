@@ -21,7 +21,7 @@ All paths below are relative to paper/caller_study unless otherwise stated.
 | File | What it answers |
 | --- | --- |
 | PROTOCOL.md and lock.json | Which contrasts, thresholds, inputs, configurations and stopping rules were fixed locally? |
-| OPERATIONS.md | How were short series and stricter memory limits introduced before observations? |
+| OPERATIONS.md | When were short series and stricter memory limits introduced during the study? |
 | design.py and endpoints.py | How are assignments, correct letters, losses and missing responses defined? |
 | artifacts.json | Which exact weights, manifests and ancillary layers are named by the profiles? |
 | records/responses.jsonl.gz | What was attempted, when was it attempted, what did the runtime return and what finished normally? |
@@ -39,9 +39,12 @@ All paths below are relative to paper/caller_study unless otherwise stated.
 | results/fresh_calls.csv and results/caller_consistency.csv | Do omitted and explicit bindings agree? Does the explicit response survive the edit? |
 | results/caller_directions.csv and results/caller_individual.csv | Which directions and individual test inputs account for a difference? |
 | results/caller_sensitivity.csv | What would the same fixed policies cost under altered true sampling rates? |
+| results/attainable.csv | How many mismatches are unavoidable even if the selector knows the test outputs? |
 | NOTICE.md | Which records are original, historical or derived from upstream material? |
 
-When the supplementary source-argument experiment is complete, records/source_calls.jsonl.gz and results/source_calls.csv contain the isolated calls. In results/source_values.csv each row is the paired summary for one argument and one migration direction. The additional result has no effect on assignment order, eligibility or the primary prediction.
+The supplementary source-argument experiment in records/source_calls.jsonl.gz and results/source_calls.csv contains 300 isolated calls. In results/source_values.csv each row is the paired summary for one argument and one migration direction. The additional result has no effect on assignment order, eligibility or the primary prediction.
+
+After observing the caller tables, we added a decomposition in attainable.py. Its CSV reports counts out of 40 for each input and direction. The selector knows all four test outputs. The blind minimum takes a single best action for this input. The signal minimum permits a different action for each displayed calibration result and reliability. The request minimum permits a different action for each actual request. For each information set we sum errors for each file within each allowed group of worlds, take the smaller sum in each group and add the minima. These hindsight bounds have access to the test input. The actual policies were selected using calibration data alone. The recount reads the calls by address and uses another implementation of the decision rules. The patterns in the CSV identify identical outputs, distinct aligned outputs, sensitivity in one release only and a residual category. Counts in summary.json are unweighted totals. The distinct and frequency results in the same file give packages equal weight before averaging across packages.
 
 ## Units and status
 

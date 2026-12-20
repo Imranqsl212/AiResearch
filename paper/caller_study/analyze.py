@@ -12,6 +12,7 @@ from statistics import mean, median
 
 from . import design as D, endpoints as E, extension, replication as R, impact, decomposition as extra
 from .paired_check import check_scores
+from .attainable import decomposition
 from .execute import validated_calls, read_std
 from .guard import check
 from .ledger import ARCHIVE, audit
@@ -199,6 +200,7 @@ def build(source=ARCHIVE):
                    planned=sum(D.PER_PROFILE)*len(D.ABC))
     if upstream.SAVED.exists():
         summary["upstream"],tabs["source_values"],tabs["source_calls"] = upstream.read()
+    summary["attainable"] = decomposition(panels,tabs,summary.get("upstream"))
     data = {"summary.json":js(summary)}
     for name,rows in tabs.items():
         raw = csv_content(rows)

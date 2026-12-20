@@ -9,6 +9,44 @@ from .upstream.run import verify as check_extra
 
 
 class Analysis(unittest.TestCase):
+    def test_attainable_displays_and_missing_results(self):
+        from .attainable import group, minima
+        example = ("red", "blue")
+        cases = [
+            (("a","a"), ("a","a"), "same", (0,0,0)),
+            (("a","b"), ("a","b"), "aligned", (20,4,0)),
+            (("a","b"), ("a","a"), "reference_only", (20,20,20)),
+            (("a","a"), ("b","a"), "destination_only", (0,0,0)),
+            (("a","b"), ("b","a"), "other", (20,4,0)),
+            (("a","b"), ("c","d"), "other", (40,40,40))]
+        for target,files,label,scores in cases:
+            self.assertEqual(group(target,files),label)
+            self.assertEqual(tuple(minima(target,files,example).values()),scores)
+            shared = minima(target,files,("blue","blue"))
+            self.assertEqual(shared["signal_min"],scores[0])
+
+    def test_attainable_recount_and_weighting(self):
+        from .attainable import recount, summarize
+        data = impact.earlier()
+        _,_,items = impact.policy(data)
+        tab = recount("archive",data,items)
+        base = summarize(tab)
+        self.assertEqual(len(tab),56)
+        self.assertEqual(base["counts"]["request_min"],280)
+        self.assertEqual(base["distinct"]["signal_min"],F(3,20))
+        self.assertEqual(base["frequency"],base["distinct"])
+        # Give one of two inputs in a single package extra weight. It cannot
+        # outweigh a second package that has only a single row.
+        zero = next(r for r in tab if r["pattern"]=="same")
+        one = next(r for r in tab if r["pattern"]=="aligned")
+        test = summarize([dict(zero,package="a"),dict(one,package="a",occurrences=3),
+                          dict(zero,package="b")])
+        self.assertEqual(test["distinct"]["signal_min"],F(1,40))
+        self.assertEqual(test["frequency"]["signal_min"],F(3,80))
+        items[3]["fixed"]+=F(1,40)
+        with self.assertRaisesRegex(ValueError,"policy recount"):
+            recount("changed",data,items)
+
     def test_analytic_caller_and_grid(self):
         baseline = impact.earlier()
         f,checks = impact.fidelity(baseline)

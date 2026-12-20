@@ -19,12 +19,12 @@ PREVIOUS = OLD.parent/"astra_next"
 TRACKED = ("__init__.py","PROTOCOL.md","OPERATIONS.md","lock.py","lock.json","design.py","guard.py","transport.py",
            "operations.py","one_call.py","endpoints.py","execute.py","ledger.py","collect.py",
            "preflight.py","telemetry.py","analyze.py","extension.py","replication.py","decomposition.py",
-           "impact.py","paired_check.py","test_study.py","test_analysis.py","verify.py","inventory.py","artifacts.json",
+           "impact.py","attainable.py","paired_check.py","test_study.py","test_analysis.py","verify.py","inventory.py","artifacts.json",
            "audit/packet.py","audit/check.py","audit/README.ru.md","audit/check-calculation.zip",
            "upstream/__init__.py","upstream/PROTOCOL.md","upstream/arguments.json","upstream/driver.py",
            "upstream/plan.json","upstream/select.py","upstream/run.py","NOTICE.md",
            "records/responses.jsonl.gz","records/new_calls.jsonl.gz","records/stdlib.json")
-TABLES = ("coverage.csv","bridge.csv","caller_consistency.csv","caller_directions.csv",
+TABLES = ("coverage.csv","bridge.csv","attainable.csv","caller_consistency.csv","caller_directions.csv",
           "caller_individual.csv","caller_sensitivity.csv","decisions.csv.gz","deployment.csv",
           "fresh_calls.csv","modules.csv","release.csv","paired_checks.csv","summary.json")
 COMMON = ("__init__.py","future/__init__.py","future/PROTOCOL.md","future/SCHEMA.md",

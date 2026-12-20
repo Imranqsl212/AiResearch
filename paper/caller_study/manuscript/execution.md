@@ -19,3 +19,15 @@ The improvement came from 16 input-direction combinations in three packages. The
 Leaving one package out at a time gave reductions from 8.3 to 13.3 percentage points. Excluding the six input-direction combinations with an exception in the comparison left 50. The fixed rule then gave 25.0% mismatch and the informed rule gave 15.4%, a reduction of 9.6 points. The earlier panel yielded reductions of 10.0 points overall and 7.7 points among its 52 comparisons without exceptions.
 
 The choice of calibration example mattered. In an exploratory sensitivity analysis, giving both examples equal weight produced 18.9% mismatch on the new inputs. Always taking the first gave 15.4%, while always taking the second gave 22.5%. All three comparisons used the same fixed baseline of 26.8%.
+
+### How many errors can a different setting prevent?
+
+The destination output changed on 30 new input-direction combinations, yet a reliable example helped on only 16. On those 16, the two settings gave distinct results and each result was preserved across releases. A fixed choice made 20 errors in the 40 cases per input and direction. Using the reliability reduced this to four. On the other 14, the reference produced the same result for either request. One destination file always reproduced it, so information about the request had no value.
+
+In another 14 combinations the reference produced two distinct results, but the destination could produce only one of them. Even a selector told exactly what the client requested had to miss half the time. In the remaining 12 combinations all four results agreed. Together these cases explain the lower bound of 280 mismatches in 2,240 comparisons (12.5%) with the true request known. The best possible loss given the displayed example and its reliability was 344 mismatches. The calibrated rule reached that bound on this panel. Of its 344 mismatches, 280 therefore persisted even with perfect information about the request.
+
+### Changing where the inputs came from
+
+Across the two serialization libraries we found 59 eligible expressions. The 56 msgpack occurrences yielded 23 distinct values, and the three simplejson occurrences yielded two. All 300 calls returned normally. Omission matched the explicit setting in all 100 comparisons and the edit left all 100 explicit results unchanged. Only four msgpack values gave different results under the two settings in either direction. All four contained bytes. Neither simplejson value distinguished the settings.
+
+With equal weights for packages and then for distinct inputs within each package, expected mismatch was 4.35% for the fixed rule, 0.87% for the informed rule and 7.83% for the reversed rule. Weighting inputs by occurrence within package gave 4.91%, 0.98% and 8.84%, respectively. On the constructed inputs for these same two packages, the three rates were 31.25%, 6.25% and 56.25%. Thus the estimated benefit of the informed rule fell from 25.00 to 3.48 percentage points when we changed the inputs. The two simplejson literals excluded the nonfinite numbers that exposed the setting in our constructed examples.
