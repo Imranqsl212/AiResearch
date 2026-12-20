@@ -14,7 +14,7 @@ from zipfile import ZipFile,ZipInfo,ZIP_DEFLATED
 from docx import Document
 from docx.enum.style import WD_STYLE_TYPE
 from docx.enum.table import WD_TABLE_ALIGNMENT,WD_CELL_VERTICAL_ALIGNMENT
-from docx.enum.text import WD_ALIGN_PARAGRAPH as Align
+from docx.enum.text import WD_ALIGN_PARAGRAPH as Align, WD_TAB_ALIGNMENT
 from docx.oxml import OxmlElement
 from docx.oxml.ns import qn
 from docx.opc.constants import RELATIONSHIP_TYPE as RT
@@ -98,11 +98,14 @@ def setup(illustrated):
     style(doc,"Figure",11,False,6,2,1.0,keep=True)
     hdr = s.header.paragraphs[0]
     hdr.style = "Page"
+    tag(hdr._p.get_or_add_pPr(),"suppressLineNumbers",val=1)
     hdr.add_run("Python defaults and caller behavior")
-    tab = tag(hdr.add_run()._r,"ptab",alignment="right",relativeTo="margin",leader="none")
+    hdr.paragraph_format.tab_stops.add_tab_stop(Inches(6.45),WD_TAB_ALIGNMENT.RIGHT)
+    hdr.add_run().add_tab()
     hdr.add_run("Author review copy")
     f = s.footer.paragraphs[0]
     f.style = "Page"
+    tag(f._p.get_or_add_pPr(),"suppressLineNumbers",val=1)
     f.alignment = Align.CENTER
     tag(f.add_run()._r,"fldChar",fldCharType="begin")
     ins = tag(f.add_run()._r,"instrText")
@@ -174,7 +177,7 @@ def table(doc,txt):
                 tag(cell._tc.get_or_add_tcPr(),"shd",fill="DDE8ED" if not i else "F5F8FA",val="clear")
             p = cell.paragraphs[0]
             p.style = "Table text"
-            p.paragraph_format.keep_with_next=i==0
+            p.paragraph_format.keep_with_next=i<len(values)-1
             p.alignment=Align.RIGHT if marks[j] else Align.LEFT
             inline(p,s)
             if i==0:

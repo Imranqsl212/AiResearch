@@ -1,4 +1,10 @@
-# Can a Model Infer a Requested Default?
+# Choosing Python defaults from noisy examples with compact language models
+
+**Author review draft, 20 December 2026.** [Illustrated article](paper/caller_study/output/pdf/Study.pdf) · [Data and code](paper/caller_study/output/S1_File.zip) · [Study guide and editable manuscripts](paper/caller_study/README.md)
+
+All 15,384 GPU assignments returned valid replies. Only one of the three model profiles met the joint criterion, short of the two required. All three picked a constant letter on the release evidence prompts. In a separate experiment using seven Python packages, a calibrated decision rule reduced expected mismatch from 26.8% to 15.4% on new inputs. Three packages accounted for the improvement.
+
+## Earlier draft — Can a Model Infer a Requested Default?
 
 **Paired tests on 60 Python packages** · [Manuscript](paper/astra_tse/output/article.pdf) · [Supplement](paper/astra_tse/output/supplement.pdf) · [Reproduction guide](paper/astra_tse/README.md) · [Evidence ZIP](paper/astra_tse/output/study.zip)
 

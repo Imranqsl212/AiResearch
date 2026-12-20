@@ -66,6 +66,8 @@ A control requests the mode producing the displayed output. In the raw condition
 
 We evaluated both settings on each of four unseen inputs per operation, giving 192 executions. We compared the representations of the outputs defined in S1 File. Where settings differ, choosing the more probable one incurs expected loss 0.1 and choosing the other incurs 0.9. Both actions have zero loss where the outputs agree. We also assessed whether exchanging labels or menu rows changed the physical choice. These operations are illustrative choices of real Python settings, separate from the sample of release changes.
 
+During Linux collection, before opening the response data, we added a descriptive comparison of the 384 matched raw and assisted decisions per model. For each pair we recorded whether assistance changed a wrong answer to a correct one or the reverse. We checked each loss by separately enumerating all ten card draws on each of the four inputs.
+
 ### Moving between releases
 
 The earlier project attempted source-level calls in 12 packages [10]. Seven met its trace and return criteria for the comparison. They were Click, Falcon, marshmallow, msgpack, peewee, PyMySQL and simplejson. In each direction one release was the reference and the other the destination. The destination file either retained its default or changed that one literal to the alternative. We tested both directions. A reference call with an explicit setting defined the target behavior. We scored a candidate by invoking the corresponding destination file without the argument.
@@ -92,7 +94,7 @@ After inspecting the output tables we asked how much error could be removed by c
 
 ### Statistical analysis
 
-We used Python 3.11.18 and its standard library. Accuracy includes every assigned scored message. Unusable or missing responses earn no credit and receive a penalty of one mismatch per input for loss calculations. This penalty is reported separately from observed disagreement. We also computed conditional performance among usable choices. For unobserved assignments we bounded accuracy by counting all as failures or all as successes. A shared result has double the probability mass of either of two distinct results. We used integer counts or rational arithmetic before rounding.
+The Linux collector ran on Python 3.13.16. We analyzed all data with Python 3.11.18 and its standard library. Accuracy includes every assigned scored message. Unusable or missing responses earn no credit and receive a penalty of one mismatch per input for loss calculations. This penalty is reported separately from observed disagreement. We also computed conditional performance among usable choices. For unobserved assignments we bounded accuracy by counting all as failures or all as successes. A shared result has double the probability mass of either of two distinct results. We used integer counts or rational arithmetic before rounding.
 
 We checked the release scores with a second implementation that read the installed literal from the signature and counted the request and card combinations compatible with each message. An additional arithmetic check uses opposing questions. Across pairs with two usable responses, the number of correct answers must equal the number of repeated pairs plus twice the number with both answers correct. Repeating one letter necessarily answers one of the two questions correctly.
 

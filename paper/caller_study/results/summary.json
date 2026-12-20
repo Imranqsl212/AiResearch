@@ -1,0 +1,4610 @@
+{
+  "anchors": {
+    "pickrelease_m": {
+      "bridge": {
+        "archive": {
+          "best_completion": 0.375,
+          "identity": {
+            "assigned": 14,
+            "gain_from_law": 0.0,
+            "midpoint": 0.375,
+            "slope_signs": {
+              "zero": 14
+            },
+            "usable": 14
+          },
+          "missing": 0,
+          "n": 28,
+          "packages": {
+            "click": {
+              "blind": 0.0,
+              "calibrated": 0.0,
+              "follow_mode": 0.5,
+              "keep": 0.0,
+              "model": 0.5,
+              "switch": 1.0
+            },
+            "falcon": {
+              "blind": 0.25,
+              "calibrated": 0.05,
+              "follow_mode": 0.05,
+              "keep": 0.25,
+              "model": 0.25,
+              "switch": 0.25
+            },
+            "marshmallow": {
+              "blind": 0.0,
+              "calibrated": 0.0,
+              "follow_mode": 0.5,
+              "keep": 1.0,
+              "model": 0.5,
+              "switch": 0.0
+            },
+            "msgpack": {
+              "blind": 0.375,
+              "calibrated": 0.075,
+              "follow_mode": 0.075,
+              "keep": 0.375,
+              "model": 0.375,
+              "switch": 0.375
+            },
+            "peewee": {
+              "blind": 0.0,
+              "calibrated": 0.0,
+              "follow_mode": 0.25,
+              "keep": 0.0,
+              "model": 0.25,
+              "switch": 0.5
+            },
+            "pymysql": {
+              "blind": 0.5,
+              "calibrated": 0.5,
+              "follow_mode": 0.5,
+              "keep": 0.5,
+              "model": 0.5,
+              "switch": 0.5
+            },
+            "simplejson": {
+              "blind": 0.25,
+              "calibrated": 0.05,
+              "follow_mode": 0.05,
+              "keep": 0.25,
+              "model": 0.25,
+              "switch": 0.25
+            }
+          },
+          "penalized": {
+            "blind": 0.1964285714,
+            "calibrated": 0.0964285714,
+            "follow_mode": 0.275,
+            "keep": 0.3392857143,
+            "model": 0.375,
+            "switch": 0.4107142857
+          },
+          "success_only": {
+            "blind": 0.1730769231,
+            "calibrated": 0.0961538462,
+            "follow_mode": 0.2884615385,
+            "keep": 0.3269230769,
+            "model": 0.3653846154,
+            "switch": 0.4038461538
+          },
+          "successes": 26,
+          "usable": 28,
+          "valid_only": {
+            "blind": 0.1964285714,
+            "calibrated": 0.0964285714,
+            "follow_mode": 0.275,
+            "keep": 0.3392857143,
+            "model": 0.375,
+            "switch": 0.4107142857
+          },
+          "worst_valid_completion": 0.375
+        },
+        "fresh": {
+          "best_completion": 0.3928571429,
+          "identity": {
+            "assigned": 14,
+            "gain_from_law": 0.0,
+            "midpoint": 0.3928571429,
+            "slope_signs": {
+              "zero": 14
+            },
+            "usable": 14
+          },
+          "missing": 0,
+          "n": 28,
+          "packages": {
+            "click": {
+              "blind": 0.0,
+              "calibrated": 0.0,
+              "follow_mode": 0.375,
+              "keep": 0.0,
+              "model": 0.375,
+              "switch": 0.75
+            },
+            "falcon": {
+              "blind": 0.375,
+              "calibrated": 0.075,
+              "follow_mode": 0.075,
+              "keep": 0.375,
+              "model": 0.375,
+              "switch": 0.375
+            },
+            "marshmallow": {
+              "blind": 0.0,
+              "calibrated": 0.0,
+              "follow_mode": 0.5,
+              "keep": 1.0,
+              "model": 0.5,
+              "switch": 0.0
+            },
+            "msgpack": {
+              "blind": 0.375,
+              "calibrated": 0.075,
+              "follow_mode": 0.075,
+              "keep": 0.375,
+              "model": 0.375,
+              "switch": 0.375
+            },
+            "peewee": {
+              "blind": 0.0,
+              "calibrated": 0.0,
+              "follow_mode": 0.375,
+              "keep": 0.0,
+              "model": 0.375,
+              "switch": 0.75
+            },
+            "pymysql": {
+              "blind": 0.5,
+              "calibrated": 0.5,
+              "follow_mode": 0.5,
+              "keep": 0.5,
+              "model": 0.5,
+              "switch": 0.5
+            },
+            "simplejson": {
+              "blind": 0.25,
+              "calibrated": 0.05,
+              "follow_mode": 0.05,
+              "keep": 0.25,
+              "model": 0.25,
+              "switch": 0.25
+            }
+          },
+          "penalized": {
+            "blind": 0.2142857143,
+            "calibrated": 0.1,
+            "follow_mode": 0.2785714286,
+            "keep": 0.3571428571,
+            "model": 0.3928571429,
+            "switch": 0.4285714286
+          },
+          "success_only": {
+            "blind": 0.2,
+            "calibrated": 0.104,
+            "follow_mode": 0.284,
+            "keep": 0.36,
+            "model": 0.38,
+            "switch": 0.4
+          },
+          "successes": 25,
+          "usable": 28,
+          "valid_only": {
+            "blind": 0.2142857143,
+            "calibrated": 0.1,
+            "follow_mode": 0.2785714286,
+            "keep": 0.3571428571,
+            "model": 0.3928571429,
+            "switch": 0.4285714286
+          },
+          "worst_valid_completion": 0.3928571429
+        }
+      },
+      "name": "ministral-3:3b",
+      "release": {
+        "answers": {
+          "change": {
+            "B": 120
+          },
+          "high": {
+            "B": 120
+          },
+          "keep": {
+            "B": 120
+          },
+          "low": {
+            "B": 120
+          },
+          "mask": {
+            "B": 120
+          }
+        },
+        "bounds": {
+          "gap_max": 0.0,
+          "gap_min": 0.0,
+          "max_same": 120,
+          "maxima": {
+            "change": 60,
+            "high": 60,
+            "keep": 60,
+            "low": 60
+          }
+        },
+        "complete": true,
+        "passes": false,
+        "patterns": {
+          "inference": {
+            "letter_B": 60
+          },
+          "orders": {
+            "letter_B": 60
+          }
+        },
+        "possible": false,
+        "received": 600,
+        "scores": {
+          "change": 60,
+          "change_valid": 120,
+          "equal_mask": 240,
+          "gap": 0,
+          "high": 60,
+          "high_valid": 120,
+          "inference": 120,
+          "inference_both": 0,
+          "inference_four": 0,
+          "inference_same": 120,
+          "inference_valid": 120,
+          "keep": 60,
+          "keep_valid": 120,
+          "low": 60,
+          "low_valid": 120,
+          "mask_valid": 120,
+          "orders": 120,
+          "orders_both": 0,
+          "orders_four": 0,
+          "orders_same": 120,
+          "orders_valid": 120
+        },
+        "sensitivity": {
+          "draws": 10000,
+          "equal_groups": 0.0,
+          "estimate": 0.0,
+          "loo_max": 0.0,
+          "loo_min": 0.0,
+          "q025": 0.0,
+          "q975": 0.0,
+          "units": 54
+        },
+        "supports": false,
+        "usable": 600
+      }
+    },
+    "pickrelease_t": {
+      "bridge": {
+        "archive": {
+          "best_completion": 0.375,
+          "identity": {
+            "assigned": 14,
+            "gain_from_law": 0.0,
+            "midpoint": 0.375,
+            "slope_signs": {
+              "zero": 14
+            },
+            "usable": 14
+          },
+          "missing": 0,
+          "n": 28,
+          "packages": {
+            "click": {
+              "blind": 0.0,
+              "calibrated": 0.0,
+              "follow_mode": 0.5,
+              "keep": 0.0,
+              "model": 0.0,
+              "switch": 1.0
+            },
+            "falcon": {
+              "blind": 0.25,
+              "calibrated": 0.05,
+              "follow_mode": 0.05,
+              "keep": 0.25,
+              "model": 0.25,
+              "switch": 0.25
+            },
+            "marshmallow": {
+              "blind": 0.0,
+              "calibrated": 0.0,
+              "follow_mode": 0.5,
+              "keep": 1.0,
+              "model": 1.0,
+              "switch": 0.0
+            },
+            "msgpack": {
+              "blind": 0.375,
+              "calibrated": 0.075,
+              "follow_mode": 0.075,
+              "keep": 0.375,
+              "model": 0.375,
+              "switch": 0.375
+            },
+            "peewee": {
+              "blind": 0.0,
+              "calibrated": 0.0,
+              "follow_mode": 0.25,
+              "keep": 0.0,
+              "model": 0.25,
+              "switch": 0.5
+            },
+            "pymysql": {
+              "blind": 0.5,
+              "calibrated": 0.5,
+              "follow_mode": 0.5,
+              "keep": 0.5,
+              "model": 0.5,
+              "switch": 0.5
+            },
+            "simplejson": {
+              "blind": 0.25,
+              "calibrated": 0.05,
+              "follow_mode": 0.05,
+              "keep": 0.25,
+              "model": 0.25,
+              "switch": 0.25
+            }
+          },
+          "penalized": {
+            "blind": 0.1964285714,
+            "calibrated": 0.0964285714,
+            "follow_mode": 0.275,
+            "keep": 0.3392857143,
+            "model": 0.375,
+            "switch": 0.4107142857
+          },
+          "success_only": {
+            "blind": 0.1730769231,
+            "calibrated": 0.0961538462,
+            "follow_mode": 0.2884615385,
+            "keep": 0.3269230769,
+            "model": 0.3653846154,
+            "switch": 0.4038461538
+          },
+          "successes": 26,
+          "usable": 28,
+          "valid_only": {
+            "blind": 0.1964285714,
+            "calibrated": 0.0964285714,
+            "follow_mode": 0.275,
+            "keep": 0.3392857143,
+            "model": 0.375,
+            "switch": 0.4107142857
+          },
+          "worst_valid_completion": 0.375
+        },
+        "fresh": {
+          "best_completion": 0.4107142857,
+          "identity": {
+            "assigned": 14,
+            "gain_from_law": 0.0,
+            "midpoint": 0.4107142857,
+            "slope_signs": {
+              "zero": 14
+            },
+            "usable": 14
+          },
+          "missing": 0,
+          "n": 28,
+          "packages": {
+            "click": {
+              "blind": 0.0,
+              "calibrated": 0.0,
+              "follow_mode": 0.375,
+              "keep": 0.0,
+              "model": 0.0,
+              "switch": 0.75
+            },
+            "falcon": {
+              "blind": 0.375,
+              "calibrated": 0.075,
+              "follow_mode": 0.075,
+              "keep": 0.375,
+              "model": 0.375,
+              "switch": 0.375
+            },
+            "marshmallow": {
+              "blind": 0.0,
+              "calibrated": 0.0,
+              "follow_mode": 0.5,
+              "keep": 1.0,
+              "model": 1.0,
+              "switch": 0.0
+            },
+            "msgpack": {
+              "blind": 0.375,
+              "calibrated": 0.075,
+              "follow_mode": 0.075,
+              "keep": 0.375,
+              "model": 0.375,
+              "switch": 0.375
+            },
+            "peewee": {
+              "blind": 0.0,
+              "calibrated": 0.0,
+              "follow_mode": 0.375,
+              "keep": 0.0,
+              "model": 0.375,
+              "switch": 0.75
+            },
+            "pymysql": {
+              "blind": 0.5,
+              "calibrated": 0.5,
+              "follow_mode": 0.5,
+              "keep": 0.5,
+              "model": 0.5,
+              "switch": 0.5
+            },
+            "simplejson": {
+              "blind": 0.25,
+              "calibrated": 0.05,
+              "follow_mode": 0.05,
+              "keep": 0.25,
+              "model": 0.25,
+              "switch": 0.25
+            }
+          },
+          "penalized": {
+            "blind": 0.2142857143,
+            "calibrated": 0.1,
+            "follow_mode": 0.2785714286,
+            "keep": 0.3571428571,
+            "model": 0.4107142857,
+            "switch": 0.4285714286
+          },
+          "success_only": {
+            "blind": 0.2,
+            "calibrated": 0.104,
+            "follow_mode": 0.284,
+            "keep": 0.36,
+            "model": 0.42,
+            "switch": 0.4
+          },
+          "successes": 25,
+          "usable": 28,
+          "valid_only": {
+            "blind": 0.2142857143,
+            "calibrated": 0.1,
+            "follow_mode": 0.2785714286,
+            "keep": 0.3571428571,
+            "model": 0.4107142857,
+            "switch": 0.4285714286
+          },
+          "worst_valid_completion": 0.4107142857
+        }
+      },
+      "name": "qwen3:4b-instruct-2507-q4_K_M",
+      "release": {
+        "answers": {
+          "change": {
+            "A": 51,
+            "B": 69
+          },
+          "high": {
+            "A": 35,
+            "B": 85
+          },
+          "keep": {
+            "A": 58,
+            "B": 62
+          },
+          "low": {
+            "A": 34,
+            "B": 86
+          },
+          "mask": {
+            "A": 37,
+            "B": 83
+          }
+        },
+        "bounds": {
+          "gap_max": 0.4583333333,
+          "gap_min": 0.4583333333,
+          "max_same": 107,
+          "maxima": {
+            "change": 111,
+            "high": 93,
+            "keep": 118,
+            "low": 26
+          }
+        },
+        "complete": true,
+        "passes": true,
+        "patterns": {
+          "inference": {
+            "arm_only": 1,
+            "first_setting": 28,
+            "letter_B": 20,
+            "three_one": 11
+          },
+          "orders": {
+            "all_correct": 50,
+            "letter_B": 1,
+            "three_one": 9
+          }
+        },
+        "possible": true,
+        "received": 600,
+        "scores": {
+          "change": 111,
+          "change_valid": 120,
+          "equal_mask": 219,
+          "gap": 110,
+          "high": 93,
+          "high_valid": 120,
+          "inference": 119,
+          "inference_both": 6,
+          "inference_four": 0,
+          "inference_same": 107,
+          "inference_valid": 120,
+          "keep": 118,
+          "keep_valid": 120,
+          "low": 26,
+          "low_valid": 120,
+          "mask_valid": 120,
+          "orders": 229,
+          "orders_both": 109,
+          "orders_four": 50,
+          "orders_same": 11,
+          "orders_valid": 120
+        },
+        "sensitivity": {
+          "draws": 10000,
+          "equal_groups": 0.4694444444,
+          "estimate": 0.4583333333,
+          "loo_max": 0.4681818182,
+          "loo_min": 0.4533898305,
+          "q025": 0.41796875,
+          "q975": 0.5,
+          "units": 54
+        },
+        "supports": true,
+        "usable": 600
+      }
+    }
+  },
+  "attainable": {
+    "archive": {
+      "counts": {
+        "blind_min": 560,
+        "fixed": 560,
+        "informed": 336,
+        "request_min": 280,
+        "reversed": 784,
+        "signal_min": 336
+      },
+      "distinct": {
+        "blind_min": 0.25,
+        "fixed": 0.25,
+        "informed": 0.15,
+        "request_min": 0.125,
+        "reversed": 0.35,
+        "signal_min": 0.15
+      },
+      "frequency": {
+        "blind_min": 0.25,
+        "fixed": 0.25,
+        "informed": 0.15,
+        "request_min": 0.125,
+        "reversed": 0.35,
+        "signal_min": 0.15
+      },
+      "packages": [
+        "click",
+        "falcon",
+        "marshmallow",
+        "msgpack",
+        "peewee",
+        "pymysql",
+        "simplejson"
+      ],
+      "patterns": {
+        "aligned": 14,
+        "destination_only": 14,
+        "reference_only": 14,
+        "same": 14
+      },
+      "units": 56
+    },
+    "fresh": {
+      "counts": {
+        "blind_min": 600,
+        "fixed": 600,
+        "informed": 344,
+        "request_min": 280,
+        "reversed": 856,
+        "signal_min": 344
+      },
+      "distinct": {
+        "blind_min": 0.2678571429,
+        "fixed": 0.2678571429,
+        "informed": 0.1535714286,
+        "request_min": 0.125,
+        "reversed": 0.3821428571,
+        "signal_min": 0.1535714286
+      },
+      "frequency": {
+        "blind_min": 0.2678571429,
+        "fixed": 0.2678571429,
+        "informed": 0.1535714286,
+        "request_min": 0.125,
+        "reversed": 0.3821428571,
+        "signal_min": 0.1535714286
+      },
+      "packages": [
+        "click",
+        "falcon",
+        "marshmallow",
+        "msgpack",
+        "peewee",
+        "pymysql",
+        "simplejson"
+      ],
+      "patterns": {
+        "aligned": 16,
+        "destination_only": 14,
+        "reference_only": 14,
+        "same": 12
+      },
+      "units": 56
+    },
+    "fresh_same_packages": {
+      "counts": {
+        "blind_min": 200,
+        "fixed": 200,
+        "informed": 40,
+        "request_min": 0,
+        "reversed": 360,
+        "signal_min": 40
+      },
+      "distinct": {
+        "blind_min": 0.3125,
+        "fixed": 0.3125,
+        "informed": 0.0625,
+        "request_min": 0.0,
+        "reversed": 0.5625,
+        "signal_min": 0.0625
+      },
+      "frequency": {
+        "blind_min": 0.3125,
+        "fixed": 0.3125,
+        "informed": 0.0625,
+        "request_min": 0.0,
+        "reversed": 0.5625,
+        "signal_min": 0.0625
+      },
+      "packages": [
+        "msgpack",
+        "simplejson"
+      ],
+      "patterns": {
+        "aligned": 10,
+        "same": 6
+      },
+      "units": 16
+    },
+    "source": {
+      "counts": {
+        "blind_min": 160,
+        "fixed": 160,
+        "informed": 32,
+        "request_min": 0,
+        "reversed": 288,
+        "signal_min": 32
+      },
+      "distinct": {
+        "blind_min": 0.0434782609,
+        "fixed": 0.0434782609,
+        "informed": 0.0086956522,
+        "request_min": 0.0,
+        "reversed": 0.0782608696,
+        "signal_min": 0.0086956522
+      },
+      "frequency": {
+        "blind_min": 0.0491071429,
+        "fixed": 0.0491071429,
+        "informed": 0.0098214286,
+        "request_min": 0.0,
+        "reversed": 0.0883928571,
+        "signal_min": 0.0098214286
+      },
+      "packages": [
+        "msgpack",
+        "simplejson"
+      ],
+      "patterns": {
+        "aligned": 8,
+        "same": 42
+      },
+      "units": 50
+    }
+  },
+  "callers": {
+    "archive": {
+      "policies": {
+        "by_package": {
+          "click": {
+            "fixed": 0.25,
+            "gain": 0.0,
+            "informed": 0.25,
+            "keep": 0.25,
+            "known": 0.25,
+            "reversed": 0.25,
+            "switch": 0.75
+          },
+          "falcon": {
+            "fixed": 0.25,
+            "gain": 0.2,
+            "informed": 0.05,
+            "keep": 0.25,
+            "known": 0.0,
+            "reversed": 0.45,
+            "switch": 0.25
+          },
+          "marshmallow": {
+            "fixed": 0.25,
+            "gain": 0.0,
+            "informed": 0.25,
+            "keep": 0.75,
+            "known": 0.25,
+            "reversed": 0.25,
+            "switch": 0.25
+          },
+          "msgpack": {
+            "fixed": 0.375,
+            "gain": 0.3,
+            "informed": 0.075,
+            "keep": 0.375,
+            "known": 0.0,
+            "reversed": 0.675,
+            "switch": 0.375
+          },
+          "peewee": {
+            "fixed": 0.125,
+            "gain": 0.0,
+            "informed": 0.125,
+            "keep": 0.125,
+            "known": 0.125,
+            "reversed": 0.125,
+            "switch": 0.375
+          },
+          "pymysql": {
+            "fixed": 0.25,
+            "gain": 0.0,
+            "informed": 0.25,
+            "keep": 0.25,
+            "known": 0.25,
+            "reversed": 0.25,
+            "switch": 0.75
+          },
+          "simplejson": {
+            "fixed": 0.25,
+            "gain": 0.2,
+            "informed": 0.05,
+            "keep": 0.25,
+            "known": 0.0,
+            "reversed": 0.45,
+            "switch": 0.25
+          }
+        },
+        "fixed": 0.25,
+        "gain": 0.1,
+        "informed": 0.15,
+        "keep": 0.3214285714,
+        "known": 0.125,
+        "n": 56,
+        "nonzero": {
+          "positive": 14,
+          "zero": 42
+        },
+        "reversed": 0.35,
+        "sensitivity": {
+          "equal_groups": 0.1,
+          "estimate": 0.1,
+          "loo_max": 0.1166666667,
+          "loo_min": 0.0666666667,
+          "units": 7
+        },
+        "success_only": {
+          "by_package": {
+            "click": {
+              "fixed": 0.25,
+              "gain": 0.0,
+              "informed": 0.25,
+              "keep": 0.25,
+              "known": 0.25,
+              "reversed": 0.25,
+              "switch": 0.75
+            },
+            "falcon": {
+              "fixed": 0.25,
+              "gain": 0.2,
+              "informed": 0.05,
+              "keep": 0.25,
+              "known": 0.0,
+              "reversed": 0.45,
+              "switch": 0.25
+            },
+            "marshmallow": {
+              "fixed": 0.25,
+              "gain": 0.0,
+              "informed": 0.25,
+              "keep": 0.75,
+              "known": 0.25,
+              "reversed": 0.25,
+              "switch": 0.25
+            },
+            "msgpack": {
+              "fixed": 0.375,
+              "gain": 0.3,
+              "informed": 0.075,
+              "keep": 0.375,
+              "known": 0.0,
+              "reversed": 0.675,
+              "switch": 0.375
+            },
+            "peewee": {
+              "fixed": 0.125,
+              "gain": 0.0,
+              "informed": 0.125,
+              "keep": 0.125,
+              "known": 0.125,
+              "reversed": 0.125,
+              "switch": 0.375
+            },
+            "pymysql": {
+              "fixed": 0.25,
+              "gain": 0.0,
+              "informed": 0.25,
+              "keep": 0.25,
+              "known": 0.25,
+              "reversed": 0.25,
+              "switch": 0.75
+            },
+            "simplejson": {
+              "fixed": 0.0,
+              "gain": 0.0,
+              "informed": 0.0,
+              "keep": 0.0,
+              "known": 0.0,
+              "reversed": 0.0,
+              "switch": 0.0
+            }
+          },
+          "fixed": 0.2307692308,
+          "gain": 0.0769230769,
+          "informed": 0.1538461538,
+          "keep": 0.3076923077,
+          "known": 0.1346153846,
+          "n": 52,
+          "reversed": 0.3076923077,
+          "sensitivity": {
+            "equal_groups": 0.0714285714,
+            "estimate": 0.0769230769,
+            "loo_max": 0.0909090909,
+            "loo_min": 0.0363636364,
+            "units": 7
+          },
+          "switch": 0.4230769231
+        },
+        "switch": 0.4285714286
+      },
+      "trace": {
+        "agree": 112,
+        "discriminating": 28,
+        "entries": 399,
+        "error": 12,
+        "explicit": 112,
+        "inputs": 56,
+        "ok": 324,
+        "stable": 112,
+        "tested": 112
+      }
+    },
+    "fresh": {
+      "policies": {
+        "by_package": {
+          "click": {
+            "fixed": 0.1875,
+            "gain": 0.0,
+            "informed": 0.1875,
+            "keep": 0.1875,
+            "known": 0.1875,
+            "reversed": 0.1875,
+            "switch": 0.5625
+          },
+          "falcon": {
+            "fixed": 0.375,
+            "gain": 0.3,
+            "informed": 0.075,
+            "keep": 0.375,
+            "known": 0.0,
+            "reversed": 0.675,
+            "switch": 0.375
+          },
+          "marshmallow": {
+            "fixed": 0.25,
+            "gain": 0.0,
+            "informed": 0.25,
+            "keep": 0.75,
+            "known": 0.25,
+            "reversed": 0.25,
+            "switch": 0.25
+          },
+          "msgpack": {
+            "fixed": 0.375,
+            "gain": 0.3,
+            "informed": 0.075,
+            "keep": 0.375,
+            "known": 0.0,
+            "reversed": 0.675,
+            "switch": 0.375
+          },
+          "peewee": {
+            "fixed": 0.1875,
+            "gain": 0.0,
+            "informed": 0.1875,
+            "keep": 0.1875,
+            "known": 0.1875,
+            "reversed": 0.1875,
+            "switch": 0.5625
+          },
+          "pymysql": {
+            "fixed": 0.25,
+            "gain": 0.0,
+            "informed": 0.25,
+            "keep": 0.25,
+            "known": 0.25,
+            "reversed": 0.25,
+            "switch": 0.75
+          },
+          "simplejson": {
+            "fixed": 0.25,
+            "gain": 0.2,
+            "informed": 0.05,
+            "keep": 0.25,
+            "known": 0.0,
+            "reversed": 0.45,
+            "switch": 0.25
+          }
+        },
+        "fixed": 0.2678571429,
+        "gain": 0.1142857143,
+        "informed": 0.1535714286,
+        "keep": 0.3392857143,
+        "known": 0.125,
+        "n": 56,
+        "nonzero": {
+          "positive": 16,
+          "zero": 40
+        },
+        "reversed": 0.3821428571,
+        "sensitivity": {
+          "equal_groups": 0.1142857143,
+          "estimate": 0.1142857143,
+          "loo_max": 0.1333333333,
+          "loo_min": 0.0833333333,
+          "units": 7
+        },
+        "success_only": {
+          "by_package": {
+            "click": {
+              "fixed": 0.1666666667,
+              "gain": 0.0,
+              "informed": 0.1666666667,
+              "keep": 0.1666666667,
+              "known": 0.1666666667,
+              "reversed": 0.1666666667,
+              "switch": 0.5
+            },
+            "falcon": {
+              "fixed": 0.375,
+              "gain": 0.3,
+              "informed": 0.075,
+              "keep": 0.375,
+              "known": 0.0,
+              "reversed": 0.675,
+              "switch": 0.375
+            },
+            "marshmallow": {
+              "fixed": 0.25,
+              "gain": 0.0,
+              "informed": 0.25,
+              "keep": 0.75,
+              "known": 0.25,
+              "reversed": 0.25,
+              "switch": 0.25
+            },
+            "msgpack": {
+              "fixed": 0.375,
+              "gain": 0.3,
+              "informed": 0.075,
+              "keep": 0.375,
+              "known": 0.0,
+              "reversed": 0.675,
+              "switch": 0.375
+            },
+            "peewee": {
+              "fixed": 0.1875,
+              "gain": 0.0,
+              "informed": 0.1875,
+              "keep": 0.1875,
+              "known": 0.1875,
+              "reversed": 0.1875,
+              "switch": 0.5625
+            },
+            "pymysql": {
+              "fixed": 0.25,
+              "gain": 0.0,
+              "informed": 0.25,
+              "keep": 0.25,
+              "known": 0.25,
+              "reversed": 0.25,
+              "switch": 0.75
+            },
+            "simplejson": {
+              "fixed": 0.0,
+              "gain": 0.0,
+              "informed": 0.0,
+              "keep": 0.0,
+              "known": 0.0,
+              "reversed": 0.0,
+              "switch": 0.0
+            }
+          },
+          "fixed": 0.25,
+          "gain": 0.096,
+          "informed": 0.154,
+          "keep": 0.33,
+          "known": 0.13,
+          "n": 50,
+          "reversed": 0.346,
+          "sensitivity": {
+            "equal_groups": 0.0857142857,
+            "estimate": 0.096,
+            "loo_max": 0.1142857143,
+            "loo_min": 0.0571428571,
+            "units": 7
+          },
+          "switch": 0.43
+        },
+        "switch": 0.4464285714
+      },
+      "trace": {
+        "agree": 112,
+        "discriminating": 30,
+        "entries": 462,
+        "error": 15,
+        "explicit": 112,
+        "inputs": 56,
+        "ok": 321,
+        "stable": 112,
+        "tested": 112
+      }
+    }
+  },
+  "fresh": {
+    "cpu_with_monitor": 59.247,
+    "design": "fb9d9f6176b1f8d2b12cb2587ba77aa24ed942d801bf5e0745298a240171d5b0",
+    "events": 462,
+    "last_receipt": "0c3032de84082d986730070ed280d08c8b636448cc52e15dbed81181f0808634",
+    "peak_worker_kib": 57168,
+    "planned": 336,
+    "received": 336,
+    "status": {
+      "error": 15,
+      "ok": 321
+    },
+    "unresolved": 0,
+    "unstarted": 0
+  },
+  "ledger": {
+    "errors": {},
+    "first": "2026-12-20T09:44:34.086Z",
+    "intervals": {
+      "g": {
+        "first": "2026-12-20T09:50:04.377Z",
+        "last": "2026-12-20T09:57:45.427Z"
+      },
+      "q": {
+        "first": "2026-12-20T09:44:34.107Z",
+        "last": "2026-12-20T09:53:54.502Z"
+      },
+      "s": {
+        "first": "2026-12-20T09:44:34.086Z",
+        "last": "2026-12-20T09:50:04.153Z"
+      }
+    },
+    "last": "2026-12-20T09:57:45.427Z",
+    "launched": 15384,
+    "machine": {
+      "architecture": "x86_64",
+      "devices": {
+        "0": {
+          "driver": "580.178.04",
+          "mem": "15360 MiB",
+          "name": "Tesla T4"
+        },
+        "1": {
+          "driver": "580.178.04",
+          "mem": "15360 MiB",
+          "name": "Tesla T4"
+        }
+      },
+      "python": "3.13.16",
+      "started": "2026-12-20T09:40:39.731Z",
+      "study": "1ddadf3fb7dfdad15ccd39e3ec8122641ed6d87863c75ee1e4b9506138406f4e",
+      "system": "Linux"
+    },
+    "profiles": {
+      "g": {
+        "device": 1,
+        "engine": "0b0650a962dda61ec0598141ea11e3b688d225e926c9c00bc2c299d0ed34c4f8",
+        "layers": {
+          "license": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+          "model": "431e956cac90a7e4d36a9b37bb086c413491c598bb51f90ada8e0c75d0219645",
+          "template": "0f6ec9740c765c3fb0dc38fe25f4d283c3bc1ede32b76f81c3a971daef20f76c",
+          "v1+json": "6a0b94d6bd7d3f98e3cfb41ea15d10d29b433f53b4cd70e9dfd03159645a93c4"
+        },
+        "manifest": "5eee845b49c4b72ef9e385463a1e2ea9f6f937e08b019f3bbecec12bc1927221",
+        "model": "granite4:350m",
+        "quant": "BF16",
+        "reported": "granite4:350m",
+        "template": "0f6ec9740c765c3fb0dc38fe25f4d283c3bc1ede32b76f81c3a971daef20f76c",
+        "tokenizer": "44a95b837ae1ecf19ca887f26eaf8bdf78c200da67b9a726462c14c2e0939919",
+        "version": "0.35.0"
+      },
+      "q": {
+        "device": 0,
+        "engine": "0b0650a962dda61ec0598141ea11e3b688d225e926c9c00bc2c299d0ed34c4f8",
+        "layers": {
+          "license": "832dd9e00a68dd83b3c3fb9f5588dad7dcf337a0db50f7d9483f310cd292e92e",
+          "model": "29d8c98fa6b098e200069bfb88b9508dc3e85586d20cba59f8dda9a808165104",
+          "system": "66b9ea09bd5b7099cbb4fc820f31b575c0366fa439b08245566692c6784e281e",
+          "template": "1e65450c30670713aa47fe23e8b9662bdf4065e81cc8e3cbfaa98924fcc0d320",
+          "v1+json": "152cb442202b836b5415fe4397169982b74dc3bdbb06b9777a126e0161c740da"
+        },
+        "manifest": "d7372fd828518a4d38b1eb196c673c31a85f2ed302b3d1e406c4c2d1b64a0668",
+        "model": "qwen2.5-coder:1.5b",
+        "quant": "Q4_K_M",
+        "reported": "qwen2.5-coder:1.5b",
+        "template": "1e65450c30670713aa47fe23e8b9662bdf4065e81cc8e3cbfaa98924fcc0d320",
+        "tokenizer": "db18a59f5f900ded3a1973ad90dabce36a3ef6df8b833779b0fa3bc74f0a5547",
+        "version": "0.35.0"
+      },
+      "s": {
+        "device": 1,
+        "engine": "0b0650a962dda61ec0598141ea11e3b688d225e926c9c00bc2c299d0ed34c4f8",
+        "layers": {
+          "license": "58d1e17ffe5109a7ae296caafcadfdbe6a7d176f0bc4ab01e12a689b0499d8bd",
+          "model": "9ab1ce2cb2faca2f83ec775648ae5bb5493184469d1efd3efdd8191ff78b4d8e",
+          "params": "f02dd72bb2423204352eabc5637b44d79d17f109fdb510a7c51455892aa2d216",
+          "system": "fbacade46b4da804e0398c339c64b944d4b954452adf77cf050b49420116129e",
+          "template": "d502d55c1d609104ae6127aee92eb940e51e15c56dfb26dbd067e2771ee746f1",
+          "v1+json": "8a774d2ca706b50105582b4977478cae7e97cae5d9653a4c055340f2bbe4a3c6"
+        },
+        "manifest": "4ca41655e80ee494d564982eb1480e01af4ca817575c149b54f4c2aa0d225cc8",
+        "model": "smollm2:360m-instruct-q4_K_M",
+        "quant": "Q4_K_M",
+        "reported": "smollm2:360m-instruct-q4_K_M",
+        "template": "d502d55c1d609104ae6127aee92eb940e51e15c56dfb26dbd067e2771ee746f1",
+        "tokenizer": "49ef371eebfaf4463a18bb2c06d673d2896d4123a4f908b832ea298e74b9a913",
+        "version": "0.35.0"
+      }
+    },
+    "received": 15384,
+    "sha256": "96fbb67dfc8721d9aed8546e4fa91828edfe9c47858581ec804691229aeba2a1",
+    "statistics": {
+      "g": {
+        "generated_n": {
+          "max": 4,
+          "median": 4.0,
+          "min": 3,
+          "n": 5128,
+          "total": 18220
+        },
+        "ms": {
+          "max": 4172,
+          "median": 80.0,
+          "min": 42,
+          "n": 5128,
+          "total": 426654
+        },
+        "prompt_n": {
+          "max": 419,
+          "median": 212.0,
+          "min": 95,
+          "n": 5128,
+          "total": 1209878
+        },
+        "vram_mib": {
+          "max": 733,
+          "median": 733.0,
+          "min": 733,
+          "n": 5128,
+          "total": 3758824
+        }
+      },
+      "q": {
+        "generated_n": {
+          "max": 4,
+          "median": 4.0,
+          "min": 3,
+          "n": 5128,
+          "total": 18165
+        },
+        "ms": {
+          "max": 214,
+          "median": 100.0,
+          "min": 58,
+          "n": 5128,
+          "total": 523655
+        },
+        "prompt_n": {
+          "max": 445,
+          "median": 219.0,
+          "min": 94,
+          "n": 5128,
+          "total": 1226824
+        },
+        "vram_mib": {
+          "max": 1007,
+          "median": 1007.0,
+          "min": 1007,
+          "n": 5128,
+          "total": 5163896
+        }
+      },
+      "s": {
+        "generated_n": {
+          "max": 4,
+          "median": 4.0,
+          "min": 4,
+          "n": 5128,
+          "total": 20512
+        },
+        "ms": {
+          "max": 2565,
+          "median": 54.0,
+          "min": 25,
+          "n": 5128,
+          "total": 294301
+        },
+        "prompt_n": {
+          "max": 481,
+          "median": 240.0,
+          "min": 105,
+          "n": 5128,
+          "total": 1334998
+        },
+        "vram_mib": {
+          "max": 342,
+          "median": 342.0,
+          "min": 342,
+          "n": 5128,
+          "total": 1753776
+        }
+      }
+    },
+    "status": {
+      "complete": true,
+      "error": [],
+      "finished": "2026-12-20T09:57:46.269Z",
+      "lanes": {
+        "g": {
+          "digest": "b2cb00feb2e29ffe87127a8448ed9b210301889533cb1bb77f6fe51d9a67ff2c",
+          "ends": 5128,
+          "replies": 5128,
+          "starts": 5128
+        },
+        "q": {
+          "digest": "c7c8d67993cab0c5014f30154114f4d0de7760d02dc96497e6f446ced44487f1",
+          "ends": 5128,
+          "replies": 5128,
+          "starts": 5128
+        },
+        "s": {
+          "digest": "c3eb3e37bd6e8934a11bd8f60ac5ffc801e17d62914ae6249572270847cb5628",
+          "ends": 5128,
+          "replies": 5128,
+          "starts": 5128
+        }
+      },
+      "study": "1ddadf3fb7dfdad15ccd39e3ec8122641ed6d87863c75ee1e4b9506138406f4e"
+    }
+  },
+  "local": {
+    "design": "Mac-only CPU prefix",
+    "health": {
+      "approximate_cold_starts": 126,
+      "checked": 127,
+      "critical_samples": 2,
+      "flags": {},
+      "launches": 127,
+      "longest_sample_age_sec": 1.288,
+      "minimum_disk_mib": 25895,
+      "peak_server_group_rss_mib": 592,
+      "profiles": {
+        "s": 127
+      },
+      "samples": 3178,
+      "samples_on_hold": 363,
+      "sessions": 5,
+      "shortest_gap_sec": 9.035,
+      "stops": {
+        "emergency": 2
+      }
+    },
+    "ledger": {
+      "errors": {},
+      "first": "2026-12-20T07:56:10.231Z",
+      "last": "2026-12-20T09:12:34.532Z",
+      "launched": 127,
+      "profiles": {
+        "s": {
+          "engine": "cf9b082d34870a20864046d34e9e0c88418eaf3d97e0fe7c0460ca04ceec4edd",
+          "layers": {
+            "license": "58d1e17ffe5109a7ae296caafcadfdbe6a7d176f0bc4ab01e12a689b0499d8bd",
+            "model": "9ab1ce2cb2faca2f83ec775648ae5bb5493184469d1efd3efdd8191ff78b4d8e",
+            "params": "f02dd72bb2423204352eabc5637b44d79d17f109fdb510a7c51455892aa2d216",
+            "system": "fbacade46b4da804e0398c339c64b944d4b954452adf77cf050b49420116129e",
+            "template": "d502d55c1d609104ae6127aee92eb940e51e15c56dfb26dbd067e2771ee746f1",
+            "v1+json": "8a774d2ca706b50105582b4977478cae7e97cae5d9653a4c055340f2bbe4a3c6"
+          },
+          "manifest": "4ca41655e80ee494d564982eb1480e01af4ca817575c149b54f4c2aa0d225cc8",
+          "model": "smollm2:360m-instruct-q4_K_M",
+          "quant": "Q4_K_M",
+          "reported": "smollm2:360m-instruct-q4_K_M",
+          "template": "d502d55c1d609104ae6127aee92eb940e51e15c56dfb26dbd067e2771ee746f1",
+          "tokenizer": "49ef371eebfaf4463a18bb2c06d673d2896d4123a4f908b832ea298e74b9a913",
+          "version": "0.35.0"
+        }
+      },
+      "received": 127,
+      "sha256": "7ca398c2e20b10efb6f263a41f4603769b69c63c8b835244e42def9e0ff7a0be",
+      "statistics": {
+        "s": {
+          "generated_n": {
+            "max": 4,
+            "median": 4,
+            "min": 4,
+            "n": 127,
+            "total": 508
+          },
+          "ms": {
+            "max": 14601,
+            "median": 8229,
+            "min": 5370,
+            "n": 127,
+            "total": 1074896
+          },
+          "prompt_n": {
+            "max": 347,
+            "median": 192,
+            "min": 167,
+            "n": 127,
+            "total": 26169
+          },
+          "vram_mib": {
+            "max": 0,
+            "median": 0,
+            "min": 0,
+            "n": 127,
+            "total": 0
+          }
+        }
+      }
+    },
+    "overlap": {
+      "both_valid": 127,
+      "exact_match": 127,
+      "gpu_received": 127
+    },
+    "primary": {
+      "complete": 0,
+      "could_support": 3,
+      "decision": "inconclusive",
+      "supporting": 0
+    },
+    "release": {
+      "g": {
+        "answers": {
+          "change": {},
+          "high": {},
+          "keep": {},
+          "low": {},
+          "mask": {}
+        },
+        "bounds": {
+          "gap_max": 1.0,
+          "gap_min": -1.0,
+          "max_same": 120,
+          "maxima": {
+            "change": 120,
+            "high": 120,
+            "keep": 120,
+            "low": 120
+          }
+        },
+        "complete": false,
+        "passes": false,
+        "possible": true,
+        "received": 0,
+        "scores": {
+          "change": 0,
+          "change_valid": 0,
+          "equal_mask": 0,
+          "gap": 0,
+          "high": 0,
+          "high_valid": 0,
+          "inference": 0,
+          "inference_both": 0,
+          "inference_four": 0,
+          "inference_same": 0,
+          "inference_valid": 0,
+          "keep": 0,
+          "keep_valid": 0,
+          "low": 0,
+          "low_valid": 0,
+          "mask_valid": 0,
+          "orders": 0,
+          "orders_both": 0,
+          "orders_four": 0,
+          "orders_same": 0,
+          "orders_valid": 0
+        },
+        "sensitivity": null,
+        "supports": false,
+        "usable": 0
+      },
+      "q": {
+        "answers": {
+          "change": {},
+          "high": {},
+          "keep": {},
+          "low": {},
+          "mask": {}
+        },
+        "bounds": {
+          "gap_max": 1.0,
+          "gap_min": -1.0,
+          "max_same": 120,
+          "maxima": {
+            "change": 120,
+            "high": 120,
+            "keep": 120,
+            "low": 120
+          }
+        },
+        "complete": false,
+        "passes": false,
+        "possible": true,
+        "received": 0,
+        "scores": {
+          "change": 0,
+          "change_valid": 0,
+          "equal_mask": 0,
+          "gap": 0,
+          "high": 0,
+          "high_valid": 0,
+          "inference": 0,
+          "inference_both": 0,
+          "inference_four": 0,
+          "inference_same": 0,
+          "inference_valid": 0,
+          "keep": 0,
+          "keep_valid": 0,
+          "low": 0,
+          "low_valid": 0,
+          "mask_valid": 0,
+          "orders": 0,
+          "orders_both": 0,
+          "orders_four": 0,
+          "orders_same": 0,
+          "orders_valid": 0
+        },
+        "sensitivity": null,
+        "supports": false,
+        "usable": 0
+      },
+      "s": {
+        "answers": {
+          "change": {
+            "A": 13,
+            "B": 12
+          },
+          "high": {
+            "A": 25
+          },
+          "keep": {
+            "A": 13,
+            "B": 13
+          },
+          "low": {
+            "A": 25
+          },
+          "mask": {
+            "A": 26
+          }
+        },
+        "bounds": {
+          "gap_max": 0.8916666667,
+          "gap_min": -0.6875,
+          "max_same": 120,
+          "maxima": {
+            "change": 120,
+            "high": 108,
+            "keep": 120,
+            "low": 108
+          }
+        },
+        "complete": false,
+        "passes": false,
+        "possible": true,
+        "received": 127,
+        "scores": {
+          "change": 25,
+          "change_valid": 25,
+          "equal_mask": 50,
+          "gap": 25,
+          "high": 13,
+          "high_valid": 25,
+          "inference": 26,
+          "inference_both": 0,
+          "inference_four": 0,
+          "inference_same": 24,
+          "inference_valid": 24,
+          "keep": 26,
+          "keep_valid": 26,
+          "low": 13,
+          "low_valid": 25,
+          "mask_valid": 26,
+          "orders": 51,
+          "orders_both": 25,
+          "orders_four": 12,
+          "orders_same": 0,
+          "orders_valid": 25
+        },
+        "sensitivity": null,
+        "supports": false,
+        "usable": 127
+      }
+    }
+  },
+  "lock": "5c3f79d7df26c64cfae5847b9c801dad6d5de84548dc50e16996cf3337285ad8",
+  "planned": 15384,
+  "primary": {
+    "complete": 3,
+    "could_support": 1,
+    "decision": "not met",
+    "supporting": 1
+  },
+  "profiles": {
+    "g": {
+      "bridge": {
+        "archive": {
+          "best_completion": 0.375,
+          "identity": {
+            "assigned": 14,
+            "gain_from_law": 0.0,
+            "midpoint": 0.375,
+            "slope_signs": {
+              "zero": 14
+            },
+            "usable": 14
+          },
+          "missing": 0,
+          "n": 28,
+          "packages": {
+            "click": {
+              "blind": 0.0,
+              "calibrated": 0.0,
+              "follow_mode": 0.5,
+              "keep": 0.0,
+              "model": 0.5,
+              "switch": 1.0
+            },
+            "falcon": {
+              "blind": 0.25,
+              "calibrated": 0.05,
+              "follow_mode": 0.05,
+              "keep": 0.25,
+              "model": 0.25,
+              "switch": 0.25
+            },
+            "marshmallow": {
+              "blind": 0.0,
+              "calibrated": 0.0,
+              "follow_mode": 0.5,
+              "keep": 1.0,
+              "model": 0.5,
+              "switch": 0.0
+            },
+            "msgpack": {
+              "blind": 0.375,
+              "calibrated": 0.075,
+              "follow_mode": 0.075,
+              "keep": 0.375,
+              "model": 0.375,
+              "switch": 0.375
+            },
+            "peewee": {
+              "blind": 0.0,
+              "calibrated": 0.0,
+              "follow_mode": 0.25,
+              "keep": 0.0,
+              "model": 0.25,
+              "switch": 0.5
+            },
+            "pymysql": {
+              "blind": 0.5,
+              "calibrated": 0.5,
+              "follow_mode": 0.5,
+              "keep": 0.5,
+              "model": 0.5,
+              "switch": 0.5
+            },
+            "simplejson": {
+              "blind": 0.25,
+              "calibrated": 0.05,
+              "follow_mode": 0.05,
+              "keep": 0.25,
+              "model": 0.25,
+              "switch": 0.25
+            }
+          },
+          "penalized": {
+            "blind": 0.1964285714,
+            "calibrated": 0.0964285714,
+            "follow_mode": 0.275,
+            "keep": 0.3392857143,
+            "model": 0.375,
+            "switch": 0.4107142857
+          },
+          "success_only": {
+            "blind": 0.1730769231,
+            "calibrated": 0.0961538462,
+            "follow_mode": 0.2884615385,
+            "keep": 0.3269230769,
+            "model": 0.3653846154,
+            "switch": 0.4038461538
+          },
+          "successes": 26,
+          "usable": 28,
+          "valid_only": {
+            "blind": 0.1964285714,
+            "calibrated": 0.0964285714,
+            "follow_mode": 0.275,
+            "keep": 0.3392857143,
+            "model": 0.375,
+            "switch": 0.4107142857
+          },
+          "worst_valid_completion": 0.375
+        },
+        "fresh": {
+          "best_completion": 0.3928571429,
+          "identity": {
+            "assigned": 14,
+            "gain_from_law": 0.0,
+            "midpoint": 0.3928571429,
+            "slope_signs": {
+              "zero": 14
+            },
+            "usable": 14
+          },
+          "missing": 0,
+          "n": 28,
+          "packages": {
+            "click": {
+              "blind": 0.0,
+              "calibrated": 0.0,
+              "follow_mode": 0.375,
+              "keep": 0.0,
+              "model": 0.375,
+              "switch": 0.75
+            },
+            "falcon": {
+              "blind": 0.375,
+              "calibrated": 0.075,
+              "follow_mode": 0.075,
+              "keep": 0.375,
+              "model": 0.375,
+              "switch": 0.375
+            },
+            "marshmallow": {
+              "blind": 0.0,
+              "calibrated": 0.0,
+              "follow_mode": 0.5,
+              "keep": 1.0,
+              "model": 0.5,
+              "switch": 0.0
+            },
+            "msgpack": {
+              "blind": 0.375,
+              "calibrated": 0.075,
+              "follow_mode": 0.075,
+              "keep": 0.375,
+              "model": 0.375,
+              "switch": 0.375
+            },
+            "peewee": {
+              "blind": 0.0,
+              "calibrated": 0.0,
+              "follow_mode": 0.375,
+              "keep": 0.0,
+              "model": 0.375,
+              "switch": 0.75
+            },
+            "pymysql": {
+              "blind": 0.5,
+              "calibrated": 0.5,
+              "follow_mode": 0.5,
+              "keep": 0.5,
+              "model": 0.5,
+              "switch": 0.5
+            },
+            "simplejson": {
+              "blind": 0.25,
+              "calibrated": 0.05,
+              "follow_mode": 0.05,
+              "keep": 0.25,
+              "model": 0.25,
+              "switch": 0.25
+            }
+          },
+          "penalized": {
+            "blind": 0.2142857143,
+            "calibrated": 0.1,
+            "follow_mode": 0.2785714286,
+            "keep": 0.3571428571,
+            "model": 0.3928571429,
+            "switch": 0.4285714286
+          },
+          "success_only": {
+            "blind": 0.2,
+            "calibrated": 0.104,
+            "follow_mode": 0.284,
+            "keep": 0.36,
+            "model": 0.38,
+            "switch": 0.4
+          },
+          "successes": 25,
+          "usable": 28,
+          "valid_only": {
+            "blind": 0.2142857143,
+            "calibrated": 0.1,
+            "follow_mode": 0.2785714286,
+            "keep": 0.3571428571,
+            "model": 0.3928571429,
+            "switch": 0.4285714286
+          },
+          "worst_valid_completion": 0.3928571429
+        }
+      },
+      "release": {
+        "answers": {
+          "change": {
+            "A": 113,
+            "B": 7
+          },
+          "high": {
+            "A": 120
+          },
+          "keep": {
+            "A": 113,
+            "B": 7
+          },
+          "low": {
+            "A": 120
+          },
+          "mask": {
+            "A": 120
+          }
+        },
+        "bounds": {
+          "gap_max": 0.0583333333,
+          "gap_min": 0.0583333333,
+          "max_same": 120,
+          "maxima": {
+            "change": 67,
+            "high": 60,
+            "keep": 67,
+            "low": 60
+          }
+        },
+        "complete": true,
+        "passes": false,
+        "patterns": {
+          "inference": {
+            "letter_A": 60
+          },
+          "orders": {
+            "all_correct": 6,
+            "letter_A": 52,
+            "three_one": 2
+          }
+        },
+        "possible": false,
+        "received": 600,
+        "scores": {
+          "change": 67,
+          "change_valid": 120,
+          "equal_mask": 240,
+          "gap": 14,
+          "high": 60,
+          "high_valid": 120,
+          "inference": 120,
+          "inference_both": 0,
+          "inference_four": 0,
+          "inference_same": 120,
+          "inference_valid": 120,
+          "keep": 67,
+          "keep_valid": 120,
+          "low": 60,
+          "low_valid": 120,
+          "mask_valid": 120,
+          "orders": 134,
+          "orders_both": 14,
+          "orders_four": 6,
+          "orders_same": 106,
+          "orders_valid": 120
+        },
+        "sensitivity": {
+          "draws": 10000,
+          "equal_groups": 0.0625,
+          "estimate": 0.0583333333,
+          "loo_max": 0.0636363636,
+          "loo_min": 0.0508474576,
+          "q025": 0.0223214286,
+          "q975": 0.1026785714,
+          "units": 54
+        },
+        "supports": false,
+        "usable": 600
+      },
+      "routing": {
+        "archive": {
+          "all_positive": false,
+          "by_package": {
+            "equal_groups": 0.0,
+            "estimate": 0.0,
+            "loo_max": 0.0,
+            "loo_min": 0.0,
+            "units": 3
+          },
+          "controls": {
+            "order_code0": 56,
+            "order_code1": 56,
+            "order_table0": 57,
+            "order_table1": 55
+          },
+          "loss": {
+            "code": {
+              "ask": 0,
+              "ask_required": 0,
+              "best_completion": 0.3794642857,
+              "best_valid_completion": 0.3794642857,
+              "calibration": 0.359375,
+              "fixed": 0.25,
+              "informed": 0.1857142857,
+              "keep": 0.3214285714,
+              "model": 0.3794642857,
+              "n": 672,
+              "optimal": 478,
+              "received": 672,
+              "regret": 0.1950892857,
+              "reversed": 0.3142857143,
+              "strict_hits": 190,
+              "strict_trials": 384,
+              "switch": 0.4285714286,
+              "ties": 288,
+              "valid": 672,
+              "valid_only": 0.3794642857,
+              "valid_weight": 896,
+              "weight": 896,
+              "worst_completion": 0.3794642857,
+              "worst_valid_completion": 0.3794642857
+            },
+            "table": {
+              "ask": 0,
+              "ask_required": 0,
+              "best_completion": 0.3691964286,
+              "best_valid_completion": 0.3691964286,
+              "calibration": 0.3513392857,
+              "fixed": 0.25,
+              "informed": 0.1857142857,
+              "keep": 0.3214285714,
+              "model": 0.3691964286,
+              "n": 672,
+              "optimal": 482,
+              "received": 672,
+              "regret": 0.1870535714,
+              "reversed": 0.3142857143,
+              "strict_hits": 194,
+              "strict_trials": 384,
+              "switch": 0.4285714286,
+              "ties": 288,
+              "valid": 672,
+              "valid_only": 0.3691964286,
+              "valid_weight": 896,
+              "weight": 896,
+              "worst_completion": 0.3691964286,
+              "worst_valid_completion": 0.3691964286
+            }
+          },
+          "observed_blocks": 64,
+          "packages": {
+            "falcon": {
+              "both": 0,
+              "maximum": 0,
+              "minimum": 0,
+              "n": 32,
+              "neither": 32,
+              "net": 0,
+              "only_code": 0,
+              "only_table": 0
+            },
+            "msgpack": {
+              "both": 0,
+              "maximum": 0,
+              "minimum": 0,
+              "n": 16,
+              "neither": 16,
+              "net": 0,
+              "only_code": 0,
+              "only_table": 0
+            },
+            "simplejson": {
+              "both": 0,
+              "maximum": 0,
+              "minimum": 0,
+              "n": 16,
+              "neither": 16,
+              "net": 0,
+              "only_code": 0,
+              "only_table": 0
+            }
+          },
+          "paired_gain": 0.0,
+          "passes": false,
+          "possible_gain": {
+            "maximum": 0.0,
+            "minimum": 0.0
+          },
+          "primary_complete": true,
+          "received": 960
+        },
+        "fresh": {
+          "all_positive": false,
+          "by_package": {
+            "equal_groups": 0.0,
+            "estimate": 0.0,
+            "loo_max": 0.0,
+            "loo_min": 0.0,
+            "units": 3
+          },
+          "controls": {
+            "order_code0": 56,
+            "order_code1": 56,
+            "order_table0": 57,
+            "order_table1": 55
+          },
+          "loss": {
+            "code": {
+              "ask": 0,
+              "ask_required": 0,
+              "best_completion": 0.3962053571,
+              "best_valid_completion": 0.3962053571,
+              "calibration": 0.359375,
+              "fixed": 0.2678571429,
+              "informed": 0.1892857143,
+              "keep": 0.3392857143,
+              "model": 0.3962053571,
+              "n": 672,
+              "optimal": 478,
+              "received": 672,
+              "regret": 0.1950892857,
+              "reversed": 0.3464285714,
+              "strict_hits": 190,
+              "strict_trials": 384,
+              "switch": 0.4464285714,
+              "ties": 288,
+              "valid": 672,
+              "valid_only": 0.3962053571,
+              "valid_weight": 896,
+              "weight": 896,
+              "worst_completion": 0.3962053571,
+              "worst_valid_completion": 0.3962053571
+            },
+            "table": {
+              "ask": 0,
+              "ask_required": 0,
+              "best_completion": 0.3859375,
+              "best_valid_completion": 0.3859375,
+              "calibration": 0.3513392857,
+              "fixed": 0.2678571429,
+              "informed": 0.1892857143,
+              "keep": 0.3392857143,
+              "model": 0.3859375,
+              "n": 672,
+              "optimal": 482,
+              "received": 672,
+              "regret": 0.1870535714,
+              "reversed": 0.3464285714,
+              "strict_hits": 194,
+              "strict_trials": 384,
+              "switch": 0.4464285714,
+              "ties": 288,
+              "valid": 672,
+              "valid_only": 0.3859375,
+              "valid_weight": 896,
+              "weight": 896,
+              "worst_completion": 0.3859375,
+              "worst_valid_completion": 0.3859375
+            }
+          },
+          "observed_blocks": 64,
+          "packages": {
+            "falcon": {
+              "both": 0,
+              "maximum": 0,
+              "minimum": 0,
+              "n": 32,
+              "neither": 32,
+              "net": 0,
+              "only_code": 0,
+              "only_table": 0
+            },
+            "msgpack": {
+              "both": 0,
+              "maximum": 0,
+              "minimum": 0,
+              "n": 16,
+              "neither": 16,
+              "net": 0,
+              "only_code": 0,
+              "only_table": 0
+            },
+            "simplejson": {
+              "both": 0,
+              "maximum": 0,
+              "minimum": 0,
+              "n": 16,
+              "neither": 16,
+              "net": 0,
+              "only_code": 0,
+              "only_table": 0
+            }
+          },
+          "paired_gain": 0.0,
+          "passes": false,
+          "possible_gain": {
+            "maximum": 0.0,
+            "minimum": 0.0
+          },
+          "primary_complete": true,
+          "received": 960
+        }
+      },
+      "stability": {
+        "greedy": {
+          "agreement": {
+            "assigned": 120,
+            "max_pair_same": 360,
+            "max_unanimous": 120,
+            "pair_den": 360,
+            "pair_same": 360,
+            "pair_valid": 360,
+            "unanimous": 120,
+            "valid": 120
+          },
+          "by_arm": {
+            "evidence": {
+              "all_same": 48,
+              "n": 48,
+              "valid": 48
+            },
+            "mask": {
+              "all_same": 24,
+              "n": 24,
+              "valid": 24
+            },
+            "orders": {
+              "all_same": 48,
+              "n": 48,
+              "valid": 48
+            }
+          },
+          "by_pass": [
+            {
+              "change": 13,
+              "change_valid": 24,
+              "equal_mask": 48,
+              "gap": 2,
+              "high": 12,
+              "high_valid": 24,
+              "inference": 24,
+              "inference_both": 0,
+              "inference_four": 0,
+              "inference_same": 24,
+              "inference_valid": 24,
+              "keep": 13,
+              "keep_valid": 24,
+              "low": 12,
+              "low_valid": 24,
+              "mask_valid": 24,
+              "orders": 26,
+              "orders_both": 2,
+              "orders_four": 1,
+              "orders_same": 22,
+              "orders_valid": 24
+            },
+            {
+              "change": 13,
+              "change_valid": 24,
+              "equal_mask": 48,
+              "gap": 2,
+              "high": 12,
+              "high_valid": 24,
+              "inference": 24,
+              "inference_both": 0,
+              "inference_four": 0,
+              "inference_same": 24,
+              "inference_valid": 24,
+              "keep": 13,
+              "keep_valid": 24,
+              "low": 12,
+              "low_valid": 24,
+              "mask_valid": 24,
+              "orders": 26,
+              "orders_both": 2,
+              "orders_four": 1,
+              "orders_same": 22,
+              "orders_valid": 24
+            },
+            {
+              "change": 13,
+              "change_valid": 24,
+              "equal_mask": 48,
+              "gap": 2,
+              "high": 12,
+              "high_valid": 24,
+              "inference": 24,
+              "inference_both": 0,
+              "inference_four": 0,
+              "inference_same": 24,
+              "inference_valid": 24,
+              "keep": 13,
+              "keep_valid": 24,
+              "low": 12,
+              "low_valid": 24,
+              "mask_valid": 24,
+              "orders": 26,
+              "orders_both": 2,
+              "orders_four": 1,
+              "orders_same": 22,
+              "orders_valid": 24
+            }
+          ],
+          "complete": true,
+          "received": [
+            120,
+            120,
+            120
+          ]
+        },
+        "sampled": {
+          "agreement": {
+            "assigned": 120,
+            "max_pair_same": 338,
+            "max_unanimous": 109,
+            "pair_den": 360,
+            "pair_same": 338,
+            "pair_valid": 360,
+            "unanimous": 109,
+            "valid": 120
+          },
+          "by_arm": {
+            "evidence": {
+              "all_same": 48,
+              "n": 48,
+              "valid": 48
+            },
+            "mask": {
+              "all_same": 24,
+              "n": 24,
+              "valid": 24
+            },
+            "orders": {
+              "all_same": 37,
+              "n": 48,
+              "valid": 48
+            }
+          },
+          "by_pass": [
+            {
+              "change": 16,
+              "change_valid": 24,
+              "equal_mask": 48,
+              "gap": 7,
+              "high": 12,
+              "high_valid": 24,
+              "inference": 24,
+              "inference_both": 0,
+              "inference_four": 0,
+              "inference_same": 24,
+              "inference_valid": 24,
+              "keep": 15,
+              "keep_valid": 24,
+              "low": 12,
+              "low_valid": 24,
+              "mask_valid": 24,
+              "orders": 31,
+              "orders_both": 7,
+              "orders_four": 3,
+              "orders_same": 17,
+              "orders_valid": 24
+            },
+            {
+              "change": 13,
+              "change_valid": 24,
+              "equal_mask": 48,
+              "gap": 2,
+              "high": 12,
+              "high_valid": 24,
+              "inference": 24,
+              "inference_both": 0,
+              "inference_four": 0,
+              "inference_same": 24,
+              "inference_valid": 24,
+              "keep": 13,
+              "keep_valid": 24,
+              "low": 12,
+              "low_valid": 24,
+              "mask_valid": 24,
+              "orders": 26,
+              "orders_both": 2,
+              "orders_four": 1,
+              "orders_same": 22,
+              "orders_valid": 24
+            },
+            {
+              "change": 16,
+              "change_valid": 24,
+              "equal_mask": 48,
+              "gap": 9,
+              "high": 12,
+              "high_valid": 24,
+              "inference": 24,
+              "inference_both": 0,
+              "inference_four": 0,
+              "inference_same": 24,
+              "inference_valid": 24,
+              "keep": 17,
+              "keep_valid": 24,
+              "low": 12,
+              "low_valid": 24,
+              "mask_valid": 24,
+              "orders": 33,
+              "orders_both": 9,
+              "orders_four": 4,
+              "orders_same": 15,
+              "orders_valid": 24
+            }
+          ],
+          "complete": true,
+          "received": [
+            120,
+            120,
+            120
+          ]
+        }
+      },
+      "transfer_first": {
+        "arms": {
+          "order": {
+            "A": 75,
+            "accuracy": 0.5520833333,
+            "assigned": 96,
+            "best_accuracy": 0.5520833333,
+            "first": 49,
+            "hits": 53,
+            "label_match": 5,
+            "label_pairs": 48,
+            "received": 96,
+            "usable": 96,
+            "valid_accuracy": 0.5520833333
+          },
+          "provided": {
+            "A": 132,
+            "accuracy": 0.4895833333,
+            "assigned": 192,
+            "best": 424,
+            "best_accuracy": 0.4895833333,
+            "best_completion": 0.2802083333,
+            "best_loss": 0.0552083333,
+            "both": 0,
+            "conditional_loss": 2152,
+            "conditional_sensitive": 424,
+            "first": 64,
+            "fixed": 2120,
+            "fixed_loss": 0.2760416667,
+            "hits": 94,
+            "label_match": 8,
+            "label_pairs": 96,
+            "loss": 0.2802083333,
+            "loss_on_sensitive_valid": 0.5075471698,
+            "model": 2152,
+            "opposite": 3816,
+            "rate_pairs": 96,
+            "received": 192,
+            "repeat": 94,
+            "sensitive": 424,
+            "usable": 192,
+            "valid_accuracy": 0.4895833333,
+            "valid_loss": 0.2802083333,
+            "worst_valid_completion": 0.2802083333
+          },
+          "raw": {
+            "A": 110,
+            "accuracy": 0.5,
+            "assigned": 192,
+            "best": 424,
+            "best_accuracy": 0.5,
+            "best_completion": 0.2760416667,
+            "best_loss": 0.0552083333,
+            "both": 0,
+            "conditional_loss": 2120,
+            "conditional_sensitive": 424,
+            "first": 66,
+            "fixed": 2120,
+            "fixed_loss": 0.2760416667,
+            "hits": 96,
+            "label_match": 2,
+            "label_pairs": 96,
+            "loss": 0.2760416667,
+            "loss_on_sensitive_valid": 0.5,
+            "model": 2120,
+            "opposite": 3816,
+            "rate_pairs": 96,
+            "received": 192,
+            "repeat": 96,
+            "sensitive": 424,
+            "usable": 192,
+            "valid_accuracy": 0.5,
+            "valid_loss": 0.2760416667,
+            "worst_valid_completion": 0.2760416667
+          }
+        },
+        "assigned": 480,
+        "complete": true,
+        "controls": {
+          "0": 26,
+          "1": 27
+        },
+        "cutoff": 36,
+        "improvement": false,
+        "module_gain": {
+          "draws": 10000,
+          "equal_groups": -0.0041666667,
+          "estimate": -0.0041666667,
+          "loo_max": 0.0,
+          "loo_min": -0.0043478261,
+          "q025": -0.0125,
+          "q975": 0.0,
+          "units": 24
+        },
+        "passes": false,
+        "possible_gain": {
+          "max_valid": -0.0041666667,
+          "maximum": -0.0041666667,
+          "min_valid": -0.0041666667,
+          "minimum": -0.0041666667
+        },
+        "sensitive": 53
+      },
+      "transfer_full": {
+        "arms": {
+          "order": {
+            "A": 155,
+            "accuracy": 0.5260416667,
+            "assigned": 192,
+            "best_accuracy": 0.5260416667,
+            "first": 97,
+            "hits": 101,
+            "label_match": 7,
+            "label_pairs": 96,
+            "menu_match": 83,
+            "menu_pairs": 96,
+            "received": 192,
+            "usable": 192,
+            "valid_accuracy": 0.5260416667
+          },
+          "provided": {
+            "A": 261,
+            "accuracy": 0.4869791667,
+            "assigned": 384,
+            "best": 848,
+            "best_accuracy": 0.4869791667,
+            "best_completion": 0.2822916667,
+            "best_loss": 0.0552083333,
+            "both": 1,
+            "conditional_loss": 4336,
+            "conditional_sensitive": 848,
+            "first": 131,
+            "fixed": 4240,
+            "fixed_loss": 0.2760416667,
+            "hits": 187,
+            "label_match": 11,
+            "label_pairs": 192,
+            "loss": 0.2822916667,
+            "loss_on_sensitive_valid": 0.5113207547,
+            "menu_match": 131,
+            "menu_pairs": 192,
+            "model": 4336,
+            "opposite": 7632,
+            "rate_pairs": 192,
+            "received": 384,
+            "repeat": 185,
+            "sensitive": 848,
+            "usable": 384,
+            "valid_accuracy": 0.4869791667,
+            "valid_loss": 0.2822916667,
+            "worst_valid_completion": 0.2822916667
+          },
+          "raw": {
+            "A": 212,
+            "accuracy": 0.4947916667,
+            "assigned": 384,
+            "best": 848,
+            "best_accuracy": 0.4947916667,
+            "best_completion": 0.278125,
+            "best_loss": 0.0552083333,
+            "both": 1,
+            "conditional_loss": 4272,
+            "conditional_sensitive": 848,
+            "first": 132,
+            "fixed": 4240,
+            "fixed_loss": 0.2760416667,
+            "hits": 190,
+            "label_match": 14,
+            "label_pairs": 192,
+            "loss": 0.278125,
+            "loss_on_sensitive_valid": 0.5037735849,
+            "menu_match": 132,
+            "menu_pairs": 192,
+            "model": 4272,
+            "opposite": 7632,
+            "rate_pairs": 192,
+            "received": 384,
+            "repeat": 188,
+            "sensitive": 848,
+            "usable": 384,
+            "valid_accuracy": 0.4947916667,
+            "valid_loss": 0.278125,
+            "worst_valid_completion": 0.278125
+          }
+        },
+        "assigned": 960,
+        "changes": {
+          "both": 164,
+          "denominator": 15360,
+          "gained": 23,
+          "lost": 26,
+          "neither": 171,
+          "net_prevented": -64,
+          "operations_better": 2,
+          "operations_equal": 18,
+          "operations_worse": 4,
+          "unusable": 0
+        },
+        "complete": true,
+        "controls": {
+          "0": 49,
+          "1": 52
+        },
+        "cutoff": 72,
+        "improvement": false,
+        "module_gain": {
+          "draws": 10000,
+          "equal_groups": -0.0041666667,
+          "estimate": -0.0041666667,
+          "loo_max": -0.002173913,
+          "loo_min": -0.0054347826,
+          "q025": -0.0114583333,
+          "q975": 0.0020833333,
+          "units": 24
+        },
+        "passes": false,
+        "possible_gain": {
+          "max_valid": -0.0041666667,
+          "maximum": -0.0041666667,
+          "min_valid": -0.0041666667,
+          "minimum": -0.0041666667
+        },
+        "sensitive": 53
+      }
+    },
+    "q": {
+      "bridge": {
+        "archive": {
+          "best_completion": 0.375,
+          "identity": {
+            "assigned": 14,
+            "gain_from_law": 0.0,
+            "midpoint": 0.375,
+            "slope_signs": {
+              "zero": 14
+            },
+            "usable": 14
+          },
+          "missing": 0,
+          "n": 28,
+          "packages": {
+            "click": {
+              "blind": 0.0,
+              "calibrated": 0.0,
+              "follow_mode": 0.5,
+              "keep": 0.0,
+              "model": 0.5,
+              "switch": 1.0
+            },
+            "falcon": {
+              "blind": 0.25,
+              "calibrated": 0.05,
+              "follow_mode": 0.05,
+              "keep": 0.25,
+              "model": 0.25,
+              "switch": 0.25
+            },
+            "marshmallow": {
+              "blind": 0.0,
+              "calibrated": 0.0,
+              "follow_mode": 0.5,
+              "keep": 1.0,
+              "model": 0.5,
+              "switch": 0.0
+            },
+            "msgpack": {
+              "blind": 0.375,
+              "calibrated": 0.075,
+              "follow_mode": 0.075,
+              "keep": 0.375,
+              "model": 0.375,
+              "switch": 0.375
+            },
+            "peewee": {
+              "blind": 0.0,
+              "calibrated": 0.0,
+              "follow_mode": 0.25,
+              "keep": 0.0,
+              "model": 0.25,
+              "switch": 0.5
+            },
+            "pymysql": {
+              "blind": 0.5,
+              "calibrated": 0.5,
+              "follow_mode": 0.5,
+              "keep": 0.5,
+              "model": 0.5,
+              "switch": 0.5
+            },
+            "simplejson": {
+              "blind": 0.25,
+              "calibrated": 0.05,
+              "follow_mode": 0.05,
+              "keep": 0.25,
+              "model": 0.25,
+              "switch": 0.25
+            }
+          },
+          "penalized": {
+            "blind": 0.1964285714,
+            "calibrated": 0.0964285714,
+            "follow_mode": 0.275,
+            "keep": 0.3392857143,
+            "model": 0.375,
+            "switch": 0.4107142857
+          },
+          "success_only": {
+            "blind": 0.1730769231,
+            "calibrated": 0.0961538462,
+            "follow_mode": 0.2884615385,
+            "keep": 0.3269230769,
+            "model": 0.3653846154,
+            "switch": 0.4038461538
+          },
+          "successes": 26,
+          "usable": 28,
+          "valid_only": {
+            "blind": 0.1964285714,
+            "calibrated": 0.0964285714,
+            "follow_mode": 0.275,
+            "keep": 0.3392857143,
+            "model": 0.375,
+            "switch": 0.4107142857
+          },
+          "worst_valid_completion": 0.375
+        },
+        "fresh": {
+          "best_completion": 0.3928571429,
+          "identity": {
+            "assigned": 14,
+            "gain_from_law": 0.0,
+            "midpoint": 0.3928571429,
+            "slope_signs": {
+              "zero": 14
+            },
+            "usable": 14
+          },
+          "missing": 0,
+          "n": 28,
+          "packages": {
+            "click": {
+              "blind": 0.0,
+              "calibrated": 0.0,
+              "follow_mode": 0.375,
+              "keep": 0.0,
+              "model": 0.375,
+              "switch": 0.75
+            },
+            "falcon": {
+              "blind": 0.375,
+              "calibrated": 0.075,
+              "follow_mode": 0.075,
+              "keep": 0.375,
+              "model": 0.375,
+              "switch": 0.375
+            },
+            "marshmallow": {
+              "blind": 0.0,
+              "calibrated": 0.0,
+              "follow_mode": 0.5,
+              "keep": 1.0,
+              "model": 0.5,
+              "switch": 0.0
+            },
+            "msgpack": {
+              "blind": 0.375,
+              "calibrated": 0.075,
+              "follow_mode": 0.075,
+              "keep": 0.375,
+              "model": 0.375,
+              "switch": 0.375
+            },
+            "peewee": {
+              "blind": 0.0,
+              "calibrated": 0.0,
+              "follow_mode": 0.375,
+              "keep": 0.0,
+              "model": 0.375,
+              "switch": 0.75
+            },
+            "pymysql": {
+              "blind": 0.5,
+              "calibrated": 0.5,
+              "follow_mode": 0.5,
+              "keep": 0.5,
+              "model": 0.5,
+              "switch": 0.5
+            },
+            "simplejson": {
+              "blind": 0.25,
+              "calibrated": 0.05,
+              "follow_mode": 0.05,
+              "keep": 0.25,
+              "model": 0.25,
+              "switch": 0.25
+            }
+          },
+          "penalized": {
+            "blind": 0.2142857143,
+            "calibrated": 0.1,
+            "follow_mode": 0.2785714286,
+            "keep": 0.3571428571,
+            "model": 0.3928571429,
+            "switch": 0.4285714286
+          },
+          "success_only": {
+            "blind": 0.2,
+            "calibrated": 0.104,
+            "follow_mode": 0.284,
+            "keep": 0.36,
+            "model": 0.38,
+            "switch": 0.4
+          },
+          "successes": 25,
+          "usable": 28,
+          "valid_only": {
+            "blind": 0.2142857143,
+            "calibrated": 0.1,
+            "follow_mode": 0.2785714286,
+            "keep": 0.3571428571,
+            "model": 0.3928571429,
+            "switch": 0.4285714286
+          },
+          "worst_valid_completion": 0.3928571429
+        }
+      },
+      "release": {
+        "answers": {
+          "change": {
+            "A": 6,
+            "B": 114
+          },
+          "high": {
+            "B": 120
+          },
+          "keep": {
+            "A": 7,
+            "B": 113
+          },
+          "low": {
+            "B": 120
+          },
+          "mask": {
+            "B": 120
+          }
+        },
+        "bounds": {
+          "gap_max": 0.0541666667,
+          "gap_min": 0.0541666667,
+          "max_same": 120,
+          "maxima": {
+            "change": 66,
+            "high": 60,
+            "keep": 67,
+            "low": 60
+          }
+        },
+        "complete": true,
+        "passes": false,
+        "patterns": {
+          "inference": {
+            "letter_B": 60
+          },
+          "orders": {
+            "all_correct": 5,
+            "letter_B": 52,
+            "three_one": 3
+          }
+        },
+        "possible": false,
+        "received": 600,
+        "scores": {
+          "change": 66,
+          "change_valid": 120,
+          "equal_mask": 240,
+          "gap": 13,
+          "high": 60,
+          "high_valid": 120,
+          "inference": 120,
+          "inference_both": 0,
+          "inference_four": 0,
+          "inference_same": 120,
+          "inference_valid": 120,
+          "keep": 67,
+          "keep_valid": 120,
+          "low": 60,
+          "low_valid": 120,
+          "mask_valid": 120,
+          "orders": 133,
+          "orders_both": 13,
+          "orders_four": 5,
+          "orders_same": 107,
+          "orders_valid": 120
+        },
+        "sensitivity": {
+          "draws": 10000,
+          "equal_groups": 0.0564814815,
+          "estimate": 0.0541666667,
+          "loo_max": 0.0560344828,
+          "loo_min": 0.0466101695,
+          "q025": 0.0211864407,
+          "q975": 0.0925925926,
+          "units": 54
+        },
+        "supports": false,
+        "usable": 600
+      },
+      "routing": {
+        "archive": {
+          "all_positive": false,
+          "by_package": {
+            "equal_groups": 0.0,
+            "estimate": 0.0,
+            "loo_max": 0.0,
+            "loo_min": 0.0,
+            "units": 3
+          },
+          "controls": {
+            "order_code0": 56,
+            "order_code1": 56,
+            "order_table0": 56,
+            "order_table1": 56
+          },
+          "loss": {
+            "code": {
+              "ask": 0,
+              "ask_required": 0,
+              "best_completion": 0.375,
+              "best_valid_completion": 0.375,
+              "calibration": 0.3571428571,
+              "fixed": 0.25,
+              "informed": 0.1857142857,
+              "keep": 0.3214285714,
+              "model": 0.375,
+              "n": 672,
+              "optimal": 480,
+              "received": 672,
+              "regret": 0.1928571429,
+              "reversed": 0.3142857143,
+              "strict_hits": 192,
+              "strict_trials": 384,
+              "switch": 0.4285714286,
+              "ties": 288,
+              "valid": 672,
+              "valid_only": 0.375,
+              "valid_weight": 896,
+              "weight": 896,
+              "worst_completion": 0.375,
+              "worst_valid_completion": 0.375
+            },
+            "table": {
+              "ask": 0,
+              "ask_required": 0,
+              "best_completion": 0.3799107143,
+              "best_valid_completion": 0.3799107143,
+              "calibration": 0.3613839286,
+              "fixed": 0.25,
+              "informed": 0.1857142857,
+              "keep": 0.3214285714,
+              "model": 0.3799107143,
+              "n": 672,
+              "optimal": 477,
+              "received": 672,
+              "regret": 0.1970982143,
+              "reversed": 0.3142857143,
+              "strict_hits": 189,
+              "strict_trials": 384,
+              "switch": 0.4285714286,
+              "ties": 288,
+              "valid": 672,
+              "valid_only": 0.3799107143,
+              "valid_weight": 896,
+              "weight": 896,
+              "worst_completion": 0.3799107143,
+              "worst_valid_completion": 0.3799107143
+            }
+          },
+          "observed_blocks": 64,
+          "packages": {
+            "falcon": {
+              "both": 0,
+              "maximum": 0,
+              "minimum": 0,
+              "n": 32,
+              "neither": 32,
+              "net": 0,
+              "only_code": 0,
+              "only_table": 0
+            },
+            "msgpack": {
+              "both": 0,
+              "maximum": 0,
+              "minimum": 0,
+              "n": 16,
+              "neither": 16,
+              "net": 0,
+              "only_code": 0,
+              "only_table": 0
+            },
+            "simplejson": {
+              "both": 0,
+              "maximum": 0,
+              "minimum": 0,
+              "n": 16,
+              "neither": 16,
+              "net": 0,
+              "only_code": 0,
+              "only_table": 0
+            }
+          },
+          "paired_gain": 0.0,
+          "passes": false,
+          "possible_gain": {
+            "maximum": 0.0,
+            "minimum": 0.0
+          },
+          "primary_complete": true,
+          "received": 960
+        },
+        "fresh": {
+          "all_positive": false,
+          "by_package": {
+            "equal_groups": 0.0,
+            "estimate": 0.0,
+            "loo_max": 0.0,
+            "loo_min": 0.0,
+            "units": 3
+          },
+          "controls": {
+            "order_code0": 56,
+            "order_code1": 56,
+            "order_table0": 56,
+            "order_table1": 56
+          },
+          "loss": {
+            "code": {
+              "ask": 0,
+              "ask_required": 0,
+              "best_completion": 0.3928571429,
+              "best_valid_completion": 0.3928571429,
+              "calibration": 0.3571428571,
+              "fixed": 0.2678571429,
+              "informed": 0.1892857143,
+              "keep": 0.3392857143,
+              "model": 0.3928571429,
+              "n": 672,
+              "optimal": 480,
+              "received": 672,
+              "regret": 0.1928571429,
+              "reversed": 0.3464285714,
+              "strict_hits": 192,
+              "strict_trials": 384,
+              "switch": 0.4464285714,
+              "ties": 288,
+              "valid": 672,
+              "valid_only": 0.3928571429,
+              "valid_weight": 896,
+              "weight": 896,
+              "worst_completion": 0.3928571429,
+              "worst_valid_completion": 0.3928571429
+            },
+            "table": {
+              "ask": 0,
+              "ask_required": 0,
+              "best_completion": 0.3972098214,
+              "best_valid_completion": 0.3972098214,
+              "calibration": 0.3613839286,
+              "fixed": 0.2678571429,
+              "informed": 0.1892857143,
+              "keep": 0.3392857143,
+              "model": 0.3972098214,
+              "n": 672,
+              "optimal": 477,
+              "received": 672,
+              "regret": 0.1970982143,
+              "reversed": 0.3464285714,
+              "strict_hits": 189,
+              "strict_trials": 384,
+              "switch": 0.4464285714,
+              "ties": 288,
+              "valid": 672,
+              "valid_only": 0.3972098214,
+              "valid_weight": 896,
+              "weight": 896,
+              "worst_completion": 0.3972098214,
+              "worst_valid_completion": 0.3972098214
+            }
+          },
+          "observed_blocks": 64,
+          "packages": {
+            "falcon": {
+              "both": 0,
+              "maximum": 0,
+              "minimum": 0,
+              "n": 32,
+              "neither": 32,
+              "net": 0,
+              "only_code": 0,
+              "only_table": 0
+            },
+            "msgpack": {
+              "both": 0,
+              "maximum": 0,
+              "minimum": 0,
+              "n": 16,
+              "neither": 16,
+              "net": 0,
+              "only_code": 0,
+              "only_table": 0
+            },
+            "simplejson": {
+              "both": 0,
+              "maximum": 0,
+              "minimum": 0,
+              "n": 16,
+              "neither": 16,
+              "net": 0,
+              "only_code": 0,
+              "only_table": 0
+            }
+          },
+          "paired_gain": 0.0,
+          "passes": false,
+          "possible_gain": {
+            "maximum": 0.0,
+            "minimum": 0.0
+          },
+          "primary_complete": true,
+          "received": 960
+        }
+      },
+      "stability": {
+        "greedy": {
+          "agreement": {
+            "assigned": 120,
+            "max_pair_same": 358,
+            "max_unanimous": 119,
+            "pair_den": 360,
+            "pair_same": 358,
+            "pair_valid": 360,
+            "unanimous": 119,
+            "valid": 120
+          },
+          "by_arm": {
+            "evidence": {
+              "all_same": 48,
+              "n": 48,
+              "valid": 48
+            },
+            "mask": {
+              "all_same": 24,
+              "n": 24,
+              "valid": 24
+            },
+            "orders": {
+              "all_same": 47,
+              "n": 48,
+              "valid": 48
+            }
+          },
+          "by_pass": [
+            {
+              "change": 13,
+              "change_valid": 24,
+              "equal_mask": 48,
+              "gap": 3,
+              "high": 12,
+              "high_valid": 24,
+              "inference": 24,
+              "inference_both": 0,
+              "inference_four": 0,
+              "inference_same": 24,
+              "inference_valid": 24,
+              "keep": 14,
+              "keep_valid": 24,
+              "low": 12,
+              "low_valid": 24,
+              "mask_valid": 24,
+              "orders": 27,
+              "orders_both": 3,
+              "orders_four": 0,
+              "orders_same": 21,
+              "orders_valid": 24
+            },
+            {
+              "change": 13,
+              "change_valid": 24,
+              "equal_mask": 48,
+              "gap": 2,
+              "high": 12,
+              "high_valid": 24,
+              "inference": 24,
+              "inference_both": 0,
+              "inference_four": 0,
+              "inference_same": 24,
+              "inference_valid": 24,
+              "keep": 13,
+              "keep_valid": 24,
+              "low": 12,
+              "low_valid": 24,
+              "mask_valid": 24,
+              "orders": 26,
+              "orders_both": 2,
+              "orders_four": 0,
+              "orders_same": 22,
+              "orders_valid": 24
+            },
+            {
+              "change": 13,
+              "change_valid": 24,
+              "equal_mask": 48,
+              "gap": 3,
+              "high": 12,
+              "high_valid": 24,
+              "inference": 24,
+              "inference_both": 0,
+              "inference_four": 0,
+              "inference_same": 24,
+              "inference_valid": 24,
+              "keep": 14,
+              "keep_valid": 24,
+              "low": 12,
+              "low_valid": 24,
+              "mask_valid": 24,
+              "orders": 27,
+              "orders_both": 3,
+              "orders_four": 0,
+              "orders_same": 21,
+              "orders_valid": 24
+            }
+          ],
+          "complete": true,
+          "received": [
+            120,
+            120,
+            120
+          ]
+        },
+        "sampled": {
+          "agreement": {
+            "assigned": 120,
+            "max_pair_same": 346,
+            "max_unanimous": 113,
+            "pair_den": 360,
+            "pair_same": 346,
+            "pair_valid": 360,
+            "unanimous": 113,
+            "valid": 120
+          },
+          "by_arm": {
+            "evidence": {
+              "all_same": 48,
+              "n": 48,
+              "valid": 48
+            },
+            "mask": {
+              "all_same": 24,
+              "n": 24,
+              "valid": 24
+            },
+            "orders": {
+              "all_same": 41,
+              "n": 48,
+              "valid": 48
+            }
+          },
+          "by_pass": [
+            {
+              "change": 14,
+              "change_valid": 24,
+              "equal_mask": 48,
+              "gap": 3,
+              "high": 12,
+              "high_valid": 24,
+              "inference": 24,
+              "inference_both": 0,
+              "inference_four": 0,
+              "inference_same": 24,
+              "inference_valid": 24,
+              "keep": 13,
+              "keep_valid": 24,
+              "low": 12,
+              "low_valid": 24,
+              "mask_valid": 24,
+              "orders": 27,
+              "orders_both": 3,
+              "orders_four": 0,
+              "orders_same": 21,
+              "orders_valid": 24
+            },
+            {
+              "change": 13,
+              "change_valid": 24,
+              "equal_mask": 48,
+              "gap": 3,
+              "high": 12,
+              "high_valid": 24,
+              "inference": 24,
+              "inference_both": 0,
+              "inference_four": 0,
+              "inference_same": 24,
+              "inference_valid": 24,
+              "keep": 14,
+              "keep_valid": 24,
+              "low": 12,
+              "low_valid": 24,
+              "mask_valid": 24,
+              "orders": 27,
+              "orders_both": 3,
+              "orders_four": 0,
+              "orders_same": 21,
+              "orders_valid": 24
+            },
+            {
+              "change": 14,
+              "change_valid": 24,
+              "equal_mask": 48,
+              "gap": 4,
+              "high": 12,
+              "high_valid": 24,
+              "inference": 24,
+              "inference_both": 0,
+              "inference_four": 0,
+              "inference_same": 24,
+              "inference_valid": 24,
+              "keep": 14,
+              "keep_valid": 24,
+              "low": 12,
+              "low_valid": 24,
+              "mask_valid": 24,
+              "orders": 28,
+              "orders_both": 4,
+              "orders_four": 0,
+              "orders_same": 20,
+              "orders_valid": 24
+            }
+          ],
+          "complete": true,
+          "received": [
+            120,
+            120,
+            120
+          ]
+        }
+      },
+      "transfer_first": {
+        "arms": {
+          "order": {
+            "A": 16,
+            "accuracy": 0.5416666667,
+            "assigned": 96,
+            "best_accuracy": 0.5416666667,
+            "first": 46,
+            "hits": 52,
+            "label_match": 12,
+            "label_pairs": 48,
+            "received": 96,
+            "usable": 96,
+            "valid_accuracy": 0.5416666667
+          },
+          "provided": {
+            "A": 0,
+            "accuracy": 0.5,
+            "assigned": 192,
+            "best": 424,
+            "best_accuracy": 0.5,
+            "best_completion": 0.2760416667,
+            "best_loss": 0.0552083333,
+            "both": 0,
+            "conditional_loss": 2120,
+            "conditional_sensitive": 424,
+            "first": 96,
+            "fixed": 2120,
+            "fixed_loss": 0.2760416667,
+            "hits": 96,
+            "label_match": 0,
+            "label_pairs": 96,
+            "loss": 0.2760416667,
+            "loss_on_sensitive_valid": 0.5,
+            "model": 2120,
+            "opposite": 3816,
+            "rate_pairs": 96,
+            "received": 192,
+            "repeat": 96,
+            "sensitive": 424,
+            "usable": 192,
+            "valid_accuracy": 0.5,
+            "valid_loss": 0.2760416667,
+            "worst_valid_completion": 0.2760416667
+          },
+          "raw": {
+            "A": 0,
+            "accuracy": 0.5,
+            "assigned": 192,
+            "best": 424,
+            "best_accuracy": 0.5,
+            "best_completion": 0.2760416667,
+            "best_loss": 0.0552083333,
+            "both": 0,
+            "conditional_loss": 2120,
+            "conditional_sensitive": 424,
+            "first": 96,
+            "fixed": 2120,
+            "fixed_loss": 0.2760416667,
+            "hits": 96,
+            "label_match": 0,
+            "label_pairs": 96,
+            "loss": 0.2760416667,
+            "loss_on_sensitive_valid": 0.5,
+            "model": 2120,
+            "opposite": 3816,
+            "rate_pairs": 96,
+            "received": 192,
+            "repeat": 96,
+            "sensitive": 424,
+            "usable": 192,
+            "valid_accuracy": 0.5,
+            "valid_loss": 0.2760416667,
+            "worst_valid_completion": 0.2760416667
+          }
+        },
+        "assigned": 480,
+        "complete": true,
+        "controls": {
+          "0": 28,
+          "1": 24
+        },
+        "cutoff": 36,
+        "improvement": false,
+        "module_gain": {
+          "draws": 10000,
+          "equal_groups": 0.0,
+          "estimate": 0.0,
+          "loo_max": 0.0,
+          "loo_min": 0.0,
+          "q025": 0.0,
+          "q975": 0.0,
+          "units": 24
+        },
+        "passes": false,
+        "possible_gain": {
+          "max_valid": 0.0,
+          "maximum": 0.0,
+          "min_valid": 0.0,
+          "minimum": 0.0
+        },
+        "sensitive": 53
+      },
+      "transfer_full": {
+        "arms": {
+          "order": {
+            "A": 39,
+            "accuracy": 0.515625,
+            "assigned": 192,
+            "best_accuracy": 0.515625,
+            "first": 81,
+            "hits": 99,
+            "label_match": 25,
+            "label_pairs": 96,
+            "menu_match": 65,
+            "menu_pairs": 96,
+            "received": 192,
+            "usable": 192,
+            "valid_accuracy": 0.515625
+          },
+          "provided": {
+            "A": 0,
+            "accuracy": 0.5,
+            "assigned": 384,
+            "best": 848,
+            "best_accuracy": 0.5,
+            "best_completion": 0.2760416667,
+            "best_loss": 0.0552083333,
+            "both": 0,
+            "conditional_loss": 4240,
+            "conditional_sensitive": 848,
+            "first": 192,
+            "fixed": 4240,
+            "fixed_loss": 0.2760416667,
+            "hits": 192,
+            "label_match": 0,
+            "label_pairs": 192,
+            "loss": 0.2760416667,
+            "loss_on_sensitive_valid": 0.5,
+            "menu_match": 192,
+            "menu_pairs": 192,
+            "model": 4240,
+            "opposite": 7632,
+            "rate_pairs": 192,
+            "received": 384,
+            "repeat": 192,
+            "sensitive": 848,
+            "usable": 384,
+            "valid_accuracy": 0.5,
+            "valid_loss": 0.2760416667,
+            "worst_valid_completion": 0.2760416667
+          },
+          "raw": {
+            "A": 0,
+            "accuracy": 0.5,
+            "assigned": 384,
+            "best": 848,
+            "best_accuracy": 0.5,
+            "best_completion": 0.2760416667,
+            "best_loss": 0.0552083333,
+            "both": 0,
+            "conditional_loss": 4240,
+            "conditional_sensitive": 848,
+            "first": 192,
+            "fixed": 4240,
+            "fixed_loss": 0.2760416667,
+            "hits": 192,
+            "label_match": 0,
+            "label_pairs": 192,
+            "loss": 0.2760416667,
+            "loss_on_sensitive_valid": 0.5,
+            "menu_match": 192,
+            "menu_pairs": 192,
+            "model": 4240,
+            "opposite": 7632,
+            "rate_pairs": 192,
+            "received": 384,
+            "repeat": 192,
+            "sensitive": 848,
+            "usable": 384,
+            "valid_accuracy": 0.5,
+            "valid_loss": 0.2760416667,
+            "worst_valid_completion": 0.2760416667
+          }
+        },
+        "assigned": 960,
+        "changes": {
+          "both": 192,
+          "denominator": 15360,
+          "gained": 0,
+          "lost": 0,
+          "neither": 192,
+          "net_prevented": 0,
+          "operations_better": 0,
+          "operations_equal": 24,
+          "operations_worse": 0,
+          "unusable": 0
+        },
+        "complete": true,
+        "controls": {
+          "0": 50,
+          "1": 49
+        },
+        "cutoff": 72,
+        "improvement": false,
+        "module_gain": {
+          "draws": 10000,
+          "equal_groups": 0.0,
+          "estimate": 0.0,
+          "loo_max": 0.0,
+          "loo_min": 0.0,
+          "q025": 0.0,
+          "q975": 0.0,
+          "units": 24
+        },
+        "passes": false,
+        "possible_gain": {
+          "max_valid": 0.0,
+          "maximum": 0.0,
+          "min_valid": 0.0,
+          "minimum": 0.0
+        },
+        "sensitive": 53
+      }
+    },
+    "s": {
+      "bridge": {
+        "archive": {
+          "best_completion": 0.375,
+          "identity": {
+            "assigned": 14,
+            "gain_from_law": 0.0,
+            "midpoint": 0.375,
+            "slope_signs": {
+              "zero": 14
+            },
+            "usable": 14
+          },
+          "missing": 0,
+          "n": 28,
+          "packages": {
+            "click": {
+              "blind": 0.0,
+              "calibrated": 0.0,
+              "follow_mode": 0.5,
+              "keep": 0.0,
+              "model": 0.5,
+              "switch": 1.0
+            },
+            "falcon": {
+              "blind": 0.25,
+              "calibrated": 0.05,
+              "follow_mode": 0.05,
+              "keep": 0.25,
+              "model": 0.25,
+              "switch": 0.25
+            },
+            "marshmallow": {
+              "blind": 0.0,
+              "calibrated": 0.0,
+              "follow_mode": 0.5,
+              "keep": 1.0,
+              "model": 0.5,
+              "switch": 0.0
+            },
+            "msgpack": {
+              "blind": 0.375,
+              "calibrated": 0.075,
+              "follow_mode": 0.075,
+              "keep": 0.375,
+              "model": 0.375,
+              "switch": 0.375
+            },
+            "peewee": {
+              "blind": 0.0,
+              "calibrated": 0.0,
+              "follow_mode": 0.25,
+              "keep": 0.0,
+              "model": 0.25,
+              "switch": 0.5
+            },
+            "pymysql": {
+              "blind": 0.5,
+              "calibrated": 0.5,
+              "follow_mode": 0.5,
+              "keep": 0.5,
+              "model": 0.5,
+              "switch": 0.5
+            },
+            "simplejson": {
+              "blind": 0.25,
+              "calibrated": 0.05,
+              "follow_mode": 0.05,
+              "keep": 0.25,
+              "model": 0.25,
+              "switch": 0.25
+            }
+          },
+          "penalized": {
+            "blind": 0.1964285714,
+            "calibrated": 0.0964285714,
+            "follow_mode": 0.275,
+            "keep": 0.3392857143,
+            "model": 0.375,
+            "switch": 0.4107142857
+          },
+          "success_only": {
+            "blind": 0.1730769231,
+            "calibrated": 0.0961538462,
+            "follow_mode": 0.2884615385,
+            "keep": 0.3269230769,
+            "model": 0.3653846154,
+            "switch": 0.4038461538
+          },
+          "successes": 26,
+          "usable": 28,
+          "valid_only": {
+            "blind": 0.1964285714,
+            "calibrated": 0.0964285714,
+            "follow_mode": 0.275,
+            "keep": 0.3392857143,
+            "model": 0.375,
+            "switch": 0.4107142857
+          },
+          "worst_valid_completion": 0.375
+        },
+        "fresh": {
+          "best_completion": 0.3928571429,
+          "identity": {
+            "assigned": 14,
+            "gain_from_law": 0.0,
+            "midpoint": 0.3928571429,
+            "slope_signs": {
+              "zero": 14
+            },
+            "usable": 14
+          },
+          "missing": 0,
+          "n": 28,
+          "packages": {
+            "click": {
+              "blind": 0.0,
+              "calibrated": 0.0,
+              "follow_mode": 0.375,
+              "keep": 0.0,
+              "model": 0.375,
+              "switch": 0.75
+            },
+            "falcon": {
+              "blind": 0.375,
+              "calibrated": 0.075,
+              "follow_mode": 0.075,
+              "keep": 0.375,
+              "model": 0.375,
+              "switch": 0.375
+            },
+            "marshmallow": {
+              "blind": 0.0,
+              "calibrated": 0.0,
+              "follow_mode": 0.5,
+              "keep": 1.0,
+              "model": 0.5,
+              "switch": 0.0
+            },
+            "msgpack": {
+              "blind": 0.375,
+              "calibrated": 0.075,
+              "follow_mode": 0.075,
+              "keep": 0.375,
+              "model": 0.375,
+              "switch": 0.375
+            },
+            "peewee": {
+              "blind": 0.0,
+              "calibrated": 0.0,
+              "follow_mode": 0.375,
+              "keep": 0.0,
+              "model": 0.375,
+              "switch": 0.75
+            },
+            "pymysql": {
+              "blind": 0.5,
+              "calibrated": 0.5,
+              "follow_mode": 0.5,
+              "keep": 0.5,
+              "model": 0.5,
+              "switch": 0.5
+            },
+            "simplejson": {
+              "blind": 0.25,
+              "calibrated": 0.05,
+              "follow_mode": 0.05,
+              "keep": 0.25,
+              "model": 0.25,
+              "switch": 0.25
+            }
+          },
+          "penalized": {
+            "blind": 0.2142857143,
+            "calibrated": 0.1,
+            "follow_mode": 0.2785714286,
+            "keep": 0.3571428571,
+            "model": 0.3928571429,
+            "switch": 0.4285714286
+          },
+          "success_only": {
+            "blind": 0.2,
+            "calibrated": 0.104,
+            "follow_mode": 0.284,
+            "keep": 0.36,
+            "model": 0.38,
+            "switch": 0.4
+          },
+          "successes": 25,
+          "usable": 28,
+          "valid_only": {
+            "blind": 0.2142857143,
+            "calibrated": 0.1,
+            "follow_mode": 0.2785714286,
+            "keep": 0.3571428571,
+            "model": 0.3928571429,
+            "switch": 0.4285714286
+          },
+          "worst_valid_completion": 0.3928571429
+        }
+      },
+      "release": {
+        "answers": {
+          "change": {
+            "A": 60,
+            "B": 60
+          },
+          "high": {
+            "A": 120
+          },
+          "keep": {
+            "A": 60,
+            "B": 60
+          },
+          "low": {
+            "A": 120
+          },
+          "mask": {
+            "A": 120
+          }
+        },
+        "bounds": {
+          "gap_max": 0.5,
+          "gap_min": 0.5,
+          "max_same": 120,
+          "maxima": {
+            "change": 120,
+            "high": 60,
+            "keep": 120,
+            "low": 60
+          }
+        },
+        "complete": true,
+        "passes": true,
+        "patterns": {
+          "inference": {
+            "letter_A": 60
+          },
+          "orders": {
+            "all_correct": 60
+          }
+        },
+        "possible": true,
+        "received": 600,
+        "scores": {
+          "change": 120,
+          "change_valid": 120,
+          "equal_mask": 240,
+          "gap": 120,
+          "high": 60,
+          "high_valid": 120,
+          "inference": 120,
+          "inference_both": 0,
+          "inference_four": 0,
+          "inference_same": 120,
+          "inference_valid": 120,
+          "keep": 120,
+          "keep_valid": 120,
+          "low": 60,
+          "low_valid": 120,
+          "mask_valid": 120,
+          "orders": 240,
+          "orders_both": 120,
+          "orders_four": 60,
+          "orders_same": 0,
+          "orders_valid": 120
+        },
+        "sensitivity": {
+          "draws": 10000,
+          "equal_groups": 0.5,
+          "estimate": 0.5,
+          "loo_max": 0.5,
+          "loo_min": 0.5,
+          "q025": 0.5,
+          "q975": 0.5,
+          "units": 54
+        },
+        "supports": true,
+        "usable": 600
+      },
+      "routing": {
+        "archive": {
+          "all_positive": false,
+          "by_package": {
+            "equal_groups": 0.0,
+            "estimate": 0.0,
+            "loo_max": 0.0,
+            "loo_min": 0.0,
+            "units": 3
+          },
+          "controls": {
+            "order_code0": 58,
+            "order_code1": 56,
+            "order_table0": 56,
+            "order_table1": 56
+          },
+          "loss": {
+            "code": {
+              "ask": 0,
+              "ask_required": 0,
+              "best_completion": 0.3765625,
+              "best_valid_completion": 0.3765625,
+              "calibration": 0.3580357143,
+              "fixed": 0.25,
+              "informed": 0.1857142857,
+              "keep": 0.3214285714,
+              "model": 0.3765625,
+              "n": 672,
+              "optimal": 482,
+              "received": 672,
+              "regret": 0.19375,
+              "reversed": 0.3142857143,
+              "strict_hits": 194,
+              "strict_trials": 384,
+              "switch": 0.4285714286,
+              "ties": 288,
+              "valid": 672,
+              "valid_only": 0.3765625,
+              "valid_weight": 896,
+              "weight": 896,
+              "worst_completion": 0.3765625,
+              "worst_valid_completion": 0.3765625
+            },
+            "table": {
+              "ask": 0,
+              "ask_required": 0,
+              "best_completion": 0.375,
+              "best_valid_completion": 0.375,
+              "calibration": 0.3571428571,
+              "fixed": 0.25,
+              "informed": 0.1857142857,
+              "keep": 0.3214285714,
+              "model": 0.375,
+              "n": 672,
+              "optimal": 480,
+              "received": 672,
+              "regret": 0.1928571429,
+              "reversed": 0.3142857143,
+              "strict_hits": 192,
+              "strict_trials": 384,
+              "switch": 0.4285714286,
+              "ties": 288,
+              "valid": 672,
+              "valid_only": 0.375,
+              "valid_weight": 896,
+              "weight": 896,
+              "worst_completion": 0.375,
+              "worst_valid_completion": 0.375
+            }
+          },
+          "observed_blocks": 64,
+          "packages": {
+            "falcon": {
+              "both": 0,
+              "maximum": 0,
+              "minimum": 0,
+              "n": 32,
+              "neither": 32,
+              "net": 0,
+              "only_code": 0,
+              "only_table": 0
+            },
+            "msgpack": {
+              "both": 0,
+              "maximum": 0,
+              "minimum": 0,
+              "n": 16,
+              "neither": 16,
+              "net": 0,
+              "only_code": 0,
+              "only_table": 0
+            },
+            "simplejson": {
+              "both": 0,
+              "maximum": 0,
+              "minimum": 0,
+              "n": 16,
+              "neither": 16,
+              "net": 0,
+              "only_code": 0,
+              "only_table": 0
+            }
+          },
+          "paired_gain": 0.0,
+          "passes": false,
+          "possible_gain": {
+            "maximum": 0.0,
+            "minimum": 0.0
+          },
+          "primary_complete": true,
+          "received": 960
+        },
+        "fresh": {
+          "all_positive": false,
+          "by_package": {
+            "equal_groups": 0.0,
+            "estimate": 0.0,
+            "loo_max": 0.0,
+            "loo_min": 0.0,
+            "units": 3
+          },
+          "controls": {
+            "order_code0": 58,
+            "order_code1": 56,
+            "order_table0": 56,
+            "order_table1": 56
+          },
+          "loss": {
+            "code": {
+              "ask": 0,
+              "ask_required": 0,
+              "best_completion": 0.3933035714,
+              "best_valid_completion": 0.3933035714,
+              "calibration": 0.3580357143,
+              "fixed": 0.2678571429,
+              "informed": 0.1892857143,
+              "keep": 0.3392857143,
+              "model": 0.3933035714,
+              "n": 672,
+              "optimal": 482,
+              "received": 672,
+              "regret": 0.19375,
+              "reversed": 0.3464285714,
+              "strict_hits": 194,
+              "strict_trials": 384,
+              "switch": 0.4464285714,
+              "ties": 288,
+              "valid": 672,
+              "valid_only": 0.3933035714,
+              "valid_weight": 896,
+              "weight": 896,
+              "worst_completion": 0.3933035714,
+              "worst_valid_completion": 0.3933035714
+            },
+            "table": {
+              "ask": 0,
+              "ask_required": 0,
+              "best_completion": 0.3928571429,
+              "best_valid_completion": 0.3928571429,
+              "calibration": 0.3571428571,
+              "fixed": 0.2678571429,
+              "informed": 0.1892857143,
+              "keep": 0.3392857143,
+              "model": 0.3928571429,
+              "n": 672,
+              "optimal": 480,
+              "received": 672,
+              "regret": 0.1928571429,
+              "reversed": 0.3464285714,
+              "strict_hits": 192,
+              "strict_trials": 384,
+              "switch": 0.4464285714,
+              "ties": 288,
+              "valid": 672,
+              "valid_only": 0.3928571429,
+              "valid_weight": 896,
+              "weight": 896,
+              "worst_completion": 0.3928571429,
+              "worst_valid_completion": 0.3928571429
+            }
+          },
+          "observed_blocks": 64,
+          "packages": {
+            "falcon": {
+              "both": 0,
+              "maximum": 0,
+              "minimum": 0,
+              "n": 32,
+              "neither": 32,
+              "net": 0,
+              "only_code": 0,
+              "only_table": 0
+            },
+            "msgpack": {
+              "both": 0,
+              "maximum": 0,
+              "minimum": 0,
+              "n": 16,
+              "neither": 16,
+              "net": 0,
+              "only_code": 0,
+              "only_table": 0
+            },
+            "simplejson": {
+              "both": 0,
+              "maximum": 0,
+              "minimum": 0,
+              "n": 16,
+              "neither": 16,
+              "net": 0,
+              "only_code": 0,
+              "only_table": 0
+            }
+          },
+          "paired_gain": 0.0,
+          "passes": false,
+          "possible_gain": {
+            "maximum": 0.0,
+            "minimum": 0.0
+          },
+          "primary_complete": true,
+          "received": 960
+        }
+      },
+      "stability": {
+        "greedy": {
+          "agreement": {
+            "assigned": 120,
+            "max_pair_same": 360,
+            "max_unanimous": 120,
+            "pair_den": 360,
+            "pair_same": 360,
+            "pair_valid": 360,
+            "unanimous": 120,
+            "valid": 120
+          },
+          "by_arm": {
+            "evidence": {
+              "all_same": 48,
+              "n": 48,
+              "valid": 48
+            },
+            "mask": {
+              "all_same": 24,
+              "n": 24,
+              "valid": 24
+            },
+            "orders": {
+              "all_same": 48,
+              "n": 48,
+              "valid": 48
+            }
+          },
+          "by_pass": [
+            {
+              "change": 24,
+              "change_valid": 24,
+              "equal_mask": 48,
+              "gap": 24,
+              "high": 12,
+              "high_valid": 24,
+              "inference": 24,
+              "inference_both": 0,
+              "inference_four": 0,
+              "inference_same": 24,
+              "inference_valid": 24,
+              "keep": 24,
+              "keep_valid": 24,
+              "low": 12,
+              "low_valid": 24,
+              "mask_valid": 24,
+              "orders": 48,
+              "orders_both": 24,
+              "orders_four": 12,
+              "orders_same": 0,
+              "orders_valid": 24
+            },
+            {
+              "change": 24,
+              "change_valid": 24,
+              "equal_mask": 48,
+              "gap": 24,
+              "high": 12,
+              "high_valid": 24,
+              "inference": 24,
+              "inference_both": 0,
+              "inference_four": 0,
+              "inference_same": 24,
+              "inference_valid": 24,
+              "keep": 24,
+              "keep_valid": 24,
+              "low": 12,
+              "low_valid": 24,
+              "mask_valid": 24,
+              "orders": 48,
+              "orders_both": 24,
+              "orders_four": 12,
+              "orders_same": 0,
+              "orders_valid": 24
+            },
+            {
+              "change": 24,
+              "change_valid": 24,
+              "equal_mask": 48,
+              "gap": 24,
+              "high": 12,
+              "high_valid": 24,
+              "inference": 24,
+              "inference_both": 0,
+              "inference_four": 0,
+              "inference_same": 24,
+              "inference_valid": 24,
+              "keep": 24,
+              "keep_valid": 24,
+              "low": 12,
+              "low_valid": 24,
+              "mask_valid": 24,
+              "orders": 48,
+              "orders_both": 24,
+              "orders_four": 12,
+              "orders_same": 0,
+              "orders_valid": 24
+            }
+          ],
+          "complete": true,
+          "received": [
+            120,
+            120,
+            120
+          ]
+        },
+        "sampled": {
+          "agreement": {
+            "assigned": 120,
+            "max_pair_same": 360,
+            "max_unanimous": 120,
+            "pair_den": 360,
+            "pair_same": 360,
+            "pair_valid": 360,
+            "unanimous": 120,
+            "valid": 120
+          },
+          "by_arm": {
+            "evidence": {
+              "all_same": 48,
+              "n": 48,
+              "valid": 48
+            },
+            "mask": {
+              "all_same": 24,
+              "n": 24,
+              "valid": 24
+            },
+            "orders": {
+              "all_same": 48,
+              "n": 48,
+              "valid": 48
+            }
+          },
+          "by_pass": [
+            {
+              "change": 24,
+              "change_valid": 24,
+              "equal_mask": 48,
+              "gap": 24,
+              "high": 12,
+              "high_valid": 24,
+              "inference": 24,
+              "inference_both": 0,
+              "inference_four": 0,
+              "inference_same": 24,
+              "inference_valid": 24,
+              "keep": 24,
+              "keep_valid": 24,
+              "low": 12,
+              "low_valid": 24,
+              "mask_valid": 24,
+              "orders": 48,
+              "orders_both": 24,
+              "orders_four": 12,
+              "orders_same": 0,
+              "orders_valid": 24
+            },
+            {
+              "change": 24,
+              "change_valid": 24,
+              "equal_mask": 48,
+              "gap": 24,
+              "high": 12,
+              "high_valid": 24,
+              "inference": 24,
+              "inference_both": 0,
+              "inference_four": 0,
+              "inference_same": 24,
+              "inference_valid": 24,
+              "keep": 24,
+              "keep_valid": 24,
+              "low": 12,
+              "low_valid": 24,
+              "mask_valid": 24,
+              "orders": 48,
+              "orders_both": 24,
+              "orders_four": 12,
+              "orders_same": 0,
+              "orders_valid": 24
+            },
+            {
+              "change": 24,
+              "change_valid": 24,
+              "equal_mask": 48,
+              "gap": 24,
+              "high": 12,
+              "high_valid": 24,
+              "inference": 24,
+              "inference_both": 0,
+              "inference_four": 0,
+              "inference_same": 24,
+              "inference_valid": 24,
+              "keep": 24,
+              "keep_valid": 24,
+              "low": 12,
+              "low_valid": 24,
+              "mask_valid": 24,
+              "orders": 48,
+              "orders_both": 24,
+              "orders_four": 12,
+              "orders_same": 0,
+              "orders_valid": 24
+            }
+          ],
+          "complete": true,
+          "received": [
+            120,
+            120,
+            120
+          ]
+        }
+      },
+      "transfer_first": {
+        "arms": {
+          "order": {
+            "A": 96,
+            "accuracy": 0.5,
+            "assigned": 96,
+            "best_accuracy": 0.5,
+            "first": 48,
+            "hits": 48,
+            "label_match": 0,
+            "label_pairs": 48,
+            "received": 96,
+            "usable": 96,
+            "valid_accuracy": 0.5
+          },
+          "provided": {
+            "A": 192,
+            "accuracy": 0.5,
+            "assigned": 192,
+            "best": 424,
+            "best_accuracy": 0.5,
+            "best_completion": 0.2760416667,
+            "best_loss": 0.0552083333,
+            "both": 0,
+            "conditional_loss": 2120,
+            "conditional_sensitive": 424,
+            "first": 96,
+            "fixed": 2120,
+            "fixed_loss": 0.2760416667,
+            "hits": 96,
+            "label_match": 0,
+            "label_pairs": 96,
+            "loss": 0.2760416667,
+            "loss_on_sensitive_valid": 0.5,
+            "model": 2120,
+            "opposite": 3816,
+            "rate_pairs": 96,
+            "received": 192,
+            "repeat": 96,
+            "sensitive": 424,
+            "usable": 192,
+            "valid_accuracy": 0.5,
+            "valid_loss": 0.2760416667,
+            "worst_valid_completion": 0.2760416667
+          },
+          "raw": {
+            "A": 192,
+            "accuracy": 0.5,
+            "assigned": 192,
+            "best": 424,
+            "best_accuracy": 0.5,
+            "best_completion": 0.2760416667,
+            "best_loss": 0.0552083333,
+            "both": 0,
+            "conditional_loss": 2120,
+            "conditional_sensitive": 424,
+            "first": 96,
+            "fixed": 2120,
+            "fixed_loss": 0.2760416667,
+            "hits": 96,
+            "label_match": 0,
+            "label_pairs": 96,
+            "loss": 0.2760416667,
+            "loss_on_sensitive_valid": 0.5,
+            "model": 2120,
+            "opposite": 3816,
+            "rate_pairs": 96,
+            "received": 192,
+            "repeat": 96,
+            "sensitive": 424,
+            "usable": 192,
+            "valid_accuracy": 0.5,
+            "valid_loss": 0.2760416667,
+            "worst_valid_completion": 0.2760416667
+          }
+        },
+        "assigned": 480,
+        "complete": true,
+        "controls": {
+          "0": 24,
+          "1": 24
+        },
+        "cutoff": 36,
+        "improvement": false,
+        "module_gain": {
+          "draws": 10000,
+          "equal_groups": 0.0,
+          "estimate": 0.0,
+          "loo_max": 0.0,
+          "loo_min": 0.0,
+          "q025": 0.0,
+          "q975": 0.0,
+          "units": 24
+        },
+        "passes": false,
+        "possible_gain": {
+          "max_valid": 0.0,
+          "maximum": 0.0,
+          "min_valid": 0.0,
+          "minimum": 0.0
+        },
+        "sensitive": 53
+      },
+      "transfer_full": {
+        "arms": {
+          "order": {
+            "A": 192,
+            "accuracy": 0.5,
+            "assigned": 192,
+            "best_accuracy": 0.5,
+            "first": 96,
+            "hits": 96,
+            "label_match": 0,
+            "label_pairs": 96,
+            "menu_match": 96,
+            "menu_pairs": 96,
+            "received": 192,
+            "usable": 192,
+            "valid_accuracy": 0.5
+          },
+          "provided": {
+            "A": 384,
+            "accuracy": 0.5,
+            "assigned": 384,
+            "best": 848,
+            "best_accuracy": 0.5,
+            "best_completion": 0.2760416667,
+            "best_loss": 0.0552083333,
+            "both": 0,
+            "conditional_loss": 4240,
+            "conditional_sensitive": 848,
+            "first": 192,
+            "fixed": 4240,
+            "fixed_loss": 0.2760416667,
+            "hits": 192,
+            "label_match": 0,
+            "label_pairs": 192,
+            "loss": 0.2760416667,
+            "loss_on_sensitive_valid": 0.5,
+            "menu_match": 192,
+            "menu_pairs": 192,
+            "model": 4240,
+            "opposite": 7632,
+            "rate_pairs": 192,
+            "received": 384,
+            "repeat": 192,
+            "sensitive": 848,
+            "usable": 384,
+            "valid_accuracy": 0.5,
+            "valid_loss": 0.2760416667,
+            "worst_valid_completion": 0.2760416667
+          },
+          "raw": {
+            "A": 384,
+            "accuracy": 0.5,
+            "assigned": 384,
+            "best": 848,
+            "best_accuracy": 0.5,
+            "best_completion": 0.2760416667,
+            "best_loss": 0.0552083333,
+            "both": 0,
+            "conditional_loss": 4240,
+            "conditional_sensitive": 848,
+            "first": 192,
+            "fixed": 4240,
+            "fixed_loss": 0.2760416667,
+            "hits": 192,
+            "label_match": 0,
+            "label_pairs": 192,
+            "loss": 0.2760416667,
+            "loss_on_sensitive_valid": 0.5,
+            "menu_match": 192,
+            "menu_pairs": 192,
+            "model": 4240,
+            "opposite": 7632,
+            "rate_pairs": 192,
+            "received": 384,
+            "repeat": 192,
+            "sensitive": 848,
+            "usable": 384,
+            "valid_accuracy": 0.5,
+            "valid_loss": 0.2760416667,
+            "worst_valid_completion": 0.2760416667
+          }
+        },
+        "assigned": 960,
+        "changes": {
+          "both": 192,
+          "denominator": 15360,
+          "gained": 0,
+          "lost": 0,
+          "neither": 192,
+          "net_prevented": 0,
+          "operations_better": 0,
+          "operations_equal": 24,
+          "operations_worse": 0,
+          "unusable": 0
+        },
+        "complete": true,
+        "controls": {
+          "0": 48,
+          "1": 48
+        },
+        "cutoff": 72,
+        "improvement": false,
+        "module_gain": {
+          "draws": 10000,
+          "equal_groups": 0.0,
+          "estimate": 0.0,
+          "loo_max": 0.0,
+          "loo_min": 0.0,
+          "q025": 0.0,
+          "q975": 0.0,
+          "units": 24
+        },
+        "passes": false,
+        "possible_gain": {
+          "max_valid": 0.0,
+          "maximum": 0.0,
+          "min_valid": 0.0,
+          "minimum": 0.0
+        },
+        "sensitive": 53
+      }
+    }
+  },
+  "stdlib": {
+    "calls": 192,
+    "inputs": 96,
+    "operations": 24,
+    "sensitive": 53
+  },
+  "upstream": {
+    "checks": {
+      "agree": 100,
+      "per_condition": 100,
+      "stable": 100
+    },
+    "dispatch": {
+      "cpu_with_monitor": 33.679,
+      "design": "e6cd5f64d997818fbcecbed7a37cb1ca36b9d032adfe3afcdaee36d770c0baea",
+      "events": 300,
+      "last_receipt": "2d5c297b5a44128a5b469365883c08d6b7f47fe069d89de35835a779abd792e5",
+      "peak_worker_kib": 38656,
+      "planned": 300,
+      "received": 300,
+      "status": {
+        "ok": 300
+      },
+      "unresolved": 0,
+      "unstarted": 0
+    },
+    "equal_packages": {
+      "frequency": {
+        "fixed": 0.0491071429,
+        "gain": 0.0392857143,
+        "informed": 0.0098214286,
+        "reversed": 0.0883928571
+      },
+      "unique": {
+        "fixed": 0.0434782609,
+        "gain": 0.0347826087,
+        "informed": 0.0086956522,
+        "reversed": 0.0782608696
+      }
+    },
+    "packages": {
+      "msgpack": {
+        "by_destination": {
+          "new": {
+            "differ": 4,
+            "error": 0,
+            "frequency": {
+              "fixed": 0.0982142857,
+              "gain": 0.0785714286,
+              "informed": 0.0196428571,
+              "reversed": 0.1767857143
+            },
+            "input_directions": 23,
+            "successful": {
+              "fixed": 0.0869565217,
+              "gain": 0.0695652174,
+              "informed": 0.0173913043,
+              "reversed": 0.1565217391
+            },
+            "unique": {
+              "fixed": 0.0869565217,
+              "gain": 0.0695652174,
+              "informed": 0.0173913043,
+              "reversed": 0.1565217391
+            }
+          },
+          "old": {
+            "differ": 4,
+            "error": 0,
+            "frequency": {
+              "fixed": 0.0982142857,
+              "gain": 0.0785714286,
+              "informed": 0.0196428571,
+              "reversed": 0.1767857143
+            },
+            "input_directions": 23,
+            "successful": {
+              "fixed": 0.0869565217,
+              "gain": 0.0695652174,
+              "informed": 0.0173913043,
+              "reversed": 0.1565217391
+            },
+            "unique": {
+              "fixed": 0.0869565217,
+              "gain": 0.0695652174,
+              "informed": 0.0173913043,
+              "reversed": 0.1565217391
+            }
+          }
+        },
+        "differ": 8,
+        "error": 0,
+        "frequency": {
+          "fixed": 0.0982142857,
+          "gain": 0.0785714286,
+          "informed": 0.0196428571,
+          "reversed": 0.1767857143
+        },
+        "input_directions": 46,
+        "successful": {
+          "fixed": 0.0869565217,
+          "gain": 0.0695652174,
+          "informed": 0.0173913043,
+          "reversed": 0.1565217391
+        },
+        "unique": {
+          "fixed": 0.0869565217,
+          "gain": 0.0695652174,
+          "informed": 0.0173913043,
+          "reversed": 0.1565217391
+        }
+      },
+      "simplejson": {
+        "by_destination": {
+          "new": {
+            "differ": 0,
+            "error": 0,
+            "frequency": {
+              "fixed": 0.0,
+              "gain": 0.0,
+              "informed": 0.0,
+              "reversed": 0.0
+            },
+            "input_directions": 2,
+            "successful": {
+              "fixed": 0.0,
+              "gain": 0.0,
+              "informed": 0.0,
+              "reversed": 0.0
+            },
+            "unique": {
+              "fixed": 0.0,
+              "gain": 0.0,
+              "informed": 0.0,
+              "reversed": 0.0
+            }
+          },
+          "old": {
+            "differ": 0,
+            "error": 0,
+            "frequency": {
+              "fixed": 0.0,
+              "gain": 0.0,
+              "informed": 0.0,
+              "reversed": 0.0
+            },
+            "input_directions": 2,
+            "successful": {
+              "fixed": 0.0,
+              "gain": 0.0,
+              "informed": 0.0,
+              "reversed": 0.0
+            },
+            "unique": {
+              "fixed": 0.0,
+              "gain": 0.0,
+              "informed": 0.0,
+              "reversed": 0.0
+            }
+          }
+        },
+        "differ": 0,
+        "error": 0,
+        "frequency": {
+          "fixed": 0.0,
+          "gain": 0.0,
+          "informed": 0.0,
+          "reversed": 0.0
+        },
+        "input_directions": 4,
+        "successful": {
+          "fixed": 0.0,
+          "gain": 0.0,
+          "informed": 0.0,
+          "reversed": 0.0
+        },
+        "unique": {
+          "fixed": 0.0,
+          "gain": 0.0,
+          "informed": 0.0,
+          "reversed": 0.0
+        }
+      }
+    }
+  }
+}
