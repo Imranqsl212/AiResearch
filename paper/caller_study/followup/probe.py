@@ -413,6 +413,12 @@ def run(study):
     root.mkdir(exist_ok=False)
     profiles, problems = {}, {}
     try:
+        # Some Kaggle images contain CPU JAX but omit its matching TPU runtime.
+        if importlib.util.find_spec("libtpu") is None:
+            from importlib.metadata import version
+            print("Checking TPU runtime for JAX",version("jax"),flush=True)
+            subprocess.run([sys.executable,"-m","pip","install","--quiet","--only-binary=:all:",
+                            "jax[tpu]=="+version("jax")],check=True,timeout=300)
         import jax
         import jax.numpy as jnp
         import numpy as np
