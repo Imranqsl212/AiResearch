@@ -23,6 +23,7 @@ TRACKED = ("__init__.py","PROTOCOL.md","OPERATIONS.md","lock.py","lock.json","de
            "audit/packet.py","audit/check.py","audit/README.ru.md","audit/check-calculation.zip",
            "upstream/__init__.py","upstream/PROTOCOL.md","upstream/arguments.json","upstream/driver.py",
            "upstream/plan.json","upstream/select.py","upstream/run.py","NOTICE.md",
+           "source_index.py","records/source_index.json",
            "records/responses.jsonl.gz","records/new_calls.jsonl.gz","records/stdlib.json")
 TABLES = ("coverage.csv","bridge.csv","attainable.csv","caller_consistency.csv","caller_directions.csv",
           "caller_individual.csv","caller_sensitivity.csv","decisions.csv.gz","deployment.csv",

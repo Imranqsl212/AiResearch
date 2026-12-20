@@ -37,3 +37,5 @@
 18. Jayasuriya D, Terragni V, Dietrich J, Blincoe K. Understanding the impact of APIs behavioral breaking changes on client applications. Proc ACM Softw Eng. 2024, 1, FSE, Article 56. [doi 10.1145/3643782](https://doi.org/10.1145/3643782).
 
 19. Pradel M. Testora: using natural language intent to detect behavioral regressions. In: Proceedings of the 48th International Conference on Software Engineering. ACM. 2026. pp. 3169-3181. [doi 10.1145/3744916.3764527](https://doi.org/10.1145/3744916.3764527).
+
+20. Leifer C. [Peewee 3.18.3, source distribution](https://pypi.org/project/peewee/3.18.3/#files). Python Package Index. 2025. See peewee.py, line 6977, and docs/peewee/api.rst, line 4799. Accessed 20 Dec 2026.

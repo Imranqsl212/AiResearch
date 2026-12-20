@@ -48,6 +48,8 @@ def main():
     if args.inputs:
         print("Design tests only. No new research outcomes validated.")
         return
+    from .source_index import validate
+    print(len(validate()),"source index entries matched to the messages and release catalogue.")
     results,summary = build()
     persist(OUTPUT,results,False)
     print("Recreated",len(results),"tables and summaries.")

@@ -9,6 +9,20 @@ from .upstream.run import verify as check_extra
 
 
 class Analysis(unittest.TestCase):
+    def test_default_positions_and_exact_type(self):
+        from .source_index import declarations,locate
+        self.assertEqual(len(declarations()),120)
+        data = dict(function="Sample.call",module="example.py",case="test",base="old")
+        body = b"class Sample:\n    def call(self, a, flag=False, *, other='a'):\n        pass\n"
+        found = locate(body,dict(data,parameter="flag",value="False"))
+        self.assertEqual(found,dict(default_line=2,declaration_line=2,literal_type="bool"))
+        found = locate(body,dict(data,parameter="other",value="'a'"))
+        self.assertEqual(found["literal_type"],"str")
+        with self.assertRaisesRegex(ValueError,"source and menu differ"):
+            locate(body,dict(data,parameter="flag",value="0"))
+        with self.assertRaisesRegex(ValueError,"ambiguous declaration"):
+            locate(body+body,dict(data,parameter="flag",value="False"))
+
     def test_all_letter_patterns_and_deck_variation(self):
         from collections import Counter, defaultdict
         from .paired_check import pattern

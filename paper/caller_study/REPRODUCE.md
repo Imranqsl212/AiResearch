@@ -27,6 +27,7 @@ All paths below are relative to paper/caller_study unless otherwise stated.
 | records/responses.jsonl.gz | What was attempted, when was it attempted, what did the runtime return and what finished normally? |
 | records/new_calls.jsonl.gz | Which package, file, hash, typed argument and result or exception were observed? |
 | records/stdlib.json | Which held input and output strings were used for each operation? |
+| records/source_index.json | Where does each literal occur in its source distribution, and which menu value does it match? |
 | upstream/arguments.json | Which upstream literal expressions, file hashes and source locations supplied the exploratory data? |
 | results/summary.json | What are the exact counts and rounded estimates for the manuscript? |
 | results/coverage.csv | How many assignments were valid, invalid, lost or not started for each stage and family? |
@@ -81,6 +82,14 @@ The earlier releases and their hashes are listed in paper/astra_tse/distribution
 ~~~sh
 python3.11 -B -S -m paper.caller_study.inventory sources
 ~~~
+
+The fourteen distributions above cover the measured package calls. The source index covers all 120 distributions in archives.csv. It records the module, class or function, argument, literal type and line number of each default. Ordinary verification matches the index with the hash inventory and every release message. Recreating source locations requires a separate cache of the 120 original tarballs named by their SHA-256 with the .tar.gz suffix. The following optional command reads only the archive members needed for the index and does not import any package.
+
+~~~sh
+python3.11 -B -S -m paper.caller_study.source_index replay --cache SOURCE_CACHE
+~~~
+
+The manually selected Peewee example under manual_example records a source for the documented value in the same distribution as the declaration. Open docs/peewee/api.rst at line 4799 and peewee.py at line 6977 inside the [3.18.3 source distribution](https://pypi.org/project/peewee/3.18.3/#files). To compare with the experiment, filter results/fresh_calls.csv to project peewee, probe 3 and setting omit. The variants new and new_patch use different defaults with identical inputs. A changed dependency count does not in itself establish what a real caller wants.
 
 ## Fresh inference and execution
 
