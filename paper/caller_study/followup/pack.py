@@ -1,5 +1,7 @@
 """Generate a private follow-up notebook locally. Never submit or start a job."""
 import argparse
+import base64
+import lzma
 from pathlib import Path
 import json
 import re
@@ -64,7 +66,14 @@ def runtime():
 
 def save(path,user,code,config,slug,accelerator="NvidiaTeslaT4"):
     check(re.fullmatch(r"[a-z0-9-]{3,44}",slug) and re.fullmatch(r"[a-z0-9_-]{2,48}",user),"names")
-    book=pack.notebook(config,code)
+    book=pack.notebook({},code)
+    raw=encode(config)
+    compressed=base64.b64encode(lzma.compress(raw,preset=3)).decode("ascii")
+    book["cells"][1]["source"]=["import base64, lzma, hashlib, json\n",
+        "raw=lzma.decompress(base64.b64decode(\n",
+        *["    '"+compressed[i:i+160]+"'\n" for i in range(0,len(compressed),160)],
+        "))\nif hashlib.sha256(raw).hexdigest()!='"+sha(raw)+"': raise ValueError('assignments')\n",
+        "study=json.loads(raw)\ndel raw\n"]
     book["cells"][0]["source"]=["# Choosing Python defaults\n\n",
         "A separate follow-up using open model files and unscored prompts about Python libraries. ",
         "Only the compressed assignment data and inference code are needed. ",
