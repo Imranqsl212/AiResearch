@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import contextlib
+from collections import deque
 import hashlib
 import http.client
 import json
@@ -30,6 +31,17 @@ WEIGHTS = {
 ROOT = Path(__file__).resolve().parents[2]
 PRIVATE = ROOT / ".research-state" / "caller-lab"
 OLLAMA = Path("/opt/homebrew/bin/ollama").resolve()
+
+# Retain the ordinary checks and reserve extra memory before a cold load.
+# Values are (free plus inactive pages in MiB, memory_pressure -Q percentage).
+COLD_FLOOR = {"s":(1850,48),"g":(2300,55),"q":(2550,60)}
+
+
+def room(samples,family,after):
+    mib,pct = COLD_FLOOR[family]
+    return len(samples)==3 and all(t>after and not flags and s["free_inactive_mib"]>=mib
+                                  and s["available_pct"]>=pct and s["pressure"]==1 and
+                                  s["out_mib_s"]==0 for t,flags,s in samples)
 
 
 def encode(obj):
@@ -86,6 +98,7 @@ class Guarded:
         self.problem = ""
         self.latest = None
         self.checked_at = -1
+        self.recent = deque(maxlen=3)
         self._watch = threading.Thread(target=self._poll, daemon=True)
         self.sampler = Mac()
 
@@ -111,6 +124,7 @@ class Guarded:
                     self.stop_service()
                 consecutive = 0 if flags or self.problem else consecutive+1
                 self.latest, self.checked_at = sample, current
+                self.recent.append((current,tuple(flags),sample))
                 append(self.health, {**sample, "short":self.short, "hold":flags, "abort":self.problem})
                 if self.halt.is_set():
                     return
@@ -149,6 +163,18 @@ class Guarded:
             raise RuntimeError(self.problem)
         self.wait_green()
 
+    def wait_for_load(self,family,after=-1):
+        announced = False
+        while True:
+            self.wait_green()
+            if room(tuple(self.recent),family,after):
+                return
+            if not announced:
+                print(stamp(),"checking cold-load reserve",family,COLD_FLOOR[family],flush=True)
+                announced = True
+            if self.halt.wait(.45):
+                raise RuntimeError(self.problem or "halted")
+
     def series_break(self):
         if self.short:
             self.rest(6)
@@ -171,6 +197,8 @@ class Local:
         self.threads = threads
         self.gpu = gpu
         self.process = None
+        self.checked_model_at = -1
+        self.last_reply_at = float("-inf")
 
     def __enter__(self):
         self.guard.wait_green()
@@ -229,22 +257,38 @@ class Local:
             return json.loads(raw)
 
     def fingerprint(self, family):
-        self.guard.wait_green()
+        self.guard.wait_for_load(family)
         profile = identify(self.home/"models",family)
         entry, = [m for m in self.api("tags")["models"] if m["digest"]==profile["manifest"]]
-        self.guard.wait_green()
+        self.guard.wait_for_load(family)
         full = self.api("show",{"model":entry["name"],"verbose":True})
         tokenizer = {k:v for k,v in full["model_info"].items() if k.startswith("tokenizer.")}
         check(tokenizer.get("tokenizer.ggml.tokens"), "missing tokenizer")
-        return dict(profile, reported=entry["name"], tokenizer=sha(encode(tokenizer)),
+        result = dict(profile, reported=entry["name"], tokenizer=sha(encode(tokenizer)),
                     template=sha(full["template"].encode()), engine=file_hash(OLLAMA), version=self.version,
                     quant=full["details"]["quantization_level"])
+        del full,tokenizer
+        self.checked_model_at = time.monotonic()
+        self.last_reply_at = float("-inf")
+        return result
 
     def payload(self, name, content, labels, seed=20261220, temperature=0):
         return payload(name,content,labels,seed,temperature,16)
 
-    def observe(self, body, profile):
+    def ready(self,profile):
         self.guard.wait_green()
+        family, = [f for f,d in MANIFESTS.items() if d==profile["manifest"]]
+        if time.monotonic()-self.last_reply_at<6:
+            live = self.api("ps")["models"]
+            if (len(live)==1 and live[0]["digest"]==profile["manifest"] and
+                    live[0]["size_vram"]==0 and time.monotonic()-self.last_reply_at<6):
+                self.guard.wait_green()
+                if time.monotonic()-self.last_reply_at<6:
+                    return
+        self.guard.wait_for_load(family,self.checked_model_at)
+
+    def observe(self, body, profile):
+        self.ready(profile)
         t0 = time.monotonic()
         result = self.api("chat",body)
         check(result["done"] and result["model"]==profile["reported"],"completion identity")
@@ -254,6 +298,7 @@ class Local:
             check(live["size_vram"]==0, "unexpected GPU use")
         check(0<result["prompt_eval_count"]<2048-body["options"]["num_predict"],"context")
         check(not result["message"].get("thinking"), "unexpected reasoning")
+        self.last_reply_at = time.monotonic()
         return dict(model=result["model"],reply=result["message"]["content"],
                     finish=result.get("done_reason",""),prompt_n=result["prompt_eval_count"],
                     generated_n=result["eval_count"],prompt_ns=result.get("prompt_eval_duration",0),
@@ -261,6 +306,11 @@ class Local:
                     vram_mib=round(live["size_vram"]/2**20))
 
     def evict(self, profile):
+        live = self.api("ps")["models"]
+        self.last_reply_at = float("-inf")
+        if not live:
+            return
+        check(len(live)==1 and live[0]["digest"]==profile["manifest"],"eviction identity")
         self.api("generate",{"model":profile["reported"],"keep_alive":0,"stream":False})
         for _ in range(20):
             if not self.api("ps")["models"]:

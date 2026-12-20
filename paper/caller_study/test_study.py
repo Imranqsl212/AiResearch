@@ -99,6 +99,21 @@ class Design(unittest.TestCase):
 
 
 class Provenance(unittest.TestCase):
+    def test_extra_reserve(self):
+        from .transport import COLD_FLOOR,room
+        for f,(mib,pct) in COLD_FLOOR.items():
+            s = dict(free_inactive_mib=mib,available_pct=pct,pressure=1,out_mib_s=0)
+            samples = [(t,(),s) for t in range(3)]
+            self.assertTrue(room(samples,f,-1))
+            self.assertFalse(room(samples,f,0))
+            self.assertFalse(room(samples[:2],f,-1))
+            self.assertFalse(room([*samples[:2],(2,("cpu",),s)],f,-1))
+            for k,v in (("free_inactive_mib",mib-1),("available_pct",pct-1),("pressure",2),
+                        ("out_mib_s",0.01)):
+                self.assertFalse(room([*samples[:2],(2,(),{**s,k:v})],f,-1))
+        self.assertTrue(room(samples,"s",-1))
+        self.assertFalse(room([(t,(),dict(s,free_inactive_mib=2010)) for t in range(3)],"g",-1))
+
     def test_fake_rows_detect_drift(self):
         job,other = islice(D.schedule(),2)
         f = job.family

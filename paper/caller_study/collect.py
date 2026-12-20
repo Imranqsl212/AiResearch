@@ -56,6 +56,7 @@ def dispatch(runtime,guard,jobs,profile,count,link):
             series = 0
             batch_start = time.monotonic()
         guard.wait_green()
+        runtime.ready(profile)
         check(time.time()<DEADLINE,"deadline")
         request = body(job,profile)
         a = start_event(link,job,profile,stamp(),count+1)

@@ -28,6 +28,7 @@ def main():
             for i,text in enumerate(texts()):
                 safety.wait_green()
                 b = runtime.payload(profile["reported"], text, "AB", seed=1043+i,temperature=0 if i%2==0 else 0.6)
+                runtime.ready(profile)
                 start = stamp()
                 result = runtime.observe(b,profile)
                 row=dict(profile=profile,started=start,ended=stamp(),body=b,result=result)
