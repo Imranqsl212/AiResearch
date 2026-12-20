@@ -53,9 +53,12 @@ def callers(table,label,tables):
     grid = extra.selection_grid(impact.panels(table))
     entry, = [row for row in grid if row["panel"]=="selected" and row["rate"]==F(9,10)]
     check(all(entry[k]==base[k] for k in ("fixed","informed","gain")),"policy decomposition")
-    for file,rows in (("directions",directions),("individual",items),("consistency",checks),
-                      ("sensitivity",grid)):
+    for file,rows in (("directions",directions),("individual",items),("consistency",checks)):
         tables["caller_"+file].extend(dict(panel=label,**r) for r in rows)
+    for row in grid:
+        fields = dict(row)
+        selection = fields.pop("panel")
+        tables["caller_sensitivity"].append(dict(panel=label,calibration_panel=selection,**fields))
     return dict(trace=stats,policies=base)
 
 

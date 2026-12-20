@@ -20,6 +20,14 @@ class Analysis(unittest.TestCase):
         self.assertEqual(numbers[F(9,10),"selected"]["informed"],F(3,20))
         self.assertEqual(numbers[F(9,10),"both"]["informed"],F(13,70))
         self.assertTrue(all(not r["gain"] for r in numbers.values() if r["rate"]==F(1,2)))
+        from collections import defaultdict
+        from .analyze import callers
+        tables = defaultdict(list)
+        callers(baseline,"archive",tables)
+        grid = tables["caller_sensitivity"]
+        self.assertEqual({r["panel"] for r in grid},{"archive"})
+        self.assertEqual({r["calibration_panel"] for r in grid},{"first","second","both","selected"})
+        self.assertEqual(len(grid),28)
 
     def test_rate_formula_all_binary_mismatch_matrices(self):
         for bits in itertools.product((0,1),repeat=4):

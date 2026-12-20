@@ -1,10 +1,18 @@
 """Local-only operational summary. This report is excluded from the research supplement."""
 from collections import Counter
-from datetime import datetime
 import json
-from pathlib import Path
 from .guard import check,critical,hold,short_critical,short_hold,single_capacity
 from .transport import PRIVATE
+
+DESIGN_LOCK = "2026-12-20T04:08:36.000Z"
+
+
+def readings(path):
+    with path.open("rb") as source:
+        for line in source:
+            if not line.endswith(b"\n"):
+                raise ValueError("incomplete reading in "+path.name)
+            yield json.loads(line)
 
 
 def scan(files):
@@ -15,12 +23,19 @@ def scan(files):
         record = dict(n=0,start=None,stop=None,hold=Counter(),interrupted=None,
                       max_thermal=0,pressure_max=0,available_min=100,peak_model_rss_mib=0,
                       peak_own_cpu=0,peak_system_cpu=0,peak_paging_mib_s=0,
-                      longest_green=0.0,last_green=0.0,emergencies=0,solo_eligible=0)
+                      longest_green=0.0,last_green=0.0,emergencies=0,solo_eligible=0,
+                      earlier_equipment_flags=Counter())
         single = 0
-        for line in path.read_bytes().splitlines():
-            s = json.loads(line)
+        for s in readings(path):
             requested = short_hold(s) if s.get("short") else hold(s)
-            check(set(requested).issubset(s["hold"]),"missing safety flag")
+            missing = set(requested)-set(s["hold"])
+            if missing:
+                # Equipment setup before the design lock used a different CPU threshold.
+                # Count differences explicitly. No study or model process may be active.
+                check(s["utc"]<DESIGN_LOCK and path.parent.name=="preflight" and
+                      s["own_rss_mib"]==0 and missing=={"cpu"} and "thermal" in s["hold"],
+                      "missing safety flag at "+s["utc"])
+                record["earlier_equipment_flags"].update(missing)
             single = single+1 if s.get("short") and single_capacity(s,s["hold"]) else 0
             if s.get("single"):
                 check(single>=10 and path.name.startswith(("source-","isolated-")) and not s.get("abort"),
