@@ -114,10 +114,9 @@ jobs:
               balance = int((q.total_time_allowed - q.time_used).total_seconds())
               held = max(sum(v+100 for v in reserved), int(q.time_reserved.total_seconds()))
               room = balance - RESERVE - 100 - held
-              # When a session is active we hold its entire cap. Avoid cutting another
-              # cohort short for a small apparent gap. With no active sessions use
-              # the remaining safe window, even for the final partial cohort.
-              if len(reserved) >= MAX_SESSIONS or (reserved and room * 5 < maximum * 4):
+              # Hold the full cap of each active session. A second session may use
+              # the same bounded partial window as a single session.
+              if len(reserved) >= MAX_SESSIONS:
                   return "waiting", 0
               if room < 850:
                   return ("waiting" if held else "finished"), 0
