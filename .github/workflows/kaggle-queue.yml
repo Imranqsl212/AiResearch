@@ -2,7 +2,8 @@ name: Dispatch private Kaggle experiments
 on:
   workflow_dispatch:
   schedule:
-    - cron: '7,22,37,52 * 20-25 12 *'
+    # Recovery only. The wait timer normally starts the next check.
+    - cron: '37 * 20-25 12 *'
 
 # Do not run against pull requests, other branches or copies of this repository.
 permissions: {}
@@ -20,12 +21,13 @@ jobs:
     timeout-minutes: 6
     outputs:
       state: ${{ steps.tick.outputs.state }}
+      checked: ${{ steps.tick.outputs.checked }}
     steps:
       - name: Install the official Kaggle client
         run: |
           python3 -m venv "$RUNNER_TEMP/queue"
           "$RUNNER_TEMP/queue/bin/python" -m pip install --disable-pip-version-check --quiet kaggle==2.2.5 kagglesdk==0.1.40 six==1.17.0
-      - name: Check quota and submit at most one new batch
+      - name: Check quota and fill available GPU slots
         id: tick
         env:
           KAGGLE_API_TOKEN: ${{ secrets.KAGGLE_API_TOKEN }}
@@ -112,7 +114,10 @@ jobs:
               balance = int((q.total_time_allowed - q.time_used).total_seconds())
               held = max(sum(v+100 for v in reserved), int(q.time_reserved.total_seconds()))
               room = balance - RESERVE - 100 - held
-              if len(reserved) >= MAX_SESSIONS or (reserved and room < maximum):
+              # When a session is active we hold its entire cap. Avoid cutting another
+              # cohort short for a small apparent gap. With no active sessions use
+              # the remaining safe window, even for the final partial cohort.
+              if len(reserved) >= MAX_SESSIONS or (reserved and room * 5 < maximum * 4):
                   return "waiting", 0
               if room < 850:
                   return ("waiting" if held else "finished"), 0
@@ -160,27 +165,36 @@ jobs:
               require(len(reserved) <= MAX_SESSIONS)
               if not pending:
                   return "waiting" if reserved else "finished"
-              decision, cap = limit(api.quota_view(), reserved, pending[0]["cap"])
-              if not live:
-                  return "verified"
-              if not cap:
-                  return decision
-
-              job = pending[0]
-              target = ref(job["key"])
-              folder = root/"next"
-              make_notebook(folder, plan, job, cap-(300 if cap >= 3600 else 160))
-              require(target not in list_mine(api))
-              # Mark the write before it begins. Any ambiguous response requires a review.
-              mark("submitting")
-              response = api.kernels_push(str(folder), timeout=str(cap), acc="NvidiaTeslaT4")
-              require(response is not None and not response.error and response.version_number == 1)
-              for _ in range(5):
-                  if target in list_mine(api):
-                      return "submitted"
-                  import time
-                  time.sleep(6)
-              raise RuntimeError("Unconfirmed submission")
+              # Recheck the meter for each slot and immediately reserve our own
+              # submissions, even when Kaggle has not updated its quota view yet.
+              submitted = 0
+              for job in pending[:MAX_SESSIONS]:
+                  decision, cap = limit(api.quota_view(), reserved, job["cap"])
+                  if not live:
+                      return "verified"
+                  if not cap:
+                      return "submitted" if submitted else decision
+                  target = ref(job["key"])
+                  folder = root / ("next-" + str(submitted))
+                  make_notebook(folder, plan, job, cap-(300 if cap >= 3600 else 160))
+                  require(target not in list_mine(api))
+                  # An ambiguous write must not be retried automatically.
+                  mark("submitting")
+                  response = api.kernels_push(str(folder), timeout=str(cap), acc="NvidiaTeslaT4")
+                  require(response is not None and not response.error and response.version_number == 1)
+                  for _ in range(5):
+                      if target in list_mine(api):
+                          break
+                      import time
+                      time.sleep(6)
+                  else:
+                      raise RuntimeError("Unconfirmed submission")
+                  mark("submitted")
+                  submitted += 1
+                  reserved.append(cap)
+                  if len(reserved) >= MAX_SESSIONS:
+                      break
+              return "submitted"
 
 
           def main():
@@ -210,6 +224,36 @@ jobs:
           if __name__ == "__main__":
               main()
           PY
+          echo "checked=$(date +%s)" >> "$GITHUB_OUTPUT"
+
+  next-check:
+    needs: dispatch
+    if: >-
+      github.repository == 'Imranqsl212/AiResearch' &&
+      github.ref == 'refs/heads/main' &&
+      vars.KAGGLE_QUEUE_ACTIVE == 'yes' &&
+      (needs.dispatch.outputs.state == 'waiting' || needs.dispatch.outputs.state == 'submitted')
+    # GitHub waits off-runner. Do not create deployments or expose the Kaggle secret.
+    environment:
+      name: kaggle-queue-delay
+      deployment: false
+    runs-on: ubuntu-24.04
+    timeout-minutes: 2
+    permissions:
+      actions: write
+    steps:
+      - name: Request the next check after the server-side wait
+        env:
+          GH_TOKEN: ${{ github.token }}
+          CHECKED: ${{ needs.dispatch.outputs.checked }}
+        run: |
+          set -eu
+          # Fail closed if the environment timer is removed or bypassed.
+          [[ "$CHECKED" =~ ^[0-9]{10}$ ]]
+          now=$(date +%s)
+          (( now - CHECKED >= 160 )) || exit 1
+          (( now < $(date -ud '2026-12-26 00:00:00 UTC' +%s) )) || exit 0
+          gh api --method POST "repos/$GITHUB_REPOSITORY/actions/workflows/kaggle-queue.yml/dispatches" -f ref=main --silent
 
   stop:
     needs: dispatch
