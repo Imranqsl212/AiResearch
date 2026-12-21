@@ -104,7 +104,7 @@ jobs:
               raise RuntimeError("Unfinished listing")
 
 
-          def limit(quota, reserved, maximum):
+          def limit(quota, reserved, maximum, *, last_pair=False):
               reset = quota.quota_refresh_time
               if reset.tzinfo is None:
                   reset = reset.replace(tzinfo=timezone.utc)
@@ -121,6 +121,12 @@ jobs:
               if room < 850:
                   return ("waiting" if held else "finished"), 0
               cap = min(room, maximum)
+              # When both slots are free, share a tight budget between the last two
+              # batches. Give the shorter one up to 2,300 s based on previous runs.
+              # Hold a further 100 s for the second slot and require 850 s per batch.
+              if last_pair and not reserved and not held and 1800 <= room < maximum + 950:
+                  share = max(850, (room - 100) * 2 // 5)
+                  cap = min(cap, 2300, share)
               if (DEADLINE - datetime.now(timezone.utc)).total_seconds() <= cap + 1800:
                   return "finished", 0
               return "ready", cap
@@ -168,7 +174,8 @@ jobs:
               # submissions, even when Kaggle has not updated its quota view yet.
               submitted = 0
               for job in pending[:MAX_SESSIONS]:
-                  decision, cap = limit(api.quota_view(), reserved, job["cap"])
+                  decision, cap = limit(api.quota_view(), reserved, job["cap"],
+                                        last_pair=(len(pending) == 2 and submitted == 0))
                   if not live:
                       return "verified"
                   if not cap:
