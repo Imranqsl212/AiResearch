@@ -1,7 +1,7 @@
 """Exercise the quota boundary, non-overlap, and transitions without remote writes."""
 from pathlib import Path
 from tempfile import TemporaryDirectory
-from unittest.mock import patch
+from unittest.mock import Mock, patch
 from unittest import TestCase
 from types import SimpleNamespace
 from datetime import timedelta
@@ -42,6 +42,17 @@ class Budget(TestCase):
             if kind!="extended":
                 self.assertEqual(indices,set(range(9600 if kind=="prior" else 5760)))
 
+    def test_low_disk_stops_before_contacting_kaggle(self):
+        with TemporaryDirectory() as tmp:
+            path=Path(tmp)
+            api=Mock(spec=["kernels_status","kernels_push"])
+            reset=q.now()+timedelta(days=2)
+            with patch.object(q.shutil,"disk_usage",return_value=SimpleNamespace(free=7*2**30)), \
+                 self.assertRaisesRegex(ValueError,"low disk"):
+                q.process(api,path,"testuser",reset)
+            self.assertEqual(api.mock_calls,[])
+            self.assertFalse((path/"submissions").exists())
+
     def test_dry_run(self):
         # Simulate two completed jobs, then a last partial budget without a real push.
         with TemporaryDirectory() as tmp:
@@ -53,6 +64,7 @@ class Budget(TestCase):
                 kernels_push=lambda *a,**kw: SimpleNamespace(error=None))
             with patch.object(q,"retrieve",return_value=("SAVED",1,1)), \
                  patch.object(q,"quota",side_effect=[6300,3800]), \
+                 patch.object(q.shutil,"disk_usage",return_value=SimpleNamespace(free=7*2**30+1)), \
                  patch.object(q.time,"sleep"), patch.object(q,"report"), \
                  patch.dict(b.JOBS,{"prior-seven":b.JOBS["prior-seven"]},clear=True):
                 q.process(api,path,user,reset)
