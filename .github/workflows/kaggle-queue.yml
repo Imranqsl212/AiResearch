@@ -1,0 +1,278 @@
+name: Dispatch private Kaggle experiments
+on:
+  workflow_dispatch:
+  schedule:
+    # Recovery only. The wait timer normally starts the next check.
+    - cron: '37 * 20-25 12 *'
+
+# Do not run against pull requests, other branches or copies of this repository.
+permissions: {}
+concurrency:
+  group: kaggle-private-queue
+  cancel-in-progress: false
+
+jobs:
+  dispatch:
+    if: >-
+      github.repository == 'Imranqsl212/AiResearch' &&
+      github.ref == 'refs/heads/main' &&
+      (github.event_name == 'workflow_dispatch' || vars.KAGGLE_QUEUE_ACTIVE == 'yes')
+    runs-on: ubuntu-24.04
+    timeout-minutes: 6
+    outputs:
+      state: ${{ steps.tick.outputs.state }}
+      checked: ${{ steps.tick.outputs.checked }}
+    steps:
+      - name: Install the official Kaggle client
+        run: |
+          python3 -m venv "$RUNNER_TEMP/queue"
+          "$RUNNER_TEMP/queue/bin/python" -m pip install --disable-pip-version-check --quiet kaggle==2.2.5 kagglesdk==0.1.40 six==1.17.0
+      - name: Check quota and fill available GPU slots
+        id: tick
+        env:
+          KAGGLE_API_TOKEN: ${{ secrets.KAGGLE_API_TOKEN }}
+          LIVE: ${{ vars.KAGGLE_QUEUE_ACTIVE }}
+        run: |
+          "$RUNNER_TEMP/queue/bin/python" -I -B - <<'PY'
+          """One check of a bounded, pre-approved private Kaggle experiment plan."""
+          import base64
+          import hashlib
+          import json
+          import lzma
+          import os
+          import re
+          import tempfile
+          from datetime import datetime, timezone
+          from pathlib import Path
+
+          PLAN = "969548a4e91a50f995b0c66e517cff2f085a21e1ecab58dede3299cc4eefd178"
+          DEADLINE = datetime.fromisoformat("2026-12-26T00:00:00+00:00")
+          ACTIVE = {"RUNNING", "QUEUED", "NEW_SCRIPT", "CANCEL_REQUESTED"}
+          FINISHED = {"COMPLETE", "ERROR", "CANCEL_ACKNOWLEDGED"}
+          RESERVE = 3600
+          MAX_SESSIONS = 2
+
+
+          def require(ok):
+              if not ok:
+                  raise ValueError("Precondition failed")
+
+
+          def encode(value):
+              return json.dumps(value, sort_keys=True, ensure_ascii=False, allow_nan=False,
+                                separators=(",", ":")).encode()
+
+
+          def slug(key):
+              require(re.fullmatch("[a-z0-9-]{1,23}", key))
+              return "python-choices-" + key + "-b31d"
+
+
+          def make_notebook(root, plan, job, seconds):
+              # Only the time limit varies. Never execute downloaded notebook code on this runner.
+              data = dict(job["base"], inputs=plan["inputs"][job["inputs"]], seconds=seconds,
+                          assets=[plan["assets"][name] for name in job["models"]])
+              raw = encode(data)
+              compressed = base64.b64encode(lzma.compress(raw, preset=3)).decode("ascii")
+              digest = hashlib.sha256(raw).hexdigest()
+              book = plan["template"]
+              book["cells"][1]["source"] = [
+                  "import base64, lzma, hashlib, json\n", "raw=lzma.decompress(base64.b64decode(\n",
+                  *["    '"+compressed[i:i+160]+"'\n" for i in range(0,len(compressed),160)],
+                  "))\nif hashlib.sha256(raw).hexdigest()!='"+digest+"': raise ValueError('assignments')\n",
+                  "study=json.loads(raw)\ndel raw\n"]
+              name = slug(job["key"])
+              meta = dict(id=plan["owner"]+"/"+name, title=name.replace("-", " ").title(),
+                          kernel_type="notebook", language="python", code_file="run.ipynb",
+                          is_private=True, enable_gpu=True, enable_tpu=False, enable_internet=True,
+                          machine_shape="NvidiaTeslaT4", dataset_sources=[], competition_sources=[],
+                          kernel_sources=[], model_sources=[])
+              root.mkdir()
+              (root/"run.ipynb").write_bytes(encode(book)+b"\n")
+              (root/"kernel-metadata.json").write_bytes(encode(meta)+b"\n")
+
+
+          def list_mine(api):
+              refs = set()
+              token = None
+              for _ in range(50):
+                  page = api.kernels_list_with_response(mine=True, page_size=100, page_token=token)
+                  refs.update(k.ref.casefold() for k in page.kernels)
+                  token = page.next_page_token
+                  if not token:
+                      return refs
+              raise RuntimeError("Unfinished listing")
+
+
+          def limit(quota, reserved, maximum, *, last_pair=False):
+              reset = quota.quota_refresh_time
+              if reset.tzinfo is None:
+                  reset = reset.replace(tzinfo=timezone.utc)
+              q = quota.gpu_quota
+              require(reset == DEADLINE and q.total_time_allowed.total_seconds() == 108000
+                      and not q.is_pay_to_scale_enabled)
+              balance = int((q.total_time_allowed - q.time_used).total_seconds())
+              held = max(sum(v+100 for v in reserved), int(q.time_reserved.total_seconds()))
+              room = balance - RESERVE - 100 - held
+              # Hold the full cap of each active session. A second session may use
+              # the same bounded partial window as a single session.
+              if len(reserved) >= MAX_SESSIONS:
+                  return "waiting", 0
+              if room < 850:
+                  return ("waiting" if held else "finished"), 0
+              cap = min(room, maximum)
+              # When both slots are free, share a tight budget between the last two
+              # batches. Give the shorter one up to 2,300 s based on previous runs.
+              # Hold a further 100 s for the second slot and require 850 s per batch.
+              if last_pair and not reserved and not held and 1800 <= room < maximum + 950:
+                  share = max(850, (room - 100) * 2 // 5)
+                  cap = min(cap, 2300, share)
+              if (DEADLINE - datetime.now(timezone.utc)).total_seconds() <= cap + 1800:
+                  return "finished", 0
+              return "ready", cap
+
+
+          def tick(api, source, live, root, mark):
+              if datetime.now(timezone.utc) >= DEADLINE:
+                  return "finished"
+              api.authenticate()
+              owner = api.config_values[api.CONFIG_NAME_USER].casefold()
+              if source is None:
+                  source = owner + "/python-choice-inputs-b31d"
+              require(owner and source.startswith(owner+"/"))
+              api.dataset_download_file(source, "plan.xz", path=str(root), quiet=True, unzip=True)
+              blob = (root/"plan.xz").read_bytes()
+              require(hashlib.sha256(blob).hexdigest() == PLAN)
+              plan = json.loads(lzma.decompress(blob))
+              require(owner == plan["owner"] and datetime.fromisoformat(plan["stop"]) == DEADLINE)
+
+              def ref(key):
+                  return owner+"/"+slug(key)
+
+              # Existing notebooks, including failures, are never submitted again.
+              mine = list_mine(api)
+              caps = dict(plan["pending"])
+              require(all(ref(k) in mine for k in caps))
+              pending = []
+              for job in plan["notebooks"]:
+                  key = job["key"]
+                  if ref(key) in mine:
+                      require(not pending)
+                      caps[key] = job["cap"]
+                  else:
+                      pending.append(job)
+              reserved = []
+              for key, cap in caps.items():
+                  state = api.kernels_status(ref(key)).status.name
+                  require(state in ACTIVE or state in FINISHED)
+                  if state in ACTIVE:
+                      reserved.append(cap)
+              require(len(reserved) <= MAX_SESSIONS)
+              if not pending:
+                  return "waiting" if reserved else "finished"
+              # Recheck the meter for each slot and immediately reserve our own
+              # submissions, even when Kaggle has not updated its quota view yet.
+              submitted = 0
+              for job in pending[:MAX_SESSIONS]:
+                  decision, cap = limit(api.quota_view(), reserved, job["cap"],
+                                        last_pair=(len(pending) == 2 and submitted == 0))
+                  if not live:
+                      return "verified"
+                  if not cap:
+                      return "submitted" if submitted else decision
+                  target = ref(job["key"])
+                  folder = root / ("next-" + str(submitted))
+                  make_notebook(folder, plan, job, cap-(300 if cap >= 3600 else 160))
+                  require(target not in list_mine(api))
+                  # An ambiguous write must not be retried automatically.
+                  mark("submitting")
+                  response = api.kernels_push(str(folder), timeout=str(cap), acc="NvidiaTeslaT4")
+                  require(response is not None and not response.error and response.version_number == 1)
+                  for _ in range(5):
+                      if target in list_mine(api):
+                          break
+                      import time
+                      time.sleep(6)
+                  else:
+                      raise RuntimeError("Unconfirmed submission")
+                  mark("submitted")
+                  submitted += 1
+                  reserved.append(cap)
+                  if len(reserved) >= MAX_SESSIONS:
+                      break
+              return "submitted"
+
+
+          def main():
+              def mark(value):
+                  with open(os.environ["GITHUB_OUTPUT"], "a") as out:
+                      print("state="+value, file=out)
+              if datetime.now(timezone.utc) >= DEADLINE:
+                  mark("finished")
+                  return
+              if not os.environ.get("KAGGLE_API_TOKEN"):
+                  mark("unconfigured")
+                  print("Queue waiting for repository secret.")
+                  return
+              # No Kaggle output, owner, data, responses or exception bodies in public logs.
+              from contextlib import redirect_stdout, redirect_stderr
+              try:
+                  with open(os.devnull,"w") as sink, redirect_stdout(sink), redirect_stderr(sink):
+                      from kaggle import api
+                      with tempfile.TemporaryDirectory() as tmp:
+                          status = tick(api, None, os.environ["LIVE"]=="yes", Path(tmp), mark)
+              except BaseException as exc:
+                  raise SystemExit("Kaggle check failed (" + type(exc).__name__ + ").") from None
+              mark(status)
+              print("Queue status:", status)
+
+
+          if __name__ == "__main__":
+              main()
+          PY
+          echo "checked=$(date +%s)" >> "$GITHUB_OUTPUT"
+
+  next-check:
+    needs: dispatch
+    if: >-
+      github.repository == 'Imranqsl212/AiResearch' &&
+      github.ref == 'refs/heads/main' &&
+      vars.KAGGLE_QUEUE_ACTIVE == 'yes' &&
+      (needs.dispatch.outputs.state == 'waiting' || needs.dispatch.outputs.state == 'submitted')
+    # GitHub waits off-runner. Do not create deployments or expose the Kaggle secret.
+    environment:
+      name: kaggle-queue-delay
+      deployment: false
+    runs-on: ubuntu-24.04
+    timeout-minutes: 2
+    permissions:
+      actions: write
+    steps:
+      - name: Request the next check after the server-side wait
+        env:
+          GH_TOKEN: ${{ github.token }}
+          CHECKED: ${{ needs.dispatch.outputs.checked }}
+        run: |
+          set -eu
+          # Fail closed if the environment timer is removed or bypassed.
+          [[ "$CHECKED" =~ ^[0-9]{10}$ ]]
+          now=$(date +%s)
+          (( now - CHECKED >= 160 )) || exit 1
+          (( now < $(date -ud '2026-12-26 00:00:00 UTC' +%s) )) || exit 0
+          gh api --method POST "repos/$GITHUB_REPOSITORY/actions/workflows/kaggle-queue.yml/dispatches" -f ref=main --silent
+
+  stop:
+    needs: dispatch
+    if: >-
+      always() && github.repository == 'Imranqsl212/AiResearch' &&
+      github.ref == 'refs/heads/main' &&
+      (needs.dispatch.outputs.state == 'finished' || needs.dispatch.outputs.state == 'submitting')
+    runs-on: ubuntu-24.04
+    timeout-minutes: 2
+    permissions:
+      actions: write
+    steps:
+      - name: Retire the schedule on completion or an unconfirmed submission
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh api --method PUT "repos/$GITHUB_REPOSITORY/actions/workflows/kaggle-queue.yml/disable"
