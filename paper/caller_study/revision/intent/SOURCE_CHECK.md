@@ -1,0 +1,9 @@
+# Does exchanging probability rows still change the file without the client source?
+
+Exploratory analysis. We wrote this note on 22 December at 18:48 UTC, having seen the main results and supplementary records of Olmo 3 Instruct and Gemma 4. The remaining Rnj-1 supplementary records were still on Kaggle. Collection and the primary endpoint are unchanged. The registration specified removing the code. It did not specify this comparison of pairs.
+
+Our demonstration involves two swaps of equivalent information. Is the location of a changed answer tied to the presence of the code? Compare the original posterior choices with the corresponding choices in the table-only arm, at the same two orders of the probability lines. Match by model profile, library, observed output, sampling rate, file-to-label mapping and menu order. Do not pool changes in any of those other dimensions.
+
+Use pairs with four valid physical choices. Count both invariant, switching with code only, switching without code only, switching in both in the same direction, and switching in both in opposite directions. Record missing or malformed sets separately. Count how many switches reproduced in the same direction while both files passed the separate check and differed on at least one withheld input. Reconcile the original counts with the primary paired-output records and the number of file changes at fixed row order with the separate supplementary comparison. Give unweighted pair totals by model and across the three profiles, with no additional hypothesis tests. A pair is a repeated-measures description, not a new project.
+
+The comparison removes the source and keeps other information, including the setting values and calibration table. It cannot demonstrate internal reasoning about code. It also changes message length, and it was recorded later. Lack of a switch can include cases where removing the code changed both answers equally.

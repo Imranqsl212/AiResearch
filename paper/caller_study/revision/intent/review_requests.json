@@ -1,0 +1,122 @@
+{
+  "P01": [
+    "Sort version labels in ascending natural order.",
+    "Show the highest version label first."
+  ],
+  "P02": [
+    "Report file sizes in multiples of 1,000.",
+    "Report file sizes in multiples of 1,024."
+  ],
+  "P03": [
+    "Escape line breaks in quoted TOML values.",
+    "Use multiline TOML strings for values containing line breaks."
+  ],
+  "P04": [
+    "Keep the insertion order of fields in the TOML document.",
+    "Sort TOML fields by name."
+  ],
+  "P05": [
+    "Leave eligible JSON5 keys unquoted.",
+    "Quote all JSON5 keys."
+  ],
+  "P06": [
+    "Retain top-level comments in the stylesheet.",
+    "Omit top-level comments from the stylesheet."
+  ],
+  "P07": [
+    "Leave out optional HTML tags where permitted.",
+    "Write optional HTML tags explicitly."
+  ],
+  "P08": [
+    "Render top-level Markdown headings with underlines.",
+    "Render headings with leading hash marks."
+  ],
+  "P09": [
+    "Use nontransitional Unicode domain remapping.",
+    "Use transitional Unicode domain remapping for legacy input."
+  ],
+  "P10": [
+    "Drop the fragment when grouping links to the same document.",
+    "Keep the fragment when storing links to specific sections."
+  ],
+  "P11": [
+    "Read each coordinate as latitude followed by longitude.",
+    "Read each coordinate as longitude followed by latitude."
+  ],
+  "P12": [
+    "Return distances in kilometres.",
+    "Return distances in miles."
+  ],
+  "P13": [
+    "Remove characters the target filename cannot contain.",
+    "Replace disallowed filename characters with underscores."
+  ],
+  "P14": [
+    "Use CSS Color Level 3 colour names.",
+    "Restrict named colours to the CSS 2.1 set."
+  ],
+  "P15": [
+    "Render the banner in the standard font.",
+    "Render the banner in the small font."
+  ],
+  "P16": [
+    "Expand variable references in values.",
+    "Keep variable references as literal text."
+  ],
+  "P17": [
+    "Match the identifier prefix without regard to case.",
+    "Require the exact uppercase identifier prefix."
+  ],
+  "P18": [
+    "Reject version strings missing a minor or patch number.",
+    "Allow omitted minor or patch numbers in short version strings."
+  ],
+  "P19": [
+    "Group new keys into one change where possible.",
+    "Emit separate entries for added keys."
+  ],
+  "P20": [
+    "Preserve input key order in Hjson.",
+    "Sort Hjson keys by name."
+  ],
+  "P21": [
+    "Join nested key names with periods.",
+    "Join nested key names with underscores."
+  ],
+  "P22": [
+    "Include a type attribute on XML values.",
+    "Omit type attributes in the XML output."
+  ],
+  "P23": [
+    "Write pinyin without tone marks or numbers.",
+    "Append tone numbers to the appropriate syllables."
+  ],
+  "P24": [
+    "Display mixed text in a left-to-right paragraph.",
+    "Display mixed text in a right-to-left paragraph."
+  ],
+  "P25": [
+    "List scores in their original order.",
+    "Sort the rows by score."
+  ],
+  "P26": [
+    "Print two digits after the decimal point.",
+    "Print four digits after the decimal point."
+  ],
+  "P27": [
+    "Interpret dates without a timezone as UTC.",
+    "Leave dates without a timezone unspecified."
+  ],
+  "P28": [
+    "Supply https when the input has no scheme.",
+    "Supply http for a legacy format when the scheme is missing."
+  ],
+  "P29": [
+    "Leave ordinary SQL identifiers unquoted by default.",
+    "Quote identifiers in the emitted SQL."
+  ],
+  "P30": [
+    "Treat N as a Roman numeral for zero.",
+    "Reject N as a Roman numeral."
+  ]
+}

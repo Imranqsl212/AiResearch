@@ -1,0 +1,82 @@
+{
+  "assignment": {
+    "attempts": 15384,
+    "base_messages": 4528,
+    "cutoff_utc": "2026-12-21T01:25:00+00:00",
+    "families": {
+      "g": "granite4:350m",
+      "q": "qwen2.5-coder:1.5b",
+      "s": "smollm2:360m-instruct-q4_K_M"
+    },
+    "max_bytes": 1449,
+    "repeat_cases": [
+      "R003",
+      "R004",
+      "R005",
+      "R010",
+      "R022",
+      "R024",
+      "R031",
+      "R032",
+      "R034",
+      "R040",
+      "R056",
+      "R057"
+    ],
+    "schedule_sha256": "6c47797c8ccc834befc901635ecad81ed1b364b57cf4085ca617722b354b8358",
+    "stages": {
+      "diagnostic": 1176,
+      "other": 832,
+      "release": 600,
+      "repeat1": 120,
+      "repeat2": 120,
+      "routing": 960,
+      "sample1": 120,
+      "sample2": 120,
+      "sample3": 120,
+      "transfer1": 480,
+      "transfer2": 480
+    }
+  },
+  "base_commit": "8b1358ec0385cbb4c14917580d6ef56a5a478e24",
+  "caller_python": "3.11.18",
+  "engine": "cf9b082d34870a20864046d34e9e0c88418eaf3d97e0fe7c0460ca04ceec4edd",
+  "manifests": {
+    "g": "5eee845b49c4b72ef9e385463a1e2ea9f6f937e08b019f3bbecec12bc1927221",
+    "q": "d7372fd828518a4d38b1eb196c673c31a85f2ed302b3d1e406c4c2d1b64a0668",
+    "s": "4ca41655e80ee494d564982eb1480e01af4ca817575c149b54f4c2aa0d225cc8"
+  },
+  "models": {
+    "g": "431e956cac90a7e4d36a9b37bb086c413491c598bb51f90ada8e0c75d0219645",
+    "q": "29d8c98fa6b098e200069bfb88b9508dc3e85586d20cba59f8dda9a808165104",
+    "s": "9ab1ce2cb2faca2f83ec775648ae5bb5493184469d1efd3efdd8191ff78b4d8e"
+  },
+  "new_package_calls": 336,
+  "new_standard_calls": 192,
+  "package_addresses": "b76e254e2ff243c4c65855148bd72eafd891721a5b7bf29780491959482c6977",
+  "protocol": "paired-caller-1",
+  "underlying": {
+    "../astra_next/binding/runs/pickrelease_t/plan.jsonl.gz": "1436458f523c416e9158d2a94b549764c43c359a5d2b4c1ea5cfaefdcb450609",
+    "../astra_tse/future/frame.json": "4273b2a11f8089a7a4b0c0f364cb2f52f3a0f00265125cb0c7eaa18dabaf06b7",
+    "../astra_tse/future/grade.py": "bbcbd558a135d9cde7849d7b329011a66b010994ca64ae3662ce397528341a48",
+    "../astra_tse/future/outcomes.json": "b8f7471f16de9d5f16486d1cd878f3242ba645811f13da4bb9635f2bf1ecdeb9",
+    "../astra_tse/future/reader.py": "b93abc2a653fd5bb67c50f76774ef2c624fb99ae7c3023de0278121d715f6b30",
+    "../astra_tse/future/schedule.py": "62c5481155e1b6afd9b8c4f568fcf89b69d54a2dc289dc1167f77526ff3b3ffa",
+    "../astra_tse/holdout/calibration.json": "a44e0c07a8ef2af65906931e1cace2dc49538217b1100eed7aa7c226e1dfd81b",
+    "../astra_tse/holdout/design.json": "edabf4733f56218db4cf68987f3ab6c07de0aa5acb6b2f9b28712aa00e7a9608",
+    "../astra_tse/holdout/plan.py": "5e28c71eedc8c0d97529bdeaece2a0a090e0a4c737afb2015edc5b44adfc2062",
+    "../astra_tse/replay/collect.py": "ccca6f3274f14f701ec06a0095ffca143ae381a06a1f008970a5146cbff6b9d5",
+    "../astra_tse/replay/worker.py": "1652d856f3a3f17dd5a5c25c777538431341627050e81f727f7a68acee169626",
+    "../astra_tse/results/holdout_calls.csv": "a5f816bcd6b9cbb9b9d96d340b3de39ddcfd56dcca531fa48f61829cbb0fdcc2",
+    "../astra_tse/results/installations.csv": "9ec74ea492ebec68e594fca58a3e93f0034dd3c15bd9c1fa696dad1854692358",
+    "PROTOCOL.md": "1482d5756e6422fda24da237862466071e9812e5738a209e3c4794d5f53c4a28",
+    "audit/README.ru.md": "719520620072d98472624ae46b4c19042f5499b4a7cbd921cdfb9e4bbb96f92f",
+    "audit/check-calculation.zip": "67bb6cfc62cfb2265a6a2bbaf5c08412d4c7be993e2bb55a960441d0384652d1",
+    "audit/check.py": "f2b0a1a2b1cf3351dd8ce94ee91626cd8699d7446f1d73edf05ec889dc6d8c41",
+    "audit/packet.py": "4fb00f52e4b0274b23253c38b9b42400da471d585eb5c9c7bbaaafc6398d2a87",
+    "design.py": "b13653adb3406340fe38ab65f18aa773422716717fa150bd42d001faf5f38ad5",
+    "endpoints.py": "fb4a7a5800a4582bfadc161c67ed4843a6e1a4c30852ac24e85ab241d40ea447",
+    "one_call.py": "afe37d742ab8b8dc7d1c815fe088b1f446fefebfa087f49adbbb58dfb41f4cc9",
+    "operations.py": "ec4fa37465c880fbd9239c38a516f0c8052ccd49fb52f73bee6e5e698a49bc1a"
+  }
+}
