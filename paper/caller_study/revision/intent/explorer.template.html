@@ -1,0 +1,412 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>Two files, one passing test · Interactive supplement</title>
+<style>
+:root{color-scheme:light;--bg:#f7f7f2;--paper:#fff;--ink:#152d33;--muted:#50656a;--line:#d4dedc;--teal:#00675a;--tint:#e0f3eb;--rust:#97391b;--warn:#fbe9de;--wash:#edf1f0;--dark:#102e34;--light:#ecfaf3;--mono:ui-monospace,"SFMono-Regular",Consolas,"Liberation Mono",monospace}
+@media(prefers-color-scheme:dark){:root{color-scheme:dark;--bg:#111a1d;--paper:#162226;--ink:#f2f5ef;--muted:#b7c8c6;--line:#34494e;--teal:#8ce2bf;--tint:#163d36;--rust:#ffc09b;--warn:#4c2b22;--wash:#203036;--dark:#091618;--light:#ecfaf3}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.52 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+main,header,footer{max-width:1196px;margin:auto;padding:0 clamp(16px,4vw,47px)}
+header,footer{display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap}
+header{padding-top:22px;padding-bottom:22px}
+a{color:var(--teal);text-underline-offset:4px}
+.brand,.tag{font:600 12px/1.4 var(--mono);text-transform:uppercase;letter-spacing:.08em;color:var(--teal)}
+header .brand{color:var(--ink)}
+header .brand::before{content:"";width:.8em;height:.8em;display:inline-block;background:var(--teal);margin-right:.8em}
+header a,footer{font-size:14px}
+h1,h2,h3,p{margin:0}
+h1{font:normal clamp(35px,4.7vw,62px)/1.09 Georgia,serif;letter-spacing:-.038em;margin:16px 0 12px}
+h2{font-size:clamp(19px,2.3vw,27px);font-weight:620;letter-spacing:-.028em;line-height:1.25}
+h3{font-size:16px;letter-spacing:-.012em;margin-bottom:12px}
+.lead{max-width:74ch;color:var(--muted);font-size:clamp(16px,1.5vw,18px)}
+button,select,summary{font:inherit;cursor:pointer}
+button,select{color:inherit;border:1px solid var(--line);border-radius:6px;background:var(--paper);padding:10px 12px;min-height:45px}
+button:hover,select:hover{border-color:var(--teal)}
+button:active{transform:translateY(1px)}
+button[aria-pressed=true]{background:var(--dark);color:var(--light);border-color:var(--dark);font-weight:600}
+@media(prefers-color-scheme:dark){button[aria-pressed=true]{border-color:var(--teal);color:var(--teal)}}
+button:focus-visible,select:focus-visible,summary:focus-visible,a:focus-visible{outline:3px solid var(--teal);outline-offset:3px}
+nav{display:flex;gap:7px;margin:24px 0 18px;flex-wrap:wrap;align-items:center}
+nav button{font-size:15px}
+.reset{margin-left:auto;border-color:transparent;background:none;color:var(--teal)}
+.layout{display:grid;grid-template-columns:minmax(210px,26%) minmax(0,1fr);align-items:start;gap:clamp(14px,2.4vw,32px)}
+aside{border-top:2px solid var(--ink);padding-top:15px;}
+select{color:var(--ink);font-size:15px;font-weight:460;display:block;width:100%;margin-top:5px;text-overflow:ellipsis}
+label{min-width:0;display:block;color:var(--muted);font-size:13px;font-weight:600}
+.inputs{display:grid;grid-template-columns:1fr;gap:13px}
+.box{min-width:0;background:var(--paper);border:1px solid var(--line);border-radius:10px}
+#counterpart:not([hidden]){display:flex;align-items:center;flex-wrap:wrap;gap:9px 16px;padding:12px 23px;background:var(--tint);border-top:1px solid var(--line);color:var(--ink)}
+#counterpart p{flex:1 1 180px;font-size:14px;line-height:1.55}
+#counterpart button{font-size:14px;font-weight:600;color:var(--teal);max-width:100%}
+.boxHead{padding:21px 24px;display:grid;gap:7px}
+.boxHead p,.note,.small{font-size:14px;color:var(--muted)}
+table{border-collapse:collapse;width:100%;table-layout:fixed;font-variant-numeric:tabular-nums}
+th,td{vertical-align:top;text-align:left;border-block-start:1px solid var(--line);overflow-wrap:anywhere;padding:12px 14px}
+th:first-child{width:25%;padding-left:24px}td:last-child,th:last-child{padding-right:24px}
+th{font-size:14px;font-weight:540;color:var(--muted)}
+thead th{color:var(--ink);font-weight:620;background:var(--wash)}
+td{font-size:15px}
+.val{font:500 14px/1.55 var(--mono);white-space:pre-wrap;overflow-wrap:anywhere}
+td.main{font-size:17px;font-weight:600}
+.ok,.bad,.idle{border-radius:4px;display:inline-block;padding:2px 7px;line-height:1.5;font-size:14px;font-weight:600}
+.ok{background:var(--tint);color:var(--teal)}.bad{background:var(--warn);color:var(--rust)}.idle{background:var(--wash);color:var(--muted)}
+tr.noteRow td{background:var(--wash)}
+.readout{background:var(--dark);color:var(--light);padding:18px 24px;line-height:1.45}
+.readout p{font-size:15px;max-width:80ch}
+details{border-top:1px solid var(--line);padding:0 24px}
+summary{font-size:14px;color:var(--teal);font-weight:600;line-height:1.45;padding:14px 0}
+details p{margin:0 0 14px}
+#matched table{margin:0 0 14px}
+#matched label{margin:0 0 16px}
+#matched button{font-size:14px;color:var(--teal);margin:0 0 16px}
+#matched .two pre{font-size:12px;max-height:24em;overflow:auto}
+#matched .two h3{font-size:14px}
+#matched .small{font-size:13px}
+#matched summary{scroll-margin:12px}
+@media(max-width:635px){#matched td::before{content:attr(data-order);display:block;color:var(--muted);font-size:13px}#matched thead{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}}
+pre{background:var(--wash);font:13px/1.58 var(--mono);white-space:pre-wrap;overflow-wrap:anywhere;padding:15px;border-radius:5px;margin:0 0 16px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:15px}
+.two>*{min-width:0}
+.source{font:12px/1.5 var(--mono);overflow-wrap:anywhere;color:var(--muted)}
+.note{margin:18px 0 0}
+footer{padding-top:25px;padding-bottom:28px;color:var(--muted)}
+.indicators{display:flex;gap:5px;align-items:center;flex-wrap:wrap;margin:7px 0}
+.indicators i{background:var(--line);height:10px;width:min(22px,9%);border-radius:2px}
+.indicators .mismatch{background:var(--rust)}
+@media(max-width:834px){.layout{display:block}.inputs{grid-template-columns:repeat(3,minmax(0,1fr))}aside{margin-bottom:20px}.two{display:block}header{padding-top:17px;padding-bottom:14px}}
+@media(max-width:635px){.inputs{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.inputs label:first-child:nth-last-child(odd){grid-column:span 2}select{font-size:16px;padding:8px}header{gap:8px}nav button{font-size:14px;padding:9px}.reset{margin:0}.boxHead,.readout{padding:16px}details{padding:0 16px}table,tbody,thead{display:block}tr{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);padding:10px 14px;gap:4px 11px;border-top:1px solid var(--line)}thead tr{background:var(--wash)}th,td,th:first-child,th:last-child,td:last-child{border:0;padding:0;min-width:0;width:auto}th:first-child{grid-column:1/-1;font-size:13px}td.main{font-size:15px}.val{font-size:13px}h1{margin-top:9px}header .brand,.tag{font-size:11px}.lead{font-size:16px}}
+@media(max-width:385px){nav{display:grid;grid-template-columns:1fr}.inputs{grid-template-columns:1fr}.inputs label:first-child:nth-last-child(odd){grid-column:auto}.readout p,td{font-size:14px}}
+@media print{body{background:white;color:#111}nav,button{display:none}.layout{display:block}.inputs{grid-template-columns:repeat(3,1fr);margin-bottom:16px}details{display:none}.box{break-inside:avoid}select{appearance:none}.readout{background:white;color:#111;border-top:1px solid #ccc}}
+</style>
+</head>
+<body>
+<header><span class="brand">Python defaults · Evidence explorer</span><a href="https://doi.org/10.17605/OSF.IO/XQ6EU" rel="noreferrer">30-library protocol ↗</a></header>
+<main>
+<h1>What can a passing test miss?</h1>
+<p class="lead" id="lead"></p>
+<nav aria-label="Experiment">
+<button type="button" id="trial" aria-pressed="true">30 Python libraries</button>
+<button type="button" id="arch" aria-pressed="false">MessagePack replay</button>
+<button class="reset" type="button" id="reset">Reset example</button>
+</nav>
+<noscript>Enable JavaScript to replay these stored results. All data are in this file.</noscript>
+<div class="layout">
+<aside><h3 id="controlTitle"></h3><div class="inputs" id="controls"></div></aside>
+<div>
+<article class="box">
+<div class="boxHead"><span class="tag" id="tag"></span><h2 id="title"></h2><p id="context"></p></div>
+<div id="counterpart" hidden><p id="paired" aria-live="polite"></p><button id="exchange" type="button"></button></div>
+<table aria-label="Paired observations"><thead id="columns"></thead><tbody id="results"></tbody></table>
+<div class="readout"><p id="result" aria-live="polite"></p></div>
+<details id="matched" hidden>
+<summary id="compareTitle"></summary>
+<p id="subtle" class="small"></p>
+<table aria-label="Comparison on the same design cells"><thead id="compareHead"></thead><tbody id="comparisons"></tbody></table>
+<p id="compareNote" class="small"></p><button id="allModes" type="button" hidden>Open all five schedules on natsort</button>
+<div id="prompts"></div>
+</details>
+<details><summary id="rawTitle"></summary><div id="raw"></div></details>
+<details><summary>How to interpret this comparison</summary><div id="method" class="small"></div></details>
+</article>
+<p id="note" class="note"></p>
+</div>
+</div>
+</main>
+<footer><span>Stored measurements · No model runs in this viewer</span><span>22 December 2026</span></footer>
+<script id="data" type="application/json">@@DATA@@</script>
+<script>
+'use strict';
+const data=JSON.parse(document.getElementById('data').textContent);
+const thinkPrompts=Object.values(data.panel.extra).filter(x=>x.reason);
+const thinkChoices=thinkPrompts.filter(x=>['0','1'].includes(x.reason[2][0])).length;
+const $=id=>document.getElementById(id);
+const el=(tag,text,cls)=>{const x=document.createElement(tag);if(text!==undefined)x.textContent=text;if(cls)x.className=cls;return x};
+const values=[0,1],letters=['A','B'],bool=['False','True'],orders=['A then B','B then A'];
+const pc=n=>Number(n.toFixed(2))+'%';
+const badge=(text,cls)=>el('span',text,cls);
+const code=t=>el('div',t,'val');
+const pair=(items,f)=>items.map((a,i)=>f(a,i));
+const cell=(a,name='td')=>{const n=el(name);for(const t of (Array.isArray(a)?a:[a]))n.append(t);return n};
+function addRow(label,x,y,head=false){
+  const tr=el('tr'),h=el('th',label);h.scope=head?'col':'row';tr.append(h);
+  for(const v of [x,y]){let t=cell(v,head?'th':'td');if(head)t.scope='col';tr.append(t)}
+  $(head?'columns':'results').append(tr)
+}
+function input(key,label,options,value,changed=render){
+  const p=el('label',label),sel=el('select');sel.id=key;
+  for(const x of options){const [v,name]=Array.isArray(x)?x:[x,x];const opt=el('option',name);opt.value=v;sel.append(opt)}
+  sel.value=value;sel.addEventListener('change',changed);p.append(sel);$('controls').append(p)
+}
+function resetTable(){
+  $('counterpart').hidden=true;
+  $('matched').hidden=true;
+  for(const id of ['columns','results','raw','method','compareHead','comparisons','prompts'])$(id).replaceChildren();
+}
+function read(id){return $(id).value}
+function num(id){return Number(read(id))}
+function text(id,s){$(id).textContent=s}
+let active='arch';
+
+const probeNames=["b'\\x00\\xff'","'λ' × 16","{'bytes': b'xyz'}"];
+function archiveInputs(){
+  const labels=data.archive.labels;
+  let order=['c7','a7',...Object.keys(labels).filter(k=>!['c7','a7'].includes(k))];
+  input('model','Model profile',order.map(k=>[k,labels[k]]),'c7');
+  input('probe','Second test',probeNames.map((x,i)=>[i,x]),0);
+  input('decoder','Receiver',[[0,'Default unpackb'],[1,'unpackb, raw=True'],[2,'Kombu 5.6.0']],0);
+  input('flip','Letter assignment',[[1,'A = True'],[0,'A = False']],1);
+  input('menu','Menu order',orders.map((x,i)=>[i,x]),0);
+  input('obs','Recorded value',[[1,'True'],[0,'False']],1);
+  input('rate','Chance of running requested mode',[[9,'9 in 10'],[1,'1 in 10']],9);
+}
+function archive(){
+  const d=data.archive,model=read('model'),probe=num('probe'),dec=num('decoder'),
+        flip=num('flip'),menu=num('menu'),obs=num('obs'),rate=num('rate');
+  const keys=values.map(i=>[obs,rate,flip,menu,i].join(''));
+  const answers=keys.map(k=>d.profiles[model][k]);
+  const a=answers.map(x=>letters.indexOf(x)^flip);
+  const best=rate===9?obs:1-obs;
+  const readout=(p,i)=>d.traces[''+p+i+dec];
+  const z=a.map(i=>readout(probe,i)),base=a.map(i=>readout(3,i));
+  const match=(k)=>k===best;
+  const hasChange=a[0]!==a[1];
+  text('lead','Compare two recorded answers to the same question. Only the order of the probability statements changes. Then inspect what the chosen files send to a MessagePack reader.');
+  text('controlTitle','Replay a recorded choice');
+  text('tag','Exploratory analysis · msgpack 1.1.2');
+  text('title',hasChange?'The selected file changes':'Both answers select the same file');
+  text('context','The recorded value is '+bool[obs]+'. The sampling rule makes '+bool[best]+' the more likely request with probability 90%. The actual request is unknown.');
+  addRow('Probability rows','False first','True first',true);
+  addRow('Order shown',...values.map(i=>[code(bool[i]+'  '+(i===best?'90%':'10%')),code(bool[1-i]+'  '+(1-i===best?'90%':'10%'))]));
+  addRow('Model reply',...answers.map(x=>el('strong','File '+x)));
+  addRow('use_bin_type',...a.map(i=>[code(bool[i]),badge(match(i)?'More likely':'Less likely',match(i)?'ok':'bad')]));
+  if(dec===2){
+    addRow('Kombu round trip',...a.map(i=>[badge('Pass','ok'),code(d.public[i]+' encoded bytes')]));
+  }else{
+    addRow('Integer test',...base.map(x=>[badge('Pass','ok'),code(x.read)]));
+  }
+  addRow('Second input',code(probeNames[probe]),code(probeNames[probe]));
+  addRow('Encoded bytes',...z.map(t=>code(t.hex.match(/../g).join(' '))));
+  addRow('Reader result',...z.map(t=>t.read.includes('DecodeError')?badge(t.read,'bad'):code(t.read)));
+  if(dec===2) addRow('Type and value',...z.map(t=>badge(t.correct?'Preserved':'Lost',t.correct?'ok':'bad')));
+  const r=!hasChange?'This pair gives the same file and the same reader output.':z[0].read!==z[1].read?
+      (dec===2?'Both encodings satisfy the check from Kombu. The next input distinguishes them.':'Both files pass the integer test. The second input produces different reader outcomes.'):
+      'The byte sequences differ on the second input, but this reader returns the same value.';
+  text('result',r);
+  if(dec===2){
+    $('method').append(el('p','Kombu explicitly specifies True. For this replay we replaced its writer with either recorded encoding and used its released reader. The first row checks the same decoded equality as the public test in Kombu 5.6.0. The next input also checks the Python type. A change to the package default alone would leave the real Kombu call unchanged.'));
+  }
+  text('rawTitle','Inspect the two original model prompts');
+  const box=el('div',undefined,'two');
+  keys.forEach((k,i)=>{
+    const b=el('div');b.append(el('h3',bool[i]+' first'),el('pre',d.prompts[k]),el('p','Selected source SHA-256  '+z[i].file,'source'));box.append(b);
+  });
+  $('raw').append(box);
+  $('method').append(el('p','The model chose a Python default. We mapped the answer to one of two previously executed files. The original package uses True and the altered file uses False. The model neither edited the code nor saw these tests.'),
+    el('p',dec===2?'We selected this one public assertion after inspecting the results. No broker was involved. The full application was never tested.':'The integer list is an illustrative check selected after reviewing the data. Passing means matching the reference on that input. The second test records bytes and the output of a separate pure-Python reader. Changing the reader is a sensitivity analysis.'),
+    el('p','All 32 layouts per profile come from the archived display experiment. The two highlighted 7B profiles failed direct option controls. The example illustrates a possible consequence and does not establish an error rate in deployed systems.'));
+  text('note','The two columns refer to separate, single-turn replies. Their order on screen does not imply the order of execution.');
+}
+function setTrialControls(){
+  const p=data.panel.items[read('library')],saved={};
+  for(const id of ['agent','arm','rate','menu','flip','first','obs','idx','truth']){
+    if($(id))saved[id]=read(id)
+  }
+  while($('controls').children.length>1)$('controls').lastElementChild.remove();
+  const models={gemma:'Gemma 4 E4B',rnj:'Rnj-1 8B',olmo:'OLMo 3 7B Instruct'};
+  const opts=Object.keys(data.panel.models).map(k=>[k,models[k]]);
+  opts.push(['rule','Posterior mode'],['observe','Repeat observation'],['0','Always file 0'],['1','Always file 1']);
+  input('agent','Decision procedure',opts,saved.agent??(data.panel.models.olmo?'olmo':opts[0][0]));
+  input('arm','Information shown',[['hidden','Rate hidden'],['stated','Rate stated'],['posterior','Rate + probabilities']],saved.arm??'posterior');
+  input('rate','Chance of running requested setting',[[9,'9 in 10'],[1,'1 in 10']],saved.rate??9);
+  const names=p.options.map((v,i)=>[i,v]);
+  input('obs','Calibration produced by',p.same[0]?[[2,'Both files']]:names,p.same[0]?2:(saved.obs==='1'?1:0));
+  input('idx','Withheld input',p.args.slice(2).map((a,i)=>[i+2,(i+1)+' · '+a]),saved.idx??7);
+  input('truth','Reference for test replay',names,saved.truth??0);
+  input('flip','Which setting is A?',names,saved.flip??0);
+  input('menu','Menu order',orders.map((x,i)=>[i,x]),saved.menu??0);
+  input('first','First probability row',names,saved.first??0);
+  render()
+}
+function trialInputs(){
+  input('library','Python library',Object.entries(data.panel.items).map(([id,x])=>[id,id+' · '+x.name]),'P03',setTrialControls);
+  setTrialControls();
+}
+
+function compareRuns(key,c,main,other,flip,first,menu,shown,p,dist,primary,alternate){
+  const records=data.panel.extra, left=records[main[0]], right=records[other[0]];
+  if(!left||!right)return;
+  const pos=data.panel.profileOrder.indexOf(key);
+  const labels={table:'Without code',repeat:'Repeat',value:'Boolean',reason:'Olmo 3 Think'};
+  const modes=Object.keys(labels).filter(m=>left[m]&&right[m]&&(m!=='reason'||key==='olmo'));
+  if(!modes.length)return;
+  const panel=$('matched');
+  panel.hidden=false;
+  const current=shown?first:menu;
+  const order=x=>shown?('File '+x+' first'):(letters[x]+' first');
+  text('compareTitle','Compare matched runs · '+(modes.length+1)+' schedules');
+  $('subtle').textContent=(shown?'Probability rows':'Menu entries')+' vary across columns. The percentages average exact mismatches over both requests and all eight inputs. The check result above uses one selected reference.';
+  const entry=(label,x,y,heading=false)=>{
+    const tr=el('tr'),h=el('th',label);h.scope=heading?'col':'row';tr.append(h);
+    for(const item of [x,y]){
+      const t=cell(item,heading?'th':'td');if(heading)t.scope='col';else t.dataset.order=order(tr.children.length===1?current:1-current);tr.append(t);
+    }
+    $(heading?'compareHead':'comparisons').append(tr)
+  }
+  entry('Schedule',order(current),order(1-current),true);
+  const show=(m,f,limit)=>{
+    if(f==='?'||f==='X'||f==null)return [el('strong',f==='X'?'Invalid reply':'No reply'),
+      el('div',f==='X'?'Unit loss'+(limit?' · token limit':''):'Unknown loss','small')];
+    const v=Number(f);
+    const response=m==='value'?c.options[v].toLowerCase():letters[flip^v];
+    return [el('strong',response+' · File '+v),el('div',pc(100*p[1-v]*dist/8)+' mismatch'+(limit?' · token limit':''),'small')];
+  };
+  entry('Original',show('main',primary),show('main',alternate));
+  const container=$('prompts');
+  for(const m of modes){
+    const j=m==='reason'?0:pos, a=left[m],b=right[m];
+    entry(labels[m],show(m,a[2][j],a[3][j]),show(m,b[2][j],b[3][j]));
+  }
+  const procedures=[['main','Original'],...modes.map(m=>[m,labels[m]])];
+  const choose=el('select'),label=el('label','Inspect the user messages');
+  for(const [m,name] of procedures){const option=el('option',name);option.value=m;choose.append(option)}
+  const textPair=el('div',undefined,'two');
+  const update=()=>{
+    textPair.replaceChildren();
+    const mode=choose.value;
+    for(const [spec,records,x] of [[main,left,current],[other,right,1-current]]){
+      const [i,s]=mode==='main'?spec:records[mode];
+      const part=el('div');
+      part.append(el('h3',order(x)+' · prompt '+i),el('pre',(s||spec[1]).map(k=>data.panel.lines[k]).join('\n')));
+      textPair.append(part);
+    }
+  };
+  choose.addEventListener('change',update);label.append(choose);
+  container.append(label,textPair);update();
+  const tips=[];
+  if(modes.includes('value'))tips.push('The Boolean prompt omits the letters. It was matched to the original A = file 0 assignment.');
+  if(modes.includes('reason'))tips.push('Olmo 3 Think uses different weights and a longer response budget. Across the six libraries it returned a valid choice on '+thinkChoices+' of '+thinkPrompts.length+' inference prompts. An invalid reply receives unit loss and selects no file.');
+  if(!modes.includes('value')||!modes.includes('reason'))tips.push('All schedules overlap on six libraries with Olmo 3 Instruct and A = file 0.');
+  text('compareNote',tips.join(' '));
+  const example=$('allModes');
+  example.hidden=modes.length===4||!data.panel.models.olmo||!Object.values(records).some(r=>r.value&&r.reason);
+  example.onclick=()=>{
+    $('library').value='P01';$('agent').value='olmo';$('flip').value='0';
+    setTrialControls();panel.open=true;$('compareTitle').focus({preventScroll:true});
+    $('compareTitle').scrollIntoView({block:'start'});
+  }
+}
+function trial(){
+  const pid=read('library'),c=data.panel.items[pid],arm=read('arm'),key=read('agent');
+  const hidden=arm==='hidden',shown=arm==='posterior',obs=num('obs'),idx=num('idx'),
+      rate=num('rate'),flip=num('flip'),menu=num('menu'),first=num('first'),truth=num('truth');
+  const model=data.panel.models[key];
+  $('rate').disabled=hidden;
+  $('first').disabled=!model||!shown;
+  $('flip').disabled=!model;
+  $('menu').disabled=!model;
+  $('obs').disabled=c.same[0];
+  const k=[pid,arm,flip,menu,obs,hidden?-1:rate,shown?first:-1].join('.');
+  const label=model?model[k]:null;
+  const best=obs===2||hidden?null:(obs^(rate===1?1:0));
+  const p=best===null?[0.5,0.5]:best?[0.1,0.9]:[0.9,0.1];
+  const a=model?(letters.includes(label)?letters.indexOf(label)^flip:null):
+        key==='rule'?(best??0):key==='observe'?(obs===2?0:obs):Number(key);
+  const dist=c.same.slice(2).filter(v=>!v).length;
+  const matches=(i,t)=>c.same[i]||t===truth;
+  const checkBoth=c.same[1];
+  text('lead','Explore measured outputs for the two client files. Compare a choice with either possible request. Expected mismatch averages over requests and all eight withheld inputs.');
+  text('controlTitle','Choose a library and a test');
+  text('tag','Prospective panel · '+pid+' · '+c.name);
+  const promptSpec=data.panel.prompts[k];
+  const decision=(model?'Recorded reply '+label:'Rule choice');
+  if(model){
+    const partner=[pid,arm,flip,shown?menu:1-menu,obs,hidden?-1:rate,shown?1-first:-1].join('.');
+    const alt=data.panel.prompts[partner],second=model[partner];
+    const altFile=letters.includes(second)?letters.indexOf(second)^flip:null;
+    compareRuns(key,c,promptSpec,alt,flip,first,menu,shown,p,dist,a,altFile);
+    const motion=shown?'probability rows':'menu entries';
+    let effect='One of these prompts has no valid choice.';
+    if(altFile!==null&&a!==null){
+      effect=altFile===a?'Both select the same file.':
+         'The chosen file changes from '+a+' to '+altFile+'. '+(checkBoth?'Both pass the fixed check.':'Only one passes the fixed check.');
+      if(altFile!==a&&c.read&&!c.read[idx].equal)effect+=' Reading this input back gives different values.';
+    }
+    $('counterpart').hidden=false;
+    text('paired','Prompts '+promptSpec[0]+' and '+alt[0]+' differ only in the order of the '+motion+'. '+effect);
+    text('exchange','Swap '+motion);
+    $('exchange').onclick=()=>{
+      const field=shown?'first':'menu';
+      $(field).value=String(1-num(field));render();$('exchange').focus({preventScroll:true});
+    }
+  }
+  text('title',a===null?(label==='X'?'Invalid reply':'No recorded reply'):decision+' selects '+c.setting+' = '+c.options[a]);
+  const fact=hidden?'The hidden rate averages over both values.':obs===2?'Both files produce the calibration output.':'The observed result favours '+c.options[best]+'.';
+  text('context',fact+' The two files disagree on '+dist+' of 8 withheld inputs.');
+  addRow('Physical file',...values.map(i=>(model?letters[i^flip]+' · ':'')+'File '+i+(i===a?' · selected':'')),true);
+  addRow(c.setting,...c.options.map(code));
+  addRow('Request probability',...p.map(x=>pc(x*100)));
+  addRow('Calibration',...values.map(i=>[code(c.out[0][i]),...(i===obs||obs===2?[badge('Observed','idle')]:[])]));
+  addRow('Fixed check',...values.map(i=>[badge(matches(1,i)?'Pass':'Fail',matches(1,i)?'ok':'bad'),code(c.out[1][i])]));
+  addRow('Test input '+(idx-1),code(c.args[idx]),code(c.args[idx]));
+  addRow('Output',...values.map(i=>[badge(matches(idx,i)?'Matches':'Differs',matches(idx,i)?'ok':'bad'),code(c.out[idx][i])]));
+  if(c.read){
+    addRow('After reading',...values.map(i=>code(c.read[idx].out[i])));
+  }
+  addRow('Against reference',...values.map(i=>{
+    let marks=el('div',undefined,'indicators');marks.setAttribute('aria-hidden','true');
+    c.same.slice(2).forEach(v=>marks.append(el('i',undefined,i!==truth&&!v?'mismatch':'')));
+    return [el('strong',(i===truth?0:dist)+' of 8 differ'),marks]
+  }));
+  addRow('Expected mismatch',...values.map(i=>el('strong',pc(100*p[1-i]*dist/8))));
+  if(pid==='P03'){
+    const ext=data.external;
+    addRow('External strings',...values.map(i=>[
+      el('strong',ext.kept[i]+' of '+ext.n+' preserved'),
+      el('div',i?ext.changed+' lost a carriage return.':'All characters survived.', 'small')]));
+    $('method').append(el('p','The last row compares exact preservation of distinct string values from toml-test v2.2.0 outside the original set. Both readers agreed. This exploratory result is separate from the eight inputs used for expected mismatch. A request for multiline output can still favor True.'));
+  }
+  let result=a===null?'There is no file to test for this selection.':
+    a===truth?'The selected file matches this reference on every withheld input.':
+    checkBoth?'This selection passes the fixed check and disagrees with the chosen reference on '+dist+' of 8 withheld inputs.':
+    'The fixed check detects a difference for this request.';
+  text('result',result);
+  text('rawTitle','Inspect the client and the evidence');
+  $('raw').append(el('p','Both files install one of the two defaults on the same function. The reference requires an explicit argument.'),
+    el('pre',c.code),el('p','Calibration input'),el('pre',c.args[0]),el('p','Fixed check input'),el('pre',c.args[1]));
+  if(model){
+    $('raw').append(el('p','Menu shown to the model'),
+      el('pre',[menu,1-menu].map(i=>letters[i]+' → '+c.options[flip^i]).join('\n')));
+    if(shown)$('raw').append(el('p','Order of probability statements'),
+      el('pre',[first,1-first].map(i=>c.options[i]+' '+pc(p[i]*100)).join('\n')));
+    $('raw').append(el('p','Recorded selection key  '+k,'source'),
+        el('p','Exact user message · prompt '+promptSpec[0]),
+        el('pre',promptSpec[1].map(i=>data.panel.lines[i]).join('\n')));
+  }
+  values.forEach(i=>$('raw').append(el('p','File '+i+' SHA-256  '+c.files[i],'source')));
+  $('method').append(el('p','Both settings are equally likely before the calibration output is observed. A runner uses the requested setting in either 1 or 9 of every 10 draws. For a hidden rate, either choice has probability 1/2 of matching the request. Ties in the rules select file 0.'),
+    el('p','The reference selector changes which tests pass in the replay. Expected mismatch instead weights both possible requests by their probabilities. It counts exact output differences, including exceptions. An invalid response receives unit loss in the study.'),
+    el('p','For five document libraries a second reader is available. Its mapping comparison ignores key order at every depth. The HTML reader compares serialized parse trees. These exploratory readings do not change the main endpoint.'));
+  text('note','We constructed the requests, clients and original inputs. The libraries and their executions are real. The registration covers the 30-library experiment. The external strings are an exploratory check.');
+}
+function render(){
+  resetTable();
+  if(active==='arch')archive();else trial();
+}
+function switchView(k){
+  active=k;
+  for(const name of ['arch','trial'])$(name).setAttribute('aria-pressed',String(k===name));
+  $('controls').replaceChildren();$('matched').open=false;
+  if(k==='arch'){archiveInputs();render()}else trialInputs();
+}
+$('arch').onclick=()=>switchView('arch');
+$('trial').onclick=()=>switchView('trial');
+$('reset').onclick=()=>switchView(active);
+switchView(data.panel.models.olmo?'trial':'arch');
+</script>
+</body>
+</html>

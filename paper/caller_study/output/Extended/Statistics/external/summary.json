@@ -1,0 +1,51 @@
+{
+  "A": {
+    "C_pct": 14.28571429,
+    "L_pct": 71.42857143,
+    "adaptive_pct": 21.42857143,
+    "decision": "not met",
+    "deletion": {
+      "encode/httpx": -8.33333333,
+      "encode/starlette": 0.0,
+      "litestar-org/litestar": -8.33333333,
+      "lundberg/respx": -8.33333333,
+      "pallets/flask": -8.33333333,
+      "sanic-org/sanic": -8.33333333,
+      "tornadoweb/tornado": -8.33333333
+    },
+    "mean_reduction_pp": -7.14285714,
+    "oracle_pct": 7.14285714,
+    "pooled_reduction_pp": -5.88235294,
+    "projects": 7,
+    "q025_pp": -21.42857143,
+    "q975_pp": 0.0,
+    "tie_L_pct": 21.42857143,
+    "tie_L_reduction_pp": -7.14285714,
+    "unique": 17
+  },
+  "A_before_filter": 20,
+  "B": {
+    "byte_diff": 129,
+    "byte_diff_pct": 93.47826087,
+    "compact_bytes": 4105,
+    "decoded_diff": 0,
+    "decoded_diff_pct": 0.0,
+    "distinct_sorted": 130,
+    "escape_bytes": 4475,
+    "escape_diff": 0,
+    "escape_diff_pct": 0.0,
+    "legacy_bytes": 4475,
+    "mean_compact_bytes": 29.74638,
+    "mean_escape_bytes": 32.42754,
+    "mean_legacy_bytes": 32.42754,
+    "mean_space_bytes": 29.74638,
+    "n": 138,
+    "space_bytes": 4105,
+    "space_diff": 129,
+    "space_diff_pct": 93.47826087
+  },
+  "B_before_selection": 138,
+  "failed_parse": 1,
+  "files": 3442,
+  "project_count": 14
+}

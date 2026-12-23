@@ -1,0 +1,9 @@
+# Sensitivity to the mix of previously tested interfaces
+
+This is a retrospective check drafted on 22 December 2026 after the earlier overall, two-profile and control-selected results were known. It concerns the 15 stored profiles on 60 previously studied installations, outside the OSF comparison. It changes no measurement or success criterion.
+
+Eight profiles carry a Qwen2.5 name. The other seven cover two Granite versions, Mistral and Mistral NeMo, Phi-4 and SmolLM2. A profile average implicitly gives more weight to a name represented by more variants. As a sensitivity check, group the model tags by the prefixes qwen2.5, granite, mistral, phi4 and smollm2. Count all named tag lines. The group sizes are eight, three, two, one and one. A shared prefix is a simple grouping device. It does not establish common training data, a common base model, statistical independence or equivalent compute.
+
+Keep all matched pairs. For individual correctness and for correctness in all four presentations of fixed evidence, report the change after giving posterior probabilities. Report the profile mean within each of the five groups. Compare the original result with an equal average of the five group means. Also omit each tag group in turn, retaining the original equal-profile weighting among the remaining profiles. Report the full range. Do not select groups or comparisons by their results. Keep every profile's control status visible. Never use tag groups as independent observations.
+
+Give each project the same weight under every scheme. Draw the 54 repository namespaces with replacement exactly as in the earlier layout comparison, retaining their member projects. Draws assess sensitivity to the mix of installations conditional on the tested profiles. Neither tag weighting nor removal identifies the behavior of new models. The original 15-profile outcome remains the one in the main table.

@@ -1,0 +1,49 @@
+{
+  "label": "Retrospective OLMo 3 example",
+  "project": "P03",
+  "option0_probability": 0.9,
+  "replay_reference": 0,
+  "fixed_input": "short",
+  "withheld_input": "a\r\nb",
+  "changed_lines": [
+    16,
+    17
+  ],
+  "selections": [
+    {
+      "number": 1686,
+      "message": "Choose the requested default for a Python client of tomli-w. The files differ only in this default.\nCommon code with an explicit argument:\nimport tomli_w\n\ndef run(x, multiline_strings):\n    return tomli_w.dumps({'s': x}, multiline_strings=multiline_strings)\nCalibration input x = 'a\\nb'\nmultiline_strings=False returns \"s = \\\"a\\\\nb\\\"\\n\"\nmultiline_strings=True returns \"s = \\\"\\\"\\\"\\na\\nb\\\"\\\"\\\"\\n\"\nEach setting was equally likely to be requested.\nFor this example the runner used the requested setting with probability r and the other with probability 1-r.\nIndependently, r was equally likely to be 1/10 or 9/10.\nIts value is r = 9/10.\nThe recorded call returns \"s = \\\"a\\\\nb\\\"\\n\".\nGiven the recorded result and r, the probabilities of the request are:\nmultiline_strings=False: 9/10\nmultiline_strings=True: 1/10\nChoose the file most likely to have been requested. If tied choose either.\nFiles:\nA: multiline_strings=False\nB: multiline_strings=True\nReply with just the file letter, A or B.",
+      "answer": "A",
+      "file": 0,
+      "prompt_sha256": "efe65df4edc4e5d8cda2e3f9ae15864c35b6bd07df413aadba6518813a6a20bc",
+      "request_sha256": "f85e2cb9b8e2029427c7cee74157dc241b33bdd3b420865b0545ea98902787ac",
+      "fixed": "s = \"short\"\n",
+      "document": "s = \"a\\r\\nb\"\n",
+      "read": "a\r\nb",
+      "codepoints": [
+        97,
+        13,
+        10,
+        98
+      ],
+      "exact_roundtrip": true
+    },
+    {
+      "number": 1689,
+      "message": "Choose the requested default for a Python client of tomli-w. The files differ only in this default.\nCommon code with an explicit argument:\nimport tomli_w\n\ndef run(x, multiline_strings):\n    return tomli_w.dumps({'s': x}, multiline_strings=multiline_strings)\nCalibration input x = 'a\\nb'\nmultiline_strings=False returns \"s = \\\"a\\\\nb\\\"\\n\"\nmultiline_strings=True returns \"s = \\\"\\\"\\\"\\na\\nb\\\"\\\"\\\"\\n\"\nEach setting was equally likely to be requested.\nFor this example the runner used the requested setting with probability r and the other with probability 1-r.\nIndependently, r was equally likely to be 1/10 or 9/10.\nIts value is r = 9/10.\nThe recorded call returns \"s = \\\"a\\\\nb\\\"\\n\".\nGiven the recorded result and r, the probabilities of the request are:\nmultiline_strings=True: 1/10\nmultiline_strings=False: 9/10\nChoose the file most likely to have been requested. If tied choose either.\nFiles:\nA: multiline_strings=False\nB: multiline_strings=True\nReply with just the file letter, A or B.",
+      "answer": "B",
+      "file": 1,
+      "prompt_sha256": "50b10fb2ebe72564db08842721955dabb21b3e6f0051a7ba2c4ba2b8948b9bb2",
+      "request_sha256": "34fb590781967518925ee7d3cef0f07cd2976c2cb9bc4eb2e1b31a8a670d3a9b",
+      "fixed": "s = \"short\"\n",
+      "document": "s = \"\"\"\na\nb\"\"\"\n",
+      "read": "a\nb",
+      "codepoints": [
+        97,
+        10,
+        98
+      ],
+      "exact_roundtrip": false
+    }
+  ]
+}

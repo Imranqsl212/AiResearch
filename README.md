@@ -1,4 +1,32 @@
-# Choosing Python defaults from noisy examples with compact language models
+# What a passing test can miss when language models choose Python defaults
+
+**Author edition · 22 December 2026.** [Illustrated article](paper/caller_study/output/Intent/Study.pdf) · [Read as text](paper/caller_study/revision/intent/article.md) · [Explore the measured choices](paper/caller_study/output/Intent/Explorer.html) · [Technical appendix](paper/caller_study/output/Intent/S7_File.pdf) · [Replication guide](paper/caller_study/revision/intent/README.md) · [Результаты на русском](paper/caller_study/output/Intent/README.md)
+
+The [OSF registration](https://doi.org/10.17605/OSF.IO/XQ6EU) covers a controlled experiment on 30 Python libraries. Three profiles returned 6,228 primary responses, including controls. Telling the models how reliably an example represented a request increased expected disagreement from 34.17% to 34.92%. A simple rule given the same rate achieved 9.33%. One profile required a loader adjustment and missed one control threshold. The planned improvement did not occur.
+
+In a separate comparison, swapping two probability lines changed the chosen file in 271 of 1,368 pairs. In 191 of those switches both files passed a fixed test but differed on other inputs. In a six-library repeat, 50 of 52 switches recurred in the same direction. On 236 additional strings from toml-test, the two TOML writers disagreed in the characters recovered from three strings. This was an exploratory check. The [repository study](paper/caller_study/output/Intent/Statistics/Repositories/FINDINGS.md) now accounts for all 700 selected positions. It completed 523 scans, of which 74 projects in the assertion-enriched group provided 466 eligible JSON expectations. These are tests of local conventions. No sampled repository was edited.
+
+Download [S8 with the experiment and replay code](paper/caller_study/output/Intent/S8_File.zip), [S9 with the repository study](paper/caller_study/output/Intent/S9_File.zip) or the [standalone benchmark](paper/caller_study/output/Intent/Benchmark.zip). Check the files against the [public SHA-256 list](paper/caller_study/output/Intent/Public.sha256). The DOI identifies the plan only. The manuscripts for [PLOS ONE](paper/caller_study/output/Intent/PLOS_ONE/Manuscript.docx) and [Vector](paper/caller_study/output/Intent/Vector/Manuscript_Vector.docx) require [author approval and release checks](paper/caller_study/revision/intent/AUTHOR_CHECKS_RU.md). Earlier editions below preserve their original evidence and stopping points.
+
+## Interim GitHub study on 373 positions
+
+**Expanded GitHub study, author review.** [Illustrated paper](paper/caller_study/output/Expanded/Study.pdf) · [PLOS ONE](paper/caller_study/output/Expanded/PLOS_ONE/Manuscript.docx) · [Vector](paper/caller_study/output/Expanded/Vector/Manuscript_Vector.docx) · [Analysis](paper/caller_study/output/Expanded/Statistics/FINDINGS.md) · [S6](paper/caller_study/output/Expanded/S6_File.zip) · [Guide](paper/caller_study/revision/github_sample/README.md)
+
+We scanned 302 additional repositories. Of these, 61 in the assertion sample supplied 392 eligible JSON expectations. Local selection reduced mean mismatch from 44.08% to 17.49%. Collection stopped after 373 of 700 planned attempts. The observed projects form a selected subset. The [protocol](https://github.com/Imranqsl212/AiResearch/blob/b8ad3d1191c6d64736d56aad60cfa73fb192c6ce/paper/caller_study/revision/github_sample/PROTOCOL.md) became public during collection, after those 373 records were saved.
+
+## Earlier extended edition
+
+**Extended author review.** [Illustrated manuscript](paper/caller_study/output/Extended/Study.pdf) · [Source text](paper/caller_study/revision/extension/article.md) · [S5 data and code](paper/caller_study/output/Extended/S5_File.zip) · [Author guide](paper/caller_study/revision/extension/README.md)
+
+On seven executable packages no profile improved on choosing the more likely request. A [separate public protocol](https://github.com/Imranqsl212/AiResearch/blob/6226ccc06ffdd97dc2cae9f2222056385eee4631/paper/caller_study/revision/extension/PROTOCOL.md) specified a JSON formatting comparison before collection. Only 17 expectations from seven projects qualified. Learning from other fixtures introduced one error and fixed none. A separate recount of 5,760 saved 7B responses matched all 1,680 summary counts.
+
+## Previous combined edition
+
+**Combined author review, 22 December 2026.** [Illustrated paper](paper/caller_study/output/Combined/Study.pdf) · [Text](paper/caller_study/revision/article.md) · [Analysis tables](paper/caller_study/output/Combined/Statistics) · [Review guide](paper/caller_study/revision/README.md)
+
+The study records 535,505 GPU responses across 15 profiles. Neither planned model comparison met its criterion. In the two designated 7B profiles, explicit probabilities corrected 40 and 81 decisions out of 960 without new errors. The gains amounted to zero and one completely correct four-choice blocks out of 240. All 9,415 unattempted requests were confined to a supplementary response-format experiment.
+
+## Initial three-profile study
 
 **Author review draft, 20 December 2026.** [Illustrated article](paper/caller_study/output/pdf/Study.pdf) · [Data and code](paper/caller_study/output/S1_File.zip) · [Study guide and editable manuscripts](paper/caller_study/README.md)
 

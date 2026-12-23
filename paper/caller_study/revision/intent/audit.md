@@ -1,0 +1,27 @@
+# Independent calculation of the client experiment
+
+Please write your own calculation from these files, before looking at any paper, plot, answer or scoring program. This is a check of arithmetic on software records. You are not being tested. Do not provide personal information. Keep the files private. Report problems or ambiguities instead of working around them. Please do not consult another reader during your calculation.
+
+**По-русски.** Просим независимо пересчитать результаты по двум файлам с исходными данными. Напишите свой код до знакомства со статьёй и чужими расчётами. Заполните три шаблона и приложите свой код без персональных данных. Если расчёт не сходится или условие двусмысленно, опишите это. Не заменяйте и не исключайте строки. Материалы пока закрытые. Проверяются данные программы, оценка ваших знаний не проводится.
+
+## Files
+
+* `outputs.csv` contains a row per project and input, in the original project order. Each fingerprint represents a complete typed output or specified exception. Equality within a row is exact equality. The first two columns after the role are the candidate files. The last two are direct references under requests 0 and 1. Check that each candidate matches its corresponding reference.
+* `responses.jsonl` contains one JSON object for every scheduled call. The three profiles have aliases. Never pool their trials as independent observations. `file_A` is the physical file selected by A. B selects 1 minus that index. `menu_first` describes display order only. `posterior_first` is the physical setting described first when posterior probabilities were also provided. A null value means the field does not apply. `answer` holds the original final reply as a string of JSON text. Decode it once more. A JSON string equal to A or B after surrounding whitespace is stripped is valid. Any other recorded reply, including an empty string, is invalid. A null answer means a missing result. Never run a reply as code.
+* `blocks.csv`, `controls.csv` and `summary.csv` are blank return forms. Preserve headers, identifiers and every row. Use decimal points, at least eight decimal places for non-integers, and no percent signs. Report losses and probabilities on the **0 to 1** scale. Return these three CSVs and, separately, your original script and short notes. All other files can stay with you. Read the full rules before calculating.
+
+## Random experiment and scoring
+
+The two requested settings are equally likely. An independent reliability is equally likely to be 0.1 or 0.9. The observed calibration call uses the requested setting with that probability and the opposite setting otherwise. `observation` is the fingerprint of its output. If both candidates give that result, the requests each have weight 0.5. Otherwise the request corresponding to the matching candidate has weight r and the other has weight 1 minus r. With `arm=hidden` average both rates equally for the same answer. In `stated` and `posterior`, r equals `tenths` divided by ten. Both posterior orders matter equally. Give each distinct observation equal weight within a project. Verify the factorial layout and counts. Count a hidden answer once.
+
+For each request compare the selected file to that request's reference on all eight `withheld` inputs. Loss equals the fraction of different outputs. A pass means equality on the separate `check` input. A false pass requires both a pass and at least one difference on the eight withheld inputs, for the same request. Weight loss and both indicators by request probability. Assign unit loss and zero to both indicators for an invalid answer.
+
+For each project, profile and inference arm, report the number scheduled, missing and invalid, and the three means (`loss`, `pass` and `false_pass`) across its scheduled rows. If any reply in that cell is missing, leave its three means blank. In `exposed`, count how many of the two possible requests have **both** candidate files matching their check but different candidate outputs on at least one withheld input, regardless of model choices.
+
+For `copy` the target is the requested letter. For `named` it is the requested file index. Count the correct answers for each target letter (including the letter implied by a named setting), and additionally for each requested setting for `named`. A row contributes to two named margins. Record invalid and missing answers in their respective margins. They earn no credit.
+
+## Primary result
+
+Only fill the last form if **every** scheduled answer is present across all five arms. Subtract stated loss from hidden loss within each profile and project. Average the three differences within each project, then average the project means equally. Count positive, tied and negative project differences (tolerance 1e−12). Under CPython 3.11 use a single `random.Random(20261222)`. In each of 10,000 draws choose 30 indices with replacement using `randrange(30)`, in roster order starting with index 0. Average the selected project differences. Sort these 10,000 results. Report entries 250 and 9,750, counting from one. Never resample responses, profiles or inputs separately. Record the minimum and maximum mean after omitting each project in turn. Please do not try to infer profile identities or open the study team's results.
+
+A match would check these calculations. It would not verify authorship, independence, model provenance, user intentions, representativeness or correctness of the upstream libraries.

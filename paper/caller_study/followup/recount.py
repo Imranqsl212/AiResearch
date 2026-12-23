@@ -25,6 +25,15 @@ def parse(result,alphabet):
     return reply if reply in tuple(alphabet) else None
 
 
+def parse_item(uid, result, alphabet):
+    """Honor the specified response contract, also in the coverage report."""
+    if uid.startswith("recovery-"):
+        arm = uid.split("-", 2)[1]
+        check(arm in recovery.LIMITS and alphabet == "AB", "recovery contract")
+        return recovery._parse(result, arm)[1]
+    return parse(result, alphabet)
+
+
 def original(root,key):
     folder=root/key
     if not (folder/"outcome.json").exists():
@@ -83,10 +92,11 @@ def verify_lane(folder,spec,ids,entry,machine,status):
         check(t<=audit.date(a["utc"])<=audit.date(b["utc"])<=audit.date(status["finished"]),"time")
         t=audit.date(b["utc"])
         prev=sha(encode(b))
-        letter=parse(result,r[1])
+        letter=parse_item(uid,result,r[1])
         answers[uid]=letter
         if uid.startswith(("format-","recovery-")):
-            raw[uid]=result
+            # Keep only the fields used for unconstrained scoring after auditing.
+            raw[uid]=None if result is None else {k:result[k] for k in ("reply","finish")}
         if result is None:
             check(b["error"] and n==info["starts"],"transport failure")
             counts["failed"]+=1
@@ -121,11 +131,10 @@ def verify(root,key):
             yield f,({},{},{"unattempted":len(ids)})
 
 
-def analyze(root,keys):
+def analyze(root,keys,*,diagnostics=None):
     # Memory grows with the compact response subset, not the complete ledgers.
     baseline={}
     raw={}
-    extended={}
     treatments={}
     unrestricted={}
     report={"models":{},"groups":{}}
@@ -140,6 +149,8 @@ def analyze(root,keys):
                 baseline[family]={uid:v for uid,v in answers.items() if uid.startswith("aid-")}
                 raw[family]=outputs
                 model["panels"]=panel_results.summarize(answers)
+                if diagnostics is not None:
+                    model["block_detail"]=diagnostics.block_diagnostics(baseline[family])
                 if key!="repeat":
                     old={uid:v for uid,v in answers.items() if uid.startswith(("R-","C-","B-"))}
                     model["bridge"]=bridge.summarize(old)
@@ -153,9 +164,13 @@ def analyze(root,keys):
             else:
                 raise ValueError("unknown batch")
     for f,answers in treatments.items():
-        report["models"][f]["prior"]=placebo.summarize(answers,baseline.get(f,{}))
+        check(f in baseline,"missing matched baseline for "+f)
+        report["models"][f]["prior"]=placebo.summarize(answers,baseline[f])
     for f,outputs in unrestricted.items():
-        report["models"][f]["length"]=recovery.analyze(outputs,raw.get(f,{}))
+        check(f in raw,"missing format baseline for "+f)
+        report["models"][f]["length"]=recovery.analyze(outputs,raw[f])
+        if diagnostics is not None:
+            report["models"][f]["paired_format"]=diagnostics.recovery_diagnostics(outputs,raw[f])
     if "seven" in report["groups"]:
         p=[report["models"][f]["panels"]["primary"] for f in ("a7","c7")]
         report["prediction"]=("supported" if all(r["control_pass"] and r["min_net"]>0 for r in p)

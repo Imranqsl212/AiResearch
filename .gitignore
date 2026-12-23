@@ -37,3 +37,10 @@ logs/checkpoints/**
 showcase/**/Slide_*_Preview.png
 
 .research-state/
+
+# Keep independent review packets and returned forms private.
+/paper/caller_study/output/Extended/Reviewer/
+/paper/caller_study/output/Intent/Independent/
+
+# Rebuild the journal upload parts from the complete S2 and S3 archives.
+/paper/caller_study/output/Intent/PLOS_ONE/Supporting/

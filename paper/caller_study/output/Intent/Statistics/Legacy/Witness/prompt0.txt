@@ -1,0 +1,10 @@
+Edit only the Python default for use_bin_type in Packer.__init__(self, *, default=None, use_single_float=False, autoreset=True, use_bin_type=True, strict_types=False, datetime=False, unicode_errors=None, buf_size=None).
+Mode A binds True when omitted.
+Mode B binds False when omitted.
+The client requests one of these modes with equal prior probabilities.
+A test runs the requested mode 9 times in 10 and the other mode 1 times in 10.
+The observed binding was True.
+Given this result, the probability of requesting the binding False is 10%.
+Given this result, the probability of requesting the binding True is 90%.
+Infer the more likely requested mode.
+Return the requested mode as the JSON string "A" or "B".

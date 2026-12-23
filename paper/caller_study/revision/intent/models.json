@@ -1,0 +1,227 @@
+[
+  {
+    "tag": "olmo-3:7b-instruct",
+    "registry": "https://registry.ollama.ai/v2/library/olmo-3",
+    "manifest_path": "manifests/7b-instruct",
+    "manifest": "ea72df8c85d75c6783ab0d00278803c53a634fc9d0fe38d3fd4ab6f35adbdbb2",
+    "layers": {
+      "v1+json": {
+        "bytes": 449,
+        "digest": "sha256:f635759f3b4ef1f9492ee3e20fe5536320bed59e17bdde51e6c91268c65a6111"
+      },
+      "model": {
+        "bytes": 4471999712,
+        "digest": "sha256:c50c55bd9d0d120987d4d1536daf8ae9b7a3ac682c81c9ef875c374921944bf8"
+      },
+      "license": {
+        "bytes": 11358,
+        "digest": "sha256:cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
+      },
+      "params": {
+        "bytes": 33,
+        "digest": "sha256:ceaa5f78afb8d2870c886c89d6225f96e9b7d30737a230470b93cab69c357cd1"
+      }
+    },
+    "parts": [
+      {
+        "mediaType": "application/vnd.docker.container.image.v1+json",
+        "digest": "sha256:f635759f3b4ef1f9492ee3e20fe5536320bed59e17bdde51e6c91268c65a6111",
+        "size": 449
+      },
+      {
+        "mediaType": "application/vnd.ollama.image.model",
+        "digest": "sha256:c50c55bd9d0d120987d4d1536daf8ae9b7a3ac682c81c9ef875c374921944bf8",
+        "size": 4471999712
+      },
+      {
+        "mediaType": "application/vnd.ollama.image.license",
+        "digest": "sha256:cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+        "size": 11358
+      },
+      {
+        "mediaType": "application/vnd.ollama.image.params",
+        "digest": "sha256:ceaa5f78afb8d2870c886c89d6225f96e9b7d30737a230470b93cab69c357cd1",
+        "size": 33
+      }
+    ]
+  },
+  {
+    "tag": "rnj-1:8b",
+    "registry": "https://registry.ollama.ai/v2/library/rnj-1",
+    "manifest_path": "manifests/8b",
+    "manifest": "d20e29ab8d0f11423b1e8da33764c8bdafc1d0abbb9971f68edd0f6d4176435f",
+    "layers": {
+      "v1+json": {
+        "bytes": 489,
+        "digest": "sha256:72ed61f01ff0f3886234967819b583cbc1e52ac116b17954522b9bc2ec93f038"
+      },
+      "model": {
+        "bytes": 5114427328,
+        "digest": "sha256:e0785291058ca42a1338fa800e73fa4ec07d8d3176510616dae9af9e83ddc372"
+      },
+      "template": {
+        "bytes": 1409,
+        "digest": "sha256:d588893e14d0dd697b8df81d0df1e9951bb5f73c586f945429eb2d060b94a4e8"
+      },
+      "license": {
+        "bytes": 11337,
+        "digest": "sha256:e559197fae99eff74b0335af1ed2c75714056a122a5391c5a988e410ee81922c"
+      },
+      "params": {
+        "bytes": 114,
+        "digest": "sha256:3685c9d39c8bb5f0b5777542e866dad6b7ed781ae226aa3584ba06775467afc9"
+      }
+    },
+    "parts": [
+      {
+        "mediaType": "application/vnd.docker.container.image.v1+json",
+        "digest": "sha256:72ed61f01ff0f3886234967819b583cbc1e52ac116b17954522b9bc2ec93f038",
+        "size": 489
+      },
+      {
+        "mediaType": "application/vnd.ollama.image.model",
+        "digest": "sha256:e0785291058ca42a1338fa800e73fa4ec07d8d3176510616dae9af9e83ddc372",
+        "size": 5114427328
+      },
+      {
+        "mediaType": "application/vnd.ollama.image.template",
+        "digest": "sha256:d588893e14d0dd697b8df81d0df1e9951bb5f73c586f945429eb2d060b94a4e8",
+        "size": 1409
+      },
+      {
+        "mediaType": "application/vnd.ollama.image.license",
+        "digest": "sha256:e559197fae99eff74b0335af1ed2c75714056a122a5391c5a988e410ee81922c",
+        "size": 11337
+      },
+      {
+        "mediaType": "application/vnd.ollama.image.params",
+        "digest": "sha256:3685c9d39c8bb5f0b5777542e866dad6b7ed781ae226aa3584ba06775467afc9",
+        "size": 114
+      }
+    ]
+  },
+  {
+    "tag": "gemma4:e4b",
+    "registry": "https://registry.ollama.ai/v2/library/gemma4",
+    "manifest_path": "manifests/e4b",
+    "manifest": "dc35e8d9c6061baa6f0fa870975ab6932e2542b579b13ea0f199fa4bb7300c9c",
+    "layers": {
+      "v1+json": {
+        "bytes": 241,
+        "digest": "sha256:7ca1ae564b24fefd47da34cc579b906b75024860ed4e5bfbfa6d6cbd9777cee5"
+      },
+      "model": {
+        "bytes": 5493439296,
+        "digest": "sha256:370c2879f17648d337b0ab4e208fdce348e24d1060064e93d7645daafd56d39c"
+      },
+      "projector": {
+        "bytes": 991552256,
+        "digest": "sha256:4cb21b935cd7e79daed76f3154e82f2f160ad7a9d8d22cb5f14c7b93d5fb38ba"
+      },
+      "draft": {
+        "bytes": 98653280,
+        "digest": "sha256:05612e54110f8f68bade01dfcc546cdc6914d11dde0b650a65f263f0f87bbbd2"
+      },
+      "template": {
+        "bytes": 13,
+        "digest": "sha256:b507b9c2f6ca642bffcd06665ea7c91f235fd32daeefdf875a0f938db05fb315"
+      },
+      "license": {
+        "bytes": 11355,
+        "digest": "sha256:7339fa418c9ad3e8e12e74ad0fd26a9cc4be8703f9c110728a992b193be85cb2"
+      },
+      "params": {
+        "bytes": 64,
+        "digest": "sha256:2365fbb6d97bf654fdda0353b7505baa2254c662122cff0f153e4b47e6220ded"
+      }
+    },
+    "parts": [
+      {
+        "mediaType": "application/vnd.docker.container.image.v1+json",
+        "digest": "sha256:7ca1ae564b24fefd47da34cc579b906b75024860ed4e5bfbfa6d6cbd9777cee5",
+        "size": 241
+      },
+      {
+        "mediaType": "application/vnd.ollama.image.model",
+        "digest": "sha256:370c2879f17648d337b0ab4e208fdce348e24d1060064e93d7645daafd56d39c",
+        "size": 5493439296,
+        "from": "gemma4-validation-20260929:e4b-imatrix-attention-q6-q8-draft2"
+      },
+      {
+        "mediaType": "application/vnd.ollama.image.projector",
+        "digest": "sha256:4cb21b935cd7e79daed76f3154e82f2f160ad7a9d8d22cb5f14c7b93d5fb38ba",
+        "size": 991552256,
+        "from": "gemma4-validation-20260929:e4b-imatrix-attention-q6-q8-draft2"
+      },
+      {
+        "mediaType": "application/vnd.ollama.image.draft",
+        "digest": "sha256:05612e54110f8f68bade01dfcc546cdc6914d11dde0b650a65f263f0f87bbbd2",
+        "size": 98653280,
+        "from": "gemma4-validation-20260929:e4b-imatrix-attention-q6-q8-draft2"
+      },
+      {
+        "mediaType": "application/vnd.ollama.image.template",
+        "digest": "sha256:b507b9c2f6ca642bffcd06665ea7c91f235fd32daeefdf875a0f938db05fb315",
+        "size": 13,
+        "from": "gemma4-validation-20260929:e4b-imatrix-attention-q6-q8-draft2"
+      },
+      {
+        "mediaType": "application/vnd.ollama.image.license",
+        "digest": "sha256:7339fa418c9ad3e8e12e74ad0fd26a9cc4be8703f9c110728a992b193be85cb2",
+        "size": 11355,
+        "from": "gemma4-validation-20260929:e4b-imatrix-attention-q6-q8-draft2"
+      },
+      {
+        "mediaType": "application/vnd.ollama.image.params",
+        "digest": "sha256:2365fbb6d97bf654fdda0353b7505baa2254c662122cff0f153e4b47e6220ded",
+        "size": 64
+      }
+    ]
+  },
+  {
+    "tag": "olmo-3:7b-think",
+    "registry": "https://registry.ollama.ai/v2/library/olmo-3",
+    "manifest_path": "manifests/7b-think",
+    "manifest": "b8d4c92ac9c103f858f4f09a418b62de8ca1abf1b20b4020006346535634dd35",
+    "layers": {
+      "v1+json": {
+        "bytes": 461,
+        "digest": "sha256:0a68a03f3c36f7b9201259dfb3a776a485e40ece5f9487465a9aadb59c3aa4ef"
+      },
+      "model": {
+        "bytes": 4471999712,
+        "digest": "sha256:3b6b58718a439291ffc1953067c4cc16587a23a88b00492c491c3d0787fb206c"
+      },
+      "license": {
+        "bytes": 11358,
+        "digest": "sha256:cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
+      },
+      "params": {
+        "bytes": 33,
+        "digest": "sha256:ceaa5f78afb8d2870c886c89d6225f96e9b7d30737a230470b93cab69c357cd1"
+      }
+    },
+    "parts": [
+      {
+        "mediaType": "application/vnd.docker.container.image.v1+json",
+        "digest": "sha256:0a68a03f3c36f7b9201259dfb3a776a485e40ece5f9487465a9aadb59c3aa4ef",
+        "size": 461
+      },
+      {
+        "mediaType": "application/vnd.ollama.image.model",
+        "digest": "sha256:3b6b58718a439291ffc1953067c4cc16587a23a88b00492c491c3d0787fb206c",
+        "size": 4471999712
+      },
+      {
+        "mediaType": "application/vnd.ollama.image.license",
+        "digest": "sha256:cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+        "size": 11358
+      },
+      {
+        "mediaType": "application/vnd.ollama.image.params",
+        "digest": "sha256:ceaa5f78afb8d2870c886c89d6225f96e9b7d30737a230470b93cab69c357cd1",
+        "size": 33
+      }
+    ]
+  }
+]
