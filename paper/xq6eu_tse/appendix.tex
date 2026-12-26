@@ -265,6 +265,10 @@ For each possible $t$, let $c_j(t,a)$ be the indicator of agreement on the separ
 The false-pass indicator is $c_j(t,a)\one\{D_j(t,a)>0\}$.
 We integrate these indicators with the same weights as the loss.
 The conditional fraction divides total weighted false-pass mass by total weighted pass mass.
+To estimate per-call risk after a pass, replace the indicator of any discrepancy by $D_j(t,a)$ itself in the numerator.
+Dividing this new numerator by total mismatch mass instead gives the fraction of discrepancies undetected by the check.
+For each descriptive interval resample projects, carry the two contributions together, sum, then divide.
+All \xval{denominators/panel/stated/any_given_pass/defined:g} draws had defined ratios for the stated panel.
 The design-level question replaces $c_j(t,a)$ with the condition that both files pass and also requires $k_j>0$.
 Its denominator is the \xval{summary/behavior/project_request_pairs} project--request combinations. It is independent of prompts.
 A check distinguishing these two files cannot itself validate the desired option without a trustworthy expected outcome.
@@ -332,6 +336,8 @@ counts ordered draws for every total.
 After 30 steps the masses sum to $30^{30}$ and occupy \xval{summary/exact_composition/distinct} totals.
 Dividing the totals by $30q$ and using the first cumulative masses reaching 2.5\% and 97.5\% gives \xval{summary/exact_composition/low_pp:4} to \xval{summary/exact_composition/high_pp:4} points.
 The calculation checks numerical sensitivity to the finite draw count.
+In the linked analysis each state also tracks the number of projects drawn.
+Combining equal ratios at the end yields \xval{exact_bootstrap/dependency/distinct:g} distinct means and exact endpoints \xval{exact_bootstrap/dependency/low_pp:4} and \xval{exact_bootstrap/dependency/high_pp:4} points.
 It does not correct selection or dependence.
 
 \begin{table*}[t]
@@ -893,16 +899,94 @@ The latter yields a \code{UnicodeDecodeError} in one case and changes a nested b
 Two display pairs from the older witness change the selected setting.
 These hand-selected probes establish possible receiver-visible consequences. They are outside the main study and separate from the anonymous archive.
 
+\section{Additional checks on XQ6EU}
+\subsection{Conditional probabilities after a check}
+Table~\ref{tab:conditional} separates a risk per decision from a risk per call.
+Let $C$ indicate a passing check, $E$ any mismatch and $D$ a mismatch on one uniformly drawn withheld input.
+For the stated panel the pass mass is $\xval{denominators/panel/stated/any_given_pass/denominator}$.
+The joint masses are $\xval{denominators/panel/stated/any_given_pass/numerator}$ for $C$ with $E$ and $\xval{denominators/panel/stated/mismatch_given_pass/numerator}$ for $C$ with $D$.
+The total mass of $D$ is $\xval{denominators/panel/stated/passed_given_mismatch/denominator}$.
+A policy given the actual request has zero mismatch mass, leaving $\Pr(C\mid D)$ undefined.
+The reported rows use the three fixed profiles.
+
+\begin{table}[t]
+\caption{Conditional probabilities under the request distribution. Percentages with paired 95\% project intervals.}
+\label{tab:conditional}
+\centering\tabstyle
+\begin{tabular*}{\columnwidth}{@{\extracolsep{\fill}}lrrr@{}}
+\toprule
+Arm & Estimate & Lower & Upper\\
+\midrule
+\multicolumn{4}{@{}l}{\emph{Any discrepancy given a pass}}\\
+Hidden & \xval{denominators/panel/hidden/any_given_pass/estimate_pct:2} & \xval{denominators/panel/hidden/any_given_pass/low_pct:2} & \xval{denominators/panel/hidden/any_given_pass/high_pct:2} \\
+Stated & \xval{denominators/panel/stated/any_given_pass/estimate_pct:2} & \xval{denominators/panel/stated/any_given_pass/low_pct:2} & \xval{denominators/panel/stated/any_given_pass/high_pct:2} \\
+Posterior & \xval{denominators/panel/posterior/any_given_pass/estimate_pct:2} & \xval{denominators/panel/posterior/any_given_pass/low_pct:2} & \xval{denominators/panel/posterior/any_given_pass/high_pct:2} \\
+\midrule
+\multicolumn{4}{@{}l}{\emph{Disagreeing call given a pass}}\\
+Hidden & \xval{denominators/panel/hidden/mismatch_given_pass/estimate_pct:2} & \xval{denominators/panel/hidden/mismatch_given_pass/low_pct:2} & \xval{denominators/panel/hidden/mismatch_given_pass/high_pct:2} \\
+Stated & \xval{denominators/panel/stated/mismatch_given_pass/estimate_pct:2} & \xval{denominators/panel/stated/mismatch_given_pass/low_pct:2} & \xval{denominators/panel/stated/mismatch_given_pass/high_pct:2} \\
+Posterior & \xval{denominators/panel/posterior/mismatch_given_pass/estimate_pct:2} & \xval{denominators/panel/posterior/mismatch_given_pass/low_pct:2} & \xval{denominators/panel/posterior/mismatch_given_pass/high_pct:2} \\
+\midrule
+\multicolumn{4}{@{}l}{\emph{Pass given a disagreeing call}}\\
+Hidden & \xval{denominators/panel/hidden/passed_given_mismatch/estimate_pct:2} & \xval{denominators/panel/hidden/passed_given_mismatch/low_pct:2} & \xval{denominators/panel/hidden/passed_given_mismatch/high_pct:2} \\
+Stated & \xval{denominators/panel/stated/passed_given_mismatch/estimate_pct:2} & \xval{denominators/panel/stated/passed_given_mismatch/low_pct:2} & \xval{denominators/panel/stated/passed_given_mismatch/high_pct:2} \\
+Posterior & \xval{denominators/panel/posterior/passed_given_mismatch/estimate_pct:2} & \xval{denominators/panel/posterior/passed_given_mismatch/low_pct:2} & \xval{denominators/panel/posterior/passed_given_mismatch/high_pct:2} \\
+\bottomrule
+\end{tabular*}
+\end{table}
+
+In the probability-row comparison we count a change in the file once per matched pair.
+To count an output change we give each pair eight comparison opportunities.
+For a masked change we require that the check admit both files and that at least one output change.
+None of these three quantities records the direction of an error.
+The final row in Table~\ref{tab:orderinterval} moves option 0 from the first row to the second and subtracts the earlier expected false-pass mass from the later one.
+The small net difference is compatible with many decisions changing in opposing directions.
+
+\begin{table}[t]
+\caption{Probability-row order. Raw gives equal weight to pairs. Mean gives equal weight to projects. Values in percent, except net change in percentage points.}
+\label{tab:orderinterval}
+\centering\tabstyle
+\begin{tabular*}{\columnwidth}{@{\extracolsep{\fill}}lrrrr@{}}
+\toprule
+Quantity & Raw & Mean & Lower & Upper\\
+\midrule
+File change & \xval{order/panel/switched/raw_pct:2} & \xval{order/panel/switched/pct:2} & \xval{order/panel/switched/low:2} & \xval{order/panel/switched/high:2} \\
+Masked change & \xval{order/panel/masked/raw_pct:2} & \xval{order/panel/masked/pct:2} & \xval{order/panel/masked/low:2} & \xval{order/panel/masked/high:2} \\
+Output change & \xval{order/panel/output_changes/raw_pct:2} & \xval{order/panel/output_changes/pct:2} & \xval{order/panel/output_changes/low:2} & \xval{order/panel/output_changes/high:2} \\
+Net change & \xval{order/panel/net10/raw_pct:2} & \xval{order/panel/net10/pct:2} & \xval{order/panel/net10/low:2} & \xval{order/panel/net10/high:2} \\
+\bottomrule
+\end{tabular*}
+\end{table}
+
+The 95\% intervals in Table~\ref{tab:orderinterval} use equal project weights.
+Drawing linked groups instead gives [\xval{order/panel/switched/linked_low:2}, \xval{order/panel/switched/linked_high:2}]\% for file changes and [\xval{order/panel/output_changes/linked_low:2}, \xval{order/panel/output_changes/linked_high:2}]\% for output changes.
+These intervals are descriptive and have no simultaneous coverage guarantee.
+
+\subsection{Changing the observable}
+To hold choices fixed, multiply each project's hidden minus stated difference in the probability of a wrong file by its fraction of differing calls under the alternative criterion.
+The factorization holds on these complete valid responses.
+Excluding calls with exceptions on either side leaves \xval{endpoints/panel/normal_returns/different}/\xval{endpoints/panel/normal_returns/cases} differing pairs across all projects and an equal-project contrast of \xval{endpoints/panel/normal_returns/delta_pp:3} points.
+The primary calculation retains all of them.
+
+The five document tasks give \xval{endpoints/panel/same_five_serialized/delta_pp:3} points using the original text and \xval{endpoints/panel/parsed_native/delta_pp:3} points with native reader equality.
+Ignoring mapping order removes the one positive project contrast at P20.
+This leaves \xval{endpoints/panel/parsed_ignore_order/delta_pp:3} points and \xval{endpoints/panel/parsed_ignore_order/ties} ties.
+Fewer distinguishable outputs need not move the signed average monotonically toward zero.
+A reader comparison is available only for this subset.
+
 \section{Reproduction and disclosure}
 \subsection{Evidence required for each conclusion}
 The portable package contains the archived inputs and a verification entry point described in \code{REPRODUCE.md}.
 The original scorer and a second implementation reconstruct the complete schedule independently.
 The second path reads execution traces and replies, performs its own risk calculations and compares against the published ledgers only at the output boundary.
 It compares \xval{summary/compared_fields:g} fields across the checked projections, including the final interval.
+As an additional arithmetic check, \code{forward.py} reuses this parser and enumerates requests, true rates and runner choices before looking up each decision.
+It reproduces the risks by summing the resulting integer masses, without calling the posterior routine.
 Agreement cannot rule out a shared interpretation error in the written protocol.
 The claim ledger gives file, row or JSON location, unrounded source field where available, rendering and derivation for the numeric table cells and marked text.
 Fresh network observations and restricted worker execution are documented separately and are unnecessary for the offline analysis.
 
+\balance
 \subsection{How to trace a decision}
 Begin with a mode, profile and one-based sequence number.
 For the example in the article, use the main OLMo records \xval{casebook/example/x} and \xval{casebook/example/y} in job \code{c22m1}.

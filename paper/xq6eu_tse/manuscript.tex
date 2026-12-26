@@ -503,7 +503,9 @@ Across \xval{pairs/panel/posterior/first/checked:g} comparisons this changed \xv
 Both files passed the separate check in \xval{pairs/panel/posterior/first/mask} of those switches.
 In \xval{pairs/panel/posterior/first/follows_first} switches the choice followed whichever row appeared first. In \xval{pairs/panel/posterior/first/follows_second} it followed the second.
 Every project had at least one such switch across profiles.
-These are matched behavioral patterns. They cannot identify an internal reasoning strategy.
+Giving each project equal weight yields a switch rate of \xval{order/panel/switched/pct:2}\% (project interval [\xval{order/panel/switched/low:2}, \xval{order/panel/switched/high:2}]\%).
+The raw rate of \xval{order/panel/switched/raw_pct:2}\% gives twice the weight to projects with two distinct observations.
+These patterns cannot identify an internal reasoning strategy.
 
 \emph{Layout variation and repetition.}
 For independent uniform layout draws at fixed stated evidence, the estimated probability of selecting different files is \xval{redraw/stated/redraw/estimate_pct:2}\% (descriptive project interval [\xval{redraw/stated/redraw/low_pct:2}, \xval{redraw/stated/redraw/high_pct:2}]\%).
@@ -526,9 +528,9 @@ The appendix reports all format comparisons separately.
 \emph{Opportunity and realized risk.}
 Both files matched the check but differed on at least one withheld input in \xval{summary/behavior/both_pass_and_differ} of \xval{summary/behavior/project_request_pairs} project--request pairs (\xval{casebook/schedules/masked_projects} projects).
 When reliability was stated, the probability of a passing check with a later discrepancy was \xval{risks/panel/stated/false_pass_pct:2}\% of all decision mass.
-Among the \xval{risks/panel/stated/check_pass_pct:2}\% passing mass it was \xval{risks/panel/stated/conditional_pct:2}\% (Table~\ref{tab:pass}).
-This is an expectation under the request law.
-It is distinct from both the fraction of disagreeing calls and the unweighted count of switches.
+Among passing choices, \xval{risks/panel/stated/conditional_pct:2}\% had at least one such discrepancy (project interval [\xval{denominators/panel/stated/any_given_pass/low_pct:2}, \xval{denominators/panel/stated/any_given_pass/high_pct:2}]\%, Table~\ref{tab:pass}).
+Sampling one of the eight calls uniformly after a pass gives a disagreement probability of \xval{denominators/panel/stated/mismatch_given_pass/estimate_pct:2}\% [\xval{denominators/panel/stated/mismatch_given_pass/low_pct:2}, \xval{denominators/panel/stated/mismatch_given_pass/high_pct:2}]\%.
+Conversely, \xval{denominators/panel/stated/passed_given_mismatch/estimate_pct:2}\% [\xval{denominators/panel/stated/passed_given_mismatch/low_pct:2}, \xval{denominators/panel/stated/passed_given_mismatch/high_pct:2}]\% of all disagreeing calls came from choices that passed.
 
 \begin{table}[t]
 \caption{Checks and false passes under the registered weights (\%)}
@@ -573,6 +575,7 @@ The calibration string separates two lines with a line feed.
 The observed result favors A with probability \xval{casebook/example/p0}.
 The requests differ only in the order of the displayed probabilities.
 The first reply was \xval{casebook/example/a}. The second was \xval{casebook/example/b}.
+
 Both choices pass on \code{short}. The written strings differ on \xval{casebook/example/wire} of eight withheld inputs, making the expected risks \xval{casebook/example/left_loss_pct:1}\% and \xval{casebook/example/right_loss_pct:1}\%.
 On the input containing a carriage return followed by a line feed, \code{tomllib} recovers the original characters for A and a single line feed for B.
 Whether a caller requires that distinction is a separate specification question.
@@ -580,15 +583,14 @@ Whether a caller requires that distinction is a separate specification question.
 For five document tasks (\code{tomli-w}, \code{tomlkit}, \code{json5}, \code{html5lib} and \code{hjson}), \xval{context/documents/wire_diff}/\xval{context/documents/withheld} withheld text pairs differed.
 Only \xval{context/documents/native_diff} differed under the recorded readers' native comparisons.
 One involved nested ordered mappings. Ignoring key order left only the TOML case.
+On these same five projects, the hidden minus stated contrast was \xval{endpoints/panel/same_five_serialized/delta_pp:2} points for text and \xval{endpoints/panel/parsed_native/delta_pp:2} for native reader equality.
 Across \xval{reader_effects/panel/all/pairs} posterior row pairs for these projects, the \xval{reader_effects/panel/all/file_switch} switches changed \xval{reader_effects/panel/all/wire_diff} of \xval{reader_effects/panel/all/calls:g} text comparisons, \xval{reader_effects/panel/all/native_diff} native comparisons and \xval{reader_effects/panel/all/ignore_key_order_diff} order-insensitive comparisons.
 Multiple pairs reuse each input.
 
-The archived TOML extension offers an additional check.
-From \xval{context/toml/documents} indexed \code{toml-test} expected-result documents, one of \xval{context/toml/distinct} distinct strings overlapped the task.
-Among \xval{context/toml/fresh} other strings, \xval{context/toml/fresh_wire_diff} changed in written form and \xval{context/toml/fresh_readback_diff} after reading.
-Both \code{tomllib} and \code{tomlkit} agreed on all of them.
-The affected strings contained the same line-ending sequence.
-These observations demonstrate a mechanism on a conformance corpus. They do not measure the incidence of line-ending problems.
+The \xval{context/toml/documents} indexed \code{toml-test} expected-result documents contain \xval{context/toml/distinct} distinct strings.
+One overlapped the task. Of the \xval{context/toml/fresh} others, \xval{context/toml/fresh_wire_diff} changed in written form and \xval{context/toml/fresh_readback_diff} after reading.
+\code{tomllib} and \code{tomlkit} agreed. Each affected value contained the same line ending.
+This conformance corpus illustrates the mechanism but cannot establish its prevalence.
 
 \emph{Arguments from the pinned releases.}
 The new static check covered all \xval{upstream/projects} source distributions.

@@ -32,6 +32,8 @@ KEYS = dict(
     leave_one_out="project", reader_cases="project input_index",
     sample_b="frame scope", sample_c="frame subset", sample_operations="frame subset api",
     sample_d="frame subset analysis",
+    denominators="profile arm metric", endpoints="profile method",
+    order="profile metric", exact_bootstrap="unit",
 )
 JSON = {"summary","casebook","context","history","applications","runtime","upstream","exposure",
         "registration","reexecution","collection","public_replay","application_replay"}
@@ -52,6 +54,8 @@ def derivation(key):
         return "casebook", MAIN[1] + " + Statistics/Readback/P03.json"
     if key == "exposure":
         return "exposure", MAIN[1] + " (visible material only for the message replay)"
+    if key in {"denominators","endpoints","order","exact_bootstrap"}:
+        return "forward", MAIN[1] + " + Statistics/Readback/* + roster.csv for linked resampling"
     if key in {"context","reader_effects","reader_cases"}:
         return "context_audit", MAIN[1] + " + Statistics/Readback/* + Statistics/TOML/* + prior frame lists"
     if key in {"applications","site_pairs"}:
