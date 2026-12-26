@@ -12,6 +12,8 @@ FACTORIAL.md
 INPUT_MIX.md
 INPUT_MIX_PLAN.md
 LINK_AUDIT.md
+LOADER.md
+LOADER_PLAN.md
 RELATED_WORK.md
 REPRODUCE.md
 SELECTION.md
@@ -71,6 +73,7 @@ history.py
 input_mix.py
 inventory.py
 legacy.py
+loader.py
 manuscript.tex
 output/pdf/appendix.pdf
 output/pdf/manuscript.pdf
@@ -130,6 +133,11 @@ results/layout_totals.csv
 results/layouts.csv
 results/leave_one_out.csv
 results/literal_numbers.csv
+results/loader.json
+results/loader_caps.csv
+results/loader_crossings.csv
+results/loader_moves.csv
+results/loader_witnesses.csv
 results/mix.json
 results/mix_blocks.csv
 results/mix_bounds.csv
@@ -203,6 +211,7 @@ test_forward.py
 test_history.py
 test_input_mix.py
 test_inventory.py
+test_loader.py
 test_reviewer.py
 test_sample.py
 test_selection.py

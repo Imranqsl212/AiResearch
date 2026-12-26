@@ -25,7 +25,7 @@ SUB = HERE.relative_to(ROOT)
 # A generated file must be recreated without using a preexisting copy. Order
 # these stages by data dependencies. Public receipts are always inputs.
 STAGES = (
-    "inventory", "recount", "forward", "input_mix", "context_audit", "exposure",
+    "inventory", "recount", "loader", "forward", "input_mix", "context_audit", "exposure",
     "casebook", "factorial", "check_design", "upstream", "assertions", "consumers",
     "coordinate_audit", "history", "chronology",
     "selection", "sample_audit", "source_replay", "applications", "plotdata", "bibliography",

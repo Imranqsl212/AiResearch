@@ -1,0 +1,39 @@
+{
+  "arms": {
+    "hidden": 228,
+    "stated": 456
+  },
+  "contrast_units": 115200,
+  "plan_sha256": "66da55f3acc446202632c95ea53099a1bde58e916267e11b994fded619c14820",
+  "rows": 684,
+  "sets": {
+    "including_invalid": {
+      "checked_vectors": 9,
+      "high": "853/2880",
+      "high_pp": 29.6180555556,
+      "low": "-3247/14400",
+      "low_pp": -22.5486111111,
+      "per_project": {
+        "lower_benchmark": 3,
+        "lower_positive": 1,
+        "upper_nonnegative": 1
+      }
+    },
+    "valid": {
+      "checked_vectors": 11,
+      "high": "221/2880",
+      "high_pp": 7.6736111111,
+      "low": "-1279/14400",
+      "low_pp": -8.8819444444,
+      "per_project": {
+        "lower_benchmark": 7,
+        "lower_positive": 2,
+        "upper_nonnegative": 1
+      }
+    }
+  },
+  "strict_pp": [
+    -33.9375,
+    32.7291666667
+  ]
+}
