@@ -1,0 +1,412 @@
+"use strict";
+
+// This module contains no model invocation, file download, or external library.
+const schedules = {main:"Main", table:"Code removed", repeat:"Repeat", value:"Boolean", reason:"Reasoning"};
+const conditions = {hidden:"Hidden", stated:"Stated", posterior:"With posterior", copy:"Copy control", named:"Named control"};
+const names = {olmo:"OLMo 3 Instruct", rnj:"Rnj 1 · adjusted", gemma:"Gemma 4", think:"OLMo 3 Think"};
+const article = "main/olmo/1686";
+const bits = [0,1];
+
+function number(value) {
+  const [a,b=1] = String(value).split("/").map(Number);
+  if (!Number.isFinite(a) || !Number.isFinite(b) || b === 0) throw Error("Invalid ratio");
+  return a/b;
+}
+function fixed(q, signed=false) {
+  const value=Math.round(Math.abs(q)*100+1e-9)/100;
+  const sign = value===0 ? "" : q < 0 ? "−" : signed ? "+" : "";
+  return sign + value.toFixed(2);
+}
+function percent(v) { return fixed(100*number(v))+"%"; }
+function change(v) { return fixed(100*number(v),true); }
+function fields(uid) {
+  const [pid,arm,...rest] = uid.split(".");
+  const [flip,menu,obs,rate,first,target] = rest.map(Number);
+  return {pid,arm,flip,menu,obs,rate,first,target};
+}
+function asUid(t) { return [t.pid,t.arm,t.flip,t.menu,t.obs,t.rate,t.first,t.target].join("."); }
+function fileName(n) { return n === null ? "No file" : "File "+n; }
+function orderedOptions(d) {
+  if (d.mode==="value") return [d.task.menu,1-d.task.menu].map(i=>d.project.options[i]).join(", ");
+  return [d.task.menu,1-d.task.menu].map(i=>"AB"[i]+" = "+d.project.options[i^d.task.flip]).join(", ");
+}
+
+function indexEvidence(db) {
+  const indices = {};
+  for (const [mode,rows] of Object.entries(db.schedules)) {
+    const uid = new Map(), choices = new Map();
+    rows.forEach(([key],i)=>{
+      if (uid.has(key)) throw Error("Duplicate scheduled UID");
+      uid.set(key,i+1);
+      const t = fields(key);
+      if (!choices.has(t.pid)) choices.set(t.pid,new Map());
+      const arms = choices.get(t.pid);
+      if (!arms.has(t.arm)) arms.set(t.arm,[]);
+      arms.get(t.arm).push(i+1);
+    });
+    indices[mode] = {uid,choices};
+  }
+  function resolve(key) {
+    if (!/^(main|table|repeat|value|reason)\/(olmo|rnj|gemma|think)\/[1-9][0-9]{0,3}$/.test(key)) return null;
+    const [mode,profile,k] = key.split("/");
+    const n = Number(k), lane = db.lanes[mode][profile];
+    if (!lane || n>lane.records.length) return null;
+    const [uid,prompt] = db.schedules[mode][n-1];
+    const task = fields(uid);
+    const [launch,terminal,choice,score] = lane.records[n-1];
+    const reply = JSON.parse(terminal).result;
+    return {key,mode,profile,n,lane,uid,prompt,task,launch,terminal,choice,score,reply,
+            project:db.projects[task.pid],indices:indices[mode].choices.get(task.pid).get(task.arm)};
+  }
+  function key(mode,p,seq) { return mode+"/"+p+"/"+seq; }
+  function related(d) {
+    const t = d.task, links = [];
+    function add(title,delta,mode=d.mode,p=d.profile) {
+      const i = indices[mode].uid.get(asUid({...t,...delta}));
+      if (i && db.lanes[mode][p]) links.push({title,other:resolve(key(mode,p,i))});
+    }
+    if (t.first>=0) add("Reverse probability rows",{first:1-t.first});
+    add("Reverse menu",{menu:1-t.menu});
+    if (d.mode!=="value") {
+      add("Reassign letters",{flip:1-t.flip});
+      add("Relabel in place",{flip:1-t.flip,menu:1-t.menu});
+    }
+    if (t.obs===0 || t.obs===1) add("Other observation",{obs:1-t.obs});
+    if (t.rate!==-1) add("Other rate",{rate:10-t.rate});
+    if (t.arm==="hidden") {
+      for(const rate of [1,9]) add("State r = "+rate+"/10",{arm:"stated",rate});
+    }
+    if (t.arm==="stated") {
+      add("Hide reliability",{arm:"hidden",rate:-1});
+      for(const first of bits) add("Show posterior, "+first+" first",{arm:"posterior",first});
+    }
+    if (t.arm==="posterior") add("Remove posterior",{arm:"stated",first:-1});
+    if (t.target!==-1) add("Other target",{target:1-t.target});
+    if (d.mode==="main") {
+      add("Remove code",{},"table");
+      add("Repeat prompt",{},"repeat");
+      add("Boolean format",{},"value");
+      if (d.profile==="olmo") add("Think profile",{},"reason","think");
+    } else {
+      add("Main schedule",{},"main",d.profile==="think" ? "olmo" : d.profile);
+    }
+    return links;
+  }
+  function select(d,mode,p,pid,arm) {
+    const collection = indices[mode].choices;
+    const profile = db.lanes[mode][p] ? p : (mode==="reason" ? "think" : "olmo");
+    const project = collection.has(pid) ? pid : [...collection.keys()].sort()[0];
+    const pool = collection.get(project);
+    const desired = pool.has(arm) ? arm : "hidden";
+    const same = indices[mode].uid.get(d.uid);
+    const ids = pool.get(desired);
+    return key(mode,profile,ids.includes(same) ? same : ids[0]);
+  }
+  function triple(d) {
+    if(d.mode!=="main" || !d.score) return null;
+    const rows = [-1,1,9].map(rate=>{
+      const t={...d.task,arm:rate<0?"hidden":"stated",rate,first:-1};
+      return resolve(key("main",d.profile,indices.main.uid.get(asUid(t))));
+    });
+    const [h,lo,hi]=rows;
+    const changed=d.project.calls.slice(2).filter(x=>!x.same).length;
+    const gain=number(h.score[1])-(number(lo.score[1])+number(hi.score[1]))/2;
+    const count=3*h.indices.length;
+    const reason=h.task.obs===2?"The two calibration outputs coincide.":
+      lo.choice===hi.choice?"The file repeats across rates.":
+      hi.choice===h.task.obs?"The switch follows the more likely setting at both rates.":
+      "The switch selects the less likely setting at both rates.";
+    // Score the same hidden choice under each *stated* law to check balance.
+    const hiddenLoss=[lo,hi].map(row=>{
+      const q=number(row.score[0]);
+      return (h.choice===1?q:1-q)*changed/8;
+    });
+    return {rows,hiddenLoss,gain,count,reason};
+  }
+  return {indices,resolve,related,select,key,triple};
+}
+
+function mount(db) {
+  const index = indexEvidence(db), $ = id=>document.getElementById(id);
+  const el = (name,value,cls)=>{
+    const node = document.createElement(name);
+    if (value!=null) node.textContent = value;
+    if (cls) node.className = cls;
+    return node;
+  };
+  const replace = (target,...nodes)=>$(target).replaceChildren(...nodes);
+  const set = (id,v)=>{ $(id).textContent = v; };
+  const svg = (name,attrs)=>{
+    const node = document.createElementNS("http://www.w3.org/2000/svg",name);
+    for (const [k,v] of Object.entries(attrs)) node.setAttribute(k,v);
+    return node;
+  };
+  const codeSection = (id,title,value)=>{
+    $(id).append(el("p",title,"record"),el("pre",value));
+  };
+  function mask(p) {
+    const out = el("span",null,"squares");
+    out.setAttribute("role","img");
+    out.setAttribute("aria-label","Check and withheld calls. "+
+      p.calls.slice(1).map(x=>x.same?"same":"different").join(", "));
+    for (const row of p.calls.slice(1)) out.append(el("span",null,row.same?"sq":"sq on"));
+    return out;
+  }
+  function plot(q,scale) {
+    const plot = svg("svg",{"aria-hidden":"true",height:24});
+    const offset=(50+42*q/scale)+"%";
+    const line=(x1,y1,x2,y2,stroke,w)=>svg("line",{x1,y1,x2,y2,stroke,"stroke-width":w});
+    plot.append(line("8%",12,"92%",12,"#c9d6df",1),line("50%",1,"50%",23,"#617988",1.5),
+                line("50%",12,offset,12,"currentColor",3),
+                svg("circle",{cx:offset,cy:12,r:3.5,stroke:"currentColor","stroke-width":2,fill:q?"currentColor":"white"}));
+    return plot;
+  }
+  function drawProjects() {
+    const scope = $("scope").value, sort = $("sort").value;
+    const scores = Object.entries(db.projects).map(([id,p])=>({
+      id,p,q:number(p.effects[scope]),count:p.calls.slice(2).filter(c=>!c.same).length
+    }));
+    scores.sort((a,b)=>(sort==="increase"?a.q-b.q:sort==="reduction"?b.q-a.q:sort==="diff"?b.count-a.count:0)
+                || a.id.localeCompare(b.id));
+    const scale = Math.max(...scores.map(x=>Math.abs(x.q)));
+    const good = scores.filter(x=>x.q>0).length, bad = scores.filter(x=>x.q<0).length;
+    const avg = scores.reduce((a,x)=>a+x.q,0)/scores.length;
+    set("panel-note",change(avg)+" pp on average. "+good+" reductions, "+bad+" increases and "+
+      (scores.length-good-bad)+" ties. Scale ±"+fixed(scale*100)+" pp. Select a project for a recorded posterior pair.");
+    replace("roster");
+    for(const {id,p,q,count} of scores) {
+      const row = el("button",null,"project-line");
+      const item = el("span",null,"package");
+      item.append(el("small",id),p.name);
+      const effect = el("span",null,"effect"+(q>0?" positive":q<0?" negative":""));
+      effect.append(plot(q,scale),el("b",change(q)));
+      row.type="button";
+      row.append(item,el("span",p.setting,"default"),mask(p),effect);
+      const [profile,seq] = p.pair, whose = scope==="panel" ? profile : scope;
+      row.setAttribute("aria-label","Inspect "+id+" "+p.name+". "+p.setting+". Check "+
+        (p.calls[1].same?"same":"different")+". "+count+" of 8 withheld calls differ. "+
+        change(q)+" points. Open "+names[whose]+" "+seq);
+      row.onclick=()=>go(index.key("main",whose,seq),true);
+      $("roster").append(row);
+    }
+  }
+  const fact = (label,value)=>{
+    const row=el("p");
+    row.append(el("span",label),el("span",value));
+    $("facts").append(row);
+  };
+  function scoreItem(label,value) {
+    const box=el("div");
+    box.append(el("strong",value),el("span",label));
+    $("scores").append(box);
+  }
+  function drawDecision(d) {
+    const {score,task:t,project:p,choice,reply} = d;
+    replace("facts"); replace("answer"); replace("scores"); replace("outcomes");
+    set("message",d.prompt);
+    const target = t.arm==="copy" ? t.target^t.flip : t.target;
+    if (score) {
+      fact("Input",p.inputs[0]);
+      fact("Observed",p.calls[0].display[t.obs%2]);
+      fact("Reliability",t.rate===-1?"Hidden":t.rate+"/10");
+      if (t.first!==-1) fact("First row",p.options[t.first]);
+    } else {
+      fact("Request",t.arm==="copy"?"Letter "+"AB"[t.target]:p.setting+" = "+p.options[target]);
+    }
+    fact("Menu",orderedOptions(d));
+    const actual = choice===null ? "No valid selection" : fileName(choice)+" · "+p.setting+" = "+p.options[choice];
+    $("answer").append(el("strong",actual),
+       el("p","Raw reply "+(reply.reply===""?'"" (empty)':reply.reply)+" · "+reply.generated_n+" tokens · "+reply.finish));
+    const count=p.calls.slice(2).filter(c=>!c.same).length;
+    $("outcomes").append(el("p","Check and eight withheld calls between files"),mask(p),
+       el("p",(p.calls[1].same?"Both files pass the check.":"Only the requested file passes the check.")+
+              " The files differ on "+count+" of 8 withheld calls."));
+    if (choice===null) {
+      scoreItem(score?"Loss":"Correct",score?"1":"No");
+      set("calculation","An invalid completed reply selects no file. No downstream execution is assigned to this answer.");
+      return;
+    }
+    if (!score) {
+      scoreItem("Control",target===choice?"Correct":"Incorrect");
+      scoreItem("Requested",fileName(target));
+      set("calculation","Direct controls are evaluated separately from the three inference conditions.");
+      return;
+    }
+    const [p0,loss,pass,missed] = score;
+    const mismatch = choice===1 ? number(p0) : 1-number(p0);
+    scoreItem("Expected loss",percent(loss));
+    scoreItem("Pass",percent(pass));
+    scoreItem("False pass",percent(missed));
+    const evidence = t.obs===2 ? "The calibration outputs coincide." :
+      t.arm==="hidden" ? "Both rates are averaged." : "The observed output identifies the runner’s file.";
+    set("calculation",evidence+" File 0 has request probability "+p0+". The chance of choosing the other file is "+
+        percent(mismatch)+". Multiply this by "+count+"/8 to obtain expected loss "+loss+
+        ". False pass is a passing check with any discrepancy, as a share of all request mass.");
+  }
+  function drawMatches(d) {
+    replace("matches");
+    for (const {title,other} of index.related(d)) {
+      const row=el("button",null,"pair");
+      row.type="button";
+      const result = other.score ? "Loss "+percent(other.score[1]) : "Control";
+      row.append(el("span",title),el("span",names[other.profile]+" #"+other.n),
+                 el("span",fileName(other.choice)),el("span",result));
+      row.onclick=()=>go(other.key,true);
+      $("matches").append(row);
+    }
+  }
+  function drawPrimary(d) {
+    const cells=index.triple(d);
+    $("primary").hidden=!cells;
+    if (!cells) return;
+    const {rows,hiddenLoss,gain,count,reason}=cells;
+    set("weighting",(d.task.arm==="posterior"?"This posterior answer is outside H1. ":"")+
+      "Hold the observed output, labels and menu fixed. Score the same hidden answer at both rates and average. "+
+      "Its two losses are "+percent(hiddenLoss[0])+" and "+percent(hiddenLoss[1])+".");
+    replace("triple");
+    rows.forEach((r,i)=>{
+      const row=el("button",null,"pair");
+      row.type="button";
+      if(r.key===d.key) row.setAttribute("aria-current","true");
+      row.append(el("span",["Hidden","Stated 1/10","Stated 9/10"][i]),el("span","#"+r.n),
+                 el("span",fileName(r.choice)),el("span","Loss "+percent(r.score[1])));
+      row.onclick=()=>go(r.key,true);
+      $("triple").append(row);
+    });
+    set("contribution",reason+" Hidden loss minus mean stated loss is "+change(gain)+
+      " pp. This set has weight 1/"+count+" in "+d.task.pid+" across the three profiles. "+
+      "Its contribution is "+change(gain/count)+" pp to the project contrast of "+change(d.project.effects.panel)+" pp.");
+  }
+  function drawCalls(d) {
+    const p=d.project;
+    replace("calls");
+    p.calls.forEach((row,i)=>{
+      const detail=el("details"), summary=el("summary"), line=el("span",null,"line");
+      const role = i===0?"Calibration":i===1?"Check":"Withheld "+(i-1);
+      const label = row.same?"Same":"Different";
+      line.append(el("span",i+" · "+role),el("code",p.inputs[i]),el("span",label,row.same?"state":"state negative"));
+      summary.append(line);
+      detail.append(summary);
+      for(const k of bits) {
+        const which = fileName(k)+" · "+p.options[k]+(d.choice===k?" · selected":"");
+        detail.append(el("p",which,"record"),el("pre",row.display[k]));
+      }
+      const extra=el("details");
+      extra.append(el("summary","Stored explicit outcomes and type digests"),el("pre",row.outputs.join("\n")));
+      detail.append(extra);
+      if (row.read) {
+        const reader = JSON.parse(row.read);
+        detail.append(el("p","Native reader equality: "+(reader.native_equal?"yes":"no")+
+          ". Ignoring key order: "+(reader.keys_ignored_equal?"yes":"no")+"."),el("pre",row.read));
+      }
+      $("calls").append(detail);
+    });
+  }
+  function drawProof(d) {
+    const p = d.project;
+    replace("source"); replace("raw"); replace("metadata");
+    for (const f of ["client0.py","client1.py","explicit.py","split.json"]) {
+      codeSection("source",f+" · SHA-256 "+p.file_hashes[f],p.code[f]);
+    }
+    codeSection("raw","S8 member and SHA-256",d.lane.journal+"\n"+d.lane.digest);
+    codeSection("raw","Line "+(2*d.n-1)+" · launch",d.launch);
+    codeSection("raw","Line "+(2*d.n)+" · terminal",d.terminal);
+    codeSection("metadata","Sequence in this schedule and full UID",d.mode+" / "+d.profile+" / "+d.n+"\n"+d.uid);
+    codeSection("metadata","Model record",JSON.stringify(db.profiles[d.profile],null,2));
+    codeSection("metadata","Execution record in S8 and SHA-256",p.executions+"\n"+p.execution_sha);
+    if (p.readback) codeSection("metadata","Reader record in S8",p.readback);
+    codeSection("metadata","S8_File.zip · SHA-256",db.archive);
+    codeSection("metadata","Inspect from the extracted review archive",
+       "python3.11 -ISB paper/xq6eu_tse/recount.py --mode "+d.mode+" --trace "+d.profile+" "+d.n);
+  }
+  function fill(id,pairs,chosen) {
+    const input=$(id);
+    const previous = Array.from(input.options,o=>[o.value,o.textContent]);
+    if (JSON.stringify(previous)!==JSON.stringify(pairs)) {
+      input.replaceChildren(...pairs.map(([id,text])=>{
+        const o=el("option",text);
+        o.value=id;
+        return o;
+      }));
+    }
+    input.value=chosen;
+  }
+  let current=index.resolve(article), pending=false;
+  function show(d,focus) {
+    current=d;
+    const {mode,profile,n,project:p,task:t} = d;
+    for(const item of document.querySelectorAll("#detail details[open]")) item.open=false;
+    const choices=index.indices[mode].choices;
+    set("series",mode==="main" ? "Primary schedule · "+d.lane.job : "Supplementary schedule · "+d.lane.job);
+    set("title",t.pid+" / "+p.name+" "+p.version+" · #"+n);
+    fill("mode",Object.entries(schedules),mode);
+    fill("profile",Object.entries(names).filter(([k])=>Object.hasOwn(db.lanes[mode],k)),profile);
+    fill("project",[...choices.keys()].sort().map(k=>[k,k+" "+db.projects[k].name]),t.pid);
+    fill("arm",Object.entries(conditions).filter(([k])=>choices.get(t.pid).has(k)),t.arm);
+    $("sequence").value=n; $("sequence").max=d.lane.records.length;
+    $("sequence").title="Any sequence number from 1 to "+d.lane.records.length+" for this model and schedule";
+    const pos = d.indices.indexOf(n);
+    set("position", (pos+1)+" of "+d.indices.length+" in condition");
+    for(const [id,dir] of [["prev",-1],["next",1]]) {
+      const other=d.indices[pos+dir];
+      $(id).disabled=other===undefined;
+      $(id).onclick=()=>{ if (other) go(index.key(mode,profile,other),false); };
+    }
+    const status=[];
+    if (profile==="rnj") status.push("Adjusted loader. This profile also missed the copy-B control threshold.");
+    if (mode!=="main") status.push("This separate schedule contributes no responses to H1.");
+    else if (t.arm!=="hidden" && t.arm!=="stated") status.push("This condition is outside the primary contrast.");
+    if (t.obs===2) status.push("Both settings gave the observed result.");
+    set("status",status.join(" "));
+    drawDecision(d); drawPrimary(d); drawMatches(d); drawCalls(d); drawProof(d);
+    if (focus) $("title").focus({preventScroll:true});
+  }
+  function render(focus) {
+    const key=location.hash.slice(1);
+    if (key==="work") return;
+    const d=index.resolve(key);
+    set("notice",!d && key!=="" && key!=="projects" ? "No such record. Choose a project below." : "");
+    $("projects").hidden=!!d;
+    $("detail").hidden=!d;
+    $("overview").setAttribute("aria-pressed",String(!d));
+    $("decision").setAttribute("aria-pressed",String(!!d));
+    if (d) show(d,focus);
+    else {
+      drawProjects();
+      if (focus) $("overview-title").focus({preventScroll:true});
+    }
+    if(focus) window.scrollTo(0,0);
+  }
+  function go(key,focus) {
+    if (location.hash==="#"+key) return render(focus);
+    pending=focus;
+    location.hash=key;
+  }
+  window.addEventListener("hashchange",()=>{render(pending);pending=false;});
+  document.querySelector(".skip").onclick=e=>{
+    e.preventDefault();
+    $("work").focus();
+  };
+  $("scope").onchange=drawProjects; $("sort").onchange=drawProjects;
+  for (const id of ["mode","profile","project","arm"]) {
+    $(id).onchange=()=>go(index.select(current,$("mode").value,$("profile").value,$("project").value,$("arm").value),false);
+  }
+  $("jump").onsubmit=e=>{
+    e.preventDefault();
+    const key=index.key(current.mode,current.profile,$("sequence").valueAsNumber);
+    if(index.resolve(key)) go(key,true);
+  };
+  $("example").onclick=()=>go(article,true);
+  $("back").onclick=$("overview").onclick=()=>go("projects",true);
+  $("decision").onclick=()=>go(current.key,true);
+  const s=db.summary;
+  set("effect",change(s.exact_delta)+" pp");
+  $("effect").className=s.delta_pp>0?"positive":"negative";
+  set("interval","95% project interval ["+change(s.exact_low)+", "+change(s.exact_high)+"]");
+  set("total",db.total.toLocaleString("en-US")+" recorded responses · "+Object.keys(db.projects).length+" projects");
+  render(false);
+}
+
+if (typeof module!=="undefined" && module.exports)
+  module.exports={indexEvidence,fields,asUid,number,change,percent,orderedOptions,article,mount};
+if (typeof document!=="undefined") mount(JSON.parse(document.getElementById("evidence").textContent));
