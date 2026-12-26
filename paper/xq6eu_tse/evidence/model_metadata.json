@@ -1,0 +1,136 @@
+[
+  {
+    "bytes": 709,
+    "kind": "manifest",
+    "match": true,
+    "observed_sha256": "ea72df8c85d75c6783ab0d00278803c53a634fc9d0fe38d3fd4ab6f35adbdbb2",
+    "started": "2026-12-26T22:13:12.349442+00:00",
+    "tag": "olmo-3:7b-instruct",
+    "url": "https://registry.ollama.ai/v2/library/olmo-3/manifests/7b-instruct"
+  },
+  {
+    "bytes": 449,
+    "json_text": "{\"model_format\":\"gguf\",\"model_family\":\"olmo3\",\"model_families\":[\"olmo3\"],\"model_type\":\"7.3B\",\"file_type\":\"Q4_K_M\",\"renderer\":\"olmo3\",\"parser\":\"olmo3\",\"architecture\":\"amd64\",\"os\":\"linux\",\"rootfs\":{\"type\":\"layers\",\"diff_ids\":[\"sha256:c50c55bd9d0d120987d4d1536daf8ae9b7a3ac682c81c9ef875c374921944bf8\",\"sha256:cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30\",\"sha256:ceaa5f78afb8d2870c886c89d6225f96e9b7d30737a230470b93cab69c357cd1\"]}}\n",
+    "kind": "v1+json",
+    "match": true,
+    "observed_sha256": "f635759f3b4ef1f9492ee3e20fe5536320bed59e17bdde51e6c91268c65a6111",
+    "started": "2026-12-26T22:13:13.645709+00:00",
+    "tag": "olmo-3:7b-instruct",
+    "url": "https://registry.ollama.ai/v2/library/olmo-3/blobs/sha256:f635759f3b4ef1f9492ee3e20fe5536320bed59e17bdde51e6c91268c65a6111"
+  },
+  {
+    "bytes": 33,
+    "json_text": "{\"temperature\":0.6,\"top_p\":0.95}\n",
+    "kind": "params",
+    "match": true,
+    "observed_sha256": "ceaa5f78afb8d2870c886c89d6225f96e9b7d30737a230470b93cab69c357cd1",
+    "started": "2026-12-26T22:13:15.970739+00:00",
+    "tag": "olmo-3:7b-instruct",
+    "url": "https://registry.ollama.ai/v2/library/olmo-3/blobs/sha256:ceaa5f78afb8d2870c886c89d6225f96e9b7d30737a230470b93cab69c357cd1"
+  },
+  {
+    "bytes": 859,
+    "kind": "manifest",
+    "match": true,
+    "observed_sha256": "d20e29ab8d0f11423b1e8da33764c8bdafc1d0abbb9971f68edd0f6d4176435f",
+    "started": "2026-12-26T22:13:19.149958+00:00",
+    "tag": "rnj-1:8b",
+    "url": "https://registry.ollama.ai/v2/library/rnj-1/manifests/8b"
+  },
+  {
+    "bytes": 489,
+    "json_text": "{\"model_format\":\"gguf\",\"model_family\":\"gemma3\",\"model_families\":[\"gemma3\"],\"model_type\":\"8.3B\",\"file_type\":\"Q4_K_M\",\"architecture\":\"amd64\",\"os\":\"linux\",\"rootfs\":{\"type\":\"layers\",\"diff_ids\":[\"sha256:e0785291058ca42a1338fa800e73fa4ec07d8d3176510616dae9af9e83ddc372\",\"sha256:d588893e14d0dd697b8df81d0df1e9951bb5f73c586f945429eb2d060b94a4e8\",\"sha256:e559197fae99eff74b0335af1ed2c75714056a122a5391c5a988e410ee81922c\",\"sha256:3685c9d39c8bb5f0b5777542e866dad6b7ed781ae226aa3584ba06775467afc9\"]}}\n",
+    "kind": "v1+json",
+    "match": true,
+    "observed_sha256": "72ed61f01ff0f3886234967819b583cbc1e52ac116b17954522b9bc2ec93f038",
+    "started": "2026-12-26T22:13:20.517231+00:00",
+    "tag": "rnj-1:8b",
+    "url": "https://registry.ollama.ai/v2/library/rnj-1/blobs/sha256:72ed61f01ff0f3886234967819b583cbc1e52ac116b17954522b9bc2ec93f038"
+  },
+  {
+    "bytes": 1409,
+    "kind": "template",
+    "match": true,
+    "observed_sha256": "d588893e14d0dd697b8df81d0df1e9951bb5f73c586f945429eb2d060b94a4e8",
+    "started": "2026-12-26T22:13:22.142622+00:00",
+    "tag": "rnj-1:8b",
+    "url": "https://registry.ollama.ai/v2/library/rnj-1/blobs/sha256:d588893e14d0dd697b8df81d0df1e9951bb5f73c586f945429eb2d060b94a4e8"
+  },
+  {
+    "bytes": 114,
+    "json_text": "{\"stop\":[\"\\u003c|start_header_id|\\u003e\",\"\\u003c|end_header_id|\\u003e\",\"\\u003c|eot_id|\\u003e\"],\"temperature\":0.2}\n",
+    "kind": "params",
+    "match": true,
+    "observed_sha256": "3685c9d39c8bb5f0b5777542e866dad6b7ed781ae226aa3584ba06775467afc9",
+    "started": "2026-12-26T22:13:24.478925+00:00",
+    "tag": "rnj-1:8b",
+    "url": "https://registry.ollama.ai/v2/library/rnj-1/blobs/sha256:3685c9d39c8bb5f0b5777542e866dad6b7ed781ae226aa3584ba06775467afc9"
+  },
+  {
+    "bytes": 1552,
+    "kind": "manifest",
+    "match": true,
+    "observed_sha256": "dc35e8d9c6061baa6f0fa870975ab6932e2542b579b13ea0f199fa4bb7300c9c",
+    "started": "2026-12-26T22:13:27.140947+00:00",
+    "tag": "gemma4:e4b",
+    "url": "https://registry.ollama.ai/v2/library/gemma4/manifests/e4b"
+  },
+  {
+    "bytes": 241,
+    "json_text": "{\"model_format\":\"gguf\",\"model_family\":\"gemma4\",\"model_families\":[\"gemma4\"],\"model_type\":\"7.5B\",\"file_type\":\"Q4_K_M\",\"renderer\":\"gemma4\",\"parser\":\"gemma4\",\"requires\":\"0.30.9\",\"draft\":{\"model_format\":\"gguf\",\"architecture\":\"gemma4-assistant\"}}\n",
+    "kind": "v1+json",
+    "match": true,
+    "observed_sha256": "7ca1ae564b24fefd47da34cc579b906b75024860ed4e5bfbfa6d6cbd9777cee5",
+    "started": "2026-12-26T22:13:28.526870+00:00",
+    "tag": "gemma4:e4b",
+    "url": "https://registry.ollama.ai/v2/library/gemma4/blobs/sha256:7ca1ae564b24fefd47da34cc579b906b75024860ed4e5bfbfa6d6cbd9777cee5"
+  },
+  {
+    "bytes": 13,
+    "kind": "template",
+    "match": true,
+    "observed_sha256": "b507b9c2f6ca642bffcd06665ea7c91f235fd32daeefdf875a0f938db05fb315",
+    "started": "2026-12-26T22:13:30.410722+00:00",
+    "tag": "gemma4:e4b",
+    "url": "https://registry.ollama.ai/v2/library/gemma4/blobs/sha256:b507b9c2f6ca642bffcd06665ea7c91f235fd32daeefdf875a0f938db05fb315"
+  },
+  {
+    "bytes": 64,
+    "json_text": "{\"draft_num_predict\":3,\"temperature\":1,\"top_k\":64,\"top_p\":0.95}\n",
+    "kind": "params",
+    "match": true,
+    "observed_sha256": "2365fbb6d97bf654fdda0353b7505baa2254c662122cff0f153e4b47e6220ded",
+    "started": "2026-12-26T22:13:32.505455+00:00",
+    "tag": "gemma4:e4b",
+    "url": "https://registry.ollama.ai/v2/library/gemma4/blobs/sha256:2365fbb6d97bf654fdda0353b7505baa2254c662122cff0f153e4b47e6220ded"
+  },
+  {
+    "bytes": 709,
+    "kind": "manifest",
+    "match": true,
+    "observed_sha256": "b8d4c92ac9c103f858f4f09a418b62de8ca1abf1b20b4020006346535634dd35",
+    "started": "2026-12-26T22:13:34.612978+00:00",
+    "tag": "olmo-3:7b-think",
+    "url": "https://registry.ollama.ai/v2/library/olmo-3/manifests/7b-think"
+  },
+  {
+    "bytes": 461,
+    "json_text": "{\"model_format\":\"gguf\",\"model_family\":\"olmo3\",\"model_families\":[\"olmo3\"],\"model_type\":\"7.3B\",\"file_type\":\"Q4_K_M\",\"renderer\":\"olmo3-think\",\"parser\":\"olmo3-think\",\"architecture\":\"amd64\",\"os\":\"linux\",\"rootfs\":{\"type\":\"layers\",\"diff_ids\":[\"sha256:3b6b58718a439291ffc1953067c4cc16587a23a88b00492c491c3d0787fb206c\",\"sha256:cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30\",\"sha256:ceaa5f78afb8d2870c886c89d6225f96e9b7d30737a230470b93cab69c357cd1\"]}}\n",
+    "kind": "v1+json",
+    "match": true,
+    "observed_sha256": "0a68a03f3c36f7b9201259dfb3a776a485e40ece5f9487465a9aadb59c3aa4ef",
+    "started": "2026-12-26T22:13:37.203595+00:00",
+    "tag": "olmo-3:7b-think",
+    "url": "https://registry.ollama.ai/v2/library/olmo-3/blobs/sha256:0a68a03f3c36f7b9201259dfb3a776a485e40ece5f9487465a9aadb59c3aa4ef"
+  },
+  {
+    "bytes": 33,
+    "json_text": "{\"temperature\":0.6,\"top_p\":0.95}\n",
+    "kind": "params",
+    "match": true,
+    "observed_sha256": "ceaa5f78afb8d2870c886c89d6225f96e9b7d30737a230470b93cab69c357cd1",
+    "started": "2026-12-26T22:13:40.509430+00:00",
+    "tag": "olmo-3:7b-think",
+    "url": "https://registry.ollama.ai/v2/library/olmo-3/blobs/sha256:ceaa5f78afb8d2870c886c89d6225f96e9b7d30737a230470b93cab69c357cd1"
+  }
+]
