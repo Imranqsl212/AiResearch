@@ -96,6 +96,10 @@ python3 -B paper/xq6eu_tse/document_check.py --build
 
 The last command additionally needs Tectonic 0.16.9 with cached XeTeX, IEEEtran class and BibTeX style resources. Append `--bundle PATH` for a complete local TeX bundle. The audit workstation has an isolated local cache under `.research-state/xq6eu-tse/texlocal`. No TeX cache or third-party font collection is packaged. With network access and permission to download TeX resources, use `--build --network` for an initial fetch. Do not combine `--network` and `--bundle`. The build runs in untrusted mode with fixed UTC epoch, checks all pages, embedded fonts, citation targets, links, table rows, rendered selectors and the vector commands of each figure at its cited destination, and compares both layouts to the stored PDFs. Byte identity can depend on the toolchain. The `--write` flags of these programs intentionally replace the generated outputs and are unnecessary for verification.
 
+## The historical holdout
+
+For the [historical S9 file comparison](FILE_EFFECTS.md), `python3.11 -ISB paper/xq6eu_tse/file_effects.py` rebuilds matched cases from per-repository facts. Add `--exhaustive` to check both tie policies by enumerating all subsets separately for each case. This last check is also part of `verify.py --deep`.
+
 ## Model fingerprints and repeat effects
 
 These commands are offline. The [model audit](MODEL_AUDIT.md) explains the exact marker alternatives, the template and tokenizer fingerprints and what cannot be verified from lengths alone.

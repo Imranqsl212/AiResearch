@@ -28,7 +28,7 @@ STAGES = (
     "inventory", "recount", "token_lengths", "repeat_effects", "loader", "forward", "input_mix", "context_audit", "exposure",
     "casebook", "factorial", "check_design", "upstream", "assertions", "consumers",
     "coordinate_audit", "history", "chronology",
-    "selection", "sample_audit", "source_replay", "applications", "plotdata", "bibliography",
+    "selection", "file_effects", "sample_audit", "source_replay", "applications", "plotdata", "bibliography",
     "claims", "statements",
 )
 INPUT_CHECKS = (("application_replay",),("application_replay","--public"),("references_check",),
@@ -176,6 +176,8 @@ def run(args):
             path=Path(w)/"decisions.csv"
             python(ROOT,"recount","--ledger",str(path),verbose=args.verbose)
             bridge(path)
+    if args.deep:
+        python(ROOT,"file_effects","--exhaustive",verbose=True)
     if args.original or args.deep:
         flags=["--deep"] if args.deep else []
         if args.viewer:
