@@ -43,3 +43,15 @@ The [extra conditional ratios and matched five-project comparisons](UNCERTAINTY.
 ## Static assertion comparison, 26 December 2026
 
 The [narrow assertion screen](ASSERTION_PLAN.md) was fixed locally in b5613b40 after the input measurements. It found two P02 hidden scalar inputs in publicly distributed tests. This is separate from overlap with allowed message values. No evidence identifies training exposure. Fourteen sites on 13 additional P10 inputs lack outcomes because of the earlier selection cap. The 51 matched sites have expected values recorded outside the project, with only three explicitly specifying a setting. A later same-input pairing is identified as post hoc in [ASSERTIONS.md](ASSERTIONS.md). No site is treated as a new request or substituted for a registered reference.
+
+## Follow-up diagnostics, 26 December 2026
+
+These additions were made after the registered results were available. No registered file, analysis population, call, outcome, stopping rule or threshold changed. The local notes are versioned design records for retrospective work.
+
+| Analysis and timing | Finding | Limitation |
+|---|---|---|
+| [Repository ranks](SELECTION.md), note in `5510e1a9` before reconstructing every S9 position | The only priority stratum with eligible E projects in both segments has two earlier and seven later projects. | The cohort changed over the posting boundary. The timing comparison cannot isolate a time effect. |
+| [Input frequencies](INPUT_MIX.md), note in `e59c2e77` before optimizing weights | Omitting one call per project preserves the sign of the implemented contrast. Unrestricted weights on those eight calls can reverse it. | The extrema are possibilities on known calls. No production frequencies were measured. |
+| [Fixed and coordinated readers](CONSUMERS.md), note in `010d0c63` after looking at producers and before measuring readbacks | In three purposive cases 84 of 116 changed producer results still differed after fixed reading. None differed with coordination. Both campaigns gave the same records. | A coordinated reader is an additional change. Both campaigns shared machine and software. The selected projects have complementary operations. |
+| [Precision](COORDINATE_PLAN.md), note in `966a4cb7` after finding six shared reconstruction failures | Two projections using a grid step of 0.00001 reproduced all coordinated outcomes. | Neither exact agreement with the official call nor rounding establishes the suitability of this precision for a user. No tolerance was added. |
+| [Optional local packet preflight](author_packets.py) after inspecting the study | The masked arithmetic export reproduces the eight summary entries. Both developer forms were empty and retained the requested staged fields. | An AI implementation with prior result access verified the projection. No person, participation, judgment, inter-rater agreement or blinded replication is claimed. |

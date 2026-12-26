@@ -129,6 +129,20 @@ From the extracted package, add `--portable` to the provenance command. The loca
 
 The [history of access](CHRONOLOGY.md) distinguishes concurrent projects, recorded availability and declared knowledge. In a full checkout with both historical protocol commits available, `python3.11 -ISB paper/xq6eu_tse/chronology.py --git` also reads the earlier Git objects and checks the original S5 time markers if still present. Without `--git` the program compares the saved GitHub projection against archived contents. It uses no network.
 
+## Optional local preflight for the authors
+
+The existing, ignored Independent directory contains three templates. These stay outside the review ZIP. Only an author checkout with the original files can run this additional check.
+
+```sh
+python3.11 -ISB paper/xq6eu_tse/author_packets.py --parts
+```
+
+The [preflight](author_packets.py) checks 42 retained files in the earlier edition. It compares 1,200 typed fingerprints and the three complete response vectors up to permutation of the aliases. From the arithmetic export alone it separately computes the 270 inference blocks, 18 control margins and eight summary fields. The comparison uses eight decimals on the probability scale for the block means and absolute tolerance below 10⁻¹¹ for the summary, including both order statistics. The scorer stops if this complete packet no longer has exactly its recorded replies. The general scorer separately handles invalid and missing outcomes.
+
+It verifies the two empty 30-item worksheets and reconstructs the displays for each stage from their designated inputs and execution records. A visible calibration value may recur in other contexts. Neither the aliases nor the staging establish that a person would be blind. No returned file or participant data is read. Do not give the article, its source code, answer key or review package to someone undertaking a blind calculation. Actual recruitment, consent, independence and authorship are separate decisions.
+
+The optional `--parts` step calls the original file partitioner with a temporary destination. It re-creates the five derived journal archives, checks the remaining five digests and reconstructs S2 and S3 byte for byte. This resolves all 47 entries of the old author manifest without keeping the redundant 81,864,489 bytes. No worksheet, earlier paper or study archive is modified.
+
 ## Packaging in an author checkout
 
 ```sh
