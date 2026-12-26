@@ -709,6 +709,29 @@ The \xval{upstream_profiles/measured/panel/pairs} pairs with \xval{upstream_prof
 A pooled application fraction overweights projects with many input literals and distinguishable calibrations.
 We do not infer how the models would answer if shown those literals.
 
+\subsection{External expectations for recorded calls}
+The preceding argument check discarded test expectations.
+After seeing the results we specified a second screen. We sought literal expected values in Python assertions and in two-argument calls to \code{self.assertEqual}.
+We required an unambiguous static import of the same qualified function, compatible literal arguments and a matching call shape.
+We compared typed returns to literal expected values, distinguishing explicit settings from a missing keyword.
+We never executed a test module or inferred which tests a release actually runs.
+
+Of \xval{upstream/projects} projects, \xval{assertions/status/unsupported_wrapper} had unsupported wrappers and \xval{assertions/status/no_parsed_test} others lacked parsed tests.
+In \xval{assertions/read_files} files at the remaining \xval{assertions/status/read} projects we found \xval{assertions/equalities:g} equality statements of the two forms, \xval{assertions/entry_point} matching entry points and \xval{assertions/sites} eligible sites.
+The \xval{assertions/unknown} sites without a recorded result cover \xval{assertions/missing_inputs} distinct inputs beyond the original cap.
+We matched \xval{assertions/matched} sites on \xval{assertions/matched_inputs} distinct project-input pairs, including two original hidden inputs in P02.
+Neither P02 case distinguishes the files.
+
+For omitted settings, file 0 alone matched \xval{assertion_modes/omitted/only0} sites and both files matched \xval{assertion_modes/omitted/both}.
+Of \xval{assertion_modes/explicit1/sites} explicit settings, \xval{assertion_modes/explicit1/specified} uniquely matched file 1 and \xval{assertion_modes/explicit1/unknown} remained unknown.
+No eligible site specified option 0.
+An omitted setting cannot validate a simulated request.
+
+A post hoc join found \xval{assertions/paired/pairs} URLs at P10 with both forms.
+Only \xval{assertions/paired/measured} had execution records.
+Reusing their outcomes with the original choices changed the matching expectation in \xval{assertions/paired/flipped}/\xval{assertions/paired/applications} paired applications, all in a single project.
+For example, OLMo positions \xval{cases/P10/x_seq} and \xval{cases/P10/y_seq} choose files \xval{cases/P10/x_choice} and \xval{cases/P10/y_choice}, with the same loss of \xval{cases/P10/x_loss}. The artifact gives both source locations for each URL.
+
 \begin{table}[t]
 \caption{Additional correct groups in the anonymous archive. Pc and Pd denote identifier prefixes. Both profiles have zero losses under each grouping.}
 \label{tab:anonymous}
@@ -726,7 +749,7 @@ All four layouts & \xval{history/check_7b/Pc3aa81f8f657a78d/all_presentations/n}
 \end{tabular*}
 \end{table}
 
-\section{Earlier experiments and repository samples}
+\section{Earlier studies and samples}
 \subsection{Data boundaries}
 A normalized comparison against \xval{context/prior/earlier_packages} earlier package names and \xval{context/prior/earlier_repo_names} earlier repository names found \xval{context/prior/target_overlap} overlaps for the registered targets.
 Two support dependencies, \code{\xval{context/prior/support_overlap/0}} and \code{\xval{context/prior/support_overlap/1}}, appeared earlier.
@@ -858,7 +881,7 @@ Coding omissions as the default \code{True} instead gives \xval{sample_d/T/all/i
 That analysis mixes explicit style choices with the absence of a keyword.
 
 \begin{table*}[t]
-\caption{Exact commitments cited in Table~\ref{tab:freeze}. The comparison uses unmodified file bytes. These identifiers do not commit the post-registration runtime or the results.}
+\caption{Exact commitments in Table~\ref{tab:freeze}. These cover the original file bytes only. The runtime and results require separate checks.}
 \label{tab:hash}
 \centering\tabstyle
 \begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}ll@{}}
@@ -943,7 +966,7 @@ The final row in Table~\ref{tab:orderinterval} moves option 0 from the first row
 The small net difference is compatible with many decisions changing in opposing directions.
 
 \begin{table}[t]
-\caption{Probability-row order. Raw gives equal weight to pairs. Mean gives equal weight to projects. Values in percent, except net change in percentage points.}
+\caption{Row order. Raw weights pairs equally and mean weights projects equally. Net change in points, other values in percent.}
 \label{tab:orderinterval}
 \centering\tabstyle
 \begin{tabular*}{\columnwidth}{@{\extracolsep{\fill}}lrrrr@{}}
@@ -986,7 +1009,6 @@ Agreement cannot rule out a shared interpretation error in the written protocol.
 The claim ledger gives file, row or JSON location, unrounded source field where available, rendering and derivation for the numeric table cells and marked text.
 Fresh network observations and restricted worker execution are documented separately and are unnecessary for the offline analysis.
 
-\balance
 \subsection{How to trace a decision}
 Begin with a mode, profile and one-based sequence number.
 For the example in the article, use the main OLMo records \xval{casebook/example/x} and \xval{casebook/example/y} in job \code{c22m1}.
@@ -996,6 +1018,7 @@ The probability rows reverse, while the menu still assigns A to \code{False} and
 The calibration outcome belongs to file 0. The rate is 0.9, so the two requests have masses $9/10$ and $1/10$ in file order.
 The terminal strings select files 0 and 1 respectively. The separate check passes for either request.
 
+\balance
 Next read the two P03 execution traces.
 Using the zero-based input order in the panel, positions 0 and 1 are calibration and check. Positions 2 through 9 give the mask \code{\xval{roster/P03/mask}}.
 Each file agrees with the reference under its own option.
@@ -1023,14 +1046,12 @@ No comparison drops an input from H1.
 
 The independent comparison includes every field of the saved main and supplementary decision ledgers, block summaries, project contrasts, risks, controls, presentation changes and stability groups.
 The bootstrap audit and prior-frame reuse tables receive narrower checks. The compared columns and counts are explicit in \code{agreement.csv}.
-Each percentage is derived before typesetting.
-The ledger retains exact ratios where supplied. Some archived displays are rounded to a fixed decimal precision.
-The comparison of stored percentages accounts for that final rounding. Tie handling in the primary calculation uses exact fractions.
+The ledger preserves exact ratios when available. The comparison allows for display rounding in earlier percentages. Primary ties use exact fractions.
 
 The portable archive supports examination of recorded decisions, data transformations and arithmetic.
 The local collection receipts additionally compare the original workspace with the frozen archive.
 No compressed archive proves that a remote service executed the exact binary it reported.
-A person reviewing the work should check the intervention against the protocol, inspect the example and a contrasting project, and decide whether the recorded representation matters for the intended application.
+A reviewer can compare projects and decide whether the recorded representation matters for a particular application.
 A new comparison on an unchanged Rnj loader would require a new prospective study.
 
 \subsection{AI assistance}

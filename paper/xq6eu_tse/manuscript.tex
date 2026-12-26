@@ -348,14 +348,15 @@ Their squared coefficients recover every matched switch frequency and~(\ref{eq:r
 This makes both the aggregate statistic and a particular disagreement auditable from the same set of actions.
 
 \subsection{Checks on generalization}
-We distinguish three retrospective probes of the execution endpoint.
+We use three retrospective probes of the execution endpoint.
 First, we vary which of the nine non-calibration inputs serve as checks, holding choices fixed.
 Second, for five document-producing tasks we read the results through specified parsers.
 Third, we look for additional literal arguments in tests shipped with the same source releases.
 We fixed a separate local extraction note and the source hashes after seeing H1 and before extracting those arguments.
 The test code is parsed as data. At most 32 distinct new arguments per project, ordered by digest, enter the original wrappers.
 We retain both directions of execution and both explicit calls.
-No source assertions, new request labels or new assistant replies enter this exercise.
+We then look for literal expectations in those releases for calls with matching arguments and context.
+We separate omitted settings from explicit ones and reuse only existing model decisions.
 These probes assess dependence on measurement decisions. None replaces a registered observation.
 
 \section{Results}
@@ -409,21 +410,18 @@ $^*$Rnj used a loader override. Modal counts exclude tied posteriors. Risk inclu
 The hidden mean was \xval{risks/panel/hidden/risk_pct:2}\% and the stated mean was \xval{risks/panel/stated/risk_pct:2}\% (Table~\ref{tab:risk}).
 The reduction for the implemented panel was \xval{contrasts/panel/hidden/delta_pp:2} pp, with 95\% interval [\xval{contrasts/panel/hidden/low_pp:4}, \xval{contrasts/panel/hidden/high_pp:4}] pp.
 Stating the rate helped on \xval{contrasts/panel/hidden/wins} projects, hurt on \xval{contrasts/panel/hidden/losses}, and tied on \xval{contrasts/panel/hidden/ties}.
-The interval favors hiding under the registered rule.
 The magnitude is small relative to the five-point benchmark.
 
-The average conceals variation across profiles (Fig.~\ref{fig:intervals}).
-The OLMo reduction was \xval{contrasts/olmo/hidden/delta_pp:2} pp, Rnj \xval{contrasts/rnj/hidden/delta_pp:2} pp and Gemma \xval{contrasts/gemma/hidden/delta_pp:2} pp.
+The contrasts differ by profile (Fig.~\ref{fig:intervals}), with \xval{contrasts/olmo/hidden/delta_pp:2} pp for OLMo, \xval{contrasts/rnj/hidden/delta_pp:2} pp for Rnj and \xval{contrasts/gemma/hidden/delta_pp:2} pp for Gemma.
 Omitting OLMo reverses the sign to \xval{sensitivity/omit_olmo/delta_pp:2} pp.
 Omitting Rnj gives \xval{sensitivity/omit_rnj/delta_pp:2} pp.
-These are changes of target population.
+Both change the fixed panel.
 
 \emph{Protocol sensitivity.}
 If the question requires an unmodified Rnj loader, only \xval{bounds/unadapted_loader/complete_blocks}/\xval{bounds/unadapted_loader/n_blocks} project--profile blocks are complete.
 No project then has all three required profiles.
 The conservative full-panel bounds are [\xval{bounds/unadapted_loader/low_pp:2}, \xval{bounds/unadapted_loader/high_pp:2}] pp.
-That comparison is unresolved.
-Treating invalid replies as unknown in the observed panel changes nothing, since every main reply was valid.
+Recoding invalid replies as missing has no effect here. Every main reply was valid.
 
 \emph{Project sensitivity.}
 Omitting each project in turn gives \xval{contrasts/panel/hidden/loo_min_pp:2} to \xval{contrasts/panel/hidden/loo_max_pp:2} pp.
@@ -433,17 +431,16 @@ Repository owners were distinct.
 Equal prompt weights within arms yield \xval{sensitivity/equal_prompt_within_arm/delta_pp:2} pp, and the distinct-output subset gives \xval{sensitivity/distinct/delta_pp:2} pp.
 The shared-output contribution is exactly zero.
 Enumerating the finite resampling distribution by convolution gives endpoints \xval{summary/exact_composition/low_pp:4} and \xval{summary/exact_composition/high_pp:4} pp.
-This numerical check leaves the registered simulated interval in place.
+The simulated interval remains primary.
 
 \emph{Strategies.}
 Always choosing A, B, file 0, file 1, the observed option or its opposite gives the same stated risk of \xval{risks/keep/stated/risk_pct:2}\% under balance.
 The last two policies choose file 0 for shared observations.
 The posterior-mode rule uses the observed option at high reliability and its opposite at low reliability, choosing file 0 in ties.
 It attains \xval{risks/rate_rule/stated/risk_pct:2}\% expected mismatch without a model.
-Even this rule can select against the actual request.
-A hypothetical procedure given the true request has zero loss.
+An oracle told the true request has zero loss.
 
-\finding{1}{The implemented three-profile contrast favors withholding the rate. H1 lacks support. The data leave the outcome for the unmodified runtime indeterminate.}
+\finding{1}{The implemented panel favors hiding the rate. H1 lacks support. The unmodified runtime remains unresolved.}
 
 \begin{figure*}[t]
 \centering\includegraphics[width=\textwidth]{figures/projects.pdf}
@@ -606,7 +603,17 @@ With equal weight for the \xval{upstream/covered_projects} contributing projects
 Applying the same archived posterior choices in both row orders gave \xval{upstream_profiles/measured/panel/different_calls}/\xval{upstream_profiles/measured/panel/calls:g} different outcomes.
 The equally weighted percentage was \xval{upstream_profiles/measured/panel/equal_project_call_pct:2}\% versus \xval{upstream_profiles/measured/panel/original_call_pct:2}\% on the original inputs.
 Requiring both a matching static import and a supported return or exception leaves \xval{upstream_profiles/supported_imported/panel/projects} projects and \xval{upstream_profiles/supported_imported/panel/different}/\xval{upstream_profiles/supported_imported/panel/inputs} differing arguments.
-The original wrappers receive new arguments. The upstream assertions play no role.
+
+\emph{Test expectations written outside this study.}
+The separate assertion screen linked \xval{assertions/matched} of \xval{assertions/sites} literal expectations to recorded calls in \xval{assertions/matched_projects} projects.
+Only \xval{assertions/explicit_matched} linked sites explicitly specified a setting.
+Each agreed uniquely with the corresponding file.
+
+In \code{w3lib}, two measured URLs occur in tests both with and without an explicit \code{keep\_fragments=True}.
+On each URL, one file alone matches the omitted setting's expected value and the other alone matches the explicit setting's.
+Of \xval{assertions/paired/orders} row-order pairs, \xval{assertions/paired/switched} switch which expectation the selected file meets.
+Yet either choice has the same expected loss, \xval{cases/P10/x_loss}, because the calibration URL has no fragment and tells us nothing about the request.
+This example shows how an unchanged expected risk can coexist with a change that matters to a specific test.
 
 \finding{3}{The original checks frequently admit both files. The measured consequences depend on the chosen check, the input mix and the downstream comparison. A change in program text output alone overstates the number of differences visible through the readers we tested.}
 
@@ -674,7 +681,7 @@ Purposive selection, small packages, one task per library, constructed checks an
 The sample includes only fixed local-model profiles under constrained decoding.
 A different model mix can change the sign.
 Release-test literals favor simple calls, some targets have no tests in the source release, and \xval{upstream/singleton} contributing projects supplied only one argument.
-The source function, other arguments and surrounding assertions can be lost during projection.
+The argument projection can lose call context. The narrower assertion screen cannot establish dynamic binding or test execution.
 The reader subset and TOML example were examined with outcomes visible.
 These examples support existence claims. Neither the reader subset nor the repository samples estimate production rates.
 
@@ -711,7 +718,7 @@ The internal reviews are AI-generated.
 Human verification of the claims, citations, contributions and final wording is pending.
 The draft assigns no authorship to an AI system.
 
-\IEEEtriggeratref{22}
+\IEEEtriggeratref{20}
 \bibliographystyle{IEEEtran}
 \bibliography{references}
 \end{document}
