@@ -22,7 +22,7 @@ The [field audit](PROTOCOL_MATRIX.md) distinguishes the prior access declared in
 
 ## Closure
 
-The final main receipt preceded the 21:30 deadline. The study has no unfinished main request in the implemented configuration. No extension of the closed window is requested. Establishing a default-loader comparison would be a separate study requiring a new registration before data collection, explicit compute authorization, new start and stop times, and a fixed treatment of load failure. It cannot retrospectively replace a response here.
+The final main receipt preceded the 21:30 deadline. The study has no unfinished main request in the implemented configuration. No extension of the closed window is requested. Establishing a default-loader comparison would be a separate study requiring a new registration before data collection, explicit compute authorization, new start and stop times, and a fixed treatment of load failure. It cannot retrospectively replace a response here. An [unfiled follow-up draft](FOLLOWUP_DRAFT.md) proposes a new window and a feasibility gate for that distinct technical question. It confers no authorization.
 
 ## Separate historical artifacts and transport
 
