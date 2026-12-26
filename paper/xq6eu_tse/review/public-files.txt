@@ -2,6 +2,7 @@ ASSERTIONS.md
 ASSERTION_PLAN.md
 CHRONOLOGY.md
 CLAIMS.md
+CONSUMERS.md
 CONSUMER_PLAN.md
 COORDINATE_PLAN.md
 DEVIATIONS.md
@@ -29,7 +30,9 @@ check_design.py
 chronology.py
 claims.py
 consumer_run.py
+consumers.py
 context_audit.py
+coordinate_audit.py
 crosscheck.py
 design.py
 diagnostics.py
@@ -39,6 +42,8 @@ evidence/application_replay.json
 evidence/assertions.jsonl
 evidence/collection.json
 evidence/consumers.jsonl
+evidence/consumers_repeat.jsonl
+evidence/coordinates.json
 evidence/links.jsonl
 evidence/public_replay.json
 evidence/publications.json
@@ -94,9 +99,17 @@ results/casebook.json
 results/cases.csv
 results/chronology.json
 results/claims.csv
+results/consumer_inputs.csv
+results/consumer_orders.csv
+results/consumer_profiles.csv
+results/consumer_risks.csv
+results/consumer_totals.csv
+results/consumers.json
 results/context.json
 results/contrasts.csv
 results/controls.csv
+results/coordinate_inputs.csv
+results/coordinate_totals.csv
 results/coverage.csv
 results/denominators.csv
 results/disclosure.csv
@@ -178,6 +191,7 @@ test_assertions.py
 test_audit.py
 test_check_design.py
 test_chronology.py
+test_consumers.py
 test_exposure.py
 test_factorial.py
 test_forward.py
