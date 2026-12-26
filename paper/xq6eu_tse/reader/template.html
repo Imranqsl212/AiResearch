@@ -16,7 +16,8 @@
     <nav aria-label="Review">
       <button id="overview" type="button">Projects</button>
       <button id="decision" type="button">Decisions</button>
-      <button id="example" type="button">Paper example <span aria-hidden="true">↗</span></button>
+      <button id="readbacks" type="button">Readbacks</button>
+      <button id="example" type="button"><span class="wide">Paper </span>example <span aria-hidden="true">↗</span></button>
     </nav>
   </div>
 </header>
@@ -67,6 +68,32 @@
       <p>Opening a project starts with a matched pair of posterior displays. Use the condition menu to inspect hidden and stated reliability or the two controls. The paper example opens OLMo 1686. Its probability rows are reversed in 1689.</p>
     </details>
   </section>
+  <section id="read" aria-labelledby="read-title" hidden>
+    <div class="read-head">
+      <div class="eyebrow">Exploratory readback · 26 December 2026 · Outside H1</div>
+      <h1 id="read-title" tabindex="-1">What reaches the caller?</h1>
+      <p class="intro">The model saw the same probabilities in a different order. Follow both choices through an executed Python call and a second program that reads its result.</p>
+    </div>
+    <div class="read-pick">
+      <label>Project<select id="read-project"></select></label>
+      <label>Withheld call<select id="read-call"></select></label>
+      <label>Consumer setting<select id="read-mode"></select></label>
+    </div>
+    <div class="read-input"><span class="eyebrow">Input</span><code id="read-input"></code></div>
+    <div class="reading" id="read-paths"></div>
+    <div class="finding" id="read-result" role="status"></div>
+    <p id="read-context"></p>
+    <details>
+      <summary>How to read the comparison</summary>
+      <p>Both files match their respective explicit calls. A fixed consumer uses one convention for both files. A coordinated consumer knows which file wrote the value and adjusts its own convention. This requires a separate intervention. The model selected only the producer.</p>
+      <p>The JSON display represents tuples as arrays. Readbacks compare numeric pairs in order or typed, nested dictionary values without key insertion order. Input recovery is a separate check. The three projects and paired examples were selected after studying the results. The additional calls from the source releases are reported separately in CONSUMERS.md.</p>
+      <p id="read-coverage"></p>
+    </details>
+    <details>
+      <summary>Execution digests and reproduction</summary>
+      <div id="read-proof"></div>
+    </details>
+  </section>
   <section id="detail" aria-labelledby="title" hidden>
     <div class="crumb">
       <button id="back" type="button">← All projects</button>
@@ -102,6 +129,7 @@
         <div id="outcomes"></div>
         <div class="scores" id="scores"></div>
         <div class="fine" id="calculation"></div>
+        <button id="read-case" type="button" hidden>Explore the paired readback example →</button>
       </article>
     </div>
     <div class="subsection" id="primary">
@@ -128,7 +156,7 @@
     </div>
   </section>
 </main>
-<footer class="edge"><span id="total"></span><span>Offline review · S8 · 10.17605/OSF.IO/XQ6EU</span></footer>
+<footer class="edge"><span id="total"></span><span>Offline review · S8 and follow-up · 10.17605/OSF.IO/XQ6EU</span></footer>
 <script type="application/json" id="evidence">@@DATA@@</script>
 <script>@@SCRIPT@@</script>
 </body>

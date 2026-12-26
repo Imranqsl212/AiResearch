@@ -5,7 +5,7 @@
 const fs = require("node:fs"), path = require("node:path");
 const assert = require("node:assert/strict");
 const {createHash}=require("node:crypto");
-const {fields,asUid,indexEvidence,number,change,percent,orderedOptions,article} = require("./decisions.js");
+const {fields,asUid,indexEvidence,number,change,percent,orderedOptions,article,readCase} = require("./decisions.js");
 const page=fs.readFileSync(process.argv[2]||path.join(__dirname,"../output/review/Decisions.html"),"utf8");
 function digest(text,kind="hex") { return createHash("sha256").update(text,"utf8").digest(kind); }
 const style=page.split("<style>")[1].split("</style>")[0];
@@ -19,6 +19,49 @@ assert.equal(page.split("<script").length,3);
 const src=page.split('<script type="application/json" id="evidence">')[1].split("</script>")[0];
 assert.ok(!src.includes("<"));
 const db=JSON.parse(src), idx=indexEvidence(db);
+for (const invalid of ["read/P11/0/0","read/P11/9/0","read/P11/2/2","read/P19/1/1","read/P19/7/own",
+                        "read/P99/1/0","read/P10/3/1","read/P11/01/0","read/P11/2/own/"]) {
+  assert.equal(readCase(db,idx,invalid),null);
+}
+let readRoutes=0;
+for(const [pid,producer,fixed] of [["P11",6,6],["P19",4,0],["P21",5,5]]) {
+  const project=db.projects[pid];
+  assert.equal(project.consumer.first,2);
+  assert.equal(project.calls[1].same,true);
+  for (const mode of (pid==="P19"?["0"]:["0","1","own"])) {
+    let outputs=0, observed=0;
+    for(let i=1;i<=8;i++) {
+      const view=readCase(db,idx,"read/"+pid+"/"+i+"/"+mode);
+      assert.equal(view.input,project.inputs[i+1]);
+      assert.equal(view.paths[0].d.task.first,0);
+      assert.equal(view.paths[1].d.task.first,1);
+      assert.equal(view.paths[0].file,1-view.paths[1].file);
+      assert.equal(view.produced,!project.calls[i+1].same);
+      assert.equal(view.changed,mode==="own"?0:fixed);
+      const raw=JSON.parse(view.input);
+      const decoded=[];
+      for (const p of view.paths) {
+        assert.equal(p.d.task.pid,pid);
+        assert.equal("AB"[p.file^p.d.task.flip],JSON.parse(p.d.reply.reply));
+        assert.equal(p.setting,mode==="own"?p.file:Number(mode));
+        assert.equal(p.source,JSON.parse(project.calls[i+1].outputs[p.file])[2]);
+        const value=JSON.parse(p.read.value);
+        decoded.push(value);
+        if(p.recovers) assert.deepEqual(value,raw);
+        else assert.notDeepEqual(value,raw);
+        if(mode==="own"||pid==="P19"||p.setting===p.file) assert.equal(p.recovers,true);
+        if(pid==="P11") assert.deepEqual(value,p.setting===p.file?raw:raw.map(([a,b])=>[b,a]));
+      }
+      if (view.different) assert.notDeepEqual(decoded[0],decoded[1]);
+      else assert.deepEqual(decoded[0],decoded[1]);
+      outputs+=view.produced; observed+=view.different; readRoutes++;
+    }
+    assert.equal(outputs,producer);
+    assert.equal(observed,mode==="own"?0:fixed);
+  }
+}
+assert.equal(readRoutes,56);
+console.log("Verified 56 readback views with 112 links to paired producer choices.");
 for (const invalid of ["main/rnj/0","main/olmo/2100","reason/rnj/23","reason/think/405",
   "value/think/25","table/olmo/02","not-found","main/olmo/1.5","main/olmo/1/2"]) assert.equal(idx.resolve(invalid),null);
 

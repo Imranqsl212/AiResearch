@@ -126,6 +126,31 @@ function indexEvidence(db) {
   return {indices,resolve,related,select,key,triple};
 }
 
+// Every route refers to one of the actual 24 inputs. Compare the normalized
+// typed result digests, never the display spelling of a value.
+function readCase(db,index,key) {
+  const match=/^read\/(P[0-9]{2})\/([1-8])\/(0|1|own)$/.exec(key);
+  if(!match) return null;
+  const [,pid,k,mode]=match, i=Number(k), p=db.projects[pid];
+  if(!p?.consumer || (pid==="P19" && mode!=="0")) return null;
+  const {reads,routine,counts}=p.consumer;
+  const [profile,x,y]=p.pair;
+  const paths=[x,y].map((n,row)=>{
+    const d=index.resolve(index.key("main",profile,n));
+    const file=d.choice, setting=mode==="own"?file:Number(mode);
+    const read=reads[i-1].matrix[file][setting];
+    const producer=JSON.parse(p.calls[i+1].outputs[file]);
+    const argument=pid==="P11"?"precision=5, geojson="+p.options[setting]:
+      pid==="P19"?"{}":"splitter="+p.options[setting];
+    return {d,row,file,read,setting,producer:producer[1],source:producer[2],
+            call:routine+"(value, "+argument+")",recovers:read.normalized===reads[i-1].original};
+  });
+  return {pid,i,p,mode,paths,profile,input:p.inputs[i+1],
+      different:paths[0].read.normalized!==paths[1].read.normalized,
+      produced:paths[0].source!==paths[1].source,
+      changed:counts[mode==="own"?"coordinated":"fixed"+mode]};
+}
+
 function mount(db) {
   const index = indexEvidence(db), $ = id=>document.getElementById(id);
   const el = (name,value,cls)=>{
@@ -331,6 +356,51 @@ function mount(db) {
     }
     input.value=chosen;
   }
+  function readKey(pid) {
+    return "read/"+pid+"/"+db.projects[pid].consumer.first+"/0";
+  }
+  let lastRead=readKey("P11");
+  function drawReadback(r,focus) {
+    const {pid,p,mode,paths,i,profile}=r;
+    lastRead="read/"+pid+"/"+i+"/"+mode;
+    fill("read-project",Object.entries(db.projects).filter(([,p])=>p.consumer)
+      .map(([id,p])=>[id,id+" · "+p.name+" "+p.version]),pid);
+    fill("read-call",p.calls.slice(2).map((c,i)=>[String(i+1),(i+1)+" · "+(c.same?"Equal outputs":"Different outputs")]),String(i));
+    const options=pid==="P19"?[["0","Patch an empty dictionary"]]:
+      [...bits.map(j=>[String(j),"Fixed at "+p.options[j]]),["own","Match each producer"]];
+    fill("read-mode",options,mode);
+    set("read-input",r.input);
+    replace("read-paths"); replace("read-proof");
+    for (const {d,row,file,read,call,producer,recovers,source} of paths) {
+      const pane=el("article"), answer=JSON.parse(d.reply.reply);
+      const button=el("button","Inspect "+names[profile]+" #"+d.n+" →");
+      button.type="button"; button.onclick=()=>go(d.key,true);
+      pane.append(el("div",fileName(row)+" probability first","fine"),
+        el("h2",answer+" → "+fileName(file)+" · "+p.options[file]),
+        el("div","Producer result · JSON view","eyebrow"),el("pre",JSON.stringify(producer)),
+        el("p",call,"record"),el("pre",read.value,"decoded"),
+        el("p",recovers?"Exact input recovered":"Input not recovered","record "+(recovers?"positive":"negative")),
+        button);
+      $("read-paths").append(pane);
+      codeSection("read-proof",fileName(file)+" · Producer, typed readback and comparison digests",
+        [source,read.typed,read.normalized].join("\n"));
+    }
+    const finding=el("strong",r.different?"The readbacks differ. ":"The readbacks agree. ");
+    const first=r.produced?"The two files produced different results. ":"Both files produced the same result. ";
+    replace("read-result",finding,el("span",first+"With this consumer, "+r.changed+" of 8 withheld inputs give different readbacks."));
+    const note=pid==="P11"?
+      "The coordinate order depends on both settings. With ten additional arguments drawn from release tests, coordinating the settings gives matching paths, but six of them lose input precision.":
+      pid==="P19"?"A patch can contain different numbers of operations and still yield the same dictionary. An application counting events can observe the distinction.":
+      "Using the wrong separator can leave a flat key where the caller expects a nested lookup. A coordinated splitter requires knowing how each dictionary was written.";
+    set("read-context",note);
+    set("read-coverage",names[profile]+" decisions "+paths.map(x=>x.d.n).join(" and ")+
+      " both pass the original check. The two messages differ only in the order of the posterior rows. The request probability for file 0 is "+paths[0].d.score[0]+".");
+    codeSection("read-proof","S8 input and explicit result · execution index "+(i+1),p.executions+"\n"+p.execution_sha);
+    codeSection("read-proof","First and repeated readback files · SHA-256","evidence/consumers.jsonl\n"+
+      db.receipts.initial+"\nevidence/consumers_repeat.jsonl\n"+db.receipts.repeat);
+    codeSection("read-proof","From the extracted review directory","python3.11 -ISB paper/xq6eu_tse/consumers.py");
+    if(focus) $("read-title").focus({preventScroll:true});
+  }
   let current=index.resolve(article), pending=false;
   function show(d,focus) {
     current=d;
@@ -358,19 +428,24 @@ function mount(db) {
     else if (t.arm!=="hidden" && t.arm!=="stated") status.push("This condition is outside the primary contrast.");
     if (t.obs===2) status.push("Both settings gave the observed result.");
     set("status",status.join(" "));
+    $("read-case").hidden=!p.consumer;
+    $("read-case").onclick=p.consumer?()=>go(readKey(t.pid),true):null;
     drawDecision(d); drawPrimary(d); drawMatches(d); drawCalls(d); drawProof(d);
     if (focus) $("title").focus({preventScroll:true});
   }
   function render(focus) {
     const key=location.hash.slice(1);
     if (key==="work") return;
-    const d=index.resolve(key);
-    set("notice",!d && key!=="" && key!=="projects" ? "No such record. Choose a project below." : "");
-    $("projects").hidden=!!d;
+    const d=index.resolve(key), r=readCase(db,index,key);
+    set("notice",!d && !r && key!=="" && key!=="projects" ? "No such record. Choose a project below." : "");
+    $("projects").hidden=!!d||!!r;
     $("detail").hidden=!d;
-    $("overview").setAttribute("aria-pressed",String(!d));
+    $("read").hidden=!r;
+    $("overview").setAttribute("aria-pressed",String(!d&&!r));
     $("decision").setAttribute("aria-pressed",String(!!d));
+    $("readbacks").setAttribute("aria-pressed",String(!!r));
     if (d) show(d,focus);
+    else if(r) drawReadback(r,focus);
     else {
       drawProjects();
       if (focus) $("overview-title").focus({preventScroll:true});
@@ -397,6 +472,11 @@ function mount(db) {
     if(index.resolve(key)) go(key,true);
   };
   $("example").onclick=()=>go(article,true);
+  $("readbacks").onclick=()=>go(lastRead,true);
+  $("read-project").onchange=()=>go(readKey($("read-project").value),false);
+  $("read-call").onchange=$("read-mode").onchange=()=>{
+    go("read/"+$("read-project").value+"/"+$("read-call").value+"/"+$("read-mode").value,false);
+  };
   $("back").onclick=$("overview").onclick=()=>go("projects",true);
   $("decision").onclick=()=>go(current.key,true);
   const s=db.summary;
@@ -408,5 +488,5 @@ function mount(db) {
 }
 
 if (typeof module!=="undefined" && module.exports)
-  module.exports={indexEvidence,fields,asUid,number,change,percent,orderedOptions,article,mount};
+  module.exports={indexEvidence,fields,asUid,number,change,percent,orderedOptions,readCase,article,mount};
 if (typeof document!=="undefined") mount(JSON.parse(document.getElementById("evidence").textContent));

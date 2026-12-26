@@ -35,6 +35,36 @@ def rows(name):
         return list(csv.DictReader(f))
 
 
+def readbacks(src,panel,projects):
+    """Public constructed calls only. Require the actual isolated observations."""
+    from consumers import EVIDENCE, REPEAT, check_repeat, recover, validate
+    from records import file_hash
+    records,tested = validate(src,panel,EVIDENCE)
+    repeated = check_repeat(src,panel,REPEAT)
+    sizes = {r["project"]:r for r in rows("consumer_totals") if r["source"]=="withheld"}
+    routines = {"P11":"polyline.decode", "P19":"dictdiffer.patch", "P21":"flatten_dict.unflatten"}
+    for pid,items in tested.items():
+        raw = src.obj(projects[pid]["executions"])["calls"]
+        project = projects[pid]
+        reads = []
+        for i,record in enumerate(items[:8],2):
+            require(record["source"]=="withheld","release material excluded from reader")
+            table = []
+            for a in (0,1):
+                row = []
+                for k,option in enumerate(panel[pid].spec["options"]):
+                    applied = recover(pid,raw[i]["selected"][a][1],option)
+                    tag = record["pairs"][a][0]["read"][k]
+                    row.append(dict(value=json_text(applied),**tag))
+                table.append(row)
+            reads.append(dict(original=record["original"]["normalized"],matrix=table))
+        counts = sizes[pid]
+        project["consumer"] = dict(routine=routines[pid],reads=reads,first=1+next(
+            i for i,r in enumerate(project["calls"][2:]) if not r["same"]),
+            counts={k:int(counts[k]) for k in ("producer","fixed0","fixed1","coordinated")})
+    return dict(initial=file_hash(EVIDENCE),repeat=repeated["receipt"],ended=records[-1]["ended"])
+
+
 def payload(src):
     lock(src)
     panel = clients(src)
@@ -127,7 +157,8 @@ def payload(src):
             "reader headline disagrees")
     detail = decode((HERE/"results/casebook.json").read_bytes())["example"]
     require(detail["x"]==1686 and detail["y"]==1689, "article example")
-    return dict(archive=S8_SHA,projects=projects,summary=summary["primary"],total=total,
+    receipts=readbacks(src,panel,projects)
+    return dict(archive=S8_SHA,projects=projects,summary=summary["primary"],total=total,receipts=receipts,
                 profiles=profiles,schedules=schedules,lanes=lanes)
 
 
