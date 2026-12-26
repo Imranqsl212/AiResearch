@@ -1,0 +1,113 @@
+{
+  "all_requests": 14534,
+  "behavior": {
+    "both_pass_and_differ": 42,
+    "both_wrong": 0,
+    "different": 164,
+    "different_mixed": 11,
+    "different_returns": 153,
+    "distinct": 27,
+    "matches_own_reference": 480,
+    "one_exception": 11,
+    "pairs": 240,
+    "project_request_pairs": 60,
+    "projects": 30,
+    "projects_both_pass_and_differ": [
+      "P01",
+      "P02",
+      "P03",
+      "P06",
+      "P08",
+      "P09",
+      "P11",
+      "P13",
+      "P14",
+      "P16",
+      "P17",
+      "P18",
+      "P19",
+      "P21",
+      "P22",
+      "P23",
+      "P24",
+      "P27",
+      "P28",
+      "P29",
+      "P30"
+    ],
+    "projects_with_differences": 30,
+    "shared": [
+      "P05",
+      "P10",
+      "P25"
+    ],
+    "two_returns": 229
+  },
+  "bounds": [
+    {
+      "block_mean_pp": -0.75,
+      "complete_blocks": 90,
+      "complete_mean_pp": -0.75,
+      "complete_projects": 30,
+      "high_pp": -0.75,
+      "low_pp": -0.75,
+      "n_blocks": 90,
+      "n_projects": 30,
+      "scope": "implemented"
+    },
+    {
+      "block_mean_pp": -0.75,
+      "complete_blocks": 90,
+      "complete_mean_pp": -0.75,
+      "complete_projects": 30,
+      "high_pp": -0.75,
+      "low_pp": -0.75,
+      "n_blocks": 90,
+      "n_projects": 30,
+      "scope": "invalid_as_unknown"
+    },
+    {
+      "block_mean_pp": -0.90625,
+      "complete_blocks": 60,
+      "complete_mean_pp": null,
+      "complete_projects": 0,
+      "high_pp": 32.7291666667,
+      "low_pp": -33.9375,
+      "n_blocks": 90,
+      "n_projects": 30,
+      "scope": "unadapted_loader"
+    }
+  ],
+  "compared_fields": 307210,
+  "exact_composition": {
+    "distinct": 950,
+    "high": "-7/3600",
+    "high_pp": -0.1944444444,
+    "low": "-191/14400",
+    "low_pp": -1.3263888889,
+    "samples": "205891132094649000000000000000000000000000000"
+  },
+  "primary": {
+    "blocks": 30,
+    "decision": "negative",
+    "delta_pp": -0.75,
+    "exact_delta": "-3/400",
+    "exact_high": "-7/3600",
+    "exact_low": "-21/1600",
+    "high_pp": -0.1944444444,
+    "left": "hidden",
+    "linked_blocks": 25,
+    "linked_high_pp": -0.193452381,
+    "linked_low_pp": -1.2373737374,
+    "loo_max_pp": -0.632183908,
+    "loo_min_pp": -0.8620689655,
+    "losses": 14,
+    "low_pp": -1.3125,
+    "n": 30,
+    "primary": true,
+    "profile": "panel",
+    "right": "stated",
+    "ties": 9,
+    "wins": 7
+  }
+}
