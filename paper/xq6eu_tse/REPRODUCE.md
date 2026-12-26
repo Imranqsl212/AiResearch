@@ -67,6 +67,7 @@ The first two calls select different files under a reversed pair of probability 
 | Is an evaluation value also in the message? | Prompt reconstructions with test splits removed and a typed overlap screen | [exposure.py](exposure.py), [EXPOSURE.md](EXPOSURE.md) |
 | What can a reader distinguish? | Execution and readback receipts, TOML, HTTPX and Kombu | [context_audit.py](context_audit.py), [applications.py](applications.py), [application_replay.py](application_replay.py) |
 | How sensitive are results to the arguments? | Independent release test extraction receipts | [UPSTREAM_PLAN.md](UPSTREAM_PLAN.md), [upstream_verify.py](upstream_verify.py), [upstream_projects.csv](results/upstream_projects.csv) |
+| Are any return values corroborated by tests shipped with a release? | Static literal expectations, retained typed outcomes and paired decisions | [ASSERTIONS.md](ASSERTIONS.md), [assertions.py](assertions.py), [assertion_sites.csv](results/assertion_sites.csv) |
 | What is historical? | S8 legacy and nested records, S5, S6 and S9 | [history.py](history.py), [sample_audit.py](sample_audit.py), [source_replay.py](source_replay.py), [history.json](results/history.json) |
 | How is a number printed? | Verified tables and evidence records | [claims.py](claims.py), [claims.csv](results/claims.csv), [plotdata.py](plotdata.py), [bibliography.py](bibliography.py), [LINK_AUDIT.md](LINK_AUDIT.md) |
 
@@ -96,6 +97,7 @@ python3.11 -ISB paper/xq6eu_tse/application_replay.py --measure --public --evide
 python3.11 -ISB paper/xq6eu_tse/source_replay.py --fetch --evidence "$work/sources.jsonl"
 python3.11 -ISB paper/xq6eu_tse/source_replay.py --fetch --tags --evidence "$work/tags.jsonl"
 python3.11 -ISB paper/xq6eu_tse/upstream.py --measure --evidence "$work/literals.jsonl"
+python3.11 -ISB paper/xq6eu_tse/assertions.py --scan --compare --evidence "$work/assertions.jsonl"
 ```
 
 For the first command, `--wheel-dir PATH` uses preexisting pinned wheel files. The [execution receipt](evidence/reexecution.json) summarizes the two order checks. Fresh HTTP responses, compression bytes, timestamps, waits and resource counters may vary. Inspect the locked source pins before any interpretation. A different compressed archive is documented separately from a change to the extracted identity.

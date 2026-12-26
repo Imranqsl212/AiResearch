@@ -1,3 +1,5 @@
+ASSERTIONS.md
+ASSERTION_PLAN.md
 DEVIATIONS.md
 DIAGNOSTICS_PLAN.md
 EXPOSURE.md
@@ -10,6 +12,8 @@ UPSTREAM_PLAN.md
 appendix.tex
 application_replay.py
 applications.py
+assertion_extract.py
+assertions.py
 bibliography.py
 bundle.py
 casebook.py
@@ -22,6 +26,7 @@ diagnostics.py
 document_check.py
 estimands.py
 evidence/application_replay.json
+evidence/assertions.jsonl
 evidence/collection.json
 evidence/links.jsonl
 evidence/public_replay.json
@@ -65,6 +70,12 @@ resampling.py
 results/agreement.csv
 results/anonymous.csv
 results/applications.json
+results/assertion_links.csv
+results/assertion_modes.csv
+results/assertion_pairs.csv
+results/assertion_projects.csv
+results/assertion_sites.csv
+results/assertions.json
 results/bounds.csv
 results/casebook.json
 results/cases.csv
@@ -127,6 +138,7 @@ source_replay.py
 streams.py
 style.tex
 test_applications.py
+test_assertions.py
 test_audit.py
 test_check_design.py
 test_exposure.py

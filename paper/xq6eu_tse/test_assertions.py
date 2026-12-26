@@ -9,7 +9,7 @@ import unittest
 
 sys.path.insert(0,str(Path(__file__).resolve().parent))
 from assertion_extract import analyze, read_tests, FUNCTIONS, resolve, qualified
-from assertions import groups, match, totals
+from assertions import groups, match, totals, paired_expectations
 from records import Source, PANEL, sha
 from upstream_extract import encode
 
@@ -90,6 +90,18 @@ assert clean("f") == "bad" == "also"
         omitted,zero,one = groups(rows)
         self.assertEqual([omitted["specified"],zero["specified"],one["specified"]],[None,0,1])
         self.assertEqual(one["distinct"],2)
+
+    def test_omitted_and_explicit_comparison(self):
+        a = dict(project="P10",input_sha256="same",mode="omitted",expected_sha256="a",match="only0",
+                 origin="release",source="tests/api.py",line=1,file0="value:a",file1="value:b")
+        b = dict(a,expected_sha256="b",match="only1",line=2,mode="explicit1")
+        c = dict(b,project="P05")
+        row, = paired_expectations([a,b,c])
+        self.assertEqual((row["different"],row["measured"],row["exclusive_opposites"]),(1,1,1))
+        row, = paired_expectations([dict(x,origin="unmatched",file0="",file1="",match="unknown") for x in (a,b)])
+        self.assertEqual((row["different"],row["measured"],row["exclusive_opposites"]),(1,0,None))
+        with self.assertRaises(ValueError):
+            list(paired_expectations([a,dict(b,file0="value:b")]))
 
     def test_streamed_file(self):
         name = "tests/test_example.py"

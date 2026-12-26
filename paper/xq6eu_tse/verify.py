@@ -26,7 +26,7 @@ SUB = HERE.relative_to(ROOT)
 # these stages by data dependencies. Public receipts are always inputs.
 STAGES = (
     "inventory", "recount", "forward", "context_audit", "exposure",
-    "casebook", "factorial", "check_design", "upstream", "history",
+    "casebook", "factorial", "check_design", "upstream", "assertions", "history",
     "sample_audit", "source_replay", "applications", "plotdata", "bibliography",
     "claims",
 )

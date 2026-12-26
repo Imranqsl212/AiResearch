@@ -200,7 +200,50 @@ def groups(rows):
                    specified=None if mode=="omitted" else counts["only"+mode[-1]]+counts["both"])
 
 
-def evaluate(data,roster,panel,raw,path,write):
+def paired_expectations(rows):
+    """Post-screen illustration. Include unmatched inputs and every location."""
+    seen = defaultdict(list)
+    for row in rows:
+        seen[row["project"],row["input_sha256"]].append(row)
+    for (pid,h),examples in sorted(seen.items()):
+        for a in (x for x in examples if x["mode"]=="omitted"):
+            for b in (x for x in examples if x["mode"]!="omitted"):
+                require(all(a[k]==b[k] for k in ("origin","file0","file1")),"input reuse")
+                measured = a["origin"]!="unmatched"
+                opposing = {a["match"],b["match"]}=={"only0","only1"}
+                yield dict(project=pid,input_sha256=h,origin=a["origin"],measured=int(measured),
+                    baseline_source=a["source"],baseline_line=a["line"],baseline_match=a["match"],
+                    specified_source=b["source"],specified_line=b["line"],specified_mode=b["mode"],
+                    specified_match=b["match"],different=int(a["expected_sha256"]!=b["expected_sha256"]),
+                    exclusive_opposites=int(opposing) if measured else None)
+
+
+def links(data,panel,examples):
+    """Replay decisions for input pairs that have both kinds of expectations."""
+    from design import PROFILES, schedule
+    from streams import read_all
+    from casebook import check_rows
+    from estimands import evaluate
+    bank,_,_ = read_all(data,panel)
+    prompts = dict(schedule(panel,"main"))
+    for pid in sorted({x["project"] for x in examples}):
+        cases = [x for x in examples if x["project"]==pid and x["measured"]]
+        for prof in PROFILES:
+            trials = bank["main",prof]
+            for t,x in sorted(trials.items(),key=lambda item:item[1].index):
+                if t.pid!=pid or t.arm!="posterior" or t.first!=0:
+                    continue
+                y = trials[t._replace(first=1)]
+                check_rows(x,y,prompts)
+                a,b = (evaluate(panel[pid],v.task,v).loss for v in (x,y))
+                changed = sum(e["exclusive_opposites"] and x.choice!=y.choice for e in cases)
+                yield dict(project=pid,profile=prof,first_seq=x.index,second_seq=y.index,
+                    first_file=x.choice,second_file=y.choice,first_loss=str(a),second_loss=str(b),
+                    switch=int(x.choice!=y.choice),changed_loss=int(a!=b),measured_pairs=len(cases),
+                    exclusive_flips=changed)
+
+
+def evaluate(data,roster,panel,raw,path,write,scanning=False):
     require(not write or path.resolve()==FILE.resolve(),"derived results require retained evidence")
     summaries = []
     sites = []
@@ -218,11 +261,31 @@ def evaluate(data,roster,panel,raw,path,write):
             tests=previous["screen"]["counts"]["tests"],**{k:x.get(k) for k in STEPS},**totals(found)))
     state = dict(Counter(s["status"] for s in summaries))
     rows = list(groups(sites))
+    paired = list(paired_expectations(sites))
+    traces = list(links(data,panel,paired)) if paired else []
+    inspected = [x for x in sites if x["match"]!="unknown"]
+    skipped = {(x["project"],x["input_sha256"]) for x in sites if x["match"]=="unknown"}
+    queues = {x["pid"]:sorted(x["screen"]["sites"]) for x in raw}
+    ranks = [queues[p].index(h)+1 for p,h in skipped if h in queues[p]]
+    from upstream_extract import CAP
+    extra = dict(projects=len({x["project"] for x in paired}),pairs=len(paired),
+                 measured=sum(x["measured"] for x in paired),opposite=sum(x["exclusive_opposites"] or 0 for x in paired),
+                 orders=len(traces),switched=sum(x["switch"] for x in traces),
+                 different_risk=sum(x["changed_loss"] for x in traces),
+                 applications=sum(x["measured_pairs"] for x in traces),
+                 flipped=sum(x["exclusive_flips"] for x in traces))
     report = dict(**totals(sites),status=state,by_mode=rows,
+                  matched=len(inspected),unknown=len(sites)-len(inspected),
+                  missing_inputs=len(skipped),outside_cap=sum(i>CAP for i in ranks),
+                  missing_projects=sorted({k for k,_ in skipped}),
+                  unique_inputs=len({(x["project"],x["input_sha256"]) for x in sites}),
+                  matched_inputs=len({(x["project"],x["input_sha256"]) for x in inspected}),
+                  explicit_matched=sum(x["mode"]!="omitted" for x in inspected),
+                  explicit_agree=sum(x["specified"] or 0 for x in rows),paired=extra,
                   origin=dict(Counter(x["origin"] for x in sites)),
                   **{k:sum(x[k] or 0 for x in summaries) for k in STEPS},
                   read_files=sum(len(x.get("report",{}).get("files",{})) for x in logs))
-    if path.resolve()==FILE.resolve():
+    if path.resolve()==FILE.resolve() and not scanning:
         public = io.StringIO(newline="")
         out = csv.DictWriter(public,fieldnames=COLS,lineterminator="\n")
         out.writeheader()
@@ -231,6 +294,9 @@ def evaluate(data,roster,panel,raw,path,write):
                              ("assertion_projects.csv",tabulate(summaries)),("assertion_modes.csv",tabulate(rows)),
                              ("assertions.json",pretty(report))):
             render(HERE/"results"/name,content,write)
+        for name,items in (("pairs",paired),("links",traces)):
+            if items:
+                render(HERE/"results"/("assertion_"+name+".csv"),tabulate(items),write)
     print(report)
     require(not set(state).intersection(("scan_failure","download_failure")),"incomplete source evidence")
 
@@ -255,7 +321,7 @@ def main():
             require(args.evidence and not args.evidence.exists() and not args.write,"fresh evidence path required")
             scan(data,roster,panel,raw,args.evidence,FILE if args.compare else None)
         require(args.scan or not args.compare,"--compare requires --scan")
-        evaluate(data,roster,panel,raw,args.evidence or FILE,args.write)
+        evaluate(data,roster,panel,raw,args.evidence or FILE,args.write,args.scan)
 
 
 if __name__=="__main__":

@@ -29,13 +29,14 @@ KEYS = dict(
     triage="profile arm rule", suites="arm k", reader_effects="profile project",
     site_pairs="unshared nonempty", fixtures="series", layout_totals="profile arm shared",
     upstream_profiles="group profile", upstream_projects="project", cases="project",
+    assertion_modes="mode", assertion_projects="project",
     leave_one_out="project", reader_cases="project input_index",
     sample_b="frame scope", sample_c="frame subset", sample_operations="frame subset api",
     sample_d="frame subset analysis",
     denominators="profile arm metric", endpoints="profile method",
     order="profile metric", exact_bootstrap="unit",
 )
-JSON = {"summary","casebook","context","history","applications","runtime","upstream","exposure",
+JSON = {"summary","casebook","context","history","applications","runtime","upstream","assertions","exposure",
         "registration","reexecution","collection","public_replay","application_replay"}
 EVIDENCE = {"registration","reexecution","collection","public_replay","application_replay"}
 ALIASES = {
@@ -60,6 +61,8 @@ def derivation(key):
         return "context_audit", MAIN[1] + " + Statistics/Readback/* + Statistics/TOML/* + prior frame lists"
     if key in {"applications","site_pairs"}:
         return "applications", "S8/Statistics/{Kombu,Legacy/Witness,PublicBodies}/* + S9/results/{sites,inventory,A_fixtures,B_fixtures}.csv"
+    if key.startswith("assertion"):
+        return "assertions", "evidence/{assertions.jsonl,upstream.jsonl,sdist.json} + " + MAIN[1]
     if key in {"upstream","upstream_projects","upstream_profiles"}:
         return "upstream", "evidence/{sdist.json,upstream.jsonl} + " + MAIN[1]
     if key in {"history","fixtures"}:
