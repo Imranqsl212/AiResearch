@@ -4,6 +4,7 @@ from __future__ import annotations
 import argparse
 import io
 from pathlib import Path, PurePosixPath
+import subprocess
 import sys
 from zipfile import ZipFile
 
@@ -12,7 +13,7 @@ if __name__ == "__main__":
 
 from context_audit import EARLIER
 from history import ARCHIVES, checked_archive
-from records import HERE, OUT, PANEL, ROOT, SRC, decode, file_hash, pin, render, require, sha, tabulate
+from records import HEAD, HERE, OUT, PANEL, ROOT, SRC, decode, file_hash, pin, render, require, sha, tabulate
 
 PUBLIC = (5,6,8,9)
 DATA = HERE/"review/data_manifest.csv"
@@ -38,11 +39,32 @@ MIRRORS = {
 }
 MIRRORS[8][(OUT/PANEL).relative_to(ROOT).as_posix()]=PANEL
 PRIOR = tuple(name for key,name in EARLIER.items() if key!="fixed_700")
+EARLY = ("article.md","supplement.md")
+EDITION = "e70481f00d9a53ee1332f8fc4e466245ce69edd3"
+EDITION_URL = "https://github.com/Imranqsl212/AiResearch/blob/"+EDITION+"/"+SRC
+
+
+def check_edition(check_git=False):
+    """Keep the earlier text available for assessing overlap, apart from study records."""
+    data = decode((HERE/"evidence/predecessor.json").read_bytes())
+    items = data["records"]
+    require(data["commit"]==EDITION and tuple(r["name"] for r in items)==EARLY,
+            "earlier edition roster")
+    for r in items:
+        path = SRC+r["name"]
+        require(r["matches"] and r["url"]==EDITION_URL+r["name"] and
+                file_hash(ROOT/path)==r["sha256"], "earlier edition "+path)
+        if check_git:
+            for ref in (EDITION,HEAD):
+                key = ref+":"+path
+                raw = subprocess.check_output(["git","show",key],cwd=ROOT,timeout=20)
+                blob = subprocess.check_output(["git","rev-parse",key],cwd=ROOT,text=True,timeout=20)
+                require(raw==(ROOT/path).read_bytes() and blob.strip()==r["blob"], "historical text "+path)
 
 
 def inputs():
     return sorted([ARCHIVES[n][0].relative_to(ROOT).as_posix() for n in PUBLIC] +
-                  [path for d in MIRRORS.values() for path in d] + list(PRIOR))
+                  [path for d in MIRRORS.values() for path in d] + list(PRIOR) + [SRC+k for k in EARLY])
 
 
 def verify_members(archive, manifest, prefix=""):
@@ -129,7 +151,9 @@ def inventory():
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--write",action="store_true")
+    parser.add_argument("--git",action="store_true",help="also check the historical manuscript Git objects")
     args = parser.parse_args()
+    check_edition(args.git)
     rows=list(inventory())
     render(DATA,tabulate(rows),args.write)
     print(len(inputs()),"public input files,",len(rows),"archive members including nested records.")

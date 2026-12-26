@@ -10,6 +10,8 @@ In the review ZIP, open `paper/xq6eu_tse/output/review/Decisions.html` directly.
 
 **Readbacks** opens P11, with the two encoded paths from Figure 4. Compare fixed decoding and decoding with the selected convention. P19 shows how a patch can erase a visible difference. P21 shows the effect of changing a key separator. The original document readers are separate. On **Projects**, choose **Explore different call frequencies**. Select a constraint and inspect the smallest change that could bring the hidden minus stated mean to zero. These exercises reuse the recorded decisions and leave the primary analysis unchanged.
 
+The [edition comparison](VERSIONS.md) traces which results were previously in the repository. The packet includes both earlier Markdown texts at their original paths, bound by the two entries in [the historical edition record](evidence/predecessor.json). A full checkout can also verify the exact Git objects with `python3.11 -ISB paper/xq6eu_tse/inventory.py --git`.
+
 ## Verify the review archive
 
 The ZIP and its adjacent `.sha256` file are generated locally. From the directory containing both, the following checks the outer digest before extraction. Choose a fresh extraction directory.
