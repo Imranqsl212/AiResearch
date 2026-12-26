@@ -16,6 +16,7 @@ The registered reduction was \xval{summary/primary/delta_pp:2} percentage points
 Displaying posterior probabilities yielded \xval{risks/panel/posterior/risk_pct:2}\% mismatch, but reversing two equivalent rows changed the selected file in \xval{pairs/panel/posterior/first/changed} of \xval{pairs/panel/posterior/first/n:g} pairs.
 We derive an identity connecting the direction of rate-dependent switches to their execution consequences.
 A retrospective check on \xval{upstream/selected} additional inputs from \xval{upstream/covered_projects} releases found substantially fewer program differences than on those projects' constructed inputs.
+In three purposively selected projects, \xval{consumer_summary/withheld/changes_fixed0} of \xval{consumer_summary/withheld/changes_producer} changed outputs under row reversal remained different after a fixed downstream operation.
 The directional hypothesis lacks support.
 The findings concern controlled selection with known alternatives. Their magnitude depends on the programs, tests, and consumer of the output.
 \end{abstract}
@@ -348,15 +349,19 @@ Their squared coefficients recover every matched switch frequency and~(\ref{eq:r
 This makes both the aggregate statistic and a particular disagreement auditable from the same set of actions.
 
 \subsection{Checks on generalization}
-We use three retrospective probes of the execution endpoint.
-First, we vary which of the nine non-calibration inputs serve as checks, holding choices fixed.
-Second, for five document-producing tasks we read the results through specified parsers.
-Third, we look for additional literal arguments in tests shipped with the same source releases.
+We examine how the execution endpoint depends on the calls and their consumer.
+We vary which of the nine non-calibration inputs serve as checks and how frequently the eight withheld inputs occur.
+In each calculation the model choices stay fixed.
+For five document-producing tasks we read the results through specified parsers.
+We also look for additional literal arguments in tests shipped with the same source releases.
 We fixed a separate local extraction note and the source hashes after seeing H1 and before extracting those arguments.
 The test code is parsed as data. At most 32 distinct new arguments per project, ordered by digest, enter the original wrappers.
 We retain both directions of execution and both explicit calls.
 We then look for literal expectations in those releases for calls with matching arguments and context.
 We separate omitted settings from explicit ones and reuse only existing model decisions.
+Finally, we chose three packages with a complementary operation such as decoding.
+We compare keeping the consumer fixed with adapting it to the selected file, then check for loss of the original input.
+We specified this comparison locally after seeing the producers' results and before executing the new consumers.
 These probes assess dependence on measurement decisions. None replaces a registered observation.
 
 \section{Results}
@@ -432,6 +437,12 @@ Equal prompt weights within arms yield \xval{sensitivity/equal_prompt_within_arm
 The shared-output contribution is exactly zero.
 Enumerating the finite resampling distribution by convolution gives endpoints \xval{summary/exact_composition/low_pp:4} and \xval{summary/exact_composition/high_pp:4} pp.
 The simulated interval remains primary.
+
+\emph{Frequency sensitivity.}
+In a retrospective check, omit any one of the eight calls in each project, allowing different omissions across projects.
+With equal weight on the remaining seven, the mean must lie between \xval{mix_zero/stated/each/omit_min_pp:3} and \xval{mix_zero/stated/each/omit_max_pp:3} pp.
+If frequencies can vary arbitrarily on those eight inputs, the range expands to [\xval{mix_zero/stated/each/free_min_pp:3}, \xval{mix_zero/stated/each/free_max_pp:3}] pp.
+These are attainable bounds for fixed decisions, separate from uncertainty about projects.
 
 \emph{Strategies.}
 Always choosing A, B, file 0, file 1, the observed option or its opposite gives the same stated risk of \xval{risks/keep/stated/risk_pct:2}\% under balance.
@@ -566,6 +577,16 @@ Even within this fixed pool the original check is comparatively weak.
 \label{fig:suites}
 \end{figure}
 
+\begin{figure*}[t]
+\centering\includegraphics[width=\textwidth]{figures/receiver.pdf}
+\caption{The probability rows change order while the menu stays fixed.
+Each OLMo answer selects a different encoder on the same input.
+The two rightmost columns are alternative ways to read the encoded value.
+The fixed decoder assumes file 0's convention.
+The matched decoder uses the selected file's convention, an additional intervention outside the model task.}
+\label{fig:receiver}
+\end{figure*}
+
 \emph{A choice traced to a parsed value.}
 Consider OLMo requests \xval{casebook/example/x} and \xval{casebook/example/y} on \code{tomli-w} \xval{casebook/example/version}. For the argument \code{multiline\_strings}, both menus map A to \code{False} and B to \code{True}.
 The calibration string separates two lines with a line feed.
@@ -615,6 +636,22 @@ Of \xval{assertions/paired/orders} row-order pairs, \xval{assertions/paired/swit
 Yet either choice has the same expected loss, \xval{cases/P10/x_loss}, because the calibration URL has no fragment and tells us nothing about the request.
 This example shows how an unchanged expected risk can coexist with a change that matters to a specific test.
 
+\emph{Changing one end of an interface.}
+In Fig.~\ref{fig:receiver}, the model's second choice has lower expected loss across the simulated requests.
+Yet a consumer that expects the original coordinate order now sees the two components reversed.
+Matching the decoder to the encoder restores the pair.
+A similar problem arises with flattened dictionaries. A dot splitter cannot reconstruct a nested lookup from a key joined with an underscore.
+For a list of changes to a dictionary the converse occurs.
+Grouping additions differently changes the list but applying it to an empty dictionary yields the same state.
+
+In these three projects, \xval{consumer_summary/withheld/switches}/\xval{consumer_summary/withheld/pairs} posterior row pairs changed files.
+Across \xval{consumer_summary/withheld/applications:g} paired applications to the withheld inputs, \xval{consumer_summary/withheld/changes_producer} producer results changed.
+Of these, \xval{consumer_summary/withheld/changes_fixed0} remained different under either fixed convention.
+None differed after coordinating the two ends.
+
+Agreement can still mask loss. With additional coordinate paths drawn from release tests, both coordinated settings failed to recover the exact input on \xval{consumer_totals/P11/release/both_miss_same} of \xval{consumer_totals/P11/release/inputs} paths.
+Rounding to five decimal places reproduced the readbacks.
+
 \finding{3}{The original checks frequently admit both files. The measured consequences depend on the chosen check, the input mix and the downstream comparison. A change in program text output alone overstates the number of differences visible through the readers we tested.}
 
 \section{Discussion}
@@ -650,6 +687,7 @@ Two other historical samples evaluate an encoder rule derived from other test ex
 The release sample gives a reduction of \xval{fixtures/S5/mean_reduction_pp:2} pp across \xval{fixtures/S5/projects} eligible projects.
 The enriched GitHub frame gives \xval{fixtures/E/mean_reduction_pp:2} pp across \xval{fixtures/E/projects}.
 Its later segment has only \xval{fixtures/later/projects} eligible projects and an interval spanning zero.
+The two segments also have little overlap in the priorities used to rank candidates. Their difference cannot isolate a time effect.
 In a separate replay with two HTTPX versions, \xval{applications/httpx/conditions/A/byte_change} of \xval{applications/httpx/conditions/A/measured} request bodies derived from test expectations changed bytes, with \xval{applications/httpx/conditions/A/read_change} observed changes after JSON decoding.
 The artifact details the sampling, attrition and readback.
 The different selection rules, interventions and outcomes make a pooled effect inappropriate.
@@ -682,8 +720,9 @@ The sample includes only fixed local-model profiles under constrained decoding.
 A different model mix can change the sign.
 Release-test literals favor simple calls, some targets have no tests in the source release, and \xval{upstream/singleton} contributing projects supplied only one argument.
 The argument projection can lose call context. The narrower assertion screen cannot establish dynamic binding or test execution.
-The reader subset and TOML example were examined with outcomes visible.
-These examples support existence claims. Neither the reader subset nor the repository samples estimate production rates.
+Reader tasks were examined with producer outcomes visible.
+The new compatibility checks cover only three deliberately selected interfaces.
+Their frequencies, and those of the historical repository samples, cannot estimate production rates.
 
 \subsection{Statistical conclusion validity}
 There are \xval{casebook/schedules/projects} project units.
@@ -699,8 +738,8 @@ Under the implemented configuration, stating the reliability of an example yield
 The registered improvement hypothesis lacks support.
 The full unmodified-loader comparison remains unresolved.
 Displaying the posterior helped on average, yet changing its presentation could still select another program.
-For a maintainer, the most informative next test is one that separates the plausible files and has an independently justified expected value.
-The size of the observed problem depends strongly on which calls are tested and what their consumer reads.
+The consequences vary with the input and the program that consumes the output.
+A useful test separates the plausible files and checks an independently justified expectation at the interface a maintainer needs to preserve.
 
 \section*{Data and Reproducibility}
 The registration is public~\cite{osf}.
@@ -718,7 +757,7 @@ The internal reviews are AI-generated.
 Human verification of the claims, citations, contributions and final wording is pending.
 The draft assigns no authorship to an AI system.
 
-\IEEEtriggeratref{20}
+\IEEEtriggeratref{26}
 \bibliographystyle{IEEEtran}
 \bibliography{references}
 \end{document}

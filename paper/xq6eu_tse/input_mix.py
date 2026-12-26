@@ -258,6 +258,7 @@ def diagnostic(arm,values):
         direction = -1 if origin>0 else 1
         cut = zero(bounds[direction][0])
         cuts.append(dict(arm=arm,scope=scope,origin=origin,origin_pp=percent(origin),
+                         free_min_pp=sets[-1]["min_pp"],free_max_pp=sets[-1]["max_pp"],
                          zero_possible=int(cut is not None),zero_tv=None if cut is None else cut/(n*per),
                          zero_tv_pct=None if cut is None else percent(cut/(n*per)),
                          omit_min=omit(values,-1),omit_max=omit(values,1),

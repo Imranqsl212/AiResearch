@@ -8,6 +8,8 @@ The [manuscript](output/pdf/manuscript.pdf) and [technical appendix](output/pdf/
 
 In the review ZIP, open `paper/xq6eu_tse/output/review/Decisions.html` directly. It uses the embedded records only. Each project links to one pair for inspection. The paper example opens a separate P03 pair. A fragment such as `#main/olmo/1686` identifies a schedule, a profile and a one-based sequence. The original JSON lines and exact code appear under **Source evidence**. “Matched requests for H1” holds the observation and layout fixed and weights the two true rates equally. Controls, other formats and the posterior intervention are separate from H1.
 
+**Readbacks** opens P11, with the two encoded paths from Figure 4. Compare fixed decoding and decoding with the selected convention. P19 shows how a patch can erase a visible difference. P21 shows the effect of changing a key separator. The original document readers are separate. On **Projects**, choose **Explore different call frequencies**. Select a constraint and inspect the smallest change that could bring the hidden minus stated mean to zero. These exercises reuse the recorded decisions and leave the primary analysis unchanged.
+
 ## Verify the review archive
 
 The ZIP and its adjacent `.sha256` file are generated locally. From the directory containing both, the following checks the outer digest before extraction. Choose a fresh extraction directory.
@@ -49,10 +51,12 @@ node paper/xq6eu_tse/reader/test_decisions.cjs
 ```sh
 python3.11 -ISB paper/xq6eu_tse/recount.py --trace olmo 1686
 python3.11 -ISB paper/xq6eu_tse/recount.py --trace olmo 1689
+python3.11 -ISB paper/xq6eu_tse/recount.py --trace olmo 320
+python3.11 -ISB paper/xq6eu_tse/recount.py --trace olmo 326
 python3.11 -ISB paper/xq6eu_tse/recount.py --mode reason --trace think 1
 ```
 
-The first two calls select different files under a reversed pair of probability rows. Check the UID, request digest, journal lines, returned value, selected source digest and explicit outcomes. For P03 the expected losses are 3/40 and 27/40. The first hidden test has execution index 2. Index 7 contains the carriage return. The last command shows an invalid supplementary control response with no selected file. To keep an explicit per-request CSV, supply a new output path to `recount.py --ledger PATH`. The destination must not exist.
+The first two calls select different files under a reversed pair of probability rows. Check the UID, request digest, journal lines, returned value, selected source digest and explicit outcomes. For P03 the expected losses are 3/40 and 27/40. The first hidden test has execution index 2. Index 7 contains the carriage return. The next two calls give the Figure 4 example with P11 losses of 27/40 and 3/40. The last command shows an invalid supplementary control response with no selected file. To keep an explicit per-request CSV, supply a new output path to `recount.py --ledger PATH`. The destination must not exist.
 
 ## Which source supports a claim?
 
@@ -68,6 +72,9 @@ The first two calls select different files under a reversed pair of probability 
 | What can a reader distinguish? | Execution and readback receipts, TOML, HTTPX and Kombu | [context_audit.py](context_audit.py), [applications.py](applications.py), [application_replay.py](application_replay.py) |
 | How sensitive are results to the arguments? | Independent release test extraction receipts | [UPSTREAM_PLAN.md](UPSTREAM_PLAN.md), [upstream_verify.py](upstream_verify.py), [upstream_projects.csv](results/upstream_projects.csv) |
 | Are any return values corroborated by tests shipped with a release? | Static literal expectations, retained typed outcomes and paired decisions | [ASSERTIONS.md](ASSERTIONS.md), [assertions.py](assertions.py), [assertion_sites.csv](results/assertion_sites.csv) |
+| Does adapting the decoder matter? | Two runs in fresh processes, the same three libraries and the numerical projection | [CONSUMERS.md](CONSUMERS.md), [consumers.py](consumers.py), [coordinate_audit.py](coordinate_audit.py), [per-project results](results/consumer_totals.csv) |
+| How far can call frequencies move the result? | Exact effects on the original 240 calls, within-project and pooled limits | [INPUT_MIX.md](INPUT_MIX.md), [input_mix.py](input_mix.py), [attaining distributions](results/mix_witnesses.csv) |
+| Can earlier and later GitHub results be compared? | Frozen search projections, ranking and selection by segment | [SELECTION.md](SELECTION.md), [selection.py](selection.py), [overlap](results/selection_overlap.csv) |
 | What is historical? | S8 legacy and nested records, S5, S6 and S9 | [history.py](history.py), [sample_audit.py](sample_audit.py), [source_replay.py](source_replay.py), [history.json](results/history.json) |
 | How is a number printed? | Verified tables and evidence records | [claims.py](claims.py), [claims.csv](results/claims.csv), [plotdata.py](plotdata.py), [bibliography.py](bibliography.py), [LINK_AUDIT.md](LINK_AUDIT.md) |
 | What does a sentence assert? | Classifications, source spans, numerical literals and corresponding limits | [CLAIMS.md](CLAIMS.md), [statements.csv](results/statements.csv), [literal_numbers.csv](results/literal_numbers.csv), [statements.py](statements.py) |
@@ -76,7 +83,7 @@ The independent scorer does not import the archived scorer. It compares each rec
 
 ## Figures and PDF
 
-The numerical workflow verifies the three CSVs in `paper/xq6eu_tse/figures/` and the digests of the supplied PDF files. To redraw with the tested software, use a Python environment with ReportLab 4.4.9, pypdf 6.21.4 and pypdfium2 5.13.0. The rendering environment may be separate from the CPython 3.11 statistical runtime.
+The numerical workflow verifies the four CSVs in `paper/xq6eu_tse/figures/` and the digests of the supplied PDF files. To redraw with the tested software, use a Python environment with ReportLab 4.4.9, pypdf 6.21.4 and pypdfium2 5.13.0. The rendering environment may be separate from the CPython 3.11 statistical runtime.
 
 ```sh
 python3 -B paper/xq6eu_tse/figures.py
@@ -84,7 +91,7 @@ python3 -B paper/xq6eu_tse/document_check.py
 python3 -B paper/xq6eu_tse/document_check.py --build
 ```
 
-The last command additionally needs Tectonic 0.16.9 with cached XeTeX, IEEEtran class and BibTeX style resources. Append `--bundle PATH` for a complete local TeX bundle. The audit workstation has an isolated local cache under `.research-state/xq6eu-tse/texlocal`. No TeX cache or third-party font collection is packaged. With network access and permission to download TeX resources, use `--build --network` for an initial fetch. Do not combine `--network` and `--bundle`. The build runs in untrusted mode with fixed UTC epoch, checks all pages, embedded fonts, citation targets, links, table rows and rendered selectors, and compares both layouts to the stored PDFs. Byte identity can depend on the toolchain. The `--write` flags of these programs intentionally replace the generated outputs and are unnecessary for verification.
+The last command additionally needs Tectonic 0.16.9 with cached XeTeX, IEEEtran class and BibTeX style resources. Append `--bundle PATH` for a complete local TeX bundle. The audit workstation has an isolated local cache under `.research-state/xq6eu-tse/texlocal`. No TeX cache or third-party font collection is packaged. With network access and permission to download TeX resources, use `--build --network` for an initial fetch. Do not combine `--network` and `--bundle`. The build runs in untrusted mode with fixed UTC epoch, checks all pages, embedded fonts, citation targets, links, table rows, rendered selectors and the vector commands of each figure at its cited destination, and compares both layouts to the stored PDFs. Byte identity can depend on the toolchain. The `--write` flags of these programs intentionally replace the generated outputs and are unnecessary for verification.
 
 ## Optional checks that require external resources
 
@@ -99,6 +106,10 @@ python3.11 -ISB paper/xq6eu_tse/source_replay.py --fetch --evidence "$work/sourc
 python3.11 -ISB paper/xq6eu_tse/source_replay.py --fetch --tags --evidence "$work/tags.jsonl"
 python3.11 -ISB paper/xq6eu_tse/upstream.py --measure --evidence "$work/literals.jsonl"
 python3.11 -ISB paper/xq6eu_tse/assertions.py --scan --compare --evidence "$work/assertions.jsonl"
+python3.11 -ISB paper/xq6eu_tse/consumer_run.py --measure "$work/reader.jsonl"
+python3.11 -ISB paper/xq6eu_tse/consumers.py --receipt "$work/reader.jsonl"
+python3.11 -ISB paper/xq6eu_tse/coordinate_audit.py --measure "$work/coordinate.json"
+python3.11 -ISB paper/xq6eu_tse/coordinate_audit.py --receipt "$work/coordinate.json"
 ```
 
 For the first command, `--wheel-dir PATH` uses preexisting pinned wheel files. The [execution receipt](evidence/reexecution.json) summarizes the two order checks. Fresh HTTP responses, compression bytes, timestamps, waits and resource counters may vary. Inspect the locked source pins before any interpretation. A different compressed archive is documented separately from a change to the extracted identity.

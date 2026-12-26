@@ -327,6 +327,15 @@ def run(data,panel,bank,receipt):
                         require(r["loss_pct"]==float(projects[pid][r["profile"]+"_"+arm+"_pct"]),
                                 "risk does not match registered scoring")
                 risks.extend(group)
+    combined = []
+    for source in SOURCES:
+        use = [r for r in totals if r["source"]==source]
+        delta = [r for r in changes if r["source"]==source]
+        require([r["project"] for r in use]==[r["project"] for r in delta],"alignment")
+        combined.append(dict(source=source,projects=len(use),
+            **{k:sum(x[k] for x in use) for k in ("inputs","producer","fixed0","fixed1","coordinated","both_miss_same")},
+            **{k:sum(x[k] for x in delta) for k in ("pairs","switches","applications")},
+            **{"changes_"+k:sum(x[k] for x in delta) for k in ("producer","fixed0","fixed1","coordinated")}))
     metadata = dict(plan_sha256=file_hash(PLAN),receipts_sha256=file_hash(receipt),examples=examples,
                     started=records[0]["started"],ended=records[-1]["ended"],
                     processes=sum(len(r["runs"]) for r in records),
@@ -334,7 +343,7 @@ def run(data,panel,bank,receipt):
                     min_free_mib=records[-1]["minimum_free_mib_so_far"],waits=records[-1]["waits_so_far"],
                     static_scans=sum("rescan" in r for r in records),
                     producer_calls=8*len(arguments),reader_calls=16*len(arguments))
-    return dict(consumer_inputs=arguments,consumer_totals=totals,consumer_profiles=risks,
+    return dict(consumer_inputs=arguments,consumer_totals=totals,consumer_profiles=risks,consumer_summary=combined,
                 consumer_orders=changes,consumer_risks=list(pool(risks))),metadata
 
 

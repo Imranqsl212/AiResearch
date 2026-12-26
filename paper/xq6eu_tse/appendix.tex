@@ -837,6 +837,21 @@ This changes both membership and potential sharing across folds.
 If all \xval{history/repository_sample/E_attrition/unscanned} unscanned E projects were eligible, assigning each an effect between minus and plus 100 points gives bounds of \xval{history/repository_sample/E_attrition/lower_pp:2} to \xval{history/repository_sample/E_attrition/upper_pp:2}.
 These extremes illustrate the role of attrition.
 
+\emph{Where the publication boundary falls.}
+We reproduced all \xval{selection/census/all/selected} ranks from \xval{selection/census/all/pages} projected search pages without using outcomes.
+The saved flags cannot restore the excerpts or missing results.
+The roster spans \xval{selection/census/all/owners} owner namespaces.
+Among the \xval{selection/census/all/commits} recorded commit IDs, \xval{selection/census/all/unique_commits} were distinct.
+We counted one repeated complete archive once. Four more positions shared an ID and hit the size limit.
+
+E ranks projects by three counts of distinct test blobs, capped at three.
+It prioritizes strong excerpt signals, then weak ones, then all test blobs.
+The public posting split one priority stratum, $(0,2,2)$.
+It was the only stratum with eligible data on both sides.
+Of \xval{selection_overlap/eligible/interim} earlier and \xval{selection_overlap/eligible/later} later eligible projects, only \xval{selection_overlap/eligible/common_interim} and \xval{selection_overlap/eligible/common_later}, respectively, came from this stratum.
+Summing the smaller within-segment proportion at each stratum gives \xval{selection_overlap/eligible/overlap_pct:2}\% overlap.
+The two reductions of \xval{selection_overlap/eligible/interim_adjusted_pp:2} and \xval{selection_overlap/eligible/later_adjusted_pp:2} points cannot isolate a timing effect.
+
 \begin{table}[t]
 \caption{Historical frame T. The final column averages sensitivity percentages over projects within each operation.}
 \label{tab:operations}
@@ -995,7 +1010,98 @@ The five document tasks give \xval{endpoints/panel/same_five_serialized/delta_pp
 Ignoring mapping order removes the one positive project contrast at P20.
 This leaves \xval{endpoints/panel/parsed_ignore_order/delta_pp:3} points and \xval{endpoints/panel/parsed_ignore_order/ties} ties.
 Fewer distinguishable outputs need not move the signed average monotonically toward zero.
-A reader comparison is available only for this subset.
+Only those five projects have this original document-reader comparison.
+
+\subsection{Sensitivity to the frequency of calls}
+Retrospectively replace equal call weights by a probability vector $w_j$ per project, shared across conditions, profiles and requests.
+Let $z_{ji}$ denote the hidden minus comparison-arm risk on this single input.
+The mean becomes
+\[
+  G(w)=\frac{1}{30}\sum_{j=1}^{30}\sum_{i=1}^8 w_{ji}z_{ji}.
+\]
+We compare each candidate with both explicit calls.
+For a distinguishing input, $z_{ji}$ is the signed switch advantage $0.4(u_j-v_j)/m_j$, where $u_j$ and $v_j$ count correct and contrary rate reversals.
+For distinct calibration outputs, $m_j$ is 24 for stated and 48 for posterior, the latter retaining both row orders.
+Equal outcomes or an ambiguous calibration make the contribution zero.
+The two representations agree for all \xval{mix/cases} calls.
+
+Measure the shift within a project by $D_j=\tfrac12\sum_i |w_{ji}-1/8|$.
+For the upper bound let $s_j$ be the span of the eight per-call effects and $p_j$ the initial mass below the maximum.
+The two possible levels imply an attainable gain of $s_j\min(p_j,D)$ at a per-project cap $D$.
+Transfer mass to a maximum until either limit binds.
+If only the mean of $D_j$ is bounded, spend the budget first where $s_j$ is largest, up to $p_j$ in each project.
+Any exchange against that order weakly reduces the gain.
+For a mean cap $b$ and any price $\lambda\ge0$, the mean gain is bounded by $\lambda b + \tfrac{1}{30}\sum_j p_j\max(0,s_j-\lambda)$.
+Pricing at the last used slope gives equality.
+Applying the same procedure to $-z_{ji}$ gives the lower limit.
+
+We checked all \xval{mix/compositions:g} allocations of eight equal units to eight calls, reusing equivalent value patterns.
+A separate dynamic program checks every pooled breakpoint.
+The bound is linear between adjacent breakpoints.
+The smallest common cap permitting zero for hidden minus stated is \xval{mix_zero/stated/each/zero_tv} (\xval{mix_zero/stated/each/zero_tv_pct:2}\%).
+A cap on mean distance permits zero at \xval{mix_zero/stated/mean/zero_tv} (\xval{mix_zero/stated/mean/zero_tv_pct:2}\%).
+For hidden minus posterior, the unrestricted range is [\xval{mix_zero/posterior/each/free_min_pp:3}, \xval{mix_zero/posterior/each/free_max_pp:3}] points.
+This comparison uses hidden as its baseline, whereas RQ2 compares posterior with stated.
+The \xval{mix/certificates} sets of weights supplied with the artifact optimize each contrast and direction separately.
+They demonstrate attainability. We do not know how often real callers use these inputs.
+
+\subsection{Coordinating producer and consumer}
+Using the same pinned wheels after collection, we decoded P11 paths at precision five, applied P19 changes to an empty dictionary and unflattened P21 keys.
+The settings control coordinate order and dot versus underscore splitting. Patching has no setting.
+Coordinate equality preserves order, position and numeric values. Mapping equality retains types and nesting but ignores key insertion order.
+
+For selected file $a$, requested setting $t$, producer $f$, explicit call $g$ and reader $h$, the fixed comparison is
+\[
+ h_t(f_a(x)) \quad\text{versus}\quad h_t(g_t(x)).
+\]
+The coordinated comparison uses $h_a$ on the left.
+A third check compares each result with the original input.
+Only the producer is selected by the model. We average over the original request law and weight projects equally.
+
+\begin{table}[t]
+\caption{Expected disagreement (\%). W covers withheld inputs, R covers additional release arguments. The reference uses the requested convention.}
+\label{tab:consumers}
+\centering\tabstyle
+\begin{tabular*}{\columnwidth}{@{\extracolsep{\fill}}llrrr@{}}
+\toprule
+Set & Comparison & Hidden & Stated & Posterior\\
+\midrule
+W & Producer & \xval{consumer_risks/withheld/hidden/producer/loss_pct:2} & \xval{consumer_risks/withheld/stated/producer/loss_pct:2} & \xval{consumer_risks/withheld/posterior/producer/loss_pct:2} \\
+W & Fixed reader & \xval{consumer_risks/withheld/hidden/fixed/loss_pct:2} & \xval{consumer_risks/withheld/stated/fixed/loss_pct:2} & \xval{consumer_risks/withheld/posterior/fixed/loss_pct:2} \\
+W & Coordinated & \xval{consumer_risks/withheld/hidden/coordinated/loss_pct:2} & \xval{consumer_risks/withheld/stated/coordinated/loss_pct:2} & \xval{consumer_risks/withheld/posterior/coordinated/loss_pct:2} \\
+\midrule
+R & Producer & \xval{consumer_risks/release/hidden/producer/loss_pct:2} & \xval{consumer_risks/release/stated/producer/loss_pct:2} & \xval{consumer_risks/release/posterior/producer/loss_pct:2} \\
+R & Fixed reader & \xval{consumer_risks/release/hidden/fixed/loss_pct:2} & \xval{consumer_risks/release/stated/fixed/loss_pct:2} & \xval{consumer_risks/release/posterior/fixed/loss_pct:2} \\
+R & Coordinated & \xval{consumer_risks/release/hidden/coordinated/loss_pct:2} & \xval{consumer_risks/release/stated/coordinated/loss_pct:2} & \xval{consumer_risks/release/posterior/coordinated/loss_pct:2} \\
+\bottomrule
+\end{tabular*}
+\end{table}
+
+We kept all \xval{consumer_summary/withheld/inputs} withheld and \xval{consumer_summary/release/inputs} release arguments.
+The latter consist of \xval{consumer_totals/P11/release/inputs} for P11 and \xval{consumer_totals/P19/release/inputs} for P19.
+Two runs on the same machine and software used fresh isolated processes.
+Each made \xval{consumers/producer_calls} calls in two execution orders and \xval{consumers/reader_calls} reads, including repeated reads for P19.
+Producer digests and readbacks matched across runs.
+Separate code checked all original inputs without the packages.
+
+Among the inputs used for W in Table~\ref{tab:consumers}, \xval{consumer_summary/withheld/producer} withheld inputs distinguish producers and \xval{consumer_summary/withheld/fixed0} still distinguish them at either fixed convention.
+In the additional set, \xval{consumer_summary/release/switches} switches among \xval{consumer_summary/release/pairs} posterior display pairs give \xval{consumer_summary/release/changes_producer} changes over \xval{consumer_summary/release/applications} paired applications.
+Of these, \xval{consumer_summary/release/changes_fixed0} remain after either fixed readback.
+The sets reuse responses and differ in coverage.
+
+\subsection{Agreement with a lossy reference}
+On P11 OLMo records \xval{cases/P11/x_seq} and \xval{cases/P11/y_seq} select files \xval{cases/P11/x_choice} and \xval{cases/P11/y_choice}.
+Their expected losses are \xval{cases/P11/x_loss} and \xval{cases/P11/y_loss} across the original calls.
+A decoder expecting file 0's convention can still disagree with the lower-risk choice on $(1,0)$.
+Coordinated decoding recovers the pair.
+On the additional set the mean input-recovery failure rate across the two equally weighted projects under coordination is \xval{consumer_risks/release/stated/coordinated/input_failure_pct:2}\% despite zero mismatch with the explicit reader.
+
+These failures motivated a quantization check at scale $10^5$.
+We used both exact rational scaling of the binary64 input and ordinary floating-point scaling, then nearest-integer rounding with ties away from zero and division by the scale.
+Both projections reproduced every coordinated readback.
+They changed \xval{coordinate_totals/withheld/rational/changed}/\xval{coordinate_totals/withheld/rational/scalars} original scalar values and \xval{coordinate_totals/release/rational/changed}/\xval{coordinate_totals/release/rational/scalars} additional ones.
+The maximum absolute change was approximately \xval{coordinate_totals/release/rational/max_float:6} in the input units.
+This identifies neither the implementation nor user impact.
 
 \section{Reproduction and disclosure}
 \subsection{Evidence required for each conclusion}

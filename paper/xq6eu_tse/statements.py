@@ -348,13 +348,114 @@ def secondary(data):
             ("UnicodeDecodeError",1),("probes_True",4),("probes_False",4))))])
 
 
+def additional():
+    """Check the post-study claims against the unsummarized cells."""
+    cases = {r["project"]:r for r in table("results/cases")}
+    points = table("results/consumer_inputs")
+    report = read("results/consumers.json")
+    p11,p19,p21 = report["examples"]
+    fig = table("figures/receiver")
+    identity,swapped = [[1.,0.]],[[0.,1.]]
+    both = ("withheld","release")
+    def agg(source, key, factor=None):
+        return sum(int(r[key])*(int(cases[r["project"]][factor]) if factor else 1)
+                   for r in points if r["source"]==source)
+
+    # The per-project panel is already an average of these same three profiles.
+    cells = [r for r in table("results/consumer_profiles") if r["profile"] in PROFILES]
+    risks = table("results/consumer_risks")
+    for row in risks:
+        refs = [r for r in cells if all(r[f]==row[f] for f in ("arm","source","endpoint"))]
+        require(len(refs)==3*int(row["projects"]) and
+                Counter(r["profile"] for r in refs)==dict.fromkeys(PROFILES,int(row["projects"])),
+                "readback profiles")
+        require(sum(F(r["weight_lost"])/F(r["weighted_calls"]) for r in refs)==len(refs)*F(row["loss"]),
+                "equal project weights for readers")
+    coords = table("results/coordinate_totals")
+    yield from parts("downstream operations", [
+        ("P11 answers, selected encoders and probability order",
+          [(r["sequence"],r["reply"],r["file"],r["first"],r["p_first"],r["risk"]) for r in fig]==
+          [("320","B","0","False","1/10","27/40"),("326","A","1","True","9/10","3/40")]
+          and [r["encoded"] for r in fig]==p11["producer"]==["_ibE?","?_ibE"]),
+        ("P11 decoder swap cancels on the diagonal",
+          p11["argument"]==identity and p11["consumer_by_file_and_setting"]==
+          [[identity,swapped],[swapped,identity]]),
+        ("P19 one or two patch operations recover the same dictionary",
+          [len(x) for x in p19["producer"]]==[1,2] and
+          all(x==p19["argument"] for row in p19["consumer_by_file_and_setting"] for x in row)),
+        ("P21 fixed dot splitter changes nested lookup",
+          [r[0] for r in p21["consumer_by_file_and_setting"]]==[{"x":{"y":2}},{"x_y":2}]),
+        ("Three projects plus two release collections, four producers and two orders",
+          Counter((r["project"],r["source"]) for r in points)==
+          {("P11","withheld"):8,("P19","withheld"):8,("P21","withheld"):8,("P11","release"):10,("P19","release"):2}
+          and len(points)*4*2==report["producer_calls"]==288 and 2*report["producer_calls"]==report["reader_calls"]),
+        ("Matched decisions and application counts",all(
+            (sum(int(cases[p]["row_pairs"]) for p in projects),
+             sum(int(cases[p]["switches"]) for p in projects),agg(s,"producer","switches"),
+             sum(int(cases[r["project"]]["row_pairs"]) for r in points if r["source"]==s))==expected
+            for s,projects,expected in (("withheld",["P11","P19","P21"],(144,23,116,1152)),
+                                        ("release",["P11","P19"],(96,17,98,576))))),
+        ("Changed outputs at the three stages",
+          [[agg(s,k,"switches") for k in ("producer","fixed0","fixed1","coordinated")] for s in both]==
+          [[116,84,84,0],[98,90,90,0]] and all(r["fixed0"]==r["fixed1"] for r in points)),
+        ("Equal-project recovery failure versus pooled path count",
+          [agg(s,"both_miss_same") for s in both]==[0,6] and len(risks)==18 and
+          all(r["project"]=="P11" for r in points if r["both_miss_same"]=="1") and
+          all(F(r["loss"])==0 and F(r["input_failure"])==(F(6,10)/2 if r["source"]=="release" else 0)
+              for r in risks if r["endpoint"]=="coordinated")),
+        ("Both grid projections give the same changed scalar counts and digests",
+          len(coords)==4 and all(r["paths"]==r["projection_matches_readback"] and
+            (int(r["changed"]),int(r["scalars"]))==((0,24) if r["source"]=="withheld" else (14,78))
+            and F(r["max_abs"])<=F(1,2*10**5) for r in coords))])
+
+    calls = table("results/mix_calls")
+    extrema = table("results/mix_zero")
+    blocks = {(r["project"],r["arm"]):r for r in table("results/mix_blocks")}
+    for row in extrema:
+        arm = row["arm"]
+        lower,upper = [],[]
+        for pid in PIDS:
+            x = [F(r["hidden"])-F(r[arm]) for r in calls if r["project"]==pid]
+            block = blocks[pid,arm]
+            m = 24 if arm=="stated" else 48
+            coefficient = F(2,5)*(int(block["correct"])-int(block["reverse"]))/m
+            require(len(x)==8 and set(x)<={0,coefficient}, "two per-input levels")
+            leave = [(sum(x)-v)/7 for v in x]
+            lower.append(min(leave))
+            upper.append(max(leave))
+        require(sum(lower)==30*F(row["omit_min"]) and sum(upper)==30*F(row["omit_max"]),
+                "extreme omission means")
+    witnesses = table("results/mix_witnesses")
+    yield from parts("call frequencies", [
+        ("Exact omission bounds and two-level representation",len(calls)==240 and len(extrema)==4),
+        ("Eight nonnegative counts summing to eight",read("results/mix.json")["compositions"]==comb(15,7)),
+        ("Attaining weights cover each project",Counter(r["project"] for r in witnesses)==dict.fromkeys(PIDS,66)),
+        ("Common and mean caps reaching zero",all(
+            len(rows)==30 and sum(F(r["effect"]) for r in rows)==0 and
+            (max(F(r["tv"]) for r in rows) if s=="each" else sum(F(r["tv"]) for r in rows)/30)==cap
+            for s,cap in (("each",F(23,48)),("mean",F(3,16)))
+            for rows in [[r for r in witnesses if r["scope"]==s and r["kind"]=="zero" and r["arm"]=="stated"]]))])
+
+    join = table("results/selection_join")
+    repeated = table("results/selection_revisions")
+    early,late = [Counter(r["priority"] for r in join if r["frame"]=="E" and
+                         r["eligible"]=="True" and r["segment"]==s) for s in ("interim","continuation")]
+    overlap = sum(min(F(early[k],early.total()),F(late[k],late.total())) for k in early|late)
+    yield from parts("repository selection", [
+        ("Shared E stratum and smaller weight",len(join)==700 and early.keys()&late.keys()=={"0 2 2"}
+            and early["0 2 2"]==2 and late["0 2 2"]==7 and overlap==F(2,61)),
+        ("One duplicate scan and four positions at the compressed limit",len(repeated)==6 and
+            Counter(r["status"] for r in repeated)=={"ok":1,"duplicate_commit":1,"compressed_limit":4}
+            and len({r["revision"] for r in repeated})==2)])
+
+
 def main():
     p=argparse.ArgumentParser(description=__doc__)
     p.add_argument("--write",action="store_true")
     a=p.parse_args()
     with Source() as data:
         claims,literals=inspect_text(data)
-        checked=[*design_checks(data),*calculations(),*secondary(data)]
+        checked=[*design_checks(data),*calculations(),*secondary(data),*additional()]
     for label,rows in [("statements",claims),("literal_numbers",literals),("statement_checks",checked)]:
         render(HERE/"results"/(label+".csv"),tabulate(rows),a.write)
     print(len(claims),"claim groups,",len(literals),"literal tokens,",len(checked),"evidence checks")

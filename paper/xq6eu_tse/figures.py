@@ -1,4 +1,4 @@
-"""Optional vector figures, drawn from the three verified CSVs using ReportLab 4.4.9."""
+"""Optional vector figures, drawn from the verified CSVs using ReportLab 4.4.9."""
 from __future__ import annotations
 
 import argparse
@@ -202,6 +202,50 @@ def suites(data):
     return f.pdf()
 
 
+def receiver(data):
+    """Matched pair with a fixed receiver and a coordinated receiver."""
+    f = Figure("P11. From a probability display to a decoded coordinate",514,129)
+    a,b = data
+    require(a["input"]==b["input"] and a["rate"]==b["rate"] and a["first"]==b["second"]
+            and a["second"]==b["first"] and a["file"]!=b["file"],"receiver pair")
+    f.label(1,8,"P11   /   polyline "+a["version"],8.5,True)
+    f.label(117,8,"Rate "+a["rate"]+"     ·     Menu B = False, A = True",8.1)
+    f.label(513,8,"Withheld coordinate "+a["input"],8.1,True,anchor="r")
+    f.line(0,15,514,15,INK,.8)
+    columns = [(23,"OLMo"),(91,"Posterior rows"),(165,"Reply"),(226,"Chosen file"),
+               (307,"Encoded"),(398,"Fixed reader"),(475,"Matched reader")]
+    for x,title in columns:
+        f.label(x,27,title,7.9,True,INK,"c")
+    f.label(398,38,"geojson = False",7.4,False,MUTED,"c")
+    f.label(475,38,"follows file",7.4,False,MUTED,"c")
+    f.label(226,38,"geojson",7.4,False,MUTED,"c")
+    f.label(91,38,"setting and mass",7.4,False,MUTED,"c")
+    f.line(0,43,514,43,INK,.55)
+    f.box(0,44,514,32,LIGHT)
+    for i,r in enumerate(data):
+        y = 60+33*i
+        f.label(23,y+3,"#"+str(r["sequence"]),8.5,False,MUTED,"c")
+        for j,field in enumerate(("first","second")):
+            base=y-2+11*j
+            f.label(61,base,r[field],8.2,False,INK)
+            f.label(119,base,r["p_"+field],8.2,False,INK,"r")
+        f.label(165,y+3,r["reply"],10,True,INK,"c")
+        f.label(226,y+3,str(r["file"])+"   /   "+str(r["geojson"]),8.5,True,INK,"c")
+        f.label(307,y+3,r["encoded"],9.8,False,INK,"c")
+        for x,name in ((398,"fixed"),(475,"coordinated")):
+            color = BLUE if r[name]==r["input"] else RUST
+            f.label(x,y+3,r[name],9.2,True,color,"c")
+        for x in (141,189,269,345):
+            f.line(x-6,y,x+4,y,MUTED,.75)
+            f.line(x+1,y-2,x+4,y,MUTED,.75)
+            f.line(x+1,y+2,x+4,y,MUTED,.75)
+    f.line(436,17,436,109,RULE,.55)
+    f.line(0,110,514,110,INK,.8)
+    f.label(1,123,"Both files pass the separate check.",7.9,False,MUTED)
+    f.label(513,123,"Matching the reader to the file requires another action.",7.9,False,MUTED,"r")
+    return f.pdf()
+
+
 def main():
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("--write", action="store_true")
@@ -211,7 +255,7 @@ def main():
         pdfmetrics.registerFont(TTFont(key, str(Path(reportlab.__file__).parent/"fonts"/filename)))
     for name, table in plots().items():
         render(HERE/"figures"/(name + ".csv"), tabulate(table))
-        pdf = dict(projects=projects, intervals=intervals, suites=suites)[name](table)
+        pdf = dict(projects=projects, intervals=intervals, suites=suites,receiver=receiver)[name](table)
         render(HERE/"figures"/(name + ".pdf"), pdf, args.write)
     print("Vector figures and input tables checked")
 

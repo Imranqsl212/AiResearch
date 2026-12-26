@@ -35,9 +35,12 @@ KEYS = dict(
     sample_d="frame subset analysis",
     denominators="profile arm metric", endpoints="profile method",
     order="profile metric", exact_bootstrap="unit",
+    consumer_summary="source",consumer_totals="project source",consumer_orders="project source",
+    consumer_risks="source arm endpoint",coordinate_totals="source method",
+    mix_zero="arm scope",selection_overlap="stage",
 )
 JSON = {"summary","casebook","context","history","applications","runtime","upstream","assertions","exposure",
-        "registration","reexecution","collection","public_replay","application_replay"}
+        "registration","reexecution","collection","public_replay","application_replay","consumers","selection","mix"}
 EVIDENCE = {"registration","reexecution","collection","public_replay","application_replay"}
 ALIASES = {
     "S5": "S5 released packages", "R":"S9 frame R", "E":"S9 frame E", "T":"S9 frame T",
@@ -49,6 +52,14 @@ MAIN = ("recount", "S8/Inputs/Runs/*/result/panel/*.jsonl.gz + Inputs/Executions
 
 def derivation(key):
     """Root evidence and the path from input to output, beyond the final cell."""
+    if key.startswith("consumer"):
+        return "consumers", "evidence/{consumers.jsonl,consumers_repeat.jsonl,upstream.jsonl} + " + MAIN[1]
+    if key.startswith("coordinate"):
+        return "coordinate_audit", "evidence/{coordinates.json,consumers.jsonl,upstream.jsonl} + S8/Statistics/Panel/panel.json"
+    if key.startswith("mix"):
+        return "input_mix", MAIN[1]
+    if key.startswith("selection"):
+        return "selection", "S9/inputs/{pages/*.json,facts/*.json.gz,roster.csv} + S5/Statistics/external/inventory.csv"
     if key.startswith("sample_"):
         return "sample_audit", "S9/inputs/facts/*.json.gz + inputs/choices/*.csv + results/inventory.csv"
     if key in {"casebook", "cases"}:

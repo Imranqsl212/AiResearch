@@ -31,6 +31,7 @@ from records import DOI, HERE, LOCK, decode, file_hash, pretty, require, sha
 
 DOCS = ("manuscript", "appendix")
 TARGET = HERE/"output/pdf"
+FIGURES = ("intervals", "projects", "suites", "receiver")
 
 
 def font_inventory(resources, fonts):
@@ -48,6 +49,29 @@ def font_inventory(resources, fonts):
         require(obj.get("/Subtype") == "/Form", "unexpected bitmap in vector paper")
         if "/Resources" in obj:
             font_inventory(obj["/Resources"], fonts)
+
+
+def check_graphics(reader, name, destinations, targets):
+    """Bind every numbered figure to an invoked vector stream on its cited page."""
+    names = FIGURES if name == "manuscript" else ()
+    labels = {f"figure.{i}" for i in range(1, len(names)+1)}
+    require({k for k in destinations if k.startswith("figure.")} == labels, "figure labels")
+    require((labels | {k for k in destinations if k.startswith("table.")}) <= targets,
+            "uncited table or figure")
+    expected = Counter()
+    for i, stem in enumerate(names, 1):
+        src = pypdf.PdfReader(HERE/"figures"/(stem+".pdf"), strict=True)
+        require(len(src.pages) == 1, "multi-page figure")
+        page = src.pages[0]
+        location = reader.get_destination_page_number(destinations[f"figure.{i}"])
+        expected[location, tuple(page.mediabox), sha(page.get_contents().get_data())] += 1
+    used = Counter()
+    for i, page in enumerate(reader.pages):
+        for args, op in page.get_contents().operations:
+            if op == b"Do":
+                form = page["/Resources"]["/XObject"][args[0]]
+                used[i, tuple(form["/BBox"]), sha(form.get_data())] += 1
+    require(used == expected, "invoked graphics differ from the cited vector figures")
 
 
 def links_and_fonts(path):
@@ -75,6 +99,7 @@ def links_and_fonts(path):
                         0 <= reader.get_destination_page_number(dest[target]) < len(reader.pages),
                         "unknown internal link " + target)
             links.append((i, target))
+    check_graphics(reader, path.stem, dest, {target for _,target in links})
     if path.stem == "manuscript":
         require({k[5:] for k in dest if k.startswith("cite.")} == set(PRIMARY), "bibliographic targets")
         require({k[5:] for _,k in links if k.startswith("cite.")} == set(PRIMARY), "citation targets")
@@ -165,7 +190,8 @@ def inspect(path):
     require(compact(assert_title) in compact(pages[0]) and "Author review pending" in pages[0]
             and "OpenAI Codex (GPT-6)" in text, "title, byline status or AI disclosure")
     if name == "manuscript":
-        require(re.findall(r"Fig\. (\d+)\.",text) == ["1","2","3"], "figures")
+        require(re.findall(r"Fig\. (\d+)\.",text) == [str(i) for i in range(1,len(FIGURES)+1)],
+                "figure caption order")
         require("34.17% to 34.92%" in pages[0] and "−0.75 percentage points" in pages[0],
                 "primary result in abstract")
         require(re.findall(r"^\[(\d+)\] ",text,flags=re.M) == [str(i) for i in range(1,31)],
