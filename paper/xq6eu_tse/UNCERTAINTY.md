@@ -24,6 +24,8 @@ Raw and weighted proportions answer different questions. There were 271 switches
 
 The [exact convolution](results/exact_bootstrap.csv) independently counts all ordered draws of the empirical project and linked-component distributions, using multiplicities and rational arithmetic. The respective numbers of distinct means are 950 and 24,093. The exact 2.5% and 97.5% quantiles in points are [−1.32639, −0.19444] and [−1.23874, −0.19345]. This diagnostic checks Monte Carlo variation. The 10,000-draw interval remains primary. The auxiliary last-digit rounding difference in S8 is documented in [DEVIATIONS.md](DEVIATIONS.md).
 
+The [hypothetical design examples](DESIGN_SCENARIOS.md) separately calculate the probabilities of meeting the directional and practical criteria for assumed independent project distributions. These calculations use no measured effects.
+
 ## Same decisions, different criteria
 
 With two choices and no invalid main replies, each project's expected loss factors into its probability of choosing the other file and the fraction of inputs on which the two files differ. This lets us keep the exact same responses and vary only the outcome comparison. The [endpoint table](results/endpoints.csv) includes per-profile results and leave-one-out ranges.
