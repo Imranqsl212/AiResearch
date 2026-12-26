@@ -1,14 +1,13 @@
 """Verify independent repeat receipts for readers and downstream clients.
 
 Default operation is entirely offline. --measure is an optional network replay
-from the full author checkout. Only signed-off-by-hash inputs go to the fixed
+from the full author checkout. Only inputs checked by hash go to the fixed
 drivers. No inferred program or GitHub project code is imported. All external
 library imports use the original macOS child sandbox. No weights or inference.
 """
 from __future__ import annotations
 
 import argparse
-from collections import Counter
 import json
 import os
 from pathlib import Path
