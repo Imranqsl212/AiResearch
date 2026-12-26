@@ -1,4 +1,37 @@
-# What a passing test can miss when language models choose Python defaults
+# AiResearch · Choosing Python defaults from noisy examples
+
+**Does stating how reliably an example reflects a request help language models choose a Python default?** On this panel the answer was negative. Each reply selected one of two client files. The outcome was expected disagreement with an explicit call on eight withheld inputs, with equal weights for projects and model profiles.
+
+[Journal draft](paper/xq6eu_tse/output/pdf/manuscript.pdf) · [Technical appendix](paper/xq6eu_tse/output/pdf/appendix.pdf) · [Research status](RESEARCH_STATUS.md) · [Reproduction guide](paper/xq6eu_tse/REPRODUCE.md) · [Claims and sources](paper/xq6eu_tse/CLAIMS.md) · [Differences from the earlier draft](paper/xq6eu_tse/VERSIONS.md)
+
+| Implemented condition | Decisions excluding direct controls | Expected mismatch |
+|---|---:|---:|
+| Reliability hidden | 684 | 34.17% |
+| Reliability stated | 1,368 | 34.92% |
+| Reliability and posterior stated | 2,736 | 30.89% |
+
+The [prespecified contrast](paper/xq6eu_tse/results/contrasts.csv) is hidden minus stated, **−0.75 percentage points**. The 95% paired project bootstrap interval is −1.3125 to −0.1944 points. Disclosure helped on 7 projects, hurt on 14 and tied on 9. H1 lacks support. The posterior condition is secondary. The [registered plan](https://doi.org/10.17605/OSF.IO/XQ6EU) covers this single experiment. Its collection window closed on 22 December 2026. All five [file commitments](paper/xq6eu_tse/evidence/registration.json) match. The new draft uses the same model replies as the earlier author edition.
+
+**Important qualification.** Each profile returned 2,076 valid replies including 480 controls. Rnj required a loader adjustment and missed one control threshold. For the original loader, 60 of 90 project–profile blocks are observed. The [conservative bounds](paper/xq6eu_tse/PROTOCOL_MATRIX.md) allow either sign. The results describe a purposive simulation. They cannot measure real-world bug rates, user preferences, or internal model reasoning.
+
+**What changed for programs?** In 21 of 30 projects both alternatives passed a separate check but disagreed elsewhere. The [case index](paper/xq6eu_tse/results/cases.csv) traces answers to selected files. In the TOML example the two files both pass, yet one loses a carriage return on readback. In a separate [three-project analysis](paper/xq6eu_tse/CONSUMERS.md) 84 of 116 changed producer outputs remained different for a fixed reader. These are repeated observations under specific consumer conventions.
+
+## Reproduce locally
+
+Use CPython 3.11 at the repository root. The commands work offline without inference, a GPU or package installation.
+
+```sh
+python3.11 -ISB paper/xq6eu_tse/verify.py --rebuild --ledger
+python3.11 -ISB paper/xq6eu_tse/recount.py --trace olmo 1686
+python3.11 -ISB paper/xq6eu_tse/recount.py --trace olmo 1689
+python3.11 -ISB paper/xq6eu_tse/reviewer.py --write
+```
+
+The last command builds `paper/xq6eu_tse/output/review/Decisions.html` for offline inspection. The [guide](paper/xq6eu_tse/REPRODUCE.md) separates archive verification, optional client re-execution and packaging. The original samples below retain their own measurements. None of them enters H1.
+
+**Status · NEEDS ADDITIONAL EVIDENCE.** OpenAI Codex (GPT-6) generated the current draft, appendix, analysis and verification code, figures and [internal critique](paper/xq6eu_tse/INTERNAL_REVIEW.md). The manuscript also records its role in the earlier study. [Human review and authorship decisions](paper/xq6eu_tse/AUTHOR_REVIEW.md) are pending. The work has not been submitted or published by this audit.
+
+## What a passing test can miss when language models choose Python defaults
 
 **Author edition · 22 December 2026.** [Illustrated article](paper/caller_study/output/Intent/Study.pdf) · [Read as text](paper/caller_study/revision/intent/article.md) · [Explore the measured choices](paper/caller_study/output/Intent/Explorer.html) · [Technical appendix](paper/caller_study/output/Intent/S7_File.pdf) · [Replication guide](paper/caller_study/revision/intent/README.md) · [Результаты на русском](paper/caller_study/output/Intent/README.md)
 

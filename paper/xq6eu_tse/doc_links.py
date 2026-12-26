@@ -90,7 +90,7 @@ def validate_files(local):
     for source, line, dest in local:
         require(source in public | special and dest in public | special,
                 f"link outside packet {source} L{line} -> {dest}")
-        if dest not in special and dest != (HERE/"results/doc_links.csv").relative_to(ROOT).as_posix():
+        if dest not in special:
             checked_path(ROOT, dest)
     print("Packet references:", len(local), "local paths to", len({r[2] for r in local}), "files")
 
@@ -152,7 +152,10 @@ if __name__ == "__main__":
     elif args.measure:
         measure(web, args.measure)
     else:
-        validate_files(local)
+        # Later verification stages refer to this table while creating their
+        # own files. Check local targets after the entire packet exists.
+        if not args.write:
+            validate_files(local)
         output = compare(web, RECEIPT)
         render(HERE/"results/doc_links.csv", tabulate(output), args.write)
         print("Web HEAD observations", dict(Counter(r["result"] for r in output)))

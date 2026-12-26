@@ -12,6 +12,8 @@ In the review ZIP, open `paper/xq6eu_tse/output/review/Decisions.html` directly.
 
 The [edition comparison](VERSIONS.md) traces which results were previously in the repository. The packet includes both earlier Markdown texts at their original paths, bound by the two entries in [the historical edition record](evidence/predecessor.json). A full checkout can also verify the exact Git objects with `python3.11 -ISB paper/xq6eu_tse/inventory.py --git`.
 
+The [field matrix](PROTOCOL_MATRIX.md) maps every answer slot to its role and supporting evidence. The [internal review](INTERNAL_REVIEW.md) and [author decisions](AUTHOR_REVIEW.md) identify limitations and the need for human verification. The internal assessments are AI-generated.
+
 ## Verify the review archive
 
 The ZIP and its adjacent `.sha256` file are generated locally. From the directory containing both, the following checks the outer digest before extraction. Choose a fresh extraction directory.
@@ -96,9 +98,21 @@ python3 -B paper/xq6eu_tse/document_check.py --build
 
 The last command additionally needs Tectonic 0.16.9 with cached XeTeX, IEEEtran class and BibTeX style resources. Append `--bundle PATH` for a complete local TeX bundle. The audit workstation has an isolated local cache under `.research-state/xq6eu-tse/texlocal`. No TeX cache or third-party font collection is packaged. With network access and permission to download TeX resources, use `--build --network` for an initial fetch. Do not combine `--network` and `--bundle`. The build runs in untrusted mode with fixed UTC epoch, checks all pages, embedded fonts, citation targets, links, table rows, rendered selectors and the vector commands of each figure at its cited destination, and compares both layouts to the stored PDFs. Byte identity can depend on the toolchain. The `--write` flags of these programs intentionally replace the generated outputs and are unnecessary for verification.
 
+## Other verification tables
+
+```sh
+python3.11 -ISB paper/xq6eu_tse/protocol_audit.py
+python3.11 -ISB paper/xq6eu_tse/doc_links.py
+python3.11 -ISB paper/xq6eu_tse/supplement_tables.py
+```
+
+The first check orders every launch and terminal relative to the recorded window and distinguishes the original model loader from the initial client driver. The second checks the local targets listed in the public package and summarizes [previous web checks](LINK_AUDIT.md). The third checks the [listed columns](results/supplement_tables.csv) of numerical tables in the supporting notes. These checks reuse the recorded data. Human interpretation and authorship remain open.
+
 ## The historical holdout
 
 For the [historical S9 file comparison](FILE_EFFECTS.md), `python3.11 -ISB paper/xq6eu_tse/file_effects.py` rebuilds matched cases from per-repository facts. Add `--exhaustive` to check both tie policies by enumerating all subsets separately for each case. This last check is also part of `verify.py --deep`.
+
+Use `python3.11 -ISB paper/xq6eu_tse/locations.py` to check the [325 recorded test-file locations](LOCATIONS.md) against the two source retrievals and additional GitHub receipts. The 249 distinct file contents and 76 further paths have different evidence. The optional network steps there read only from fixed public commits.
 
 ## Model fingerprints and repeat effects
 

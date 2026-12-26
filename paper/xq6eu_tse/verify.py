@@ -82,6 +82,7 @@ def rebuild(verbose,viewer):
             shutil.copyfile(src,dest)
         require(expected and not (target/SUB/"results").exists(), "nonempty rebuild target")
         run_stages(target,True,verbose)
+        python(target,"doc_links",verbose=True)
         for name,digest in expected.items():
             require(file_hash(target/name)==digest, "rebuilt file differs "+name)
         result_folder=target/SUB/"results"
