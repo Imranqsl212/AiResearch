@@ -1,0 +1,46 @@
+"""Check rounding, missing columns, table order and display drift."""
+from fractions import Fraction
+from pathlib import Path
+import sys
+import unittest
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+
+from records import HERE
+from supplement_tables import checked, data, num, rows
+
+
+class SupplementTables(unittest.TestCase):
+    def test_fraction_rounding(self):
+        self.assertEqual(num(Fraction(-29,32),4),"−0.9063")
+        self.assertEqual(num(Fraction(21,8),2,True),"+2.63")
+        self.assertEqual(num(0,3,True),"0.000")
+
+    def test_two_tables(self):
+        one, two = rows("# A\n| Case | Mean |\n|---|---:|\n| T | 5 |\n\n| Count |\n|---|\n| 3 |\n")
+        self.assertEqual(one,[(4,["T","5"])])
+        self.assertEqual(two,[(8,["3"])])
+        self.assertEqual(checked("first",one[0][1],[None,5]),"2")
+        for incorrect in ([5,None],[None,4],[None],[None,None]):
+            with self.assertRaises(ValueError):
+                checked("first",one[0][1],incorrect)
+
+    def test_column_index(self):
+        items = data("supplement_tables")
+        locations = {(r["document"], int(r["line"])) for r in items}
+        self.assertEqual(len(items), len(locations))
+        docs = {}
+        for r in items:
+            name = r["document"]
+            if name not in docs:
+                docs[name] = rows((HERE/name).read_text(encoding="utf8"))
+            line, values = docs[name][int(r["table"])-1][int(r["row"])-1]
+            self.assertEqual(int(r["line"]),line)
+            columns = [int(c) for c in r["columns"].split()]
+            self.assertEqual(sorted(set(columns)),columns)
+            self.assertTrue(1 <= min(columns) <= max(columns) <= len(values))
+        self.assertEqual(len(docs),14)
+
+
+if __name__ == "__main__":
+    unittest.main()

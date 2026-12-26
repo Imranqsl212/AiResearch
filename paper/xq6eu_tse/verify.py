@@ -29,7 +29,7 @@ STAGES = (
     "casebook", "factorial", "check_design", "upstream", "assertions", "consumers",
     "coordinate_audit", "history", "chronology",
     "selection", "file_effects", "locations", "sample_audit", "source_replay", "applications", "plotdata", "bibliography",
-    "protocol_audit", "claims", "statements", "doc_links",
+    "protocol_audit", "claims", "statements", "doc_links", "supplement_tables",
 )
 INPUT_CHECKS = (("application_replay",),("application_replay","--public"),("references_check",),
                 ("model_metadata",),("gguf_read",))

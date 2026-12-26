@@ -31,3 +31,7 @@ python3.11 -ISB paper/xq6eu_tse/verify.py --rebuild --ledger
 ```
 
 The statement check binds the exact source lines and the editorial description to [reviewed fingerprints](review/reviewed.json). A changed passage fails until its claims, ranges and sources are rechecked. This control detects drift. A hash cannot establish truth, assess interpretation or replace human examination of the research. The reproducibility command creates derived results from empty destinations and checks the resulting bytes. Optional PDF and primary-source checks are documented in [REPRODUCE.md](REPRODUCE.md).
+
+## Numerical tables in the supporting notes
+
+For selected manually typeset tables outside the two PDFs, [supplement_tables.csv](results/supplement_tables.csv) identifies the Markdown file, line, table, row, one-based columns and numerical sources. The [checker](supplement_tables.py) verifies 462 cells across 94 data rows in 24 tables in 14 notes. Checks include the order of the underlying projects, which denominator belongs to each scope, signs, rounding and conditional ratios. The omission diagnostic is recomputed from the per-call contributions. The column list excludes uninterpreted wording. The [field index](results/protocol_fields.csv) and [protocol summary](PROTOCOL_MATRIX.md) cover the registration. They do not replace the research form.
