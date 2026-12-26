@@ -65,6 +65,23 @@ def readbacks(src,panel,projects):
     return dict(initial=file_hash(EVIDENCE),repeat=repeated["receipt"],ended=records[-1]["ended"])
 
 
+def call_mix(projects):
+    """Integer units of 1/120 per differentiating call for each fixed arm."""
+    block = {(r["project"],r["arm"]):r for r in rows("mix_blocks")}
+    require(len(block)==90, "call mix blocks")
+    for pid,p in projects.items():
+        p["unit"] = {}
+        for arm in ("stated","posterior"):
+            r = block[pid,arm]
+            units = 120*F(r["coefficient"])
+            changed = sum(not row["same"] for row in p["calls"][2:])
+            require(units.denominator==1 and changed==int(r["different"]) and
+                    F(block[pid,"hidden"]["mean_loss"])-F(r["mean_loss"])==units*changed/960,
+                    "signed loss per changed call "+pid)
+            p["unit"][arm] = units.numerator
+    return dict(grid=rows("mix_bounds"),cuts=rows("mix_zero"))
+
+
 def payload(src):
     lock(src)
     panel = clients(src)
@@ -158,7 +175,8 @@ def payload(src):
     detail = decode((HERE/"results/casebook.json").read_bytes())["example"]
     require(detail["x"]==1686 and detail["y"]==1689, "article example")
     receipts=readbacks(src,panel,projects)
-    return dict(archive=S8_SHA,projects=projects,summary=summary["primary"],total=total,receipts=receipts,
+    mix=call_mix(projects)
+    return dict(archive=S8_SHA,projects=projects,summary=summary["primary"],total=total,receipts=receipts,mix=mix,
                 profiles=profiles,schedules=schedules,lanes=lanes)
 
 

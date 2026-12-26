@@ -36,7 +36,8 @@
       </div>
     </div>
     <div class="finding"><strong>H1 lacks support.</strong> The mean disagreement increased with disclosure in the implemented panel.
-      Rnj used an adjusted loader. Its result under the original configuration remains unknown.</div>
+      Rnj used an adjusted loader. Its result under the original configuration remains unknown.
+      <button type="button" id="mix-open">Explore different call frequencies →</button></div>
     <div class="bar">
       <h2>Project contrasts</h2>
       <div class="pick">
@@ -66,6 +67,50 @@
       <p>Each project has two supplied client files and an explicit-argument reference. A positive contrast favors disclosure. File ordering and the simulated request distribution are balanced. Each of the three main profiles contributes one third of each project contrast.</p>
       <p>The interval resamples whole projects. It cannot account for the unmeasured Rnj configuration. Controls and the posterior display are separate. Repeats, code removal, Boolean responses and the reasoning schedule are supplementary.</p>
       <p>Opening a project starts with a matched pair of posterior displays. Use the condition menu to inspect hidden and stated reliability or the two controls. The paper example opens OLMo 1686. Its probability rows are reversed in 1689.</p>
+    </details>
+  </section>
+  <section id="mix" aria-labelledby="mix-title" hidden>
+    <div class="crumb">
+      <button type="button" id="mix-back">← All projects</button>
+      <span>Exploratory analysis · Same 30 projects</span>
+    </div>
+    <h1 id="mix-title" tabindex="-1">How much does call frequency matter?</h1>
+    <p class="intro">Each of eight calls originally carries 12.5% of a project's weight. Move part of that weight between calls and see the smallest and largest possible mean effect.</p>
+    <div class="mix-panels">
+      <div class="mix-controls">
+        <label>Comparison<select id="mix-arm">
+          <option value="stated">Hidden minus stated</option>
+          <option value="posterior">Hidden minus posterior</option>
+        </select></label>
+        <label>Limit on the weight moved<select id="mix-scope">
+          <option value="each">Cap in every project</option>
+          <option value="mean">Cap on the average</option>
+        </select></label>
+        <label for="mix-limit">Maximum weight moved</label>
+        <output for="mix-limit" id="mix-value"></output>
+        <input type="range" id="mix-limit" min="0" max="210" step="1" value="30">
+        <div class="fine mix-scale"><span>0%</span><span>87.5%</span></div>
+        <div class="mix-actions">
+          <button type="button" id="mix-reset">Equal weights</button>
+          <button type="button" id="mix-cross">First zero</button>
+        </div>
+      </div>
+      <div class="mix-plot">
+        <h2 id="mix-heading">Range of mean effects</h2>
+        <div class="fine">Percentage points · Positive values favor the additional information.</div>
+        <div class="scores" id="mix-stats" aria-live="polite"></div>
+        <div id="mix-graph"></div>
+        <div class="fine">Maximum weight moved within the observed calls</div>
+      </div>
+    </div>
+    <div class="finding" id="mix-finding"></div>
+    <p id="mix-rule"></p>
+    <details><summary>What the range means</summary>
+      <p>These are attainable bounds for the three implemented profiles. The shaded area shows how much the mean can change when only the frequencies vary. It is separate from the project bootstrap interval. It gives no probability for an alternative set of weights.</p>
+      <p>Both arms and all requests and profiles in a project use the same eight weights. Each project still contributes 1/30 of the panel. An input that distinguishes the files contributes a signed effect. An input with equal results contributes zero. Moving weight between these groups determines the extremes.</p>
+      <p>Here distance means the fraction of the original weight reassigned to other calls, half the sum of absolute changes. Placing all weight on one of eight calls moves 87.5%. Both endpoints are optimized separately. The original result, unavailable Rnj configuration and registration remain unchanged.</p>
+      <p>Read INPUT_MIX.md for the derivation. Reproduce from the extracted review directory.</p>
+      <pre>python3.11 -ISB paper/xq6eu_tse/input_mix.py</pre>
     </details>
   </section>
   <section id="read" aria-labelledby="read-title" hidden>

@@ -151,6 +151,36 @@ function readCase(db,index,key) {
       changed:counts[mode==="own"?"coordinated":"fixed"+mode]};
 }
 
+function mixRoute(key) {
+  const m=/^weights\/(stated|posterior)\/(each|mean)\/(0|[1-9][0-9]{0,2})$/.exec(key);
+  if(!m||Number(m[3])>210) return null;
+  return {arm:m[1],scope:m[2],moved:Number(m[3])};
+}
+
+function mixSeries(db,arm,scope) {
+  // Each call has 30 units out of 240 at baseline. A change between a
+  // distinguishing and a non-distinguishing call earns unit/120 per mass.
+  const rows=Object.values(db.projects).map(p=>({
+    u:p.unit[arm], different:p.calls.slice(2).filter(c=>!c.same).length
+  }));
+  const total=rows.length, div=120*240*total;
+  const base=rows.reduce((s,r)=>s+30*r.different*r.u,0);
+  const sorted=rows.filter(r=>r.different>0&&r.different<8&&r.u!==0)
+    .sort((a,b)=>Math.abs(b.u)-Math.abs(a.u));
+  const end=(sign,cap)=>{
+    let budget=total*cap, gain=0;
+    for (const {u,different} of sorted) {
+      const available=30*(sign*u>0 ? 8-different : different);
+      const take=Math.min(available,scope==="each"?cap:budget);
+      budget-=take;
+      gain+=take*Math.abs(u);
+    }
+    return (base+sign*gain)/div;
+  };
+  const points=Array.from({length:211},(_,n)=>[end(-1,n),end(1,n)]);
+  return {points,first:points.findIndex(([lo,hi])=>lo<=0&&hi>=0)};
+}
+
 function mount(db) {
   const index = indexEvidence(db), $ = id=>document.getElementById(id);
   const el = (name,value,cls)=>{
@@ -401,6 +431,69 @@ function mount(db) {
     codeSection("read-proof","From the extracted review directory","python3.11 -ISB paper/xq6eu_tse/consumers.py");
     if(focus) $("read-title").focus({preventScroll:true});
   }
+  let lastMix="weights/stated/each/30", mixCache=null;
+  function drawMix({arm,scope,moved},focus) {
+    if(!mixCache||mixCache.arm!==arm||mixCache.scope!==scope) {
+      mixCache={arm,scope,...mixSeries(db,arm,scope)};
+    }
+    const {points,first}=mixCache, p=arm==="posterior", avg=scope==="mean";
+    lastMix="weights/"+arm+"/"+scope+"/"+moved;
+    $("mix-arm").value=arm; $("mix-scope").value=scope; $("mix-limit").value=moved;
+    set("mix-value",percent(moved/240));
+    $("mix-limit").setAttribute("aria-valuetext",percent(moved/240));
+    $("mix-cross").disabled=first<0;
+    const [lo,hi]=points[moved];
+    const formatted=v=>v!==0&&Math.abs(v)<0.00005?
+      (v<0?"−":"+")+Math.abs(v*100).toFixed(4):change(v);
+    set("mix-heading","Hidden minus "+arm+" risk");
+    replace("mix-stats");
+    for(const [name,v,color] of [["Equal weights",points[0][0],""],["Minimum",lo,"negative"],["Maximum",hi,"positive"]]) {
+      const stat=el("div");
+      stat.append(el("span",name),el("strong",formatted(v),color));
+      $("mix-stats").append(stat);
+    }
+    // The viewBox has a fixed y-domain for a given contrast. Changing the
+    // budget only moves the cross-section. Labels also work without color.
+    const small=window.innerWidth<=550, width=small?330:530, h=small?187:204;
+    const x=j=>39+(width-61)*j/210;
+    const ymin=p?-0.005:-0.016, ymax=p?0.055:0.005;
+    const y=z=>10+(h-38)*(ymax-z)/(ymax-ymin);
+    const graph=svg("svg",{viewBox:"0 0 "+width+" "+h,role:"img",
+      "aria-label":"Mean range at "+percent(moved/240)+" moved. "+formatted(lo)+" to "+formatted(hi)+" percentage points."});
+    const line=(x1,y1,x2,y2,stroke,w)=>graph.append(svg("line",{x1,y1,x2,y2,stroke,"stroke-width":w}));
+    const txt=(v,cx,cy,anchor)=>{
+      const label=svg("text",{x:cx,y:cy,fill:"var(--muted)","font-size":small?12:13,"text-anchor":anchor});
+      label.textContent=v; graph.append(label);
+    };
+    const curve=i=>points.map((v,j)=>x(j)+","+y(v[i]));
+    graph.append(svg("polygon",{fill:"var(--wash)",points:curve(0).concat(curve(1).reverse()).join(" ")}));
+    for(const t of (p?[0,1,2,3,4,5]:[-1.5,-1,-.5,0,.5])) {
+      const pos=y(t/100);
+      line(x(0),pos,x(210),pos,t===0?"var(--ink)":"var(--line)",t===0?1.15:.7);
+      txt(String(t).replace("-","−"),x(0)-7,pos+4,"end");
+    }
+    for(const j of (small?[0,60,120,180,210]:[0,30,60,90,120,150,180,210])) {
+      txt((j/2.4)+"%",x(j),h-5,"middle");
+    }
+    line(x(moved),8,x(moved),h-24,"var(--muted)",1);
+    for(const i of bits) {
+      const color=i?"var(--blue)":"var(--oxide)";
+      graph.append(svg("polyline",{points:curve(i).join(" "),stroke:color,"stroke-width":2,fill:"none"}),
+        svg("circle",{cx:x(moved),cy:y(points[moved][i]),r:4.3,fill:color,stroke:"white","stroke-width":1}));
+    }
+    replace("mix-graph",graph);
+    const finding=hi<0?"All permitted means favor hiding the rate.":
+      lo>0?"All permitted means favor the posterior display.":
+      hi===0?"The upper bound just reaches zero.":"The range includes both signs.";
+    const threshold=first<0?"No redistribution over these calls reaches zero.":
+      "The first cap allowing zero is "+percent(first/240)+(avg?" on average.":" in each project.");
+    replace("mix-finding",el("strong",finding+" "),el("span",threshold));
+    const rule=avg?"The average limit lets some projects change more than others. ":
+      "The same limit applies separately to every project. ";
+    set("mix-rule",rule+(p?"The posterior comparison is descriptive. ":"Only the equal-weight estimate enters H1. ")+
+      "These limits apply to the existing calls. Their real frequencies are unknown.");
+    if(focus) $("mix-title").focus({preventScroll:true});
+  }
   let current=index.resolve(article), pending=false;
   function show(d,focus) {
     current=d;
@@ -436,9 +529,10 @@ function mount(db) {
   function render(focus) {
     const key=location.hash.slice(1);
     if (key==="work") return;
-    const d=index.resolve(key), r=readCase(db,index,key);
-    set("notice",!d && !r && key!=="" && key!=="projects" ? "No such record. Choose a project below." : "");
-    $("projects").hidden=!!d||!!r;
+    const d=index.resolve(key), r=readCase(db,index,key), m=mixRoute(key);
+    set("notice",!d && !r && !m && key!=="" && key!=="projects" ? "No such record. Choose a project below." : "");
+    $("projects").hidden=!!d||!!r||!!m;
+    $("mix").hidden=!m;
     $("detail").hidden=!d;
     $("read").hidden=!r;
     $("overview").setAttribute("aria-pressed",String(!d&&!r));
@@ -446,6 +540,7 @@ function mount(db) {
     $("readbacks").setAttribute("aria-pressed",String(!!r));
     if (d) show(d,focus);
     else if(r) drawReadback(r,focus);
+    else if(m) drawMix(m,focus);
     else {
       drawProjects();
       if (focus) $("overview-title").focus({preventScroll:true});
@@ -472,6 +567,14 @@ function mount(db) {
     if(index.resolve(key)) go(key,true);
   };
   $("example").onclick=()=>go(article,true);
+  $("mix-open").onclick=()=>go(lastMix,true);
+  $("mix-back").onclick=()=>go("projects",true);
+  const mixKey=n=>"weights/"+$("mix-arm").value+"/"+$("mix-scope").value+"/"+n;
+  $("mix-limit").oninput=()=>drawMix(mixRoute(mixKey($("mix-limit").value)),false);
+  $("mix-scope").onchange=$("mix-arm").onchange=$("mix-limit").onchange=()=>go(mixKey($("mix-limit").value),false);
+  $("mix-reset").onclick=()=>go(mixKey(0),false);
+  $("mix-cross").onclick=()=>{ if (mixCache.first>=0) go(mixKey(mixCache.first),false); };
+  window.addEventListener("resize",()=>{ if (!$("mix").hidden) drawMix(mixRoute(lastMix),false); });
   $("readbacks").onclick=()=>go(lastRead,true);
   $("read-project").onchange=()=>go(readKey($("read-project").value),false);
   $("read-call").onchange=$("read-mode").onchange=()=>{
@@ -488,5 +591,5 @@ function mount(db) {
 }
 
 if (typeof module!=="undefined" && module.exports)
-  module.exports={indexEvidence,fields,asUid,number,change,percent,orderedOptions,readCase,article,mount};
+  module.exports={indexEvidence,fields,asUid,number,change,percent,orderedOptions,readCase,mixSeries,mixRoute,article,mount};
 if (typeof document!=="undefined") mount(JSON.parse(document.getElementById("evidence").textContent));

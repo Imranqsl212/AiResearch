@@ -5,7 +5,8 @@
 const fs = require("node:fs"), path = require("node:path");
 const assert = require("node:assert/strict");
 const {createHash}=require("node:crypto");
-const {fields,asUid,indexEvidence,number,change,percent,orderedOptions,article,readCase} = require("./decisions.js");
+const {fields,asUid,indexEvidence,number,change,percent,orderedOptions,article,readCase,
+       mixSeries,mixRoute} = require("./decisions.js");
 const page=fs.readFileSync(process.argv[2]||path.join(__dirname,"../output/review/Decisions.html"),"utf8");
 function digest(text,kind="hex") { return createHash("sha256").update(text,"utf8").digest(kind); }
 const style=page.split("<style>")[1].split("</style>")[0];
@@ -62,6 +63,55 @@ for(const [pid,producer,fixed] of [["P11",6,6],["P19",4,0],["P21",5,5]]) {
 }
 assert.equal(readRoutes,56);
 console.log("Verified 56 readback views with 112 links to paired producer choices.");
+for (const invalid of ["weights/posterior/mean/211","weights/stated/each/01","weights/hidden/each/0",
+                       "weights/stated/each/-1","weights/stated/each/0/","weights/posterior/other/190"]) {
+  assert.equal(mixRoute(invalid),null);
+}
+let budgets=0;
+for (const arm of ["stated","posterior"]) {
+  const coeffs=[];
+  for (const [pid,p] of Object.entries(db.projects)) {
+    const effects=[];
+    for (const profile of Object.keys(db.lanes.main)) {
+      for (const seq of idx.indices.main.choices.get(pid).get(arm)) {
+        const d=idx.resolve(idx.key("main",profile,seq));
+        const raw=JSON.parse(d.reply.reply);
+        const a="AB".indexOf(raw)^d.task.flip;
+        const best=d.task.obs^(d.task.rate===1?1:0);
+        effects.push(d.task.obs===2?0:best===a?48:-48);
+      }
+    }
+    const u=effects.reduce((a,b)=>a+b,0)/effects.length;
+    assert.equal(p.unit[arm],u);
+    coeffs.push({u,k:p.calls.slice(2).filter(c=>!c.same).length});
+  }
+  // Independently bound the gain with a per-unit price. This does not
+  // sort or allocate mass as in the interactive implementation.
+  for (const scope of ["mean","each"]) {
+    const {points,first}=mixSeries(db,arm,scope);
+    assert.equal(points.length,211);
+    const check=db.mix.cuts.find(x=>x.arm===arm&&x.scope===scope);
+    assert.equal(first,check.zero_tv?Math.round(number(check.zero_tv)*240):-1);
+    for(const test of db.mix.grid.filter(x=>x.scope===scope&&x.arm===arm)) {
+      const [a,b]=points[number(test.budget)*240];
+      near(a,number(test.min_exact)); near(b,number(test.max_exact));
+    }
+    points.forEach(([a,b],moved)=>{
+      assert.deepEqual(mixRoute("weights/"+arm+"/"+scope+"/"+moved),{arm,scope,moved});
+      for(const sign of [-1,1]) {
+        const terms=coeffs.map(({u,k})=>({s:k===8||!k?0:Math.abs(u),p:30*(sign*u<0?k:8-k)}));
+        const prices=new Set([0,...terms.map(z=>z.s)]);
+        const gain=scope==="each"?terms.reduce((v,{s,p})=>v+s*Math.min(p,moved),0):
+          Math.min(...Array.from(prices,q=>q*moved*30+terms.reduce((v,{s,p})=>v+p*Math.max(0,s-q),0)));
+        near(sign===1?b:a,number(check.origin)+sign*gain/(30*240*120));
+      }
+      if(moved) assert.ok(points[moved-1][0]>=a&&points[moved-1][1]<=b);
+      budgets++;
+    });
+  }
+}
+assert.equal(budgets,844);
+console.log("Verified 844 frequency limits from the recorded choices, both zero thresholds and 32 archived ranges.");
 for (const invalid of ["main/rnj/0","main/olmo/2100","reason/rnj/23","reason/think/405",
   "value/think/25","table/olmo/02","not-found","main/olmo/1.5","main/olmo/1/2"]) assert.equal(idx.resolve(invalid),null);
 
