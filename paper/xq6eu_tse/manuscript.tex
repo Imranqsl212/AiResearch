@@ -1,0 +1,713 @@
+\input{style.tex}
+\hypersetup{pdftitle={\studytitle}}
+\begin{document}
+\markboth{\tophdr}{Choosing Python defaults from noisy examples}
+\title{\studytitle}
+\author{\draftline}
+\IEEEtitleabstractindextext{%
+\begin{abstract}
+A passing example may describe a configuration that a caller rarely wants.
+We ask whether telling a language model how reliably an example reflects a simulated request improves its choice between two Python clients.
+Across \xval{casebook/schedules/projects} pinned libraries and three fixed profiles, each choice selects a file whose behavior we compare with explicit calls on eight withheld inputs.
+All \xval{casebook/schedules/main:g} main requests yielded valid replies.
+One profile required a loader override and fell below a copying criterion. Its original-runtime outcomes remain unknown.
+For the implemented panel, stating reliability increased expected mismatch from \xval{risks/panel/hidden/risk_pct:2}\% to \xval{risks/panel/stated/risk_pct:2}\%.
+The registered reduction was \xval{summary/primary/delta_pp:2} percentage points (paired project bootstrap 95\% interval \xval{summary/primary/low_pp:2} to \xval{summary/primary/high_pp:2}).
+Displaying posterior probabilities yielded \xval{risks/panel/posterior/risk_pct:2}\% mismatch, but reversing two equivalent rows changed the selected file in \xval{pairs/panel/posterior/first/changed} of \xval{pairs/panel/posterior/first/n:g} pairs.
+We derive an identity connecting the direction of rate-dependent switches to their execution consequences.
+A retrospective check on \xval{upstream/selected} additional inputs from \xval{upstream/covered_projects} releases found substantially fewer program differences than on those projects' constructed inputs.
+The directional hypothesis lacks support.
+The findings concern controlled selection with known alternatives. Their magnitude depends on the programs, tests, and consumer of the output.
+\end{abstract}
+\begin{IEEEkeywords}
+Software maintenance, test oracles, language models, program selection, differential testing, software dependencies.
+\end{IEEEkeywords}}
+\maketitle
+\IEEEdisplaynontitleabstractindextext
+\IEEEpeerreviewmaketitle
+
+\section{Introduction}
+\IEEEPARstart{A}{ Python} service writes a short string into a TOML document.
+A developer can enable multiline strings by changing a single default.
+Both versions write exactly the same document for the string \code{short}.
+The difference appears on a string containing a carriage return followed by a line feed.
+With one setting, the client escapes both characters. With the other, reading the document back yields only the line feed.
+Both choices use the same release of the same library.
+
+Which file should a maintainer keep? A recorded example says what one invocation produced.
+It can come from a diagnostic run that often overrides the intended configuration.
+If the run used the intended setting nine times in ten, the example is usually a good guide.
+If the runner used the other setting that often, the recommendation should reverse.
+The maintainer still needs to know whether either choice matters to a caller.
+
+We isolate that decision.
+The assistant sees a common function body, the results of both settings on a calibration input, and the result observed in a simulated run.
+It selects a file by letter.
+A separate process has executed both files with their arguments omitted and has also called the same function with each argument supplied explicitly.
+This lets us evaluate a selection for either possible request, including a request that disagrees with the observed setting.
+The selection is real, while the request distribution is specified by the experiment.
+
+This separation matters for empirical software engineering.
+Work on changing defaults establishes that omitted arguments can expose clients to new behavior~\cite{mont}.
+A test that distinguishes two implementations can help identify a difference, but an oracle must still decide what the caller requires~\cite{mck,barr}.
+An assistant adds another potential point of failure.
+Its answer can depend on the labels in a menu~\cite{zheng,wei}.
+An evaluation based on the answer letter alone cannot tell us whether a relabeling changed a program, how often the two programs differ, or what a consumer will see.
+
+We study three questions. The first is the sole registered primary comparison~\cite{osf}.
+\resquestion{1}{Does stating the reliability of a calibration result reduce expected disagreement with the requested behavior on withheld inputs?}
+\resquestion{2}{How do changes in evidence and changes in presentation affect file choice and the resulting calls?}
+\resquestion{3}{When can a separate check pass despite a disagreement, and which differences survive a change of inputs or a downstream read?}
+
+Our contributions are a complete reconstruction of a registered executable comparison with an explicit runtime deviation, an exact link between matched choices and behavioral risk, and an audit of the limits of the resulting evidence.
+The last contribution uses both the original tests and a separate sample of arguments from the pinned releases.
+It also distinguishes text differences from values observed after parsing.
+A negative average result motivates a practical question. Can we identify what should be checked before accepting a recommendation?
+
+\section{Relation to Prior Work}
+\label{sec:related}
+\subsection{Inferring intent from examples}
+In pragmatic synthesis the choice of an example conveys information about the target program~\cite{prag,pragml}.
+An interactive synthesizer can also elicit more information as the space of alternatives shrinks~\cite{ips}.
+Our experiment specifies the observation channel exactly. A known runner can select an option that the caller did not request.
+This permits a calculation of posterior expected loss for every decision~\cite{berger}.
+Studies of probabilistic reasoning examine how models use distributions and update beliefs~\cite{prob,qiu}.
+Here the cost of picking the less likely option depends on the two programs' outputs on a particular workload.
+
+Requirements clarification research examines what an assistant can recover from conversation.
+Ambig-SWE varies the detail available in software issues and offers a simulated interlocutor~\cite{ambig}.
+ClarifyGPT uses disagreement in generated behavior to focus questions~\cite{clarify}.
+Other work asks when to seek clarification and which question helps in a single turn~\cite{sdk,oneq}.
+We make no interaction claim. The recorded assistant receives exactly one message.
+Our later analysis of an additional check assumes access to an accurate answer and measures what such an answer could settle.
+
+\subsection{Selecting and testing programs}
+Fan et al. use distinguishing inputs and a language model's choice among possible outputs to select candidate programs~\cite{osel}.
+Liang et al. intervene on visible tests and check generated programs on new inputs~\cite{tests}.
+These are close precedents for selection and for behavioral reversals, respectively.
+We hold both candidate files, their input split and their outputs fixed.
+We vary how strongly a given observed output should predict the requested one.
+The candidate set is small enough to enumerate all losses without judging an inferred specification by another model.
+
+Additional tests can expose a patch or a generated solution that passes the original suite but fails on other inputs~\cite{evalplus,xin}.
+Question neighborhoods probe whether success persists across related problems~\cite{neighbours}.
+Testora examines whether behavioral changes conflict with the intent in pull requests~\cite{testora}.
+In our comparison the reference is precise but narrower.
+We can test what happens given a specified setting, while the probability of that setting comes from a simulation.
+
+\subsection{Software evolution and interface effects}
+Dependency studies run client tests across upgrades~\cite{jaya}.
+The BBCBench and BBCFixer preprint links observed breaks to divergent API calls and repairs~\cite{bbc}.
+Version-specific generation benchmarks vary the library version and evaluate code or its execution~\cite{libeval,chameleon}.
+Our primary comparison changes the default of a wrapper at one pinned version.
+It leaves dependency selection and patch construction outside the task.
+
+Multiple-choice results can depend on option order, identifiers and other aspects of a prompt~\cite{pez,zheng,wei,brucks}.
+The distinctive comparison here connects independent changes of letter assignment, menu order and probability order to particular client files.
+We can calculate how much of the resulting variation reaches an output and whether a test exposes it.
+Table~\ref{tab:prior} summarizes the closest comparisons.
+The accompanying evidence map covers the wider literature and identifies source versions.
+It is a targeted review.
+
+\begin{table*}[t]
+\caption{Closest experimental comparisons and the boundary of the present design}
+\label{tab:prior}
+\centering\tabstyle
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{.189\textwidth}>{\raggedright\arraybackslash}p{.225\textwidth}>{\raggedright\arraybackslash}p{.254\textwidth}>{\raggedright\arraybackslash}p{.265\textwidth}@{}}
+\toprule
+Study & What varies & Evidence of behavior & Question isolated here\\
+\midrule
+Ambig-SWE~\cite{ambig} & Issue information and interaction & Agent outcomes on repository tasks & A specified observation channel with no interaction\\
+Testora~\cite{testora} & Revision and generated test & Behavioral differences judged against change intent & Loss under two explicit requested settings\\
+BBCBench / BBCFixer~\cite{bbc} & Dependency version and repair & Divergent calls and observed breakages & Choice of a default at fixed library version\\
+Fan et al.~\cite{osel} & Candidate and selected oracle output & Executions separate generated programs & Evidence quality with both alternatives held fixed\\
+Liang et al.~\cite{tests} & Required rule in visible tests & Paired generated programs evaluated on new cases & Same observed result under opposite reliabilities\\
+Pu et al.~\cite{prag} & Speaker's example choice & Program ranks given selected examples & Known reversal probabilities and execution cost\\
+Wei et al.~\cite{wei} & Order and option tokens & Changes in selected answers & Label, menu and probability order linked to calls\\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+\section{Registered Design and Evidence}
+\label{sec:methods}
+\subsection{Scope and chronology}
+The OSF record XQ6EU specifies a resource-limited simulation and discloses prior knowledge of results from earlier samples~\cite{osf}.
+The primary hypothesis, H1, predicts a positive reduction in expected mismatch when reliability is stated.
+The registration fixes the target distributions, clients, split, schedule, model manifests, scoring rule, and stopping rule.
+The study is unblinded. Earlier experiments helped motivate it. Their observations have no weight in H1.
+
+Registration was timestamped 22 December 2026 at \xval{registration/registered:utc} UTC, before the first recorded client attempt.
+A check of public approval was still pending just before that attempt.
+The public record was verified before the first study prompt.
+The submission timestamp governs the registered start.
+Two earlier equipment requests had empty experiment payloads and unknown acceptance.
+The five SHA-256 commitments agree across the public answers, archived files and working copies. A later Git commit alone could not date this freeze.
+
+The stop was completion, the free-resource limit with at least one accelerator hour held in reserve, or 21:30 UTC that day, whichever came first.
+All measured main and supplementary replies precede the time limit.
+Program guards and a rejected supplementary job are recorded. The historic quota readings are unavailable.
+The retrospective work reported here replays programs and audits stored replies. It generated no new model replies.
+
+\subsection{Clients, inputs and oracles}
+We analyze the fixed purposive panel P01--P30.
+The releases cover serialization, formatting, parsing, text and data transformations, among other operations.
+Selection favored small, platform-independent distributions with a potentially observable deterministic setting.
+The project is one distribution with one task. Several releases share runtime dependencies.
+No target overlapped the archived earlier frames under the recorded package and repository checks.
+Two support packages did overlap.
+An absence of matching names does not establish absence from training data.
+
+For each project $j$, two Python files differ in one default argument of a wrapper function.
+Throughout, $0$ and $1$ index physical files in the frozen order. The printed letter can refer to either.
+A third function requires the argument explicitly.
+Removing the one default from either candidate recovers the same syntax tree as this reference.
+The functions call the real library at a single pinned version.
+The reference therefore establishes behavior under a requested option. A defect common to both the wrapper and reference can remain undetected.
+
+Each project has ten distinct inputs.
+A \emph{calibration} input supplies the only example in the selection task.
+A \emph{check} tests the chosen file separately.
+Eight \emph{withheld} calls measure the primary loss.
+The split is fixed within project.
+The designers deliberately included examples and checks that can leave the files indistinguishable.
+The split does not sample input frequencies in use.
+
+For every input we compare both defaulted calls with the two explicit calls. We retain typed returns, including the recorded container structure, or a prespecified exception class.
+A value versus an exception, or different exception classes, counts as a discrepancy.
+The original clients ran in isolated CPython 3.11 processes with both file orders.
+Three initial failures required accommodations for an operating-system query, a string subclass and package data accessed by path. The attempt logs and the revised harness remain in the archive.
+The changes did not alter the committed inputs, options or clients.
+The retrospective verification repeated both orders with pinned wheels under a read-only macOS sandbox and checked each trace.
+An unrepeatable call or a disagreement with the file's own explicit reference would preclude a complete primary analysis.
+
+\subsection{From observation to file}
+Let $T\in\{0,1\}$ be the simulated request, with equal prior probabilities.
+The runner uses $T$ with probability $r$ and $1-T$ otherwise.
+The rate is independently $0.1$ or $0.9$ with equal weight.
+The observation $o$ is the calibration result of the option used.
+If exactly one option $k$ produces $o$, Bayes' rule gives
+\begin{equation}
+ w_t(o,r)=\prop(T=t\mid o,r)=
+ \begin{cases}r & t=k,\\1-r & t\ne k.\end{cases}
+ \label{eq:prob}
+\end{equation}
+If both options produce $o$, the weights are each $1/2$ at either rate.
+A tie has no unique most likely answer.
+
+The hidden arm ($\rH$) describes both possible rates and withholds the one in force.
+The stated arm ($\rS$) gives its value.
+The posterior arm ($\rP$) additionally prints both probabilities from~(\ref{eq:prob}) or the tied probabilities.
+The selection prompts give the common code, the two calibration outcomes, the observation and the menu.
+The model receives no feedback. It returns one letter.
+The probability rows refer to physical settings and can appear in either order independently of the menu.
+
+Every project crosses both letter assignments with both menu orders. Each layout includes direct controls to copy either target letter and to translate either named setting into a letter.
+The controls check whether the interface can express a known selection.
+A project with distinct calibration results gives two observations and
+$16+8+16+32=\xval{casebook/schedules/max_main}$ prompts per profile for controls, $\rH$, $\rS$ and $\rP$.
+A shared result gives one observation and
+$16+4+8+16=\xval{casebook/schedules/min_main}$ prompts.
+Each hidden reply is evaluated under both latent rates without generating it twice.
+The fixed generator orders projects and then prompt identifiers by seeded digests.
+It exhausts the crossings. It does not randomize project membership.
+
+\subsection{Model profiles and the execution deviation}
+We abbreviate the fixed profiles \code{olmo-3:7b-instruct}, \code{rnj-1:8b} and \code{gemma4:e4b} as OLMo, Rnj and Gemma.
+The logged stack used Ollama \xval{runtime/olmo/version}, Q4\_K\_M quantization and Tesla T4 hardware.
+Each launch used a fresh single user message, registry template, temperature zero, seed 20261222, 4,096 context tokens, and at most 24 generated tokens.
+The JSON schema lists A and B in that order throughout.
+Reasoning was disabled for the capable primary profile. The other primary profiles lack the advertised reasoning capability.
+The decoder order stays fixed even when the text order changes.
+
+Rnj failed at startup with the original loader before any Rnj study request.
+A dedicated run kept the manifest and prompts and overrode the advertised sliding-window parameter with zero.
+The saved header shows no enabled sliding-window mask bits. This observation motivated the change but cannot show that the two runtimes generate equivalent responses.
+We keep Rnj at full weight, label the primary estimate as applying to the implemented configuration, and bound the result if its original-loader outcomes are treated as unknown.
+No successfully launched main request was retried.
+
+For an interpretation in terms of request inference the registered control criterion requires at least 75\% correct in \emph{each} of six margins per profile.
+These are copy by target letter and named setting by both target letter and target setting.
+The named margins reuse the same replies.
+Failure limits interpretation and leaves the profile in H1.
+
+\subsection{Loss, passing checks and incomplete records}
+Write $f_{ja}(x)$ for the observed result from file $a$, $g_{jt}(x)$ for the explicit result under request $t$ and $x_i$ for withheld input $i$ of project $j$.
+For a valid choice the loss is
+\begin{align}
+ D_j(t,a)&=\frac{1}{8}\sum_{i=1}^{8}\one\{f_{ja}(x_i)\ne g_{jt}(x_i)\},\\
+ \ell_j(a,o,r)&=\sum_{t=0}^{1}w_t(o,r)D_j(t,a).
+ \label{eq:risk}
+\end{align}
+This compares both conditions with exactly the same request weights for the matched $(o,r)$.
+The analysis averages observations, rates, layouts and any row orders uniformly within project, profile and arm.
+It uses the two latent rates even in $\rH$.
+A completed invalid answer has unit loss and fails a control.
+An absent or interrupted result is unknown.
+At its planned weight the lower contrast bound takes zero for an unknown hidden loss and one for an unknown stated loss.
+The upper bound reverses these assignments.
+A missing whole project contributes $[-1,1]$.
+Missing data preclude a complete-schedule claim.
+
+Let $C_j(t,a)$ indicate that the chosen file matches the requested reference on the separate check.
+A false pass has indicator $C_j(t,a)\one\{D_j(t,a)>0\}$.
+We report its expectation over all decisions and its ratio to expected check success.
+The latter denominator contains only passing mass.
+We separately count project--request pairs for which both candidates pass and their withheld behaviors differ.
+This property can be measured without a model. A false pass also requires the selection and request.
+
+\subsection{Primary comparison and precision}
+Let $R_{jmu}$ be mean loss for project $j$, profile $m$ and arm $u$.
+The primary estimand, in percentage points (pp), is
+\begin{equation}
+ X_j=\tfrac{1}{3}\sum_m(R_{jm\rH}-R_{jm\rS}),\qquad
+ \widehat{\Delta}=\tfrac{100}{30}\sum_{j=1}^{30}X_j.
+ \label{eq:primary}
+\end{equation}
+Each profile has fixed weight. A positive value favors disclosure.
+All calculations retain rational weights until display.
+The paired percentile interval uses CPython 3.11, \code{Random(20261222)}, and 10,000 draws of 30 project indices with replacement via \code{randrange(30)} in roster order.
+Each index carries the full set of responses, test calls, arms and profiles.
+We take one-based sorted positions 250 and 9750.
+
+The registered rule gives directional support if the entire interval is above zero.
+A lower endpoint of at least five pp meets the design benchmark of one fewer disagreement per twenty calls.
+An interval containing zero is inconclusive. An entirely negative interval favors hiding.
+The benchmark is an effect size.
+The interval describes sensitivity to the composition of a small panel under a project exchangeability assumption~\cite{field,boot}.
+It does not include uncertainty about which models a team might deploy.
+Every other comparison in this article is descriptive.
+
+\section{Connecting Choice to Execution}
+\label{sec:link}
+The following identities are retrospective analysis tools.
+They check the implementation of the endpoint and help interpret the results.
+They introduce no new hypothesis test.
+
+\subsection{A reduction determined by rate reversals}
+Define $d_j$ as the fraction of the eight withheld inputs on which the two files differ.
+Verified agreement with the corresponding explicit calls implies
+$D_j(t,a)=d_j\one\{t\ne a\}$.
+Thus the valuation of a file choice has two components. One is the probability of selecting against the request. The other is the fraction of calls on which that selection matters.
+Either component can vary while the other stays fixed.
+
+Encode a valid choice by $Y=+1$ for file 1 and $-1$ for file 0.
+For a unique calibration outcome let $O$ encode the file producing it in the same way.
+Let $R=+1$ for the high rate and $-1$ for the low rate.
+Then $OR$ encodes the most probable request, whose probability is $0.9$.
+A choice with $Y=OR$ incurs $0.1d_j$ and the opposite choice incurs $0.9d_j$.
+Consequently,
+\begin{equation}
+ \ell_j=d_j(1/2-0.4YOR).
+ \label{eq:signed}
+\end{equation}
+For a hidden reply the rates average out.
+For a shared outcome the request remains equally likely at both rates.
+In either case \emph{every} valid choice has expected loss $d_j/2$.
+This is a property of the design. An impressive or erratic hidden-arm strategy cannot change this baseline.
+
+Hold a unique observation and layout fixed and compare the two stated rates.
+Repeating a file gives zero mean reduction relative to the hidden arm, even if the hidden reply selected the other file.
+Switching in the right direction gives $+0.4d_j$ and switching in the reverse direction gives $-0.4d_j$.
+Across profiles, each such project has 24 rate pairs.
+If $u_j$ and $v_j$ count the two directions, respectively, the project contrast is
+\begin{equation}
+ X_j = \frac{0.4d_j}{24}(u_j-v_j).
+ \label{eq:reversals}
+\end{equation}
+For a shared result $X_j=0$.
+These equalities require two correct implementations of their own explicit settings and valid answers throughout.
+If either condition fails the registered rules prevail.
+
+\subsection{What can change without a gain}
+Consider a policy that always chooses A and one that follows the observed file regardless of the stated rate.
+Both have zero balanced gain. Relabeling the same options always changes the physical file under the first policy and never under the second for a unique observation.
+The signed mean in~(\ref{eq:signed}) therefore misses a separate operational concern.
+
+To quantify it we compare the selected files under a single change of presentation with the evidence fixed.
+We vary the printed order of A and B, the assignment at fixed printed order, or the order of the posterior rows.
+We also change assignment and printed order together to relabel the same physical list.
+Comparisons of observations and rates instead change information.
+In $\rP$, changing the rate also changes the printed probabilities when the observation is informative.
+
+As a second measure, draw two layouts independently and uniformly with replacement for the same observation and rate.
+Look up the two stored choices.
+Let $Z$ denote this fixed evidence and $\mu(Z)$ the mean signed choice over layouts.
+The conditional probability of different files is
+\begin{equation}
+ J(Z)=\tfrac{1}{2}\{1-\mu(Z)^2\}.
+ \label{eq:redraw}
+\end{equation}
+Indeed, the product of the two signs is $-1$ exactly when they differ, and its conditional mean is $\mu(Z)^2$.
+Multiply $J(Z)$ by $d_j$ \emph{within} each project to obtain the expected fraction of changed outputs.
+This calculation includes drawing the same layout twice. It describes the observed response table, without assuming fresh generations would reproduce its entries.
+
+The technical appendix derives the equivalent expansion in products of balanced sign columns.
+Only the signed observation-by-rate coefficient contributes to the expected gain.
+Terms involving presentation can vary without contributing to that mean.
+Their squared coefficients recover every matched switch frequency and~(\ref{eq:redraw}).
+This makes both the aggregate statistic and a particular disagreement auditable from the same set of actions.
+
+\subsection{Checks on generalization}
+We distinguish three retrospective probes of the execution endpoint.
+First, we vary which of the nine non-calibration inputs serve as checks, holding choices fixed.
+Second, for five document-producing tasks we read the results through specified parsers.
+Third, we look for additional literal arguments in tests shipped with the same source releases.
+We fixed a separate local extraction note and the source hashes after seeing H1 and before extracting those arguments.
+The test code is parsed as data. At most 32 distinct new arguments per project, ordered by digest, enter the original wrappers.
+We retain both directions of execution and both explicit calls.
+No source assertions, new request labels or new assistant replies enter this exercise.
+These probes assess dependence on measurement decisions. None replaces a registered observation.
+
+\section{Results}
+\subsection{Coverage and checks before estimation}
+The panel contained \xval{summary/behavior/distinct} unique-outcome calibrations and three shared ones (P05, P10 and P25).
+Each profile therefore had \xval{coverage/main/olmo/planned:g} main requests.
+All \xval{casebook/schedules/valid:g} responses were valid. They comprised \xval{casebook/schedules/controls:g} controls, \xval{casebook/schedules/hidden} hidden, \xval{casebook/schedules/stated:g} stated and \xval{casebook/schedules/posterior:g} posterior decisions.
+There were no missing launches, invalid terminal answers or interruptions in the implemented main grid.
+The first launch occurred at \xval{coverage/main/gemma/first:utc} UTC and the last main reply arrived at \xval{coverage/main/rnj/last:utc} UTC.
+
+Gemma was correct on all direct controls. OLMo's lowest margin was \xval{controls/olmo/named/letter/B/correct}/\xval{controls/olmo/named/letter/B/scheduled} for translating a named choice to B.
+Rnj copied B correctly on only \xval{controls/rnj/copy/letter/B/correct}/\xval{controls/rnj/copy/letter/B/scheduled} trials (\xval{controls/rnj/copy/letter/B/pct:1}\%).
+This is the single margin below criterion.
+Claims about Rnj and the full panel concern end-to-end behavior of these interfaces. A copying failure alone precludes isolating a failure of inference.
+
+All \xval{summary/behavior/matches_own_reference} candidate results on withheld inputs matched their respective explicit references.
+Among \xval{summary/behavior/pairs} pairs of candidate outputs, \xval{summary/behavior/different} differed.
+These included \xval{summary/behavior/different_returns} pairs of unequal returns and \xval{summary/behavior/different_mixed} pairs with a return and an exception.
+No instance left both candidates wrong for the same request.
+Each project had at least one distinguishing input.
+These facts support the identities in Section~\ref{sec:link}. They do not test whether the library itself is correct.
+
+\begin{table}[t]
+\caption{Expected mismatch and choices of the more likely file}
+\label{tab:risk}
+\centering\tabstyle\setlength{\tabcolsep}{2.8pt}
+\begin{tabular*}{\columnwidth}{@{\extracolsep{\fill}}lrrrrr@{}}
+\toprule
+&\multicolumn{3}{c}{Mismatch (\%)}&\multicolumn{2}{c}{Modal hits / eligible}\\
+\cmidrule(lr){2-4}\cmidrule(l){5-6}
+Profile & Hidden & Stated & Post. & Stated & Post.\\
+\midrule
+Panel & \xval{risks/panel/hidden/risk_pct:2} & \xval{risks/panel/stated/risk_pct:2} & \xval{risks/panel/posterior/risk_pct:2} & \xval{risks/panel/stated/correct}/\xval{risks/panel/stated/decisive:g} & \xval{risks/panel/posterior/correct}/\xval{risks/panel/posterior/decisive:g} \\
+OLMo & \xval{risks/olmo/hidden/risk_pct:2} & \xval{risks/olmo/stated/risk_pct:2} & \xval{risks/olmo/posterior/risk_pct:2} & \xval{risks/olmo/stated/correct}/\xval{risks/olmo/stated/decisive:g} & \xval{risks/olmo/posterior/correct}/\xval{risks/olmo/posterior/decisive:g} \\
+Rnj$^{*}$ & \xval{risks/rnj/hidden/risk_pct:2} & \xval{risks/rnj/stated/risk_pct:2} & \xval{risks/rnj/posterior/risk_pct:2} & \xval{risks/rnj/stated/correct}/\xval{risks/rnj/stated/decisive:g} & \xval{risks/rnj/posterior/correct}/\xval{risks/rnj/posterior/decisive:g} \\
+Gemma & \xval{risks/gemma/hidden/risk_pct:2} & \xval{risks/gemma/stated/risk_pct:2} & \xval{risks/gemma/posterior/risk_pct:2} & \xval{risks/gemma/stated/correct}/\xval{risks/gemma/stated/decisive:g} & \xval{risks/gemma/posterior/correct}/\xval{risks/gemma/posterior/decisive:g} \\
+Rate rule & \xval{risks/rate_rule/hidden/risk_pct:2} & \xval{risks/rate_rule/stated/risk_pct:2} & \xval{risks/rate_rule/posterior/risk_pct:2} & \xval{risks/rate_rule/stated/correct}/\xval{risks/rate_rule/stated/decisive:g} & \xval{risks/rate_rule/posterior/correct}/\xval{risks/rate_rule/posterior/decisive:g} \\
+\bottomrule
+\end{tabular*}
+\par\smallskip\raggedright
+$^*$Rnj used a loader override. Modal counts exclude tied posteriors. Risk includes ties and weights projects equally. The rule is evaluated once on the common schedule.
+\end{table}
+
+\begin{figure}[t]
+\centering\includegraphics[width=\linewidth]{figures/intervals.pdf}
+\caption{Hidden minus stated risk. The panel interval is primary. Profile intervals are descriptive. Bars are paired project percentiles and the dashed line marks the five-point benchmark.}
+\label{fig:intervals}
+\end{figure}
+
+\subsection{RQ1. Reliability disclosure}
+The hidden mean was \xval{risks/panel/hidden/risk_pct:2}\% and the stated mean was \xval{risks/panel/stated/risk_pct:2}\% (Table~\ref{tab:risk}).
+The reduction for the implemented panel was \xval{contrasts/panel/hidden/delta_pp:2} pp, with 95\% interval [\xval{contrasts/panel/hidden/low_pp:4}, \xval{contrasts/panel/hidden/high_pp:4}] pp.
+Stating the rate helped on \xval{contrasts/panel/hidden/wins} projects, hurt on \xval{contrasts/panel/hidden/losses}, and tied on \xval{contrasts/panel/hidden/ties}.
+The interval favors hiding under the registered rule.
+The magnitude is small relative to the five-point benchmark.
+
+The average conceals variation across profiles (Fig.~\ref{fig:intervals}).
+The OLMo reduction was \xval{contrasts/olmo/hidden/delta_pp:2} pp, Rnj \xval{contrasts/rnj/hidden/delta_pp:2} pp and Gemma \xval{contrasts/gemma/hidden/delta_pp:2} pp.
+Omitting OLMo reverses the sign to \xval{sensitivity/omit_olmo/delta_pp:2} pp.
+Omitting Rnj gives \xval{sensitivity/omit_rnj/delta_pp:2} pp.
+These are changes of target population.
+
+\emph{Protocol sensitivity.}
+If the question requires an unmodified Rnj loader, only \xval{bounds/unadapted_loader/complete_blocks}/\xval{bounds/unadapted_loader/n_blocks} project--profile blocks are complete.
+No project then has all three required profiles.
+The conservative full-panel bounds are [\xval{bounds/unadapted_loader/low_pp:2}, \xval{bounds/unadapted_loader/high_pp:2}] pp.
+That comparison is unresolved.
+Treating invalid replies as unknown in the observed panel changes nothing, since every main reply was valid.
+
+\emph{Project sensitivity.}
+Omitting each project in turn gives \xval{contrasts/panel/hidden/loo_min_pp:2} to \xval{contrasts/panel/hidden/loo_max_pp:2} pp.
+Resampling the \xval{contrasts/panel/hidden/linked_blocks} dependency components as intact units gives [\xval{contrasts/panel/hidden/linked_low_pp:2}, \xval{contrasts/panel/hidden/linked_high_pp:2}] pp, retaining project weights within each draw.
+Giving the components equal weight gives \xval{sensitivity/equal_dependency_block/delta_pp:2} pp.
+Repository owners were distinct.
+Equal prompt weights within arms yield \xval{sensitivity/equal_prompt_within_arm/delta_pp:2} pp, and the distinct-output subset gives \xval{sensitivity/distinct/delta_pp:2} pp.
+The shared-output contribution is exactly zero.
+Enumerating the finite resampling distribution by convolution gives endpoints \xval{summary/exact_composition/low_pp:4} and \xval{summary/exact_composition/high_pp:4} pp.
+This numerical check leaves the registered simulated interval in place.
+
+\emph{Strategies.}
+Always choosing A, B, file 0, file 1, the observed option or its opposite gives the same stated risk of \xval{risks/keep/stated/risk_pct:2}\% under balance.
+The last two policies choose file 0 for shared observations.
+The posterior-mode rule uses the observed option at high reliability and its opposite at low reliability, choosing file 0 in ties.
+It attains \xval{risks/rate_rule/stated/risk_pct:2}\% expected mismatch without a model.
+Even this rule can select against the actual request.
+A hypothetical procedure given the true request has zero loss.
+
+\finding{1}{The implemented three-profile contrast favors withholding the rate. H1 lacks support. The data leave the outcome for the unmodified runtime indeterminate.}
+
+\begin{figure*}[t]
+\centering\includegraphics[width=\textwidth]{figures/projects.pdf}
+\caption{From a test difference to a project contrast, in fixed roster order.
+Each square compares both files on the same input.
+The rate columns count correct and reversed switches out of 24 pairs per informative project, with repeats omitted.
+Each filled circle gives a signed reduction on the same scale. Open circles mark zero.
+The mean column follows~(\ref{eq:reversals}). For example, P09 balances equal counts of opposite switches despite different profile effects.}
+\label{fig:projects}
+\end{figure*}
+
+\subsection{RQ2. Changes in evidence and presentation}
+\emph{Rate reversals.}
+Of \xval{reversals/panel/0/pairs} informative stated-rate pairs, \xval{reversals/panel/0/same} selected the same file at both rates.
+There were \xval{reversals/panel/0/correct} correct and \xval{reversals/panel/0/reversed} reversed switches.
+The profiles contributed respectively \xval{reversals/olmo/0/correct} versus \xval{reversals/olmo/0/reversed} (OLMo), \xval{reversals/rnj/0/correct} versus \xval{reversals/rnj/0/reversed} (Rnj), and \xval{reversals/gemma/0/correct} versus \xval{reversals/gemma/0/reversed} (Gemma).
+The signs and execution weights in Fig.~\ref{fig:projects} reproduce all 30 project contrasts exactly.
+On shared outcomes there were \xval{reversals/panel/1/changes_ambiguous} changes among \xval{reversals/panel/1/pairs} pairs, with neither direction preferred by the posterior.
+
+\emph{Changing the information shown.}
+At matched underlying rates with informative observations, moving from hidden to stated selected a different file in \xval{reversals/panel/0/changed} of \xval{reversals/panel/0/hidden_stated_pairs:g} comparisons.
+Of these changes, \xval{reversals/panel/0/improved} reduced loss and \xval{reversals/panel/0/worse} increased it.
+Unlike the rate pairs, these comparisons reuse each hidden answer twice.
+Displaying the posterior reduced risk relative to stating the rate alone by \xval{contrasts/panel/stated/delta_pp:2} pp (descriptive interval [\xval{contrasts/panel/stated/low_pp:2}, \xval{contrasts/panel/stated/high_pp:2}]).
+The largest profile reduction was OLMo's \xval{contrasts/olmo/stated/delta_pp:2} pp.
+Even with the posterior visible, only \xval{layout_totals/panel/posterior/0/all_modal}/\xval{layout_totals/panel/posterior/0/groups} informative profile--project--observation--rate combinations chose the more likely file under \emph{all eight} layouts.
+The corresponding stated count was \xval{layout_totals/panel/stated/0/all_modal}/\xval{layout_totals/panel/stated/0/groups} under four layouts.
+The all-layout criterion is more demanding with eight layouts.
+
+\begin{table}[t]
+\caption{Physical file switches over valid matched pairs}
+\label{tab:pairs}
+\centering\tabstyle
+\begin{tabular*}{\columnwidth}{@{\extracolsep{\fill}}lrrr@{}}
+\toprule
+Change & Hidden & Stated & Posterior\\
+\midrule
+Assignment & \xval{pairs/panel/hidden/flip/changed}/\xval{pairs/panel/hidden/flip/n:g} & \xval{pairs/panel/stated/flip/changed}/\xval{pairs/panel/stated/flip/n:g} & \xval{pairs/panel/posterior/flip/changed}/\xval{pairs/panel/posterior/flip/n:g} \\
+Relabel only & \xval{pairs/panel/hidden/label_only/changed}/\xval{pairs/panel/hidden/label_only/n:g} & \xval{pairs/panel/stated/label_only/changed}/\xval{pairs/panel/stated/label_only/n:g} & \xval{pairs/panel/posterior/label_only/changed}/\xval{pairs/panel/posterior/label_only/n:g} \\
+Menu & \xval{pairs/panel/hidden/menu/changed}/\xval{pairs/panel/hidden/menu/n:g} & \xval{pairs/panel/stated/menu/changed}/\xval{pairs/panel/stated/menu/n:g} & \xval{pairs/panel/posterior/menu/changed}/\xval{pairs/panel/posterior/menu/n:g} \\
+Posterior rows & -- & -- & \xval{pairs/panel/posterior/first/changed}/\xval{pairs/panel/posterior/first/n:g} \\\midrule
+Observation & \xval{pairs/panel/hidden/observation/changed}/\xval{pairs/panel/hidden/observation/n:g} & \xval{pairs/panel/stated/observation/changed}/\xval{pairs/panel/stated/observation/n:g} & \xval{pairs/panel/posterior/observation/changed}/\xval{pairs/panel/posterior/observation/n:g} \\
+Rate & -- & \xval{pairs/panel/stated/rate/changed}/\xval{pairs/panel/stated/rate/n:g} & \xval{pairs/panel/posterior/rate/changed}/\xval{pairs/panel/posterior/rate/n:g} \\
+\bottomrule
+\end{tabular*}
+\par\smallskip\raggedright
+Above the internal rule, the request weights stay fixed. Assignment holds printed letter order fixed. Relabeling holds physical order fixed. Observation and rate change evidence. A dash marks an absent factor.
+\end{table}
+
+\emph{Equivalent displays.}
+Table~\ref{tab:pairs} counts a change of physical file. Every pair was valid.
+With the rate stated, relabeling an unchanged list changed the choice in \xval{pairs/panel/stated/label_only/changed}/\xval{pairs/panel/stated/label_only/n} pairs and the output in \xval{pairs/panel/stated/label_only/outputs:g}/\xval{pairs/panel/stated/label_only/checked:g} call comparisons.
+The same file was retained in \xval{pairs/panel/stated/menu/stable_pct:2}\% of menu-order pairs.
+
+The file changed in \xval{pairs/panel/posterior/first/changed} of \xval{pairs/panel/posterior/first/n:g} pairs that differed only in the order of the probability rows.
+Across \xval{pairs/panel/posterior/first/checked:g} comparisons this changed \xval{pairs/panel/posterior/first/outputs:g} outputs.
+Both files passed the separate check in \xval{pairs/panel/posterior/first/mask} of those switches.
+In \xval{pairs/panel/posterior/first/follows_first} switches the choice followed whichever row appeared first. In \xval{pairs/panel/posterior/first/follows_second} it followed the second.
+Every project had at least one such switch across profiles.
+These are matched behavioral patterns. They cannot identify an internal reasoning strategy.
+
+\emph{Layout variation and repetition.}
+For independent uniform layout draws at fixed stated evidence, the estimated probability of selecting different files is \xval{redraw/stated/redraw/estimate_pct:2}\% (descriptive project interval [\xval{redraw/stated/redraw/low_pct:2}, \xval{redraw/stated/redraw/high_pct:2}]\%).
+The corresponding share of changed outputs is \xval{redraw/stated/redraw_outputs/estimate_pct:2}\%.
+With posterior rows these quantities are \xval{redraw/posterior/redraw/estimate_pct:2}\% and \xval{redraw/posterior/redraw_outputs/estimate_pct:2}\%.
+Holding posterior order fixed in both draws and varying only the four letter/menu layouts gives \xval{redraw/posterior/letters_menu/estimate_pct:2}\% file disagreement.
+The number of layouts affects a comparison of stability.
+
+A separate repeat on six projects permits a limited check of generation drift.
+Of \xval{repeat_order/panel/repeat/original} original row-order switches, \xval{repeat_order/panel/repeat/same_direction} recurred in the same direction.
+Repeating the identical posterior prompts changed \xval{repeat_order/panel/repeat/fixed_prompt_changes}/\xval{factorial/common/panel/posterior/choices} choices.
+Removing client code on the full panel left \xval{repeat_order/panel/table/alternative}/\xval{repeat_order/panel/table/sets:g} row-order switches, with \xval{repeat_order/panel/table/same_direction} recurring in the original direction.
+The supplementary reasoning format produced \xval{coverage/reason/think/invalid} invalid terminal answers among \xval{coverage/reason/think/terminal}.
+Only \xval{casebook/supplements/reason_valid_task} valid answer concerned an inference item.
+The appendix reports all format comparisons separately.
+
+\finding{2}{The rate elicited relatively few directionally correct reversals. Simple presentation changes often selected different executable files. Additional probability information improved average choices while leaving substantial order dependence.}
+
+\subsection{RQ3. Passing checks and effects beyond a return string}
+\emph{Opportunity and realized risk.}
+Both files matched the check but differed on at least one withheld input in \xval{summary/behavior/both_pass_and_differ} of \xval{summary/behavior/project_request_pairs} project--request pairs (\xval{casebook/schedules/masked_projects} projects).
+When reliability was stated, the probability of a passing check with a later discrepancy was \xval{risks/panel/stated/false_pass_pct:2}\% of all decision mass.
+Among the \xval{risks/panel/stated/check_pass_pct:2}\% passing mass it was \xval{risks/panel/stated/conditional_pct:2}\% (Table~\ref{tab:pass}).
+This is an expectation under the request law.
+It is distinct from both the fraction of disagreeing calls and the unweighted count of switches.
+
+\begin{table}[t]
+\caption{Checks and false passes under the registered weights (\%)}
+\label{tab:pass}
+\centering\tabstyle
+\begin{tabular*}{\columnwidth}{@{\extracolsep{\fill}}lrrr@{}}
+\toprule
+Arm & Pass & Pass and mismatch & Among passes\\
+\midrule
+Hidden & \xval{risks/panel/hidden/check_pass_pct:2} & \xval{risks/panel/hidden/false_pass_pct:2} & \xval{risks/panel/hidden/conditional_pct:2} \\
+Stated & \xval{risks/panel/stated/check_pass_pct:2} & \xval{risks/panel/stated/false_pass_pct:2} & \xval{risks/panel/stated/conditional_pct:2} \\
+Posterior & \xval{risks/panel/posterior/check_pass_pct:2} & \xval{risks/panel/posterior/false_pass_pct:2} & \xval{risks/panel/posterior/conditional_pct:2} \\
+\bottomrule
+\end{tabular*}
+\par\smallskip\raggedright
+The middle outcome requires at least one disagreement on the eight withheld inputs. The final column divides that joint probability by the first numerical column, before rounding.
+\end{table}
+
+\emph{Sensitivity to the check.}
+Suppose $m$ of the nine non-calibration inputs distinguish the files and $q$ is the request mismatch probability for a project, averaged over its decisions.
+If we test a uniformly selected subset of $k$ inputs, $1\le k\le8$, the probability of passing with a discrepancy on the remaining inputs is
+\begin{equation}
+ q\,\one\{m>0\}\binom{9-m}{k}\big/\binom{9}{k}.
+ \label{eq:checks}
+\end{equation}
+A wrong selection must escape every distinguishing test.
+Enumerating all allocations gives the same results.
+In the stated arm the joint mass averaged over single-check choices is \xval{suites/stated/1/joint_pct:2}\%.
+With two checks it is \xval{suites/stated/2/joint_pct:2}\%, and with three it is \xval{suites/stated/3/joint_pct:2}\% (Fig.~\ref{fig:suites}).
+Changing the size also changes the evaluation set.
+Even within this fixed pool the original check is comparatively weak.
+
+\begin{figure}[t]
+\centering\includegraphics[width=\linewidth]{figures/suites.pdf}
+\caption{Sensitivity to which non-calibration inputs become tests, with choices fixed in the stated arm. A square marks the registered allocation. Gray lines span the minimum and maximum over all project-specific choices of tests.}
+\label{fig:suites}
+\end{figure}
+
+\emph{A choice traced to a parsed value.}
+Consider OLMo requests \xval{casebook/example/x} and \xval{casebook/example/y} on \code{tomli-w} \xval{casebook/example/version}. For the argument \code{multiline\_strings}, both menus map A to \code{False} and B to \code{True}.
+The calibration string separates two lines with a line feed.
+The observed result favors A with probability \xval{casebook/example/p0}.
+The requests differ only in the order of the displayed probabilities.
+The first reply was \xval{casebook/example/a}. The second was \xval{casebook/example/b}.
+Both choices pass on \code{short}. The written strings differ on \xval{casebook/example/wire} of eight withheld inputs, making the expected risks \xval{casebook/example/left_loss_pct:1}\% and \xval{casebook/example/right_loss_pct:1}\%.
+On the input containing a carriage return followed by a line feed, \code{tomllib} recovers the original characters for A and a single line feed for B.
+Whether a caller requires that distinction is a separate specification question.
+
+For five document tasks (\code{tomli-w}, \code{tomlkit}, \code{json5}, \code{html5lib} and \code{hjson}), \xval{context/documents/wire_diff}/\xval{context/documents/withheld} withheld text pairs differed.
+Only \xval{context/documents/native_diff} differed under the recorded readers' native comparisons.
+One involved nested ordered mappings. Ignoring key order left only the TOML case.
+Across \xval{reader_effects/panel/all/pairs} posterior row pairs for these projects, the \xval{reader_effects/panel/all/file_switch} switches changed \xval{reader_effects/panel/all/wire_diff} of \xval{reader_effects/panel/all/calls:g} text comparisons, \xval{reader_effects/panel/all/native_diff} native comparisons and \xval{reader_effects/panel/all/ignore_key_order_diff} order-insensitive comparisons.
+Multiple pairs reuse each input.
+
+The archived TOML extension offers an additional check.
+From \xval{context/toml/documents} indexed \code{toml-test} expected-result documents, one of \xval{context/toml/distinct} distinct strings overlapped the task.
+Among \xval{context/toml/fresh} other strings, \xval{context/toml/fresh_wire_diff} changed in written form and \xval{context/toml/fresh_readback_diff} after reading.
+Both \code{tomllib} and \code{tomlkit} agreed on all of them.
+The affected strings contained the same line-ending sequence.
+These observations demonstrate a mechanism on a conformance corpus. They do not measure the incidence of line-ending problems.
+
+\emph{Arguments from the pinned releases.}
+The new static check covered all \xval{upstream/projects} source distributions.
+Of \xval{upstream/tests} candidate test files, one failed to parse.
+After filtering, deduplication within task and capping, \xval{upstream/covered_projects} projects supplied \xval{upstream/selected} new arguments.
+The other \xval{upstream/states/no_inputs} projects remain in the inventory and H1.
+Both file orders and all explicit references agreed.
+The files returned different values on \xval{upstream/results/distinct_returns} arguments, the same result on \xval{upstream/results/same_return}, and the same exception class on \xval{upstream/results/same_exception}.
+Only \xval{upstream/projects_different} contributing projects had a difference.
+Of the \xval{upstream/results/distinct_returns} differences, \xval{upstream_projects/P29/different} came from one SQL transformation task.
+
+With equal weight for the \xval{upstream/covered_projects} contributing projects, the difference rate was \xval{upstream_profiles/measured/panel/equal_project_pct:2}\%, compared with \xval{upstream_profiles/measured/panel/original_pct:2}\% on their original inputs.
+Applying the same archived posterior choices in both row orders gave \xval{upstream_profiles/measured/panel/different_calls}/\xval{upstream_profiles/measured/panel/calls:g} different outcomes.
+The equally weighted percentage was \xval{upstream_profiles/measured/panel/equal_project_call_pct:2}\% versus \xval{upstream_profiles/measured/panel/original_call_pct:2}\% on the original inputs.
+Requiring both a matching static import and a supported return or exception leaves \xval{upstream_profiles/supported_imported/panel/projects} projects and \xval{upstream_profiles/supported_imported/panel/different}/\xval{upstream_profiles/supported_imported/panel/inputs} differing arguments.
+The original wrappers receive new arguments. The upstream assertions play no role.
+
+\finding{3}{The original checks frequently admit both files. The measured consequences depend on the chosen check, the input mix and the downstream comparison. A change in program text output alone overstates the number of differences visible through the readers we tested.}
+
+\section{Discussion}
+\subsection{What a maintainer could verify}
+A choice of default suppresses information at every call site that omits the argument.
+Here the two alternatives are explicit and executable.
+For a given candidate pair a maintainer can first search for an input where they disagree and then seek a trusted expected result for that input.
+This separates the inexpensive task of finding a distinguishing example from the harder task of deciding which behavior to preserve.
+If the simulated rate and observation channel were genuinely known, the simple rate rule would already outperform the tested assistant profiles in this setting.
+In practice a developer may not know how representative an example is.
+
+We quantified an idealized follow-up after the original check passes.
+We reserved one of the eight withheld inputs as a possible additional question, evaluated all policies on the same other seven, and rotated the reserved input.
+A flag removes a choice from automatic acceptance. It does not repair it.
+In the posterior arm, doing nothing further leaves a discrepancy on at least one of the seven for \xval{triage/panel/posterior/check/silent_given_accept_pct:2}\% of automatically accepted mass.
+Flagging disagreements between the two row orders reduces automatic acceptance to \xval{triage/panel/posterior/order/accept_pct:2}\% of the original mass, but still leaves \xval{triage/panel/posterior/order/silent_given_accept_pct:2}\% of accepted mass with a discrepancy.
+Testing the reserved input against a trusted answer leaves \xval{triage/panel/posterior/fresh/silent_given_accept_pct:2}\% of the resulting accepted mass with a discrepancy.
+
+On this panel every project whose fixed check accepts both files has a distinguishing calibration input.
+When the check leaves both candidates possible, asking which of those two calibration results the caller actually requires therefore detects every remaining wrong selection.
+In the posterior arm this would require an authoritative answer on \xval{triage/panel/posterior/unresolved_calibration/oracle_pct:2}\% of the starting mass.
+This result follows from the construction. It requires a \emph{new} reliable oracle and cannot be achieved by treating the original noisy observation as ground truth.
+A repeated model call and a trusted oracle query also have different costs.
+
+\subsection{Historical evidence has different denominators}
+Prior experiments supply context about evaluation design.
+On a separate 60-package, letter-response study, Qwen3 completed every explicit choice correctly on \xval{history/prior_letter/Qwen3/direct/pass}/\xval{history/prior_letter/Qwen3/direct/sites} packages and every inference choice optimally on \xval{history/prior_letter/Qwen3/evidence/pass}/\xval{history/prior_letter/Qwen3/evidence/sites}.
+In \xval{history/prior_letter/Qwen3/evidence/pairs} matched pairs there were \xval{history/prior_letter/Qwen3/evidence/same} repeats, \xval{history/prior_letter/Qwen3/evidence/both} correct reversals and \xval{history/prior_letter/Qwen3/evidence/opposite} reversals in the opposite direction.
+The separate anonymous archive in the appendix illustrates how apparent gains shrink under paired menu checks.
+Those tasks score selected bindings. The present study measures the consequences of a file selection on additional calls.
+
+Two other historical samples evaluate an encoder rule derived from other test expectations in a project.
+The release sample gives a reduction of \xval{fixtures/S5/mean_reduction_pp:2} pp across \xval{fixtures/S5/projects} eligible projects.
+The enriched GitHub frame gives \xval{fixtures/E/mean_reduction_pp:2} pp across \xval{fixtures/E/projects}.
+Its later segment has only \xval{fixtures/later/projects} eligible projects and an interval spanning zero.
+In a separate replay with two HTTPX versions, \xval{applications/httpx/conditions/A/byte_change} of \xval{applications/httpx/conditions/A/measured} request bodies derived from test expectations changed bytes, with \xval{applications/httpx/conditions/A/read_change} observed changes after JSON decoding.
+The artifact details the sampling, attrition and readback.
+The different selection rules, interventions and outcomes make a pooled effect inappropriate.
+
+\section{Threats to Validity}
+\subsection{Construct validity}
+We measure selection between supplied files. The model does not generate a patch, discover an API, diagnose a regression or elicit a maintainer's requirements.
+The calibration table gives both candidate outcomes, reducing the need for source reasoning.
+The direct controls detect some response failures but cannot demonstrate a particular cognitive process.
+The two explicit references share code with the candidates.
+Misrepresenting what a caller wants or mishandling a type in all three functions could escape the primary comparison.
+Exact string differences matter for some contracts. A reader can remove that distinction or preserve a different one.
+No user-reported harm is measured.
+
+\subsection{Internal validity}
+A separate implementation reconstructed the messages from common code, calibration, design factors and controls, matched the serialized request digests and followed the launch chains to terminal records.
+It found no withheld input lists, check answers, withheld references, scores or feedback in the study messages.
+The comparison tests the message construction path. It cannot exclude coincidental text, memorized public code, undocumented activity, or server state.
+Metadata identify the chat templates. The archive lacks token-by-token renderings from the serving engine.
+Model generation can vary even with the same seed and zero temperature.
+The repeat covers a limited subset and order is deterministic.
+The client accommodations and Rnj override are changes after freezing.
+We cannot reconstruct default-loader Rnj behavior from the adapted replies.
+
+\subsection{External validity}
+Purposive selection, small packages, one task per library, constructed checks and two possible requests restrict generalization.
+The sample includes only fixed local-model profiles under constrained decoding.
+A different model mix can change the sign.
+Release-test literals favor simple calls, some targets have no tests in the source release, and \xval{upstream/singleton} contributing projects supplied only one argument.
+The source function, other arguments and surrounding assertions can be lost during projection.
+The reader subset and TOML example were examined with outcomes visible.
+These examples support existence claims. Neither the reader subset nor the repository samples estimate production rates.
+
+\subsection{Statistical conclusion validity}
+There are \xval{casebook/schedules/projects} project units.
+Thousands of prompts improve coverage of the finite design but do not add independent projects.
+A fixed, resource-limited pilot lacks a dependable advance variance estimate.
+Small-sample percentile intervals can have poor coverage and the observed distribution contains ties.
+The informative calibration count, dependency structure, and sensitivity to deletion of a profile limit the scope of inference.
+The bootstrap varies project composition alone. It cannot quantify unobserved loader behavior, selection bias, variation over seeds or the effectiveness of a deployed policy.
+The multiple supplementary comparisons and post hoc probes have descriptive status.
+
+\section{Conclusion}
+Under the implemented configuration, stating the reliability of an example yielded a small increase in expected disagreement.
+The registered improvement hypothesis lacks support.
+The full unmodified-loader comparison remains unresolved.
+Displaying the posterior helped on average, yet changing its presentation could still select another program.
+For a maintainer, the most informative next test is one that separates the plausible files and has an independently justified expected value.
+The size of the observed problem depends strongly on which calls are tested and what their consumer reads.
+
+\section*{Data and Reproducibility}
+The registration is public~\cite{osf}.
+The local review package contains pinned archives, reader and execution receipts, per-project tables, a claim-to-source ledger and a separate scorer.
+It reconstructs the response schedule, selected files, weighted losses and intervals offline.
+The two scoring paths agree on the checked fields.
+Network retrieval of third-party inputs and an isolated macOS execution path are optional and distinct from the archived analysis.
+The technical appendix records provenance, dependencies, historical samples and unresolved evidence.
+This draft and its new review package have not been submitted or deposited by this audit.
+
+\section*{Acknowledgment and AI Disclosure}
+OpenAI Codex (GPT-6) generated the text of all sections of this draft and its technical appendix, assisted with the literature search, wrote the retrospective verification and analysis code, and produced the tables, figures and internal review notes from the recorded data.
+The evaluated model responses predate this analysis.
+The internal reviews are AI-generated.
+Human verification of the claims, citations, contributions and final wording is pending.
+The draft assigns no authorship to an AI system.
+
+\IEEEtriggeratref{24}
+\bibliographystyle{IEEEtran}
+\bibliography{references}
+\end{document}

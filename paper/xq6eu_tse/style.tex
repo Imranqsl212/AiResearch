@@ -1,0 +1,26 @@
+% Both documents are local drafts. No journal masthead, author names or submission identifiers.
+\RequirePackage[T1]{fontenc}
+\documentclass[10pt,journal,compsoc]{IEEEtran}
+\usepackage{amsmath,amssymb,booktabs,graphicx,xcolor,mathpazo,courier}
+\usepackage[scaled=.95]{helvet}
+\usepackage[nocompress]{cite}
+\usepackage{balance,array}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdfauthor={},pdflang={en-US},pdfsubject={Software engineering research draft}}
+\input{results/values.tex}
+\newcommand{\xval}[1]{\ifcsname stat:#1\endcsname\csname stat:#1\endcsname\else\errmessage{Missing evidence #1}\fi}
+\newcommand{\code}[1]{\texttt{#1}}
+\newcommand{\studytitle}{Does Stating Example Reliability Help Language Models Choose Python Defaults?}
+\newcommand{\tophdr}{Research draft \enspace / \enspace Software engineering}
+\newcommand{\draftline}{Author review pending}
+\newcommand{\resquestion}[2]{\par\smallskip\noindent\textbf{RQ#1.} \emph{#2}\par}
+\newcommand{\finding}[2]{\par\smallskip\noindent\textbf{Answer to RQ#1.} #2\par}
+\newcommand{\prop}{\mathop{\rm Pr}\nolimits}
+\newcommand{\one}{\mathbf{1}}
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\rH}{\mathsf{H}}
+\newcommand{\rS}{\mathsf{S}}
+\newcommand{\rP}{\mathsf{P}}
+\newcommand{\tabstyle}{\footnotesize\renewcommand{\arraystretch}{1.12}\setlength{\tabcolsep}{3.5pt}}
+\hyphenation{re-li-a-bil-i-ty pos-te-rior cal-i-bra-tion meth-od-ol-o-gy sub-set data-base}
+\emergencystretch=1em

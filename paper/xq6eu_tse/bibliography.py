@@ -197,6 +197,9 @@ def bibtex(key, r):
     lines = []
     for name, val in fields.items():
         value = str(val) if name == "url" else re.sub(r"([&%_#])", r"\\\1", str(val))
+        # Palatino's encoded TeX fonts need TeX quotes, unlike the registry JSON.
+        if name != "url":
+            value = value.replace("“","``").replace("”","''")
         lines.append("  " + name + " = {" + value + "}")
     return "@"+kind+"{"+key+",\n"+",\n".join(lines)+"\n}\n"
 

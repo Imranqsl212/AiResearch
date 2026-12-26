@@ -112,7 +112,13 @@ def summary(panel, bank, example, cases):
                    posterior_changed_projects=sum(r["switches"] > 0 for r in cases),
                    posterior_switches=sum(r["switches"] for r in cases),
                    posterior_pairs=sum(r["row_pairs"] for r in cases))
-    require(primary["main"] == primary["valid"] and len(sizes) == 2, "applicability of casebook")
+    require(primary["main"] == primary["valid"] and set(sizes) == {44, 72},
+            "applicability of casebook")
+    primary.update(min_schedule=44*primary["blocks"], max_schedule=72*primary["blocks"],
+                   one_observation=sizes[44], two_observations=sizes[72])
+    require(primary["min_schedule"] == 3960 and primary["max_schedule"] == 6480 and
+            primary["main"] == sum(size*n for size,n in sizes.items())*len(PROFILES),
+            "count of projects, profiles and scheduled messages")
     return dict(example=example, schedules=dict(primary), supplements=extra)
 
 
