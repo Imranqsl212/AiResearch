@@ -1,0 +1,94 @@
+{
+  "httpx": {
+    "calls": 2332,
+    "conditions": {
+      "A": {
+        "both": 37,
+        "byte_change": 467,
+        "measured": 504,
+        "neither": 18,
+        "newer_only": 249,
+        "older_only": 200,
+        "projects": 85,
+        "read_change": 0
+      },
+      "B": {
+        "byte_change": 75,
+        "measured": 79,
+        "projects": 14,
+        "read_change": 0
+      }
+    },
+    "files": 249,
+    "shapes": [
+      {
+        "both_match": 30,
+        "inputs": 30,
+        "panel": "A",
+        "same_bytes": 30,
+        "same_value": 30,
+        "shape": "empty"
+      },
+      {
+        "both_match": 0,
+        "inputs": 458,
+        "panel": "A",
+        "same_bytes": 0,
+        "same_value": 458,
+        "shape": "other"
+      },
+      {
+        "both_match": 7,
+        "inputs": 16,
+        "panel": "A",
+        "same_bytes": 7,
+        "same_value": 16,
+        "shape": "single_list"
+      },
+      {
+        "both_match": 0,
+        "inputs": 4,
+        "panel": "B",
+        "same_bytes": 4,
+        "same_value": 4,
+        "shape": "empty"
+      },
+      {
+        "both_match": 0,
+        "inputs": 74,
+        "panel": "B",
+        "same_bytes": 0,
+        "same_value": 74,
+        "shape": "other"
+      },
+      {
+        "both_match": 0,
+        "inputs": 1,
+        "panel": "B",
+        "same_bytes": 0,
+        "same_value": 1,
+        "shape": "single_list"
+      }
+    ]
+  },
+  "kombu": {
+    "nested_type": {
+      "False": "str",
+      "True": "bytes"
+    },
+    "receipts": {
+      "UnicodeDecodeError": 1,
+      "complete_pairs": 2,
+      "false_to_true": 2,
+      "fixture_passes": 2,
+      "matches_False": 2,
+      "matches_True": 4,
+      "probes_False": 4,
+      "probes_True": 4
+    },
+    "versions": {
+      "kombu": "5.6.0",
+      "msgpack": "1.1.2"
+    }
+  }
+}
