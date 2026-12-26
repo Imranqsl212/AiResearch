@@ -27,7 +27,7 @@ SUB = HERE.relative_to(ROOT)
 STAGES = (
     "inventory", "recount", "forward", "context_audit", "exposure",
     "casebook", "factorial", "check_design", "upstream", "assertions", "history", "chronology",
-    "sample_audit", "source_replay", "applications", "plotdata", "bibliography",
+    "selection", "sample_audit", "source_replay", "applications", "plotdata", "bibliography",
     "claims", "statements",
 )
 INPUT_CHECKS = (("application_replay",),("application_replay","--public"),("references_check",))

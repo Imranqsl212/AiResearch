@@ -9,6 +9,8 @@ FACTORIAL.md
 LINK_AUDIT.md
 RELATED_WORK.md
 REPRODUCE.md
+SELECTION.md
+SELECTION_PLAN.md
 UNCERTAINTY.md
 UPSTREAM_PLAN.md
 appendix.tex
@@ -121,6 +123,13 @@ results/sample_b.csv
 results/sample_c.csv
 results/sample_d.csv
 results/sample_operations.csv
+results/selection.json
+results/selection_boundary.csv
+results/selection_join.csv
+results/selection_overlap.csv
+results/selection_pages.csv
+results/selection_revisions.csv
+results/selection_strata.csv
 results/sensitivity.csv
 results/site_pairs.csv
 results/statement_checks.csv
@@ -146,6 +155,7 @@ review/public-files.txt
 review/reviewed.json
 reviewer.py
 sample_audit.py
+selection.py
 source_replay.py
 statements.py
 streams.py
@@ -162,6 +172,7 @@ test_history.py
 test_inventory.py
 test_reviewer.py
 test_sample.py
+test_selection.py
 test_statements.py
 test_upstream.py
 triage.py

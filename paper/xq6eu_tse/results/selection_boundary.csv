@@ -1,0 +1,20 @@
+frame,source,hits,filtered,candidates,still_available,target,selected,earlier,at_boundary,selected_at_boundary,cut_priority,long_blob_rows,selected_with_long_blob
+R,django,100,100,99,99,15,15,0,99,15,0 0 0,0,0
+R,flask,100,100,99,98,15,15,1,98,15,0 0 0,0,0
+R,fastapi,100,100,100,99,15,15,1,99,15,0 0 0,0,0
+R,starlette,64,64,64,60,15,15,4,60,15,0 0 0,0,0
+R,aiohttp,100,100,100,98,15,15,2,98,15,0 0 0,0,0
+R,django-rest-framework,100,100,100,97,15,15,3,97,15,0 0 0,0,0
+R,web-framework,19,19,17,16,15,15,1,16,15,0 0 0,0,0
+R,rest-api,100,100,99,93,15,15,6,93,15,0 0 0,0,0
+E,E,9000,6854,5119,5114,420,420,5,112,58,0 1 2,6,0
+T,json.dumps,300,300,293,293,16,16,0,71,14,1 1 0,0,0
+T,html.escape,300,300,297,297,16,16,0,285,4,0 1 0,0,0
+T,base64.b64encode,300,300,231,230,16,16,1,220,6,0 1 0,0,0
+T,shlex.split,300,300,297,297,16,16,0,47,16,1 1 0,0,0
+T,parse_qsl,300,300,294,291,16,16,3,289,14,0 1 0,0,0
+T,StringIO,300,300,224,223,16,16,1,211,4,0 1 0,1,0
+T,sorted,300,300,221,219,16,16,2,21,11,1 1 0,0,0
+T,unicodedata.normalize,300,300,277,277,16,16,0,269,8,0 1 0,0,0
+T,itertools.accumulate,300,300,268,266,16,16,2,29,16,1 1 0,0,0
+T,statistics.quantiles,300,300,289,288,16,16,1,276,4,0 1 0,0,0
