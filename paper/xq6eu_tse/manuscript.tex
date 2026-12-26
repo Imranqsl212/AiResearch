@@ -656,9 +656,11 @@ Exact string differences matter for some contracts. A reader can remove that dis
 No user-reported harm is measured.
 
 \subsection{Internal validity}
-A separate implementation reconstructed the messages from common code, calibration, design factors and controls, matched the serialized request digests and followed the launch chains to terminal records.
-It found no withheld input lists, check answers, withheld references, scores or feedback in the study messages.
-The comparison tests the message construction path. It cannot exclude coincidental text, memorized public code, undocumented activity, or server state.
+After removing all check and withheld cases and results, a separate implementation reconstructed every message and matched \xval{exposure/requests:g} serialized request digests across all schedules.
+The messages carry no evaluation lists, reference labels, scores or feedback.
+Some values recur in permitted material. Of \xval{exposure/withheld/inputs} withheld inputs, \xval{exposure/withheld/exact_inputs} match a code literal, option or displayed value in both type and content. One more matches after JSON conversion.
+For example, a hidden P13 input is also a calibration result.
+The check concerns message construction. It cannot exclude memorized code, undocumented activity or server state.
 Metadata identify the chat templates. The archive lacks token-by-token renderings from the serving engine.
 Model generation can vary even with the same seed and zero temperature.
 The repeat covers a limited subset and order is deterministic.
@@ -707,7 +709,7 @@ The internal reviews are AI-generated.
 Human verification of the claims, citations, contributions and final wording is pending.
 The draft assigns no authorship to an AI system.
 
-\IEEEtriggeratref{24}
+\IEEEtriggeratref{22}
 \bibliographystyle{IEEEtran}
 \bibliography{references}
 \end{document}

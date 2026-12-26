@@ -33,7 +33,7 @@ KEYS = dict(
     sample_b="frame scope", sample_c="frame subset", sample_operations="frame subset api",
     sample_d="frame subset analysis",
 )
-JSON = {"summary","casebook","context","history","applications","runtime","upstream",
+JSON = {"summary","casebook","context","history","applications","runtime","upstream","exposure",
         "registration","reexecution","collection","public_replay","application_replay"}
 EVIDENCE = {"registration","reexecution","collection","public_replay","application_replay"}
 ALIASES = {
@@ -50,6 +50,8 @@ def derivation(key):
         return "sample_audit", "S9/inputs/facts/*.json.gz + inputs/choices/*.csv + results/inventory.csv"
     if key in {"casebook", "cases"}:
         return "casebook", MAIN[1] + " + Statistics/Readback/P03.json"
+    if key == "exposure":
+        return "exposure", MAIN[1] + " (visible material only for the message replay)"
     if key in {"context","reader_effects","reader_cases"}:
         return "context_audit", MAIN[1] + " + Statistics/Readback/* + Statistics/TOML/* + prior frame lists"
     if key in {"applications","site_pairs"}:
