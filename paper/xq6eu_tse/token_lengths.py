@@ -22,7 +22,7 @@ if __name__=="__main__":
 from design import clients, schedule
 from gguf_read import BLOBS, NAMES, header
 from model_metadata import SOURCE, read_sources
-from records import HERE, Source, decode, file_hash, render, require, sha, tabulate, wire
+from records import HERE, Source, decode, file_hash, pretty, render, require, sha, tabulate, wire
 from streams import MODES, read_all
 
 COUNTS=HERE/"evidence/token_counts.json"
@@ -228,6 +228,21 @@ def compare(data,bank):
                    raw_equal=answer_equal if pair else "")
 
 
+def overview(rows):
+    def total(field,selection=rows):
+        return sum(r[field] for r in selection)
+    gemma=[r for r in rows if r["profile"]=="gemma"]
+    repeated=[r for r in rows if r["mode"]=="repeat"]
+    receipts=decode(BLOBS.read_bytes())
+    return dict(total=total("n"),bare=total("bare_matches"),both=total("framed_matches"),
+                runner=total("runner_matches"),gemma=total("n",gemma),
+                gemma_one=total("gemma_explicit_only_matches",gemma),gemma_two=total("framed_matches",gemma),
+                repeat=total("repeats",repeated),wire_equal=total("wire_equal",repeated),
+                length_equal=total("count_equal",repeated),raw_equal=total("raw_equal",repeated),
+                tokenizer_profiles=len(receipts),ranges=sum(len(x["ranges"]) for x in receipts),
+                max_main=max(r["max_recorded"] for r in rows if r["mode"]=="main"))
+
+
 def main():
     p=argparse.ArgumentParser(description=__doc__)
     p.add_argument("--scratch",type=Path,help="verify predictions from headers and source_text in this directory")
@@ -250,6 +265,7 @@ def main():
     data=decode(COUNTS.read_bytes())
     rows=list(compare(data,bank))
     render(OUTPUT,tabulate(rows),args.write)
+    render(HERE/"results/length_summary.json",pretty(overview(rows)),args.write)
     print(sum(r["n"] for r in rows),"journal lengths,",sum(r["framed_matches"] for r in rows),
           "framed matches with automatic markers,",sum(r["bare_matches"] for r in rows),"bare matches.")
     print(sum(r["runner_matches"] for r in rows),"matches with completion-time marker handling.")

@@ -449,13 +449,90 @@ def additional():
             and len({r["revision"] for r in repeated})==2)])
 
 
+
+def extended():
+    """Cross-links added in the release-metadata and study-design checks."""
+    from inventory import EDITION_URL
+    from records import ROOT
+    prior=read("evidence/predecessor.json")
+    old=(ROOT/SRC/"article.md").read_text()
+    cite=prior["records"][0]
+    current=(HERE/"manuscript.tex").read_text()
+    yield from parts("editions",[
+        ("The hyperlink and earlier AI disclosure identify the archived draft",
+         cite["url"]==EDITION_URL+"article.md" and cite["url"] in current
+         and sha(old.encode())==cite["sha256"] and "OpenAI Codex (GPT-6)" in old
+         and "select candidate libraries" in old and "execution service" in old)])
+    lengths=table("results/token_lengths")
+    heads=read("evidence/gguf.json")
+    n=read("results/length_summary.json")
+    logs=read("results/runtime.json")
+    repeats=[r for r in lengths if r["mode"]=="repeat"]
+    changes=table("results/repeat_changes")
+    p17,=[r for r in changes if r["profile"]=="olmo" and r["pid"]=="P17"]
+    yield from parts("recorded prompt lengths",[
+        ("Tokenizer profiles and exact Rnj prefix",len(heads)==4 and
+         all(h["tokenizer_info"]==logs[h["profile"]]["tokenizer_info"] for h in heads)
+         and heads[1]["first65536"]==read("evidence/collection.json")["header_sha256"]),
+        ("All thirteen message streams have the expected source-derived lengths",
+         len(lengths)==13 and n["runner"]==sum(int(r["runner_matches"]) for r in lengths)==14534
+         and all(int(r["bare_matches"])==0 and r["runner_matches"]==r["n"] for r in lengths)),
+        ("The double-marker prediction differs by one throughout Gemma",
+         all(r["framed_residuals"]==("-1:" if r["profile"]=="gemma" else "0:")+r["n"] for r in lengths)
+         and n["gemma_one"]==n["gemma"]==4710 and n["both"]==9824),
+        ("Repeat identities, terminal changes and behavior",
+         all(r["wire_equal"]==r["count_equal"]==r["n"]=="404" for r in repeats)
+         and len(changes)==sum(int(r["n"])-int(r["raw_equal"]) for r in repeats)==9
+         and sum(int(r["changes"]) for r in changes)==39),
+        ("The four altered H1 decisions passed both checks",
+         len([r for r in changes if r["scope"]=="H1" and r["both_pass"]=="1"])==
+         sum(r["scope"]=="H1" for r in changes)==4),
+        ("P17 repeat changes five outputs under 9 to 1 odds",
+         [p17[k] for k in ("main_index","repeat_index","main_file","repeat_file","changes",
+                           "main_mismatch_80","repeat_mismatch_80")]==["772","124","0","1","5","5","45"])])
+    moves=table("results/loader_moves")
+    x=table("results/loader_crossings")
+    seq=[r for r in table("results/loader_witnesses")
+         if r["states"]=="valid" and r["threshold"]=="positive_mean"]
+    yield from parts("conditional sensitivity",[
+        ("A valid hidden response change has zero effect",
+         len(moves)==684 and sum(r["arm"]=="hidden" for r in moves)==228
+         and all(r["original"]==r["switched"] for r in moves if r["arm"]=="hidden")),
+        ("The valid first crossing requires 14 and reaches a positive mean",
+         len(seq)==14 and Counter(r["project"] for r in seq)==dict(P07=8,P15=6)
+         and all(r["gain_units"]=="64" for r in seq)
+         and int(seq[-2]["cumulative_units"])==-32 and int(seq[-1]["cumulative_units"])==32
+         and all(F(r["predecessor_pp"])<=(5 if r["threshold"]=="benchmark_mean" else 0)
+                 <=F(r["attained_pp"]) for r in x))])
+    scenarios=table("results/design_scenarios")
+    cc=[r for r in scenarios if (r["n"],r["mean_pp"],r["method"])==("30","5","finite_draws")]
+    yield from parts("hypothetical designs",[
+        ("Probability of a positive project delivers five points across three supports",
+          len(cc)==3 and all(F(r["amplitude_pp"])*(2*F(r["p_positive"])-1)==5 for r in cc)),
+        ("A lower bound above the benchmark also meets the direction rule",len(scenarios)==72 and
+         all(0<=F(r["benchmark_pct"])<=F(r["direction_pct"])<=100 for r in scenarios))])
+    cases=table("results/file_pairs")
+    full=[r for r in cases if r["scope"]=="full"]
+    groups=Counter(x["blob"] for x in full if x["total"]=="1")
+    model=table("results/file_effect")
+    yield from parts("historical same-case comparisons",[
+        ("Matched training sets and common test group",
+         len(full)==477 and len(cases)==809 and len({x["slot"] for x in full})==56
+         and sum(int(x["train_F"])<int(x["train_P"]) for x in full)==213
+         and groups.total()==76 and max(groups.values())==66),
+        ("Both tie policies and every case reconcile before rounding",
+          all(F(r["size"+k])+F(r["composition"+k])==F(r["total"+k])
+              for r in cases for k in ("","_tieL")) and len(model)==24
+          and all(abs(F(r["total_pp"])-F(r["size_pp"])-F(r["composition_pp"]))<=F(1,10**9) for r in model))])
+
+
 def main():
     p=argparse.ArgumentParser(description=__doc__)
     p.add_argument("--write",action="store_true")
     a=p.parse_args()
     with Source() as data:
         claims,literals=inspect_text(data)
-        checked=[*design_checks(data),*calculations(),*secondary(data),*additional()]
+        checked=[*design_checks(data),*calculations(),*secondary(data),*additional(),*extended()]
     for label,rows in [("statements",claims),("literal_numbers",literals),("statement_checks",checked)]:
         render(HERE/"results"/(label+".csv"),tabulate(rows),a.write)
     print(len(claims),"claim groups,",len(literals),"literal tokens,",len(checked),"evidence checks")

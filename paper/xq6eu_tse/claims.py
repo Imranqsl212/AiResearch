@@ -38,8 +38,12 @@ KEYS = dict(
     consumer_summary="source",consumer_totals="project source",consumer_orders="project source",
     consumer_risks="source arm endpoint",coordinate_totals="source method",
     mix_zero="arm scope",selection_overlap="stage",
+    loader_crossings="states threshold", token_lengths="mode profile",
+    file_effect="scope segment tie weighting",file_clusters="scope unit rule comparison",
+    design_scenarios="n amplitude_pp mean_pp method",
 )
 JSON = {"summary","casebook","context","history","applications","runtime","upstream","assertions","exposure",
+        "loader","length_summary","repeat_sensitivity","file_checks",
         "registration","reexecution","collection","public_replay","application_replay","consumers","selection","mix"}
 EVIDENCE = {"registration","reexecution","collection","public_replay","application_replay"}
 ALIASES = {
@@ -52,6 +56,16 @@ MAIN = ("recount", "S8/Inputs/Runs/*/result/panel/*.jsonl.gz + Inputs/Executions
 
 def derivation(key):
     """Root evidence and the path from input to output, beyond the final cell."""
+    if key in ("token_lengths","length_summary"):
+        return "token_lengths", "evidence/{token_counts,gguf,ollama_source,marker}.json + "+MAIN[1]
+    if key=="repeat_sensitivity":
+        return "repeat_effects", MAIN[1]+" (main and repeat)"
+    if key.startswith("loader"):
+        return "loader", "LOADER_PLAN.md + "+MAIN[1]
+    if key.startswith("file_"):
+        return "file_effects", "S9/inputs/{roster.csv,facts/*.json.gz} + S9/results/{A*,matched*,shared*}"
+    if key=="design_scenarios":
+        return "design_scenarios", "DESIGN_SCENARIOS_PLAN.md + hypothetical constants only"
     if key.startswith("consumer"):
         return "consumers", "evidence/{consumers.jsonl,consumers_repeat.jsonl,upstream.jsonl} + " + MAIN[1]
     if key.startswith("coordinate"):

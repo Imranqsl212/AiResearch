@@ -6,16 +6,17 @@
 \author{\draftline}
 \IEEEtitleabstractindextext{%
 \begin{abstract}
-A passing example may describe a configuration that a caller rarely wants.
-We ask whether telling a language model how reliably an example reflects a simulated request improves its choice between two Python clients.
-Across \xval{casebook/schedules/projects} pinned libraries and three fixed profiles, each choice selects a file whose behavior we compare with explicit calls on eight withheld inputs.
+A recorded call can reflect a different configuration from the one a caller wants.
+We ask whether disclosing how often a calibration example reflects a simulated request helps a language model choose a Python default.
+Across \xval{casebook/schedules/projects} pinned libraries and three fixed profiles, each answer selects a client file. We compare its behavior with explicit calls on eight withheld inputs.
 All \xval{casebook/schedules/main:g} main requests yielded valid replies.
-One profile required a loader override and fell below a copying criterion. Its original-runtime outcomes remain unknown.
+Rnj required a loader override and missed a copying criterion. Its original-runtime outcomes remain unknown.
 For the implemented panel, stating reliability increased expected mismatch from \xval{risks/panel/hidden/risk_pct:2}\% to \xval{risks/panel/stated/risk_pct:2}\%.
-The registered reduction was \xval{summary/primary/delta_pp:2} percentage points (paired project bootstrap 95\% interval \xval{summary/primary/low_pp:2} to \xval{summary/primary/high_pp:2}).
+The registered hidden-minus-stated contrast was \xval{summary/primary/delta_pp:2} percentage points (paired project bootstrap 95\% interval \xval{summary/primary/low_pp:2} to \xval{summary/primary/high_pp:2}).
+A deterministic rule using the specified probabilities attained \xval{risks/rate_rule/stated/risk_pct:2}\% mismatch.
 Displaying posterior probabilities yielded \xval{risks/panel/posterior/risk_pct:2}\% mismatch, but reversing two equivalent rows changed the selected file in \xval{pairs/panel/posterior/first/changed} of \xval{pairs/panel/posterior/first/n:g} pairs.
 We derive an identity connecting the direction of rate-dependent switches to their execution consequences.
-A retrospective check on \xval{upstream/selected} additional inputs from \xval{upstream/covered_projects} releases found substantially fewer program differences than on those projects' constructed inputs.
+In a retrospective check, the programs differed less often on \xval{upstream/selected} arguments extracted from \xval{upstream/covered_projects} releases than on the constructed inputs for those projects.
 In three purposively selected projects, \xval{consumer_summary/withheld/changes_fixed0} of \xval{consumer_summary/withheld/changes_producer} changed outputs under row reversal remained different after a fixed downstream operation.
 The directional hypothesis lacks support.
 The findings concern controlled selection with known alternatives. Their magnitude depends on the programs, tests, and consumer of the output.
@@ -79,7 +80,7 @@ Requirements clarification research examines what an assistant can recover from 
 Ambig-SWE varies the detail available in software issues and offers a simulated interlocutor~\cite{ambig}.
 ClarifyGPT uses disagreement in generated behavior to focus questions~\cite{clarify}.
 Other work asks when to seek clarification and which question helps in a single turn~\cite{sdk,oneq}.
-We make no interaction claim. The recorded assistant receives exactly one message.
+We study a single client message. The evaluation offers no follow-up interaction.
 Our later analysis of an additional check assumes access to an accurate answer and measures what such an answer could settle.
 
 \subsection{Selecting and testing programs}
@@ -147,7 +148,8 @@ The five SHA-256 commitments agree across the public answers, archived files and
 The stop was completion, the free-resource limit with at least one accelerator hour held in reserve, or 21:30 UTC that day, whichever came first.
 All measured main and supplementary replies precede the time limit.
 Program guards and a rejected supplementary job are recorded. The historic quota readings are unavailable.
-The retrospective work reported here replays programs and audits stored replies. It generated no new model replies.
+This article reanalyzes the experiment in an \href{https://github.com/Imranqsl212/AiResearch/blob/e70481f00d9a53ee1332f8fc4e466245ce69edd3/paper/caller_study/revision/intent/article.md}{earlier author draft}.
+Both versions use the same model replies. We independently reconstruct the scoring, replay the clients and test additional arguments and downstream readers.
 
 \subsection{Clients, inputs and oracles}
 We analyze the fixed purposive panel P01--P30.
@@ -215,7 +217,7 @@ It exhausts the crossings. It does not randomize project membership.
 \subsection{Model profiles and the execution deviation}
 We abbreviate the fixed profiles \code{olmo-3:7b-instruct}, \code{rnj-1:8b} and \code{gemma4:e4b} as OLMo, Rnj and Gemma.
 The logged stack used Ollama \xval{runtime/olmo/version}, Q4\_K\_M quantization and Tesla T4 hardware.
-Each launch used a fresh single user message, registry template, temperature zero, seed 20261222, 4,096 context tokens, and at most 24 generated tokens.
+Each launch used one fresh user message, profile-specific chat formatting, temperature zero, seed 20261222, 4,096 context tokens, and at most 24 generated tokens.
 The JSON schema lists A and B in that order throughout.
 Reasoning was disabled for the capable primary profile. The other primary profiles lack the advertised reasoning capability.
 The decoder order stays fixed even when the text order changes.
@@ -265,7 +267,7 @@ The primary estimand, in percentage points (pp), is
  \label{eq:primary}
 \end{equation}
 Each profile has fixed weight. A positive value favors disclosure.
-All calculations retain rational weights until display.
+We retain rational weights in the primary calculation through aggregation.
 The paired percentile interval uses CPython 3.11, \code{Random(20261222)}, and 10,000 draws of 30 project indices with replacement via \code{randrange(30)} in roster order.
 Each index carries the full set of responses, test calls, arms and profiles.
 We take one-based sorted positions 250 and 9750.
@@ -426,6 +428,9 @@ Both change the fixed panel.
 If the question requires an unmodified Rnj loader, only \xval{bounds/unadapted_loader/complete_blocks}/\xval{bounds/unadapted_loader/n_blocks} project--profile blocks are complete.
 No project then has all three required profiles.
 The conservative full-panel bounds are [\xval{bounds/unadapted_loader/low_pp:2}, \xval{bounds/unadapted_loader/high_pp:2}] pp.
+As a narrower sensitivity check, suppose every counterfactual Rnj reply selected a valid file.
+Changing \xval{loader_crossings/valid/positive_mean/cap} strategically chosen replies out of \xval{loader/rows} entering H1 could then turn the panel mean positive.
+This calculation concerns the sign of the mean alone. It predicts neither the replies nor the interval.
 Recoding invalid replies as missing has no effect here. Every main reply was valid.
 
 \emph{Project sensitivity.}
@@ -523,6 +528,8 @@ Holding posterior order fixed in both draws and varying only the four letter/men
 The number of layouts affects a comparison of stability.
 
 A separate repeat on six projects permits a limited check of generation drift.
+Of \xval{repeat_sensitivity/pairs:g} repeats with identical request digests, \xval{repeat_sensitivity/switched} selected a different file.
+In the hidden and stated arms, all \xval{repeat_sensitivity/H1} changes occurred where both files passed the separate check.
 Of \xval{repeat_order/panel/repeat/original} original row-order switches, \xval{repeat_order/panel/repeat/same_direction} recurred in the same direction.
 Repeating the identical posterior prompts changed \xval{repeat_order/panel/repeat/fixed_prompt_changes}/\xval{factorial/common/panel/posterior/choices} choices.
 Removing client code on the full panel left \xval{repeat_order/panel/table/alternative}/\xval{repeat_order/panel/table/sets:g} row-order switches, with \xval{repeat_order/panel/table/same_direction} recurring in the original direction.
@@ -673,7 +680,7 @@ Testing the reserved input against a trusted answer leaves \xval{triage/panel/po
 On this panel every project whose fixed check accepts both files has a distinguishing calibration input.
 When the check leaves both candidates possible, asking which of those two calibration results the caller actually requires therefore detects every remaining wrong selection.
 In the posterior arm this would require an authoritative answer on \xval{triage/panel/posterior/unresolved_calibration/oracle_pct:2}\% of the starting mass.
-This result follows from the construction. It requires a \emph{new} reliable oracle and cannot be achieved by treating the original noisy observation as ground truth.
+The construction makes this possible. A maintainer would need a \emph{new} trusted answer, since the original observation can be wrong.
 A repeated model call and a trusted oracle query also have different costs.
 
 \subsection{Historical evidence has different denominators}
@@ -708,7 +715,8 @@ The messages carry no evaluation lists, reference labels, scores or feedback.
 Some values recur in permitted material. Of \xval{exposure/withheld/inputs} withheld inputs, \xval{exposure/withheld/exact_inputs} match a code literal, option or displayed value in both type and content. One more matches after JSON conversion.
 For example, a hidden P13 input is also a calibration result.
 The check concerns message construction. It cannot exclude memorized code, undocumented activity or server state.
-Metadata identify the chat templates. The archive lacks token-by-token renderings from the serving engine.
+Using release-specific chat formatting and tokenizer metadata, we reproduced all \xval{length_summary/runner:g} recorded prompt lengths (technical appendix).
+Equal counts cannot identify the exact tokens seen by a model.
 Model generation can vary even with the same seed and zero temperature.
 The repeat covers a limited subset and order is deterministic.
 The client accommodations and Rnj override are changes after freezing.
@@ -727,7 +735,8 @@ Their frequencies, and those of the historical repository samples, cannot estima
 \subsection{Statistical conclusion validity}
 There are \xval{casebook/schedules/projects} project units.
 Thousands of prompts improve coverage of the finite design but do not add independent projects.
-A fixed, resource-limited pilot lacks a dependable advance variance estimate.
+The design had no dependable advance estimate of between-project variance.
+The appendix illustrates how different hypothetical populations with the same mean can give very different probabilities of directional support.
 Small-sample percentile intervals can have poor coverage and the observed distribution contains ties.
 The informative calibration count, dependency structure, and sensitivity to deletion of a profile limit the scope of inference.
 The bootstrap varies project composition alone. It cannot quantify unobserved loader behavior, selection bias, variation over seeds or the effectiveness of a deployed policy.
@@ -751,13 +760,13 @@ The technical appendix records provenance, dependencies, historical samples and 
 This draft and its new review package have not been submitted or deposited by this audit.
 
 \section*{Acknowledgment and AI Disclosure}
-OpenAI Codex (GPT-6) generated the text of all sections of this draft and its technical appendix, assisted with the literature search, wrote the retrospective verification and analysis code, and produced the tables, figures and internal review notes from the recorded data.
-The evaluated model responses predate this analysis.
-The internal reviews are AI-generated.
-Human verification of the claims, citations, contributions and final wording is pending.
-The draft assigns no authorship to an AI system.
+The earlier draft reports that OpenAI Codex (GPT-6) assisted with study design, library selection, the protocol, literature search and interpretation.
+It generated much of the client, prompt, collection and scoring code and helped draft that text.
+For this revision, OpenAI Codex (GPT-6) generated all sections of the manuscript and appendix, assisted with source checks, wrote the retrospective analysis and verification code, and prepared the tables and figures.
+The internal reviews are AI-generated. No human ratings enter the outcome.
+Human verification of claims, citations, contributions and final wording is pending.
 
-\IEEEtriggeratref{26}
+\IEEEtriggeratref{25}
 \bibliographystyle{IEEEtran}
 \bibliography{references}
 \end{document}

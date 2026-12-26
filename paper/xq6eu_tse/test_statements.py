@@ -5,7 +5,7 @@ import sys
 import unittest
 sys.path.insert(0,str(Path(__file__).resolve().parent))
 from records import Source
-from statements import inventory, scan, tokens, inspect_text, calculations
+from statements import inventory, scan, tokens, inspect_text, calculations, extended
 
 
 class TestStatements(unittest.TestCase):
@@ -54,6 +54,7 @@ class TestStatements(unittest.TestCase):
         self.assertEqual(sum(x["literals"] for x in groups),len(numbers))
         self.assertTrue(all(r["evidence"] and r["boundary"] and r["claim"] for r in groups))
         self.assertTrue(all(r["result"]=="matched" for r in calculations()))
+        self.assertTrue(all(r["result"]=="matched" for r in extended()))
 
 
 if __name__=="__main__":

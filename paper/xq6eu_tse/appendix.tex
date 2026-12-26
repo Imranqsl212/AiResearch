@@ -20,6 +20,11 @@ Additional analyses reuse the measured choices and keep all earlier studies sepa
 \subsection{Timing and scope}
 We consulted the \href{https://osf.io/xq6eu/overview}{public registration} and its
 \href{https://api.osf.io/v2/registrations/xq6eu/}{OSF API record} (DOI \href{https://doi.org/10.17605/OSF.IO/XQ6EU}{10.17605/OSF.IO/XQ6EU}).
+
+The earlier author draft and this revision report the same experiment.
+The review package preserves the earlier article and supplement.
+\code{VERSIONS.md} maps findings in those texts to the checks added here.
+
 Times below are UTC on 22 December 2026 unless specified.
 The record shows submission at \xval{registration/registered:utc}, with microseconds retained in \code{registration.json}.
 All \xval{registration/responses} form fields, including \xval{registration/nonempty} populated fields, matched the saved answers on 26 December.
@@ -91,9 +96,29 @@ The fixed schema listed A before B.
 Gemma disabled thinking explicitly. The remaining primary profiles did not advertise thinking.
 The original worker used Python 3.13.16 for orchestration. The original client evaluation and registered reanalysis use CPython 3.11.
 The complete manifests, layer identifiers, model names, quantization, tokenizer metadata fingerprints and template hashes are in \code{runtime.json}.
-An OLMo registry entry has no standalone template layer.
-The reported OLMo and Gemma template fingerprints coincide. This does not identify the final token sequence.
-This audit did not download the weight files again.
+The registry record and the served input are distinct.
+We compared the pinned manifests, default parameters and reported template digests with public metadata.
+We then read bounded GGUF byte ranges through the metadata, without fetching weight tensors.
+After excluding the separately stored chat template and serializing integral score arrays as integers, the tokenizer metadata matched all \xval{length_summary/tokenizer_profiles} logged fingerprints.
+The prefix of the Rnj model also matched the saved header.
+These checks cannot authenticate unread portions of a weight file.
+
+\emph{From a user message to a token count.}
+The OLMo profiles have no separate template layer.
+Their reported template digest equals Gemma's, but each uses its own renderer.
+Both OLMo renderers insert a default system message. Rnj's reported digest identifies the manifest template, distinct from the one embedded in the model.
+We implemented the two byte-pair encoding paths for this vocabulary and message alphabet.
+None of the \xval{length_summary/total:g} observed counts matched the user text alone.
+With the rendered string and automatic start markers, \xval{length_summary/both:g} matched.
+Gemma's renderer and tokenizer each supply a start marker, giving one excess token in all \xval{length_summary/gemma:g} Gemma predictions.
+We also evaluated the single-marker alternative.
+
+After seeing the discrepancy, we checked the execution path in the pinned release.
+It removes the leading marker before automatic insertion.
+Retokenizing the resulting strings with that rule reproduces \xval{length_summary/runner:g} of \xval{length_summary/total:g} counts, including the supplementary lanes.
+The longest main prompt has \xval{length_summary/max_main} recorded tokens.
+The original predictions, source pins, residuals and limits of this check are in \code{MODEL\_AUDIT.md}.
+Length agreement constrains the possible inputs but cannot recover token identities.
 
 \begin{table*}[t]
 \caption{Fixed projects and hidden minus stated risk in percentage points. Shared marks an ambiguous calibration. Both means that the check accepts both files. Diff. counts differing hidden outcomes out of eight. The last column averages unrounded profile contrasts.}
@@ -324,6 +349,26 @@ These are different panels.
 
 Field 344-53 gave prospective precision scenarios. At 30 independent projects a hypothetical standard deviation of 0.10 implies an approximate half-width of 3.7 points using the stated multiplier of 2.045. A standard deviation of 0.30 gives 11.2 points. The observed percentile interval is narrower. Few choices reverse when the rate changes, and the within-project gain cancels for repeated answers. Neither the interval width nor the number of prompts establishes prospective power for a new project population.
 
+\emph{Two design criteria.}
+Consider a hypothetical sample of 30 independent projects whose true contrasts are $+a$ or $-a$ with population mean $0.05$.
+A project has positive sign with probability $(a+0.05)/(2a)$.
+Given $k$ positives, a resample contains $B\sim\mathrm{Binomial}(30,k/30)$ positives and has mean $a(2B-30)/30$.
+For directional support, at most 249 of the 10,000 means may be nonpositive.
+For the benchmark, at most 249 may be strictly below $0.05$.
+For each event we integrate the corresponding binomial probability over the original count $k$.
+
+With $a=0.10,0.20,0.30$, probabilities of directional support are
+\xval{design_scenarios/30/10/5/finite_draws/direction_pct:2}\%,
+\xval{design_scenarios/30/20/5/finite_draws/direction_pct:2}\% and
+\xval{design_scenarios/30/30/5/finite_draws/direction_pct:2}\%.
+The benchmark probabilities are
+\xval{design_scenarios/30/10/5/finite_draws/benchmark_pct:2}\%,
+\xval{design_scenarios/30/20/5/finite_draws/benchmark_pct:2}\% and
+\xval{design_scenarios/30/30/5/finite_draws/benchmark_pct:2}\%.
+The stronger requirement asks a lower bound to reach the very mean assumed here.
+This illustration averages over independent project samples and resampling. It uses no study answers and supplies no estimate of achieved power.
+
+
 \subsection{Independent numerical check}
 To quantify simulation error in the registered interval, scale all $X_j$ by the least common multiple $q$ of their denominators.
 Let $h(u)$ count projects whose scaled value is $u$.
@@ -378,6 +423,24 @@ In the implemented main study, the bounds collapse to \xval{bounds/implemented/l
 Requiring the original Rnj loader leaves \xval{bounds/unadapted_loader/complete_blocks} of \xval{bounds/unadapted_loader/n_blocks} project--profile blocks, with mean \xval{bounds/unadapted_loader/block_mean_pp:3} points and \xval{bounds/unadapted_loader/complete_projects} complete projects.
 Allowing the remaining losses to vary independently yields \xval{bounds/unadapted_loader/low_pp:3} to \xval{bounds/unadapted_loader/high_pp:3} points.
 There is no complete-schedule decision for that counterfactual.
+
+\subsection{Conditional ranges for Rnj}
+The registered missing-loss bounds allow any loss between zero and one.
+A retrospective analysis asks what would be possible if all missing original-loader responses were complete and valid.
+Hold the other profiles and all executions fixed.
+For each of \xval{loader/arms/stated} stated decisions we can choose either file, then compute the loss under the two registered request weights.
+Either file on a hidden prompt has the same expected loss.
+Taking row minima and maxima gives attainable panel means from \xval{loader/sets/valid/low_pp:2} to \xval{loader/sets/valid/high_pp:2} pp under unrestricted valid choices.
+
+The change in the mean is additive across prompts.
+Sort the favorable changes by their contributions after all project and profile weights.
+The largest possible increase using any given number of changes is their prefix sum.
+For a positive mean the first crossing takes \xval{loader_crossings/valid/positive_mean/cap} changes among \xval{loader/rows} Rnj prompts in H1.
+Reaching a mean of five points takes \xval{loader_crossings/valid/benchmark_mean/cap}.
+Allowing invalid replies can increase hidden loss and moves the positive crossing to \xval{loader_crossings/including_invalid/positive_mean/cap}.
+Neither a favorable mean nor an adversarial construction establishes the registered lower-bound criterion.
+These are hypothetical response sets. The actual unmodified-loader responses remain missing.
+
 
 \section{What changes under a permutation?}
 \subsection{Matched contrasts}
@@ -472,9 +535,19 @@ Each repeat has \xval{coverage/repeat/olmo/terminal} responses.
 Among the \xval{repeat_order/panel/repeat/sets} posterior pairs in this subset, \xval{repeat_order/panel/repeat/original} originally switched files.
 Of these, \xval{repeat_order/panel/repeat/same_direction} switched again in the same direction, \xval{repeat_order/panel/repeat/opposite} switched in the opposite direction and \xval{repeat_order/panel/repeat/original_only} no longer switched.
 There was \xval{repeat_order/panel/repeat/alternative_only} new switch.
-Holding row order fixed, \xval{repeat_order/panel/repeat/fixed_prompt_changes} decisions changed across the two runs.
+Holding row order fixed, \xval{repeat_order/panel/repeat/fixed_prompt_changes} posterior decisions changed across the two runs.
 These repeats are dependent and cover a small subset.
 They cannot supply the counterfactual output for a missing request.
+
+Across all arms, \xval{length_summary/wire_equal:g} of \xval{repeat_sensitivity/pairs:g} matched requests have identical digests and reported lengths.
+The \xval{repeat_sensitivity/switched} different selections changed \xval{repeat_sensitivity/outputs_changed} of \xval{repeat_sensitivity/probes:g} paired executions over the withheld inputs.
+This includes choices on direct controls, whose primary role is to check the interface.
+Within the hidden and stated arms, \xval{repeat_sensitivity/H1} of \xval{repeat_sensitivity/h1_pairs} selections changed, with \xval{repeat_sensitivity/H1_outputs} affected calls.
+For example, OLMo P17 switched from file 0 to file 1.
+Both pass the separate check, yet expected disagreement increased from $5/80$ to $45/80$.
+The six-project mean contrast was \xval{repeat_sensitivity/subset_main_pp:3} pp initially and \xval{repeat_sensitivity/subset_repeat_pp:3} pp in the repeat.
+Substituting the repeat for these six projects would give a full-panel mean of \xval{repeat_sensitivity/swap_sensitivity_pp:3} pp.
+The original comparison retains all first responses.
 
 The code-omitted comparison retains calibration outcomes for all projects.
 Removing code preserved the direction of \xval{repeat_order/panel/table/same_direction} of \xval{repeat_order/panel/table/original} original posterior switches and reversed \xval{repeat_order/panel/table/opposite}.
@@ -852,6 +925,23 @@ Of \xval{selection_overlap/eligible/interim} earlier and \xval{selection_overlap
 Summing the smaller within-segment proportion at each stratum gives \xval{selection_overlap/eligible/overlap_pct:2}\% overlap.
 The two reductions of \xval{selection_overlap/eligible/interim_adjusted_pp:2} and \xval{selection_overlap/eligible/later_adjusted_pp:2} points cannot isolate a timing effect.
 
+\emph{Which examples remain after holding out a file?}
+The payload and file holdouts in E differ in eligibility.
+We reconstructed the earlier matched comparison from stored snapshot facts.
+For \xval{file_effect/full/all/C/repository/cases} path--expectation pairs in \xval{file_effect/full/all/C/repository/projects} repositories, excluding the target payload gives \xval{file_effect/full/all/C/repository/payload_pp:2}\% mismatch.
+Excluding its file as well gives \xval{file_effect/full/all/C/repository/file_pp:2}\%.
+The same expected string on a different path remains available unless it has the target payload.
+A component of \xval{file_clusters/full/paired/blob/total/largest} repositories linked by byte-identical tests accounts for \xval{file_clusters/full/paired/blob/total/largest_added} of \xval{file_effect/full/all/C/repository/introduced} additional errors.
+
+Our new diagnostic separates the reduction in training size from the composition of the surviving examples.
+For each evaluation, draw a uniform subset of the payload training strings with the same cardinality as the file training set.
+We counted the combinations favoring each layout exactly, retaining compact on ties.
+A full enumeration independently checked the resulting probabilities.
+Expected mismatch under this reference is \xval{file_effect/full/all/C/repository/reference_pp:2}\%.
+The total error increase of \xval{file_effect/full/all/C/repository/total_pp:2} pp comprises \xval{file_effect/full/all/C/repository/size_pp:2} pp for smaller sets and \xval{file_effect/full/all/C/repository/composition_pp:2} pp for their composition, up to rounding.
+The latter term falls to \xval{file_effect/unshared/all/C/repository/composition_pp:2} pp over \xval{file_effect/unshared/all/C/repository/cases} pairs in \xval{file_effect/unshared/all/C/repository/projects} projects after removing shared files and recomputing eligibility.
+The reference distribution describes a comparison among recorded tests. Actual file locations were never randomized.
+
 \begin{table}[t]
 \caption{Historical frame T. The final column averages sensitivity percentages over projects within each operation.}
 \label{tab:operations}
@@ -1161,7 +1251,8 @@ A reviewer can compare projects and decide whether the recorded representation m
 A new comparison on an unchanged Rnj loader would require a new prospective study.
 
 \subsection{AI assistance}
-OpenAI Codex (GPT-6) generated all text in this technical appendix, wrote the new analysis and verification code and prepared the tables from recorded evidence.
-No human judgment entered the primary outcome.
-The internal review notes are AI-generated. Human confirmation of claims, attribution and the final manuscript is pending.
+The earlier article records assistance from OpenAI Codex (GPT-6) with design, library selection, protocol, interpretation, literature search, text and much of the original code, including prompts, data collection and scoring.
+For the present edition, OpenAI Codex (GPT-6) generated all sections of this appendix and the article, wrote the new analysis and verification code and prepared the tables and figures from the evidence.
+The outcome uses executable rules without human ratings. Shared assistance can lead to shared errors across implementations.
+The internal review notes are AI-generated. Human confirmation of claims, attribution and final wording is pending.
 \end{document}

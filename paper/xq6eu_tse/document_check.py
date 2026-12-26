@@ -26,6 +26,7 @@ import pypdfium2 as pdfium
 
 from bibliography import PRIMARY
 from claims import INDEX
+from inventory import EDITION_URL
 from records import DOI, HERE, LOCK, decode, file_hash, pretty, require, sha
 
 
@@ -103,7 +104,7 @@ def links_and_fonts(path):
     if path.stem == "manuscript":
         require({k[5:] for k in dest if k.startswith("cite.")} == set(PRIMARY), "bibliographic targets")
         require({k[5:] for _,k in links if k.startswith("cite.")} == set(PRIMARY), "citation targets")
-        require(urls == set(PRIMARY.values()), "PDF URLs differ from primary source inventory")
+        require(urls == set(PRIMARY.values()) | {EDITION_URL+"article.md"}, "PDF source or draft URLs differ")
     else:
         api = decode((HERE/"evidence/registration.json").read_bytes())["api"]
         require(urls == {PRIMARY["osf"],api,"https://doi.org/"+DOI}, "registration URLs")
@@ -192,8 +193,17 @@ def inspect(path):
     if name == "manuscript":
         require(re.findall(r"Fig\. (\d+)\.",text) == [str(i) for i in range(1,len(FIGURES)+1)],
                 "figure caption order")
-        require("34.17% to 34.92%" in pages[0] and "−0.75 percentage points" in pages[0],
-                "primary result in abstract")
+        intro = " ".join(pages[0].split())
+        require("Abstract—" in intro and "Index Terms—" in intro,"abstract boundaries")
+        abstract = intro.split("Abstract—",1)[1].split("Index Terms—",1)[0]
+        require(all(x in abstract for x in (
+            "6,228 main requests", "original-runtime outcomes remain unknown",
+            "34.17% to 34.92%", "−0.75 percentage points", "95% interval −1.31 to −0.19",
+            "9.33% mismatch", "30.89% mismatch", "271 of 1,368 pairs",
+            "134 arguments", "17 releases", "84 of 116 changed outputs",
+            "directional hypothesis lacks support")), "primary and supplementary results in abstract")
+        require(150<=len(abstract.split())<=250, "abstract length")
+        data["abstract_words"]=len(abstract.split())
         require(re.findall(r"^\[(\d+)\] ",text,flags=re.M) == [str(i) for i in range(1,31)],
                 "reference numbering")
     else:
