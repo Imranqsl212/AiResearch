@@ -64,7 +64,7 @@ def check_osf(src, response, identifiers):
                 research_fields_sha256=sha(wire(expected)), files=LOCK)
 
 
-def compare_checkout(src):
+def compare_checkout(src, portable=False):
     for n, checksum in LOCK.items():
         path = OUT / PANEL if n == "panel.json" else ROOT / SRC / n
         pin(path.read_bytes(), checksum, path)
@@ -74,16 +74,21 @@ def compare_checkout(src):
     with ZipFile(S9) as s9:
         members(s9, "SHA256SUMS")
         actual = set()
+        present = {p for p in (OUT / "Statistics").rglob("*") if p.is_file()}
         for z, prefix, root in ((src.z, "Statistics/", OUT / "Statistics"),
                                 (s9, "results/", OUT / "Statistics/Repositories")):
             for n in z.namelist():
                 if n.startswith(prefix):
                     path = root / n.removeprefix(prefix)
+                    if portable and path not in present:
+                        continue
                     require(path not in actual and path.read_bytes() == z.read(n), "loose data " + n)
                     actual.add(path)
-        require(actual == {p for p in (OUT / "Statistics").rglob("*") if p.is_file()},
-                "incomplete Statistics mirror")
-    print("All", len(actual), "loose statistics files match S8/S9.")
+        require(actual == present and OUT / PANEL in actual, "incomplete Statistics mirror")
+    if portable:
+        print("Portable check. Both archives verified, plus",len(actual),"supplied Statistics files.")
+    else:
+        print("All", len(actual), "loose statistics files match S8/S9.")
 
 
 def unpack_notebook(raw):
@@ -222,10 +227,13 @@ def main():
     ap.add_argument("--api-dir", type=Path, help="osf.json and identifiers.json from public API")
     ap.add_argument("--author-records", type=Path, help="original private collection root")
     ap.add_argument("--capture", action="store_true", help="first capture only, never overwrite")
+    ap.add_argument("--portable", action="store_true",
+                    help="verify the public archives and supplied copies without requiring all duplicate tables")
     a = ap.parse_args()
+    require(not (a.portable and (a.author_records or a.capture)), "collection verification needs full checkout")
     with Source() as src:
         lock(src)
-        compare_checkout(src)
+        compare_checkout(src,a.portable)
         if a.api_dir:
             reg = check_osf(src, (a.api_dir/"osf.json").read_bytes(), (a.api_dir/"identifiers.json").read_bytes())
             print("OSF fields, timestamp, public state, checksums and DOI verified.")
