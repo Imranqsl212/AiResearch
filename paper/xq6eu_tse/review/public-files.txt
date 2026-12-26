@@ -1,6 +1,7 @@
 ASSERTIONS.md
 ASSERTION_PLAN.md
 CHRONOLOGY.md
+CLAIMS.md
 DEVIATIONS.md
 DIAGNOSTICS_PLAN.md
 EXPOSURE.md
@@ -102,6 +103,7 @@ results/history.json
 results/layout_totals.csv
 results/layouts.csv
 results/leave_one_out.csv
+results/literal_numbers.csv
 results/order.csv
 results/pairs.csv
 results/parallel_work.csv
@@ -121,6 +123,8 @@ results/sample_d.csv
 results/sample_operations.csv
 results/sensitivity.csv
 results/site_pairs.csv
+results/statement_checks.csv
+results/statements.csv
 results/suite_cells.csv
 results/suites.csv
 results/summary.json
@@ -135,12 +139,15 @@ results/upstream_pairs.csv
 results/upstream_profiles.csv
 results/upstream_projects.csv
 results/values.tex
+review/claims.tsv
 review/comparison.tsv
 review/data_manifest.csv
 review/public-files.txt
+review/reviewed.json
 reviewer.py
 sample_audit.py
 source_replay.py
+statements.py
 streams.py
 style.tex
 test_applications.py
@@ -155,6 +162,7 @@ test_history.py
 test_inventory.py
 test_reviewer.py
 test_sample.py
+test_statements.py
 test_upstream.py
 triage.py
 upstream.py

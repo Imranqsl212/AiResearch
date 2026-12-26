@@ -1,0 +1,30 @@
+# From a sentence to an observation
+
+This is an AI-generated verification index for the accompanying English draft. No human approval is implied. The unit of inference is a project. A request, return value, paired comparison, check and study are different units even when some numbers coincide.
+
+## How to inspect a statement
+
+1. Find its line in [manuscript.tex](manuscript.tex) or [appendix.tex](appendix.tex). The [statement register](results/statements.csv) maps every source line to a claim, its status, direct evidence and a limit on its interpretation. The classifications in [the source map](review/claims.tsv) distinguish results, methods, examples, interpretations and disclosures.
+2. For a marked value, [claims.csv](results/claims.csv) identifies its document, section, line, column, JSON path or CSV row, stored value, display transformation, file digest, producer and underlying data. This edition contains 1,739 insertions and 1,537 distinct formatting keys. The generated 30-row project table accounts for 360 insertions. Display values can recur in multiple places or with different precision. The original research archives use their own rounding conventions.
+3. For literal numbers in the prose, headings, formulas and labels use [literal_numbers.csv](results/literal_numbers.csv). The 778 occurrences include numerals, written small numbers, ordinals, mathematical arguments and digits inside identifiers. The index masks TeX layout commands, citation keys, link addresses and generated insertions. It indexes numeric tokens, including the two arguments in a short TeX fraction. An occurrence need not be a measurement. For instance, the 3 in P03 identifies a project and a 1 in an indicator function specifies an operation.
+4. Consult [64 checks](results/statement_checks.csv) for the programmatically testable conditions. They check the protocol, raw client positions and worker reports, panel membership, threshold arithmetic, all allowed distances in the rate-pair result, each plotted project contrast, check subsets, conditional risks, named reader examples, history and release assertions. The calculations complement the [comparison to the original summaries](results/agreement.csv), [integer-mass analysis](UNCERTAINTY.md) and [actual file-level evidence](review/data_manifest.csv). The last uses only public inputs.
+5. For a figure, the numerical source is [intervals.csv](figures/intervals.csv), [projects.csv](figures/projects.csv) or [suites.csv](figures/suites.csv). [The plot-data check](plotdata.py) and [vector renderer](figures.py) work from the verified results. For a citation use the [literature comparison](RELATED_WORK.md), [reference metadata](evidence/publications.json), [link audit](LINK_AUDIT.md) and [BibTeX](references.bib). The checks for publication years, pages and identifiers are separate from the numeric text scan.
+
+## Examples with different denominators
+
+| Statement | Verification path | What it leaves unresolved |
+|---|---|---|
+| The implemented contrast is −0.75 percentage points | [Project fractions](results/projects.csv) → [contrasts](results/contrasts.csv) → [resampling check](results/exact_bootstrap.csv) | A changed Rnj loader can change responses. Check [bounds](results/bounds.csv). |
+| Some selected files pass the check but disagree elsewhere | [Call-by-call masks](results/roster.csv) → [risks](results/risks.csv) → [conditional denominators](results/denominators.csv) | Passing and later differing is a joint event. Conditioning on passing changes the denominator. |
+| Swapping rows changes execution even at equal risk | [P10 decisions](results/assertion_links.csv) → [paired source expectations](results/assertion_pairs.csv) → [site outcomes](results/assertion_sites.csv) | The URLs are reused across decisions. Matching a typed value does not authenticate a real caller request. |
+| One TOML value changes after reading | [P03 raw pair](results/casebook.json) → [per-input reader hashes](results/reader_cases.csv) → [same-project endpoints](results/endpoints.csv) | Reader equality depends on the consumer. Historical studies remain separate. |
+
+## Verification and limits
+
+```sh
+python3.11 -ISB paper/xq6eu_tse/claims.py
+python3.11 -ISB paper/xq6eu_tse/statements.py
+python3.11 -ISB paper/xq6eu_tse/verify.py --rebuild --ledger
+```
+
+The statement check binds the exact source lines and the editorial description to [reviewed fingerprints](review/reviewed.json). A changed passage fails until its claims, ranges and sources are rechecked. This control detects drift. A hash cannot establish truth, assess interpretation or replace human examination of the research. The reproducibility command creates derived results from empty destinations and checks the resulting bytes. Optional PDF and primary-source checks are documented in [REPRODUCE.md](REPRODUCE.md).

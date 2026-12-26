@@ -1,0 +1,364 @@
+"""Trace non-selector numbers and prose to claims and their independent checks.
+
+Editorial classification is frozen in review/claims.tsv. The source fingerprints
+are intentionally outside --write. A changed sentence must be reviewed again.
+"""
+from __future__ import annotations
+
+import argparse
+from collections import Counter
+import csv
+from fractions import Fraction as F
+from itertools import product
+from math import comb,sqrt
+from pathlib import Path
+import re
+import sys
+
+if __name__=="__main__":
+    sys.path.insert(0,str(Path(__file__).resolve().parent))
+
+from claims import INDEX
+from design import BITS, PROFILES, REPEAT, clients, schedule
+from records import (HERE, LOCK, PIDS, REGISTERED, SRC, Source, decode, file_hash,
+                     render, require, sha, tabulate, wire)
+from streams import MODELS,body
+
+HIDE = re.compile(r"\\(?:xval|cite|label|ref|eqref|pageref|url)\{[^{}]*\}|\\href\{[^{}]*\}|\\(?:addlinespace|includegraphics)\[[^]]*\]|\\(?:begin|end)\{tabular\*?\}.*|\\cmidrule[^\n]+|\\IEEEtriggeratref.*|\\setlength\{\\tabcolsep\}\{.*?\}|\\multicolumn\{\d+\}|\\\[[\d.]+pt\]")
+COUNT = re.compile(
+    r"\b(?:zero|one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve|thirteen|"
+    r"fourteen|fifteen|sixteen|seventeen|eighteen|nineteen|twenty|thirty|forty|fifty|"
+    r"sixty|hundred|half|halves|twice|first|second|third)\b|\d+(?:,\d{3})*(?:\.\d+)*",re.I)
+
+MANUAL = HERE/"review/claims.tsv"
+SEALS = HERE/"review/reviewed.json"
+DOC = ("manuscript","appendix")
+
+
+def read(name):
+    return decode((HERE/name).read_bytes())
+
+
+def table(name):
+    with (HERE/(name+".csv")).open(encoding="utf8",newline="") as f:
+        return list(csv.DictReader(f))
+
+
+def index(definitions,size,doc):
+    assignment = {}
+    for r in definitions:
+        if r[doc]=="-":
+            continue
+        for block in r[doc].split(","):
+            start,end = map(int,block.split("-"))
+            require(1<=start<=end<=size,"text span "+block)
+            for n in range(start,end+1):
+                require(n not in assignment,"overlapping review spans")
+                assignment[n] = r
+    require(set(assignment)==set(range(1,size+1)),"unreviewed text")
+    return assignment
+
+
+def tokens(line):
+    """Mask TeX controls, reference IDs, generated numbers and formatting."""
+    if line.lstrip().startswith("%"):
+        return []
+    def blank(m):
+        return " "*(m.end()-m.start())
+    txt = HIDE.sub(blank,line)
+    out = []
+    for x in COUNT.finditer(txt):
+        # TeX permits \tfrac18 for one eighth. In that position 18 is two arguments.
+        if len(x.group())==2 and x.group().isdigit() and txt[:x.start()].endswith(
+                (r"\frac",r"\tfrac",r"\dfrac")):
+            out.extend((x.start()+i,v) for i,v in enumerate(x.group(),1))
+        else:
+            out.append((x.start()+1,x.group()))
+    return out
+
+
+def scan(documents,definitions):
+    ids = [r["id"] for r in definitions]
+    require(len(ids)==len(set(ids)) and all(re.fullmatch("[a-z_]+",k) for k in ids),"unique claim IDs")
+    by_claim = {k:[] for k in ids}
+    literals,uses = [],Counter()
+    for d,lines in documents.items():
+        mapping = index(definitions,len(lines),d)
+        for n,line in enumerate(lines,1):
+            r = mapping[n]
+            cid = r["id"]
+            by_claim[cid].append([d,n,line])
+            uses[cid] += len(INDEX.findall(line))
+            for col,v in tokens(line):
+                literals.append(dict(id=cid,kind=r["kind"],document=d+".tex",line=n,column=col,
+                                     token=v,evidence=r["evidence"]))
+    require(all(by_claim.values()),"detached claim")
+    # Include both the language of the claim record and the exact passage.
+    return {r["id"]:sha(wire([r,by_claim[r["id"]]])) for r in definitions},literals,uses
+
+
+def inventory():
+    with MANUAL.open(encoding="utf8",newline="") as f:
+        defs = list(csv.DictReader(f,delimiter="\t"))
+    docs = {d:(HERE/(d+".tex")).read_text(encoding="utf8").splitlines() for d in DOC}
+    return defs,docs
+
+
+def inspect_text(data):
+    defs,docs = inventory()
+    fingerprints,literals,uses = scan(docs,defs)
+    previous = read(SEALS)
+    changed = sorted(k for k in set(previous)|set(fingerprints) if previous.get(k)!=fingerprints.get(k))
+    require(not changed,"review revised claims "+str(changed))
+    counts = Counter(x["id"] for x in literals)
+    form = data.obj(SRC+"osf_answers.json")["registration_responses"]
+    direct = []
+    for r in defs:
+        cid=r["id"]
+        sources = {}
+        for ref in r["evidence"].split():
+            if ref.startswith("S8/"):
+                name,_,sub = ref[3:].partition("#")
+                name = name if name.startswith("Statistics/") else SRC+name
+                sources[name]=data.digests[name]
+                if sub:
+                    for i in sub.removeprefix("344-").split(","):
+                        require(form["344-"+i],"registration locator")
+            else:
+                target = (HERE/ref).resolve()
+                require(target.is_relative_to(HERE.resolve()) and target.is_file(),"missing source "+ref)
+                sources[ref]=file_hash(target)
+        direct.append(dict(**r,literals=counts[cid],selectors=uses[cid],reviewed_sha256=fingerprints[cid],
+                           evidence_sha256=sha(wire(sources))))
+    all_text = table("results/claims")
+    ledger = [x for x in all_text if x["document"] in ("manuscript.tex","appendix.tex")]
+    require(sum(uses.values())==len(ledger),"selector reconciliation")
+    extras = [x for x in all_text if x["document"]=="results/project_rows.tex"]
+    require(len(extras)+len(ledger)==len(all_text) and len(extras)==12*len(PIDS),"roster cells")
+    rows = (HERE/"results/project_rows.tex").read_text().splitlines()
+    require(len(rows)==len(PIDS),"roster length")
+    for n,(line,pid) in enumerate(zip(rows,PIDS,strict=True),1):
+        require(line.startswith(pid+" & ") and all("/"+pid+"/" in key for key in INDEX.findall(line))
+                and tokens(line)==[(2,pid[1:])],"roster row "+pid)
+        literals.append(dict(id="roster",kind="registered design",document="results/project_rows.tex",line=n,
+                             column=2,token=pid[1:],evidence="results/roster.csv results/projects.csv"))
+    row, = [r for r in direct if r["id"]=="roster"]
+    row.update(literals=row["literals"]+len(rows),selectors=row["selectors"]+len(extras))
+    return direct,literals
+
+
+def parts(scope, expressions):
+    for label,success in expressions:
+        require(success,"verification failed "+scope+" / "+label)
+        yield dict(scope=scope,assertion=label,result="matched")
+
+
+def design_checks(data):
+    f = data.obj(SRC+"osf_answers.json")["registration_responses"]
+    def says(number,*txt):
+        return all(word in f["344-"+str(number)] for word in txt)
+    yield from parts("OSF",[
+        ("Hidden minus shown, five points, one in twenty",says(2,"hidden minus shown","5 percentage points","20 calls")),
+        ("One check and eight withheld calls",says(47,"one calibration input","a separate single check","eight held-out inputs")),
+        ("Balanced rates and observations",says(40,"0.1 and 0.9","16 + 8 + 16 + 32 = 72","16 + 4 + 8 + 16 = 44")),
+        ("Control counts and panel sizes",says(51,"30 project units","90 project","480 control","120 per target")),
+        ("Five percent minimum lower endpoint and individual control margins",says(77,"at least 0.05","at least 75%","each target setting")),
+        ("Bounded missing loss and unit failure loss",says(81,"zero to one","[-1,1]") and says(79,"unit loss")),
+        ("One accelerator-hour reserve and clock ceiling",says(55,"at least one accelerator hour","21:30 UTC on 22 December 2026")),
+        ("One-based order statistics",says(71,"CPython 3.11","random.Random(20261222)","randrange(30)","10,000","250 and 9750 (one-based)")),
+        ("Precision examples at n = 30",says(53,"3.7, 7.5 or 11.2","2.045") and
+            [round(2.045*s/sqrt(30),1) for s in (10,20,30)]==[3.7,7.5,11.2]),
+        ("Profile tags, temperature, context and cap",says(86,*MODELS.values(),"Ollama 0.35.0","temperature zero",
+            "seed 20261222","4096 context tokens","at most 24 generated tokens","no reasoning mode","A then B")),
+        ("No blinding and previous access",says(14,"know earlier results") and "No blinding" in f["344-32"][0]),
+        ("Ties go to option zero in observation strategies",says(83,"option 0 in physical ties")),
+        ("Commitments and submission chronology",len(LOCK)==5 and all(h in f["344-86"] for h in LOCK.values())
+         and REGISTERED.startswith("2026-12-22") and read("results/chronology.json")["files"]==9)])
+    panel = clients(data)
+    tasks = [t for t,prompt in schedule(panel,"main")]
+    counts = Counter((t.pid,t.arm) for t in tasks)
+    groups = Counter(t.pid for t in tasks)
+    tab = table("results/roster")
+    run = read("results/runtime.json")
+    ctrl = table("results/controls")
+    yield from parts("fixed panel",[
+        ("30 x 2 x 4 x 10 client trace positions",len(panel)==30 and all(
+             len(c.spec["inputs"])==10 and len(c.spec["options"])==2 and len(c.tests)==8 for c in panel.values())),
+        ("Coincident outputs P05 P10 P25",[p for p,c in panel.items() if c.ambiguous]==["P05","P10","P25"]),
+        ("Each pair has a distinguishing hidden input",all(any(c.mask) for c in panel.values())),
+        ("No fixed check that passes both has a shared calibration",all(not c.ambiguous for c in panel.values() if c.both)),
+        ("Three original failures",[(x["pid"],x["exception"]) for x in data.obj("Inputs/Executions/attempts.json")]==
+             [("P01","PermissionError"),("P15","ValueError"),("P23","NotADirectoryError")]),
+        ("CPython client and worker versions",all(data.obj("Inputs/Executions/"+p+"-0.json")["interpreter"].startswith("3.11.")
+             for p in PIDS) and all(r["worker"]=="3.13.16" for r in table("results/timings"))),
+        ("Q4_K_M and Tesla T4",all(run[k]["quant"]=="Q4_K_M" for k in PROFILES) and
+            all(all(x["name"]=="Tesla T4" for x in data.obj("Inputs/Runs/"+job+"/result/panel/machine.json")["devices"].values())
+                for job in ("c22m1","c22m2"))),
+        ("Runtime tag and request controls",all(run[k]["model"]==MODELS[k] and
+            all(body(run[k],"main","demo")["options"][name]==n for name,n in
+                (("num_ctx",4096),("num_predict",24),("seed",20261222),("temperature",0)))
+                 and not body(run[k],"main","demo").get("think",False) for k in PROFILES)),
+        ("Rnj header and loader",run["rnj"]["loader"]["advertised_window"]==32768 and run["rnj"]["loader"]["mask"]==[0]*32
+            and run["rnj"]["loader"]["option"]=="gemma3.attention.sliding_window=int:0"),
+        ("Distinct owners and transitive blocks",len({r["owner"] for r in tab})==30 and
+             {r["block"] for r in tab if " " in r["block"]}=={"P06 P07 P08 P21 P24","P09 P28"}),
+        ("Two earlier support packages",read("results/context.json")["prior"]["support_overlap"]==["beautifulsoup4","wcwidth"]),
+        ("Per-arm schedule",all(tuple(counts[p,arm] for arm in ("copy","named","hidden","stated","posterior"))
+             ==((8,8,4,8,16) if c.ambiguous else (8,8,8,16,32)) for p,c in panel.items())),
+        ("44 or 72, 480 controls per profile, 6228 requests",Counter(groups.values())=={44:3,72:27}
+             and len(tasks)*len(PROFILES)==6228 and sum(t.arm in ("copy","named") for t in tasks)==480),
+        ("Six control margins of 120 per profile, cutoff 90",len(ctrl)==18 and Counter(x["profile"] for x in ctrl)==dict.fromkeys(PROFILES,6)
+            and all(x["scheduled"]=="120" and (int(x["correct"])>=90)==(x["at_threshold"]=="True") for x in ctrl)),
+        ("Only Rnj copying B misses",[(x["profile"],x["arm"],x["target"],x["correct"]) for x in ctrl if x["at_threshold"]=="False"]
+             ==[("rnj","copy","B","81")]),
+        ("Six specified supplementary projects",REPEAT==("P01","P05","P07","P17","P23","P30") and says(86,*REPEAT))])
+
+def calculations():
+    report=read("results/summary.json")
+    figures=table("figures/projects")
+    effects=table("results/projects")
+    risks={r["profile"]:r for r in table("results/risks") if r["arm"]=="stated"}
+    ratios=[(r["metric"],r["numerator"],r["denominator"]) for r in table("results/denominators")
+            if r["profile"]=="panel" and r["arm"]=="stated"]
+    bounds={r["scope"]:r for r in table("results/bounds")}
+    missing=bounds["unadapted_loader"]
+    baseline = sum(F(int(r["changed"]),16) for r in effects)/30
+    masks = {r["project"]:r["mask"].count("1") for r in figures}
+    observed = sum(F(x["panel_delta_exact"]) for x in effects)/30
+    # Independently verify the two-rate equations for every possible distance.
+    for k,o,t,a,b in product(range(9),BITS,BITS,BITS,BITS):
+        d=F(k,8)
+        for y,r in ((a,F(1,10)),(b,F(9,10))):
+            prior=r if t==o else 1-r
+            integrated=prior*(t!=y)*d+(1-prior)*(1-t!=y)*d
+            signed=d*(F(1,2)-F(2,5)*(2*y-1)*(2*o-1)*(1 if r>F(1,2) else -1))
+            require(integrated==signed,"signed choice")
+        pair=d*((F(1,10) if a!=o else F(9,10))+(F(1,10) if b==o else F(9,10)))/2
+        direction=(a!=o and b==o)-(a==o and b!=o)
+        require(d/2-pair==direction*F(k,20),"rate pair reduction")
+    for r,point in zip(effects,figures,strict=True):
+        p=r["project"]
+        require(p==point["project"] and masks[p]==int(r["changed"]),"plot point")
+        gain=F((int(point["correct"] or 0)-int(point["reversed"] or 0))*masks[p],20*24)
+        require(gain==F(r["panel_delta_exact"])==F(point["panel_pp"])/100,"project formula "+p)
+        require(gain==sum(F(r[q+"_delta_exact"]) for q in PROFILES)/3,"profile weights "+p)
+    suite=table("results/suite_cells")
+    for r in suite:
+        n,k=int(r["different"]),int(r["k"])
+        joint=F(r["wrong"])*(n>0)*F(comb(9-n,k),comb(9,k))
+        require(joint==F(r["exact_joint"]),"test allocation")
+    layouts=table("results/layout_totals")
+    exact=table("results/exact_bootstrap")
+    q9, = [r for r in figures if r["project"]=="P09"]
+    yield from parts("arithmetic",[
+        ("Two-rate identities for k = 0 through 8",len(figures)==30),
+        ("Each panel mean uses all three profiles and 24 informative rate pairs",len(effects)==30 and observed==F(-3,400)),
+        ("Opposing profile contrasts cancel at P09",q9["correct"]==q9["reversed"]=="3" and
+         F(q9["olmo_pp"])==-F(q9["gemma_pp"])!=0 and F(q9["panel_pp"])==0),
+        ("No gain on shared outcomes",all(F(r["panel_delta_exact"])==0 for r in effects if r["shared"]=="1")),
+        ("Baseline tie and oracle risk",baseline==F(41,120) and all(abs(F(risks[k]["risk_pct"])/100-baseline)<F(1,10**11)
+         for k in ("A","B","keep","switch","observe","opposite")) and F(risks["known_request"]["risk_pct"])==0),
+        ("Sign, bounds and direction of H1",report["primary"]["decision"]=="negative" and
+          F(report["primary"]["exact_low"])<observed<F(report["primary"]["exact_high"])<0),
+        ("No complete project in the strict runtime comparison",missing["complete_projects"]=="0" and
+         missing["complete_blocks"]=="60" and F(missing["low_pp"])<0<F(missing["high_pp"])),
+        ("All equally likely project index tuples",int(exact[0]["samples"])==30**30 and int(exact[1]["samples"])==25**25),
+        ("Four layouts without posterior and eight with it",all(int(x["decisions"])==int(x["groups"])*
+            (8 if x["arm"]=="posterior" else 4) for x in layouts)),
+        ("Every project has a posterior switch",all(int(r["switches"])>0 for r in table("results/cases"))),
+        ("Any discrepancy across eight inputs versus one randomly selected call",ratios==[
+          ("any_given_pass","107/300","763/900"),("mismatch_given_pass","83/360","763/900"),
+          ("passed_given_mismatch","83/360","419/1200")]),
+        ("All sizes 1 through 8, 510 proper nonempty subsets",len(suite)==720 and
+         sum(comb(9,k) for k in range(1,9))==510 and set(int(r["k"]) for r in suite)==set(range(1,9))),
+        ("No masked error under a trusted calibration check",all(F(r["silent"])==0 for r in
+         table("results/triage_cells") if r["rule"]=="unresolved_calibration")),
+        ("Effect compared across all archived projections",sum(int(r["fields"]) for r in table("results/agreement"))
+         ==report["compared_fields"])])
+
+
+def secondary(data):
+    context=read("results/context.json")
+    example=read("results/casebook.json")["example"]
+    trace=table("results/reader_cases")
+    visible=table("results/exposure")
+    runs=read("evidence/reexecution.json")
+    up=table("results/upstream_projects")
+    ext=read("results/assertions.json")
+    url=table("results/assertion_links")
+    hist=read("results/history.json")
+    q=hist["prior_letter"]["Qwen3"]
+    anon=hist["check_7b"]
+    gh=hist["repository_sample"]
+    apps=read("results/applications.json")
+    transport=table("results/transport")
+    source=table("results/upstream_items")
+    cap=table("results/sample_b")
+    paired=[r for r in table("results/assertion_pairs") if r["measured"]=="1"]
+    yield from parts("specific witnesses",[
+        ("All 2400 repeated calls",sum(x["calls"] for x in runs["results"])==2400 and runs["ended"].startswith("2026-12-26")),
+        ("P03 source and witness",example["project"]=="P03" and (example["x"],example["y"])==(1686,1689)
+          and example["p0"]=="9/10" and (example["a"],example["b"])==("A","B") and example["wire"]==6
+          and F(str(example["left_loss_pct"]))/100==F(1,10)*F(6,8)==F(3,40)
+          and F(str(example["right_loss_pct"]))/100==F(9,10)*F(6,8)==F(27,40)),
+        ("P03 and P20 native differences",[(r["project"],int(r["input_index"]),r["ignore_key_order_diff"])
+           for r in trace if r["native_diff"]=="1"]==[("P03",7,"1"),("P20",7,"0")]),
+        ("Five reader projects",set(x["project"] for x in trace)=={"P03","P04","P05","P07","P20"}
+          and context["toml"]["overlap"]==1),
+        ("Within-prompt whole-value overlaps",[(x["project"],x["exact"],x["projected"]) for x in visible if x["projected"]]==
+           [("P06","shown","shown"),("P12","","code"),("P13","shown","shown"),("P19","code","code"),("P26","option","option")]),
+        ("Distinct one-file parse failure and three capped projects",[x["project"] for x in up if int(x["failed"])]==["P06"] and
+         [x["project"] for x in up if int(x["unique"])>32]==["P10","P17","P29"] and all(int(x["selected"])<=32 for x in up)),
+        ("Typed joint rejections on additional release arguments",Counter((r["project"],r["file0"]) for r in source
+           if r["result"]=="same_exception")=={("P09","raises InvalidCodepoint"):1,("P18","raises ValueError"):2,
+                                               ("P29","raises ParseError"):4}),
+        ("Three matched explicit expectations, all file 1",ext["explicit_matched"]==ext["explicit_agree"]==3 and
+           ext["by_mode"][1]["sites"]==0 and ext["by_mode"][2]["only1"]==3 and ext["matched_projects"]==5),
+        ("Two matched URLs each with the opposing expectation",len(paired)==2 and all(
+            x["project"]=="P10" and x["baseline_match"]=="only0" and x["specified_match"]=="only1" for x in paired)),
+        ("No risk change in P10",len(url)==24 and sum(int(x["switch"]) for x in url)==9
+         and all(x["first_loss"]==x["second_loss"]=="5/16" for x in url)),
+        ("P02 overlap with two source assertions",[(r["project"],r["match"]) for r in table("results/assertion_sites")
+          if r["origin"].startswith("hidden")]==[("P02","both"),("P02","both")])])
+    yield from parts("earlier evidence",[
+        ("Qwen3 on 60 packages",q["direct"]["sites"]==q["evidence"]["sites"]==60 and
+         (q["direct"]["pass"],q["evidence"]["pass"])==(50,0) and
+         [q["evidence"][k] for k in ("pairs","same","both","opposite")]==[120,107,6,7]),
+        ("Separate single, menu and full layout gains",len(anon)==2 and
+         [[r[k]["gained"] for k in ("single","menu_order","all_presentations")] for r in anon.values()]==[[81,4,0],[40,1,0]]),
+        ("a7 and c7 in the separate display series",[(r["profile"],r["changed"]) for r in hist["separate_display"]
+          if r["arm"]=="literal_posterior"]==[("a7",45),("c7",78)]),
+        ("14 tagged releases with one parse failure",hist["extension"]["projects"]==14 and hist["extension"]["parse_failures"]==1),
+        ("Three disjoint frames with separate rotation cap",set(r["frame"] for r in cap)==set("RET") and
+           all(int(r["n"])<=200 for r in cap if r["scope"]=="rotation")),
+        ("15 prior profiles per comparison",all(int(r["better"])+int(r["worse"])+int(r["equal"])==15
+          for r in table("results/sample_c"))),
+        ("One service limit, one duplicate, two HTTP 429s",gh["statuses"]["service_limit"]==gh["statuses"]["duplicate_commit"]==1
+           and gh["http_statuses"]["429"]==2),
+        ("Distinct transport digests, exact tag matches and six blobs",Counter(x["panel"] for x in transport)==
+           {"S5":14,"S9":12,"blob":6} and all(x["original_archive_sha256"]!=x["fixed_download_sha256"]
+           for x in transport if x["panel"]!="blob") and all(x["original_archive_sha256"]==x["tag_download_sha256"]
+           for x in transport if x["panel"]=="S5")),
+        ("HTTPX versions, both orders",set(x["version"] for x in data.obj(SRC+"httpx_wheels.json")
+           if x["package"]=="httpx")=={"0.27.2","0.28.0"} and apps["httpx"]["calls"]==
+           4*sum(x["measured"] for x in apps["httpx"]["conditions"].values())),
+        ("Kombu two paired switches, one decode exception and a nested type difference",
+          apps["kombu"]["nested_type"]=={"False":"str","True":"bytes"} and all(
+           apps["kombu"]["receipts"][k]==v for k,v in (("complete_pairs",2),("false_to_true",2),
+            ("UnicodeDecodeError",1),("probes_True",4),("probes_False",4))))])
+
+
+def main():
+    p=argparse.ArgumentParser(description=__doc__)
+    p.add_argument("--write",action="store_true")
+    a=p.parse_args()
+    with Source() as data:
+        claims,literals=inspect_text(data)
+        checked=[*design_checks(data),*calculations(),*secondary(data)]
+    for label,rows in [("statements",claims),("literal_numbers",literals),("statement_checks",checked)]:
+        render(HERE/"results"/(label+".csv"),tabulate(rows),a.write)
+    print(len(claims),"claim groups,",len(literals),"literal tokens,",len(checked),"evidence checks")
+
+
+if __name__=="__main__":
+    main()
