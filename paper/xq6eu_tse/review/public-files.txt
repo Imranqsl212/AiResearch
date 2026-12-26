@@ -6,6 +6,7 @@ DEVIATIONS.md
 DIAGNOSTICS_PLAN.md
 EXPOSURE.md
 FACTORIAL.md
+INPUT_MIX.md
 INPUT_MIX_PLAN.md
 LINK_AUDIT.md
 RELATED_WORK.md
@@ -55,6 +56,7 @@ figures/suites.csv
 figures/suites.pdf
 forward.py
 history.py
+input_mix.py
 inventory.py
 legacy.py
 manuscript.tex
@@ -107,6 +109,12 @@ results/layout_totals.csv
 results/layouts.csv
 results/leave_one_out.csv
 results/literal_numbers.csv
+results/mix.json
+results/mix_blocks.csv
+results/mix_bounds.csv
+results/mix_calls.csv
+results/mix_witnesses.csv
+results/mix_zero.csv
 results/order.csv
 results/pairs.csv
 results/parallel_work.csv
@@ -170,6 +178,7 @@ test_exposure.py
 test_factorial.py
 test_forward.py
 test_history.py
+test_input_mix.py
 test_inventory.py
 test_reviewer.py
 test_sample.py
