@@ -1,0 +1,46 @@
+# From the recorded chat request to the reported length
+
+**All 14,534 prompt lengths agree with the count for a single initial marker on Gemma and the source-derived framing of the other profiles.** The literal user text alone, tokenized with its own automatic marker settings, gives zero exact matches. The records identify a request with one user message. The model-specific wrapping matters.
+
+This check is retrospective. The [plan](RENDER_PLAN.md) preceded counting. The initial counts were saved at local commit `716b44c3` before the comparison. [Registry facts](evidence/model_metadata.json), [GGUF receipt](evidence/gguf.json), [source pins](evidence/ollama_source.json), [subsequent runner inspection](evidence/marker.json), [count predictions](evidence/token_counts.json) and [all residuals](results/token_lengths.csv) are separate. The measurements use no newly generated replies.
+
+## Scope of the evidence
+
+1. The [Ollama 0.35.0 release](https://github.com/ollama/ollama/releases/tag/v0.35.0) and its [asset metadata](https://api.github.com/repos/ollama/ollama/releases/tags/v0.35.0) list a 1,427,765,407-byte Linux amd64 archive whose SHA-256 matches the package settings. On the original machines the worker checked the archive, extracted executable, model layers and manifest identity. We checked the recorded executable fingerprints. This audit did not independently extract or run that binary.
+2. Four manifests, four configurations, four default parameter objects and two template layers were fetched anew. All 14 matched the assigned digests and sizes (7,135 bytes). The Gemma manifest includes two top-level fields beyond the parts. A manifest rebuilt from only its layer list would miss them. The [release code](https://github.com/ollama/ollama/blob/cc4069396f3ad2c370c53eed2e4a42ac13adab84/server/routes.go#L127-L149) merges the request options after model defaults. The logged temperature is zero even though the four saved defaults are positive. A configured draft length does not demonstrate that draft decoding took place.
+3. For each listed model blob we read the [GGUF v3](https://github.com/ggml-org/ggml/blob/master/docs/gguf.md) prefix in verified HTTP byte ranges, starting with 24 bytes. Each prefetch is bounded by the minimum bytes left for an array and the tensor directory. The retained prefix in scratch storage ends immediately after the metadata. The 85 requests read a total of 32,038,582 bytes through metadata and at most the start of the directory. We never requested a tensor payload. A prefix cannot establish the SHA-256 of the whole file. The first 65,536 bytes for Rnj match the original author-side header. The header advertises window 32,768 with all 32 mask flags false. See [the separate loader limitation](LOADER.md).
+4. The worker queried verbose `/api/show`. The [server removes](https://github.com/ollama/ollama/blob/cc4069396f3ad2c370c53eed2e4a42ac13adab84/server/routes.go#L1728-L1744) the embedded chat template from the returned model metadata. All four vocabulary score arrays were finite and exactly integral. The parser serializes those scores as JSON integers, retains all other `tokenizer.*` fields except that template and applies the worker's sorted compact UTF-8 serialization. All four SHA-256 values agree with [the recorded fingerprints](results/runtime.json).
+5. [The route choice](https://github.com/ollama/ollama/blob/cc4069396f3ad2c370c53eed2e4a42ac13adab84/server/routes.go#L2518-L2548), [template selection](https://github.com/ollama/ollama/blob/cc4069396f3ad2c370c53eed2e4a42ac13adab84/server/routes.go#L1784-L1791) and [renderer dispatch](https://github.com/ollama/ollama/blob/cc4069396f3ad2c370c53eed2e4a42ac13adab84/model/renderers/renderer.go#L84-L105) distinguish the reported template from the final text. OLMo and Gemma report the same 13-byte placeholder. [Instruct](https://github.com/ollama/ollama/blob/cc4069396f3ad2c370c53eed2e4a42ac13adab84/model/renderers/olmo3.go#L59-L91) and [Think](https://github.com/ollama/ollama/blob/cc4069396f3ad2c370c53eed2e4a42ac13adab84/model/renderers/olmo3_think.go#L52-L86) each supply a default system message. For Rnj the reported SHA matches the 1,409-byte Go template in the manifest, distinct from the 5,341-byte embedded template. We used the former. We do not assume it is uniquely identified by its output length.
+
+## Predicted counts and the one-token discrepancy
+
+The independent counter implements the two relevant [BPE paths](https://github.com/ggml-org/llama.cpp/blob/161755f29e415e2c33efe906e91843c068efd664/src/llama-vocab.cpp#L284-L292) and [Gemma splitting](https://github.com/ggml-org/llama.cpp/blob/161755f29e415e2c33efe906e91843c068efd664/src/llama-vocab.cpp#L528-L537) at [the pinned version](https://github.com/ollama/ollama/blob/cc4069396f3ad2c370c53eed2e4a42ac13adab84/LLAMA_CPP_VERSION). Its alphabet check accepts the study's ASCII text and four observed non-ASCII letters. The routine splits special tokens first and merges by rank within pieces. It rejects unhandled cases. It never evaluates a downloaded template.
+
+| Profile | Vocabulary | Merge entries | Rows over all lanes | Recorded less user-only count | Exact with rendered text and automatic markers | Exact after runner handling |
+|---|---:|---:|---:|---:|---:|---:|
+| OLMo Instruct | 100,278 | 100,000 | 4,710 | +36 | 4,710 | 4,710 |
+| Rnj | 128,256 | 280,147 | 4,710 | +30 | 4,710 | 4,710 |
+| Gemma | 262,144 | 514,906 | 4,710 | +8 | 0 | 4,710 |
+| OLMo Think | 100,278 | 100,000 | 404 | +56 | 404 | 404 |
+
+With both explicit and automatic start markers Gemma was uniformly one token too long. The pre-comparison code also checked the one-marker alternative. We then inspected the runner. Its [completion path](https://github.com/ollama/ollama/blob/cc4069396f3ad2c370c53eed2e4a42ac13adab84/llm/llama_server.go#L246-L286) strips the leading marker from the [Gemma renderer](https://github.com/ollama/ollama/blob/cc4069396f3ad2c370c53eed2e4a42ac13adab84/model/renderers/gemma4.go#L24-L35) when the tokenizer supplies it. Retokenizing this stripped string with automatic insertion matched the alternative on every row. The `gemma_explicit_only` column names the initial count alternative. Its count equals that of the runner's automatic-only path here. The original double-marker predictions remain available. [The runner adds cached and new tokens](https://github.com/ollama/ollama/blob/cc4069396f3ad2c370c53eed2e4a42ac13adab84/llm/llama_server.go#L1603-L1608) when the cache count is available.
+
+Each prediction entry has lane, ordinal position and two lengths. Its lane digest binds positions, UIDs, user-text digests and request digests in sequence. The counters match the journal even for the 394 invalid Think replies. This evidence is consistent with the recorded input construction. Lengths cannot establish exact tokens, absence of all server-side changes, a particular caching state, identical attention, or prior training exposure.
+
+## Same input, different client
+
+The six-project planned repeat has 1,212 identical request digests and 1,212 identical reported lengths. Nine replies selected a different file. Rnj had 0/404 such pairs, Gemma 4/404 and OLMo 5/404. Seven changes occurred where the separate check accepts both files. These paired comparisons reuse outcomes from the original execution table.
+
+| Role | Pairs | File switches | Changes across the eight outputs per pair | Switches with both files passing |
+|---|---:|---:|---:|---:|
+| H1 | 396 | 4 | 8/3,168 | 4 |
+| Stated plus posterior | 528 | 3 | 20/4,224 | 2 |
+| Direct controls | 288 | 2 | 11/2,304 | 1 |
+
+On OLMo P17, request 772 in the main lane and 124 in the repeat changed A to B. Both files pass. Five of eight outputs changed. Expected disagreement rose from 5/80 to 45/80. On Gemma P30 the hidden reply changed one output but kept expected loss at 5/80. Equal probability of the two requests explains the latter invariance.
+
+The six-project mean hidden minus stated contrast is +0.1736 percentage points initially and 0 in the repeat. Substituting the full repeat for just these projects in a diagnostic calculation gives −0.7847 pp for the panel. This does not revise the original −0.75 pp result. A single repeat cannot identify the cause of variation, estimate a population drift rate, or calibrate seed uncertainty. Inspect the [nine changes](results/repeat_changes.csv), [all denominators](results/repeat_effects.csv) and [sensitivity](results/repeat_sensitivity.json). The input indices are one-based. Mismatch numerators count eight outcomes for ten equally weighted request units. For direct controls the requested file is certain and the execution counts are diagnostic only.
+
+## Reproduction boundary
+
+The [offline commands](REPRODUCE.md) recompute counts of matches and disagreement from saved length predictions and raw replies. Full tokenization from public source and header bytes requires fresh optional downloads. The review archive includes the evidence projections and their hashes, without the vocabulary text, executable or weights. The optional script rejects an unsupported range response, a gap or a changed header and limits each model to 16 MiB. The capture used curl 8.4 or later.

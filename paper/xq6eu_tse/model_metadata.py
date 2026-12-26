@@ -122,6 +122,8 @@ def validate(data):
 ENGINE_COMMIT = "cc4069396f3ad2c370c53eed2e4a42ac13adab84"
 TOKENIZER_COMMIT = "161755f29e415e2c33efe906e91843c068efd664"
 SOURCE = HERE/"evidence/ollama_source.json"
+MARKER = HERE/"evidence/marker.json"
+MARKER_FILES = ("llm/llama_server.go","llm/llama_server_test.go")
 ENGINE_FILES = ("server/images.go", "server/routes.go", "server/prompt.go",
                 "model/renderers/renderer.go", "model/renderers/olmo3.go",
                 "model/renderers/olmo3_think.go", "model/renderers/gemma4.go", "LLAMA_CPP_VERSION")
@@ -146,7 +148,10 @@ def facts():
     secondary = release["tokenizer_source"]
     require(secondary["commit"]==TOKENIZER_COMMIT and secondary["tag"]=="b11081","tokenizer source")
     pin((secondary["tag"]+"\n").encode(),release["files"][-1]["sha256"],"LLAMA_CPP_VERSION")
+    later=decode(MARKER.read_bytes())
+    require(later["commit"]==ENGINE_COMMIT,"follow-up runner source")
     for repo,src,paths in (("ollama/ollama",release,ENGINE_FILES),
+                           ("ollama/ollama",later,MARKER_FILES),
                            ("ggml-org/llama.cpp",secondary,TOKENIZER_FILES)):
         require(tuple(x["path"] for x in src["files"])==paths,"wrong source roster")
         for item in src["files"]:
@@ -166,7 +171,8 @@ def read_sources(folder,online=False):
         folder.mkdir(parents=True,exist_ok=True)
     evidence = decode(SOURCE.read_bytes())
     blobs={Path(x["path"]).name:x["blob"]
-           for rows in (evidence["files"],evidence["tokenizer_source"]["files"]) for x in rows}
+           for rows in (evidence["files"],evidence["tokenizer_source"]["files"],
+                        decode(MARKER.read_bytes())["files"]) for x in rows}
     items = {}
     for key,url,digest,size in facts():
         file = folder/key
@@ -200,7 +206,7 @@ def main():
     p.add_argument("--receipt",type=Path,default=RECEIPT,help="offline receipt to check")
     p.add_argument("--sources",type=Path,help="fetch and verify fixed public source texts in a scratch directory")
     args=p.parse_args()
-    require(len(list(facts()))==11,"source count")
+    require(len(list(facts()))==13,"source count")
     if args.sources:
         read_sources(args.sources,online=True)
     data = measure(args.measure) if args.measure else decode(args.receipt.read_bytes())

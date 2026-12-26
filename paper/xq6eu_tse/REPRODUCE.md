@@ -96,6 +96,26 @@ python3 -B paper/xq6eu_tse/document_check.py --build
 
 The last command additionally needs Tectonic 0.16.9 with cached XeTeX, IEEEtran class and BibTeX style resources. Append `--bundle PATH` for a complete local TeX bundle. The audit workstation has an isolated local cache under `.research-state/xq6eu-tse/texlocal`. No TeX cache or third-party font collection is packaged. With network access and permission to download TeX resources, use `--build --network` for an initial fetch. Do not combine `--network` and `--bundle`. The build runs in untrusted mode with fixed UTC epoch, checks all pages, embedded fonts, citation targets, links, table rows, rendered selectors and the vector commands of each figure at its cited destination, and compares both layouts to the stored PDFs. Byte identity can depend on the toolchain. The `--write` flags of these programs intentionally replace the generated outputs and are unnecessary for verification.
 
+## Model fingerprints and repeat effects
+
+These commands are offline. The [model audit](MODEL_AUDIT.md) explains the exact marker alternatives, the template and tokenizer fingerprints and what cannot be verified from lengths alone.
+
+```sh
+python3.11 -ISB paper/xq6eu_tse/model_metadata.py
+python3.11 -ISB paper/xq6eu_tse/gguf_read.py
+python3.11 -ISB paper/xq6eu_tse/token_lengths.py
+python3.11 -ISB paper/xq6eu_tse/repeat_effects.py
+```
+
+To rebuild the predicted counts from scratch, the following optional calls read public registry and source metadata. Use curl 8.4 or later on macOS or Linux and a new scratch directory. The GGUF reader accepts only bounded HTTP 206 ranges. The paths under `$model` contain transient, unexecuted source and vocabulary data. The final command compares the rebuilt counts with the local predictions. These commands never start a server.
+
+```sh
+model=$(mktemp -d)
+python3.11 -ISB paper/xq6eu_tse/model_metadata.py --measure "$model/objects.json" --sources "$model/source_text"
+python3.11 -ISB paper/xq6eu_tse/gguf_read.py --download "$model/headers"
+python3.11 -ISB paper/xq6eu_tse/token_lengths.py --scratch "$model"
+```
+
 ## Optional checks that require external resources
 
 These checks are separate from offline analysis and require new scratch paths. Keep receipts from earlier dates. The client measurements require a Mac with the original read-only process sandbox, pinned wheels, CPython 3.11 and the resource checks in the archived code. They can pause on memory pressure or stop on a disk limit. Inspect the platform controls first. Use a complete checkout. These commands measure client execution or retrieve public sources, with no model requests.

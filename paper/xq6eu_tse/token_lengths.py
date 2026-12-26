@@ -108,10 +108,10 @@ class CounterBPE:
             # individual lines and cached strings are shared within a profile.
             pieces=list(word)
             while len(pieces)>1:
-                best,pos=len(self.rank)+1000000,-1
+                best,pos=None,-1
                 for i in range(len(pieces)-1):
                     v=self.rank.get(pieces[i]+" "+pieces[i+1])
-                    if v is not None and v<best:
+                    if v is not None and (best is None or v<best):
                         best,pos=v,i
                 if pos<0:
                     break
@@ -136,6 +136,15 @@ class CounterBPE:
         return total
 
 
+def completion_prefix(name,prefix,adds_bos):
+    """Ollama completionPrompt, restricted to these four renderer outputs."""
+    if name=="gemma":
+        require(adds_bos and prefix.startswith("<bos>"),"Gemma beginning-of-sequence marker")
+        return prefix.removeprefix("<bos>")
+    require(not adds_bos and not prefix.startswith("<bos>"),"unexpected beginning marker")
+    return prefix
+
+
 def identity(rows):
     return sha(wire([[d.index,d.task.uid(),d.prompt,d.request] for d in rows]))
 
@@ -152,6 +161,11 @@ def measure(folder,panel,bank):
         require(same==receipt,"changed prefix "+name)
         counter=CounterBPE(tok)
         before,after=framing(name,files)
+        # After comparing the original predictions, verify the release's
+        # actual one-marker path by re-counting the stripped renderer text.
+        trimmed=completion_prefix(name,before,counter.auto)
+        require("strings.TrimPrefix(prompt, leadingBOS)" in files["llama_server.go"],
+                "completion marker source")
         for mode,profiles in MODES.items():
             if name not in profiles:
                 continue
@@ -161,7 +175,10 @@ def measure(folder,panel,bank):
                 require(d.task==case and d.prompt==sha(text.encode()) and text.strip()==text,"message identity")
                 # Gemma's renderer includes an explicit <bos>. With automatic
                 # special tokens enabled there is one additional marker.
-                observed_counts.append([counter.count(text),counter.count(before+text+after)])
+                both=counter.count(before+text+after)
+                if name=="gemma":
+                    require(counter.count(trimmed+text+after)==both-1,"alternative count")
+                observed_counts.append([counter.count(text),both])
             captured["lanes"][mode+"/"+name]=dict(identity=identity(rows),counts=observed_counts,
                                                    framing=sha(wire([before,after])))
             print("Rebuilt",name,mode,len(rows),flush=True)
@@ -205,6 +222,8 @@ def compare(data,bank):
                    framed_matches=framed.count(0),framed_residuals=histogram(framed),
                    gemma_explicit_only_matches=explicit.count(0) if explicit else "",
                    gemma_explicit_only_residuals=histogram(explicit),
+                   runner_matches=(explicit if name=="gemma" else framed).count(0),
+                   runner_residuals=histogram(explicit if name=="gemma" else framed),
                    repeats=pair,wire_equal=wire_equal if pair else "",count_equal=count_equal if pair else "",
                    raw_equal=answer_equal if pair else "")
 
@@ -233,6 +252,7 @@ def main():
     render(OUTPUT,tabulate(rows),args.write)
     print(sum(r["n"] for r in rows),"journal lengths,",sum(r["framed_matches"] for r in rows),
           "framed matches with automatic markers,",sum(r["bare_matches"] for r in rows),"bare matches.")
+    print(sum(r["runner_matches"] for r in rows),"matches with completion-time marker handling.")
     print("A length match cannot establish the identity of the served tokens.")
 
 
