@@ -1,5 +1,6 @@
 ASSERTIONS.md
 ASSERTION_PLAN.md
+CHRONOLOGY.md
 DEVIATIONS.md
 DIAGNOSTICS_PLAN.md
 EXPOSURE.md
@@ -18,6 +19,7 @@ bibliography.py
 bundle.py
 casebook.py
 check_design.py
+chronology.py
 claims.py
 context_audit.py
 crosscheck.py
@@ -33,6 +35,7 @@ evidence/public_replay.json
 evidence/publications.json
 evidence/reexecution.json
 evidence/registration.json
+evidence/revisions.json
 evidence/sdist.json
 evidence/source_replay.jsonl
 evidence/tag_replay.jsonl
@@ -79,6 +82,7 @@ results/assertions.json
 results/bounds.csv
 results/casebook.json
 results/cases.csv
+results/chronology.json
 results/claims.csv
 results/context.json
 results/contrasts.csv
@@ -100,6 +104,7 @@ results/layouts.csv
 results/leave_one_out.csv
 results/order.csv
 results/pairs.csv
+results/parallel_work.csv
 results/project_rows.tex
 results/projects.csv
 results/reader_cases.csv
@@ -119,6 +124,7 @@ results/site_pairs.csv
 results/suite_cells.csv
 results/suites.csv
 results/summary.json
+results/timeline.csv
 results/timings.csv
 results/transport.csv
 results/triage.csv
@@ -141,6 +147,7 @@ test_applications.py
 test_assertions.py
 test_audit.py
 test_check_design.py
+test_chronology.py
 test_exposure.py
 test_factorial.py
 test_forward.py

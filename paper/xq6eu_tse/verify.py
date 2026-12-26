@@ -26,7 +26,7 @@ SUB = HERE.relative_to(ROOT)
 # these stages by data dependencies. Public receipts are always inputs.
 STAGES = (
     "inventory", "recount", "forward", "context_audit", "exposure",
-    "casebook", "factorial", "check_design", "upstream", "assertions", "history",
+    "casebook", "factorial", "check_design", "upstream", "assertions", "history", "chronology",
     "sample_audit", "source_replay", "applications", "plotdata", "bibliography",
     "claims",
 )
@@ -149,6 +149,7 @@ def run(args):
     python(ROOT,"provenance",*opt,verbose=True)
     if args.author_records:
         python(ROOT,"history","--author-continuation",str(args.author_records.resolve()/"continuation"),verbose=args.verbose)
+        python(ROOT,"chronology","--git",verbose=True)
     if args.rebuild:
         rebuild(args.verbose,args.viewer)
     else:
