@@ -136,6 +136,70 @@ class Packet(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "344-73"):
             saved.review_text(form)
 
+    def test_visible_answers_cannot_attest_a_local_template_or_registration_id(self):
+        with TemporaryDirectory() as tmp:
+            base = Path(tmp)
+            current = base / "kg"
+            current.mkdir()
+            (base / "field_map.json").write_bytes(self.base["field_map.json"])
+            target = current / "field_map.json"
+            target.write_bytes(self.new["field_map.json"])
+            _, original = saved.maps(base, current, self.release)
+            for key, value in (("id", "synthetic"), ("schema_id", "other"), ("extra", None)):
+                with self.subTest(field=key):
+                    changed = original | {key: value}
+                    self.assertEqual(saved.review_text(changed), saved.CURRENT)
+                    target.write_bytes(old.pretty(changed))
+                    with self.assertRaisesRegex(ValueError, "local field map"):
+                        saved.check_review(base, current)
+            target.write_bytes(self.new["field_map.json"].replace(
+                b'"id": null', b'"id": "synthetic", "id": null'))
+            with self.assertRaisesRegex(ValueError, "local field map"):
+                saved.check_review(base, current)
+
+    def test_repack_with_same_contents_and_displayed_size_fails_transport_check(self):
+        with TemporaryDirectory() as tmp:
+            folder = Path(tmp)
+            blobs = {name:self.new["UPLOAD_ONLY/" + name] for name in saved.LISTINGS}
+            for name, data in blobs.items():
+                (folder / name).write_bytes(data)
+            self.assertEqual(saved.transports(folder, self.release), blobs)
+            # A tiny ZIP comment leaves the logical files and displayed size unchanged.
+            name = next(iter(blobs))
+            target = folder / name
+            with ZipFile(target, "a") as z:
+                z.comment = b"x"
+            self.assertEqual(f"{target.stat().st_size/1000:.1f}", saved.LISTINGS[name][0])
+            with ZipFile(target) as changed, ZipFile(BytesIO(blobs[name])) as orig:
+                self.assertEqual(changed.namelist(), orig.namelist())
+                for member in orig.namelist():
+                    self.assertEqual(changed.read(member), orig.read(member))
+            with self.assertRaisesRegex(ValueError, "local archive"):
+                saved.transports(folder, self.release)
+            target.unlink()
+            with self.assertRaisesRegex(ValueError, "missing"):
+                saved.transports(folder, self.release)
+            # Keep the link target inside the disposable fixture.
+            real = folder / next(n for n in blobs if n != name)
+            target.symlink_to(real.name)
+            with self.assertRaisesRegex(ValueError, "bounded regular"):
+                saved.transports(folder, self.release)
+
+    def test_local_release_anchor_is_checked_separately(self):
+        self.assertEqual(saved.pinned_release(), self.release)
+        with TemporaryDirectory() as tmp:
+            changed = Path(tmp) / "release.json"
+            changed.write_bytes(old.pretty(self.release | {"status": "synthetic"}))
+            with self.assertRaisesRegex(ValueError, "release record changed"):
+                saved.pinned_release(changed)
+
+    def test_git_rebuild_needs_no_saved_draft_folder(self):
+        prior = sys.path[:]
+        members, form = saved.from_source()
+        self.assertEqual(sys.path, prior)
+        self.assertEqual(form, self.new["OSF_A_V2.txt"])
+        self.assertEqual({k:c.digest(v) for k,v in members.items()}, c.read(self.new["INDEX.json"]))
+
     def test_old_and_new_archives(self):
         self.assertEqual(old.release(self.base)['author_archive_sha256'],kg.ORIGINAL)
         self.assertEqual(self.release,c.read((HERE/'release.json').read_bytes()))
