@@ -83,17 +83,17 @@ def members():
     return result
 
 
-def form(sha, uploads):
+def form(sha, uploads, *, answers=None, slots=c.SLOTS, edition='v2'):
     spec = c.read((HERE/'design.json').read_bytes())
     c.require(tuple(r['repo_id'] for r in spec['roster']) == provenance.FRAME, 'roster')
     schema = c.read((R/'schema.json').read_bytes())
-    doc = c.read((HERE/'answers.json').read_bytes())
+    doc = c.read((HERE/'answers.json').read_bytes() if answers is None else answers)
     r = doc['registration_responses']
     fields = schema['fields']
-    c.require(set(r) == set(fields)-set(c.SLOTS) and doc['id'] is None, 'form keys')
+    c.require(set(r) == set(fields)-set(slots) and doc['id'] is None, 'form keys')
     r['344-86'] += '\n\nINDEX.json SHA-256 '+sha+'\n'+'\n'.join(
-        n+' '+c.digest(uploads[n]) for n in c.SLOTS.values())
-    lines = ['OSF A v2  |  2026-12-27  |  issue-contrast-v2  |  LOCAL TRANSCRIPTION ONLY',
+        n+' '+c.digest(uploads[n]) for n in slots.values())
+    lines = ['OSF A '+edition+'  |  2026-12-27  |  issue-contrast-v2  |  LOCAL TRANSCRIPTION ONLY',
              'No submission or measurement authorized. Choose the matching options by label.',
              'Use the six files from UPLOAD_ONLY individually. Never upload this outer kit.',
              '', schema['name']+' v4', schema['source_url'], '', 'Title', doc['title'],
@@ -101,7 +101,7 @@ def form(sha, uploads):
     for key, field in fields.items():
         kind = field['type']
         if kind == 'file-input':
-            answer = c.SLOTS[key]
+            answer = slots[key]
             r[key] = [answer]
         elif kind == 'long-text-input':
             answer = r[key]
@@ -148,19 +148,19 @@ def packet():
     return products
 
 
-def release(files):
+def release(files, *, kit=KIT, slots=c.SLOTS):
     return dict(status='UNFILED', schema_url=c.read((R/'schema.json').read_bytes())['source_url'],
-                author_archive_sha256=c.digest(archive({KIT+'/'+k:b for k,b in files.items()})),
+                author_archive_sha256=c.digest(archive({kit+'/'+k:b for k,b in files.items()})),
                 index_sha256=c.digest(files['INDEX.json']),logical_files=len(c.read(files['INDEX.json'])),
                 form_sha256=c.digest(files['OSF_A_V2.txt']),uploads={
                     key:dict(file=name,sha256=c.digest(files['UPLOAD_ONLY/'+name]))
-                    for key,name in c.SLOTS.items()})
+                    for key,name in slots.items()})
 
 
-def write(folder, files):
+def write(folder, files, *, kit=KIT):
     """Never overwrite a working copy or include user-edited material in a bundle."""
     outer=folder.with_suffix('.zip')
-    flat=archive({KIT+'/'+k:b for k,b in files.items()})
+    flat=archive({kit+'/'+k:b for k,b in files.items()})
     if folder.exists():
         found={f.relative_to(folder).as_posix() for f in folder.rglob('*') if not f.is_dir()}
         c.require(found==set(files) and not folder.is_symlink() and
