@@ -33,6 +33,12 @@ python3.11 -ISB paper/xq6eu_tse/reviewer.py --write
 
 The last command builds `paper/xq6eu_tse/output/review/Decisions.html` for offline inspection. The [guide](paper/xq6eu_tse/REPRODUCE.md) separates archive verification, optional client re-execution and packaging. The original samples below retain their own measurements. None of them enters H1.
 
+On macOS the optional [clean Git check](reproduction/verify_xq6eu_release.py) builds the reviewer ZIP from the files committed at `HEAD`. It checks the digest, extracts the ZIP and runs both analyses and the original archive checks. The build and tests run without network or read access to this checkout. Allow 2 GiB of temporary space outside the project. This check uses `sandbox-exec` and the optional `--viewer` flag needs Node.js.
+
+```sh
+python3.11 -ISB reproduction/verify_xq6eu_release.py --expected 1ede792a611c8ead7719d37a28813114f5af4a1270c9a1f804339c11b1355f4e --viewer
+```
+
 **Status · NEEDS ADDITIONAL EVIDENCE.** OpenAI Codex (GPT-6) generated the current draft, appendix, analysis and verification code, figures and [internal critique](paper/xq6eu_tse/INTERNAL_REVIEW.md). The manuscript also records its role in the earlier study. [Human review and authorship decisions](paper/xq6eu_tse/AUTHOR_REVIEW.md) are pending. The work has not been submitted or published by this audit.
 
 ## What a passing test can miss when language models choose Python defaults
