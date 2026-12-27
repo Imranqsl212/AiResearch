@@ -454,9 +454,37 @@ def review_capacity():
     yield from ledger("REVIEW_BUDGET",3,source,out)
 
 
+def response_rules():
+    d=data("response_maps")
+    src="results/response_maps.csv"
+    arms=("stated","posterior")
+    out=[]
+    for label,profile in (("OLMo","olmo"),("Rnj adjusted","rnj"),("Gemma","gemma"),("Panel","panel")):
+        for a in arms:
+            r=one(d,scope="main",arm=a,profile=profile,group="all")
+            out.append([label,a.title(),*fields(r,"pairs more opposite split masked masked_calls")])
+    yield from ledger("RESPONSE_MAPS",1,src,out)
+    out=[]
+    for a in arms:
+        for label,group in (("All four","four_correct"),("Other","other")):
+            r=one(d,scope="main",arm=a,profile="panel",group=group)
+            out.append([a.title(),label,*fields(r,"pairs more opposite split"),num(r["signed"],0),
+                        num(F(r["contribution"]),4,True)])
+    yield from ledger("RESPONSE_MAPS",2,src,out)
+    out=[]
+    for a in arms:
+        for label,scope in (("Panel","main"),("Six original","subset"),
+                            ("Six repeat","repeat"),("Code omitted","table")):
+            r=one(d,scope=scope,arm=a,profile="panel",group="all")
+            out.append([label,a.title(),r["split"]+"/"+r["pairs"],
+                        *fields(r,"copy_disagree named_disagree decisions"),
+                        *(pct(100*F(r[k])) for k in ("risk","copy_map","named_map"))])
+    yield from ledger("RESPONSE_MAPS",3,src,out)
+
+
 def validate(write):
     functions = (assertions,historical,sensitivity,behavior,models,protocol,release_cap,sequence,retrospective,
-                 review_capacity)
+                 review_capacity,response_rules)
     checked_rows = [row for func in functions for row in func()]
     count, tables, files = 0, set(), set()
     for r in checked_rows:

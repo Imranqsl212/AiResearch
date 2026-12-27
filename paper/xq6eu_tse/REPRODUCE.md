@@ -262,3 +262,12 @@ python3.11 -ISB paper/xq6eu_tse/bundle.py --replay --viewer
 ```
 
 The first command verifies the tracked [checksum list](SHA256SUMS). The next writes `output/review/XQ6EU-review.zip` and its sidecar within the study folder. The last two test a second build and the clean extraction. The inner `SHA256SUMS` at the packet root additionally covers the introduction, study checksum list and generated HTML. The packet has no Git metadata. After intentional source revisions, review the [allowlist](review/public-files.txt) and run `bundle.py --manifest` only after checking the proposed differences. Never refresh a checksum to suppress an unexplained mismatch. Inspect the hashes before distributing anything. Public registrations and repository URLs identify the research, and redistribution rights and human authorship still require confirmation.
+
+## Check the fixed response explanation
+
+The [matched-posterior note](RESPONSE_MAPS.md) separates choices that disagree despite equal probabilities from choices that contribute to signed risk. Use the commands below to check the [derived table](results/response_maps.csv) and the independent enumeration. To locate the P01 example, inspect the main Gemma schedule at positions 1843 and 1820. No analysis step contacts a model.
+
+~~~sh
+python3.11 -ISB paper/xq6eu_tse/response_maps.py
+python3.11 -ISB paper/xq6eu_tse/test_response_maps.py -q
+~~~

@@ -32,7 +32,7 @@ KEYS = dict(
     pairs="profile arm axis", repeat_order="profile mode", reversals="profile shared",
     factorial="scope profile arm", redraw="arm quantity", formats="mode profile arm",
     triage="profile arm rule", suites="arm k", reader_effects="profile project",
-    review_budget="profile capacity rule",
+    review_budget="profile capacity rule", response_maps="scope profile arm group",
     site_pairs="unshared nonempty", fixtures="series", layout_totals="profile arm shared",
     upstream_profiles="group profile", upstream_projects="project", cases="project",
     assertion_modes="mode", assertion_projects="project",
@@ -70,6 +70,8 @@ MAIN = ("recount", "S8/Inputs/Runs/*/result/panel/*.jsonl.gz + Inputs/Executions
 
 def derivation(key):
     """Root evidence and the path from input to output, beyond the final cell."""
+    if key=="response_maps":
+        return "response_maps", "RESPONSE_MAPS.md + "+MAIN[1]+" (post hoc fixed response rules)"
     if key.startswith("sort_"):
         return "display_order", "OBSERVER_PLAN.md + "+MAIN[1]+" (retrospective posterior order)"
     if key=="review_budget":

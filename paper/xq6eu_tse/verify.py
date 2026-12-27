@@ -27,7 +27,8 @@ SUB = HERE.relative_to(ROOT)
 STAGES = (
     "inventory", "recount", "mechanism", "design_scenarios", "token_lengths", "repeat_effects", "sequence", "loader", "forward", "transitions", "input_mix", "context_audit", "exposure",
     "casebook", "factorial", "check_design", "upstream", "assertions", "cap", "consumers",
-    "display_order", "observers", "conventions", "review_budget", "coordinate_audit", "history", "chronology",
+    "display_order", "observers", "conventions", "review_budget", "response_maps",
+    "coordinate_audit", "history", "chronology",
     "selection", "file_effects", "locations", "sample_audit", "source_replay", "applications", "body_contracts",
     "plotdata", "bibliography", "registry",
     "protocol_audit", "dispatch", "claims", "statements", "print_map", "doc_links", "supplement_tables",

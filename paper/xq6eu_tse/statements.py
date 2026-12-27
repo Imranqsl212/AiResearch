@@ -791,6 +791,36 @@ def referrals():
          and F(cells["olmo","P01"]["probability_mismatch"])==F(3,32))])
 
 
+def response_rules():
+    """Link two different ways of pairing the same choices to the untouched analysis."""
+    stats={(r["profile"],r["arm"]):r for r in table("results/risks")}
+    delta={(r["profile"],r["left"]):F(r["exact_delta"]) for r in table("results/contrasts")}
+    data={(r["profile"],r["arm"],r["group"]):r for r in table("results/response_maps")
+          if r["scope"]=="main"}
+    matched=[r for (p,a,g),r in data.items() if g=="all"]
+    def closes(r):
+        p,a=r["profile"],r["arm"]
+        risk=stats[p,a]
+        return (int(risk["correct"])==2*int(r["more"])+int(r["split"]) and
+                int(risk["decisive"])==2*int(r["pairs"])==int(r["decisions"]))
+    def reconstructed(p,a):
+        total=sum(F(data[p,a,g]["contribution"]) for g in ("four_correct","other"))
+        expected=delta[p,"hidden"]+(delta[p,"stated"] if a=="posterior" else 0)
+        return total==100*expected==F(data[p,a,"all"]["contribution"])
+    yield from parts("post hoc fixed response rules",[
+        ("Every informative decision and modal hit counted exactly once",
+         len(data)==24 and len(matched)==8 and all(closes(r) for r in matched)),
+        ("All control strata recover each equal-weight arm contrast",
+         all(reconstructed(p,a) for p,a,g in data if g=="all")),
+        ("Each split among jointly passing files changes at least one withheld call",
+         all(0<int(c["different"])<=8 for c in table("results/roster")) and
+         all(0<int(r["masked"])<=int(r["split"]) and
+             int(r["masked"])<=int(r["masked_calls"])<=8*int(r["masked"]) for r in matched)),
+        ("The posterior has twice the informative pairs per control stratum",
+         all(int(data[p,"posterior",g]["pairs"])==2*int(r["pairs"])
+             for (p,a,g),r in data.items() if a=="stated"))])
+
+
 def main():
     p=argparse.ArgumentParser(description=__doc__)
     p.add_argument("--write",action="store_true")
@@ -798,7 +828,7 @@ def main():
     with Source() as data:
         claims,literals=inspect_text(data)
         checked=[*design_checks(data),*calculations(),*secondary(data),*additional(),*extended(),
-                 *caller_checks(),*referrals()]
+                 *caller_checks(),*referrals(),*response_rules()]
     for label,rows in [("statements",claims),("literal_numbers",literals),("statement_checks",checked)]:
         render(HERE/"results"/(label+".csv"),tabulate(rows),a.write)
     print(len(claims),"claim groups,",len(literals),"literal tokens,",len(checked),"evidence checks")
