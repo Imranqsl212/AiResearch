@@ -34,3 +34,14 @@ The mean of the available cells changes its population under each restriction. I
 ```sh
 python3.11 -ISB paper/xq6eu_tse/protocol_audit.py
 ```
+
+## Missingness and completed failures in the verifier
+
+The [primary report](recount.py) checks all three main lanes against the fixed schedule before making any decision. A known planned position must have an explicit state. An unknown result, a server interruption or an unlaunched position contributes its full allowed loss interval at the original weight. An invalid terminal contributes one unit of primary loss and zero control hits when applicable. The signed unit-loss contribution from invalid terminals is reported separately, with a second analysis treating them as unknowns. Here all primary answers were valid. A missing secondary arm within the **main** schedule, or a missing control, blocks a complete-schedule decision even if both H1 loss components remain identified. The optional schedules have no such role.
+
+The [eight regression tests](test_primary.py) alter only in-memory copies. They include no launches at all, an absent terminal, an unscorable project, a missing control, a malformed terminal, the same failure in different block sizes and deliberate inconsistencies. They reproduce two prior reporting faults. Parsing an empty terminal time used to prevent a bounds report. A diagnostic restricted to pairs of valid answers could prevent the unit-loss estimate from being displayed. The primary report now precedes either operation. A discrepancy with a pinned archive, a missing ledger position without an explicit state or a broken launch chain remains an integrity error. No real receipt was removed or reinterpreted.
+
+```sh
+python3.11 -ISB paper/xq6eu_tse/recount.py --primary-only
+python3.11 -ISB paper/xq6eu_tse/test_primary.py
+```

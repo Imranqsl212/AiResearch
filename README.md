@@ -16,11 +16,14 @@ The [prespecified contrast](paper/xq6eu_tse/results/contrasts.csv) is hidden min
 
 **What changed for programs?** In 21 of 30 projects both alternatives passed a separate check but disagreed elsewhere. The [case index](paper/xq6eu_tse/results/cases.csv) traces answers to selected files. A [separate execution check](paper/xq6eu_tse/DISPATCH.md) reproduced all 43,092 selected-file calls from 4,788 main decisions outside the controls. In the TOML example the two files both pass, yet one loses a carriage return on readback. In a separate [three-project analysis](paper/xq6eu_tse/CONSUMERS.md) 84 of 116 changed producer outputs remained different for a fixed reader. These are repeated observations under specific consumer conventions.
 
+The [execution-order diagnostic](paper/xq6eu_tse/SEQUENCE.md) asks whether run position could explain all switches under probability-row reversal. It also shows how to check the timing of one pair. The [uncapped release check](paper/xq6eu_tse/CAP.md) reports all 195 eligible arguments separately from the first 134.
+
 ## Reproduce locally
 
 Use CPython 3.11 at the repository root. The commands work offline without inference, a GPU or package installation.
 
 ```sh
+python3.11 -ISB paper/xq6eu_tse/recount.py --primary-only
 python3.11 -ISB paper/xq6eu_tse/verify.py --rebuild --ledger
 python3.11 -ISB paper/xq6eu_tse/recount.py --trace olmo 1686
 python3.11 -ISB paper/xq6eu_tse/recount.py --trace olmo 1689

@@ -56,6 +56,14 @@ python3.11 -ISB paper/xq6eu_tse/reviewer.py --write
 node paper/xq6eu_tse/reader/test_decisions.cjs
 ```
 
+## Check just the main result
+
+```sh
+python3.11 -ISB paper/xq6eu_tse/recount.py --primary-only
+```
+
+This read-only JSON report verifies the source archive and request logs first. It lists the three coverage rows, six control margins per profile, the invalid contribution, conservative ranges, the primary estimate and the one-based percentile interval. The [missing-data checks](PROTOCOL_MATRIX.md) distinguish an unobserved result from a completed failure. The reported effect uses the modified Rnj runtime. The unchanged-loader sensitivity has bounds only.
+
 ## Inspect one response
 
 ```sh

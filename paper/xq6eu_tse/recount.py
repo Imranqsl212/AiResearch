@@ -3,6 +3,7 @@ from __future__ import annotations
 
 import argparse
 import csv
+from fractions import Fraction as F
 from pathlib import Path
 import sys
 
@@ -10,30 +11,95 @@ if __name__ == "__main__":
     sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 from crosscheck import compare_all
-from design import ARMS, BITS, PROFILES, clients, schedule
+from design import ARMS, BITS, PROFILES, clients, schedule, text_hash
 from diagnostics import (aggregate_pairs, disclosure, formats, layout_totals, layouts,
                          repeat_order, reversal_summary, row_pairs)
-from estimands import (cells, evaluate, mean, partition, posterior, weights)
+from estimands import (cells, evaluate, mean, partition, percent, posterior, summarize, weights)
 from provenance import lock
 from records import HERE, PIDS, S8, Source, instant, pretty, render, require, tabulate
 from reports import (comparisons, control_counts, count_outcomes, exact_distribution,
                      influences, profile_risks, project_rows, roster, sensitivity, uncertainty, vector)
-from streams import MODES, coverage, read_all
+from streams import MODES, coverage, parse, read_all
 from triage import policy_cells, summarize_policies
 
 RESULTS = HERE / "results"
 
 
+def main_coverage(panel, bank):
+    """Require one explicit state at every planned position, even at zero launches."""
+    require(tuple(panel) == PIDS, "missing or reordered project")
+    current = {k:v for k,v in bank.items() if k[0] == "main"}
+    require(set(current) == {("main",k) for k in PROFILES}, "main lane inventory")
+    tasks = schedule(panel, "main")
+    states = {"valid":(True,True), "invalid":(True,True), "interrupted":(True,True),
+              "unknown":(True,False), "unlaunched":(False,False)}
+    for ledger in current.values():
+        require(len(ledger) == len(tasks), "explicit state required at every planned position")
+        for index,(t,prompt) in enumerate(tasks,1):
+            item = ledger.get(t)
+            require(item and item.task == t and item.index == index and item.prompt == text_hash(prompt),
+                    "main task, position or prompt mismatch")
+            require(states.get(item.state) == (bool(item.launched),bool(item.ended)), "main record state")
+            if item.state in ("valid","invalid"):
+                choice = parse(item.raw,t,panel[t.pid].spec["options"])
+                require(item.choice == choice and (choice is not None) == (item.state=="valid"),
+                        "inconsistent completed decision")
+            else:
+                require(item.choice is None and item.raw is None, "missing outcome with a reply")
+    return list(coverage(current))
+
+
+def primary_report(panel, bank, *, unscorable=()):
+    """Calculate H1 without requiring a valid pair for any secondary diagnostic.
+
+    An execution failure excludes the affected scores from the known mass,
+    never from the planned denominator. Archive-integrity failures still abort
+    before this function. All released executions have valid reference matches.
+    """
+    counts = main_coverage(panel,bank)
+    unavailable = set(unscorable)
+    require(unavailable <= set(panel), "unknown unscorable project")
+    known = {p:c for p,c in panel.items() if p not in unavailable}
+    table = cells(known,bank,policies=())
+    limits = list(uncertainty(table))
+    done = not unavailable and all(r["completed"] == r["planned"] for r in counts)
+    # Control and posterior absences block a complete-schedule decision even
+    # if the primary loss contrast itself is point identified.
+    invalid = {arm:sum(x.invalid for (_,_,a),x in table.items() if a == arm) for arm in ARMS}
+    invalid_term = sum(F(x.invalid,x.n)*(1 if a=="hidden" else -1)
+                       for (_,_,a),x in table.items() if a in ("hidden","stated"))
+    contribution = F(invalid_term,len(PIDS)*len(PROFILES))
+    controls = list(control_counts(bank))
+    for row in controls:
+        if not row["complete"]:
+            row.update(at_threshold=None,pct=None)
+    result = dict(scope="implemented profiles including the adjusted Rnj loader",complete=done,
+                  coverage=counts,limits=limits,unscorable=sorted(unavailable),
+                  invalid_in_scorable_arms=invalid,observed_invalid_term_pp=percent(contribution),
+                  controls=controls,primary=None,decision="incomplete")
+    if done:
+        estimate = summarize(vector(table),primary=True)
+        require(limits[0]["low_pp"] == limits[0]["high_pp"] == estimate["delta_pp"],
+                "completed contrast and bounds")
+        result.update(primary=estimate,decision=estimate["decision"])
+    return result
+
+
 def tables(src, panel, bank, clocks):
+    main = main_coverage(panel, bank)
+    missing = any(r["completed"] != r["planned"] for r in main)
+    if missing or any(r["invalid"] for r in main):
+        print(pretty(primary_report(panel,bank)).decode())
+        if missing:
+            raise ValueError("incomplete primary schedule, no confirmatory decision")
+        raise ValueError("reported primary loss including invalid replies, valid-only diagnostics unavailable")
     groups, deps = partition(src, panel)
     counts = list(coverage(bank))
-    end = max(instant(s["last"]) for s in counts if s["mode"] == "main")
-    require(all(instant(s["first"]) > end for s in counts if s["mode"] != "main"), "premature supplement")
+    end = max(instant(s["last"]) for s in main)
+    require(all(instant(s["first"]) > end for s in counts if s["mode"] != "main" and s["first"]),
+            "premature supplement")
     table = cells(panel, bank)
     limits = list(uncertainty(table))
-    if any(r["mode"] == "main" and r["completed"] != r["planned"] for r in counts):
-        print(pretty(dict(coverage=counts, decision="incomplete", limits=limits)).decode())
-        raise ValueError("incomplete primary schedule, no confirmatory decision")
     outputs = dict(coverage=counts, timings=clocks, roster=list(roster(src, panel, groups, deps)),
                    projects=list(project_rows(table, panel)), risks=list(profile_risks(table)),
                    controls=list(control_counts(bank)), contrasts=list(comparisons(table, groups)),
@@ -121,11 +187,18 @@ def main():
     parser.add_argument("--trace", nargs=2, metavar=("PROFILE", "INDEX"))
     parser.add_argument("--mode", choices=MODES, default="main")
     parser.add_argument("--ledger", type=Path, help="export full decision map to a new CSV")
+    parser.add_argument("--primary-only", action="store_true",
+                        help="print coverage, bounds, controls and the gated primary result as JSON")
     a = parser.parse_args()
+    if a.primary_only and (a.write or a.trace or a.ledger or a.mode!="main"):
+        parser.error("--primary-only is read-only and cannot be combined with trace or export options")
     with Source(a.archive) as src:
         lock(src)
         panel = clients(src)
         bank, profiles, clocks = read_all(src, panel)
+        if a.primary_only:
+            print(pretty(primary_report(panel,bank)).decode(),end="")
+            return
         if a.trace:
             print(pretty(trace(src, panel, bank, a.trace[0], int(a.trace[1]), a.mode)).decode())
             return
