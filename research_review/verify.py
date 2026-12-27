@@ -174,7 +174,8 @@ def main():
         for name in ("test_public.py","test_packet.py"):
             run(base/name,"-q")
     delivery()
-    print("PASS offline verification. UNFILED. All author decisions remain open.")
+    run(HERE/"kg/test_kg.py","-q")
+    print("PASS offline verification. UNFILED. Technical checks do not attest author approval.")
 
 
 if __name__=="__main__":
