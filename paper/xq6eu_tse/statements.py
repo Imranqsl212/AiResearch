@@ -312,9 +312,9 @@ def secondary(data):
         ("Typed joint rejections on additional release arguments",Counter((r["project"],r["file0"]) for r in source
            if r["result"]=="same_exception")=={("P09","raises InvalidCodepoint"):1,("P18","raises ValueError"):2,
                                                ("P29","raises ParseError"):4}),
-        ("Three matched explicit expectations, all file 1",ext["explicit_matched"]==ext["explicit_agree"]==3 and
+        ("Three initially matched explicit expectations, all file 1",ext["explicit_matched"]==ext["explicit_agree"]==3 and
            ext["by_mode"][1]["sites"]==0 and ext["by_mode"][2]["only1"]==3 and ext["matched_projects"]==5),
-        ("Two matched URLs each with the opposing expectation",len(paired)==2 and all(
+        ("Two initially matched URLs each with the opposing expectation",len(paired)==2 and all(
             x["project"]=="P10" and x["baseline_match"]=="only0" and x["specified_match"]=="only1" for x in paired)),
         ("No risk change in P10",len(url)==24 and sum(int(x["switch"]) for x in url)==9
          and all(x["first_loss"]==x["second_loss"]=="5/16" for x in url)),
@@ -454,6 +454,45 @@ def extended():
     """Cross-links added in the release-metadata and study-design checks."""
     from inventory import EDITION_URL
     from records import ROOT
+    extra=read("results/cap.json")
+    public=table("results/upstream_items")
+    rest=table("results/cap_items")
+    full=public+rest
+    ids={(r["project"],r["input_sha256"]) for r in full}
+    counts=Counter(r["project"] for r in full)
+    differences=Counter(r["project"] for r in full if r["different"]=="1")
+    ranges={r["metric"]:r for r in table("results/cap_ranges")}
+    series={r["series"]:r for r in table("results/cap_profiles")
+            if r["group"]=="measured" and r["profile"]=="panel"}
+    changes=table("results/cap_links")
+    statements=table("results/cap_modes")
+    explicit,=[x for x in statements if x["series"]=="union" and x["mode"]=="explicit1"]
+    average=sum(F(differences[p],n) for p,n in counts.items())/len(counts)
+    extremes={k:sum(F(f(n,differences[p]),min(n,32)) for p,n in counts.items())/len(counts)
+              for k,f in (("low",lambda n,d:max(0,min(n,32)+d-n)),("high",lambda n,d:min(32,d)))}
+    yield from parts("Release cap",[
+        ("All additional arguments in both orders and six unsupported exceptions overall",
+         len(ids)==len(full)==extra["union"] and len(rest)*8==extra["extra_calls"] and
+         [(r["project"],r["file0"],r["file1"]) for r in rest if not int(r["supported"])]==
+         [("P29","raises ParseError","raises ParseError")] and
+         sum(r["supported"]=="0" for r in full)==6),
+        ("All P17 arguments return None in both series",
+         counts["P17"]==78 and all(r["file0"]==r["file1"]=="value NoneType"
+                                    for r in full if r["project"]=="P17")),
+        ("Capped and full equal-project percentages differ by less than 0.11 point",
+         abs(average-F(ranges["equal_project_pct"]["actual"]))<F(11,10000)
+         and round(float(100*average),10)==float(series["union"]["equal_project_pct"])
+         and F(series["union"]["pooled_pct"])<F(series["capped"]["pooled_pct"]) and
+         all(v==F(ranges["equal_project_pct"][k]) for k,v in extremes.items())),
+        ("All three URL pairs have opposing expectations at the same registered loss",
+         len(changes)==72 and len({x["input_sha256"] for x in changes})==3
+         and all(x["project"]=="P10" and x["omitted_first"]!=x["explicit_first"]
+                 and x["omitted_second"]!=x["explicit_second"] for x in changes)
+         and {x["profile"]+x["first_seq"] for x in changes if x["opposing_change"]=="1"}==
+             {x["profile"]+x["first_seq"] for x in table("results/assertion_links")
+              if x["switch"]=="1" and x["first_loss"]==x["second_loss"]=="5/16"}
+         and extra["opposing_changes"]==3*9 and extra["matched_sites"]==65
+         and extra["explicit_linked"]==extra["explicit_agree"]==int(explicit["only1"])==4)])
     replay=read("results/dispatch.json")
     groups=table("results/dispatch")
     primary={r["project"]:r for r in table("results/projects")}

@@ -30,6 +30,8 @@ KEYS = dict(
     site_pairs="unshared nonempty", fixtures="series", layout_totals="profile arm shared",
     upstream_profiles="group profile", upstream_projects="project", cases="project",
     assertion_modes="mode", assertion_projects="project",
+    cap_profiles="series group profile", cap_projects="project", cap_ranges="metric",
+    cap_modes="series mode",
     leave_one_out="project", reader_cases="project input_index",
     sample_b="frame scope", sample_c="frame subset", sample_operations="frame subset api",
     sample_d="frame subset analysis",
@@ -43,7 +45,7 @@ KEYS = dict(
     design_scenarios="n amplitude_pp mean_pp method", harness_bounds="scope",
 )
 JSON = {"summary","casebook","context","history","applications","runtime","upstream","assertions","exposure",
-        "loader","length_summary","repeat_sensitivity","file_checks","dispatch",
+        "loader","length_summary","repeat_sensitivity","file_checks","dispatch","cap",
         "registration","reexecution","collection","public_replay","application_replay","consumers","selection","mix"}
 EVIDENCE = {"registration","reexecution","collection","public_replay","application_replay"}
 ALIASES = {
@@ -56,6 +58,8 @@ MAIN = ("recount", "S8/Inputs/Runs/*/result/panel/*.jsonl.gz + Inputs/Executions
 
 def derivation(key):
     """Root evidence and the path from input to output, beyond the final cell."""
+    if key=="cap" or key.startswith("cap_"):
+        return "cap", "evidence/{cap.jsonl,assertions.jsonl,upstream.jsonl,sdist.json} + " + MAIN[1]
     if key=="dispatch":
         return "dispatch", "evidence/dispatch.jsonl + DECISION_REPLAY_PLAN.md + " + MAIN[1]
     if key=="harness_bounds":

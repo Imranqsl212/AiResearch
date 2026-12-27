@@ -16,7 +16,7 @@ The registered hidden-minus-stated contrast was \xval{summary/primary/delta_pp:2
 A deterministic rule using the specified probabilities attained \xval{risks/rate_rule/stated/risk_pct:2}\% mismatch.
 Displaying posterior probabilities yielded \xval{risks/panel/posterior/risk_pct:2}\% mismatch. Swapping the order of the probability rows changed the chosen file in \xval{pairs/panel/posterior/first/changed} of \xval{pairs/panel/posterior/first/n:g} pairs.
 We derive an identity connecting the direction of rate-dependent switches to their execution consequences.
-In a retrospective check on \xval{upstream/covered_projects} releases, mean project disagreement was lower on \xval{upstream/selected} arguments from release tests than on the original inputs.
+In a retrospective check on \xval{upstream/covered_projects} releases, mean project disagreement was lower on \xval{upstream/selected} arguments from release tests than on the original inputs. Using all \xval{cap/union} eligible arguments gave a similar mean.
 In three purposively selected projects, \xval{consumer_summary/withheld/changes_fixed0} of \xval{consumer_summary/withheld/changes_producer} changed outputs under row reversal remained different after a fixed downstream operation.
 The directional hypothesis lacks support.
 The findings concern controlled selection with known alternatives. Their magnitude depends on the programs, tests, and consumer of the output.
@@ -621,30 +621,31 @@ One overlapped the task. Of the \xval{context/toml/fresh} others, \xval{context/
 This conformance corpus illustrates the mechanism but cannot establish its prevalence.
 
 \emph{Arguments from the pinned releases.}
-The new static check covered all \xval{upstream/projects} source distributions.
-Of \xval{upstream/tests} candidate test files, one failed to parse.
-After filtering, deduplication within task and capping, \xval{upstream/covered_projects} projects supplied \xval{upstream/selected} new arguments.
-The other \xval{upstream/states/no_inputs} projects remain in the inventory and H1.
-Both file orders and all explicit references agreed.
-The files returned different values on \xval{upstream/results/distinct_returns} arguments, the same result on \xval{upstream/results/same_return}, and the same exception class on \xval{upstream/results/same_exception}.
-Only \xval{upstream/projects_different} contributing projects had a difference.
-Of the \xval{upstream/results/distinct_returns} differences, \xval{upstream_projects/P29/different} came from one SQL transformation task.
+We screened all \xval{upstream/projects} source distributions. One of \xval{upstream/tests} candidate test files failed to parse.
+After filtering, we kept at most 32 distinct inputs per project in digest order. This left \xval{upstream/selected} arguments in \xval{upstream/covered_projects} projects.
+The other \xval{upstream/states/no_inputs} projects remain in H1.
+Each file matched its own explicit call in both orders.
+We observed \xval{upstream/results/distinct_returns} differences, \xval{upstream/results/same_return} equal returns and \xval{upstream/results/same_exception} pairs of exceptions of the same class.
+Only \xval{upstream/projects_different} projects differed. One SQL task accounts for \xval{upstream_projects/P29/different} of the \xval{upstream/results/distinct_returns} differences.
 
-With equal weight for the \xval{upstream/covered_projects} contributing projects, the difference rate was \xval{upstream_profiles/measured/panel/equal_project_pct:2}\%, compared with \xval{upstream_profiles/measured/panel/original_pct:2}\% on their original inputs.
-Applying the same archived posterior choices in both row orders gave \xval{upstream_profiles/measured/panel/different_calls}/\xval{upstream_profiles/measured/panel/calls:g} different outcomes.
-The equally weighted percentage was \xval{upstream_profiles/measured/panel/equal_project_call_pct:2}\% versus \xval{upstream_profiles/measured/panel/original_call_pct:2}\% on the original inputs.
-Requiring both a matching static import and a supported return or exception leaves \xval{upstream_profiles/supported_imported/panel/projects} projects and \xval{upstream_profiles/supported_imported/panel/different}/\xval{upstream_profiles/supported_imported/panel/inputs} differing arguments.
+The files differed on \xval{upstream_profiles/measured/panel/equal_project_pct:2}\% of inputs with equal project weights, versus \xval{upstream_profiles/measured/panel/original_pct:2}\% on the same projects' original inputs.
+Reusing the posterior row pairs gave \xval{upstream_profiles/measured/panel/different_calls}/\xval{upstream_profiles/measured/panel/calls:g} different outcomes.
+The corresponding project means were \xval{upstream_profiles/measured/panel/equal_project_call_pct:2}\% and \xval{upstream_profiles/measured/panel/original_call_pct:2}\%.
+
+We later measured all \xval{cap/additional} arguments beyond the cap.
+Mean disagreement hardly changed (\xval{cap_profiles/union/measured/panel/equal_project_pct:2}\%).
+Pooling inputs instead gave \xval{cap_profiles/union/measured/panel/pooled_pct:2}\%, down from \xval{cap_profiles/capped/measured/panel/pooled_pct:2}\%.
+The P17 parser supplies \xval{cap_projects/P17/both_none} of the \xval{cap/union} inputs. Its fixed pattern yields \code{None} on all of them under both settings.
 
 \emph{Test expectations written outside this study.}
-The separate assertion screen linked \xval{assertions/matched} of \xval{assertions/sites} literal expectations to recorded calls in \xval{assertions/matched_projects} projects.
-Only \xval{assertions/explicit_matched} linked sites explicitly specified a setting.
-Each agreed uniquely with the corresponding file.
+We initially linked \xval{assertions/matched} of \xval{assertions/sites} literal expectations in \xval{assertions/matched_projects} projects to measured calls. The later check covered the remaining \xval{cap/expanded_sites}.
+Only \xval{cap/explicit_linked} sites specify a setting. Each agrees uniquely with its corresponding file.
 
-In \code{w3lib}, two measured URLs occur in tests both with and without an explicit \code{keep\_fragments=True}.
-On each URL, one file alone matches the omitted setting's expected value and the other alone matches the explicit setting's.
+In \code{w3lib}, \xval{cap/paired_arguments} URLs appear in tests both with and without an explicit \code{keep\_fragments=True}.
+One file alone matches the omitted setting's expectation and the other alone matches the explicit one.
 Of \xval{assertions/paired/orders} row-order pairs, \xval{assertions/paired/switched} switch which expectation the selected file meets.
-Yet either choice has the same expected loss, \xval{cases/P10/x_loss}, because the calibration URL has no fragment and tells us nothing about the request.
-This example shows how an unchanged expected risk can coexist with a change that matters to a specific test.
+Both choices have expected loss \xval{cases/P10/x_loss} because the calibration URL has no fragment and reveals nothing about the request.
+Unchanged risk can coexist with a change that matters to a specific test.
 
 \emph{Changing one end of an interface.}
 In Fig.~\ref{fig:receiver}, the model's second choice has lower expected loss across the simulated requests.

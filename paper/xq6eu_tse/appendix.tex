@@ -685,25 +685,20 @@ Both readers see the same character loss, which explains why cross-reader agreem
 
 \section{Fixed clients with arguments from release tests}
 \subsection{A post-study input check}
-A local plan fixed extraction and reporting rules before this additional measurement on 26 December. The original risk estimates were already known.
-The SHA-256 evidence binds both measurement programs, the plan and the source archive for each pinned release.
-All \xval{upstream/projects} source archives were treated as data.
-The analysis parsed Python test files without running them and screened literal calls by function name and simple import aliases.
-Only bounded arguments of compatible shape were passed to the original wrappers.
-For example, some wrappers use a fixed first argument and take the second positional argument from a test.
-Constant names and expressions requiring evaluation were excluded.
-A matching import strengthens the link to an API but cannot prove which implementation a dynamic call would execute.
+After seeing the original risks we fixed a local plan for a measurement on 26 December. The records bind the plan, both programs and release archives by SHA-256.
+We parsed test files from \xval{upstream/projects} source distributions as data, screening calls by name and simple import aliases.
+Only bounded literals of compatible shape reached the original wrappers.
+Names and expressions requiring evaluation were excluded.
+An import match cannot establish which function executes dynamically.
 
 The \xval{upstream/tests} test files include \xval{upstream/failed} parse failure at P06.
-After projection, exclusion of the original cases and deduplication within project there were \xval{upstream/unique} new candidate inputs.
-The cap retained the first 32 by digest for each project, affecting P10, P17 and P29.
-No replacement followed an execution outcome.
-Table~\ref{tab:external} shows all positions.
-A blank source frame and no eligible argument after screening have different meanings.
-\xval{upstream/missing_tests} releases had no test files in scope and \xval{upstream/singleton} contributed a single measured argument.
+Projection, exclusion of the original cases and within-project deduplication yielded \xval{upstream/unique} candidate inputs.
+We kept the first 32 by digest, capping P10, P17 and P29 without replacement.
+Table~\ref{tab:external} distinguishes missing tests from no eligible argument.
+\xval{upstream/missing_tests} releases had no tests in scope and \xval{upstream/singleton} supplied one argument.
 
 \begin{table}[t]
-\caption{Release-test screen. Files includes candidates that failed parsing. New counts distinct projected inputs before capping. Run gives executed pairs and Diff. the pairs with different outcomes. Strict counts only import-supported cases with returns or anticipated exceptions.}
+\caption{Initial release check. Files includes parse failures. New counts inputs before capping. Run and Diff. count measured and differing pairs. Strict requires matching imports and supported outcomes.}
 \label{tab:external}
 \centering\tabstyle
 \begin{tabular*}{\columnwidth}{@{\extracolsep{\fill}}lrrrrrr@{}}
@@ -774,38 +769,40 @@ Two were anticipated at P18. An \code{InvalidCodepoint} at P09 and four \code{Pa
 We keep these in the descriptive tally and exclude them in the supported-outcomes analysis.
 No registered decision is rescored using them.
 
-Table~\ref{tab:restrictions} restricts the denominator in steps.
-For a qualifying project $j$, let $d'_j$ be the observed fraction of new outcome differences.
-Let $u_j$ be the fraction of its original posterior row pairs that switched files, averaged over profiles.
-The original and new fractions of changed results in those paired applications are $u_jd_j$ and $u_jd'_j$.
-The table averages the products within each eligible set.
-This holds the measured decisions fixed. The application of a choice to another input is deterministic.
-The \xval{upstream_profiles/measured/panel/pairs} pairs with \xval{upstream_profiles/measured/panel/switches} switches yield \xval{upstream_profiles/measured/panel/different_calls} differences across \xval{upstream_profiles/measured/panel/calls:g} applications.
-A pooled application fraction overweights projects with many input literals and distinguishable calibrations.
-We do not infer how the models would answer if shown those literals.
+Table~\ref{tab:restrictions} varies eligibility.
+Let $u_j$ be project $j$'s posterior row switch fraction averaged over profiles, and $d'_j$ its release disagreement fraction.
+The table averages $u_jd_j$ and $u_jd'_j$ within each eligible set.
+Reusing the \xval{upstream_profiles/measured/panel/pairs} pairs with \xval{upstream_profiles/measured/panel/switches} switches yields \xval{upstream_profiles/measured/panel/different_calls} differences in \xval{upstream_profiles/measured/panel/calls:g} applications.
+No response to a changed prompt is inferred.
 
 \subsection{External expectations for recorded calls}
-The preceding argument check discarded test expectations.
-After seeing the results we specified a second screen. We sought literal expected values in Python assertions and in two-argument calls to \code{self.assertEqual}.
-We required an unambiguous static import of the same qualified function, compatible literal arguments and a matching call shape.
-We compared typed returns to literal expected values, distinguishing explicit settings from a missing keyword.
-We never executed a test module or inferred which tests a release actually runs.
+After the first measurement we specified a screen for literal expectations in Python assertions and two-argument \code{self.assertEqual} calls.
+We required unambiguous static imports of the same function, compatible literals and matching call shapes.
+We distinguished omitted settings from explicit ones and compared typed returns. No test module ran.
 
 Of \xval{upstream/projects} projects, \xval{assertions/status/unsupported_wrapper} had unsupported wrappers and \xval{assertions/status/no_parsed_test} others lacked parsed tests.
 In \xval{assertions/read_files} files at the remaining \xval{assertions/status/read} projects we found \xval{assertions/equalities:g} equality statements of the two forms, \xval{assertions/entry_point} matching entry points and \xval{assertions/sites} eligible sites.
-The \xval{assertions/unknown} sites without a recorded result cover \xval{assertions/missing_inputs} distinct inputs beyond the original cap.
-We matched \xval{assertions/matched} sites on \xval{assertions/matched_inputs} distinct project-input pairs, including two original hidden inputs in P02.
-Neither P02 case distinguishes the files.
+The initial join matched \xval{assertions/matched} sites on \xval{assertions/matched_inputs} distinct project-input pairs. These include two P02 hidden inputs on which the files agree.
+For omissions, file 0 alone matched \xval{assertion_modes/omitted/only0} sites and both files matched \xval{assertion_modes/omitted/both}.
+Of \xval{assertion_modes/explicit1/sites} explicit cases, \xval{assertion_modes/explicit1/specified} matched only file 1 and \xval{assertion_modes/explicit1/unknown} remained unknown.
+No site specified option 0.
 
-For omitted settings, file 0 alone matched \xval{assertion_modes/omitted/only0} sites and both files matched \xval{assertion_modes/omitted/both}.
-Of \xval{assertion_modes/explicit1/sites} explicit settings, \xval{assertion_modes/explicit1/specified} uniquely matched file 1 and \xval{assertion_modes/explicit1/unknown} remained unknown.
-No eligible site specified option 0.
-An omitted setting cannot validate a simulated request.
+A post hoc join found \xval{assertions/paired/pairs} P10 URLs with both forms.
+Reusing the \xval{assertions/paired/measured} initially measured pairs changed which expectation matched in \xval{assertions/paired/flipped}/\xval{assertions/paired/applications} applications.
+OLMo positions \xval{cases/P10/x_seq} and \xval{cases/P10/y_seq} select files \xval{cases/P10/x_choice} and \xval{cases/P10/y_choice} with equal loss \xval{cases/P10/x_loss}.
 
-A post hoc join found \xval{assertions/paired/pairs} URLs at P10 with both forms.
-Only \xval{assertions/paired/measured} had execution records.
-Reusing their outcomes with the original choices changed the matching expectation in \xval{assertions/paired/flipped}/\xval{assertions/paired/applications} paired applications, all in a single project.
-For example, OLMo positions \xval{cases/P10/x_seq} and \xval{cases/P10/y_seq} choose files \xval{cases/P10/x_choice} and \xval{cases/P10/y_choice}, with the same loss of \xval{cases/P10/x_loss}. The artifact gives both source locations for each URL.
+\subsection{Sensitivity to the cap}
+A separate plan on 27 December, after the two screens, retained every omitted argument.
+All \xval{cap/extra_calls} extra calls agreed across orders and with explicit settings. One P29 argument produced another unsupported \code{ParseError}.
+For P17 only the second argument is transferred. The client keeps its \code{ID-\{:d\}} pattern even if the test uses another one. Agreement includes failed matches.
+Across all \xval{cap/union} inputs the same choices now change \xval{cap_profiles/union/measured/panel/different_calls} of \xval{cap_profiles/union/measured/panel/calls:g} outcomes (project mean \xval{cap_profiles/union/measured/panel/equal_project_call_pct:2}\%).
+With $d$ differences among $n$ inputs, retaining $m=\min(32,n)$ allows $\max(0,m-n+d)$ to $\min(m,d)$ differences.
+Taking the lower or upper counts together across projects gives attainable mean disagreement from \xval{cap_ranges/equal_project_pct/low_pct:2}\% to \xval{cap_ranges/equal_project_pct/high_pct:2}\% at the original cap.
+
+The \xval{assertions/unknown} earlier unmatched sites on \xval{assertions/missing_inputs} inputs now have results.
+Across both series, \xval{cap_modes/union/omitted/only0} omissions match file 0 alone and \xval{cap_modes/union/omitted/both} match both.
+All \xval{cap/explicit_agree} explicit settings match file 1 alone.
+Including the third URL gives \xval{cap/opposing_changes}/\xval{cap/paired_applications} changes of matching expectation, reusing the same \xval{assertions/paired/switched} switches. An omission cannot establish caller intent.
 
 \begin{table}[t]
 \caption{Additional correct groups in the anonymous archive. Pc and Pd denote identifier prefixes. Both profiles have zero losses under each grouping.}
