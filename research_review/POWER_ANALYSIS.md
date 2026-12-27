@@ -1,4 +1,4 @@
-# 4. What can this panel resolve?
+# What can a panel of at most 30 repositories resolve?
 
 **SYNTHETIC DATA · Design sensitivity only.** No empirical effects, model outputs, issue records, test results or observed eligibility rates entered this exercise. The assumptions probe the design. Neither version of the proposed registration gains a population hypothesis test, confidence interval, enrollment target or early stopping rule from these calculations.
 
@@ -127,6 +127,16 @@ The fixed-size simulations condition on attaining the stated count. They do not 
 
 A common missing history service or unsupported test convention can correlate eligibility across repositories. [A separate analytic sensitivity calculation](power/dependent_yield.csv) holds the marginal eligibility rate $r$ fixed. For correlation $\rho>0$ draw a shared success probability from Beta$(r c,(1-r)c)$ where $c=1/\rho-1$, then conditionally draw $m$ independent indicators. The empty-panel probability is $\prod_{j=0}^{m-1}((1-r)c+j)/(c+j)$. At $m=30$ and $r=0.10$, the independent result is 4.24%. It becomes 24.71% at $\rho=0.10$. In both cases the expected count is three. The independence threshold for a zero risk below 5% is $r>1-0.05^{1/30}$, about 9.50%. No such rate is guaranteed by protocol changes. The example conditions on completed screening and abstracts from the mechanics of duplicate removal. A global access stop is separately reported as incomplete coverage and cannot be treated as an observed zero.
 
+## Independent calculation without simulation
+
+The [second implementation](power/enumerate_reference.py) reads the reported numbers only for comparison. It uses no draws, simulation functions or scoring imports. For each of the eleven reference effects it enumerates the law of $Z_i=4D_i$ on integers −4 to 4, averaging the two heterogeneity states only after combining layouts. The common latent pair is drawn once in its branch of the mixture. Invalids are independent in both branches. For 30 independent repositories propagate integer probability weights for $(T,Q)=(\sum Z_i,\sum Z_i^2)$ from $(0,0)$, adding $(z,z^2)$ for each atom. The nominal paired t interval has center $25T/30$ and half-width $(25/30)t_{.975,29}\sqrt{(30Q-T^2)/29}$ in points. Check total mass, marginal mean and constant panels. Weights are exact. The separately computed t quantile and square roots use floating point.
+
+| Assumed gain, pp | −20 | −15 | −10 | −5 | −2.5 | 0 | +2.5 | +5 | +10 | +15 | +20 |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| Rejection by enumeration, % | 86.93 | 58.61 | 29.16 | 10.50 | 6.13 | 4.72 | 6.12 | 10.48 | 28.93 | 58.00 | 86.22 |
+
+At zero, enumerated rejection is 4.7155%, coverage is 95.2845% and the mean width is 28.6658 points. Across all 33 comparisons of rejection, coverage and mean width the largest absolute difference from the simulation is 2.898 Monte Carlo standard errors computed from the enumerated law. The five-standard-error software diagnostic is a numerical tolerance. It has no role in the proposed primary analysis. This check concerns complete independent reference panels only. It cannot establish realistic recruitment, dependence, causal identification or population power.
+
 ## Monte Carlo precision and reproduction
 
 The 9,920,000 simulated panels use deterministic SplitMix64 streams with distinct cell seeds beginning at 48106712. Separate streams mask the same complete reference draws. Each cell is an independent simulation exercise. Binary rate Monte Carlo standard errors use $\sqrt{\hat p(1-\hat p)/10000}$, at most 0.5 percentage points and about 0.22 points near 5%. An empirical zero standard error at 0 or 1 reflects the boundary estimate. For continuous summaries use the sample SD across panels divided by 100. At 30 repositories the null mean interval width has Monte Carlo SE 0.058 pp. These errors address simulation variability only.
@@ -136,6 +146,7 @@ The results file uses rates on 0–1 scales and pp where named. `theoretical_se_
 ```sh
 python3.11 -ISB research_review/power/test_power.py -q
 python3.11 -ISB research_review/power/study.py --verify
+python3.11 -ISB research_review/power/enumerate_reference.py
 ```
 
-The checks compare fabricated panels up to the cap with the v1 scorer (or its packaged copy at `research_review/v2/contrast.py`), enumerate raw bootstrap and sign combinations for small examples, verify t cutoffs, compare analytic moments, parse all three figures and check scheduling independence. The second command recompiles in temporary storage and recomputes all five CSVs and three SVGs for byte comparison. `--workers 1` allows serial execution. Use `--write` only to regenerate the eight products. No network, model, case acquisition or external Python packages are needed.
+The checks compare fabricated panels up to the cap with the v1 scorer (or its packaged copy at `research_review/v2/contrast.py`), enumerate raw bootstrap and sign combinations for small examples, verify t cutoffs, compare analytic moments, parse all three figures and check scheduling independence. The second command recompiles in temporary storage and recomputes all five CSVs and three SVGs for byte comparison. `--workers 1` allows serial execution. For study.py use `--write` only to regenerate the eight products. The last command checks the eleven reference cells by enumeration. No network, model, case acquisition or external Python packages are needed.
