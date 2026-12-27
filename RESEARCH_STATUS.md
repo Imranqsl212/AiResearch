@@ -16,6 +16,10 @@ Audit opened 26 December 2026 at revision `48eb3ccb3b54fa21c7ca86402fc55c5bf54f8
 
 Times of collection in the table refer to 22 December 2026 UTC. Reproduction dates are separate. The stopping rule used the earliest of completion, the free resource limit with one accelerator hour reserved, or 21:30 UTC. This revision adds offline analysis and a separate client reproducibility check. It does not reopen the schedule, change the hypotheses or amend OSF.
 
+## Journal revision from the same observations
+
+The [current review](FINAL_TSE_REVIEW.md) describes the revision of the 11-page manuscript and 13-page supplement at `53defa9b`. The revised 12 and 15 pages have 1,970 verified printed positions. The [exploratory accounting](paper/xq6eu_tse/H1_MECHANISM_ANALYSIS.md) and [layout comparisons](paper/xq6eu_tse/PRESENTATION.md) add no observations or confirmatory tests. The reviewer archive is reproducible from `ddfa66c8` without network access. The original [project report](FINAL_RESEARCH_REPORT.md) preserves the prior checkpoint.
+
 ## Interpretation and verification
 
 **READY FOR AUTHOR REVIEW · implemented panel only.** The [journal draft](paper/xq6eu_tse/output/pdf/manuscript.pdf) and [technical appendix](paper/xq6eu_tse/output/pdf/appendix.pdf) report the implemented study. An original-loader comparison remains unidentified. The registered interval is negative for the implemented profiles. The posterior comparison, fixed rules and historical studies cannot replace it. Authorship, overlap with prior work and human validation are unresolved.
@@ -36,7 +40,7 @@ The [handoff](author_review/README.md) limits the paper to the completed configu
 | Separate work | Status |
 |---|---|
 | [GitHub and release evidence](author_review/github/EVIDENCE.md) | Verified from existing archives. A written check can constrain expected behavior. Whether it captures a maintainer's goal for the model decision is unknown. |
-| [Future maintenance study](author_review/github/FUTURE_STUDY.md) and [expert materials](author_review/experts/README.md) | Draft only. No new tasks acquired, candidates run, messages sent or ratings collected for this plan. Requires its own registration and permission. |
+| [Future maintenance study](author_review/github/registration/README.md) and [expert materials](author_review/experts/README.md) | 29 unfiled form fields, 30 public repository identities, masked role procedures and offline synthetic checks. No new tasks acquired, candidates run, messages sent or ratings collected for this plan. Requires its own registration and permission. |
 | [Rnj comparison](author_review/rnj/README.md) | 29 form fields prepared locally. No registration, host commitment, probe, scheduled job or study launch. Failure of the unmodified loader would end the proposed study before inference on study items. |
 
 ## Locations and history

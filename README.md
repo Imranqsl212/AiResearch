@@ -2,7 +2,7 @@
 
 **Does stating how reliably an example reflects a request help language models choose a Python default?** On this panel the answer was negative. Each reply selected one of two client files. The outcome was expected disagreement with an explicit call on eight withheld inputs, with equal weights for projects and model profiles.
 
-[Journal draft](paper/xq6eu_tse/output/pdf/manuscript.pdf) · [Technical appendix](paper/xq6eu_tse/output/pdf/appendix.pdf) · [Research status](RESEARCH_STATUS.md) · [Final research report in Russian](FINAL_RESEARCH_REPORT.md) · [Reproduction guide](paper/xq6eu_tse/REPRODUCE.md) · [Claims and sources](paper/xq6eu_tse/CLAIMS.md) · [Differences from the earlier draft](paper/xq6eu_tse/VERSIONS.md)
+[Journal draft](paper/xq6eu_tse/output/pdf/manuscript.pdf) · [Technical appendix](paper/xq6eu_tse/output/pdf/appendix.pdf) · [Research status](RESEARCH_STATUS.md) · [Current review in Russian](FINAL_TSE_REVIEW.md) · [Scientific audit](ELITE_RESEARCH_AUDIT.md) · [Reproduction guide](paper/xq6eu_tse/REPRODUCE.md) · [Claims and sources](paper/xq6eu_tse/CLAIMS.md) · [Differences from the earlier draft](paper/xq6eu_tse/VERSIONS.md)
 
 | Implemented condition | Decisions excluding direct controls | Expected mismatch |
 |---|---:|---:|
@@ -12,21 +12,25 @@
 
 The [prespecified contrast](paper/xq6eu_tse/results/contrasts.csv) is hidden minus stated, **−0.75 percentage points**. The 95% paired project bootstrap interval is −1.3125 to −0.1944 points. The entire interval favors hiding the rate for the implemented configurations. Disclosure helped on 7 projects, hurt on 14 and tied on 9. H1 lacks support. The posterior condition is secondary. The [registered plan](https://doi.org/10.17605/OSF.IO/XQ6EU) covers this single experiment. Its collection window closed on 22 December 2026. All five [file commitments](paper/xq6eu_tse/evidence/registration.json) match. The new draft uses the same model replies as the earlier author edition.
 
-**Important qualification.** Each profile returned 2,076 valid replies including 480 controls. Rnj required a loader adjustment and missed one control threshold. For the original loader, 60 of 90 project–profile blocks are observed. The [conservative bounds](paper/xq6eu_tse/PROTOCOL_MATRIX.md) allow either sign. The results describe a purposive simulation. They cannot measure real-world bug rates, user preferences, or internal model reasoning.
+**What accounts for the sign?** In a [retrospective analysis](paper/xq6eu_tse/H1_MECHANISM_ANALYSIS.md) the same 684 hidden choices supply 1,368 matched comparisons. Files changed 158 times. The 66 improvements changed 341 withheld calls, the 82 deteriorations changed 449 and the ten ties changed 50. The imbalance between 341 and 449 recovers the entire contrast. All primary answers were valid. A [rule using only displayed evidence](paper/xq6eu_tse/results/theoretical_headroom.csv) could attain 9.33% mismatch under the constructed request distribution. The available 24.83-point reduction is a decision-theoretic bound. It is not an observed model gain.
+
+**Important qualification.** Each profile returned 2,076 valid replies including 480 controls. Rnj required a loader adjustment and copied B on 81/120 trials against a 90/120 minimum. Its weight remains one third. Omitting OLMo changes the sign of the descriptive average. Even retaining every block, the [exploratory weighting check](paper/xq6eu_tse/results/sensitivity_results.csv) permits a small positive value (+0.0288 pp) if project weights and profile weights can each differ twofold at the same time. For the original loader, 60 of 90 project–profile blocks are observed. The [conservative bounds](paper/xq6eu_tse/PROTOCOL_MATRIX.md) allow either sign. The results describe a purposive simulation. They cannot measure real-world bug rates, user preferences, or internal model reasoning.
 
 **What changed for programs?** In 21 of 30 projects both alternatives passed a separate check but disagreed elsewhere. The [case index](paper/xq6eu_tse/results/cases.csv) traces answers to selected files. A [separate execution check](paper/xq6eu_tse/DISPATCH.md) reproduced all 43,092 selected-file calls from 4,788 main decisions outside the controls. In the TOML example the two files both pass, yet one loses a carriage return on readback. In a separate [three-project analysis](paper/xq6eu_tse/CONSUMERS.md) 84 of 116 changed producer outputs remained different for a fixed reader. These are repeated observations under specific consumer conventions.
 
 The [execution-order diagnostic](paper/xq6eu_tse/SEQUENCE.md) asks whether run position could explain all switches under probability-row reversal. It also shows how to check the timing of one pair. The [uncapped release check](paper/xq6eu_tse/CAP.md) reports all 195 eligible arguments separately from the first 134.
 
-**From a selection to a maintenance decision.** In [the w3lib example](author_review/github/EVIDENCE.md) a row reversal switches the selected file in 9 of 24 pairs. Both choices have the same expected loss, but they meet different test expectations for the same URL. The [independent trace check](author_review/github/check_evidence.py) also covers historical Kombu, Starlette and GitHub records. No developer judgment is inferred.
+**From a selection to a maintenance decision.** In [the w3lib example](author_review/github/EVIDENCE.md) a row reversal switches the selected file in 9 of 24 pairs. Both choices have the same expected loss, but they meet different test expectations for the same URL. The [independent trace check](author_review/github/check_evidence.py) also covers historical Kombu, Starlette and GitHub records. The [maintenance cases](paper/xq6eu_tse/MAINTENANCE_CASES.md) distinguish downstream reports, explicit contracts and hypothetical edits. No developer judgment is inferred.
 
-[Author review guide](author_review/README.md) · [Transparent Changes](paper/xq6eu_tse/TRANSPARENT_CHANGES.md) · [Unfiled Rnj registration](author_review/rnj/REGISTRATION.txt) · [Proposed GitHub study](author_review/github/FUTURE_STUDY.md) · [Independent assessment templates](author_review/experts/README.md)
+[Author review guide](author_review/README.md) · [Transparent Changes](paper/xq6eu_tse/TRANSPARENT_CHANGES.md) · [Unfiled Rnj registration](author_review/rnj/REGISTRATION.txt) · [GitHub registration kit](author_review/github/registration/README.md) · [Unfiled GitHub form](author_review/github/registration/REGISTRATION.txt) · [Independent assessment templates](author_review/experts/README.md)
 
-The original window remains closed. No follow-up is registered or running under these drafts. The Rnj check reports a blocked collection even on success.
+**Separate GitHub study for author review.** The draft requires an issue-specific maintainer statement before implementation, an intact change to one Python file, an independent test writer and verifier, and a sealed commitment before any model or test run. Report gains against keeping the base file and against uniform selection. A better offered revision can benefit even a constant-letter policy. No task search, human judgment or new model output is included. Both proposal checks report blocked collection even on success. The original XQ6EU window remains closed.
 
 ```sh
 python3.11 -ISB author_review/github/check_evidence.py
 python3.11 -ISB author_review/github/test_design.py
+python3.11 -ISB author_review/github/registration/verify.py
+python3.11 -ISB -m unittest discover -s author_review/github/registration -p "test_*.py" -q
 python3.11 -ISB author_review/rnj/verify.py
 python3.11 -ISB author_review/rnj/test_verify.py
 ```
@@ -38,6 +42,7 @@ Use CPython 3.11 at the repository root. The commands work offline without infer
 ```sh
 python3.11 -ISB paper/xq6eu_tse/recount.py --primary-only
 python3.11 -ISB paper/xq6eu_tse/verify.py --rebuild --ledger
+python3.11 -ISB paper/xq6eu_tse/check_mechanism.py
 python3.11 -ISB paper/xq6eu_tse/recount.py --trace olmo 1686
 python3.11 -ISB paper/xq6eu_tse/recount.py --trace olmo 1689
 python3.11 -ISB paper/xq6eu_tse/dispatch.py --trace olmo 1686
@@ -49,7 +54,7 @@ The last command builds `paper/xq6eu_tse/output/review/Decisions.html` for offli
 On macOS the optional [clean Git check](reproduction/verify_xq6eu_release.py) builds the reviewer ZIP from the files committed at `HEAD`. It checks the digest, extracts the ZIP and runs both analyses and the original archive checks. The build and tests run without network or read access to this checkout. Allow 2 GiB of temporary space outside the project. This check uses `sandbox-exec` and the optional `--viewer` flag needs Node.js.
 
 ```sh
-python3.11 -ISB reproduction/verify_xq6eu_release.py --expected ad43fb219b19efe83cffcb9b08358d7ec7ee86f499475adcaf4969fc58b44e3d --viewer
+python3.11 -ISB reproduction/verify_xq6eu_release.py --expected f4059da4d9a6381e87de4ede4cd322dccde611c6b9d2680a5f250d55d3535480 --viewer
 ```
 
 An additional [author-side check](reproduction/xq6eu_messages.py) reads the two original main uploads as data. It parses each displayed menu against the saved Python signatures, matches the journal request hashes, and computes losses and paired intervals before consulting either result table. It uses only the standard library. The raw notebooks stay private. Its [synthetic tests](reproduction/test_xq6eu_messages.py) run in a public checkout.
