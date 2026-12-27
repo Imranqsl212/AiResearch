@@ -64,7 +64,7 @@ The last command builds `paper/xq6eu_tse/output/review/Decisions.html` for offli
 On macOS the optional [clean Git check](reproduction/verify_xq6eu_release.py) builds the reviewer ZIP from the files committed at `HEAD`. It checks the digest, extracts the ZIP and runs both analyses and the original archive checks. The build and tests run without network or read access to this checkout. Allow 2 GiB of temporary space outside the project. This check uses `sandbox-exec` and the optional `--viewer` flag needs Node.js.
 
 ```sh
-python3.11 -ISB reproduction/verify_xq6eu_release.py --expected f4059da4d9a6381e87de4ede4cd322dccde611c6b9d2680a5f250d55d3535480 --viewer
+python3.11 -ISB reproduction/verify_xq6eu_release.py --expected 26aeec7bbacf015640162b9e4850dace24c69f6bb915baa0df88b536e329e6cf --viewer
 ```
 
 An additional [author-side check](reproduction/xq6eu_messages.py) reads the two original main uploads as data. It parses each displayed menu against the saved Python signatures, matches the journal request hashes, and computes losses and paired intervals before consulting either result table. It uses only the standard library. The raw notebooks stay private. Its [synthetic tests](reproduction/test_xq6eu_messages.py) run in a public checkout.
@@ -75,7 +75,7 @@ python3.11 -ISB reproduction/test_xq6eu_messages.py -q
 python3.11 -ISB reproduction/xq6eu_messages.py --author-records .research-state/intent-20261222
 ```
 
-**Status · READY FOR AUTHOR REVIEW.** OpenAI Codex (GPT-6) generated the current draft, appendix, analysis and verification code, figures and [internal critique](paper/xq6eu_tse/INTERNAL_REVIEW.md). The manuscript also records its role in the earlier study. [Human review and authorship decisions](paper/xq6eu_tse/AUTHOR_REVIEW.md) are pending. The work has not been submitted or published by this audit.
+**Status · READY FOR AUTHOR REVIEW.** The author reports conceiving the study and writing the original manuscript. OpenAI Codex (GPT-6) contributed draft text throughout the revision and appendix, wrote analysis and verification code and produced figures and the [internal critique](paper/xq6eu_tse/INTERNAL_REVIEW.md). The manuscript also records its role in the earlier study. [Human review and authorship decisions](paper/xq6eu_tse/AUTHOR_REVIEW.md) are pending. The work has not been submitted or published by this audit.
 
 ## What a passing test can miss when language models choose Python defaults
 

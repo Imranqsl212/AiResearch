@@ -182,7 +182,7 @@ python3.11 -ISB reproduction/test_xq6eu_messages.py -q
 ```sh
 python3.11 -ISB paper/xq6eu_tse/verify.py --deep --ledger --viewer --rebuild --author-records .research-state/intent-20261222 --verbose
 python3.11 -ISB reproduction/xq6eu_messages.py --author-records .research-state/intent-20261222
-python3.11 -ISB reproduction/verify_xq6eu_release.py --expected f4059da4d9a6381e87de4ede4cd322dccde611c6b9d2680a5f250d55d3535480 --viewer
+python3.11 -ISB reproduction/verify_xq6eu_release.py --expected 26aeec7bbacf015640162b9e4850dace24c69f6bb915baa0df88b536e329e6cf --viewer
 ```
 
 Сборка рисунков и проверка вёрстки в подготовленной среде с локальным комплектом TeX выполняются отдельно. Проверка позиций требует совпадающих версий и настроек. [Внешняя инструкция](paper/xq6eu_tse/REPRODUCE.md) описывает автономную распаковку, переносимую проверку и происхождение архивов.
@@ -237,7 +237,7 @@ git archive --format=zip --prefix=GitHub-OSF-UNFILED/ --output=output/review/Git
 
 ## 14. Что решить авторам
 
-**Подтвердить содержание статьи.** Проверить личный вклад, авторство, права на код и архивы, согласие соавторов, совпадения с предыдущими материалами, источники поддержки и конфликты интересов. [Черновик письма TSE](author_review/COVER_LETTER_TSE.md) требует заполнения авторами. Ничего не отправлено. OpenAI Codex (GPT-6) участвовал в разработке, анализе и проверках, подготовил текст, рисунки, проекты протоколов и внутреннюю критику. Роль раскрыта в методах, приложении и благодарностях. Человеческое подтверждение корректности, этики и авторства ещё требуется.
+**Подтвердить содержание статьи.** Проверить личный вклад, авторство, права на код и архивы, согласие соавторов, совпадения с предыдущими материалами, источники поддержки и конфликты интересов. [Черновик письма TSE](author_review/COVER_LETTER_TSE.md) требует заполнения авторами. Ничего не отправлено. По сообщению автора, ему принадлежат идея и исходная рукопись. OpenAI Codex (GPT-6) участвовал в разработке, анализе и проверках, предлагал черновые формулировки по всему тексту редакции и приложения, подготовил рисунки, проекты протоколов и внутреннюю критику. Роль раскрыта в методах, приложении и благодарностях. Человеческое подтверждение корректности, этики и авторства ещё требуется.
 
 **Выбрать один журнал.** По [руководству IEEE Computer Society](https://www.computer.org/publications/author-resources) порог доплаты за окончательную вёрстку обычной статьи составляет 12 страниц с учётом биографий. В этих 12 страницах биографий нет. Лимит первичной подачи надо проверить отдельно. [Рекомендации IEEE об ИИ](https://journals.ieeeauthorcenter.ieee.org/become-an-ieee-journal-author/publishing-ethics/guidelines-and-policies/submission-and-peer-review-policies/) учтены при раскрытии роли системы. Для TOSEM действуют [общая инструкция ACM](https://prod-www.acm.bloomreach.cloud/publications/authors/submissions) и [правила авторства](https://prod-www.acm.bloomreach.cloud/publications/policies/new-acm-policy-on-authorship). [Страница TOSEM](https://dl.acm.org/journal/tosem/author-guidelines) не вернула доступных требований. Точный режим анонимизации и ограничения первой подачи не установлены. Текущий PDF собран в формате IEEE. В случае выбора TOSEM потребуется одноколоночная версия ACM и новая проверка страниц. Текущий ZIP содержит идентифицирующие ссылки. Его нельзя считать анонимным.
 
@@ -255,9 +255,9 @@ git archive --format=zip --prefix=GitHub-OSF-UNFILED/ --output=output/review/Git
 
 | Материал | Байт | SHA-256 |
 |---|---:|---|
-| [Статья](paper/xq6eu_tse/output/pdf/manuscript.pdf) | 321 634 | `87e8726696e8183c787e2d01c2c81a99b1460df0774e513452c12f9ea8ec065b` |
-| [Приложение](paper/xq6eu_tse/output/pdf/appendix.pdf) | 247 245 | `00738551f3153d2ca53cc12923e9475ae4fb4ebb49108afb8414f6a78f2cfaac` |
-| [Архив рецензента](paper/xq6eu_tse/output/review/XQ6EU-review.zip) | 37 430 996 | `f4059da4d9a6381e87de4ede4cd322dccde611c6b9d2680a5f250d55d3535480` |
+| [Статья](paper/xq6eu_tse/output/pdf/manuscript.pdf) | 321 610 | `e4c4c2967a4b21cf84b8fb179efc84ccfd07516eb76f7637b2dd2b97df14a0d4` |
+| [Приложение](paper/xq6eu_tse/output/pdf/appendix.pdf) | 247 260 | `192f6d1021d6e5163a0546bb371aeb997cda921a023497d0fa9029db8fe425c5` |
+| [Архив рецензента](paper/xq6eu_tse/output/review/XQ6EU-review.zip) | 37 431 147 | `26aeec7bbacf015640162b9e4850dace24c69f6bb915baa0df88b536e329e6cf` |
 | [Просмотрщик](paper/xq6eu_tse/output/review/Decisions.html) | 13 085 825 | `4f45e40c9e47193fe55683194a62891dd56640ac90aa3a08963f60a9698be170` |
 | [GitHub OSF · незарегистрированный проект](output/review/GitHub-OSF-UNFILED.zip) | 107 319 | `08ee0a10dcac017b70ac9a08cdeb4bf907959eff0fdc1ab7ddcdacfc9c96f66e` |
 

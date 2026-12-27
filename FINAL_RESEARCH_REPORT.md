@@ -205,7 +205,7 @@
 | Статистик | Узкая зависимая выборка, неопределённость переноса и ненаблюдавшийся режим | Есть парный анализ, границы, блоки и проверка чувствительности. Для обобщения нужна другая выборка и отдельная регистрация. |
 | Разработчик библиотек | Различие сериализации принимают за дефект | Приведены наблюдаемые эффекты для читателей и исключений. Пользовательская значимость требует согласованного контракта и внешней проверки. |
 
-**Раскрытие вклада ИИ.** OpenAI Codex (GPT-6) подготовил текст этой редакции и приложения, анализ, программные проверки, графику и внутреннюю критику. В рукописи указан также вклад ИИ в прежнюю работу. Проверка авторами всех выводов, библиографии, прав, авторства и согласия на итоговый текст остаётся открытой. [Требования IEEE к авторству](https://journals.ieeeauthorcenter.ieee.org/become-an-ieee-journal-author/publishing-ethics/ethical-requirements/) и [раскрытию использования ИИ](https://journals.ieeeauthorcenter.ieee.org/become-an-ieee-journal-author/publishing-ethics/guidelines-and-policies/submission-and-peer-review-policies/) сверены при подготовке версии. Согласно [инструкциям Computer Society](https://www.computer.org/publications/author-resources) TSE исключён из перечня журналов с возможностью двойного анонимного рецензирования. У проекта статьи нет утверждённого списка авторов. Реестр и ссылки раскрывают идентичность, архив не анонимен. Перед отправкой применимы [проверки авторами](paper/xq6eu_tse/AUTHOR_REVIEW.md).
+**Раскрытие вклада ИИ.** По сообщению автора, ему принадлежат идея и исходная рукопись. OpenAI Codex (GPT-6) предложил черновые формулировки для всех разделов редакции и приложения, подготовил код анализа и проверок, графику и внутреннюю критику. В рукописи указан также вклад ИИ в прежнюю работу. Проверка авторами всех выводов, библиографии, прав, авторства и согласия на итоговый текст остаётся открытой. [Требования IEEE к авторству](https://journals.ieeeauthorcenter.ieee.org/become-an-ieee-journal-author/publishing-ethics/ethical-requirements/) и [раскрытию использования ИИ](https://journals.ieeeauthorcenter.ieee.org/become-an-ieee-journal-author/publishing-ethics/guidelines-and-policies/submission-and-peer-review-policies/) сверены при подготовке версии. Согласно [инструкциям Computer Society](https://www.computer.org/publications/author-resources) TSE исключён из перечня журналов с возможностью двойного анонимного рецензирования. У проекта статьи нет утверждённого списка авторов. Реестр и ссылки раскрывают идентичность, архив не анонимен. Перед отправкой применимы [проверки авторами](paper/xq6eu_tse/AUTHOR_REVIEW.md).
 
 ## 12. Точные команды воспроизведения
 
@@ -252,7 +252,7 @@ python3.11 -ISB paper/xq6eu_tse/bundle.py --replay --viewer
 На macOS можно заново собрать пакет из зафиксированных файлов `HEAD`, запретив сборке и тестам сеть и доступ к рабочей копии. Понадобятся `sandbox-exec` и 2 ГиБ свободного места во временном каталоге вне проекта.
 
 ```sh
-python3.11 -ISB reproduction/verify_xq6eu_release.py --expected f4059da4d9a6381e87de4ede4cd322dccde611c6b9d2680a5f250d55d3535480 --viewer
+python3.11 -ISB reproduction/verify_xq6eu_release.py --expected 26aeec7bbacf015640162b9e4850dace24c69f6bb915baa0df88b536e329e6cf --viewer
 ```
 
 В распакованном ZIP выполняются следующие команды из каталога `XQ6EU-review`.

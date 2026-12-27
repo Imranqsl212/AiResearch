@@ -14,7 +14,7 @@ One profile, Rnj, required a loader adjustment and missed a copying criterion. W
 
 The [OSF registration](https://osf.io/xq6eu/overview) and the [earlier public research draft](https://github.com/Imranqsl212/AiResearch/blob/e70481f00d9a53ee1332f8fc4e466245ce69edd3/paper/caller_study/revision/intent/article.md) describe the same experiment. We disclose the overlap, implementation chronology, prior access to results and post hoc analyses. The revision adds independently implemented checks, sensitivity to inputs, paired switch accounting, downstream comparisons and an offline trace from each recorded choice to the selected client. These analyses reuse the original model responses.
 
-OpenAI Codex (GPT-6) assisted with the original design and implementation and generated the revised manuscript, analysis and verification code, figures and internal critique. The manuscript describes its role. No independent human ratings are presented as evidence.
+The author conceived the study and wrote the original manuscript. OpenAI Codex (GPT-6) contributed to study design and implementation, supplied draft text throughout the revision and appendix, wrote analysis and verification code and produced tables, figures and an internal critique. No independent human ratings are presented as evidence.
 
 Sincerely,
 
