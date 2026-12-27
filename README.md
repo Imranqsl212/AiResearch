@@ -18,6 +18,8 @@ The [prespecified contrast](paper/xq6eu_tse/results/contrasts.csv) is hidden min
 
 **What changed for programs?** In 21 of 30 projects both alternatives passed a separate check but disagreed elsewhere. The [case index](paper/xq6eu_tse/results/cases.csv) traces answers to selected files. A [separate execution check](paper/xq6eu_tse/DISPATCH.md) reproduced all 43,092 selected-file calls from 4,788 main decisions outside the controls. In the TOML example the two files both pass, yet one loses a carriage return on readback. In a separate [three-project analysis](paper/xq6eu_tse/CONSUMERS.md) 84 of 116 changed producer outputs remained different for a fixed reader. These are repeated observations under specific consumer conventions.
 
+**Which evidence should the caller trust?** On sqlglot, adding the posterior to the stated rate lowered expected mismatch on withheld calls by 7.50 points. Agreement with 12 strings in the release fell by 1.91 points. This [post hoc comparison](paper/xq6eu_tse/CAP.md) uses two different input sets. The [paired traces](reproduction/XQ6EU_RELEASE_CALLS.md) preserve explicit keywords and distinguish reference strings from actual database behavior.
+
 **Can a fixed letter error explain the result?** [An exploratory check](paper/xq6eu_tse/RESPONSE_MAPS.md) paired different calibration evidence giving exactly the same request probabilities at a fixed layout. Choices differed in 270 of 648 stated pairs and 507 of 1,296 posterior pairs. With the rate stated, both files passed a separate check in 220 split pairs but disagreed on 1,138 withheld calls counting reuse. The splits cancel in the signed mean. A fixed response to the more probable file cannot explain them. Variable copying errors and run state remain possible.
 
 **How much can the display change the comparison?** The two [probability orders](paper/xq6eu_tse/DISPLAY_ORDER.md) yielded 28.30% mismatch with the larger number first and 33.49% with the smaller first, averaging over rows with equal probabilities. These are post hoc summaries of stored replies. In [P09](paper/xq6eu_tse/CONVENTIONS.md), giving both orders equal weight within each layout yielded 29.17% versus 31.25% with the rate alone. Listing B's probability first yielded 32.29%, even though the larger probability still came first half the time. The [timing check](paper/xq6eu_tse/SEQUENCE.md) cannot rule out all order and drift effects. The [reader analysis](paper/xq6eu_tse/OBSERVERS.md) states exactly when an output comparison survives decoding.
@@ -93,7 +95,7 @@ On macOS the optional [clean Git check](reproduction/verify_xq6eu_release.py) bu
 
 ```sh
 python3.11 -ISB reproduction/test_xq6eu_release.py -q
-python3.11 -ISB reproduction/verify_xq6eu_release.py --expected 77eeb2ab439e557b2d132606c6d7cac17b83e463377fd38487748fea9c84f210 --viewer
+python3.11 -ISB reproduction/verify_xq6eu_release.py --expected 819a2a1f738c44ee36d772f3f3dac07a837a32613f61451a8fa666f914ad4d5d --viewer
 ```
 
 An additional [author-side check](reproduction/xq6eu_messages.py) reads the two original main uploads as data. It parses each displayed menu against the saved Python signatures, matches the journal request hashes, and computes losses and paired intervals before consulting either result table. It uses only the standard library. The raw notebooks stay private. Its [synthetic tests](reproduction/test_xq6eu_messages.py) run in a public checkout.
