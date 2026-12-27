@@ -17,6 +17,7 @@ sys.path.insert(0,str(HERE))
 import build_kg as kg
 import clearance as g
 import prior_inventory
+import check_saved_review as saved
 
 c = kg.c
 old = kg.old
@@ -99,6 +100,33 @@ class Packet(unittest.TestCase):
         cls.new=kg.packet()
         cls.base=old.packet()
         cls.release=kg.release(cls.new)
+
+    def test_saved_review_and_archive_inventory(self):
+        with TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            current = root / "current"
+            (root / "field_map.json").write_bytes(self.base["field_map.json"])
+            for name, data in self.new.items():
+                dest = current / name
+                dest.parent.mkdir(parents=True, exist_ok=True)
+                dest.write_bytes(data)
+            members, text = saved.check_review(root, current)
+            saved.check_minimization(members, text)
+            with self.assertRaisesRegex(ValueError, "private reference"):
+                saved.check_minimization(members, text + b" /Users/example")
+            extra = current / "UPLOAD_ONLY/V201_Design.zip"
+            extra.write_bytes(self.base["UPLOAD_ONLY/V201_Design.zip"])
+            with self.assertRaisesRegex(ValueError, "extra or missing"):
+                saved.check_review(root, current)
+
+    def test_saved_review_rejects_extra_selection_and_detects_old_text(self):
+        form = c.read(self.new["field_map.json"])
+        prev = c.read(self.base["field_map.json"])
+        form["registration_responses"]["344-86"] = prev["registration_responses"]["344-86"]
+        self.assertNotEqual(saved.review_text(form), saved.CURRENT)
+        form["registration_responses"]["344-73"].append(kg.SLOTS["344-42"])
+        with self.assertRaisesRegex(ValueError, "344-73"):
+            saved.review_text(form)
 
     def test_old_and_new_archives(self):
         self.assertEqual(old.release(self.base)['author_archive_sha256'],kg.ORIGINAL)
