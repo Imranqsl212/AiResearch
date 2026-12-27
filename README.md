@@ -39,6 +39,14 @@ On macOS the optional [clean Git check](reproduction/verify_xq6eu_release.py) bu
 python3.11 -ISB reproduction/verify_xq6eu_release.py --expected 1ede792a611c8ead7719d37a28813114f5af4a1270c9a1f804339c11b1355f4e --viewer
 ```
 
+An additional [author-side check](reproduction/xq6eu_messages.py) reads the two original main uploads as data. It parses each displayed menu against the saved Python signatures, matches the journal request hashes, and computes losses and paired intervals before consulting either result table. It uses only the standard library. The raw notebooks stay private. Its [synthetic tests](reproduction/test_xq6eu_messages.py) run in a public checkout.
+
+```sh
+python3.11 -ISB reproduction/test_xq6eu_messages.py -q
+# Only in the author workspace containing the retained notebooks and clients
+python3.11 -ISB reproduction/xq6eu_messages.py --author-records .research-state/intent-20261222
+```
+
 **Status · NEEDS ADDITIONAL EVIDENCE.** OpenAI Codex (GPT-6) generated the current draft, appendix, analysis and verification code, figures and [internal critique](paper/xq6eu_tse/INTERNAL_REVIEW.md). The manuscript also records its role in the earlier study. [Human review and authorship decisions](paper/xq6eu_tse/AUTHOR_REVIEW.md) are pending. The work has not been submitted or published by this audit.
 
 ## What a passing test can miss when language models choose Python defaults
