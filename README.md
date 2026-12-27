@@ -2,7 +2,7 @@
 
 **Does stating how reliably an example reflects a request help language models choose a Python default?** On this panel the answer was negative. Each reply selected one of two client files. The outcome was expected disagreement with an explicit call on eight withheld inputs, with equal weights for projects and model profiles.
 
-[Journal draft](paper/xq6eu_tse/output/pdf/manuscript.pdf) · [Technical appendix](paper/xq6eu_tse/output/pdf/appendix.pdf) · [Research status](RESEARCH_STATUS.md) · [Reproduction guide](paper/xq6eu_tse/REPRODUCE.md) · [Claims and sources](paper/xq6eu_tse/CLAIMS.md) · [Differences from the earlier draft](paper/xq6eu_tse/VERSIONS.md)
+[Journal draft](paper/xq6eu_tse/output/pdf/manuscript.pdf) · [Technical appendix](paper/xq6eu_tse/output/pdf/appendix.pdf) · [Research status](RESEARCH_STATUS.md) · [Final research report in Russian](FINAL_RESEARCH_REPORT.md) · [Reproduction guide](paper/xq6eu_tse/REPRODUCE.md) · [Claims and sources](paper/xq6eu_tse/CLAIMS.md) · [Differences from the earlier draft](paper/xq6eu_tse/VERSIONS.md)
 
 | Implemented condition | Decisions excluding direct controls | Expected mismatch |
 |---|---:|---:|
@@ -36,7 +36,7 @@ The last command builds `paper/xq6eu_tse/output/review/Decisions.html` for offli
 On macOS the optional [clean Git check](reproduction/verify_xq6eu_release.py) builds the reviewer ZIP from the files committed at `HEAD`. It checks the digest, extracts the ZIP and runs both analyses and the original archive checks. The build and tests run without network or read access to this checkout. Allow 2 GiB of temporary space outside the project. This check uses `sandbox-exec` and the optional `--viewer` flag needs Node.js.
 
 ```sh
-python3.11 -ISB reproduction/verify_xq6eu_release.py --expected 1ede792a611c8ead7719d37a28813114f5af4a1270c9a1f804339c11b1355f4e --viewer
+python3.11 -ISB reproduction/verify_xq6eu_release.py --expected d16aec14e2c8d854664218d87414d3d5f6c73a044037f27c06a3c7c183176091 --viewer
 ```
 
 An additional [author-side check](reproduction/xq6eu_messages.py) reads the two original main uploads as data. It parses each displayed menu against the saved Python signatures, matches the journal request hashes, and computes losses and paired intervals before consulting either result table. It uses only the standard library. The raw notebooks stay private. Its [synthetic tests](reproduction/test_xq6eu_messages.py) run in a public checkout.
