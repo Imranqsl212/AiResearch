@@ -53,7 +53,10 @@ def inventory(repo, pages):
 
 
 def reconcile(repo, first, second):
+    first,second = tuple(first),tuple(second)
     a, b = inventory(repo,first), inventory(repo,second)
+    receipts = [p["proof"] for p in first+second]
+    need(len(set(receipts))==len(receipts), "page receipt reused")
     need(a==b, "inventory drift")
     return a
 
@@ -133,3 +136,39 @@ def commitment(key, salt, body):
     need(type(key) is str and re.fullmatch("[a-f0-9]{32}",key) and
          type(salt) is bytes and len(salt)==32 and type(body) is bytes, "commitment inputs")
     return sha256(b"issue-contrast-v2|"+key.encode()+b"\0"+salt+body).hexdigest()
+
+
+def freeze(inventories, suspended, rows, links, *, integration_census):
+    """Protocol entry point. The lower-level lock routine can also test partial fixtures."""
+    need(type(integration_census) is dict, "complete merge census mandatory")
+    rows = tuple(rows)
+    result=lock(inventories,suspended,rows,links,integration_census=integration_census)
+    # Check every statically eligible projection, including losing duplicates.
+    # External proof of fit, source authenticity and exposure is still required.
+    routes(rows, result[0])
+    return result
+
+
+def routes(rows, chosen):
+    """Nested eligibility accounting. Never rerank or substitute an observation."""
+    stages = ("strict_core","with_revisions","with_parameters","with_title_only",
+              "with_archives","all_branches")
+    keys = [set() for _ in stages]
+    for row in rows:
+        if row.kind != "eligible":
+            continue
+        c=row.case
+        try:
+            tier=protocol.displays(c)[0]["primary"]["stratum"]
+        except protocol.oracles.Ineligible as e:
+            raise s.Gap("static eligibility conflict") from e
+        proof,body,_,branch,_=c.history_flags
+        minimum = max(("new","revised","parameter").index(tier),
+                      3 if not body else 0, 4 if proof=="archived_original" else 0,
+                      5 if branch!="verified_default" else 0)
+        for group in keys[minimum:]:
+            group.add((c.repo,c.pr))
+    selected={(k,c.pr) for k,c in chosen.items()}
+    need(selected<=keys[-1] and bool(selected)==bool(keys[-1]), "selection coverage")
+    return {name:dict(candidates=len(group),repos=len({r for r,p in group}),
+                      selected=len(group & selected)) for name,group in zip(stages,keys)}

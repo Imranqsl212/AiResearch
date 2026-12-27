@@ -45,6 +45,16 @@ class Source(unittest.TestCase):
         with self.assertRaises(s.Gap):
             s.validate(r)
 
+    def test_unedited_priority_and_secondary_signals(self):
+        r=source()
+        r["evidence"]["original"]="a"*64
+        with self.assertRaises(s.Gap):
+            s.validate(r | dict(text_proof="archived_original"))
+        case=s.validate(r)
+        picked,_=p.displays(case)
+        self.assertEqual(case.history_flags[0],"unedited")
+        self.assertEqual(picked["secondary"]["masked_signals"],picked["secondary"]["signals"])
+
     def test_unique_closer(self):
         r=source()
         closing=[(T+3*H,"commit",R,r["merge_sha"])]
@@ -83,14 +93,16 @@ class Source(unittest.TestCase):
     def test_inventory(self):
         a=page(R,True,0)
         b=a | dict(items=[(8,T+2*H),(7,T+2*H)])
-        c=b | dict(items=b["items"][::-1])
+        c=b | dict(items=b["items"][::-1],proof=fingerprint("second pass"))
+        with self.assertRaises(s.Gap):
+            frame.reconcile(R,[b],[b])
         self.assertEqual(frame.reconcile(R,[b],[c])[0][1],8)
         for pages in ([],[a|dict(next="x")],[a,a],[a|dict(next="x"),a|dict(after="x")],
                       [a|dict(repo=s.FRAME[1])]):
             with self.assertRaises(s.Gap):
                 frame.inventory(R,pages)
         with self.assertRaises(s.Gap):
-            frame.reconcile(R,[a],[b])
+            frame.reconcile(R,[a],[c])
         self.assertEqual(frame.inventory(R,[a | dict(items=[(1,s.END),(2,s.START)])]),((s.START,2),))
 
     def test_incomplete_frame(self):
@@ -108,6 +120,13 @@ class Source(unittest.TestCase):
         for bad in ([d,d],[replace(d,pr=6)],[replace(d,reason="passed")]):
             with self.assertRaises(s.Gap):
                 frame.lock(inv,{},bad)
+
+    def test_mandatory_integration_census(self):
+        inv={r:() for r in s.FRAME}
+        for invalid in (None,{}):
+            with self.assertRaises(s.Gap):
+                frame.freeze(inv,{},[],[],integration_census=invalid)
+        self.assertEqual(frame.freeze(inv,{},[],[],integration_census={r:{} for r in inv})[0],{})
 
     def test_exact_inventory_time(self):
         inv={r:() for r in s.FRAME}
@@ -154,6 +173,39 @@ class Oracles(unittest.TestCase):
     def choose(self,code,prior=b""):
         case=replace(self.a,merged_tests={TEST:code.encode()},base_tests={TEST:prior})
         return p.displays(case)[0]["primary"]
+
+    def test_nested_eligibility_without_reranking(self):
+        all_rows=[]
+        for i in range(6):
+            r=source(i)
+            r["default_status"]="verified_default"
+            if i==1:
+                r["trees"][r["target"]][TEST]=blob(IMP+"def test_added():\n    assert step(0) == 1\n")
+            if i==2:
+                for key in (r["head"],r["merge_sha"]):
+                    r["trees"][key][TEST]=blob(PARAM)
+            if i==3:
+                r.update(versions=[(T,"Title","")])
+            if i==4:
+                r["versions"].append((T+4*H,None,None))
+                r.update(text_proof="archived_original",last_edited=T+4*H)
+                r["evidence"]["original"]="a"*64
+            if i==5:
+                r["default_status"]="unknown"
+            case=s.validate(r)
+            all_rows.append(frame.Disposition(case.repo,7,"eligible","static",fingerprint(i),case))
+        chosen,groups=p.select([r.case for r in all_rows],[],[])
+        rows=frame.routes(all_rows,chosen)
+        for i,row in enumerate(rows.values(),1):
+            self.assertEqual(row,dict(candidates=i,repos=i,selected=i))
+        tail=all_rows[1:]
+        locked={r.repo:r.case for r in tail}
+        flow=frame.routes(tail,locked)
+        self.assertEqual((flow["strict_core"]["repos"],flow["all_branches"]["repos"]),(0,5))
+        self.assertTrue(all(not any(v.values()) for v in frame.routes([],{}).values()))
+        bad=replace(tail[0],case=replace(tail[0].case,merged_tests={}))
+        with self.assertRaises(s.Gap):
+            frame.routes([bad],{bad.repo:bad.case})
 
     def test_three_paths(self):
         base=IMP+"def test_one():\n    assert step(0) == 1\n"

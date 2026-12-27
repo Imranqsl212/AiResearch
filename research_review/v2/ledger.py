@@ -1,4 +1,5 @@
 """Offline reference for immutable normalized evidence. No collector or real-run entry point."""
+from copy import deepcopy
 from hashlib import sha256
 import json
 
@@ -38,7 +39,8 @@ def pack(tag, study, case, items, *, offset=0, previous=ZERO):
 
 def check(data, *, domain, study, scenario, seal):
     """Read only the requested domain against a separately held commitment."""
-    need(type(data) is bytes and domain in (SYNTH,STUDY) and
+    need(type(data) is bytes and domain in (SYNTH,STUDY) and frame.s.oid(study,64) and
+         frame.s.oid(seal,64) and
          (domain==SYNTH and type(scenario) is str and scenario or domain==STUDY and scenario is None),
          "evidence domain")
     need(len(data)<64*1024**2, "normalized ledger limit")
@@ -59,9 +61,37 @@ def binding(domain, scenario, locks, cases, bind, tests):
     return frame.digest([SCHEMA,domain,scenario,locks,cases,list(bind.items()),tests])
 
 
+def replay(data, locks, cases, bind, tests, *, domain, study, scenario, seal):
+    """Check a complete normalized stream against two independently held digests.
+
+    The study commitment must predate collection. The seal must cover the final
+    ledger. Neither establishes raw provenance or authorizes a measurement.
+    A sealed prefix can be read by check but cannot replace a complete schedule.
+    """
+    inputs = deepcopy((locks,cases,bind,tests))
+    need(binding(domain,scenario,*inputs)==study,"changed analysis inputs")
+    rows = check(data,domain=domain,study=study,scenario=scenario,seal=seal)
+    return project(*inputs,rows)
+
+
+def _check_pair(case):
+    """Only compare verdicts on the same ordered files and target function."""
+    primary, secondary = case["primary"],case["secondary"]
+    if secondary is None:
+        return
+    target = ("implementation","module","symbol","previous_sha256","merged_sha256")
+    node = ("path","name","row")
+    need(all(type(test) is dict and all(k in test for k in target+node)
+             for test in (primary,secondary)), "incomplete paired test identities")
+    need(all(primary[k]==secondary[k] for k in target),"different target or file mapping")
+    need(any(primary[k]!=secondary[k] for k in node),"reused primary as unchanged check")
+
+
 def project(locks, cases, bind, tests, rows):
-    """Join only verified projections. The ingest step checks the sealed input first."""
+    """Low-level join of verified projections. Use replay to verify seals and inputs."""
     need(set(locks)==set(cases) and len(locks)==len({r for r,_ in locks.values()}),"membership")
+    for case in cases.values():
+        _check_pair(case)
     codes = {r:(c,cases[c]["secondary"] is not None) for c,(r,_) in locks.items()}
     need(frame.schedule(codes)==(list(bind),tests),"schedule")
     need(len(rows)==len(bind)+len(tests),"all planned positions including unsent")

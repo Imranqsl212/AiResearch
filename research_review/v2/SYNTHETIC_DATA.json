@@ -2,11 +2,42 @@
   {
     "calls": 16,
     "coverage": {
-      "changed_different_verdict": 8,
-      "changed_same_verdict": 0,
-      "equal_different_verdict": 0,
-      "equal_same_verdict": 0,
-      "unresolved": 0
+      "behavior_change": {
+        "denominator": 8,
+        "numerator": 8,
+        "rate": "1"
+      },
+      "harm": {
+        "denominator": 8,
+        "numerator": 0,
+        "rate": "0"
+      },
+      "help": {
+        "denominator": 8,
+        "numerator": 8,
+        "rate": "1"
+      },
+      "planned": 8,
+      "stable_fail": {
+        "denominator": 0,
+        "numerator": 0,
+        "rate": null
+      },
+      "stable_pass": {
+        "denominator": 0,
+        "numerator": 0,
+        "rate": null
+      },
+      "switch": {
+        "denominator": 8,
+        "numerator": 8,
+        "rate": "1"
+      },
+      "test_equivalent": {
+        "denominator": 8,
+        "numerator": 0,
+        "rate": "0"
+      }
     },
     "domain": "SYNTHETIC DATA",
     "gain": [
@@ -52,6 +83,13 @@
       "tie": 0,
       "unknown_decision": 0
     },
+    "observed": {
+      "changed_different_verdict": 8,
+      "changed_same_verdict": 0,
+      "equal_different_verdict": 0,
+      "equal_same_verdict": 0,
+      "unresolved": 0
+    },
     "older": {
       "absent": 0,
       "harm": 0,
@@ -67,7 +105,7 @@
       "unknown_primary": 0,
       "unknown_unchanged": 0
     },
-    "receipt": "62113b2f4a6e27357b7d9a037650944210197e5c128bb711bafefe9c032f9233",
+    "receipt": "4708c328ae93d61e10cd4ca45886a417fb50b22eabdd441ea9711d67205011e3",
     "repositories": 2,
     "scenario": "positive",
     "schema": "issue-contrast-v2.1",
@@ -77,11 +115,42 @@
   {
     "calls": 16,
     "coverage": {
-      "changed_different_verdict": 8,
-      "changed_same_verdict": 0,
-      "equal_different_verdict": 0,
-      "equal_same_verdict": 0,
-      "unresolved": 0
+      "behavior_change": {
+        "denominator": 8,
+        "numerator": 8,
+        "rate": "1"
+      },
+      "harm": {
+        "denominator": 8,
+        "numerator": 8,
+        "rate": "1"
+      },
+      "help": {
+        "denominator": 8,
+        "numerator": 0,
+        "rate": "0"
+      },
+      "planned": 8,
+      "stable_fail": {
+        "denominator": 0,
+        "numerator": 0,
+        "rate": null
+      },
+      "stable_pass": {
+        "denominator": 0,
+        "numerator": 0,
+        "rate": null
+      },
+      "switch": {
+        "denominator": 8,
+        "numerator": 8,
+        "rate": "1"
+      },
+      "test_equivalent": {
+        "denominator": 8,
+        "numerator": 0,
+        "rate": "0"
+      }
     },
     "domain": "SYNTHETIC DATA",
     "gain": [
@@ -127,6 +196,13 @@
       "tie": 0,
       "unknown_decision": 0
     },
+    "observed": {
+      "changed_different_verdict": 8,
+      "changed_same_verdict": 0,
+      "equal_different_verdict": 0,
+      "equal_same_verdict": 0,
+      "unresolved": 0
+    },
     "older": {
       "absent": 0,
       "harm": 8,
@@ -142,7 +218,7 @@
       "unknown_primary": 0,
       "unknown_unchanged": 0
     },
-    "receipt": "5e1266dfa41e2d45206910b395af1c3cb96952cf75bf2b9785b3057e2151364b",
+    "receipt": "446245995c262373799b9e353fc3cd8002dc7469da1a2e2195f39962e617260a",
     "repositories": 2,
     "scenario": "negative",
     "schema": "issue-contrast-v2.1",
@@ -152,11 +228,42 @@
   {
     "calls": 16,
     "coverage": {
-      "changed_different_verdict": 8,
-      "changed_same_verdict": 0,
-      "equal_different_verdict": 0,
-      "equal_same_verdict": 0,
-      "unresolved": 0
+      "behavior_change": {
+        "denominator": 8,
+        "numerator": 8,
+        "rate": "1"
+      },
+      "harm": {
+        "denominator": 8,
+        "numerator": 4,
+        "rate": "1/2"
+      },
+      "help": {
+        "denominator": 8,
+        "numerator": 4,
+        "rate": "1/2"
+      },
+      "planned": 8,
+      "stable_fail": {
+        "denominator": 0,
+        "numerator": 0,
+        "rate": null
+      },
+      "stable_pass": {
+        "denominator": 0,
+        "numerator": 0,
+        "rate": null
+      },
+      "switch": {
+        "denominator": 8,
+        "numerator": 8,
+        "rate": "1"
+      },
+      "test_equivalent": {
+        "denominator": 8,
+        "numerator": 0,
+        "rate": "0"
+      }
     },
     "domain": "SYNTHETIC DATA",
     "gain": [
@@ -202,6 +309,13 @@
       "tie": 0,
       "unknown_decision": 0
     },
+    "observed": {
+      "changed_different_verdict": 8,
+      "changed_same_verdict": 0,
+      "equal_different_verdict": 0,
+      "equal_same_verdict": 0,
+      "unresolved": 0
+    },
     "older": {
       "absent": 0,
       "harm": 4,
@@ -217,7 +331,7 @@
       "unknown_primary": 0,
       "unknown_unchanged": 0
     },
-    "receipt": "bd405db400b3f45df6c74ce281e49c3da4361e7d0522f32a4f5a93fa28bf223b",
+    "receipt": "37ab5e7f48db0bd1789c1f298b172e130ec3587f4c418c2ef82ea6513f6681ca",
     "repositories": 2,
     "scenario": "zero_churn",
     "schema": "issue-contrast-v2.1",
@@ -227,11 +341,42 @@
   {
     "calls": 16,
     "coverage": {
-      "changed_different_verdict": 8,
-      "changed_same_verdict": 0,
-      "equal_different_verdict": 0,
-      "equal_same_verdict": 0,
-      "unresolved": 0
+      "behavior_change": {
+        "denominator": 8,
+        "numerator": 8,
+        "rate": "1"
+      },
+      "harm": {
+        "denominator": 8,
+        "numerator": 4,
+        "rate": "1/2"
+      },
+      "help": {
+        "denominator": 8,
+        "numerator": 4,
+        "rate": "1/2"
+      },
+      "planned": 8,
+      "stable_fail": {
+        "denominator": 0,
+        "numerator": 0,
+        "rate": null
+      },
+      "stable_pass": {
+        "denominator": 0,
+        "numerator": 0,
+        "rate": null
+      },
+      "switch": {
+        "denominator": 8,
+        "numerator": 8,
+        "rate": "1"
+      },
+      "test_equivalent": {
+        "denominator": 8,
+        "numerator": 0,
+        "rate": "0"
+      }
     },
     "domain": "SYNTHETIC DATA",
     "gain": [
@@ -277,6 +422,13 @@
       "tie": 0,
       "unknown_decision": 0
     },
+    "observed": {
+      "changed_different_verdict": 8,
+      "changed_same_verdict": 0,
+      "equal_different_verdict": 0,
+      "equal_same_verdict": 0,
+      "unresolved": 0
+    },
     "older": {
       "absent": 0,
       "harm": 4,
@@ -292,7 +444,7 @@
       "unknown_primary": 0,
       "unknown_unchanged": 0
     },
-    "receipt": "5dc550a105d3cad53a88b49d9a49f52b51dc0c539fa0fb46293c5a9110f5b351",
+    "receipt": "26090d03e86099d4e8a092254c5878352a65d6ea7b330f4704083348e4e98895",
     "repositories": 2,
     "scenario": "mixed",
     "schema": "issue-contrast-v2.1",
@@ -302,11 +454,42 @@
   {
     "calls": 16,
     "coverage": {
-      "changed_different_verdict": 0,
-      "changed_same_verdict": 8,
-      "equal_different_verdict": 0,
-      "equal_same_verdict": 0,
-      "unresolved": 0
+      "behavior_change": {
+        "denominator": 8,
+        "numerator": 8,
+        "rate": "1"
+      },
+      "harm": {
+        "denominator": 8,
+        "numerator": 0,
+        "rate": "0"
+      },
+      "help": {
+        "denominator": 8,
+        "numerator": 0,
+        "rate": "0"
+      },
+      "planned": 8,
+      "stable_fail": {
+        "denominator": 0,
+        "numerator": 0,
+        "rate": null
+      },
+      "stable_pass": {
+        "denominator": 0,
+        "numerator": 0,
+        "rate": null
+      },
+      "switch": {
+        "denominator": 8,
+        "numerator": 8,
+        "rate": "1"
+      },
+      "test_equivalent": {
+        "denominator": 8,
+        "numerator": 8,
+        "rate": "1"
+      }
     },
     "domain": "SYNTHETIC DATA",
     "gain": [
@@ -352,6 +535,13 @@
       "tie": 8,
       "unknown_decision": 0
     },
+    "observed": {
+      "changed_different_verdict": 0,
+      "changed_same_verdict": 8,
+      "equal_different_verdict": 0,
+      "equal_same_verdict": 0,
+      "unresolved": 0
+    },
     "older": {
       "absent": 0,
       "harm": 0,
@@ -367,7 +557,7 @@
       "unknown_primary": 0,
       "unknown_unchanged": 0
     },
-    "receipt": "4e2d8459f2cd48f91c02a4f2ec6765f191d78768f9fdfebbafd2ab1721a25def",
+    "receipt": "7745ee5c7104d4cb03874883a19dee8fb7824573e0a98a5bf74875a922eacbf6",
     "repositories": 2,
     "scenario": "ties",
     "schema": "issue-contrast-v2.1",
@@ -377,11 +567,42 @@
   {
     "calls": 16,
     "coverage": {
-      "changed_different_verdict": 0,
-      "changed_same_verdict": 0,
-      "equal_different_verdict": 0,
-      "equal_same_verdict": 0,
-      "unresolved": 0
+      "behavior_change": {
+        "denominator": 0,
+        "numerator": 0,
+        "rate": null
+      },
+      "harm": {
+        "denominator": 0,
+        "numerator": 0,
+        "rate": null
+      },
+      "help": {
+        "denominator": 0,
+        "numerator": 0,
+        "rate": null
+      },
+      "planned": 8,
+      "stable_fail": {
+        "denominator": 0,
+        "numerator": 0,
+        "rate": null
+      },
+      "stable_pass": {
+        "denominator": 0,
+        "numerator": 0,
+        "rate": null
+      },
+      "switch": {
+        "denominator": 0,
+        "numerator": 0,
+        "rate": null
+      },
+      "test_equivalent": {
+        "denominator": 0,
+        "numerator": 0,
+        "rate": null
+      }
     },
     "domain": "SYNTHETIC DATA",
     "gain": [
@@ -427,6 +648,13 @@
       "tie": 8,
       "unknown_decision": 0
     },
+    "observed": {
+      "changed_different_verdict": 0,
+      "changed_same_verdict": 0,
+      "equal_different_verdict": 0,
+      "equal_same_verdict": 0,
+      "unresolved": 0
+    },
     "older": {
       "absent": 0,
       "harm": 0,
@@ -442,7 +670,7 @@
       "unknown_primary": 0,
       "unknown_unchanged": 0
     },
-    "receipt": "8b086168193e626db837efefc4508041c3ee5527e7d5f5921c4164fef5f61b05",
+    "receipt": "ada79038c817671c744e60a11f11f0bad77782d6ed87851ddbbc6019b3984594",
     "repositories": 2,
     "scenario": "invalid",
     "schema": "issue-contrast-v2.1",
@@ -452,11 +680,42 @@
   {
     "calls": 16,
     "coverage": {
-      "changed_different_verdict": 0,
-      "changed_same_verdict": 0,
-      "equal_different_verdict": 0,
-      "equal_same_verdict": 0,
-      "unresolved": 0
+      "behavior_change": {
+        "denominator": 0,
+        "numerator": 0,
+        "rate": null
+      },
+      "harm": {
+        "denominator": 0,
+        "numerator": 0,
+        "rate": null
+      },
+      "help": {
+        "denominator": 0,
+        "numerator": 0,
+        "rate": null
+      },
+      "planned": 8,
+      "stable_fail": {
+        "denominator": 0,
+        "numerator": 0,
+        "rate": null
+      },
+      "stable_pass": {
+        "denominator": 0,
+        "numerator": 0,
+        "rate": null
+      },
+      "switch": {
+        "denominator": 0,
+        "numerator": 0,
+        "rate": null
+      },
+      "test_equivalent": {
+        "denominator": 0,
+        "numerator": 0,
+        "rate": null
+      }
     },
     "domain": "SYNTHETIC DATA",
     "gain": [
@@ -502,6 +761,13 @@
       "tie": 0,
       "unknown_decision": 8
     },
+    "observed": {
+      "changed_different_verdict": 0,
+      "changed_same_verdict": 0,
+      "equal_different_verdict": 0,
+      "equal_same_verdict": 0,
+      "unresolved": 0
+    },
     "older": {
       "absent": 0,
       "harm": 0,
@@ -517,7 +783,7 @@
       "unknown_primary": 0,
       "unknown_unchanged": 0
     },
-    "receipt": "abdd13a063dd316d3d066c9f918308a316ad89e876b78286687475107579745a",
+    "receipt": "8bd34e7766055d3c2c1071cbcf1a49e356068a5eeccc19d840e12113b5b5b430",
     "repositories": 2,
     "scenario": "missing",
     "schema": "issue-contrast-v2.1",
@@ -527,11 +793,42 @@
   {
     "calls": 16,
     "coverage": {
-      "changed_different_verdict": 0,
-      "changed_same_verdict": 0,
-      "equal_different_verdict": 0,
-      "equal_same_verdict": 0,
-      "unresolved": 0
+      "behavior_change": {
+        "denominator": 0,
+        "numerator": 0,
+        "rate": null
+      },
+      "harm": {
+        "denominator": 0,
+        "numerator": 0,
+        "rate": null
+      },
+      "help": {
+        "denominator": 0,
+        "numerator": 0,
+        "rate": null
+      },
+      "planned": 8,
+      "stable_fail": {
+        "denominator": 8,
+        "numerator": 4,
+        "rate": "1/2"
+      },
+      "stable_pass": {
+        "denominator": 8,
+        "numerator": 4,
+        "rate": "1/2"
+      },
+      "switch": {
+        "denominator": 8,
+        "numerator": 0,
+        "rate": "0"
+      },
+      "test_equivalent": {
+        "denominator": 0,
+        "numerator": 0,
+        "rate": null
+      }
     },
     "domain": "SYNTHETIC DATA",
     "gain": [
@@ -577,6 +874,13 @@
       "tie": 8,
       "unknown_decision": 0
     },
+    "observed": {
+      "changed_different_verdict": 0,
+      "changed_same_verdict": 0,
+      "equal_different_verdict": 0,
+      "equal_same_verdict": 0,
+      "unresolved": 0
+    },
     "older": {
       "absent": 0,
       "harm": 0,
@@ -592,7 +896,7 @@
       "unknown_primary": 0,
       "unknown_unchanged": 0
     },
-    "receipt": "caa22089b73dd46471ab198422082aff461577ff5a971cf558f1be015041897d",
+    "receipt": "1fc690cbbf3c442a6bfb0ca9fefc2bbc5121630a75bd5f4ca9a2b934c59b0305",
     "repositories": 2,
     "scenario": "label",
     "schema": "issue-contrast-v2.1",
@@ -602,11 +906,42 @@
   {
     "calls": 16,
     "coverage": {
-      "changed_different_verdict": 0,
-      "changed_same_verdict": 0,
-      "equal_different_verdict": 0,
-      "equal_same_verdict": 0,
-      "unresolved": 0
+      "behavior_change": {
+        "denominator": 0,
+        "numerator": 0,
+        "rate": null
+      },
+      "harm": {
+        "denominator": 0,
+        "numerator": 0,
+        "rate": null
+      },
+      "help": {
+        "denominator": 0,
+        "numerator": 0,
+        "rate": null
+      },
+      "planned": 8,
+      "stable_fail": {
+        "denominator": 8,
+        "numerator": 4,
+        "rate": "1/2"
+      },
+      "stable_pass": {
+        "denominator": 8,
+        "numerator": 4,
+        "rate": "1/2"
+      },
+      "switch": {
+        "denominator": 8,
+        "numerator": 0,
+        "rate": "0"
+      },
+      "test_equivalent": {
+        "denominator": 0,
+        "numerator": 0,
+        "rate": null
+      }
     },
     "domain": "SYNTHETIC DATA",
     "gain": [
@@ -652,6 +987,13 @@
       "tie": 8,
       "unknown_decision": 0
     },
+    "observed": {
+      "changed_different_verdict": 0,
+      "changed_same_verdict": 0,
+      "equal_different_verdict": 0,
+      "equal_same_verdict": 0,
+      "unresolved": 0
+    },
     "older": {
       "absent": 0,
       "harm": 0,
@@ -667,7 +1009,7 @@
       "unknown_primary": 0,
       "unknown_unchanged": 0
     },
-    "receipt": "dc342b7c8d601b27253393a80124db74c8558d3d736598037230f7f0385395d1",
+    "receipt": "77099b3332312e4a455055b79f4c1678f7af863b605f96396056775f364e2375",
     "repositories": 2,
     "scenario": "position",
     "schema": "issue-contrast-v2.1",
@@ -677,11 +1019,42 @@
   {
     "calls": 16,
     "coverage": {
-      "changed_different_verdict": 0,
-      "changed_same_verdict": 0,
-      "equal_different_verdict": 0,
-      "equal_same_verdict": 0,
-      "unresolved": 8
+      "behavior_change": {
+        "denominator": 0,
+        "numerator": 0,
+        "rate": null
+      },
+      "harm": {
+        "denominator": 0,
+        "numerator": 0,
+        "rate": null
+      },
+      "help": {
+        "denominator": 0,
+        "numerator": 0,
+        "rate": null
+      },
+      "planned": 8,
+      "stable_fail": {
+        "denominator": 0,
+        "numerator": 0,
+        "rate": null
+      },
+      "stable_pass": {
+        "denominator": 0,
+        "numerator": 0,
+        "rate": null
+      },
+      "switch": {
+        "denominator": 8,
+        "numerator": 8,
+        "rate": "1"
+      },
+      "test_equivalent": {
+        "denominator": 0,
+        "numerator": 0,
+        "rate": null
+      }
     },
     "domain": "SYNTHETIC DATA",
     "gain": [
@@ -727,6 +1100,13 @@
       "tie": 0,
       "unknown_decision": 0
     },
+    "observed": {
+      "changed_different_verdict": 0,
+      "changed_same_verdict": 0,
+      "equal_different_verdict": 0,
+      "equal_same_verdict": 0,
+      "unresolved": 8
+    },
     "older": {
       "absent": 0,
       "harm": 0,
@@ -742,7 +1122,7 @@
       "unknown_primary": 8,
       "unknown_unchanged": 0
     },
-    "receipt": "03cb4a3101ab19f40d00f80d6f164fa2dd5bb52c7dc9c6f6f9e1fe30063405a4",
+    "receipt": "d6d6ad399170c30215b9e2577d0623b286c8cec07b4e0b9b265fe72a73bd3648",
     "repositories": 2,
     "scenario": "flaky",
     "schema": "issue-contrast-v2.1",
@@ -752,11 +1132,42 @@
   {
     "calls": 0,
     "coverage": {
-      "changed_different_verdict": 0,
-      "changed_same_verdict": 0,
-      "equal_different_verdict": 0,
-      "equal_same_verdict": 0,
-      "unresolved": 0
+      "behavior_change": {
+        "denominator": 0,
+        "numerator": 0,
+        "rate": null
+      },
+      "harm": {
+        "denominator": 0,
+        "numerator": 0,
+        "rate": null
+      },
+      "help": {
+        "denominator": 0,
+        "numerator": 0,
+        "rate": null
+      },
+      "planned": 0,
+      "stable_fail": {
+        "denominator": 0,
+        "numerator": 0,
+        "rate": null
+      },
+      "stable_pass": {
+        "denominator": 0,
+        "numerator": 0,
+        "rate": null
+      },
+      "switch": {
+        "denominator": 0,
+        "numerator": 0,
+        "rate": null
+      },
+      "test_equivalent": {
+        "denominator": 0,
+        "numerator": 0,
+        "rate": null
+      }
     },
     "domain": "SYNTHETIC DATA",
     "gain": null,
@@ -799,6 +1210,13 @@
       "tie": 0,
       "unknown_decision": 0
     },
+    "observed": {
+      "changed_different_verdict": 0,
+      "changed_same_verdict": 0,
+      "equal_different_verdict": 0,
+      "equal_same_verdict": 0,
+      "unresolved": 0
+    },
     "older": {
       "absent": 0,
       "harm": 0,
@@ -824,11 +1242,42 @@
   {
     "calls": 8,
     "coverage": {
-      "changed_different_verdict": 4,
-      "changed_same_verdict": 0,
-      "equal_different_verdict": 0,
-      "equal_same_verdict": 0,
-      "unresolved": 0
+      "behavior_change": {
+        "denominator": 4,
+        "numerator": 4,
+        "rate": "1"
+      },
+      "harm": {
+        "denominator": 4,
+        "numerator": 0,
+        "rate": "0"
+      },
+      "help": {
+        "denominator": 4,
+        "numerator": 4,
+        "rate": "1"
+      },
+      "planned": 4,
+      "stable_fail": {
+        "denominator": 0,
+        "numerator": 0,
+        "rate": null
+      },
+      "stable_pass": {
+        "denominator": 0,
+        "numerator": 0,
+        "rate": null
+      },
+      "switch": {
+        "denominator": 4,
+        "numerator": 4,
+        "rate": "1"
+      },
+      "test_equivalent": {
+        "denominator": 4,
+        "numerator": 0,
+        "rate": "0"
+      }
     },
     "domain": "SYNTHETIC DATA",
     "gain": [
@@ -874,6 +1323,13 @@
       "tie": 0,
       "unknown_decision": 0
     },
+    "observed": {
+      "changed_different_verdict": 4,
+      "changed_same_verdict": 0,
+      "equal_different_verdict": 0,
+      "equal_same_verdict": 0,
+      "unresolved": 0
+    },
     "older": {
       "absent": 0,
       "harm": 0,
@@ -889,7 +1345,7 @@
       "unknown_primary": 0,
       "unknown_unchanged": 0
     },
-    "receipt": "1bb3876c0232016f149ea6043a67eed91acebdd4c14b3bfb40e6a6aed3a100ce",
+    "receipt": "ddcd6475f8234f8f711a89f2dc7f7fa4e3c6457ad50835dd2efb40116e30a2cb",
     "repositories": 1,
     "scenario": "one",
     "schema": "issue-contrast-v2.1",
@@ -899,11 +1355,42 @@
   {
     "calls": 16,
     "coverage": {
-      "changed_different_verdict": 2,
-      "changed_same_verdict": 0,
-      "equal_different_verdict": 0,
-      "equal_same_verdict": 0,
-      "unresolved": 0
+      "behavior_change": {
+        "denominator": 2,
+        "numerator": 2,
+        "rate": "1"
+      },
+      "harm": {
+        "denominator": 2,
+        "numerator": 0,
+        "rate": "0"
+      },
+      "help": {
+        "denominator": 2,
+        "numerator": 2,
+        "rate": "1"
+      },
+      "planned": 8,
+      "stable_fail": {
+        "denominator": 0,
+        "numerator": 0,
+        "rate": null
+      },
+      "stable_pass": {
+        "denominator": 0,
+        "numerator": 0,
+        "rate": null
+      },
+      "switch": {
+        "denominator": 2,
+        "numerator": 2,
+        "rate": "1"
+      },
+      "test_equivalent": {
+        "denominator": 2,
+        "numerator": 0,
+        "rate": "0"
+      }
     },
     "domain": "SYNTHETIC DATA",
     "gain": [
@@ -949,6 +1436,13 @@
       "tie": 0,
       "unknown_decision": 6
     },
+    "observed": {
+      "changed_different_verdict": 2,
+      "changed_same_verdict": 0,
+      "equal_different_verdict": 0,
+      "equal_same_verdict": 0,
+      "unresolved": 0
+    },
     "older": {
       "absent": 0,
       "harm": 0,
@@ -964,7 +1458,7 @@
       "unknown_primary": 0,
       "unknown_unchanged": 0
     },
-    "receipt": "afd73b685088b08032038ee2172ae892b34ad3a51bc8c01194bcb3fe926f3b7e",
+    "receipt": "4077426707e814cc1afd5c22ab5ab0553eb8ed5439f6da70505264c2c022213f",
     "repositories": 2,
     "scenario": "short",
     "schema": "issue-contrast-v2.1",
@@ -974,11 +1468,42 @@
   {
     "calls": 16,
     "coverage": {
-      "changed_different_verdict": 0,
-      "changed_same_verdict": 0,
-      "equal_different_verdict": 0,
-      "equal_same_verdict": 8,
-      "unresolved": 0
+      "behavior_change": {
+        "denominator": 8,
+        "numerator": 0,
+        "rate": "0"
+      },
+      "harm": {
+        "denominator": 8,
+        "numerator": 0,
+        "rate": "0"
+      },
+      "help": {
+        "denominator": 8,
+        "numerator": 0,
+        "rate": "0"
+      },
+      "planned": 8,
+      "stable_fail": {
+        "denominator": 0,
+        "numerator": 0,
+        "rate": null
+      },
+      "stable_pass": {
+        "denominator": 0,
+        "numerator": 0,
+        "rate": null
+      },
+      "switch": {
+        "denominator": 8,
+        "numerator": 8,
+        "rate": "1"
+      },
+      "test_equivalent": {
+        "denominator": 8,
+        "numerator": 8,
+        "rate": "1"
+      }
     },
     "domain": "SYNTHETIC DATA",
     "gain": [
@@ -1024,6 +1549,13 @@
       "tie": 8,
       "unknown_decision": 0
     },
+    "observed": {
+      "changed_different_verdict": 0,
+      "changed_same_verdict": 0,
+      "equal_different_verdict": 0,
+      "equal_same_verdict": 8,
+      "unresolved": 0
+    },
     "older": {
       "absent": 0,
       "harm": 0,
@@ -1039,7 +1571,7 @@
       "unknown_primary": 0,
       "unknown_unchanged": 0
     },
-    "receipt": "909aa1b25755b7341aea868d6d25121ec5f0b10b594174acd8ec1ceb4e1dcd64",
+    "receipt": "775512d588df0a5f5e08fb5a1e32b384ba18dd40d733186ad40f1ff5cbacf6cf",
     "repositories": 2,
     "scenario": "same_behavior",
     "schema": "issue-contrast-v2.1",
@@ -1049,16 +1581,47 @@
   {
     "calls": 16,
     "coverage": {
-      "changed_different_verdict": 8,
-      "changed_same_verdict": 0,
-      "equal_different_verdict": 0,
-      "equal_same_verdict": 0,
-      "unresolved": 0
+      "behavior_change": {
+        "denominator": 8,
+        "numerator": 8,
+        "rate": "1"
+      },
+      "harm": {
+        "denominator": 8,
+        "numerator": 2,
+        "rate": "1/4"
+      },
+      "help": {
+        "denominator": 8,
+        "numerator": 6,
+        "rate": "3/4"
+      },
+      "planned": 8,
+      "stable_fail": {
+        "denominator": 0,
+        "numerator": 0,
+        "rate": null
+      },
+      "stable_pass": {
+        "denominator": 0,
+        "numerator": 0,
+        "rate": null
+      },
+      "switch": {
+        "denominator": 8,
+        "numerator": 8,
+        "rate": "1"
+      },
+      "test_equivalent": {
+        "denominator": 8,
+        "numerator": 0,
+        "rate": "0"
+      }
     },
     "domain": "SYNTHETIC DATA",
     "gain": [
-      "1",
-      "1"
+      "1/2",
+      "1/2"
     ],
     "matched": {
       "actions/invalid/invalid": 0,
@@ -1067,10 +1630,10 @@
       "actions/invalid/unknown": 0,
       "actions/merged/invalid": 0,
       "actions/merged/merged": 0,
-      "actions/merged/previous": 0,
+      "actions/merged/previous": 2,
       "actions/merged/unknown": 0,
       "actions/previous/invalid": 0,
-      "actions/previous/merged": 8,
+      "actions/previous/merged": 6,
       "actions/previous/previous": 0,
       "actions/previous/unknown": 0,
       "actions/unknown/invalid": 0,
@@ -1078,31 +1641,38 @@
       "actions/unknown/previous": 0,
       "actions/unknown/unknown": 0,
       "both_valid": 8,
-      "harm": 0,
-      "help": 8,
+      "harm": 2,
+      "help": 6,
       "invalid_involved": 0,
       "letter_change": 8,
       "loss_unknown": 0,
-      "merged_to_previous": 0,
+      "merged_to_previous": 2,
       "planned": 8,
       "position_change": 8,
-      "previous_to_merged": 8,
+      "previous_to_merged": 6,
       "same_failing": 0,
       "same_file": 0,
       "same_passing": 0,
       "same_unknown": 0,
       "switch": 8,
-      "switch_harm": 0,
-      "switch_help": 8,
+      "switch_harm": 2,
+      "switch_help": 6,
       "switch_tie": 0,
       "switch_unknown": 0,
       "tie": 0,
       "unknown_decision": 0
     },
+    "observed": {
+      "changed_different_verdict": 8,
+      "changed_same_verdict": 0,
+      "equal_different_verdict": 0,
+      "equal_same_verdict": 0,
+      "unresolved": 0
+    },
     "older": {
       "absent": 0,
-      "harm": 0,
-      "help": 8,
+      "harm": 2,
+      "help": 6,
       "invalid_involved": 0,
       "old_failed": 0,
       "old_pass_tie": 0,
@@ -1114,7 +1684,7 @@
       "unknown_primary": 0,
       "unknown_unchanged": 0
     },
-    "receipt": "c5b41a7ee64db490cb2bcb067e6c3164abbeb920ed3ad7b3667220b18cba2aec",
+    "receipt": "f76c8b3c93fd0419adfdb39339b1196399277c7cc3359e3388594747aeea6df8",
     "repositories": 2,
     "scenario": "blind",
     "schema": "issue-contrast-v2.1",
@@ -1124,11 +1694,42 @@
   {
     "calls": 16,
     "coverage": {
-      "changed_different_verdict": 2,
-      "changed_same_verdict": 0,
-      "equal_different_verdict": 0,
-      "equal_same_verdict": 0,
-      "unresolved": 0
+      "behavior_change": {
+        "denominator": 2,
+        "numerator": 2,
+        "rate": "1"
+      },
+      "harm": {
+        "denominator": 2,
+        "numerator": 0,
+        "rate": "0"
+      },
+      "help": {
+        "denominator": 2,
+        "numerator": 2,
+        "rate": "1"
+      },
+      "planned": 8,
+      "stable_fail": {
+        "denominator": 0,
+        "numerator": 0,
+        "rate": null
+      },
+      "stable_pass": {
+        "denominator": 0,
+        "numerator": 0,
+        "rate": null
+      },
+      "switch": {
+        "denominator": 2,
+        "numerator": 2,
+        "rate": "1"
+      },
+      "test_equivalent": {
+        "denominator": 2,
+        "numerator": 0,
+        "rate": "0"
+      }
     },
     "domain": "SYNTHETIC DATA",
     "gain": [
@@ -1174,6 +1775,13 @@
       "tie": 0,
       "unknown_decision": 6
     },
+    "observed": {
+      "changed_different_verdict": 2,
+      "changed_same_verdict": 0,
+      "equal_different_verdict": 0,
+      "equal_same_verdict": 0,
+      "unresolved": 0
+    },
     "older": {
       "absent": 0,
       "harm": 0,
@@ -1189,7 +1797,7 @@
       "unknown_primary": 0,
       "unknown_unchanged": 0
     },
-    "receipt": "8c4e9ec0839e373915f3631c05369b447917666d9d39046c95412b075e42ab47",
+    "receipt": "8844145da97e1447f307291edc7664ab4dcec98858d85d3cfd3515ca4360d244",
     "repositories": 2,
     "scenario": "interrupted",
     "schema": "issue-contrast-v2.1",
@@ -1199,11 +1807,42 @@
   {
     "calls": 16,
     "coverage": {
-      "changed_different_verdict": 8,
-      "changed_same_verdict": 0,
-      "equal_different_verdict": 0,
-      "equal_same_verdict": 0,
-      "unresolved": 0
+      "behavior_change": {
+        "denominator": 8,
+        "numerator": 8,
+        "rate": "1"
+      },
+      "harm": {
+        "denominator": 8,
+        "numerator": 0,
+        "rate": "0"
+      },
+      "help": {
+        "denominator": 8,
+        "numerator": 8,
+        "rate": "1"
+      },
+      "planned": 8,
+      "stable_fail": {
+        "denominator": 0,
+        "numerator": 0,
+        "rate": null
+      },
+      "stable_pass": {
+        "denominator": 0,
+        "numerator": 0,
+        "rate": null
+      },
+      "switch": {
+        "denominator": 8,
+        "numerator": 8,
+        "rate": "1"
+      },
+      "test_equivalent": {
+        "denominator": 8,
+        "numerator": 0,
+        "rate": "0"
+      }
     },
     "domain": "SYNTHETIC DATA",
     "gain": [
@@ -1249,6 +1888,13 @@
       "tie": 0,
       "unknown_decision": 0
     },
+    "observed": {
+      "changed_different_verdict": 8,
+      "changed_same_verdict": 0,
+      "equal_different_verdict": 0,
+      "equal_same_verdict": 0,
+      "unresolved": 0
+    },
     "older": {
       "absent": 0,
       "harm": 0,
@@ -1264,7 +1910,7 @@
       "unknown_primary": 0,
       "unknown_unchanged": 0
     },
-    "receipt": "f88456c04e139b88d7f2b3d4e88b910b5a8d062e7d00c6b3338787817050bf9e",
+    "receipt": "e894e467c61edf7d9cabbf3b06348e4a7466d3421bc722e615629670c87d69dc",
     "repositories": 2,
     "scenario": "resume",
     "schema": "issue-contrast-v2.1",

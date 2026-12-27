@@ -85,10 +85,8 @@ def _issue(r):
     else:
         # External receipt must authenticate the first public revision. Never use a diff.
         need(oid(r["evidence"]["original"], 64), "unverified issue archive")
-        need((r["last_edited"] is not None) == (len(versions)>1), "edit markers inconsistent")
-        if r["last_edited"] is not None:
-            need(len(versions) > 1 and utc(r["last_edited"]) == versions[-1][0],
-                 "edit timeline unreconciled")
+        need(len(versions)>1 and r["last_edited"] is not None, "edit markers inconsistent")
+        need(utc(r["last_edited"]) == versions[-1][0], "edit timeline unreconciled")
     keep(title.strip() and "\0" not in title+body, "empty or binary issue")
     title.encode("utf8")
     body.encode("utf8")

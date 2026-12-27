@@ -91,6 +91,8 @@ def displays(case):
     issue = public_issue(case,pair)
     masked = oracles.select(*call, **issue)
     chosen["masked_signals"] = masked["signals"]
+    if chosen["secondary"] is not None:
+        chosen["secondary"]["masked_signals"] = masked["secondary"]["signals"]
     chosen["view_sizes"] = tuple(len(x.encode()) for x in pair)
     files = dict(zip(("previous","merged"), pair, strict=True))
     messages = {}
