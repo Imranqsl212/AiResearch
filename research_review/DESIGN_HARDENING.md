@@ -1,0 +1,38 @@
+# Proposed changes to the issue-display experiment
+
+**Author decision required before any case lookup.** The earlier unfiled [full-file design](../author_review/github/no_experts/STUDY.md) and its ZIP are preserved. The proposed [function-view design](v2/STUDY.md) has a different target population and a different model input. Existing measurements cannot arbitrate between them. Never compare yields first and then choose a registration.
+
+## Reduce avoidable attrition without selecting on results
+
+| V1 bottleneck | V2 proposal and evidence required | What cannot be inferred |
+|---|---|---|
+| Historical default and merge strategy often undocumented | Require an identified integration, its ordered parents, the actual prior target, PR head, one merge base and exact path, mode and byte deltas. Record default status even when unknown. | A repository merge is not necessarily a shipped change. Even a one-parent merge need not be a squash. |
+| Time when the closing link first appeared may be unavailable | Current unique public reference nominates the issue. Require a dated closure event naming that PR or its unique integration in the complete in-window census. Require no earlier closure or reopening through cutoff. | A link can be incidental. Current discoverability selects the frame. |
+| Blanket exclusion after edits | Only a provably original, publicly posted pre-change version can be displayed. Accept immutable originals with later edit metadata. A verified empty body permits title only. | A reconstructed diff, present title after a rename and an unavailable body cannot substitute. |
+| Two complete files may exceed the fixed context | For **every** task display the complete normalized changed function in both conditions. Verify reparsing and original-file digests. The complete original file runs. Both forms of all four layouts must fit. | This is function selection with file-level consequences. Imports, module context and comments can be lost. |
+| Only a newly named plain test could qualify | Add fixed lower priorities for a revised plain check and a novel literal parameter row. Reject duplicated effective assertions. Freeze one check before leakage screening. No replacement if it leaks or fails to run. | More possible structures do not imply more independent tests. A changed expectation can favor the merged revision. |
+| Repeated immutable downloads exhaust the acquisition cap | Batch permitted metadata on a frozen route, retain verifiable object references and store identical immutable bytes once. Both inventories remain independent. | No projection proves that all deleted material was available. |
+| Complete loss of explanatory output at zero enrollment | Publish first-failure counts and coverage of every stage, including inaccessible sources and design exclusions. Report verified zero separately from interrupted ascertainment. | A flow report alone cannot answer the model question. |
+
+**No measured yield gain.** A synthetic record in test_design_v2 exercises each added route and the corresponding rejection states. The long-comment control shows how a normalized complete definition can omit a very long surrounding file. It does not measure production token counts. New filters can remove cases admitted by V1. No set-containment or improvement guarantee follows. The [independent and correlated yield calculations](POWER_ANALYSIS.md) quantify the sensitivity to assumed frequencies. The fixed frame, dates and caps are retained. Remaining alternatives such as another language, more repositories, a longer window or a second model require a separate proposal before access. Screening capacity is never reallocated in response to early results.
+
+## What can leak
+
+Use the [source procedure](v2/SOURCES.md) to verify the publication, edits, linkage, original clocks, revision parents and census before selecting the check. [Static inspection](v2/oracles.py) then requires a qualifying before/after path and a new effective assertion. An assignment to a temporary variable must not circumvent matching. Both an imported alias and a bare symbol are checked. Direct quotation of the primary assertion or its name disqualifies the PR. A lexical hit on a literal or input is flagged, since a legitimate issue often includes a reproducer. Report the overlap subset and complement including unknown outcomes. No manual polishing or case-specific override.
+
+The [display procedure](v2/protocol.py) checks normalized Unicode shadows for patch headers, commit identifiers and control markers, links to patches and PRs, selection instructions and file names. It also checks changed source lines and calls against raw and masked text. Identifiers are masked in the issue only. The two files receive the same transformation before any comparison. Preserve byte lengths and wrapped token counts. The procedure can both miss indirect descriptions and reject legitimate examples. It cannot strip semantic clues, private training exposure, every language, hidden references or implied chronology. Do not interpret a negative screen as a clearance certificate.
+
+Use only the pinned model. The event window follows the [public OLMo 3 announcement](https://allenai.org/blog/olmo3). The release of a model family cannot establish a training cutoff, the ancestry of every artifact or novelty of the underlying code. Verify registry, layer, renderer, tokenizer and engine digests, record earliest documentary availability of the exact artifact if known and report unknown otherwise. Freeze prior-use disclosures, reuses, literal hits, revision links and duplicates. Report repeat normalized display pairs, possible reliance on older code, source filters and exact model limitations. No new probes, training-corpus search or issue retrieval before permission.
+
+## What the comparison identifies
+
+| Alternative explanation | Planned check | Limit |
+|---|---|---|
+| A single preferred letter or first option explains improvement | Each constant strategy has two selections of each file in either complete arm. Its expected gain is exactly zero. Compare actual physical switches and joint decisions. | Issue-dependent label bias can still change loss. |
+| The model selects the newer or shorter definition | Compare always merged, previous, shorter and uniform policies. Expose byte-length preference and polarity margins. | The chronological baseline knows a fact withheld from the model. Recognition cannot be inferred from similarity. |
+| Adjacent requests benefit from warmup or sequence | Match arms within block, counterbalance both printed factors and alternate polarity. Report joint precedence and physical-first cells. | Within a repository the first arm is determined by physical order. Sequence and presentation are not separately identified. |
+| The change merely adds tokens | Verify the only changed JSON field, lengths, fit and absence of truncation. | Semantics and additional content length move together. A length-matched placebo would be a different design. |
+| Only invalid rates move | Decompose the fixed primary score into helpful switches, harmful switches and invalid transitions. Keep all planned positions. | A format improvement need not improve a chosen file. |
+| The test encodes its own implementation | Report all four verdict cells, untouched-test coverage, exact traces and adverse switches. Do not select on separation. | Neither test establishes complete behavioral correctness or maintainer approval. |
+
+The [internal design audit](REVIEWER_AUDIT.md) records the initial objections. The [validity register](THREATS_TO_VALIDITY.md) describes the residual risk and evidence still needed. All judgments here are AI-assisted design work.
