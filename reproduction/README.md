@@ -1,8 +1,21 @@
 # Reproduction and release boundary
 
-## Current result
+## XQ6EU journal evidence
 
-The repository contains a completed **legacy exploratory** study and an unfinished prospective v1 design. No v1 main empirical result exists. The tracked historical raw trajectories, indexes, and receipts let a complete checkout independently rerun the 40-episode analysis; a partial export cannot. Do not substitute the derived tables for raw evidence. Git availability does not certify privacy review or journal supplementary release.
+The [current guide](../paper/xq6eu_tse/REPRODUCE.md) covers the 30-project study. From the repository root, use the following offline checks with CPython 3.11. The first command reads the archived choices. The next two assess separate retrospective policies on those choices. The final command exercises the independent message, policy and release checks on public inputs and fixtures.
+
+~~~sh
+python3.11 -ISB paper/xq6eu_tse/recount.py --primary-only
+python3.11 -ISB reproduction/xq6eu_costs.py
+python3.11 -ISB reproduction/xq6eu_votes.py
+python3.11 -ISB -m unittest discover -s reproduction -p 'test_xq6eu_*.py' -q
+~~~
+
+The [cost analysis](XQ6EU_COSTS.md) varies the cost of opposite mistakes. The [voting analysis](XQ6EU_VOTES.md) combines layouts within a fixed evidence cell. Both live in the repository outside the paper and reviewer ZIP. Add `--json` to either calculation for exact fractions on standard output. Neither analysis alters H1. The extra check against private author records and the isolated macOS release replay have separate [instructions and requirements](../README.md#reproduce-locally).
+
+## Earlier engineering studies
+
+The remaining instructions concern a completed **legacy exploratory** study and an unfinished prospective v1 design. No v1 main empirical result exists. Rechecking the 40-episode analysis requires the tracked historical trajectories, indexes and receipts. Do not substitute the derived tables for raw evidence. Git availability does not certify privacy review or journal supplementary release.
 
 ## Reproduce the legacy exploratory analysis
 

@@ -56,9 +56,13 @@ python3.11 -ISB author_review/rnj/test_verify.py
 
 </details>
 
+## Additional repository checks
+
+The [voting replay](reproduction/XQ6EU_VOTES.md) combines physical choices across equivalent displays within each profile. A fair four-layout vote leaves stated risk unchanged because improvements and deteriorations cancel. A fixed file preference at ties can reverse the comparison. The [calibration list](paper/xq6eu_tse/EXPOSURE.md) always showed the files in the same order, even when the menu changed. The [cost check](reproduction/XQ6EU_COSTS.md) varies the relative penalty of opposite mistakes. Both analyses are retrospective and separate from the article and its reviewer ZIP. [Commands and test scope](reproduction/README.md).
+
 ## Reproduce locally
 
-Use CPython 3.11 at the repository root. The commands work offline without inference, a GPU or package installation.
+Use CPython 3.11 at the repository root. The Python calculations run offline without inference, a GPU or additional packages. Viewer tests with `--viewer` also require Node.js.
 
 ```sh
 python3.11 -ISB paper/xq6eu_tse/recount.py --primary-only
@@ -81,7 +85,7 @@ On macOS the optional [clean Git check](reproduction/verify_xq6eu_release.py) bu
 
 ```sh
 python3.11 -ISB reproduction/test_xq6eu_release.py -q
-python3.11 -ISB reproduction/verify_xq6eu_release.py --expected 76741a33d997e518513e8c6459e29f6c09d8689584f29cb10d2288246b4e5782 --viewer
+python3.11 -ISB reproduction/verify_xq6eu_release.py --expected eb82d0b094fb1c1311c3bbbbd65697587e978e289786af0ac428e853f0ccfd90 --viewer
 ```
 
 An additional [author-side check](reproduction/xq6eu_messages.py) reads the two original main uploads as data. It parses each displayed menu against the saved Python signatures, matches the journal request hashes, and computes losses and paired intervals before consulting either result table. It uses only the standard library. The raw notebooks stay private. Its [synthetic tests](reproduction/test_xq6eu_messages.py) run in a public checkout.
