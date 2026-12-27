@@ -1,5 +1,7 @@
 # Author review of the journal draft
 
+**READY FOR AUTHOR REVIEW · implemented configurations only · 27 December 2026.** The article, technical appendix and supporting records can now be assessed together. The [Transparent Changes disclosure](TRANSPARENT_CHANGES.md) records what was known when the clients and Rnj loader changed. The unmodified-runtime effect, actual maintainer intent and production harm remain unresolved. No new measurement is necessary to review this bounded negative result.
+
 This is an **unapproved research draft**. No byline, affiliations, author attestations or human ratings were supplied for this revision. Keep any signed decisions, personal data and submission history outside the public package. The [internal critique](INTERNAL_REVIEW.md) is AI-generated. It is not a human evaluation or an IEEE decision.
 
 ## Scientific checks for a responsible author
@@ -22,6 +24,12 @@ This is an **unapproved research draft**. No byline, affiliations, author attest
 | Format and cost | The text and references occupy 11 draft pages, with 13 pages in a separate technical appendix. The same [general guidance](https://www.computer.org/publications/author-resources) describes a 12-page formatted regular Transactions allowance, including references and biographies. Page limits vary. Check current TSE article instructions and the final layout with actual author information. No special article length, waiver, fee or free publication is assumed. No paid commitment has been made. |
 
 Policy sources were checked on 26 December 2026. Check the current journal instructions again at submission. Record the date, commit and reviewer for each actual author check. Any correction to numerical inputs or prose requires updating the record of review, re-running verification, rebuilding the two PDFs as appropriate and deriving new checksums.
+
+## Two decisions worth tracing
+
+For the same P10 menu, compare OLMo 1559 and 1571 in the [pair ledger](results/assertion_links.csv). Both conditional losses are 5/16. Identify the three pairs of source expectations in [the expanded join](results/cap_links.csv). The same nine file switches are applied three times. This exercise concerns agreement with typed expectations. No upstream test suite ran in that comparison.
+
+For P11, compare OLMo 320 and 326 in the [coordinate example](figures/receiver.csv). Inspect the column with an unchanged decoder before inspecting the coordinated change. Record which interface a real reviewer would be authorized to change. A client update and a simultaneous consumer update are different interventions.
 
 ## Unresolved design question
 

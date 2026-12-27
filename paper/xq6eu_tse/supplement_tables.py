@@ -272,6 +272,17 @@ def protocol():
                     r["hidden_unknown"]+" / "+r["stated_unknown"],
                     num(r["low_pp"],4)+" to "+num(r["high_pp"],4,True)])
     yield from ledger("PROTOCOL_MATRIX", 2, "results/harness_bounds.csv", out)
+    disclosure = []
+    for name, label in (("implemented", "Implemented configuration"),
+                        ("unadapted_loader", "Original Rnj loader"),
+                        ("initial_client_driver", "Initial client driver"),
+                        ("both", "Both original components")):
+        r = one(data("harness_bounds"), scope=name)
+        low, high = (100 * F(r[key]) for key in ("low", "high"))
+        limits = num(low, 4) if low == high else num(low, 4) + " to " + num(high, 4, True)
+        disclosure.append([label, r["complete_blocks"]+"/90", r["complete_projects"]+"/30",
+                           r["hidden_unknown"]+" / "+r["stated_unknown"], limits])
+    yield from ledger("TRANSPARENT_CHANGES", 3, "results/harness_bounds.csv", disclosure)
     counts = Counter(int(r["http"]) for r in data("doc_links"))
     groups = (("200",(200,)), ("202 or 203",(202,203)),("302",(302,)),("403",(403,)),
               ("405",(405,)),("503",(503,)),("No HTTP status",(0,)))

@@ -330,6 +330,13 @@ def secondary(data):
             x["project"]=="P10" and x["baseline_match"]=="only0" and x["specified_match"]=="only1" for x in paired)),
         ("No risk change in P10",len(url)==24 and sum(int(x["switch"]) for x in url)==9
          and all(x["first_loss"]==x["second_loss"]=="5/16" for x in url)),
+        ("OLMo URL switch and reuse across three release arguments",
+         [(r["first_file"],r["second_file"]) for r in url if
+          (r["profile"],r["first_seq"],r["second_seq"])==("olmo","1559","1571")]==[("0","1")]
+         and Counter((r["profile"],r["first_seq"],r["second_seq"],r["first_file"],r["second_file"])
+                     for r in table("results/cap_links") if r["opposing_change"]=="1")==
+             Counter({(r["profile"],r["first_seq"],r["second_seq"],r["first_file"],r["second_file"]):3
+                      for r in url if r["switch"]=="1"})),
         ("P02 overlap with two source assertions",[(r["project"],r["match"]) for r in table("results/assertion_sites")
           if r["origin"].startswith("hidden")]==[("P02","both"),("P02","both")])])
     yield from parts("earlier evidence",[

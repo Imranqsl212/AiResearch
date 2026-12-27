@@ -36,6 +36,7 @@ WELCOME="""# Choosing a Python default
 XQ6EU • Local package for scientific review • No submission or authorship approval implied
 
 * [Read the article](paper/xq6eu_tse/output/pdf/manuscript.pdf) and [technical appendix](paper/xq6eu_tse/output/pdf/appendix.pdf).
+* [Read Transparent Changes](paper/xq6eu_tse/TRANSPARENT_CHANGES.md) and [check the author review scope](paper/xq6eu_tse/AUTHOR_REVIEW.md).
 * [Inspect the 14,534 recorded answers](paper/xq6eu_tse/output/review/Decisions.html) offline. The paper example links OLMo decisions 1686 and 1689.
 * For a main inference choice open **Execution records**, then **Direct replay of the selected file**. See [the post-study execution check](paper/xq6eu_tse/DISPATCH.md) for the data and limits.
 * Select **Readbacks** to trace a coordinate through both encoders and decoders. See [three downstream comparisons](paper/xq6eu_tse/CONSUMERS.md) and [call frequency bounds](paper/xq6eu_tse/INPUT_MIX.md).

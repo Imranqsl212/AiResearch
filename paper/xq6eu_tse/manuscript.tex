@@ -6,20 +6,20 @@
 \author{\draftline}
 \IEEEtitleabstractindextext{%
 \begin{abstract}
-A recorded call can reflect a different configuration from the one a caller wants.
-We ask whether disclosing how often a calibration example reflects a simulated request helps a language model choose a Python default.
-Across \xval{casebook/schedules/projects} pinned libraries and three fixed profiles, each answer selects a client file. We compare its behavior with explicit calls on eight withheld inputs.
+A model can choose a different default without changing the result of a passing test. What changes for callers?
+We asked three fixed language model profiles to choose between two client files for each of \xval{casebook/schedules/projects} Python libraries.
+Each selection determines which file runs on eight withheld inputs. We score disagreement with explicit calls under a simulated request.
 All \xval{casebook/schedules/main:g} main requests yielded valid replies.
-Rnj required a loader override and missed a copying criterion. Its original-runtime outcomes remain unknown.
-For the implemented panel, stating reliability increased expected mismatch from \xval{risks/panel/hidden/risk_pct:2}\% to \xval{risks/panel/stated/risk_pct:2}\%.
+Rnj required a loader override and failed one copying control. Its original-runtime outcomes remain unknown.
+For the implemented configurations, stating how often a calibration example reflects the request increased expected mismatch from \xval{risks/panel/hidden/risk_pct:2}\% to \xval{risks/panel/stated/risk_pct:2}\%.
 The registered hidden-minus-stated contrast was \xval{summary/primary/delta_pp:2} percentage points (paired project bootstrap 95\% interval \xval{summary/primary/low_pp:2} to \xval{summary/primary/high_pp:2}).
-A deterministic rule using the specified probabilities attained \xval{risks/rate_rule/stated/risk_pct:2}\% mismatch.
-Displaying posterior probabilities yielded \xval{risks/panel/posterior/risk_pct:2}\% mismatch. Swapping the order of the probability rows changed the chosen file in \xval{pairs/panel/posterior/first/changed} of \xval{pairs/panel/posterior/first/n:g} pairs.
-We derive an identity connecting the direction of rate-dependent switches to their execution consequences.
-In a retrospective check on \xval{upstream/covered_projects} releases, mean project disagreement was lower on \xval{upstream/selected} arguments from release tests than on the original inputs. Using all \xval{cap/union} eligible arguments gave a similar mean.
-In three purposively selected projects, \xval{consumer_summary/withheld/changes_fixed0} of \xval{consumer_summary/withheld/changes_producer} changed outputs under row reversal remained different after a fixed downstream operation.
-The directional hypothesis lacks support.
-The findings concern controlled selection with known alternatives. Their magnitude depends on the programs, tests, and consumer of the output.
+A simple rule using that rate achieved \xval{risks/rate_rule/stated/risk_pct:2}\% mismatch.
+Displaying posterior probabilities yielded \xval{risks/panel/posterior/risk_pct:2}\% mismatch. Reversing their order switched files in \xval{pairs/panel/posterior/first/changed} of \xval{pairs/panel/posterior/first/n:g} pairs.
+Both files passed the separate check in \xval{pairs/panel/posterior/first/mask} switches. Across all pairs, \xval{pairs/panel/posterior/first/outputs:g} of \xval{pairs/panel/posterior/first/checked:g} withheld call comparisons differed.
+In a retrospective check on \xval{upstream/covered_projects} releases, mean project disagreement was lower on \xval{upstream/selected} arguments from release tests than on the original inputs. The mean stayed lower when we included all \xval{cap/union} eligible arguments.
+In three purposively selected projects, \xval{consumer_summary/withheld/changes_fixed0} of \xval{consumer_summary/withheld/changes_producer} changed outputs remained distinct after a fixed downstream operation.
+The interval favors hiding reliability in this panel. The directional hypothesis lacks support.
+Assessing a switch requires an input that separates the files and an expected result justified by the caller's contract.
 \end{abstract}
 \begin{IEEEkeywords}
 Software maintenance, test oracles, language models, program selection, differential testing, software dependencies.
@@ -418,9 +418,9 @@ $^*$Rnj used a loader override. Modal counts exclude tied posteriors. Risk inclu
 
 \subsection{RQ1. Reliability disclosure}
 The hidden mean was \xval{risks/panel/hidden/risk_pct:2}\% and the stated mean was \xval{risks/panel/stated/risk_pct:2}\% (Table~\ref{tab:risk}).
-The reduction for the implemented panel was \xval{contrasts/panel/hidden/delta_pp:2} pp, with 95\% interval [\xval{contrasts/panel/hidden/low_pp:4}, \xval{contrasts/panel/hidden/high_pp:4}] pp.
+The hidden-minus-stated contrast was \xval{contrasts/panel/hidden/delta_pp:2} pp, with 95\% interval [\xval{contrasts/panel/hidden/low_pp:4}, \xval{contrasts/panel/hidden/high_pp:4}] pp.
 Stating the rate helped on \xval{contrasts/panel/hidden/wins} projects, hurt on \xval{contrasts/panel/hidden/losses}, and tied on \xval{contrasts/panel/hidden/ties}.
-The magnitude is small relative to the five-point benchmark.
+The interval lies entirely below zero, favoring the hidden condition. The magnitude is small relative to the five-point benchmark.
 
 The contrasts differ by profile (Fig.~\ref{fig:intervals}), with \xval{contrasts/olmo/hidden/delta_pp:2} pp for OLMo, \xval{contrasts/rnj/hidden/delta_pp:2} pp for Rnj and \xval{contrasts/gemma/hidden/delta_pp:2} pp for Gemma.
 Omitting OLMo reverses the sign to \xval{sensitivity/omit_olmo/delta_pp:2} pp.
@@ -656,9 +656,9 @@ Only \xval{cap/explicit_linked} sites specify a setting. Each agrees uniquely wi
 
 In \code{w3lib}, \xval{cap/paired_arguments} URLs appear in tests both with and without an explicit \code{keep\_fragments=True}.
 One file alone matches the omitted setting's expectation and the other alone matches the explicit one.
-Of \xval{assertions/paired/orders} row-order pairs, \xval{assertions/paired/switched} switch which expectation the selected file meets.
+Of \xval{assertions/paired/orders} distinct prompt pairs, \xval{assertions/paired/switched} switch which expectation the selected file meets.
 Both choices have expected loss \xval{cases/P10/x_loss} because the calibration URL has no fragment and reveals nothing about the request.
-Unchanged risk can coexist with a change that matters to a specific test.
+Applying those pairs to all three URLs gives \xval{cap/opposing_changes} changes in \xval{cap/paired_applications} comparisons. These reuse the same decisions.
 
 \emph{Changing one end of an interface.}
 In Fig.~\ref{fig:receiver}, the model's second choice has lower expected loss across the simulated requests.
@@ -679,13 +679,13 @@ Rounding to five decimal places reproduced the readbacks.
 \finding{3}{The original checks frequently admit both files. The measured consequences depend on the chosen check, the input mix and the downstream comparison. A change in program text output alone overstates the number of differences visible through the readers we tested.}
 
 \section{Discussion}
-\subsection{What a maintainer could verify}
-A choice of default suppresses information at every call site that omits the argument.
-Here the two alternatives are explicit and executable.
-For a given candidate pair a maintainer can first search for an input where they disagree and then seek a trusted expected result for that input.
-This separates the inexpensive task of finding a distinguishing example from the harder task of deciding which behavior to preserve.
-If the simulated rate and observation channel were genuinely known, the simple rate rule would already outperform the tested assistant profiles in this setting.
-In practice a developer may not know how representative an example is.
+\subsection{Which behavior must the caller preserve?}
+Consider the \code{w3lib} calls. For one fixed menu, OLMo selected the file that drops the fragment, then the file that keeps it when we reversed the probability rows.
+Both behaviors have precedents in the release tests for exactly the same URL. A maintainer reviewing a link extractor could ask whether two links into different sections should remain distinguishable.
+A test using only a URL without a fragment cannot answer that question. A URL with a fragment separates the files, but deciding which output to assert still requires the caller's contract.
+For a coordinate encoder, the answer also depends on which decoder is already deployed. Coordinating both ends can hide an incompatibility that a client updating only the encoder would encounter.
+Likewise, the negative primary contrast gives little reason to withhold trustworthy information in practice. The rate rule used the same information effectively, and removing OLMo reversed the sign.
+Rnj's copying failure leaves open whether a wrong file reflects the interpretation of evidence or difficulty expressing the choice.
 
 We quantified an idealized follow-up after the original check passes.
 We reserved one of the eight withheld inputs as a possible additional question, evaluated all policies on the same other seven, and rotated the reserved input.
@@ -714,7 +714,7 @@ Its later segment has only \xval{fixtures/later/projects} eligible projects and 
 The two segments also have little overlap in the priorities used to rank candidates. Their difference cannot isolate a time effect.
 In a separate replay with two HTTPX versions, \xval{applications/httpx/conditions/A/byte_change} of \xval{applications/httpx/conditions/A/measured} request bodies derived from test expectations changed bytes, with \xval{applications/httpx/conditions/A/read_change} observed changes after JSON decoding.
 The artifact details the sampling, attrition and readback.
-The different selection rules, interventions and outcomes make a pooled effect inappropriate.
+In a separate Kombu replay both MessagePack settings satisfied the upstream fixture comparison. Substituting the alternative for the explicitly chosen binary mode caused a decoding failure on one archived input and converted bytes to text on another. This hypothetical edit illustrates a risk at the reader interface. It establishes no defect in Kombu.
 
 \section{Threats to Validity}
 \subsection{Construct validity}
@@ -760,16 +760,16 @@ The bootstrap varies project composition alone. It cannot quantify unobserved lo
 The multiple supplementary comparisons and post hoc probes have descriptive status.
 
 \section{Conclusion}
-Under the implemented configuration, stating the reliability of an example yielded a small increase in expected disagreement.
-The registered improvement hypothesis lacks support.
-The full unmodified-loader comparison remains unresolved.
+In the implemented panel the entire project interval favors hiding the reliability of the example.
+The registered improvement hypothesis lacks support. The direction depends on the profile mix.
+The comparison with an unmodified Rnj loader remains unresolved.
 Displaying the posterior helped on average, yet changing its presentation could still select another program.
 The consequences vary with the input and the program that consumes the output.
 A useful test separates the plausible files and checks an independently justified expectation at the interface a maintainer needs to preserve.
 
 \section*{Data and Reproducibility}
 The registration is public~\cite{osf}.
-The local review package contains pinned archives, reader and execution receipts, per-project tables, a claim-to-source ledger and a separate scorer.
+The review package includes a Transparent Changes record, pinned archives, execution receipts, per-project tables, a claim ledger and an independent scoring implementation.
 It reconstructs the response schedule, selected files, weighted losses and intervals offline.
 The two scoring paths agree on the checked fields.
 Network retrieval of third-party inputs and an isolated macOS execution path are optional and distinct from the archived analysis.
@@ -783,7 +783,7 @@ For this revision, OpenAI Codex (GPT-6) generated all sections of the manuscript
 The internal reviews are AI-generated. No human ratings enter the outcome.
 Human verification of claims, citations, contributions and final wording is pending.
 
-\IEEEtriggeratref{24}
+\IEEEtriggeratref{21}
 \bibliographystyle{IEEEtran}
 \bibliography{references}
 \end{document}

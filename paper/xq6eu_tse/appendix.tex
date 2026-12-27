@@ -1025,7 +1025,7 @@ The change in membership is substantial.
 A different archived example uses Kombu \xval{applications/kombu/versions/kombu} and MessagePack \xval{applications/kombu/versions/msgpack}.
 Both encodings match the upstream fixture.
 Of four diagnostic probes, the binary-aware setting reproduces \xval{applications/kombu/receipts/matches_True} and the alternative \xval{applications/kombu/receipts/matches_False}.
-The latter yields a \code{UnicodeDecodeError} in one case and changes a nested byte string to text in another.
+The latter yields a \code{DecodeError} wrapping a \code{UnicodeDecodeError} in one case and changes a nested byte string to text in another.
 Two display pairs from the older witness change the selected setting.
 These hand-selected probes establish possible receiver-visible consequences. They are outside the main study and separate from the anonymous archive.
 

@@ -14,15 +14,15 @@ class TraceValue(unittest.TestCase):
         cls.data = t.ledger()
 
     def test_announced_coverage(self):
-        self.assertEqual(len(self.data), 1909)
-        self.assertEqual(len(t.select(self.data, pdf="manuscript")), 324)
+        self.assertEqual(len(self.data), 1914)
+        self.assertEqual(len(t.select(self.data, pdf="manuscript")), 329)
         self.assertEqual(len(t.select(self.data, pdf="appendix")), 1585)
         self.assertEqual(len({r["file"] for r in self.data}), 69)
         self.assertEqual(len({r["key"] for r in self.data}), 1695)
 
     def test_duplicate_display_uses_context(self):
         matches = t.select(self.data,value="−0.75")
-        self.assertEqual([r["occurrence"] for r in matches],["5","79","565","727","1325"])
+        self.assertEqual([r["occurrence"] for r in matches],["5","82","570","732","1330"])
         a, = t.select(matches,pdf="manuscript",page=1)
         b, = t.select(matches,pdf="appendix",page=10)
         self.assertEqual(a["value"],"-0.75")
@@ -79,7 +79,7 @@ class TraceValue(unittest.TestCase):
         run("printed.csv",b",34.17,",b",34.92,","occurrence 3")
         run("claims.csv",b"row 2 / risk_pct",b"row 3 / risk_pct","occurrence 3")
         run("summary.json",b"{", b"{ ","source digest")
-        run("printed.csv",b"manuscript.tex,11,8",b"manuscript.tex,11,9","index mismatch")
+        run("printed.csv",b"manuscript.tex,10,93",b"manuscript.tex,10,94","index mismatch")
 
 
 if __name__ == "__main__":

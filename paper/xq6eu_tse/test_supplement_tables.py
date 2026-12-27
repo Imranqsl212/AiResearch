@@ -39,10 +39,13 @@ class SupplementTables(unittest.TestCase):
             columns = [int(c) for c in r["columns"].split()]
             self.assertEqual(sorted(set(columns)),columns)
             self.assertTrue(1 <= min(columns) <= max(columns) <= len(values))
-        self.assertEqual(len(docs),16)
+        self.assertEqual(len(docs),17)
         self.assertEqual(len(docs["SEQUENCE.md"]),2)
         self.assertEqual(sum(len(r["columns"].split()) for r in items if r["document"]=="SEQUENCE.md"),69)
         self.assertIn('CAP.md',docs)
+        self.assertEqual(len(docs["TRANSPARENT_CHANGES.md"][2]),4)
+        self.assertEqual(sum(len(r["columns"].split()) for r in items
+                             if r["document"]=="TRANSPARENT_CHANGES.md"),20)
 
 
 if __name__ == "__main__":

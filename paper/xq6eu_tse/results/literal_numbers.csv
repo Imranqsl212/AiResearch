@@ -1,7 +1,8 @@
 id,kind,document,line,column,token,evidence
-scope,registered design,manuscript.tex,9,64,one,results/summary.json results/controls.csv results/bounds.csv results/risks.csv results/upstream.json results/pairs.csv results/cap.json results/casebook.json
-scope,registered design,manuscript.tex,11,64,three,results/summary.json results/controls.csv results/bounds.csv results/risks.csv results/upstream.json results/pairs.csv results/cap.json results/casebook.json
-scope,registered design,manuscript.tex,11,168,eight,results/summary.json results/controls.csv results/bounds.csv results/risks.csv results/upstream.json results/pairs.csv results/cap.json results/casebook.json
+scope,registered design,manuscript.tex,10,10,three,results/summary.json results/controls.csv results/bounds.csv results/risks.csv results/upstream.json results/pairs.csv results/cap.json results/casebook.json
+scope,registered design,manuscript.tex,10,64,two,results/summary.json results/controls.csv results/bounds.csv results/risks.csv results/upstream.json results/pairs.csv results/cap.json results/casebook.json
+scope,registered design,manuscript.tex,11,46,eight,results/summary.json results/controls.csv results/bounds.csv results/risks.csv results/upstream.json results/pairs.csv results/cap.json results/casebook.json
+scope,registered design,manuscript.tex,13,43,one,results/summary.json results/controls.csv results/bounds.csv results/risks.csv results/upstream.json results/pairs.csv results/cap.json results/casebook.json
 scope,registered design,manuscript.tex,15,127,95,results/summary.json results/controls.csv results/bounds.csv results/risks.csv results/upstream.json results/pairs.csv results/cap.json results/casebook.json
 consumers,retrospective,manuscript.tex,20,4,three,CONSUMERS.md results/consumers.json results/consumer_summary.csv results/consumer_risks.csv results/consumer_inputs.csv results/consumer_profiles.csv figures/receiver.csv results/consumer_totals.csv
 example,observed case,manuscript.tex,36,6,one,results/casebook.json results/cases.csv results/reader_cases.csv results/context.json results/roster.csv
@@ -180,8 +181,9 @@ coverage,observed runs,manuscript.tex,378,5,first,results/coverage.csv results/s
 coverage,observed runs,manuscript.tex,389,27,one,results/coverage.csv results/summary.json results/risks.csv results/casebook.json results/controls.csv
 primary,primary result,manuscript.tex,415,168,five,results/contrasts.csv results/projects.csv results/risks.csv results/sensitivity.csv
 primary,primary result,manuscript.tex,419,15,1,results/contrasts.csv results/projects.csv results/risks.csv results/sensitivity.csv
-primary,primary result,manuscript.tex,421,95,95,results/contrasts.csv results/projects.csv results/risks.csv results/sensitivity.csv
-primary,primary result,manuscript.tex,423,40,five,results/contrasts.csv results/projects.csv results/risks.csv results/sensitivity.csv
+primary,primary result,manuscript.tex,421,88,95,results/contrasts.csv results/projects.csv results/risks.csv results/sensitivity.csv
+primary,primary result,manuscript.tex,423,34,zero,results/contrasts.csv results/projects.csv results/risks.csv results/sensitivity.csv
+primary,primary result,manuscript.tex,423,110,five,results/contrasts.csv results/projects.csv results/risks.csv results/sensitivity.csv
 loader,sensitivity,manuscript.tex,432,25,three,results/bounds.csv results/coverage.csv
 conditional_loader,sensitivity,manuscript.tex,435,123,1,LOADER.md results/loader.json results/loader_crossings.csv results/loader_witnesses.csv
 dependence,sensitivity,manuscript.tex,445,43,zero,results/sensitivity.csv results/leave_one_out.csv results/exact_bootstrap.csv results/contrasts.csv results/summary.json
@@ -254,6 +256,7 @@ uncapped,sensitivity,manuscript.tex,651,6,17,CAP_PLAN.md CAP.md cap.py results/c
 expectations,retrospective,manuscript.tex,657,11,3,ASSERTIONS.md CAP.md results/assertion_sites.csv results/assertion_links.csv results/cap_modes.csv results/cap_pairs.csv results/cap_links.csv results/assertion_modes.csv results/assertions.json results/cap.json results/cases.csv results/upstream.json
 expectations,retrospective,manuscript.tex,658,1,One,ASSERTIONS.md CAP.md results/assertion_sites.csv results/assertion_links.csv results/cap_modes.csv results/cap_pairs.csv results/cap_links.csv results/assertion_modes.csv results/assertions.json results/cap.json results/cases.csv results/upstream.json
 expectations,retrospective,manuscript.tex,658,99,one,ASSERTIONS.md CAP.md results/assertion_sites.csv results/assertion_links.csv results/cap_modes.csv results/cap_pairs.csv results/cap_links.csv results/assertion_modes.csv results/assertions.json results/cap.json results/cases.csv results/upstream.json
+expectations,retrospective,manuscript.tex,661,29,three,ASSERTIONS.md CAP.md results/assertion_sites.csv results/assertion_links.csv results/cap_modes.csv results/cap_pairs.csv results/cap_links.csv results/assertion_modes.csv results/assertions.json results/cap.json results/cases.csv results/upstream.json
 consumers,retrospective,manuscript.tex,663,16,one,CONSUMERS.md results/consumers.json results/consumer_summary.csv results/consumer_risks.csv results/consumer_inputs.csv results/consumer_profiles.csv figures/receiver.csv results/consumer_totals.csv
 consumers,retrospective,manuscript.tex,664,41,second,CONSUMERS.md results/consumers.json results/consumer_summary.csv results/consumer_risks.csv results/consumer_inputs.csv results/consumer_profiles.csv figures/receiver.csv results/consumer_totals.csv
 consumers,retrospective,manuscript.tex,665,72,two,CONSUMERS.md results/consumers.json results/consumer_summary.csv results/consumer_risks.csv results/consumer_inputs.csv results/consumer_profiles.csv figures/receiver.csv results/consumer_totals.csv
@@ -261,21 +264,23 @@ consumers,retrospective,manuscript.tex,671,10,three,CONSUMERS.md results/consume
 consumers,retrospective,manuscript.tex,674,38,two,CONSUMERS.md results/consumers.json results/consumer_summary.csv results/consumer_risks.csv results/consumer_inputs.csv results/consumer_profiles.csv figures/receiver.csv results/consumer_totals.csv
 precision,retrospective,manuscript.tex,677,13,five,COORDINATE_PLAN.md results/coordinate_totals.csv evidence/coordinates.json results/cases.csv results/consumer_risks.csv results/consumer_totals.csv
 expectations,retrospective,manuscript.tex,679,10,3,ASSERTIONS.md CAP.md results/assertion_sites.csv results/assertion_links.csv results/cap_modes.csv results/cap_pairs.csv results/cap_links.csv results/assertion_modes.csv results/assertions.json results/cap.json results/cases.csv results/upstream.json
-maintenance,interpretation,manuscript.tex,684,10,two,results/triage.csv results/triage_cells.csv triage.py
-maintenance,interpretation,manuscript.tex,685,45,first,results/triage.csv results/triage_cells.csv triage.py
-maintenance,interpretation,manuscript.tex,691,13,one,results/triage.csv results/triage_cells.csv triage.py
-maintenance,interpretation,manuscript.tex,691,24,eight,results/triage.csv results/triage_cells.csv triage.py
-maintenance,interpretation,manuscript.tex,691,122,seven,results/triage.csv results/triage_cells.csv triage.py
-maintenance,interpretation,manuscript.tex,693,78,one,results/triage.csv results/triage_cells.csv triage.py
-maintenance,interpretation,manuscript.tex,693,89,seven,results/triage.csv results/triage_cells.csv triage.py
-maintenance,interpretation,manuscript.tex,694,36,two,results/triage.csv results/triage_cells.csv triage.py
-maintenance,interpretation,manuscript.tex,698,71,two,results/triage.csv results/triage_cells.csv triage.py
+maintenance,interpretation,manuscript.tex,683,21,3,results/triage.csv results/triage_cells.csv triage.py results/assertion_links.csv results/cap_links.csv results/roster.csv results/controls.csv results/sensitivity.csv results/consumer_summary.csv
+maintenance,interpretation,manuscript.tex,683,38,one,results/triage.csv results/triage_cells.csv triage.py results/assertion_links.csv results/cap_links.csv results/roster.csv results/controls.csv results/sensitivity.csv results/consumer_summary.csv
+maintenance,interpretation,manuscript.tex,684,137,two,results/triage.csv results/triage_cells.csv triage.py results/assertion_links.csv results/cap_links.csv results/roster.csv results/controls.csv results/sensitivity.csv results/consumer_summary.csv
+maintenance,interpretation,manuscript.tex,691,13,one,results/triage.csv results/triage_cells.csv triage.py results/assertion_links.csv results/cap_links.csv results/roster.csv results/controls.csv results/sensitivity.csv results/consumer_summary.csv
+maintenance,interpretation,manuscript.tex,691,24,eight,results/triage.csv results/triage_cells.csv triage.py results/assertion_links.csv results/cap_links.csv results/roster.csv results/controls.csv results/sensitivity.csv results/consumer_summary.csv
+maintenance,interpretation,manuscript.tex,691,122,seven,results/triage.csv results/triage_cells.csv triage.py results/assertion_links.csv results/cap_links.csv results/roster.csv results/controls.csv results/sensitivity.csv results/consumer_summary.csv
+maintenance,interpretation,manuscript.tex,693,78,one,results/triage.csv results/triage_cells.csv triage.py results/assertion_links.csv results/cap_links.csv results/roster.csv results/controls.csv results/sensitivity.csv results/consumer_summary.csv
+maintenance,interpretation,manuscript.tex,693,89,seven,results/triage.csv results/triage_cells.csv triage.py results/assertion_links.csv results/cap_links.csv results/roster.csv results/controls.csv results/sensitivity.csv results/consumer_summary.csv
+maintenance,interpretation,manuscript.tex,694,36,two,results/triage.csv results/triage_cells.csv triage.py results/assertion_links.csv results/cap_links.csv results/roster.csv results/controls.csv results/sensitivity.csv results/consumer_summary.csv
+maintenance,interpretation,manuscript.tex,698,71,two,results/triage.csv results/triage_cells.csv triage.py results/assertion_links.csv results/cap_links.csv results/roster.csv results/controls.csv results/sensitivity.csv results/consumer_summary.csv
 letters,historical,manuscript.tex,705,15,60,results/history.json results/anonymous.csv legacy.py
 letters,historical,manuscript.tex,705,54,3,results/history.json results/anonymous.csv legacy.py
 repositories,historical,manuscript.tex,710,1,Two,results/history.json results/fixtures.csv results/parallel_work.csv
 repositories,historical,manuscript.tex,713,102,zero,results/history.json results/fixtures.csv results/parallel_work.csv
 support,historical audit,manuscript.tex,714,5,two,SELECTION.md results/selection_join.csv results/selection.json results/selection_strata.csv results/selection_overlap.csv results/selection_revisions.csv
-application,historical,manuscript.tex,715,27,two,results/applications.json evidence/public_replay.json evidence/application_replay.json results/site_pairs.csv
+application,historical,manuscript.tex,715,27,two,results/applications.json evidence/public_replay.json evidence/application_replay.json results/site_pairs.csv applications.py
+application,historical,manuscript.tex,717,193,one,results/applications.json evidence/public_replay.json evidence/application_replay.json results/site_pairs.csv applications.py
 construct,interpretation,manuscript.tex,724,5,two,results/roster.csv design.py
 construct,interpretation,manuscript.tex,725,66,three,results/roster.csv design.py
 construct,interpretation,manuscript.tex,726,114,one,results/roster.csv design.py
@@ -286,8 +291,8 @@ limits,interpretation,manuscript.tex,743,38,one,results/context.json results/ups
 limits,interpretation,manuscript.tex,743,83,two,results/context.json results/upstream_projects.csv results/sensitivity.csv CONSUMER_PLAN.md results/selection_overlap.csv results/casebook.json results/upstream.json
 limits,interpretation,manuscript.tex,746,159,one,results/context.json results/upstream_projects.csv results/sensitivity.csv CONSUMER_PLAN.md results/selection_overlap.csv results/casebook.json results/upstream.json
 limits,interpretation,manuscript.tex,749,41,three,results/context.json results/upstream_projects.csv results/sensitivity.csv CONSUMER_PLAN.md results/selection_overlap.csv results/casebook.json results/upstream.json
-reproduction,audit,manuscript.tex,774,5,two,results/agreement.csv results/denominators.csv forward.py REPRODUCE.md results/pairs.csv results/summary.json
-reproduction,audit,manuscript.tex,775,22,third,results/agreement.csv results/denominators.csv forward.py REPRODUCE.md results/pairs.csv results/summary.json
+reproduction,audit,manuscript.tex,774,5,two,results/agreement.csv results/denominators.csv forward.py REPRODUCE.md results/pairs.csv results/summary.json TRANSPARENT_CHANGES.md
+reproduction,audit,manuscript.tex,775,22,third,results/agreement.csv results/denominators.csv forward.py REPRODUCE.md results/pairs.csv results/summary.json TRANSPARENT_CHANGES.md
 disclosure,editorial,manuscript.tex,780,50,6,manuscript.tex appendix.tex VERSIONS.md evidence/predecessor.json
 disclosure,editorial,manuscript.tex,782,38,6,manuscript.tex appendix.tex VERSIONS.md evidence/predecessor.json
 scope,registered design,appendix.tex,5,52,6,results/summary.json results/controls.csv results/bounds.csv results/risks.csv results/upstream.json results/pairs.csv results/cap.json results/casebook.json
@@ -474,9 +479,9 @@ dependence,sensitivity,appendix.tex,382,25,30,results/sensitivity.csv results/le
 dependence,sensitivity,appendix.tex,382,44,first,results/sensitivity.csv results/leave_one_out.csv results/exact_bootstrap.csv results/contrasts.csv results/summary.json
 dependence,sensitivity,appendix.tex,382,77,2.5,results/sensitivity.csv results/leave_one_out.csv results/exact_bootstrap.csv results/contrasts.csv results/summary.json
 dependence,sensitivity,appendix.tex,382,87,97.5,results/sensitivity.csv results/leave_one_out.csv results/exact_bootstrap.csv results/contrasts.csv results/summary.json
-reproduction,audit,appendix.tex,389,10,One,results/agreement.csv results/denominators.csv forward.py REPRODUCE.md results/pairs.csv results/summary.json
-reproduction,audit,appendix.tex,389,54,two,results/agreement.csv results/denominators.csv forward.py REPRODUCE.md results/pairs.csv results/summary.json
-reproduction,audit,appendix.tex,389,220,eight,results/agreement.csv results/denominators.csv forward.py REPRODUCE.md results/pairs.csv results/summary.json
+reproduction,audit,appendix.tex,389,10,One,results/agreement.csv results/denominators.csv forward.py REPRODUCE.md results/pairs.csv results/summary.json TRANSPARENT_CHANGES.md
+reproduction,audit,appendix.tex,389,54,two,results/agreement.csv results/denominators.csv forward.py REPRODUCE.md results/pairs.csv results/summary.json TRANSPARENT_CHANGES.md
+reproduction,audit,appendix.tex,389,220,eight,results/agreement.csv results/denominators.csv forward.py REPRODUCE.md results/pairs.csv results/summary.json TRANSPARENT_CHANGES.md
 loss,registered definition,appendix.tex,418,46,one,"S8/osf_answers.json#344-62,66,79,81 results/bounds.csv results/denominators.csv results/summary.json"
 loss,registered definition,appendix.tex,419,56,0,"S8/osf_answers.json#344-62,66,79,81 results/bounds.csv results/denominators.csv results/summary.json"
 loss,registered definition,appendix.tex,419,58,1,"S8/osf_answers.json#344-62,66,79,81 results/bounds.csv results/denominators.csv results/summary.json"
@@ -574,17 +579,17 @@ allocation,retrospective,appendix.tex,617,1,5,results/suites.csv results/suite_c
 allocation,retrospective,appendix.tex,618,1,6,results/suites.csv results/suite_cells.csv check_design.py
 allocation,retrospective,appendix.tex,619,1,7,results/suites.csv results/suite_cells.csv check_design.py
 allocation,retrospective,appendix.tex,620,1,8,results/suites.csv results/suite_cells.csv check_design.py
-maintenance,interpretation,appendix.tex,625,20,second,results/triage.csv results/triage_cells.csv triage.py
-maintenance,interpretation,appendix.tex,627,89,two,results/triage.csv results/triage_cells.csv triage.py
-maintenance,interpretation,appendix.tex,628,23,eight,results/triage.csv results/triage_cells.csv triage.py
-maintenance,interpretation,appendix.tex,628,104,seven,results/triage.csv results/triage_cells.csv triage.py
-maintenance,interpretation,appendix.tex,629,25,one,results/triage.csv results/triage_cells.csv triage.py
-maintenance,interpretation,appendix.tex,630,34,eight,results/triage.csv results/triage_cells.csv triage.py
-maintenance,interpretation,appendix.tex,633,151,first,results/triage.csv results/triage_cells.csv triage.py
-maintenance,interpretation,appendix.tex,637,26,second,results/triage.csv results/triage_cells.csv triage.py
-maintenance,interpretation,appendix.tex,641,41,seven,results/triage.csv results/triage_cells.csv triage.py
-maintenance,interpretation,appendix.tex,641,143,second,results/triage.csv results/triage_cells.csv triage.py
-maintenance,interpretation,appendix.tex,650,1,One,results/triage.csv results/triage_cells.csv triage.py
+maintenance,interpretation,appendix.tex,625,20,second,results/triage.csv results/triage_cells.csv triage.py results/assertion_links.csv results/cap_links.csv results/roster.csv results/controls.csv results/sensitivity.csv results/consumer_summary.csv
+maintenance,interpretation,appendix.tex,627,89,two,results/triage.csv results/triage_cells.csv triage.py results/assertion_links.csv results/cap_links.csv results/roster.csv results/controls.csv results/sensitivity.csv results/consumer_summary.csv
+maintenance,interpretation,appendix.tex,628,23,eight,results/triage.csv results/triage_cells.csv triage.py results/assertion_links.csv results/cap_links.csv results/roster.csv results/controls.csv results/sensitivity.csv results/consumer_summary.csv
+maintenance,interpretation,appendix.tex,628,104,seven,results/triage.csv results/triage_cells.csv triage.py results/assertion_links.csv results/cap_links.csv results/roster.csv results/controls.csv results/sensitivity.csv results/consumer_summary.csv
+maintenance,interpretation,appendix.tex,629,25,one,results/triage.csv results/triage_cells.csv triage.py results/assertion_links.csv results/cap_links.csv results/roster.csv results/controls.csv results/sensitivity.csv results/consumer_summary.csv
+maintenance,interpretation,appendix.tex,630,34,eight,results/triage.csv results/triage_cells.csv triage.py results/assertion_links.csv results/cap_links.csv results/roster.csv results/controls.csv results/sensitivity.csv results/consumer_summary.csv
+maintenance,interpretation,appendix.tex,633,151,first,results/triage.csv results/triage_cells.csv triage.py results/assertion_links.csv results/cap_links.csv results/roster.csv results/controls.csv results/sensitivity.csv results/consumer_summary.csv
+maintenance,interpretation,appendix.tex,637,26,second,results/triage.csv results/triage_cells.csv triage.py results/assertion_links.csv results/cap_links.csv results/roster.csv results/controls.csv results/sensitivity.csv results/consumer_summary.csv
+maintenance,interpretation,appendix.tex,641,41,seven,results/triage.csv results/triage_cells.csv triage.py results/assertion_links.csv results/cap_links.csv results/roster.csv results/controls.csv results/sensitivity.csv results/consumer_summary.csv
+maintenance,interpretation,appendix.tex,641,143,second,results/triage.csv results/triage_cells.csv triage.py results/assertion_links.csv results/cap_links.csv results/roster.csv results/controls.csv results/sensitivity.csv results/consumer_summary.csv
+maintenance,interpretation,appendix.tex,650,1,One,results/triage.csv results/triage_cells.csv triage.py results/assertion_links.csv results/cap_links.csv results/roster.csv results/controls.csv results/sensitivity.csv results/consumer_summary.csv
 readers,retrospective,appendix.tex,657,49,five,results/reader_effects.csv results/endpoints.csv results/context.json
 readers,retrospective,appendix.tex,659,30,20,results/reader_effects.csv results/endpoints.csv results/context.json
 readers,retrospective,appendix.tex,659,78,two,results/reader_effects.csv results/endpoints.csv results/context.json
@@ -736,15 +741,15 @@ transport,reproduction,appendix.tex,1009,6,5,results/transport.csv evidence/sour
 transport,reproduction,appendix.tex,1009,12,14,results/transport.csv evidence/source_replay.jsonl evidence/tag_replay.jsonl
 transport,reproduction,appendix.tex,1011,5,six,results/transport.csv evidence/source_replay.jsonl evidence/tag_replay.jsonl
 transport,reproduction,appendix.tex,1013,79,five,results/transport.csv evidence/source_replay.jsonl evidence/tag_replay.jsonl
-application,historical,appendix.tex,1015,70,0.27.2,results/applications.json evidence/public_replay.json evidence/application_replay.json results/site_pairs.csv
-application,historical,appendix.tex,1015,81,0.28.0,results/applications.json evidence/public_replay.json evidence/application_replay.json results/site_pairs.csv
-application,historical,appendix.tex,1017,5,two,results/applications.json evidence/public_replay.json evidence/application_replay.json results/site_pairs.csv
-application,historical,appendix.tex,1017,22,two,results/applications.json evidence/public_replay.json evidence/application_replay.json results/site_pairs.csv
-application,historical,appendix.tex,1020,44,one,results/applications.json evidence/public_replay.json evidence/application_replay.json results/site_pairs.csv
-application,historical,appendix.tex,1020,68,one,results/applications.json evidence/public_replay.json evidence/application_replay.json results/site_pairs.csv
-application,historical,appendix.tex,1027,4,four,results/applications.json evidence/public_replay.json evidence/application_replay.json results/site_pairs.csv
-application,historical,appendix.tex,1028,50,one,results/applications.json evidence/public_replay.json evidence/application_replay.json results/site_pairs.csv
-application,historical,appendix.tex,1029,1,Two,results/applications.json evidence/public_replay.json evidence/application_replay.json results/site_pairs.csv
+application,historical,appendix.tex,1015,70,0.27.2,results/applications.json evidence/public_replay.json evidence/application_replay.json results/site_pairs.csv applications.py
+application,historical,appendix.tex,1015,81,0.28.0,results/applications.json evidence/public_replay.json evidence/application_replay.json results/site_pairs.csv applications.py
+application,historical,appendix.tex,1017,5,two,results/applications.json evidence/public_replay.json evidence/application_replay.json results/site_pairs.csv applications.py
+application,historical,appendix.tex,1017,22,two,results/applications.json evidence/public_replay.json evidence/application_replay.json results/site_pairs.csv applications.py
+application,historical,appendix.tex,1020,44,one,results/applications.json evidence/public_replay.json evidence/application_replay.json results/site_pairs.csv applications.py
+application,historical,appendix.tex,1020,68,one,results/applications.json evidence/public_replay.json evidence/application_replay.json results/site_pairs.csv applications.py
+application,historical,appendix.tex,1027,4,four,results/applications.json evidence/public_replay.json evidence/application_replay.json results/site_pairs.csv applications.py
+application,historical,appendix.tex,1028,80,one,results/applications.json evidence/public_replay.json evidence/application_replay.json results/site_pairs.csv applications.py
+application,historical,appendix.tex,1029,1,Two,results/applications.json evidence/public_replay.json evidence/application_replay.json results/site_pairs.csv applications.py
 pass,secondary result,appendix.tex,1032,33,6,UNCERTAINTY.md results/denominators.csv results/order.csv results/casebook.json results/risks.csv results/summary.json
 pass,secondary result,appendix.tex,1035,74,one,UNCERTAINTY.md results/denominators.csv results/order.csv results/casebook.json results/risks.csv results/summary.json
 pass,secondary result,appendix.tex,1039,39,zero,UNCERTAINTY.md results/denominators.csv results/order.csv results/casebook.json results/risks.csv results/summary.json
@@ -810,8 +815,8 @@ precision,retrospective,appendix.tex,1191,57,10,COORDINATE_PLAN.md results/coord
 precision,retrospective,appendix.tex,1191,60,5,COORDINATE_PLAN.md results/coordinate_totals.csv evidence/coordinates.json results/cases.csv results/consumer_risks.csv results/consumer_totals.csv
 precision,retrospective,appendix.tex,1192,50,64,COORDINATE_PLAN.md results/coordinate_totals.csv evidence/coordinates.json results/cases.csv results/consumer_risks.csv results/consumer_totals.csv
 precision,retrospective,appendix.tex,1192,146,zero,COORDINATE_PLAN.md results/coordinate_totals.csv evidence/coordinates.json results/cases.csv results/consumer_risks.csv results/consumer_totals.csv
-reproduction,audit,appendix.tex,1201,27,second,results/agreement.csv results/denominators.csv forward.py REPRODUCE.md results/pairs.csv results/summary.json
-reproduction,audit,appendix.tex,1202,5,second,results/agreement.csv results/denominators.csv forward.py REPRODUCE.md results/pairs.csv results/summary.json
+reproduction,audit,appendix.tex,1201,27,second,results/agreement.csv results/denominators.csv forward.py REPRODUCE.md results/pairs.csv results/summary.json TRANSPARENT_CHANGES.md
+reproduction,audit,appendix.tex,1202,5,second,results/agreement.csv results/denominators.csv forward.py REPRODUCE.md results/pairs.csv results/summary.json TRANSPARENT_CHANGES.md
 example,observed case,appendix.tex,1211,32,one,results/casebook.json results/cases.csv results/reader_cases.csv results/context.json results/roster.csv
 example,observed case,appendix.tex,1212,129,22,results/casebook.json results/cases.csv results/reader_cases.csv results/context.json results/roster.csv
 example,observed case,appendix.tex,1212,132,1,results/casebook.json results/cases.csv results/reader_cases.csv results/context.json results/roster.csv

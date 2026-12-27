@@ -201,7 +201,8 @@ def inspect(path):
             "34.17% to 34.92%", "−0.75 percentage points", "95% interval −1.31 to −0.19",
             "9.33% mismatch", "30.89% mismatch", "271 of 1,368 pairs",
             "134 arguments", "17 releases", "195 eligible arguments", "84 of 116 changed outputs",
-            "directional hypothesis lacks support")), "primary and supplementary results in abstract")
+            "191 switches", "1,467 of 10,944", "failed one copying control",
+            "interval favors hiding reliability", "directional hypothesis lacks support")), "primary and supplementary results in abstract")
         require(150<=len(abstract.split())<=250, "abstract length")
         data["abstract_words"]=len(abstract.split())
         from references_check import bibliography
