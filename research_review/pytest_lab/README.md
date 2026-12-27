@@ -13,3 +13,50 @@ The [oracle specification](../v2/ORACLES.md#binding-a-later-execution) requires 
 * Run each invocation in a new restricted local interpreter. For complete pairs, use the order previous, merged, merged, previous and check both file verdicts with the existing reducer and a separately specified truth table. Keep the domain synthetic. No experimental journal, tokens, study IDs or project mounting.
 
 This rehearsal cannot validate an observer against arbitrary software. It runs on the local development platform and cannot replace the isolated Linux environment, retained independent evidence, resource checks and explicit authorizations required by [the locks](../v2/LOCKS.md). It does not amend the [separate proposal on name binding](../scope_proposal/README_RU.md).
+
+## Results for the built-in fixtures
+
+On 27 December 2026 the [worker](worker.py) selected one item in each of 48 fabricated invocations. This table excludes 11 negative controls. Counts describe a deliberately chosen test suite. They give no estimate of the rate of failures, eligibility or missing evidence in GitHub.
+
+| Process status | Protocol outcome | Positions | Explanation |
+|---|---|---:|---|
+| 0 | Verified pass | 24 | One entry, a supported return and a successful assertion |
+| 0 | Unknown | 4 | Two repeated executions each of recursion and an unsupported set return |
+| 1 | Verified false assertion | 12 | The target returned and the comparison or truth test failed |
+| 1 | Verified target exception | 4 | Two each of a deliberately escaping AssertionError and ValueError |
+| 1 | Unknown | 4 | A type error while comparing the returned result, or an explicit synthetic MemoryError |
+
+The [static selector](../v2/oracles.py) chose the second source row in all four parameterized examples. For the equal-types example, the first row covers an integer already tested. The next two both use the boolean True and share a row digest. Checking the digest alone would accept the wrong row. The observer checked collection indices and typed values at two points. Changing one item index, even to the identical-valued row, produced no score. The hook observed one target entry for the control that changed a value between collection and test entry and none for the control that changed it before selection. Both stayed unresolved. In the first development run an early mismatch stopped the entry counter. Counting all entries changed only that diagnostic from zero to one. The verdict and all 48 regular records stayed identical.
+
+Of 24 candidate file verdicts after repeats, 12 passed, 8 failed and 4 remained unknown. Both files failed in one example although only one failed at the assertion. In another, both returned 1 and passed. One appended 2 to the list argument while the other left it unchanged. A return-only digest would have missed the change. A separate standard-library test changes only the post-call state in one otherwise successful repeat. The reducer marks that file unknown and keeps the other file's result.
+
+All 11 controls stayed unscored. Eight challenge paths, names, positions, row identity, argument types or the imported function. Three exercise setup, skip or teardown. A skipped item can exit with status 0. A teardown error can follow a successful return. Neither should be used to grade the implementation.
+
+## Reproduce from the repository root
+
+The default tests require only CPython 3.11.18. They do not import pytest or run the synthetic implementations.
+
+~~~sh
+python3.11 -ISB research_review/pytest_lab/test_lab.py -q
+~~~
+
+The optional exercise uses a Homebrew CPython 3.11.18 installation, macOS with sandbox-exec, uv and a pre-existing local wheel cache. Supply an empty temporary directory outside the project for the five packages. To avoid altering the global Python installation, the following commands make a short-lived copy. They stop when the distributions are absent. Never point the command at the study environment or an author archive.
+
+~~~sh
+(
+  set -eu
+  work=$(mktemp -d)
+  trap 'rm -rf -- "$work"' EXIT
+  uv --offline --no-progress --no-python-downloads pip install \
+    --python /opt/homebrew/bin/python3.11 --target "$work/deps" --link-mode copy \
+    --no-deps --only-binary :all: pytest==9.2.0 pluggy==1.7.0 packaging==26.4 \
+    iniconfig==2.3.1 pygments==2.21.1
+  /opt/homebrew/bin/python3.11 -ISB research_review/pytest_lab/run.py --deps "$work/deps"
+)
+~~~
+
+[The driver](run.py) verifies a manifest digest of the 476 staged Python source and metadata files before any dependency import. It also checks the selector digest. The final two runs produced identical output with the optional `--json` flag, including one trailing line feed, SHA-256 `1307458c08c1c7bbc29dfed2d493d8bf28285960b4f3f8b43c1c26cd00725561`. The default report checks the digest of just the canonical JSON before adding the line feed. Only the source and digest are retained here.
+
+The [collector hooks](https://docs.pytest.org/en/stable/reference/reference.html) access implementation-specific item and parameter metadata. The checks distinguish [parameter values](https://docs.pytest.org/en/stable/how-to/parametrize.html) from generated display labels. [Tracing events](https://docs.python.org/3.11/library/sys.html#sys.settrace) alone are ambiguous for a normal return of None versus an escaping exception. The observer additionally checks the specific [CPython instructions](https://docs.python.org/3.11/library/dis.html), source positions and the identity of the exception that reached pytest. This is intentionally narrow. Another interpreter, assertion rewriting, plugins or fixtures may change the observations.
+
+Every worker starts with cleared environment settings, a fresh directory, no network, no home or repository access, writes restricted to the temporary case directory, a 10-second CPU limit, 20-second process timeout and 2 MiB per-file limit. The lab uses isolated mode. It ignores PYTHONHASHSEED and exercises no unordered outputs as verified results. This native development harness is **not** the locked Linux guest. It does not attest complete process isolation, a memory cap, authenticated journaling, behavior with arbitrary projects, the absence of observer effects or the proposed B environment. In-process trace collection is developmental. The synthetic proof dictionaries have no authority outside this exercise.
