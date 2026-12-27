@@ -21,6 +21,7 @@ if __name__ == "__main__":
 from records import HERE, PIDS, decode, file_hash, render, require, tabulate
 
 KEYS = dict(
+    sequence_summary="series profile early",sequence_boundaries="series profile project",
     contrasts="profile left", projects="project", roster="project",
     risks="profile arm", controls="profile arm margin target",
     sensitivity="scope", bounds="scope", coverage="mode profile",
@@ -60,6 +61,8 @@ def derivation(key):
     """Root evidence and the path from input to output, beyond the final cell."""
     if key=="cap" or key.startswith("cap_"):
         return "cap", "evidence/{cap.jsonl,assertions.jsonl,upstream.jsonl,sdist.json} + " + MAIN[1]
+    if key in {"sequence_summary","sequence_boundaries"}:
+        return "sequence", "SEQUENCE_PLAN.md + " + MAIN[1] + " (main, repeat and code-omitted order)"
     if key=="dispatch":
         return "dispatch", "evidence/dispatch.jsonl + DECISION_REPLAY_PLAN.md + " + MAIN[1]
     if key=="harness_bounds":

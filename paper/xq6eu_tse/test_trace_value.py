@@ -14,15 +14,15 @@ class TraceValue(unittest.TestCase):
         cls.data = t.ledger()
 
     def test_announced_coverage(self):
-        self.assertEqual(len(self.data), 1900)
-        self.assertEqual(len(t.select(self.data, pdf="manuscript")), 318)
-        self.assertEqual(len(t.select(self.data, pdf="appendix")), 1582)
-        self.assertEqual(len({r["file"] for r in self.data}), 67)
-        self.assertEqual(len({r["key"] for r in self.data}), 1686)
+        self.assertEqual(len(self.data), 1909)
+        self.assertEqual(len(t.select(self.data, pdf="manuscript")), 324)
+        self.assertEqual(len(t.select(self.data, pdf="appendix")), 1585)
+        self.assertEqual(len({r["file"] for r in self.data}), 69)
+        self.assertEqual(len({r["key"] for r in self.data}), 1695)
 
     def test_duplicate_display_uses_context(self):
         matches = t.select(self.data,value="−0.75")
-        self.assertEqual([r["occurrence"] for r in matches],["5","79","559","721","1316"])
+        self.assertEqual([r["occurrence"] for r in matches],["5","79","565","727","1325"])
         a, = t.select(matches,pdf="manuscript",page=1)
         b, = t.select(matches,pdf="appendix",page=10)
         self.assertEqual(a["value"],"-0.75")
@@ -38,6 +38,13 @@ class TraceValue(unittest.TestCase):
         self.assertEqual(len(t.select(self.data, key="projects/P03/")),4)
         self.assertEqual(t.select(self.data, occurrence=0),[])
         self.assertEqual(t.select(self.data, value="6,228", occurrence=2)[0]["value"],"6228")
+
+    def test_order_sensitivity(self):
+        row, = t.select(self.data, claim="sequence", pdf="manuscript", value="73")
+        self.assertEqual(row["key"],"sequence_summary/rows/panel/all/uncovered_1")
+        self.assertEqual(row["page"], "6")
+        self.assertEqual(t.select(self.data, claim="sequence", pdf="appendix",value="9")[0]["key"],
+                         "sequence_summary/rate_distinct/panel/all/uncovered_1")
 
     def test_decimal_ties(self):
         for raw, shown in (("-0.0049999999999999999","0.00"),("0.005","0.01"),

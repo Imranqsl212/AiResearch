@@ -585,6 +585,22 @@ def extended():
           len(cc)==3 and all(F(r["amplitude_pp"])*(2*F(r["p_positive"])-1)==5 for r in cc)),
         ("A lower bound above the benchmark also meets the direction rule",len(scenarios)==72 and
          all(0<=F(r["benchmark_pct"])<=F(r["direction_pct"])<=100 for r in scenarios))])
+    order=table("results/sequence_boundaries")
+    rowblocks=[r for r in order if r["series"]=="rows"]
+    unique=[r for r in order if r["series"]=="rate_distinct"]
+    example,=[r for r in rowblocks if r["profile"]=="olmo" and r["project"]=="P26"]
+    def totals(pool,items):
+        return [sum(int(r[k]) for r in pool) for k in items.split()]
+    yield from parts("sensitivity to execution order",[
+        ("Retain all row-order and rate comparisons across 90 blocks each",
+         len(order)==180 and len(rowblocks)==90 and len(unique)==81 and
+         totals(order,"pairs switches")==[2052,351]),
+        ("Row-order lower certificates and exhaustive one and two boundary limits",
+         totals(rowblocks,"minimum uncovered_0 uncovered_1 uncovered_2 changed_calls_1 changed_calls_2")==
+         [139,271,73,15,384,79] and all(len(r["witness"].split())==int(r["minimum"]) for r in rowblocks)),
+        ("P26 disjoint row-order intervals and rate comparison totals",
+         example["witness"]=="1506-1517 1530-1540 1543-1546 1552-1554" and example["switches"]=="9"
+         and totals(unique,"switches uncovered_1 uncovered_2")==[72,9,1])])
     cases=table("results/file_pairs")
     full=[r for r in cases if r["scope"]=="full"]
     groups=Counter(x["blob"] for x in full if x["total"]=="1")

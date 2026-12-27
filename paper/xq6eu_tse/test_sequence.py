@@ -93,6 +93,12 @@ class Recorded(unittest.TestCase):
                 self.assertEqual(uncovered*int(block["different_per_switch"]),int(block[f"changed_calls_{k}"]))
         self.assertFalse(indexed)
 
+    def test_documented_orientation_totals(self):
+        pick=[r for r in self.summary if r["profile"]=="panel" and r["series"]=="rows"
+              and r["early"]!="all"]
+        self.assertEqual([(r["early"],r["first"],r["second"]) for r in pick],
+                         [("file0","89","33"),("file1","121","28")])
+
     def test_directions(self):
         for r in self.pair:
             if r["series"]=="rows" and r["switched"]=="1":
