@@ -16,6 +16,8 @@ The [prespecified contrast](paper/xq6eu_tse/results/contrasts.csv) is hidden min
 
 **Important qualification.** Each profile returned 2,076 valid replies including 480 controls. Rnj required a loader adjustment and copied B on 81/120 trials against a 90/120 minimum. Its weight remains one third. Omitting OLMo changes the sign of the descriptive average. Even retaining every block, the [exploratory weighting check](paper/xq6eu_tse/results/sensitivity_results.csv) permits a small positive value (+0.0288 pp) if project weights and profile weights can each differ twofold at the same time. For the original loader, 60 of 90 project–profile blocks are observed. The [conservative bounds](paper/xq6eu_tse/PROTOCOL_MATRIX.md) allow either sign. The results describe a purposive simulation. They cannot measure real-world bug rates, user preferences, or internal model reasoning.
 
+**How sensitive is the interval to the sampling unit?** The registered interval resamples projects. Resampling five intact operation families gives a [post hoc percentile range](paper/xq6eu_tse/H1_MECHANISM_ANALYSIS.md) of −1.71 to +0.21 points. All 483 nonnegative draws out of 3,125 omit encoding. Five groups defined after seeing the results cannot support population inference. A separate [exact calculation](reproduction/XQ6EU_DEPENDENCE.md) checks all partitions obtained by up to three additional mergers among recorded project groups.
+
 **What changed for programs?** In 21 of 30 projects both alternatives passed a separate check but disagreed elsewhere. The [case index](paper/xq6eu_tse/results/cases.csv) traces answers to selected files. A [separate execution check](paper/xq6eu_tse/DISPATCH.md) reproduced all 43,092 selected-file calls from 4,788 main decisions outside the controls. In the TOML example the two files both pass, yet one loses a carriage return on readback. In a separate [three-project analysis](paper/xq6eu_tse/CONSUMERS.md) 84 of 116 changed producer outputs remained different for a fixed reader. These are repeated observations under specific consumer conventions.
 
 **Which evidence should the caller trust?** On sqlglot, adding the posterior to the stated rate lowered expected mismatch on withheld calls by 7.50 points. Agreement with 12 strings in the release fell by 1.91 points. This [post hoc comparison](paper/xq6eu_tse/CAP.md) uses two different input sets. The [paired traces](reproduction/XQ6EU_RELEASE_CALLS.md) preserve explicit keywords and distinguish reference strings from actual database behavior.
@@ -95,7 +97,7 @@ On macOS the optional [clean Git check](reproduction/verify_xq6eu_release.py) bu
 
 ```sh
 python3.11 -ISB reproduction/test_xq6eu_release.py -q
-python3.11 -ISB reproduction/verify_xq6eu_release.py --expected 819a2a1f738c44ee36d772f3f3dac07a837a32613f61451a8fa666f914ad4d5d --viewer
+python3.11 -ISB reproduction/verify_xq6eu_release.py --expected b4755bd6a11824882e6a04ab1e0895abeb0748455456bddd407ff6d01503dd63 --viewer
 ```
 
 An additional [author-side check](reproduction/xq6eu_messages.py) reads the two original main uploads as data. It parses each displayed menu against the saved Python signatures, matches the journal request hashes, and computes losses and paired intervals before consulting either result table. It uses only the standard library. The raw notebooks stay private. Its [synthetic tests](reproduction/test_xq6eu_messages.py) run in a public checkout.
