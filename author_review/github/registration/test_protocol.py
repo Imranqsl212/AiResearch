@@ -137,6 +137,25 @@ class Routing(unittest.TestCase):
         self.assertEqual(visits, [r[-1] for n in range(1,5) for r in reversed(ranks) if r[1]==n])
 
 
+class Portable(unittest.TestCase):
+    def test_unfiled_packet_and_tampering(self):
+        spec = v.load((HERE/"manifest.json").read_bytes())
+        with patch.object(v,"historical",side_effect=AssertionError("requires historical data")):
+            v.verify_packet(spec)
+            for key in ("public_id","collection_authorized","recruitment_authorized","submission_authorized"):
+                with self.assertRaises(ValueError):
+                    v.verify_packet(spec | {key: "active"})
+            altered = deepcopy(spec)
+            altered["request"]["options"]["temperature"] = 1
+            altered["draft_design_sha256"] = v.digest(v.design_bytes(altered))
+            with self.assertRaises(ValueError):
+                v.verify_packet(altered)
+            with self.assertRaises(ValueError):
+                v.verify_packet(spec | {"draft_material_sha256":{}})
+            with self.assertRaises(ValueError):
+                v.verify_packet(spec | {"required_evidence":{}})
+
+
 class Draft(unittest.TestCase):
     @classmethod
     def setUpClass(cls):

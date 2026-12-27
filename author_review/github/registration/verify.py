@@ -18,10 +18,12 @@ S8 = ROOT/"paper/caller_study/output/Intent/S8_File.zip"
 ARCHIVE = "dd0b01e3c5d9f841803cf5bab230dd3d0186c1adb1d336a80b6a376565fdd023"
 IDENTITY = "c1417d95263d434f739861c789cec020a254b90f4fa2d82f2d09a5a3445fdeb4"
 SCHEMA = "42d4dda7e1f302bceda38ad64c699764844e8e9e239f3609a188881c969a7dc6"
+DESIGN = "7cc11599d934ed339b9ac8842b48fbe061942760610382d9dbee941932c03550"
 SRC = "paper/caller_study/revision/intent/"
 ANSWERS = HERE/"osf_answers.json"
 PINS = [
     "identity.json", "schema.json", "osf_answers.json", "RULES.md", "protocol.py",
+    "chronology.py", "revision.py", "ledger.py", "estimands.py", "paired.py", "verdicts.py",
     "../design.py", "../test_design.py", "../../experts/README.md",
     "../../experts/contract.csv", "../../experts/oracle.csv",
     "../../experts/impact.csv", "../../experts/adjudication.csv"
@@ -224,15 +226,41 @@ def expected():
     return spec, text_form(draft, fields)
 
 
+def verify_packet(spec):
+    """Verify an extracted draft without reading historical answers or S8."""
+    p.require(spec["status"] == "UNFILED_DRAFT" and spec["public_id"] is None and
+              all(spec[k + "_authorized"] is False for k in ("submission","collection","recruitment"))
+              and exact(spec["required_evidence"], {k:dict.fromkeys(v) for k,v in GATES.items()}),
+              "permissions or activation evidence changed")
+    p.require(spec["draft_design_sha256"] == digest(design_bytes(spec)) == DESIGN,
+              "draft design changed")
+    p.require(digest((HERE/"identity.json").read_bytes()) == IDENTITY and
+              digest((HERE/"schema.json").read_bytes()) == SCHEMA, "reference metadata")
+    p.require(exact(spec["draft_material_sha256"],{f:digest((HERE/f).read_bytes()) for f in PINS}),
+              "incomplete material or changed content")
+    fields = load((HERE/"schema.json").read_bytes())["fields"]
+    draft = load(ANSWERS.read_bytes())
+    p.require(form(draft,fields) == {"344-4":11, "344-17":23, "344-27":28, "344-32":36},
+              "draft classifications")
+    p.require((HERE/"REGISTRATION.txt").read_bytes() == text_form(draft,fields),
+              "transcription changed")
+
+
 def verify():
     spec, shown = expected()
-    p.require(exact(load((HERE/"manifest.json").read_bytes()), spec), "draft or permissions changed")
-    p.require((HERE/"REGISTRATION.txt").read_bytes() == shown, "transcription changed")
+    stored = load((HERE/"manifest.json").read_bytes())
+    p.require(exact(stored, spec), "draft or permissions changed")
+    verify_packet(stored)
     return shown
 
 
 if __name__ == "__main__":
-    p.require(sys.argv[1:] in ([], ["--text"]), "read-only check or --text")
+    if sys.argv[1:] == ["--packet"]:
+        verify_packet(load((HERE/"manifest.json").read_bytes()))
+        print("PASS  Draft integrity only. No historical archive or loader verification.")
+        print("BLOCKED  Unfiled. No search, recruitment, program execution or inference authorized.")
+        sys.exit(0)
+    p.require(sys.argv[1:] in ([], ["--text"]), "read-only check, --packet or --text")
     text = verify()
     if sys.argv[1:]:
         sys.stdout.buffer.write(text)

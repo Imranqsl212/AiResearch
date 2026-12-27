@@ -8,6 +8,8 @@
 | [Decision rules](RULES.md) and [human review materials](../../experts/README.md) | Review the source, authority, timing, duplicate, mask, independence, execution, stopping and withdrawal rules. Four header-only rating forms are supplied. |
 | [Identity record](identity.json) and [manifest](manifest.json) | Reconcile the 30 historical package identities with current public repository IDs. Verify the proposed model, resource limits and missing gates. Nulls record unresolved prerequisites. |
 | [Schedule, coding and bounds](protocol.py) and [initial reference functions](../design.py) | Inspect the finite design and compare the two implementations on synthetic cases. These modules have no collection or launch capability. |
+| [Chronology](chronology.py) and [revision comparability](revision.py) | Reject a requirement published too late, incomplete history and a last-commit diff that omits part of the pull request. |
+| [Accounting](ledger.py), [repeated outcomes](verdicts.py), [estimation](estimands.py) and [paired comparisons](paired.py) | Check synthetic examples for scheduling, stops, agreement, dependence, attainable task counts, caller-visible differences and upstream test discrimination. |
 | [Schema projection](schema.json), [checker](verify.py), [tests](test_protocol.py) and [local digests](SHA256SUMS) | Check integrity without a network connection. |
 
 ## Decision for the authors
@@ -47,16 +49,34 @@ The proposed profile is OLMo on its standard loader. Prior results informed the 
 * Separated public design fields from the form, index and approval receipts to prevent circular hashes. The local `draft_design_sha256` covers only the six fields returned by `design_bytes`. Both future index digests remain unset.
 * Distinguished confirmed null content (invalid, loss one) from an unverified completion (unknown). The collector must pass the verified completion flag to `category`, independently of message content.
 * Made the review ledger an explicit input to `screen`. A budget stop can leave cases unassigned. Counting them as attempted reviews would inflate workload. The frame, ordering, ceilings and endpoint are unchanged.
+* Tightened precedence to the issue-specific requirement and the earliest implementation clock. Require evidence that the entire PR is compared against an untouched pre-integration base. This may reduce the number of eligible tasks.
+* Kept case-dependent artifacts sealed through impact review. A public layout UID would disclose age. The operator receives separate opaque handles.
+* Added reference arithmetic for panel gains and linked components, dependent pairs, review coverage and terminal states. Only synthetic checks have been performed.
 
-## Offline verification
+## Standalone working copy
+
+For the authors only. Start with [REGISTRATION.txt](REGISTRATION.txt) and [RULES.md](RULES.md). The compact working copy contains only this draft, reference code, the earlier design sketch and blank forms. It excludes historic archive data, the other protocol and background files linked for context. It is unsuitable as a filing attachment or reviewer stimulus. No human data belong here.
+
+From the extracted GitHub-OSF-UNFILED directory, check the form, gates, design, reference files and synthetic cases with CPython 3.11. These commands require no network, additional libraries, model or other repository. The design digest is a local integrity anchor. The full check below additionally requires the historical archive and predecessor drafts in the original checkout.
+
+```sh
+python3.11 -ISB author_review/github/registration/verify.py --packet
+python3.11 -ISB author_review/github/test_design.py -q
+(cd author_review/github/registration && env LC_ALL=C LANG=C LC_CTYPE=C shasum -a 256 -c SHA256SUMS && python3.11 -ISB test_protocol.py Protocol Routing Portable -q)
+for suite in chronology revision ledger verdicts estimands paired; do
+  python3.11 -ISB "author_review/github/registration/test_${suite}.py" -q || exit 1
+done
+```
+
+## Offline verification in the original repository
 
 Use CPython 3.11 and the standard library from the repository root. The audit reads S8 as data and checks the unmodified author forms. It requires the original tree layout. It does not extract or execute archive members.
 
 ```sh
 python3.11 -ISB author_review/github/registration/verify.py
-python3.11 -ISB author_review/github/registration/test_protocol.py -q
+python3.11 -ISB -m unittest discover -s author_review/github/registration -p "test_*.py" -q
 python3.11 -ISB author_review/github/registration/verify.py --text | cmp - author_review/github/registration/REGISTRATION.txt
 (cd author_review/github/registration && env LC_ALL=C LANG=C LC_CTYPE=C shasum -a 256 -c SHA256SUMS)
 ```
 
-The synthetic checks enumerate all 2,304 patterns of binary or unknown physical-file outcomes and four valid, invalid or missing decisions. They compare sharp bounds against the earlier independent implementation, check the balanced strategies and test malformed forms, permissions, dates, mappings and duplicated IDs. Success must still end with **BLOCKED**. Nothing in these materials starts a collection.
+The synthetic checks enumerate all 2,304 patterns of binary or unknown physical-file outcomes and four valid, invalid or missing decisions. The panel reducer separately checks all 315 unordered combinations of display categories and candidate verdicts. The tests compare sharp bounds against the earlier independent implementation, check the balanced strategies and test malformed forms, permissions, dates, mappings and duplicated IDs. Success must still end with **BLOCKED**. Nothing in these materials starts a collection.

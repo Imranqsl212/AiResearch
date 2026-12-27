@@ -33,7 +33,7 @@ The [Center for Open Science guidance](https://www.cos.io/initiatives/prereg) de
 python3.11 -ISB author_review/github/check_evidence.py
 python3.11 -ISB author_review/github/test_design.py
 python3.11 -ISB author_review/github/registration/verify.py
-python3.11 -ISB author_review/github/registration/test_protocol.py -q
+python3.11 -ISB -m unittest discover -s author_review/github/registration -p "test_*.py" -q
 python3.11 -ISB author_review/github/registration/verify.py --text | cmp - author_review/github/registration/REGISTRATION.txt
 python3.11 -ISB author_review/rnj/verify.py
 python3.11 -ISB author_review/rnj/test_verify.py

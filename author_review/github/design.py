@@ -19,7 +19,7 @@ def rank_key(repo_id, issue_number, merge_sha):
 
 
 def selection(eligible):
-    """Return all ranks. Only rank one is selected. Never fill a failed slot."""
+    """Return all ranks. Use protocol.screen for masked review. Never fill a failed slot."""
     seen, changes, keys = set(), set(), set()
     by_repo = defaultdict(list)
     for repo, issue, commit in eligible:
