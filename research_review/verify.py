@@ -57,6 +57,7 @@ def preserved():
     require(len(accounted)==120,"author review inventory")
     print("PASS 120 earlier author files")
     legacy={
+        "OSF-A-Executable-v2":"927b491941896e88e8c8ceb7e71accc22467d203d5e9c2bb5b64977ae95aa874",
         "GitHub-2027-UNFILED":"2c07eb839d9d9c4f74c388c037af0ba5298a0b39d8262fdf530c5175488e2387",
         "GitHub-OSF-UNFILED":"08ee0a10dcac017b70ac9a08cdeb4bf907959eff0fdc1ab7ddcdacfc9c96f66e",
         "OSF-A":"071520f8f692b3c9779a40899f1297f5e63b46d54a6a16de672a322cb19cd208",
@@ -70,7 +71,7 @@ def preserved():
         require(digest(path)==sha,"changed earlier archive "+name)
         with ZipFile(path) as z:
             require(z.testzip() is None,"broken earlier archive "+name)
-            if name in ("OSF-A","OSF-A-Executable") and (parent/name).is_dir():
+            if name in ("OSF-A","OSF-A-Executable","OSF-A-Executable-v2") and (parent/name).is_dir():
                 require(all(p.startswith(name+"/") and (parent/p).read_bytes()==z.read(p)
                             for p in z.namelist()),"previous extracted file "+name)
         print("PASS preserved",path.name)
@@ -128,7 +129,7 @@ def delivery():
         for name in ("first","second"):
             run(PUBLIC/"build.py","--out",tmp/name)
             require(digest(tmp/(name+".zip"))==release["author_archive_sha256"],"ZIP drift")
-        doc=tmp/"OSF-A-Executable-v2"
+        doc=tmp/build.KIT
         with ZipFile(tmp/"first.zip") as z:
             expected={doc.name+"/"+k:content for k,content in files.items()}
             require(sorted(z.namelist())==sorted(expected) and

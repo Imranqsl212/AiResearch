@@ -15,10 +15,12 @@ F = G/'filing_a'
 sys.path[:0] = [str(HERE), str(F)]
 import check_public as c
 import approval
+import filing_guide
 import exposure
 import provenance
 
-DEFAULT = ROOT/'output/review/OSF-A-Executable-v2'
+KIT = 'OSF-A-Executable-v2-20261227'
+DEFAULT = ROOT/'output/review'/KIT
 GROUPS = {
     '344-42': 'STUDY.md LOCKS.md timeline.py design.json schema.json check_public.py',
     '344-49': 'SOURCES.md trees.py frame.py provenance.py exposure.py exposure-summary.json',
@@ -29,7 +31,7 @@ GROUPS = {
                'test_design_v2.py test_contrast.py test_diagnostics.py test_switches.py '
                'test_strata.py test_trees.py test_ledger.py')
 }
-SHARED = {"timeline.py","contrast.py","diagnostics.py","test_contrast.py","test_diagnostics.py"}
+SHARED = {"contrast.py","diagnostics.py","test_contrast.py","test_diagnostics.py"}
 PLANNING = ("POWER_ANALYSIS.md POWER_RESULTS.csv power/study.py power/figures.py "
             "power/test_power.py power/enumerate_reference.py power/stress.py power/simulate.cpp power/precision.svg "
             "power/intervals.svg power/missingness.svg power/missingness.csv power/mde.csv "
@@ -91,7 +93,7 @@ def form(sha, uploads):
     c.require(set(r) == set(fields)-set(c.SLOTS) and doc['id'] is None, 'form keys')
     r['344-86'] += '\n\nINDEX.json SHA-256 '+sha+'\n'+'\n'.join(
         n+' '+c.digest(uploads[n]) for n in c.SLOTS.values())
-    lines = ['OSF A v2  |  issue-contrast-v2  |  LOCAL TRANSCRIPTION ONLY',
+    lines = ['OSF A v2  |  2026-12-27  |  issue-contrast-v2  |  LOCAL TRANSCRIPTION ONLY',
              'No submission or measurement authorized. Choose the matching options by label.',
              'Use the six files from UPLOAD_ONLY individually. Never upload this outer kit.',
              '', schema['name']+' v4', schema['source_url'], '', 'Title', doc['title'],
@@ -130,6 +132,7 @@ def packet():
     doc, text = form(sha,uploads)
     products = {'UPLOAD_ONLY/'+name:b for name,b in uploads.items()}
     products.update({'OSF_A_V2.txt':text,'field_map.json':pretty(doc),'INDEX.json':index})
+    products['START.html']=filing_guide.render(doc,c.read((R/'schema.json').read_bytes()))
     products['manifest.json']=pretty(dict(
         design='issue-contrast-v2',status='UNFILED',authorized=dict.fromkeys(('file','acquire','measure'),False),
         design_sha256=c.DESIGN,index_sha256=sha,form_sha256=c.digest(text),files=len(entries),
@@ -147,7 +150,7 @@ def packet():
 
 def release(files):
     return dict(status='UNFILED', schema_url=c.read((R/'schema.json').read_bytes())['source_url'],
-                author_archive_sha256=c.digest(archive({'OSF-A-Executable-v2/'+k:b for k,b in files.items()})),
+                author_archive_sha256=c.digest(archive({KIT+'/'+k:b for k,b in files.items()})),
                 index_sha256=c.digest(files['INDEX.json']),logical_files=len(c.read(files['INDEX.json'])),
                 form_sha256=c.digest(files['OSF_A_V2.txt']),uploads={
                     key:dict(file=name,sha256=c.digest(files['UPLOAD_ONLY/'+name]))
@@ -157,7 +160,7 @@ def release(files):
 def write(folder, files):
     """Never overwrite a working copy or include user-edited material in a bundle."""
     outer=folder.with_suffix('.zip')
-    flat=archive({'OSF-A-Executable-v2/'+k:b for k,b in files.items()})
+    flat=archive({KIT+'/'+k:b for k,b in files.items()})
     if folder.exists():
         found={f.relative_to(folder).as_posix() for f in folder.rglob('*') if not f.is_dir()}
         c.require(found==set(files) and not folder.is_symlink() and

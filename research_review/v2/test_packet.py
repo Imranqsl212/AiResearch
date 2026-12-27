@@ -41,7 +41,7 @@ class Delivery(unittest.TestCase):
         self.assertEqual(expected['logical_files'],len(self.public))
         self.assertEqual(expected['uploads'],{k:dict(file=n,sha256=c.digest(self.uploads[n]))
                                              for k,n in c.SLOTS.items()})
-        outer=build.archive({'OSF-A-Executable-v2/'+k:b for k,b in self.data.items()})
+        outer=build.archive({'OSF-A-Executable-v2-20261227/'+k:b for k,b in self.data.items()})
         self.assertEqual(expected['author_archive_sha256'],c.digest(outer))
 
     def test_rebuild(self):
@@ -120,7 +120,11 @@ class Delivery(unittest.TestCase):
         docs=self.data["REGISTRATION_CHECKLIST.md"].decode()
         spec=c.read(self.public[c.BASE+"design.json"])
         earlier=c.read((build.V1/"manifest.json").read_bytes())
-        for field in ("ceilings","request","profile_target","roster","dates_utc_exclusive_ends"):
+        original=earlier["dates_utc_exclusive_ends"]
+        self.assertEqual(original["A"],["2027-01-01","2027-01-18"])
+        self.assertEqual(spec["dates_utc_exclusive_ends"],
+                         original | {"A":["2026-12-27",original["A"][1]]})
+        for field in ("ceilings","request","profile_target","roster"):
             self.assertEqual(spec[field],earlier[field])
         for key,name in c.SLOTS.items():
             self.assertIn("| "+key+" | "+name+" |",docs)
@@ -169,6 +173,26 @@ class Delivery(unittest.TestCase):
                     sha256=c.digest(path.read_bytes()),confirmed_utc=stamp)
                 with self.assertRaises(ValueError):
                     approval.match(self.blank,doc,root)
+
+    def test_local_guide_matches_exact_answers(self):
+        from html import unescape
+        import re
+        doc=c.read(self.data['field_map.json'])
+        schema=c.read(self.public[c.BASE+"schema.json"])
+        html=self.data["START.html"].decode()
+        answers=[doc['title'],doc['description'],", ".join(doc['tags'])]
+        for key in schema["fields"]:
+            value=doc["registration_responses"][key]
+            answers.append(value if isinstance(value,str) else value[0])
+        rendered=[unescape(val) for val in re.findall('<pre lang="en">(.*?)</pre>',html,re.S)]
+        self.assertEqual(rendered,answers)
+        self.assertEqual(html.count('<button '),21)
+        self.assertEqual(html.count('<article class="file-input">'),6)
+        self.assertFalse(any(k.endswith(".html") for k in self.public))
+        self.assertIn("[2026-12-27, 2027-01-18)",doc["registration_responses"]["344-55"])
+        self.assertNotIn("2027-01-01",self.data["OSF_A_V2.txt"].decode())
+        self.assertIn(b'2026-12-27',self.public[c.BASE+"LOCKS.md"])
+        self.assertIn(b'2026-12-27',self.public[c.BASE+"timeline.py"])
 
     def test_clean_tree(self):
         with TemporaryDirectory() as d:

@@ -1,5 +1,7 @@
 # Changes proposed for approval before access
 
+**Calendar revision, 27 December 2026.** The author selected the 30-repository plan and requested the option to file today. Only the opening of the proposed A window moves, from 1 January 2027 to 27 December 2026 at 00:00 UTC. Submission must follow actual author review and use the real OSF timestamp. Approval, public availability and verification are still required before 18 January 2027 at 00:00 UTC. Preparation, sampling, B, measurements and analysis retain their dates. This revision precedes filing. The previous V2 author archive SHA-256 was 927b491941896e88e8c8ceb7e71accc22467d203d5e9c2bb5b64977ae95aa874. Use the new form and attachments together and reconfirm all hashes.
+
 **Unfiled alternative.** The starting point is issue-contrast-v1 at eff3b06e, public index 203456867d0a70d15dd2d1064f0bfe4125dd879086cd109ab64c6d84415f5fbd. Keep that release intact. Select a single design prospectively. This is a new target and presentation, with no outcome data collected under either proposal by this preparation process. The authors must reconcile any other activity.
 
 | V1 restriction or risk | Proposed V2 rule | Cost or residual risk |
@@ -13,4 +15,4 @@
 | Net gain could hide churn or invalids | Keep the primary equal-repository loss contrast. Report pairwise beneficial, harmful and invalid transitions, typed observations, opportunities, unchanged checks and four dependency scenarios. | Secondary summaries cannot certify intent or prevalence. |
 | Mistaken task, data or schedule binding | Separate synthetic and historical domains. Verify ordered evidence and compare a separate reconstruction of the primary result. | The source adapter, instrument and independent original-receipt verification remain future obligations. |
 
-Unchanged commitments include the numeric frame, calendar, one selected case per repository, 0–30 cases, 0 experts, one profile, at most 240 decisions and 240 executions, incomplete-data accounting, two distinct public records and permission boundaries. The synthetic exercises illustrate possible mechanisms under explicit assumptions. No measured improvement in yield, power or runtime is asserted. A failed case or an empty frame cannot trigger a return to V1.
+Unchanged commitments include the numeric frame, all deadlines and post-A windows, one selected case per repository, 0–30 cases, 0 experts, one profile, at most 240 decisions and 240 executions, incomplete-data accounting, two distinct public records and permission boundaries. The synthetic exercises illustrate possible mechanisms under explicit assumptions. No measured improvement in yield, power or runtime is asserted. A failed case or an empty frame cannot trigger a return to V1.

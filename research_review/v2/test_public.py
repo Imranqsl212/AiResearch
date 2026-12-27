@@ -1,5 +1,5 @@
 """Self-contained synthetic suite. No issue search, candidate execution, model or OSF calls."""
-from datetime import timedelta
+from datetime import datetime, timedelta, timezone
 from pathlib import Path
 import re
 import sys
@@ -61,6 +61,22 @@ class Pipeline(unittest.TestCase):
                 timeline.receipt(k, **(opts|dict(verified=hi)))
         with self.assertRaises(ValueError):
             timeline.verify_sequence({"A":z("A")[0]})
+
+    def test_submission_window_does_not_advance_acquisition(self):
+        utc=timezone.utc
+        start=datetime(2026,12,27,tzinfo=utc)
+        end=datetime(2027,1,18,tzinfo=utc)
+        self.assertEqual(timeline.window("A"),(start,end))
+        self.assertEqual(timeline.window("prepare")[0],end)
+        self.assertEqual(timeline.window("acquire")[0],datetime(2027,2,1,tzinfo=utc))
+        today=datetime(2026,12,27,20,tzinfo=timezone(timedelta(hours=6)))
+        self.assertEqual(timeline.frame(today),timeline.window("events"))
+        for t in (start-timedelta(seconds=1),end):
+            with self.assertRaises(ValueError):
+                timeline.check_stage("A",t)
+        for stage in ("prepare","acquire","screen","B","requests","tests","analysis"):
+            with self.assertRaises(ValueError):
+                timeline.check_stage(stage,today)
 
     def test_fit(self):
         class Counter:

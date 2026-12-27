@@ -4,12 +4,12 @@ The two public records are safeguards of this design. They do not describe a gen
 
 ## Calendar
 
-Use `timeline.py` and [design.json](design.json). All endpoints are midnight UTC. The end is exclusive. Do not move unused time across stages.
+On 27 December 2026 the unfiled draft was revised solely to allow earlier submission of A. Use actual timestamps. All author decisions must precede submission. No other stage starts earlier. Use [timeline.py](timeline.py) and [design.json](design.json). All endpoints are midnight UTC. The end is exclusive. Do not move unused time across stages.
 
 | UTC window | What must be complete |
 |---|---|
 | 2026-01-01 to 2026-12-01 | Historical event window only. Existing evidence can have been seen before registration. |
-| 2027-01-01 to 2027-01-18 | New registration A, approval, public availability and reconciliation against the signed form and attachments. |
+| 2026-12-27 to 2027-01-18 | New registration A, approval, public availability and reconciliation against the signed form and attachments. |
 | 2027-01-18 to 2027-02-01 | Verify installation offline, source interface, access and retention, instrument versions and limits. Validate acquisition code on fabricated pages, context counting and runner infrastructure on artificial inputs. No inference. Obtain separate written permission to acquire. |
 | 2027-02-01 to 2027-02-15 | Acquire permitted records in the frozen order. Close inventory. |
 | 2027-02-15 to 2027-03-01 | Offline selection, test and input commitments, resource locks and B preparation. No model calls, candidate imports, collection of pytest nodes or case execution. |
