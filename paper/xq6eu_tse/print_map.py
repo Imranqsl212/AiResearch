@@ -162,6 +162,17 @@ def ledger(rows,proof):
     return out
 
 
+def check_review_pages(doc, pages, *, note=HERE/"AUTHOR_REVIEW.md"):
+    """Check the current handoff, including pages without numerical anchors."""
+    row = re.findall(r"^\| Format and cost \| (.+?) \|$", note.read_text(encoding="utf8"), re.M)
+    require(len(row) == 1, "missing or duplicate author layout row")
+    match = re.match(r"The text and references occupy ([1-9]\d*) draft pages, "
+                     r"with ([1-9]\d*) pages in a separate technical appendix\.", row[0])
+    require(match and doc in DOCS and type(pages) is int and
+            int(match[1 + DOCS.index(doc)]) == pages,
+            f"author review disagrees with {doc} PDF page count")
+
+
 def read_values(rows,proof):
     import pypdfium2 as pdfium
     page,={r["page"] for r in rows if r["source"]==TABLE}
@@ -170,6 +181,7 @@ def read_values(rows,proof):
         name=doc+".pdf"
         file=pdfium.PdfDocument(PDF/name)
         try:
+            check_review_pages(doc, len(file))
             group=defaultdict(list)
             for r in rows:
                 if r["pdf"]==name:

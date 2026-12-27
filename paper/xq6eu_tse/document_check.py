@@ -183,10 +183,12 @@ def rendered(path):
 
 
 def inspect(path):
+    from print_map import check_review_pages
     data = links_and_fonts(path)
     pages, images = rendered(path)
     name = path.stem
     require(len(pages) == len(set(images)) == data["pages"], "page count or duplicate image")
+    check_review_pages(name, data["pages"])
     text = "\n".join(pages)
     expected_tables = (HERE/(name+".tex")).read_text(encoding="utf8").count(r"\begin{table")
     require(re.findall(r"TABLE (\d+)",text)==[str(n+1) for n in range(expected_tables)], "table order")

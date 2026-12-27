@@ -33,6 +33,23 @@ class TestPrintMap(unittest.TestCase):
         self.assertEqual({(r["claim"],r["page"]) for r in cells},{("roster",3)})
         self.assertEqual(tabulate(records),m.CSV.read_bytes())
 
+    def test_review_counts_include_unmarked_pages(self):
+        for name, size in (("manuscript", 12), ("appendix", 17)):
+            m.check_review_pages(name, size)
+            for wrong in (size-1, size+1):
+                with self.assertRaisesRegex(ValueError, "PDF page count"):
+                    m.check_review_pages(name, wrong)
+
+    def test_stale_or_conflicting_author_note(self):
+        original=(m.HERE/"AUTHOR_REVIEW.md").read_text(encoding="utf8")
+        with TemporaryDirectory() as tmp:
+            path=Path(tmp)/"note.md"
+            for bad in ("", original*2, original.replace("with 17 pages", "with 16 pages"),
+                        original.replace("with 17 pages", "with zero pages")):
+                path.write_text(bad, encoding="utf8")
+                with self.assertRaises(ValueError):
+                    m.check_review_pages("appendix", 17, note=path)
+
     def test_only_scratch_instrumented(self):
         with TemporaryDirectory() as tmp:
             p=Path(tmp)
