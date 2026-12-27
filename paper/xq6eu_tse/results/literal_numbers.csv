@@ -301,9 +301,9 @@ repositories,historical,manuscript.tex,713,102,zero,results/history.json results
 support,historical audit,manuscript.tex,714,5,two,SELECTION.md results/selection_join.csv results/selection.json results/selection_strata.csv results/selection_overlap.csv results/selection_revisions.csv
 application,historical,manuscript.tex,715,32,two,results/applications.json evidence/public_replay.json evidence/application_replay.json results/site_pairs.csv applications.py
 application,historical,manuscript.tex,717,193,one,results/applications.json evidence/public_replay.json evidence/application_replay.json results/site_pairs.csv applications.py
-exposure,audit,manuscript.tex,732,206,One,EXPOSURE.md results/exposure.csv evidence/collection.json results/exposure.json
-exposure,audit,manuscript.tex,733,24,13,EXPOSURE.md results/exposure.csv evidence/collection.json results/exposure.json
-exposure,audit,manuscript.tex,737,55,zero,EXPOSURE.md results/exposure.csv evidence/collection.json results/exposure.json
+exposure,audit,manuscript.tex,732,206,One,S8/schedule.py exposure.py EXPOSURE.md results/exposure.csv evidence/collection.json results/exposure.json
+exposure,audit,manuscript.tex,733,24,13,S8/schedule.py exposure.py EXPOSURE.md results/exposure.csv evidence/collection.json results/exposure.json
+exposure,audit,manuscript.tex,737,55,zero,S8/schedule.py exposure.py EXPOSURE.md results/exposure.csv evidence/collection.json results/exposure.json
 limits,interpretation,manuscript.tex,743,20,one,results/context.json results/upstream_projects.csv results/sensitivity.csv CONSUMER_PLAN.md results/selection_overlap.csv results/casebook.json results/upstream.json
 limits,interpretation,manuscript.tex,743,65,two,results/context.json results/upstream_projects.csv results/sensitivity.csv CONSUMER_PLAN.md results/selection_overlap.csv results/casebook.json results/upstream.json
 limits,interpretation,manuscript.tex,749,5,three,results/context.json results/upstream_projects.csv results/sensitivity.csv CONSUMER_PLAN.md results/selection_overlap.csv results/casebook.json results/upstream.json
@@ -883,13 +883,13 @@ example,observed case,appendix.tex,1228,102,0,results/casebook.json results/case
 example,observed case,appendix.tex,1228,111,first,results/casebook.json results/cases.csv results/reader_cases.csv results/context.json results/roster.csv MAINTENANCE_CASES.md results/applications.json
 example,observed case,appendix.tex,1229,5,03,results/casebook.json results/cases.csv results/reader_cases.csv results/context.json results/roster.csv MAINTENANCE_CASES.md results/applications.json
 example,observed case,appendix.tex,1230,13,second,results/casebook.json results/cases.csv results/reader_cases.csv results/context.json results/roster.csv MAINTENANCE_CASES.md results/applications.json
-exposure,audit,appendix.tex,1238,33,06,EXPOSURE.md results/exposure.csv evidence/collection.json results/exposure.json
-exposure,audit,appendix.tex,1238,58,13,EXPOSURE.md results/exposure.csv evidence/collection.json results/exposure.json
-exposure,audit,appendix.tex,1238,63,19,EXPOSURE.md results/exposure.csv evidence/collection.json results/exposure.json
-exposure,audit,appendix.tex,1238,71,26,EXPOSURE.md results/exposure.csv evidence/collection.json results/exposure.json
-exposure,audit,appendix.tex,1239,6,12,EXPOSURE.md results/exposure.csv evidence/collection.json results/exposure.json
-exposure,audit,appendix.tex,1240,78,one,EXPOSURE.md results/exposure.csv evidence/collection.json results/exposure.json
-exposure,audit,appendix.tex,1243,36,1,EXPOSURE.md results/exposure.csv evidence/collection.json results/exposure.json
+exposure,audit,appendix.tex,1238,33,06,S8/schedule.py exposure.py EXPOSURE.md results/exposure.csv evidence/collection.json results/exposure.json
+exposure,audit,appendix.tex,1238,58,13,S8/schedule.py exposure.py EXPOSURE.md results/exposure.csv evidence/collection.json results/exposure.json
+exposure,audit,appendix.tex,1238,63,19,S8/schedule.py exposure.py EXPOSURE.md results/exposure.csv evidence/collection.json results/exposure.json
+exposure,audit,appendix.tex,1238,71,26,S8/schedule.py exposure.py EXPOSURE.md results/exposure.csv evidence/collection.json results/exposure.json
+exposure,audit,appendix.tex,1239,6,12,S8/schedule.py exposure.py EXPOSURE.md results/exposure.csv evidence/collection.json results/exposure.json
+exposure,audit,appendix.tex,1240,78,one,S8/schedule.py exposure.py EXPOSURE.md results/exposure.csv evidence/collection.json results/exposure.json
+exposure,audit,appendix.tex,1243,36,1,S8/schedule.py exposure.py EXPOSURE.md results/exposure.csv evidence/collection.json results/exposure.json
 disclosure,editorial,appendix.tex,1257,24,6,manuscript.tex appendix.tex VERSIONS.md evidence/predecessor.json
 accounting,exploratory,appendix.tex,1262,109,one,results/mechanism.json results/h1_decomposition.csv results/theoretical_headroom.csv results/sensitivity_results.csv results/counterfactual_results.csv results/layout_consistency.csv results/presentation_transitions.csv results/check_visibility.csv results/false_pass_flows.csv results/order.csv H1_MECHANISM_ANALYSIS.md PRESENTATION.md figures/contributions.csv figures/layout.csv figures/policies.csv
 accounting,exploratory,appendix.tex,1276,13,Two,results/mechanism.json results/h1_decomposition.csv results/theoretical_headroom.csv results/sensitivity_results.csv results/counterfactual_results.csv results/layout_consistency.csv results/presentation_transitions.csv results/check_visibility.csv results/false_pass_flows.csv results/order.csv H1_MECHANISM_ANALYSIS.md PRESENTATION.md figures/contributions.csv figures/layout.csv figures/policies.csv

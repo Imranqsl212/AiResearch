@@ -40,3 +40,9 @@ This breakdown was chosen after the initial screen showed overlap. Let the proje
 | All | All | 240 | 164 | −0.750000 |
 
 [Per-input records](results/exposure.csv) provide a digest, overlap class, difference indicator and exact contribution. [Totals and message digests](results/exposure.json) can be rebuilt with `python3.11 -ISB paper/xq6eu_tse/exposure.py`. The [tests](test_exposure.py) distinguish Python types, reject altered code and retain overlaps when they are also legitimate evaluation cases.
+
+## The order that did not change
+
+The [frozen generator](../caller_study/revision/intent/schedule.py) lists physical file 0's calibration outcome before file 1's in every inference prompt. The menu, letter assignments and probability rows vary elsewhere. The [message check](exposure.py) isolates the calibration block, checks both option names and outcomes in that order and rejects an unexpected block on a control. The check includes ambiguous observations, where different names remain visible even when their outcomes coincide.
+
+An observed preference for one file can also be a preference for its fixed position in this list. Swapping the menu need not change that preference. Comparisons within a project hold the calibration list fixed and cannot estimate the effect of reversing it. Nothing in this audit shows that any model actually used the list position.

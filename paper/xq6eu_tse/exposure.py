@@ -34,6 +34,22 @@ def visible_only(c):
     return replace(c, spec=projected, source_hashes={}, trace="", code=code, tests=(), checks=())
 
 
+def check_calibration_order(task, text, client):
+    """Inspect the calibration list separately from the menu and posterior rows."""
+    lines = text.split("\n")
+    starts = [i for i, line in enumerate(lines) if line.startswith("Calibration input x = ")]
+    if task.arm in ("copy", "named"):
+        require(not starts, "calibration on direct control")
+        return
+    require(len(starts) == 1, "missing or duplicate calibration list")
+    j = starts[0] + 1
+    options = client.spec["options"]
+    expected = [f"{client.spec['setting']}={options[i]!r} {show(client.calibration[i])}"
+                for i in (0, 1)]
+    require(lines[j:j+3] == expected + ["Each setting was equally likely to be requested."],
+            "calibration order or association changed")
+
+
 def message_test(data, full):
     # Every reconstructed prompt and serving request still has to match its raw hash.
     short = {k:visible_only(c) for k,c in full.items()}
@@ -42,6 +58,8 @@ def message_test(data, full):
         original = schedule(full, mode)
         reduced = schedule(short, mode)
         require(original == reduced, "message changed after masking evaluation inputs " + mode)
+        for task, text in reduced:
+            check_calibration_order(task, text, short[task.pid])
         checks[mode] = dict(prompts=len(reduced), profiles=len(MODES[mode]),
                             requests=len(reduced)*len(MODES[mode]),
                             messages_sha256=sha(wire([text for _,text in reduced])))

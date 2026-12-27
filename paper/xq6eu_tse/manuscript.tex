@@ -203,7 +203,7 @@ A tie has no unique most likely answer.
 The hidden arm ($\rH$) describes both possible rates and withholds the one in force.
 The stated arm ($\rS$) gives its value.
 The posterior arm ($\rP$) additionally prints both probabilities from~(\ref{eq:prob}) or the tied probabilities.
-The selection prompts give the common code, the two calibration outcomes, the observation and the menu.
+The selection prompts show the common code, the two calibration outcomes in fixed file order, the observation and the menu.
 The model receives no feedback. It returns one letter.
 The probability rows refer to physical settings and can appear in either order independently of the menu.
 
@@ -735,7 +735,7 @@ The check concerns message construction. It cannot exclude memorized code, undoc
 Using release-specific chat formatting and tokenizer metadata, we reproduced all \xval{length_summary/runner:g} recorded prompt lengths (technical appendix).
 Equal counts cannot identify the exact tokens seen by a model.
 Model generation can vary even with the same seed and zero temperature.
-The repeat covers a limited subset and order is deterministic.
+Run order is deterministic and the repeat covers a subset. Within a project we cannot separate preference for a setting from preference for its position in the calibration list.
 The client accommodations and Rnj override are changes after freezing.
 We cannot reconstruct default-loader Rnj behavior from the adapted replies.
 
