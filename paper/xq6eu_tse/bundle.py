@@ -37,6 +37,7 @@ XQ6EU • Local package for scientific review • No submission or authorship ap
 
 * [Read the article](paper/xq6eu_tse/output/pdf/manuscript.pdf) and [technical appendix](paper/xq6eu_tse/output/pdf/appendix.pdf).
 * [Inspect the 14,534 recorded answers](paper/xq6eu_tse/output/review/Decisions.html) offline. The paper example links OLMo decisions 1686 and 1689.
+* For a main inference choice open **Execution records**, then **Direct replay of the selected file**. See [the post-study execution check](paper/xq6eu_tse/DISPATCH.md) for the data and limits.
 * Select **Readbacks** to trace a coordinate through both encoders and decoders. See [three downstream comparisons](paper/xq6eu_tse/CONSUMERS.md) and [call frequency bounds](paper/xq6eu_tse/INPUT_MIX.md).
 * [Compare the earlier draft and supplement](paper/xq6eu_tse/VERSIONS.md). The two drafts share one registered experiment.
 * [Check the claims in context](paper/xq6eu_tse/CLAIMS.md), including source lines, numerical literals and the limits of each result.

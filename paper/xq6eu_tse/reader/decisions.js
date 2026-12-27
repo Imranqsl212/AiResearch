@@ -31,6 +31,12 @@ function orderedOptions(d) {
   return [d.task.menu,1-d.task.menu].map(i=>"AB"[i]+" = "+d.project.options[i^d.task.flip]).join(", ");
 }
 
+function explainCall(label,[status,value,type,changed]) {
+  const event = status==="value" ? "returned "+type : "raised "+type;
+  const digest = status==="value" ? "\nSHA-256 "+value : "";
+  return label+" · "+event+(changed?" · input mutated":" · input unchanged")+digest;
+}
+
 function indexEvidence(db) {
   const indices = {};
   for (const [mode,rows] of Object.entries(db.schedules)) {
@@ -46,6 +52,35 @@ function indexEvidence(db) {
     });
     indices[mode] = {uid,choices};
   }
+  // A direct call is indexed by profile and original sequence. A supplementary
+  // schedule can have the same UID and sequence but has no such measurement.
+  const direct = new Map();
+  db.replay.text.trimEnd().split("\n").forEach((raw,i)=>{
+    const record=JSON.parse(raw);
+    if (record.profile==="core") return;
+    const {reference,override,observed,decisions}=record.report, p=db.projects[record.pid];
+    if (!p || record.exit!==0 || !db.lanes.main[record.profile] || decisions.length!==record.n)
+      throw Error("Replay batch");
+    for (const k of bits) {
+      if (record.sources["client"+k+".py"]!==p.file_hashes["client"+k+".py"] ||
+          reference[k].length!==10 || override[1-k].length!==10) throw Error("Replay inputs");
+      p.calls.forEach((row,j)=>{
+        const id=reference[k][j], result=observed[id], expected=JSON.parse(row.outputs[k]);
+        if (!result || result[3]!==false || id!==override[1-k][j] ||
+            result[0]!==expected[0] || result[1]!==expected.at(-1)) throw Error("Replay outcome");
+      });
+    }
+    decisions.forEach(([number,file,ids])=>{
+      const path=key("main",record.profile,number);
+      if (direct.has(path)) throw Error("Duplicate replay position");
+      const row=db.lanes.main[record.profile].records[number-1];
+      if (!row || !row[3] || file!==row[2] || !db.schedules.main[number-1][0].startsWith(record.pid+".") ||
+          ids.length!==9 || ids.some((id,j)=>reference[file][j+1]!==id)) throw Error("Replay mismatch");
+      direct.set(path,{line:i+1,record,file,ids});
+    });
+  });
+  const expected=Object.values(db.lanes.main).reduce((n,l)=>n+l.records.filter(row=>row[3]).length,0);
+  if (direct.size!==db.replay.count || direct.size!==expected) throw Error("Replay count");
   function resolve(key) {
     if (!/^(main|table|repeat|value|reason)\/(olmo|rnj|gemma|think)\/[1-9][0-9]{0,3}$/.test(key)) return null;
     const [mode,profile,k] = key.split("/");
@@ -55,7 +90,8 @@ function indexEvidence(db) {
     const task = fields(uid);
     const [launch,terminal,choice,score] = lane.records[n-1];
     const reply = JSON.parse(terminal).result;
-    return {key,mode,profile,n,lane,uid,prompt,task,launch,terminal,choice,score,reply,
+    const replay=direct.get(key);
+    return {key,mode,profile,n,lane,uid,prompt,task,launch,terminal,choice,score,reply,replay,
             project:db.projects[task.pid],indices:indices[mode].choices.get(task.pid).get(task.arm)};
   }
   function key(mode,p,seq) { return mode+"/"+p+"/"+seq; }
@@ -334,7 +370,25 @@ function mount(db) {
   }
   function drawCalls(d) {
     const p=d.project;
-    replace("calls");
+    replace("calls"); replace("replay-proof");
+    $("replay-info").hidden=!d.replay;
+    if (d.replay) {
+      const {line,record:r,file,ids}=d.replay;
+      const calls=ids.map(id=>r.report.observed[id]);
+      const n=calls.filter(c=>c[0]==="raises").length;
+      set("replay-scope","In a later run, "+fileName(file)+" matched its explicit setting on the check and all eight withheld inputs. "+
+          (n===0?"All nine calls returned values.":n+" of the nine calls raised an allowed exception."));
+      codeSection("replay-proof","Direct calls in order · check, then withheld inputs",
+        calls.map((call,i)=>explainCall(i===0?"Check":"Withheld "+i,call)).join("\n\n"));
+      codeSection("replay-proof","Batch record and SHA-256 of the file",
+        "paper/xq6eu_tse/evidence/dispatch.jsonl · line "+line+"\n"+db.replay.digest+
+        "\nStart "+r.started+"\nCPython "+r.report.interpreter+" · "+r.report.target+
+        "\nBatch binding "+r.link+"\nSelected client "+r.sources["client"+file+".py"]);
+      codeSection("replay-proof","Check the batch and print this decision",
+        "python3.11 -ISB paper/xq6eu_tse/dispatch.py --trace "+d.profile+" "+d.n);
+    } else {
+      set("replay-scope","The later replay covers main inference decisions only. These calls describe the two files.");
+    }
     p.calls.forEach((row,i)=>{
       const detail=el("details"), summary=el("summary"), line=el("span",null,"line");
       const role = i===0?"Calibration":i===1?"Check":"Withheld "+(i-1);
@@ -343,12 +397,25 @@ function mount(db) {
       summary.append(line);
       detail.append(summary);
       for(const k of bits) {
-        const which = fileName(k)+" · "+p.options[k]+(d.choice===k?" · selected":"");
+        const which = fileName(k)+" · "+p.options[k]+(d.choice===k && d.score?" · selected":"");
         detail.append(el("p",which,"record"),el("pre",row.display[k]));
       }
       const extra=el("details");
       extra.append(el("summary","Stored explicit outcomes and type digests"),el("pre",row.outputs.join("\n")));
       detail.append(extra);
+      if (d.replay) {
+        const {record:{report},ids}=d.replay;
+        const proof=el("details"), lines=[];
+        const show=(label,id)=>lines.push(explainCall(label,report.observed[id]));
+        if (i>0) show("Selected file with its default",ids[i-1]);
+        for(const k of bits) {
+          show("Explicit "+p.options[k],report.reference[k][i]);
+          show(fileName(1-k)+" with "+p.setting+" = "+p.options[k],report.override[1-k][i]);
+        }
+        proof.append(el("summary","Later calls with explicit arguments"+(i===0?"":" and selected default")),
+          el("pre",lines.join("\n\n")));
+        detail.append(proof);
+      }
       if (row.read) {
         const reader = JSON.parse(row.read);
         detail.append(el("p","Native reader equality: "+(reader.native_equal?"yes":"no")+
@@ -591,5 +658,5 @@ function mount(db) {
 }
 
 if (typeof module!=="undefined" && module.exports)
-  module.exports={indexEvidence,fields,asUid,number,change,percent,orderedOptions,readCase,mixSeries,mixRoute,article,mount};
+  module.exports={indexEvidence,explainCall,fields,asUid,number,change,percent,orderedOptions,readCase,mixSeries,mixRoute,article,mount};
 if (typeof document!=="undefined") mount(JSON.parse(document.getElementById("evidence").textContent));

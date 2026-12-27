@@ -7,7 +7,7 @@ import unittest
 
 sys.path.insert(0,str(Path(__file__).resolve().parent))
 
-from records import Source, decode, sha
+from records import HERE, Source, decode, instant, sha
 from reviewer import html, integrity, payload, safe_script, SOURCE
 
 
@@ -80,6 +80,32 @@ class TraceTests(unittest.TestCase):
             self.assertEqual(decode(terminal)["start"],sha(start.encode()))
             self.assertEqual(choice,chosen)
             self.assertEqual(F(score[1]),loss)
+
+    def test_replay_is_later_and_separate(self):
+        direct=self.data["replay"]
+        data=direct["text"].encode()
+        self.assertEqual(data,(HERE/"evidence/dispatch.jsonl").read_bytes())
+        self.assertEqual(sha(data),direct["digest"])
+        positions=set()
+        adjusted=0
+        for i,line in enumerate(data.splitlines(),1):
+            batch=decode(line)
+            self.assertLess(instant("2026-12-22T21:30:00Z"),instant(batch["started"]))
+            self.assertLessEqual(instant(batch["started"]),instant(batch["ended"]))
+            if i<=3:
+                self.assertEqual((batch["profile"],batch["exit"]),("core",1))
+                continue
+            profile=batch["profile"]
+            rows=self.data["lanes"]["main"][profile]["records"]
+            for n,file,ids in batch["report"]["decisions"]:
+                self.assertNotIn((profile,n),positions)
+                positions.add((profile,n))
+                self.assertEqual(file,rows[n-1][2])
+                self.assertIsNotNone(rows[n-1][3])
+                self.assertEqual(len(ids),9)
+                adjusted+=profile=="rnj"
+        self.assertEqual(len(positions),direct["count"])
+        self.assertEqual((len(positions),adjusted),(4788,1596))
 
     def test_validity_and_controls(self):
         total=invalid=main=controls=0

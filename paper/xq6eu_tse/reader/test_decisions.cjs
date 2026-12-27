@@ -5,7 +5,7 @@
 const fs = require("node:fs"), path = require("node:path");
 const assert = require("node:assert/strict");
 const {createHash}=require("node:crypto");
-const {fields,asUid,indexEvidence,number,change,percent,orderedOptions,article,readCase,
+const {fields,asUid,indexEvidence,explainCall,number,change,percent,orderedOptions,article,readCase,
        mixSeries,mixRoute} = require("./decisions.js");
 const page=fs.readFileSync(process.argv[2]||path.join(__dirname,"../output/review/Decisions.html"),"utf8");
 function digest(text,kind="hex") { return createHash("sha256").update(text,"utf8").digest(kind); }
@@ -20,6 +20,67 @@ assert.equal(page.split("<script").length,3);
 const src=page.split('<script type="application/json" id="evidence">')[1].split("</script>")[0];
 assert.ok(!src.includes("<"));
 const db=JSON.parse(src), idx=indexEvidence(db);
+const source=fs.readFileSync(path.join(__dirname,"../evidence/dispatch.jsonl"),"utf8");
+assert.equal(db.replay.text,source);
+assert.equal(digest(source),db.replay.digest);
+// Try corruptions in memory. A missing result must never look like an audited success.
+function altered(edit) {
+  const lines=source.trimEnd().split("\n"), row=JSON.parse(lines[3]);
+  edit(row);
+  lines[3]=JSON.stringify(row);
+  return {...db,replay:{...db.replay,text:lines.join("\n")+"\n"}};
+}
+assert.throws(()=>indexEvidence(altered(r=>{r.report.decisions[0]=r.report.decisions[1];})),/Duplicate replay/);
+assert.throws(()=>indexEvidence(altered(r=>{r.report.decisions[0][1]^=1;})),/Replay mismatch/);
+assert.throws(()=>indexEvidence(altered(r=>{r.report.decisions[0][2].pop();})),/Replay mismatch/);
+assert.throws(()=>indexEvidence(altered(r=>{r.report.observed[0][1]="changed";})),/Replay outcome/);
+assert.throws(()=>indexEvidence(altered(r=>{r.report.override[0][2]=-1;})),/Replay outcome/);
+assert.throws(()=>indexEvidence(altered(r=>{r.report.decisions.pop();r.n--;})),/Replay count/);
+assert.throws(()=>indexEvidence(altered(r=>{r.sources["client1.py"]="changed";})),/Replay inputs/);
+assert.throws(()=>indexEvidence(altered(r=>{r.report.observed[0][3]=true;})),/Replay outcome/);
+let called=0, overrides=0, raised=0;
+for (const [i,text] of source.trimEnd().split("\n").entries()) {
+  const r=JSON.parse(text), p=db.projects[r.pid];
+  if (r.profile==="core") {
+    assert.ok(i<3 && r.exit===1 && r.n===0 && !r.report);
+    continue;
+  }
+  assert.deepEqual(r.sources,p.file_hashes);
+  const {observed,reference,override,decisions}=r.report;
+  for (const k of [0,1]) {
+    assert.deepEqual(override[1-k],reference[k]);
+    assert.equal(reference[k].length,10);
+    for (const [j,id] of reference[k].entries()) {
+      const expected=JSON.parse(p.calls[j].outputs[k]);
+      assert.deepEqual(observed[id].slice(0,2),[expected[0],expected.at(-1)]);
+      overrides++;
+    }
+  }
+  const links=[];
+  for (const [position,file,indices] of decisions) {
+    const d=idx.resolve(idx.key("main",r.profile,position));
+    assert.ok(d.score);
+    assert.equal(d.task.pid,r.pid);
+    assert.equal(d.replay.line,i+1);
+    assert.equal(d.replay.file,file);
+    assert.equal(file,"AB".indexOf(JSON.parse(d.reply.reply))^d.task.flip);
+    assert.deepEqual(d.replay.ids,indices);
+    assert.deepEqual(indices,reference[file].slice(1));
+    links.push([d.uid,digest(d.prompt),JSON.parse(d.launch).request,d.reply.reply,position,file]);
+    for (const id of indices) {
+      const call=observed[id], detail=explainCall("Example",call);
+      assert.ok(detail.includes(call[2]) && detail.includes("input unchanged"));
+      if (call[0]==="raises") {
+        raised++;
+        assert.ok(detail.includes("raised") && !detail.includes("SHA-256"));
+      } else assert.ok(detail.endsWith("SHA-256 "+call[1]));
+    }
+    called+=indices.length;
+  }
+  assert.equal(digest(JSON.stringify([r.pid,r.profile,r.sources,links])),r.link);
+}
+assert.deepEqual([db.replay.count,called,overrides,raised],[4788,43092,2340,812]);
+console.log("Verified "+called+" selected client calls and "+overrides+" paired keyword overrides.");
 for (const invalid of ["read/P11/0/0","read/P11/9/0","read/P11/2/2","read/P19/1/1","read/P19/7/own",
                         "read/P99/1/0","read/P10/3/1","read/P11/01/0","read/P11/2/own/"]) {
   assert.equal(readCase(db,idx,invalid),null);
@@ -156,6 +217,7 @@ for(const [mode,models] of Object.entries(db.lanes)) for(const [profile,lane] of
       }
     }
     assert.equal(choice,d.choice);
+    assert.equal(Boolean(d.replay),mode==="main" && Boolean(d.score));
     const dist=c.calls.slice(2).filter(x=>!x.same).length;
     if(t.obs<0) {
       assert.equal(d.score,null);

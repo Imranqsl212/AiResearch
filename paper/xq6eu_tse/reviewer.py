@@ -176,7 +176,15 @@ def payload(src):
     require(detail["x"]==1686 and detail["y"]==1689, "article example")
     receipts=readbacks(src,panel,projects)
     mix=call_mix(projects)
-    return dict(archive=S8_SHA,projects=projects,summary=summary["primary"],total=total,receipts=receipts,mix=mix,
+    # Preserve the line numbers and bytes for a second implementation in Node.
+    # The earlier scores above still use the original S8 clients and calls.
+    data=(HERE/"evidence/dispatch.jsonl").read_bytes()
+    direct=decode((HERE/"results/dispatch.json").read_bytes())
+    pin(data,direct["receipt_sha256"],"direct replay")
+    require(data.endswith(b"\n") and len(data.splitlines()) == direct["core_attempts"]+direct["batches"],
+            "direct receipts")
+    replay=dict(text=data.decode(),digest=sha(data),count=direct["decisions"])
+    return dict(archive=S8_SHA,replay=replay,projects=projects,summary=summary["primary"],total=total,receipts=receipts,mix=mix,
                 profiles=profiles,schedules=schedules,lanes=lanes)
 
 
