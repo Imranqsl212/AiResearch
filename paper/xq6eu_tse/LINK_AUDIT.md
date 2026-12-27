@@ -19,15 +19,15 @@ A second check covers the two TeX sources, the welcome note, the new Markdown an
 
 | HEAD outcome | Web targets | Interpretation |
 |---|---:|---|
-| 200 | 124 | Completed transport request |
-| 202 or 203 | 3 | Two accepted responses and one non-authoritative response |
+| 200 | 129 | Completed transport request |
+| 202 or 203 | 4 | Three accepted responses and one non-authoritative response |
 | 302 | 4 | A redirect stopped by the HTTPS restriction |
-| 403 | 13 | Access denied to this client |
+| 403 | 15 | Access denied to this client |
 | 405 | 1 | Method unavailable |
 | 503 | 3 | Service unavailable |
 | No HTTP status | 2 | Connection or transfer timed out |
 
-Overall, 127 of 150 distinct addresses returned 2xx. Twenty-three were inconclusive. The earlier papers, the new review materials and the bibliography source audit share addresses. These totals cannot be added. The 38 registry comparisons stand independently. In particular, the [open full text of Qiu et al.](https://pmc.ncbi.nlm.nih.gov/articles/PMC12864730/) was accessible even though two publisher routes returned 503. The old OpenReview link presented a browser verification page. The current draft cites the [authors' Ambig-SWE record](https://arxiv.org/abs/2502.13069v3). Its author note supplies the conference status. We make no claim of a successful direct read of that OpenReview PDF.
+The table above includes all 158 addresses. Among the first 150 distinct addresses, 127 returned 2xx and 23 were inconclusive. The earlier papers, the new review materials and the bibliography source audit share addresses. These totals cannot be added. The 38 registry comparisons available at that stage stand independently. In particular, the [open full text of Qiu et al.](https://pmc.ncbi.nlm.nih.gov/articles/PMC12864730/) was accessible even though two publisher routes returned 503. The old OpenReview link presented a browser verification page. The current draft cites the [authors' Ambig-SWE record](https://arxiv.org/abs/2502.13069v3). Its author note supplies the conference status. We make no claim of a successful direct read of that OpenReview PDF.
 
 An additional search on noisy program synthesis and misleading premises added three works to both checks. We appended the six new URLs in chronological order, retaining every earlier observation. The three primary sources and the two arXiv DOI redirects returned 200. The ACM DOI redirect returned 403, although the conference paper was accessible from the authors’ site and its Crossref fields matched. The comparison table identifies the exact versions. A three-link check of the older byline returned 200 for both author-hosted sources and 403 for the TU Delft page. The latter comparison relies on the indexed bibliographic text.
 
@@ -47,7 +47,7 @@ The other three records concern the earlier article. A check of the DOI, title, 
 
 Six of the original 21 inconclusive targets had a timeout, a 405 or a 503. A [separate HTTPS check](link_followup.py) requested bytes 0–8191 from these six addresses. A server could return a full body up to the 2 MiB transfer cap. We recorded [transport metadata and the format of the prefix](evidence/doc_get.jsonl) without retaining bodies. The 15 additional targets checked on 27 December added one denial and one HTTPS stop. No denial or insecure redirect was retried.
 
-The Ollama listing returned HTML with status 200. The Microsoft Research paper returned 8,192 bytes beginning with a PDF signature and status 206. Tufts timed out again. The two Nature routes and the Springer page returned 503. Across the two transport checks 129 of 150 addresses had a 2xx response at least once. Twenty-one remain unresolved by these checks. A matching prefix cannot verify the identity or completeness of a document. For bibliographic evidence use the work-specific comparisons above. Running `python3.11 -ISB paper/xq6eu_tse/link_followup.py` checks the fixed scope and the stored observations offline.
+The Ollama listing returned HTML with status 200. The Microsoft Research paper returned 8,192 bytes beginning with a PDF signature and status 206. Tufts timed out again. The two Nature routes and the Springer page returned 503. Across the two transport checks, 129 of the first 150 addresses had a 2xx response at least once. Twenty-one from that initial set remained unresolved by those checks. A matching prefix cannot verify the identity or completeness of a document. For bibliographic evidence use the work-specific comparisons above. Running `python3.11 -ISB paper/xq6eu_tse/link_followup.py` checks the fixed scope and the stored observations offline.
 
 ## Reader and presentation literature
 

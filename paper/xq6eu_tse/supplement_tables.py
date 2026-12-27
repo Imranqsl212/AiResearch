@@ -341,8 +341,93 @@ def sequence():
     yield from ledger("SEQUENCE",2,"results/sequence_summary.csv",limits)
 
 
+def retrospective():
+    """Verify displayed values from exact fractions, including the small strata."""
+    risks = data("sort_risks")
+    differences = data("sort_mixtures")
+    out = []
+    for profile,label in (("olmo","OLMo"),("rnj","Rnj"),("gemma","Gemma"),("panel","Equal profiles")):
+        def loss(policy):
+            return F(one(risks,scope="main",profile=profile,policy=policy)["loss"])
+        spread = F(one(differences,scope="main",profile=profile)["slope"])
+        require(spread==loss("low")-loss("high"), "ordering sign")
+        values = [loss(k) for k in ("stated","posterior","high","low")]+[spread]
+        out.append([label,*[num(100*v,4) for v in values]])
+    yield from ledger("DISPLAY_ORDER",1,"results/sort_risks.csv results/sort_mixtures.csv",out)
+
+    out = []
+    cells = data("sort_cells")
+    for policy,label in (("stated","Rate only"),("posterior","Both probability orders within each layout"),
+                         ("letterA","The probability of the setting assigned to A first"),
+                         ("letterB","The probability of the setting assigned to B first")):
+        v = F(one(cells,scope="main",profile="panel",project="P09",policy=policy)["loss"])
+        out.append([label,f"{v} = {pct(v*100)}"])
+    yield from ledger("CONVENTIONS",1,"results/sort_cells.csv",out)
+    out = []
+    for level,label in (("project","Project"),("evidence","Also observation and rate"),
+                        ("layout","Also assignment and menu"),("profile","Also profile")):
+        line = one(data("convention_limits"),profile="panel",level=level,condition="common")
+        h,r = F(1,2),F(line["radius"])
+        out.append([label,f"[{num(h-r)}, {num(h+r)}]",f'[{num(F(line["floor"]))}, 1]',
+                    line["adverse_at_half"]+f" / {len(PIDS)}"])
+    yield from ledger("CONVENTIONS",2,"results/convention_limits.csv",out)
+
+    contrasts = [("hidden","stated","Hidden − stated"),("stated","posterior","Stated − posterior"),
+                 ("hidden","posterior","Hidden − posterior"),("stated","high","Stated − larger first"),
+                 ("stated","low","Stated − smaller first"),("low","high","Smaller − larger first")]
+    out = []
+    bounds = data("observer_bounds")
+    def bound(v):
+        return num(100*F(v),4) if F(v) else "0"
+    for left,right,label in contrasts:
+        parts = []
+        typed = set()
+        for condition in ("common","by_request"):
+            for floor in (0,1):
+                r = one(bounds,left=left,right=right,profile="panel",reader="output",
+                        condition=condition,floor=floor)
+                typed.add(bound(r["typed"]))
+                parts.append(f'[{bound(r["minimum"])}, {bound(r["maximum"])}]')
+        base, = typed
+        out.append([label,base,*parts])
+    yield from ledger("OBSERVERS",1,"results/observer_bounds.csv",out)
+    out = []
+    anchors = data("observer_anchors")
+    for contract,label in (("typed","All eight, typed"),
+                           ("native","Native document comparison and fixed receivers"),
+                           ("ignore_order","Mapping order ignored and fixed receivers")):
+        rate = set()
+        points = []
+        for i in (0,1,5):
+            left,right,_ = contrasts[i]
+            line = one(anchors,left=left,right=right,profile="panel",subset="combined",contract=contract)
+            require(line["distinctions0"]==line["distinctions1"],"common denominator")
+            rate.add(line["distinctions0"]+f' / {8*int(line["measured"])}')
+            points.append(num(100*F(line["delta"]),4))
+        n, = rate
+        out.append([label,n,*points])
+    yield from ledger("OBSERVERS",2,"results/observer_anchors.csv",out)
+
+    out, costs = [],[]
+    for frame,scope,heading,caption in [
+            ("R","full","R, topic search","R"),("E","full","E, enriched for assertions","E"),
+            ("T","full","T, enriched for operations","T"),("all","full","All three, inventory only","All eligible"),
+            ("all","unshared","Remove cross-repository file copies, reapply eligibility","Unshared and re-eligible")]:
+        subset = dict(frame=frame,scope=scope)
+        funnel = data("body_funnel")
+        start = one(funnel,stage="all",**subset)
+        out.append([heading,*fields(start,"base_repos base_sites base_strings"),
+                    *(one(funnel,stage=key,**subset)["sites"]
+                      for key in ("linked","literal","same_sorted","same_compact"))])
+        count = one(data("body_totals"),**subset)
+        costs.append([caption,*fields(count,"strings compact legacy adaptive one sorted_two ordered_two per_string ordered_any")])
+    yield from ledger("BODY_CONTRACTS",1,"results/body_funnel.csv",out)
+    yield from ledger("BODY_CONTRACTS",2,"results/body_totals.csv",costs)
+
+
 def validate(write):
-    checked_rows = [row for func in (assertions,historical,sensitivity,behavior,models,protocol,release_cap,sequence) for row in func()]
+    functions = (assertions,historical,sensitivity,behavior,models,protocol,release_cap,sequence,retrospective)
+    checked_rows = [row for func in functions for row in func()]
     count, tables, files = 0, set(), set()
     for r in checked_rows:
         count += len(r["columns"].split())

@@ -664,13 +664,103 @@ def extended():
           and all(abs(F(r["total_pp"])-F(r["size_pp"])-F(r["composition_pp"]))<=F(1,10**9) for r in model))])
 
 
+def caller_checks():
+    """Cross-table checks on the retrospective order, reader and source claims."""
+    def only(name, **filters):
+        return [r for r in table("results/"+name)
+                if all(r[k]==v for k,v in filters.items())]
+
+    def unique(name, **filters):
+        row, = only(name,**filters)
+        return row
+
+    metrics = {r["policy"]:r for r in only("sort_risks",scope="main",profile="panel")}
+    losses = {arm:F(r["loss"]) for arm,r in metrics.items()}
+    pair = unique("sort_switches",scope="main",profile="panel",project="all")
+    first,second = (int(pair[k]) for k in ["first_calls","second_calls"])
+    spread = losses["low"]-losses["high"]
+    order = unique("sort_intervals",left="low",right="high")
+    pp = F(4,5)*(first-second)/(30*3*16*8)
+    switches = only("sort_links",mode="main")
+    examples = {r["policy"]:F(r["loss"]) for r in
+                only("sort_cells",scope="main",profile="panel",project="P09")}
+    groups = [list(v for v in switches if v["project"]=="P09" and v["profile"]==p)
+              for p in PROFILES]
+    grid = {r["project"]:(F(r["low"]),F(r["high"])) for r in
+            only("convention_cells",profile="panel",level="project",contract="both")}
+    limit = F(unique("convention_limits",profile="panel",level="project",condition="common")["shared_min"])
+    slopes = {(r["scope"],r["profile"]):F(r["slope"]) for r in table("results/sort_mixtures")}
+    yield from parts("ordered probabilities",[
+        ("Signed spread from switched calls with all project weights",
+         len(switches)==1368 and (first,second)==(1047,300) and
+         pp==spread==F(order["delta"])==F(83,1600) and
+         spread>losses["stated"]-losses["posterior"]>0 and
+         losses["stated"]>losses["low"] and
+         losses["low"]+losses["high"]==2*losses["posterior"]),
+        ("No shared output can affect the symmetric order spread",
+         sum(r["p0"]=="5" for r in switches)==72 and
+         sum(r["kind"]=="first" for r in switches)==187 and
+         sum(r["kind"]=="second" for r in switches)==60 and
+         sum(r["kind"] in ("tie_first","tie_second") for r in switches)==24),
+        ("P09 marginal ordering balance coexists with opposite signs",
+         all(len(rows)==16 and all(v["p0"] in ("1","9") for v in rows) and
+             sum(int(v["flip"])==int(v["p0"]=="1") for v in rows)==8 for rows in groups) and
+         examples["letterB"]>examples["stated"]>examples["posterior"]>examples["letterA"] and
+         examples["letterB"]+examples["letterA"]==2*examples["posterior"]),
+        ("P15 requires the common lower limit, every project admits both endpoints",
+         len(grid)==30 and grid["P15"]==(-F(1,60),F(1,15)) and limit==F(1,5) and
+         sum(a<0 for a,b in grid.values())==int(metrics["low"]["losses"])==6 and
+         all(b>=0 and (1-limit)*a+limit*b>=0 for a,b in grid.values())),
+        ("Adjusted Rnj reverses its spread without code. Repeat subsets share projects",
+         slopes["table","rnj"]<0<slopes["main","rnj"] and slopes["table","panel"]>0 and
+         {r["project"] for r in only("sort_cells",scope="subset")}==
+         {r["project"] for r in only("sort_cells",scope="repeat")} and
+         len({r["project"] for r in only("sort_cells",scope="repeat")})==6)])
+    anchors = [r for r in table("results/observer_masks") if r["native"] or r["fixed0"]]
+    h = dict(left="hidden",right="stated",profile="panel",reader="output",condition="common")
+    w = unique("observer_witnesses",**h,floor="0",goal="reach_or_pass_zero")
+    f = {(r["floor"],int(r["removed"])):F(r["upper"]) for r in only("observer_frontier",**h)}
+    p = only("observer_slopes",left="stated",right="posterior",profile="panel")
+    directional = sum(min(F(0), F(r[k]))*int(r["distinguishing"])/240
+                      for r in p for k in ("joint0","joint1"))
+    yield from parts("reader comparisons",[
+        ("Common-reader cancellation and strict reversal with and without a retained distinction",
+         w["removed"]=="46" and F(w["contrast"])==0 and
+         all(max(v for (t,n),v in f.items() if s==t and n<z)<0==f[s,z]<f[s,z+1]
+             for s,z in (("0",46),("1",57)))),
+        ("Equal-profile posterior advantage is weakly preserved only with the stated assumptions",
+         len(p)==30 and all(F(r["joint0"])+F(r["joint1"])>=0 for r in p) and
+         sum(F(r[k])<0 for r in p for k in ("joint0","joint1"))==14 and
+         directional==F(-551,76800)),
+        ("Recorded native comparisons and receiver conventions",
+         len(anchors)==8 and sum(bool(r["native"]) for r in anchors)==5 and
+         all(r["fixed0"]==r["fixed1"] for r in anchors) and
+         sum(r["typed"].count("1") for r in anchors)==44 and
+         sum((r["native"] or r["fixed0"]).count("1") for r in anchors)==13)])
+    sites = only("body_sites",full="1")
+    linked = [r for r in sites if r["literal"]]
+    q = unique("body_totals",scope="full",frame="all")
+    yield from parts("historical S9 to S8 projection",[
+        ("A syntactic link need not recover a request matching the expected bytes",
+         len(sites)==738 and len({x["uid"] for x in sites})==504 and
+         len(linked)==7 and len({x["literal"] for x in linked})==5 and
+         len({x["literal"][5:] for x in linked})==4 and
+         sum(x["same_sorted"]=="1" for x in linked)==1 and
+         all(x["older_matches"]==x["newer_matches"]==x["same_compact"]=="0" for x in linked)),
+        ("Exact decomposition of the hindsight fit with no gain for preserving key order",
+         int(q["one"])==int(q["across_groups"])+int(q["inside_groups"])+int(q["neither"])==74 and
+         q["sorted_two"]==q["ordered_two"]=="20" and
+         int(q["one"])+int(q["refit_gap"])==int(q["adaptive"])==88)])
+
+
 def main():
     p=argparse.ArgumentParser(description=__doc__)
     p.add_argument("--write",action="store_true")
     a=p.parse_args()
     with Source() as data:
         claims,literals=inspect_text(data)
-        checked=[*design_checks(data),*calculations(),*secondary(data),*additional(),*extended()]
+        checked=[*design_checks(data),*calculations(),*secondary(data),*additional(),*extended(),
+                 *caller_checks()]
     for label,rows in [("statements",claims),("literal_numbers",literals),("statement_checks",checked)]:
         render(HERE/"results"/(label+".csv"),tabulate(rows),a.write)
     print(len(claims),"claim groups,",len(literals),"literal tokens,",len(checked),"evidence checks")

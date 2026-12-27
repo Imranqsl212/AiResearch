@@ -20,6 +20,23 @@ The [edition comparison](VERSIONS.md) traces which results were previously in th
 
 The [field matrix](PROTOCOL_MATRIX.md) maps every answer slot to its role and supporting evidence. The [internal review](INTERNAL_REVIEW.md) and [author decisions](AUTHOR_REVIEW.md) identify limitations and the need for human verification. The internal assessments are AI-generated.
 
+## Recheck the new comparisons separately
+
+These pairs of commands read existing archives and tables. They require neither a network nor external packages. Run them at the repository root or in the extracted packet. To regenerate all derived files from scratch, use the full command below.
+
+~~~sh
+python3.11 -ISB paper/xq6eu_tse/display_order.py
+python3.11 -ISB paper/xq6eu_tse/check_display.py
+python3.11 -ISB paper/xq6eu_tse/observers.py
+python3.11 -ISB paper/xq6eu_tse/check_observers.py
+python3.11 -ISB paper/xq6eu_tse/conventions.py
+python3.11 -ISB paper/xq6eu_tse/check_conventions.py
+python3.11 -ISB paper/xq6eu_tse/body_contracts.py
+python3.11 -ISB paper/xq6eu_tse/check_bodies.py
+~~~
+
+The [order calculation](DISPLAY_ORDER.md) uses two recorded replies per pair and holds the simulated request law fixed. [Conditional balance](CONVENTIONS.md) shows a reversal under a different layout rule even at the same marginal ordering frequency. [Reader bounds](OBSERVERS.md) vary only the downstream comparison and distinguish probability ties from equality of outputs. The [historical JSON audit](BODY_CONTRACTS.md) uses a separate sample. None updates the registered primary test.
+
 ## Verify the review archive
 
 The ZIP and its adjacent `.sha256` file are generated locally. From the directory containing both, the following checks the outer digest before extraction. Choose a fresh extraction directory.

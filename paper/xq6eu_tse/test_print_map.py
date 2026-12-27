@@ -23,6 +23,9 @@ class TestPrintMap(unittest.TestCase):
         records=m.ledger(self.rows,self.proof)
         self.assertEqual([r["occurrence"] for r in records],list(range(1,len(records)+1)))
         self.assertEqual(Counter(r["pdf"] for r in records),
+                         {"manuscript.pdf":353,"appendix.pdf":1695})
+        self.assertEqual(Counter(r["pdf"] for r in records if
+                         r["claim"] not in ("sorting","reader_bound","historical_link")),
                          {"manuscript.pdf":345,"appendix.pdf":1625})
         cells=[r for r in records if r["source"]==m.TABLE]
         self.assertEqual(len(cells),360)

@@ -1318,4 +1318,55 @@ Holding physical menu order fixed and exchanging the labels changed \xval{presen
 For posterior row reversal, \xval{presentation_transitions/panel/all/posterior/first/unchanged_on_switch} call positions still agreed within switched pairs. Of \xval{presentation_transitions/panel/all/posterior/first/worse} switches toward higher risk in the recorded comparison direction, \xval{presentation_transitions/panel/all/posterior/first/worse_masked} occurred where the check accepted both files. The direction is a counting convention.
 
 Even a consistently nonmodal action can match the true request or produce the same output. No deployment policy was evaluated.
+\section{Which probability comes first?}
+We reweight the main replies post hoc, retaining equal profile weights. Within project, profile, menu, assignment, observation and rate, we take the recorded response for each probability order and average ties. Sorting rows leaves the choice of file to the model.
+
+\begin{table}[!t]
+\caption{Expected mismatch by order of the posterior rows (\%). The spread is smaller first minus larger first in percentage points.}
+\label{tab:sort}
+\centering\tabstyle
+\begin{tabular*}{\columnwidth}{@{\extracolsep{\fill}}lrrrrr@{}}
+\toprule
+Profile & Rate only & Balanced & Larger & Smaller & Spread\\
+\midrule
+OLMo & \xval{sort_risks/main/olmo/stated/loss_pct:2} & \xval{sort_risks/main/olmo/posterior/loss_pct:2} & \xval{sort_risks/main/olmo/high/loss_pct:2} & \xval{sort_risks/main/olmo/low/loss_pct:2} & \xval{sort_mixtures/main/olmo/slope_pp:2} \\
+Rnj$^{*}$ & \xval{sort_risks/main/rnj/stated/loss_pct:2} & \xval{sort_risks/main/rnj/posterior/loss_pct:2} & \xval{sort_risks/main/rnj/high/loss_pct:2} & \xval{sort_risks/main/rnj/low/loss_pct:2} & \xval{sort_mixtures/main/rnj/slope_pp:2} \\
+Gemma & \xval{sort_risks/main/gemma/stated/loss_pct:2} & \xval{sort_risks/main/gemma/posterior/loss_pct:2} & \xval{sort_risks/main/gemma/high/loss_pct:2} & \xval{sort_risks/main/gemma/low/loss_pct:2} & \xval{sort_mixtures/main/gemma/slope_pp:2} \\
+Panel & \xval{sort_risks/main/panel/stated/loss_pct:2} & \xval{sort_risks/main/panel/posterior/loss_pct:2} & \xval{sort_risks/main/panel/high/loss_pct:2} & \xval{sort_risks/main/panel/low/loss_pct:2} & \xval{sort_mixtures/main/panel/slope_pp:2} \\
+\bottomrule
+\end{tabular*}
+\par\smallskip\raggedright
+$^*$Loader override. Balanced gives each order half weight within each layout. Rate only omits the posterior.
+\end{table}
+
+\subsection{Which switches contribute?}
+Table~\ref{tab:sort} compares both orders. Choosing whichever setting appears first favors the larger-first order. Choosing the second favors the opposite order. With unequal probabilities the \xval{sort_switches/main/panel/all/first} and \xval{sort_switches/main/panel/all/second} such pairs changed \xval{sort_switches/main/panel/all/first_calls:g} and \xval{sort_switches/main/panel/all/second_calls} call outcomes respectively. Stable choices and ties cancel, giving a spread of
+\[
+\frac{(0.9-0.1)(1047-300)}{30\cdot 3\cdot 16\cdot 8}
+= \xval{sort_intervals/low/high/delta}.
+\]
+An informative project supplies 16 pairs per profile. A shared outcome gives half as many pairs but retains full project weight. The descriptive 95\% interval from the primary bootstrap algorithm is [\xval{sort_intervals/low/high/low_pp:2}, \xval{sort_intervals/low/high/high_pp:2}] pp, or [\xval{sort_intervals/low/high/linked_low_pp:2}, \xval{sort_intervals/low/high/linked_high_pp:2}] pp resampling linked groups.
+\par Without code the spread is \xval{sort_mixtures/table/panel/slope_pp:2} pp overall and \xval{sort_mixtures/table/rnj/slope_pp:2} pp for adjusted Rnj. On the six repeated projects it is \xval{sort_mixtures/subset/panel/slope_pp:2} pp initially and \xval{sort_mixtures/repeat/panel/slope_pp:2} pp on repeat. Order and run position remain confounded.
+
+\subsection{Why marginal balance can fail}
+Let $p$ be the probability of larger first, independent of all other factors. Each project's gain over rate alone is linear in $p$. All are nonnegative precisely for $p\geq\xval{convention_limits/panel/project/common/shared_min}$. P15 binds, with risk \xval{sort_cells/main/panel/P15/stated/loss} for rate alone and \xval{sort_cells/main/panel/P15/low/loss} and \xval{sort_cells/main/panel/P15/high/loss} at the two endpoints.
+\par On P09, listing the setting assigned to B first puts the larger probability first on eight of 16 layouts per profile. Listing the setting assigned to A first does too. Yet the risks, \xval{sort_cells/main/panel/P09/letterB/loss} and \xval{sort_cells/main/panel/P09/letterA/loss}, straddle the rate-only risk \xval{sort_cells/main/panel/P09/stated/loss}. Their mean is \xval{sort_cells/main/panel/P09/posterior/loss}. A marginal half permits a loss in \xval{convention_limits/panel/layout/common/adverse_at_half} projects if ordering depends on layout and evidence. These are separate worst cases. Balance within layout removes this ambiguity.
+
+\section{Sensitivity to downstream readers}
+Let $c_{jt}$ be the contrast in joint probability of request $t$ and a wrong file on project $j$. Let $b_{jit}$ indicate whether the reader distinguishes the two outputs on input $i$ under that request. The mismatch contrast is
+\[
+\Delta=\frac{1}{30\cdot 8}\sum_{j,i,t}c_{jt} b_{jit}.
+\]
+One choice covers all inputs. All replies are valid and each file reproduces its own reference. A deterministic reader sees only the typed outcome or exception class. Within project and request it is fixed across files, arms and profiles.
+
+For one reader per project, $b_{ji0}=b_{ji1}$. Nonnegative $c_{j0}+c_{j1}$ on every distinguishing project then ensures $\Delta\geq0$ for any common project and call weights. Necessity follows by retaining only an offending project's distinctions. With readers specific to each request, both coefficients must be nonnegative since one direction alone may be retained.
+
+\emph{Post hoc bounds.} Join outcomes required to agree. A mapping exists precisely when no retained distinction lies inside a joined class. Assign one value per class. For each count erased, a dynamic program over projects retains both extreme numerators. A second implementation checks the bounds and witnesses.
+\par With equal weights, erasing \xval{observer_bounds/hidden/stated/panel/output/common/0/reach_or_pass_zero} differences suffices for a zero H1 contrast and \xval{observer_bounds/hidden/stated/panel/output/common/0/strict_reversal} for reversal. Requiring at least one retained distinction per project raises these minima to \xval{observer_bounds/hidden/stated/panel/output/common/1/reach_or_pass_zero} and \xval{observer_bounds/hidden/stated/panel/output/common/1/strict_reversal}. These adversarial choices leave all calls in the denominator. They give no estimate of actual use.
+\par For stated minus balanced posterior, the common-reader range is [\xval{observer_bounds/stated/posterior/panel/output/common/0/minimum_pp:2}, \xval{observer_bounds/stated/posterior/panel/output/common/0/maximum_pp:2}] pp. There are \xval{observer_bounds/stated/posterior/panel/output/by_request/0/negative} negative coefficients out of \xval{observer_bounds/stated/posterior/panel/output/by_request/0/slots} request directions. Retaining only those directions gives \xval{observer_bounds/stated/posterior/panel/output/by_request/0/minimum_pp:2} pp. This reversal needs different comparisons for the two requests.
+\par Together the five native document comparisons and three fixed receivers retain \xval{observer_anchors/hidden/stated/panel/combined/native/distinctions0} of \xval{observer_anchors/hidden/stated/panel/combined/typed/distinctions0} typed distinctions. For the receivers we use the convention of the requested file for both outcomes. Either convention retains the same distinctions here. On those eight projects the H1 contrast changes from \xval{observer_anchors/hidden/stated/panel/combined/typed/delta_pp:2} to \xval{observer_anchors/hidden/stated/panel/combined/native/delta_pp:2} pp. The ordering spread changes from \xval{observer_anchors/low/high/panel/combined/typed/delta_pp:2} to \xval{observer_anchors/low/high/panel/combined/native/delta_pp:2} pp. The deployed contracts remain unknown.
+
+\section{What the historical HTTPX replay tests}
+The historical S9 sample supplied \xval{body_funnel/all/full/all/sites} sites in \xval{body_totals/all/full/repositories} eligible projects and \xval{body_totals/all/full/strings} within-project targets. A receiver or assignment linked \xval{body_funnel/all/full/linked/sites} sites to an HTTP-like call. Only \xval{body_funnel/all/full/literal/sites} identified a qualifying \code{json=} literal, yielding \xval{body_funnel/all/full/literal/literal_inputs} project-specific identifiers and \xval{body_funnel/all/full/literal/distinct_arguments} distinct compact inputs. One matched after sorting keys. Neither encoder reproduced any linked target. The service might transform its input.
+\par Opposite exclusive matches occurred in \xval{body_totals/all/full/opposing} projects. The best encoder per project in hindsight missed \xval{body_totals/all/full/one} targets. Choosing per ordered input saves \xval{body_totals/all/full/across_groups}. Of the remaining \xval{body_totals/all/full/ordered_two}, \xval{body_totals/all/full/neither} matched neither encoder and \xval{body_totals/all/full/inside_groups} arose from conflicting targets on identical reconstructed inputs. Actual callers might distinguish them by other features.
 \end{document}

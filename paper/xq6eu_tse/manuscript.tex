@@ -62,8 +62,8 @@ We study three questions. The first is the sole registered primary comparison~\c
 \resquestion{3}{When can a separate check pass despite a disagreement, and which differences survive a change of inputs or a downstream read?}
 
 We contribute a paired experiment that keeps the candidate files and observation fixed while changing the information about the observation.
-We account for its signed effect by tracing both helpful and harmful switches to individual calls.
-Finally, we measure where those differences disappear under a separate check, arguments from release tests or a downstream read.
+We account for the sign of the effect by tracing helpful and harmful switches to individual calls. We also show how the order of two probability rows can change the apparent benefit of displaying them.
+Finally, we measure which differences survive a separate check, arguments from release tests or a downstream read, and derive conditions under which a reader can reverse a comparison.
 \begin{figure*}[t]\centering\includegraphics[width=\textwidth]{figures/design.pdf}\caption{From a recorded choice to expected disagreement. The switch counts are a retrospective breakdown of the primary comparison. A hidden reply is reused at both rates.}\label{fig:design}\end{figure*}
 
 \section{Relation to Prior Work}
@@ -521,7 +521,7 @@ In \xval{pairs/panel/posterior/first/follows_first} switches the choice followed
 Every project had at least one such switch across profiles.
 Giving each project equal weight yields a switch rate of \xval{order/panel/switched/pct:2}\% (project interval [\xval{order/panel/switched/low:2}, \xval{order/panel/switched/high:2}]\%).
 The raw rate of \xval{order/panel/switched/raw_pct:2}\% gives twice the weight to projects with two distinct observations.
-These patterns cannot identify an internal reasoning strategy.
+\par\emph{Which probability comes first?} A post hoc comparison selected the recorded reply for each ordering and averaged ties. Expected mismatch was \xval{sort_risks/main/panel/high/loss_pct:2}\% with the larger probability first and \xval{sort_risks/main/panel/low/loss_pct:2}\% in reverse. This spread of \xval{sort_intervals/low/high/delta_pp:2} pp exceeded the mean gain from adding the posterior. Both orders improved on stating the rate alone on average. Putting the smaller probability first raised risk in \xval{sort_risks/main/panel/low/losses} projects.\par
 \par\emph{Can stability certify a choice?} In an exploratory check, \xval{layout_consistency/panel/all/stated/layout/stable_decisive} of \xval{layout_consistency/panel/all/stated/layout/decisive} informative stated groups selected one file across all four layouts. Of these, \xval{layout_consistency/panel/all/stated/layout/stable_nonmodal} consistently selected the less likely file. The separate check accepted both candidates in \xval{layout_consistency/panel/all/stated/layout/masked_nonmodal} of those groups. Even unanimous layouts and a passing check can favor the riskier action.\par
 \emph{Layout variation and repetition.}
 For independent uniform layout draws at fixed stated evidence, the estimated probability of selecting different files is \xval{redraw/stated/redraw/estimate_pct:2}\% (descriptive project interval [\xval{redraw/stated/redraw/low_pct:2}, \xval{redraw/stated/redraw/high_pct:2}]\%).
@@ -685,8 +685,8 @@ Both behaviors have precedents in release tests for the same URL. Should a link 
 A URL without a fragment cannot settle the question. A fragment separates the files. The caller determines what to assert.
 \par For an encoder, the deployed decoder matters. Updating both ends can conceal what breaks when only the writer changes.
 \par The negative contrast is small relative to the five-point target. Yet there was room for a much larger gain. The rate rule needs only the visible outputs and the stated sampling process. Its advantage over hidden reliability was \xval{theoretical_headroom/all/panel/available_pp:2} pp. The stated choices fell \xval{theoretical_headroom/all/panel/gap_pp:2} pp short of that rule. The result concerns how these profiles responded to a particular display. It provides little reason to suppress reliable information in practice.
-Omitting OLMo reverses the sign. A display that changes which letter is easy to emit could change risk without changing any inference. Rnj's copying failure makes that explanation particularly difficult to dismiss. No comparison here identifies a cognitive process.
-
+Omitting OLMo reverses the sign. A display that changes which letter is easy to emit could change risk without changing any inference. Rnj's copying failure makes that explanation particularly difficult to dismiss.
+\par What if the caller ignores some differences? In a post hoc analysis, a fixed reader could bring the primary contrast to zero by erasing a particular set of \xval{observer_bounds/hidden/stated/panel/output/common/0/reach_or_pass_zero} of the \xval{observer_bounds/hidden/stated/panel/output/common/0/distinctions} distinguishing input pairs. No common reader could make the balanced posterior display worse than stating the rate alone under the original weights. A different comparison for each request can reverse this conclusion (appendix).\par
 We quantified an idealized follow-up after the original check passes.
 We reserved one of the eight withheld inputs as a possible additional question, evaluated all policies on the same other seven, and rotated the reserved input.
 A flag removes a choice from automatic acceptance. It does not repair it.
@@ -713,18 +713,18 @@ It fell by \xval{fixtures/E/mean_reduction_pp:2} pp in the \xval{fixtures/E/proj
 Its later segment has only \xval{fixtures/later/projects} eligible projects and an interval spanning zero.
 The two segments also have little overlap in the priorities used to rank candidates. Their difference cannot isolate a time effect.
 \par In a separate replay with two HTTPX versions, \xval{applications/httpx/conditions/A/byte_change} of \xval{applications/httpx/conditions/A/measured} request bodies derived from test expectations changed bytes, with \xval{applications/httpx/conditions/A/read_change} observed changes after JSON decoding.
-The artifact details the sampling, attrition and readback.
+Only \xval{body_funnel/all/full/literal/sites} of \xval{body_funnel/all/full/all/sites} assertion sites had a syntactic link to a qualifying literal request argument. None matched the reconstructed compact bytes. This replay cannot establish a client regression in those projects.
 In a separate Kombu replay both MessagePack settings satisfied the upstream fixture comparison. Substituting the alternative for the explicitly chosen binary mode caused a decoding failure on one archived input and converted bytes to text on another. This hypothetical edit illustrates a risk at the reader interface. It establishes no defect in Kombu.
 
 \section{Threats to Validity}
 \subsection{Construct validity}
-We measure selection between supplied files. The model does not generate a patch, discover an API, diagnose a regression or elicit a maintainer's requirements.
-The calibration table gives both candidate outcomes, reducing the need for source reasoning.
-The direct controls detect some response failures but cannot demonstrate a particular cognitive process.
-\par The two references and both candidates call the same library.
-Misrepresenting what a caller wants or mishandling a type in all three functions could escape the primary comparison.
-Exact string differences matter for some contracts. A reader can remove that distinction or preserve a different one.
-We measure no harm to users and have no independent human assessment of severity.
+The model selects a supplied file.
+It need not generate a patch, identify the API or elicit requirements.
+Both calibration outcomes are visible, reducing the need to read code. Passing a control cannot demonstrate reasoning.
+\par Both files and references use the same library.
+A mistaken requirement or a shared type error can escape comparison.
+The relevance of a string difference depends on the reader.
+We have no human severity ratings or measures of harm.
 
 \subsection{Internal validity}
 After removing all check and withheld cases and results, a separate implementation reconstructed every message and matched \xval{exposure/requests:g} serialized request digests across all schedules.
@@ -740,41 +740,41 @@ The client accommodations and Rnj override are changes after freezing.
 We cannot reconstruct default-loader Rnj behavior from the adapted replies.
 
 \subsection{External validity}
-Purposive selection, small packages, one task per library, constructed checks and two possible requests restrict generalization.
-The sample includes only fixed local-model profiles under constrained decoding.
-A different model mix can change the sign.
-Release-test literals favor simple calls, some targets have no tests in the source release, and \xval{upstream/singleton} contributing projects supplied only one argument.
-The argument projection can lose call context. The narrower assertion screen cannot establish dynamic binding or test execution.
-Reader tasks were examined with producer outcomes visible.
-The new compatibility checks cover only three deliberately selected interfaces.
-Their frequencies, and those of the historical repository samples, cannot estimate production rates.
+A purposive panel, one task per library, constructed checks and two possible requests limit generalization.
+Decoding was constrained.
+Changing the model mix can reverse the sign.
+Release tests favor simple calls. Some packages shipped no tests and \xval{upstream/singleton} projects supplied a single argument.
+Extracted literals lose context. Syntax cannot establish binding or execution.
+We knew producer outcomes when examining readers.
+The three receiver interfaces were handpicked.
+Neither those examples nor the historical samples estimate production frequencies.
 
 \subsection{Statistical conclusion validity}
 There are \xval{casebook/schedules/projects} project units.
-Thousands of prompts improve coverage of the finite design but do not add independent projects.
-The design had no dependable advance estimate of between-project variance.
-The appendix illustrates how different hypothetical populations with the same mean can give very different probabilities of directional support.
-Small-sample percentile intervals can have poor coverage and the observed distribution contains ties.
-The informative calibration count, dependency structure, and sensitivity to deletion of a profile limit the scope of inference.
-The bootstrap varies project composition alone. It cannot quantify unobserved loader behavior, selection bias, variation over seeds or the effectiveness of a deployed policy.
-The multiple supplementary comparisons and post hoc probes have descriptive status.
+More prompts cover layouts without adding independent projects.
+We lacked a reliable prior variance estimate.
+The appendix illustrates the resulting uncertainty in power.
+Ties and a small sample can undermine percentile coverage.
+Projects share dependencies and only some calibration results distinguish the files.
+The bootstrap varies project composition alone. It omits selection bias, seed variation and unknown loader outcomes.
+Supplementary and post hoc comparisons are descriptive.
 
 \section{Conclusion}
-In the implemented panel the entire project interval favors hiding the reliability of the example.
-Disclosure did not meet the registered improvement criterion. More switches increased risk than reduced it, and those increases affected more calls per switch.
-Omitting one profile can reverse the direction. The result with an unmodified Rnj loader remains unknown.
-A rule using the rate achieved much lower loss. Displaying the posterior also helped on average, yet rearranging its rows could still change the file.
-Agreement across layouts can persist even when another file has lower expected loss.
-A useful test separates the plausible files and checks an independently justified expectation at the interface a maintainer needs to preserve.
+The entire project interval favors hiding reliability in the implemented panel. H1 lacks support.
+More switches increased risk than reduced it, and adverse switches affected more calls on average.
+Omitting OLMo reverses the sign. Unmodified Rnj outcomes remain unknown.
+A rate rule achieved much lower loss. Displaying the posterior helped on average, with substantial order dependence.
+A stable choice can still be riskier.
+A useful test distinguishes the files and checks a justified expectation at the caller's interface.
 
 \section*{Data and Reproducibility}
 The registration is public~\cite{osf}.
-The review package includes a Transparent Changes record, pinned archives, execution receipts, per-project tables, a claim ledger and an independent scoring implementation.
-It reconstructs the response schedule, selected files, weighted losses and intervals offline.
-The two scoring paths agree on the checked fields.
-Network retrieval of third-party inputs and an isolated macOS execution path are optional and distinct from the archived analysis.
-The technical appendix records provenance, dependencies, historical samples and unresolved evidence.
-The accompanying reviewer archive has not been deposited or submitted to a journal.
+The local review package includes Transparent Changes, pinned archives, execution receipts, project tables and a claim ledger.
+Two implementations reconstruct choices and losses offline.
+They agree on the checked fields.
+A separate macOS replay requires isolated execution and third-party inputs.
+The appendix details provenance and limitations.
+The package awaits author review.
 
 \section*{Acknowledgment}
 The author conceived the study and wrote the original manuscript.
@@ -783,7 +783,7 @@ of this revision and its appendix
 and generated tables, figures and analysis code.
 
 
-\renewcommand{\IEEEbibitemsep}{0pt plus .8pt}\IEEEtriggeratref{32}
+\renewcommand{\IEEEbibitemsep}{0pt plus .8pt}\IEEEtriggeratref{33}
 \bibliographystyle{IEEEtran}
 \bibliography{references}
 \end{document}

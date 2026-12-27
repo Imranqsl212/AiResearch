@@ -48,6 +48,12 @@ KEYS = dict(
     loader_crossings="states threshold", token_lengths="mode profile",
     file_effect="scope segment tie weighting",file_clusters="scope unit rule comparison",
     design_scenarios="n amplitude_pp mean_pp method", harness_bounds="scope",
+    sort_cells="scope profile project policy", sort_risks="scope profile policy",
+    sort_switches="scope profile project", sort_intervals="left right",
+    sort_mixtures="scope profile", convention_limits="profile level condition",
+    observer_bounds="left right profile reader condition floor",
+    observer_anchors="left right profile subset contract",
+    body_funnel="frame scope stage", body_totals="frame scope",
 )
 JSON = {"summary","mechanism","casebook","context","history","applications","runtime","upstream","assertions","exposure",
         "loader","length_summary","repeat_sensitivity","file_checks","dispatch","cap",
@@ -63,6 +69,16 @@ MAIN = ("recount", "S8/Inputs/Runs/*/result/panel/*.jsonl.gz + Inputs/Executions
 
 def derivation(key):
     """Root evidence and the path from input to output, beyond the final cell."""
+    if key.startswith("sort_"):
+        return "display_order", "OBSERVER_PLAN.md + "+MAIN[1]+" (retrospective posterior order)"
+    if key.startswith("observer_"):
+        return "observers", ("OBSERVER_PLAN.md + "+MAIN[1]+" + S8/Statistics/Readback/*"
+                             " + evidence/consumers.jsonl (reader sensitivity)")
+    if key=="convention_limits":
+        return "conventions", "CONVENTION_PLAN.md + sort_links.csv + "+MAIN[1]+" (retrospective)"
+    if key in {"body_funnel","body_totals"}:
+        return "body_contracts", ("BODY_PLAN.md + S8/Statistics/PublicBodies/* + "
+                                  "S9/inputs/{roster.csv,facts/*.json.gz} + S9/results/* (historical)")
     if key in {"mechanism","h1_decomposition","theoretical_headroom","counterfactual_results","sensitivity_results"}:
         return "mechanism", MAIN[1] + " + projects.csv, sensitivity.csv, bounds.csv and leave_one_out.csv (exploratory)"
     if key in {"presentation_transitions","layout_consistency","check_visibility","false_pass_flows"}:

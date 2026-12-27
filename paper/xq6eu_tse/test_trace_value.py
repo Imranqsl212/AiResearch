@@ -1,4 +1,6 @@
 """Independent checks of published CSV positions, value collisions and rounding."""
+from hashlib import sha256
+import json
 from pathlib import Path
 import sys
 import unittest
@@ -14,15 +16,40 @@ class TraceValue(unittest.TestCase):
         cls.data = t.ledger()
 
     def test_announced_coverage(self):
-        self.assertEqual(len(self.data), 1970)
-        self.assertEqual(len(t.select(self.data, pdf="manuscript")), 345)
-        self.assertEqual(len(t.select(self.data, pdf="appendix")), 1625)
-        self.assertEqual(len({r["file"] for r in self.data}), 77)
-        self.assertEqual(len({r["key"] for r in self.data}), 1750)
+        self.assertEqual(len(self.data), 2048)
+        self.assertEqual(len(t.select(self.data, pdf="manuscript")), 353)
+        self.assertEqual(len(t.select(self.data, pdf="appendix")), 1695)
+        self.assertEqual(len({r["file"] for r in self.data}), 87)
+        self.assertEqual(len({r["key"] for r in self.data}), 1823)
+
+    def test_preceding_edition_sources_are_preserved(self):
+        # The 6ca4c697 selector list, ordered by source rather than shipping
+        # page. Page positions and line columns can change with new prose.
+        old = [r for r in self.data if r["claim"] not in ("sorting","reader_bound","historical_link")]
+        self.assertEqual(len(old), 1970)
+        self.assertEqual(len(t.select(old, pdf="manuscript")), 345)
+        self.assertEqual(len(t.select(old, pdf="appendix")), 1625)
+        self.assertEqual(len({r["file"] for r in old}), 77)
+        self.assertEqual(len({r["key"] for r in old}), 1750)
+        fields = ("source","line","key","file","location","value","sha256")
+        encoded = json.dumps([[r[k] for k in fields] for r in old],
+                             separators=(",",":"),ensure_ascii=False).encode()
+        self.assertEqual(sha256(encoded).hexdigest(),
+                         "38a7249565db95cc291b62a92c79601ddea1b5025dfe92a513f25caa22b4856f")
+
+    def test_new_public_evidence_lookup(self):
+        for name,n in (("sorting",46),("reader_bound",17),("historical_link",15)):
+            self.assertEqual(len(t.select(self.data,claim=name)),n)
+        row, = t.select(self.data,pdf="manuscript",claim="sorting",value="5.19")
+        self.assertEqual((row["key"],row["script"]),("sort_intervals/low/high/delta_pp:2","display_order.py"))
+        self.assertEqual({r["value"] for r in t.select(self.data, claim="reader_bound",
+                         key="observer_bounds/hidden/stated/panel/output/common/0/reach_or_pass_zero")},{"46"})
+        self.assertEqual({r["value"] for r in t.select(self.data, claim="historical_link",
+                         key="body_funnel/all/full/literal/sites")},{"7"})
 
     def test_duplicate_display_uses_context(self):
         matches = t.select(self.data,value="−0.75")
-        self.assertEqual([r["occurrence"] for r in matches],["5","79","586","748","1346"])
+        self.assertEqual([r["occurrence"] for r in matches],["5","79","594","756","1354"])
         a, = t.select(matches,pdf="manuscript",page=1)
         b, = t.select(matches,pdf="appendix",page=10)
         self.assertEqual(a["value"],"-0.75")
