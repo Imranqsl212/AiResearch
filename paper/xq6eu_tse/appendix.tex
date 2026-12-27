@@ -452,7 +452,7 @@ Flipping the assignment of A while keeping the first printed letter fixed change
 Our label-only comparison changes both schedule coordinates so that the physical menu order remains constant.
 Swapping posterior rows changes the first physical option displayed with its probability.
 Changing the observed outcome or the true stated rate changes the evidence.
-In $\rP$ the corresponding probability values must also change.
+In $\rP$ the probabilities change only for informative observations.
 An omitted axis does not define a pair.
 No main matched pair was lost to invalid or missing replies.
 
@@ -503,7 +503,7 @@ The recorded hidden and stated risk difference is signed. The disagreement expre
 
 For independent uniform draws of layouts with replacement at fixed evidence, the expected product of responses conditional on the evidence is the squared conditional mean.
 Averaging over layout removes terms involving the presentation axes $A=\{L,M,P\}$ that are present.
-Consequently the disagreement probability is
+Averaging the conditional disagreement over evidence gives
 \[
  \Pr(Y_1\ne Y_2)=
  \tfrac12\sum_{S:\,S\cap A\ne\emptyset}\beta_S^2 .
@@ -512,7 +512,7 @@ Multiplication by $d_j$ within each block gives the expected fraction of outputs
 Table~\ref{tab:redraw} averages these probabilities with the original weights.
 Fixing $P$ in both draws was added after the full-grid calculation to match the number of layouts.
 Explicit enumeration checks every expression.
-A squared coefficient describes the mean square of the observed signed choices. It cannot be read as the fraction of replies caused by a heuristic.
+Each squared coefficient contributes to the mean square of signed choices. It cannot identify the share of replies caused by a heuristic.
 
 \begin{table}[t]
 \caption{Two layout draws from the same observed table. Percentages include the possibility of drawing the same layout. Intervals for file changes resample projects.}
@@ -1124,7 +1124,7 @@ Transfer mass to a maximum until either limit binds.
 If only the mean of $D_j$ is bounded, spend the budget first where $s_j$ is largest, up to $p_j$ in each project.
 Any exchange against that order weakly reduces the gain.
 For a mean cap $b$ and any price $\lambda\ge0$, the mean gain is bounded by $\lambda b + \tfrac{1}{30}\sum_j p_j\max(0,s_j-\lambda)$.
-Pricing at the last used slope gives equality.
+Minimizing over zero and all slopes gives equality, including zero price for slack budgets.
 Applying the same procedure to $-z_{ji}$ gives the lower limit.
 
 We checked all \xval{mix/compositions:g} allocations of eight equal units to eight calls, reusing equivalent value patterns.
