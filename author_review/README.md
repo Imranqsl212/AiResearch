@@ -23,7 +23,7 @@ The [Center for Open Science guidance](https://www.cos.io/initiatives/prereg) de
 
 ## Decisions beyond the current paper
 
-1. **Maintenance evidence first.** Assess the [local GitHub registration kit](github/registration/README.md), [29 answers](github/registration/REGISTRATION.txt), [design sketch](github/FUTURE_STUDY.md) and [unsent independent-review materials](experts/README.md). No issue sample, new independent test or human judgment has been collected under that proposal. A separate registration for GitHub, ethics and recruitment decisions and a sealed test plan are needed. Rnj registration does not authorize this work.
+1. **Maintenance evidence first.** The [accelerated protocol](github/accelerated/README.md) evaluates archived changes under [separate selection rules](github/accelerated/REGISTRATION.txt) and a [second linked commitment](github/accelerated/COMMITMENT_B.md). Its analysis window would open on 12 April 2027, subject to approval and staffing. Choose one version before any issue search. The earlier proposal for future events retains its [local GitHub registration kit](github/registration/README.md), [29 answers](github/registration/REGISTRATION.txt), [design sketch](github/FUTURE_STUDY.md) and [unsent independent-review materials](experts/README.md). No issue sample, new independent test or human judgment has been collected under that proposal. A separate registration for GitHub, ethics and recruitment decisions and a sealed test plan are needed. Rnj registration does not authorize this work.
 2. **Rnj as a distinct study.** Review the [registration text](rnj/REGISTRATION.txt), [form values](rnj/osf_answers.json), [manifest](rnj/manifest.json) and [filing prerequisites](rnj/README.md). The original loader failed before the first study prompt. A future startup failure would end the proposed study at feasibility. Even complete future runs could not reconstruct the original counterfactual. No probes or jobs have been scheduled.
 3. **Stay separate.** Preserve XQ6EU, its retrospective checks, earlier samples, proposed GitHub work and the possible Rnj experiment as distinct sources. A signing author must decide which claims and supporting evidence are appropriate. The internal review is AI-generated.
 
@@ -32,6 +32,8 @@ The [Center for Open Science guidance](https://www.cos.io/initiatives/prereg) de
 ```sh
 python3.11 -ISB author_review/github/check_evidence.py
 python3.11 -ISB author_review/github/test_design.py
+python3.11 -ISB author_review/github/accelerated/verify.py
+python3.11 -ISB author_review/github/accelerated/test_accelerated.py -q
 python3.11 -ISB author_review/github/registration/verify.py
 python3.11 -ISB -m unittest discover -s author_review/github/registration -p "test_*.py" -q
 python3.11 -ISB author_review/github/registration/verify.py --text | cmp - author_review/github/registration/REGISTRATION.txt
@@ -41,7 +43,7 @@ python3.11 -ISB author_review/rnj/verify.py --text | cmp - author_review/rnj/REG
 (cd author_review && env LC_ALL=C LANG=C LC_CTYPE=C shasum -a 256 -c SHA256SUMS)
 ```
 
-The checks read archived inputs and use synthetic test cases. A successful check of either proposal must still report **BLOCKED**. The [scientific reproduction instructions](../paper/xq6eu_tse/REPRODUCE.md) cover the separate article archive. Keep completed private forms, identities, secrets and any future observations outside this directory.
+The checks read archived inputs and use synthetic test cases. A successful check of any proposal must still report **BLOCKED**. The [scientific reproduction instructions](../paper/xq6eu_tse/REPRODUCE.md) cover the separate article archive. Keep completed private forms, identities, secrets and any future observations outside this directory.
 
 ## How to challenge the weighting assumption
 

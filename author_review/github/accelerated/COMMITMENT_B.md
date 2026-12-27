@@ -1,0 +1,17 @@
+# Second public record for the archived GitHub study
+
+**Unfiled template. All brackets require verified facts.** Do not submit this draft. Create a separate linked record only if the first registration permits it, at least one task was selected, and the required evidence is auditable. If no task can be measured, report feasibility and preserve the locked denominator. Do not elicit responses to fill a registration.
+
+## Proposed public statement
+
+We link this implementation freeze to [permanent registration A URL and ID]. Its verified public time was [UTC] and the SHA-256 of the A attachment index is [digest]. We used archived GitHub evidence under the time and prior-exposure rules in A. By the time of this commitment, source curators have seen archival changes, including upstream results where recorded. Masked specialists have assessed requirements and independently specified and checked expected behavior. [Disclose all prior access and any failure of masking, without exposing a case.]
+
+The attached neutral commitment index has SHA-256 [digest]. It fixes the complete membership ledger including unavailable positions, the exact model schedule, files, tests, expected results and executable analysis. [State the verified absence or presence of study calls, candidate executions and impact results at this time.] [Report deviations and their timing or explicitly document none after reconciliation.] This record cannot change A's eligibility criteria, baselines, loss, stopping rules or analysis. It gives no independent permission to run the study.
+
+## Custodian checklist outside the public text
+
+1. Check A receipts, author authorization and the blind. Resolve conflicts before submission. A prior unauthorized execution, material design change or irrecoverable disclosure triggers a stop and disclosure, never a clean-start declaration.
+2. Lock complete source, screening, review and withdrawal ledgers. Include all missing records, reasons and provisional eligibility conflicts. Freeze test verdict rules, consumers, comparisons, physical mapping, independent expectations, upstream disposition, four UIDs per selected task, launch handles, prompt bytes and impact order bits. Include the approved model, runtime, environment, artifact rights, dependency and isolation receipts, clocks, quotas, runner, scorer and independent check. Record the exact version of each.
+3. Use the [commitment specification](RULES.md). Bundle case-dependent files into fixed study-level objects under neutral names. Use independent private salts. Do not reveal source identifiers, reviewer identities, per-case names, raw hashes of public changes, status keys, secrets, salts or case counts by repository. A second authorized custodian must verify the opening of every object and log the result. No public release of restricted evidence.
+4. Verify the form type and permissions on the day. Freeze an index independent of the citing text. Preserve a separate record of submission, approval, public visibility and verification times for both A and B. Reconcile the posted content against the intended bytes. Do not start a launched job on a pending status, missed deadline, changed file, missing consent or absent measurement authorization.
+5. After the impact window and all locks, verify openings again before analysis. Report discovery of a mismatch without substituting a replacement. Obtain separate approval for release and redact as required.
