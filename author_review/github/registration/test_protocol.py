@@ -43,10 +43,10 @@ class Protocol(unittest.TestCase):
         files = lambda k: tuple(q for _, q in p.positions(k))
         for x, y in (("00","11"), ("01","10")):
             self.assertEqual(files(x), files(y))
-            self.assertNotEqual(p.category('"A"', x), p.category('"A"', y))
+            self.assertNotEqual(p.category('"A"', x, completed=True), p.category('"A"', y, completed=True))
         for x, y in (("00","01"), ("10","11")):
             self.assertNotEqual(files(x), files(y))
-            self.assertEqual(p.category('"A"', x), p.category('"A"', y))
+            self.assertEqual(p.category('"A"', x, completed=True), p.category('"A"', y, completed=True))
 
     def test_exact_contents_and_no_truncation(self):
         texts = ["opaque input", "API", "value = 'π'\n", "value = '\\t'\r\n"]
@@ -56,17 +56,28 @@ class Protocol(unittest.TestCase):
             self.assertEqual(set(data), {"requirement", "api", "candidates"})
             self.assertEqual([data["requirement"], data["api"]], texts[:2])
             for entry in data["candidates"]:
-                selected = p.category(json.dumps(entry["label"]), layout)
+                selected = p.category(json.dumps(entry["label"]), layout, completed=True)
                 self.assertEqual(entry["source"], {p.P:texts[2],p.M:texts[3]}[selected])
         for bad in ("", " ", None, "x\0", texts[-1]):
             with self.assertRaises(ValueError):
                 p.render("s","a",bad,texts[-1],"11")
 
     def test_decoding(self):
-        self.assertIsNone(p.category(None, "00"))
-        for bad in ('', "A", '" A "', '"b"', '"A" extra', '["A"]', '{}', '"', 'null', 0):
-            self.assertEqual(p.category(bad, "00"), p.I)
-        self.assertEqual(p.category(' "B"\n', "11"), p.P)
+        self.assertIsNone(p.category(None, "00", completed=False))
+        self.assertIsNone(p.category('"A"', "00", completed=False))
+        with self.assertRaises(ValueError):
+            p.category(None, "00", completed="false")
+        for bad in ('', "A", '" A "', '"b"', '"A" extra', '["A"]', '{}', '"', 'null', 0, None):
+            self.assertEqual(p.category(bad, "00", completed=True), p.I)
+        self.assertEqual(p.category(' "B"\n', "11", completed=True), p.P)
+
+    def test_null_content_changes_loss_only_on_completion(self):
+        # Both files pass. A verified null reply must still incur unit interface loss.
+        def bounds(done):
+            choices = [p.P]*3 + [p.category(None, "11", completed=done)]
+            return p.gain_bounds(0,0,choices)[p.P]
+        self.assertEqual(bounds(True), (F(-1,4), F(-1,4)))
+        self.assertEqual(bounds(False), (F(-1,4), 0))
 
     def test_every_outcome_and_decision_pattern(self):
         n = 0
@@ -81,7 +92,7 @@ class Protocol(unittest.TestCase):
         self.assertEqual(n, 2304)
 
     def test_constant_policies(self):
-        choices = lambda c: [p.category(json.dumps(c), k) for k in p.LAYOUTS]
+        choices = lambda c: [p.category(json.dumps(c), k, completed=True) for k in p.LAYOUTS]
         first = [p.positions(k)[0][1] for k in p.LAYOUTS]
         second = [p.positions(k)[1][1] for k in p.LAYOUTS]
         for strategy in (choices("A"), choices("B"), first, second):
@@ -95,21 +106,31 @@ class Routing(unittest.TestCase):
     def test_unresolved_rank_blocks_lower_rank(self):
         ranks = selection([(7, i, f"{i:040x}") for i in range(1, 4)])
         a,b,c = [r[-1] for r in ranks]
-        visits,chosen,state = p.screen([7,9], ranks, {a:"excluded", b:"unresolved"})
+        visits,chosen,state = p.screen([7,9], ranks, {a:"excluded", b:"unresolved"}, issued=[a,b])
         self.assertEqual(visits, [a,b])
         self.assertEqual(chosen, {})
         self.assertEqual(state, {7:"unresolved",9:"no_ranked_input"})
         with self.assertRaises(ValueError):
-            p.screen([7], ranks, {a:"eligible",c:"eligible"})
-        self.assertEqual(p.screen([7], ranks, {a:"excluded",b:"eligible"})[1], {7:b})
+            p.screen([7], ranks, {a:"eligible",c:"eligible"}, issued=[a,c])
+        self.assertEqual(p.screen([7], ranks, {a:"excluded",b:"eligible"}, issued=[a,b])[1], {7:b})
         with self.assertRaises(ValueError):
-            p.screen([7], ranks[::-1], {})
+            p.screen([7], ranks[::-1], {}, issued=[])
+
+    def test_early_stop_distinguishes_no_assignment_and_no_reply(self):
+        ranks = selection([(i, 1, f"{i:040x}") for i in (7,9)])
+        a,b = [r[-1] for r in ranks]
+        self.assertEqual(p.screen([7,9], ranks, {}, issued=[a]),
+                         ([a], {}, {7:"unresolved", 9:"unassigned_at_stop"}))
+        for assigned,decisions in (([b],{}), ([a],{b:"excluded"}), ([a,a],{}), ([a]*121,{})):
+            with self.assertRaises(ValueError):
+                p.screen([7,9], ranks, decisions, issued=assigned)
 
     def test_review_budget_in_original_order(self):
         ids = tuple(range(30,0,-1))
         ranks = selection([(r,i,f"{10*r+i:040x}") for r in ids for i in range(1,6)])
         excluded = {row[-1]:"excluded" for row in ranks if row[1]<=4}
-        visits,chosen,state = p.screen(ids, ranks, excluded)
+        issued = [r[-1] for n in range(1,5) for r in reversed(ranks) if r[1]==n]
+        visits,chosen,state = p.screen(ids, ranks, excluded, issued=issued)
         self.assertEqual(len(visits), 120)
         self.assertEqual(set(state.values()), {"review_ceiling"})
         self.assertEqual(chosen, {})
@@ -127,6 +148,18 @@ class Draft(unittest.TestCase):
     def test_full_receipt(self):
         self.assertTrue(v.verify().startswith(b"UNFILED"))
         self.assertEqual(sum(x["type"]=="file-input" for x in self.schema.values()),6)
+
+    def test_design_precedes_index_form_and_receipts(self):
+        m = v.load((HERE/"manifest.json").read_bytes())
+        payload = v.design_bytes(m)
+        self.assertEqual(v.digest(payload), m["draft_design_sha256"])
+        for group in m["required_evidence"].values():
+            for field in group:
+                group[field] = "synthetic receipt"
+        m["draft_material_sha256"]["osf_answers.json"] = "synthetic form"
+        self.assertEqual(v.design_bytes(m), payload)
+        m["request"]["options"]["seed"] += 1
+        self.assertNotEqual(v.design_bytes(m), payload)
 
     def test_bad_option_id_shape_and_attachment(self):
         for key, new in (("344-32", ["invented"]), ("344-44", ""),

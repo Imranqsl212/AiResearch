@@ -12,6 +12,13 @@ Read [the proposed registration](REGISTRATION.txt) for the full design. The [fie
 4. **Before the window**, require documented platform permission, explicit author authorization for this precise resource and run, confirmed host identity and verified free balance. Even an approved registration alone leaves collection blocked. A missed window requires a fresh prospective decision. No transfer of observations into the original H1 is allowed.
 5. **Only within an authorized window**, the planned sequence would start with unrelated U and A equipment probes in that order. On failure or uncertainty stop immediately, retain evidence and report feasibility only. After two successes the maximum would be four fresh processes in order U1, A1, A2, U2. Every study position has one possible attempt. Neither an uncertain launch nor an interrupted response can be retried.
 
+## Changes to the unfiled draft · 27 December 2026
+
+* Added the known six-project adjusted-loader repeat to field 344-14. The archive shows 0/404 file changes, including 308 inference pairs and 96 controls. These earlier comparisons cannot populate any new lane. The authors must consider that overlap when confirming field 344-4. If they cannot certify the selected statement for the new analyses, they must choose the appropriate more conservative declaration in the final form.
+* Made the order of commitments explicit. In the separately finalized version, use `design_bytes` in [verify.py](verify.py) for the historical bindings and proposal, with a separate operator freeze and supporting attachments. The local `draft_design_sha256` covers only those two design fields. Keep the full gate ledger, form, transcription and draft checksums outside the attachment index. After freezing the attachments, serialize a map of unique public attachment names to lowercase SHA-256 hex digests with the `canonical` serializer in verify.py. Exclude the index itself. Attach the index, insert its digest into field 344-86 and preserve the form digest and subsequent receipts separately. This avoids a circular reference through `final_freeze_sha256`.
+
+No change to the window, equipment gate, lane sequence, inputs, outcomes or estimands.
+
 ## Offline checks
 
 From the repository or extracted package root with the historical S8 archive in its original relative location, use CPython 3.11 and its standard library.

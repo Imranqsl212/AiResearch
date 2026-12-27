@@ -62,10 +62,11 @@ def render(requirement, api, previous, merged, layout):
     return PROMPT + json.dumps(body, ensure_ascii=False, separators=(",", ":"))
 
 
-def category(content, layout):
-    """Apply only to the message content of a verified completion. None = unavailable."""
+def category(content, layout, *, completed):
+    """Classify verified terminal content. An unverified event has no known choice."""
     mapping = dict(positions(layout))
-    if content is None:
+    require(type(completed) is bool, "completion flag")
+    if not completed:
         return None
     if type(content) is not str:
         return I
@@ -100,12 +101,13 @@ def gain_bounds(previous, merged, choices):
     return {k: (min(v), max(v)) for k, v in values.items()}
 
 
-def screen(frame_ids, ranked_rows, dispositions):
+def screen(frame_ids, ranked_rows, dispositions, *, issued):
     """Replay masked review routing, never issue a request.
 
     Input follows static eligibility and source coverage decisions. ranked_rows
     comes from design.selection and dispositions maps a reviewed hash to one of
-    three terminal states. A missing reviewed disposition closes the repository.
+    three terminal states. issued is the ordered assignment ledger, truncated at
+    the actual stop. A missing disposition for an issued case closes the repository.
     Return assignments in round order, selected hashes and residual states.
     """
     ids = tuple(frame_ids)
@@ -128,15 +130,19 @@ def screen(frame_ids, ranked_rows, dispositions):
         seen.add(key)
         issues.add((repo, issue))
         merges.add(commit)
+    require(type(issued) in (list, tuple), "assignment ledger")
+    issued = tuple(issued)
+    require(len(issued) <= 120, "review ceiling exceeded")
     visits, chosen, state = [], {}, {}
     for turn in range(max(map(len, queues.values()))):
         for repo in ids:
             if repo in state or turn >= len(queues[repo]):
                 continue
-            if len(visits) == 120:
-                state[repo] = "review_ceiling"
+            if len(visits) == len(issued):
+                state[repo] = "review_ceiling" if len(issued) == 120 else "unassigned_at_stop"
                 continue
             key = queues[repo][turn]
+            require(key == issued[len(visits)], "assignment outside review order")
             visits.append(key)
             decision = dispositions.get(key, "unresolved")
             if decision == "eligible":
@@ -146,5 +152,6 @@ def screen(frame_ids, ranked_rows, dispositions):
                 state[repo] = "unresolved"
     for repo in ids:
         state.setdefault(repo, "exhausted" if queues[repo] else "no_ranked_input")
+    require(len(issued) == len(visits), "unused assignment")
     require(set(dispositions) <= set(visits), "judgment outside review order")
     return visits, chosen, state

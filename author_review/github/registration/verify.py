@@ -61,6 +61,14 @@ def digest(payload):
     return sha256(payload).hexdigest()
 
 
+def design_bytes(spec):
+    """Public design fields only. Exclude mutable receipts, form and index digests."""
+    fields = ("historical_S8_sha256", "roster", "profile_target", "request",
+              "dates_utc_exclusive_ends", "ceilings")
+    return json.dumps({k: spec[k] for k in fields}, sort_keys=True, ensure_ascii=False,
+                      allow_nan=False, separators=(",", ":")).encode("utf8")
+
+
 def exact(a, b):
     def dump(value):
         return json.dumps(value, sort_keys=True, allow_nan=False)
@@ -212,6 +220,7 @@ def expected():
                               test_hours=8, participant_hours=240, individual_hours=12),
                 required_evidence={key: dict.fromkeys(items) for key, items in GATES.items()},
                 draft_material_sha256={f:digest((HERE/f).read_bytes()) for f in PINS})
+    spec["draft_design_sha256"] = digest(design_bytes(spec))
     return spec, text_form(draft, fields)
 
 

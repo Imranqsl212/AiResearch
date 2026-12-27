@@ -82,6 +82,23 @@ class DraftTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             self.check(manifest=changed)
 
+    def test_design_does_not_reference_freeze_receipt(self):
+        m = copy.deepcopy(self.manifest)
+        payload = v.design_bytes(m)
+        self.assertEqual(v.sha(payload), m["draft_design_sha256"])
+        m["required_before_filing"]["final_freeze_sha256"] = "synthetic receipt"
+        m["required_before_window"]["distinct_osf_id"] = "synthetic id"
+        self.assertEqual(v.design_bytes(m), payload)
+        m["proposal"]["lanes"].reverse()
+        self.assertNotEqual(v.design_bytes(m), payload)
+
+    def test_prior_repeat_disclosure(self):
+        doc = copy.deepcopy(self.answers)
+        fields = doc["registration_responses"]
+        fields["344-14"] = fields["344-14"].replace("0/404", "unverified")
+        with self.assertRaisesRegex(ValueError, "missing design detail"):
+            self.check(doc)
+
     def test_bad_sha256(self):
         changed = copy.deepcopy(self.manifest)
         changed["bindings"]["historical_model"]["manifest"] = "0" * 64

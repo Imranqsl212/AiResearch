@@ -17,6 +17,7 @@ S8_SHA = "dd0b01e3c5d9f841803cf5bab230dd3d0186c1adb1d336a80b6a376565fdd023"
 SRC = "paper/caller_study/revision/intent/"
 PANEL = "Inputs/Runs/c22m2/result/panel/"
 LEDGER = "Statistics/Prospective/main_ledger.csv"
+REPEAT = "Statistics/Prospective/repeat_ledger.csv"
 ORDER = ["U1", "A1", "A2", "U2"]
 PROJECTS = [f"P{i:02d}" for i in range(1, 31)]
 SHARED = ["P05", "P10", "P25"]
@@ -69,6 +70,11 @@ def sha(data):
 def canonical(data):
     return json.dumps(data, ensure_ascii=False, allow_nan=False,
                       separators=(",", ":"), sort_keys=True).encode("utf-8")
+
+
+def design_bytes(spec):
+    """Keep historical bindings and the design independent of future receipts."""
+    return canonical({k: spec[k] for k in ("bindings", "proposal")})
 
 
 def uid_order():
@@ -154,6 +160,17 @@ def sources(archive=ARCHIVE):
         require(profile["model"] == model["tag"] and profile["manifest"] == model["manifest"]
                 and profile["layers"] == [p["digest"] for p in model["parts"]], "Rnj identity")
         rows = [r for r in csv.DictReader(io.StringIO(z.read(LEDGER).decode())) if r["profile"] == "rnj"]
+        repeats = [r for r in csv.DictReader(io.StringIO(z.read(REPEAT).decode())) if r["profile"] == "rnj"]
+        original = {r["request"]: r for r in rows}
+        require(len({r["request"] for r in repeats}) == len(repeats) == 404 and
+                len({r["pid"] for r in repeats}) == 6 and
+                sum(r["arm"] in ("copy", "named") for r in repeats) == 96 and
+                all(r["request"] in original and r["state"] == "valid" and
+                    r["physical"] in ("0", "1") and
+                    all(original[r["request"]][k] == r[k] for k in
+                        ("state", "physical", "prompt_sha256", "pid", "arm", "flip", "menu",
+                         "obs", "rate", "first", "target")) for r in repeats),
+                "historical repeat disclosure")
         lines = gzip.decompress(z.read(PANEL + "rnj.jsonl.gz")).splitlines()
         index = projection(rows, lines, sha(meta.rstrip()))
         proposal = [[lane + "." + uid, i, prompt, request]
@@ -170,7 +187,7 @@ def sources(archive=ARCHIVE):
             "historical_worker": load(z.read(PANEL + "machine.json")),
             "historical_archive_member_sha256": {path: sha(z.read(path)) for path in
                 (SRC + "osf_answers.json", SRC + "package.py", SRC + "accelerator.py",
-                 SRC + "rnj_loader.py", PANEL + "rnj.json", PANEL + "rnj.jsonl.gz", LEDGER)},
+                 SRC + "rnj_loader.py", PANEL + "rnj.json", PANEL + "rnj.jsonl.gz", LEDGER, REPEAT)},
             "historical_schedule_sha256": sha(canonical(index)),
             "proposed_schedule_sha256": sha(canonical(proposal)),
         }
@@ -178,7 +195,7 @@ def sources(archive=ARCHIVE):
 
 
 def manifest(bindings):
-    return {
+    spec = {
         "status": "UNFILED_DRAFT", "collection_authorized": False, "new_osf_id": None,
         "bindings": bindings,
         "proposal": {
@@ -200,6 +217,8 @@ def manifest(bindings):
         "required_before_filing": dict.fromkeys(BEFORE_FILING),
         "required_before_window": dict.fromkeys(BEFORE_WINDOW)
     }
+    spec["draft_design_sha256"] = sha(design_bytes(spec))
+    return spec
 
 
 def render(doc):
@@ -229,7 +248,7 @@ def validate(doc, old, bindings, actual):
     for pin in [*bindings["predecessor"]["commitments_sha256"].values(),
                 bindings["proposed_schedule_sha256"], bindings["historical_model"]["manifest"]]:
         require(pin in answers["344-86"], "missing source or schedule commitment")
-    for key, marker in [(40, "U1, A1, A2, U2"), (55, "1 February 2027"), (55, "06:00 UTC"),
+    for key, marker in [(14, "0/404"), (40, "U1, A1, A2, U2"), (55, "1 February 2027"), (55, "06:00 UTC"),
                         (55, "one accelerator hour"), (51, "8,304"), (77, "90/120")]:
         require(marker in answers[f"344-{key}"], "missing design detail " + marker)
 
