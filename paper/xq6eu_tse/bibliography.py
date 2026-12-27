@@ -28,6 +28,7 @@ PROCEEDINGS = {
     "evalplus": ("Advances in Neural Information Processing Systems", 2023),
 }
 DOIS = {
+    "defer": "10.1145/3786582.3786845",
     "staats": "10.1145/1985793.1985847",
     "maton": "10.1109/ESEM64174.2025.00063",
     "yin": "10.1093/pnasnexus/pgag246",
@@ -72,6 +73,9 @@ DOIS = {
     "boot": "10.1080/00031305.2015.1089789"
 }
 PRIMARY = {
+    "defer": "https://arxiv.org/abs/2605.19369",
+    "franc": "https://jmlr.org/papers/v24/21-0048.html",
+    "selcode": "https://proceedings.mlr.press/v306/jeong26a.html",
     "staats": "https://orbilu.uni.lu/handle/10993/10976",
     "maton": "https://mgnmtn.github.io/assets/pdf/Maton2025.pdf",
     "yin": "https://arxiv.org/abs/2506.14092",
@@ -118,6 +122,14 @@ PRIMARY = {
     "xin": "https://cs.brown.edu/people/qxin/papers/testgen_issta17.pdf"
 }
 MANUAL = {
+    "franc": dict(authors=[["Vojtech", "Franc"], ["Daniel", "Prusa"], ["Vaclav", "Voracek"]],
+                  title="Optimal Strategies for Reject Option Classifiers",
+                  venue="Journal of Machine Learning Research", year=2023, volume="24", number="11",
+                  pages="1-49", kind="article"),
+    "selcode": dict(authors=[["Jaewoo", "Jeong"], ["Taesoo", "Kim"], ["Sangdon", "Park"]],
+                    title="Towards Functional Correctness of Code Models with Selective Generation",
+                    venue="Proceedings of the 43rd International Conference on Machine Learning",
+                    year=2026, volume="306", pages="51227-51249", kind="inproceedings"),
     "mck": dict(authors=[["William M.", "McKeeman"]], title="Differential Testing for Software",
                 venue="Digital Technical Journal", year=1998, volume="10", number="1",
                 pages="100-107", kind="article"),
@@ -251,7 +263,7 @@ def mapping(refs):
     sections = {
         "tests":"Selection, testing and clarification", "barr":"Oracles and software evolution",
         "prag":"Example selection and statistical decisions", "zheng":"Presentation",
-        "field":"Uncertainty and dependence"}
+        "field":"Uncertainty and dependence", "franc":"Withholding automatic decisions"}
     out = ["""# What the study adds
 
 This is a targeted comparison updated on 27 December 2026. It is a positioning exercise, with no claim of exhaustive retrieval or priority. Searches combined program selection, false premises, synthesis from noisy examples, differential testing, test correctness, API evolution, ambiguity, probabilistic inference, pragmatic examples, option order and resampling. Candidate papers came from the previous article, web searches, proceedings, publisher pages, arXiv and citations in relevant work. A comparison concerns the intervention and endpoint in the cited work. It does not rule out other research by those authors.
@@ -284,6 +296,8 @@ Full author lists, titles, dates and available page ranges are in the [bibliogra
                 citation += f" [{kind}]({url})"
         out.append("| " + " | ".join([citation, *list(row.values())[1:]]) + " |")
     out.extend(["", """## Editorial notes
+
+* The [capacity comparison](REVIEW_BUDGET.md) uses the known conditional-risk principle in Franc et al., Section 2.3. The empirical question is how much mismatch a second presentation leaves at a fixed referral volume. The request probabilities are supplied by construction. Jeong et al. and Franc et al. are cited through their proceedings and journal entries. The Rathnasuriya and Yang author version identifies the ICSE NIER track and the published DOI.
 
 * The Yin et al. link points to the authors' manuscript. The DOI identifies the PNAS Nexus article. Liu, Lin and Hao report a GroundLM workshop study. Maton et al. use the ESEM 2025 proceedings year and DOI. Staats et al. have a separately deposited title and subtitle. The [title check](evidence/subtitles.jsonl) retains both fields for all Crossref sources in the article.
 

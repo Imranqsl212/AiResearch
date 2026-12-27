@@ -425,8 +425,38 @@ def retrospective():
     yield from ledger("BODY_CONTRACTS",2,"results/body_totals.csv",costs)
 
 
+def review_capacity():
+    table = data("review_budget")
+    source = "results/review_budget.csv"
+    def record(rule,cap="matched",name="panel"):
+        return one(table,capacity=cap,profile=name,rule=rule)
+    def conditional(row):
+        return "Undefined" if not F(row["accepted"]) else pct(100*F(row["mismatch"])/F(row["accepted"]))
+    labels = (("Check alone","uniform","0"),("Order disagreement","disagree","matched"),
+              ("Uniform at matched volume","uniform","matched"),
+              ("Probability at matched volume","probability","matched"))
+    out = []
+    for label,rule,cap in labels:
+        row = record(rule,cap)
+        out.append([label,num(100*F(row["referred"]),3)+"%",
+                    *(pct(100*F(row[k])) for k in ("accepted","silent","mismatch")),conditional(row)])
+    yield from ledger("REVIEW_BUDGET",1,source,out)
+    rules = ("disagree","uniform","probability")
+    out = []
+    for name,label in (("olmo","OLMo"),("rnj","Rnj adjusted"),("gemma","Gemma"),("panel","All profiles")):
+        out.append([label,*(conditional(record(r,name=name)) for r in rules),
+                    *fields(record("probability",name=name),"lower equal higher")])
+    yield from ledger("REVIEW_BUDGET",2,source,out)
+    out = []
+    for cap in ("0","1/8","1/4","1/2","1"):
+        out.append([cap,pct(100*F(record("uniform",cap)["accepted"])),
+                    *(conditional(record(r,cap)) for r in rules)])
+    yield from ledger("REVIEW_BUDGET",3,source,out)
+
+
 def validate(write):
-    functions = (assertions,historical,sensitivity,behavior,models,protocol,release_cap,sequence,retrospective)
+    functions = (assertions,historical,sensitivity,behavior,models,protocol,release_cap,sequence,retrospective,
+                 review_capacity)
     checked_rows = [row for func in functions for row in func()]
     count, tables, files = 0, set(), set()
     for r in checked_rows:

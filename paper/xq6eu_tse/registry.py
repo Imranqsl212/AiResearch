@@ -21,7 +21,7 @@ from records import HERE, ROOT, SRC, decode, instant, render, require, sha, tabu
 
 RECEIPT = HERE/"evidence/registry.jsonl"
 TITLE_CHECK = HERE/"evidence/subtitles.jsonl"
-ADDITIONS = ("staats","maton","yin","liuorder")
+ADDITIONS = ("staats","maton","yin","liuorder","defer")
 PRIOR = {"earlier_scam":"10.1109/SCAM59687.2023.00030",
          "earlier_mining":"10.1145/2597073.2597074",
          "earlier_duplicates":"10.1145/3133908"}
@@ -63,7 +63,7 @@ def identifiers(entries):
             found[key] = record["doi"]
         elif record.get("note","").startswith("Preprint DOI "):
             found[key] = record["note"].removeprefix("Preprint DOI ")
-    require(entries.keys() - found.keys() == {"pragml","mck"} and
+    require(entries.keys() - found.keys() == {"pragml","mck","selcode","franc"} and
             set(ADDITIONS)<=found.keys() and len(found.keys()-set(ADDITIONS))==38,
             "DOI coverage")
     old = (ROOT/SRC/"article.md").read_text(encoding="utf8")
@@ -211,7 +211,10 @@ def title_fields(records, path=TITLE_CHECK):
     """Preserve historical receipts verbatim and check subtitles separately."""
     fields = {r["key"]:r for r in records if r["service"]=="Crossref" and r["key"] not in PRIOR}
     check = list(map(decode,path.read_bytes().splitlines()))
-    require([r["key"] for r in check]==sorted(fields),"subtitle inventory")
+    # The ICSE NIER entry was checked after the first signature list was sealed.
+    # Accept a full sorted replay or the original ordered panel plus that record.
+    require([r["key"] for r in check] in (sorted(fields),sorted(set(fields)-{"defer"})+["defer"])
+            and len(check)==len(fields),"subtitle inventory")
     prev = None
     for row in check:
         name = row["key"]

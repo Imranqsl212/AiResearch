@@ -100,6 +100,16 @@ python3.11 -ISB paper/xq6eu_tse/test_figures.py -q
 * In **Projects**, open **What if the larger probability appears first?** and select **Check P09 · idna**. Compare the 50% mix with **Setting B first**. Both put the larger probability first equally often. Only the mix gives both orders equal weight within every layout. Read the risk against **Rate only**, then open the three source records for a switch and inspect the separate check and the withheld calls. **Reset panel** restores all projects and profiles. The slider reweights stored replies without issuing a request. It does not change H1.
 * The [viewer tests](reader/test_decisions.cjs) compare all six display rules with the [order analysis](DISPLAY_ORDER.md), including ties. They check each of the 101 integer percentages at all 124 project and profile selections and verify that each response in the paired calculation links to exactly one source. The displayed switch counts describe the two archived orders. They do not vary with the slider.
 
+## Check the referral comparison
+
+This comparison uses posterior choices and archived check outcomes. [The note](REVIEW_BUDGET.md) explains why acceptance must be matched within each project and profile. Read the raw joint masses in [the summary](results/review_budget.csv) before dividing by acceptance. In [the stratum table](results/review_strata.csv), the base columns apply the check alone. The other columns match the disagreement referral volume. The standalone second calculation counts latent requests using the independent archive reader.
+
+~~~sh
+python3.11 -ISB paper/xq6eu_tse/review_budget.py
+python3.11 -ISB paper/xq6eu_tse/check_budget.py
+python3.11 -ISB paper/xq6eu_tse/test_review_budget.py -q
+~~~
+
 ## Inspect one response
 
 ```sh

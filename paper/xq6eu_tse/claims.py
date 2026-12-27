@@ -32,6 +32,7 @@ KEYS = dict(
     pairs="profile arm axis", repeat_order="profile mode", reversals="profile shared",
     factorial="scope profile arm", redraw="arm quantity", formats="mode profile arm",
     triage="profile arm rule", suites="arm k", reader_effects="profile project",
+    review_budget="profile capacity rule",
     site_pairs="unshared nonempty", fixtures="series", layout_totals="profile arm shared",
     upstream_profiles="group profile", upstream_projects="project", cases="project",
     assertion_modes="mode", assertion_projects="project",
@@ -71,6 +72,8 @@ def derivation(key):
     """Root evidence and the path from input to output, beyond the final cell."""
     if key.startswith("sort_"):
         return "display_order", "OBSERVER_PLAN.md + "+MAIN[1]+" (retrospective posterior order)"
+    if key=="review_budget":
+        return "review_budget", "REVIEW_BUDGET_PLAN.md + "+MAIN[1]+" (post hoc equal referral volume)"
     if key.startswith("observer_"):
         return "observers", ("OBSERVER_PLAN.md + "+MAIN[1]+" + S8/Statistics/Readback/*"
                              " + evidence/consumers.jsonl (reader sensitivity)")
@@ -173,6 +176,8 @@ def lookup(key):
         *ids, column = items
         if table == "fixtures":
             ids = [ALIASES[ids[0]]]
+        if table == "review_budget":
+            ids[1] = {"eighth":"1/8","quarter":"1/4","half":"1/2"}.get(ids[1],ids[1])
         line, r = data[tuple(ids)]
         value = r[column]
         locator = f"row {line} / {column}"

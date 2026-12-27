@@ -1,6 +1,6 @@
 # Link audit, 26–27 December 2026
 
-The [saved checks](evidence/links.jsonl) separate source reachability from bibliographic identity. [The verifier](references_check.py) reconciles all 44 cited keys and the two IEEE guidance links. For 42 works it also checked the normalized author, title, identifier and date or venue information against a new Crossref or DataCite response, using the same projection as [the bibliography builder](bibliography.py). An arXiv DOI identifies the version series. The version number is a separate field. Registry agreement does not verify a paper's conclusions. Forty of 46 HTTPS HEAD requests ended in HTTP 200. The remaining six were checked separately through web retrieval or indexing.
+The [saved checks](evidence/links.jsonl) separate source reachability from bibliographic identity. [The verifier](references_check.py) reconciles all 47 cited keys and the two IEEE guidance links. For 43 works it also checked the normalized author, title, identifier and date or venue information against a new Crossref or DataCite response, using the same projection as [the bibliography builder](bibliography.py). An arXiv DOI identifies the version series. The version number is a separate field. Registry agreement does not verify a paper's conclusions. Forty-three of 49 HTTPS HEAD requests ended in HTTP 200. The remaining six were checked separately through web retrieval or indexing.
 
 | Key | HEAD result | Additional evidence |
 |---|---|---|
@@ -19,15 +19,15 @@ A second check covers the two TeX sources, the welcome note, the new Markdown an
 
 | HEAD outcome | Web targets | Interpretation |
 |---|---:|---|
-| 200 | 129 | Completed transport request |
+| 200 | 132 | Completed transport request |
 | 202 or 203 | 4 | Three accepted responses and one non-authoritative response |
 | 302 | 4 | A redirect stopped by the HTTPS restriction |
-| 403 | 15 | Access denied to this client |
+| 403 | 16 | Access denied to this client |
 | 405 | 1 | Method unavailable |
 | 503 | 3 | Service unavailable |
 | No HTTP status | 2 | Connection or transfer timed out |
 
-The table above includes all 158 addresses. Among the first 150 distinct addresses, 127 returned 2xx and 23 were inconclusive. The earlier papers, the new review materials and the bibliography source audit share addresses. These totals cannot be added. The 38 registry comparisons available at that stage stand independently. In particular, the [open full text of Qiu et al.](https://pmc.ncbi.nlm.nih.gov/articles/PMC12864730/) was accessible even though two publisher routes returned 503. The old OpenReview link presented a browser verification page. The current draft cites the [authors' Ambig-SWE record](https://arxiv.org/abs/2502.13069v3). Its author note supplies the conference status. We make no claim of a successful direct read of that OpenReview PDF.
+The table above includes all 162 addresses. Among the first 150 distinct addresses, 127 returned 2xx and 23 were inconclusive. The earlier papers, the new review materials and the bibliography source audit share addresses. These totals cannot be added. The 38 registry comparisons available at that stage stand independently. In particular, the [open full text of Qiu et al.](https://pmc.ncbi.nlm.nih.gov/articles/PMC12864730/) was accessible even though two publisher routes returned 503. The old OpenReview link presented a browser verification page. The current draft cites the [authors' Ambig-SWE record](https://arxiv.org/abs/2502.13069v3). Its author note supplies the conference status. We make no claim of a successful direct read of that OpenReview PDF.
 
 An additional search on noisy program synthesis and misleading premises added three works to both checks. We appended the six new URLs in chronological order, retaining every earlier observation. The three primary sources and the two arXiv DOI redirects returned 200. The ACM DOI redirect returned 403, although the conference paper was accessible from the authors’ site and its Crossref fields matched. The comparison table identifies the exact versions. A three-link check of the older byline returned 200 for both author-hosted sources and 403 for the TU Delft page. The latter comparison relies on the indexed bibliographic text.
 
@@ -37,7 +37,7 @@ The preceding extension retained the first 135 observations and added 15 distinc
 
 ## Checking the printed bibliography independently
 
-[registry.py](registry.py) reads the final single-line BibTeX fields without importing the bibliography generator. Its [45 saved records](evidence/registry.jsonl) retain selected fields from separate HTTP responses. The [results](results/registry.csv) contain record locators and normalized receipt digests. The 42 article-bibliography DOIs each resolve to the expected work, including the registration. Titles and author sequences agree. For Crossref entries the check includes issue year, journal or proceedings name, volume, issue and page range or article number where supplied. The book's edition was checked separately. Four conference citations give a preprint DOI. Their DataCite metadata identify the archive record. The proceedings venue and year have separate sources. Two works have primary URLs only. A hash of a live response cannot authenticate an unretained byte stream.
+[registry.py](registry.py) reads the final single-line BibTeX fields without importing the bibliography generator. Its [46 saved records](evidence/registry.jsonl) retain selected fields from separate HTTP responses. The [results](results/registry.csv) contain record locators and normalized receipt digests. The 43 article-bibliography DOIs each resolve to the expected work, including the registration. Titles and author sequences agree. For Crossref entries the check includes issue year, journal or proceedings name, volume, issue and page range or article number where supplied. The book's edition was checked separately. Four conference citations give a preprint DOI. Their DataCite metadata identify the archive record. The proceedings venue and year have separate sources. Four works use primary URLs without a DOI assertion. A hash of a live response cannot authenticate an unretained byte stream.
 
 The other three records concern the earlier article. A check of the DOI, title, year and printed surnames found a byline discrepancy for reference 38. The [2014 manuscript](https://gousios.org/pub/promises-perils-github.pdf), [author's BibTeX](https://gousios.org/bibliography/KGBSGD14.html) and Crossref give **Kalliamvakou, Gousios, Blincoe, Singer, German, Damian**. The [TU Delft record](https://research.tudelft.nl/en/publications/the-promises-and-perils-of-mining-github/) in the search index and the earlier AiResearch draft instead give Kalliamvakou, Singer, Gousios, German, Blincoe, Damian. Use the first sequence if citing the conference paper again. The earlier version remains frozen. This work is absent from the new article's bibliography. For the abbreviated duplicate-code citation we checked only the six printed surnames. For the Scikit Learn paper we checked all five family names.
 
@@ -53,6 +53,12 @@ The Ollama listing returned HTML with status 200. The Microsoft Research paper r
 
 Four further citations were added on 27 December. The recorded HEADs on all four direct source links returned 200. The packet reuses these four observations. A separate check on the four DOI links ended in 202 for Maton et al., 200 for Liu et al. and 403 for both Staats et al. and Yin et al. The two denials remain unresolved at the DOI redirect destinations. The institutional record, authors' manuscripts and registry metadata remain separate evidence. The PNAS Nexus article is cited using its journal DOI with an author manuscript URL.
 
-Across 158 distinct packet addresses, 133 returned 2xx in the HEAD check and 135 did so in at least one transport check. There are 23 unresolved addresses after the limited follow-up. A redirect denial does not contradict a successful lookup at the metadata registry.
+At the preceding checkpoint, across 158 distinct packet addresses, 133 returned 2xx in the HEAD check and 135 did so in at least one transport check. There were 23 unresolved addresses after the limited follow-up. A redirect denial does not contradict a successful lookup at the metadata registry.
 
-All 27 Crossref entries in the current article were checked again for a separate subtitle field. Only the ICSE article by Staats, Whalen and Heimdahl supplied one. Its title in the bibliography now includes both parts. The [projected fields](evidence/subtitles.jsonl) retain timestamps and response digests. The [independent check](registry.py) reconciles them with the earlier title fields and verifies the printed BibTeX. No historical receipt was rewritten.
+The first 27 Crossref entries in the article were checked again for a separate subtitle field. Only the ICSE article by Staats, Whalen and Heimdahl supplied one. Its title in the bibliography now includes both parts. The [projected fields](evidence/subtitles.jsonl) retain timestamps and response digests. The [independent check](registry.py) reconciles them with the earlier title fields and verifies the printed BibTeX. No historical receipt was rewritten.
+
+## Selective prediction and referral
+
+The journal record for Franc, Prusa and Voracek, the ICML proceedings for Jeong, Kim and Park, and the author version of Rathnasuriya and Yang each returned 200. The latter paper gives the ICSE NIER track and DOI in its manuscript. The DOI redirect to ACM returned 403. The separate Crossref record verified the two authors, full title, proceedings, year and pages 231–235. Its title check includes an empty subtitle. This brings the current Crossref title count to 28. All earlier receipt lines remain intact.
+
+Of 162 distinct packet addresses, 136 returned 2xx to HEAD. An additional two had affirmative limited retrievals in the earlier follow-up. The remaining 24 are unresolved by those transport checks. No statistical or content claim rests on an HTTP status.

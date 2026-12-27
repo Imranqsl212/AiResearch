@@ -1369,4 +1369,68 @@ For one reader per project, $b_{ji0}=b_{ji1}$. Nonnegative $c_{j0}+c_{j1}$ on ev
 \section{What the historical HTTPX replay tests}
 The historical S9 sample supplied \xval{body_funnel/all/full/all/sites} sites in \xval{body_totals/all/full/repositories} eligible projects and \xval{body_totals/all/full/strings} within-project targets. A receiver or assignment linked \xval{body_funnel/all/full/linked/sites} sites to an HTTP-like call. Only \xval{body_funnel/all/full/literal/sites} identified a qualifying \code{json=} literal, yielding \xval{body_funnel/all/full/literal/literal_inputs} project-specific identifiers and \xval{body_funnel/all/full/literal/distinct_arguments} distinct compact inputs. One matched after sorting keys. Neither encoder reproduced any linked target. The service might transform its input.
 \par Opposite exclusive matches occurred in \xval{body_totals/all/full/opposing} projects. The best encoder per project in hindsight missed \xval{body_totals/all/full/one} targets. Choosing per ordered input saves \xval{body_totals/all/full/across_groups}. Of the remaining \xval{body_totals/all/full/ordered_two}, \xval{body_totals/all/full/neither} matched neither encoder and \xval{body_totals/all/full/inside_groups} arose from conflicting targets on identical reconstructed inputs. Actual callers might distinguish them by other features.
+
+\section{Which passing decisions should go to review?}
+\label{sec:referrals}
+\emph{Post hoc, posterior arm only.} A tool may be allowed to withhold a recommendation without being allowed to replace it. One way to flag a selection is to reverse the displayed probability rows and see if the answer changes. Another is to inspect the probability of the selected setting in the original prompt. Does the extra reply identify more discrepancies at the same volume of referrals?
+
+The simulation gives the probability of the request conditional on the evidence. This probability comes from the task. It measures no model confidence. We use selection by conditional risk (Franc, Prusa and Voracek, 2023, Sec.~2.3). We compare the rules after the original check. Failures leave automatic acceptance under every rule. A referral removes a passing selection from automatic acceptance. We do not score it as a repair.
+
+\begin{table}[!t]
+\caption{Post hoc referral rules in the posterior arm (\%). The first three numeric columns use all starting decisions. The last conditions on automatic acceptance.}
+\label{tab:refer}
+\centering\tabstyle
+\begin{tabular*}{\columnwidth}{@{\extracolsep{\fill}}lrrrr@{}}
+\toprule
+Rule & Refer & Accept & Miss & Miss if accepted\\
+\midrule
+Check only & \xval{review_budget/panel/0/uniform/referred_pct:3} & \xval{review_budget/panel/0/uniform/accepted_pct:2} & \xval{review_budget/panel/0/uniform/mismatch_pct:2} & \xval{review_budget/panel/0/uniform/mismatch_given_accept_pct:2} \\
+Disagree & \xval{review_budget/panel/matched/disagree/referred_pct:3} & \xval{review_budget/panel/matched/disagree/accepted_pct:2} & \xval{review_budget/panel/matched/disagree/mismatch_pct:2} & \xval{review_budget/panel/matched/disagree/mismatch_given_accept_pct:2} \\
+Uniform & \xval{review_budget/panel/matched/uniform/referred_pct:3} & \xval{review_budget/panel/matched/uniform/accepted_pct:2} & \xval{review_budget/panel/matched/uniform/mismatch_pct:2} & \xval{review_budget/panel/matched/uniform/mismatch_given_accept_pct:2} \\
+Probability & \xval{review_budget/panel/matched/probability/referred_pct:3} & \xval{review_budget/panel/matched/probability/accepted_pct:2} & \xval{review_budget/panel/matched/probability/mismatch_pct:2} & \xval{review_budget/panel/matched/probability/mismatch_given_accept_pct:2} \\
+\midrule
+Below half & \xval{review_budget/panel/threshold/below_half/referred_pct:3} & \xval{review_budget/panel/threshold/below_half/accepted_pct:2} & \xval{review_budget/panel/threshold/below_half/mismatch_pct:2} & \xval{review_budget/panel/threshold/below_half/mismatch_given_accept_pct:2} \\
+Replace & \xval{review_budget/panel/replace/modal/referred_pct:3} & \xval{review_budget/panel/replace/modal/accepted_pct:2} & \xval{review_budget/panel/replace/modal/mismatch_pct:2} & \xval{review_budget/panel/replace/modal/mismatch_given_accept_pct:2} \\
+\bottomrule
+\end{tabular*}
+\parbox{\columnwidth}{\footnotesize Miss counts a mismatch on a random withheld call \emph{and} automatic acceptance. The middle three rows have identical referral volumes within each project and profile. The final two change the constraint.}
+\end{table}
+
+\subsection{Identical acceptance within each stratum}
+Use the main project and profile weights. Treat either order as the first presentation with equal probability. Within each project and profile, set the budget to the passing mass whose choice differs in the other order. This retrospective match requires both orders to set the budget. Given a budget, the probability rule needs only the original answer and displayed rows. It refers choices in increasing order of their selected probability. Split a tied group uniformly to meet the target in expectation. The uniform comparator ignores both signals.
+
+We evaluate all eight withheld inputs. None is consumed by the referral decision. Unlike the seven-input rotation in Table~\ref{tab:triage}, this can count an error confined to the omitted case. Under disagreement the chance of at least one mismatch among accepted choices is \xval{review_budget/panel/matched/disagree/silent_given_accept_pct:2}\%. Under probability ranking it is \xval{review_budget/panel/matched/probability/silent_given_accept_pct:2}\%. For a single uniformly drawn call, averaging over omitted cases gives the same risk as using all eight.
+
+Table~\ref{tab:referprofile} shows the same direction for each profile. The disagreement screen consults another answer on \xval{review_budget/panel/matched/disagree/second_pct:2}\% of the starting mass. Even when the first check distinguishes the files, this policy can request review. That accounts for \xval{review_budget/panel/matched/disagree/resolved_referred_pct:2}\% of the starting mass. Matching within every stratum forces all three policies to spend those referrals.
+
+\begin{table}[!t]
+\caption{Mismatch on a withheld call among automatically accepted choices at matched referral volume (\%). The final column counts projects with lower joint mismatch under probability ranking than under disagreement.}
+\label{tab:referprofile}
+\centering\tabstyle
+\begin{tabular*}{\columnwidth}{@{\extracolsep{\fill}}lrrrr@{}}
+\toprule
+Profile & Disagree & Uniform & Probability & Lower\\
+\midrule
+OLMo & \xval{review_budget/olmo/matched/disagree/mismatch_given_accept_pct:2} & \xval{review_budget/olmo/matched/uniform/mismatch_given_accept_pct:2} & \xval{review_budget/olmo/matched/probability/mismatch_given_accept_pct:2} & \xval{review_budget/olmo/matched/probability/lower} \\
+Rnj$^{*}$ & \xval{review_budget/rnj/matched/disagree/mismatch_given_accept_pct:2} & \xval{review_budget/rnj/matched/uniform/mismatch_given_accept_pct:2} & \xval{review_budget/rnj/matched/probability/mismatch_given_accept_pct:2} & \xval{review_budget/rnj/matched/probability/lower} \\
+Gemma & \xval{review_budget/gemma/matched/disagree/mismatch_given_accept_pct:2} & \xval{review_budget/gemma/matched/uniform/mismatch_given_accept_pct:2} & \xval{review_budget/gemma/matched/probability/mismatch_given_accept_pct:2} & \xval{review_budget/gemma/matched/probability/lower} \\
+Panel & \xval{review_budget/panel/matched/disagree/mismatch_given_accept_pct:2} & \xval{review_budget/panel/matched/uniform/mismatch_given_accept_pct:2} & \xval{review_budget/panel/matched/probability/mismatch_given_accept_pct:2} & \xval{review_budget/panel/matched/probability/lower} \\
+\bottomrule
+\end{tabular*}
+\parbox{\columnwidth}{\footnotesize $^{*}$Loader adjusted. Each profile has its own matched volumes. Panel ratios divide the average joint masses by average acceptance. Comparisons of project totals include strata with zero acceptance.}
+\end{table}
+
+\subsection{What follows from the design}
+If only one file passes, every pass is correct for the simulated request. If both pass, let $p$ be the displayed probability of the chosen setting and let $d$ be the fraction of withheld inputs on which the files differ. The conditional expected loss is $d(1-p)$, with the same $d$ for every decision in the stratum. Exchanging an accepted choice for one with larger $p$ cannot increase that loss. The ranking therefore needs no withheld outcomes. This sign is a property of the design.
+
+Suppose the calibration distinguishes the files and the check accepts both. Let $s$ be the share of pairs that switch, and $u$ the share that select the less likely file in both orders. Each switch presents one choice of each probability, so the less likely file has mass $u+s/2$. Deferring all switches removes wrong-file mass $s/2$. Probability ranking at the same volume removes
+\[
+ 0.1s+0.8\min(s,u+s/2).
+\]
+This saves $0.8d\min(u,s/2)$ in joint mismatch. If either $s$ or $u$ is zero, the rules tie. Equal probabilities also give no ranking. The size of the gain depends on how often both patterns occur in the same project and profile.
+
+\subsection{Changing the constraint}
+As an alternative fixed budget, refer one quarter of passes within each stratum. Mismatch among accepted choices is \xval{review_budget/panel/quarter/disagree/mismatch_given_accept_pct:2}\% when disagreement takes priority and \xval{review_budget/panel/quarter/probability/mismatch_given_accept_pct:2}\% when lower probability takes priority. These rules do not require the observed switching frequency to set the target.
+
+In Table~\ref{tab:refer}, \emph{Below half} refers every passing selection below that probability. \emph{Replace} instead selects the more probable file directly before the check, choosing file zero in a tie. It needs no model. These policies have different acceptance rates. A higher referral rate can lower residual risk by withholding more decisions. The analysis supplies no human judgments, review times, calibrations for other tasks or estimates of harm.
 \end{document}

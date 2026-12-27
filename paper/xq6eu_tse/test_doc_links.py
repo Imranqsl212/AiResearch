@@ -52,11 +52,24 @@ class PacketLinks(unittest.TestCase):
         self.assertEqual(sum(x["result"]=="2xx" for x in observations),127)
         self.assertEqual(sum(x["result"]=="inconclusive" for x in observations),23)
         self.assertTrue(all(x["earlier"]+x["review"]+x["tex"]+x["entry"] for x in full))
-        more = [r for r in full if r["url"] not in old]
+        first158 = links.RECEIPT.read_bytes().splitlines(keepends=True)[:158]
+        self.assertEqual(sha(b"".join(first158)),
+                         "0ed9b1c68ac7e5afb445bfa8d23485df08e5261dadecbd9bc864c202b66ee962")
+        previous = {links.decode(x)["url"] for x in first158}
+        before = [r for r in full if r["url"] in previous]
+        more = [r for r in before if r["url"] not in old]
         self.assertEqual(sorted(x["http"] for x in more), [200]*5+[202,403,403])
-        self.assertEqual(len(full),158)
-        self.assertEqual(sum(x["result"]=="2xx" for x in full),133)
-        self.assertEqual(sum(x["result"]=="inconclusive" for x in full),25)
+        self.assertEqual(len(before),158)
+        self.assertEqual(sum(x["result"]=="2xx" for x in before),133)
+        self.assertEqual(sum(x["result"]=="inconclusive" for x in before),25)
+        self.assertEqual({r["url"]:r["http"] for r in full if r["url"] not in previous},{
+            "https://jmlr.org/papers/v24/21-0048.html":200,
+            "https://proceedings.mlr.press/v306/jeong26a.html":200,
+            "https://arxiv.org/abs/2605.19369":200,
+            "https://doi.org/10.1145/3786582.3786845":403})
+        self.assertEqual(len(full),162)
+        self.assertEqual(sum(x["result"]=="2xx" for x in full),136)
+        self.assertEqual(sum(x["result"]=="inconclusive" for x in full),26)
 
     def test_bounded_followup(self):
         rows = followup.targets()

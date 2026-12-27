@@ -43,6 +43,8 @@ PROTOCOL_MATRIX.md
 RELATED_WORK.md
 RENDER_PLAN.md
 REPRODUCE.md
+REVIEW_BUDGET.md
+REVIEW_BUDGET_PLAN.md
 SELECTION.md
 SELECTION_PLAN.md
 SEQUENCE.md
@@ -64,6 +66,7 @@ cap.py
 cap_run.py
 casebook.py
 check_bodies.py
+check_budget.py
 check_conventions.py
 check_design.py
 check_display.py
@@ -285,6 +288,8 @@ results/repeat_effects.csv
 results/repeat_order.csv
 results/repeat_sensitivity.json
 results/reversals.csv
+results/review_budget.csv
+results/review_strata.csv
 results/risks.csv
 results/roster.csv
 results/runtime.json
@@ -336,6 +341,7 @@ review/comparison.tsv
 review/data_manifest.csv
 review/public-files.txt
 review/reviewed.json
+review_budget.py
 reviewer.py
 sample_audit.py
 selection.py
@@ -376,6 +382,7 @@ test_primary.py
 test_print_map.py
 test_protocol_audit.py
 test_registry.py
+test_review_budget.py
 test_reviewer.py
 test_sample.py
 test_selection.py

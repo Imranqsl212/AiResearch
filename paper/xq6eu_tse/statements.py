@@ -6,7 +6,7 @@ are intentionally outside --write. A changed sentence must be reviewed again.
 from __future__ import annotations
 
 import argparse
-from collections import Counter
+from collections import Counter, defaultdict
 import csv
 from fractions import Fraction as F
 from itertools import product
@@ -753,6 +753,44 @@ def caller_checks():
          int(q["one"])+int(q["refit_gap"])==int(q["adaptive"])==88)])
 
 
+def referrals():
+    """Reconcile the equal-volume comparison and its paired closed form."""
+    budget = table("results/review_budget")
+    state = table("results/review_strata")
+    cells = {(r["profile"],r["project"]):r for r in state}
+    matched = {r["rule"]:r for r in budget if r["profile"]=="panel" and r["capacity"]=="matched"}
+    compare = [r for r in state if r["profile"]=="panel"]
+    gains = Counter(F(r["disagree_mismatch"]) > F(r["probability_mismatch"]) for r in compare)
+    paired,priority = matched["disagree"],matched["probability"]
+    pairs = defaultdict(Counter)
+    for row in table("results/sort_links"):
+        if row["mode"] == "main":
+            pairs[row["profile"],row["project"]][row["kind"]] += 1
+    projects = {r["project"]:r for r in table("results/roster")}
+    def gap(j,c):
+        if projects[j]["check_both"]=="0" or projects[j]["shared"]=="1":
+            return F(0)
+        switched = c["first"]+c["second"]
+        return F(4,5)*F(int(projects[j]["different"]),8)*F(min(2*c["stable_nonmodal"],switched),32)
+    yield from parts("post hoc posterior referrals",[
+        ("Matched acceptance and referrals at fixed project and profile weights",
+         len(cells)==120 and len(matched)==3 and all(F(v["accepted"])==F(4969,7200) and
+         F(v["referred"])==F(27,160) and F(v["passed"])==F(773,900) for v in matched.values())),
+        ("The observed gap equals the algebraic overlap in all 90 strata",
+         len(pairs)==90 and all(F(cells[p,j]["disagree_mismatch"])-F(cells[p,j]["probability_mismatch"])
+                               ==gap(j,c) for (p,j),c in pairs.items())),
+        ("Joint mismatch reduction, second reply cost and project directions",
+         F(paired["mismatch"])-F(priority["mismatch"])==F(191,5760) and F(priority["second"])==0
+         and F(paired["second"])==F(paired["passed"]) and gains=={True:21,False:9}
+         and all(F(v["disagree_mismatch"])>=F(v["probability_mismatch"]) for v in compare)),
+        ("Referrals wasted on checks that already resolve the simulated request",
+         sum(F(r["referred"]) for r in compare if projects[r["project"]]["check_both"]=="0")/30==F(13,360)),
+        ("The P01 OLMo calculation is a single-stratum example",
+         pairs["olmo","P01"]=={"stable_modal":9,"stable_nonmodal":3,"first":4}
+         and F(cells["olmo","P01"]["disagree_mismatch"])==F(27,160)
+         and F(cells["olmo","P01"]["probability_mismatch"])==F(3,32))])
+
+
 def main():
     p=argparse.ArgumentParser(description=__doc__)
     p.add_argument("--write",action="store_true")
@@ -760,7 +798,7 @@ def main():
     with Source() as data:
         claims,literals=inspect_text(data)
         checked=[*design_checks(data),*calculations(),*secondary(data),*additional(),*extended(),
-                 *caller_checks()]
+                 *caller_checks(),*referrals()]
     for label,rows in [("statements",claims),("literal_numbers",literals),("statement_checks",checked)]:
         render(HERE/"results"/(label+".csv"),tabulate(rows),a.write)
     print(len(claims),"claim groups,",len(literals),"literal tokens,",len(checked),"evidence checks")

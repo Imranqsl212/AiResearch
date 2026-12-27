@@ -77,3 +77,8 @@ Baseline `53defa9b` exposed H1 before these questions were chosen. The new [deco
 * Comparing the same hidden reply at both latent rates is valid because the law is specified and the hidden prompt excludes the realized rate. A rate-stratified effect conditions on information withheld from the model.
 * The inspection of public case records supplies context for selected examples. Historical source tests are not independent tests of a future task. The absence of a genuine maintainer request in XQ6EU remains a construct limitation.
 * The local supplementary records leave all prior deviations open, including the unobserved original Rnj outcomes. The [Transparent Changes record](TRANSPARENT_CHANGES.md) remains unfiled.
+
+## Additional interpretations on 27 December UTC
+
+* The [display-order and reader analysis](OBSERVER_PLAN.md) and [conditional balance study](CONVENTION_PLAN.md) use the two recorded orders. The [historical request linkage](BODY_PLAN.md) looks back from S9 assertions to possible calls. These calculations did not acquire tasks or alter XQ6EU.
+* The [referral comparison](REVIEW_BUDGET_PLAN.md) at `ee065e0c` followed inspection of the posterior pairs and earlier rotating check results. Its matched volume uses both replies. It supplements that analysis with the original eight withheld calls and a separate set of fixed referral fractions. Deferral does not count as a successful repair. No human review, new model output or change in the registered estimand was involved.

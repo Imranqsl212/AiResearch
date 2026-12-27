@@ -6,7 +6,7 @@ import unittest
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
-from records import HERE
+from records import HERE, sha
 from supplement_tables import checked, data, num, rows
 
 
@@ -39,7 +39,8 @@ class SupplementTables(unittest.TestCase):
             columns = [int(c) for c in r["columns"].split()]
             self.assertEqual(sorted(set(columns)),columns)
             self.assertTrue(1 <= min(columns) <= max(columns) <= len(values))
-        added={"DISPLAY_ORDER.md":24,"CONVENTIONS.md":24,"OBSERVERS.md":51,"BODY_CONTRACTS.md":90}
+        added={"DISPLAY_ORDER.md":24,"CONVENTIONS.md":24,"OBSERVERS.md":51,"BODY_CONTRACTS.md":90,
+               "REVIEW_BUDGET.md":77}
         prior=[r for r in items if r["document"] not in added]
         self.assertEqual(len(set(docs)-set(added)),17)
         self.assertEqual(len(prior),118)
@@ -47,8 +48,14 @@ class SupplementTables(unittest.TestCase):
         for doc,count in added.items():
             self.assertEqual(sum(len(r["columns"].split()) for r in items
                                  if r["document"]==doc),count)
-        self.assertEqual(len(docs),21)
-        self.assertEqual(len(items),149)
+        # Pin all 149 earlier rows and their header, then check the extension.
+        old=(HERE/"results/supplement_tables.csv").read_bytes().splitlines(keepends=True)[:150]
+        self.assertEqual(sha(b"".join(old)),"7c58b24b354386e5930c23a93f6010eb40f424f7041dd1340d47f635a687aea6")
+        self.assertEqual(len(set(docs)-{"REVIEW_BUDGET.md"}),21)
+        self.assertEqual(sum(r["document"]!="REVIEW_BUDGET.md" for r in items),149)
+        self.assertEqual(len(docs),22)
+        self.assertEqual(len(items),162)
+        self.assertEqual([len(t) for t in docs["REVIEW_BUDGET.md"]],[4,4,5])
         self.assertEqual(len(docs["SEQUENCE.md"]),2)
         self.assertEqual(sum(len(r["columns"].split()) for r in items if r["document"]=="SEQUENCE.md"),69)
         self.assertIn('CAP.md',docs)

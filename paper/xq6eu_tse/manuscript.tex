@@ -96,7 +96,7 @@ Additional tests can expose a patch or a generated solution that passes the orig
 Question neighborhoods probe whether success persists across related problems~\cite{neighbours}. SpecPath studies how different specification histories can pass the same verifier yet differ on further executions~\cite{specpath}.
 Testora examines whether behavioral changes conflict with the intent in pull requests~\cite{testora}.
 An oracle determines what a test can distinguish~\cite{staats}. Maton et al. compare ways to locate gaps between executed and checked statements~\cite{maton}.
-We fix the calls and ask which output differences remain visible to another program. Explicit settings supply the reference, and a simulation supplies their probabilities.
+We fix the calls and ask which output differences remain visible to another program. For automatic acceptance, prior work ranks predictions by conditional risk~\cite{franc}, proposes deferral for code models~\cite{defer} or tests generated programs~\cite{selcode}. We compare a second presentation with the request probabilities already on the screen.
 
 \subsection{Software evolution and interface effects}
 Dependency studies run client tests across upgrades~\cite{jaya}.
@@ -698,7 +698,7 @@ On this panel every project whose fixed check accepts both files has a distingui
 When the check leaves both candidates possible, asking which of those two calibration results the caller actually requires therefore detects every remaining wrong selection.
 In the posterior arm this would require an authoritative answer on \xval{triage/panel/posterior/unresolved_calibration/oracle_pct:2}\% of the starting mass.
 The construction makes this possible. A maintainer would need a \emph{new} trusted answer, since the original observation can be wrong.
-A repeated model call and a trusted oracle query also have different costs.
+A second model reply and a trusted answer have different costs. At equal referral volume within project and profile, deferring selections of less probable settings first left fewer mismatches than flagging disagreements between the two orders (post hoc, technical appendix). This rule uses the supplied request probabilities. It would need a credible source for them in practice.
 
 \subsection{Historical evidence has different denominators}
 Prior experiments supply context about evaluation design.
@@ -718,13 +718,13 @@ In a separate Kombu replay both MessagePack settings satisfied the upstream fixt
 
 \section{Threats to Validity}
 \subsection{Construct validity}
-The model selects a supplied file.
-It need not generate a patch, identify the API or elicit requirements.
-Both calibration outcomes are visible, reducing the need to read code. Passing a control cannot demonstrate reasoning.
-\par Both files and references use the same library.
-A mistaken requirement or a shared type error can escape comparison.
-The relevance of a string difference depends on the reader.
-We have no human severity ratings or measures of harm.
+File selection requires no patch generation, API search or
+requirements elicitation. Both calibration outcomes are visible.
+A control tests performance on its instruction alone.
+Shared library code can hide a common type error.
+The oracle may encode a mistaken requirement.
+A reader may ignore string differences.
+We lack human ratings and measures of harm.
 
 \subsection{Internal validity}
 After removing all check and withheld cases and results, a separate implementation reconstructed every message and matched \xval{exposure/requests:g} serialized request digests across all schedules.
@@ -760,21 +760,21 @@ The bootstrap varies project composition alone. It omits selection bias, seed va
 Supplementary and post hoc comparisons are descriptive.
 
 \section{Conclusion}
-The entire project interval favors hiding reliability in the implemented panel. H1 lacks support.
-More switches increased risk than reduced it, and adverse switches affected more calls on average.
-Omitting OLMo reverses the sign. Unmodified Rnj outcomes remain unknown.
-A rate rule achieved much lower loss. Displaying the posterior helped on average, with substantial order dependence.
-A stable choice can still be riskier.
-A useful test distinguishes the files and checks a justified expectation at the caller's interface.
+The interval favors hiding reliability on this panel. H1 lacks support.
+Adverse switches were more frequent and changed more calls per switch.
+Omitting OLMo reverses the sign. Rnj's original loader supplied no replies.
+The Bayes rule minimized loss. Displayed probabilities helped on average,
+but their order mattered. Stability alone cannot justify a choice.
+Test a distinguishing input against the caller's contract.
 
 \section*{Data and Reproducibility}
-The registration is public~\cite{osf}.
-The local review package includes Transparent Changes, pinned archives, execution receipts, project tables and a claim ledger.
-Two implementations reconstruct choices and losses offline.
-They agree on the checked fields.
-A separate macOS replay requires isolated execution and third-party inputs.
-The appendix details provenance and limitations.
-The package awaits author review.
+The plan is public~\cite{osf}.
+The author review package includes Transparent Changes,
+pinned archives, execution receipts, project tables and a claim ledger.
+Two offline reconstructions of choices and losses agree.
+Re-executing clients on macOS requires isolation
+and third-party inputs
+(see technical appendix).
 
 \section*{Acknowledgment}
 The author conceived the study and wrote the original manuscript.
@@ -783,7 +783,7 @@ of this revision and its appendix
 and generated tables, figures and analysis code.
 
 
-\renewcommand{\IEEEbibitemsep}{0pt plus .8pt}\IEEEtriggeratref{33}
+\renewcommand{\IEEEbibitemsep}{0pt plus .8pt}
 \bibliographystyle{IEEEtran}
 \bibliography{references}
 \end{document}

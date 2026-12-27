@@ -16,16 +16,34 @@ class TraceValue(unittest.TestCase):
         cls.data = t.ledger()
 
     def test_announced_coverage(self):
-        self.assertEqual(len(self.data), 2048)
+        self.assertEqual(len(self.data), 2094)
         self.assertEqual(len(t.select(self.data, pdf="manuscript")), 353)
-        self.assertEqual(len(t.select(self.data, pdf="appendix")), 1695)
-        self.assertEqual(len({r["file"] for r in self.data}), 87)
-        self.assertEqual(len({r["key"] for r in self.data}), 1823)
+        self.assertEqual(len(t.select(self.data, pdf="appendix")), 1741)
+        self.assertEqual(len({r["file"] for r in self.data}), 88)
+        self.assertEqual(len({r["key"] for r in self.data}), 1866)
+
+    def test_equal_referral_extension_and_unchanged_dafdd033_anchors(self):
+        new = t.select(self.data,claim="referral")
+        self.assertEqual(len(new),46)
+        self.assertEqual(len({r["key"] for r in new}),43)
+        self.assertEqual({r["file"] for r in new},{"results/review_budget.csv"})
+        self.assertEqual({r["printed"] for r in new if r["key"]==
+                          "review_budget/panel/matched/probability/mismatch_given_accept_pct:2"},{"17.96"})
+        old = [r for r in self.data if r["claim"]!="referral"]
+        self.assertEqual(len(old),2048)
+        self.assertEqual(len(t.select(old,pdf="appendix")),1695)
+        self.assertEqual(len({r["file"] for r in old}),87)
+        self.assertEqual(len({r["key"] for r in old}),1823)
+        fields = ("source","line","key","file","location","value","sha256")
+        encoded = json.dumps([[r[k] for k in fields] for r in old],
+                             separators=(",",":"),ensure_ascii=False).encode()
+        self.assertEqual(sha256(encoded).hexdigest(),
+                         "070490aa06137d94482e9a9bf20bf8e06efab2d1e22b41ba36a56db9eacd584d")
 
     def test_preceding_edition_sources_are_preserved(self):
         # The 6ca4c697 selector list, ordered by source rather than shipping
         # page. Page positions and line columns can change with new prose.
-        old = [r for r in self.data if r["claim"] not in ("sorting","reader_bound","historical_link")]
+        old = [r for r in self.data if r["claim"] not in ("sorting","reader_bound","historical_link","referral")]
         self.assertEqual(len(old), 1970)
         self.assertEqual(len(t.select(old, pdf="manuscript")), 345)
         self.assertEqual(len(t.select(old, pdf="appendix")), 1625)
