@@ -11,7 +11,7 @@
 | Decision | V1 design | V2 rule visible in source | What the code cannot establish |
 |---|---|---|---|
 | Historical link | Historical closing link, default-branch and strategy evidence | `provenance._issue` checks a current unique reference and a dated PR or uniquely attributed commit closure. `_change` checks parents and matching deltas. | Link creation time, authorship of intent, release to users |
-| Original report | Both fields and stricter edit history | Title sufficient, first public text before the PR and recorded implementation clocks, later edits allowed with evidence | Authenticity of the version and completeness of revision history |
+| Original report | Both fields and stricter edit history | Verified title sufficient, first platform posting before the PR and recorded implementation clocks, later edits allowed with evidence | Authenticity of the version and completeness of revision history |
 | Decision context | Two full files | `oracles.view` displays the complete normalized changed function in each revision. The candidates for execution remain whole files. | Adequacy of omitted surrounding context |
 | Primary check | New standalone test | `oracles.select` ranks a new standalone test, a revised one, then a literal parameter row. One primary and at most one unchanged check. | Independence, specification validity, runtime reachability |
 | Sequence | Hash-ordered individual requests | `protocol.order` keeps matched pairs adjacent and counterbalances which arm leads. | Absence of drift, carryover or sampling bias |
