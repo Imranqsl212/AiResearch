@@ -81,8 +81,9 @@ def invoke(base,name,which,fault="none"):
         return data
 
 
-def reconcile(selector, name, runs):
-    sample=c.CASES[name]
+def reconcile(selector, name, runs, *, sample=None):
+    if sample is None:
+        sample=c.CASES[name]
     locked=sample.locked(selector)
     need(len(runs)==4 and locked["row"]==sample.index,"schedule or static node")
     projected=[]

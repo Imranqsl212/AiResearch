@@ -25,8 +25,9 @@ import pytest
 
 class Collector:
     """A closed laboratory for the test shapes in cases.py."""
-    def __init__(self, sample, which, fault):
+    def __init__(self, sample, which, fault, observer=e.Trace):
         self.sample,self.which,self.fault=sample,which,fault
+        self.observer=observer
         self.record=sample.locked(o)
         self.rows=[]
         self.reports={}
@@ -65,7 +66,7 @@ class Collector:
                 chosen.obj.__globals__["step"]=self.sample.files
             target=e.validate_item(chosen,r,params,self.sample.test,
                                    self.sample.files()[self.which],self.which)
-            self.trace=e.Trace(chosen,target,r,params,call)
+            self.trace=self.observer(chosen,target,r,params,call)
             self.chosen=chosen.nodeid
             selected.append(chosen)
         except e.Unknown as exc:
@@ -145,7 +146,14 @@ class Collector:
 def main():
     name,which,fault=sys.argv[1:]
     e.need(fault=="none" or (fault in c.CONTROLS and name=="equal_types" and which=="merged"),"control")
-    sample=c.CASES[name]
+    state=None
+    observer=e.Trace
+    if name.startswith("state-"):
+        from state_cases import CASES, StateTrace
+        state=CASES[name.removeprefix("state-")]
+        sample,observer=state.pair,StateTrace
+    else:
+        sample=c.CASES[name]
     root=Path.cwd()
     e.need(root.parent==BASE and not any(root.iterdir()), "new empty scratch required")
     for path,data in [(c.PATH,sample.files()[which]), (c.TEST,sample.test), ("pytest.ini",b"[pytest]\n")]:
@@ -154,7 +162,7 @@ def main():
         with file.open("xb") as f:
             f.write(data)
     sys.path[:0]=[str(root/"src"),str(root)]
-    plugin=Collector(sample,which,fault)
+    plugin=Collector(sample,which,fault,observer)
     args=["-q","--noconftest","--assert=plain","--import-mode=importlib","-p","no:cacheprovider",
           "--disable-plugin-autoload","-s","--tb=short","--color=no","-c","pytest.ini",c.TEST]
     log=io.StringIO()
@@ -164,6 +172,9 @@ def main():
     if (code not in (0,1,5) or (not plugin.chosen and not plugin.problem)
             or (fault=="none" and data["status"]!=sample.expected[which=="merged"])):
         raise ValueError(str(data)+"\n"+log.getvalue()[-1500:])
+    if state is not None:
+        e.need(data["proof"] is not None,"state requires a resolved synthetic proof")
+        data["lab"]=plugin.trace.synthetic_readout(state.probe)
     print(e.wire(data).decode())
 
 

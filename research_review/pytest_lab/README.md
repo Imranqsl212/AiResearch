@@ -32,6 +32,10 @@ Of 24 candidate file verdicts after repeats, 12 passed, 8 failed and 4 remained 
 
 All 11 controls stayed unscored. Eight challenge paths, names, positions, row identity, argument types or the imported function. Three exercise setup, skip or teardown. A skipped item can exit with status 0. A teardown error can follow a successful return. Neither should be used to grade the implementation.
 
+## Can equal observations conceal a caller-visible difference?
+
+A [separate synthetic check](MUTABLE_STATE.md) challenges the assumption that the value of a post-call argument and a return value capture all effects. It uses twelve other pairs, two unchanged file verdicts per pair and a direct caller operation after pytest. Its counts and digests are separate. The result affects how to describe an observed equality. The A-KG rule stays fixed.
+
 ## Reproduce from the repository root
 
 The default tests require only CPython 3.11.18. They do not import pytest or run the synthetic implementations.
