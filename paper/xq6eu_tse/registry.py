@@ -20,6 +20,8 @@ if __name__ == "__main__":
 from records import HERE, ROOT, SRC, decode, instant, render, require, sha, tabulate, wire
 
 RECEIPT = HERE/"evidence/registry.jsonl"
+TITLE_CHECK = HERE/"evidence/subtitles.jsonl"
+ADDITIONS = ("staats","maton","yin","liuorder")
 PRIOR = {"earlier_scam":"10.1109/SCAM59687.2023.00030",
          "earlier_mining":"10.1145/2597073.2597074",
          "earlier_duplicates":"10.1145/3133908"}
@@ -61,7 +63,9 @@ def identifiers(entries):
             found[key] = record["doi"]
         elif record.get("note","").startswith("Preprint DOI "):
             found[key] = record["note"].removeprefix("Preprint DOI ")
-    require(entries.keys() - found.keys() == {"pragml","mck"} and len(found)==38, "DOI coverage")
+    require(entries.keys() - found.keys() == {"pragml","mck"} and
+            set(ADDITIONS)<=found.keys() and len(found.keys()-set(ADDITIONS))==38,
+            "DOI coverage")
     old = (ROOT/SRC/"article.md").read_text(encoding="utf8")
     require(all("https://doi.org/"+k in old for k in PRIOR.values()), "earlier identifiers")
     found.update(PRIOR)
@@ -83,7 +87,7 @@ def project(raw, doi):
     if agency(doi) == "Crossref":
         item = data["message"]
         require(item["DOI"].casefold() == doi.casefold(), "resolved DOI")
-        entry = pick(item, "DOI title type container-title issued published-print published-online "
+        entry = pick(item, "DOI title subtitle type container-title issued published-print published-online "
                            "publisher edition-number page article-number issue volume")
         entry["author"] = [pick(a, "given family") for a in item["author"]]
     else:
@@ -131,7 +135,8 @@ def check_fields(k, bib, response):
         date = f["issued"]["date-parts"][0][0]
         authors = [r["family"]+", "+r["given"] for r in f["author"]]
         require(f["DOI"].casefold() == response["doi"].casefold(), "Crossref DOI")
-        require(bib["title"] == f["title"][0] and bib["year"]==str(date), "title or year "+k)
+        title = ": ".join([*f["title"],*f.get("subtitle",[])])
+        require(bib["title"] == title and bib["year"]==str(date), "title or year "+k)
         kind, place = {"journal-article":("article","journal"),
                        "proceedings-article":("inproceedings","booktitle"),
                        "book":("book","series")}[f["type"]]
@@ -202,16 +207,37 @@ def check_earlier(k, response, text):
     return scope, len(printed), year
 
 
+def title_fields(records, path=TITLE_CHECK):
+    """Preserve historical receipts verbatim and check subtitles separately."""
+    fields = {r["key"]:r for r in records if r["service"]=="Crossref" and r["key"] not in PRIOR}
+    check = list(map(decode,path.read_bytes().splitlines()))
+    require([r["key"] for r in check]==sorted(fields),"subtitle inventory")
+    prev = None
+    for row in check:
+        name = row["key"]
+        saved = fields[name]
+        when = instant(row["at"])
+        require((prev is None or prev<=when) and row["doi"]==saved["doi"] and
+                row["title"]==saved["fields"]["title"] and 0<row["bytes"]<=1048576 and
+                re.fullmatch("[a-f0-9]{64}",row["sha256"]),"title receipt "+name)
+        extra = row["subtitle"]
+        require(isinstance(extra,list) and len(extra)<=1 and all(type(x) is str and x.strip()
+                for x in extra) and extra==saved["fields"].get("subtitle",extra),"subtitle "+name)
+        prev = when
+    return {r["key"]:r["subtitle"] for r in check}
+
+
 def evaluate(entries, path):
     expected = identifiers(entries)
     old = (ROOT/SRC/"article.md").read_text(encoding="utf8")
     records = list(map(decode,path.read_bytes().splitlines()))
     # Append new receipts without rewriting the December 26 observations.
-    extension = ("askassume", "howard", "libbench", "ordera", "specpath", "letier", "dongvoi")
+    extension = ("askassume", "howard", "libbench", "ordera", "specpath", "letier", "dongvoi")+ADDITIONS
     initial = sorted(set(expected).difference(extension))
     observed = [r["key"] for r in records]
     require(set(extension) <= set(expected) and observed in (initial + list(extension), list(expected)),
             "registry order or coverage")
+    subtitles = title_fields(records)
     report = []
     prev = None
     for i,r in enumerate(records,1):
@@ -222,7 +248,8 @@ def evaluate(entries, path):
                 and re.fullmatch("[a-f0-9]{64}",r["sha256"]), "receipt "+k)
         prev = when
         earlier=k in PRIOR
-        scope,n,year = check_earlier(k,r,old) if earlier else check_fields(k,entries[k],r)
+        record = dict(r,fields=dict(r["fields"],subtitle=subtitles[k])) if k in subtitles else r
+        scope,n,year = check_earlier(k,r,old) if earlier else check_fields(k,entries[k],record)
         report.append(dict(key=k,edition="earlier" if earlier else "journal",doi=doi,
                            service=r["service"],checked_names=n,scope=scope,registry_year=year,
                            cited_year=year if earlier else entries[k]["year"],line=i,

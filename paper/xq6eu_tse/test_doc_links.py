@@ -9,7 +9,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 import doc_links as links
 import link_followup as followup
-from records import HERE, wire
+from records import HERE, sha, wire
 
 
 class PacketLinks(unittest.TestCase):
@@ -40,12 +40,23 @@ class PacketLinks(unittest.TestCase):
     def test_coverage(self):
         local, web = links.inventory()
         self.assertGreater(len(local), 300)
-        observations = links.compare(web,links.RECEIPT)
+        full = links.compare(web,links.RECEIPT)
+        # Keep the original 150 outcomes under their byte-level historical pin.
+        initial = links.RECEIPT.read_bytes().splitlines(keepends=True)[:150]
+        self.assertEqual(sha(b"".join(initial)),
+                         "14175a4286488613e517797f4d7a11f68f88d64e263bfc339be6fa84422387fb")
+        old = {links.decode(x)["url"] for x in initial}
+        observations = [r for r in full if r["url"] in old]
         self.assertEqual(len(observations),150)
         self.assertEqual(sum(x["http"]==200 for x in observations),124)
         self.assertEqual(sum(x["result"]=="2xx" for x in observations),127)
         self.assertEqual(sum(x["result"]=="inconclusive" for x in observations),23)
-        self.assertTrue(all(x["earlier"]+x["review"]+x["tex"]+x["entry"] for x in observations))
+        self.assertTrue(all(x["earlier"]+x["review"]+x["tex"]+x["entry"] for x in full))
+        more = [r for r in full if r["url"] not in old]
+        self.assertEqual(sorted(x["http"] for x in more), [200]*5+[202,403,403])
+        self.assertEqual(len(full),158)
+        self.assertEqual(sum(x["result"]=="2xx" for x in full),133)
+        self.assertEqual(sum(x["result"]=="inconclusive" for x in full),25)
 
     def test_bounded_followup(self):
         rows = followup.targets()

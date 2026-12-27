@@ -28,6 +28,10 @@ PROCEEDINGS = {
     "evalplus": ("Advances in Neural Information Processing Systems", 2023),
 }
 DOIS = {
+    "staats": "10.1145/1985793.1985847",
+    "maton": "10.1109/ESEM64174.2025.00063",
+    "yin": "10.1093/pnasnexus/pgag246",
+    "liuorder": "10.18653/2026.groundlm-1.61",
     "askassume": "10.18653/2026.findings-emnlp.15",
     "howard": "10.1109/TSSC.1966.300074",
     "libbench": "10.48550/arXiv.2606.25402",
@@ -68,6 +72,10 @@ DOIS = {
     "boot": "10.1080/00031305.2015.1089789"
 }
 PRIMARY = {
+    "staats": "https://orbilu.uni.lu/handle/10993/10976",
+    "maton": "https://mgnmtn.github.io/assets/pdf/Maton2025.pdf",
+    "yin": "https://arxiv.org/abs/2506.14092",
+    "liuorder": "https://aclanthology.org/2026.groundlm-1.61.pdf",
     "askassume": "https://aclanthology.org/2026.findings-emnlp.15/",
     "howard": "https://doi.org/10.1109/TSSC.1966.300074",
     "libbench": "https://arxiv.org/abs/2606.25402v2",
@@ -144,6 +152,9 @@ def metadata(key, raw):
                 record[name] = str(item[field])
         if key == "berger":
             record["edition"] = "2"
+        if item.get("subtitle"):
+            require(len(item["subtitle"])==1, "multiple subtitles "+key)
+            record["subtitle"] = item["subtitle"][0]
     else:
         item = entry["data"]["attributes"]
         require(item["doi"].casefold() == DOIS[key].casefold(), "identifier " + key)
@@ -185,8 +196,9 @@ def read():
 
 def bibtex(key, r):
     # Preserve capitalisation of software and benchmark names.
+    title = r["title"] + (": "+r["subtitle"] if r.get("subtitle") else "")
     fields = dict(author=" and ".join(f"{family}, {given}" for given,family in r["authors"]),
-                  title="{"+r["title"]+"}", year=r["year"])
+                  title="{"+title+"}", year=r["year"])
     kind = r["kind"]
     if kind == "book":
         fields.update(publisher=r["publisher"], edition=r["edition"], series=r["venue"])
@@ -246,7 +258,9 @@ This is a targeted comparison updated on 27 December 2026. It is a positioning e
 
 [Liang et al.](https://arxiv.org/abs/2607.26244v2) already test whether programs follow opposite rules on unseen inputs. [Fan et al.](https://doi.org/10.1145/3650212.3680308) already combine distinguishing inputs, multiple choice and program selection. [Pu et al.](https://proceedings.neurips.cc/paper/2020/hash/99c83c904d0d64fbef50d919a5c66a80-Abstract.html) already make the choice of an example informative. [Handa and Rinard](https://arxiv.org/abs/2103.05030v4) formalize loss under an explicit noise process. [He et al.](https://arxiv.org/abs/2610.05170v1) study how a false premise affects selection even when a correct program was generated. A defensible contribution is to hold both executable files and the observed result constant, vary knowledge of the example channel, reconstruct the resulting decisions and test which effects a second check masks. This claim can be evaluated without inferring a reasoning process from a letter.
 
-Two limits on novelty matter especially. SpecPath shows that equivalent final specifications can lead to different executable solutions. Value-of-information analysis in requirements engineering already separates uncertainty from the cost of resolving it. Here the extra signal has a known law and no acquisition cost. Both optimal risks and the effect of applying the observed selections can be computed even when those contrasts have opposite signs. Each layout can then be scored at the output, at the separate check and at the selected consumer.
+SpecPath shows that equivalent final specifications can lead to different executable solutions. Value-of-information analysis in requirements engineering already separates uncertainty from the cost of resolving it. Here the extra signal has a known law and no acquisition cost. Both optimal risks and the effect of applying the observed selections can be computed even when those contrasts have opposite signs.
+
+The review also covered oracle observability, preference reversals and pairwise judges. Reversing a pair, seeking order agreement and changing an oracle are established techniques. The [presentation audit](CONVENTIONS.md) asks whether equal frequencies of the two probability ranks suffice when rank and answer label are coupled. The [caller analysis](OBSERVERS.md) identifies exactly when a change of observation can reverse the signed comparison. These are retrospective consequences of two candidates, explicit references and a common simulated request distribution.
 
 Full author lists, titles, dates and available page ranges are in the [bibliography](references.bib) and [registry projection](evidence/publications.json). The adjacent links identify primary versions. A preprint DOI identifies the archived version series, even for work that was subsequently accepted at a conference. BBCBench and BBCFixer belong to one preprint. The cited registration is a separate [OSF record](https://doi.org/10.17605/OSF.IO/XQ6EU)."""]
     for row in rows:
@@ -270,6 +284,8 @@ Full author lists, titles, dates and available page ranges are in the [bibliogra
                 citation += f" [{kind}]({url})"
         out.append("| " + " | ".join([citation, *list(row.values())[1:]]) + " |")
     out.extend(["", """## Editorial notes
+
+* The Yin et al. link points to the authors' manuscript. The DOI identifies the PNAS Nexus article. Liu, Lin and Hao report a GroundLM workshop study. Maton et al. use the ESEM 2025 proceedings year and DOI. Staats et al. have a separately deposited title and subtitle. The [title check](evidence/subtitles.jsonl) retains both fields for all Crossref sources in the article.
 
 * Titles and author order use published metadata where available. The author PDF for ClarifyGPT has a placeholder DOI. The [ACM record](https://doi.org/10.1145/3660810) supplies the assigned identifier. The [ACL record](https://aclanthology.org/2026.emnlp-main.37/) uses a different DOI path from earlier Anthology entries.
 * The [Ambig-SWE author record](https://arxiv.org/abs/2502.13069v3) reports acceptance at ICLR 2026. [Zheng et al.](https://proceedings.iclr.cc/paper_files/paper/2024/hash/54dd9e0cff6d9214e20d97eb2a3bae49-Abstract-Conference.html), [Pu et al.](https://proceedings.neurips.cc/paper/2020/hash/99c83c904d0d64fbef50d919a5c66a80-Abstract.html) and [Liu et al.](https://proceedings.neurips.cc/paper_files/paper/2023/file/43e9d647ccd3e4b7b5baab53f0368686-Paper-Conference.pdf) have separate proceedings records. Later proceedings dates do not change the first arXiv deposit date.

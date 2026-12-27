@@ -8,7 +8,7 @@ import unittest
 sys.path.insert(0,str(Path(__file__).resolve().parent))
 
 import registry as reg
-from records import HERE, decode, wire
+from records import HERE, decode, sha, wire
 
 
 class RegistryTests(unittest.TestCase):
@@ -20,11 +20,38 @@ class RegistryTests(unittest.TestCase):
 
     def test_coverage_and_old_discrepancy(self):
         result = reg.evaluate(self.entries,reg.RECEIPT)
-        self.assertEqual((len(self.entries),len(result)),(40,41))
+        added = {"staats","maton","yin","liuorder"}
+        earlier = set(self.entries)-added
+        self.assertEqual((len(earlier),sum(r["key"] not in added for r in result)),(40,41))
+        self.assertEqual(set(self.entries) & added,added)
+        self.assertEqual([r["key"] for r in result if r["key"] in added],list(reg.ADDITIONS))
+        self.assertEqual((len(self.entries),len(result)),(44,45))
         before=[r for r in result if r["edition"]=="earlier"]
         self.assertEqual([(r["key"],r["checked_names"]) for r in before],
                          [("earlier_duplicates",6),("earlier_mining",6),("earlier_scam",5)])
         self.assertIn("differs",before[1]["scope"])
+
+    def test_prior_receipts_are_unchanged(self):
+        for path,n,pin in ((reg.RECEIPT,41,"09442aba12e320658d66caf0b328254a58b93b2ae4d9569c8bce77e52f428647"),
+                           (HERE/"evidence/links.jsonl",80,"8850292226418e04662e86def9c11ebc4f1bcc7279cd9e16b45fae1e1bf7a58d")):
+            self.assertEqual(sha(b"".join(path.read_bytes().splitlines(keepends=True)[:n])),pin)
+
+    def test_dropped_subtitle_and_swapped_id(self):
+        s=self.entries["staats"]
+        self.assertEqual(s["title"],"Programs, tests, and oracles: the foundations of testing revisited")
+        with self.assertRaisesRegex(ValueError,"title or year"):
+            reg.evaluate(dict(self.entries,staats=dict(s,title=s["title"].split(":")[0])),reg.RECEIPT)
+        records=list(self.rows.values())
+        titles=reg.title_fields(records)
+        self.assertEqual(len(titles),27)
+        self.assertEqual({k for k,v in titles.items() if v},{"staats"})
+        lines=list(map(decode,reg.TITLE_CHECK.read_bytes().splitlines()))
+        with TemporaryDirectory() as td:
+            bad=Path(td)/"mixed.jsonl"
+            lines[0]["doi"]=lines[1]["doi"]
+            bad.write_bytes(b"".join(wire(r)+b"\n" for r in lines))
+            with self.assertRaisesRegex(ValueError,"title receipt"):
+                reg.title_fields(records,bad)
 
     def test_reordered_authors_and_pages(self):
         for k in ("barr","noisylaw"):

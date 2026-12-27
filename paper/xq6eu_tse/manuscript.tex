@@ -89,14 +89,14 @@ Fan et al. use distinguishing inputs and a language model's choice among possibl
 Liang et al. intervene on visible tests and check generated programs on new inputs~\cite{tests}.
 He et al. show how a false premise can influence both generated candidates and the tests used to select them~\cite{trap}.
 We hold both files, their input split and their outputs fixed.
-Changing the stated reliability of the same valid observation then isolates a change in the information available for selection.
+We vary what the prompt says about the source of a correct observation.
 Loss can be enumerated without asking a model to assess another model's solution.
 
 Additional tests can expose a patch or a generated solution that passes the original suite but fails on other inputs~\cite{evalplus,xin}.
 Question neighborhoods probe whether success persists across related problems~\cite{neighbours}. SpecPath studies how different specification histories can pass the same verifier yet differ on further executions~\cite{specpath}.
 Testora examines whether behavioral changes conflict with the intent in pull requests~\cite{testora}.
-In our comparison the reference is precise but narrower.
-We can test what happens given a specified setting, while the probability of that setting comes from a simulation.
+An oracle determines what a test can distinguish~\cite{staats}. Maton et al. compare ways to locate gaps between executed and checked statements~\cite{maton}.
+We fix the calls and ask which output differences remain visible to another program. Explicit settings supply the reference, and a simulation supplies their probabilities.
 
 \subsection{Software evolution and interface effects}
 Dependency studies run client tests across upgrades~\cite{jaya}.
@@ -106,11 +106,11 @@ Our primary comparison changes the default of a wrapper at one pinned version.
 It leaves dependency selection and patch construction outside the task.
 
 Multiple-choice results can depend on option order and identifiers~\cite{pez,zheng,wei,brucks}. Even stable choices may be wrong~\cite{ordera}.
-The distinctive comparison here connects independent changes of letter assignment, menu order and probability order to particular client files.
-We can calculate how much of the resulting variation reaches an output and whether a test exposes it.
+Yin et al. study preference reversals under reordering~\cite{yin}. Liu et al. require agreement across both orders for a directional judgment~\cite{liuorder}.
+We retain both choices and ask how reversing the evidence rows changes executable behavior at a fixed file menu.
 Table~\ref{tab:prior} summarizes the closest comparisons.
-The accompanying evidence map covers the wider literature and identifies source versions.
-It is a targeted review.
+The evidence map gives a targeted comparison and identifies source versions.
+
 
 \begin{table*}[t]
 \caption{Closest experimental comparisons and the boundary of the present design}

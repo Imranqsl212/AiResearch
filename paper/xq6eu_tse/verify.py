@@ -27,12 +27,13 @@ SUB = HERE.relative_to(ROOT)
 STAGES = (
     "inventory", "recount", "mechanism", "design_scenarios", "token_lengths", "repeat_effects", "sequence", "loader", "forward", "transitions", "input_mix", "context_audit", "exposure",
     "casebook", "factorial", "check_design", "upstream", "assertions", "cap", "consumers",
-    "coordinate_audit", "history", "chronology",
+    "display_order", "observers", "conventions", "coordinate_audit", "history", "chronology",
     "selection", "file_effects", "locations", "sample_audit", "source_replay", "applications", "plotdata", "bibliography", "registry",
     "protocol_audit", "dispatch", "claims", "statements", "print_map", "doc_links", "supplement_tables",
 )
 INPUT_CHECKS = (("check_mechanism",),("application_replay",),("application_replay","--public"),("references_check",),("link_followup",),("trace_value",),
-                ("model_metadata",),("gguf_read",))
+                ("model_metadata",),("gguf_read",),("check_display",),("check_observers",),
+                ("check_conventions",))
 
 
 def call(command, cwd, verbose=False):
