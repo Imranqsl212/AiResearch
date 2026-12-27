@@ -8,6 +8,7 @@ from unittest.mock import patch
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 import doc_links as links
+import link_followup as followup
 from records import HERE, wire
 
 
@@ -45,6 +46,28 @@ class PacketLinks(unittest.TestCase):
         self.assertEqual(sum(x["result"]=="2xx" for x in observations),114)
         self.assertEqual(sum(x["result"]=="inconclusive" for x in observations),21)
         self.assertTrue(all(x["earlier"]+x["review"]+x["tex"]+x["entry"] for x in observations))
+
+    def test_bounded_followup(self):
+        rows = followup.targets()
+        self.assertEqual(sorted(r["status"] for r in rows), [0,0,405,503,503,503])
+        with patch("link_followup.subprocess.run",side_effect=AssertionError):
+            self.assertEqual(followup.check(followup.RESULT), 2)
+            with self.assertRaisesRegex(ValueError,"unexpected link"):
+                followup.get("https://www.computer.org/publications/author-resources")
+
+    def test_missing_wrong_or_challenged(self):
+        rows = list(map(links.decode,followup.RESULT.read_bytes().splitlines()))
+        with TemporaryDirectory() as tmp:
+            f=Path(tmp)/"evidence"
+            def store(seq):
+                f.write_bytes(b"".join(wire(r)+b"\n" for r in seq))
+                return followup.check(f)
+            for invalid in (rows[:-1],rows+rows[:1],list(reversed(rows))):
+                with self.assertRaises(ValueError):
+                    store(invalid)
+            self.assertEqual(store([dict(r,prefix="interstitial") if r["status"]==200 else r
+                                    for r in rows]),1)
+            self.assertEqual(store([dict(r,exit=28) if r["status"]==206 else r for r in rows]),1)
 
     def test_no_silent_skip(self):
         with TemporaryDirectory() as d:

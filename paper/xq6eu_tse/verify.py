@@ -31,7 +31,7 @@ STAGES = (
     "selection", "file_effects", "locations", "sample_audit", "source_replay", "applications", "plotdata", "bibliography", "registry",
     "protocol_audit", "dispatch", "claims", "statements", "print_map", "doc_links", "supplement_tables",
 )
-INPUT_CHECKS = (("application_replay",),("application_replay","--public"),("references_check",),
+INPUT_CHECKS = (("application_replay",),("application_replay","--public"),("references_check",),("link_followup",),
                 ("model_metadata",),("gguf_read",))
 
 
