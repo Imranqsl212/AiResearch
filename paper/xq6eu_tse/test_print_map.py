@@ -1,0 +1,77 @@
+"""Offline position-map controls. No TeX installation or PDF reader required."""
+from collections import Counter
+from copy import deepcopy
+from pathlib import Path
+from tempfile import TemporaryDirectory
+import sys
+import unittest
+
+sys.path.insert(0,str(Path(__file__).resolve().parent))
+
+from claims import typeset
+import print_map as m
+from records import decode, file_hash, tabulate
+
+
+class TestPrintMap(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.rows=m.values()
+        cls.proof=decode(m.FILE.read_bytes())
+
+    def test_occurrence_order_and_table(self):
+        records=m.ledger(self.rows,self.proof)
+        self.assertEqual([r["occurrence"] for r in records],list(range(1,len(records)+1)))
+        self.assertEqual(Counter(r["pdf"] for r in records),
+                         {"manuscript.pdf":318,"appendix.pdf":1582})
+        cells=[r for r in records if r["source"]==m.TABLE]
+        self.assertEqual(len(cells),360)
+        self.assertEqual({(r["claim"],r["page"]) for r in cells},{("roster",3)})
+        self.assertEqual(tabulate(records),m.CSV.read_bytes())
+
+    def test_only_scratch_instrumented(self):
+        with TemporaryDirectory() as tmp:
+            p=Path(tmp)
+            before=m.identities()
+            m.instrument(p,self.rows)
+            self.assertEqual(before,m.identities())
+            self.assertEqual(sum((p/n).read_text().count(r"\locateval{") for n in m.TEX),len(self.rows))
+            self.assertEqual(file_hash(p/"results/values.tex"),before["results/values.tex"])
+
+    def test_shipout_is_not_source_order(self):
+        log="XBEGIN2:4,5,6. XEND2:7,5,6.\nXBEGIN1:2,3,8. XEND1:4,3,8."
+        self.assertEqual(list(m.positions(log)),[(1,[8,2,3,4]),(2,[6,4,5,7])])
+        for broken in (log+log, log.replace("END1","END3"), log.replace("4,3,8","4,3,9"),
+                       log.replace("4,3,8","4,4,8"), log.replace("4,3,8","1,3,8")):
+            with self.assertRaises(ValueError):
+                list(m.positions(broken))
+
+    def test_tampered_layout(self):
+        for problem in ("duplicate","missing","negative","transform","changed pdf"):
+            bad=deepcopy(self.proof)
+            if problem=="duplicate":
+                bad["positions"][1]=bad["positions"][0]
+            elif problem=="missing":
+                bad["positions"].pop()
+            elif problem=="negative":
+                bad["positions"][0][2]=-1
+            elif problem=="transform":
+                bad["resize"][1][1]="1"
+            else:
+                bad["pins"]["output/pdf/appendix.pdf"]="0"*64
+            with self.assertRaises(ValueError):
+                m.ledger(self.rows,bad)
+
+    def test_grouping_requires_integer(self):
+        self.assertEqual(typeset(10000,"g"),"10,000")
+        for x in ("1.5","1,200",0.5):
+            with self.assertRaisesRegex(ValueError,"integer"):
+                typeset(x,"g")
+
+    def test_printed_strings(self):
+        for x,expected in (("-1.25","-1.25"), ("a_b","a_b"), ("''","''"),("5/16","5/16")):
+            self.assertEqual(m.visible(typeset(x,"")),expected)
+
+
+if __name__=="__main__":
+    unittest.main()

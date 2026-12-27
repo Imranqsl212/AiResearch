@@ -161,6 +161,7 @@ def typeset(value, spec):
         number = Decimal(raw).quantize(Decimal(1).scaleb(-int(spec)), rounding=ROUND_HALF_UP)
         raw = format(number or abs(number), "f")
     elif spec == "g":
+        require(re.fullmatch(r"-?\d+",raw), "grouped count must be an integer")
         raw = format(int(raw), ",")
     elif spec == "h":
         require(bool(re.fullmatch("[0-9a-f]{64}", raw)), "digest")

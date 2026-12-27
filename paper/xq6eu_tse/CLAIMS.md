@@ -10,6 +10,12 @@ This is an AI-generated verification index for the accompanying English draft. N
 4. Consult [100 checks](results/statement_checks.csv) for the programmatically testable conditions. They check the protocol, raw client positions and worker reports, panel membership, threshold arithmetic, all allowed distances in the rate-pair result, each plotted project contrast, check subsets, conditional risks, named reader examples, history, release assertions, the uncapped release sample, downstream operations, frequency bounds, prompt lengths, direct client calls, driver sensitivity, hypothetical designs, repeat effects, file holdouts and GitHub selection. The calculations complement the [comparison to the original summaries](results/agreement.csv), [integer-mass analysis](UNCERTAINTY.md) and [actual file-level evidence](review/data_manifest.csv). The last uses only public inputs.
 5. For a figure, the numerical source is [intervals.csv](figures/intervals.csv), [projects.csv](figures/projects.csv), [suites.csv](figures/suites.csv) or [receiver.csv](figures/receiver.csv). [The plot-data check](plotdata.py) and [vector renderer](figures.py) work from the verified results. For a citation use the [literature comparison](RELATED_WORK.md), [reference metadata](evidence/publications.json), [link audit](LINK_AUDIT.md) and [BibTeX](references.bib). The checks for publication years, pages and identifiers are separate from the numeric text scan.
 
+## From a printed value back to the source
+
+Use [printed.csv](results/printed.csv) to find a specific value, page, baseline and horizontal extent. The one-based occurrence number selects the corresponding data record in [claims.csv](results/claims.csv), excluding the header. The group ID also retrieves the stated limitation. The first two percentages for the primary comparison are occurrences 3 and 4 on manuscript page 1. Each number has its own position and condition. The map covers 318 fields in the article and 1,582 in the appendix, including the 360 generated project cells. The separately counted literal tokens and figure labels have different checks.
+
+[The position audit](print_map.py) writes an additional TeX command into a temporary copy at each field. Delayed writes record both endpoints when the page is placed, including floated tables. Both resulting PDFs had the same bytes as the two supplied documents. The [evidence](evidence/printed.json) contains the original scaled-point positions, the project table's scaling transformation and input hashes. The map uses PDF points from the lower left, with baseline height measured upwards. The optional PDF step reads every individual value from a narrow strip in the original page. A manual negative test on in-memory copies exchanged the two primary arm percentages, the effect and its lower limit, then a project and version. Each swap was detected. These checks concern where text appeared. They cannot establish whether an estimand or a statement is justified.
+
 ## Examples with different denominators
 
 | Statement | Verification path | What it leaves unresolved |
@@ -28,6 +34,7 @@ This is an AI-generated verification index for the accompanying English draft. N
 ```sh
 python3.11 -ISB paper/xq6eu_tse/claims.py
 python3.11 -ISB paper/xq6eu_tse/statements.py
+python3.11 -ISB paper/xq6eu_tse/print_map.py
 python3.11 -ISB paper/xq6eu_tse/verify.py --rebuild --ledger
 ```
 

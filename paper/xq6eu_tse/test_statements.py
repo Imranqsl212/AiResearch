@@ -48,6 +48,15 @@ class TestStatements(unittest.TestCase):
         edited[0]["boundary"]="No limitations"
         self.assertNotEqual(scan(doc,edited)[0],baseline)
 
+    def test_record_source_cannot_be_silently_dropped(self):
+        from statements import check_sources
+        rows=[dict(document="manuscript.tex",line=14,source="results/risks.csv")]
+        defs,docs=inventory()
+        check_sources(rows,defs,docs)
+        defs[0]["evidence"]=defs[0]["evidence"].replace("results/risks.csv","")
+        with self.assertRaisesRegex(ValueError,"unlisted selector source"):
+            check_sources(rows,defs,docs)
+
     def test_document_coverage(self):
         with Source() as data:
             groups,numbers=inspect_text(data)

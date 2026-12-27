@@ -218,7 +218,7 @@ def inspect(path):
     return data
 
 
-def build(directory, bundle=None, network=False):
+def build(directory, bundle=None, network=False, *, source=HERE):
     options = [] if network else ["--only-cached"]
     if bundle:
         require(bundle.exists() and not network, "provide a local bundle for offline mode")
@@ -230,8 +230,8 @@ def build(directory, bundle=None, network=False):
     print(subprocess.check_output([binary, "--version"], text=True).strip())
     for name in DOCS:
         command = [binary, "--untrusted","--keep-logs","--keep-intermediates",*options,
-                   "--outdir",str(directory),str(HERE/(name+".tex"))]
-        result = subprocess.run(command,cwd=HERE,env=env,capture_output=True,text=True,timeout=240)
+                   "--outdir",str(directory),str(source/(name+".tex"))]
+        result = subprocess.run(command,cwd=source,env=env,capture_output=True,text=True,timeout=240)
         require(result.returncode==0, (result.stdout+result.stderr)[-1800:])
         for suffix in ([".log",".blg"] if name=="manuscript" else [".log"]):
             log = (directory/(name+suffix)).read_text(encoding="utf8",errors="replace")

@@ -104,6 +104,17 @@ def inventory():
     return defs,docs
 
 
+def check_sources(rows,definitions,docs):
+    """The grouped register must include every individual selector source."""
+    mapping={name+".tex":index(definitions,len(lines),name) for name,lines in docs.items()}
+    roster,=[r for r in definitions if r["id"]=="roster"]
+    for item in rows:
+        r=(roster if item["document"]=="results/project_rows.tex" else
+           mapping[item["document"]][int(item["line"])])
+        require(item["source"] in r["evidence"].split(),
+                "unlisted selector source "+item["source"]+" in "+r["id"])
+
+
 def inspect_text(data):
     defs,docs = inventory()
     fingerprints,literals,uses = scan(docs,defs)
@@ -131,6 +142,7 @@ def inspect_text(data):
         direct.append(dict(**r,literals=counts[cid],selectors=uses[cid],reviewed_sha256=fingerprints[cid],
                            evidence_sha256=sha(wire(sources))))
     all_text = table("results/claims")
+    check_sources(all_text,defs,docs)
     ledger = [x for x in all_text if x["document"] in ("manuscript.tex","appendix.tex")]
     require(sum(uses.values())==len(ledger),"selector reconciliation")
     extras = [x for x in all_text if x["document"]=="results/project_rows.tex"]
