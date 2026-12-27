@@ -15,7 +15,7 @@ python3.11 -ISB -m unittest discover -s reproduction -p 'test_xq6eu_*.py' -q
 
 The [cost analysis](XQ6EU_COSTS.md) varies the cost of opposite mistakes. The [voting analysis](XQ6EU_VOTES.md) combines layouts within a fixed evidence cell. The [mixture analysis](XQ6EU_MIX.md) checks what depends on balancing requests and rates within every project. The [handoff analysis](XQ6EU_HANDOFF.md) tests when automatic acceptance differences carry over to final decisions under imperfect review. All four live outside the paper and reviewer ZIP. Add `--json` for exact fractions on standard output. H1 remains unchanged. The extra check against private author records and the isolated macOS release replay have separate [instructions and requirements](../README.md#reproduce-locally).
 
-The [retrospective fixed response plan](XQ6EU_CONTROLS.md) records when the analysis was chosen. The [paper supplement](../paper/xq6eu_tse/RESPONSE_MAPS.md) includes the results and a second way to reconstruct them from the archive.
+The [retrospective fixed response plan](XQ6EU_CONTROLS.md) records when the analysis was chosen. The [paper supplement](../paper/xq6eu_tse/RESPONSE_MAPS.md) includes the paired results and a second way to reconstruct them from the archive. The [four-prompt check](xq6eu_grid.py) is a follow-up outside the supplement. Use `python3.11 -ISB reproduction/xq6eu_grid.py --bounds` to see how strongly the two marginal reversal counts constrain joint success.
 
 If a publisher link is unavailable, the [source index](XQ6EU_SOURCES.md) groups all unresolved paths by work and distinguishes author copies, institutional records and metadata. Its offline test uses the saved transport observations.
 

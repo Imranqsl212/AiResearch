@@ -3,7 +3,7 @@ from collections import Counter, defaultdict
 from dataclasses import replace
 from fractions import Fraction as Q
 import csv
-from itertools import product
+from itertools import permutations,product
 import json
 from pathlib import Path
 import sys
@@ -25,6 +25,30 @@ def diagonals(y):
 
 
 class Artificial(unittest.TestCase):
+    def test_exact_bijections_for_each_feasible_occupancy_pair(self):
+        # Enumerate each permutation once. Track left prefixes and right prefixes.
+        # For a fixed number of successes, a permutation relabels all placements equally.
+        for n in (4,8):
+            paths=Counter()
+            for perm in permutations(range(n)):
+                mask=0
+                for k in range(n+1):
+                    if k:
+                        mask|=1<<perm[k-1]
+                    paths[k,mask]+=1
+            for i,j in product(range(n+1),repeat=2):
+                v=g.limits([k<i for k in range(n)],[k<j for k in range(n)])
+                weight=Counter()
+                for (k,mask),w in paths.items():
+                    if i==k:
+                        weight[(mask&((1<<j)-1)).bit_count()]+=w
+                self.assertEqual(set(weight),set(range(v["lo"],v["hi"]+1)))
+                self.assertEqual(Q(sum(x*w for x,w in weight.items()),sum(weight.values())),v["average"])
+                self.assertIn(v["same"],weight)
+        for left,right in (([],[]),([False]*4,[True]*3),([0]*4,[True]*4)):
+            with self.assertRaises(ValueError):
+                g.limits(left,right)
+
     def test_all_boolean_tables(self):
         kinds=Counter()
         self.assertEqual(g.TARGET,(1,0,0,1))
@@ -160,6 +184,41 @@ class Archive(unittest.TestCase):
         self.assertEqual(sum(t.clean for t in full),25)
         self.assertEqual({r.profile for r in posterior if g.hits(r.outputs)==0},{"rnj"})
         self.assertEqual(len({r.project for r in posterior if g.hits(r.outputs)==0}),2)
+
+    def test_bounds_from_separate_rate_pairs(self):
+        # Use the schedule and emitted letters, not the externally reconstructed grids.
+        results={(r["arm"],r["profile"],r["direction"]):r for r in g.envelopes(self.tables)}
+        self.assertEqual(len(results),24)
+        totals=defaultdict(Counter)
+        for key,record in self.by_key.items():
+            mode,profile,pid,f,m,first=key
+            if mode!="main":
+                continue
+            for j in (0,1):
+                # Correct behavior selects the observed file only at high reliability.
+                low,high=(record[j,r][1] for r in (1,9))
+                if low!=high:
+                    direction="modal" if high==j else "opposite"
+                    totals[profile,pid,first,direction][j]+=1
+        for (arm,profile,direction),bounds in results.items():
+            total=0
+            for (p,pid,first,d),v in totals.items():
+                if profile not in ("panel",p) or d!=direction:
+                    continue
+                if arm=="stated" and first==-1 or arm=="posterior-fixed" and first>=0:
+                    total+=min(v[0],v[1])
+                if arm=="posterior-free" and first>=0:
+                    other=totals.get((p,pid,1-first,d),{})
+                    if first and other:
+                        continue
+                    total+=min(v[i]+other.get(i,0) for i in (0,1))
+            self.assertEqual(total,bounds["hi"])
+            self.assertLessEqual(bounds["lo"],bounds["same"])
+            self.assertLessEqual(bounds["same"],bounds["hi"])
+        for key,high,average,same in (("stated",2,1,0),("posterior-fixed",49,22,29),
+                                      ("posterior-free",65,24,29)):
+            r=results[key,"panel","modal"]
+            self.assertEqual((r["hi"],r["average"],r["same"],r["lo"]),(high,average,same,0))
 
 
 if __name__=="__main__":

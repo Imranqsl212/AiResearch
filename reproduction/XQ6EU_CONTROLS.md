@@ -60,3 +60,20 @@ python3.11 -ISB reproduction/test_xq6eu_grid.py -q
 ### Planned check on what the margins already imply
 
 Post hoc, after observing the preceding counts. A zero might already be forced by a lack of correct reversals at one observation. Keep both rates together, keep the project, profile and arm fixed, and allow all pairings of layouts between the two observed outcomes. Compute sharp minima and maxima for simultaneous correct reversals given each observation's count. Also average over all pairings solely as an arithmetic reference. Do the same for opposite reversals and report posterior results both fixing row order and allowing it to move. Never replace the actually matched count or use these arbitrary pairings as a reference distribution for inference.
+
+### How much could matching alone change the count?
+
+**At most two of 324 stated layouts could be perfect even after optimizing the pairings.** One OLMo observation contributes a single correct reversal and the other contributes seven across the 27 informative projects. These occur in disjoint projects. OLMo therefore cannot have a fully correct table under any within-project pairing. It is a lack of complementary successes, even before requiring the same layout. This limits how much information the headline zero adds to the separate reversal counts.
+
+For each fixed project, profile and stratum of L layouts, let a and b count correct reversals in the two observation groups. If we are free to relabel the second group's layouts, the number of matches ranges from max(0,a+b−L) to min(a,b). The lower end first puts successes against misses. The upper end puts all successes in the smaller set against successes in the larger. Every intermediate integer is possible. The arithmetic average over bijections is ab/L because each success can face any of the L entries equally often. Sum the results across strata. The same reasoning applies to opposite reversals separately. The two extremes need not come from the same pairing.
+
+| Arm and preserved layout features | Direction | At observation 0 | At observation 1 | Matched | Minimum | Mean over all pairings | Maximum |
+|---|---|---:|---:|---:|---:|---:|---:|
+| Stated, L = 4 | Correct | 7 | 21 | 0 | 0 | 1 | 2 |
+| Stated, L = 4 | Opposite | 33 | 11 | 0 | 0 | 1.75 | 6 |
+| Posterior, row order fixed, L = 4 | Correct | 101 | 117 | 29 | 0 | 22 | 49 |
+| Posterior, row order fixed, L = 4 | Opposite | 18 | 21 | 2 | 0 | 1.50 | 5 |
+| Posterior, row order free, L = 8 | Correct | 101 | 117 | 29 | 0 | 24 | 65 |
+| Posterior, row order free, L = 8 | Opposite | 18 | 21 | 2 | 0 | 1.75 | 7 |
+
+The matched column is the only observed comparison. Re-pairing changes the assignment, menu or row order allowed to match and may destroy the identical-layout condition. These are bounds on possible overlap of recorded successes, not bounds on a population ability or an intervention. The [test](test_xq6eu_grid.py) independently reads the two rates for each observation. It checks the intersection result over all 24 and 40,320 bijections for each occupancy count. Run `python3.11 -ISB reproduction/xq6eu_grid.py --bounds` for all 24 combinations of arm definition, profile scope and direction.

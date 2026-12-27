@@ -142,14 +142,51 @@ def summaries(tables):
         yield dict(scope=schedule,profile=profile,arm=arm,group=group,counts=by,patterns=patterns)
 
 
+def limits(left,right):
+    """Intersection of two sets after bijectively reordering the second vector."""
+    n=len(left)
+    need(n==len(right) and n in (4,8) and all(type(x) is bool for x in (*left,*right)),
+         "paired layouts")
+    a,b=sum(left),sum(right)
+    return Counter(left=a,right=b,lo=max(0,a+b-n),hi=min(a,b),average=F(a*b,n),
+                   same=sum(x and y for x,y in zip(left,right)),blocks=1,layouts=n)
+
+
+def envelopes(tables):
+    """Keep the rate pair intact. Bounds for each direction are separate optimizations."""
+    groups=defaultdict(list)
+    for t in tables:
+        if t.mode!="main":
+            continue
+        for key in (("stated",) if t.first==-1 else ("posterior-fixed","posterior-free")):
+            groups[key,t.profile,t.project,t.first if key=="posterior-fixed" else -1].append(t)
+    report=defaultdict(Counter)
+    for (key,p,pid,first),items in sorted(groups.items()):
+        size=8 if key=="posterior-free" else 4
+        need(len(items)==len({(t.flip,t.menu,t.first) for t in items})==size,
+             "layout support")
+        for label,target in (("modal",TARGET),("opposite",tuple(1-x for x in TARGET))):
+            a=[t.outputs[:2]==target[:2] for t in items]
+            b=[t.outputs[2:]==target[2:] for t in items]
+            counts=limits(a,b)
+            for profile in (p,"panel"):
+                report[key,profile,label].update(counts)
+    return [dict(arm=key,profile=p,direction=d,**v)
+            for (key,p,d),v in sorted(report.items())]
+
+
 def main():
     parser=argparse.ArgumentParser(description=__doc__)
     opts=parser.add_mutually_exclusive_group()
     opts.add_argument("--json",action="store_true")
     opts.add_argument("--tables",action="store_true")
+    opts.add_argument("--bounds",action="store_true",help="re-pairing ranges at fixed margins")
     args=parser.parse_args()
     tables=archive()
     rows=list(summaries(tables))
+    if args.bounds:
+        print(json.dumps(envelopes(tables),default=str,sort_keys=True,indent=2))
+        return
     if args.json or args.tables:
         print(json.dumps([t._asdict() for t in tables] if args.tables else rows,
                          default=str,sort_keys=True))
