@@ -68,6 +68,8 @@ The [mixture analysis](reproduction/XQ6EU_MIX.md) holds archived choices fixed a
 
 ## Reproduce locally
 
+**Smallest standalone check.** With Node.js, run `node reproduction/xq6eu_replay.mjs`. It only needs the [script](reproduction/xq6eu_replay.mjs) and [S8 archive](paper/caller_study/output/Intent/S8_File.zip). It [reconstructs the primary analysis](reproduction/README.md#check-the-primary-result-with-two-files) without extracting data or installing packages.
+
 Use CPython 3.11 at the repository root. The Python calculations run offline without inference, a GPU or additional packages. Viewer tests with `--viewer` also require Node.js.
 
 ```sh

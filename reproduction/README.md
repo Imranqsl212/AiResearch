@@ -19,6 +19,24 @@ The [retrospective fixed response plan](XQ6EU_CONTROLS.md) records when the anal
 
 If a publisher link is unavailable, the [source index](XQ6EU_SOURCES.md) groups all unresolved paths by work and distinguishes author copies, institutional records and metadata. Its offline test uses the saved transport observations.
 
+### Check the primary result with two files
+
+With Node.js already installed, use the [standalone replay](xq6eu_replay.mjs) and the [original S8 ZIP](../paper/caller_study/output/Intent/S8_File.zip). It reads the ZIP in memory. It writes only to standard output on success, never executes archived code and has no npm dependencies. Tested on Node.js 26.10.0. Run from the repository root or pass an explicit path if the files are elsewhere.
+
+~~~sh
+node reproduction/xq6eu_replay.mjs
+node reproduction/xq6eu_replay.mjs --json paper/caller_study/output/Intent/S8_File.zip
+python3.11 -ISB reproduction/test_xq6eu_replay.py -v
+~~~
+
+The first two commands need neither the paper tables nor Python. The third compares against CPython and the paper tables. Node is optional for the rest of the Python analysis. Without Node, the nine cross-language tests report skips.
+
+* The reader accepts only the pinned S8 archive. It checks all five registration files, regenerates the client code and split digests, reconstructs type commitments and checks corresponding explicit calls and repeat executions. It then rebuilds each prompt and request in schedule order. A final byte comparison covers the entire 6,228-row ledger including timestamps and physical choices. The ledger supplies no scoring inputs. Missing or invalid entries stop this replay of the completed archive. It has no substitution or retry path.
+* Within each project and profile the calculator enumerates two requests, two rates, ten equally likely runner outcomes, two letter assignments, two menu orders and two probability orders. These 320 worlds reuse recorded decisions. For each condition divide `errors` by `8 × worlds` for expected mismatch, `falsePass` by `worlds` for the joint probability, or by `passed` for the conditional rate. The integers in `h1` share one denominator. Positive differences favor stating the rate.
+* Whole projects move together. The separate implementation follows the [CPython 3.11 generator](https://raw.githubusercontent.com/python/cpython/3.11/Modules/_randommodule.c) and its [integer sampling procedure](https://raw.githubusercontent.com/python/cpython/3.11/Lib/random.py). The test compares all 300,000 indices byte for byte against a fresh [Python 3.11](https://docs.python.org/3.11/library/random.html) stream. Sorted sums at ranks 250 and 9,750 give the registered interval. Only the three-profile panel contrast is primary.
+
+This is a second-language computational check on the same records. It cannot attest to unlogged events, hidden model state, independent replication or equivalence of the two Rnj loaders. No new run is implied. The standalone checker is outside the sealed reviewer ZIP.
+
 ## Earlier engineering studies
 
 The remaining instructions concern a completed **legacy exploratory** study and an unfinished prospective v1 design. No v1 main empirical result exists. Rechecking the 40-episode analysis requires the tracked historical trajectories, indexes and receipts. Do not substitute the derived tables for raw evidence. Git availability does not certify privacy review or journal supplementary release.
