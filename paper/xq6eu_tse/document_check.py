@@ -183,7 +183,7 @@ def rendered(path):
 
 
 def inspect(path):
-    from print_map import check_review_pages
+    from print_map import check_abstract, check_review_pages
     data = links_and_fonts(path)
     pages, images = rendered(path)
     name = path.stem
@@ -210,7 +210,7 @@ def inspect(path):
             "449 withheld outcomes", "compared with 341", "84 of 116 output changes",
             "191 switches", "failed one copying control", "post hoc decomposition",
             "interval favors hiding reliability", "directional hypothesis lacks support")), "primary and supplementary results in abstract")
-        require(150<=len(abstract.split())<=250, "abstract length")
+        check_abstract((HERE/"manuscript.tex").read_text(encoding="utf8"), abstract)
         data["abstract_words"]=len(abstract.split())
         from references_check import bibliography
         count = len(bibliography())

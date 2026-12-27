@@ -6,20 +6,20 @@
 \author{\draftline}
 \IEEEtitleabstractindextext{%
 \begin{abstract}
-A passing test can leave two defaults plausible. How often does a change in a model's answer change the file a developer would use and the behavior a caller would see?
+A test can accept two different defaults. Does disclosing an example's reliability help models choose?
 We studied three fixed language model profiles choosing between two files for each of \xval{casebook/schedules/projects} Python libraries.
-Our registered experiment varied whether the example's reliability was stated. We compared the selected files with explicit calls on eight withheld inputs under a simulated request.
+Our registered experiment compared selected files against explicit calls on eight withheld inputs under simulated requests.
 All \xval{casebook/schedules/main:g} main requests yielded valid replies.
 Rnj required a loader override and failed one copying control. Its original-runtime outcomes remain unknown.
-Disclosure increased expected mismatch from \xval{risks/panel/hidden/risk_pct:2}\% to \xval{risks/panel/stated/risk_pct:2}\%.
-The hidden-minus-stated contrast was \xval{summary/primary/delta_pp:2} percentage points (paired project bootstrap 95\% interval \xval{summary/primary/low_pp:2} to \xval{summary/primary/high_pp:2}).
+Stating reliability raised expected mismatch from \xval{risks/panel/hidden/risk_pct:2}\% to \xval{risks/panel/stated/risk_pct:2}\%.
+The hidden-minus-stated difference was \xval{summary/primary/delta_pp:2} percentage points (paired project bootstrap 95\% interval \xval{summary/primary/low_pp:2} to \xval{summary/primary/high_pp:2}).
 The interval favors hiding reliability for these configurations. The directional hypothesis lacks support.
 In a post hoc decomposition, switches that increased risk changed \xval{mechanism/worse_calls} withheld outcomes, compared with \xval{mechanism/improved_calls} for switches that reduced risk.
-A rule using the stated rate achieved \xval{risks/rate_rule/stated/risk_pct:2}\% mismatch, a gain of \xval{theoretical_headroom/all/panel/available_pp:2} percentage points over hidden reliability.
-Reversing the order of displayed posterior probabilities switched files in \xval{pairs/panel/posterior/first/changed} of \xval{pairs/panel/posterior/first/n:g} pairs. Both files passed a separate check in \xval{pairs/panel/posterior/first/mask} switches.
-For three selected projects, \xval{consumer_summary/withheld/changes_fixed0} of \xval{consumer_summary/withheld/changes_producer} output changes survived a fixed downstream operation.
-These results concern a fixed selection task.
-Reviewers need a distinguishing input and an expectation justified at the interface the caller uses.
+A rule using reliability yielded \xval{risks/rate_rule/stated/risk_pct:2}\% mismatch, \xval{theoretical_headroom/all/panel/available_pp:2} percentage points below the hidden condition.
+Reordering posterior probabilities switched files in \xval{pairs/panel/posterior/first/changed} of \xval{pairs/panel/posterior/first/n:g} pairs. Both files passed a separate check in \xval{pairs/panel/posterior/first/mask} switches.
+In three selected projects, \xval{consumer_summary/withheld/changes_fixed0} of \xval{consumer_summary/withheld/changes_producer} output changes survived a fixed downstream operation.
+Reviewers need a distinguishing input
+and an expected result justified at the caller's interface.
 \end{abstract}
 \begin{IEEEkeywords}
 Software maintenance, test oracles, language models, program selection, differential testing, software dependencies.

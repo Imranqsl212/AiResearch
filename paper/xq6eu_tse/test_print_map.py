@@ -13,6 +13,29 @@ import print_map as m
 from records import decode, file_hash, tabulate
 
 
+class TestAbstract(unittest.TestCase):
+    def text(self, n):
+        return r"\begin{abstract}" + " word"*(n-1) + r" \xval{risk/all:2}\%\end{abstract}"
+
+    def test_both_word_counts(self):
+        for n in (150, 200):
+            m.check_abstract(self.text(n), "word "*n)
+        for n in (149, 201):
+            with self.assertRaisesRegex(ValueError, "source abstract length"):
+                m.check_abstract(self.text(n))
+            with self.assertRaisesRegex(ValueError, "PDF abstract length"):
+                m.check_abstract(self.text(180), "word "*n)
+
+    def test_structure_and_prose(self):
+        text = self.text(180)
+        for extra in ("\n \n", r" \par ", " $1+1$ ", r"\cite{a}", r"\[a\]", "% comment"):
+            with self.subTest(extra=extra), self.assertRaisesRegex(ValueError, "single paragraph"):
+                m.check_abstract(text.replace("word", "word"+extra, 1))
+        for bad in ("", text*2, text[:-1], r"\end{abstract}\begin{abstract}"):
+            with self.assertRaisesRegex(ValueError, "missing or duplicate"):
+                m.check_abstract(bad)
+
+
 class TestPrintMap(unittest.TestCase):
     @classmethod
     def setUpClass(cls):

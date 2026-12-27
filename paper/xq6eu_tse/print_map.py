@@ -39,6 +39,7 @@ MARKS=r"""
 
 
 def values():
+    check_abstract((HERE/"manuscript.tex").read_text(encoding="utf8"))
     rows,defs=source_claims(TEX)
     require(tabulate(rows)==(HERE/"results/claims.csv").read_bytes() and
             defs==(HERE/"results/values.tex").read_bytes(),"outdated claim data")
@@ -160,6 +161,25 @@ def ledger(rows,proof):
         ordered=sorted(intervals)
         require(all(i[1]<=j[0] for i,j in zip(ordered,ordered[1:])),"overlapping positions")
     return out
+
+
+def check_abstract(source, rendered=None):
+    """Use the common range of the two general guides for this draft.
+
+    One selector represents one numerical token in this abstract. Check the
+    rendered count separately, since a PDF extractor can split a hyphenation.
+    A single paragraph of prose with inline numerical selectors, percentages
+    and punctuation is sufficient. Reject other TeX rather than guessing.
+    """
+    start, end = r"\begin{abstract}", r"\end{abstract}"
+    require(source.count(start) == source.count(end) == 1 and source.index(start) < source.index(end),
+            "missing or duplicate abstract")
+    body = source.split(start)[1].split(end)[0].strip()
+    prose = re.sub(r"\\xval\{[a-zA-Z0-9_:./-]+\}", "0", body).replace(r"\%", "")
+    require(not re.search(r"\n\s*\n|[\\{}$%#&_^~]", prose), "abstract must be a single paragraph of prose")
+    for label, text in (("source", prose), ("PDF", rendered)):
+        if text is not None:
+            require(150 <= len(text.split()) <= 200, f"{label} abstract length outside 150-200 words")
 
 
 def check_review_pages(doc, pages, *, note=HERE/"AUTHOR_REVIEW.md"):
