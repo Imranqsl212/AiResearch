@@ -6,7 +6,7 @@ const fs = require("node:fs"), path = require("node:path");
 const assert = require("node:assert/strict");
 const {createHash}=require("node:crypto");
 const {fields,asUid,indexEvidence,explainCall,number,change,percent,orderedOptions,article,readCase,
-       mount,explainEffect,mixSeries,mixRoute} = require("./decisions.js");
+       mount,explainEffect,mixSeries,mixRoute,orderPairs,orderSummary,orderMixture} = require("./decisions.js");
 const page=fs.readFileSync(process.argv[2]||path.join(__dirname,"../output/review/Decisions.html"),"utf8");
 function digest(text,kind="hex") { return createHash("sha256").update(text,"utf8").digest(kind); }
 const style=page.split("<style>")[1].split("</style>")[0];
@@ -230,6 +230,93 @@ assert.equal(lines.length,124);
 assert.equal(selections.size,124);
 console.log("Verified 124 post hoc H1 selections, all 158 linked switches, 840 changed outcomes and Bayes losses.");
 
+function mainTable(name) {
+  const rows=fs.readFileSync(path.join(__dirname,"../results/"+name+".csv"),"utf8").trim().split(/\r?\n/);
+  const cols=rows.shift().split(",");
+  return rows.filter(line=>line.startsWith("main,")).map(line=>{
+    assert.ok(!line.includes('"'));
+    const fields=line.split(",");
+    assert.equal(cols.length,fields.length);
+    return Object.fromEntries(cols.map((key,i)=>[key,fields[i]]));
+  });
+}
+
+const posteriorPairs=orderPairs(db,idx);
+const catalog=new Map(mainTable("sort_cells").map(r=>[[r.project,r.profile,r.policy].join("/"),number(r.loss)]));
+for (const r of mainTable("sort_risks")) catalog.set(["all",r.profile,r.policy].join("/"),number(r.loss));
+assert.equal(posteriorPairs.length,1368);
+const summary=orderSummary(posteriorPairs);
+assert.equal(summary.examples.length,271);
+assert.equal(summary.informative,1296);
+assert.equal(summary.maskedCalls,977);
+const used=new Set();
+for (const r of posteriorPairs) {
+  const stated=idx.resolve(r.s);
+  for (const k of [0,1]) {
+    const row=idx.resolve(r.keys[k]);
+    assert.equal(row.uid,asUid({...stated.task,arm:"posterior",first:k}));
+    assert.equal(row.profile,stated.profile);
+    assert.equal(row.choice,r.choices[k]);
+    assert.equal(r.q/10,number(row.score[0]));
+  }
+  for (const k of [r.s,...r.keys]) { assert(!used.has(k)); used.add(k); }
+}
+assert.equal(used.size,4104);
+const checked=new Set();
+for (const r of mainTable("sort_switches")) {
+  const s=orderSummary(posteriorPairs,r.profile,r.project);
+  checked.add(r.project+"/"+r.profile);
+  for (const [k,risk] of Object.entries(s.risk)) {
+    const policy=k==="balanced"?"posterior":k;
+    near(risk,catalog.get([r.project,r.profile,policy].join("/")));
+  }
+  for (const k of ["pairs","first","second","changed","masked"]) assert.equal(s[k],Number(r[k]));
+  assert.equal(s.maskedCalls,Number(r.masked_calls));
+  assert.equal(s.examples.length,Number(r.switched));
+  assert.equal(s.ties,Number(r.tie_first)+Number(r.tie_second));
+  for (let i=0;i<=100;i++) {
+    const m=orderMixture(s,i);
+    near(m.loss,(i*s.risk.high+(100-i)*s.risk.low)/100);
+    near(m.gain,s.risk.stated-m.loss);
+    assert.equal(m.higher+m.lower+m.tied,s.projects);
+  }
+}
+assert.equal(checked.size,124);
+assert.equal(orderMixture(summary,19).higher,1);
+assert.equal(orderMixture(summary,20).higher,0);
+assert.equal(orderMixture(summary,0).higher,6);
+assert.equal(orderMixture(summary,100).higher,0);
+assert.equal(orderMixture(summary,50).lower,27);
+assert.deepEqual([summary.first,summary.second,summary.ties],[187,60,24]);
+const idna=orderSummary(posteriorPairs,"panel","P09").risk;
+assert.deepEqual([idna.stated,idna.balanced,idna.letterB,idna.letterA],[5/16,7/24,31/96,25/96]);
+assert.throws(()=>orderSummary(posteriorPairs.slice(1)),/Order block/);
+assert.throws(()=>orderSummary(posteriorPairs.filter(r=>r.pid!=="P01")),/Order block/);
+assert.throws(()=>orderSummary(posteriorPairs.filter(r=>r.profile!=="rnj")),/Order block/);
+assert.throws(()=>orderSummary([posteriorPairs[1],...posteriorPairs.slice(1)]),/Duplicate order/);
+const reassigned={...posteriorPairs[0],profile:posteriorPairs[0].profile==="rnj"?"olmo":"rnj"};
+assert.throws(()=>orderSummary([reassigned,...posteriorPairs.slice(1)]),/Order block/);
+assert.throws(()=>orderPairs({...db,projects:{...db.projects,P31:{}}},idx),/Order panel coverage/);
+assert.throws(()=>orderPairs({...db,lanes:{main:{...db.lanes.main,think:{}}}},idx),/Order panel coverage/);
+assert.throws(()=>orderSummary(posteriorPairs,"invalid"),/No matching/);
+assert.throws(()=>orderSummary(posteriorPairs,"panel","P99"),/No matching/);
+for (const p of [-1,20.5,101,NaN]) assert.throws(()=>orderMixture(summary,p),/Ordering probability/);
+for (const [change,expected] of [
+  [r=>r.prompt+=" ",/Unexpected probability rows/],
+  [r=>r.replay=null,/Inconsistent order outcome/],
+  [r=>r.score=["1/2","0"],/Inconsistent order outcome/],
+  [r=>r.reply={reply:'"C"'},/Inconsistent order outcome/],
+  [r=>r.choice=1-r.choice,/Inconsistent order outcome/]]) {
+  const bad={...idx,resolve(k){
+    const row=idx.resolve(k);
+    if (row.key===posteriorPairs[0].keys[0]) change(row);
+    return row;
+  }};
+  assert.throws(()=>orderPairs(db,bad),expected);
+}
+console.log("Verified 1368 posterior pairs, 4104 source links, 124 profiles/project selections and 12524 ordering mixtures.");
+
+
 // Exercise the page's event handlers on the actual markup IDs. These small
 // stand-ins for controls check wiring and text, not browser rendering.
 function checkProjectControls() {
@@ -273,6 +360,51 @@ function checkProjectControls() {
   choose("project","P01");
   assert.equal(get("why-actual").textContent,"+7.50 pp");
   assert.equal(get("roster").children.length,30);
+  get("ord-p").value="50";
+  get("ordering").open=true;
+  get("ordering").ontoggle();
+  assert.equal(get("ord-profile").options.length,4);
+  assert.equal(get("ord-project").options.length,31);
+  assert.equal(get("ord-example").options.length,271);
+  assert.equal(get("ord-gain").textContent,"+4.02 pp");
+  assert.equal(get("ord-rows").children.length,6);
+  assert.match(get("ord-count").textContent,/977 changed outcomes/);
+  get("ord-p").value="0";
+  get("ord-p").oninput();
+  assert.equal(get("ord-gain").textContent,"+1.43 pp");
+  assert.match(get("ord-direction").textContent,/rose in 6/);
+  get("ord-p").value="100";
+  get("ord-p").oninput();
+  assert.equal(get("ord-gain").textContent,"+6.62 pp");
+  function trace(r) {
+    get("ord-example").value=r.s;
+    get("ord-example").onchange();
+    for (const [button,key] of [["ord-s",r.s],["ord-a",r.keys[Number(r.q<5)]],["ord-b",r.keys[Number(r.q>=5)]]]) {
+      get(button).onclick();
+      assert.equal(location.hash,key);
+    }
+  }
+  for (const r of summary.examples) trace(r);
+  get("ord-case").onclick();
+  assert.equal(get("ord-p").value,"50");
+  assert.equal(get("ord-project").value,"P09");
+  assert.equal(get("ord-example").options.length,10);
+  assert.equal(get("ord-gain").textContent,"+2.08 pp");
+  const setOrder=(id,value)=>{const x=get("ord-"+id);x.value=value;x.onchange();};
+  setOrder("project","P05");
+  setOrder("profile","gemma");
+  assert.equal(get("ord-trace").hidden,true);
+  assert.equal(get("ord-p").disabled,true);
+  assert.equal(get("ord-s").onclick,null);
+  assert.equal(get("ord-example").options.length,0);
+  setOrder("profile","rnj");
+  assert.equal(get("ord-example").options.length,2);
+  assert.equal(get("ord-trace").hidden,false);
+  assert.equal(get("ord-gain").textContent,"0.00 pp");
+  get("ord-reset").onclick();
+  assert.equal(get("ord-p").disabled,false);
+  assert.equal(get("ord-project").value,"all");
+  assert.equal(get("ord-example").options.length,271);
 }
 checkProjectControls();
 

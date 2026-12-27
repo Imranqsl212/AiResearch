@@ -29,7 +29,9 @@ Policy sources were checked on 26 December 2026. Check the current journal instr
 
 Read [the switch decomposition](H1_MECHANISM_ANALYSIS.md), [presentation analysis](PRESENTATION.md) and [maintenance evidence](MAINTENANCE_CASES.md) before endorsing the abstract. Confirm that all explanatory comparisons remain exploratory. In particular, a switch counts as adverse in expectation under the simulated law. It need not be an error for a specific caller. Check whether the rule needs information a real maintainer could supply.
 
-## Two decisions worth tracing
+## Decisions worth tracing
+
+Check [the P09 display counterexample](CONVENTIONS.md) with the two fixed label orders and with an independent half mix. Use [the offline reader instructions](REPRODUCE.md) to follow a switch back to its pair of prompts. Can the layout rule alone change the comparison with the rate baseline while keeping the marginal frequency fixed? Account for the common menu, the order of collection and the use of the same archived decisions across analyses. Do not interpret a reweighting as a new measurement.
 
 For the same P10 menu, compare OLMo 1559 and 1571 in the [pair ledger](results/assertion_links.csv). Both conditional losses are 5/16. Identify the three pairs of source expectations in [the expanded join](results/cap_links.csv). The same nine file switches are applied three times. This exercise concerns agreement with typed expectations. No upstream test suite ran in that comparison.
 

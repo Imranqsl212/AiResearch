@@ -74,6 +74,40 @@ nav button[aria-pressed=true],nav button:hover { color:white; background:#305069
   #why td,#why th { padding:7px 3px; }
   #why-shift { flex-basis:100%; }
 }
+#ordering p { max-width:95ch; }
+#ordering .pick { margin:12px 0; align-items:flex-end; }
+#ordering button { color:var(--blue); }
+.ord-grid { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1.1fr); gap:40px; margin:22px 0 12px; }
+.ord-scale { padding:20px; background:var(--pale); }
+#ord-pct,#ord-gain { display:block; font-size:clamp(22px,2.3vw,29px); font-weight:600; }
+#ord-pct { color:var(--blue); }
+#ord-p { width:100%; margin:0; padding:0; display:block; cursor:pointer; accent-color:var(--blue); }
+#ord-p:disabled { cursor:default; }
+#ord-table { width:100%; border-collapse:collapse; text-align:right; }
+#ord-table caption { text-align:left; font-weight:600; margin-bottom:4px; }
+#ord-table th,#ord-table td { padding:6px 0; border-bottom:1px solid var(--line); }
+#ord-table th { text-align:left; font-size:15px; font-weight:500; width:40%; }
+#ord-table th:nth-child(2) { color:var(--muted); font-size:14px; }
+#ord-table th:last-child { text-align:right; width:20%; }
+#ord-table svg { display:block; width:100%; }
+#ord-table td:last-child { font-weight:600; }
+#ord-table .selected { color:var(--blue); background:var(--wash); }
+#ord-table .selected th { font-weight:650; }
+#ord-count { border-top:1px solid var(--line); padding-top:16px; }
+#ord-trace { border-left:3px solid var(--blue); padding-left:16px; }
+#ord-trace select { max-width:100%; width:max-content; }
+#ord-shift { overflow-wrap:anywhere; }
+@media(max-width:860px) {
+  .ord-grid { grid-template-columns:minmax(0,1fr); gap:18px; }
+}
+@media(max-width:565px) {
+  #ordering .pick>* { flex:1 1 100%; }
+  #ord-table th { font-size:14px; }
+  #ord-table th:nth-child(2) { width:30%; }
+  #ord-table th:last-child { width:25%; }
+  #ord-trace select { width:100%; }
+  .ord-scale { padding:14px; }
+}
 #mix-title { font-size:clamp(31px,3.7vw,51px); }
 #mix .intro { max-width:81ch; font-size:clamp(16px,1.5vw,19px); }
 .mix-panels { display:grid; grid-template-columns:minmax(245px,1fr) minmax(0,2fr); border-top:1px solid var(--line); gap:36px; margin:28px 0; padding-top:24px; }
@@ -115,6 +149,14 @@ h2 { font-size:clamp(21px,2.2vw,27px); margin:0 0 14px; line-height:1.17; letter
 .bar h2 { margin:0 0 6px; }
 label { display:flex; flex-direction:column; min-width:0; gap:6px; color:var(--muted); font-size:14px; font-weight:560; }
 label input,label select { font-size:16px; max-width:100%; width:100%; font-weight:450; padding:8px; }
+/* Safari can shrink native pop-up buttons below the minimum tap height. */
+label select {
+  -webkit-appearance:none; appearance:none; line-height:1.35; min-height:46px; padding-right:32px;
+  background-image:linear-gradient(45deg,transparent 50%,currentColor 50%),
+                   linear-gradient(135deg,currentColor 50%,transparent 50%);
+  background-position:calc(100% - 17px) 50%,calc(100% - 12px) 50%; background-size:5px 5px; background-repeat:no-repeat;
+}
+@media(forced-colors:active) { label select { appearance:auto; background-image:none; padding-right:8px; } }
 input { cursor:text; }
 .guide,.fine,#panel-note,.crumb,.steps,footer { color:var(--muted); font-size:15px; }
 .guide { gap:10px 20px; }

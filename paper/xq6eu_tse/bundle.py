@@ -38,6 +38,7 @@ XQ6EU • Local package for scientific review • No submission or authorship ap
 * [Read the article](paper/xq6eu_tse/output/pdf/manuscript.pdf) and [technical appendix](paper/xq6eu_tse/output/pdf/appendix.pdf).
 * [Read Transparent Changes](paper/xq6eu_tse/TRANSPARENT_CHANGES.md) and [check the author review scope](paper/xq6eu_tse/AUTHOR_REVIEW.md).
 * [Inspect the 14,534 recorded answers](paper/xq6eu_tse/output/review/Decisions.html) offline. The paper example links OLMo decisions 1686 and 1689.
+* In **Projects**, open **What if the larger probability appears first?** and choose **Check P09 · idna**. With the slider at 50%, compare **Selected mix** and **Setting B first** against **Rate only**. Follow any switch to its two replies and the baseline. This post hoc view reweights the archived decisions.
 * In **Projects**, open the breakdown of the negative contrast. Read [the exploratory arithmetic](paper/xq6eu_tse/H1_MECHANISM_ANALYSIS.md), [false-pass transitions](paper/xq6eu_tse/PRESENTATION.md) and [maintenance cases](paper/xq6eu_tse/MAINTENANCE_CASES.md).
 * For a main inference choice open **Execution records**, then **Direct replay of the selected file**. See [the post-study execution check](paper/xq6eu_tse/DISPATCH.md) for the data and limits.
 * Select **Readbacks** to trace a coordinate through both encoders and decoders. See [three downstream comparisons](paper/xq6eu_tse/CONSUMERS.md) and [call frequency bounds](paper/xq6eu_tse/INPUT_MIX.md).

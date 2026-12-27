@@ -81,6 +81,52 @@
           shared-observation combination have double weight and contribute zero because the requests are equally likely.</p>
       </details>
     </details>
+    <details id="ordering">
+      <summary>What if the larger probability appears first? · Post hoc</summary>
+      <p>Hold the file menu and evidence fixed. Compare archived replies to both probability orders.
+        The model can choose either file. The registered hidden versus stated comparison stays unchanged.</p>
+      <div class="pick">
+        <label>Profile<select id="ord-profile"></select></label>
+        <label>Project<select id="ord-project"></select></label>
+        <button type="button" id="ord-case">Check P09 · idna</button>
+        <button type="button" id="ord-reset">Reset panel</button>
+      </div>
+      <div class="ord-grid">
+        <div class="ord-scale">
+          <label for="ord-p">Chance of showing the larger probability first</label>
+          <output id="ord-pct" for="ord-p"></output>
+          <input type="range" min="0" max="100" value="50" step="1" id="ord-p" aria-describedby="ord-help">
+          <div class="mix-scale fine"><span>Smaller first</span><span>Always larger first</span></div>
+          <p class="fine" id="ord-help">Apply the same probability within each layout. Average both replies on ties.
+            Weight projects and selected profiles equally.</p>
+          <div role="status" id="ord-result" aria-atomic="true">
+            <strong id="ord-gain"></strong>
+            <div id="ord-direction"></div>
+          </div>
+        </div>
+        <div>
+          <table id="ord-table">
+            <caption>Expected mismatch on withheld calls</caption>
+            <thead><tr><th scope="col">Display</th><th scope="col">0 to 100%</th><th scope="col">Risk</th></tr></thead>
+            <tbody id="ord-rows"></tbody>
+          </table>
+          <p class="fine" id="ord-balance"></p>
+        </div>
+      </div>
+      <p id="ord-count"></p>
+      <div id="ord-trace">
+        <label>Inspect a switch<select id="ord-example"></select></label>
+        <p id="ord-shift" role="status"></p>
+        <div class="pick">
+          <button type="button" id="ord-s">Open rate only</button>
+          <button type="button" id="ord-a">Open first ordering</button>
+          <button type="button" id="ord-b">Open reverse ordering</button>
+        </div>
+      </div>
+      <p class="fine">The paired calls reuse inputs. Prompt position in the run also varies.
+        This comparison cannot predict a new run or identify model reasoning.
+        Rnj used a loader override and missed one copying threshold.</p>
+    </details>
     <div class="bar">
       <h2>Project contrasts</h2>
       <div class="pick">

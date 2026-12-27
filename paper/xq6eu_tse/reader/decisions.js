@@ -273,6 +273,120 @@ function explainEffect(db,index,scope="panel",project="all") {
           bayes:bayes/divisor,available:(hidden-bayes)/divisor,realized:(hidden-stated)/divisor};
 }
 
+// The comparison uses two archived posterior messages for each stated one.
+// Keep a compact index of pairs rather than copying prompt or reply bodies.
+function orderPairs(db,index) {
+  const result=[];
+  const projects=Object.keys(db.projects), lanes=Object.keys(db.lanes.main);
+  if (projects.length!==30 || lanes.length!==3 ||
+      !["olmo","rnj","gemma"].every(k=>lanes.includes(k)) ||
+      !Array.from({length:30},(_,i)=>"P"+String(i+1).padStart(2,"0")).every(k=>projects.includes(k)))
+    throw Error("Order panel coverage");
+  const seen=new Set();
+  for (const pid of projects) {
+    const project=db.projects[pid], arms=index.indices.main.choices.get(pid);
+    const shared=project.calls[0].same, distance=project.calls.slice(2).filter(c=>!c.same).length;
+    const positions=arms.get("stated");
+    if (positions.length!==(shared?8:16) || arms.get("posterior").length!==2*positions.length)
+      throw Error("Incomplete order block");
+    for (const profile of lanes) for (const n of positions) {
+      const s=index.resolve(index.key("main",profile,n)), t=s.task;
+      if ((t.obs===2)!==shared || ![1,9].includes(t.rate)) throw Error("Order condition");
+      const q=shared?5:t.obs===0?t.rate:10-t.rate;
+      const ordered=bits.map(first=>{
+        const uid=asUid({...t,arm:"posterior",first});
+        const d=index.resolve(index.key("main",profile,index.indices.main.uid.get(uid)));
+        if (!d || d.uid!==uid || seen.has(d.key)) throw Error("Missing or repeated posterior");
+        seen.add(d.key);
+        return d;
+      });
+      const lines=s.prompt.split("\n");
+      const block="Given the recorded result and r, the probabilities of the request are:";
+      const probabilities=project.options.map((v,i)=>project.setting+"="+v+": "+(i?10-q:q)+"/10");
+      for (const [first,d] of ordered.entries()) {
+        const expected=[...lines.slice(0,-5),block,probabilities[first],probabilities[1-first],...lines.slice(-5)];
+        if (d.prompt!==expected.join("\n")) throw Error("Unexpected probability rows");
+      }
+      const loss=d=>{
+        const letter=JSON.parse(d.reply.reply);
+        const risk=(d.choice===0?10-q:q)*distance;
+        if (typeof letter!=="string" || !["A","B"].includes(letter.trim()) ||
+            !bits.includes(d.choice) || ("AB".indexOf(letter.trim())^t.flip)!==d.choice ||
+            !d.replay || !d.score || number(d.score[0])!==q/10 || number(d.score[1])!==risk/80)
+          throw Error("Inconsistent order outcome");
+        return risk;
+      };
+      const cost=ordered.map(loss), baseline=loss(s), maxFirst=Number(q<5);
+      const outcome=(d,j)=>JSON.stringify(d.replay.record.report.observed[d.replay.ids[j]]);
+      const [a,b]=ordered;
+      const switched=a.choice!==b.choice;
+      const differs=a.replay.ids.map((_,j)=>outcome(a,j)!==outcome(b,j));
+      if (differs.some((flag,j)=>flag!==(switched&&!project.calls[j+1].same))) throw Error("Order replay mismatch");
+      result.push({pid,profile,n,s:s.key,keys:[a.key,b.key],choices:[a.choice,b.choice],q,rate:t.rate,
+                   switched,changed:differs.slice(1).filter(Boolean).length,masked:switched&&!differs[0],
+                   first:a.choice===0,weight:shared?2:1,
+                   // Store doubled integer costs in units of 1/160. On ties
+                   // each numeric sort averages both observed orders.
+                   stated:2*baseline,balanced:cost[0]+cost[1],
+                   high:shared?cost[0]+cost[1]:2*cost[maxFirst],
+                   low:shared?cost[0]+cost[1]:2*cost[1-maxFirst],
+                   letterA:2*cost[t.flip],letterB:2*cost[1-t.flip]});
+    }
+  }
+  return result;
+}
+
+const orderColumns=["stated","balanced","high","low","letterA","letterB"];
+function orderSummary(records,scope="panel",project="all") {
+  const cases=records.filter(r=>(project==="all"||r.pid===project)&&(scope==="panel"||scope===r.profile));
+  if (!cases.length) throw Error("No matching order records");
+  const projects=new Map(), profiles=new Set(cases.map(r=>r.profile));
+  const visited=new Set(), weights=new Map();
+  const examples=[];
+  let ties=0, informative=0, first=0, second=0, changed=0, masked=0, maskedCalls=0;
+  for (const r of cases) {
+    if (visited.has(r.s)) throw Error("Duplicate order pair");
+    visited.add(r.s);
+    const stratum=r.pid+"/"+r.profile;
+    weights.set(stratum,(weights.get(stratum)||0)+r.weight);
+    if (!projects.has(r.pid)) projects.set(r.pid,Object.fromEntries([...orderColumns,"weight"].map(k=>[k,0])));
+    const block=projects.get(r.pid);
+    block.weight+=r.weight;
+    for (const k of orderColumns) block[k]+=r[k]*r.weight;
+    if (r.q!==5) informative++;
+    if (!r.switched) continue;
+    examples.push(r);
+    if (r.q===5) ties++;
+    else if (r.first) first++;
+    else second++;
+    changed+=r.changed;
+    if (r.masked) { masked++; maskedCalls+=r.changed; }
+  }
+  const cells=[...projects.values()];
+  if (cells.length!==(project==="all"?30:1) || profiles.size!==(scope==="panel"?3:1) ||
+      weights.size!==cells.length*profiles.size || [...weights.values()].some(w=>w!==16) ||
+      cells.some(r=>r.weight!==16*profiles.size || r.low+r.high!==2*r.balanced ||
+                   r.letterA+r.letterB!==2*r.balanced)) throw Error("Order block or midpoint");
+  const denominator=160*16*profiles.size*cells.length;
+  const risk=Object.fromEntries(orderColumns.map(k=>[k,cells.reduce((s,c)=>s+c[k],0)/denominator]));
+  return {pairs:cases.length,informative,ties,first,second,changed,masked,maskedCalls,
+          projects:cells.length,profiles:profiles.size,examples,risk,cells,denominator};
+}
+
+function orderMixture(summary,p) {
+  if (!Number.isInteger(p)||p<0||p>100) throw Error("Ordering probability");
+  let total=0, lower=0, higher=0;
+  for (const cell of summary.cells) {
+    const expected=p*cell.high+(100-p)*cell.low;
+    total+=expected;
+    if (expected<100*cell.stated) lower++;
+    if (expected>100*cell.stated) higher++;
+  }
+  const loss=total/(100*summary.denominator);
+  return {loss,lower,higher,tied:summary.projects-lower-higher,gain:summary.risk.stated-loss};
+}
+
+
 function mount(db,{document,window,location}=globalThis) {
   const index = indexEvidence(db), $ = id=>document.getElementById(id);
   const el = (name,value,cls)=>{
@@ -351,6 +465,86 @@ function mount(db,{document,window,location}=globalThis) {
     }
     $("why-example").onchange=trace;
     trace();
+  }
+  // Keep the cumulative model record closed until the reader requests this view.
+  let pairedOrder, selection;
+  function drawMixture() {
+    const p=Number($("ord-p").value), scenario=orderMixture(selection,p), base=selection.risk;
+    const active=selection.informative>0;
+    $("ord-p").disabled=!active;
+    set("ord-pct",active?p+"%":"Equal probabilities");
+    set("ord-gain",change(scenario.gain)+" pp");
+    set("ord-direction","Reduction from rate alone. Across projects, risk fell in "+scenario.lower+
+      ", rose in "+scenario.higher+" and tied in "+scenario.tied+".");
+    replace("ord-rows");
+    for (const [label,v,live] of [["Rate only",base.stated],["Larger first",base.high],
+          ["Smaller first",base.low],["Selected mix",scenario.loss,true],["Setting A first",base.letterA],
+          ["Setting B first",base.letterB]]) {
+      const row=el("tr",null,live?"selected":""), name=el("th",label), meter=el("td");
+      name.scope="row";
+      const bar=svg("svg",{"aria-hidden":"true",height:12,width:"100%"});
+      const color=live?"#00637d":"#496474";
+      bar.append(svg("rect",{x:0,y:2,height:8,width:"100%",fill:"#dae3ea"}),
+        svg("rect",{x:0,y:2,height:8,width:(v*100)+"%",fill:color}),
+        svg("line",{x1:(base.stated*100)+"%",x2:(base.stated*100)+"%",y1:0,y2:12,stroke:"#142c40","stroke-width":1.5}));
+      meter.append(bar);
+      row.append(name,meter,el("td",percent(v)));
+      $("ord-rows").append(row);
+    }
+    set("ord-balance",active
+      ?"The tick marks risk with the rate alone. A 50% mix averages both orders within each layout ("+
+       percent(base.balanced)+"). Sorting by A or B also puts the larger number first half the time on unequal pairs. "+
+       "In that case, the menu labels decide which probability comes first."
+      :"All posterior probabilities tie. Reversing the rows may still change the selected file and its outputs.");
+  }
+  function drawOrder() {
+    if (!pairedOrder) pairedOrder=orderPairs(db,index);
+    const z=selection=orderSummary(pairedOrder,$("ord-profile").value,$("ord-project").value);
+    drawMixture();
+    const count=n=>n.toLocaleString("en-US");
+    set("ord-count",count(z.examples.length)+" file switches in "+count(z.pairs)+" pairs changed "+
+      count(z.changed)+" of "+count(z.pairs*8)+" withheld outcomes. The separate check passed both files in "+
+      count(z.masked)+" switches covering "+count(z.maskedCalls)+" changed outcomes. Of the switches, "+
+      count(z.first)+" followed the first probability row and "+count(z.second)+" the second when probabilities differed. "+
+      count(z.ties)+" occurred on ties.");
+    const currentKey=$("ord-example").value;
+    const options=z.examples.map(r=>[r.s,r.pid+" · "+names[r.profile]+" · #"+r.n+" · "+
+      (r.q===5?"Tie":r.first?"First row":"Second row")]);
+    fill("ord-example",options,options.some(([k])=>k===currentKey)?currentKey:(options[0]?.[0]||""));
+    $("ord-trace").hidden=!options.length;
+    if (!options.length) {
+      set("ord-shift","");
+      $("ord-example").onchange=$("ord-s").onclick=$("ord-a").onclick=$("ord-b").onclick=null;
+      return;
+    }
+    function showSwitch() {
+      const r=z.examples[$("ord-example").selectedIndex];
+      const project=db.projects[r.pid], order=r.q<5?[1,0]:[0,1];
+      const setting=k=>project.setting+"="+project.options[k];
+      const label=k=>r.q===5?"File "+k+" first":(k===order[0]?"Larger first":"Smaller first");
+      function picked(k) {
+        const d=index.resolve(r.keys[k]);
+        return setting(k)+" listed first → "+fileName(d.choice)+" ("+project.options[d.choice]+", "+percent(d.score[1])+" risk).";
+      }
+      set("ord-shift",project.name+" at r = "+r.rate+"/10. "+picked(order[0])+" "+picked(order[1])+
+        " Outcomes differ on "+r.changed+" of 8 calls. "+
+        (r.masked?"Both files pass the check.":"The check distinguishes the files."));
+      set("ord-s","Rate only · #"+r.n);
+      $("ord-s").onclick=()=>go(r.s,true);
+      for (const [id,k] of [["ord-a",order[0]],["ord-b",order[1]]]) {
+        set(id,label(k)+" · #"+r.keys[k].split("/")[2]);
+        $(id).onclick=()=>go(r.keys[k],true);
+      }
+    }
+    $("ord-example").onchange=showSwitch;
+    showSwitch();
+  }
+  function resetOrder(project) {
+    $("ord-profile").value="panel";
+    $("ord-project").value=project;
+    $("ord-p").value="50";
+    $("ord-example").value="";
+    drawOrder();
   }
   function drawProjects() {
     const scope = $("scope").value, sort = $("sort").value;
@@ -754,6 +948,13 @@ function mount(db,{document,window,location}=globalThis) {
   fill("why-profile",[["panel","Three profiles combined"],...Object.keys(db.lanes.main).map(id=>[id,names[id]])],"panel");
   fill("why-project",[["all","All projects"],...Object.entries(db.projects).map(([id,p])=>[id,id+" · "+p.name])],"all");
   $("why-project").onchange=$("why-profile").onchange=drawWhy;
+  fill("ord-profile",[["panel","Three profiles combined"],...Object.keys(db.lanes.main).map(id=>[id,names[id]])],"panel");
+  fill("ord-project",[["all","All projects"],...Object.entries(db.projects).map(([id,p])=>[id,id+" · "+p.name])],"all");
+  $("ord-project").onchange=$("ord-profile").onchange=drawOrder;
+  $("ord-p").oninput=drawMixture;
+  $("ord-reset").onclick=()=>resetOrder("all");
+  $("ord-case").onclick=()=>resetOrder("P09");
+  $("ordering").ontoggle=()=>{ if ($("ordering").open && !selection) drawOrder(); };
   drawWhy();
   set("effect",change(s.exact_delta)+" pp");
   $("effect").className=s.delta_pp>0?"positive":"negative";
@@ -763,5 +964,6 @@ function mount(db,{document,window,location}=globalThis) {
 }
 
 if (typeof module!=="undefined" && module.exports)
-  module.exports={indexEvidence,explainCall,explainEffect,fields,asUid,number,change,percent,orderedOptions,readCase,mixSeries,mixRoute,article,mount};
+  module.exports={indexEvidence,explainCall,explainEffect,fields,asUid,number,change,percent,orderedOptions,
+                  readCase,mixSeries,mixRoute,article,mount,orderPairs,orderSummary,orderMixture};
 if (typeof document!=="undefined") mount(JSON.parse(document.getElementById("evidence").textContent));
