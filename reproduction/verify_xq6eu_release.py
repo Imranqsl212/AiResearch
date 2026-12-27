@@ -3,8 +3,10 @@
 This optional author check uses the local Git object database. It never pushes,
 downloads or records responses. Only the committed checksum list and the files
 named there enter the temporary tree. The build and replay cannot read the
-checkout, use the network or write to any project directory. No administrator
-rights are needed. Run the portable commands in REPRODUCE.md on other systems.
+checkout, use the network or write to any project directory. The unpacked
+packet is the sole study copy in the temporary folder at replay time.
+No administrator rights are needed. Run the portable commands in
+REPRODUCE.md on other systems.
 """
 from __future__ import annotations
 import argparse
@@ -46,8 +48,27 @@ def digest(file):
         return hashlib.file_digest(f,"sha256").hexdigest()
 
 
+def write_blob(source, oid, dest, expected):
+    """Copy one cat-file response with a bounded buffer, verifying its framing."""
+    header = re.fullmatch(re.escape(oid.encode("ascii")) + rb" blob ([0-9]{1,20})\n",
+                          source.readline(128))
+    require(header is not None, "missing or unexpected object: " + dest.name)
+    remaining = int(header[1])
+    state = hashlib.sha256()
+    dest.parent.mkdir(parents=True, exist_ok=True)
+    with dest.open("xb") as out:
+        while remaining:
+            block = source.read(min(remaining, 256 * 1024))
+            require(block, "truncated Git blob: " + dest.name)
+            out.write(block)
+            state.update(block)
+            remaining -= len(block)
+    require(source.read(1) == b"\n", "missing Git separator")
+    require(state.hexdigest() == expected, "digest " + dest.name)
+
+
 def export(root, revision):
-    """Export ordinary blobs only. No symlinks, working-copy filters or submodules."""
+    """Stream committed blobs only. No working-copy filters, links or submodules."""
     source=git("cat-file","blob",revision+":"+SUMS)
     entries={}
     for row in source.decode("ascii").splitlines():
@@ -58,23 +79,38 @@ def export(root, revision):
                 and name!=SUMS and name not in entries,"unexpected manifest entry")
         entries[name]=h
     require(sorted(entries)==list(entries) and DIR+"/bundle.py" in entries
-            and len({x.casefold() for x in entries})==len(entries),"manifest inventory")
+            and len({x.casefold() for x in entries} | {SUMS.casefold()})==len(entries)+1,
+            "manifest inventory")
     entries[SUMS]=hashlib.sha256(source).hexdigest()
     listing=git("ls-tree","-r","-z",revision,"--",*sorted(entries))
     items=listing.rstrip(b"\0").split(b"\0")
     require(len(items)==len(entries),"missing Git object")
+    pending = set(entries)
+    # A file holds only the small OID request list. Responses are
+    # streamed to disk. A read or digest failure terminates the batch.
+    jobs = []
     for item in items:
         attr, name=item.decode("ascii").split("\t",1)
         mode,kind,oid=attr.split()
-        require(mode=="100644" and kind=="blob" and name in entries,"non-file "+name)
-        raw=git("cat-file","blob",oid)
-        require(hashlib.sha256(raw).hexdigest()==entries.pop(name),"digest "+name)
-        dest=root/name
-        dest.parent.mkdir(parents=True,exist_ok=True)
-        with dest.open("xb") as out:
-            out.write(raw)
-    require(not entries,"incomplete export")
+        require(mode=="100644" and kind=="blob" and name in pending
+                and re.fullmatch(r"[0-9a-f]{40}(?:[0-9a-f]{24})?",oid),"non-file "+name)
+        pending.remove(name)
+        jobs.append((oid, name))
+    require(not pending,"incomplete export")
+    with tempfile.TemporaryFile(dir=root) as names:
+        names.writelines((oid+"\n").encode("ascii") for oid, _ in jobs)
+        names.seek(0)
+        with subprocess.Popen(["git","cat-file","--batch"], cwd=ROOT, stdin=names,
+                              stdout=subprocess.PIPE) as proc:
+            try:
+                for oid,name in jobs:
+                    write_blob(proc.stdout,oid,root/name,entries[name])
+                require(proc.stdout.read(1)==b"" and proc.wait(timeout=30)==0, "extra Git output or error")
+            finally:
+                if proc.poll() is None:
+                    proc.kill()
     print("Exported",len(items),"committed files including the checkout checksum list.",flush=True)
+    return entries
 
 
 def macos(work, folder, cmd, *, quiet=False):
@@ -87,53 +123,87 @@ def macos(work, folder, cmd, *, quiet=False):
     return output.stdout
 
 
-def check(work, revision, expected, viewer):
-    tree=work/"Проверка статьи"
-    destination=work/"Пакет рецензента"
-    for d in (tree,work/"home",work/"temporary",destination):
+def sums(work, cwd, name, count):
+    result=macos(work,cwd,["/usr/bin/shasum","-a","256","-c",name],quiet=True)
+    lines=result.splitlines()
+    require(len(lines)==count and all(x.endswith(b": OK") for x in lines),"shasum results")
+    print("shasum",name,len(lines),"verified.",flush=True)
+
+
+def prepare(build, revision, expected, transfer):
+    """Finish the first sandbox before the second one can open the archive."""
+    tree=build/"Проверка статьи"
+    for d in (tree,build/"home",build/"temporary"):
         d.mkdir()
-    export(tree,revision)
+    committed=export(tree,revision)
     python=[sys.executable,"-ISB"]
-    # Confirm that an existing, public file in the original checkout is
-    # inaccessible from the test process. The parent only reads Git blobs.
     probe=("import os,sys\ntry: os.stat(sys.argv[1])\n"
            "except PermissionError: pass\nelse: raise RuntimeError('checkout visible')\n")
     require((ROOT/SUMS).is_file(),"original file missing")
-    macos(work,tree,[*python,"-c",probe,str(ROOT/SUMS)])
+    macos(build,tree,[*python,"-c",probe,str(ROOT/SUMS)])
     print("Network denied. Original checkout inaccessible. Clean HOME and temporary path.",flush=True)
-    macos(work,tree,[*python,DIR+"/bundle.py","--pack"])
+    macos(build,tree,[*python,DIR+"/bundle.py","--pack"])
     folder=tree/DIR/"output/review"
     current=digest(folder/ARCHIVE)
     require(current==expected,"ZIP bytes differ from supplied SHA-256")
-    def sums(cwd, name, count):
-        result=macos(work,cwd,["/usr/bin/shasum","-a","256","-c",name],quiet=True)
-        lines=result.splitlines()
-        require(len(lines)==count and all(x.endswith(b": OK") for x in lines),"shasum results")
-        print("shasum",name,len(lines),"verified.",flush=True)
     receipt=folder/(ARCHIVE+".sha256")
     require(receipt.read_text(encoding="ascii")==current+"  "+ARCHIVE+"\n","ZIP receipt")
-    sums(folder,receipt.name,1)
-    macos(work,destination,["/usr/bin/unzip","-q",str(folder/ARCHIVE)])
+    sums(build,folder,receipt.name,1)
+    reader=DIR+"/output/review/Decisions.html"
+    files=set(committed) | {reader}
+    paths = list(tree.rglob("*"))
+    require(not any(p.is_symlink() for p in paths), "linked build output")
+    require({f.relative_to(tree).as_posix() for f in paths if f.is_file()
+             and f not in (folder/ARCHIVE,receipt)} == files, "unexpected build output")
+    require(not transfer.exists() and not transfer.is_symlink(), "nonempty transfer")
+    source_bytes = sum((tree/name).stat().st_size for name in files)
+    print("Releasing", source_bytes, "bytes of study files before extraction.", flush=True)
+    (folder/ARCHIVE).rename(transfer)
+    return {**committed, reader:digest(tree/reader)}
+
+
+def extracted_inventory(extracted, expected):
+    """Compare the unpacked bytes to original Git blobs and the generated viewer."""
+    require(extracted.is_dir() and not extracted.is_symlink(), "missing extraction directory")
+    paths=list(extracted.rglob("*"))
+    require(not any(p.is_symlink() for p in paths), "linked item")
+    files={p.relative_to(extracted).as_posix() for p in paths if p.is_file()}
+    require(files==set(expected) | {"START_HERE.md","SHA256SUMS"},
+            "unexpected or missing file in extraction")
+    for name,h in expected.items():
+        require(digest(extracted/name)==h, "extracted content differs: "+name)
+    return files
+
+
+def check(work, revision, expected, viewer):
+    destination=work/"Пакет рецензента"
+    for d in (work/"home",work/"temporary",destination):
+        d.mkdir()
+    with tempfile.TemporaryDirectory(dir=work,prefix="transfer-") as path:
+        transport=Path(path)
+        archive=transport/ARCHIVE
+        with tempfile.TemporaryDirectory(dir=work,prefix="build-") as name:
+            build=Path(name)
+            pins=prepare(build,revision,expected,archive)
+        require(not build.exists() and digest(archive)==expected, "build isolation or ZIP digest")
+        print("Build copy removed before extraction.",flush=True)
+        macos(work,destination,["/usr/bin/unzip","-q",str(archive)])
+    require(not transport.exists(), "temporary archive retained")
     extracted=destination/Path(ARCHIVE).stem
     require(list(destination.iterdir())==[extracted],"unexpected extraction root")
+    files=extracted_inventory(extracted,pins)
     before=digest(extracted/"SHA256SUMS")
-    paths=list(extracted.rglob("*"))
-    require(not any(p.is_symlink() for p in paths),"linked item")
-    files={p.relative_to(extracted).as_posix() for p in paths if p.is_file()}
-    require(files=={f.relative_to(tree).as_posix() for f in tree.rglob("*") if f.is_file()
-                    and f not in (folder/ARCHIVE,receipt)} | {"START_HERE.md","SHA256SUMS"},
-            "unexpected or missing file in extraction")
-    sums(extracted,"SHA256SUMS",len(files)-1)
+    sums(work,extracted,"SHA256SUMS",len(files)-1)
+    print("Only the extracted packet remains for replay.",
+          sum((extracted/name).stat().st_size for name in files), "logical bytes.", flush=True)
     flags=["--portable","--rebuild","--original","--ledger"]
     if viewer:
         flags.append("--viewer")
-    macos(work,extracted,[*python,DIR+"/verify.py",*flags])
+    macos(work,extracted,[sys.executable,"-ISB",DIR+"/verify.py",*flags])
     require(digest(extracted/"SHA256SUMS")==before,"extracted checksum list changed")
-    sums(extracted,"SHA256SUMS",len(files)-1)
-    require(not any(p.is_symlink() for p in extracted.rglob("*")) and
-            {p.relative_to(extracted).as_posix() for p in extracted.rglob("*") if p.is_file()}==files,
-            "extraction changed")
-    print("Verified",len(files),"files in the extracted packet. SHA-256",current,flush=True)
+    sums(work,extracted,"SHA256SUMS",len(files)-1)
+    require(extracted_inventory(extracted,pins)==files, "extraction changed")
+    print("Verified",len(files),"files in the extracted packet. SHA-256",expected,flush=True)
 
 
 if __name__=="__main__":

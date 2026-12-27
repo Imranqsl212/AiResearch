@@ -77,9 +77,10 @@ python3.11 -ISB paper/xq6eu_tse/reviewer.py --write
 
 The last command builds `paper/xq6eu_tse/output/review/Decisions.html` for offline inspection. In **Projects**, open **What if the larger probability appears first?** and select **Check P09 · idna** to see the contrast above and follow a switch to all three original responses. The [guide](paper/xq6eu_tse/REPRODUCE.md) separates archive verification, optional client re-execution and packaging. The original samples below retain their own measurements. None of them enters H1.
 
-On macOS the optional [clean Git check](reproduction/verify_xq6eu_release.py) builds the reviewer ZIP from the files committed at `HEAD`. It checks the digest, extracts the ZIP and runs both analyses and the original archive checks. The build and tests run without network or read access to this checkout. Allow 2 GiB of temporary space outside the project. This check uses `sandbox-exec` and the optional `--viewer` flag needs Node.js.
+On macOS the optional [clean Git check](reproduction/verify_xq6eu_release.py) builds the reviewer ZIP from the files committed at `HEAD`. It checks the digest and discards the build directory before extraction. The replay runs after the temporary ZIP is gone. It verifies the extracted files against Git and the packet's own checksums before and after analysis. The sandbox denies network and read access to this checkout. The free-space check reserves a margin by requiring 2 GiB available outside the project. The check uses `sandbox-exec` and the optional `--viewer` flag needs Node.js.
 
 ```sh
+python3.11 -ISB reproduction/test_xq6eu_release.py -q
 python3.11 -ISB reproduction/verify_xq6eu_release.py --expected 76741a33d997e518513e8c6459e29f6c09d8689584f29cb10d2288246b4e5782 --viewer
 ```
 
