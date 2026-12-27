@@ -14,13 +14,35 @@ class TraceValue(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
         cls.data = t.ledger()
+        cls.previous = [r for r in cls.data if r["claim"] != "operation_stress"]
 
     def test_announced_coverage(self):
-        self.assertEqual(len(self.data), 2121)
-        self.assertEqual(len(t.select(self.data, pdf="manuscript")), 364)
-        self.assertEqual(len(t.select(self.data, pdf="appendix")), 1757)
-        self.assertEqual(len({r["file"] for r in self.data}), 90)
-        self.assertEqual(len({r["key"] for r in self.data}), 1891)
+        self.assertEqual(len(self.data), 2129)
+        self.assertEqual(len(t.select(self.data, pdf="manuscript")), 367)
+        self.assertEqual(len(t.select(self.data, pdf="appendix")), 1762)
+        self.assertEqual(len({r["file"] for r in self.data}), 91)
+        self.assertEqual(len({r["key"] for r in self.data}), 1898)
+
+    def test_operation_resampling_and_2db4a0e7_anchors(self):
+        added=t.select(self.data,claim="operation_stress")
+        self.assertEqual(len(added),8)
+        self.assertEqual(len({r["key"] for r in added}),7)
+        self.assertEqual({r["file"] for r in added},
+                         {"results/operation_stress.csv","results/sensitivity_results.csv"})
+        self.assertEqual([r["printed"] for r in t.select(added,pdf="manuscript",page=11)],
+                         ["5","-1.71","0.21"])
+        self.assertEqual([r["printed"] for r in t.select(added,pdf="appendix",page=15)],
+                         ["-0.435","5","3,125","483","1"])
+        self.assertEqual(len(self.previous), 2121)
+        self.assertEqual(len(t.select(self.previous, pdf="manuscript")), 364)
+        self.assertEqual(len(t.select(self.previous, pdf="appendix")), 1757)
+        self.assertEqual(len({r["file"] for r in self.previous}), 90)
+        self.assertEqual(len({r["key"] for r in self.previous}), 1891)
+        fields=("source","line","key","file","location","value","sha256")
+        encoded=json.dumps([[r[k] for k in fields] for r in self.previous],
+                           separators=(",",":"),ensure_ascii=False).encode()
+        self.assertEqual(sha256(encoded).hexdigest(),
+                         "464f6140989adea747c5c84879af0f5547654a6de58ac3a696e3622cfe009eb0")
 
     def test_release_targets_and_all_cf5d49f8_values(self):
         added=t.select(self.data,claim="caller_target")
@@ -31,7 +53,7 @@ class TraceValue(unittest.TestCase):
                          {("manuscript.pdf","9"),("appendix.pdf","9")})
         self.assertEqual([r["printed"] for r in added],
                          ["7.50","12","-1.91","28","96","11","4","12","11","48","20","8","13","15"])
-        old=[r for r in self.data if r["claim"]!="caller_target"]
+        old=[r for r in self.previous if r["claim"]!="caller_target"]
         self.assertEqual(len(old),2107)
         self.assertEqual(len(t.select(old,pdf="manuscript")),357)
         self.assertEqual(len(t.select(old,pdf="appendix")),1750)
@@ -51,7 +73,7 @@ class TraceValue(unittest.TestCase):
         self.assertEqual({r["printed"] for r in added if r["key"]==
                           "response_maps/main/panel/stated/four_correct/contribution_pp:2"},{"-0.66"})
         self.assertEqual(t.select(added,value="−0.66"),t.select(added,value="-0.66"))
-        old=[r for r in self.data if r["claim"] not in ("response","caller_target")]
+        old=[r for r in self.previous if r["claim"] not in ("response","caller_target")]
         self.assertEqual(len(old),2094)
         self.assertEqual(len(t.select(old,pdf="manuscript")),353)
         self.assertEqual(len(t.select(old,pdf="appendix")),1741)
@@ -70,7 +92,7 @@ class TraceValue(unittest.TestCase):
         self.assertEqual({r["file"] for r in new},{"results/review_budget.csv"})
         self.assertEqual({r["printed"] for r in new if r["key"]==
                           "review_budget/panel/matched/probability/mismatch_given_accept_pct:2"},{"17.96"})
-        old = [r for r in self.data if r["claim"] not in ("referral","response","caller_target")]
+        old = [r for r in self.previous if r["claim"] not in ("referral","response","caller_target")]
         self.assertEqual(len(old),2048)
         self.assertEqual(len(t.select(old,pdf="appendix")),1695)
         self.assertEqual(len({r["file"] for r in old}),87)
@@ -84,7 +106,7 @@ class TraceValue(unittest.TestCase):
     def test_preceding_edition_sources_are_preserved(self):
         # The 6ca4c697 selector list, ordered by source rather than shipping
         # page. Page positions and line columns can change with new prose.
-        old = [r for r in self.data if r["claim"] not in ("sorting","reader_bound","historical_link","referral","response","caller_target")]
+        old = [r for r in self.previous if r["claim"] not in ("sorting","reader_bound","historical_link","referral","response","caller_target")]
         self.assertEqual(len(old), 1970)
         self.assertEqual(len(t.select(old, pdf="manuscript")), 345)
         self.assertEqual(len(t.select(old, pdf="appendix")), 1625)
@@ -108,10 +130,12 @@ class TraceValue(unittest.TestCase):
 
     def test_duplicate_display_uses_context(self):
         matches = t.select(self.data,value="−0.75")
-        self.assertEqual([r["occurrence"] for r in matches],["5","79","605","767","1372"])
+        self.assertEqual([r["occurrence"] for r in matches],["5","79","608","770","1375"])
         # Recover the earlier occurrence numbers by removing only the new slots.
-        new=[int(r["occurrence"]) for r in t.select(self.data,claim="caller_target")]
+        stress=[int(r["occurrence"]) for r in t.select(self.data,claim="operation_stress")]
         indexes=[int(r["occurrence"]) for r in matches]
+        self.assertEqual([x-sum(y<x for y in stress) for x in indexes],[5,79,605,767,1372])
+        new=stress+[int(r["occurrence"]) for r in t.select(self.data,claim="caller_target")]
         self.assertEqual([x-sum(y<x for y in new) for x in indexes],[5,79,598,760,1358])
         a, = t.select(matches,pdf="manuscript",page=1)
         b, = t.select(matches,pdf="appendix",page=10)
@@ -170,6 +194,7 @@ class TraceValue(unittest.TestCase):
         run("claims.csv",b"row 2 / risk_pct",b"row 3 / risk_pct","occurrence 3")
         run("summary.json",b"{", b"{ ","source digest")
         run("response_maps.csv",b"-95/144", b"-94/144","source digest")
+        run("operation_stress.csv",b"3125,483", b"3125,482","source digest")
         run("printed.csv",b"manuscript.tex,10,87",b"manuscript.tex,10,88","index mismatch")
 
 

@@ -134,6 +134,14 @@ python3.11 -ISB paper/xq6eu_tse/dispatch.py --trace olmo 1355
 python3.11 -ISB paper/xq6eu_tse/trace_value.py --claim caller_target
 ~~~
 
+To compare operation families and individual projects, run the three commands below. The [post hoc calculation](H1_MECHANISM_ANALYSIS.md) enumerates 3,125 ordered draws. The second program reconstructs the distribution from 126 unordered patterns. The lookup identifies where these numbers enter the PDFs.
+
+~~~sh
+python3.11 -ISB paper/xq6eu_tse/mechanism.py
+python3.11 -ISB paper/xq6eu_tse/check_mechanism.py
+python3.11 -ISB paper/xq6eu_tse/trace_value.py --claim operation_stress
+~~~
+
 ## Which source supports a claim?
 
 | Question | Inputs | Verification path and result |

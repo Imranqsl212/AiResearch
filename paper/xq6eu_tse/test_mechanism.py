@@ -165,9 +165,36 @@ class MechanismTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             m.switch_terms(a, dict(pairs=0, changed_calls=0), F(1))
 
+    def test_whole_family_denominators_and_ties(self):
+        same = {p:F(1,10) for p in m.PIDS}
+        r = m.operation_stress(same)
+        self.assertEqual((r["draws"], r["nonnegative"], r["tied"]), (3125,3125,0))
+        self.assertEqual((r["low_exact"], r["high_exact"]), ("1/10","1/10"))
+        self.assertEqual(r["nonnegative_with_encode"], 3125-4**5)
+        zeros = m.operation_stress(dict.fromkeys(same,F(0)))
+        self.assertEqual(zeros["tied"], 3125)
+        with self.assertRaisesRegex(ValueError, "all projects"):
+            m.operation_stress({"P01": F(0)})
+
+    def test_operation_summary_from_reported_family_sums(self):
+        # A draw containing encode cannot reach zero. Without encode or
+        # display all draws do. One display needs at least three positives.
+        values = (-106,-14,0,6,6)
+        effects = {f"P{i:02}": F(value,480*len(group))
+                   for group,value in zip(m.FAMILIES.values(), values, strict=True) for i in group}
+        r = m.operation_stress(effects)
+        self.assertEqual(r["nonnegative"], 3**5+5*(4*2**3+2**4))
+        self.assertEqual((r["nonnegative_with_encode"],r["tied"]), (0,1))
+        self.assertEqual((r["low_exact"],r["high_exact"]), ("-13/760","1/480"))
+
     def test_release_partitions_and_headroom(self):
         tables, summary = m.analysis()
         m.reconcile(tables)
+        stress, = tables["operation_stress"]
+        self.assertEqual([480*F(stress[k+"_sum_exact"]) for k in m.FAMILIES],
+                         [-106,-14,0,6,6])
+        self.assertEqual((stress["nonnegative"], stress["tied"],
+                          stress["nonnegative_with_encode"]), (483,1,0))
         with m.Source() as src:
             counts = ledger_counts(src)
         self.assertEqual(set(counts), {"switches", "tied_calls", "improved_calls", "worse_calls"})

@@ -850,6 +850,25 @@ def release_targets():
          F(sql["request_delta"])==F(3,40) and F(sql["site_delta"])==F(-11,576))])
 
 
+def family_resampling():
+    row, = table("results/operation_stress")
+    labels = ("encode","display","normalize","interpret","compute")
+    totals = [F(row[k+"_sum_exact"]) for k in labels]
+    sizes = [int(row[k+"_projects"]) for k in labels]
+    sensitivity = {r["scope"]:r for r in table("results/sensitivity_results")}
+    yield from parts("post hoc operation resampling",[
+        ("Family sums preserve H1 and distinguish equal weighting from removal",
+         sizes==[10,6,4,6,4] and [480*x for x in totals]==[-106,-14,0,6,6]
+         and sum(totals)/sum(sizes)==F(-3,400)
+         and sum(x/n for x,n in zip(totals,sizes))/5==F(sensitivity["equal_operation"]["exact"])
+         and sum(totals[1:])/sum(sizes[1:])==F(sensitivity["omit_operation_encode"]["exact"])),
+        ("Every nonnegative draw omits encoding and at most one display can occur",
+         totals[0]+4*max(totals)<0 and 2*totals[1]+3*max(totals)<0
+         and [int(row[k]) for k in ("families","draws","nonnegative","tied","nonnegative_with_encode")]
+         ==[5,5**5,3**5+5*(4*2**3+2**4),1,0]
+         and F(row["low_exact"])==F(-13,760) and F(row["high_exact"])==F(1,480))])
+
+
 def main():
     p=argparse.ArgumentParser(description=__doc__)
     p.add_argument("--write",action="store_true")
@@ -857,7 +876,7 @@ def main():
     with Source() as data:
         claims,literals=inspect_text(data)
         checked=[*design_checks(data),*calculations(),*secondary(data),*additional(),*extended(),
-                 *caller_checks(),*referrals(),*response_rules(),*release_targets()]
+                 *caller_checks(),*referrals(),*response_rules(),*release_targets(),*family_resampling()]
     for label,rows in [("statements",claims),("literal_numbers",literals),("statement_checks",checked)]:
         render(HERE/"results"/(label+".csv"),tabulate(rows),a.write)
     print(len(claims),"claim groups,",len(literals),"literal tokens,",len(checked),"evidence checks")

@@ -22,7 +22,7 @@ from records import HERE, PIDS, decode, file_hash, render, require, tabulate
 
 KEYS = dict(
     h1_decomposition="axis level", theoretical_headroom="project profile",
-    counterfactual_results="policy", sensitivity_results="scope",
+    counterfactual_results="policy", sensitivity_results="scope", operation_stress="scope",
     presentation_transitions="profile project arm axis", layout_consistency="profile project arm axis",
     check_visibility="profile project arm axis", false_pass_flows="profile arm axis",
     sequence_summary="series profile early",sequence_boundaries="series profile project",
@@ -84,7 +84,8 @@ def derivation(key):
     if key in {"body_funnel","body_totals"}:
         return "body_contracts", ("BODY_PLAN.md + S8/Statistics/PublicBodies/* + "
                                   "S9/inputs/{roster.csv,facts/*.json.gz} + S9/results/* (historical)")
-    if key in {"mechanism","h1_decomposition","theoretical_headroom","counterfactual_results","sensitivity_results"}:
+    if key in {"mechanism","h1_decomposition","theoretical_headroom","counterfactual_results",
+               "sensitivity_results","operation_stress"}:
         return "mechanism", MAIN[1] + " + projects.csv, sensitivity.csv, bounds.csv and leave_one_out.csv (exploratory)"
     if key in {"presentation_transitions","layout_consistency","check_visibility","false_pass_flows"}:
         return "transitions", MAIN[1] + " (exploratory)"

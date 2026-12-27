@@ -436,6 +436,30 @@ def sensitivity(data, panel, groups, pairs, bank):
     yield row("relative_product_2", limits=product_extremes(grid_effects, 2, 2))
 
 
+def operation_stress(effects):
+    """Post hoc only. Sample whole operation families, average project occurrences."""
+    require(set(effects) == set(OP) == set(PIDS), "operation stress needs all projects")
+    totals = {key: sum((effects[p] for p in PIDS if OP[p] == key), F(0))
+              for key in FAMILIES}
+    m = len(totals)
+    results = []
+    encoding = 0
+    for draw in product(totals, repeat=m):
+        value = sum(totals[k] for k in draw) / sum(len(FAMILIES[k]) for k in draw)
+        results.append(value)
+        encoding += value >= 0 and "encode" in draw
+    results.sort()
+    n = len(results)
+    low, high = results[(n-1)//40], results[(39*n-1)//40]
+    row = dict(scope="panel", families=m, draws=n, nonnegative=sum(x>=0 for x in results),
+               tied=results.count(0), nonnegative_with_encode=encoding,
+               low_exact=str(low), high_exact=str(high), low_pp=pp(low), high_pp=pp(high))
+    for key, total in totals.items():
+        row[key+"_projects"] = len(FAMILIES[key])
+        row[key+"_sum_exact"] = str(total)
+    return row
+
+
 def reconcile(tables):
     """Check independent S8 construction against the existing primary analysis."""
     def table(name):
@@ -478,6 +502,7 @@ def analysis():
                   sensitivity_results=list(sensitivity(heads, panel, groups, pairs, bank)))
     effects = [F(x["realized_exact"]) for x in heads if x["project"] != "all"
                and x["profile"] == "panel"]
+    tables["operation_stress"] = [operation_stress(dict(zip(PIDS, effects, strict=True)))]
     sections = {(r["axis"], r["level"]): r for r in parts}
     benefit, harm, ties = [sections["direction", k] for k in ("improved", "worse", "equal")]
     # One informative change in a single withheld outcome changes risk by 8/10.
@@ -503,7 +528,7 @@ def analysis():
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--write", action="store_true", help="regenerate the five exploratory files")
+    parser.add_argument("--write", action="store_true", help="regenerate the exploratory files")
     args = parser.parse_args()
     tables, summary = analysis()
     reconcile(tables)

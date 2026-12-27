@@ -13,7 +13,7 @@ import math
 import random
 from collections import Counter, defaultdict
 from fractions import Fraction as F
-from itertools import combinations, product
+from itertools import combinations, combinations_with_replacement, product
 from pathlib import Path
 from zipfile import ZipFile
 
@@ -229,6 +229,41 @@ def sensitivity(units, operations, sizes):
     print(f"Checked {count} sensitivity rows.")
 
 
+def check_operation_stress(units, operations):
+    """Derive the law from unordered occupancy patterns and profile-level risks."""
+    rows = table("operation_stress", "scope")
+    check(set(rows) == {("panel",)}, "one post hoc operation summary")
+    row = rows["panel",]
+    labels = sorted(set(operations.values()))
+    n = len(labels)
+    counts = Counter(operations.values())
+    sums = Counter()
+    for (profile, pid), (h,s,*_) in units.items():
+        sums[operations[pid]] += (h-s)/len(PROFILES)
+    for name in labels:
+        check(int(row[name+"_projects"]) == counts[name]
+              and F(row[name+"_sum_exact"]) == sums[name], ("operation total", name))
+    dist, encoded = Counter(), 0
+    for pattern in combinations_with_replacement(labels, n):
+        freq = Counter(pattern)
+        mult = math.factorial(n) // math.prod(math.factorial(v) for v in freq.values())
+        x = sum(v*sums[k] for k,v in freq.items()) / sum(v*counts[k] for k,v in freq.items())
+        dist[x] += mult
+        if x >= 0 and freq["encode"]:
+            encoded += mult
+    check(sum(dist.values()) == n**n, "multinomial resample mass")
+    for field, value in dict(families=n, draws=n**n, tied=dist[0],
+                             nonnegative=sum(c for x,c in dist.items() if x>=0),
+                             nonnegative_with_encode=encoded).items():
+        check(int(row[field]) == value, ("operation stress", field))
+    for side, q in (("low",1), ("high",39)):
+        x = F(row[side+"_exact"])
+        below = sum(count for y,count in dist.items() if y < x)
+        check(40*below < q*n**n <= 40*(below+dist[x]), ("operation quantile", side))
+        check_pct(row, side+"_pp", x)
+    print(f"Checked {n**n} whole-family draws via multinomial counts.")
+
+
 def mechanism(replies, calls, states):
     parts, units = defaultdict(Counter), {}
     policies = defaultdict(Counter)
@@ -337,6 +372,7 @@ def mechanism(replies, calls, states):
         check_pct(row, "oracle_pct", 0)
     check(not rows, "extra headroom rows")
     sensitivity(units, operations, sizes)
+    check_operation_stress(units, operations)
     print(f"Checked {len(parts)} strata including 6 profile × rate cells, 16 policies and 124 headroom rows.")
     h, s, p, best = (sum(col)/len(units) for col in zip(*units.values()))
     print(f"Panel H={h}, S={s}, P={p}, optimum={best}, H−S={h-s}")
