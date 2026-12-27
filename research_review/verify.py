@@ -193,6 +193,7 @@ def main():
     run(HERE/"test_stopping_width.py","-q")
     run(HERE/"test_inventory_lab.py","-q")
     run(HERE/"test_census_risk.py","-q")
+    run(HERE/"test_response_lab.py","-q")
     print("PASS offline verification. UNFILED. Technical checks do not attest author approval.")
 
 

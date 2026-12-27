@@ -95,3 +95,44 @@ The [tests](test_inventory_lab.py) cover all 4,096 pairings of page divisions fo
 python3.11 -ISB research_review/inventory_lab.py
 python3.11 -ISB research_review/test_inventory_lab.py -q
 ~~~
+
+## Which response can be scored?
+
+**SYNTHETIC DATA, outside the unfiled A-KG attachments.** The [response rehearsal](response_lab.py) uses two cases from the [draft exercise](v2/synthetic.py). It reconstructs the exact planned request bytes from fictional functions and verifies the hash at every scheduled position. It then fabricates a journal of intents, sends and terminal envelopes or explicit stops. No client, tokenization, lookup, inference or execution is involved. Simulated token counts and clocks are deliberately invented. The score uses the original synthetic test projections, including after the simulated response stops. This assumes permission and evidence for those verdicts. If an actual incident blocks the test stage, keep affected verdicts unknown.
+
+The [chat interface](https://docs.ollama.com/api/chat) distinguishes the assistant message from completion and token counters. The [error documentation](https://docs.ollama.com/api/errors) describes failure envelopes and incomplete streams. Here the toy representation is narrower than the server interface. The output-limit tag, allowed fields, invented counters and timestamps are fixture conventions. Use the [draft terminal rule](v2/LOCKS.md) to separate damage to the outer record from invalid text inside a verified terminal. Before B an authorized operator still needs the actual schema and version, independent framing check, durable receipt store and trusted runtime observations.
+
+In the two-repository fixture the assistant always selects A. The last of 16 messages is shown at layout 10. A denotes the merged file, which passes the invented primary check. Its contribution has weight 1/8 in the gain. Change only that final receipt.
+
+| Last receipt | Final state | Possible gain, pp |
+|---|---|---|
+| Complete, content is the JSON string `"A"` | Selected merged | 0 |
+| Same content at the 24-token output cap | Selected merged | 0 |
+| Complete at the cap, content is the bare letter `A` | Invalid, unit loss | −12.5 |
+| Envelope itself lacks its closing byte | Unknown | −12.5 to 0 |
+| Prompt count differs by one | Unknown | −12.5 to 0 |
+| Intent without a known send, with a recorded ambiguity | Unknown, no retry | −12.5 to 0 |
+| Recorded interruption after send | Interrupted | −12.5 to 0 |
+| Explicit stop before intent | Unsent | −12.5 to 0 |
+
+Moving the single bare-letter error from the last to the first slot gives **+12.5 pp**. That slot is withheld. Counting malformed answers alone misses the direction. The bounds above give endpoints. In this example the one unknown has only two possible scored losses. A ledger with a missing receipt, broken binding or inconsistent clock cannot be scored by labeling it incomplete.
+
+### Checking the join before the average
+
+The full-size mixed fixture alternates the better arm by insertion order in the selection map. Reconstruct that order from the fictional rank inputs before regenerating labels. During development both roster order and first appearance in the dispatch sequence produced a zero average but disagreed with the draft. The [comparison](response_lab.py) now retains those mistakes as negative controls, together with a canonical JSON reordering. They are counterexamples to a verification shortcut. They do not imply a defect in the draft scorer or a mismatch in observed XQ6EU replies.
+
+| Order for alternating the invented preference | Repositories differing out of 30 | Responses differing out of 240 | Gain, pp |
+|---|---:|---:|---:|
+| Selection rank | 0 | 0 | 0 |
+| Roster | 12 | 96 | 0 |
+| First message per task | 16 | 128 | 0 |
+| Sorted JSON keys | 16 | 128 | 0 |
+
+Each permutation still assigns 15 repositories to each direction. All four normalized digests differ. Conversely, a changed output-limit marker can change the raw digest without changing any decoded decision. Check the separate raw receipt, UID-to-body relation, terminal cause and projection before accepting agreement. The fabricated hashes identify bytes under a stipulated root. They cannot prove receipt custody, server provenance, absence of reuse or access authorization.
+
+[Tests](test_response_lab.py) exercise five stop types at every slot, verify the unsent suffix and reject later activity. Deletion, duplication, adjacent transposition, clock reversal, request substitution and content damage have separate controls. There is no file input for real observations.
+
+~~~sh
+python3.11 -ISB research_review/response_lab.py
+python3.11 -ISB research_review/test_response_lab.py -q
+~~~
