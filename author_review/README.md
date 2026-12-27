@@ -27,6 +27,10 @@ The [Center for Open Science guidance](https://www.cos.io/initiatives/prereg) de
 2. **Rnj as a distinct study.** Review the [registration text](rnj/REGISTRATION.txt), [form values](rnj/osf_answers.json), [manifest](rnj/manifest.json) and [filing prerequisites](rnj/README.md). The original loader failed before the first study prompt. A future startup failure would end the proposed study at feasibility. Even complete future runs could not reconstruct the original counterfactual. No probes or jobs have been scheduled.
 3. **Stay separate.** Preserve XQ6EU, its retrospective checks, earlier samples, proposed GitHub work and the possible Rnj experiment as distinct sources. A signing author must decide which claims and supporting evidence are appropriate. The internal review is AI-generated.
 
+### Alternative A without expert ratings
+
+Use [the Russian checklist](github/no_experts/README.md) and [the study definition](github/no_experts/STUDY.md) for a separate proposed comparison of issue visibility on project tests. The unchanged test, where present, helps identify changes that an older passing check misses. This version gives up human judgments about correctness and practical significance. It proposes analysis from 15 March 2027 and permits a zero-yield feasibility report. Choose one protocol before case acquisition. Preserve all other drafts separately. No registration or data collection has been performed under this option.
+
 ### Filing A for the archival proposal
 
 Start with the [author instructions](github/filing_a/README.md), [19 prerequisites](github/filing_a/EVIDENCE_RU.md) and [blank private forms](github/filing_a/PRIVATE_FORMS_RU.md). The earlier accelerated draft is preserved. Its empty attachment slots are superseded for preparation by the generated local transcription and the six files in `output/review/OSF-A/UPLOAD_ONLY`. The outer author archive must stay out of the registration. No application was submitted. An actual host, rights, institutional determinations, contributor approval and independent verification remain external.
@@ -36,6 +40,9 @@ Start with the [author instructions](github/filing_a/README.md), [19 prerequisit
 ```sh
 python3.11 -ISB author_review/github/check_evidence.py
 python3.11 -ISB author_review/github/test_design.py
+python3.11 -ISB author_review/github/no_experts/test_public.py -q
+python3.11 -ISB author_review/github/no_experts/test_packet.py -q
+python3.11 -ISB author_review/github/no_experts/build.py
 python3.11 -ISB author_review/github/filing_a/test_public.py -q
 python3.11 -ISB author_review/github/filing_a/test_packet.py -q
 python3.11 -ISB author_review/github/filing_a/build.py
