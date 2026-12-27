@@ -1,0 +1,180 @@
+"""Offline checks of preserved evidence, design, synthetic analysis and V2 distribution.
+
+No retrieval, target execution, inference, approval, submission or archive updates.
+Run with Python 3.11.18, a local C++17 compiler and SDK.
+"""
+import csv
+from hashlib import file_digest
+from io import BytesIO
+from pathlib import Path
+import re
+import subprocess
+import sys
+from tempfile import TemporaryDirectory
+from zipfile import ZipFile
+
+HERE=Path(__file__).resolve().parent
+ROOT=HERE.parent
+PUBLIC=HERE/"v2"
+OLD=ROOT/"author_review"
+GH=OLD/"github"
+XQ=ROOT/"paper/xq6eu_tse"
+sys.path.insert(0,str(PUBLIC))
+import build
+import approval
+import check_public as c
+
+
+def require(ok,why):
+    if not ok:
+        raise ValueError(why)
+
+
+def digest(path):
+    with path.open("rb") as f:
+        return file_digest(f,"sha256").hexdigest()
+
+
+def rows(path):
+    with path.open(encoding="utf-8",newline="") as f:
+        return list(csv.DictReader(f))
+
+
+def run(path,*args,cwd=ROOT):
+    path=Path(path)
+    print(">",path.relative_to(ROOT) if path.is_relative_to(ROOT) else path.name,*args,
+          flush=True)
+    subprocess.run([sys.executable,"-ISB",str(path),*map(str,args)],cwd=cwd,check=True)
+
+
+def preserved():
+    entries=(OLD/"SHA256SUMS").read_text().splitlines()
+    accounted=set()
+    for row in entries:
+        sha,name=row.split("  ",1)
+        require(name not in accounted and digest(OLD/name)==sha,"historical author file "+name)
+        accounted.add(name)
+    require(len(accounted)==120,"author review inventory")
+    print("PASS 120 earlier author files")
+    legacy={
+        "GitHub-2027-UNFILED":"2c07eb839d9d9c4f74c388c037af0ba5298a0b39d8262fdf530c5175488e2387",
+        "GitHub-OSF-UNFILED":"08ee0a10dcac017b70ac9a08cdeb4bf907959eff0fdc1ab7ddcdacfc9c96f66e",
+        "OSF-A":"071520f8f692b3c9779a40899f1297f5e63b46d54a6a16de672a322cb19cd208",
+        "OSF-A-Executable":"a5555bc77328facf219ffc52dade8cde080b6a4d37840a9ca3593873ff3edd82"}
+    for name,sha in legacy.items():
+        parent=ROOT/"output/review"
+        path=parent/(name+".zip")
+        if not path.exists():
+            print("Optional previous local archive absent",path.name)
+            continue
+        require(digest(path)==sha,"changed earlier archive "+name)
+        with ZipFile(path) as z:
+            require(z.testzip() is None,"broken earlier archive "+name)
+            if name in ("OSF-A","OSF-A-Executable") and (parent/name).is_dir():
+                require(all(p.startswith(name+"/") and (parent/p).read_bytes()==z.read(p)
+                            for p in z.namelist()),"previous extracted file "+name)
+        print("PASS preserved",path.name)
+    run(XQ/"bundle.py")
+    if (XQ/"output/review/XQ6EU-review.zip").exists():
+        run(XQ/"bundle.py","--zip")
+    run(XQ/"recount.py")
+    res=XQ/"results"
+    main=[r for r in rows(res/"coverage.csv") if r["mode"]=="main"]
+    require(len(main)==3 and {r["profile"] for r in main}=={"olmo","rnj","gemma"} and
+            all(r["completed"]==r["valid"]==r["planned"]=="2076" for r in main),"XQ coverage")
+    primary=c.read((res/"summary.json").read_bytes())["primary"]
+    for k,v in dict(n=30,exact_delta="-3/400",exact_low="-21/1600",exact_high="-7/3600",
+                    wins=7,losses=14,ties=9,left="hidden",right="stated").items():
+        require(primary[k]==v,"XQ primary "+k)
+    panel={r["arm"]:float(r["risk_pct"]) for r in rows(res/"risks.csv") if r["profile"]=="panel"}
+    require(abs(panel["hidden"]-205/6)<1e-8 and abs(panel["stated"]-419/12)<1e-8,"XQ risks")
+    controls=[r for r in rows(res/"controls.csv") if (r["profile"],r["arm"],r["margin"],
+              r["target"])==("rnj","copy","letter","B")]
+    require(len(controls)==1 and (controls[0]["correct"],controls[0]["scheduled"],
+            controls[0]["at_threshold"])==("81","120","False"),"Rnj control")
+    print("PASS historical 6228, negative contrast and Rnj failed control")
+
+
+def citations():
+    records=rows(HERE/"RELATED_WORK_MATRIX.csv")
+    contents=(HERE/"verified_references.bib").read_text()
+    blocks=re.findall(r"^@\w+\{([A-Za-z0-9]+),\n(.*?)^\}",contents,re.M|re.S)
+    refs=dict(blocks)
+    require(len(refs)==len(blocks)==len(records)==len({r["key"] for r in records})==25,
+            "citation count or duplicates")
+    require(sum(r["status"]=="Published" for r in records)==22,"version counts")
+    for row in records:
+        ref=refs[row["key"]]
+        values=dict(re.findall(r"^\s*(\w+) = \{(.*)\},?$",ref,re.M))
+        def clean(t):
+            return t.replace("{","").replace("}","").replace("“","``").replace("”","''")
+        require(all(v.strip() for k,v in row.items() if k!="doi"),row["key"]+" incomplete")
+        require(row["primary_url"].startswith("https://") and
+                values["url"] in (row["primary_url"],"https://doi.org/"+row["doi"]) and
+                clean(values["title"])==clean(row["title"]) and
+                clean(values["author"])==row["authors"].replace(" | "," and ") and
+                values["year"]==row["year"] and values.get("doi","")==row["doi"],
+                "citation mismatch "+row["key"])
+    print("PASS 25 matrix and BibTeX identities (offline, no link requests)")
+
+
+def delivery():
+    release=c.read((PUBLIC/"release.json").read_bytes())
+    files=build.packet()
+    require(build.release(files)==release,"release drift")
+    schema=HERE/"osf_schema_v4.json"
+    with TemporaryDirectory(prefix="issue-contrast-verify-") as d:
+        tmp=Path(d)
+        for name in ("first","second"):
+            run(PUBLIC/"build.py","--out",tmp/name)
+            require(digest(tmp/(name+".zip"))==release["author_archive_sha256"],"ZIP drift")
+        doc=tmp/"OSF-A-Executable-v2"
+        with ZipFile(tmp/"first.zip") as z:
+            expected={doc.name+"/"+k:content for k,content in files.items()}
+            require(sorted(z.namelist())==sorted(expected) and
+                    all(z.read(k)==v for k,v in expected.items()),"author ZIP contents")
+            z.extractall(tmp)
+        template,public=approval.audit(doc)
+        run(doc/"approval.py",cwd=doc)
+        run(doc/"check_public.py",doc/"UPLOAD_ONLY",template["index_sha256"],
+            "--schema",schema,cwd=doc)
+        target=tmp/"unpacked"
+        for name in c.SLOTS.values():
+            with ZipFile(doc/"UPLOAD_ONLY"/name) as z:
+                z.extractall(target)
+        require(all((target/k).read_bytes()==v for k,v in public.items()),"extraction")
+        run(target/"research_review/v2/test_public.py","-q",cwd=target)
+        run(target/"research_review/power/test_power.py","-q",cwd=target)
+        run(target/"research_review/power/study.py","--verify","--workers","2",cwd=target)
+        run(target/"research_review/power/enumerate_reference.py",cwd=target)
+        print("PASS two reproducible builds, clean extraction, offline public recalc")
+    if build.DEFAULT.exists():
+        approval.audit(build.DEFAULT)
+        require(all((build.DEFAULT/k).read_bytes()==v for k,v in files.items()),"local delivery")
+    archive=build.DEFAULT.with_suffix(".zip")
+    if archive.exists():
+        require(digest(archive)==release["author_archive_sha256"],"local author ZIP")
+
+
+def main():
+    require(sys.implementation.name=="cpython" and sys.version_info[:3]==(3,11,18),
+            "use the proposed CPython 3.11.18")
+    preserved()
+    citations()
+    for md in HERE.rglob("*.md"):
+        for link in re.findall(r"\]\(([^)]+)\)",md.read_text()):
+            require(link.startswith("https://") or (md.parent/link.split("#")[0]).exists(),
+                    f"unresolved local link {md.name} {link}")
+    print("PASS local research document links")
+    subprocess.run([sys.executable,"-ISB","-m","unittest","discover","-s",
+                    "author_review/github/registration","-p","test_*.py","-q"],cwd=ROOT,check=True)
+    run(GH/"accelerated/test_accelerated.py","-q")
+    for base in (GH/"filing_a",GH/"no_experts",PUBLIC):
+        for name in ("test_public.py","test_packet.py"):
+            run(base/name,"-q")
+    delivery()
+    print("PASS offline verification. UNFILED. All author decisions remain open.")
+
+
+if __name__=="__main__":
+    main()
