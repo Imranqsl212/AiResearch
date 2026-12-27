@@ -43,6 +43,10 @@ python3.11 -ISB author_review/rnj/verify.py --text | cmp - author_review/rnj/REG
 
 The checks read archived inputs and use synthetic test cases. A successful check of either proposal must still report **BLOCKED**. The [scientific reproduction instructions](../paper/xq6eu_tse/REPRODUCE.md) cover the separate article archive. Keep completed private forms, identities, secrets and any future observations outside this directory.
 
+## How to challenge the weighting assumption
+
+[The weight analysis](../paper/xq6eu_tse/H1_MECHANISM_ANALYSIS.md) keeps all 90 project–profile combinations. Up to a twofold ratio between project weights alone or between profile weights alone preserves the negative sign. Allowing both changes together admits an upper endpoint of +0.0288 percentage points. Compare this outcome-selected mixture with the registered estimate. No deployment mixture was measured. Keep the counterexample outside H1.
+
 ## Choosing a venue
 
 **Policy review on 27 December 2026.** The paper is an author-review draft in IEEE Computer Society style. Neither journal has received this version. Choose one route, disclose previous versions and confirm the current instructions for the selected category. A completed preregistered experiment cannot retrospectively become a stage-one Registered Report.

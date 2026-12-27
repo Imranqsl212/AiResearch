@@ -24,6 +24,7 @@ ANSWERS = HERE/"osf_answers.json"
 PINS = [
     "identity.json", "schema.json", "osf_answers.json", "RULES.md", "protocol.py",
     "chronology.py", "revision.py", "ledger.py", "estimands.py", "paired.py", "verdicts.py",
+    "coverage_flow.py", "duplicates.py",
     "../design.py", "../test_design.py", "../../experts/README.md",
     "../../experts/contract.csv", "../../experts/oracle.csv",
     "../../experts/impact.csv", "../../experts/adjudication.csv"
