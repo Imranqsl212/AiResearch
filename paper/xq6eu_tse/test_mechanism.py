@@ -133,6 +133,18 @@ class MechanismTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             m.weight_extremes([0, 1], F(1, 2))
 
+    def test_product_weights_match_every_joint_vertex(self):
+        for grid in ([[2]], [[-1, 1], [1, -1]], [[-5, 6, -7], [1, 2, 8], [-1, 0, -4]]):
+            for a, b in ((1, 1), (2, 1), (1, 2), (2, 2), (F(3, 2), F(5, 3))):
+                scores = [F(sum(row[i]*x*y for x, row in zip(wx, grid)
+                                for i, y in enumerate(wy)), sum(wx)*sum(wy))
+                          for wx in product((1, a), repeat=len(grid))
+                          for wy in product((1, b), repeat=len(grid[0]))]
+                self.assertEqual(m.product_extremes(grid, a, b), (min(scores), max(scores)))
+        for grid in ([], [[]], [[1], [2, 3]]):
+            with self.assertRaises(ValueError):
+                m.product_extremes(grid, 2, 2)
+
     def test_exact_removal_counts(self):
         xs = (F(1, 9), F(-1, 6), F(-1, 6), 0, F(-1, 5), F(1, 18))
         for row in m.removal_distribution(xs):

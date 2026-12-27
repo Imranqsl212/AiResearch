@@ -14,11 +14,11 @@ class TraceValue(unittest.TestCase):
         cls.data = t.ledger()
 
     def test_announced_coverage(self):
-        self.assertEqual(len(self.data), 1966)
+        self.assertEqual(len(self.data), 1970)
         self.assertEqual(len(t.select(self.data, pdf="manuscript")), 345)
-        self.assertEqual(len(t.select(self.data, pdf="appendix")), 1621)
+        self.assertEqual(len(t.select(self.data, pdf="appendix")), 1625)
         self.assertEqual(len({r["file"] for r in self.data}), 77)
-        self.assertEqual(len({r["key"] for r in self.data}), 1746)
+        self.assertEqual(len({r["key"] for r in self.data}), 1750)
 
     def test_duplicate_display_uses_context(self):
         matches = t.select(self.data,value="−0.75")

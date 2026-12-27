@@ -55,6 +55,20 @@ Two additional checks vary project membership or influence while keeping all thr
 1. **Deletion.** The [exact enumeration](results/mechanism.json) accumulates counts of subsets by number deleted and remaining signed total in integer units. Every subset of a given size appears once. At least eight deletions are needed for a nonnegative result. Among 5,852,925 ways to omit eight projects, five yield a positive mean and four yield zero. The three largest negative contributions (P06, P29 and P22) account for 36.99% of the sum of negative project contributions. This denominator excludes gains.
 2. **Positive weights.** If the largest project weight is at most twice the smallest, the sharp possible mean ranges from −1.2195 to −0.3170 pp. By rescaling, all weights lie in $[1,2]$. Holding the other weights fixed makes the weighted mean monotone or constant in each weight, so an extreme occurs at a vertex. At each count of large weights it suffices to give them to the largest or smallest contrasts. More generally, zero first becomes possible at a maximum-to-minimum ratio of $73/19$ by giving the largest weight to every positive contrast and the smallest to every negative one. This is the ratio of the total magnitude of negative contrasts to the sum of positive contrasts.
 
+### Can two small changes jointly reverse the sign?
+
+This additional stress test was chosen after seeing the estimates. It preserves all 90 blocks and the within-block schedule. We use the same twofold constraint as above, first for the three profiles alone, then for both margins. The weight of a block is proportional to $a_j b_m$, with a common project mix across profiles and a common profile mix across projects. Both $a_j$ and $b_m$ lie in $[1,2]$. This allows up to a fourfold ratio between individual blocks. The registered weights stay equal.
+
+| Variable margin | Lowest H minus S (pp) | Highest (pp) |
+|---|---:|---:|
+| Project | −1.2195 | −0.3170 |
+| Profile | −1.2031 | −0.3750 |
+| Product of project and profile | −1.7422 | +0.0288 |
+
+The separate analyses rule out a sign change under their respective constraints. The joint analysis permits a small positive mean. To attain it, double Gemma and double P01, P09, P16, P17, P20, P21, P24 and P30, leaving the other weights at one on each margin. The exact result is $7/24320$ in loss units. For the lower endpoint, double OLMo and P03, P04, P06, P07, P08, P11, P12, P22, P26 and P29. This gives $-223/12800$. These are outcome-selected extremes. They provide no evidence about the prevalence of either mix. Even the most favorable value falls short of the five-point benchmark.
+
+For each fixed profile mix apply the project argument above. With project weights held fixed the same argument applies to the profiles. It therefore suffices to try eight profile vertices and sort projects within each. A separate certificate starts with each reported endpoint $t$. For an upper bound, subtract $t$ from every project–profile contrast, multiply by profile weights and sum within project. For each residual $r_j$, the largest contribution over project weights is $\max(r_j,2r_j)$. The maximum sum over profile vertices is exactly zero. Every denominator is positive, so no larger mean exists and the bound is attained. Reverse signs to check the lower endpoint. [The statement checks](statements.py) also recover both explicit mixtures directly from [the project rows](results/projects.csv).
+
 These are finite sensitivity limits, independent of a sampling model. They do not address selection into the panel, a different candidate set, an unobserved runtime or a deployment population.
 
 ## Reproduction and column meanings

@@ -193,7 +193,7 @@ accounting,exploratory,manuscript.tex,424,673,0.9,results/mechanism.json results
 accounting,exploratory,manuscript.tex,424,677,0.1,results/mechanism.json results/h1_decomposition.csv results/theoretical_headroom.csv results/sensitivity_results.csv results/counterfactual_results.csv results/layout_consistency.csv results/presentation_transitions.csv results/check_visibility.csv results/false_pass_flows.csv results/order.csv H1_MECHANISM_ANALYSIS.md PRESENTATION.md figures/contributions.csv figures/layout.csv figures/policies.csv
 loader,sensitivity,manuscript.tex,432,25,three,results/bounds.csv results/coverage.csv
 conditional_loader,sensitivity,manuscript.tex,435,123,1,LOADER.md results/loader.json results/loader_crossings.csv results/loader_witnesses.csv
-dependence,sensitivity,manuscript.tex,445,43,zero,results/sensitivity.csv results/leave_one_out.csv results/exact_bootstrap.csv results/contrasts.csv results/summary.json
+dependence,sensitivity,manuscript.tex,445,43,zero,results/sensitivity_results.csv results/sensitivity.csv results/leave_one_out.csv results/exact_bootstrap.csv results/contrasts.csv results/summary.json
 mix,retrospective,manuscript.tex,450,36,one,INPUT_MIX.md results/mix_zero.csv results/mix_bounds.csv results/mix_calls.csv results/mix_witnesses.csv results/mix.json
 mix,retrospective,manuscript.tex,450,47,eight,INPUT_MIX.md results/mix_zero.csv results/mix_bounds.csv results/mix_calls.csv results/mix_witnesses.csv results/mix.json
 mix,retrospective,manuscript.tex,451,36,seven,INPUT_MIX.md results/mix_zero.csv results/mix_bounds.csv results/mix_calls.csv results/mix_witnesses.csv results/mix.json
@@ -446,25 +446,25 @@ interval,registered definition,appendix.tex,312,24,five,"S8/osf_answers.json#344
 interval,registered definition,appendix.tex,314,133,zero,"S8/osf_answers.json#344-71,75,77 results/contrasts.csv results/summary.json"
 interval,registered definition,appendix.tex,315,10,one,"S8/osf_answers.json#344-71,75,77 results/contrasts.csv results/summary.json"
 interval,registered definition,appendix.tex,319,94,zero,"S8/osf_answers.json#344-71,75,77 results/contrasts.csv results/summary.json"
-dependence,sensitivity,appendix.tex,341,39,06,results/sensitivity.csv results/leave_one_out.csv results/exact_bootstrap.csv results/contrasts.csv results/summary.json
-dependence,sensitivity,appendix.tex,341,44,07,results/sensitivity.csv results/leave_one_out.csv results/exact_bootstrap.csv results/contrasts.csv results/summary.json
-dependence,sensitivity,appendix.tex,341,49,08,results/sensitivity.csv results/leave_one_out.csv results/exact_bootstrap.csv results/contrasts.csv results/summary.json
-dependence,sensitivity,appendix.tex,341,54,21,results/sensitivity.csv results/leave_one_out.csv results/exact_bootstrap.csv results/contrasts.csv results/summary.json
-dependence,sensitivity,appendix.tex,341,62,24,results/sensitivity.csv results/leave_one_out.csv results/exact_bootstrap.csv results/contrasts.csv results/summary.json
-dependence,sensitivity,appendix.tex,341,103,six,results/sensitivity.csv results/leave_one_out.csv results/exact_bootstrap.csv results/contrasts.csv results/summary.json
-dependence,sensitivity,appendix.tex,341,110,28,results/sensitivity.csv results/leave_one_out.csv results/exact_bootstrap.csv results/contrasts.csv results/summary.json
-dependence,sensitivity,appendix.tex,341,125,09,results/sensitivity.csv results/leave_one_out.csv results/exact_bootstrap.csv results/contrasts.csv results/summary.json
-dependence,sensitivity,appendix.tex,345,23,one,results/sensitivity.csv results/leave_one_out.csv results/exact_bootstrap.csv results/contrasts.csv results/summary.json
-dependence,sensitivity,appendix.tex,346,132,two,results/sensitivity.csv results/leave_one_out.csv results/exact_bootstrap.csv results/contrasts.csv results/summary.json
-dependence,sensitivity,appendix.tex,350,7,344,results/sensitivity.csv results/leave_one_out.csv results/exact_bootstrap.csv results/contrasts.csv results/summary.json
-dependence,sensitivity,appendix.tex,350,11,53,results/sensitivity.csv results/leave_one_out.csv results/exact_bootstrap.csv results/contrasts.csv results/summary.json
-dependence,sensitivity,appendix.tex,350,55,30,results/sensitivity.csv results/leave_one_out.csv results/exact_bootstrap.csv results/contrasts.csv results/summary.json
-dependence,sensitivity,appendix.tex,350,116,0.10,results/sensitivity.csv results/leave_one_out.csv results/exact_bootstrap.csv results/contrasts.csv results/summary.json
-dependence,sensitivity,appendix.tex,350,144,half,results/sensitivity.csv results/leave_one_out.csv results/exact_bootstrap.csv results/contrasts.csv results/summary.json
-dependence,sensitivity,appendix.tex,350,158,3.7,results/sensitivity.csv results/leave_one_out.csv results/exact_bootstrap.csv results/contrasts.csv results/summary.json
-dependence,sensitivity,appendix.tex,350,200,2.045,results/sensitivity.csv results/leave_one_out.csv results/exact_bootstrap.csv results/contrasts.csv results/summary.json
-dependence,sensitivity,appendix.tex,350,231,0.30,results/sensitivity.csv results/leave_one_out.csv results/exact_bootstrap.csv results/contrasts.csv results/summary.json
-dependence,sensitivity,appendix.tex,350,242,11.2,results/sensitivity.csv results/leave_one_out.csv results/exact_bootstrap.csv results/contrasts.csv results/summary.json
+dependence,sensitivity,appendix.tex,341,39,06,results/sensitivity_results.csv results/sensitivity.csv results/leave_one_out.csv results/exact_bootstrap.csv results/contrasts.csv results/summary.json
+dependence,sensitivity,appendix.tex,341,44,07,results/sensitivity_results.csv results/sensitivity.csv results/leave_one_out.csv results/exact_bootstrap.csv results/contrasts.csv results/summary.json
+dependence,sensitivity,appendix.tex,341,49,08,results/sensitivity_results.csv results/sensitivity.csv results/leave_one_out.csv results/exact_bootstrap.csv results/contrasts.csv results/summary.json
+dependence,sensitivity,appendix.tex,341,54,21,results/sensitivity_results.csv results/sensitivity.csv results/leave_one_out.csv results/exact_bootstrap.csv results/contrasts.csv results/summary.json
+dependence,sensitivity,appendix.tex,341,62,24,results/sensitivity_results.csv results/sensitivity.csv results/leave_one_out.csv results/exact_bootstrap.csv results/contrasts.csv results/summary.json
+dependence,sensitivity,appendix.tex,341,103,six,results/sensitivity_results.csv results/sensitivity.csv results/leave_one_out.csv results/exact_bootstrap.csv results/contrasts.csv results/summary.json
+dependence,sensitivity,appendix.tex,341,110,28,results/sensitivity_results.csv results/sensitivity.csv results/leave_one_out.csv results/exact_bootstrap.csv results/contrasts.csv results/summary.json
+dependence,sensitivity,appendix.tex,341,125,09,results/sensitivity_results.csv results/sensitivity.csv results/leave_one_out.csv results/exact_bootstrap.csv results/contrasts.csv results/summary.json
+dependence,sensitivity,appendix.tex,345,23,one,results/sensitivity_results.csv results/sensitivity.csv results/leave_one_out.csv results/exact_bootstrap.csv results/contrasts.csv results/summary.json
+dependence,sensitivity,appendix.tex,346,132,two,results/sensitivity_results.csv results/sensitivity.csv results/leave_one_out.csv results/exact_bootstrap.csv results/contrasts.csv results/summary.json
+dependence,sensitivity,appendix.tex,350,7,344,results/sensitivity_results.csv results/sensitivity.csv results/leave_one_out.csv results/exact_bootstrap.csv results/contrasts.csv results/summary.json
+dependence,sensitivity,appendix.tex,350,11,53,results/sensitivity_results.csv results/sensitivity.csv results/leave_one_out.csv results/exact_bootstrap.csv results/contrasts.csv results/summary.json
+dependence,sensitivity,appendix.tex,350,55,30,results/sensitivity_results.csv results/sensitivity.csv results/leave_one_out.csv results/exact_bootstrap.csv results/contrasts.csv results/summary.json
+dependence,sensitivity,appendix.tex,350,116,0.10,results/sensitivity_results.csv results/sensitivity.csv results/leave_one_out.csv results/exact_bootstrap.csv results/contrasts.csv results/summary.json
+dependence,sensitivity,appendix.tex,350,144,half,results/sensitivity_results.csv results/sensitivity.csv results/leave_one_out.csv results/exact_bootstrap.csv results/contrasts.csv results/summary.json
+dependence,sensitivity,appendix.tex,350,158,3.7,results/sensitivity_results.csv results/sensitivity.csv results/leave_one_out.csv results/exact_bootstrap.csv results/contrasts.csv results/summary.json
+dependence,sensitivity,appendix.tex,350,200,2.045,results/sensitivity_results.csv results/sensitivity.csv results/leave_one_out.csv results/exact_bootstrap.csv results/contrasts.csv results/summary.json
+dependence,sensitivity,appendix.tex,350,231,0.30,results/sensitivity_results.csv results/sensitivity.csv results/leave_one_out.csv results/exact_bootstrap.csv results/contrasts.csv results/summary.json
+dependence,sensitivity,appendix.tex,350,242,11.2,results/sensitivity_results.csv results/sensitivity.csv results/leave_one_out.csv results/exact_bootstrap.csv results/contrasts.csv results/summary.json
 scenarios,design illustration,appendix.tex,352,7,Two,DESIGN_SCENARIOS_PLAN.md results/design_scenarios.csv results/design_thresholds.csv
 scenarios,design illustration,appendix.tex,353,35,30,DESIGN_SCENARIOS_PLAN.md results/design_scenarios.csv results/design_thresholds.csv
 scenarios,design illustration,appendix.tex,353,119,0.05,DESIGN_SCENARIOS_PLAN.md results/design_scenarios.csv results/design_thresholds.csv
@@ -482,18 +482,18 @@ scenarios,design illustration,appendix.tex,357,55,0.05,DESIGN_SCENARIOS_PLAN.md 
 scenarios,design illustration,appendix.tex,360,9,0.10,DESIGN_SCENARIOS_PLAN.md results/design_scenarios.csv results/design_thresholds.csv
 scenarios,design illustration,appendix.tex,360,14,0.20,DESIGN_SCENARIOS_PLAN.md results/design_scenarios.csv results/design_thresholds.csv
 scenarios,design illustration,appendix.tex,360,19,0.30,DESIGN_SCENARIOS_PLAN.md results/design_scenarios.csv results/design_thresholds.csv
-dependence,sensitivity,appendix.tex,375,8,0,results/sensitivity.csv results/leave_one_out.csv results/exact_bootstrap.csv results/contrasts.csv results/summary.json
-dependence,sensitivity,appendix.tex,375,10,0,results/sensitivity.csv results/leave_one_out.csv results/exact_bootstrap.csv results/contrasts.csv results/summary.json
-dependence,sensitivity,appendix.tex,375,13,1,results/sensitivity.csv results/leave_one_out.csv results/exact_bootstrap.csv results/contrasts.csv results/summary.json
-dependence,sensitivity,appendix.tex,375,24,zero,results/sensitivity.csv results/leave_one_out.csv results/exact_bootstrap.csv results/contrasts.csv results/summary.json
-dependence,sensitivity,appendix.tex,378,7,1,results/sensitivity.csv results/leave_one_out.csv results/exact_bootstrap.csv results/contrasts.csv results/summary.json
-dependence,sensitivity,appendix.tex,381,7,30,results/sensitivity.csv results/leave_one_out.csv results/exact_bootstrap.csv results/contrasts.csv results/summary.json
-dependence,sensitivity,appendix.tex,381,35,30,results/sensitivity.csv results/leave_one_out.csv results/exact_bootstrap.csv results/contrasts.csv results/summary.json
-dependence,sensitivity,appendix.tex,381,39,30,results/sensitivity.csv results/leave_one_out.csv results/exact_bootstrap.csv results/contrasts.csv results/summary.json
-dependence,sensitivity,appendix.tex,382,25,30,results/sensitivity.csv results/leave_one_out.csv results/exact_bootstrap.csv results/contrasts.csv results/summary.json
-dependence,sensitivity,appendix.tex,382,44,first,results/sensitivity.csv results/leave_one_out.csv results/exact_bootstrap.csv results/contrasts.csv results/summary.json
-dependence,sensitivity,appendix.tex,382,77,2.5,results/sensitivity.csv results/leave_one_out.csv results/exact_bootstrap.csv results/contrasts.csv results/summary.json
-dependence,sensitivity,appendix.tex,382,87,97.5,results/sensitivity.csv results/leave_one_out.csv results/exact_bootstrap.csv results/contrasts.csv results/summary.json
+dependence,sensitivity,appendix.tex,375,8,0,results/sensitivity_results.csv results/sensitivity.csv results/leave_one_out.csv results/exact_bootstrap.csv results/contrasts.csv results/summary.json
+dependence,sensitivity,appendix.tex,375,10,0,results/sensitivity_results.csv results/sensitivity.csv results/leave_one_out.csv results/exact_bootstrap.csv results/contrasts.csv results/summary.json
+dependence,sensitivity,appendix.tex,375,13,1,results/sensitivity_results.csv results/sensitivity.csv results/leave_one_out.csv results/exact_bootstrap.csv results/contrasts.csv results/summary.json
+dependence,sensitivity,appendix.tex,375,24,zero,results/sensitivity_results.csv results/sensitivity.csv results/leave_one_out.csv results/exact_bootstrap.csv results/contrasts.csv results/summary.json
+dependence,sensitivity,appendix.tex,378,7,1,results/sensitivity_results.csv results/sensitivity.csv results/leave_one_out.csv results/exact_bootstrap.csv results/contrasts.csv results/summary.json
+dependence,sensitivity,appendix.tex,381,7,30,results/sensitivity_results.csv results/sensitivity.csv results/leave_one_out.csv results/exact_bootstrap.csv results/contrasts.csv results/summary.json
+dependence,sensitivity,appendix.tex,381,35,30,results/sensitivity_results.csv results/sensitivity.csv results/leave_one_out.csv results/exact_bootstrap.csv results/contrasts.csv results/summary.json
+dependence,sensitivity,appendix.tex,381,39,30,results/sensitivity_results.csv results/sensitivity.csv results/leave_one_out.csv results/exact_bootstrap.csv results/contrasts.csv results/summary.json
+dependence,sensitivity,appendix.tex,382,25,30,results/sensitivity_results.csv results/sensitivity.csv results/leave_one_out.csv results/exact_bootstrap.csv results/contrasts.csv results/summary.json
+dependence,sensitivity,appendix.tex,382,44,first,results/sensitivity_results.csv results/sensitivity.csv results/leave_one_out.csv results/exact_bootstrap.csv results/contrasts.csv results/summary.json
+dependence,sensitivity,appendix.tex,382,77,2.5,results/sensitivity_results.csv results/sensitivity.csv results/leave_one_out.csv results/exact_bootstrap.csv results/contrasts.csv results/summary.json
+dependence,sensitivity,appendix.tex,382,87,97.5,results/sensitivity_results.csv results/sensitivity.csv results/leave_one_out.csv results/exact_bootstrap.csv results/contrasts.csv results/summary.json
 reproduction,audit,appendix.tex,389,10,One,results/agreement.csv results/denominators.csv forward.py REPRODUCE.md results/pairs.csv results/summary.json TRANSPARENT_CHANGES.md
 reproduction,audit,appendix.tex,389,54,two,results/agreement.csv results/denominators.csv forward.py REPRODUCE.md results/pairs.csv results/summary.json TRANSPARENT_CHANGES.md
 reproduction,audit,appendix.tex,389,220,eight,results/agreement.csv results/denominators.csv forward.py REPRODUCE.md results/pairs.csv results/summary.json TRANSPARENT_CHANGES.md

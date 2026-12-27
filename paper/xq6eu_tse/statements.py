@@ -242,6 +242,16 @@ def calculations():
     axes = {r["axis"] for r in pieces}
     available = sum(F(int(q["changed"]),20) for q in effects if q["shared"]=="0")/30
     differences = [F(x["panel_delta_exact"]) for x in effects]
+    weight_rows = {r["scope"]: r for r in table("results/sensitivity_results")}
+    def witness(profile, projects):
+        # Use saved project contrasts and explicit *positive* product weights.
+        # check_mechanism.py separately proves optimality from raw responses.
+        heavy = set(projects.split())
+        require(heavy <= {r["project"] for r in effects}, "joint-weight witness")
+        total = sum((1 + (r["project"] in heavy)) * (1 + (p == profile)) *
+                    F(r[p+"_delta_exact"]) for r in effects for p in PROFILES)
+        return total / (4*(len(effects)+len(heavy)))
+    joint = weight_rows["relative_product_2"]
     groups = [r for r in table("results/layout_consistency")
               if r["project"]=="all" and r["profile"]=="panel" and r["arm"]=="stated"]
     z=m["concentration"]["first_nonnegative"]
@@ -256,6 +266,10 @@ def calculations():
         ("Optimal gain from distances alone",available==F(149,600) and baseline-available==F(7,75)),
         ("Weight ratio reaching zero",
          sum(v for v in differences if v>0)*F(73,19)+sum(v for v in differences if v<0)==0),
+        ("Separate twofold changes preserve the sign but product weights can reverse it",
+         max(F(weight_rows[k]["high_exact"]) for k in ("relative_weight_2","relative_profile_2")) < 0
+         and F(joint["low_exact"]) == witness("olmo","P03 P04 P06 P07 P08 P11 P12 P22 P26 P29")
+         and F(joint["high_exact"]) == witness("gemma","P01 P09 P16 P17 P20 P21 P24 P30") > 0),
         ("First possible nonnegative subset",
          z["sets"]==comb(30,z["omitted"]) and
          sum(sorted(differences)[z["omitted"]-1:])<0<=sum(sorted(differences)[z["omitted"]:])),

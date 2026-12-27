@@ -208,6 +208,23 @@ def sensitivity(units, operations, sizes):
     xs = sorted(estimate({j}) for j in sites)
     candidates = [average(xs+ys) for k in range(31) for ys in (xs[:k], xs[k:])]
     verify("relative_weight_2", bounds=(min(candidates), max(candidates)))
+    # Verify a global sign certificate at each *claimed* endpoint, without
+    # sorting projects or calculating an optimal weighted average. For each
+    # profile vertex choose the largest allowed multiplier on every favorable
+    # residual and the smallest on every adverse one. A zero maximum proves
+    # both the bound and its attainability, since all denominators are positive.
+    for scope, limit in (("relative_profile_2", 1), ("relative_product_2", 2)):
+        bounds = []
+        for field, sign in (("low_exact", -1), ("high_exact", 1)):
+            bound = F(rows[scope,][field])
+            bounds.append(bound)
+            residuals = []
+            for w in product((1, 2), repeat=len(PROFILES)):
+                terms = [sign*sum(k*(units[p, j][0]-units[p, j][1]-bound)
+                                  for k, p in zip(w, PROFILES)) for j in sites]
+                residuals.append(sum(max(x, limit*x) for x in terms))
+            check(max(residuals) == 0, (scope, field, "unattainable or non-extremal"))
+        verify(scope, bounds=tuple(bounds))
     check(not rows, "extra sensitivity rows")
     print(f"Checked {count} sensitivity rows.")
 

@@ -292,6 +292,22 @@ def weight_extremes(values, factor):
     return -upper([-x for x in xs]), upper(xs[::-1])
 
 
+def product_extremes(matrix, project_factor, profile_factor):
+    """Use one common profile mix across projects and one common project mix.
+
+    With either margin held fixed the other is a weighted mean. There is
+    therefore an extremizing vertex of both boxes. Enumerate the short
+    profile margin, then solve the project margin by sorting.
+    """
+    require(matrix and matrix[0] and all(len(row) == len(matrix[0]) for row in matrix)
+            and project_factor >= 1 and profile_factor >= 1, "complete grid and valid ratios")
+    bounds = []
+    for w in product({1, profile_factor}, repeat=len(matrix[0])):
+        weighted = [F(sum(x*y for x, y in zip(row, w)), sum(w)) for row in matrix]
+        bounds.append(weight_extremes(weighted, project_factor))
+    return min(x for x, _ in bounds), max(y for _, y in bounds)
+
+
 def removal_distribution(values):
     """Counts by subset size and remaining signed total, without sampling."""
     scale = lcm(*(v.denominator for v in values))
@@ -415,6 +431,9 @@ def sensitivity(data, panel, groups, pairs, bank):
         yield row("shared" if shared else "distinct",
                   [i for i in PIDS if panel[i].ambiguous == shared])
     yield row("relative_weight_2", limits=weight_extremes(deltas, 2))
+    grid_effects = [[effects[i, p] for p in PROFILES] for i in PIDS]
+    yield row("relative_profile_2", limits=product_extremes(grid_effects, 1, 2))
+    yield row("relative_product_2", limits=product_extremes(grid_effects, 2, 2))
 
 
 def reconcile(tables):
