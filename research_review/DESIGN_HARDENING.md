@@ -76,3 +76,22 @@ From the repository root, run the following offline checks. The [tests](test_pos
 python3.11 -ISB research_review/position_alias.py
 python3.11 -ISB research_review/test_position_alias.py -q
 ~~~
+
+## What a pair of matching inventory pages cannot show
+
+**SYNTHETIC DATA, outside the proposed A-KG attachments.** The [source plan](v2/SOURCES.md) requires two independent passes before screening. The [draft checker](v2/frame.py) deliberately sees a reduced page with numbers, timestamps and a digest of each receipt. One unequal opaque node ID behind two identical (number, creation time) pairs is enough to make the full records disagree even when the reduced rows reconcile. A digest does not restore the fields removed before that comparison.
+
+The [offline rehearsal](inventory_lab.py) puts this check before the projection. It has no service client, network route, installation probe or case import. Its invented identifiers and synthetic seconds never represent a repository lookup. Only the already defined 30 design slots enter the draft's in-memory verifier. No source interface is frozen here.
+
+* Check the entire response envelope before the page. GitHub documents [quota errors under HTTP 200 and resource errors with partial data](https://docs.github.com/en/graphql/overview/rate-limits-and-query-limits-for-the-graphql-api). A limit or loss of the shared interface stops the whole rehearsal. An explicitly local incomplete page suspends that slot. The fixture's error tags are invented. They cannot classify a real failure.
+* Verify identity, visibility and each distinct node, including ties. The public schema describes [the repository connection](https://docs.github.com/en/graphql/reference/repos#repository) and [its node and count fields](https://docs.github.com/en/graphql/reference/pulls#pullrequestconnection). Preserve the end cursor in the receipt. A final nonempty page can have an end cursor. In the projection use a null next cursor when [hasNextPage is false](https://docs.github.com/en/graphql/guides/using-pagination-in-the-graphql-api). Do not request another page solely because the end cursor is present.
+* Keep the first completely older page even when more entries exist. Include the start of the event window and exclude its end. Count changes within a pass are unresolved in the rehearsal. Newly observed rows outside the window across passes need not change in-window membership. A different identity for the same visible number is a conflict.
+
+In the complete fixture, 62 invented page receipts cover 30 slots twice and confirm two in-window rows. Switching an opaque ID on pass two suspends one slot. An incomplete first-pass page with status 200 suspends one slot before its second pass, leaving 61 receipts. A simulated quota error stops on receipt two. Interruption after 61 of 62 leaves no final inventory total. Even the completed fixture reports **no eligibility or effect**. The integration list, coverage, exposure, rights, test linkage, execution and measurement locks remain separate.
+
+The [tests](test_inventory_lab.py) cover all 4,096 pairings of page divisions for seven invented rows with reversed boundary ties, every incomplete prefix of the 62-receipt example, each adjacent out-of-order pair, altered bytes and independent attempt, storage and time limits. Examples charge compressed payloads and a compact receipt for each attempt. The byte count omits archive indexes, filesystem overhead and the reserve for a stop. It cannot demonstrate storage feasibility or cache bypass. Neither agreement between passes nor this rehearsal can detect an item missing from both passes.
+
+~~~sh
+python3.11 -ISB research_review/inventory_lab.py
+python3.11 -ISB research_review/test_inventory_lab.py -q
+~~~

@@ -191,6 +191,7 @@ def main():
     run(HERE/"scope_proposal/test_proposal.py","-q")
     run(HERE/"pytest_lab/test_lab.py","-q")
     run(HERE/"test_stopping_width.py","-q")
+    run(HERE/"test_inventory_lab.py","-q")
     print("PASS offline verification. UNFILED. Technical checks do not attest author approval.")
 
 
