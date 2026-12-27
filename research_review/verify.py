@@ -177,6 +177,7 @@ def main():
     run(HERE/"kg/test_kg.py","-q")
     run(HERE/"test_position_alias.py","-q")
     run(HERE/"test_rnj_feasibility.py","-q")
+    run(HERE/"scope_proposal/test_proposal.py","-q")
     print("PASS offline verification. UNFILED. Technical checks do not attest author approval.")
 
 
