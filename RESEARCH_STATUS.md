@@ -18,7 +18,7 @@ Times of collection in the table refer to 22 December 2026 UTC. Reproduction dat
 
 ## Interpretation and verification
 
-**NEEDS ADDITIONAL EVIDENCE.** The [journal draft](paper/xq6eu_tse/output/pdf/manuscript.pdf) and [technical appendix](paper/xq6eu_tse/output/pdf/appendix.pdf) report the implemented study. An original-loader comparison remains unidentified. The registered interval is negative for the implemented profiles. The posterior comparison, fixed rules and historical studies cannot replace it. Authorship, overlap with prior work and human validation are unresolved.
+**READY FOR AUTHOR REVIEW · implemented panel only.** The [journal draft](paper/xq6eu_tse/output/pdf/manuscript.pdf) and [technical appendix](paper/xq6eu_tse/output/pdf/appendix.pdf) report the implemented study. An original-loader comparison remains unidentified. The registered interval is negative for the implemented profiles. The posterior comparison, fixed rules and historical studies cannot replace it. Authorship, overlap with prior work and human validation are unresolved.
 
 | Check | Observed evidence |
 |---|---|
@@ -28,6 +28,16 @@ Times of collection in the table refer to 22 December 2026 UTC. Reproduction dat
 | Applicability | [Control margins](paper/xq6eu_tse/results/controls.csv), [model fingerprints](paper/xq6eu_tse/MODEL_AUDIT.md), [exposure screen](paper/xq6eu_tse/EXPOSURE.md), [conditional bounds](paper/xq6eu_tse/PROTOCOL_MATRIX.md) |
 | Separate historical evidence | [Earlier trials](paper/xq6eu_tse/results/history.json), [repository selection](paper/xq6eu_tse/SELECTION.md), [file holdout](paper/xq6eu_tse/FILE_EFFECTS.md) and [source locations](paper/xq6eu_tse/LOCATIONS.md) |
 | Review | [Guide](paper/xq6eu_tse/REPRODUCE.md), [AI-generated critiques](paper/xq6eu_tse/INTERNAL_REVIEW.md), [author decisions](paper/xq6eu_tse/AUTHOR_REVIEW.md). No human review result is claimed. |
+
+## Decisions on 27 December 2026
+
+The [handoff](author_review/README.md) limits the paper to the completed configuration. The reviewer archive includes the [Transparent Changes record](paper/xq6eu_tse/TRANSPARENT_CHANGES.md) and the specific client and loader uncertainty bounds. The record has not been uploaded to OSF. The authors have yet to verify the disclosure and approve the article.
+
+| Separate work | Status |
+|---|---|
+| [GitHub and release evidence](author_review/github/EVIDENCE.md) | Verified from existing archives. A written check can constrain expected behavior. Whether it captures a maintainer's goal for the model decision is unknown. |
+| [Future maintenance study](author_review/github/FUTURE_STUDY.md) and [expert materials](author_review/experts/README.md) | Draft only. No new tasks acquired, candidates run, messages sent or ratings collected for this plan. Requires its own registration and permission. |
+| [Rnj comparison](author_review/rnj/README.md) | 29 form fields prepared locally. No registration, host commitment, probe, scheduled job or study launch. Failure of the unmodified loader would end the proposed study before inference on study items. |
 
 ## Locations and history
 

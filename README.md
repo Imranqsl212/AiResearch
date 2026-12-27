@@ -10,13 +10,26 @@
 | Reliability stated | 1,368 | 34.92% |
 | Reliability and posterior stated | 2,736 | 30.89% |
 
-The [prespecified contrast](paper/xq6eu_tse/results/contrasts.csv) is hidden minus stated, **−0.75 percentage points**. The 95% paired project bootstrap interval is −1.3125 to −0.1944 points. Disclosure helped on 7 projects, hurt on 14 and tied on 9. H1 lacks support. The posterior condition is secondary. The [registered plan](https://doi.org/10.17605/OSF.IO/XQ6EU) covers this single experiment. Its collection window closed on 22 December 2026. All five [file commitments](paper/xq6eu_tse/evidence/registration.json) match. The new draft uses the same model replies as the earlier author edition.
+The [prespecified contrast](paper/xq6eu_tse/results/contrasts.csv) is hidden minus stated, **−0.75 percentage points**. The 95% paired project bootstrap interval is −1.3125 to −0.1944 points. The entire interval favors hiding the rate for the implemented configurations. Disclosure helped on 7 projects, hurt on 14 and tied on 9. H1 lacks support. The posterior condition is secondary. The [registered plan](https://doi.org/10.17605/OSF.IO/XQ6EU) covers this single experiment. Its collection window closed on 22 December 2026. All five [file commitments](paper/xq6eu_tse/evidence/registration.json) match. The new draft uses the same model replies as the earlier author edition.
 
 **Important qualification.** Each profile returned 2,076 valid replies including 480 controls. Rnj required a loader adjustment and missed one control threshold. For the original loader, 60 of 90 project–profile blocks are observed. The [conservative bounds](paper/xq6eu_tse/PROTOCOL_MATRIX.md) allow either sign. The results describe a purposive simulation. They cannot measure real-world bug rates, user preferences, or internal model reasoning.
 
 **What changed for programs?** In 21 of 30 projects both alternatives passed a separate check but disagreed elsewhere. The [case index](paper/xq6eu_tse/results/cases.csv) traces answers to selected files. A [separate execution check](paper/xq6eu_tse/DISPATCH.md) reproduced all 43,092 selected-file calls from 4,788 main decisions outside the controls. In the TOML example the two files both pass, yet one loses a carriage return on readback. In a separate [three-project analysis](paper/xq6eu_tse/CONSUMERS.md) 84 of 116 changed producer outputs remained different for a fixed reader. These are repeated observations under specific consumer conventions.
 
 The [execution-order diagnostic](paper/xq6eu_tse/SEQUENCE.md) asks whether run position could explain all switches under probability-row reversal. It also shows how to check the timing of one pair. The [uncapped release check](paper/xq6eu_tse/CAP.md) reports all 195 eligible arguments separately from the first 134.
+
+**From a selection to a maintenance decision.** In [the w3lib example](author_review/github/EVIDENCE.md) a row reversal switches the selected file in 9 of 24 pairs. Both choices have the same expected loss, but they meet different test expectations for the same URL. The [independent trace check](author_review/github/check_evidence.py) also covers historical Kombu, Starlette and GitHub records. No developer judgment is inferred.
+
+[Author review guide](author_review/README.md) · [Transparent Changes](paper/xq6eu_tse/TRANSPARENT_CHANGES.md) · [Unfiled Rnj registration](author_review/rnj/REGISTRATION.txt) · [Proposed GitHub study](author_review/github/FUTURE_STUDY.md) · [Independent assessment templates](author_review/experts/README.md)
+
+The original window remains closed. No follow-up is registered or running under these drafts. The Rnj check reports a blocked collection even on success.
+
+```sh
+python3.11 -ISB author_review/github/check_evidence.py
+python3.11 -ISB author_review/github/test_design.py
+python3.11 -ISB author_review/rnj/verify.py
+python3.11 -ISB author_review/rnj/test_verify.py
+```
 
 ## Reproduce locally
 
@@ -36,7 +49,7 @@ The last command builds `paper/xq6eu_tse/output/review/Decisions.html` for offli
 On macOS the optional [clean Git check](reproduction/verify_xq6eu_release.py) builds the reviewer ZIP from the files committed at `HEAD`. It checks the digest, extracts the ZIP and runs both analyses and the original archive checks. The build and tests run without network or read access to this checkout. Allow 2 GiB of temporary space outside the project. This check uses `sandbox-exec` and the optional `--viewer` flag needs Node.js.
 
 ```sh
-python3.11 -ISB reproduction/verify_xq6eu_release.py --expected d16aec14e2c8d854664218d87414d3d5f6c73a044037f27c06a3c7c183176091 --viewer
+python3.11 -ISB reproduction/verify_xq6eu_release.py --expected ad43fb219b19efe83cffcb9b08358d7ec7ee86f499475adcaf4969fc58b44e3d --viewer
 ```
 
 An additional [author-side check](reproduction/xq6eu_messages.py) reads the two original main uploads as data. It parses each displayed menu against the saved Python signatures, matches the journal request hashes, and computes losses and paired intervals before consulting either result table. It uses only the standard library. The raw notebooks stay private. Its [synthetic tests](reproduction/test_xq6eu_messages.py) run in a public checkout.
@@ -47,7 +60,7 @@ python3.11 -ISB reproduction/test_xq6eu_messages.py -q
 python3.11 -ISB reproduction/xq6eu_messages.py --author-records .research-state/intent-20261222
 ```
 
-**Status · NEEDS ADDITIONAL EVIDENCE.** OpenAI Codex (GPT-6) generated the current draft, appendix, analysis and verification code, figures and [internal critique](paper/xq6eu_tse/INTERNAL_REVIEW.md). The manuscript also records its role in the earlier study. [Human review and authorship decisions](paper/xq6eu_tse/AUTHOR_REVIEW.md) are pending. The work has not been submitted or published by this audit.
+**Status · READY FOR AUTHOR REVIEW.** OpenAI Codex (GPT-6) generated the current draft, appendix, analysis and verification code, figures and [internal critique](paper/xq6eu_tse/INTERNAL_REVIEW.md). The manuscript also records its role in the earlier study. [Human review and authorship decisions](paper/xq6eu_tse/AUTHOR_REVIEW.md) are pending. The work has not been submitted or published by this audit.
 
 ## What a passing test can miss when language models choose Python defaults
 
