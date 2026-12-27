@@ -305,8 +305,33 @@ def release_cap():
     yield from ledger("CAP",3,"results/cap_ranges.csv",bounds)
 
 
+def sequence():
+    summary = data("sequence_summary")
+    times, limits = [], []
+    for kind, label in (("rows","Probability order"), ("rate_distinct","Unique observation"),
+                        ("rate_shared","Shared observation")):
+        r=one(summary,series=kind,profile="panel",early="all")
+        def residual(k):
+            n=int(r["uncovered_"+k])
+            m=int(r["changed_calls_"+k])
+            unit="switch" if n==1 else "switches"
+            return f"{n} {unit}, {m} calls" if n or m else "0"
+        limits.append([label if kind=="rows" else "Rate, "+label.lower(),r["blocks"],
+                       f'{r["switched"]} / {int(r["pairs"]):,}',r["minimum"],
+                       f'{r["above_1"]} / {r["above_2"]}',residual("1"),residual("2")])
+        for j,key in enumerate(("file0","file1") if kind=="rows" else ("low","high")):
+            pos=f"Probability list, file {j} first" if kind=="rows" else f"{label}, 0.{1+8*j}"
+            x=one(summary,series=kind,profile="panel",early=key)
+            times.append([pos,x["pairs"],f'{x["min_gap"]} / {float(x["median_gap"]):g} / {x["max_gap"]}',
+                          x["switched"], f'{x["first"]} / {x["second"]}' if kind=="rows" else "—",
+                          f'{x["optimal"]} / {x["reversed"]}' if kind=="rate_distinct" else "—",
+                          x["both_pass"],f'{x["changed_calls"]} / {int(x["calls"]):,}'])
+    yield from ledger("SEQUENCE",1,"results/sequence_summary.csv",times)
+    yield from ledger("SEQUENCE",2,"results/sequence_summary.csv",limits)
+
+
 def validate(write):
-    checked_rows = [row for func in (assertions,historical,sensitivity,behavior,models,protocol,release_cap) for row in func()]
+    checked_rows = [row for func in (assertions,historical,sensitivity,behavior,models,protocol,release_cap,sequence) for row in func()]
     count, tables, files = 0, set(), set()
     for r in checked_rows:
         count += len(r["columns"].split())

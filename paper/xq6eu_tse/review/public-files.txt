@@ -35,6 +35,7 @@ RENDER_PLAN.md
 REPRODUCE.md
 SELECTION.md
 SELECTION_PLAN.md
+SEQUENCE.md
 SEQUENCE_PLAN.md
 UNCERTAINTY.md
 UPSTREAM_PLAN.md
@@ -246,6 +247,9 @@ results/selection_pages.csv
 results/selection_revisions.csv
 results/selection_strata.csv
 results/sensitivity.csv
+results/sequence_boundaries.csv
+results/sequence_pairs.csv
+results/sequence_summary.csv
 results/site_pairs.csv
 results/statement_checks.csv
 results/statements.csv
@@ -273,6 +277,7 @@ review/reviewed.json
 reviewer.py
 sample_audit.py
 selection.py
+sequence.py
 source_replay.py
 statements.py
 streams.py
@@ -305,6 +310,7 @@ test_registry.py
 test_reviewer.py
 test_sample.py
 test_selection.py
+test_sequence.py
 test_statements.py
 test_supplement_tables.py
 test_trace_value.py

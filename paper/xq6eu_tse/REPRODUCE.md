@@ -14,6 +14,8 @@ For a main inference answer, open **Execution records** and expand **Direct repl
 
 **Readbacks** opens P11, with the two encoded paths from Figure 4. Compare fixed decoding and decoding with the selected convention. P19 shows how a patch can erase a visible difference. P21 shows the effect of changing a key separator. The original document readers are separate. On **Projects**, choose **Explore different call frequencies**. Select a constraint and inspect the smallest change that could bring the hidden minus stated mean to zero. These exercises reuse the recorded decisions and leave the primary analysis unchanged.
 
+The [order diagnostic](SEQUENCE.md) links pairs of recorded positions to the original main lanes. Run `python3.11 -ISB paper/xq6eu_tse/sequence.py` for the full comparison and boundary certificates.
+
 The [edition comparison](VERSIONS.md) traces which results were previously in the repository. The packet includes both earlier Markdown texts at their original paths, bound by the two entries in [the historical edition record](evidence/predecessor.json). A full checkout can also verify the exact Git objects with `python3.11 -ISB paper/xq6eu_tse/inventory.py --git`.
 
 The [field matrix](PROTOCOL_MATRIX.md) maps every answer slot to its role and supporting evidence. The [internal review](INTERNAL_REVIEW.md) and [author decisions](AUTHOR_REVIEW.md) identify limitations and the need for human verification. The internal assessments are AI-generated.
