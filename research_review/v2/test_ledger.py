@@ -202,6 +202,21 @@ class Offline(unittest.TestCase):
                 other=self.check_reconstruction(args,rows)
                 self.assertEqual(independent.compare(*args[:2],rows),(other["tasks"],other["panel"]))
 
+    def test_complete_frame_at_both_caps(self):
+        args=x.catalog(30,"mixed")
+        rows=x.fixture("mixed",full_size=True)
+        self.assertEqual((len(args[0]),len(args[2]),len(args[3]),len(rows)),(30,240,240,480))
+        name="mixed_full_frame"
+        study=l.binding(x.TAG,name,*args)
+        data,h=l.pack(x.TAG,study,name,rows)
+        seal=l.frame.digest([x.TAG,study,name,len(rows),h])
+        out=l.replay(data,*args,domain=x.TAG,study=study,scenario=name,seal=seal)
+        check=self.check_reconstruction(args,rows)
+        self.assertEqual(out["panel"]["gain"],check["panel"])
+        self.assertEqual(check["panel"],(0,0))
+        self.assertEqual(sum(v==(1,1) for v in check["tasks"].values()),15)
+        self.assertEqual(sum(v==(-1,-1) for v in check["tasks"].values()),15)
+
     def test_independent_negative_controls(self):
         locks,cases,bind,tests=self.inputs
         bad=[self.rows[:-1], self.rows+[dict(self.rows[-1],uid="extra")]]

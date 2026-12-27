@@ -141,6 +141,17 @@ class Slices(unittest.TestCase):
         self.assertEqual(len(groups["confirmed"]["members"]),2)
         self.assertEqual(len(groups["confirmed_plus_definitions"]["members"]),1)
 
+    def test_preoutcome_components_are_preserved(self):
+        for scenario in ("empty","one","mixed","missing"):
+            report,flags,relations=fixture(scenario)
+            if relations:
+                a,b,state=relations[0]
+                relations[0]=(a,b,"unresolved")
+            locked=s.precommit(flags,relations)
+            post=s.reduce_panel(report,flags,relations)["components"]
+            self.assertEqual(locked,{k:v["members"] for k,v in post.items()})
+            self.assertEqual(len(locked),4)
+
     def test_transitive_components_and_weights(self):
         # Distinct fabricated tasks sharing two successive, differently sourced edges.
         keys=("a","b","c","d")

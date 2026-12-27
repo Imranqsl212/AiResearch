@@ -4,12 +4,10 @@ No git process, checkout or network access. The platform must independently
 authenticate every complete recursive tree against its immutable revision.
 """
 from hashlib import sha1, sha256
-from pathlib import Path
-import sys
-
-sys.path.insert(0, str(Path(__file__).resolve().parent))
-import provenance as s
-sys.path.pop(0)
+if __package__:
+    from . import provenance as s
+else:
+    import provenance as s
 
 
 def blob_id(data):
@@ -20,7 +18,11 @@ def blob_id(data):
 
 def _plan(record, manifests):
     target, merged = record["target"], record["merge_sha"]
-    ancestor, = record["merge_bases"]
+    bases=record["merge_bases"]
+    s.need(type(bases) in (tuple,list) and bases and all(s.oid(h) for h in bases)
+           and len(set(bases))==len(bases),"missing or inconsistent merge bases")
+    s.keep(len(bases)==1,"multiple merge bases")
+    ancestor, = bases
     head = record["head"]
     ids = {target, merged, ancestor, head}
     s.need(type(manifests) is dict and manifests.keys()==ids and
@@ -38,6 +40,7 @@ def _plan(record, manifests):
     maps = {k:{p:tuple(x) for p,x in t.items()} for k,t in manifests.items()}
     d = s._delta(maps[target], maps[merged])
     s.keep(d == s._delta(maps[ancestor],maps[head]), "different integration delta")
+    s.classify(d)
     paths = set(d) | {p for key in (target,merged) for p in maps[key] if s._test(p)}
     # Include both sides of every change and all prior and integrated tests.
     todo = {}
@@ -84,3 +87,39 @@ def project(record, manifests, blobs, receipts):
     projected = {k:{p:(mode,blobs[h]) for p,(mode,h) in tree.items() if p in keep(k)}
                  for k,tree in maps.items()}
     return s.validate(dict(record,trees=projected))
+
+
+def comparison(record, manifests, test, blobs, receipts):
+    """Rebuild two execution manifests in memory from authenticated archives only.
+
+    Includes all regular file payloads. A link or gitlink stays an opaque
+    tree entry. Never follow, materialize or run the case. Source authentication
+    and safe checkout remain separate responsibilities.
+    """
+    maps, _, needed = _plan(record,manifests)
+    prior=maps[record["target"]]
+    integrated=maps[record["merge_sha"]]
+    delta=s._delta(prior,integrated)
+    path=s.classify(delta)
+    check=test["path"]
+    s.need(check in integrated and s._test(check) and path==test["implementation"],
+           "wrong integrated test or target")
+    required=set(needed) | {h for mode,h in integrated.values() if mode!="160000"}
+    s.need(type(blobs) is type(receipts) is dict and required==blobs.keys()==receipts.keys(),
+           "archival blob coverage")
+    for h,b in blobs.items():
+        s.need(blob_id(b)==h and sha256(b).hexdigest()==receipts[h],"archive identity")
+    for entry,pin in ((prior[path],"previous_sha256"),(integrated[path],"merged_sha256"),
+                      (integrated[check],"file_sha256")):
+        s.need(receipts[entry[1]]==test[pin],"test or implementation hash mismatch")
+    previous=integrated.copy()
+    for key,(old,new) in delta.items():
+        if old is None:
+            del previous[key]
+        else:
+            previous[key]=old
+    s.need(previous==prior,"previous tree differs")
+    previous[check]=integrated[check]
+    merged=previous | {path:integrated[path]}
+    s.need(set(s._delta(previous,merged))=={path},"nonisolated pair")
+    return previous,merged

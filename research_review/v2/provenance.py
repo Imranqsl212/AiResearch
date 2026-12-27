@@ -144,28 +144,16 @@ def _delta(a, b):
     return {k: (a.get(k), b.get(k)) for k in a.keys() | b.keys() if a.get(k) != b.get(k)}
 
 
-def _change(r):
-    target, head, merge = r["target"], r["head"], r["merge_sha"]
-    bases, parents = tuple(r["merge_bases"]), tuple(r["parents"])
-    need(all(oid(k) for k in (target, head, merge, *bases, *parents)) and
-         len({target, head, merge}) == 3 and parents, "revision identity")
-    need(type(r["branch"]) is str and r["branch"].strip(), "missing PR destination")
-    need(r["default_status"] in ("verified_default", "other", "unknown"), "branch evidence")
-    need(bases, "missing merge base")
-    keep(len(bases) == 1 and parents in ((target, head), (target,)), "integration parents")
-    trees = r["trees"]
-    base, result = trees[target], trees[merge]
-    change = _delta(base, result)
-    keep(change == _delta(trees[bases[0]], trees[head]), "different integration delta")
+def classify(change):
+    """Apply the same path and mode gate to manifests and materialized data."""
     implementations, tests = [], []
     for path, (old, new) in sorted(change.items()):
         need(type(path) is str and not any(c in path for c in ("\0", "\\")) and
              all(p not in ("", ".", "..") for p in path.split("/")), "ambiguous path")
         path.encode("utf8")
-        if old is not None:
-            _plain(old)
-        if new is not None:
-            _plain(new)
+        for pair in (old,new):
+            if pair is not None:
+                keep(pair[0]=="100644","nonordinary file")
         if _test(path):
             if new is not None:
                 tests.append(path)
@@ -179,7 +167,27 @@ def _change(r):
                  path.split("/")[-1] not in ("setup.py", "conftest.py"), "other file")
             implementations.append(path)
     keep(len(implementations) == 1 and tests, "need one implementation and changed tests")
-    path, = implementations
+    return implementations[0]
+
+
+def _change(r):
+    target, head, merge = r["target"], r["head"], r["merge_sha"]
+    bases, parents = tuple(r["merge_bases"]), tuple(r["parents"])
+    need(all(oid(k) for k in (target, head, merge, *bases, *parents)) and
+         len({target, head, merge}) == 3 and parents, "revision identity")
+    need(type(r["branch"]) is str and r["branch"].strip(), "missing PR destination")
+    need(r["default_status"] in ("verified_default", "other", "unknown"), "branch evidence")
+    need(bases, "missing merge base")
+    keep(len(bases) == 1 and parents in ((target, head), (target,)), "integration parents")
+    trees = r["trees"]
+    base, result = trees[target], trees[merge]
+    change = _delta(base, result)
+    keep(change == _delta(trees[bases[0]], trees[head]), "different integration delta")
+    path = classify(change)
+    for pair in change.values():
+        for entry in pair:
+            if entry is not None:
+                _plain(entry)
     def modules(tree):
         return {p: _plain(tree[p]) for p in sorted(tree) if _test(p)}
     return path, _plain(base[path]), _plain(result[path]), modules(base), modules(result)

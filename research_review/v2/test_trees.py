@@ -68,6 +68,73 @@ class Projection(unittest.TestCase):
         with self.assertRaises(x.s.Gap):
             t.plan(r,maps)
 
+    def test_package_and_direct_import_agree(self):
+        sys.path.insert(0,str(Path(__file__).resolve().parents[2]))
+        try:
+            from research_review.v2 import trees, frame
+            self.assertIs(trees.s,frame.s)
+            r=x.source()
+            maps,objects=manifest(r)
+            hashes={k:sha256(v).hexdigest() for k,v in objects.items()}
+            c=trees.project(r,maps,objects,hashes)
+            self.assertIsInstance(c,frame.s.Candidate)
+            inv={k:() for k in frame.FRAME}
+            inv[c.repo]=[(c.pr_opened,c.pr)]
+            census={k:{} for k in frame.FRAME}
+            census[c.repo][c.pr]=c.merge_sha
+            row=frame.Disposition(c.repo,c.pr,"eligible","static",x.fingerprint(c.pr),c)
+            self.assertEqual(frame.freeze(inv,{},[row],[],integration_census=census)[0],{c.repo:c})
+        finally:
+            sys.path.pop(0)
+
+    def test_documented_multiple_bases_exclude_only_one_pr(self):
+        r=x.source()
+        maps,_=manifest(r)
+        with self.assertRaises(x.s.Excluded):
+            t.plan(dict(r,merge_bases=[r["target"],"b"*40]),maps)
+        for bad in ([],["?"],[r["target"]]*2):
+            with self.assertRaises(x.s.Gap):
+                t.plan(dict(r,merge_bases=bad),maps)
+
+    def test_path_gate_before_blob_retrieval(self):
+        for field in ("no_test","no_code","two_changes","forbidden"):
+            r=x.source()
+            for key in (r["head"],r["merge_sha"]):
+                tree=r["trees"][key]
+                if field=="no_test":
+                    del tree[x.TEST]
+                elif field=="no_code":
+                    tree[x.PATH]=r["trees"][r["target"]][x.PATH]
+                elif field=="two_changes":
+                    r["trees"][r["target"]]["other.py"]=x.blob("before")
+                    tree["other.py"]=x.blob("after")
+                else:
+                    tree["requirements.txt"]=x.blob("missing")
+            maps,_=manifest(r)
+            with self.assertRaises(x.s.Excluded):
+                t.plan(r,maps)
+
+    def test_execution_manifest_reverse_and_overlay(self):
+        r=x.source()
+        trees=r["trees"]
+        for k in (r["head"],r["merge_sha"]):
+            trees[k]["docs/note.md"]=x.blob("new")
+        trees[r["target"]]["docs/removed.md"]=x.blob("old")
+        maps,objects=manifest(r)
+        hashes={k:sha256(v).hexdigest() for k,v in objects.items()}
+        chosen,_=x.p.displays(project(r))
+        for which in ("primary","secondary"):
+            pin=chosen[which]
+            one,two=t.comparison(r,maps,pin,objects,hashes)
+            self.assertIn("docs/removed.md",one)
+            self.assertNotIn("docs/note.md",one)
+            self.assertEqual(set(t.s._delta(one,two)),{x.PATH})
+            self.assertEqual(x.TEST in two,which=="primary")
+            self.assertEqual(one[pin["path"]],two[pin["path"]])
+            for field in ("previous_sha256","merged_sha256","file_sha256"):
+                with self.assertRaises(t.s.Gap):
+                    t.comparison(r,maps,pin|{field:"f"*64},objects,hashes)
+
     def test_no_mode_or_non_test_shortcut(self):
         for path in ("tests/test_hidden.py","README.md","extra.py"):
             r=x.source()

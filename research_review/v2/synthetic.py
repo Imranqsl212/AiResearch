@@ -111,10 +111,13 @@ def response(uid, case, i):
     return json.dumps(next(x for x,f in p.positions(bits) if (f=="merged")==pick))
 
 
-def fixture(case):
+def fixture(case, *, full_size=False):
     if case not in SCENARIOS:
         raise ValueError("unknown synthetic case")
     n = 0 if case=="empty" else 1 if case=="one" else 2
+    if full_size:
+        p.require(case=="mixed","full-size stress fixture")
+        n=30
     locks,tests_by_id,bind,tests = catalog(n,case)
     rows = []
     for j,(uid,h) in enumerate(bind.items()):

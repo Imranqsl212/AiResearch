@@ -125,7 +125,7 @@ def _block_cells(tasks, codes):
     return polarity, cells
 
 
-def _components(tasks,codes,flags,edges,*,unresolved,definitions):
+def _groups(codes,flags,edges,*,unresolved,definitions):
     group = {k:k for k in codes}
     for a,b in combinations(codes,2):
         x,y = flags[a],flags[b]
@@ -135,12 +135,25 @@ def _components(tasks,codes,flags,edges,*,unresolved,definitions):
                 (definitions and set(x["definition_hashes"])==set(y["definition_hashes"]))):
             keep,drop = sorted((group[a],group[b]))
             group = {k:(keep if v==drop else v) for k,v in group.items()}
-    members = {g:tuple(k for k in codes if group[k]==g) for g in sorted(set(group.values()))}
+    return {g:tuple(k for k in codes if group[k]==g) for g in sorted(set(group.values()))}
+
+
+def precommit(flags, relations):
+    """Membership of all four scenarios without importing any measured data."""
+    codes=tuple(sorted(flags))
+    edges=_evidence(flags,codes,relations)
+    return {label+suffix:_groups(codes,flags,edges,unresolved=extra,definitions=pairs)
+            for label,extra in (("confirmed",False),("with_unresolved",True))
+            for suffix,pairs in (("",False),("_plus_definitions",True))}
+
+
+def _components(tasks,codes,flags,edges,*,unresolved,definitions):
+    members=_groups(codes,flags,edges,unresolved=unresolved,definitions=definitions)
     def score(keys):
         return _mean([tasks[k]["bounds"][c.PRIMARY] for k in keys])
     means = {g:score(rows) for g,rows in members.items()}
     return dict(members=members, component_means=means, equal_components=_mean(list(means.values())),
-                omit_component={g:score([k for k in codes if group[k]!=g]) for g in members})
+                omit_component={g:score([k for k in codes if k not in members[g]]) for g in members})
 
 
 def reduce_panel(report, flags, relations):
