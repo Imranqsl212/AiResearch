@@ -27,6 +27,7 @@ The complementary evidence addresses specific validity concerns. It adds no inde
 * **Limits of inference.** The [field audit](PROTOCOL_MATRIX.md) binds all 29 API answers to the analysis and quantifies the effect of treating the initial driver failures as unscorable. The [design examples](DESIGN_SCENARIOS.md) illustrate the separate roles of a directional decision and the five-point lower bound.
 * **Serving and presentation.** The [prompt reconstruction](MODEL_AUDIT.md) checks registry metadata and the lengths of the rendered messages. Comparing the same requests in the planned repeat also connects changes of file to the calls they affect.
 * **Transfer across files.** [Matched comparisons](FILE_EFFECTS.md) account for different training sizes in the earlier repository analysis. [Location checks](LOCATIONS.md) distinguish shared file content from its occurrence at a particular revision.
+* **Program execution.** The original scoring table measured both files first. The [later replay](DISPATCH.md) invokes the selected wrapper again for every main inference response and tests the effect of supplying the opposite keyword. No additional model outcome enters the analysis.
 * **What an audit can establish.** The reported [re-execution](evidence/reexecution.json), verified compressed source identities, order comparisons and independent parsers constrain record and scorer error. No test proves the reported remote machine state or the unmodified Rnj result.
 
 ## Before any submission

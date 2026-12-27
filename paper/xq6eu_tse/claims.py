@@ -40,10 +40,10 @@ KEYS = dict(
     mix_zero="arm scope",selection_overlap="stage",
     loader_crossings="states threshold", token_lengths="mode profile",
     file_effect="scope segment tie weighting",file_clusters="scope unit rule comparison",
-    design_scenarios="n amplitude_pp mean_pp method",
+    design_scenarios="n amplitude_pp mean_pp method", harness_bounds="scope",
 )
 JSON = {"summary","casebook","context","history","applications","runtime","upstream","assertions","exposure",
-        "loader","length_summary","repeat_sensitivity","file_checks",
+        "loader","length_summary","repeat_sensitivity","file_checks","dispatch",
         "registration","reexecution","collection","public_replay","application_replay","consumers","selection","mix"}
 EVIDENCE = {"registration","reexecution","collection","public_replay","application_replay"}
 ALIASES = {
@@ -56,6 +56,10 @@ MAIN = ("recount", "S8/Inputs/Runs/*/result/panel/*.jsonl.gz + Inputs/Executions
 
 def derivation(key):
     """Root evidence and the path from input to output, beyond the final cell."""
+    if key=="dispatch":
+        return "dispatch", "evidence/dispatch.jsonl + DECISION_REPLAY_PLAN.md + " + MAIN[1]
+    if key=="harness_bounds":
+        return "protocol_audit", "HARNESS_PLAN.md + S8/Inputs/Executions/attempts.json + " + MAIN[1]
     if key in ("token_lengths","length_summary"):
         return "token_lengths", "evidence/{token_counts,gguf,ollama_source,marker}.json + "+MAIN[1]
     if key=="repeat_sensitivity":

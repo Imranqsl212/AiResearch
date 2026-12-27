@@ -28,8 +28,8 @@ STAGES = (
     "inventory", "recount", "design_scenarios", "token_lengths", "repeat_effects", "loader", "forward", "input_mix", "context_audit", "exposure",
     "casebook", "factorial", "check_design", "upstream", "assertions", "consumers",
     "coordinate_audit", "history", "chronology",
-    "selection", "file_effects", "locations", "sample_audit", "source_replay", "applications", "plotdata", "bibliography",
-    "protocol_audit", "claims", "statements", "doc_links", "supplement_tables",
+    "selection", "file_effects", "locations", "sample_audit", "source_replay", "applications", "plotdata", "bibliography", "registry",
+    "protocol_audit", "dispatch", "claims", "statements", "doc_links", "supplement_tables",
 )
 INPUT_CHECKS = (("application_replay",),("application_replay","--public"),("references_check",),
                 ("model_metadata",),("gguf_read",))
@@ -153,6 +153,7 @@ def run(args):
     if args.author_records:
         python(ROOT,"history","--author-continuation",str(args.author_records.resolve()/"continuation"),verbose=args.verbose)
         python(ROOT,"chronology","--git",verbose=True)
+        python(ROOT,"dispatch","--author-records",str(args.author_records.resolve()),verbose=True)
     if args.rebuild:
         rebuild(args.verbose,args.viewer)
     else:

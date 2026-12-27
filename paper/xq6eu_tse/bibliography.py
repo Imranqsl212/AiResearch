@@ -28,6 +28,9 @@ PROCEEDINGS = {
     "evalplus": ("Advances in Neural Information Processing Systems", 2023),
 }
 DOIS = {
+    "corrupt": "10.1145/3368089.3409732",
+    "noisylaw": "10.48550/arXiv.2103.05030",
+    "trap": "10.48550/arXiv.2610.05170",
     "clarify": "10.1145/3660810",
     "testora": "10.1145/3744916.3764527",
     "osel": "10.1145/3650212.3680308",
@@ -58,6 +61,9 @@ DOIS = {
     "boot": "10.1080/00031305.2015.1089789"
 }
 PRIMARY = {
+    "corrupt": "https://people.csail.mit.edu/rinard/paper/fse20.noisy.pdf",
+    "noisylaw": "https://arxiv.org/abs/2103.05030v4",
+    "trap": "https://arxiv.org/abs/2610.05170v1",
     "ambig": "https://arxiv.org/abs/2502.13069v3",
     "testora": "https://software-lab.org/publications/icse2026_Testora.pdf",
     "bbc": "https://arxiv.org/abs/2610.09267v1",
@@ -221,9 +227,9 @@ def mapping(refs):
         "field":"Uncertainty and dependence"}
     out = ["""# What the study adds
 
-This is a targeted comparison completed on 26 December 2026. It is a positioning exercise, with no claim of exhaustive retrieval or priority. Searches combined program selection, differential testing, test correctness, API evolution, ambiguity, probabilistic inference, pragmatic examples, option order and resampling. Candidate papers came from the previous article, web searches, proceedings, publisher pages, arXiv and citations in relevant work. A comparison concerns the intervention and endpoint in the cited work. It does not rule out other research by those authors.
+This is a targeted comparison completed on 26 December 2026. It is a positioning exercise, with no claim of exhaustive retrieval or priority. Searches combined program selection, false premises, synthesis from noisy examples, differential testing, test correctness, API evolution, ambiguity, probabilistic inference, pragmatic examples, option order and resampling. Candidate papers came from the previous article, web searches, proceedings, publisher pages, arXiv and citations in relevant work. A comparison concerns the intervention and endpoint in the cited work. It does not rule out other research by those authors.
 
-[Liang et al.](https://arxiv.org/abs/2607.26244v2) already test whether programs follow opposite rules on unseen inputs. [Fan et al.](https://doi.org/10.1145/3650212.3680308) already combine distinguishing inputs, multiple choice and program selection. [Pu et al.](https://proceedings.neurips.cc/paper/2020/hash/99c83c904d0d64fbef50d919a5c66a80-Abstract.html) already make the choice of an example informative. A defensible contribution is to hold both executable files and the observed result constant, vary knowledge of the example channel, reconstruct the resulting decisions and test which effects a second check masks. This claim can be evaluated without inferring a reasoning process from a letter.
+[Liang et al.](https://arxiv.org/abs/2607.26244v2) already test whether programs follow opposite rules on unseen inputs. [Fan et al.](https://doi.org/10.1145/3650212.3680308) already combine distinguishing inputs, multiple choice and program selection. [Pu et al.](https://proceedings.neurips.cc/paper/2020/hash/99c83c904d0d64fbef50d919a5c66a80-Abstract.html) already make the choice of an example informative. [Handa and Rinard](https://arxiv.org/abs/2103.05030v4) formalize loss under an explicit noise process. [He et al.](https://arxiv.org/abs/2610.05170v1) study how a false premise affects selection even when a correct program was generated. A defensible contribution is to hold both executable files and the observed result constant, vary knowledge of the example channel, reconstruct the resulting decisions and test which effects a second check masks. This claim can be evaluated without inferring a reasoning process from a letter.
 
 Full author lists, titles, dates and available page ranges are in the [bibliography](references.bib) and [registry projection](evidence/publications.json). The adjacent links identify primary versions. A preprint DOI identifies the archived version series, even for work that was subsequently accepted at a conference. BBCBench and BBCFixer belong to one preprint. The cited registration is a separate [OSF record](https://doi.org/10.17605/OSF.IO/XQ6EU)."""]
     for row in rows:
@@ -250,7 +256,7 @@ Full author lists, titles, dates and available page ranges are in the [bibliogra
 
 * Titles and author order use published metadata where available. The author PDF for ClarifyGPT has a placeholder DOI. The [ACM record](https://doi.org/10.1145/3660810) supplies the assigned identifier. The [ACL record](https://aclanthology.org/2026.emnlp-main.37/) uses a different DOI path from earlier Anthology entries.
 * The [Ambig-SWE author record](https://arxiv.org/abs/2502.13069v3) reports acceptance at ICLR 2026. [Zheng et al.](https://proceedings.iclr.cc/paper_files/paper/2024/hash/54dd9e0cff6d9214e20d97eb2a3bae49-Abstract-Conference.html), [Pu et al.](https://proceedings.neurips.cc/paper/2020/hash/99c83c904d0d64fbef50d919a5c66a80-Abstract.html) and [Liu et al.](https://proceedings.neurips.cc/paper_files/paper/2023/file/43e9d647ccd3e4b7b5baab53f0368686-Paper-Conference.pdf) have separate proceedings records. Later proceedings dates do not change the first arXiv deposit date.
-* The 2026 accounts of single-turn clarification, ClarifySDK, paired test interventions and BBCFixer are cited as preprints. No acceptance of a competition report is inferred from its mention of a future venue. For McKeeman and the ICLR paper on PraX we use primary links without asserting a DOI.
+* The formal study of noisy synthesis and the 2026 accounts of false premises, single-turn clarification, ClarifySDK, paired test interventions and BBCFixer are cited as preprints. No acceptance of a competition report is inferred from its mention of a future venue. For McKeeman and the ICLR paper on PraX we use primary links without asserting a DOI.
 * The earlier AiResearch studies share data and concepts with this revision. The [history tables](results/history.json) and [deviation log](DEVIATIONS.md) delineate that reuse. The registered study predates this manuscript revision. Results known to the analysts constrain any claim about prediction, replication or novelty."""])
     return ("\n".join(out) + "\n").encode()
 

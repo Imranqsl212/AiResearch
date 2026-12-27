@@ -143,23 +143,23 @@ We distinguish the complete implemented schedule from the missing counterfactual
 
 \section{Clients and observable results}
 \subsection{Structural and execution checks}
-Table~\ref{tab:projects} keeps the registration order even when a calibration cannot distinguish the options.
-The file number is independent of the letter printed in any one prompt.
-We reconstruct the two client sources from the panel and compare syntax after isolating the default.
-We verify that the explicit path takes the same argument as an input.
-The independent reader also checks the recorded source digests and run order.
-Comparisons use the frozen per-project outcome encoding.
-A return includes its type information under that encoding. An anticipated exception is classified by its specified class.
-An unexpected harness failure would make the execution unscorable.
-The three initial attempts produced \code{\xval{collection/attempts/0/exception}} (P01), \code{\xval{collection/attempts/1/exception}} (P15) and \code{\xval{collection/attempts/2/exception}} (P23).
-The compatibility harness specifies the sandboxed platform response, preserves a string subtype, and makes required package data available by path, respectively.
-These changes came after the freeze.
+Table~\ref{tab:projects} lists all clients in registered order. File numbers are independent of prompt letters.
+We reconstruct both sources, compare syntax apart from the default and check that the explicit path accepts the same argument.
+A second reader checks source digests and run order.
+We compare typed results under the frozen project encoding or the class of an anticipated exception. Harness failures are unscorable.
+The initial \code{\xval{collection/attempts/0/exception}} (P01), \code{\xval{collection/attempts/1/exception}} (P15) and \code{\xval{collection/attempts/2/exception}} (P23) required changes after the freeze.
+The harness then specified the sandboxed platform response, preserved a string subtype and exposed package data by path, respectively.
 
-On 26 December the audit checked \xval{reexecution/wheels} pinned wheels by digest and distribution metadata and repeated both orders in isolated, resource-limited processes without network access.
-Each order makes four calls per input across the calibration, separate check and eight hidden cases.
-The resulting $30\times2\times4\times10$ outcomes matched the archived traces.
-The two wrappers and the explicit path share a library. They can share a defect.
-A discrepancy measures disagreement with an explicit option. It does not establish an implementation bug or a violation of a human requirement.
+On 26 December we verified \xval{reexecution/wheels} pinned wheels by digest and metadata and repeated both orders in resource-limited processes without network access.
+All $30\times2\times4\times10$ calls (four per calibration, check and withheld input in each order) matched the traces.
+Clients and explicit calls can share library defects. Disagreement alone cannot establish a bug or violation of a human requirement.
+
+A retrospective replay reproduced each initial failure at its original final frame.
+We decoded the main inference replies and invoked the selected wrappers in launch order within project and profile.
+In \xval{dispatch/batches} isolated batches we made \xval{dispatch/calls/reference:g} explicit calls and \xval{dispatch/calls/override:g} overrides by keyword.
+All overrides recovered the opposite setting's result.
+All \xval{dispatch/default_calls:g} calls using a selected default matched their references, including \xval{dispatch/calls/withheld_raises:g} allowed exceptions on withheld inputs.
+The replay reproduced loss, pass and joint false-pass rates for all \xval{dispatch/blocks} arm summaries.
 
 \subsection{Difference masks}
 For each input, compare both recorded client outcomes against both references.
@@ -423,6 +423,8 @@ In the implemented main study, the bounds collapse to \xval{bounds/implemented/l
 Requiring the original Rnj loader leaves \xval{bounds/unadapted_loader/complete_blocks} of \xval{bounds/unadapted_loader/n_blocks} project--profile blocks, with mean \xval{bounds/unadapted_loader/block_mean_pp:3} points and \xval{bounds/unadapted_loader/complete_projects} complete projects.
 Allowing the remaining losses to vary independently yields \xval{bounds/unadapted_loader/low_pp:3} to \xval{bounds/unadapted_loader/high_pp:3} points.
 There is no complete-schedule decision for that counterfactual.
+As a separate sensitivity analysis, treating all results for the three projects requiring driver changes as unknown gives \xval{harness_bounds/initial_client_driver/low_pp:2} to \xval{harness_bounds/initial_client_driver/high_pp:2} points.
+Requiring both the original driver and loader leaves \xval{harness_bounds/both/complete_blocks} blocks and gives \xval{harness_bounds/both/low_pp:2} to \xval{harness_bounds/both/high_pp:2} points.
 
 \subsection{Conditional ranges for Rnj}
 The registered missing-loss bounds allow any loss between zero and one.

@@ -40,10 +40,10 @@ class PacketLinks(unittest.TestCase):
         local, web = links.inventory()
         self.assertGreater(len(local), 300)
         observations = links.compare(web,links.RECEIPT)
-        self.assertEqual(len(observations),126)
-        self.assertEqual(sum(x["http"]==200 for x in observations),104)
-        self.assertEqual(sum(x["result"]=="2xx" for x in observations),107)
-        self.assertEqual(sum(x["result"]=="inconclusive" for x in observations),19)
+        self.assertEqual(len(observations),135)
+        self.assertEqual(sum(x["http"]==200 for x in observations),111)
+        self.assertEqual(sum(x["result"]=="2xx" for x in observations),114)
+        self.assertEqual(sum(x["result"]=="inconclusive" for x in observations),21)
         self.assertTrue(all(x["earlier"]+x["review"]+x["tex"]+x["entry"] for x in observations))
 
     def test_no_silent_skip(self):

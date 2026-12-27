@@ -1,6 +1,6 @@
 # Link audit, 26 December 2026
 
-The [saved checks](evidence/links.jsonl) separate source reachability from bibliographic identity. [The verifier](references_check.py) reconciles all 30 cited keys and the two IEEE guidance links. For 28 works it also checked the normalized author, title, identifier and date or venue information against a new Crossref or DataCite response, using the same projection as [the bibliography builder](bibliography.py). An arXiv identifier denotes that version. Registry agreement does not verify a paper's conclusions. Twenty-seven of 32 HTTPS HEAD requests ended in HTTP 200. The remaining five were checked separately through web retrieval or indexing.
+The [saved checks](evidence/links.jsonl) separate source reachability from bibliographic identity. [The verifier](references_check.py) reconciles all 33 cited keys and the two IEEE guidance links. For 31 works it also checked the normalized author, title, identifier and date or venue information against a new Crossref or DataCite response, using the same projection as [the bibliography builder](bibliography.py). An arXiv DOI identifies the version series. The version number is a separate field. Registry agreement does not verify a paper's conclusions. Thirty of 35 HTTPS HEAD requests ended in HTTP 200. The remaining five were checked separately through web retrieval or indexing.
 
 | Key | HEAD result | Additional evidence |
 |---|---|---|
@@ -18,16 +18,24 @@ A second check covers the two TeX sources, the welcome note, the new Markdown an
 
 | HEAD outcome | Web targets | Interpretation |
 |---|---:|---|
-| 200 | 104 | Completed transport request |
+| 200 | 111 | Completed transport request |
 | 202 or 203 | 3 | Two accepted responses and one non-authoritative response |
 | 302 | 3 | A redirect stopped by the HTTPS restriction |
-| 403 | 10 | Access denied to this client |
+| 403 | 12 | Access denied to this client |
 | 405 | 1 | Method unavailable |
 | 503 | 3 | Service unavailable |
 | No HTTP status | 2 | Connection or transfer timed out |
 
-Overall, 107 of 126 distinct addresses returned 2xx. Nineteen were inconclusive. The earlier papers, the new review materials and the bibliography source audit share addresses. These totals cannot be added. The 28 registry comparisons stand independently. In particular, the [open full text of Qiu et al.](https://pmc.ncbi.nlm.nih.gov/articles/PMC12864730/) was accessible even though two publisher routes returned 503. The old OpenReview link presented a browser verification page. The current draft cites the [authors' Ambig-SWE record](https://arxiv.org/abs/2502.13069v3). Its author note supplies the conference status. We make no claim of a successful direct read of that OpenReview PDF.
+Overall, 114 of 135 distinct addresses returned 2xx. Twenty-one were inconclusive. The earlier papers, the new review materials and the bibliography source audit share addresses. These totals cannot be added. The 31 registry comparisons stand independently. In particular, the [open full text of Qiu et al.](https://pmc.ncbi.nlm.nih.gov/articles/PMC12864730/) was accessible even though two publisher routes returned 503. The old OpenReview link presented a browser verification page. The current draft cites the [authors' Ambig-SWE record](https://arxiv.org/abs/2502.13069v3). Its author note supplies the conference status. We make no claim of a successful direct read of that OpenReview PDF.
+
+An additional search on noisy program synthesis and misleading premises added three works to both checks. We appended the six new URLs in chronological order, retaining every earlier observation. The three primary sources and the two arXiv DOI redirects returned 200. The ACM DOI redirect returned 403, although the conference paper was accessible from the authors’ site and its Crossref fields matched. The comparison table identifies the exact versions. A final three-link check of the older byline returned 200 for both author-hosted sources and 403 for the TU Delft page. The latter comparison relies on the indexed bibliographic text.
 
 The previous draft also cites the earlier [Scikit Learn study](https://doi.org/10.1109/SCAM59687.2023.00030), [GitHub sampling paper](https://doi.org/10.1145/2597073.2597074) and [duplication study](https://doi.org/10.1145/3133908). Their bibliographic identities were visible in the institutional, proceedings and publisher search records. The citations remain in the earlier draft. The current article cites the expanded three-library analysis for default changes. A [Think model listing](https://ollama.com/library/olmo-3:7b-think) was indexed despite the rejected HEAD request. Exact model matching uses the separate registry and layer receipts.
+
+## Checking the printed bibliography independently
+
+[registry.py](registry.py) reads the final single-line BibTeX fields without importing the bibliography generator. Its [34 saved records](evidence/registry.jsonl) retain selected fields from separate HTTP responses. The [results](results/registry.csv) contain record locators and normalized receipt digests. The 31 journal DOIs each resolve to the expected work, including the registration. Titles and author sequences agree. For Crossref entries the check includes issue year, journal or proceedings name, volume, issue and page range or article number where supplied. The book's edition was checked separately. Four conference citations give a preprint DOI. Their DataCite metadata identify the archive record. The proceedings venue and year have separate sources. Two works have primary URLs only. A hash of a live response cannot authenticate an unretained byte stream.
+
+The other three records concern the earlier article. A check of the DOI, title, year and printed surnames found a byline discrepancy for reference 38. The [2014 manuscript](https://gousios.org/pub/promises-perils-github.pdf), [author's BibTeX](https://gousios.org/bibliography/KGBSGD14.html) and Crossref give **Kalliamvakou, Gousios, Blincoe, Singer, German, Damian**. The [TU Delft record](https://research.tudelft.nl/en/publications/the-promises-and-perils-of-mining-github/) in the search index and the earlier AiResearch draft instead give Kalliamvakou, Singer, Gousios, German, Blincoe, Damian. Use the first sequence if citing the conference paper again. The earlier version remains frozen. This work is absent from the new article's bibliography. For the abbreviated duplicate-code citation we checked only the six printed surnames. For the Scikit Learn paper we checked all five family names.
 
 [The offline check](doc_links.py) validates the packet's local links, rejects links outside the allowlist and pairs the external targets with their observations. Repeating it does not contact publishers. It cannot guarantee future access or the validity of a browser fragment. A live audit can be saved separately using `python3.11 -ISB paper/xq6eu_tse/doc_links.py --measure /tmp/new-xq6eu-links.jsonl`. Use an unused destination.

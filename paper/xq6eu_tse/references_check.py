@@ -88,8 +88,14 @@ def fetch(entries, path):
 def check(entries, path):
     rows = [decode(s) for s in path.read_bytes().splitlines()]
     needs_review = {}
-    for row,(k,mode,url) in zip(rows,urls(),strict=True):
-        require((k,mode,url)==(row["key"],row["kind"],row["url"]), "link changed " + k)
+    # Additional records are appended. Compare the full set of keyed URLs,
+    # preserving the earlier observations in their original byte order.
+    expected = set(urls())
+    require(len(rows)==len(expected)==len(list(urls())) and
+            {(r["key"],r["kind"],r["url"]) for r in rows}==expected,
+            "missing, changed or repeated publication link")
+    for row in rows:
+        k, mode = row["key"], row["kind"]
         if mode == "registry":
             require(k in entries and row["matched"] is True and row["exit"]==0, "registry " + k)
         elif row["exit"] or not 200 <= row["status"] < 300:

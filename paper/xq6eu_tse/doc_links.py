@@ -27,9 +27,9 @@ ALLOWED = set("""
 abhikrc.com aclanthology.org api.github.com api.osf.io arxiv.org bemlar.ism.ac.jp
 creativecommons.org cs.brown.edu developers.google.com dictdiffer.readthedocs.io
 discovery.ucl.ac.uk docs.celeryq.dev docs.github.com docs.ollama.com docs.python.org
-doi.org github.com huggingface.co journals.ieeeauthorcenter.ieee.org journals.plos.org
+doi.org github.com gousios.org huggingface.co journals.ieeeauthorcenter.ieee.org journals.plos.org
 link.springer.com ollama.com openreview.net osf.io pmc.ncbi.nlm.nih.gov proceedings.iclr.cc
-proceedings.neurips.cc pubmed.ncbi.nlm.nih.gov pypi.org software-lab.org valerio-terragni.github.io
+people.csail.mit.edu research.tudelft.nl proceedings.neurips.cc pubmed.ncbi.nlm.nih.gov pypi.org software-lab.org valerio-terragni.github.io
 www.computer.org www.cs.tufts.edu www.doc.ic.ac.uk www.eecs.yorku.ca www.microsoft.com
 www.nature.com
 """.split())
@@ -118,8 +118,11 @@ def compare(web, source):
     found = []
     limited = set()
     prev = None
-    for key, r in zip(web, rows, strict=True):
-        require(r["url"] == key, "unmatched source "+key)
+    # Keep attempts in time order when a later literature pass adds new URLs.
+    require(len(rows) == len(web) and {r["url"] for r in rows} == set(web),
+            "missing, unexpected or repeated address")
+    for r in rows:
+        key = r["url"]
         host = urlsplit(key).netloc
         if host in limited:
             require(r.get("skipped") == "rate limit", "service pause")
@@ -136,7 +139,7 @@ def compare(web, source):
         found.append(dict(url=key, review=counts["review"], tex=counts["tex"], entry=counts["entry"],
                           earlier=counts["earlier"], http=r.get("status"), exit=r.get("exit"),
                           redirects=r.get("redirects"), result=result))
-    return found
+    return sorted(found, key=lambda row: row["url"])
 
 
 if __name__ == "__main__":

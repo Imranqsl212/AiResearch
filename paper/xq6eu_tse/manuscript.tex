@@ -14,9 +14,9 @@ Rnj required a loader override and missed a copying criterion. Its original-runt
 For the implemented panel, stating reliability increased expected mismatch from \xval{risks/panel/hidden/risk_pct:2}\% to \xval{risks/panel/stated/risk_pct:2}\%.
 The registered hidden-minus-stated contrast was \xval{summary/primary/delta_pp:2} percentage points (paired project bootstrap 95\% interval \xval{summary/primary/low_pp:2} to \xval{summary/primary/high_pp:2}).
 A deterministic rule using the specified probabilities attained \xval{risks/rate_rule/stated/risk_pct:2}\% mismatch.
-Displaying posterior probabilities yielded \xval{risks/panel/posterior/risk_pct:2}\% mismatch, but reversing two equivalent rows changed the selected file in \xval{pairs/panel/posterior/first/changed} of \xval{pairs/panel/posterior/first/n:g} pairs.
+Displaying posterior probabilities yielded \xval{risks/panel/posterior/risk_pct:2}\% mismatch. Swapping the order of the probability rows changed the chosen file in \xval{pairs/panel/posterior/first/changed} of \xval{pairs/panel/posterior/first/n:g} pairs.
 We derive an identity connecting the direction of rate-dependent switches to their execution consequences.
-In a retrospective check, the programs differed less often on \xval{upstream/selected} arguments extracted from \xval{upstream/covered_projects} releases than on the constructed inputs for those projects.
+In a retrospective check on \xval{upstream/covered_projects} releases, mean project disagreement was lower on \xval{upstream/selected} arguments from release tests than on the original inputs.
 In three purposively selected projects, \xval{consumer_summary/withheld/changes_fixed0} of \xval{consumer_summary/withheld/changes_producer} changed outputs under row reversal remained different after a fixed downstream operation.
 The directional hypothesis lacks support.
 The findings concern controlled selection with known alternatives. Their magnitude depends on the programs, tests, and consumer of the output.
@@ -71,8 +71,9 @@ A negative average result motivates a practical question. Can we identify what s
 \subsection{Inferring intent from examples}
 In pragmatic synthesis the choice of an example conveys information about the target program~\cite{prag,pragml}.
 An interactive synthesizer can also elicit more information as the space of alternatives shrinks~\cite{ips}.
-Our experiment specifies the observation channel exactly. A known runner can select an option that the caller did not request.
-This permits a calculation of posterior expected loss for every decision~\cite{berger}.
+Handa and Rinard synthesize programs from corrupted input--output pairs~\cite{corrupt} and derive optimal losses for specified noise sources~\cite{noisylaw}.
+Our runner sometimes executes the other of two known programs. A genuine output can thus be evidence against choosing its producer.
+We can calculate posterior expected loss for each choice~\cite{berger}.
 Studies of probabilistic reasoning examine how models use distributions and update beliefs~\cite{prob,qiu}.
 Here the cost of picking the less likely option depends on the two programs' outputs on a particular workload.
 
@@ -86,10 +87,10 @@ Our later analysis of an additional check assumes access to an accurate answer a
 \subsection{Selecting and testing programs}
 Fan et al. use distinguishing inputs and a language model's choice among possible outputs to select candidate programs~\cite{osel}.
 Liang et al. intervene on visible tests and check generated programs on new inputs~\cite{tests}.
-These are close precedents for selection and for behavioral reversals, respectively.
-We hold both candidate files, their input split and their outputs fixed.
-We vary how strongly a given observed output should predict the requested one.
-The candidate set is small enough to enumerate all losses without judging an inferred specification by another model.
+He et al. show how a false premise can influence both generated candidates and the tests used to select them~\cite{trap}.
+We hold both files, their input split and their outputs fixed.
+Changing the stated reliability of the same valid observation then isolates a change in the information available for selection.
+Loss can be enumerated without asking a model to assess another model's solution.
 
 Additional tests can expose a patch or a generated solution that passes the original suite but fails on other inputs~\cite{evalplus,xin}.
 Question neighborhoods probe whether success persists across related problems~\cite{neighbours}.
@@ -175,13 +176,15 @@ The split is fixed within project.
 The designers deliberately included examples and checks that can leave the files indistinguishable.
 The split does not sample input frequencies in use.
 
-For every input we compare both defaulted calls with the two explicit calls. We retain typed returns, including the recorded container structure, or a prespecified exception class.
-A value versus an exception, or different exception classes, counts as a discrepancy.
-The original clients ran in isolated CPython 3.11 processes with both file orders.
-Three initial failures required accommodations for an operating-system query, a string subclass and package data accessed by path. The attempt logs and the revised harness remain in the archive.
-The changes did not alter the committed inputs, options or clients.
-The retrospective verification repeated both orders with pinned wheels under a read-only macOS sandbox and checked each trace.
+The original study ran both clients and explicit settings on each input, in both file orders, in isolated CPython 3.11 processes.
+Each answer indexed this call table. We compare typed returns, preserving container structure, or a prespecified exception class.
+A return versus an exception, or two different exception classes, counts as a discrepancy.
+Three initial failures required accommodations for an operating-system query, a string subclass and package data accessed by path.
+The archive retains the failures and revised harness. Inputs, options and clients remain unchanged.
+The audit reproduced both orders with pinned wheels in a read-only macOS sandbox.
 An unrepeatable call or a disagreement with the file's own explicit reference would preclude a complete primary analysis.
+We then invoked the selected client for each of the \xval{dispatch/decisions:g} main decisions outside the controls.
+All \xval{dispatch/default_calls:g} check and withheld calls reproduced the table entries.
 
 \subsection{From observation to file}
 Let $T\in\{0,1\}$ be the simulated request, with equal prior probabilities.
@@ -691,8 +694,8 @@ The separate anonymous archive in the appendix illustrates how apparent gains sh
 Those tasks score selected bindings. The present study measures the consequences of a file selection on additional calls.
 
 Two other historical samples evaluate an encoder rule derived from other test expectations in a project.
-The release sample gives a reduction of \xval{fixtures/S5/mean_reduction_pp:2} pp across \xval{fixtures/S5/projects} eligible projects.
-The enriched GitHub frame gives \xval{fixtures/E/mean_reduction_pp:2} pp across \xval{fixtures/E/projects}.
+Mean error rose from \xval{fixtures/S5/C_pct:2}\% to \xval{fixtures/S5/adaptive_pct:2}\% in the \xval{fixtures/S5/projects} eligible releases.
+It fell by \xval{fixtures/E/mean_reduction_pp:2} pp in the \xval{fixtures/E/projects} eligible projects of the enriched GitHub frame.
 Its later segment has only \xval{fixtures/later/projects} eligible projects and an interval spanning zero.
 The two segments also have little overlap in the priorities used to rank candidates. Their difference cannot isolate a time effect.
 In a separate replay with two HTTPX versions, \xval{applications/httpx/conditions/A/byte_change} of \xval{applications/httpx/conditions/A/measured} request bodies derived from test expectations changed bytes, with \xval{applications/httpx/conditions/A/read_change} observed changes after JSON decoding.
@@ -766,7 +769,7 @@ For this revision, OpenAI Codex (GPT-6) generated all sections of the manuscript
 The internal reviews are AI-generated. No human ratings enter the outcome.
 Human verification of claims, citations, contributions and final wording is pending.
 
-\IEEEtriggeratref{25}
+\IEEEtriggeratref{26}
 \bibliographystyle{IEEEtran}
 \bibliography{references}
 \end{document}

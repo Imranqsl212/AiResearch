@@ -204,7 +204,9 @@ def inspect(path):
             "directional hypothesis lacks support")), "primary and supplementary results in abstract")
         require(150<=len(abstract.split())<=250, "abstract length")
         data["abstract_words"]=len(abstract.split())
-        require(re.findall(r"^\[(\d+)\] ",text,flags=re.M) == [str(i) for i in range(1,31)],
+        from references_check import bibliography
+        count = len(bibliography())
+        require(re.findall(r"^\[(\d+)\] ",text,flags=re.M) == [str(i) for i in range(1,count+1)],
                 "reference numbering")
     else:
         require(all(x in compact(text) for x in LOCK.values()), "commitments in final layout")

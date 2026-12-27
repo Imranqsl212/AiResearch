@@ -14,7 +14,7 @@ The [prespecified contrast](paper/xq6eu_tse/results/contrasts.csv) is hidden min
 
 **Important qualification.** Each profile returned 2,076 valid replies including 480 controls. Rnj required a loader adjustment and missed one control threshold. For the original loader, 60 of 90 project–profile blocks are observed. The [conservative bounds](paper/xq6eu_tse/PROTOCOL_MATRIX.md) allow either sign. The results describe a purposive simulation. They cannot measure real-world bug rates, user preferences, or internal model reasoning.
 
-**What changed for programs?** In 21 of 30 projects both alternatives passed a separate check but disagreed elsewhere. The [case index](paper/xq6eu_tse/results/cases.csv) traces answers to selected files. In the TOML example the two files both pass, yet one loses a carriage return on readback. In a separate [three-project analysis](paper/xq6eu_tse/CONSUMERS.md) 84 of 116 changed producer outputs remained different for a fixed reader. These are repeated observations under specific consumer conventions.
+**What changed for programs?** In 21 of 30 projects both alternatives passed a separate check but disagreed elsewhere. The [case index](paper/xq6eu_tse/results/cases.csv) traces answers to selected files. A [separate execution check](paper/xq6eu_tse/DISPATCH.md) reproduced all 43,092 selected-file calls from 4,788 main decisions outside the controls. In the TOML example the two files both pass, yet one loses a carriage return on readback. In a separate [three-project analysis](paper/xq6eu_tse/CONSUMERS.md) 84 of 116 changed producer outputs remained different for a fixed reader. These are repeated observations under specific consumer conventions.
 
 ## Reproduce locally
 
@@ -24,6 +24,7 @@ Use CPython 3.11 at the repository root. The commands work offline without infer
 python3.11 -ISB paper/xq6eu_tse/verify.py --rebuild --ledger
 python3.11 -ISB paper/xq6eu_tse/recount.py --trace olmo 1686
 python3.11 -ISB paper/xq6eu_tse/recount.py --trace olmo 1689
+python3.11 -ISB paper/xq6eu_tse/dispatch.py --trace olmo 1686
 python3.11 -ISB paper/xq6eu_tse/reviewer.py --write
 ```
 

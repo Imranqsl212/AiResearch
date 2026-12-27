@@ -11,6 +11,7 @@ DESIGN_SCENARIOS.md
 DESIGN_SCENARIOS_PLAN.md
 DEVIATIONS.md
 DIAGNOSTICS_PLAN.md
+DISPATCH.md
 EXPOSURE.md
 FACTORIAL.md
 FILE_EFFECTS.md
@@ -55,6 +56,8 @@ crosscheck.py
 design.py
 design_scenarios.py
 diagnostics.py
+dispatch.py
+dispatch_run.py
 doc_links.py
 document_check.py
 estimands.py
@@ -64,6 +67,7 @@ evidence/collection.json
 evidence/consumers.jsonl
 evidence/consumers_repeat.jsonl
 evidence/coordinates.json
+evidence/dispatch.jsonl
 evidence/doc_links.jsonl
 evidence/gguf.json
 evidence/links.jsonl
@@ -76,6 +80,7 @@ evidence/public_replay.json
 evidence/publications.json
 evidence/reexecution.json
 evidence/registration.json
+evidence/registry.jsonl
 evidence/revisions.json
 evidence/sdist.json
 evidence/source_replay.jsonl
@@ -118,6 +123,7 @@ recount.py
 reexecute.py
 references.bib
 references_check.py
+registry.py
 repeat_effects.py
 replicate.py
 reports.py
@@ -153,6 +159,8 @@ results/denominators.csv
 results/design_scenarios.csv
 results/design_thresholds.csv
 results/disclosure.csv
+results/dispatch.csv
+results/dispatch.json
 results/doc_links.csv
 results/endpoints.csv
 results/exact_bootstrap.csv
@@ -196,6 +204,7 @@ results/protocol_fields.csv
 results/reader_cases.csv
 results/reader_effects.csv
 results/redraw.csv
+results/registry.csv
 results/repeat_changes.csv
 results/repeat_effects.csv
 results/repeat_order.csv
@@ -256,6 +265,7 @@ test_check_design.py
 test_chronology.py
 test_consumers.py
 test_design_scenarios.py
+test_dispatch.py
 test_doc_links.py
 test_exposure.py
 test_factorial.py
@@ -268,6 +278,7 @@ test_loader.py
 test_locations.py
 test_model.py
 test_protocol_audit.py
+test_registry.py
 test_reviewer.py
 test_sample.py
 test_selection.py

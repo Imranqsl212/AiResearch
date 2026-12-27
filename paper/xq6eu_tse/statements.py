@@ -454,6 +454,29 @@ def extended():
     """Cross-links added in the release-metadata and study-design checks."""
     from inventory import EDITION_URL
     from records import ROOT
+    replay=read("results/dispatch.json")
+    groups=table("results/dispatch")
+    primary={r["project"]:r for r in table("results/projects")}
+    c=replay["calls"]
+    limits={r["scope"]:r for r in table("results/harness_bounds")}
+    yield from parts("Direct replay",[
+        ("Three initial driver failures and 117 client batches",
+         replay["complete"] and replay["core_attempts"]==3 and replay["batches"]==3*(29+10)
+         and replay["receipt_sha256"]==file_hash(HERE/"evidence/dispatch.jsonl")),
+        ("Nine calls per eligible reply, separate controls and keyword checks",
+         replay["decisions"]==sum(int(r["decisions"]) for r in groups)==6228-3*480
+         and replay["default_calls"]==sum(int(r["default_calls"]) for r in groups)==9*replay["decisions"]
+         and c["reference"]==c["override"]==20*replay["batches"]
+         and c["withheld"]==8*c["check"]==8*replay["decisions"]),
+        ("Allowed exceptions and agreement with independently scored project arms",
+         len(groups)==replay["blocks"]==len(primary)*3*3
+         and c["check_raises"]+c["withheld_raises"]==sum(int(r["raises"]) for r in groups)
+         and all(F(row["risk_pct"])==F(primary[row["project"]][row["profile"]+"_"+row["arm"]+"_pct"])
+                 for row in groups)),
+        ("Intersections of original driver and loader requirements",
+         int(limits["initial_client_driver"]["complete_blocks"])==(30-3)*3
+         and int(limits["both"]["complete_blocks"])==(30-3)*2
+         and all(F(limits[k]["low"])<0<F(limits[k]["high"]) for k in ("initial_client_driver","both")))])
     prior=read("evidence/predecessor.json")
     old=(ROOT/SRC/"article.md").read_text()
     cite=prior["records"][0]
