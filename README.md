@@ -18,19 +18,26 @@ The [prespecified contrast](paper/xq6eu_tse/results/contrasts.csv) is hidden min
 
 **What changed for programs?** In 21 of 30 projects both alternatives passed a separate check but disagreed elsewhere. The [case index](paper/xq6eu_tse/results/cases.csv) traces answers to selected files. A [separate execution check](paper/xq6eu_tse/DISPATCH.md) reproduced all 43,092 selected-file calls from 4,788 main decisions outside the controls. In the TOML example the two files both pass, yet one loses a carriage return on readback. In a separate [three-project analysis](paper/xq6eu_tse/CONSUMERS.md) 84 of 116 changed producer outputs remained different for a fixed reader. These are repeated observations under specific consumer conventions.
 
-The [execution-order diagnostic](paper/xq6eu_tse/SEQUENCE.md) asks whether run position could explain all switches under probability-row reversal. It also shows how to check the timing of one pair. The [uncapped release check](paper/xq6eu_tse/CAP.md) reports all 195 eligible arguments separately from the first 134.
+**How much can the display change the comparison?** The two [probability orders](paper/xq6eu_tse/DISPLAY_ORDER.md) yielded 28.30% mismatch with the larger number first and 33.49% with the smaller first, averaging over rows with equal probabilities. These are post hoc summaries of stored replies. In [P09](paper/xq6eu_tse/CONVENTIONS.md), giving both orders equal weight within each layout yielded 29.17% versus 31.25% with the rate alone. Listing B's probability first yielded 32.29%, even though the larger probability still came first half the time. The [timing check](paper/xq6eu_tse/SEQUENCE.md) cannot rule out all order and drift effects. The [reader analysis](paper/xq6eu_tse/OBSERVERS.md) states exactly when an output comparison survives decoding.
+
+**What can source tests establish?** The [uncapped release check](paper/xq6eu_tse/CAP.md) reports all 195 eligible arguments separately from the first 134. In a different [historical GitHub sample](paper/xq6eu_tse/BODY_CONTRACTS.md), only seven of 738 eligible assertions could be linked syntactically to a qualifying literal JSON input. None reproduced the exact reconstructed compact argument. A replay based on the expected response cannot by itself identify the request that the project actually sent.
 
 **From a selection to a maintenance decision.** In [the w3lib example](author_review/github/EVIDENCE.md) a row reversal switches the selected file in 9 of 24 pairs. Both choices have the same expected loss, but they meet different test expectations for the same URL. The [independent trace check](author_review/github/check_evidence.py) also covers historical Kombu, Starlette and GitHub records. The [maintenance cases](paper/xq6eu_tse/MAINTENANCE_CASES.md) distinguish downstream reports, explicit contracts and hypothetical edits. No developer judgment is inferred.
 
-[Author review guide](author_review/README.md) · [Transparent Changes](paper/xq6eu_tse/TRANSPARENT_CHANGES.md) · [Unfiled Rnj registration](author_review/rnj/REGISTRATION.txt) · [GitHub registration kit](author_review/github/registration/README.md) · [Unfiled GitHub form](author_review/github/registration/REGISTRATION.txt) · [Independent assessment templates](author_review/experts/README.md)
+[Author review guide](paper/xq6eu_tse/AUTHOR_REVIEW.md) · [Transparent Changes](paper/xq6eu_tse/TRANSPARENT_CHANGES.md) · [Unfiled Rnj registration](author_review/rnj/REGISTRATION.txt) · [Selected GitHub draft A-KG](research_review/kg/README_RU.md) · [Independent assessment templates](author_review/experts/README.md)
 
 **GitHub study without expert ratings, OSF A-KG.** The investigator selected KG on December 27, 2026. The saved OSF draft matches all 29 answers and the six planned attachments at the level of their visible inventories. It remains unsubmitted. See the [draft check and outstanding decisions](research_review/kg/READINESS_RU.md) and [conditions for access](research_review/kg/CONDITIONS.md). The study asks whether showing a pre-change issue alters decision loss when a model selects between two Python revisions. A project check scores both original files. The fixed frame allows zero to 30 selected repositories. [Synthetic design analysis](research_review/POWER_ANALYSIS.md) illustrates the limited precision. Recreate the base and KG kits with `python3.11 -ISB research_review/v2/build.py` and `python3.11 -ISB research_review/kg/build_kg.py`. Run `python3.11 -ISB research_review/kg/check_saved_review.py` for an offline comparison against the dated Review observations. No submission, acquisition or measurement is authorized.
 
-**Earlier OSF A without expert ratings, version 1.** The [proposed study](author_review/github/no_experts/STUDY.md) pairs an available issue with the same prompt withholding it. Both arms present the same files in four layouts. Test agreement, including a separate unchanged check where available, cannot establish intent or severity. The [Russian author guide](author_review/github/no_experts/README.md) and [builder](author_review/github/no_experts/build.py) cover a separate unfiled kit under `output/review/OSF-A-Executable/`. Choose one GitHub plan before searching. No case retrieval or measurement is authorized.
+<details>
+<summary>Earlier GitHub proposals and their offline checks (superseded by A-KG)</summary>
+
+The following materials preserve design history. They cannot be substituted if A-KG stops.
+
+**Earlier OSF A without expert ratings, version 1.** The [proposed study](author_review/github/no_experts/STUDY.md) pairs an available issue with the same prompt withholding it. Both arms present the same files in four layouts. Test agreement, including a separate unchanged check where available, cannot establish intent or severity. The [Russian author guide](author_review/github/no_experts/README.md) and [builder](author_review/github/no_experts/build.py) cover a separate unfiled kit under `output/review/OSF-A-Executable/`.
 
 **OSF A, local preparation only.** The [author checklist in Russian](author_review/github/filing_a/README.md) and [evidence register](author_review/github/filing_a/EVIDENCE_RU.md) distinguish the six reproducible public attachments from restricted decisions. The [offline builder](author_review/github/filing_a/build.py) produces the matching English form and ZIPs under `output/review/OSF-A/`. No registration, recruitment, acquisition or measurement is authorized.
 
-**Earlier analysis using archived changes.** The [accelerated GitHub protocol in Russian](author_review/github/accelerated/README.md), [English registration A](author_review/github/accelerated/REGISTRATION.txt) and [linked B template](author_review/github/accelerated/COMMITMENT_B.md) propose a 12 April 2027 analysis opening. The historical issue window covers January through November 2026. Requirements must predate implementation. Selection, masked test construction, judgments, model calls and candidate executions remain prospective. Choose between this archival design and the earlier future-event proposal before searching. Both are unfiled.
+**Earlier analysis using archived changes.** The [accelerated GitHub protocol in Russian](author_review/github/accelerated/README.md), [English registration A](author_review/github/accelerated/REGISTRATION.txt) and [linked B template](author_review/github/accelerated/COMMITMENT_B.md) propose a 12 April 2027 analysis opening. The historical issue window covers January through November 2026. Requirements must predate implementation. Selection, masked test construction, judgments, model calls and candidate executions remain prospective. This archival design and the earlier future-event proposal are both unfiled.
 
 **Separate GitHub study for author review.** The draft requires an issue-specific maintainer statement before implementation, an intact change to one Python file, an independent test writer and verifier, and a sealed commitment before any model or test run. Report gains against keeping the base file and against uniform selection. A better offered revision can benefit even a constant-letter policy. No task search, human judgment or new model output is included. All proposal checks report blocked collection even on success. The original XQ6EU window remains closed.
 
@@ -45,6 +52,8 @@ python3.11 -ISB author_review/rnj/verify.py
 python3.11 -ISB author_review/rnj/test_verify.py
 ```
 
+</details>
+
 ## Reproduce locally
 
 Use CPython 3.11 at the repository root. The commands work offline without inference, a GPU or package installation.
@@ -53,18 +62,22 @@ Use CPython 3.11 at the repository root. The commands work offline without infer
 python3.11 -ISB paper/xq6eu_tse/recount.py --primary-only
 python3.11 -ISB paper/xq6eu_tse/verify.py --rebuild --ledger
 python3.11 -ISB paper/xq6eu_tse/check_mechanism.py
+python3.11 -ISB paper/xq6eu_tse/check_display.py
+python3.11 -ISB paper/xq6eu_tse/check_conventions.py
+python3.11 -ISB paper/xq6eu_tse/check_observers.py
+python3.11 -ISB paper/xq6eu_tse/check_bodies.py
 python3.11 -ISB paper/xq6eu_tse/recount.py --trace olmo 1686
 python3.11 -ISB paper/xq6eu_tse/recount.py --trace olmo 1689
 python3.11 -ISB paper/xq6eu_tse/dispatch.py --trace olmo 1686
 python3.11 -ISB paper/xq6eu_tse/reviewer.py --write
 ```
 
-The last command builds `paper/xq6eu_tse/output/review/Decisions.html` for offline inspection. The [guide](paper/xq6eu_tse/REPRODUCE.md) separates archive verification, optional client re-execution and packaging. The original samples below retain their own measurements. None of them enters H1.
+The last command builds `paper/xq6eu_tse/output/review/Decisions.html` for offline inspection. In **Projects**, open **What if the larger probability appears first?** and select **Check P09 · idna** to see the contrast above and follow a switch to all three original responses. The [guide](paper/xq6eu_tse/REPRODUCE.md) separates archive verification, optional client re-execution and packaging. The original samples below retain their own measurements. None of them enters H1.
 
 On macOS the optional [clean Git check](reproduction/verify_xq6eu_release.py) builds the reviewer ZIP from the files committed at `HEAD`. It checks the digest, extracts the ZIP and runs both analyses and the original archive checks. The build and tests run without network or read access to this checkout. Allow 2 GiB of temporary space outside the project. This check uses `sandbox-exec` and the optional `--viewer` flag needs Node.js.
 
 ```sh
-python3.11 -ISB reproduction/verify_xq6eu_release.py --expected e186257b4195670d0fd9c8b71f6e2b3b27617d684ed01340979838537c300873 --viewer
+python3.11 -ISB reproduction/verify_xq6eu_release.py --expected 1a8b04a63f68ea182d52e3b8e18896522a3b588985b27d695cb8e5180cf5a9db --viewer
 ```
 
 An additional [author-side check](reproduction/xq6eu_messages.py) reads the two original main uploads as data. It parses each displayed menu against the saved Python signatures, matches the journal request hashes, and computes losses and paired intervals before consulting either result table. It uses only the standard library. The raw notebooks stay private. Its [synthetic tests](reproduction/test_xq6eu_messages.py) run in a public checkout.

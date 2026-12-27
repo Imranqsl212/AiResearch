@@ -252,7 +252,7 @@ python3.11 -ISB paper/xq6eu_tse/bundle.py --replay --viewer
 На macOS можно заново собрать пакет из зафиксированных файлов `HEAD`, запретив сборке и тестам сеть и доступ к рабочей копии. Понадобятся `sandbox-exec` и 2 ГиБ свободного места во временном каталоге вне проекта.
 
 ```sh
-python3.11 -ISB reproduction/verify_xq6eu_release.py --expected e186257b4195670d0fd9c8b71f6e2b3b27617d684ed01340979838537c300873 --viewer
+python3.11 -ISB reproduction/verify_xq6eu_release.py --expected 1a8b04a63f68ea182d52e3b8e18896522a3b588985b27d695cb8e5180cf5a9db --viewer
 ```
 
 В распакованном ZIP выполняются следующие команды из каталога `XQ6EU-review`.
