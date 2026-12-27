@@ -36,3 +36,43 @@ Use only the pinned model. The event window follows the [public OLMo 3 announcem
 | The test encodes its own implementation | Report all four verdict cells, untouched-test coverage, exact traces and adverse switches. Do not select on separation. | Neither test establishes complete behavioral correctness or maintainer approval. |
 
 The [internal design audit](REVIEWER_AUDIT.md) records the initial objections. The [validity register](THREATS_TO_VALIDITY.md) describes the residual risk and evidence still needed. All judgments here are AI-assisted design work.
+
+## Could a service that ignores the issue produce stable switches?
+
+**SYNTHETIC DATA. Additional design check outside the unfiled A-KG packet.** The [schedule](v2/STUDY.md) already discloses that the first physical file and the first arm are confounded within a repository. The following example quantifies this limitation without changing the study, randomizing new codes for a real sample or selecting tasks. It gives no estimate of actual service behavior.
+
+Consider two services without access to code, issue content or verdicts. One always selects the first displayed option. The other selects the first displayed option on the earlier request of every adjacent pair and the second on the later request. This is a hypothetical alternating position preference over a continuous sequence of completed requests. An endpoint with no state or variability across requests need not have it. The predicate "earlier" is a property of the execution sequence. It is absent from the prompts.
+
+In the [full synthetic fixture](position_alias.py) all 30 invented primary checks pass only the merged file. The unchanged checks accept both. Both services have an overall gain of zero. The fixed service makes no physical switch in 120 issue pairs. The alternating service **switches in all 120**, with 60 improvements and 60 deteriorations. For the latter, every repository has a constant physical selection across all four displays in each arm. The unchanged check misses every switch. These figures come from two offline ledger reductions of fabricated events. No model or project has been run.
+
+### Why counterbalancing can leave a residual
+
+Let d be the loss of the previous file minus the loss of the merged file on the primary test. It is +1 for merged-only passes, −1 for previous-only passes, and 0 for equal verdicts. Let u be +1 for polarity 0 and −1 for polarity 1. A policy can depend on the first printed letter j and whether this is the early or late request in the pair. Write x = +1 for selecting the first option, −1 for the second, and 0 for a terminal invalid. The same four responses must apply across all tasks. Define
+
+    k = (x[A,early] − x[A,late] + x[B,early] − x[B,late]) / 4.
+
+Within either first-letter level, each arm has one early and one late decision with opposite physical orders. The common losses and the invalid contributions cancel. For polarity 0, withholding puts the previous file first on the early request and the merged file first on the late one. Polarity 1 reverses both. Thus the single repository contrast is k u d, and the mean gain in points is 100 k Σ(u d) / n. This covers all 81 deterministic rules in this restricted class. The fixed service has k = 0, the alternating service has k = 1. The result requires complete schedules and known verdicts. Do not assign missing positions zero, or apply this bound to other kinds of drift or issue-dependent behavior.
+
+### Size of the effect in a finite thought experiment
+
+For k = 1, condition on counts a, b, c of merged-only, previous-only and tied verdicts. Among n = a+b+c distinct repositories assign m = ceil(n/2) to polarity 0. If x, y, z of those come from the three groups, the gain is 100 [2(x−y)−a+b] / n. Count each combination by C(a,x) C(b,y) C(c,z) with x+y+z=m. This counts all balanced allocations for fixed verdicts. A frequency interpretation additionally assumes exchangeable allocation of the opaque codes independently of the cases.
+
+| Synthetic verdict counts a / b / c | Possible gain in points | Balanced allocations | Allocations reaching magnitude ≥10 points |
+|---|---:|---:|---:|
+| 5 / 0 / 0 | +20 only | 10 | 10 |
+| 10 / 0 / 0 | 0 only | 252 | 0 |
+| 5 / 0 / 5 | −50 to +50 | 252 | 252 |
+| 15 / 0 / 15 | −50 to +50 | 155,117,520 | 72,299,070 |
+| 30 / 0 / 0 | 0 only | 155,117,520 | 0 |
+| 15 / 15 / 0 | −100 to +100 | 155,117,520 | 72,299,070 |
+
+The ten-point cut illustrates scale. It is neither a decision threshold nor a p-value. With five merged-only tasks, assigning three of them polarity 0 and two polarity 1 leaves a 20-point mean. Reversing the service rule reverses that sign. With 15 merged-only and 15 tied tasks, 46.61% of the allocations reach magnitude ten points under this deliberately extreme policy. These are proportions of assignments under stipulated behavior. They do not predict how many tasks will qualify or how a model will respond.
+
+Report the [planned precedence cells](v2/strata.md) next to the directional switches, file-verdict table and invalid counts. Physical stability within arms and opposite choices between arms do not identify a semantic response to an issue. A service can match the same observable pattern through order alone. Do not use this demonstration to transform the primary gain, remove a polarity group, redraw codes, or authorize data access.
+
+From the repository root, run the following offline checks. The [tests](test_position_alias.py) compare all 81 rules with the proposed scorer under both polarities and all four verdict pairs, enumerate allocations directly through ten tasks, and independently verify exact first and second moments for all 5,455 nonempty verdict compositions through 30 tasks.
+
+~~~sh
+python3.11 -ISB research_review/position_alias.py
+python3.11 -ISB research_review/test_position_alias.py -q
+~~~
