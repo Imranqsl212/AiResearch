@@ -5,6 +5,7 @@ import argparse
 from decimal import Decimal, ROUND_HALF_UP
 from fractions import Fraction as F
 from io import BytesIO
+import os
 from pathlib import Path
 import sys
 
@@ -253,10 +254,17 @@ def main():
     require(reportlab.Version == "4.4.9", "use ReportLab 4.4.9 for exact rendering")
     for key, filename in (("Sans", "Vera.ttf"), ("Bold", "VeraBd.ttf")):
         pdfmetrics.registerFont(TTFont(key, str(Path(reportlab.__file__).parent/"fonts"/filename)))
-    for name, table in plots().items():
-        render(HERE/"figures"/(name + ".csv"), tabulate(table))
-        pdf = dict(projects=projects, intervals=intervals, suites=suites,receiver=receiver)[name](table)
-        render(HERE/"figures"/(name + ".pdf"), pdf, args.write)
+    # ReportLab 4.4.9 gives a parent build's SOURCE_DATE_EPOCH precedence
+    # over Canvas(invariant=1). Keep the original invariant dates and file IDs.
+    epoch = os.environ.pop("SOURCE_DATE_EPOCH", None)
+    try:
+        for name, table in plots().items():
+            render(HERE/"figures"/(name + ".csv"), tabulate(table))
+            pdf = dict(projects=projects, intervals=intervals, suites=suites, receiver=receiver)[name](table)
+            render(HERE/"figures"/(name + ".pdf"), pdf, args.write)
+    finally:
+        if epoch is not None:
+            os.environ["SOURCE_DATE_EPOCH"] = epoch
     print("Vector figures and input tables checked")
 
 
