@@ -1,5 +1,7 @@
 # Choosing between two revisions against a maintainer's requirement
 
+**Design sketch.** The [separate OSF draft](registration/README.md) specifies the proposed calendar, repository identities, additional baselines and decision rules. Refer to that version wherever the designs differ. Only public repository metadata has been reconciled for the draft. No task collection is authorized.
+
 **Draft for a separate prospective study. Unregistered. Collection disabled.** This is a proposed design for author review. It creates no OSF record, schedule, commitment to participants or authority to collect data. The proposed limits below are design choices. This study cannot fill a missing cell in XQ6EU or the proposed Rnj loader comparison.
 
 ## Question and target
