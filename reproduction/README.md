@@ -21,6 +21,8 @@ If a publisher link is unavailable, the [source index](XQ6EU_SOURCES.md) groups 
 
 The [release call comparison](XQ6EU_RELEASE_CALLS.md) asks which apparent changes in agreement with upstream literals survive when an explicit keyword keeps overriding the chosen default. Run `python3.11 -ISB reproduction/xq6eu_release_calls.py --pairs` to trace the 576 comparisons from the five covered projects. All are retrospective.
 
+The [dependence analysis](XQ6EU_DEPENDENCE.md) checks when merging recorded project groups can bring the upper percentile to zero. It gives a five-family example by hand and two offline algorithms to verify all partitions through three additional mergers. Counting groupings provides no estimate of the probability that these links exist.
+
 ### Check the primary result with two files
 
 With Node.js already installed, use the [standalone replay](xq6eu_replay.mjs) and the [original S8 ZIP](../paper/caller_study/output/Intent/S8_File.zip). It reads the ZIP in memory. It writes only to standard output on success, never executes archived code and has no npm dependencies. Tested on Node.js 26.10.0. Run from the repository root or pass an explicit path if the files are elsewhere.
