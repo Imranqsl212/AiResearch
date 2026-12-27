@@ -126,6 +126,14 @@ Use [the separate replay](DISPATCH.md) to check the link to an actual call for e
 
 The [cap sensitivity check](CAP.md) uses `python3.11 -ISB paper/xq6eu_tse/cap.py` to compare all remaining arguments and the literal expectations missing from the earlier capped screen. Its output stays separate from that screen.
 
+To check the [comparison of targets](CAP.md), use the same cap command. The [target table](results/cap_targets.csv) counts a stated decision once for each posterior order. Inspect OLMo 1317 and 1355 and the P29 rows in [the initial join](results/assertion_sites.csv). The [extra sites](results/cap_sites.csv) resolve earlier unknowns only in P10. On P29 every linked site omits the keyword.
+
+~~~sh
+python3.11 -ISB paper/xq6eu_tse/dispatch.py --trace olmo 1317
+python3.11 -ISB paper/xq6eu_tse/dispatch.py --trace olmo 1355
+python3.11 -ISB paper/xq6eu_tse/trace_value.py --claim caller_target
+~~~
+
 ## Which source supports a claim?
 
 | Question | Inputs | Verification path and result |

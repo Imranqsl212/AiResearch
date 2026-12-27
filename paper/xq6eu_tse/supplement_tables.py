@@ -482,9 +482,19 @@ def response_rules():
     yield from ledger("RESPONSE_MAPS",3,src,out)
 
 
+def caller_targets():
+    out=[]
+    for r in data("cap_targets"):
+        if r["left"]=="stated":
+            out.append([*fields(r,"project sites pairs switches"),
+                        num(100*F(r["request_delta"]),2,True),num(100*F(r["site_delta"]),2,True),
+                        *fields(r,"gain_loss loss_gain")])
+    yield from ledger("CAP",4,"results/cap_targets.csv",out)
+
+
 def validate(write):
     functions = (assertions,historical,sensitivity,behavior,models,protocol,release_cap,sequence,retrospective,
-                 review_capacity,response_rules)
+                 review_capacity,response_rules,caller_targets)
     checked_rows = [row for func in functions for row in func()]
     count, tables, files = 0, set(), set()
     for r in checked_rows:

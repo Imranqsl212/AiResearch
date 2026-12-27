@@ -48,6 +48,28 @@ The [additional site join](results/cap_sites.csv) accounts for all 14 initially 
 
 The [third URL](results/cap_pairs.csv) has digest prefix `d69214a1f8d7` in `tests/test_url.py`. The value expected at line 1356, with the setting omitted, uniquely matches file 0. At line 1360 the explicit option uniquely matches file 1. The three paired arguments all have opposing expectations. Applying the same 24 posterior pairs to each gives 27 changes of the matching expectation in 72 paired applications, including nine on the third argument. The [one-row-per-application comparison](results/cap_links.csv) retains the prior 18 changes in 48 previous applications. Only nine distinct model switches are involved. The calibrated expected loss stays 5/16 for either file. A release author's test for a default and a test for an explicit alternative can both be correct.
 
+## Does agreement with a request imply agreement with a release?
+
+**Exploratory, after the two earlier comparisons.** A local plan at `1205d182` distinguished keeping an upstream keyword from replacing it before matching all decisions. We chose to cross the two directions of change after seeing the project results. The primary study, argument screen and initial joins remain fixed. No additional calls were made.
+
+The preceding URL count describes what the chosen default returns if used without an override. Retaining an explicit argument can give a different answer. Here we preserve the option at each of the four sites specifying it and use the corresponding recorded reference. This assumes ordinary keyword forwarding. We apply each chosen default only at the other 61 sites. All 65 literals agree with file 0 under that rule. File 1 misses three omitted sites in P10 and eleven in P29. Forcing the default even at explicit sites would make the three same-input pairs in P10 impossible to satisfy simultaneously. This distinction matters when interpreting a proposed default-only change.
+
+For each project with linked expectations, compare the stated rate with the added posterior. The [calculation](results/cap_targets.csv) also includes hidden versus stated. Within a project, the fraction of site misses is the weighted average of the two files' miss fractions, with weights equal to their selection shares. Each richer display has one less informative mate. An earlier decision occurs twice. A positive difference favors the richer display. Request gain measures the reduction in expected mismatch on the project's eight withheld calls. Site gain measures the increase in agreement with the release literals. They use different inputs and reference values.
+
+| Project | Sites | Pairs | File switches | Request gain (pp) | Site gain (pp) | Request gain, site loss | Request loss, site gain |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| P02 | 3 | 96 | 31 | +3.65 | 0.00 | 0 | 0 |
+| P05 | 2 | 48 | 9 | 0.00 | 0.00 | 0 | 0 |
+| P10 | 47 | 48 | 17 | 0.00 | −0.40 | 0 | 0 |
+| P28 | 1 | 96 | 10 | +5.00 | 0.00 | 0 | 0 |
+| P29 | 12 | 96 | 28 | +7.50 | −1.91 | 11 | 4 |
+
+Only P29 has a nonzero contrast for both targets. In sqlglot 26.33.0 the 12 matched sites in `tests/test_transpile.py` all omit `identify` and compare the first output string. Eleven sites, all within lines 25–45, match only the unquoted file. One agrees with both. Eleven correlated expectations could encode one convention. There is no evidence here about database results, general software correctness or whether any maintainer would adopt the chosen file. The other 25 projects lack matched sites and cannot be scored on this target.
+
+For example, OLMo 1317 and 1355 share the layout and a one-in-ten chance that the runner used the requested option. The unquoted calibration output thus favors the quoted option. A changes to B. Both return `SELECT 1` on the separate check. The six differing withheld calls include `SELECT x FROM t` versus `SELECT "x" FROM "t"`. Expected mismatch falls from 67.5% to 7.5%, while the count of missed release literals rises from zero to eleven.
+
+Overall, 20 of the 28 switches in P29 reduce simulated risk and eight raise it. Thus (20 − 8) × 0.6 / 96 = 0.075. Thirteen gain release matches and fifteen lose them. Thus (13 − 15) × 11 / (96 × 12) = −11/576. Equivalently, file 1's share rises from 23/48 to 48/96. These repeated site comparisons do not increase the number of distinct decisions.
+
 ## Verification
 
 The first two commands work in the extracted archive and read existing records only.

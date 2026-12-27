@@ -16,6 +16,17 @@ from design import clients
 
 
 class TestRanges(unittest.TestCase):
+    def test_explicit_keyword_is_not_replaced(self):
+        for mode,expected in (("explicit0",[0,0]), ("explicit1",[1,1]), ("omitted",[0,1])):
+            self.assertEqual(cap.caller_misses([dict(mode=mode,match="only0")]),expected)
+        self.assertEqual(cap.caller_misses([dict(mode="omitted",match="only0"),
+                                           dict(mode="explicit1",match="only1")]),[0,1])
+        self.assertEqual(cap.caller_misses([dict(mode="omitted",match="both"),
+                                           dict(mode="explicit1",match="neither")]),[1,1])
+        for bad in ([],[dict(mode="wrong",match="only1")],[dict(mode="omitted",match="unknown")]):
+            with self.assertRaises(ValueError):
+                cap.caller_misses(bad)
+
     def test_all_small_populations(self):
         for n in range(1,10):
             for d in range(n+1):

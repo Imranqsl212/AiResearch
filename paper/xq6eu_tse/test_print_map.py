@@ -45,12 +45,14 @@ class TestPrintMap(unittest.TestCase):
     def test_occurrence_order_and_table(self):
         records=m.ledger(self.rows,self.proof)
         self.assertEqual([r["occurrence"] for r in records],list(range(1,len(records)+1)))
-        self.assertEqual(Counter(r["pdf"] for r in records),{"manuscript.pdf":357,"appendix.pdf":1750})
-        self.assertEqual(Counter(r["pdf"] for r in records if r["claim"]!="response"),
+        self.assertEqual(Counter(r["pdf"] for r in records),{"manuscript.pdf":364,"appendix.pdf":1757})
+        prior=[r for r in records if r["claim"]!="caller_target"]
+        self.assertEqual(Counter(r["pdf"] for r in prior),{"manuscript.pdf":357,"appendix.pdf":1750})
+        self.assertEqual(Counter(r["pdf"] for r in prior if r["claim"]!="response"),
                          {"manuscript.pdf":353,"appendix.pdf":1741})
-        self.assertEqual(Counter(r["pdf"] for r in records if r["claim"] not in ("response","referral")),
+        self.assertEqual(Counter(r["pdf"] for r in prior if r["claim"] not in ("response","referral")),
                          {"manuscript.pdf":353,"appendix.pdf":1695})
-        self.assertEqual(Counter(r["pdf"] for r in records if
+        self.assertEqual(Counter(r["pdf"] for r in prior if
                          r["claim"] not in ("sorting","reader_bound","historical_link","referral","response")),
                          {"manuscript.pdf":345,"appendix.pdf":1625})
         cells=[r for r in records if r["source"]==m.TABLE]

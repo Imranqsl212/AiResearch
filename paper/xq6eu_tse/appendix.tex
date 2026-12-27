@@ -805,8 +805,8 @@ Taking the lower or upper counts together across projects gives attainable mean 
 The \xval{assertions/unknown} earlier unmatched sites on \xval{assertions/missing_inputs} inputs now have results.
 Across both series, \xval{cap_modes/union/omitted/only0} omissions match file 0 alone and \xval{cap_modes/union/omitted/both} match both.
 All \xval{cap/explicit_agree} explicit settings match file 1 alone.
-Including the third URL gives \xval{cap/opposing_changes}/\xval{cap/paired_applications} changes of matching expectation, reusing the same \xval{assertions/paired/switched} switches. An omission cannot establish caller intent.
-
+Including the third URL gives \xval{cap/opposing_changes}/\xval{cap/paired_applications} changes in default agreement from the same \xval{assertions/paired/switched} switches. Explicit settings remain effective under either default.
+\par A later comparison retained each call's keywords. In P29 all \xval{cap_targets/P29/stated/sites} sites omit \code{identify}. File zero matches all, file one misses \xval{cap_targets/P29/stated/miss1}. Pair each of \xval{cap_targets/P29/stated/left_replies} stated choices with both posterior orders. Of the switches, \xval{cap_targets/P29/stated/request_gains} reduce simulated risk and \xval{cap_targets/P29/stated/request_losses} raise it. Only \xval{cap_targets/P29/stated/site_gains} gain literal matches and \xval{cap_targets/P29/stated/site_losses} lose them. No database query ran.\par
 \begin{table}[t]
 \caption{Additional correct groups in the anonymous archive. Pc and Pd denote identifier prefixes. Both profiles have zero losses under each grouping.}
 \label{tab:anonymous}
@@ -1421,7 +1421,7 @@ Panel & \xval{review_budget/panel/matched/disagree/mismatch_given_accept_pct:2} 
 \end{table}
 
 \subsection{What follows from the design}
-If only one file passes, every pass is correct for the simulated request. If both pass, let $p$ be the displayed probability of the chosen setting and let $d$ be the fraction of withheld inputs on which the files differ. The conditional expected loss is $d(1-p)$, with the same $d$ for every decision in the stratum. Exchanging an accepted choice for one with larger $p$ cannot increase that loss. The ranking therefore needs no withheld outcomes. This sign is a property of the design.
+If only one file passes, the pass identifies the requested file. If both pass, the conditional risk is $d(1-p)$ for displayed probability $p$ and withheld disagreement fraction $d$. Since $d$ is fixed within a stratum, preferring larger $p$ cannot raise risk. Ranking needs no withheld outcomes. The sign follows from the design.
 
 Suppose the calibration distinguishes the files and the check accepts both. Let $s$ be the share of pairs that switch, and $u$ the share that select the less likely file in both orders. Each switch presents one choice of each probability, so the less likely file has mass $u+s/2$. Deferring all switches removes wrong-file mass $s/2$. Probability ranking at the same volume removes
 \[
@@ -1430,9 +1430,9 @@ Suppose the calibration distinguishes the files and the check accepts both. Let 
 This saves $0.8d\min(u,s/2)$ in joint mismatch. If either $s$ or $u$ is zero, the rules tie. Equal probabilities also give no ranking. The size of the gain depends on how often both patterns occur in the same project and profile.
 
 \subsection{Changing the constraint}
-As an alternative fixed budget, refer one quarter of passes within each stratum. Mismatch among accepted choices is \xval{review_budget/panel/quarter/disagree/mismatch_given_accept_pct:2}\% when disagreement takes priority and \xval{review_budget/panel/quarter/probability/mismatch_given_accept_pct:2}\% when lower probability takes priority. These rules do not require the observed switching frequency to set the target.
+Fixing referrals at one quarter of passes per stratum removes dependence of the budget on switching. Among accepted choices, mismatch is \xval{review_budget/panel/quarter/disagree/mismatch_given_accept_pct:2}\% with disagreement first and \xval{review_budget/panel/quarter/probability/mismatch_given_accept_pct:2}\% with lower probability first.
 
-In Table~\ref{tab:refer}, \emph{Below half} refers every passing selection below that probability. \emph{Replace} instead selects the more probable file directly before the check, choosing file zero in a tie. It needs no model. These policies have different acceptance rates. A higher referral rate can lower residual risk by withholding more decisions. The analysis supplies no human judgments, review times, calibrations for other tasks or estimates of harm.
+In Table~\ref{tab:refer}, \emph{Below half} refers passes below that probability. \emph{Replace} takes the more probable file before checking, choosing file zero for ties, without a model. Withholding more decisions can lower risk. We have no human judgments, review times, external calibration or estimates of harm.
 \section{Can a fixed letter error account for the choices?}
 In this post hoc check, allow any mapping from the more probable setting to a letter, separately by arm, project, profile, assignment, menu and probability row order. Match the two informative prompts with the same posterior. Only the observation and rate lines differ. A split forces one mismatch with any fixed mapping. Each agreeing pair can be fit exactly because the two settings can map independently.
 

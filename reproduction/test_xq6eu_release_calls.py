@@ -154,6 +154,29 @@ class AlternateCalculation(unittest.TestCase):
                              ["SELECT x FROM t",'SELECT "x" FROM "t"'])
             self.assertEqual(sum(a != b for a,b in (c["selected"] for c in calls[2:])),6)
 
+    def test_public_target_table(self):
+        rows_by_key = rows("cap_targets")
+        self.assertEqual(len(rows_by_key), 10)
+        projects = self.data["all"]["panel"]["projects"]
+        self.assertCountEqual([(r["project"],r["left"]) for r in rows_by_key],
+                              list(product(projects, ("hidden","stated"))))
+        for row in rows_by_key:
+            project = projects[row["project"]]
+            keep = project["agreements"]["preserve"]
+            self.assertEqual(keep["frontier"]["fixed"], [int(row["miss0"]),int(row["miss1"])])
+            t = keep["contrasts"][row["left"]]
+            self.assertEqual(t["pairs"], int(row["pairs"]))
+            self.assertEqual(t["switches"], int(row["switches"]))
+            self.assertEqual(t["rates"]["delta"], Q(row["site_delta"]))
+            self.assertEqual(t["rates"]["request_delta"], Q(row["request_delta"]))
+            counts = t["switch_directions"]
+            self.assertEqual((counts["gain/loss"], counts["loss/gain"]),
+                             (int(row["gain_loss"]), int(row["loss_gain"])))
+            for i, prefix in enumerate(("request","site")):
+                for tag,column in (("gain","gains"),("loss","losses")):
+                    self.assertEqual(sum(n for k,n in counts.items() if k.split("/")[i]==tag),
+                                     int(row[prefix+"_"+column]))
+
     def test_printed_tables(self):
         doc = (Path(__file__).parent / "XQ6EU_RELEASE_CALLS.md").read_text(encoding="utf8")
         report = self.data["all"]["panel"]

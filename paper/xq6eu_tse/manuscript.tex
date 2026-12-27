@@ -656,17 +656,17 @@ Only \xval{cap/explicit_linked} sites specify a setting. Each agrees uniquely wi
 
 In \code{w3lib}, \xval{cap/paired_arguments} URLs appear in tests both with and without an explicit \code{keep\_fragments=True}.
 One file alone matches the omitted setting's expectation and the other alone matches the explicit one.
-Of \xval{assertions/paired/orders} distinct prompt pairs, \xval{assertions/paired/switched} switch which expectation the selected file meets.
-Both choices have expected loss \xval{cases/P10/x_loss} because the calibration URL has no fragment and reveals nothing about the request.
-Applying those pairs to all three URLs gives \xval{cap/opposing_changes} changes in \xval{cap/paired_applications} comparisons. These reuse the same decisions.
-
+Of \xval{assertions/paired/orders} prompt pairs, \xval{assertions/paired/switched} switch which expectation the default meets.
+Both choices have expected loss \xval{cases/P10/x_loss} because the calibration URL lacks a fragment.
+Reusing the choices on all three URLs gives \xval{cap/opposing_changes} changes in \xval{cap/paired_applications} comparisons. An explicit keyword overrides either default.
+\par For \code{sqlglot} (post hoc), adding the posterior reduced expected mismatch on withheld calls by \xval{cap_targets/P29/stated/request_pp:2} pp. Agreement with \xval{cap_targets/P29/stated/sites} release strings changed by \xval{cap_targets/P29/stated/site_pp:2} pp. Of \xval{cap_targets/P29/stated/switches} file switches in \xval{cap_targets/P29/stated/pairs} pairs, \xval{cap_targets/P29/stated/gain_loss} reduced mismatch but lost literal matches. The reverse occurred \xval{cap_targets/P29/stated/loss_gain} times.\par
 \emph{Changing one end of an interface.}
 In Fig.~\ref{fig:receiver}, the model's second choice has lower expected loss across the simulated requests.
 Yet a consumer that expects the original coordinate order now sees the two components reversed.
 Matching the decoder to the encoder restores the pair.
-A similar problem arises with flattened dictionaries. A dot splitter cannot reconstruct a nested lookup from a key joined with an underscore.
-For a list of changes to a dictionary the converse occurs.
-Grouping additions differently changes the list but applying it to an empty dictionary yields the same state.
+A dot splitter likewise cannot recover a nested key joined with an underscore.
+Grouping dictionary additions differently changes their list.
+Applying either list to an empty dictionary yields the same state.
 
 In these three projects, \xval{consumer_summary/withheld/switches}/\xval{consumer_summary/withheld/pairs} posterior row pairs changed files.
 Across \xval{consumer_summary/withheld/applications:g} paired applications to the withheld inputs, \xval{consumer_summary/withheld/changes_producer} producer results changed.
@@ -680,16 +680,16 @@ Rounding to five decimal places reproduced the readbacks.
 
 \section{Discussion}
 \subsection{Which behavior must the caller preserve?}
-Consider the \code{w3lib} calls. For one fixed menu, OLMo selected the file that drops the fragment, then the file that keeps it when we reversed the probability rows.
-Both behaviors have precedents in release tests for the same URL. Should a link extractor preserve links to different sections?
-A URL without a fragment cannot settle the question. A fragment separates the files. The caller determines what to assert.
+For one fixed menu in \code{w3lib}, reversing the probability rows switched OLMo from dropping to retaining the fragment.
+Both behaviors appear in tests for the same URL. A maintainer must ask whether a link extractor should distinguish sections.
+Likewise, matching historical SQL strings can reward a fixed quoting convention even when the user requests another.
 \par For an encoder, the deployed decoder matters. Updating both ends can conceal what breaks when only the writer changes.
-\par The negative contrast is small relative to the five-point target. Yet there was room for a much larger gain. The rate rule needs only the visible outputs and the stated sampling process. Its advantage over hidden reliability was \xval{theoretical_headroom/all/panel/available_pp:2} pp. The stated choices fell \xval{theoretical_headroom/all/panel/gap_pp:2} pp short of that rule. The result concerns how these profiles responded to a particular display. It provides little reason to suppress reliable information in practice.
+\par The negative contrast is small relative to the five-point target. A rule using only the visible outputs and stated sampling process could gain \xval{theoretical_headroom/all/panel/available_pp:2} pp over hidden reliability. The stated choices fell \xval{theoretical_headroom/all/panel/gap_pp:2} pp short of that rule. These results give little reason to suppress reliable information in practice.
 Omitting OLMo reverses the sign. Even within a layout, a fixed translation from the more probable setting to a letter cannot explain all the choices. Prompt-dependent copying errors remain plausible, especially given Rnj's failed control.
 \par What if the caller ignores some differences? In a post hoc analysis, a fixed reader could bring the primary contrast to zero by erasing a particular set of \xval{observer_bounds/hidden/stated/panel/output/common/0/reach_or_pass_zero} of the \xval{observer_bounds/hidden/stated/panel/output/common/0/distinctions} distinguishing input pairs. No common reader could make the balanced posterior display worse than stating the rate alone under the original weights. A different comparison for each request can reverse this conclusion (appendix).\par
-We quantified an idealized follow-up after the original check passes.
-We reserved one of the eight withheld inputs as a possible additional question, evaluated all policies on the same other seven, and rotated the reserved input.
-A flag removes a choice from automatic acceptance. It does not repair it.
+After a pass we simulated a follow-up.
+We rotated one of eight withheld inputs into a possible extra check and scored all policies on the remaining seven.
+A flag defers a choice without repairing it.
 In the posterior arm, doing nothing further leaves a discrepancy on at least one of the seven for \xval{triage/panel/posterior/check/silent_given_accept_pct:2}\% of automatically accepted mass.
 Flagging disagreements between the two row orders reduces automatic acceptance to \xval{triage/panel/posterior/order/accept_pct:2}\% of the original mass, but still leaves \xval{triage/panel/posterior/order/silent_given_accept_pct:2}\% of accepted mass with a discrepancy.
 Testing the reserved input against a trusted answer leaves \xval{triage/panel/posterior/fresh/silent_given_accept_pct:2}\% of the resulting accepted mass with a discrepancy.

@@ -65,7 +65,7 @@ The [selection rules](../paper/xq6eu_tse/ASSERTION_PLAN.md) identify a very smal
 
 ## Recompute
 
-From the repository root with CPython 3.11. Nothing is extracted. The data sources are the pinned S8, assertion, upstream and cap receipts already present. The last command uses a separate join of the released ledger and CSV sites. It checks all paired identifiers, both weightings and each profile. The original paper and reviewer ZIP are unchanged.
+From the repository root with CPython 3.11. Nothing is extracted. The data sources are the pinned S8, assertion, upstream and cap receipts already present. The last command uses a separate join of the released ledger and CSV sites. It checks all paired identifiers, both weightings and each profile. After this analysis the draft added the P29 illustration. The review packet contains a [separate calculation](../paper/xq6eu_tse/cap.py) of the [preserved-keyword comparison](../paper/xq6eu_tse/results/cap_targets.csv) for all five projects. The tests compare both routes. The counterfactual that discards keywords remains outside the article.
 
 ~~~sh
 python3.11 -ISB reproduction/xq6eu_release_calls.py

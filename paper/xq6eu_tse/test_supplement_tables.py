@@ -41,7 +41,10 @@ class SupplementTables(unittest.TestCase):
             self.assertTrue(1 <= min(columns) <= max(columns) <= len(values))
         added={"DISPLAY_ORDER.md":24,"CONVENTIONS.md":24,"OBSERVERS.md":51,"BODY_CONTRACTS.md":90,
                "REVIEW_BUDGET.md":77,"RESPONSE_MAPS.md":168}
-        prior=[r for r in items if r["document"] not in added]
+        targets=[r for r in items if r["document"]=="CAP.md" and r["table"]=="4"]
+        self.assertEqual(len(targets),5)
+        self.assertTrue(all(r["columns"]=="1 2 3 4 5 6 7 8" for r in targets))
+        prior=[r for r in items if r["document"] not in added and r not in targets]
         self.assertEqual(len(set(docs)-set(added)),17)
         self.assertEqual(len(prior),118)
         self.assertEqual(sum(len(r["columns"].split()) for r in prior),627)
@@ -54,9 +57,12 @@ class SupplementTables(unittest.TestCase):
         previous=(HERE/"results/supplement_tables.csv").read_bytes().splitlines(keepends=True)[:163]
         self.assertEqual(sha(b"".join(previous)),"5b5d3e48bc56f55e1d8ccd4365b704afdef49a5c230aecd3e661ec019f71c8a4")
         self.assertEqual(len(set(docs)-{"REVIEW_BUDGET.md","RESPONSE_MAPS.md"}),21)
-        self.assertEqual(sum(r["document"] not in {"REVIEW_BUDGET.md","RESPONSE_MAPS.md"} for r in items),149)
+        self.assertEqual(sum(r["document"] not in {"REVIEW_BUDGET.md","RESPONSE_MAPS.md"}
+                             for r in items if r not in targets),149)
         self.assertEqual(len(docs),23)
-        self.assertEqual(len(items),182)
+        self.assertEqual(len(items),187)
+        old=(HERE/"results/supplement_tables.csv").read_bytes().splitlines(keepends=True)[:183]
+        self.assertEqual(sha(b"".join(old)),"f47a5619b5923c51e805c597729be3c8bf244859a75ac0c30e1e0a3047c713ad")
         self.assertEqual([len(t) for t in docs["RESPONSE_MAPS.md"]],[8,4,8])
         self.assertEqual([len(t) for t in docs["REVIEW_BUDGET.md"]],[4,4,5])
         self.assertEqual(len(docs["SEQUENCE.md"]),2)

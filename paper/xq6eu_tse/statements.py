@@ -821,6 +821,35 @@ def response_rules():
              for (p,a,g),r in data.items() if a=="stated"))])
 
 
+def release_targets():
+    """Reconcile both targets against the existing profile and site summaries."""
+    rows=table("results/cap_targets")
+    projects={r["project"]:r for r in table("results/projects")}
+    right=[r for r in rows if r["left"]=="stated"]
+    sql,=[r for r in right if r["project"]=="P29"]
+    def agreement(r):
+        x=projects[r["project"]]
+        return abs(F(x["panel_"+r["left"]+"_pct"])-F(x["panel_"+r["right"]+"_pct"])-
+                   100*F(r["request_delta"]))<F(1,10**9)
+    def trade(r):
+        return F(r["site_delta"])==F((int(r["site_gains"])-int(r["site_losses"]))*
+            abs(int(r["miss1"])-int(r["miss0"])),int(r["sites"])*int(r["pairs"]))
+    yield from parts("post hoc release targets",[
+        ("Every linked site is covered once per comparison, keeping explicit options",
+         len(rows)==10 and len(right)==5 and
+         tuple(sum(int(r[k]) for r in right) for k in ("sites","omitted","miss0","miss1"))==(65,61,0,14)),
+        ("Each simulated risk difference reproduces the same three-profile project contrast",
+         all(agreement(r) for r in rows)),
+        ("Net site matches follow the direction counts and only SQL changes on both targets",
+         all(trade(r) for r in rows) and
+         [r["project"] for r in right if F(r["site_delta"]) and F(r["request_delta"])]==["P29"]),
+        ("On P29 both two-way margins account for the same switches",
+         [int(sql[k]) for k in ("sites","omitted","miss1","left_replies","pairs","switches","request_gains",
+                                "request_losses","site_gains","site_losses","gain_loss","loss_gain")]==
+         [12,12,11,48,96,28,20,8,13,15,11,4] and
+         F(sql["request_delta"])==F(3,40) and F(sql["site_delta"])==F(-11,576))])
+
+
 def main():
     p=argparse.ArgumentParser(description=__doc__)
     p.add_argument("--write",action="store_true")
@@ -828,7 +857,7 @@ def main():
     with Source() as data:
         claims,literals=inspect_text(data)
         checked=[*design_checks(data),*calculations(),*secondary(data),*additional(),*extended(),
-                 *caller_checks(),*referrals(),*response_rules()]
+                 *caller_checks(),*referrals(),*response_rules(),*release_targets()]
     for label,rows in [("statements",claims),("literal_numbers",literals),("statement_checks",checked)]:
         render(HERE/"results"/(label+".csv"),tabulate(rows),a.write)
     print(len(claims),"claim groups,",len(literals),"literal tokens,",len(checked),"evidence checks")

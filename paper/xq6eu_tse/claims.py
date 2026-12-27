@@ -37,7 +37,7 @@ KEYS = dict(
     upstream_profiles="group profile", upstream_projects="project", cases="project",
     assertion_modes="mode", assertion_projects="project",
     cap_profiles="series group profile", cap_projects="project", cap_ranges="metric",
-    cap_modes="series mode",
+    cap_modes="series mode", cap_targets="project left",
     leave_one_out="project", reader_cases="project input_index",
     sample_b="frame scope", sample_c="frame subset", sample_operations="frame subset api",
     sample_d="frame subset analysis",

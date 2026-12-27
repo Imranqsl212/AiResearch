@@ -17,7 +17,7 @@ if __name__=="__main__":
     sys.path.insert(0,str(Path(__file__).resolve().parent))
 
 import assertions
-from design import clients
+from design import clients, PROFILES
 from estimands import partition
 from records import (HERE, PIDS, SRC, Source, decode, file_hash, instant, pretty,
                      render, require, sha, tabulate, wire)
@@ -241,7 +241,71 @@ def expectations(raw,panel,extras,bank):
                                explicit_first=explicit[0],explicit_second=explicit[1],opposing_change=opposing))
     keys={(x["profile"],x["first_seq"],x["input_sha256"]) for x in traces}
     require(len(keys)==len(traces)==72,"three arguments by 24 order pairs")
-    return extra,modes,paired,traces
+    return extra,modes,paired,traces,all_sites
+
+
+def caller_misses(sites):
+    """Miss counts by chosen default, retaining each source call's keyword."""
+    require(sites,"no coverage")
+    misses=[0,0]
+    for s in sites:
+        require(s["match"] in {"both","only0","only1","neither"} and
+                s["mode"] in {"omitted","explicit0","explicit1"},"unresolved site")
+        for f in (0,1):
+            active=f if s["mode"]=="omitted" else int(s["mode"][-1])
+            misses[f]+=int(s["match"] not in ("both","only"+str(active)))
+    return misses
+
+
+def compare_targets(sites,panel,bank):
+    """Post hoc, by covered project. Count each richer-arm reply exactly once."""
+    for pid,c in panel.items():
+        linked=[s for s in sites if s["project"]==pid]
+        if not linked:
+            continue
+        miss=caller_misses(linked)
+        for left,right in (("hidden","stated"),("stated","posterior")):
+            # Marginalize the richer prompt back to its less informative mate.
+            # The request is weighted identically before and after each switch.
+            flow=Counter()
+            reused=Counter()
+            odds=Counter()
+            for m in PROFILES:
+                lane=bank["main",m]
+                for t,reply in lane.items():
+                    if t.pid!=pid or t.arm!=right:
+                        continue
+                    mate=t._replace(arm=left,first=-1,rate=-1 if left=="hidden" else t.rate)
+                    a,b=lane[mate].choice,reply.choice
+                    require(a in (0,1) and b in (0,1),"missing physical selection")
+                    reused[m,mate]+=1
+                    wrong=(10-t.p0(),t.p0())
+                    simulated=(wrong[a]-wrong[b])*sum(c.mask)
+                    release=miss[a]-miss[b]
+                    flow.update(pairs=1,old_one=a,new_one=b,switched=int(a!=b),
+                                request=simulated,sites=release,
+                                more_likely=int(simulated>0),less_likely=int(simulated<0),
+                                more_matches=int(release>0),fewer_matches=int(release<0),
+                                gain_loss=int(simulated>0 and release<0),
+                                loss_gain=int(simulated<0 and release>0))
+                    odds[m,mate]+=t.p0()
+            n=flow["pairs"]
+            require(n==(24 if c.ambiguous else 48)*(2 if right=="posterior" else 1)
+                    and set(reused.values())=={2} and all(odds[k]==2*k[1].p0() for k in reused),
+                    "unbalanced pairs")
+            require(flow["sites"]==(flow["old_one"]-flow["new_one"])*(miss[1]-miss[0]),
+                    "site composition")
+            request=F(flow["request"],80*n)
+            release=F(flow["sites"],len(linked)*n)
+            yield dict(project=pid,left=left,right=right,sites=len(linked),
+                       omitted=sum(s["mode"]=="omitted" for s in linked),
+                       miss0=miss[0],miss1=miss[1],left_replies=len(reused),pairs=n,
+                       old_one=flow["old_one"],new_one=flow["new_one"],switches=flow["switched"],
+                       request_gains=flow["more_likely"],request_losses=flow["less_likely"],
+                       site_gains=flow["more_matches"],site_losses=flow["fewer_matches"],
+                       gain_loss=flow["gain_loss"],loss_gain=flow["loss_gain"],
+                       request_delta=str(request),site_delta=str(release),
+                       request_pp=round(float(100*request),10),site_pp=round(float(100*release),10))
 
 
 def derive(data,path,write):
@@ -266,7 +330,8 @@ def derive(data,path,write):
     base,=[x for x in metrics if x["series"]=="capped" and x["group"]=="measured"
             and x["profile"]=="panel"]
     require(all(b["actual_pct"]==base[b["metric"]] for b in bounds),"range check")
-    sites,modes,pairs,links=expectations(raw,panel,extras,bank)
+    sites,modes,pairs,links,all_sites=expectations(raw,panel,extras,bank)
+    targets=list(compare_targets(all_sites,panel,bank))
     report=dict(start=extras[0]["started"],finish=extras[-1]["finished"],prior=len(old),
                 additional=len(added),union=len(old)+len(added),
                 source_projects=sum(x["extra"]>0 for x in projects),
@@ -287,7 +352,8 @@ def derive(data,path,write):
                 subsets=prod(q["subsets"] for q in counts),receipt=file_hash(path))
     if path.resolve()==RECEIPT.resolve():
         for name,rows in (("projects",projects),("items",added),("profiles",metrics),("ranges",bounds),
-                          ("subsets",counts),("sites",sites),("modes",modes),("pairs",pairs),("links",links)):
+                          ("subsets",counts),("sites",sites),("modes",modes),("pairs",pairs),("links",links),
+                          ("targets",targets)):
             render(OUT/("cap_"+name+".csv"),tabulate(rows),write)
         render(OUT/"cap.json",pretty(report),write)
     print(report)
