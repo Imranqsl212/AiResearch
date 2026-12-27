@@ -23,3 +23,40 @@ The main stated arm has 270 split pairs out of 648. Its full signed contrast com
 * Within each informative project, profile and fixed layout, classify the four responses at the two observations and two rates. Use the exhaustive 16 possible binary tables, before interpreting individual examples. Distinguish constants, functions of observation alone, functions of rate alone, one exceptional corner, the exact modal rule and its inverse. For the posterior arm hold physical probability row order fixed. In that arm the two probabilities are already visible, so no calculation of the mode is necessary.
 * Reconstruct the full arm gain over hidden by the number of modal choices per four-cell table, retaining tied projects with zero contribution. Attribute gain separately to complete tables following the rule, complete reversals, partial successes and partial failures. Do not classify an individual success or a switch as full use of the rate information.
 * As a falsification bound, permit a different additive threshold in the two evidence features in every such table. Determine the minimum edits to reproduce each table, including the minimum number of applications changing program output. This is a comparison to a fixed class of deterministic response tables, with no claim about latent model computations. Enumerate the candidate tables exactly and check the fit independently by the two diagonals. Count tables that pass all direct controls separately. Examine the main, code-omitted, six original and six repeated schedules without pooling. No changes to earlier comparisons or tests.
+
+## Four-prompt results and a limit on interpreting zero
+
+The [calculator](xq6eu_grid.py) and [second reconstruction](test_xq6eu_grid.py) implement the question at `5073c553` without changing the paper. The smallest unit is a layout within a project and profile. Order the four physical outputs by observed file 0 then 1, and by low then high rate within each. The modal table is 1001. Its reverse is 0110. Either 0011 or 1100 is a function of the observation alone. Either 0101 or 1010 is a function of the rate alone. The other tables are constants or have exactly one exceptional cell.
+
+| Main schedule | Four modal | Three | Two, constant | Two, observation | Two, rate | One | None | Total |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| Stated | 0 | 21 | 160 | 99 | 7 | 37 | 0 | 324 |
+| Posterior | 29 | 156 | 270 | 156 | 4 | 31 | 2 | 648 |
+
+Each count in the body of the table refers to a set of four decisions. Column labels count selections of the more likely file. All 29 perfect posterior tables belong to OLMo in 18 projects. The two opposite tables belong to Rnj. The denominator doubles because each absolute row order is fixed separately. Among layouts with all four direct controls correct, the corresponding perfect counts are 0 of 245 and 25 of 490. The three tied-calibration projects have no unique target and retain their risk weights.
+
+In the stated arm the 21 three-hit layouts each contribute one correct rate reversal. The 37 one-hit layouts each contribute one incorrect reversal. The seven rate-only layouts supply one of each. Thus 21 + 7 = 28 and 37 + 7 = 44, with no layout that succeeds on both observations. Across all layouts 632 of 1,296 replies favor the modal setting. This reconciles the [decision totals](../paper/xq6eu_tse/results/risks.csv) with the [paired result](../paper/xq6eu_tse/results/reversals.csv). Only the 58 partial layouts give nonzero contributions in the stated arm.
+
+For h modal decisions and k distinguishing calls, the mean gain over hidden risk is k(h−2)/40 in loss units, because a modal hit lowers conditional loss by 0.4k/8 relative to hidden and a miss raises it by the same amount. The signed numerator for the stated arm is 101 − 209 = −108, divided by 144 for −0.75 points. For the posterior arm, perfect and opposite tables contribute 328 − 22 = 306, while partial tables contribute 803 − 166 = 637. Together 943/288 = 3.2743 points over hidden. These are two representations of the same observations.
+
+**Fitting an alternative explanation.** Let the binary file be 1 if a + bO + cR is positive and 0 otherwise, with O and R coded −1 or +1. Opposite diagonal scores have the same sum, so it is impossible to select just the two positive corners of either diagonal. Enumerating coefficients in {−1,0,1} supplies strict witnesses for every other table. The minimum number of edits to match some such rule in each layout is zero in the stated arm. It is 31 of 2,592 decisions in the posterior arm, corresponding to 175 changed applications of withheld inputs, 126 in layouts where both files pass the separate check. In the posterior arm the model is explicitly given the interaction of O and R as a pair of numbers. Simple reading can therefore produce the 1001 pattern.
+
+A separate rule is allowed to fit each table **after** seeing the answers. Four binary points impose little restriction. The perfect fit on stated responses cannot establish that inference was additive. No inference about a stable latent ability, stochastic repetition or statistical significance follows.
+
+| Additional scope | Four modal in stated | Four modal in posterior | Opposite in posterior |
+|---|---:|---:|---:|
+| Six projects, original | 0/60 | 5/120 | 0/120 |
+| Same six, repeat | 0/60 | 6/120 | 0/120 |
+| Code omitted | 0/324 | 34/648 | 2/648 |
+
+All three additional scopes have zero opposite tables in the stated arm. The repeat and subset reuse projects. The original and omitted-code arms have different prompts. Counts must not be pooled.
+
+~~~sh
+python3.11 -ISB reproduction/xq6eu_grid.py
+python3.11 -ISB reproduction/xq6eu_grid.py --json
+python3.11 -ISB reproduction/test_xq6eu_grid.py -q
+~~~
+
+### Planned check on what the margins already imply
+
+Post hoc, after observing the preceding counts. A zero might already be forced by a lack of correct reversals at one observation. Keep both rates together, keep the project, profile and arm fixed, and allow all pairings of layouts between the two observed outcomes. Compute sharp minima and maxima for simultaneous correct reversals given each observation's count. Also average over all pairings solely as an arithmetic reference. Do the same for opposite reversals and report posterior results both fixing row order and allowing it to move. Never replace the actually matched count or use these arbitrary pairings as a reference distribution for inference.
