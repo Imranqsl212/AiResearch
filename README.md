@@ -64,7 +64,7 @@ The last command builds `paper/xq6eu_tse/output/review/Decisions.html` for offli
 On macOS the optional [clean Git check](reproduction/verify_xq6eu_release.py) builds the reviewer ZIP from the files committed at `HEAD`. It checks the digest, extracts the ZIP and runs both analyses and the original archive checks. The build and tests run without network or read access to this checkout. Allow 2 GiB of temporary space outside the project. This check uses `sandbox-exec` and the optional `--viewer` flag needs Node.js.
 
 ```sh
-python3.11 -ISB reproduction/verify_xq6eu_release.py --expected 26aeec7bbacf015640162b9e4850dace24c69f6bb915baa0df88b536e329e6cf --viewer
+python3.11 -ISB reproduction/verify_xq6eu_release.py --expected e186257b4195670d0fd9c8b71f6e2b3b27617d684ed01340979838537c300873 --viewer
 ```
 
 An additional [author-side check](reproduction/xq6eu_messages.py) reads the two original main uploads as data. It parses each displayed menu against the saved Python signatures, matches the journal request hashes, and computes losses and paired intervals before consulting either result table. It uses only the standard library. The raw notebooks stay private. Its [synthetic tests](reproduction/test_xq6eu_messages.py) run in a public checkout.

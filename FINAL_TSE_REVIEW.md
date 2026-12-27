@@ -182,7 +182,7 @@ python3.11 -ISB reproduction/test_xq6eu_messages.py -q
 ```sh
 python3.11 -ISB paper/xq6eu_tse/verify.py --deep --ledger --viewer --rebuild --author-records .research-state/intent-20261222 --verbose
 python3.11 -ISB reproduction/xq6eu_messages.py --author-records .research-state/intent-20261222
-python3.11 -ISB reproduction/verify_xq6eu_release.py --expected 26aeec7bbacf015640162b9e4850dace24c69f6bb915baa0df88b536e329e6cf --viewer
+python3.11 -ISB reproduction/verify_xq6eu_release.py --expected e186257b4195670d0fd9c8b71f6e2b3b27617d684ed01340979838537c300873 --viewer
 ```
 
 Сборка рисунков и проверка вёрстки в подготовленной среде с локальным комплектом TeX выполняются отдельно. Проверка позиций требует совпадающих версий и настроек. [Внешняя инструкция](paper/xq6eu_tse/REPRODUCE.md) описывает автономную распаковку, переносимую проверку и происхождение архивов.
@@ -210,7 +210,7 @@ git archive --format=zip --prefix=GitHub-OSF-UNFILED/ --output=output/review/Git
 | Уникальные ключи форматирования | 1 695 | 1 750 |
 | Источники размеченных значений | 69 | 77 |
 | Группы утверждений / программные проверки | 55 / 104 | 56 / 112 |
-| Числовые элементы вне подстановок, включая формулы и идентификаторы | 903 | 963 |
+| Числовые элементы вне подстановок, включая формулы и идентификаторы | 903 | 960 |
 | Векторные рисунки | 4 | 8 |
 | Работы в библиографии / DOI | 33 / 31 | 40 / 38 |
 | Тесты основной проверки | 266 | 288 |
@@ -255,9 +255,9 @@ git archive --format=zip --prefix=GitHub-OSF-UNFILED/ --output=output/review/Git
 
 | Материал | Байт | SHA-256 |
 |---|---:|---|
-| [Статья](paper/xq6eu_tse/output/pdf/manuscript.pdf) | 321 610 | `e4c4c2967a4b21cf84b8fb179efc84ccfd07516eb76f7637b2dd2b97df14a0d4` |
-| [Приложение](paper/xq6eu_tse/output/pdf/appendix.pdf) | 247 260 | `192f6d1021d6e5163a0546bb371aeb997cda921a023497d0fa9029db8fe425c5` |
-| [Архив рецензента](paper/xq6eu_tse/output/review/XQ6EU-review.zip) | 37 431 147 | `26aeec7bbacf015640162b9e4850dace24c69f6bb915baa0df88b536e329e6cf` |
+| [Статья](paper/xq6eu_tse/output/pdf/manuscript.pdf) | 321 182 | `a230db61e856d181017ce49a2e940aefde03c1d153edfc273b3959636dbc6d76` |
+| [Приложение](paper/xq6eu_tse/output/pdf/appendix.pdf) | 246 998 | `02b38419b43db6b35c8a4bf3e432d39d64a14c491884813ddbd9a248f165edd5` |
+| [Архив рецензента](paper/xq6eu_tse/output/review/XQ6EU-review.zip) | 37 430 063 | `e186257b4195670d0fd9c8b71f6e2b3b27617d684ed01340979838537c300873` |
 | [Просмотрщик](paper/xq6eu_tse/output/review/Decisions.html) | 13 085 825 | `4f45e40c9e47193fe55683194a62891dd56640ac90aa3a08963f60a9698be170` |
 | [GitHub OSF · незарегистрированный проект](output/review/GitHub-OSF-UNFILED.zip) | 107 319 | `08ee0a10dcac017b70ac9a08cdeb4bf907959eff0fdc1ab7ddcdacfc9c96f66e` |
 
