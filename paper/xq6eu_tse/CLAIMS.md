@@ -16,6 +16,19 @@ Use [printed.csv](results/printed.csv) to find a specific value, page, baseline 
 
 [The position audit](print_map.py) writes an additional TeX command into a temporary copy at each field. Delayed writes record both endpoints when the page is placed, including floated tables. Both resulting PDFs had the same bytes as the two supplied documents. The [evidence](evidence/printed.json) contains the original scaled-point positions, the project table's scaling transformation and input hashes. The map uses PDF points from the lower left, with baseline height measured upwards. The optional PDF step reads every individual value from a narrow strip in the original page. A manual negative test on in-memory copies exchanged the two primary arm percentages, the effect and its lower limit, then a project and version. Each swap was detected. These checks concern where text appeared. They cannot establish whether an estimand or a statement is justified.
 
+## Find a printed result offline
+
+The [standalone lookup](trace_value.py) imports no project modules. It checks all 1,900 source anchors, reads the 67 underlying files by stored row or JSON path, compares hashes and redoes the display rounding using fractions and integer division. The position audit above supplies the coordinates. The lookup alone cannot validate the underlying experiment or the appearance of the PDF.
+
+```sh
+python3.11 -ISB paper/xq6eu_tse/trace_value.py --value=-0.75
+python3.11 -ISB paper/xq6eu_tse/trace_value.py --pdf manuscript --page 1 --value=-0.75
+python3.11 -ISB paper/xq6eu_tse/trace_value.py --occurrence 1316 --json
+python3.11 -ISB paper/xq6eu_tse/trace_value.py --key projects/P03/
+```
+
+Five fields display −0.75. The first is the primary estimate on page 1. The last, on appendix page 10, is a lower interval endpoint of −0.74546485 points for a historical file split. Its population, estimate and interpretation are different. Use the command's returned source, statement and limitation together. For a count with commas use the printed punctuation, for example `--value=6,228`. A PDF search can also find numbers outside the set of marked fields.
+
 ## Examples with different denominators
 
 | Statement | Verification path | What it leaves unresolved |

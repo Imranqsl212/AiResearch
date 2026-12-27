@@ -40,7 +40,7 @@ XQ6EU • Local package for scientific review • No submission or authorship ap
 * For a main inference choice open **Execution records**, then **Direct replay of the selected file**. See [the post-study execution check](paper/xq6eu_tse/DISPATCH.md) for the data and limits.
 * Select **Readbacks** to trace a coordinate through both encoders and decoders. See [three downstream comparisons](paper/xq6eu_tse/CONSUMERS.md) and [call frequency bounds](paper/xq6eu_tse/INPUT_MIX.md).
 * [Compare the earlier draft and supplement](paper/xq6eu_tse/VERSIONS.md). The two drafts share one registered experiment.
-* Use [printed values by page](paper/xq6eu_tse/results/printed.csv) to find an occurrence and look it up in the claim ledger.
+* Search [printed values by page](paper/xq6eu_tse/results/printed.csv) with ~python3.11 -ISB paper/xq6eu_tse/trace_value.py --value=-0.75~. For a single hit add ~--pdf manuscript --page 1~.
 * [Check the claims in context](paper/xq6eu_tse/CLAIMS.md), including source lines, numerical literals and the limits of each result.
 * [Follow the reproduction guide](paper/xq6eu_tse/REPRODUCE.md), [deviation log](paper/xq6eu_tse/DEVIATIONS.md), [claim ledger](paper/xq6eu_tse/results/claims.csv) and [archive inventory](paper/xq6eu_tse/review/data_manifest.csv).
 
