@@ -19,6 +19,8 @@ The [retrospective fixed response plan](XQ6EU_CONTROLS.md) records when the anal
 
 If a publisher link is unavailable, the [source index](XQ6EU_SOURCES.md) groups all unresolved paths by work and distinguishes author copies, institutional records and metadata. Its offline test uses the saved transport observations.
 
+The [release call comparison](XQ6EU_RELEASE_CALLS.md) asks which apparent changes in agreement with upstream literals survive when an explicit keyword keeps overriding the chosen default. Run `python3.11 -ISB reproduction/xq6eu_release_calls.py --pairs` to trace the 576 comparisons from the five covered projects. All are retrospective.
+
 ### Check the primary result with two files
 
 With Node.js already installed, use the [standalone replay](xq6eu_replay.mjs) and the [original S8 ZIP](../paper/caller_study/output/Intent/S8_File.zip). It reads the ZIP in memory. It writes only to standard output on success, never executes archived code and has no npm dependencies. Tested on Node.js 26.10.0. Run from the repository root or pass an explicit path if the files are elsewhere.
