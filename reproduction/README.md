@@ -2,16 +2,17 @@
 
 ## XQ6EU journal evidence
 
-The [current guide](../paper/xq6eu_tse/REPRODUCE.md) covers the 30-project study. From the repository root, use the following offline checks with CPython 3.11. The first command reads the archived choices. The next two assess separate retrospective policies on those choices. The final command exercises the independent message, policy and release checks on public inputs and fixtures.
+The [current guide](../paper/xq6eu_tse/REPRODUCE.md) covers the 30-project study. From the repository root, use the following offline checks with CPython 3.11. The first command reads the archived choices. The next three evaluate retrospective scenarios. The final command exercises the message, policy and release checks on public inputs and fixtures.
 
 ~~~sh
 python3.11 -ISB paper/xq6eu_tse/recount.py --primary-only
 python3.11 -ISB reproduction/xq6eu_costs.py
 python3.11 -ISB reproduction/xq6eu_votes.py
+python3.11 -ISB reproduction/xq6eu_mix.py
 python3.11 -ISB -m unittest discover -s reproduction -p 'test_xq6eu_*.py' -q
 ~~~
 
-The [cost analysis](XQ6EU_COSTS.md) varies the cost of opposite mistakes. The [voting analysis](XQ6EU_VOTES.md) combines layouts within a fixed evidence cell. Both live in the repository outside the paper and reviewer ZIP. Add `--json` to either calculation for exact fractions on standard output. Neither analysis alters H1. The extra check against private author records and the isolated macOS release replay have separate [instructions and requirements](../README.md#reproduce-locally).
+The [cost analysis](XQ6EU_COSTS.md) varies the cost of opposite mistakes. The [voting analysis](XQ6EU_VOTES.md) combines layouts within a fixed evidence cell. The [mixture analysis](XQ6EU_MIX.md) checks what depends on balancing requests and rates within every project. All three live outside the paper and reviewer ZIP. Add `--json` for exact fractions on standard output. H1 remains unchanged. The extra check against private author records and the isolated macOS release replay have separate [instructions and requirements](../README.md#reproduce-locally).
 
 ## Earlier engineering studies
 
