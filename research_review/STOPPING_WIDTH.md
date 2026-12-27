@@ -59,6 +59,41 @@ With all 20,000 source attempts, 10 GiB permits an average of 524.288 KiB retain
 
 At 60 seconds per request, 240 messages occupy the full four accelerator hours. Reserving 900 seconds for setup and shutdown illustrates the difference between an overall mean and capacity to start the final request. The overall mean could be at most 56.25 s. To leave a full last 60 s slot, the preceding 239 positions including their overhead can average at most 13,440/239 or 56.2343 s. Any additional finalization must fit in the reserve. If each position takes the full 60 s, only 225 fit with this reserve and zero additional overhead. The separate hour for offline setup cannot be converted to more accelerator time. At 240 tests the eight-hour cap allows an average of 60 s beyond a full 60 s execution for all other costs per slot, including a share of setup and shutdown. No performance or storage rate was measured.
 
+## What a storage stop can hide before selection
+
+**SYNTHETIC DATA.** The [low enrollment example](POWER_ANALYSIS.md#low-enrollment) conditions on 30 completed repositories. The [source design](v2/SOURCES.md) instead distinguishes an unfinished census, a final disposition with some repositories suspended, and complete coverage. No eligible case among resolved repositories is evidence of an empty *covered subset* only. An interrupted census does not even supply final membership.
+
+Consider 12,000 hypothetical attempts to finish all 30 repositories. The even workload uses 400 per repository. The uneven workload uses 100 for each of 24 and 1,600 for each of six. Both include two inventories and all subsequent lookups in the assumed totals. These are arbitrary charges, independent of eligibility and unrelated to the actual activities of any named project. No resource survey, roster lookup or launch was performed.
+
+* Count each send, even the one causing a suspension. Fix elapsed time at 30 seconds per send. The example reserves one hour within 14 days, one unused HTTP attempt and 256 MiB for stopping. For 10 GiB of source allowance including the reserve, 0.5 MiB per send fits 19,968 charges, 1 MiB fits 9,984. A smaller 5 GiB allowance at 0.5 MiB fits 9,728. Each charge includes receipts and indexing. The example assumes all other disk needs are met separately. These reserves are illustrative.
+* At each attempted send, a shared stop occurs with probability g. Otherwise a local gap occurs with probability q and removes that repository from all remaining rounds. No retry. An entirely covered repository yields an eligible candidate with probability 0.10. All draws are independent. Where duplicate groups exist, the earliest eligible member of at least one group must survive if the completed subset contains any candidate. This calculation does not predict how many tasks survive.
+* The six rightmost columns give mutually exclusive probabilities in percent, rounded separately. The first two are global interruptions, assigned to the first limit reached. The other four require a disposition for every slot. A gap means at least one local suspension. “Some” means one or more eligible candidates among completed repositories. It does not imply permission to proceed.
+
+| Work | q per 10,000 | g per 100,000 | Charges allowed | Shared stop | Cap stop | Zero, full | Zero, gaps | Some, full | Some, gaps |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| even | 0 | 0 | 19,968 | 0 | 0 | 4.239 | 0 | 95.761 | 0 |
+| even | 2 | 0 | 19,968 | 0 | 0 | 0.384 | 5.087 | 8.685 | 85.843 |
+| even | 2 | 1 | 19,968 | 10.893 | 0 | 0.341 | 4.537 | 7.703 | 76.526 |
+| uneven | 2 | 1 | 19,968 | 10.046 | 0 | 0.341 | 4.476 | 7.703 | 77.434 |
+| even | 0 | 0 | 9,984 | 0 | 100 | 0 | 0 | 0 | 0 |
+| even | 2 | 1 | 9,984 | 9.502 | 90.463 | 0 | 0.003 | 0 | 0.031 |
+| uneven | 2 | 1 | 9,984 | 9.296 | 66.201 | 0 | 1.483 | 0 | 23.020 |
+| even | 2 | 1 | 9,728 | 9.270 | 90.723 | 0 | 0.001 | 0 | 0.006 |
+
+The first row recovers the 4.24% empty-panel example. In row three, a 0.02% local gap rate per attempt and a 0.001% shared stop rate leave only an 8.04% chance of covering every repository. A candidate can still appear with gaps. In the last four rows every fully covered path exceeds the assumed capacity. Under uneven work a local gap early in a large repository can leave enough capacity for all other dispositions. It also systematically removes a large source of evidence. A larger chance of obtaining a nonempty subset can therefore coincide with loss of coverage. Never create gaps deliberately, reclassify shared failures, adapt the order or prune high-cost repositories to fit a budget.
+
+### Computation
+
+First ignore shared shocks. Write $s=1-q$, $u=1-g$ and let $L_i$ be the work in slot $i$. In the polynomial below the power of $x$ counts charges. A local gap on the last attempt and successful completion both charge $L_i$. Only completion can produce a candidate.
+
+$$
+F_w(x)=\prod_i\left(q\sum_{a=1}^{L_i}s^{a-1}x^a+w s^{L_i} x^{L_i}\right).
+$$
+
+Compute $C_w(B)=\sum_{t\le B}[x^t]F_w(x)\,u^t$ for capacity $B$. Then $C_1$ is the chance of closing all dispositions without global interruption, and $C_{0.9}$ also requires no candidate. Full coverage contributes $(su)^{\sum_i L_i}$ if the work fits, zero otherwise. Multiply this term by $0.9^{30}$ for a fully observed zero. A capacity stop has probability $u^B\Pr(T>B)$ where $T$ has generating function $F_1$. The remaining probability is the shared stop. Preassigning independent hazards gives the same calculation under the required interleaving because the shared risk depends only on total charges. Duration-dependent outages, eligibility-dependent effort, common histories, shared objects and variable payloads can all break this model.
+
+The [offline calculation](census_risk.py) uses a rolling sum with floating-point arithmetic. [A separate check](test_census_risk.py) walks a serial round-robin tree with exact fractions over all 282 choices of small workloads and cuts. At full scale it counts the number of attempts saved by each suspended set, using bounded compositions and inclusion-exclusion. The two calculations agree to absolute tolerance $10^{-10}$ on all three active-cap examples with positive hazards. These scenarios are outside the A-KG attachments and cannot substitute for clearances or a verified reserve.
+
 ## Checks
 
 [The calculation](stopping_width.py) is outside the attachments. [The tests](test_stopping_width.py) compare it with the reference reducer for 35 possible multisets in each arm and nine pairs of file verdict states, 11,025 cases in total. They also enumerate all adjacent prefix allocations and all secondary-check patterns for one to three repositories, exercise the generated schedules, and check all 58,081 pairs of prefix lengths for the 30-repository example. The optional local space check reads the project filesystem only, writes no files and cannot issue clearance.
@@ -67,4 +102,6 @@ At 60 seconds per request, 240 messages occupy the full four accelerator hours. 
 python3.11 -ISB research_review/stopping_width.py
 python3.11 -ISB research_review/stopping_width.py --here
 python3.11 -ISB research_review/test_stopping_width.py -q
+python3.11 -ISB research_review/census_risk.py
+python3.11 -ISB research_review/test_census_risk.py -q
 ~~~
