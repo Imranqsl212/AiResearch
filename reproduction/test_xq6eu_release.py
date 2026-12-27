@@ -1,8 +1,11 @@
 """Offline checks for compact Git extraction and disjoint replay stages."""
 from contextlib import redirect_stdout
+import csv
 from hashlib import sha256
 from io import BytesIO, StringIO
+import json
 from pathlib import Path
+import re
 import sys
 from tempfile import TemporaryDirectory
 from unittest import TestCase, main
@@ -150,6 +153,42 @@ class Isolation(TestCase):
         for stage in ("build","transport","extract","replay"):
             with self.subTest(stage=stage), self.assertRaises(ValueError):
                 self.exercise(stage)
+
+
+class ReaderSources(TestCase):
+    def test_alt_routes_reconcile_with_saved_transport_evidence(self):
+        here=Path(__file__).resolve().parent
+        paper=here.parent/"paper"/"xq6eu_tse"
+        with (paper/"results/doc_links.csv").open(encoding="utf8") as stream:
+            head={row["url"]:row for row in csv.DictReader(stream)}
+        followup=(paper/"evidence/doc_get.jsonl").read_text(encoding="utf8").splitlines()
+        recovered={row["url"] for row in map(json.loads,followup)
+                   if row["exit"]==0 and 200<=row["status"]<300}
+        unresolved={u for u,row in head.items() if row["result"]=="inconclusive"}-recovered
+        book=json.loads((paper/"evidence/publications.json").read_text(encoding="utf8"))
+        works={f"https://doi.org/{row['doi']}":row for row in book.values() if row.get('doi')}
+        listed=[]
+        alternate=set()
+        links=re.compile(r"\]\((https://[^)]+)\)")
+        for line in (here/"XQ6EU_SOURCES.md").read_text(encoding="utf8").splitlines():
+            if not line.startswith("| ") or line.startswith("| Work "):
+                continue
+            label,failed,suggestion,evidence=map(str.strip,line.strip("|").split("|"))
+            paths=links.findall(failed)
+            target,=links.findall(suggestion)
+            self.assertTrue(paths)
+            self.assertNotIn(target,unresolved)
+            self.assertEqual(evidence,"Saved 200" if head.get(target,{}).get("http")=="200" else "Reading note")
+            for path in paths:
+                if path in works:
+                    work=works[path]
+                    self.assertEqual(label,f"{work['authors'][0][1]} ({work['year']})")
+                    if work["source"] not in unresolved:
+                        self.assertEqual(target,work["source"])
+            listed.extend(paths)
+            alternate.add(target)
+        self.assertCountEqual(listed,unresolved)
+        self.assertEqual((len(head),len(listed),len(alternate)),(162,24,21))
 
 
 if __name__=="__main__":

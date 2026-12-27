@@ -15,6 +15,8 @@ python3.11 -ISB -m unittest discover -s reproduction -p 'test_xq6eu_*.py' -q
 
 The [cost analysis](XQ6EU_COSTS.md) varies the cost of opposite mistakes. The [voting analysis](XQ6EU_VOTES.md) combines layouts within a fixed evidence cell. The [mixture analysis](XQ6EU_MIX.md) checks what depends on balancing requests and rates within every project. The [handoff analysis](XQ6EU_HANDOFF.md) tests when automatic acceptance differences carry over to final decisions under imperfect review. All four live outside the paper and reviewer ZIP. Add `--json` for exact fractions on standard output. H1 remains unchanged. The extra check against private author records and the isolated macOS release replay have separate [instructions and requirements](../README.md#reproduce-locally).
 
+If a publisher link is unavailable, the [source index](XQ6EU_SOURCES.md) groups all unresolved paths by work and distinguishes author copies, institutional records and metadata. Its offline test uses the saved transport observations.
+
 ## Earlier engineering studies
 
 The remaining instructions concern a completed **legacy exploratory** study and an unfinished prospective v1 design. No v1 main empirical result exists. Rechecking the 40-episode analysis requires the tracked historical trajectories, indexes and receipts. Do not substitute the derived tables for raw evidence. Git availability does not certify privacy review or journal supplementary release.
