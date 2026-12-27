@@ -280,8 +280,33 @@ def protocol():
     yield from ledger("LINK_AUDIT", 2, "results/doc_links.csv", out)
 
 
+def release_cap():
+    count_keys="project original extra combined original_diff extra_diff combined_diff both_none"
+    counts=[fields(r,count_keys) for r in data("cap_projects") if int(r["extra"])]
+    yield from ledger("CAP",1,"results/cap_projects.csv",counts)
+    outcomes=[]
+    table=data("cap_profiles")
+    for label,series,group in (("Capped","capped","measured"), ("Additional","additional","measured"),
+                               ("Union","union","measured"),
+                               ("Union with both restrictions","union","supported_imported")):
+        x=one(table,profile="panel",series=series,group=group)
+        outcomes.append([label,x["projects"],x["different"]+"/"+x["inputs"],
+                         *map(pct, fields(x,"pooled_pct equal_project_pct original_pct")),
+                         x["different_calls"]+"/"+format(int(x["calls"]),","),
+                         *map(pct, fields(x,"equal_project_call_pct original_call_pct"))])
+    yield from ledger("CAP",2,"results/cap_profiles.csv",outcomes)
+    bounds=[]
+    for k,desc in (("pooled_pct","Differing inputs, pooled"),
+                   ("equal_project_pct","Differing inputs, equal project"),
+                   ("pooled_call_pct","Changed applications, pooled"),
+                   ("equal_project_call_pct","Changed applications, equal project")):
+        row=one(data("cap_ranges"),metric=k)
+        bounds.append([desc,*[pct(100*F(row[name])) for name in ("low","actual","high")]])
+    yield from ledger("CAP",3,"results/cap_ranges.csv",bounds)
+
+
 def validate(write):
-    checked_rows = [row for func in (assertions,historical,sensitivity,behavior,models,protocol) for row in func()]
+    checked_rows = [row for func in (assertions,historical,sensitivity,behavior,models,protocol,release_cap) for row in func()]
     count, tables, files = 0, set(), set()
     for r in checked_rows:
         count += len(r["columns"].split())

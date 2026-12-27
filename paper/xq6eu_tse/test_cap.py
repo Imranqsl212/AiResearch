@@ -1,0 +1,122 @@
+"""Offline controls for the separate post-study cap check."""
+from collections import Counter
+import copy
+from fractions import Fraction as F
+import itertools
+from pathlib import Path
+import sys
+import unittest
+
+sys.path.insert(0,str(Path(__file__).resolve().parent))
+
+import cap
+from records import Source, decode
+from upstream import PACKETS
+from design import clients
+
+
+class TestRanges(unittest.TestCase):
+    def test_all_small_populations(self):
+        for n in range(1,10):
+            for d in range(n+1):
+                universe=[1]*d+[0]*(n-d)
+                for m in range(1,n+1):
+                    lo,hi,mass=cap.range_counts(n,d,m)
+                    exact=Counter(map(sum,itertools.combinations(universe,m)))
+                    self.assertEqual((lo,hi,mass),(min(exact),max(exact),dict(exact)))
+
+    def test_undefined(self):
+        for n,d,k in ((0,0,0),(4,5,2),(4,1,5),(1,-1,1),(4,3,0)):
+            with self.assertRaises(ValueError):
+                cap.range_counts(n,d,k)
+
+    def test_joint_extrema(self):
+        # A has outcomes [0,1,1,...,1], B only [0,1]. Only A is capped.
+        a=dict(project="A",combined=33,combined_diff=32,original=32,original_diff=31)
+        b=dict(project="B",combined=2,combined_diff=1,original=2,original_diff=1)
+        rows=[dict(group="measured",project=p,pairs=m,switches=q)
+              for p,m,q in (("A",8,2),("B",16,12)) for _ in range(3)]
+        _,items=cap.ranges([a,b],rows)
+        for k in (31,32):
+            pooled=F(k+1,34)
+            balanced=(F(k,32)+F(1,2))/2
+            calls=F(2*k+12,8*32+2*16)
+            equal_calls=(F(k,128)+F(3,8))/2
+            key="high" if k==32 else "low"
+            self.assertEqual([F(item[key]) for item in items],[pooled,balanced,calls,equal_calls])
+
+
+class TestAdditional(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.src=cls.enterClassContext(Source())
+        cls.panel=clients(cls.src)
+        cls.old=[decode(x) for x in PACKETS.read_bytes().splitlines()]
+        cls.data=[decode(x) for x in cap.RECEIPT.read_bytes().splitlines()]
+
+    def check(self,receipts):
+        return cap.verify_batches(self.src,self.panel,self.old,receipts)
+
+    def test_order_and_no_reuse(self):
+        cases=self.check(self.data)
+        self.assertEqual(Counter(r["project"] for r in cases),dict(P10=14,P17=46,P29=1))
+        earlier={(r["pid"],h) for r in self.old for h in r["excluded"]+r["choices"]}
+        ids={(r["project"],r["input_sha256"]) for r in cases}
+        self.assertEqual(len(ids),61)
+        self.assertTrue(ids.isdisjoint(earlier))
+
+    def test_missing_repeat(self):
+        for dropped in range(len(self.data)):
+            rows=copy.deepcopy(self.data)
+            rows[dropped]["runs"].pop()
+            with self.assertRaisesRegex(ValueError,"incomplete batch"):
+                self.check(rows)
+
+    def test_missing_or_duplicate_chunk(self):
+        for bad in (self.data[:3],self.data[:2]+self.data[1:3],list(reversed(self.data))):
+            with self.assertRaises(ValueError):
+                self.check(bad)
+
+    def test_changed_identity(self):
+        for path in ("sdist","wheels","clients","seals"):
+            rows=copy.deepcopy(self.data)
+            rows[0][path]="changed"
+            with self.assertRaisesRegex(ValueError,"identity"):
+                self.check(rows)
+
+    def test_reordered_or_mismatched_site(self):
+        for path in ("excluded","files","sites"):
+            rows=copy.deepcopy(self.data)
+            rows[2]["scan"][path]="different"
+            with self.assertRaisesRegex(ValueError,"census"):
+                self.check(rows)
+
+    def test_resource_gate(self):
+        for field,value in (("pressure",2),("free_mib",6640),("cpu",66),("swap_delta",1)):
+            rows=copy.deepcopy(self.data)
+            rows[1]["gates"][2][field]=value
+            with self.assertRaisesRegex(ValueError,"pre-launch"):
+                self.check(rows)
+
+    def test_execution_disagreement(self):
+        for reverse in (False,True):
+            rows=copy.deepcopy(self.data)
+            # A fresh exception in a reference, in just one or in both orders.
+            rows[-1]["runs"][0]["rows"][0][1][1]=["raises","Unexpected"]
+            if reverse:
+                rows[-1]["runs"][1]["rows"][0][1][1]=["raises","Unexpected"]
+            with self.assertRaisesRegex(ValueError,"repeat or explicit"):
+                self.check(rows)
+
+    def test_original_unknowns(self):
+        sites,combined=cap.resolve_sites(self.old,self.panel,self.data)
+        saved=cap.old_csv("assertion_sites")
+        self.assertEqual(len([x for x in saved if x["match"]=="unknown"]),14)
+        self.assertEqual(len(sites),14)
+        self.assertEqual(len(combined),65)
+        with self.assertRaisesRegex(ValueError,"unmatched site"):
+            cap.resolve_sites(self.old,self.panel,self.data[1:])
+
+
+if __name__=="__main__":
+    unittest.main()

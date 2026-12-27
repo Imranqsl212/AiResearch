@@ -1,6 +1,8 @@
 ASSERTIONS.md
 ASSERTION_PLAN.md
 AUTHOR_REVIEW.md
+CAP.md
+CAP_PLAN.md
 CHRONOLOGY.md
 CLAIMS.md
 CONSUMERS.md
@@ -44,6 +46,8 @@ assertions.py
 author_packets.py
 bibliography.py
 bundle.py
+cap.py
+cap_run.py
 casebook.py
 check_design.py
 chronology.py
@@ -63,6 +67,7 @@ document_check.py
 estimands.py
 evidence/application_replay.json
 evidence/assertions.jsonl
+evidence/cap.jsonl
 evidence/collection.json
 evidence/consumers.jsonl
 evidence/consumers_repeat.jsonl
@@ -138,6 +143,16 @@ results/assertion_projects.csv
 results/assertion_sites.csv
 results/assertions.json
 results/bounds.csv
+results/cap.json
+results/cap_items.csv
+results/cap_links.csv
+results/cap_modes.csv
+results/cap_pairs.csv
+results/cap_profiles.csv
+results/cap_projects.csv
+results/cap_ranges.csv
+results/cap_sites.csv
+results/cap_subsets.csv
 results/casebook.json
 results/cases.csv
 results/chronology.json
@@ -261,6 +276,7 @@ test_applications.py
 test_assertions.py
 test_audit.py
 test_author_packets.py
+test_cap.py
 test_check_design.py
 test_chronology.py
 test_consumers.py

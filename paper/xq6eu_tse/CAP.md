@@ -1,0 +1,66 @@
+# Sensitivity to the cap on release-test arguments
+
+**Finding.** Equal project weights give almost the same percentage of differing outcomes with and without the cap, 31.86% and 31.76%. Pooling arguments gives 33.58% and 23.59%. These aggregations answer different questions. A fixed pattern in a single client makes a particularly large difference to the composition of the pool. This is a retrospective extension of a diagnostic. It supplies no new inference responses or registered inputs.
+
+## What changed
+
+The [original analysis](UPSTREAM_PLAN.md) used at most the first 32 distinct projected arguments per project in SHA-256 order. After inspecting those results, the tests and the [literal expectations](ASSERTIONS.md), we committed a [separate plan](CAP_PLAN.md) in `166a5f71`. The 27 December 2026 UTC run measured every previously omitted argument in the same static census. The ten registered inputs per project were still excluded. We did not rerun the original 134 arguments. The [batch receipts](evidence/cap.jsonl) preserve each new run in both orders. The earlier screen and its joins remain frozen.
+
+| Project | Previously measured | Added | Total | Different before | Different among added | Different overall | Both return None overall |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| P10 | 32 | 14 | 46 | 2 | 1 | 3 | 0 |
+| P17 | 32 | 46 | 78 | 0 | 0 | 0 | 78 |
+| P29 | 32 | 1 | 33 | 22 | 0 | 22 | 0 |
+
+The [flow for all 30 projects](results/cap_projects.csv) and [additional arguments](results/cap_items.csv) distinguish absence of an eligible input from agreement. Four isolated scans verified source paths, digests and the complement of the previous selection. Eight execution processes made 488 calls to the two clients and explicit versions. Of the 61 new arguments, 59 gave equal returns, one gave two different returns and one gave the same exception. All repetitions and explicit comparisons agreed. The P29 `ParseError` is outside its original allowance. We keep it in the unrestricted tally and remove it in the supported sensitivity row. It cannot be an error on a registered trial.
+
+P17 (`parse` 1.20.2) contributes 78/195 arguments. The client uses its own fixed `ID-{:d}` pattern. The screen projects only a test call's second positional argument. On all 78 inputs both clients return `None`. The wrapper is genuinely insensitive on these calls. This also illustrates what the projection discards. We have no evidence that the original tests failed to match their own patterns. We give P17 the same project weight as all other contributing libraries throughout the unrestricted comparison.
+
+## What a change of file can reach
+
+A differing outcome is between two candidate files on the same input. A paired application instead uses the two files selected under opposite probability-row orders, one project, profile and layout at a time. It can change an output only when the choice switches. All model choices are the original ones. The [full table](results/cap_profiles.csv) also gives individual profiles, import-only and support-only restrictions. The last row below requires both a matching static import and a return or permitted exception. Each registered comparison uses the eight original inputs of the **same** contributing projects in that row.
+
+| Input frame | Projects | Differing inputs | Pooled | Equal project | Registered, equal project | Changed applications | Equal project | Registered, equal project |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| Capped | 17 | 45/134 | 33.58% | 31.86% | 67.65% | 357/5,568 | 6.20% | 14.71% |
+| Additional | 3 | 1/61 | 1.64% | 2.38% | 66.67% | 9/2,592 | 0.89% | 14.41% |
+| Union | 17 | 46/195 | 23.59% | 31.76% | 67.65% | 366/8,160 | 6.19% | 14.71% |
+| Union with both restrictions | 13 | 42/181 | 23.20% | 30.90% | 67.31% | 323/7,512 | 6.61% | 14.80% |
+
+The union has 46 distinct-return comparisons, 141 same-return comparisons and eight same-exception comparisons. All groups retain the distinction between a project, a distinct argument and a repeated application of a pair of choices. An input taken from a release test can have little relevance to the wrapper, and successful projection need not imply dynamic binding to the target function. The projection cannot establish how frequently a user encounters a discrepancy.
+
+## Exact sensitivity to which inputs were kept
+
+For a project with $n$ eligible inputs and $d$ differing outcomes, let $m=\min(32,n)$. A subset of $m$ contains between $\max(0,m-n+d)$ and $\min(m,d)$ differences. Exactly $\binom{d}{x}\binom{n-d}{m-x}$ subsets have $x$ differences. [The calculation](cap.py) verifies that the counts sum to $\binom{n}{m}$ and stores their [endpoint multiplicities](results/cap_subsets.csv). With the set size held constant, each percentage below has a fixed denominator and nonnegative coefficients on the project difference counts. In particular, the number of switches in a project multiplies the number of differences there. Selecting each project's lower or upper endpoint together therefore attains the respective overall bound.
+
+| Unrestricted comparison with the original cap | Minimum | Observed | Maximum |
+|---|---:|---:|---:|
+| Differing inputs, pooled | 31.34% | 33.58% | 34.33% |
+| Differing inputs, equal project | 31.31% | 31.86% | 32.05% |
+| Changed applications, pooled | 5.98% | 6.41% | 6.57% |
+| Changed applications, equal project | 6.04% | 6.20% | 6.27% |
+
+These [exact ranges](results/cap_ranges.csv) describe an allocation choice at fixed sample sizes. Removing the cap changes the denominators and can yield other pooled values. No confidence level or population of random releases is attached.
+
+## The third pair of expectations
+
+The [additional site join](results/cap_sites.csv) accounts for all 14 initially unmatched expectations on 13 P10 inputs. This brings coverage of the original static census to 65 sites on 62 distinct project-input pairs. The [typed comparisons](results/cap_modes.csv) retain the absent explicit-option-0 group. Among 61 omitted settings, 47 matched both files and 14 matched file 0 alone. All four explicit option-1 expectations matched only file 1. These are matches to recorded literal values under the frozen type rule. No upstream test code ran.
+
+The [third URL](results/cap_pairs.csv) has digest prefix `d69214a1f8d7` in `tests/test_url.py`. The value expected at line 1356, with the setting omitted, uniquely matches file 0. At line 1360 the explicit option uniquely matches file 1. The three paired arguments all have opposing expectations. Applying the same 24 posterior pairs to each gives 27 changes of the matching expectation in 72 paired applications, including nine on the third argument. The [one-row-per-application comparison](results/cap_links.csv) retains the prior 18 changes in 48 previous applications. Only nine distinct model switches are involved. The calibrated expected loss stays 5/16 for either file. A release author's test for a default and a test for an explicit alternative can both be correct.
+
+## Verification
+
+The first two commands work in the extracted archive and read existing records only.
+
+```sh
+python3.11 -ISB paper/xq6eu_tse/cap.py
+python3.11 -ISB paper/xq6eu_tse/test_cap.py -q
+```
+
+Optional fresh execution requires a full author checkout on macOS and the original isolation mechanism. The collector fetches only the three pinned wheels and three pinned source distributions from PyPI. It checks available resources before each launch and isolates all library imports. A held resource check can delay the run. Keep any partial or failed record separate. The offline verifier requires the full complement before reporting the union. The evidence file must be a new path.
+
+```sh
+work=$(mktemp -d)
+python3.11 -ISB paper/xq6eu_tse/cap_run.py --measure "$work/cap.jsonl"
+python3.11 -ISB paper/xq6eu_tse/cap.py --check "$work/cap.jsonl"
+```

@@ -39,7 +39,8 @@ class SupplementTables(unittest.TestCase):
             columns = [int(c) for c in r["columns"].split()]
             self.assertEqual(sorted(set(columns)),columns)
             self.assertTrue(1 <= min(columns) <= max(columns) <= len(values))
-        self.assertEqual(len(docs),14)
+        self.assertEqual(len(docs),15)
+        self.assertIn('CAP.md',docs)
 
 
 if __name__ == "__main__":
