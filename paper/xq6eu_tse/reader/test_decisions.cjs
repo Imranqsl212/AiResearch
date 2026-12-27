@@ -6,7 +6,7 @@ const fs = require("node:fs"), path = require("node:path");
 const assert = require("node:assert/strict");
 const {createHash}=require("node:crypto");
 const {fields,asUid,indexEvidence,explainCall,number,change,percent,orderedOptions,article,readCase,
-       mixSeries,mixRoute} = require("./decisions.js");
+       mount,explainEffect,mixSeries,mixRoute} = require("./decisions.js");
 const page=fs.readFileSync(process.argv[2]||path.join(__dirname,"../output/review/Decisions.html"),"utf8");
 function digest(text,kind="hex") { return createHash("sha256").update(text,"utf8").digest(kind); }
 const style=page.split("<style>")[1].split("</style>")[0];
@@ -177,6 +177,105 @@ for (const invalid of ["main/rnj/0","main/olmo/2100","reason/rnj/23","reason/thi
   "value/think/25","table/olmo/02","not-found","main/olmo/1.5","main/olmo/1/2"]) assert.equal(idx.resolve(invalid),null);
 
 function near(a,b) { assert.ok(Math.abs(a-b)<1e-12,String(a)+" != "+String(b)); }
+
+// The page uses only its own embedded decisions. Match all filter combinations
+// against the separate, exact Python calculation and trace every linked switch.
+const audit=explainEffect(db,idx);
+assert.deepEqual([audit.pairs,audit.examples.length,audit.calls,audit.masked],[1368,158,840,118]);
+assert.equal(audit.examples.reduce((n,e)=>n+(e.masked?e.changed:0),0),586);
+assert.deepEqual(audit.groups.map(g=>[g.label,g.files,g.calls,change(g.gain)]),
+                 [["Lower",66,341,"+2.37"],["Higher",82,449,"−3.12"],["Equal",10,50,"0.00"]]);
+assert.deepEqual([change(audit.realized),change(audit.available),percent(audit.bayes)],["−0.75","+24.83","9.33%"]);
+assert.throws(()=>explainEffect(db,idx,"think"),/Unknown H1/);
+assert.throws(()=>explainEffect(db,idx,"panel","P31"),/Unknown H1/);
+function damagedPair(edit) {
+  return {...idx,triple(d){
+    const t=idx.triple(d);
+    edit(t.rows[1]);
+    return t;
+  }};
+}
+assert.throws(()=>explainEffect(db,damagedPair(s=>{s.replay=null;})),/H1 evidence/);
+assert.throws(()=>explainEffect(db,damagedPair(s=>{s.score=["1/2","1"];})),/H1 evidence/);
+assert.equal(new Set(audit.examples.map(e=>e.key)).size,audit.examples.length);
+for (const e of audit.examples) {
+  const h=idx.resolve(e.hiddenKey),s=idx.resolve(e.key);
+  assert.deepEqual([s.task.pid,s.profile,s.n,s.task.rate,s.choice,h.choice],[e.pid,e.profile,e.n,e.rate,e.to,e.from]);
+  assert.equal(h.profile,s.profile);
+  assert.equal(asUid({...h.task,arm:"stated",rate:e.rate}),s.uid);
+  assert.notEqual(h.choice,s.choice);
+  assert.equal(e.changed,s.project.calls.slice(2).filter(call=>!call.same).length);
+  assert.equal(e.masked,s.project.calls[1].same);
+  near(e.after,number(s.score[1]));
+  near(e.before+e.after,e.changed/8);
+  assert.equal(e.label,e.before===e.after?"Equal":e.before>e.after?"Lower":"Higher");
+}
+const [header,...lines]=fs.readFileSync(path.join(__dirname,"../results/theoretical_headroom.csv"),"utf8").trim().split(/\r?\n/);
+const columns=header.split(","), selections=new Set();
+for (const line of lines) {
+  assert.ok(!line.includes('"')); // Simple, unquoted identifiers and numeric fields in this export.
+  const cells=line.split(",");
+  assert.equal(cells.length,columns.length);
+  const row=Object.fromEntries(columns.map((name,i)=>[name,cells[i]]));
+  const v=explainEffect(db,idx,row.profile,row.project);
+  selections.add(row.project+"/"+row.profile);
+  assert.equal(v.pairs,Number(row.stated_decisions));
+  for (const metric of ["hidden","stated","bayes","available","realized"])
+    near(v[metric],number(row[metric+"_exact"]));
+  near(v.groups.reduce((a,g)=>a+g.gain,0),v.realized);
+  assert.deepEqual(v.examples,audit.examples.filter(e=>(row.project==="all"||e.pid===row.project) &&
+                                                         (row.profile==="panel"||e.profile===row.profile)));
+}
+assert.equal(lines.length,124);
+assert.equal(selections.size,124);
+console.log("Verified 124 post hoc H1 selections, all 158 linked switches, 840 changed outcomes and Bayes losses.");
+
+// Exercise the page's event handlers on the actual markup IDs. These small
+// stand-ins for controls check wiring and text, not browser rendering.
+function checkProjectControls() {
+  class Control {
+    children=[];
+    get options() { return this.children; }
+    get selectedIndex() { return this.options.findIndex(o=>o.value===this.value); }
+    append(...children) { this.children.push(...children); }
+    replaceChildren(...children) { this.children=children; }
+    setAttribute(name,value) { this[name]=value; }
+  }
+  const markup=page.slice(page.indexOf("<body>"),page.indexOf("<script"));
+  const nodes=Object.fromEntries([...markup.matchAll(/ id="([^"]+)"/g)].map(m=>[m[1],new Control()]));
+  const get=id=>nodes[id], location={hash:"#projects"};
+  get("scope").value="panel";
+  get("sort").value="roster";
+  const create=()=>new Control();
+  const document={getElementById:get,createElement:create,createElementNS:create,querySelector:create};
+  mount(db,{document,location,window:{addEventListener(){}}});
+  assert.equal(get("why-project").options.length,31);
+  assert.equal(get("why-profile").options.length,4);
+  assert.equal(get("why-example").options.length,158);
+  assert.equal(get("why-actual").textContent,"−0.75 pp");
+  assert.equal(get("why-value").textContent,"+24.83 pp");
+  assert.equal(get("why-math").textContent,"80 × (341 − 449) ÷ (90 × 16 × 8) = −0.75 pp");
+  const choose=(id,value)=>{ const s=get("why-"+id); s.value=value; s.onchange(); };
+  choose("example",audit.examples.at(-1).key);
+  for (const arm of ["hidden","stated"]) {
+    get("why-"+arm).onclick();
+    assert.equal(location.hash,audit.examples.at(-1)[arm==="hidden"?"hiddenKey":"key"]);
+  }
+  choose("project","P05");
+  choose("profile","gemma");
+  assert.equal(get("why-trace").hidden,true);
+  assert.equal(get("why-example").options.length,0);
+  assert.equal(get("why-value").textContent,"0.00 pp");
+  choose("profile","rnj");
+  assert.equal(get("why-trace").hidden,false);
+  assert.equal(get("why-example").options.length,3);
+  assert.equal(get("why-actual").textContent,"0.00 pp");
+  choose("project","P01");
+  assert.equal(get("why-actual").textContent,"+7.50 pp");
+  assert.equal(get("roster").children.length,30);
+}
+checkProjectControls();
+
 let total=0,invalid=0,main=0,edges=0,swaps=0,changed=0,outputs=0,masked=0;
 const counts={},projects=new Map();
 let sets=0;

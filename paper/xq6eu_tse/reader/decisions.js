@@ -217,7 +217,63 @@ function mixSeries(db,arm,scope) {
   return {points,first:points.findIndex(([lo,hi])=>lo<=0&&hi>=0)};
 }
 
-function mount(db) {
+// Recompute the H1 decomposition from paired choices and their later replays.
+// One unit below is 1/80 of a loss (eight calls, weights in tenths).
+// Shared observations have half as many pairs, each with twice the weight.
+function explainEffect(db,index,scope="panel",project="all") {
+  const profiles=Object.keys(db.lanes.main), projects=Object.keys(db.projects);
+  if ((scope!=="panel"&&!profiles.includes(scope)) || (project!=="all"&&!projects.includes(project)))
+    throw Error("Unknown H1 selection");
+  const selected=project==="all"?projects:[project], lanes=scope==="panel"?profiles:[scope];
+  const blocks=selected.length*lanes.length, divisor=80*16*blocks;
+  const groups=["Lower","Higher","Equal"].map(label=>({label,files:0,calls:0,gain:0}));
+  const examples=[];
+  let pairs=0,calls=0,masked=0,hidden=0,stated=0,bayes=0;
+  for (const pid of selected) {
+    const p=db.projects[pid], ids=index.indices.main.choices.get(pid).get("hidden");
+    const distance=p.calls.slice(2).filter(c=>!c.same).length;
+    const weight=p.calls[0].same?2:1;
+    if (ids.length*weight!==8) throw Error("Incomplete H1 block");
+    for (const profile of lanes) for (const n of ids) {
+      const h=index.resolve(index.key("main",profile,n));
+      const {rows}=index.triple(h);
+      for (const s of rows.slice(1)) {
+        const {obs,rate}=s.task;
+        const q=obs===2?5:obs===0?rate:10-rate;  // Pr(request 0) in tenths
+        const a=(h.choice===0?10-q:q)*distance, b=(s.choice===0?10-q:q)*distance;
+        if (!h.replay || !s.replay || !bits.includes(h.choice) || !bits.includes(s.choice) ||
+            number(s.score[0])!==q/10 || number(s.score[1])!==b/80)
+          throw Error("Incomplete or inconsistent H1 evidence");
+        pairs++;
+        hidden+=weight*a;
+        stated+=weight*b;
+        bayes+=weight*Math.min(q,10-q)*distance;
+        if (h.choice===s.choice) continue;
+        // Observation IDs are local to each batch. Compare the stored typed outcomes.
+        const outcome=(r,j)=>JSON.stringify(r.record.report.observed[r.ids[j]]);
+        const same=h.replay.ids.map((_,j)=>outcome(h.replay,j)===outcome(s.replay,j));
+        const changed=same.slice(1).filter(x=>!x).length;
+        if (same.some((equal,j)=>equal!==p.calls[j+1].same)) throw Error("H1 replay disagreement");
+        const group=groups[a>b?0:a<b?1:2];
+        group.files++;
+        group.calls+=changed;
+        group.gain+=weight*(a-b);
+        calls+=changed;
+        if (same[0]) masked++;
+        examples.push({key:s.key,hiddenKey:h.key,pid,profile,n:s.n,rate,changed,masked:same[0],from:h.choice,to:s.choice,
+                       before:a/80,after:b/80,label:group.label});
+      }
+    }
+  }
+  const exact=selected.reduce((a,id)=>a+number(db.projects[id].effects[scope]),0)/selected.length;
+  if (groups.reduce((sum,row)=>sum+row.gain,0)!==hidden-stated ||
+      Math.abs(exact-(hidden-stated)/divisor)>1e-12) throw Error("H1 decomposition mismatch");
+  for (const group of groups) group.gain/=divisor;
+  return {groups,blocks,pairs,calls,masked,examples,hidden:hidden/divisor,stated:stated/divisor,
+          bayes:bayes/divisor,available:(hidden-bayes)/divisor,realized:(hidden-stated)/divisor};
+}
+
+function mount(db,{document,window,location}=globalThis) {
   const index = indexEvidence(db), $ = id=>document.getElementById(id);
   const el = (name,value,cls)=>{
     const node = document.createElement(name);
@@ -251,6 +307,50 @@ function mount(db) {
                 line("50%",12,offset,12,"currentColor",3),
                 svg("circle",{cx:offset,cy:12,r:3.5,stroke:"currentColor","stroke-width":2,fill:q?"currentColor":"white"}));
     return plot;
+  }
+  function drawWhy() {
+    const v=explainEffect(db,index,$("why-profile").value,$("why-project").value);
+    const count=n=>n.toLocaleString("en-US");
+    set("why-count","The selected file changed in "+count(v.examples.length)+" of "+count(v.pairs)+" matched comparisons. "+
+      count(v.calls)+" of "+count(8*v.pairs)+" withheld outcomes changed."+
+      (v.examples.length?" The separate check accepted both files in "+v.masked+" of those switches.":""));
+    set("why-actual",change(v.realized)+" pp");
+    set("why-value",change(v.available)+" pp");
+    set("why-loss",percent(v.hidden)+" hidden − "+percent(v.stated)+" stated");
+    set("why-rule",percent(v.hidden)+" hidden − "+percent(v.bayes)+" Bayes rule");
+    const exact=8000*(v.groups[0].calls-v.groups[1].calls)%(v.blocks*16*8)===0;
+    set("why-math","80 × ("+v.groups[0].calls+" − "+v.groups[1].calls+") ÷ ("+
+      v.blocks+" × 16 × 8) "+(exact?"=":"≈")+" "+change(v.realized)+" pp");
+    replace("why-rows");
+    for (const g of v.groups) {
+      const row=el("tr"), label=el("th",g.label), calls=el("td",count(g.calls));
+      label.scope="row";
+      const color=g.gain>0?"positive":g.gain<0?"negative":"";
+      const bar=svg("svg",{"aria-hidden":"true",height:6,width:"100%",class:color});
+      bar.append(svg("rect",{width:(v.calls?100*g.calls/v.calls:0)+"%",height:6,fill:"currentColor"}));
+      calls.append(bar);
+      row.append(label,el("td",count(g.files)),calls,el("td",change(g.gain),color));
+      $("why-rows").append(row);
+    }
+    $("why-trace").hidden=!v.examples.length;
+    if (!v.examples.length) {
+      replace("why-example");
+      set("why-shift","");
+      $("why-example").onchange=$("why-hidden").onclick=$("why-stated").onclick=null;
+      return;
+    }
+    const list=v.examples.map(e=>[e.key,e.pid+" · "+names[e.profile]+" #"+e.n+" · "+e.label+" risk"]);
+    fill("why-example",list,list[0][0]);
+    function trace() {
+      const e=v.examples[$("why-example").selectedIndex];
+      const point=(file,risk)=>fileName(file)+" ("+db.projects[e.pid].options[file]+", "+percent(risk)+" risk)";
+      set("why-shift","At r = "+e.rate+"/10, "+point(e.from,e.before)+" → "+point(e.to,e.after)+
+        ". Outcomes differ on "+e.changed+" of 8 calls. "+(e.masked?"Both pass the check.":"The check distinguishes them."));
+      $("why-hidden").onclick=()=>go(e.hiddenKey,true);
+      $("why-stated").onclick=()=>go(e.key,true);
+    }
+    $("why-example").onchange=trace;
+    trace();
   }
   function drawProjects() {
     const scope = $("scope").value, sort = $("sort").value;
@@ -650,6 +750,11 @@ function mount(db) {
   $("back").onclick=$("overview").onclick=()=>go("projects",true);
   $("decision").onclick=()=>go(current.key,true);
   const s=db.summary;
+  set("why-delta",change(s.exact_delta));
+  fill("why-profile",[["panel","Three profiles combined"],...Object.keys(db.lanes.main).map(id=>[id,names[id]])],"panel");
+  fill("why-project",[["all","All projects"],...Object.entries(db.projects).map(([id,p])=>[id,id+" · "+p.name])],"all");
+  $("why-project").onchange=$("why-profile").onchange=drawWhy;
+  drawWhy();
   set("effect",change(s.exact_delta)+" pp");
   $("effect").className=s.delta_pp>0?"positive":"negative";
   set("interval","95% project interval ["+change(s.exact_low)+", "+change(s.exact_high)+"]");
@@ -658,5 +763,5 @@ function mount(db) {
 }
 
 if (typeof module!=="undefined" && module.exports)
-  module.exports={indexEvidence,explainCall,fields,asUid,number,change,percent,orderedOptions,readCase,mixSeries,mixRoute,article,mount};
+  module.exports={indexEvidence,explainCall,explainEffect,fields,asUid,number,change,percent,orderedOptions,readCase,mixSeries,mixRoute,article,mount};
 if (typeof document!=="undefined") mount(JSON.parse(document.getElementById("evidence").textContent));

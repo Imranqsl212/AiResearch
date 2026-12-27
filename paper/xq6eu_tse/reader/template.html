@@ -36,8 +36,51 @@
       </div>
     </div>
     <div class="finding"><strong>H1 lacks support.</strong> The mean disagreement increased with disclosure in the implemented panel.
-      Rnj used an adjusted loader. Its result under the original configuration remains unknown.
+      Rnj used an adjusted loader and missed the copy-B control threshold. Its result under the original configuration remains unknown.
       <button type="button" id="mix-open">Explore different call frequencies →</button></div>
+    <details id="why">
+      <summary>Why <span id="why-delta"></span> pp overall? From file choices to changed outcomes · Post hoc</summary>
+      <div class="pick">
+        <label>Profile to inspect<select id="why-profile"></select></label>
+        <label>Project to inspect<select id="why-project"></select></label>
+      </div>
+      <p id="why-count" role="status"></p>
+      <div class="why-grid">
+        <div>
+          <table>
+            <caption>What happened when the selected file changed?</caption>
+            <thead><tr><th scope="col">Risk with disclosure</th><th scope="col">File switches</th>
+              <th scope="col">Changed outcomes</th><th scope="col">Contribution (pp)</th></tr></thead>
+            <tbody id="why-rows"></tbody>
+          </table>
+          <p class="fine">Bars show shares of changed outcomes. A positive contribution means less expected disagreement.</p>
+        </div>
+        <div class="why-risk">
+          <div>Observed reduction <strong id="why-actual"></strong></div>
+          <div class="fine" id="why-loss"></div>
+          <div>Maximum under the design <strong id="why-value"></strong></div>
+          <div class="fine" id="why-rule"></div>
+          <p class="fine">The Bayes rule follows the observed setting at 9/10 and reverses it at 1/10.
+            If both settings give the same observation, either file has equal risk.</p>
+        </div>
+      </div>
+      <div id="why-trace" class="pick">
+        <label>Inspect a switch<select id="why-example"></select></label>
+        <span id="why-shift" role="status"></span>
+        <button type="button" id="why-hidden">Open hidden</button>
+        <button type="button" id="why-stated">Open stated</button>
+      </div>
+      <p class="fine">Each comparison scores both choices at the same rate. The hidden record averages over both rates.
+        Counts reuse inputs. Projects receive equal weight, as do profiles within each project.</p>
+      <details>
+        <summary>How do these counts give the selected result?</summary>
+        <strong id="why-math"></strong>
+        <p>Each changed outcome at a distinct observation shifts disagreement by 90% − 10% = 80 percentage points.
+          Subtract the number of changes with higher risk from those with lower risk. Divide by the number of project–profile
+          combinations, 16 comparisons per informative combination and eight withheld calls. The eight comparisons per
+          shared-observation combination have double weight and contribute zero because the requests are equally likely.</p>
+      </details>
+    </details>
     <div class="bar">
       <h2>Project contrasts</h2>
       <div class="pick">
