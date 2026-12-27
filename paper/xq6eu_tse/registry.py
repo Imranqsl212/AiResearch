@@ -45,6 +45,9 @@ def parse_entries(source):
                 value = value[1:-1]
             if field != "url":
                 value = re.sub(r"\\([&#_%])", r"\1", value).replace(chr(96)*2,"“").replace("''","”")
+                value = value.replace(r"{\'c}","ć")
+                if field == "title":
+                    value = value.replace("--","–")
             fields[field] = value
         require(set(fields) >= {"author","year","title","url"}, "missing bibliographic fields")
         entries[name] = fields
@@ -58,7 +61,7 @@ def identifiers(entries):
             found[key] = record["doi"]
         elif record.get("note","").startswith("Preprint DOI "):
             found[key] = record["note"].removeprefix("Preprint DOI ")
-    require(entries.keys() - found.keys() == {"pragml","mck"} and len(found)==31, "DOI coverage")
+    require(entries.keys() - found.keys() == {"pragml","mck"} and len(found)==38, "DOI coverage")
     old = (ROOT/SRC/"article.md").read_text(encoding="utf8")
     require(all("https://doi.org/"+k in old for k in PRIOR.values()), "earlier identifiers")
     found.update(PRIOR)
@@ -203,7 +206,12 @@ def evaluate(entries, path):
     expected = identifiers(entries)
     old = (ROOT/SRC/"article.md").read_text(encoding="utf8")
     records = list(map(decode,path.read_bytes().splitlines()))
-    require([r["key"] for r in records]==list(expected), "registry order or coverage")
+    # Append new receipts without rewriting the December 26 observations.
+    extension = ("askassume", "howard", "libbench", "ordera", "specpath", "letier", "dongvoi")
+    initial = sorted(set(expected).difference(extension))
+    observed = [r["key"] for r in records]
+    require(set(extension) <= set(expected) and observed in (initial + list(extension), list(expected)),
+            "registry order or coverage")
     report = []
     prev = None
     for i,r in enumerate(records,1):

@@ -68,3 +68,12 @@ These additions were made after the registered results were available. No regist
 | [Direct client replay](DISPATCH.md), note in `9cf2dbec` | All three initial driver failures recurred. In 117 adapted processes on 26–27 December, 43,092 selected calls and 2,340 overrides agreed with explicit references. | Retrospective execution of previously selected files, no new model queries. The shared implementation limits the comparison. |
 | [Release cap](CAP.md), note in `166a5f71` | On 27 December all 61 arguments outside the earlier cap were measured, including the 13 unmatched P10 inputs. All 14 outstanding literal expectations are now compared separately. | Post hoc check on archived choices. The original capped result remains in place. Pooling arguments overweights a client with 78 pairs of `None` results. |
 | [Execution order](SEQUENCE.md), local note `f40ac1bf` on 27 December | Allowing one or two common changes of state per project and profile leaves at least 73 or 15 of the 271 row-order switches uncovered. | These budgets are illustrative. Unrestricted run variation can account for any sequence. The deterministic order was retained on repeat. |
+
+## Exploratory reanalysis on 27 December 2026
+
+Baseline `53defa9b` exposed H1 before these questions were chosen. The new [decomposition](H1_MECHANISM_ANALYSIS.md), [transition tables](PRESENTATION.md), [case notes](MAINTENANCE_CASES.md) and displays use archived decisions. The only prospective work is preparation of separate, unfiled proposals. We did not query a model, rerun an experiment, reassign a project, alter the primary analysis or assess a human participant.
+
+* Project operation classes, subset sizes examined, weight bounds and attribution of count versus reach were chosen retrospectively. Contrasts overlap. They have no additional confirmatory threshold.
+* Comparing the same hidden reply at both latent rates is valid because the law is specified and the hidden prompt excludes the realized rate. A rate-stratified effect conditions on information withheld from the model.
+* The inspection of public case records supplies context for selected examples. Historical source tests are not independent tests of a future task. The absence of a genuine maintainer request in XQ6EU remains a construct limitation.
+* The local supplementary records leave all prior deviations open, including the unobserved original Rnj outcomes. The [Transparent Changes record](TRANSPARENT_CHANGES.md) remains unfiled.

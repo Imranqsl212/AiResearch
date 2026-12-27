@@ -237,6 +237,33 @@ def calculations():
     baseline = sum(F(int(r["changed"]),16) for r in effects)/30
     masks = {r["project"]:r["mask"].count("1") for r in figures}
     observed = sum(F(x["panel_delta_exact"]) for x in effects)/30
+    m = read("results/mechanism.json")
+    pieces = table("results/h1_decomposition")
+    axes = {r["axis"] for r in pieces}
+    available = sum(F(int(q["changed"]),20) for q in effects if q["shared"]=="0")/30
+    differences = [F(x["panel_delta_exact"]) for x in effects]
+    groups = [r for r in table("results/layout_consistency")
+              if r["project"]=="all" and r["profile"]=="panel" and r["arm"]=="stated"]
+    z=m["concentration"]["first_nonnegative"]
+    yield from parts("post hoc accounting",[
+        ("Same project mass, rate advantage and eight inputs",
+         F(8,10)*(m["improved_calls"]-m["worse_calls"])/(30*3*16*8)==observed==F(-3,400)),
+        ("All partitions recover both arm means with unchanged weights",
+         len(axes)==m["partitions"]==22 and all(
+            sum(F(r[key]) for r in pieces if r["axis"]==axis)==target
+            for axis in axes for key,target in (("hidden_mass_exact",baseline),
+                ("stated_mass_exact",baseline-observed),("mass_exact",1)))),
+        ("Optimal gain from distances alone",available==F(149,600) and baseline-available==F(7,75)),
+        ("Weight ratio reaching zero",
+         sum(v for v in differences if v>0)*F(73,19)+sum(v for v in differences if v<0)==0),
+        ("First possible nonnegative subset",
+         z["sets"]==comb(30,z["omitted"]) and
+         sum(sorted(differences)[z["omitted"]-1:])<0<=sum(sorted(differences)[z["omitted"]:])),
+        ("Stable nonmodal groups retained by check",
+         len(groups)==1 and [int(groups[0][k]) for k in
+            ("decisive","stable_decisive","stable_modal","stable_nonmodal","masked_nonmodal")]==[324,98,45,53,42]),
+        ("Switches and withheld differences",m["pairs"]==2*m["hidden"]==m["switches"]+m["same_files"] and
+         m["improved_calls"]+m["worse_calls"]+m["tied_calls"]==m["changed_calls"]==840)])
     # Independently verify the two-rate equations for every possible distance.
     for k,o,t,a,b in product(range(9),BITS,BITS,BITS,BITS):
         d=F(k,8)

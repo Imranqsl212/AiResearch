@@ -14,15 +14,15 @@ class TraceValue(unittest.TestCase):
         cls.data = t.ledger()
 
     def test_announced_coverage(self):
-        self.assertEqual(len(self.data), 1914)
-        self.assertEqual(len(t.select(self.data, pdf="manuscript")), 329)
-        self.assertEqual(len(t.select(self.data, pdf="appendix")), 1585)
-        self.assertEqual(len({r["file"] for r in self.data}), 69)
-        self.assertEqual(len({r["key"] for r in self.data}), 1695)
+        self.assertEqual(len(self.data), 1966)
+        self.assertEqual(len(t.select(self.data, pdf="manuscript")), 345)
+        self.assertEqual(len(t.select(self.data, pdf="appendix")), 1621)
+        self.assertEqual(len({r["file"] for r in self.data}), 77)
+        self.assertEqual(len({r["key"] for r in self.data}), 1746)
 
     def test_duplicate_display_uses_context(self):
         matches = t.select(self.data,value="−0.75")
-        self.assertEqual([r["occurrence"] for r in matches],["5","82","570","732","1330"])
+        self.assertEqual([r["occurrence"] for r in matches],["5","79","586","748","1346"])
         a, = t.select(matches,pdf="manuscript",page=1)
         b, = t.select(matches,pdf="appendix",page=10)
         self.assertEqual(a["value"],"-0.75")
@@ -42,7 +42,7 @@ class TraceValue(unittest.TestCase):
     def test_order_sensitivity(self):
         row, = t.select(self.data, claim="sequence", pdf="manuscript", value="73")
         self.assertEqual(row["key"],"sequence_summary/rows/panel/all/uncovered_1")
-        self.assertEqual(row["page"], "6")
+        self.assertEqual(row["page"], "8")
         self.assertEqual(t.select(self.data, claim="sequence", pdf="appendix",value="9")[0]["key"],
                          "sequence_summary/rate_distinct/panel/all/uncovered_1")
 
@@ -79,7 +79,7 @@ class TraceValue(unittest.TestCase):
         run("printed.csv",b",34.17,",b",34.92,","occurrence 3")
         run("claims.csv",b"row 2 / risk_pct",b"row 3 / risk_pct","occurrence 3")
         run("summary.json",b"{", b"{ ","source digest")
-        run("printed.csv",b"manuscript.tex,10,93",b"manuscript.tex,10,94","index mismatch")
+        run("printed.csv",b"manuscript.tex,10,87",b"manuscript.tex,10,88","index mismatch")
 
 
 if __name__ == "__main__":

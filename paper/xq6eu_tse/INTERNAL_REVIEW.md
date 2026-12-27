@@ -66,3 +66,11 @@
 | Generalizability | Fixed projects, profiles, templates and tested observers | New languages, free-form repair, production usage or other model families |
 
 The [author checklist](AUTHOR_REVIEW.md) separates required factual decisions from possible future experiments. These self-critiques contribute no data, reviewer recommendations or validation by humans.
+
+## Additional adversarial review · AI-generated, 27 December 2026
+
+1. **TSE editor.** An order effect and a negative primary result alone could duplicate earlier work. The revised comparison identifies the controlled choice being varied and the exact downstream accounting. A human author must document the difference from the public author edition and from competing specifications research before submitting.
+2. **LLM evaluation.** A model that simply copies one letter can appear stable under one transformation and unstable under another. The [matched comparisons](PRESENTATION.md) keep physical order or letter order fixed separately. The copy failure remains, and prompt effects are still confounded with arbitrary changes in generation across time.
+3. **Software engineering.** A reader accepting two encodings can explain away a byte-level effect. [The case notes](MAINTENANCE_CASES.md) distinguish an actual compatibility report, a hypothetical serializer edit and a simulated request. No task establishes the frequency of user harm.
+4. **Statistics.** A single dominant project, an altered profile or a workload choice might account for the sign. [Subset and weight bounds](H1_MECHANISM_ANALYSIS.md) reject single-project fragility on this panel. Profile omission and unrestricted input weights remain counterexamples. The subset census cannot substitute for fresh projects.
+5. **Reproducibility.** A second program could merely reprint a shared faulty table. [The new verifier](check_mechanism.py) reconstructs latent requests from archived coordinates and responses, uses no project imports and compares both signed directions. An external reviewer should rerun from the extracted archive, inspect the ledger against the registered design and independently assess operational assumptions. Shared inputs and AI assistance leave room for common mistakes.

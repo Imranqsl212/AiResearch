@@ -25,13 +25,13 @@ SUB = HERE.relative_to(ROOT)
 # A generated file must be recreated without using a preexisting copy. Order
 # these stages by data dependencies. Public receipts are always inputs.
 STAGES = (
-    "inventory", "recount", "design_scenarios", "token_lengths", "repeat_effects", "sequence", "loader", "forward", "input_mix", "context_audit", "exposure",
+    "inventory", "recount", "mechanism", "design_scenarios", "token_lengths", "repeat_effects", "sequence", "loader", "forward", "transitions", "input_mix", "context_audit", "exposure",
     "casebook", "factorial", "check_design", "upstream", "assertions", "cap", "consumers",
     "coordinate_audit", "history", "chronology",
     "selection", "file_effects", "locations", "sample_audit", "source_replay", "applications", "plotdata", "bibliography", "registry",
     "protocol_audit", "dispatch", "claims", "statements", "print_map", "doc_links", "supplement_tables",
 )
-INPUT_CHECKS = (("application_replay",),("application_replay","--public"),("references_check",),("link_followup",),("trace_value",),
+INPUT_CHECKS = (("check_mechanism",),("application_replay",),("application_replay","--public"),("references_check",),("link_followup",),("trace_value",),
                 ("model_metadata",),("gguf_read",))
 
 

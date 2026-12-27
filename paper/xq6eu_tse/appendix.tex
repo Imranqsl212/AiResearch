@@ -1216,7 +1216,7 @@ The probability rows reverse, while the menu still assigns A to \code{False} and
 The calibration outcome belongs to file 0. The rate is 0.9, so the two requests have masses $9/10$ and $1/10$ in file order.
 The terminal strings select files 0 and 1 respectively. The separate check passes for either request.
 
-\balance
+
 Next read the two P03 execution traces.
 Using the zero-based input order in the panel, positions 0 and 1 are calibration and check. Positions 2 through 9 give the mask \code{\xval{roster/P03/mask}}.
 Each file agrees with the reference under its own option.
@@ -1257,4 +1257,65 @@ The earlier article records assistance from OpenAI Codex (GPT-6) with design, li
 For the present edition, OpenAI Codex (GPT-6) generated all sections of this appendix and the article, wrote the new analysis and verification code and prepared the tables and figures from the evidence.
 The outcome uses executable rules without human ratings. Shared assistance can lead to shared errors across implementations.
 The internal review notes are AI-generated. Human confirmation of claims, attribution and final wording is pending.
+\begin{figure*}[!t]
+\centering\includegraphics[width=\textwidth]{figures/contributions.pdf}
+\caption{Signed contributions to the primary contrast in percentage points. Each project contrast enters at one thirtieth of its value. The contributions sum to the panel estimate before rounding.}
+\label{fig:contributions}
+\end{figure*}
+\begin{figure*}[!t]
+\centering\includegraphics[width=\textwidth]{figures/policies.pdf}
+\caption{Risk under feasible decision policies and the implemented profiles. The rate rule can use the observation and visible rate alone. All policies face the same distribution of requests.}
+\label{fig:policies}
+\end{figure*}
+\section{Exploratory accounting for the negative contrast}
+\label{sec:accounting}
+We chose these decompositions after seeing the outcomes. Positive hidden-minus-stated contrasts favor disclosure.
+
+
+
+\subsection{Two ways to recover the contrast}
+The article pairs the two stated rates. Here we pair each of \xval{mechanism/hidden} hidden replies with its two stated counterparts, scoring the hidden choice at each latent rate in turn. Within the same pair, both actions face the same probabilities of the two requests. This recovers the original hidden risk on averaging. Reuse of the hidden reply creates no new independent units.
+
+A distinct observation permits two displayed outcomes, two rates, two letter assignments and two menu orders. A shared observation halves the number of cells but retains the full project weight. Switching at a shared observation may change behavior, yet its expected gain is zero. On informative pairs with changed files, an input on which the files agree adds zero. Where they differ, the change in expected loss is $+0.8$ or $-0.8$ according to the direction. Thus, in risk units,
+\[
+ \widehat\Delta =
+ \frac{0.8(\xval{mechanism/improved_calls}-\xval{mechanism/worse_calls})}
+ {30\cdot3\cdot16\cdot8}=-\frac{3}{400}.
+\]
+The denominator uses the full mass of all projects, including projects with zero gain. Of \xval{mechanism/switches} switches, \xval{h1_decomposition/check/both_pass/switched} escaped the separate check in the sense that both files passed for either request. These accounted for \xval{h1_decomposition/check/both_pass/changed_calls} of the \xval{mechanism/changed_calls} changed outcomes. A false pass additionally requires a discrepancy against the particular requested behavior.
+
+Write $b,w$ for counts of improvements and deteriorations and $x,y$ for their respective mean counts of changed calls per switch. The difference $bx-wy$ equals $(b-w)(x+y)/2+(b+w)(x-y)/2$. On the scale of the panel estimate the two terms are \xval{mechanism/switch_terms/count_pp:4} pp for the imbalance in counts and \xval{mechanism/switch_terms/reach_pp:4} pp for different numbers of affected calls per switch. This symmetric split is an accounting convention.
+
+\begin{figure*}[!t]
+\centering\includegraphics[width=\textwidth]{figures/layout.pdf}
+\caption{Sensitivity to changes in presentation. Each row holds evidence fixed. Letter and file changes use matched pairs. Changed outcomes use all eight positions in each pair. The rows reuse replies.}
+\label{fig:layout}
+\end{figure*}
+\subsection{Where the difference occurs}
+At rates $0.1$ and $0.9$ the contributions are \xval{h1_decomposition/rate/low/contribution_pp:4} and \xval{h1_decomposition/rate/high/contribution_pp:4} pp, respectively. The latter combines \xval{h1_decomposition/profile_rate/olmo_high/contribution_pp:4} pp from OLMo, \xval{h1_decomposition/profile_rate/rnj_high/contribution_pp:4} from adjusted Rnj and $+$\xval{h1_decomposition/profile_rate/gemma_high/contribution_pp:4} from Gemma. A story of uniform deterioration at high reliability is inconsistent with those signs. Every one of the \xval{mechanism/partitions} partitions in the supplement reconstructs both risks with exact fractions. Adding across partitions would count the same comparisons repeatedly.
+
+Fig.~\ref{fig:contributions} shows where the average is concentrated. The three largest losses account for \xval{mechanism/concentration/top3_negative_pct:2}\% of total negative contributions before gains. Removing the entire retrospectively defined encoding group leaves \xval{sensitivity_results/omit_operation_encode/projects} projects and a contrast of \xval{sensitivity_results/omit_operation_encode/delta_pp:4} pp. This grouping describes tasks, with no random assignment of operation type.
+
+
+
+\subsection{Sensitivity to composition}
+An integer subset sum tracks counts by number omitted and remaining contrast. No deletion of fewer than \xval{mechanism/concentration/first_nonnegative/omitted} projects yields a nonnegative mean. Among \xval{mechanism/concentration/first_nonnegative/sets:g} subsets deleting exactly that many, \xval{mechanism/concentration/first_nonnegative/positive} yield a positive mean and \xval{mechanism/concentration/first_nonnegative/zero} yield zero. This is an exhaustive sensitivity analysis. Those frequencies have no sampling interpretation.
+
+Give each project a weight in $[1,2]$ and normalize the total. A weighted mean is monotone or constant in each coordinate separately. At fixed count of doubled weights its extremes double the largest or smallest effects. The sharp range over all counts is [\xval{sensitivity_results/relative_weight_2/low_pp:4}, \xval{sensitivity_results/relative_weight_2/high_pp:4}] pp. The maximum-to-minimum weight ratio needed to reach zero is the magnitude of the losses divided by the gains, $73/19$.
+
+\subsection{Value of the disclosed rate}
+Let $d_j$ be the withheld fraction on which project $j$'s files differ. Conditional on evidence $I$, loss for file $a$ is $d_j\Pr(T\ne a\mid I)$ for requested file $T$. When both files are equally probable the minimum is $d_j/2$. The stated rate reduces it to $d_j/10$ for distinct calibration results. An available gain of $0.4d_j$ therefore requires an informative observation and nonzero behavioral distance. The panel has \xval{theoretical_headroom/all/panel/projects_with_value} such projects.
+
+Follow the observed file at the higher rate and choose the opposite file at the lower rate. If both yield the observed result, break the tie with file zero. No withheld input enters this rule (Fig.~\ref{fig:policies}). Without the rate, always taking the first or second option, following the observation, and opposing it all yield \xval{counterfactual_results/first_menu/stated_pct:2}\% on average. Following alone incurs \xval{counterfactual_results/observe/low_rate_pct:2}\% at the lower rate.
+
+
+
+Among \xval{theoretical_headroom/all/panel/informative:g} informative stated choices, \xval{theoretical_headroom/all/panel/improvable} could strictly improve under this rule. Enumerating both requests, both rates and both possible settings used for the observation gives the same minimum of \xval{theoretical_headroom/all/panel/bayes_pct:2}\%. An oracle supplying the true request could reduce mismatch to zero because the candidates span both references by construction. Real candidates need not span the target.
+
+\subsection{Why agreement can mislead}
+Holding physical menu order fixed and exchanging the labels changed \xval{presentation_transitions/panel/all/stated/label_only/letters} letters in \xval{presentation_transitions/panel/all/stated/label_only/n} stated pairs. Those replies retained the file. Each of the other \xval{presentation_transitions/panel/all/stated/label_only/changed} pairs retained the letter and switched the file (Fig.~\ref{fig:layout}). The alternative comparison holding letter order fixed permutes the right sides of the pairs. This preserves marginal risk but can change which answers disagree.
+
+For posterior row reversal, \xval{presentation_transitions/panel/all/posterior/first/unchanged_on_switch} call positions still agreed within switched pairs. Of \xval{presentation_transitions/panel/all/posterior/first/worse} switches toward higher risk in the recorded comparison direction, \xval{presentation_transitions/panel/all/posterior/first/worse_masked} occurred where the check accepted both files. The direction is a counting convention.
+
+Even a consistently nonmodal action can match the true request or produce the same output. No deployment policy was evaluated.
 \end{document}

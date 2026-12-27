@@ -20,7 +20,7 @@ class RegistryTests(unittest.TestCase):
 
     def test_coverage_and_old_discrepancy(self):
         result = reg.evaluate(self.entries,reg.RECEIPT)
-        self.assertEqual((len(self.entries),len(result)),(33,34))
+        self.assertEqual((len(self.entries),len(result)),(40,41))
         before=[r for r in result if r["edition"]=="earlier"]
         self.assertEqual([(r["key"],r["checked_names"]) for r in before],
                          [("earlier_duplicates",6),("earlier_mining",6),("earlier_scam",5)])

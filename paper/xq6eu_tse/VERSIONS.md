@@ -4,6 +4,10 @@
 
 The earlier [article](../caller_study/revision/intent/article.md) and [supplement](../caller_study/revision/intent/supplement.md) are preserved separately. The repository [article](https://github.com/Imranqsl212/AiResearch/blob/e70481f00d9a53ee1332f8fc4e466245ce69edd3/paper/caller_study/revision/intent/article.md) and [supplement](https://github.com/Imranqsl212/AiResearch/blob/e70481f00d9a53ee1332f8fc4e466245ce69edd3/paper/caller_study/revision/intent/supplement.md) at `e70481f0` matched these bytes when checked on 26 December. The [record](evidence/predecessor.json) identifies both Git objects and the [inventory check](inventory.py) verifies both file hashes. The committer clock is 23 December 2026, 03:30:25 UTC. Neither this clock nor the title of a commit determines a publication, review or submission date.
 
+## Changes from the local 27 December review checkpoint
+
+Checkpoint `53defa9b` already contained the main estimate, loader bounds, release checks, row-switch analysis and downstream examples. The current draft connects matched changes to the exact signed effect, separates potential information value from realized change, tests concentrated contributions and decomposes false passes in both directions. The [updated reader analysis](PRESENTATION.md) and [case audit](MAINTENANCE_CASES.md) use the existing outcomes. The [standalone reanalysis](check_mechanism.py) repeats the new numerical comparisons from frozen evidence. These are post hoc extensions to the same article. No new experimental cohort or expert ratings have been added.
+
 ## What was already reported?
 
 Line numbers refer to the two original Markdown sources. The distinctions below concern this repository and carry no claim of priority over the literature.

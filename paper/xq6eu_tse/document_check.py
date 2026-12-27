@@ -32,7 +32,10 @@ from records import DOI, HERE, LOCK, decode, file_hash, pretty, require, sha
 
 DOCS = ("manuscript", "appendix")
 TARGET = HERE/"output/pdf"
-FIGURES = ("intervals", "projects", "suites", "receiver")
+FIGURES = ("design", "intervals", "projects", "suites", "receiver")
+APPENDIX_FIGURES = ("contributions", "policies", "layout")
+MOTIVATION = {"https://github.com/encode/httpx/releases/tag/0.28.0",
+              "https://github.com/Kludex/starlette/discussions/2795"}
 
 
 def font_inventory(resources, fonts):
@@ -54,7 +57,7 @@ def font_inventory(resources, fonts):
 
 def check_graphics(reader, name, destinations, targets):
     """Bind every numbered figure to an invoked vector stream on its cited page."""
-    names = FIGURES if name == "manuscript" else ()
+    names = FIGURES if name == "manuscript" else APPENDIX_FIGURES
     labels = {f"figure.{i}" for i in range(1, len(names)+1)}
     require({k for k in destinations if k.startswith("figure.")} == labels, "figure labels")
     require((labels | {k for k in destinations if k.startswith("table.")}) <= targets,
@@ -104,7 +107,7 @@ def links_and_fonts(path):
     if path.stem == "manuscript":
         require({k[5:] for k in dest if k.startswith("cite.")} == set(PRIMARY), "bibliographic targets")
         require({k[5:] for _,k in links if k.startswith("cite.")} == set(PRIMARY), "citation targets")
-        require(urls == set(PRIMARY.values()) | {EDITION_URL+"article.md"}, "PDF source or draft URLs differ")
+        require(urls == set(PRIMARY.values()) | MOTIVATION | {EDITION_URL+"article.md"}, "PDF source or draft URLs differ")
     else:
         api = decode((HERE/"evidence/registration.json").read_bytes())["api"]
         require(urls == {PRIMARY["osf"],api,"https://doi.org/"+DOI}, "registration URLs")
@@ -187,21 +190,23 @@ def inspect(path):
     text = "\n".join(pages)
     expected_tables = (HERE/(name+".tex")).read_text(encoding="utf8").count(r"\begin{table")
     require(re.findall(r"TABLE (\d+)",text)==[str(n+1) for n in range(expected_tables)], "table order")
-    assert_title = "Does Stating Example Reliability Help Language Models Choose Python Defaults?"
+    assert_title = "Choosing Python Defaults from Noisy Examples with Language Models"
     require(compact(assert_title) in compact(pages[0]) and "Author review pending" in pages[0]
             and "OpenAI Codex (GPT-6)" in text, "title, byline status or AI disclosure")
     if name == "manuscript":
         require(re.findall(r"Fig\. (\d+)\.",text) == [str(i) for i in range(1,len(FIGURES)+1)],
                 "figure caption order")
+        require("Researchassistance." in compact(text) and "archivecode" in compact(text)
+                and "NoAIjudgment" in compact(text), "AI methods disclosure")
         intro = " ".join(pages[0].split())
         require("Abstract—" in intro and "Index Terms—" in intro,"abstract boundaries")
         abstract = intro.split("Abstract—",1)[1].split("Index Terms—",1)[0]
         require(all(x in abstract for x in (
             "6,228 main requests", "original-runtime outcomes remain unknown",
             "34.17% to 34.92%", "−0.75 percentage points", "95% interval −1.31 to −0.19",
-            "9.33% mismatch", "30.89% mismatch", "271 of 1,368 pairs",
-            "134 arguments", "17 releases", "195 eligible arguments", "84 of 116 changed outputs",
-            "191 switches", "1,467 of 10,944", "failed one copying control",
+            "9.33% mismatch", "24.83 percentage points", "271 of 1,368 pairs",
+            "449 withheld outcomes", "compared with 341", "84 of 116 output changes",
+            "191 switches", "failed one copying control", "post hoc decomposition",
             "interval favors hiding reliability", "directional hypothesis lacks support")), "primary and supplementary results in abstract")
         require(150<=len(abstract.split())<=250, "abstract length")
         data["abstract_words"]=len(abstract.split())
@@ -210,6 +215,8 @@ def inspect(path):
         require(re.findall(r"^\[(\d+)\] ",text,flags=re.M) == [str(i) for i in range(1,count+1)],
                 "reference numbering")
     else:
+        require(re.findall(r"Fig\. (\d+)\.",text)==[str(i) for i in range(1,len(APPENDIX_FIGURES)+1)],
+                "appendix figure caption order")
         require(all(x in compact(text) for x in LOCK.values()), "commitments in final layout")
         require("6,228requests,withinthedesignrangeof3,960to6,480" in compact(text),
                 "per-project versus full-panel denominators")

@@ -25,7 +25,7 @@ DOCS=("manuscript","appendix")
 TABLE="results/project_rows.tex"
 TEX=tuple(name+".tex" for name in DOCS)+(TABLE,)
 INPUTS=(*TEX,"style.tex","results/values.tex","references.bib",
-        *(f"figures/{p}.pdf" for p in ("intervals","projects","suites","receiver")))
+        *(f"figures/{p}.pdf" for p in ("intervals","projects","suites","receiver","design","contributions","policies","layout")))
 FILE=HERE/"evidence/printed.json"
 CSV=HERE/"results/printed.csv"
 PDF=HERE/"output/pdf"

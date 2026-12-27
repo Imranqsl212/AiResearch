@@ -247,6 +247,161 @@ def receiver(data):
     return f.pdf()
 
 
+def design(data):
+    """The alignment reuses H. Equal-risk switches still change withheld calls."""
+    f = Figure("From a calibration output to a change in expected mismatch",514,140)
+    total = data[-1]
+    flow = ((1,"H1 calibration",f"{total['projects']} projects, {total['profiles']} profiles","One observed output"),
+            (136,"Reliability","H hides the rate","S states 0.1 or 0.9"),
+            (266,"Choice","A or B selects a file","One default differs"),
+            (397,"Evaluation","Separate check","8 withheld inputs"))
+    for i,(x,heading,top,bottom) in enumerate(flow):
+        f.label(x,9,heading,9.3,True)
+        f.label(x,24,top,8.6)
+        f.label(x,36,bottom,8.6)
+        if i:
+            f.line(x-27,22,x-10,22,BLUE,1.3)
+            for y in (19,25):
+                f.line(x-14,y,x-10,22,BLUE,1.3)
+    f.line(0,45,514,45,INK,.85)
+    f.label(1,59,"Hidden minus stated",8.8,True)
+    f.label(1,76,f"{total['hidden']:,} H replies, each used twice",8.6)
+    f.label(1,90,f"{total['stated']:,} S replies, one per pair",8.6)
+    f.label(1,111,f"{total['kept']:,} pairs kept the same file.",8.6)
+    f.label(1,126,f"{total['switches']:,} pairs switched files.",8.6,True)
+    f.line(174,51,174,135,RULE,.7)
+    f.label(185,59,"Risk under S",8.4,True)
+    for x,header in ((313,"Switches"),(402,"Changed calls"),(511,"Contribution (pp)")):
+        f.label(x,59,header,8.4,True,anchor="r")
+    f.line(182,65,514,65,INK,.5)
+    f.box(182,116,332,19,LIGHT)
+    f.line(182,116,514,116,INK,.55)
+    titles = dict(improved="Lower", worse="Higher", equal="Equal", switch="All switches")
+    for i,r in enumerate(data):
+        y = 78+i*16+(3 if i==3 else 0)
+        delta = F(r["contribution_pp"])
+        color = BLUE if delta > 0 else RUST if delta < 0 else INK
+        f.label(185,y,titles[r["direction"]],8.6,i==3)
+        f.label(313,y,f"{r['switches']:,}",8.6,i==3,anchor="r")
+        f.label(402,y,f"{r['changed']:,} / {r['calls_on_switch']:,}",8.6,i==3,anchor="r")
+        f.label(511,y,signed(delta,4),8.6,True,color,"r")
+    return f.pdf()
+
+
+def contributions(data):
+    f = Figure("Project contributions to the equal-weight mean",514,198)
+    total = sum(F(r["contribution_pp"]) for r in data)
+    f.label(1,9,"Contribution to hidden minus stated (percentage points)",9,True)
+    f.label(513,9,f"Sum over {len(data)} projects   {signed(total)} pp",8.8,True,anchor="r")
+    f.line(0,16,514,16,INK,.7)
+    for col in range(3):
+        x = col*174
+        if col:
+            f.line(x-4,19,x-4,174,RULE,.6)
+        f.label(x+1,28,"ID",8,True)
+        f.label(x+165,28,"pp",8,True,anchor="r")
+        for j in range(1,10,2):
+            f.box(x,32+14*j,166,14,LIGHT)
+        for tick in (-1,0,1):
+            dx = x+75+40*tick
+            f.label(dx,28,signed(F(15*tick,100)),7.8,False,MUTED,"c")
+            f.line(dx,32,dx,172,MUTED if not tick else RULE,.7 if not tick else .4)
+    for i,r in enumerate(data):
+        x, y = 174*(i//10), 39+14*(i%10)
+        value = F(r["contribution_pp"])
+        require(abs(value) <= F(15,100), "project contribution scale")
+        color = BLUE if value > 0 else RUST if value < 0 else MUTED
+        f.label(x+1,y+2.9,r["project"],8.4)
+        w = 40*float(value)/.15
+        if value:
+            f.box(x+75+min(0,w),y-3,abs(w),6,color)
+        else:
+            f.dot(x+75,y,2.3,MUTED,True)
+        f.label(x+165,y+2.9,signed(value,4),8.3,True,color,"r")
+    f.line(0,176,514,176,INK,.7)
+    f.box(1,184,10,5,RUST)
+    f.label(16,190,"Favors hidden",8.1)
+    f.box(102,184,10,5,BLUE)
+    f.label(117,190,"Favors stated",8.1)
+    f.dot(203,186.5,2.3,MUTED,True)
+    f.label(211,190,"Tie",8.1)
+    f.label(513,190,f"Each project contributes its contrast divided by {len(data)}.",8.1,anchor="r")
+    return f.pdf()
+
+
+def layout(data):
+    f = Figure("Layout changes and their consequences for withheld calls",514,213)
+    f.label(1,9,"Arm",8.6,True)
+    f.label(56,9,"Display change",8.6,True)
+    arms = dict(hidden="Hidden", stated="Stated", posterior="Posterior")
+    labels = dict(flip="Reassign A and B", label_only="Relabel in place",
+                  menu="Reverse menu", first="Swap posterior rows")
+    columns = ((156,"New letter","letters","pairs",MUTED),
+               (275,"New file","files","pairs",BLUE),
+               (394,"Changed outcome","changed_calls","calls",RUST))
+    for x,title,_,den,_ in columns:
+        f.label(x+57,9,title,8.6,True,anchor="c")
+        f.label(x+57,20,"Count / "+den,7.9,False,MUTED,"c")
+    f.line(0,25,514,25,INK,.75)
+    for i,r in enumerate(data):
+        y = 34+16*i
+        if i%2:
+            f.box(0,y-8,514,16,LIGHT)
+        if i == 0 or data[i-1]["arm"] != r["arm"]:
+            if i:
+                f.line(0,y-8,514,y-8,MUTED,.55)
+            f.label(1,y+3,arms[r["arm"]],8.4,True)
+        f.label(56,y+3,labels[r["axis"]],8.2)
+        for x,_,num,den,color in columns:
+            f.box(x,y-3,48,6,WHITE,RULE)
+            f.box(x,y-3,48*r[num]/r[den],6,color)
+            f.label(x+114,y+3,f"{r[num]:,} / {r[den]:,}",8.15,False,INK,"r")
+    f.line(0,187,514,187,INK,.75)
+    f.label(1,198,"Bars span 0 to 100%. Each pair compares two layouts of the same task across 8 withheld calls.",8.1)
+    f.label(1,209,"Reassignment fixes letter order. Relabeling in place fixes setting order. Rows reuse replies.",8.1)
+    return f.pdf()
+
+
+def policies(data):
+    f = Figure("Expected mismatch under recorded and feasible choices",514,174)
+    labels = dict(olmo="OLMo", rnj="Adjusted Rnj", gemma="Gemma", panel="Profile mean",
+                  file0="Fixed file", rate_rule="Rate rule")
+    f.label(1,9,"Decision policy",8.6,True)
+    f.label(190,9,"Expected mismatch (%)",8.6,True,anchor="c")
+    f.box(307,3,7,5,MUTED)
+    f.label(319,9,"H",8.5,True)
+    f.box(350,3,7,5,BLUE)
+    f.label(362,9,"S",8.5,True)
+    f.label(437,9,"H − S",8.5,True,anchor="r")
+    f.label(512,9,"S gap",8.5,True,anchor="r")
+    for x,unit in ((325,"%"),(369,"%"),(437,"pp"),(512,"pp")):
+        f.label(x,20,unit,7.8,False,MUTED,"r")
+    f.line(0,25,514,25,INK,.7)
+    f.box(0,83,514,19,LIGHT)
+    f.line(0,102,514,102,MUTED,.5)
+    for tick in range(0,41,10):
+        x = 95+4.75*tick
+        f.label(x,20,tick,7.8,False,MUTED,"c")
+        f.line(x,26,x,140,RULE,.45)
+    for i,r in enumerate(data):
+        y = 35.5+19*i
+        bold = r["policy"] in ("panel","rate_rule")
+        f.label(1,y+3,labels[r["policy"]],8.6,bold)
+        for key,offset,color,x in (("hidden_pct",-3,MUTED,325),("stated_pct",3,BLUE,369)):
+            pct = F(r[key])
+            require(0 <= pct <= 40, "policy scale")
+            f.box(95,y+offset-2,4.75*float(pct),4,color)
+            f.label(x,y+3,signed(pct).lstrip("+"),8.5,bold,color,"r")
+        reduction, gap = F(r["reduction_pp"]), F(r["gap_pp"])
+        color = BLUE if reduction>0 else RUST if reduction<0 else INK
+        f.label(437,y+3,signed(reduction),8.6,bold,color,"r")
+        f.label(512,y+3,signed(gap).lstrip("+"),8.5,bold,anchor="r")
+    f.line(0,141,514,141,INK,.7)
+    f.label(1,154,f"Equal weights across {data[0]['projects']} projects. S gap measures excess mismatch above the stated-rate minimum.",8.1)
+    f.label(1,167,"The rule follows a unique match at 0.9 and reverses it at 0.1. It selects file 0 under H or on ties.",8.1)
+    return f.pdf()
+
+
 def main():
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("--write", action="store_true")
@@ -258,9 +413,11 @@ def main():
     # over Canvas(invariant=1). Keep the original invariant dates and file IDs.
     epoch = os.environ.pop("SOURCE_DATE_EPOCH", None)
     try:
+        draw = dict(projects=projects, intervals=intervals, suites=suites, receiver=receiver,
+                    design=design, contributions=contributions, layout=layout, policies=policies)
         for name, table in plots().items():
             render(HERE/"figures"/(name + ".csv"), tabulate(table))
-            pdf = dict(projects=projects, intervals=intervals, suites=suites, receiver=receiver)[name](table)
+            pdf = draw[name](table)
             render(HERE/"figures"/(name + ".pdf"), pdf, args.write)
     finally:
         if epoch is not None:

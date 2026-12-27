@@ -41,10 +41,10 @@ class PacketLinks(unittest.TestCase):
         local, web = links.inventory()
         self.assertGreater(len(local), 300)
         observations = links.compare(web,links.RECEIPT)
-        self.assertEqual(len(observations),135)
-        self.assertEqual(sum(x["http"]==200 for x in observations),111)
-        self.assertEqual(sum(x["result"]=="2xx" for x in observations),114)
-        self.assertEqual(sum(x["result"]=="inconclusive" for x in observations),21)
+        self.assertEqual(len(observations),150)
+        self.assertEqual(sum(x["http"]==200 for x in observations),124)
+        self.assertEqual(sum(x["result"]=="2xx" for x in observations),127)
+        self.assertEqual(sum(x["result"]=="inconclusive" for x in observations),23)
         self.assertTrue(all(x["earlier"]+x["review"]+x["tex"]+x["entry"] for x in observations))
 
     def test_bounded_followup(self):

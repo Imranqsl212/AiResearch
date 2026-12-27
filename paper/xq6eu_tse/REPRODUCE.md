@@ -64,6 +64,23 @@ python3.11 -ISB paper/xq6eu_tse/recount.py --primary-only
 
 This read-only JSON report verifies the source archive and request logs first. It lists the three coverage rows, six control margins per profile, the invalid contribution, conservative ranges, the primary estimate and the one-based percentile interval. The [missing-data checks](PROTOCOL_MATRIX.md) distinguish an unobserved result from a completed failure. The reported effect uses the modified Rnj runtime. The unchanged-loader sensitivity has bounds only.
 
+## Replay the post hoc comparisons
+
+Run these after the primary tables are present. They read existing tables and the fixed S8 archive. No command invokes a model or imports a client package.
+
+```sh
+python3.11 -ISB paper/xq6eu_tse/mechanism.py
+python3.11 -ISB paper/xq6eu_tse/transitions.py
+python3.11 -ISB paper/xq6eu_tse/check_mechanism.py
+python3.11 -ISB paper/xq6eu_tse/test_mechanism.py -q
+python3.11 -ISB paper/xq6eu_tse/test_transitions.py -q
+python3.11 -ISB paper/xq6eu_tse/test_figures.py -q
+```
+
+* [Switch accounting and value of information](H1_MECHANISM_ANALYSIS.md) explains the exact fractions in the four exploratory CSVs and the project subset counts. The [presentation analysis](PRESENTATION.md) links letter, file, output and false-pass events.
+* [The standalone verifier](check_mechanism.py) checks the S8 digest and ledger, decodes the raw records and repeats both the interval calculation and a direct enumeration of latent events. It also enumerates eight-project omissions without the dynamic program. This shares the frozen evidence, coding conventions and analytical choices with the primary implementation.
+* The local HTML reader remains optional. In **Projects**, expand the panel estimate. An individual comparison links to both the hidden response and its rate-specific counterpart. Each hidden reply appears in two comparisons. The checks cover every project and profile filter including their margins.
+
 ## Inspect one response
 
 ```sh
@@ -107,7 +124,7 @@ The independent scorer does not import the archived scorer. It compares each rec
 
 ## Figures and PDF
 
-The numerical workflow verifies the four CSVs in `paper/xq6eu_tse/figures/` and the digests of the supplied PDF files. To redraw with the tested software, use a Python environment with ReportLab 4.4.9, pypdf 6.21.4 and pypdfium2 5.13.0. The rendering environment may be separate from the CPython 3.11 statistical runtime.
+The numerical workflow verifies the eight CSVs in `paper/xq6eu_tse/figures/` and the digests of the supplied PDF files. To redraw with the tested software, use a Python environment with ReportLab 4.4.9, pypdf 6.21.4 and pypdfium2 5.13.0. The rendering environment may be separate from the CPython 3.11 statistical runtime.
 
 ```sh
 python3 -B paper/xq6eu_tse/figures.py

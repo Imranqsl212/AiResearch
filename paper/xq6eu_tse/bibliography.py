@@ -28,6 +28,13 @@ PROCEEDINGS = {
     "evalplus": ("Advances in Neural Information Processing Systems", 2023),
 }
 DOIS = {
+    "askassume": "10.18653/2026.findings-emnlp.15",
+    "howard": "10.1109/TSSC.1966.300074",
+    "libbench": "10.48550/arXiv.2606.25402",
+    "ordera": "10.48550/arXiv.2608.11947",
+    "specpath": "10.48550/arXiv.2608.09799",
+    "letier": "10.1145/2568225.2568239",
+    "dongvoi": "10.18653/v1/2026.acl-long.1987",
     "corrupt": "10.1145/3368089.3409732",
     "noisylaw": "10.48550/arXiv.2103.05030",
     "trap": "10.48550/arXiv.2610.05170",
@@ -61,6 +68,13 @@ DOIS = {
     "boot": "10.1080/00031305.2015.1089789"
 }
 PRIMARY = {
+    "askassume": "https://aclanthology.org/2026.findings-emnlp.15/",
+    "howard": "https://doi.org/10.1109/TSSC.1966.300074",
+    "libbench": "https://arxiv.org/abs/2606.25402v2",
+    "ordera": "https://arxiv.org/abs/2608.11947",
+    "specpath": "https://arxiv.org/abs/2608.09799v1",
+    "letier": "https://discovery.ucl.ac.uk/id/eprint/10054037/1/Emmanuel_TheValueOfInformation.pdf",
+    "dongvoi": "https://aclanthology.org/2026.acl-long.1987/",
     "corrupt": "https://people.csail.mit.edu/rinard/paper/fse20.noisy.pdf",
     "noisylaw": "https://arxiv.org/abs/2103.05030v4",
     "trap": "https://arxiv.org/abs/2610.05170v1",
@@ -206,6 +220,7 @@ def bibtex(key, r):
         # Palatino's encoded TeX fonts need TeX quotes, unlike the registry JSON.
         if name != "url":
             value = value.replace("“","``").replace("”","''")
+            value = value.replace("ć",r"{\'c}").replace("–","--")
         lines.append("  " + name + " = {" + value + "}")
     return "@"+kind+"{"+key+",\n"+",\n".join(lines)+"\n}\n"
 
@@ -227,9 +242,11 @@ def mapping(refs):
         "field":"Uncertainty and dependence"}
     out = ["""# What the study adds
 
-This is a targeted comparison completed on 26 December 2026. It is a positioning exercise, with no claim of exhaustive retrieval or priority. Searches combined program selection, false premises, synthesis from noisy examples, differential testing, test correctness, API evolution, ambiguity, probabilistic inference, pragmatic examples, option order and resampling. Candidate papers came from the previous article, web searches, proceedings, publisher pages, arXiv and citations in relevant work. A comparison concerns the intervention and endpoint in the cited work. It does not rule out other research by those authors.
+This is a targeted comparison updated on 27 December 2026. It is a positioning exercise, with no claim of exhaustive retrieval or priority. Searches combined program selection, false premises, synthesis from noisy examples, differential testing, test correctness, API evolution, ambiguity, probabilistic inference, pragmatic examples, option order and resampling. Candidate papers came from the previous article, web searches, proceedings, publisher pages, arXiv and citations in relevant work. A comparison concerns the intervention and endpoint in the cited work. It does not rule out other research by those authors.
 
 [Liang et al.](https://arxiv.org/abs/2607.26244v2) already test whether programs follow opposite rules on unseen inputs. [Fan et al.](https://doi.org/10.1145/3650212.3680308) already combine distinguishing inputs, multiple choice and program selection. [Pu et al.](https://proceedings.neurips.cc/paper/2020/hash/99c83c904d0d64fbef50d919a5c66a80-Abstract.html) already make the choice of an example informative. [Handa and Rinard](https://arxiv.org/abs/2103.05030v4) formalize loss under an explicit noise process. [He et al.](https://arxiv.org/abs/2610.05170v1) study how a false premise affects selection even when a correct program was generated. A defensible contribution is to hold both executable files and the observed result constant, vary knowledge of the example channel, reconstruct the resulting decisions and test which effects a second check masks. This claim can be evaluated without inferring a reasoning process from a letter.
+
+Two limits on novelty matter especially. SpecPath shows that equivalent final specifications can lead to different executable solutions. Value-of-information analysis in requirements engineering already separates uncertainty from the cost of resolving it. Here the extra signal has a known law and no acquisition cost. Both optimal risks and the effect of applying the observed selections can be computed even when those contrasts have opposite signs. Each layout can then be scored at the output, at the separate check and at the selected consumer.
 
 Full author lists, titles, dates and available page ranges are in the [bibliography](references.bib) and [registry projection](evidence/publications.json). The adjacent links identify primary versions. A preprint DOI identifies the archived version series, even for work that was subsequently accepted at a conference. BBCBench and BBCFixer belong to one preprint. The cited registration is a separate [OSF record](https://doi.org/10.17605/OSF.IO/XQ6EU)."""]
     for row in rows:

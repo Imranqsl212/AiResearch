@@ -19,6 +19,7 @@ FACTORIAL.md
 FILE_EFFECTS.md
 FILE_PLAN.md
 FOLLOWUP_DRAFT.md
+H1_MECHANISM_ANALYSIS.md
 HARNESS_PLAN.md
 INPUT_MIX.md
 INPUT_MIX_PLAN.md
@@ -28,7 +29,9 @@ LOADER.md
 LOADER_PLAN.md
 LOCATIONS.md
 LOCATIONS_PLAN.md
+MAINTENANCE_CASES.md
 MODEL_AUDIT.md
+PRESENTATION.md
 PROTOCOL_MATRIX.md
 RELATED_WORK.md
 RENDER_PLAN.md
@@ -53,6 +56,7 @@ cap.py
 cap_run.py
 casebook.py
 check_design.py
+check_mechanism.py
 chronology.py
 claims.py
 consumer_run.py
@@ -100,8 +104,16 @@ evidence/upstream.jsonl
 exposure.py
 factorial.py
 figures.py
+figures/contributions.csv
+figures/contributions.pdf
+figures/design.csv
+figures/design.pdf
 figures/intervals.csv
 figures/intervals.pdf
+figures/layout.csv
+figures/layout.pdf
+figures/policies.csv
+figures/policies.pdf
 figures/projects.csv
 figures/projects.pdf
 figures/receiver.csv
@@ -119,6 +131,7 @@ link_followup.py
 loader.py
 locations.py
 manuscript.tex
+mechanism.py
 model_metadata.py
 output/pdf/appendix.pdf
 output/pdf/manuscript.pdf
@@ -162,6 +175,7 @@ results/cap_sites.csv
 results/cap_subsets.csv
 results/casebook.json
 results/cases.csv
+results/check_visibility.csv
 results/chronology.json
 results/claims.csv
 results/consumer_inputs.csv
@@ -176,6 +190,7 @@ results/contrasts.csv
 results/controls.csv
 results/coordinate_inputs.csv
 results/coordinate_totals.csv
+results/counterfactual_results.csv
 results/coverage.csv
 results/denominators.csv
 results/design_scenarios.csv
@@ -190,14 +205,17 @@ results/exposure.csv
 results/exposure.json
 results/factorial.csv
 results/factorial_cells.csv
+results/false_pass_flows.csv
 results/file_checks.json
 results/file_clusters.csv
 results/file_effect.csv
 results/file_pairs.csv
 results/fixtures.csv
 results/formats.csv
+results/h1_decomposition.csv
 results/harness_bounds.csv
 results/history.json
+results/layout_consistency.csv
 results/layout_totals.csv
 results/layouts.csv
 results/leave_one_out.csv
@@ -210,6 +228,7 @@ results/loader_moves.csv
 results/loader_witnesses.csv
 results/locations.csv
 results/locations.json
+results/mechanism.json
 results/mix.json
 results/mix_blocks.csv
 results/mix_bounds.csv
@@ -219,6 +238,7 @@ results/mix_zero.csv
 results/order.csv
 results/pairs.csv
 results/parallel_work.csv
+results/presentation_transitions.csv
 results/printed.csv
 results/project_rows.tex
 results/projects.csv
@@ -248,6 +268,7 @@ results/selection_pages.csv
 results/selection_revisions.csv
 results/selection_strata.csv
 results/sensitivity.csv
+results/sensitivity_results.csv
 results/sequence_boundaries.csv
 results/sequence_pairs.csv
 results/sequence_summary.csv
@@ -258,6 +279,7 @@ results/suite_cells.csv
 results/suites.csv
 results/summary.json
 results/supplement_tables.csv
+results/theoretical_headroom.csv
 results/timeline.csv
 results/timings.csv
 results/token_lengths.csv
@@ -297,6 +319,7 @@ test_dispatch.py
 test_doc_links.py
 test_exposure.py
 test_factorial.py
+test_figures.py
 test_file_effects.py
 test_forward.py
 test_history.py
@@ -304,6 +327,7 @@ test_input_mix.py
 test_inventory.py
 test_loader.py
 test_locations.py
+test_mechanism.py
 test_model.py
 test_primary.py
 test_print_map.py
@@ -316,9 +340,11 @@ test_sequence.py
 test_statements.py
 test_supplement_tables.py
 test_trace_value.py
+test_transitions.py
 test_upstream.py
 token_lengths.py
 trace_value.py
+transitions.py
 triage.py
 upstream.py
 upstream_extract.py

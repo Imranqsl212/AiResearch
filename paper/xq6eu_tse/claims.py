@@ -21,6 +21,10 @@ if __name__ == "__main__":
 from records import HERE, PIDS, decode, file_hash, render, require, tabulate
 
 KEYS = dict(
+    h1_decomposition="axis level", theoretical_headroom="project profile",
+    counterfactual_results="policy", sensitivity_results="scope",
+    presentation_transitions="profile project arm axis", layout_consistency="profile project arm axis",
+    check_visibility="profile project arm axis", false_pass_flows="profile arm axis",
     sequence_summary="series profile early",sequence_boundaries="series profile project",
     contrasts="profile left", projects="project", roster="project",
     risks="profile arm", controls="profile arm margin target",
@@ -45,7 +49,7 @@ KEYS = dict(
     file_effect="scope segment tie weighting",file_clusters="scope unit rule comparison",
     design_scenarios="n amplitude_pp mean_pp method", harness_bounds="scope",
 )
-JSON = {"summary","casebook","context","history","applications","runtime","upstream","assertions","exposure",
+JSON = {"summary","mechanism","casebook","context","history","applications","runtime","upstream","assertions","exposure",
         "loader","length_summary","repeat_sensitivity","file_checks","dispatch","cap",
         "registration","reexecution","collection","public_replay","application_replay","consumers","selection","mix"}
 EVIDENCE = {"registration","reexecution","collection","public_replay","application_replay"}
@@ -59,6 +63,10 @@ MAIN = ("recount", "S8/Inputs/Runs/*/result/panel/*.jsonl.gz + Inputs/Executions
 
 def derivation(key):
     """Root evidence and the path from input to output, beyond the final cell."""
+    if key in {"mechanism","h1_decomposition","theoretical_headroom","counterfactual_results","sensitivity_results"}:
+        return "mechanism", MAIN[1] + " + projects.csv, sensitivity.csv, bounds.csv and leave_one_out.csv (exploratory)"
+    if key in {"presentation_transitions","layout_consistency","check_visibility","false_pass_flows"}:
+        return "transitions", MAIN[1] + " (exploratory)"
     if key=="cap" or key.startswith("cap_"):
         return "cap", "evidence/{cap.jsonl,assertions.jsonl,upstream.jsonl,sdist.json} + " + MAIN[1]
     if key in {"sequence_summary","sequence_boundaries"}:
