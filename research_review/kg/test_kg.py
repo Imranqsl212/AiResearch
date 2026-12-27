@@ -112,6 +112,14 @@ class Packet(unittest.TestCase):
                 dest.write_bytes(data)
             members, text = saved.check_review(root, current)
             saved.check_minimization(members, text)
+            saved.check_earlier_paths(members)
+            changed = members.copy()
+            path = "research_review/v2/design.json"
+            plan = c.read(changed[path])
+            plan["roster"][0]["historical_version"] = "incorrect"
+            changed[path] = c.canonical(plan)
+            with self.assertRaisesRegex(ValueError, "history mismatch"):
+                saved.check_earlier_paths(changed)
             with self.assertRaisesRegex(ValueError, "private reference"):
                 saved.check_minimization(members, text + b" /Users/example")
             extra = current / "UPLOAD_ONLY/V201_Design.zip"
