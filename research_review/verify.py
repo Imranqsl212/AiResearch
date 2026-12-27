@@ -101,9 +101,20 @@ def citations():
     contents=(HERE/"verified_references.bib").read_text()
     blocks=re.findall(r"^@\w+\{([A-Za-z0-9]+),\n(.*?)^\}",contents,re.M|re.S)
     refs=dict(blocks)
-    require(len(refs)==len(blocks)==len(records)==len({r["key"] for r in records})==25,
-            "citation count or duplicates")
-    require(sum(r["status"]=="Published" for r in records)==22,"version counts")
+    # Keep the original 25-work search auditable as a separate set, then
+    # require the four primary sources identified in the targeted follow-up.
+    supplement={"vOne","rubrics","acceptance","spoilers"}
+    prior=[r for r in records if r["key"] not in supplement]
+    require(len(prior)==len({r["key"] for r in prior})==25 and
+            sum(r["status"]=="Published" for r in prior)==22, "original comparison set")
+    require(len(refs)==len(blocks)==len(records)==len({r["key"] for r in records})==29
+            and supplement <= set(refs), "citation count or duplicates")
+    require({r["key"] for r in records if r["status"]=="Preprint version consulted"}
+            == {"codePair","retrace","trae","spoilers"} and
+            sum(r["status"]=="Published" for r in records)==25, "version counts")
+    for identity in ("title","doi","primary_url"):
+        entries=[r[identity].strip().casefold() for r in records if r[identity]]
+        require(len(entries)==len(set(entries)),"duplicate "+identity)
     for row in records:
         ref=refs[row["key"]]
         values=dict(re.findall(r"^\s*(\w+) = \{(.*)\},?$",ref,re.M))
@@ -116,7 +127,7 @@ def citations():
                 clean(values["author"])==row["authors"].replace(" | "," and ") and
                 values["year"]==row["year"] and values.get("doi","")==row["doi"],
                 "citation mismatch "+row["key"])
-    print("PASS 25 matrix and BibTeX identities (offline, no link requests)")
+    print("PASS 25 original + 4 follow-up matrix and BibTeX identities (offline, no link requests)")
 
 
 def delivery():

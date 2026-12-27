@@ -40,7 +40,7 @@ The [handoff](author_review/README.md) limits the paper to the completed configu
 | Separate work | Status |
 |---|---|
 | [GitHub and release evidence](author_review/github/EVIDENCE.md) | Verified from existing archives. A written check can constrain expected behavior. Whether it captures a maintainer's goal for the model decision is unknown. |
-| [Selected maintenance study A-KG](research_review/kg/READINESS_RU.md) | Unfiled draft. The author selected the variant without expert ratings. A check of the saved Review recorded 29 form fields and six attachment inventories. The [filing and access conditions](research_review/kg/CONDITIONS.md) are separate. No case search, measurement or registration was performed during this analysis. |
+| [Selected maintenance study A-KG](research_review/kg/READINESS_RU.md) | Unfiled draft. The author selected the variant without expert ratings. A check of the saved Review recorded 29 form fields and six attachment inventories. Hold filing for a decision on the [synthetic binding audit](research_review/scope_proposal/README_RU.md). The [filing and access conditions](research_review/kg/CONDITIONS.md) are separate. No case search, measurement or registration was performed during this analysis. |
 | [Earlier maintenance proposal](author_review/github/registration/README.md) and [expert materials](author_review/experts/README.md) | Retained for provenance. This is an earlier alternative, unavailable as a fallback if the selected design stops. |
 | [Rnj comparison](author_review/rnj/README.md) | 29 form fields prepared locally. No registration, host commitment, probe, scheduled job or study launch. Failure of the unmodified loader would end the proposed study before inference on study items. |
 

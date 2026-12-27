@@ -30,6 +30,8 @@ The [prespecified contrast](paper/xq6eu_tse/results/contrasts.csv) is hidden min
 
 **GitHub study without expert ratings, OSF A-KG.** The investigator selected KG on December 27, 2026. The saved OSF draft matches all 29 answers and the six planned attachments at the level of their visible inventories. It remains unsubmitted. See the [draft check and outstanding decisions](research_review/kg/READINESS_RU.md) and [conditions for access](research_review/kg/CONDITIONS.md). The study asks whether showing a pre-change issue alters decision loss when a model selects between two Python revisions. A project check scores both original files. The fixed frame allows zero to 30 selected repositories. [Synthetic design analysis](research_review/POWER_ANALYSIS.md) illustrates the limited precision. Run `python3.11 -ISB research_review/kg/check_saved_review.py --from-source` in a clean checkout for an offline comparison against the dated Review observations. Without the flag, the checker inspects the existing local kits. These checks cannot establish the current server state. No submission, acquisition or measurement is authorized.
 
+**Before signing A-KG**, review the [proposed Python scope correction](research_review/scope_proposal/README_RU.md). Synthetic examples change which test is selected even if the same task is retained. The separate proposal changes two uploads and one text field. It has no author signatures and has not been applied to the saved draft.
+
 <details>
 <summary>Earlier GitHub proposals and their offline checks (superseded by A-KG)</summary>
 
