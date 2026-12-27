@@ -60,6 +60,8 @@ python3.11 -ISB author_review/rnj/test_verify.py
 
 The [voting replay](reproduction/XQ6EU_VOTES.md) combines physical choices across equivalent displays within each profile. A fair four-layout vote leaves stated risk unchanged because improvements and deteriorations cancel. A fixed file preference at ties can reverse the comparison. The [calibration list](paper/xq6eu_tse/EXPOSURE.md) always showed the files in the same order, even when the menu changed. The [cost check](reproduction/XQ6EU_COSTS.md) varies the relative penalty of opposite mistakes. Both analyses are retrospective and separate from the article and its reviewer ZIP. [Commands and test scope](reproduction/README.md).
 
+The [mixture analysis](reproduction/XQ6EU_MIX.md) holds archived choices fixed and changes how often each kind of case occurs. Hiding the rate still has lower expected mismatch at any common high-rate share above 1/56. Opposing shifts across projects can erase that difference while preserving all four aggregate cell shares. The [Rnj design check](research_review/RNJ_FEASIBILITY.md) uses synthetic examples and schedule identifiers only. It shows why an incomplete loader comparison can remain inconclusive even after three full passes. Neither check changes XQ6EU.
+
 ## Reproduce locally
 
 Use CPython 3.11 at the repository root. The Python calculations run offline without inference, a GPU or additional packages. Viewer tests with `--viewer` also require Node.js.
