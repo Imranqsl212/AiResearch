@@ -30,6 +30,8 @@ The [prespecified contrast](paper/xq6eu_tse/results/contrasts.csv) is hidden min
 
 **What can source tests establish?** The [uncapped release check](paper/xq6eu_tse/CAP.md) reports all 195 eligible arguments separately from the first 134. In a different [historical GitHub sample](paper/xq6eu_tse/BODY_CONTRACTS.md), only seven of 738 eligible assertions could be linked syntactically to a qualifying literal JSON input. None reproduced the exact reconstructed compact argument. A replay based on the expected response cannot by itself identify the request that the project actually sent.
 
+**Can a second example resolve the choice?** In [four of the 21 projects](paper/xq6eu_tse/results/cap_probes.csv) where both files passed, a release argument gives distinct return values. Even if a caller could always identify the desired return, a screen restricted to those examples could catch [at most 19.68% of expected false passes](reproduction/XQ6EU_PROBES.md) in the posterior condition while keeping every correct choice. This is a retrospective bound. No callers were surveyed.
+
 **From a selection to a maintenance decision.** In [the w3lib example](author_review/github/EVIDENCE.md) a row reversal switches the selected file in 9 of 24 pairs. Both choices have the same expected loss, but they meet different test expectations for the same URL. The [independent trace check](author_review/github/check_evidence.py) also covers historical Kombu, Starlette and GitHub records. The [maintenance cases](paper/xq6eu_tse/MAINTENANCE_CASES.md) distinguish downstream reports, explicit contracts and hypothetical edits. No developer judgment is inferred.
 
 [Author review guide](paper/xq6eu_tse/AUTHOR_REVIEW.md) · [Transparent Changes](paper/xq6eu_tse/TRANSPARENT_CHANGES.md) · [Unfiled Rnj registration](author_review/rnj/REGISTRATION.txt) · [Selected GitHub draft A-KG](research_review/kg/READINESS_RU.md) · [Independent assessment templates](author_review/experts/README.md)
@@ -97,7 +99,7 @@ On macOS the optional [clean Git check](reproduction/verify_xq6eu_release.py) bu
 
 ```sh
 python3.11 -ISB reproduction/test_xq6eu_release.py -q
-python3.11 -ISB reproduction/verify_xq6eu_release.py --expected b4755bd6a11824882e6a04ab1e0895abeb0748455456bddd407ff6d01503dd63 --viewer
+python3.11 -ISB reproduction/verify_xq6eu_release.py --expected 48ebda6e92652798ad0a5f8feeaed3a228e8d77fc4a97450bd0666b342626f39 --viewer
 ```
 
 An additional [author-side check](reproduction/xq6eu_messages.py) reads the two original main uploads as data. It parses each displayed menu against the saved Python signatures, matches the journal request hashes, and computes losses and paired intervals before consulting either result table. It uses only the standard library. The raw notebooks stay private. Its [synthetic tests](reproduction/test_xq6eu_messages.py) run in a public checkout.
