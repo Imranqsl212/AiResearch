@@ -103,3 +103,12 @@ One [negative check](test_joined.py) swaps the two conflicting outcomes. The tot
 python3.11 -ISB research_review/pytest_lab/joined.py
 python3.11 -ISB research_review/pytest_lab/test_joined.py -q
 ~~~
+
+## How much could a split between prompts identify?
+
+**Local analysis plan, 28 December 2026 UTC. SYNTHETIC DATA.** The preceding examples, verdicts and punctuation result are known. Extend that check to a general finite panel, entirely outside A-KG. This is a diagnostic for an interpretation of the planned contrast. It adds no outcome, inclusion rule, claim of registration or model run.
+
+1. Compare the two best *retrospective* rules with one A/B choice per distinct full request within an arm. Accept only complete, balanced sets of four layouts per arm. Verify the two source strings, mapping back to each file, reversal of chronology across tasks, common request envelope and nesting of the partitions. Reconstruct the groups from bytes, without assuming task codes or displayed positions identify the same source across tasks.
+2. Establish exactly when showing the issue reduces this in-sample minimum loss. Count one common unknown verdict per file across both arms and all four layouts. Derive sharp finite bounds for the paired difference itself and compare with subtracting separate bounds. Supply witness assignments and cross-check them by direct scoring of complete requests.
+3. Separate the resulting difference in minima from the actual stipulated decisions' paired contrast. An invalid is a failure. An absent answer stays unknown and can complete as either letter or invalid. Describe what fails if responses to equal requests disagree. Retain all tasks including ties, both failures and unresolved comparisons. Return no rates on an empty panel.
+4. Check with exhaustive small synthetic panels, a full-size synthetic stress case, both existing toy response patterns and the one-byte control. Include cases with and without contradictory preferences, with and without a change to the byte partition, and with corrupted inputs. No fitting or claims about prevalence, semantics, generalization, deterministic model behavior or policy performance on unseen tasks.
