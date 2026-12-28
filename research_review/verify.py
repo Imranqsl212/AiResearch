@@ -190,6 +190,7 @@ def main():
     run(HERE/"test_rnj_feasibility.py","-q")
     run(HERE/"scope_proposal/test_proposal.py","-q")
     run(HERE/"pytest_lab/test_lab.py","-q")
+    run(HERE/"pytest_lab/test_mutable.py","-q")
     run(HERE/"test_stopping_width.py","-q")
     run(HERE/"test_inventory_lab.py","-q")
     run(HERE/"test_census_risk.py","-q")
