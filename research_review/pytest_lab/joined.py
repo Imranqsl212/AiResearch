@@ -235,7 +235,7 @@ def limits(slots, outcomes):
     return result
 
 
-def punctuation(plan, outcomes):
+def punctuated_slots(plan):
     """Post-result negative control. Change one fictional issue's final byte only.
 
     Compute a bound on request bodies. Never feed these slots to the ledger.
@@ -262,7 +262,11 @@ def punctuation(plan, outcomes):
             slot = replace(slot,body=raw,count=toy["counts"][arm+"."+bits])
         revised.append(slot)
     need(changes == 4, "control coverage")
-    return limits(revised,outcomes)
+    return tuple(revised)
+
+
+def punctuation(plan, outcomes):
+    return limits(punctuated_slots(plan),outcomes)
 
 
 def replay(plan, pattern, runs, verdicts):
