@@ -4,8 +4,9 @@ No retrieval, target execution, inference, approval, submission or archive updat
 Run with Python 3.11.18, a local C++17 compiler and SDK.
 """
 import csv
-from hashlib import file_digest
+from hashlib import file_digest,sha256
 from io import BytesIO
+import json
 from pathlib import Path
 import re
 import subprocess
@@ -96,22 +97,59 @@ def preserved():
     print("PASS historical 6228, negative contrast and Rnj failed control")
 
 
+def check_context_record(record,row,bib):
+    """Check all bylines, pages and publication types against retained registry fields."""
+    fields=record["fields"]
+    doi=row["doi"]
+    if row["key"]=="collapse":
+        authors=[r["name"] for r in fields["creators"]]
+        require(fields["doi"].casefold()==doi.casefold()
+                and record["source"]=="https://api.datacite.org/dois/"+doi
+                and row["primary_url"]==fields["url"]+"v1"
+                and fields["titles"]==[{"title":row["title"]}]
+                and fields["publicationYear"]==int(row["year"])
+                and fields["publisher"]==bib["archivePrefix"]=="arXiv"
+                and doi.endswith(bib["eprint"]) and "booktitle" not in bib and "pages" not in bib,
+                "arXiv identity")
+    else:
+        authors=[a["family"]+", "+a["given"] for a in fields["author"]]
+        require(record["source"]=="https://api.crossref.org/works/"+doi
+                and fields["DOI"]==doi and fields["type"]=="proceedings-article"
+                and fields["title"]==[row["title"]] and not fields["subtitle"]
+                and fields["container-title"]==[bib["booktitle"]]
+                and fields["issued"]["date-parts"][0][0]==int(row["year"])
+                and fields["page"].replace("-","--")==bib["pages"]
+                and fields["publisher"]==bib["publisher"], "proceedings identity "+row["key"])
+    require(authors==row["authors"].split(" | ") and record["key"]==row["key"],
+            "registry author order "+row["key"])
+
+
 def citations():
     records=rows(HERE/"RELATED_WORK_MATRIX.csv")
     contents=(HERE/"verified_references.bib").read_text()
     blocks=re.findall(r"^@\w+\{([A-Za-z0-9]+),\n(.*?)^\}",contents,re.M|re.S)
     refs=dict(blocks)
-    # Keep the original 25-work search auditable as a separate set, then
-    # require the four primary sources identified in the targeted follow-up.
+    # Preserve both earlier sets byte for byte, independently of the new records.
+    for name,n,h in (("RELATED_WORK_MATRIX.csv",30,"ec0d89862bad362ccaf036d3aceebdc50550d5dbeffcab2cf08e7f4789022096"),
+                     ("verified_references.bib",308,"a27c0438963244d09b80c1c5369adbd18832b92e940a34bbf699026b47b5d71d")):
+        require(sha256(b"".join((HERE/name).read_bytes().splitlines(keepends=True)[:n])).hexdigest()==h,
+                "prior 29 papers changed "+name)
+    evidence=HERE/"context_metadata.jsonl"
+    require(digest(evidence)=="f71a3aaf0d3a384b25d402650b36b5e04ca3f9a6ae5bc9087303058b11d6e501",
+            "changed metadata")
+    context={r["key"]:r for r in map(json.loads,evidence.read_text(encoding="utf8").splitlines())}
+    require(set(context)=={"duplication","mbupp","orchid","collapse"},"context evidence")
     supplement={"vOne","rubrics","acceptance","spoilers"}
-    prior=[r for r in records if r["key"] not in supplement]
+    earlier=[r for r in records if r["key"] not in context]
+    require(len(earlier)==29 and sum(r["status"]=="Published" for r in earlier)==25,"earlier review")
+    prior=[r for r in earlier if r["key"] not in supplement]
     require(len(prior)==len({r["key"] for r in prior})==25 and
             sum(r["status"]=="Published" for r in prior)==22, "original comparison set")
-    require(len(refs)==len(blocks)==len(records)==len({r["key"] for r in records})==29
-            and supplement <= set(refs), "citation count or duplicates")
+    require(len(refs)==len(blocks)==len(records)==len({r["key"] for r in records})==33
+            and supplement | set(context) <= set(refs), "citation count or duplicates")
     require({r["key"] for r in records if r["status"]=="Preprint version consulted"}
-            == {"codePair","retrace","trae","spoilers"} and
-            sum(r["status"]=="Published" for r in records)==25, "version counts")
+            == {"codePair","retrace","trae","spoilers","collapse"} and
+            sum(r["status"]=="Published" for r in records)==28, "version counts")
     for identity in ("title","doi","primary_url"):
         entries=[r[identity].strip().casefold() for r in records if r[identity]]
         require(len(entries)==len(set(entries)),"duplicate "+identity)
@@ -127,7 +165,9 @@ def citations():
                 clean(values["author"])==row["authors"].replace(" | "," and ") and
                 values["year"]==row["year"] and values.get("doi","")==row["doi"],
                 "citation mismatch "+row["key"])
-    print("PASS 25 original + 4 follow-up matrix and BibTeX identities (offline, no link requests)")
+        if row["key"] in context:
+            check_context_record(context[row["key"]],row,values)
+    print("PASS 25 original + 4 follow-up + 4 context papers with registry fields (offline)")
 
 
 def delivery():
