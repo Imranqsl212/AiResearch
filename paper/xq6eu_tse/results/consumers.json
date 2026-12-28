@@ -1,0 +1,254 @@
+{
+  "ended": "2026-12-26T21:26:05.665+00:00",
+  "examples": [
+    {
+      "argument": [
+        [
+          1,
+          0
+        ]
+      ],
+      "consumer_by_file_and_setting": [
+        [
+          [
+            [
+              1.0,
+              0.0
+            ]
+          ],
+          [
+            [
+              0.0,
+              1.0
+            ]
+          ]
+        ],
+        [
+          [
+            [
+              0.0,
+              1.0
+            ]
+          ],
+          [
+            [
+              1.0,
+              0.0
+            ]
+          ]
+        ]
+      ],
+      "execution_index": 3,
+      "options": [
+        false,
+        true
+      ],
+      "path": "Inputs/Runs/c22m1/result/panel/olmo.jsonl.gz",
+      "producer": [
+        "_ibE?",
+        "?_ibE"
+      ],
+      "profile": "olmo",
+      "project": "P11",
+      "rows": [
+        {
+          "file": 0,
+          "file_sha256": "9cfd319250e90e240fc679790247c913cc8a1e8c314830fd1742ee5119b5d262",
+          "index": 320,
+          "letter": "B",
+          "request": "dbf7cd0de6b685d369f3eef463663ca58274e0d98e02c736237237c6d6a17396",
+          "uid": "P11.posterior.1.1.1.9.0.-1"
+        },
+        {
+          "file": 1,
+          "file_sha256": "b6b9ef197265ac20be4cae78fae276258c3fcf6e3afc88230ced38f4c0f34847",
+          "index": 326,
+          "letter": "A",
+          "request": "bf29b5416bd469d21ce34cdac388b407ba4fd06ad37e23553699f8954222d98b",
+          "uid": "P11.posterior.1.1.1.9.1.-1"
+        }
+      ],
+      "t0": "1/10",
+      "withheld_index": 2
+    },
+    {
+      "argument": {
+        "x": 3,
+        "y": 0
+      },
+      "consumer_by_file_and_setting": [
+        [
+          {
+            "x": 3,
+            "y": 0
+          },
+          {
+            "x": 3,
+            "y": 0
+          }
+        ],
+        [
+          {
+            "x": 3,
+            "y": 0
+          },
+          {
+            "x": 3,
+            "y": 0
+          }
+        ]
+      ],
+      "execution_index": 3,
+      "options": [
+        false,
+        true
+      ],
+      "path": "Inputs/Runs/c22m1/result/panel/olmo.jsonl.gz",
+      "producer": [
+        [
+          [
+            "add",
+            "",
+            [
+              [
+                "x",
+                3
+              ],
+              [
+                "y",
+                0
+              ]
+            ]
+          ]
+        ],
+        [
+          [
+            "add",
+            "",
+            [
+              [
+                "x",
+                3
+              ]
+            ]
+          ],
+          [
+            "add",
+            "",
+            [
+              [
+                "y",
+                0
+              ]
+            ]
+          ]
+        ]
+      ],
+      "profile": "olmo",
+      "project": "P19",
+      "rows": [
+        {
+          "file": 0,
+          "file_sha256": "cdc2d5c9e7f0a8a05850227f672ca93147a4fc45c192dbff2742cf46af06f207",
+          "index": 222,
+          "letter": "B",
+          "request": "257207b3fef624e3483d9c3de9de99981f163fd1fbe32ebdec4d134bc107b7d2",
+          "uid": "P19.posterior.1.0.1.9.0.-1"
+        },
+        {
+          "file": 1,
+          "file_sha256": "ca0148596976c65fb6f139df55301a8ec7ebb4aea73c8ebf7220760ab5e98cde",
+          "index": 231,
+          "letter": "A",
+          "request": "c09e77848de7bc4a75df69f289d80d42a25be11f4a48231f727bb7aebab347e2",
+          "uid": "P19.posterior.1.0.1.9.1.-1"
+        }
+      ],
+      "t0": "1/10",
+      "withheld_index": 2
+    },
+    {
+      "argument": {
+        "x": {
+          "y": 2
+        }
+      },
+      "consumer_by_file_and_setting": [
+        [
+          {
+            "x": {
+              "y": 2
+            }
+          },
+          {
+            "x.y": 2
+          }
+        ],
+        [
+          {
+            "x_y": 2
+          },
+          {
+            "x": {
+              "y": 2
+            }
+          }
+        ]
+      ],
+      "execution_index": 3,
+      "options": [
+        "dot",
+        "underscore"
+      ],
+      "path": "Inputs/Runs/c22m1/result/panel/olmo.jsonl.gz",
+      "producer": [
+        {
+          "x.y": 2
+        },
+        {
+          "x_y": 2
+        }
+      ],
+      "profile": "olmo",
+      "project": "P21",
+      "rows": [
+        {
+          "file": 0,
+          "file_sha256": "ab4f54f15147f747ac11dccaa727f99c4bd0e2debf668b1442233465cfe1366d",
+          "index": 957,
+          "letter": "A",
+          "request": "257dcf4b239fb9b5a090709da1012289a331181e74e019dd107a3ec3dfc47bfc",
+          "uid": "P21.posterior.0.0.0.9.0.-1"
+        },
+        {
+          "file": 1,
+          "file_sha256": "962a9c69f1116cd9269f3480672a9d248d1603faf57bafe0021968b5c645359d",
+          "index": 940,
+          "letter": "B",
+          "request": "c4adafc76cfb0bae2db6c82dc4e1399328de17b2ae88fd73c3e7720f532c797b",
+          "uid": "P21.posterior.0.0.0.9.1.-1"
+        }
+      ],
+      "t0": "9/10",
+      "withheld_index": 2
+    }
+  ],
+  "max_peak_kib": 28848,
+  "min_free_mib": 22168,
+  "plan_sha256": "545df78336f1fc3e371193411733e8efda1969629f19b381f2a658e3c937288c",
+  "processes": 6,
+  "producer_calls": 288,
+  "reader_calls": 576,
+  "receipts_sha256": "d1a9e55d1042a1b5c59798bb580d50d969fa8ec47dc155a571e0db2bd3c1a3ca",
+  "repeat": {
+    "ended": "2026-12-26T21:31:13.861+00:00",
+    "max_peak_kib": 31488,
+    "min_free_mib": 22484,
+    "receipt": "e9a970460de055cf647785d80e9c4c99721cfebcf96f039f0fe74b830f8db0c8",
+    "started": "2026-12-26T21:30:22.584+00:00",
+    "waits": 0
+  },
+  "started": "2026-12-26T21:25:14.290+00:00",
+  "static_scans": 2,
+  "waits": 4
+}

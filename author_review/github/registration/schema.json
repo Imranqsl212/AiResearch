@@ -1,0 +1,187 @@
+{
+  "schema_id": "697b72f611a8e98484c6139b",
+  "source_url": "https://api.osf.io/v2/schemas/registrations/697b72f611a8e98484c6139b/",
+  "name": "OSF Preregistration",
+  "version": 4,
+  "active": true,
+  "observed_utc": "2026-12-27T09:16:04.484791+00:00",
+  "raw_sha256": "78f87ac0689cd6c935512657f5d36c9a45d114af887fccb85e748238699fe3b5",
+  "fields": {
+    "344-2": {
+      "type": "long-text-input",
+      "required": true,
+      "label": "Research questions or hypotheses"
+    },
+    "344-4": {
+      "type": "single-select-input",
+      "required": true,
+      "label": "Foreknowledge of data or evidence",
+      "options": {
+        "5": "dd355c043be855398caba84f2dcf1e6e9e5b696a5f532f653e3ee904615691a6",
+        "6": "972ddd69e9a0352f9116bfac0b9738cad48fa1730ca5b6e6db07aa5765abc559",
+        "7": "7dc5599f03394af7df375823b1a9080df86be775c24ff1369918afd9e4b34ce9",
+        "8": "28bc7fc7e9b56734269f7763d08e8b9f66c2adda4c69924873536576b8c0f6b5",
+        "9": "b2dba605165981bc62ff73e791be521290d43c71b2c3f653a6a4780e9af11f32",
+        "10": "f6ed399af9205f9b5c2d84bd4d160f3f301e7c165c2683b1f040a04c95e3c632",
+        "11": "2e5bc8e224b6c03a6e11de09d272679bbd5f5acd70989c65c6d8e737d95b05bb",
+        "12": "23c7ed5ff389f0087e01ecd241c322c99f6baeecb34c5d6c25d0d789864d6248"
+      }
+    },
+    "344-14": {
+      "type": "long-text-input",
+      "required": false,
+      "label": "Explanation of foreknowledge and managing unintended influences "
+    },
+    "344-17": {
+      "type": "multi-select-input",
+      "required": true,
+      "label": "Study type",
+      "options": {
+        "18": "402d34cf6325b69f99211e2701478facc27f39fbaab893575e7d0621197bebd9",
+        "19": "f819eac6f871801ad80972bc2a9074b10ac3ba6b83d85da55a4386293f43ceca",
+        "20": "366c712e5d5cb090a4de516ac9938ee7d999047335c1ef8b529fa6819113d965",
+        "21": "606535115d0933dc8252a13bcb17989f3ab8026c9fde1316c427041f355635c6",
+        "22": "9fd6d87768af69e1542424e45211dd2042f46637dd539a3e1844678b5f6fc0ec",
+        "23": "5892cfc6b5fdca30377aa2ed92bf17a6de46f933f9f5554f21d6ec1d2c1cb28c",
+        "24": "bcf586ec768b21404ebe6bdd41a3028d20007a11f10d9370539c620318ab1d41",
+        "25": "f97e9da0e3b879f0a9df979ae260a5f7e1371edb127c1862d4f861981166cdc1"
+      }
+    },
+    "344-27": {
+      "type": "multi-select-input",
+      "required": false,
+      "label": "Intention for causal interpretation",
+      "options": {
+        "28": "df5c0428771ba44d43e6e270ba6260e14209d988fc94f33f632e21c2ba717d5e",
+        "29": "385bab82168b395fbff23cf53dd55205fb3df8c052e93e25d8647673ffe81ae2",
+        "30": "06d356dd8e9a62892fa35f93c80cae9397a5740c15c28474e8169b2707a6ad17"
+      }
+    },
+    "344-32": {
+      "type": "multi-select-input",
+      "required": true,
+      "label": "Blinding of experimental treatments",
+      "options": {
+        "33": "ebd02d7e0e73c08a2d64f07bb57993cfdbed6255391905c0d0349eb2f1fbc76d",
+        "34": "308da596d45e8788f71be0625e7fb8e8201086f6b9d46a2ebb9a7e67c15d27a3",
+        "35": "6660a365a81cfe8de281c4046255aa6c88e3bdd65022a24deb96f9159e25e2ad",
+        "36": "bc47780803dcb6bd885dbe4231e9d7b15a5fcdde6df54fd0e07ad76cbeff62ca"
+      }
+    },
+    "344-38": {
+      "type": "long-text-input",
+      "required": false,
+      "label": "Additional blinding during research or analysis"
+    },
+    "344-40": {
+      "type": "long-text-input",
+      "required": true,
+      "label": "Study design"
+    },
+    "344-42": {
+      "type": "file-input",
+      "required": false,
+      "label": "Study design — File upload"
+    },
+    "344-44": {
+      "type": "long-text-input",
+      "required": false,
+      "label": "Randomization"
+    },
+    "344-47": {
+      "type": "long-text-input",
+      "required": true,
+      "label": "Data collection procedures"
+    },
+    "344-49": {
+      "type": "file-input",
+      "required": false,
+      "label": "Data collection procedures - File upload"
+    },
+    "344-51": {
+      "type": "long-text-input",
+      "required": true,
+      "label": "Sample size"
+    },
+    "344-53": {
+      "type": "long-text-input",
+      "required": false,
+      "label": "Sample size rationale"
+    },
+    "344-55": {
+      "type": "long-text-input",
+      "required": true,
+      "label": "Starting and stopping rules"
+    },
+    "344-58": {
+      "type": "long-text-input",
+      "required": true,
+      "label": "Manipulated variables"
+    },
+    "344-60": {
+      "type": "file-input",
+      "required": false,
+      "label": "Manipulated variables — File upload"
+    },
+    "344-62": {
+      "type": "long-text-input",
+      "required": true,
+      "label": "Measured variables"
+    },
+    "344-64": {
+      "type": "file-input",
+      "required": false,
+      "label": "Measured variables - File upload"
+    },
+    "344-66": {
+      "type": "long-text-input",
+      "required": true,
+      "label": "Indices"
+    },
+    "344-68": {
+      "type": "file-input",
+      "required": false,
+      "label": "Indices - File upload"
+    },
+    "344-71": {
+      "type": "long-text-input",
+      "required": true,
+      "label": "Statistical models"
+    },
+    "344-73": {
+      "type": "file-input",
+      "required": false,
+      "label": "Statistical models - File upload"
+    },
+    "344-75": {
+      "type": "long-text-input",
+      "required": true,
+      "label": "Transformations"
+    },
+    "344-77": {
+      "type": "long-text-input",
+      "required": true,
+      "label": "Inference criteria"
+    },
+    "344-79": {
+      "type": "long-text-input",
+      "required": true,
+      "label": "Data inclusion and exclusion"
+    },
+    "344-81": {
+      "type": "long-text-input",
+      "required": true,
+      "label": "Missing data"
+    },
+    "344-83": {
+      "type": "long-text-input",
+      "required": false,
+      "label": "Other planned analysis"
+    },
+    "344-86": {
+      "type": "long-text-input",
+      "required": false,
+      "label": "Context and additional information"
+    }
+  }
+}

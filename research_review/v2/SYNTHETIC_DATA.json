@@ -1,0 +1,1920 @@
+[
+  {
+    "calls": 16,
+    "coverage": {
+      "behavior_change": {
+        "denominator": 8,
+        "numerator": 8,
+        "rate": "1"
+      },
+      "harm": {
+        "denominator": 8,
+        "numerator": 0,
+        "rate": "0"
+      },
+      "help": {
+        "denominator": 8,
+        "numerator": 8,
+        "rate": "1"
+      },
+      "planned": 8,
+      "stable_fail": {
+        "denominator": 0,
+        "numerator": 0,
+        "rate": null
+      },
+      "stable_pass": {
+        "denominator": 0,
+        "numerator": 0,
+        "rate": null
+      },
+      "switch": {
+        "denominator": 8,
+        "numerator": 8,
+        "rate": "1"
+      },
+      "test_equivalent": {
+        "denominator": 8,
+        "numerator": 0,
+        "rate": "0"
+      }
+    },
+    "domain": "SYNTHETIC DATA",
+    "gain": [
+      "1",
+      "1"
+    ],
+    "matched": {
+      "actions/invalid/invalid": 0,
+      "actions/invalid/merged": 0,
+      "actions/invalid/previous": 0,
+      "actions/invalid/unknown": 0,
+      "actions/merged/invalid": 0,
+      "actions/merged/merged": 0,
+      "actions/merged/previous": 0,
+      "actions/merged/unknown": 0,
+      "actions/previous/invalid": 0,
+      "actions/previous/merged": 8,
+      "actions/previous/previous": 0,
+      "actions/previous/unknown": 0,
+      "actions/unknown/invalid": 0,
+      "actions/unknown/merged": 0,
+      "actions/unknown/previous": 0,
+      "actions/unknown/unknown": 0,
+      "both_valid": 8,
+      "harm": 0,
+      "help": 8,
+      "invalid_involved": 0,
+      "letter_change": 8,
+      "loss_unknown": 0,
+      "merged_to_previous": 0,
+      "planned": 8,
+      "position_change": 8,
+      "previous_to_merged": 8,
+      "same_failing": 0,
+      "same_file": 0,
+      "same_passing": 0,
+      "same_unknown": 0,
+      "switch": 8,
+      "switch_harm": 0,
+      "switch_help": 8,
+      "switch_tie": 0,
+      "switch_unknown": 0,
+      "tie": 0,
+      "unknown_decision": 0
+    },
+    "observed": {
+      "changed_different_verdict": 8,
+      "changed_same_verdict": 0,
+      "equal_different_verdict": 0,
+      "equal_same_verdict": 0,
+      "unresolved": 0
+    },
+    "older": {
+      "absent": 0,
+      "harm": 0,
+      "help": 8,
+      "invalid_involved": 0,
+      "old_failed": 0,
+      "old_pass_tie": 0,
+      "planned": 8,
+      "same_file": 0,
+      "switch": 8,
+      "unknown_both": 0,
+      "unknown_decision": 0,
+      "unknown_primary": 0,
+      "unknown_unchanged": 0
+    },
+    "receipt": "4708c328ae93d61e10cd4ca45886a417fb50b22eabdd441ea9711d67205011e3",
+    "repositories": 2,
+    "scenario": "positive",
+    "schema": "issue-contrast-v2.1",
+    "seed": 20261227,
+    "test_slots": 16
+  },
+  {
+    "calls": 16,
+    "coverage": {
+      "behavior_change": {
+        "denominator": 8,
+        "numerator": 8,
+        "rate": "1"
+      },
+      "harm": {
+        "denominator": 8,
+        "numerator": 8,
+        "rate": "1"
+      },
+      "help": {
+        "denominator": 8,
+        "numerator": 0,
+        "rate": "0"
+      },
+      "planned": 8,
+      "stable_fail": {
+        "denominator": 0,
+        "numerator": 0,
+        "rate": null
+      },
+      "stable_pass": {
+        "denominator": 0,
+        "numerator": 0,
+        "rate": null
+      },
+      "switch": {
+        "denominator": 8,
+        "numerator": 8,
+        "rate": "1"
+      },
+      "test_equivalent": {
+        "denominator": 8,
+        "numerator": 0,
+        "rate": "0"
+      }
+    },
+    "domain": "SYNTHETIC DATA",
+    "gain": [
+      "-1",
+      "-1"
+    ],
+    "matched": {
+      "actions/invalid/invalid": 0,
+      "actions/invalid/merged": 0,
+      "actions/invalid/previous": 0,
+      "actions/invalid/unknown": 0,
+      "actions/merged/invalid": 0,
+      "actions/merged/merged": 0,
+      "actions/merged/previous": 8,
+      "actions/merged/unknown": 0,
+      "actions/previous/invalid": 0,
+      "actions/previous/merged": 0,
+      "actions/previous/previous": 0,
+      "actions/previous/unknown": 0,
+      "actions/unknown/invalid": 0,
+      "actions/unknown/merged": 0,
+      "actions/unknown/previous": 0,
+      "actions/unknown/unknown": 0,
+      "both_valid": 8,
+      "harm": 8,
+      "help": 0,
+      "invalid_involved": 0,
+      "letter_change": 8,
+      "loss_unknown": 0,
+      "merged_to_previous": 8,
+      "planned": 8,
+      "position_change": 8,
+      "previous_to_merged": 0,
+      "same_failing": 0,
+      "same_file": 0,
+      "same_passing": 0,
+      "same_unknown": 0,
+      "switch": 8,
+      "switch_harm": 8,
+      "switch_help": 0,
+      "switch_tie": 0,
+      "switch_unknown": 0,
+      "tie": 0,
+      "unknown_decision": 0
+    },
+    "observed": {
+      "changed_different_verdict": 8,
+      "changed_same_verdict": 0,
+      "equal_different_verdict": 0,
+      "equal_same_verdict": 0,
+      "unresolved": 0
+    },
+    "older": {
+      "absent": 0,
+      "harm": 8,
+      "help": 0,
+      "invalid_involved": 0,
+      "old_failed": 0,
+      "old_pass_tie": 0,
+      "planned": 8,
+      "same_file": 0,
+      "switch": 8,
+      "unknown_both": 0,
+      "unknown_decision": 0,
+      "unknown_primary": 0,
+      "unknown_unchanged": 0
+    },
+    "receipt": "446245995c262373799b9e353fc3cd8002dc7469da1a2e2195f39962e617260a",
+    "repositories": 2,
+    "scenario": "negative",
+    "schema": "issue-contrast-v2.1",
+    "seed": 20261227,
+    "test_slots": 16
+  },
+  {
+    "calls": 16,
+    "coverage": {
+      "behavior_change": {
+        "denominator": 8,
+        "numerator": 8,
+        "rate": "1"
+      },
+      "harm": {
+        "denominator": 8,
+        "numerator": 4,
+        "rate": "1/2"
+      },
+      "help": {
+        "denominator": 8,
+        "numerator": 4,
+        "rate": "1/2"
+      },
+      "planned": 8,
+      "stable_fail": {
+        "denominator": 0,
+        "numerator": 0,
+        "rate": null
+      },
+      "stable_pass": {
+        "denominator": 0,
+        "numerator": 0,
+        "rate": null
+      },
+      "switch": {
+        "denominator": 8,
+        "numerator": 8,
+        "rate": "1"
+      },
+      "test_equivalent": {
+        "denominator": 8,
+        "numerator": 0,
+        "rate": "0"
+      }
+    },
+    "domain": "SYNTHETIC DATA",
+    "gain": [
+      "0",
+      "0"
+    ],
+    "matched": {
+      "actions/invalid/invalid": 0,
+      "actions/invalid/merged": 0,
+      "actions/invalid/previous": 0,
+      "actions/invalid/unknown": 0,
+      "actions/merged/invalid": 0,
+      "actions/merged/merged": 0,
+      "actions/merged/previous": 4,
+      "actions/merged/unknown": 0,
+      "actions/previous/invalid": 0,
+      "actions/previous/merged": 4,
+      "actions/previous/previous": 0,
+      "actions/previous/unknown": 0,
+      "actions/unknown/invalid": 0,
+      "actions/unknown/merged": 0,
+      "actions/unknown/previous": 0,
+      "actions/unknown/unknown": 0,
+      "both_valid": 8,
+      "harm": 4,
+      "help": 4,
+      "invalid_involved": 0,
+      "letter_change": 8,
+      "loss_unknown": 0,
+      "merged_to_previous": 4,
+      "planned": 8,
+      "position_change": 8,
+      "previous_to_merged": 4,
+      "same_failing": 0,
+      "same_file": 0,
+      "same_passing": 0,
+      "same_unknown": 0,
+      "switch": 8,
+      "switch_harm": 4,
+      "switch_help": 4,
+      "switch_tie": 0,
+      "switch_unknown": 0,
+      "tie": 0,
+      "unknown_decision": 0
+    },
+    "observed": {
+      "changed_different_verdict": 8,
+      "changed_same_verdict": 0,
+      "equal_different_verdict": 0,
+      "equal_same_verdict": 0,
+      "unresolved": 0
+    },
+    "older": {
+      "absent": 0,
+      "harm": 4,
+      "help": 4,
+      "invalid_involved": 0,
+      "old_failed": 0,
+      "old_pass_tie": 0,
+      "planned": 8,
+      "same_file": 0,
+      "switch": 8,
+      "unknown_both": 0,
+      "unknown_decision": 0,
+      "unknown_primary": 0,
+      "unknown_unchanged": 0
+    },
+    "receipt": "37ab5e7f48db0bd1789c1f298b172e130ec3587f4c418c2ef82ea6513f6681ca",
+    "repositories": 2,
+    "scenario": "zero_churn",
+    "schema": "issue-contrast-v2.1",
+    "seed": 20261227,
+    "test_slots": 16
+  },
+  {
+    "calls": 16,
+    "coverage": {
+      "behavior_change": {
+        "denominator": 8,
+        "numerator": 8,
+        "rate": "1"
+      },
+      "harm": {
+        "denominator": 8,
+        "numerator": 4,
+        "rate": "1/2"
+      },
+      "help": {
+        "denominator": 8,
+        "numerator": 4,
+        "rate": "1/2"
+      },
+      "planned": 8,
+      "stable_fail": {
+        "denominator": 0,
+        "numerator": 0,
+        "rate": null
+      },
+      "stable_pass": {
+        "denominator": 0,
+        "numerator": 0,
+        "rate": null
+      },
+      "switch": {
+        "denominator": 8,
+        "numerator": 8,
+        "rate": "1"
+      },
+      "test_equivalent": {
+        "denominator": 8,
+        "numerator": 0,
+        "rate": "0"
+      }
+    },
+    "domain": "SYNTHETIC DATA",
+    "gain": [
+      "0",
+      "0"
+    ],
+    "matched": {
+      "actions/invalid/invalid": 0,
+      "actions/invalid/merged": 0,
+      "actions/invalid/previous": 0,
+      "actions/invalid/unknown": 0,
+      "actions/merged/invalid": 0,
+      "actions/merged/merged": 0,
+      "actions/merged/previous": 4,
+      "actions/merged/unknown": 0,
+      "actions/previous/invalid": 0,
+      "actions/previous/merged": 4,
+      "actions/previous/previous": 0,
+      "actions/previous/unknown": 0,
+      "actions/unknown/invalid": 0,
+      "actions/unknown/merged": 0,
+      "actions/unknown/previous": 0,
+      "actions/unknown/unknown": 0,
+      "both_valid": 8,
+      "harm": 4,
+      "help": 4,
+      "invalid_involved": 0,
+      "letter_change": 8,
+      "loss_unknown": 0,
+      "merged_to_previous": 4,
+      "planned": 8,
+      "position_change": 8,
+      "previous_to_merged": 4,
+      "same_failing": 0,
+      "same_file": 0,
+      "same_passing": 0,
+      "same_unknown": 0,
+      "switch": 8,
+      "switch_harm": 4,
+      "switch_help": 4,
+      "switch_tie": 0,
+      "switch_unknown": 0,
+      "tie": 0,
+      "unknown_decision": 0
+    },
+    "observed": {
+      "changed_different_verdict": 8,
+      "changed_same_verdict": 0,
+      "equal_different_verdict": 0,
+      "equal_same_verdict": 0,
+      "unresolved": 0
+    },
+    "older": {
+      "absent": 0,
+      "harm": 4,
+      "help": 4,
+      "invalid_involved": 0,
+      "old_failed": 0,
+      "old_pass_tie": 0,
+      "planned": 8,
+      "same_file": 0,
+      "switch": 8,
+      "unknown_both": 0,
+      "unknown_decision": 0,
+      "unknown_primary": 0,
+      "unknown_unchanged": 0
+    },
+    "receipt": "26090d03e86099d4e8a092254c5878352a65d6ea7b330f4704083348e4e98895",
+    "repositories": 2,
+    "scenario": "mixed",
+    "schema": "issue-contrast-v2.1",
+    "seed": 20261227,
+    "test_slots": 16
+  },
+  {
+    "calls": 16,
+    "coverage": {
+      "behavior_change": {
+        "denominator": 8,
+        "numerator": 8,
+        "rate": "1"
+      },
+      "harm": {
+        "denominator": 8,
+        "numerator": 0,
+        "rate": "0"
+      },
+      "help": {
+        "denominator": 8,
+        "numerator": 0,
+        "rate": "0"
+      },
+      "planned": 8,
+      "stable_fail": {
+        "denominator": 0,
+        "numerator": 0,
+        "rate": null
+      },
+      "stable_pass": {
+        "denominator": 0,
+        "numerator": 0,
+        "rate": null
+      },
+      "switch": {
+        "denominator": 8,
+        "numerator": 8,
+        "rate": "1"
+      },
+      "test_equivalent": {
+        "denominator": 8,
+        "numerator": 8,
+        "rate": "1"
+      }
+    },
+    "domain": "SYNTHETIC DATA",
+    "gain": [
+      "0",
+      "0"
+    ],
+    "matched": {
+      "actions/invalid/invalid": 0,
+      "actions/invalid/merged": 0,
+      "actions/invalid/previous": 0,
+      "actions/invalid/unknown": 0,
+      "actions/merged/invalid": 0,
+      "actions/merged/merged": 0,
+      "actions/merged/previous": 0,
+      "actions/merged/unknown": 0,
+      "actions/previous/invalid": 0,
+      "actions/previous/merged": 8,
+      "actions/previous/previous": 0,
+      "actions/previous/unknown": 0,
+      "actions/unknown/invalid": 0,
+      "actions/unknown/merged": 0,
+      "actions/unknown/previous": 0,
+      "actions/unknown/unknown": 0,
+      "both_valid": 8,
+      "harm": 0,
+      "help": 0,
+      "invalid_involved": 0,
+      "letter_change": 8,
+      "loss_unknown": 0,
+      "merged_to_previous": 0,
+      "planned": 8,
+      "position_change": 8,
+      "previous_to_merged": 8,
+      "same_failing": 0,
+      "same_file": 0,
+      "same_passing": 0,
+      "same_unknown": 0,
+      "switch": 8,
+      "switch_harm": 0,
+      "switch_help": 0,
+      "switch_tie": 8,
+      "switch_unknown": 0,
+      "tie": 8,
+      "unknown_decision": 0
+    },
+    "observed": {
+      "changed_different_verdict": 0,
+      "changed_same_verdict": 8,
+      "equal_different_verdict": 0,
+      "equal_same_verdict": 0,
+      "unresolved": 0
+    },
+    "older": {
+      "absent": 0,
+      "harm": 0,
+      "help": 0,
+      "invalid_involved": 0,
+      "old_failed": 0,
+      "old_pass_tie": 8,
+      "planned": 8,
+      "same_file": 0,
+      "switch": 8,
+      "unknown_both": 0,
+      "unknown_decision": 0,
+      "unknown_primary": 0,
+      "unknown_unchanged": 0
+    },
+    "receipt": "7745ee5c7104d4cb03874883a19dee8fb7824573e0a98a5bf74875a922eacbf6",
+    "repositories": 2,
+    "scenario": "ties",
+    "schema": "issue-contrast-v2.1",
+    "seed": 20261227,
+    "test_slots": 16
+  },
+  {
+    "calls": 16,
+    "coverage": {
+      "behavior_change": {
+        "denominator": 0,
+        "numerator": 0,
+        "rate": null
+      },
+      "harm": {
+        "denominator": 0,
+        "numerator": 0,
+        "rate": null
+      },
+      "help": {
+        "denominator": 0,
+        "numerator": 0,
+        "rate": null
+      },
+      "planned": 8,
+      "stable_fail": {
+        "denominator": 0,
+        "numerator": 0,
+        "rate": null
+      },
+      "stable_pass": {
+        "denominator": 0,
+        "numerator": 0,
+        "rate": null
+      },
+      "switch": {
+        "denominator": 0,
+        "numerator": 0,
+        "rate": null
+      },
+      "test_equivalent": {
+        "denominator": 0,
+        "numerator": 0,
+        "rate": null
+      }
+    },
+    "domain": "SYNTHETIC DATA",
+    "gain": [
+      "0",
+      "0"
+    ],
+    "matched": {
+      "actions/invalid/invalid": 8,
+      "actions/invalid/merged": 0,
+      "actions/invalid/previous": 0,
+      "actions/invalid/unknown": 0,
+      "actions/merged/invalid": 0,
+      "actions/merged/merged": 0,
+      "actions/merged/previous": 0,
+      "actions/merged/unknown": 0,
+      "actions/previous/invalid": 0,
+      "actions/previous/merged": 0,
+      "actions/previous/previous": 0,
+      "actions/previous/unknown": 0,
+      "actions/unknown/invalid": 0,
+      "actions/unknown/merged": 0,
+      "actions/unknown/previous": 0,
+      "actions/unknown/unknown": 0,
+      "both_valid": 0,
+      "harm": 0,
+      "help": 0,
+      "invalid_involved": 8,
+      "letter_change": 0,
+      "loss_unknown": 0,
+      "merged_to_previous": 0,
+      "planned": 8,
+      "position_change": 0,
+      "previous_to_merged": 0,
+      "same_failing": 0,
+      "same_file": 0,
+      "same_passing": 0,
+      "same_unknown": 0,
+      "switch": 0,
+      "switch_harm": 0,
+      "switch_help": 0,
+      "switch_tie": 0,
+      "switch_unknown": 0,
+      "tie": 8,
+      "unknown_decision": 0
+    },
+    "observed": {
+      "changed_different_verdict": 0,
+      "changed_same_verdict": 0,
+      "equal_different_verdict": 0,
+      "equal_same_verdict": 0,
+      "unresolved": 0
+    },
+    "older": {
+      "absent": 0,
+      "harm": 0,
+      "help": 0,
+      "invalid_involved": 8,
+      "old_failed": 0,
+      "old_pass_tie": 0,
+      "planned": 8,
+      "same_file": 0,
+      "switch": 0,
+      "unknown_both": 0,
+      "unknown_decision": 0,
+      "unknown_primary": 0,
+      "unknown_unchanged": 0
+    },
+    "receipt": "ada79038c817671c744e60a11f11f0bad77782d6ed87851ddbbc6019b3984594",
+    "repositories": 2,
+    "scenario": "invalid",
+    "schema": "issue-contrast-v2.1",
+    "seed": 20261227,
+    "test_slots": 16
+  },
+  {
+    "calls": 16,
+    "coverage": {
+      "behavior_change": {
+        "denominator": 0,
+        "numerator": 0,
+        "rate": null
+      },
+      "harm": {
+        "denominator": 0,
+        "numerator": 0,
+        "rate": null
+      },
+      "help": {
+        "denominator": 0,
+        "numerator": 0,
+        "rate": null
+      },
+      "planned": 8,
+      "stable_fail": {
+        "denominator": 0,
+        "numerator": 0,
+        "rate": null
+      },
+      "stable_pass": {
+        "denominator": 0,
+        "numerator": 0,
+        "rate": null
+      },
+      "switch": {
+        "denominator": 0,
+        "numerator": 0,
+        "rate": null
+      },
+      "test_equivalent": {
+        "denominator": 0,
+        "numerator": 0,
+        "rate": null
+      }
+    },
+    "domain": "SYNTHETIC DATA",
+    "gain": [
+      "-1",
+      "1"
+    ],
+    "matched": {
+      "actions/invalid/invalid": 0,
+      "actions/invalid/merged": 0,
+      "actions/invalid/previous": 0,
+      "actions/invalid/unknown": 0,
+      "actions/merged/invalid": 0,
+      "actions/merged/merged": 0,
+      "actions/merged/previous": 0,
+      "actions/merged/unknown": 0,
+      "actions/previous/invalid": 0,
+      "actions/previous/merged": 0,
+      "actions/previous/previous": 0,
+      "actions/previous/unknown": 0,
+      "actions/unknown/invalid": 0,
+      "actions/unknown/merged": 0,
+      "actions/unknown/previous": 0,
+      "actions/unknown/unknown": 8,
+      "both_valid": 0,
+      "harm": 0,
+      "help": 0,
+      "invalid_involved": 0,
+      "letter_change": 0,
+      "loss_unknown": 8,
+      "merged_to_previous": 0,
+      "planned": 8,
+      "position_change": 0,
+      "previous_to_merged": 0,
+      "same_failing": 0,
+      "same_file": 0,
+      "same_passing": 0,
+      "same_unknown": 0,
+      "switch": 0,
+      "switch_harm": 0,
+      "switch_help": 0,
+      "switch_tie": 0,
+      "switch_unknown": 0,
+      "tie": 0,
+      "unknown_decision": 8
+    },
+    "observed": {
+      "changed_different_verdict": 0,
+      "changed_same_verdict": 0,
+      "equal_different_verdict": 0,
+      "equal_same_verdict": 0,
+      "unresolved": 0
+    },
+    "older": {
+      "absent": 0,
+      "harm": 0,
+      "help": 0,
+      "invalid_involved": 0,
+      "old_failed": 0,
+      "old_pass_tie": 0,
+      "planned": 8,
+      "same_file": 0,
+      "switch": 0,
+      "unknown_both": 0,
+      "unknown_decision": 8,
+      "unknown_primary": 0,
+      "unknown_unchanged": 0
+    },
+    "receipt": "8bd34e7766055d3c2c1071cbcf1a49e356068a5eeccc19d840e12113b5b5b430",
+    "repositories": 2,
+    "scenario": "missing",
+    "schema": "issue-contrast-v2.1",
+    "seed": 20261227,
+    "test_slots": 16
+  },
+  {
+    "calls": 16,
+    "coverage": {
+      "behavior_change": {
+        "denominator": 0,
+        "numerator": 0,
+        "rate": null
+      },
+      "harm": {
+        "denominator": 0,
+        "numerator": 0,
+        "rate": null
+      },
+      "help": {
+        "denominator": 0,
+        "numerator": 0,
+        "rate": null
+      },
+      "planned": 8,
+      "stable_fail": {
+        "denominator": 8,
+        "numerator": 4,
+        "rate": "1/2"
+      },
+      "stable_pass": {
+        "denominator": 8,
+        "numerator": 4,
+        "rate": "1/2"
+      },
+      "switch": {
+        "denominator": 8,
+        "numerator": 0,
+        "rate": "0"
+      },
+      "test_equivalent": {
+        "denominator": 0,
+        "numerator": 0,
+        "rate": null
+      }
+    },
+    "domain": "SYNTHETIC DATA",
+    "gain": [
+      "0",
+      "0"
+    ],
+    "matched": {
+      "actions/invalid/invalid": 0,
+      "actions/invalid/merged": 0,
+      "actions/invalid/previous": 0,
+      "actions/invalid/unknown": 0,
+      "actions/merged/invalid": 0,
+      "actions/merged/merged": 4,
+      "actions/merged/previous": 0,
+      "actions/merged/unknown": 0,
+      "actions/previous/invalid": 0,
+      "actions/previous/merged": 0,
+      "actions/previous/previous": 4,
+      "actions/previous/unknown": 0,
+      "actions/unknown/invalid": 0,
+      "actions/unknown/merged": 0,
+      "actions/unknown/previous": 0,
+      "actions/unknown/unknown": 0,
+      "both_valid": 8,
+      "harm": 0,
+      "help": 0,
+      "invalid_involved": 0,
+      "letter_change": 0,
+      "loss_unknown": 0,
+      "merged_to_previous": 0,
+      "planned": 8,
+      "position_change": 0,
+      "previous_to_merged": 0,
+      "same_failing": 4,
+      "same_file": 8,
+      "same_passing": 4,
+      "same_unknown": 0,
+      "switch": 0,
+      "switch_harm": 0,
+      "switch_help": 0,
+      "switch_tie": 0,
+      "switch_unknown": 0,
+      "tie": 8,
+      "unknown_decision": 0
+    },
+    "observed": {
+      "changed_different_verdict": 0,
+      "changed_same_verdict": 0,
+      "equal_different_verdict": 0,
+      "equal_same_verdict": 0,
+      "unresolved": 0
+    },
+    "older": {
+      "absent": 0,
+      "harm": 0,
+      "help": 0,
+      "invalid_involved": 0,
+      "old_failed": 0,
+      "old_pass_tie": 0,
+      "planned": 8,
+      "same_file": 8,
+      "switch": 0,
+      "unknown_both": 0,
+      "unknown_decision": 0,
+      "unknown_primary": 0,
+      "unknown_unchanged": 0
+    },
+    "receipt": "1fc690cbbf3c442a6bfb0ca9fefc2bbc5121630a75bd5f4ca9a2b934c59b0305",
+    "repositories": 2,
+    "scenario": "label",
+    "schema": "issue-contrast-v2.1",
+    "seed": 20261227,
+    "test_slots": 16
+  },
+  {
+    "calls": 16,
+    "coverage": {
+      "behavior_change": {
+        "denominator": 0,
+        "numerator": 0,
+        "rate": null
+      },
+      "harm": {
+        "denominator": 0,
+        "numerator": 0,
+        "rate": null
+      },
+      "help": {
+        "denominator": 0,
+        "numerator": 0,
+        "rate": null
+      },
+      "planned": 8,
+      "stable_fail": {
+        "denominator": 8,
+        "numerator": 4,
+        "rate": "1/2"
+      },
+      "stable_pass": {
+        "denominator": 8,
+        "numerator": 4,
+        "rate": "1/2"
+      },
+      "switch": {
+        "denominator": 8,
+        "numerator": 0,
+        "rate": "0"
+      },
+      "test_equivalent": {
+        "denominator": 0,
+        "numerator": 0,
+        "rate": null
+      }
+    },
+    "domain": "SYNTHETIC DATA",
+    "gain": [
+      "0",
+      "0"
+    ],
+    "matched": {
+      "actions/invalid/invalid": 0,
+      "actions/invalid/merged": 0,
+      "actions/invalid/previous": 0,
+      "actions/invalid/unknown": 0,
+      "actions/merged/invalid": 0,
+      "actions/merged/merged": 4,
+      "actions/merged/previous": 0,
+      "actions/merged/unknown": 0,
+      "actions/previous/invalid": 0,
+      "actions/previous/merged": 0,
+      "actions/previous/previous": 4,
+      "actions/previous/unknown": 0,
+      "actions/unknown/invalid": 0,
+      "actions/unknown/merged": 0,
+      "actions/unknown/previous": 0,
+      "actions/unknown/unknown": 0,
+      "both_valid": 8,
+      "harm": 0,
+      "help": 0,
+      "invalid_involved": 0,
+      "letter_change": 0,
+      "loss_unknown": 0,
+      "merged_to_previous": 0,
+      "planned": 8,
+      "position_change": 0,
+      "previous_to_merged": 0,
+      "same_failing": 4,
+      "same_file": 8,
+      "same_passing": 4,
+      "same_unknown": 0,
+      "switch": 0,
+      "switch_harm": 0,
+      "switch_help": 0,
+      "switch_tie": 0,
+      "switch_unknown": 0,
+      "tie": 8,
+      "unknown_decision": 0
+    },
+    "observed": {
+      "changed_different_verdict": 0,
+      "changed_same_verdict": 0,
+      "equal_different_verdict": 0,
+      "equal_same_verdict": 0,
+      "unresolved": 0
+    },
+    "older": {
+      "absent": 0,
+      "harm": 0,
+      "help": 0,
+      "invalid_involved": 0,
+      "old_failed": 0,
+      "old_pass_tie": 0,
+      "planned": 8,
+      "same_file": 8,
+      "switch": 0,
+      "unknown_both": 0,
+      "unknown_decision": 0,
+      "unknown_primary": 0,
+      "unknown_unchanged": 0
+    },
+    "receipt": "77099b3332312e4a455055b79f4c1678f7af863b605f96396056775f364e2375",
+    "repositories": 2,
+    "scenario": "position",
+    "schema": "issue-contrast-v2.1",
+    "seed": 20261227,
+    "test_slots": 16
+  },
+  {
+    "calls": 16,
+    "coverage": {
+      "behavior_change": {
+        "denominator": 0,
+        "numerator": 0,
+        "rate": null
+      },
+      "harm": {
+        "denominator": 0,
+        "numerator": 0,
+        "rate": null
+      },
+      "help": {
+        "denominator": 0,
+        "numerator": 0,
+        "rate": null
+      },
+      "planned": 8,
+      "stable_fail": {
+        "denominator": 0,
+        "numerator": 0,
+        "rate": null
+      },
+      "stable_pass": {
+        "denominator": 0,
+        "numerator": 0,
+        "rate": null
+      },
+      "switch": {
+        "denominator": 8,
+        "numerator": 8,
+        "rate": "1"
+      },
+      "test_equivalent": {
+        "denominator": 0,
+        "numerator": 0,
+        "rate": null
+      }
+    },
+    "domain": "SYNTHETIC DATA",
+    "gain": [
+      "0",
+      "1"
+    ],
+    "matched": {
+      "actions/invalid/invalid": 0,
+      "actions/invalid/merged": 0,
+      "actions/invalid/previous": 0,
+      "actions/invalid/unknown": 0,
+      "actions/merged/invalid": 0,
+      "actions/merged/merged": 0,
+      "actions/merged/previous": 0,
+      "actions/merged/unknown": 0,
+      "actions/previous/invalid": 0,
+      "actions/previous/merged": 8,
+      "actions/previous/previous": 0,
+      "actions/previous/unknown": 0,
+      "actions/unknown/invalid": 0,
+      "actions/unknown/merged": 0,
+      "actions/unknown/previous": 0,
+      "actions/unknown/unknown": 0,
+      "both_valid": 8,
+      "harm": 0,
+      "help": 0,
+      "invalid_involved": 0,
+      "letter_change": 8,
+      "loss_unknown": 8,
+      "merged_to_previous": 0,
+      "planned": 8,
+      "position_change": 8,
+      "previous_to_merged": 8,
+      "same_failing": 0,
+      "same_file": 0,
+      "same_passing": 0,
+      "same_unknown": 0,
+      "switch": 8,
+      "switch_harm": 0,
+      "switch_help": 0,
+      "switch_tie": 0,
+      "switch_unknown": 8,
+      "tie": 0,
+      "unknown_decision": 0
+    },
+    "observed": {
+      "changed_different_verdict": 0,
+      "changed_same_verdict": 0,
+      "equal_different_verdict": 0,
+      "equal_same_verdict": 0,
+      "unresolved": 8
+    },
+    "older": {
+      "absent": 0,
+      "harm": 0,
+      "help": 0,
+      "invalid_involved": 0,
+      "old_failed": 0,
+      "old_pass_tie": 0,
+      "planned": 8,
+      "same_file": 0,
+      "switch": 8,
+      "unknown_both": 0,
+      "unknown_decision": 0,
+      "unknown_primary": 8,
+      "unknown_unchanged": 0
+    },
+    "receipt": "d6d6ad399170c30215b9e2577d0623b286c8cec07b4e0b9b265fe72a73bd3648",
+    "repositories": 2,
+    "scenario": "flaky",
+    "schema": "issue-contrast-v2.1",
+    "seed": 20261227,
+    "test_slots": 16
+  },
+  {
+    "calls": 0,
+    "coverage": {
+      "behavior_change": {
+        "denominator": 0,
+        "numerator": 0,
+        "rate": null
+      },
+      "harm": {
+        "denominator": 0,
+        "numerator": 0,
+        "rate": null
+      },
+      "help": {
+        "denominator": 0,
+        "numerator": 0,
+        "rate": null
+      },
+      "planned": 0,
+      "stable_fail": {
+        "denominator": 0,
+        "numerator": 0,
+        "rate": null
+      },
+      "stable_pass": {
+        "denominator": 0,
+        "numerator": 0,
+        "rate": null
+      },
+      "switch": {
+        "denominator": 0,
+        "numerator": 0,
+        "rate": null
+      },
+      "test_equivalent": {
+        "denominator": 0,
+        "numerator": 0,
+        "rate": null
+      }
+    },
+    "domain": "SYNTHETIC DATA",
+    "gain": null,
+    "matched": {
+      "actions/invalid/invalid": 0,
+      "actions/invalid/merged": 0,
+      "actions/invalid/previous": 0,
+      "actions/invalid/unknown": 0,
+      "actions/merged/invalid": 0,
+      "actions/merged/merged": 0,
+      "actions/merged/previous": 0,
+      "actions/merged/unknown": 0,
+      "actions/previous/invalid": 0,
+      "actions/previous/merged": 0,
+      "actions/previous/previous": 0,
+      "actions/previous/unknown": 0,
+      "actions/unknown/invalid": 0,
+      "actions/unknown/merged": 0,
+      "actions/unknown/previous": 0,
+      "actions/unknown/unknown": 0,
+      "both_valid": 0,
+      "harm": 0,
+      "help": 0,
+      "invalid_involved": 0,
+      "letter_change": 0,
+      "loss_unknown": 0,
+      "merged_to_previous": 0,
+      "planned": 0,
+      "position_change": 0,
+      "previous_to_merged": 0,
+      "same_failing": 0,
+      "same_file": 0,
+      "same_passing": 0,
+      "same_unknown": 0,
+      "switch": 0,
+      "switch_harm": 0,
+      "switch_help": 0,
+      "switch_tie": 0,
+      "switch_unknown": 0,
+      "tie": 0,
+      "unknown_decision": 0
+    },
+    "observed": {
+      "changed_different_verdict": 0,
+      "changed_same_verdict": 0,
+      "equal_different_verdict": 0,
+      "equal_same_verdict": 0,
+      "unresolved": 0
+    },
+    "older": {
+      "absent": 0,
+      "harm": 0,
+      "help": 0,
+      "invalid_involved": 0,
+      "old_failed": 0,
+      "old_pass_tie": 0,
+      "planned": 0,
+      "same_file": 0,
+      "switch": 0,
+      "unknown_both": 0,
+      "unknown_decision": 0,
+      "unknown_primary": 0,
+      "unknown_unchanged": 0
+    },
+    "receipt": "b60c2b8acbe1815192a2a384f5c980002e2261de87f0ce4076b4987304a2d823",
+    "repositories": 0,
+    "scenario": "empty",
+    "schema": "issue-contrast-v2.1",
+    "seed": 20261227,
+    "test_slots": 0
+  },
+  {
+    "calls": 8,
+    "coverage": {
+      "behavior_change": {
+        "denominator": 4,
+        "numerator": 4,
+        "rate": "1"
+      },
+      "harm": {
+        "denominator": 4,
+        "numerator": 0,
+        "rate": "0"
+      },
+      "help": {
+        "denominator": 4,
+        "numerator": 4,
+        "rate": "1"
+      },
+      "planned": 4,
+      "stable_fail": {
+        "denominator": 0,
+        "numerator": 0,
+        "rate": null
+      },
+      "stable_pass": {
+        "denominator": 0,
+        "numerator": 0,
+        "rate": null
+      },
+      "switch": {
+        "denominator": 4,
+        "numerator": 4,
+        "rate": "1"
+      },
+      "test_equivalent": {
+        "denominator": 4,
+        "numerator": 0,
+        "rate": "0"
+      }
+    },
+    "domain": "SYNTHETIC DATA",
+    "gain": [
+      "1",
+      "1"
+    ],
+    "matched": {
+      "actions/invalid/invalid": 0,
+      "actions/invalid/merged": 0,
+      "actions/invalid/previous": 0,
+      "actions/invalid/unknown": 0,
+      "actions/merged/invalid": 0,
+      "actions/merged/merged": 0,
+      "actions/merged/previous": 0,
+      "actions/merged/unknown": 0,
+      "actions/previous/invalid": 0,
+      "actions/previous/merged": 4,
+      "actions/previous/previous": 0,
+      "actions/previous/unknown": 0,
+      "actions/unknown/invalid": 0,
+      "actions/unknown/merged": 0,
+      "actions/unknown/previous": 0,
+      "actions/unknown/unknown": 0,
+      "both_valid": 4,
+      "harm": 0,
+      "help": 4,
+      "invalid_involved": 0,
+      "letter_change": 4,
+      "loss_unknown": 0,
+      "merged_to_previous": 0,
+      "planned": 4,
+      "position_change": 4,
+      "previous_to_merged": 4,
+      "same_failing": 0,
+      "same_file": 0,
+      "same_passing": 0,
+      "same_unknown": 0,
+      "switch": 4,
+      "switch_harm": 0,
+      "switch_help": 4,
+      "switch_tie": 0,
+      "switch_unknown": 0,
+      "tie": 0,
+      "unknown_decision": 0
+    },
+    "observed": {
+      "changed_different_verdict": 4,
+      "changed_same_verdict": 0,
+      "equal_different_verdict": 0,
+      "equal_same_verdict": 0,
+      "unresolved": 0
+    },
+    "older": {
+      "absent": 0,
+      "harm": 0,
+      "help": 4,
+      "invalid_involved": 0,
+      "old_failed": 0,
+      "old_pass_tie": 0,
+      "planned": 4,
+      "same_file": 0,
+      "switch": 4,
+      "unknown_both": 0,
+      "unknown_decision": 0,
+      "unknown_primary": 0,
+      "unknown_unchanged": 0
+    },
+    "receipt": "ddcd6475f8234f8f711a89f2dc7f7fa4e3c6457ad50835dd2efb40116e30a2cb",
+    "repositories": 1,
+    "scenario": "one",
+    "schema": "issue-contrast-v2.1",
+    "seed": 20261227,
+    "test_slots": 8
+  },
+  {
+    "calls": 16,
+    "coverage": {
+      "behavior_change": {
+        "denominator": 2,
+        "numerator": 2,
+        "rate": "1"
+      },
+      "harm": {
+        "denominator": 2,
+        "numerator": 0,
+        "rate": "0"
+      },
+      "help": {
+        "denominator": 2,
+        "numerator": 2,
+        "rate": "1"
+      },
+      "planned": 8,
+      "stable_fail": {
+        "denominator": 0,
+        "numerator": 0,
+        "rate": null
+      },
+      "stable_pass": {
+        "denominator": 0,
+        "numerator": 0,
+        "rate": null
+      },
+      "switch": {
+        "denominator": 2,
+        "numerator": 2,
+        "rate": "1"
+      },
+      "test_equivalent": {
+        "denominator": 2,
+        "numerator": 0,
+        "rate": "0"
+      }
+    },
+    "domain": "SYNTHETIC DATA",
+    "gain": [
+      "-3/8",
+      "1"
+    ],
+    "matched": {
+      "actions/invalid/invalid": 0,
+      "actions/invalid/merged": 0,
+      "actions/invalid/previous": 0,
+      "actions/invalid/unknown": 0,
+      "actions/merged/invalid": 0,
+      "actions/merged/merged": 0,
+      "actions/merged/previous": 0,
+      "actions/merged/unknown": 0,
+      "actions/previous/invalid": 0,
+      "actions/previous/merged": 2,
+      "actions/previous/previous": 0,
+      "actions/previous/unknown": 1,
+      "actions/unknown/invalid": 0,
+      "actions/unknown/merged": 0,
+      "actions/unknown/previous": 0,
+      "actions/unknown/unknown": 5,
+      "both_valid": 2,
+      "harm": 0,
+      "help": 2,
+      "invalid_involved": 0,
+      "letter_change": 2,
+      "loss_unknown": 6,
+      "merged_to_previous": 0,
+      "planned": 8,
+      "position_change": 2,
+      "previous_to_merged": 2,
+      "same_failing": 0,
+      "same_file": 0,
+      "same_passing": 0,
+      "same_unknown": 0,
+      "switch": 2,
+      "switch_harm": 0,
+      "switch_help": 2,
+      "switch_tie": 0,
+      "switch_unknown": 0,
+      "tie": 0,
+      "unknown_decision": 6
+    },
+    "observed": {
+      "changed_different_verdict": 2,
+      "changed_same_verdict": 0,
+      "equal_different_verdict": 0,
+      "equal_same_verdict": 0,
+      "unresolved": 0
+    },
+    "older": {
+      "absent": 0,
+      "harm": 0,
+      "help": 2,
+      "invalid_involved": 0,
+      "old_failed": 0,
+      "old_pass_tie": 0,
+      "planned": 8,
+      "same_file": 0,
+      "switch": 2,
+      "unknown_both": 0,
+      "unknown_decision": 6,
+      "unknown_primary": 0,
+      "unknown_unchanged": 0
+    },
+    "receipt": "4077426707e814cc1afd5c22ab5ab0553eb8ed5439f6da70505264c2c022213f",
+    "repositories": 2,
+    "scenario": "short",
+    "schema": "issue-contrast-v2.1",
+    "seed": 20261227,
+    "test_slots": 16
+  },
+  {
+    "calls": 16,
+    "coverage": {
+      "behavior_change": {
+        "denominator": 8,
+        "numerator": 0,
+        "rate": "0"
+      },
+      "harm": {
+        "denominator": 8,
+        "numerator": 0,
+        "rate": "0"
+      },
+      "help": {
+        "denominator": 8,
+        "numerator": 0,
+        "rate": "0"
+      },
+      "planned": 8,
+      "stable_fail": {
+        "denominator": 0,
+        "numerator": 0,
+        "rate": null
+      },
+      "stable_pass": {
+        "denominator": 0,
+        "numerator": 0,
+        "rate": null
+      },
+      "switch": {
+        "denominator": 8,
+        "numerator": 8,
+        "rate": "1"
+      },
+      "test_equivalent": {
+        "denominator": 8,
+        "numerator": 8,
+        "rate": "1"
+      }
+    },
+    "domain": "SYNTHETIC DATA",
+    "gain": [
+      "0",
+      "0"
+    ],
+    "matched": {
+      "actions/invalid/invalid": 0,
+      "actions/invalid/merged": 0,
+      "actions/invalid/previous": 0,
+      "actions/invalid/unknown": 0,
+      "actions/merged/invalid": 0,
+      "actions/merged/merged": 0,
+      "actions/merged/previous": 0,
+      "actions/merged/unknown": 0,
+      "actions/previous/invalid": 0,
+      "actions/previous/merged": 8,
+      "actions/previous/previous": 0,
+      "actions/previous/unknown": 0,
+      "actions/unknown/invalid": 0,
+      "actions/unknown/merged": 0,
+      "actions/unknown/previous": 0,
+      "actions/unknown/unknown": 0,
+      "both_valid": 8,
+      "harm": 0,
+      "help": 0,
+      "invalid_involved": 0,
+      "letter_change": 8,
+      "loss_unknown": 0,
+      "merged_to_previous": 0,
+      "planned": 8,
+      "position_change": 8,
+      "previous_to_merged": 8,
+      "same_failing": 0,
+      "same_file": 0,
+      "same_passing": 0,
+      "same_unknown": 0,
+      "switch": 8,
+      "switch_harm": 0,
+      "switch_help": 0,
+      "switch_tie": 8,
+      "switch_unknown": 0,
+      "tie": 8,
+      "unknown_decision": 0
+    },
+    "observed": {
+      "changed_different_verdict": 0,
+      "changed_same_verdict": 0,
+      "equal_different_verdict": 0,
+      "equal_same_verdict": 8,
+      "unresolved": 0
+    },
+    "older": {
+      "absent": 0,
+      "harm": 0,
+      "help": 0,
+      "invalid_involved": 0,
+      "old_failed": 0,
+      "old_pass_tie": 8,
+      "planned": 8,
+      "same_file": 0,
+      "switch": 8,
+      "unknown_both": 0,
+      "unknown_decision": 0,
+      "unknown_primary": 0,
+      "unknown_unchanged": 0
+    },
+    "receipt": "775512d588df0a5f5e08fb5a1e32b384ba18dd40d733186ad40f1ff5cbacf6cf",
+    "repositories": 2,
+    "scenario": "same_behavior",
+    "schema": "issue-contrast-v2.1",
+    "seed": 20261227,
+    "test_slots": 16
+  },
+  {
+    "calls": 16,
+    "coverage": {
+      "behavior_change": {
+        "denominator": 8,
+        "numerator": 8,
+        "rate": "1"
+      },
+      "harm": {
+        "denominator": 8,
+        "numerator": 2,
+        "rate": "1/4"
+      },
+      "help": {
+        "denominator": 8,
+        "numerator": 6,
+        "rate": "3/4"
+      },
+      "planned": 8,
+      "stable_fail": {
+        "denominator": 0,
+        "numerator": 0,
+        "rate": null
+      },
+      "stable_pass": {
+        "denominator": 0,
+        "numerator": 0,
+        "rate": null
+      },
+      "switch": {
+        "denominator": 8,
+        "numerator": 8,
+        "rate": "1"
+      },
+      "test_equivalent": {
+        "denominator": 8,
+        "numerator": 0,
+        "rate": "0"
+      }
+    },
+    "domain": "SYNTHETIC DATA",
+    "gain": [
+      "1/2",
+      "1/2"
+    ],
+    "matched": {
+      "actions/invalid/invalid": 0,
+      "actions/invalid/merged": 0,
+      "actions/invalid/previous": 0,
+      "actions/invalid/unknown": 0,
+      "actions/merged/invalid": 0,
+      "actions/merged/merged": 0,
+      "actions/merged/previous": 2,
+      "actions/merged/unknown": 0,
+      "actions/previous/invalid": 0,
+      "actions/previous/merged": 6,
+      "actions/previous/previous": 0,
+      "actions/previous/unknown": 0,
+      "actions/unknown/invalid": 0,
+      "actions/unknown/merged": 0,
+      "actions/unknown/previous": 0,
+      "actions/unknown/unknown": 0,
+      "both_valid": 8,
+      "harm": 2,
+      "help": 6,
+      "invalid_involved": 0,
+      "letter_change": 8,
+      "loss_unknown": 0,
+      "merged_to_previous": 2,
+      "planned": 8,
+      "position_change": 8,
+      "previous_to_merged": 6,
+      "same_failing": 0,
+      "same_file": 0,
+      "same_passing": 0,
+      "same_unknown": 0,
+      "switch": 8,
+      "switch_harm": 2,
+      "switch_help": 6,
+      "switch_tie": 0,
+      "switch_unknown": 0,
+      "tie": 0,
+      "unknown_decision": 0
+    },
+    "observed": {
+      "changed_different_verdict": 8,
+      "changed_same_verdict": 0,
+      "equal_different_verdict": 0,
+      "equal_same_verdict": 0,
+      "unresolved": 0
+    },
+    "older": {
+      "absent": 0,
+      "harm": 2,
+      "help": 6,
+      "invalid_involved": 0,
+      "old_failed": 0,
+      "old_pass_tie": 0,
+      "planned": 8,
+      "same_file": 0,
+      "switch": 8,
+      "unknown_both": 0,
+      "unknown_decision": 0,
+      "unknown_primary": 0,
+      "unknown_unchanged": 0
+    },
+    "receipt": "f76c8b3c93fd0419adfdb39339b1196399277c7cc3359e3388594747aeea6df8",
+    "repositories": 2,
+    "scenario": "blind",
+    "schema": "issue-contrast-v2.1",
+    "seed": 20261227,
+    "test_slots": 16
+  },
+  {
+    "calls": 16,
+    "coverage": {
+      "behavior_change": {
+        "denominator": 2,
+        "numerator": 2,
+        "rate": "1"
+      },
+      "harm": {
+        "denominator": 2,
+        "numerator": 0,
+        "rate": "0"
+      },
+      "help": {
+        "denominator": 2,
+        "numerator": 2,
+        "rate": "1"
+      },
+      "planned": 8,
+      "stable_fail": {
+        "denominator": 0,
+        "numerator": 0,
+        "rate": null
+      },
+      "stable_pass": {
+        "denominator": 0,
+        "numerator": 0,
+        "rate": null
+      },
+      "switch": {
+        "denominator": 2,
+        "numerator": 2,
+        "rate": "1"
+      },
+      "test_equivalent": {
+        "denominator": 2,
+        "numerator": 0,
+        "rate": "0"
+      }
+    },
+    "domain": "SYNTHETIC DATA",
+    "gain": [
+      "-3/8",
+      "1"
+    ],
+    "matched": {
+      "actions/invalid/invalid": 0,
+      "actions/invalid/merged": 0,
+      "actions/invalid/previous": 0,
+      "actions/invalid/unknown": 0,
+      "actions/merged/invalid": 0,
+      "actions/merged/merged": 0,
+      "actions/merged/previous": 0,
+      "actions/merged/unknown": 0,
+      "actions/previous/invalid": 0,
+      "actions/previous/merged": 2,
+      "actions/previous/previous": 0,
+      "actions/previous/unknown": 1,
+      "actions/unknown/invalid": 0,
+      "actions/unknown/merged": 0,
+      "actions/unknown/previous": 0,
+      "actions/unknown/unknown": 5,
+      "both_valid": 2,
+      "harm": 0,
+      "help": 2,
+      "invalid_involved": 0,
+      "letter_change": 2,
+      "loss_unknown": 6,
+      "merged_to_previous": 0,
+      "planned": 8,
+      "position_change": 2,
+      "previous_to_merged": 2,
+      "same_failing": 0,
+      "same_file": 0,
+      "same_passing": 0,
+      "same_unknown": 0,
+      "switch": 2,
+      "switch_harm": 0,
+      "switch_help": 2,
+      "switch_tie": 0,
+      "switch_unknown": 0,
+      "tie": 0,
+      "unknown_decision": 6
+    },
+    "observed": {
+      "changed_different_verdict": 2,
+      "changed_same_verdict": 0,
+      "equal_different_verdict": 0,
+      "equal_same_verdict": 0,
+      "unresolved": 0
+    },
+    "older": {
+      "absent": 0,
+      "harm": 0,
+      "help": 2,
+      "invalid_involved": 0,
+      "old_failed": 0,
+      "old_pass_tie": 0,
+      "planned": 8,
+      "same_file": 0,
+      "switch": 2,
+      "unknown_both": 0,
+      "unknown_decision": 6,
+      "unknown_primary": 0,
+      "unknown_unchanged": 0
+    },
+    "receipt": "8844145da97e1447f307291edc7664ab4dcec98858d85d3cfd3515ca4360d244",
+    "repositories": 2,
+    "scenario": "interrupted",
+    "schema": "issue-contrast-v2.1",
+    "seed": 20261227,
+    "test_slots": 16
+  },
+  {
+    "calls": 16,
+    "coverage": {
+      "behavior_change": {
+        "denominator": 8,
+        "numerator": 8,
+        "rate": "1"
+      },
+      "harm": {
+        "denominator": 8,
+        "numerator": 0,
+        "rate": "0"
+      },
+      "help": {
+        "denominator": 8,
+        "numerator": 8,
+        "rate": "1"
+      },
+      "planned": 8,
+      "stable_fail": {
+        "denominator": 0,
+        "numerator": 0,
+        "rate": null
+      },
+      "stable_pass": {
+        "denominator": 0,
+        "numerator": 0,
+        "rate": null
+      },
+      "switch": {
+        "denominator": 8,
+        "numerator": 8,
+        "rate": "1"
+      },
+      "test_equivalent": {
+        "denominator": 8,
+        "numerator": 0,
+        "rate": "0"
+      }
+    },
+    "domain": "SYNTHETIC DATA",
+    "gain": [
+      "1",
+      "1"
+    ],
+    "matched": {
+      "actions/invalid/invalid": 0,
+      "actions/invalid/merged": 0,
+      "actions/invalid/previous": 0,
+      "actions/invalid/unknown": 0,
+      "actions/merged/invalid": 0,
+      "actions/merged/merged": 0,
+      "actions/merged/previous": 0,
+      "actions/merged/unknown": 0,
+      "actions/previous/invalid": 0,
+      "actions/previous/merged": 8,
+      "actions/previous/previous": 0,
+      "actions/previous/unknown": 0,
+      "actions/unknown/invalid": 0,
+      "actions/unknown/merged": 0,
+      "actions/unknown/previous": 0,
+      "actions/unknown/unknown": 0,
+      "both_valid": 8,
+      "harm": 0,
+      "help": 8,
+      "invalid_involved": 0,
+      "letter_change": 8,
+      "loss_unknown": 0,
+      "merged_to_previous": 0,
+      "planned": 8,
+      "position_change": 8,
+      "previous_to_merged": 8,
+      "same_failing": 0,
+      "same_file": 0,
+      "same_passing": 0,
+      "same_unknown": 0,
+      "switch": 8,
+      "switch_harm": 0,
+      "switch_help": 8,
+      "switch_tie": 0,
+      "switch_unknown": 0,
+      "tie": 0,
+      "unknown_decision": 0
+    },
+    "observed": {
+      "changed_different_verdict": 8,
+      "changed_same_verdict": 0,
+      "equal_different_verdict": 0,
+      "equal_same_verdict": 0,
+      "unresolved": 0
+    },
+    "older": {
+      "absent": 0,
+      "harm": 0,
+      "help": 8,
+      "invalid_involved": 0,
+      "old_failed": 0,
+      "old_pass_tie": 0,
+      "planned": 8,
+      "same_file": 0,
+      "switch": 8,
+      "unknown_both": 0,
+      "unknown_decision": 0,
+      "unknown_primary": 0,
+      "unknown_unchanged": 0
+    },
+    "receipt": "e894e467c61edf7d9cabbf3b06348e4a7466d3421bc722e615629670c87d69dc",
+    "repositories": 2,
+    "scenario": "resume",
+    "schema": "issue-contrast-v2.1",
+    "seed": 20261227,
+    "test_slots": 16
+  }
+]

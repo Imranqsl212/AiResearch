@@ -1,0 +1,299 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src '@@JS_HASH@@'; style-src '@@CSS_HASH@@'; img-src data:; base-uri 'none'; form-action 'none'; connect-src 'none'">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Inspect the recorded decisions, typed calls and exact loss for the 30 Python projects in XQ6EU.">
+<title>Python defaults | XQ6EU decision records</title>
+<style>@@STYLE@@</style>
+</head>
+<body>
+<a class="skip" href="#work">Skip to records</a>
+<header>
+  <div class="edge top">
+    <div class="wordmark">XQ6EU <span>Python defaults</span></div>
+    <nav aria-label="Review">
+      <button id="overview" type="button">Projects</button>
+      <button id="decision" type="button">Decisions</button>
+      <button id="readbacks" type="button">Readbacks</button>
+      <button id="example" type="button"><span class="wide">Paper </span>example <span aria-hidden="true">↗</span></button>
+    </nav>
+  </div>
+</header>
+<main id="work" tabindex="-1" class="edge">
+  <noscript>Enable JavaScript to read the embedded records, or use recount.py from the review archive.</noscript>
+  <div id="notice" role="status"></div>
+  <section id="projects" aria-labelledby="overview-title">
+    <div class="head">
+      <div>
+        <div class="eyebrow">Registered comparison / 22 December 2026</div>
+        <h1 id="overview-title" tabindex="-1">Choosing a Python default</h1>
+        <p class="intro">Did stating how often an example reflects the requested setting reduce disagreement on eight withheld calls?</p>
+      </div>
+      <div class="number"><div class="eyebrow">Hidden minus stated</div>
+        <strong id="effect"></strong><div id="interval"></div>
+      </div>
+    </div>
+    <div class="finding"><strong>H1 lacks support.</strong> The mean disagreement increased with disclosure in the implemented panel.
+      Rnj used an adjusted loader and missed the copy-B control threshold. Its result under the original configuration remains unknown.
+      <button type="button" id="mix-open">Explore different call frequencies →</button></div>
+    <details id="why">
+      <summary>Why <span id="why-delta"></span> pp overall? From file choices to changed outcomes · Post hoc</summary>
+      <div class="pick">
+        <label>Profile to inspect<select id="why-profile"></select></label>
+        <label>Project to inspect<select id="why-project"></select></label>
+      </div>
+      <p id="why-count" role="status"></p>
+      <div class="why-grid">
+        <div>
+          <table>
+            <caption>What happened when the selected file changed?</caption>
+            <thead><tr><th scope="col">Risk with disclosure</th><th scope="col">File switches</th>
+              <th scope="col">Changed outcomes</th><th scope="col">Contribution (pp)</th></tr></thead>
+            <tbody id="why-rows"></tbody>
+          </table>
+          <p class="fine">Bars show shares of changed outcomes. A positive contribution means less expected disagreement.</p>
+        </div>
+        <div class="why-risk">
+          <div>Observed reduction <strong id="why-actual"></strong></div>
+          <div class="fine" id="why-loss"></div>
+          <div>Maximum under the design <strong id="why-value"></strong></div>
+          <div class="fine" id="why-rule"></div>
+          <p class="fine">The Bayes rule follows the observed setting at 9/10 and reverses it at 1/10.
+            If both settings give the same observation, either file has equal risk.</p>
+        </div>
+      </div>
+      <div id="why-trace" class="pick">
+        <label>Inspect a switch<select id="why-example"></select></label>
+        <span id="why-shift" role="status"></span>
+        <button type="button" id="why-hidden">Open hidden</button>
+        <button type="button" id="why-stated">Open stated</button>
+      </div>
+      <p class="fine">Each comparison scores both choices at the same rate. The hidden record averages over both rates.
+        Counts reuse inputs. Projects receive equal weight, as do profiles within each project.</p>
+      <details>
+        <summary>How do these counts give the selected result?</summary>
+        <strong id="why-math"></strong>
+        <p>Each changed outcome at a distinct observation shifts disagreement by 90% − 10% = 80 percentage points.
+          Subtract the number of changes with higher risk from those with lower risk. Divide by the number of project–profile
+          combinations, 16 comparisons per informative combination and eight withheld calls. The eight comparisons per
+          shared-observation combination have double weight and contribute zero because the requests are equally likely.</p>
+      </details>
+    </details>
+    <details id="ordering">
+      <summary>What if the larger probability appears first? · Post hoc</summary>
+      <p>Hold the file menu and evidence fixed. Compare archived replies to both probability orders.
+        The model can choose either file. The registered hidden versus stated comparison stays unchanged.</p>
+      <div class="pick">
+        <label>Profile<select id="ord-profile"></select></label>
+        <label>Project<select id="ord-project"></select></label>
+        <button type="button" id="ord-case">Check P09 · idna</button>
+        <button type="button" id="ord-reset">Reset panel</button>
+      </div>
+      <div class="ord-grid">
+        <div class="ord-scale">
+          <label for="ord-p">Chance of showing the larger probability first</label>
+          <output id="ord-pct" for="ord-p"></output>
+          <input type="range" min="0" max="100" value="50" step="1" id="ord-p" aria-describedby="ord-help">
+          <div class="mix-scale fine"><span>Smaller first</span><span>Always larger first</span></div>
+          <p class="fine" id="ord-help">Apply the same probability within each layout. Average both replies on ties.
+            Weight projects and selected profiles equally.</p>
+          <div role="status" id="ord-result" aria-atomic="true">
+            <strong id="ord-gain"></strong>
+            <div id="ord-direction"></div>
+          </div>
+        </div>
+        <div>
+          <table id="ord-table">
+            <caption>Expected mismatch on withheld calls</caption>
+            <thead><tr><th scope="col">Display</th><th scope="col">0 to 100%</th><th scope="col">Risk</th></tr></thead>
+            <tbody id="ord-rows"></tbody>
+          </table>
+          <p class="fine" id="ord-balance"></p>
+        </div>
+      </div>
+      <p id="ord-count"></p>
+      <div id="ord-trace">
+        <label>Inspect a switch<select id="ord-example"></select></label>
+        <p id="ord-shift" role="status"></p>
+        <div class="pick">
+          <button type="button" id="ord-s">Open rate only</button>
+          <button type="button" id="ord-a">Open first ordering</button>
+          <button type="button" id="ord-b">Open reverse ordering</button>
+        </div>
+      </div>
+      <p class="fine">The paired calls reuse inputs. Prompt position in the run also varies.
+        This comparison cannot predict a new run or identify model reasoning.
+        Rnj used a loader override and missed one copying threshold.</p>
+    </details>
+    <div class="bar">
+      <h2>Project contrasts</h2>
+      <div class="pick">
+        <label>Profile<select id="scope">
+          <option value="panel">Three profiles combined</option>
+          <option value="olmo">OLMo 3 Instruct</option>
+          <option value="rnj">Rnj 1 · adjusted</option>
+          <option value="gemma">Gemma 4</option>
+        </select></label>
+        <label>Sort by<select id="sort">
+          <option value="roster">Registered order</option>
+          <option value="increase">Largest increase</option>
+          <option value="reduction">Largest reduction</option>
+          <option value="diff">Most differing calls</option>
+        </select></label>
+      </div>
+    </div>
+    <div class="guide">
+      <span class="key diff">Different outputs</span><span class="key equal">Same output</span>
+      <span>C is the separate check. The next eight squares are withheld calls.</span>
+    </div>
+    <div id="panel-note" aria-live="polite"></div>
+    <div class="roster-head" aria-hidden="true"><span>Project</span><span>Default</span><span>C　1 – 8</span><span>Difference in points</span></div>
+    <div id="roster"></div>
+    <details>
+      <summary>What counts toward H1?</summary>
+      <p>Each project has two supplied client files and an explicit-argument reference. A positive contrast favors disclosure. File ordering and the simulated request distribution are balanced. Each of the three main profiles contributes one third of each project contrast.</p>
+      <p>The interval resamples whole projects. It cannot account for the unmeasured Rnj configuration. Controls and the posterior display are separate. Repeats, code removal, Boolean responses and the reasoning schedule are supplementary.</p>
+      <p>Opening a project starts with a matched pair of posterior displays. Use the condition menu to inspect hidden and stated reliability or the two controls. The paper example opens OLMo 1686. Its probability rows are reversed in 1689.</p>
+    </details>
+  </section>
+  <section id="mix" aria-labelledby="mix-title" hidden>
+    <div class="crumb">
+      <button type="button" id="mix-back">← All projects</button>
+      <span>Exploratory analysis · Same 30 projects</span>
+    </div>
+    <h1 id="mix-title" tabindex="-1">How much does call frequency matter?</h1>
+    <p class="intro">Each of eight calls originally carries 12.5% of a project's weight. Move part of that weight between calls and see the smallest and largest possible mean effect.</p>
+    <div class="mix-panels">
+      <div class="mix-controls">
+        <label>Comparison<select id="mix-arm">
+          <option value="stated">Hidden minus stated</option>
+          <option value="posterior">Hidden minus posterior</option>
+        </select></label>
+        <label>Limit on the weight moved<select id="mix-scope">
+          <option value="each">Cap in every project</option>
+          <option value="mean">Cap on the average</option>
+        </select></label>
+        <label for="mix-limit">Maximum weight moved</label>
+        <output for="mix-limit" id="mix-value"></output>
+        <input type="range" id="mix-limit" min="0" max="210" step="1" value="30">
+        <div class="fine mix-scale"><span>0%</span><span>87.5%</span></div>
+        <div class="mix-actions">
+          <button type="button" id="mix-reset">Equal weights</button>
+          <button type="button" id="mix-cross">First zero</button>
+        </div>
+      </div>
+      <div class="mix-plot">
+        <h2 id="mix-heading">Range of mean effects</h2>
+        <div class="fine">Percentage points · Positive values favor the additional information.</div>
+        <div class="scores" id="mix-stats" aria-live="polite"></div>
+        <div id="mix-graph"></div>
+        <div class="fine">Maximum weight moved within the observed calls</div>
+      </div>
+    </div>
+    <div class="finding" id="mix-finding"></div>
+    <p id="mix-rule"></p>
+    <details><summary>What the range means</summary>
+      <p>These are attainable bounds for the three implemented profiles. The shaded area shows how much the mean can change when only the frequencies vary. It is separate from the project bootstrap interval. It gives no probability for an alternative set of weights.</p>
+      <p>Both arms and all requests and profiles in a project use the same eight weights. Each project still contributes 1/30 of the panel. An input that distinguishes the files contributes a signed effect. An input with equal results contributes zero. Moving weight between these groups determines the extremes.</p>
+      <p>Here distance means the fraction of the original weight reassigned to other calls, half the sum of absolute changes. Placing all weight on one of eight calls moves 87.5%. Both endpoints are optimized separately. The original result, unavailable Rnj configuration and registration remain unchanged.</p>
+      <p>Read INPUT_MIX.md for the derivation. Reproduce from the extracted review directory.</p>
+      <pre>python3.11 -ISB paper/xq6eu_tse/input_mix.py</pre>
+    </details>
+  </section>
+  <section id="read" aria-labelledby="read-title" hidden>
+    <div class="read-head">
+      <div class="eyebrow">Exploratory readback · 26 December 2026 · Outside H1</div>
+      <h1 id="read-title" tabindex="-1">What reaches the caller?</h1>
+      <p class="intro">The model saw the same probabilities in a different order. Follow both choices through an executed Python call and a second program that reads its result.</p>
+    </div>
+    <div class="read-pick">
+      <label>Project<select id="read-project"></select></label>
+      <label>Withheld call<select id="read-call"></select></label>
+      <label>Consumer setting<select id="read-mode"></select></label>
+    </div>
+    <div class="read-input"><span class="eyebrow">Input</span><code id="read-input"></code></div>
+    <div class="reading" id="read-paths"></div>
+    <div class="finding" id="read-result" role="status"></div>
+    <p id="read-context"></p>
+    <details>
+      <summary>How to read the comparison</summary>
+      <p>Both files match their respective explicit calls. A fixed consumer uses one convention for both files. A coordinated consumer knows which file wrote the value and adjusts its own convention. This requires a separate intervention. The model selected only the producer.</p>
+      <p>The JSON display represents tuples as arrays. Readbacks compare numeric pairs in order or typed, nested dictionary values without key insertion order. Input recovery is a separate check. The three projects and paired examples were selected after studying the results. The additional calls from the source releases are reported separately in CONSUMERS.md.</p>
+      <p id="read-coverage"></p>
+    </details>
+    <details>
+      <summary>Execution digests and reproduction</summary>
+      <div id="read-proof"></div>
+    </details>
+  </section>
+  <section id="detail" aria-labelledby="title" hidden>
+    <div class="crumb">
+      <button id="back" type="button">← All projects</button>
+      <span id="series"></span>
+    </div>
+    <h1 id="title" tabindex="-1">Decision record</h1>
+    <div class="selectors">
+      <label>Schedule<select id="mode"></select></label>
+      <label>Model<select id="profile"></select></label>
+      <label>Project<select id="project"></select></label>
+      <label>Condition<select id="arm"></select></label>
+      <form id="jump">
+        <label>Number<input id="sequence" type="number" step="1" min="1" required inputmode="numeric"></label>
+        <button type="submit">Go</button>
+      </form>
+    </div>
+    <div class="steps">
+      <button id="prev" type="button">← Previous</button>
+      <span id="position"></span>
+      <button id="next" type="button">Next →</button>
+    </div>
+    <div id="status" aria-live="polite"></div>
+    <div class="reading">
+      <article aria-labelledby="request">
+        <h2 id="request">Reconstructed task</h2>
+        <div class="facts" id="facts"></div>
+        <details><summary>Full reconstructed user message</summary><pre id="message"></pre></details>
+        <h2>Returned answer</h2>
+        <div id="answer"></div>
+      </article>
+      <article aria-labelledby="consequence">
+        <h2 id="consequence">What the choice changes</h2>
+        <div id="outcomes"></div>
+        <div class="scores" id="scores"></div>
+        <div class="fine" id="calculation"></div>
+        <button id="read-case" type="button" hidden>Explore the paired readback example →</button>
+      </article>
+    </div>
+    <div class="subsection" id="primary">
+      <h2>Matched requests for H1</h2>
+      <p class="fine" id="weighting"></p>
+      <div id="triple"></div>
+      <p class="explain" id="contribution"></p>
+    </div>
+    <div class="subsection">
+      <h2>Matched decisions</h2>
+      <p class="fine">Open a row to inspect its recorded answer. Changing evidence can also change the request weights.</p>
+      <div id="matches"></div>
+    </div>
+    <div class="subsection">
+      <h2>Execution records</h2>
+      <p class="fine">The study scored replies by looking up previously measured calls. Open a row to compare the explicit outcomes. A reader can erase a text difference.</p>
+      <p id="replay-scope" class="explain"></p>
+      <details id="replay-info"><summary>Direct replay of the selected file</summary><div id="replay-proof"></div></details>
+      <div id="calls"></div>
+    </div>
+    <div class="subsection">
+      <h2>Source evidence</h2>
+      <details><summary>Python sources and file digests</summary><div id="source"></div></details>
+      <details><summary>Launch and terminal lines from the raw journal</summary><div id="raw"></div></details>
+      <details><summary>Model, loader and execution identifiers</summary><div id="metadata"></div></details>
+    </div>
+  </section>
+</main>
+<footer class="edge"><span id="total"></span><span>Offline review · S8 and follow-up · 10.17605/OSF.IO/XQ6EU</span></footer>
+<script type="application/json" id="evidence">@@DATA@@</script>
+<script>@@SCRIPT@@</script>
+</body>
+</html>

@@ -1,8 +1,85 @@
 # Reproduction and release boundary
 
-## Current result
+## XQ6EU journal evidence
 
-The repository contains a completed **legacy exploratory** study and an unfinished prospective v1 design. No v1 main empirical result exists. The tracked historical raw trajectories, indexes, and receipts let a complete checkout independently rerun the 40-episode analysis; a partial export cannot. Do not substitute the derived tables for raw evidence. Git availability does not certify privacy review or journal supplementary release.
+The [current guide](../paper/xq6eu_tse/REPRODUCE.md) covers the 30-project study. From the repository root, use the following offline checks with CPython 3.11. The first command reads the archived choices. The next five evaluate retrospective scenarios. The final command exercises the message, policy and release checks on public inputs and fixtures.
+
+~~~sh
+python3.11 -ISB paper/xq6eu_tse/recount.py --primary-only
+python3.11 -ISB reproduction/xq6eu_costs.py
+python3.11 -ISB reproduction/xq6eu_votes.py
+python3.11 -ISB reproduction/xq6eu_mix.py
+python3.11 -ISB reproduction/xq6eu_handoff.py
+python3.11 -ISB reproduction/xq6eu_calibration.py
+python3.11 -ISB reproduction/xq6eu_holdout.py
+python3.11 -ISB reproduction/xq6eu_probes.py --arm all
+python3.11 -ISB reproduction/xq6eu_scope.py
+python3.11 -ISB reproduction/xq6eu_brackets.py --json | python3.11 -ISB reproduction/check_xq6eu_brackets.py
+python3.11 -ISB -m unittest discover -s reproduction -p 'test_xq6eu_*.py' -q
+~~~
+
+The [question about a release argument](XQ6EU_PROBES.md) has limited reach. Only four of 21 unresolved projects have an example that distinguishes the two files in this pool. The result is a ceiling under hypothetical trusted answers. The archived test argument alone does not supply one.
+
+The [caller-specific comparison](XQ6EU_RELEASE_CALLS.md#apply-the-selection-at-the-caller-or-at-the-shared-default) traces 4,788 decisions to both the selected client and a local argument. It measures the cost of using a compatibility requirement as a test of the new caller's request on five projects with matched legacy expectations.
+
+The [cost analysis](XQ6EU_COSTS.md) varies the cost of opposite mistakes. The [voting analysis](XQ6EU_VOTES.md) combines layouts within a fixed evidence cell. The [mixture analysis](XQ6EU_MIX.md) checks what depends on balancing requests and rates within every project. The [handoff analysis](XQ6EU_HANDOFF.md) tests when automatic acceptance differences carry over to final decisions under imperfect review. All four live outside the paper and reviewer ZIP. Add `--json` for exact fractions on standard output. H1 remains unchanged. The extra check against private author records and the isolated macOS release replay have separate [instructions and requirements](../README.md#reproduce-locally).
+
+The [reliability analysis](XQ6EU_CALIBRATION.md) keeps the frequency of the two regimes fixed. It varies the probability of running the intended setting within each one. Even a tool with accurate average reliability could have the wrong sign for the primary contrast on the archived decisions. The original simulation has no reliability error. The extra analysis stays outside the reviewer packet.
+
+The [retrospective fixed response plan](XQ6EU_CONTROLS.md) records when the analysis was chosen. The [paper supplement](../paper/xq6eu_tse/RESPONSE_MAPS.md) includes the paired results and a second way to reconstruct them from the archive. The [four-prompt check](xq6eu_grid.py) is a follow-up outside the supplement. Use `python3.11 -ISB reproduction/xq6eu_grid.py --bounds` to see how strongly the two marginal reversal counts constrain joint success.
+
+If a publisher link is unavailable, the [source index](XQ6EU_SOURCES.md) groups all unresolved paths by work and distinguishes author copies, institutional records and metadata. Its offline test uses the saved transport observations.
+
+The [release call comparison](XQ6EU_RELEASE_CALLS.md) asks which apparent changes in agreement with upstream literals survive when an explicit keyword keeps overriding the chosen default. Run `python3.11 -ISB reproduction/xq6eu_release_calls.py --pairs` to trace the 576 comparisons from the five covered projects. All are retrospective.
+
+The [dependence analysis](XQ6EU_DEPENDENCE.md) checks when merging recorded project groups can bring the upper percentile to zero. It gives a five-family example by hand and two offline algorithms to verify all partitions through three additional mergers. Counting groupings provides no estimate of the probability that these links exist.
+
+The [three-period comparison](XQ6EU_BRACKETS.md) checks the 1,212 items with the same prompt before and after a display without code. It shows how two common changes of state could reproduce every observed switch. The second program checks the finite sets and both printed tables. The optional author check only reads saved notebook bytes.
+
+The [historical holdout check](XQ6EU_HOLDOUT.md) separates gains across projects from switching encoders within one project. It reads archived S5 and S9 examples only. Add `--projects` for the detailed rows.
+
+### Check the paper and the additional analyses in isolation
+
+On macOS with CPython 3.11 and Node.js, use the [clean Git command](../README.md) with the expected ZIP digest from the release you intend to check. Pin the Git revision for the repository analyses as well. The ZIP digest alone covers only the paper packet.
+
+The [verifier](verify_xq6eu_release.py) first reconstructs the ZIP, discards the build tree, unpacks it and removes the temporary archive. The replay cannot access the network or the original checkout. It checks all archived bytes again before reporting success. The optional `--extensions` step then adds only the separate XQ6EU scripts, notes and tests from the same Git commit. It runs all fifteen test modules against the extracted data and fails on an empty module, a skip or a file change. No second copy of the study data is required. Temporary files are discarded on normal exit or a handled error.
+
+For the repository checks on other platforms use the discovery command above. The [two-file reader](xq6eu_replay.mjs) is the smallest option for a machine with limited free space. Its input stays compressed on disk.
+
+### Check the primary result with two files
+
+With Node.js already installed, use the [standalone replay](xq6eu_replay.mjs) and the [original S8 ZIP](../paper/caller_study/output/Intent/S8_File.zip). It reads the ZIP in memory. It writes only to standard output on success, never executes archived code and has no npm dependencies. Tested on Node.js 26.10.0. Run from the repository root or pass an explicit path if the files are elsewhere.
+
+~~~sh
+node reproduction/xq6eu_replay.mjs
+node reproduction/xq6eu_replay.mjs --json paper/caller_study/output/Intent/S8_File.zip
+python3.11 -ISB reproduction/test_xq6eu_replay.py -v
+~~~
+
+The first two commands need neither the paper tables nor Python. The third compares against CPython and the paper tables. Node is optional for the rest of the Python analysis. Without Node, the nine cross-language tests report skips.
+
+* The reader accepts only the pinned S8 archive. It checks all five registration files, regenerates the client code and split digests, reconstructs type commitments and checks corresponding explicit calls and repeat executions. It then rebuilds each prompt and request in schedule order. A final byte comparison covers the entire 6,228-row ledger including timestamps and physical choices. The ledger supplies no scoring inputs. Missing or invalid entries stop this replay of the completed archive. It has no substitution or retry path.
+* Within each project and profile the calculator enumerates two requests, two rates, ten equally likely runner outcomes, two letter assignments, two menu orders and two probability orders. These 320 worlds reuse recorded decisions. For each condition divide `errors` by `8 × worlds` for expected mismatch, `falsePass` by `worlds` for the joint probability, or by `passed` for the conditional rate. The integers in `h1` share one denominator. Positive differences favor stating the rate.
+* Whole projects move together. The separate implementation follows the [CPython 3.11 generator](https://raw.githubusercontent.com/python/cpython/3.11/Modules/_randommodule.c) and its [integer sampling procedure](https://raw.githubusercontent.com/python/cpython/3.11/Lib/random.py). The test compares all 300,000 indices byte for byte against a fresh [Python 3.11](https://docs.python.org/3.11/library/random.html) stream. Sorted sums at ranks 250 and 9,750 give the registered interval. Only the three-profile panel contrast is primary.
+
+This is a second-language computational check on the same records. It cannot attest to unlogged events, hidden model state, independent replication or equivalence of the two Rnj loaders. No new run is implied. The standalone checker is outside the sealed reviewer ZIP.
+
+## Can a reviewer replay the six A-KG attachments alone?
+
+These two **unfiled** editions concern a proposed GitHub study. The [saved KG draft](../research_review/kg/READINESS_RU.md) and [unsigned correction](../research_review/scope_proposal/README_RU.md) have different indexes. Keep their six-file sets separate. The instructions inside the historical KG author ZIP predate the recorded Review. Do not use them to repeat an upload.
+
+~~~sh
+python3.11 -ISB reproduction/test_kg_release.py -q
+python3.11 -ISB reproduction/verify_kg_release.py --full
+~~~
+
+The [second command](verify_kg_release.py) uses a committed local checkout, CPython 3.11.18, Git, macOS sandbox-exec, unzip, a local C++17 compiler and SDK. It reserves 1 GiB of temporary headroom. Omit `--full` to check both deliveries without rerunning the older author tests. Those tests need the objects for historical commit `c93cc05e`, including binary objects for the complete size inventory. The program transfers a single snapshot without checking out its files. A shallow checkout lacking these objects cannot do the full check. Lazy Git retrieval is disabled.
+
+The build runs with the network and original checkout denied. It reproduces both author ZIP hashes from committed sources, retains only six public ZIPs per edition in memory and removes the build before starting a fresh replay for each edition. Each replay independently checks the expected index, supplied programs, synthetic outcomes, planning tables, figures and numerical reference. No real model, GitHub lookup or project execution is involved. The check rejects altered, missing or mixed files, skipped public tests and changes left by the replay. It verifies the local bytes. For the limits of comparison to OSF see the [saved Review checker](../research_review/kg/check_saved_review.py).
+
+## Earlier engineering studies
+
+The remaining instructions concern a completed **legacy exploratory** study and an unfinished prospective v1 design. No v1 main empirical result exists. Rechecking the 40-episode analysis requires the tracked historical trajectories, indexes and receipts. Do not substitute the derived tables for raw evidence. Git availability does not certify privacy review or journal supplementary release.
 
 ## Reproduce the legacy exploratory analysis
 

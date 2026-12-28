@@ -1,0 +1,1112 @@
+{
+  "ended": "2026-12-26T17:58:34.356+00:00",
+  "minimum_free_mib": 28181,
+  "purpose": "post-window execution check only",
+  "results": [
+    {
+      "calls": 40,
+      "driver": "46c0be1908f22c0701dbfd6bdcb0e4b0126eaa2a4d489d17ba4661cc508f5186",
+      "ended": "2026-12-26T17:47:36.799+00:00",
+      "interpreter": "3.11.18",
+      "isolation": "read-only-v1",
+      "order": [
+        0,
+        1
+      ],
+      "packages": [
+        "natsort"
+      ],
+      "peak_kib": 24304,
+      "pid": "P01",
+      "started": "2026-12-26T17:47:36.711+00:00",
+      "trace": "7b54fec513758cae597287cd7a83e61920fecb41364b20dc2a0d1199287f0565"
+    },
+    {
+      "calls": 40,
+      "driver": "46c0be1908f22c0701dbfd6bdcb0e4b0126eaa2a4d489d17ba4661cc508f5186",
+      "ended": "2026-12-26T17:47:43.935+00:00",
+      "interpreter": "3.11.18",
+      "isolation": "read-only-v1",
+      "order": [
+        1,
+        0
+      ],
+      "packages": [
+        "natsort"
+      ],
+      "peak_kib": 23232,
+      "pid": "P01",
+      "started": "2026-12-26T17:47:43.845+00:00",
+      "trace": "7b54fec513758cae597287cd7a83e61920fecb41364b20dc2a0d1199287f0565"
+    },
+    {
+      "calls": 40,
+      "driver": "99ca56fc1573557a999b8c4745eb861f2a080d99b62bc4b3b1bb6a6e4392428f",
+      "ended": "2026-12-26T17:47:51.144+00:00",
+      "interpreter": "3.11.18",
+      "isolation": "read-only-v1",
+      "order": [
+        0,
+        1
+      ],
+      "packages": [
+        "humanfriendly"
+      ],
+      "peak_kib": 30208,
+      "pid": "P02",
+      "started": "2026-12-26T17:47:51.013+00:00",
+      "trace": "7fa4ec08d443757e95db5d08d8391beaeaa332b93713072208f14638c9ef0f7b"
+    },
+    {
+      "calls": 40,
+      "driver": "99ca56fc1573557a999b8c4745eb861f2a080d99b62bc4b3b1bb6a6e4392428f",
+      "ended": "2026-12-26T17:47:58.302+00:00",
+      "interpreter": "3.11.18",
+      "isolation": "read-only-v1",
+      "order": [
+        1,
+        0
+      ],
+      "packages": [
+        "humanfriendly"
+      ],
+      "peak_kib": 31856,
+      "pid": "P02",
+      "started": "2026-12-26T17:47:58.190+00:00",
+      "trace": "7fa4ec08d443757e95db5d08d8391beaeaa332b93713072208f14638c9ef0f7b"
+    },
+    {
+      "calls": 40,
+      "driver": "99ca56fc1573557a999b8c4745eb861f2a080d99b62bc4b3b1bb6a6e4392428f",
+      "ended": "2026-12-26T17:48:05.465+00:00",
+      "interpreter": "3.11.18",
+      "isolation": "read-only-v1",
+      "order": [
+        0,
+        1
+      ],
+      "packages": [
+        "tomli-w"
+      ],
+      "peak_kib": 20608,
+      "pid": "P03",
+      "started": "2026-12-26T17:48:05.380+00:00",
+      "trace": "291fd331ac825ebc5fed86931da3daea0c89dfed8d4f0bf6a27a46f324b4bd6b"
+    },
+    {
+      "calls": 40,
+      "driver": "99ca56fc1573557a999b8c4745eb861f2a080d99b62bc4b3b1bb6a6e4392428f",
+      "ended": "2026-12-26T17:48:12.592+00:00",
+      "interpreter": "3.11.18",
+      "isolation": "read-only-v1",
+      "order": [
+        1,
+        0
+      ],
+      "packages": [
+        "tomli-w"
+      ],
+      "peak_kib": 20416,
+      "pid": "P03",
+      "started": "2026-12-26T17:48:12.515+00:00",
+      "trace": "291fd331ac825ebc5fed86931da3daea0c89dfed8d4f0bf6a27a46f324b4bd6b"
+    },
+    {
+      "calls": 40,
+      "driver": "99ca56fc1573557a999b8c4745eb861f2a080d99b62bc4b3b1bb6a6e4392428f",
+      "ended": "2026-12-26T17:48:19.760+00:00",
+      "interpreter": "3.11.18",
+      "isolation": "read-only-v1",
+      "order": [
+        0,
+        1
+      ],
+      "packages": [
+        "tomlkit"
+      ],
+      "peak_kib": 27232,
+      "pid": "P04",
+      "started": "2026-12-26T17:48:19.637+00:00",
+      "trace": "734079b99ce9e9d73cd2443f9e7659b4bf2630982ae614f8dd88d262cbc89f41"
+    },
+    {
+      "calls": 40,
+      "driver": "99ca56fc1573557a999b8c4745eb861f2a080d99b62bc4b3b1bb6a6e4392428f",
+      "ended": "2026-12-26T17:48:34.000+00:00",
+      "interpreter": "3.11.18",
+      "isolation": "read-only-v1",
+      "order": [
+        1,
+        0
+      ],
+      "packages": [
+        "tomlkit"
+      ],
+      "peak_kib": 29376,
+      "pid": "P04",
+      "started": "2026-12-26T17:48:33.860+00:00",
+      "trace": "734079b99ce9e9d73cd2443f9e7659b4bf2630982ae614f8dd88d262cbc89f41"
+    },
+    {
+      "calls": 40,
+      "driver": "99ca56fc1573557a999b8c4745eb861f2a080d99b62bc4b3b1bb6a6e4392428f",
+      "ended": "2026-12-26T17:48:48.190+00:00",
+      "interpreter": "3.11.18",
+      "isolation": "read-only-v1",
+      "order": [
+        0,
+        1
+      ],
+      "packages": [
+        "json5"
+      ],
+      "peak_kib": 25488,
+      "pid": "P05",
+      "started": "2026-12-26T17:48:48.084+00:00",
+      "trace": "32b074634616036e4b9682fdaf24acee65c17626bd8c475e816572eac4f37fdd"
+    },
+    {
+      "calls": 40,
+      "driver": "99ca56fc1573557a999b8c4745eb861f2a080d99b62bc4b3b1bb6a6e4392428f",
+      "ended": "2026-12-26T17:49:16.467+00:00",
+      "interpreter": "3.11.18",
+      "isolation": "read-only-v1",
+      "order": [
+        1,
+        0
+      ],
+      "packages": [
+        "json5"
+      ],
+      "peak_kib": 26416,
+      "pid": "P05",
+      "started": "2026-12-26T17:49:16.379+00:00",
+      "trace": "32b074634616036e4b9682fdaf24acee65c17626bd8c475e816572eac4f37fdd"
+    },
+    {
+      "calls": 40,
+      "driver": "99ca56fc1573557a999b8c4745eb861f2a080d99b62bc4b3b1bb6a6e4392428f",
+      "ended": "2026-12-26T17:49:23.590+00:00",
+      "interpreter": "3.11.18",
+      "isolation": "read-only-v1",
+      "order": [
+        0,
+        1
+      ],
+      "packages": [
+        "tinycss2",
+        "webencodings"
+      ],
+      "peak_kib": 22016,
+      "pid": "P06",
+      "started": "2026-12-26T17:49:23.514+00:00",
+      "trace": "b638d1dfe1ab838a975fd041eaeb49bcc01859e96d7b62c09241afd36631368f"
+    },
+    {
+      "calls": 40,
+      "driver": "99ca56fc1573557a999b8c4745eb861f2a080d99b62bc4b3b1bb6a6e4392428f",
+      "ended": "2026-12-26T17:49:30.701+00:00",
+      "interpreter": "3.11.18",
+      "isolation": "read-only-v1",
+      "order": [
+        1,
+        0
+      ],
+      "packages": [
+        "tinycss2",
+        "webencodings"
+      ],
+      "peak_kib": 21248,
+      "pid": "P06",
+      "started": "2026-12-26T17:49:30.632+00:00",
+      "trace": "b638d1dfe1ab838a975fd041eaeb49bcc01859e96d7b62c09241afd36631368f"
+    },
+    {
+      "calls": 40,
+      "driver": "99ca56fc1573557a999b8c4745eb861f2a080d99b62bc4b3b1bb6a6e4392428f",
+      "ended": "2026-12-26T17:49:45.102+00:00",
+      "interpreter": "3.11.18",
+      "isolation": "read-only-v1",
+      "order": [
+        0,
+        1
+      ],
+      "packages": [
+        "html5lib",
+        "webencodings",
+        "six"
+      ],
+      "peak_kib": 38704,
+      "pid": "P07",
+      "started": "2026-12-26T17:49:44.799+00:00",
+      "trace": "c783da45a3bf0877a35dcd2658ea1b863347020a13846972aad24c4e45fba84d"
+    },
+    {
+      "calls": 40,
+      "driver": "99ca56fc1573557a999b8c4745eb861f2a080d99b62bc4b3b1bb6a6e4392428f",
+      "ended": "2026-12-26T17:49:52.321+00:00",
+      "interpreter": "3.11.18",
+      "isolation": "read-only-v1",
+      "order": [
+        1,
+        0
+      ],
+      "packages": [
+        "html5lib",
+        "webencodings",
+        "six"
+      ],
+      "peak_kib": 34944,
+      "pid": "P07",
+      "started": "2026-12-26T17:49:52.140+00:00",
+      "trace": "c783da45a3bf0877a35dcd2658ea1b863347020a13846972aad24c4e45fba84d"
+    },
+    {
+      "calls": 40,
+      "driver": "99ca56fc1573557a999b8c4745eb861f2a080d99b62bc4b3b1bb6a6e4392428f",
+      "ended": "2026-12-26T17:49:59.657+00:00",
+      "interpreter": "3.11.18",
+      "isolation": "read-only-v1",
+      "order": [
+        0,
+        1
+      ],
+      "packages": [
+        "markdownify",
+        "beautifulsoup4",
+        "soupsieve",
+        "typing-extensions",
+        "six"
+      ],
+      "peak_kib": 37344,
+      "pid": "P08",
+      "started": "2026-12-26T17:49:59.413+00:00",
+      "trace": "e671be0f66afad51f0af907e8551ff81893730a05b4f4b85b10224aeadb9483a"
+    },
+    {
+      "calls": 40,
+      "driver": "99ca56fc1573557a999b8c4745eb861f2a080d99b62bc4b3b1bb6a6e4392428f",
+      "ended": "2026-12-26T17:50:06.942+00:00",
+      "interpreter": "3.11.18",
+      "isolation": "read-only-v1",
+      "order": [
+        1,
+        0
+      ],
+      "packages": [
+        "markdownify",
+        "beautifulsoup4",
+        "soupsieve",
+        "typing-extensions",
+        "six"
+      ],
+      "peak_kib": 37008,
+      "pid": "P08",
+      "started": "2026-12-26T17:50:06.706+00:00",
+      "trace": "e671be0f66afad51f0af907e8551ff81893730a05b4f4b85b10224aeadb9483a"
+    },
+    {
+      "calls": 40,
+      "driver": "99ca56fc1573557a999b8c4745eb861f2a080d99b62bc4b3b1bb6a6e4392428f",
+      "ended": "2026-12-26T17:50:14.126+00:00",
+      "interpreter": "3.11.18",
+      "isolation": "read-only-v1",
+      "order": [
+        0,
+        1
+      ],
+      "packages": [
+        "idna"
+      ],
+      "peak_kib": 64880,
+      "pid": "P09",
+      "started": "2026-12-26T17:50:13.979+00:00",
+      "trace": "8054193a5694df0ed7f8b6df317c68350010822eac1a281f3af7804a9786a195"
+    },
+    {
+      "calls": 40,
+      "driver": "99ca56fc1573557a999b8c4745eb861f2a080d99b62bc4b3b1bb6a6e4392428f",
+      "ended": "2026-12-26T17:50:21.308+00:00",
+      "interpreter": "3.11.18",
+      "isolation": "read-only-v1",
+      "order": [
+        1,
+        0
+      ],
+      "packages": [
+        "idna"
+      ],
+      "peak_kib": 56880,
+      "pid": "P09",
+      "started": "2026-12-26T17:50:21.169+00:00",
+      "trace": "8054193a5694df0ed7f8b6df317c68350010822eac1a281f3af7804a9786a195"
+    },
+    {
+      "calls": 40,
+      "driver": "99ca56fc1573557a999b8c4745eb861f2a080d99b62bc4b3b1bb6a6e4392428f",
+      "ended": "2026-12-26T17:50:28.444+00:00",
+      "interpreter": "3.11.18",
+      "isolation": "read-only-v1",
+      "order": [
+        0,
+        1
+      ],
+      "packages": [
+        "w3lib"
+      ],
+      "peak_kib": 23616,
+      "pid": "P10",
+      "started": "2026-12-26T17:50:28.370+00:00",
+      "trace": "009ac7e3aeab22d1571d7bab29d41b5debe8751578dce590b7a1871a5aaa2ecf"
+    },
+    {
+      "calls": 40,
+      "driver": "99ca56fc1573557a999b8c4745eb861f2a080d99b62bc4b3b1bb6a6e4392428f",
+      "ended": "2026-12-26T17:50:35.613+00:00",
+      "interpreter": "3.11.18",
+      "isolation": "read-only-v1",
+      "order": [
+        1,
+        0
+      ],
+      "packages": [
+        "w3lib"
+      ],
+      "peak_kib": 23312,
+      "pid": "P10",
+      "started": "2026-12-26T17:50:35.522+00:00",
+      "trace": "009ac7e3aeab22d1571d7bab29d41b5debe8751578dce590b7a1871a5aaa2ecf"
+    },
+    {
+      "calls": 40,
+      "driver": "99ca56fc1573557a999b8c4745eb861f2a080d99b62bc4b3b1bb6a6e4392428f",
+      "ended": "2026-12-26T17:50:42.731+00:00",
+      "interpreter": "3.11.18",
+      "isolation": "read-only-v1",
+      "order": [
+        0,
+        1
+      ],
+      "packages": [
+        "polyline"
+      ],
+      "peak_kib": 19616,
+      "pid": "P11",
+      "started": "2026-12-26T17:50:42.672+00:00",
+      "trace": "f7304d9660290d5221f30da9551400b2f345c35a5e32e9f87607d7cd5594af64"
+    },
+    {
+      "calls": 40,
+      "driver": "99ca56fc1573557a999b8c4745eb861f2a080d99b62bc4b3b1bb6a6e4392428f",
+      "ended": "2026-12-26T17:50:49.878+00:00",
+      "interpreter": "3.11.18",
+      "isolation": "read-only-v1",
+      "order": [
+        1,
+        0
+      ],
+      "packages": [
+        "polyline"
+      ],
+      "peak_kib": 19616,
+      "pid": "P11",
+      "started": "2026-12-26T17:50:49.807+00:00",
+      "trace": "f7304d9660290d5221f30da9551400b2f345c35a5e32e9f87607d7cd5594af64"
+    },
+    {
+      "calls": 40,
+      "driver": "99ca56fc1573557a999b8c4745eb861f2a080d99b62bc4b3b1bb6a6e4392428f",
+      "ended": "2026-12-26T17:50:56.995+00:00",
+      "interpreter": "3.11.18",
+      "isolation": "read-only-v1",
+      "order": [
+        0,
+        1
+      ],
+      "packages": [
+        "haversine"
+      ],
+      "peak_kib": 20976,
+      "pid": "P12",
+      "started": "2026-12-26T17:50:56.931+00:00",
+      "trace": "859797d80e765ba0f231159b74acba338adb17bed964a3da56f29f7b8d1617ba"
+    },
+    {
+      "calls": 40,
+      "driver": "99ca56fc1573557a999b8c4745eb861f2a080d99b62bc4b3b1bb6a6e4392428f",
+      "ended": "2026-12-26T17:51:11.148+00:00",
+      "interpreter": "3.11.18",
+      "isolation": "read-only-v1",
+      "order": [
+        1,
+        0
+      ],
+      "packages": [
+        "haversine"
+      ],
+      "peak_kib": 21024,
+      "pid": "P12",
+      "started": "2026-12-26T17:51:11.079+00:00",
+      "trace": "859797d80e765ba0f231159b74acba338adb17bed964a3da56f29f7b8d1617ba"
+    },
+    {
+      "calls": 40,
+      "driver": "99ca56fc1573557a999b8c4745eb861f2a080d99b62bc4b3b1bb6a6e4392428f",
+      "ended": "2026-12-26T17:52:14.768+00:00",
+      "interpreter": "3.11.18",
+      "isolation": "read-only-v1",
+      "order": [
+        0,
+        1
+      ],
+      "packages": [
+        "pathvalidate"
+      ],
+      "peak_kib": 23056,
+      "pid": "P13",
+      "started": "2026-12-26T17:52:14.640+00:00",
+      "trace": "3c2835113f14a3855cd8c6c175d47ee625d639b67503cda48e54395b2e3922b4"
+    },
+    {
+      "calls": 40,
+      "driver": "99ca56fc1573557a999b8c4745eb861f2a080d99b62bc4b3b1bb6a6e4392428f",
+      "ended": "2026-12-26T17:52:21.921+00:00",
+      "interpreter": "3.11.18",
+      "isolation": "read-only-v1",
+      "order": [
+        1,
+        0
+      ],
+      "packages": [
+        "pathvalidate"
+      ],
+      "peak_kib": 22848,
+      "pid": "P13",
+      "started": "2026-12-26T17:52:21.823+00:00",
+      "trace": "3c2835113f14a3855cd8c6c175d47ee625d639b67503cda48e54395b2e3922b4"
+    },
+    {
+      "calls": 40,
+      "driver": "99ca56fc1573557a999b8c4745eb861f2a080d99b62bc4b3b1bb6a6e4392428f",
+      "ended": "2026-12-26T17:52:29.086+00:00",
+      "interpreter": "3.11.18",
+      "isolation": "read-only-v1",
+      "order": [
+        0,
+        1
+      ],
+      "packages": [
+        "webcolors"
+      ],
+      "peak_kib": 21008,
+      "pid": "P14",
+      "started": "2026-12-26T17:52:28.993+00:00",
+      "trace": "be6c79cf1d948e7660f9015e707fa570f04f151769a1a411945c3d98da612891"
+    },
+    {
+      "calls": 40,
+      "driver": "99ca56fc1573557a999b8c4745eb861f2a080d99b62bc4b3b1bb6a6e4392428f",
+      "ended": "2026-12-26T17:52:36.213+00:00",
+      "interpreter": "3.11.18",
+      "isolation": "read-only-v1",
+      "order": [
+        1,
+        0
+      ],
+      "packages": [
+        "webcolors"
+      ],
+      "peak_kib": 20688,
+      "pid": "P14",
+      "started": "2026-12-26T17:52:36.131+00:00",
+      "trace": "be6c79cf1d948e7660f9015e707fa570f04f151769a1a411945c3d98da612891"
+    },
+    {
+      "calls": 40,
+      "driver": "46c0be1908f22c0701dbfd6bdcb0e4b0126eaa2a4d489d17ba4661cc508f5186",
+      "ended": "2026-12-26T17:52:44.042+00:00",
+      "interpreter": "3.11.18",
+      "isolation": "read-only-v1",
+      "order": [
+        0,
+        1
+      ],
+      "packages": [
+        "pyfiglet"
+      ],
+      "peak_kib": 26928,
+      "pid": "P15",
+      "started": "2026-12-26T17:52:43.281+00:00",
+      "trace": "31047bfd7878ccab1b062e37509f50e74835ecf9d689b4c0c775a328e34a507f"
+    },
+    {
+      "calls": 40,
+      "driver": "46c0be1908f22c0701dbfd6bdcb0e4b0126eaa2a4d489d17ba4661cc508f5186",
+      "ended": "2026-12-26T17:52:51.777+00:00",
+      "interpreter": "3.11.18",
+      "isolation": "read-only-v1",
+      "order": [
+        1,
+        0
+      ],
+      "packages": [
+        "pyfiglet"
+      ],
+      "peak_kib": 25664,
+      "pid": "P15",
+      "started": "2026-12-26T17:52:51.073+00:00",
+      "trace": "31047bfd7878ccab1b062e37509f50e74835ecf9d689b4c0c775a328e34a507f"
+    },
+    {
+      "calls": 40,
+      "driver": "99ca56fc1573557a999b8c4745eb861f2a080d99b62bc4b3b1bb6a6e4392428f",
+      "ended": "2026-12-26T17:52:58.908+00:00",
+      "interpreter": "3.11.18",
+      "isolation": "read-only-v1",
+      "order": [
+        0,
+        1
+      ],
+      "packages": [
+        "python-dotenv"
+      ],
+      "peak_kib": 22144,
+      "pid": "P16",
+      "started": "2026-12-26T17:52:58.836+00:00",
+      "trace": "2d80fced9eda5b64a838431275119b5195fba38a0215106a1b48c999733a3e64"
+    },
+    {
+      "calls": 40,
+      "driver": "99ca56fc1573557a999b8c4745eb861f2a080d99b62bc4b3b1bb6a6e4392428f",
+      "ended": "2026-12-26T17:53:06.060+00:00",
+      "interpreter": "3.11.18",
+      "isolation": "read-only-v1",
+      "order": [
+        1,
+        0
+      ],
+      "packages": [
+        "python-dotenv"
+      ],
+      "peak_kib": 21360,
+      "pid": "P16",
+      "started": "2026-12-26T17:53:05.970+00:00",
+      "trace": "2d80fced9eda5b64a838431275119b5195fba38a0215106a1b48c999733a3e64"
+    },
+    {
+      "calls": 40,
+      "driver": "99ca56fc1573557a999b8c4745eb861f2a080d99b62bc4b3b1bb6a6e4392428f",
+      "ended": "2026-12-26T17:53:13.203+00:00",
+      "interpreter": "3.11.18",
+      "isolation": "read-only-v1",
+      "order": [
+        0,
+        1
+      ],
+      "packages": [
+        "parse"
+      ],
+      "peak_kib": 29648,
+      "pid": "P17",
+      "started": "2026-12-26T17:53:13.120+00:00",
+      "trace": "36ab7d2e06b1bda3a464a0b8dd13ab2cfdc74d9f3129bff19ffcd51324938de6"
+    },
+    {
+      "calls": 40,
+      "driver": "99ca56fc1573557a999b8c4745eb861f2a080d99b62bc4b3b1bb6a6e4392428f",
+      "ended": "2026-12-26T17:53:20.346+00:00",
+      "interpreter": "3.11.18",
+      "isolation": "read-only-v1",
+      "order": [
+        1,
+        0
+      ],
+      "packages": [
+        "parse"
+      ],
+      "peak_kib": 31840,
+      "pid": "P17",
+      "started": "2026-12-26T17:53:20.262+00:00",
+      "trace": "36ab7d2e06b1bda3a464a0b8dd13ab2cfdc74d9f3129bff19ffcd51324938de6"
+    },
+    {
+      "calls": 40,
+      "driver": "99ca56fc1573557a999b8c4745eb861f2a080d99b62bc4b3b1bb6a6e4392428f",
+      "ended": "2026-12-26T17:53:27.488+00:00",
+      "interpreter": "3.11.18",
+      "isolation": "read-only-v1",
+      "order": [
+        0,
+        1
+      ],
+      "packages": [
+        "semver"
+      ],
+      "peak_kib": 21968,
+      "pid": "P18",
+      "started": "2026-12-26T17:53:27.401+00:00",
+      "trace": "4b89ab09133bee9f84521747d7490ec8f0aef17d5ce82b5969937e793f4696f7"
+    },
+    {
+      "calls": 40,
+      "driver": "99ca56fc1573557a999b8c4745eb861f2a080d99b62bc4b3b1bb6a6e4392428f",
+      "ended": "2026-12-26T17:53:34.642+00:00",
+      "interpreter": "3.11.18",
+      "isolation": "read-only-v1",
+      "order": [
+        1,
+        0
+      ],
+      "packages": [
+        "semver"
+      ],
+      "peak_kib": 22448,
+      "pid": "P18",
+      "started": "2026-12-26T17:53:34.554+00:00",
+      "trace": "4b89ab09133bee9f84521747d7490ec8f0aef17d5ce82b5969937e793f4696f7"
+    },
+    {
+      "calls": 40,
+      "driver": "99ca56fc1573557a999b8c4745eb861f2a080d99b62bc4b3b1bb6a6e4392428f",
+      "ended": "2026-12-26T17:53:41.783+00:00",
+      "interpreter": "3.11.18",
+      "isolation": "read-only-v1",
+      "order": [
+        0,
+        1
+      ],
+      "packages": [
+        "dictdiffer"
+      ],
+      "peak_kib": 20176,
+      "pid": "P19",
+      "started": "2026-12-26T17:53:41.709+00:00",
+      "trace": "0c5e06916b8ee9b0791dca07d16aa1003aadc780122477e0e1472b7684558933"
+    },
+    {
+      "calls": 40,
+      "driver": "99ca56fc1573557a999b8c4745eb861f2a080d99b62bc4b3b1bb6a6e4392428f",
+      "ended": "2026-12-26T17:53:48.925+00:00",
+      "interpreter": "3.11.18",
+      "isolation": "read-only-v1",
+      "order": [
+        1,
+        0
+      ],
+      "packages": [
+        "dictdiffer"
+      ],
+      "peak_kib": 20512,
+      "pid": "P19",
+      "started": "2026-12-26T17:53:48.847+00:00",
+      "trace": "0c5e06916b8ee9b0791dca07d16aa1003aadc780122477e0e1472b7684558933"
+    },
+    {
+      "calls": 40,
+      "driver": "99ca56fc1573557a999b8c4745eb861f2a080d99b62bc4b3b1bb6a6e4392428f",
+      "ended": "2026-12-26T17:54:38.481+00:00",
+      "interpreter": "3.11.18",
+      "isolation": "read-only-v1",
+      "order": [
+        0,
+        1
+      ],
+      "packages": [
+        "hjson"
+      ],
+      "peak_kib": 33152,
+      "pid": "P20",
+      "started": "2026-12-26T17:54:38.364+00:00",
+      "trace": "cfab822f7465fdbb06bb2045a2d48ba00459dee2aa3fc422c3b444ea35422507"
+    },
+    {
+      "calls": 40,
+      "driver": "99ca56fc1573557a999b8c4745eb861f2a080d99b62bc4b3b1bb6a6e4392428f",
+      "ended": "2026-12-26T17:54:45.597+00:00",
+      "interpreter": "3.11.18",
+      "isolation": "read-only-v1",
+      "order": [
+        1,
+        0
+      ],
+      "packages": [
+        "hjson"
+      ],
+      "peak_kib": 28832,
+      "pid": "P20",
+      "started": "2026-12-26T17:54:45.513+00:00",
+      "trace": "cfab822f7465fdbb06bb2045a2d48ba00459dee2aa3fc422c3b444ea35422507"
+    },
+    {
+      "calls": 40,
+      "driver": "99ca56fc1573557a999b8c4745eb861f2a080d99b62bc4b3b1bb6a6e4392428f",
+      "ended": "2026-12-26T17:54:52.796+00:00",
+      "interpreter": "3.11.18",
+      "isolation": "read-only-v1",
+      "order": [
+        0,
+        1
+      ],
+      "packages": [
+        "flatten-dict",
+        "six"
+      ],
+      "peak_kib": 28304,
+      "pid": "P21",
+      "started": "2026-12-26T17:54:52.637+00:00",
+      "trace": "390846165904b30671b2e1be3fc68e19d086e01d768df5bd9145ade49c318727"
+    },
+    {
+      "calls": 40,
+      "driver": "99ca56fc1573557a999b8c4745eb861f2a080d99b62bc4b3b1bb6a6e4392428f",
+      "ended": "2026-12-26T17:55:28.253+00:00",
+      "interpreter": "3.11.18",
+      "isolation": "read-only-v1",
+      "order": [
+        1,
+        0
+      ],
+      "packages": [
+        "flatten-dict",
+        "six"
+      ],
+      "peak_kib": 24000,
+      "pid": "P21",
+      "started": "2026-12-26T17:55:28.168+00:00",
+      "trace": "390846165904b30671b2e1be3fc68e19d086e01d768df5bd9145ade49c318727"
+    },
+    {
+      "calls": 40,
+      "driver": "99ca56fc1573557a999b8c4745eb861f2a080d99b62bc4b3b1bb6a6e4392428f",
+      "ended": "2026-12-26T17:55:35.374+00:00",
+      "interpreter": "3.11.18",
+      "isolation": "read-only-v1",
+      "order": [
+        0,
+        1
+      ],
+      "packages": [
+        "dicttoxml"
+      ],
+      "peak_kib": 23952,
+      "pid": "P22",
+      "started": "2026-12-26T17:55:35.284+00:00",
+      "trace": "5526bbc39c009defaf3673fb7d30bf28882afa469167ab393114ad13b3b707bf"
+    },
+    {
+      "calls": 40,
+      "driver": "99ca56fc1573557a999b8c4745eb861f2a080d99b62bc4b3b1bb6a6e4392428f",
+      "ended": "2026-12-26T17:55:42.490+00:00",
+      "interpreter": "3.11.18",
+      "isolation": "read-only-v1",
+      "order": [
+        1,
+        0
+      ],
+      "packages": [
+        "dicttoxml"
+      ],
+      "peak_kib": 23872,
+      "pid": "P22",
+      "started": "2026-12-26T17:55:42.409+00:00",
+      "trace": "5526bbc39c009defaf3673fb7d30bf28882afa469167ab393114ad13b3b707bf"
+    },
+    {
+      "calls": 40,
+      "driver": "46c0be1908f22c0701dbfd6bdcb0e4b0126eaa2a4d489d17ba4661cc508f5186",
+      "ended": "2026-12-26T17:55:49.770+00:00",
+      "interpreter": "3.11.18",
+      "isolation": "read-only-v1",
+      "order": [
+        0,
+        1
+      ],
+      "packages": [
+        "pypinyin"
+      ],
+      "peak_kib": 83456,
+      "pid": "P23",
+      "started": "2026-12-26T17:55:49.531+00:00",
+      "trace": "c4077eb58954c1a0f5044b4b9fae9d8f22e40b52fbbe360aead4f8d1fcbedb6e"
+    },
+    {
+      "calls": 40,
+      "driver": "46c0be1908f22c0701dbfd6bdcb0e4b0126eaa2a4d489d17ba4661cc508f5186",
+      "ended": "2026-12-26T17:55:57.075+00:00",
+      "interpreter": "3.11.18",
+      "isolation": "read-only-v1",
+      "order": [
+        1,
+        0
+      ],
+      "packages": [
+        "pypinyin"
+      ],
+      "peak_kib": 88800,
+      "pid": "P23",
+      "started": "2026-12-26T17:55:56.817+00:00",
+      "trace": "c4077eb58954c1a0f5044b4b9fae9d8f22e40b52fbbe360aead4f8d1fcbedb6e"
+    },
+    {
+      "calls": 40,
+      "driver": "99ca56fc1573557a999b8c4745eb861f2a080d99b62bc4b3b1bb6a6e4392428f",
+      "ended": "2026-12-26T17:56:04.183+00:00",
+      "interpreter": "3.11.18",
+      "isolation": "read-only-v1",
+      "order": [
+        0,
+        1
+      ],
+      "packages": [
+        "python-bidi",
+        "six"
+      ],
+      "peak_kib": 25840,
+      "pid": "P24",
+      "started": "2026-12-26T17:56:04.106+00:00",
+      "trace": "901112035b370a5cd34afa74ec967b5e4200659a20ff8a45d4160b6f34924ac7"
+    },
+    {
+      "calls": 40,
+      "driver": "99ca56fc1573557a999b8c4745eb861f2a080d99b62bc4b3b1bb6a6e4392428f",
+      "ended": "2026-12-26T17:56:11.282+00:00",
+      "interpreter": "3.11.18",
+      "isolation": "read-only-v1",
+      "order": [
+        1,
+        0
+      ],
+      "packages": [
+        "python-bidi",
+        "six"
+      ],
+      "peak_kib": 22880,
+      "pid": "P24",
+      "started": "2026-12-26T17:56:11.214+00:00",
+      "trace": "901112035b370a5cd34afa74ec967b5e4200659a20ff8a45d4160b6f34924ac7"
+    },
+    {
+      "calls": 40,
+      "driver": "99ca56fc1573557a999b8c4745eb861f2a080d99b62bc4b3b1bb6a6e4392428f",
+      "ended": "2026-12-26T17:56:18.446+00:00",
+      "interpreter": "3.11.18",
+      "isolation": "read-only-v1",
+      "order": [
+        0,
+        1
+      ],
+      "packages": [
+        "prettytable",
+        "wcwidth"
+      ],
+      "peak_kib": 54240,
+      "pid": "P25",
+      "started": "2026-12-26T17:56:18.314+00:00",
+      "trace": "fdbeb0d7db6e5e055255122ac9f7f11163cf5911eb2add6fe774a70a582be41f"
+    },
+    {
+      "calls": 40,
+      "driver": "99ca56fc1573557a999b8c4745eb861f2a080d99b62bc4b3b1bb6a6e4392428f",
+      "ended": "2026-12-26T17:56:25.627+00:00",
+      "interpreter": "3.11.18",
+      "isolation": "read-only-v1",
+      "order": [
+        1,
+        0
+      ],
+      "packages": [
+        "prettytable",
+        "wcwidth"
+      ],
+      "peak_kib": 52128,
+      "pid": "P25",
+      "started": "2026-12-26T17:56:25.477+00:00",
+      "trace": "fdbeb0d7db6e5e055255122ac9f7f11163cf5911eb2add6fe774a70a582be41f"
+    },
+    {
+      "calls": 40,
+      "driver": "99ca56fc1573557a999b8c4745eb861f2a080d99b62bc4b3b1bb6a6e4392428f",
+      "ended": "2026-12-26T17:56:32.748+00:00",
+      "interpreter": "3.11.18",
+      "isolation": "read-only-v1",
+      "order": [
+        0,
+        1
+      ],
+      "packages": [
+        "texttable"
+      ],
+      "peak_kib": 22880,
+      "pid": "P26",
+      "started": "2026-12-26T17:56:32.668+00:00",
+      "trace": "d04e12e782ec10435705672ce14bb2724c6d6805a053d5aaf79ed7a6ff25612a"
+    },
+    {
+      "calls": 40,
+      "driver": "99ca56fc1573557a999b8c4745eb861f2a080d99b62bc4b3b1bb6a6e4392428f",
+      "ended": "2026-12-26T17:56:39.862+00:00",
+      "interpreter": "3.11.18",
+      "isolation": "read-only-v1",
+      "order": [
+        1,
+        0
+      ],
+      "packages": [
+        "texttable"
+      ],
+      "peak_kib": 22928,
+      "pid": "P26",
+      "started": "2026-12-26T17:56:39.790+00:00",
+      "trace": "d04e12e782ec10435705672ce14bb2724c6d6805a053d5aaf79ed7a6ff25612a"
+    },
+    {
+      "calls": 40,
+      "driver": "99ca56fc1573557a999b8c4745eb861f2a080d99b62bc4b3b1bb6a6e4392428f",
+      "ended": "2026-12-26T17:56:46.994+00:00",
+      "interpreter": "3.11.18",
+      "isolation": "read-only-v1",
+      "order": [
+        0,
+        1
+      ],
+      "packages": [
+        "iso8601"
+      ],
+      "peak_kib": 31360,
+      "pid": "P27",
+      "started": "2026-12-26T17:56:46.906+00:00",
+      "trace": "a375292a85dad21931277c3c0f753517df915ae13eacf044cf38e9f4f193da11"
+    },
+    {
+      "calls": 40,
+      "driver": "99ca56fc1573557a999b8c4745eb861f2a080d99b62bc4b3b1bb6a6e4392428f",
+      "ended": "2026-12-26T17:56:54.116+00:00",
+      "interpreter": "3.11.18",
+      "isolation": "read-only-v1",
+      "order": [
+        1,
+        0
+      ],
+      "packages": [
+        "iso8601"
+      ],
+      "peak_kib": 30032,
+      "pid": "P27",
+      "started": "2026-12-26T17:56:54.032+00:00",
+      "trace": "a375292a85dad21931277c3c0f753517df915ae13eacf044cf38e9f4f193da11"
+    },
+    {
+      "calls": 40,
+      "driver": "99ca56fc1573557a999b8c4745eb861f2a080d99b62bc4b3b1bb6a6e4392428f",
+      "ended": "2026-12-26T17:57:01.300+00:00",
+      "interpreter": "3.11.18",
+      "isolation": "read-only-v1",
+      "order": [
+        0,
+        1
+      ],
+      "packages": [
+        "url-normalize",
+        "idna"
+      ],
+      "peak_kib": 60576,
+      "pid": "P28",
+      "started": "2026-12-26T17:57:01.156+00:00",
+      "trace": "8a7b0ed3b9063155dfbbc1235e70d5c6ded0022ed14c4bd72044ebbdfabe4ff5"
+    },
+    {
+      "calls": 40,
+      "driver": "99ca56fc1573557a999b8c4745eb861f2a080d99b62bc4b3b1bb6a6e4392428f",
+      "ended": "2026-12-26T17:57:08.490+00:00",
+      "interpreter": "3.11.18",
+      "isolation": "read-only-v1",
+      "order": [
+        1,
+        0
+      ],
+      "packages": [
+        "url-normalize",
+        "idna"
+      ],
+      "peak_kib": 64976,
+      "pid": "P28",
+      "started": "2026-12-26T17:57:08.337+00:00",
+      "trace": "8a7b0ed3b9063155dfbbc1235e70d5c6ded0022ed14c4bd72044ebbdfabe4ff5"
+    },
+    {
+      "calls": 40,
+      "driver": "99ca56fc1573557a999b8c4745eb861f2a080d99b62bc4b3b1bb6a6e4392428f",
+      "ended": "2026-12-26T17:57:15.828+00:00",
+      "interpreter": "3.11.18",
+      "isolation": "read-only-v1",
+      "order": [
+        0,
+        1
+      ],
+      "packages": [
+        "sqlglot"
+      ],
+      "peak_kib": 73424,
+      "pid": "P29",
+      "started": "2026-12-26T17:57:15.537+00:00",
+      "trace": "9120ca841f617bc00d7254162d8068edd720f438064a4f0234bedad0f0b42f14"
+    },
+    {
+      "calls": 40,
+      "driver": "99ca56fc1573557a999b8c4745eb861f2a080d99b62bc4b3b1bb6a6e4392428f",
+      "ended": "2026-12-26T17:57:23.303+00:00",
+      "interpreter": "3.11.18",
+      "isolation": "read-only-v1",
+      "order": [
+        1,
+        0
+      ],
+      "packages": [
+        "sqlglot"
+      ],
+      "peak_kib": 63552,
+      "pid": "P29",
+      "started": "2026-12-26T17:57:22.868+00:00",
+      "trace": "9120ca841f617bc00d7254162d8068edd720f438064a4f0234bedad0f0b42f14"
+    },
+    {
+      "calls": 40,
+      "driver": "99ca56fc1573557a999b8c4745eb861f2a080d99b62bc4b3b1bb6a6e4392428f",
+      "ended": "2026-12-26T17:57:30.413+00:00",
+      "interpreter": "3.11.18",
+      "isolation": "read-only-v1",
+      "order": [
+        0,
+        1
+      ],
+      "packages": [
+        "roman"
+      ],
+      "peak_kib": 20944,
+      "pid": "P30",
+      "started": "2026-12-26T17:57:30.341+00:00",
+      "trace": "97bdf9b4c485b7395cda05ace325026ba19c17f8dad7c6933fabe9a314835dd7"
+    },
+    {
+      "calls": 40,
+      "driver": "99ca56fc1573557a999b8c4745eb861f2a080d99b62bc4b3b1bb6a6e4392428f",
+      "ended": "2026-12-26T17:58:34.332+00:00",
+      "interpreter": "3.11.18",
+      "isolation": "read-only-v1",
+      "order": [
+        1,
+        0
+      ],
+      "packages": [
+        "roman"
+      ],
+      "peak_kib": 20928,
+      "pid": "P30",
+      "started": "2026-12-26T17:58:34.229+00:00",
+      "trace": "97bdf9b4c485b7395cda05ace325026ba19c17f8dad7c6933fabe9a314835dd7"
+    }
+  ],
+  "started": "2026-12-26T17:47:22.573+00:00",
+  "waits": 33,
+  "wheels": 36
+}

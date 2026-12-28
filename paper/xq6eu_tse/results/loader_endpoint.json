@@ -1,0 +1,705 @@
+{
+  "comparisons": [
+    {
+      "allow_invalid": false,
+      "crossings": {
+        "empirical": {
+          "k": 3,
+          "witness": {
+            "empirical": [
+              -1440,
+              120
+            ],
+            "nonnegative": [
+              488,
+              10076566490544939784867957499039614967147338
+            ],
+            "operations": [
+              [
+                "flip",
+                "P15.stated.0.0.0.9.-1.-1"
+              ],
+              [
+                "flip",
+                "P15.stated.0.0.1.1.-1.-1"
+              ],
+              [
+                "flip",
+                "P15.stated.0.1.0.9.-1.-1"
+              ]
+            ],
+            "seeded": [
+              -1432,
+              120
+            ],
+            "sum": -672
+          }
+        },
+        "seeded": {
+          "k": 3,
+          "witness": {
+            "empirical": [
+              -1440,
+              120
+            ],
+            "nonnegative": [
+              488,
+              10076566490544939784867957499039614967147338
+            ],
+            "operations": [
+              [
+                "flip",
+                "P15.stated.0.0.0.9.-1.-1"
+              ],
+              [
+                "flip",
+                "P15.stated.0.0.1.1.-1.-1"
+              ],
+              [
+                "flip",
+                "P15.stated.0.1.0.9.-1.-1"
+              ]
+            ],
+            "seeded": [
+              -1432,
+              120
+            ],
+            "sum": -672
+          }
+        }
+      },
+      "distinct_projects": false,
+      "levels": [
+        {
+          "all_sets": 684,
+          "allocations": {
+            "both": 0,
+            "neither": 27,
+            "only_exact": 0,
+            "only_seeded": 0
+          },
+          "changes": 1,
+          "empirical_sets": 0,
+          "first": {
+            "neither": [
+              [
+                "flip",
+                "P01.stated.0.0.0.9.-1.-1"
+              ]
+            ]
+          },
+          "hits": {
+            "both": 0,
+            "neither": 219,
+            "only_exact": 0,
+            "only_seeded": 0
+          },
+          "peak": {
+            "empirical": 2292114333574961953968870941491257809140868,
+            "seeded": 113
+          },
+          "positive_sets": 219,
+          "seeded_sets": 0
+        },
+        {
+          "all_sets": 233586,
+          "allocations": {
+            "both": 0,
+            "neither": 378,
+            "only_exact": 0,
+            "only_seeded": 0
+          },
+          "changes": 2,
+          "empirical_sets": 0,
+          "first": {
+            "neither": [
+              [
+                "flip",
+                "P01.stated.0.0.0.9.-1.-1"
+              ],
+              [
+                "flip",
+                "P01.stated.0.1.1.1.-1.-1"
+              ]
+            ]
+          },
+          "hits": {
+            "both": 0,
+            "neither": 23871,
+            "only_exact": 0,
+            "only_seeded": 0
+          },
+          "peak": {
+            "empirical": 5092248114660120180115923616911922561895384,
+            "seeded": 231
+          },
+          "positive_sets": 23871,
+          "seeded_sets": 0
+        },
+        {
+          "all_sets": 53101884,
+          "allocations": {
+            "both": 94,
+            "neither": 3537,
+            "only_exact": 22,
+            "only_seeded": 1
+          },
+          "changes": 3,
+          "empirical_sets": 27296,
+          "first": {
+            "both": [
+              [
+                "flip",
+                "P01.stated.0.0.0.9.-1.-1"
+              ],
+              [
+                "flip",
+                "P01.stated.0.1.1.1.-1.-1"
+              ],
+              [
+                "flip",
+                "P01.stated.0.1.1.9.-1.-1"
+              ]
+            ],
+            "neither": [
+              [
+                "flip",
+                "P01.stated.0.0.0.9.-1.-1"
+              ],
+              [
+                "flip",
+                "P02.stated.0.0.0.9.-1.-1"
+              ],
+              [
+                "flip",
+                "P02.stated.0.0.1.1.-1.-1"
+              ]
+            ],
+            "only_exact": [
+              [
+                "flip",
+                "P01.stated.0.0.0.9.-1.-1"
+              ],
+              [
+                "flip",
+                "P01.stated.0.1.1.1.-1.-1"
+              ],
+              [
+                "flip",
+                "P30.stated.0.0.0.9.-1.-1"
+              ]
+            ],
+            "only_seeded": [
+              [
+                "flip",
+                "P01.stated.0.0.0.9.-1.-1"
+              ],
+              [
+                "flip",
+                "P13.stated.0.0.0.1.-1.-1"
+              ],
+              [
+                "flip",
+                "P21.stated.0.0.0.9.-1.-1"
+              ]
+            ]
+          },
+          "hits": {
+            "both": 20628,
+            "neither": 1698989,
+            "only_exact": 6668,
+            "only_seeded": 384
+          },
+          "peak": {
+            "empirical": 10076566490544939784867957499039614967147338,
+            "seeded": 488
+          },
+          "positive_sets": 1726669,
+          "seeded_sets": 21012
+        }
+      ]
+    },
+    {
+      "allow_invalid": false,
+      "crossings": {
+        "empirical": {
+          "k": 3,
+          "witness": {
+            "empirical": [
+              -1432,
+              24
+            ],
+            "nonnegative": [
+              299,
+              6080784899213030965042439731039603210270326
+            ],
+            "operations": [
+              [
+                "flip",
+                "P01.stated.0.0.0.9.-1.-1"
+              ],
+              [
+                "flip",
+                "P15.stated.0.0.0.9.-1.-1"
+              ],
+              [
+                "flip",
+                "P28.stated.0.0.0.9.-1.-1"
+              ]
+            ],
+            "seeded": [
+              -1416,
+              24
+            ],
+            "sum": -704
+          }
+        },
+        "seeded": {
+          "k": 3,
+          "witness": {
+            "empirical": [
+              -1432,
+              24
+            ],
+            "nonnegative": [
+              299,
+              6080784899213030965042439731039603210270326
+            ],
+            "operations": [
+              [
+                "flip",
+                "P01.stated.0.0.0.9.-1.-1"
+              ],
+              [
+                "flip",
+                "P15.stated.0.0.0.9.-1.-1"
+              ],
+              [
+                "flip",
+                "P28.stated.0.0.0.9.-1.-1"
+              ]
+            ],
+            "seeded": [
+              -1416,
+              24
+            ],
+            "sum": -704
+          }
+        }
+      },
+      "distinct_projects": true,
+      "levels": [
+        {
+          "all_sets": 684,
+          "allocations": {
+            "both": 0,
+            "neither": 27,
+            "only_exact": 0,
+            "only_seeded": 0
+          },
+          "changes": 1,
+          "empirical_sets": 0,
+          "first": {
+            "neither": [
+              [
+                "flip",
+                "P01.stated.0.0.0.9.-1.-1"
+              ]
+            ]
+          },
+          "hits": {
+            "both": 0,
+            "neither": 219,
+            "only_exact": 0,
+            "only_seeded": 0
+          },
+          "peak": {
+            "empirical": 2292114333574961953968870941491257809140868,
+            "seeded": 113
+          },
+          "positive_sets": 219,
+          "seeded_sets": 0
+        },
+        {
+          "all_sets": 225936,
+          "allocations": {
+            "both": 0,
+            "neither": 351,
+            "only_exact": 0,
+            "only_seeded": 0
+          },
+          "changes": 2,
+          "empirical_sets": 0,
+          "first": {
+            "neither": [
+              [
+                "flip",
+                "P01.stated.0.0.0.9.-1.-1"
+              ],
+              [
+                "flip",
+                "P02.stated.0.0.0.9.-1.-1"
+              ]
+            ]
+          },
+          "hits": {
+            "both": 0,
+            "neither": 23082,
+            "only_exact": 0,
+            "only_seeded": 0
+          },
+          "peak": {
+            "empirical": 4164141643611892520451367724802984821487202,
+            "seeded": 197
+          },
+          "positive_sets": 23082,
+          "seeded_sets": 0
+        },
+        {
+          "all_sets": 47995200,
+          "allocations": {
+            "both": 25,
+            "neither": 2884,
+            "only_exact": 15,
+            "only_seeded": 1
+          },
+          "changes": 3,
+          "empirical_sets": 15072,
+          "first": {
+            "both": [
+              [
+                "flip",
+                "P01.stated.0.0.0.9.-1.-1"
+              ],
+              [
+                "flip",
+                "P07.stated.0.0.0.9.-1.-1"
+              ],
+              [
+                "flip",
+                "P15.stated.0.0.0.9.-1.-1"
+              ]
+            ],
+            "neither": [
+              [
+                "flip",
+                "P01.stated.0.0.0.9.-1.-1"
+              ],
+              [
+                "flip",
+                "P02.stated.0.0.0.9.-1.-1"
+              ],
+              [
+                "flip",
+                "P03.stated.0.0.0.9.-1.-1"
+              ]
+            ],
+            "only_exact": [
+              [
+                "flip",
+                "P01.stated.0.0.0.9.-1.-1"
+              ],
+              [
+                "flip",
+                "P02.stated.0.0.0.9.-1.-1"
+              ],
+              [
+                "flip",
+                "P15.stated.0.0.0.9.-1.-1"
+              ]
+            ],
+            "only_seeded": [
+              [
+                "flip",
+                "P01.stated.0.0.0.9.-1.-1"
+              ],
+              [
+                "flip",
+                "P13.stated.0.0.0.1.-1.-1"
+              ],
+              [
+                "flip",
+                "P21.stated.0.0.0.9.-1.-1"
+              ]
+            ]
+          },
+          "hits": {
+            "both": 9552,
+            "neither": 1543322,
+            "only_exact": 5520,
+            "only_seeded": 384
+          },
+          "peak": {
+            "empirical": 6080784899213030965042439731039603210270326,
+            "seeded": 299
+          },
+          "positive_sets": 1558778,
+          "seeded_sets": 9936
+        }
+      ]
+    },
+    {
+      "allow_invalid": true,
+      "crossings": {
+        "empirical": {
+          "k": 1,
+          "witness": {
+            "empirical": [
+              -1432,
+              192
+            ],
+            "nonnegative": [
+              643,
+              13098267690477439820713551080130316899970225
+            ],
+            "operations": [
+              [
+                "invalidate",
+                "P05.hidden.0.0.2.-1.-1.-1"
+              ]
+            ],
+            "seeded": [
+              -1428,
+              184
+            ],
+            "sum": -644
+          }
+        },
+        "seeded": {
+          "k": 1,
+          "witness": {
+            "empirical": [
+              -1432,
+              192
+            ],
+            "nonnegative": [
+              643,
+              13098267690477439820713551080130316899970225
+            ],
+            "operations": [
+              [
+                "invalidate",
+                "P05.hidden.0.0.2.-1.-1.-1"
+              ]
+            ],
+            "seeded": [
+              -1428,
+              184
+            ],
+            "sum": -644
+          }
+        }
+      },
+      "distinct_projects": false,
+      "levels": [
+        {
+          "all_sets": 1368,
+          "allocations": {
+            "both": 4,
+            "neither": 51,
+            "only_exact": 1,
+            "only_seeded": 1
+          },
+          "changes": 1,
+          "empirical_sets": 28,
+          "first": {
+            "both": [
+              [
+                "invalidate",
+                "P05.hidden.0.0.2.-1.-1.-1"
+              ]
+            ],
+            "neither": [
+              [
+                "flip",
+                "P01.stated.0.0.0.9.-1.-1"
+              ]
+            ],
+            "only_exact": [
+              [
+                "invalidate",
+                "P01.hidden.0.0.0.-1.-1.-1"
+              ]
+            ],
+            "only_seeded": [
+              [
+                "invalidate",
+                "P16.hidden.0.0.0.-1.-1.-1"
+              ]
+            ]
+          },
+          "hits": {
+            "both": 20,
+            "neither": 411,
+            "only_exact": 8,
+            "only_seeded": 8
+          },
+          "peak": {
+            "empirical": 13098267690477439820713551080130316899970225,
+            "seeded": 643
+          },
+          "positive_sets": 447,
+          "seeded_sets": 28
+        }
+      ]
+    },
+    {
+      "allow_invalid": true,
+      "crossings": {
+        "empirical": {
+          "k": 1,
+          "witness": {
+            "empirical": [
+              -1432,
+              192
+            ],
+            "nonnegative": [
+              643,
+              13098267690477439820713551080130316899970225
+            ],
+            "operations": [
+              [
+                "invalidate",
+                "P05.hidden.0.0.2.-1.-1.-1"
+              ]
+            ],
+            "seeded": [
+              -1428,
+              184
+            ],
+            "sum": -644
+          }
+        },
+        "seeded": {
+          "k": 1,
+          "witness": {
+            "empirical": [
+              -1432,
+              192
+            ],
+            "nonnegative": [
+              643,
+              13098267690477439820713551080130316899970225
+            ],
+            "operations": [
+              [
+                "invalidate",
+                "P05.hidden.0.0.2.-1.-1.-1"
+              ]
+            ],
+            "seeded": [
+              -1428,
+              184
+            ],
+            "sum": -644
+          }
+        }
+      },
+      "distinct_projects": true,
+      "levels": [
+        {
+          "all_sets": 1368,
+          "allocations": {
+            "both": 4,
+            "neither": 51,
+            "only_exact": 1,
+            "only_seeded": 1
+          },
+          "changes": 1,
+          "empirical_sets": 28,
+          "first": {
+            "both": [
+              [
+                "invalidate",
+                "P05.hidden.0.0.2.-1.-1.-1"
+              ]
+            ],
+            "neither": [
+              [
+                "flip",
+                "P01.stated.0.0.0.9.-1.-1"
+              ]
+            ],
+            "only_exact": [
+              [
+                "invalidate",
+                "P01.hidden.0.0.0.-1.-1.-1"
+              ]
+            ],
+            "only_seeded": [
+              [
+                "invalidate",
+                "P16.hidden.0.0.0.-1.-1.-1"
+              ]
+            ]
+          },
+          "hits": {
+            "both": 20,
+            "neither": 411,
+            "only_exact": 8,
+            "only_seeded": 8
+          },
+          "peak": {
+            "empirical": 13098267690477439820713551080130316899970225,
+            "seeded": 643
+          },
+          "positive_sets": 447,
+          "seeded_sets": 28
+        }
+      ]
+    }
+  ],
+  "indices_sha256": "79693f7d0a10902e8b3dbdb4a516290a8d4e390c47f1c2670bf269e5196fefdd",
+  "mean_crossings": {
+    "including_invalid": {
+      "benchmark_mean": 44,
+      "nonnegative_mean": 4,
+      "positive_mean": 4
+    },
+    "valid": {
+      "benchmark_mean": 134,
+      "nonnegative_mean": 14,
+      "positive_mean": 14
+    }
+  },
+  "ordered_draws": 205891132094649000000000000000000000000000000,
+  "original": {
+    "empirical": [
+      -1528,
+      -224
+    ],
+    "nonnegative": [
+      36,
+      822800890686796420982648233877774506436408
+    ],
+    "operations": [],
+    "seeded": [
+      -1512,
+      -224
+    ],
+    "sum": -864
+  },
+  "plan_sha256": "a5a3eddc17ced0880da1d495eb6a32c5b7540e988f4533907f0b1e37584bc18b",
+  "projects": 30,
+  "registered_draws": 10000,
+  "repeat": {
+    "changed": {
+      "copy": 0,
+      "hidden": 0,
+      "named": 0,
+      "posterior": 0,
+      "stated": 0
+    },
+    "h1": 132,
+    "matched": {
+      "copy": 48,
+      "hidden": 44,
+      "named": 48,
+      "posterior": 176,
+      "stated": 88
+    },
+    "primary_delta_units": 0
+  },
+  "status": "POST HOC. Fixed changes to Rnj H1 decisions only. No new replies.",
+  "total_scale": 115200
+}

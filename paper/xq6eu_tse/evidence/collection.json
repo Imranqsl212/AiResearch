@@ -1,0 +1,189 @@
+{
+  "attempts": [
+    {
+      "exception": "PermissionError",
+      "order": 0,
+      "pid": "P01",
+      "utc": "2026-12-22T14:25:30Z"
+    },
+    {
+      "exception": "ValueError",
+      "order": 0,
+      "pid": "P15",
+      "utc": "2026-12-22T14:30:25Z"
+    },
+    {
+      "exception": "NotADirectoryError",
+      "order": 0,
+      "pid": "P23",
+      "utc": "2026-12-22T14:32:34Z"
+    }
+  ],
+  "header_sha256": "6f70ab13323ca83abb1e82fb8d5e27ffadd4b993ff860170628dda285ce7253c",
+  "local_times": {
+    "LOADER.md": {
+      "created": "2026-12-22T15:16:02.075672+00:00",
+      "modified": "2026-12-22T15:16:02.087651+00:00",
+      "sha256": "63073f35d3ddb25cf4f6f9d28d4298793c6c6583f4f61c34123e76ad43100449"
+    },
+    "PROTOCOL.md": {
+      "created": "2026-12-22T13:57:45.125255+00:00",
+      "modified": "2026-12-22T13:57:45.129319+00:00",
+      "sha256": "a2be55614974fa2d60990ad0927ea363604db8385fcf080592796623d43298c0"
+    },
+    "compat.py": {
+      "created": "2026-12-22T14:33:49.685654+00:00",
+      "modified": "2026-12-22T14:33:57.631383+00:00",
+      "sha256": "46c0be1908f22c0701dbfd6bdcb0e4b0126eaa2a4d489d17ba4661cc508f5186"
+    },
+    "models.json": {
+      "created": "2026-12-22T13:46:22.407840+00:00",
+      "modified": "2026-12-22T13:46:22.408569+00:00",
+      "sha256": "a43ce58b24df43d6dcb020986817a4b7b707f22a8bad461fffb757bd32128337"
+    },
+    "packages.json": {
+      "created": "2026-12-22T13:46:22.407153+00:00",
+      "modified": "2026-12-22T13:46:22.407487+00:00",
+      "sha256": "868b0db2daf6798fe240b822e502a864777d18a892965f4ce884bb2ee69d98af"
+    },
+    "panel.json": {
+      "created": "2026-12-22T13:46:58.021389+00:00",
+      "modified": "2026-12-22T13:46:58.021477+00:00",
+      "sha256": "900b856ddeebee3e1be29d4e9a8316935ee2e1b7de9c094b6508c060923e18fe"
+    },
+    "panel.py": {
+      "created": "2026-12-22T13:46:22.263462+00:00",
+      "modified": "2026-12-22T13:46:22.284170+00:00",
+      "sha256": "94079ab16911f46d904680926818d3f5c8383d79e1eabc3021120600f0675b53"
+    },
+    "schedule.py": {
+      "created": "2026-12-22T13:47:51.955095+00:00",
+      "modified": "2026-12-22T13:48:11.258173+00:00",
+      "sha256": "bfe57f908dd9121c8100b74a1400c8d5e2d65d4fe71aff6e4220411e319ee319"
+    }
+  },
+  "notebooks": [
+    {
+      "id": "c22h1",
+      "notebook": "7bb017d88439d688c99d1e99f7b1724d2c65bb815c5912237cea6abead985ed7",
+      "payload": "ccbd4fe5f2844e84ea66d9777f0e328ec69a8b1bc9c2e4214994e66899048a14",
+      "stages": {
+        "equipment": 0
+      },
+      "status": "requested only, acceptance unknown",
+      "utc": "2026-12-22T14:02:02.776544+00:00",
+      "worker": "a8ca56bdc5c4bb8b5e492b7364f014a6a863690159a415d30599d235fd696955"
+    },
+    {
+      "id": "c22h2",
+      "notebook": "7bb017d88439d688c99d1e99f7b1724d2c65bb815c5912237cea6abead985ed7",
+      "payload": "ccbd4fe5f2844e84ea66d9777f0e328ec69a8b1bc9c2e4214994e66899048a14",
+      "stages": {
+        "equipment": 0
+      },
+      "status": "requested only, acceptance unknown",
+      "utc": "2026-12-22T14:02:45.811027+00:00",
+      "worker": "a8ca56bdc5c4bb8b5e492b7364f014a6a863690159a415d30599d235fd696955"
+    },
+    {
+      "id": "c22h3",
+      "notebook": "7bb017d88439d688c99d1e99f7b1724d2c65bb815c5912237cea6abead985ed7",
+      "payload": "ccbd4fe5f2844e84ea66d9777f0e328ec69a8b1bc9c2e4214994e66899048a14",
+      "stages": {
+        "equipment": 0
+      },
+      "status": "accepted",
+      "utc": "2026-12-22T14:32:52.537520+00:00",
+      "worker": "a8ca56bdc5c4bb8b5e492b7364f014a6a863690159a415d30599d235fd696955"
+    },
+    {
+      "id": "c22h4",
+      "notebook": "77f9b4eeb645bf436c887eeb1ec7a10ca23e6198d7eda57531a9fce4c73773ac",
+      "payload": "779fa8099a51717e78c0af71df57d7e80f3437f15d7c6bc30ebe7efbe7ab95d8",
+      "stages": {
+        "equipment": 0
+      },
+      "status": "accepted",
+      "utc": "2026-12-22T15:17:30.805872+00:00",
+      "worker": "3e917c2e63bc5979f2996cfc58a9deb95dff66e5719f079e35f5e9049542194b"
+    },
+    {
+      "id": "c22m1",
+      "notebook": "b67247081bc5b21331b64838ba7f9a1bc586c304116b672bbfa2e5d342934c8d",
+      "payload": "bb41d3c3cc9e716791aed1560a1836a8ff6ca5246cb97b7568a6e1f0c3fb39dd",
+      "stages": {
+        "main": 2076
+      },
+      "status": "accepted",
+      "utc": "2026-12-22T14:39:28.629338+00:00",
+      "worker": "a8ca56bdc5c4bb8b5e492b7364f014a6a863690159a415d30599d235fd696955"
+    },
+    {
+      "id": "c22m2",
+      "notebook": "edc1c71d8cee2cf2e8c0735df666a389d2155df493de6543c091883983ea1521",
+      "payload": "49e8a558316d6c22db87bfec3a4ff5d05d7b0f0a8978dd2e9633b5f2eacd162e",
+      "stages": {
+        "main": 2076
+      },
+      "status": "accepted",
+      "utc": "2026-12-22T15:56:06.158264+00:00",
+      "worker": "3e917c2e63bc5979f2996cfc58a9deb95dff66e5719f079e35f5e9049542194b"
+    },
+    {
+      "id": "c22s1",
+      "notebook": "295ba30235bab54e863d3772b7374d34d83a4a4f5b2302de02c9269494efbc91",
+      "payload": "61f3578c7d1d4e2735825878e008a715663bc8608cc8f16d8652a6a25510bff5",
+      "stages": {
+        "reason": 404
+      },
+      "status": "accepted",
+      "utc": "2026-12-22T16:57:50.001805+00:00",
+      "worker": "a8ca56bdc5c4bb8b5e492b7364f014a6a863690159a415d30599d235fd696955"
+    },
+    {
+      "id": "c22u1",
+      "notebook": "99f5948feda5f71161792ead4a209f39c7e0c64b47565306b707252f8615c72b",
+      "payload": "c2818b6d19b498cacd1f4819f859c3878e11e3a4e66494e89a7c3d656b907d80",
+      "stages": {
+        "repeat": 404,
+        "table": 2076,
+        "value": 154
+      },
+      "status": "accepted",
+      "utc": "2026-12-22T16:58:23.463067+00:00",
+      "worker": "141e15adcaff0e69528b69d5764df852cb0dc4d6df4f3ce623d2094d77ca5fd6"
+    },
+    {
+      "id": "c22u2",
+      "notebook": "c90d7c658c5cb965d8a6d2b6004a2e32af338bab88f7dea226e1584ce2157ec9",
+      "payload": "51175aae9d72619e0fd1267b078bae076767864e6d12ac5bafc210df5684d323",
+      "stages": {
+        "repeat": 404,
+        "table": 2076,
+        "value": 154
+      },
+      "status": "GPU session cap, zero study launches",
+      "utc": "2026-12-22T16:58:54.041734+00:00",
+      "worker": "6f37feedcd13a6583eb4632d81f3db5a286518d95b256600df3a91d08f1a52a2"
+    },
+    {
+      "id": "c22u3",
+      "notebook": "c90d7c658c5cb965d8a6d2b6004a2e32af338bab88f7dea226e1584ce2157ec9",
+      "payload": "51175aae9d72619e0fd1267b078bae076767864e6d12ac5bafc210df5684d323",
+      "stages": {
+        "repeat": 404,
+        "table": 2076,
+        "value": 154
+      },
+      "status": "accepted",
+      "utc": "2026-12-22T18:01:10.518912+00:00",
+      "worker": "6f37feedcd13a6583eb4632d81f3db5a286518d95b256600df3a91d08f1a52a2"
+    }
+  ],
+  "original_client_files": 120,
+  "original_cloud_files": 89,
+  "original_process_records": 60,
+  "osf_original": "fa9e12e36eddc64aa4f3d76f55d269134c89cea332ecbb25fc507a69a002fd96",
+  "recorded_manifests": 4,
+  "releases": 36
+}

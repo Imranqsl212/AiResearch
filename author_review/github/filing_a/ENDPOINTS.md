@@ -1,0 +1,15 @@
+# Estimands and reporting contract
+
+Let P and M denote primary violations of the previous and merged candidates. Zero is a pass and one is a repeatable contract violation. An operational failure, disputed verdict or incomplete repeat is unknown. For each of four displays use the selected candidate's violation. A verified invalid answer costs one without assigning a physical file. A launch without a verified completion remains unknown. Both versions run under the same tests regardless of selection, subject to the stopping rules.
+
+| Question | Calculation | Required companion evidence |
+|---|---|---|
+| RQ1 | Average P minus average decision loss, giving each selected repository 1/n | Absolute risks, gains against M and (P+M)/2, paired rows and feasible win/tie/loss counts |
+| RQ2 | Compare 00–11 and 01–10 for labels, 00–01 and 10–11 for ordering | Validity transitions, letter, physical file, consumer result, verdict, direction, coverage and unchanged errors |
+| RQ3 | Among known joint verdicts with upstream pass, count independent primary violations divided by upstream passes with known primary verdict | Show by selected display and once per physical file. Report absent and unresolved upstream checks separately. Assess both sides independently of selection |
+
+For a complete case let q be the share of four positions choosing M and v the share invalid. The old-file gain is q(P−M)−v(1−P). Against uniform it is (q−1/2)(P−M)−v(1−P). For mutually exclusive contributions assign the valid part q(P−M) or (q−(1−v)/2)(P−M) to its P,M cell. Assign the remaining invalid part v(P−1) or v((P+M)/2−1) to an independent row. Never add comparisons across baselines. A constant letter or constant position equals the uniform comparator across four balanced layouts. The merged-only benchmark requires privileged age information.
+
+For missing file outcomes enumerate each feasible assignment once per physical file. Reuse it for every decision and comparator. Unknown decisions can choose either file or be invalid. Bound the joint contrast before averaging endpoints. Do not add minima of correlated components. The [main routine](../accelerated/estimands.py) reports the feasible win/tie/loss triples. [A second calculation](../design.py) checks the gains against each physical file. The synthetic tests compare these and a separate enumeration including the uniform policy. No confidence level or directional decision is attached to identification bounds.
+
+Keep aggregate inference until the analysis window after all locks. Use equal repository weights, then drop each repository in turn, omit entire connected components and equally weight components under the two prespecified link scenarios. No extrapolation, sample extension or change to thresholds. For no selected tasks report feasibility only. Show missingness and denominators for every comparison including missing human reviews and abstentions. The [paired calculation](../registration/paired.py) separates selection, behavior and verdicts. A human relevance code cannot revise a test or prove an actual incident.

@@ -1,0 +1,91 @@
+{
+  "checked_utc": "2026-12-26 22:16:28 UTC",
+  "commit": "cc4069396f3ad2c370c53eed2e4a42ac13adab84",
+  "description": "GitHub file reads, repeated at the commit associated with this release. The source checks do not attest to a particular compiled binary.",
+  "files": [
+    {
+      "blob": "ac4f77e8bd2f386e598590ccdb019dd8d07d0472",
+      "bytes": 42395,
+      "path": "server/images.go",
+      "sha256": "fe2375e848b3248d99490c1a6f3719102cb151f4be95ecefc5e51e0eb3bf2e94"
+    },
+    {
+      "blob": "d56c98c6944208bb71f6015992390c1a26217b4a",
+      "bytes": 93940,
+      "path": "server/routes.go",
+      "sha256": "fd568b628ce85413a578afa6dc07731a1086b169227bc1b702f3606981075bd6"
+    },
+    {
+      "blob": "17b50efc652865d9098801d0ab27570be7060cc0",
+      "bytes": 4362,
+      "path": "server/prompt.go",
+      "sha256": "79411c4e15ff27fb8bac4dcd96076407e035ec407c0ab1a1840035f9668b4654"
+    },
+    {
+      "blob": "45b73e0315c6648d3ea4054fe355aefb9fa105c6",
+      "bytes": 3620,
+      "path": "model/renderers/renderer.go",
+      "sha256": "325f2305b536b2581a0a9ab67e2553c803a7fc8fa4f7a0c3b42ec2bcc7e1056c"
+    },
+    {
+      "blob": "2ca591e4b42eed8c9ade1ea024b65652031051ee",
+      "bytes": 4608,
+      "path": "model/renderers/olmo3.go",
+      "sha256": "86d7d2cc021fb5768acefaff8b5be0f715d78b350e2ce1194a4587b39a2c53a0"
+    },
+    {
+      "blob": "a56817e37b1e21a084e3dc1dca896749bb13f722",
+      "bytes": 2534,
+      "path": "model/renderers/olmo3_think.go",
+      "sha256": "8129d0340583acd2d3248472066143ce2465be9378f79249ac76dbc36321890c"
+    },
+    {
+      "blob": "3fe5756b20d35273598bd1a2154d10da8e12fe85",
+      "bytes": 20508,
+      "path": "model/renderers/gemma4.go",
+      "sha256": "17d9bd5e43a641c0383504474520f92beef0fde25030467215c60425647bb7ed"
+    },
+    {
+      "blob": "fd9ce0a77037fcbf98e535c8a4e59faebe9ee5b3",
+      "bytes": 7,
+      "path": "LLAMA_CPP_VERSION",
+      "sha256": "55b8f69cefcfc8fb7ddec8b5908e2e015d35f712c42b8b13fcf7f4417b3410b2"
+    }
+  ],
+  "release": {
+    "api": "https://api.github.com/repos/ollama/ollama/releases/tags/v0.35.0",
+    "asset": {
+      "browser_download_url": "https://github.com/ollama/ollama/releases/download/v0.35.0/ollama-linux-amd64.tar.zst",
+      "digest": "sha256:1c114a6b220c5efca2ef2b1e5f01d1e535e26f6cd6d1678c8489325d2835e525",
+      "id": 596942391,
+      "name": "ollama-linux-amd64.tar.zst",
+      "size": 1427765407
+    },
+    "checked_utc": "2026-12-26T22:21:43.244628+00:00",
+    "published_at": "2026-09-28T21:23:22Z",
+    "sha256": "8d38a9187b920fcbe3f1d547f880efbf14cab5dea3a9076e374ce0924a6c8afc",
+    "tag": "v0.35.0",
+    "url": "https://api.github.com/repos/ollama/ollama/releases/398626503"
+  },
+  "tokenizer_source": {
+    "checked_utc": "2026-12-26T22:25:07.741636+00:00",
+    "commit": "161755f29e415e2c33efe906e91843c068efd664",
+    "files": [
+      {
+        "blob": "e038637ce7076f3f2ff90fd071eebf0f96c3a5e6",
+        "bytes": 186473,
+        "path": "src/llama-vocab.cpp",
+        "sha256": "82e8996cbbd81c1648b1f4946b5f481138aa897a1343dcd8b1a4abe8cff0b5fc"
+      },
+      {
+        "blob": "93996f9dd542ed2b2e671de51ed98c243d65dabe",
+        "bytes": 55284,
+        "path": "src/unicode.cpp",
+        "sha256": "b1f3a18646197e21f7300c6d3b45c9faf52a123d58a38d7d54f3f225018da45d"
+      }
+    ],
+    "tag": "b11081"
+  },
+  "url": "https://github.com/ollama/ollama/releases/tag/v0.35.0",
+  "version": "0.35.0"
+}

@@ -1,0 +1,104 @@
+{
+  "check": {
+    "classes": {
+      "both": {
+        "different": 0,
+        "inputs": 1,
+        "projects": 1
+      },
+      "input": {
+        "different": 0,
+        "inputs": 0,
+        "projects": 0
+      },
+      "neither": {
+        "different": 7,
+        "inputs": 27,
+        "projects": 27
+      },
+      "output": {
+        "different": 2,
+        "inputs": 2,
+        "projects": 2
+      }
+    },
+    "exact_inputs": 1,
+    "individual_display_matches": 5,
+    "individual_type_matches": 5,
+    "inputs": 30,
+    "pairs_with_display_match": 3,
+    "projected_inputs": 1
+  },
+  "exact_delta": "-3/400",
+  "requests": 14534,
+  "schedules": {
+    "main": {
+      "messages_sha256": "541dec64d0502da2bd1a64964e2304a4a8ad2431dfac97f655a28cec08450f5a",
+      "profiles": 3,
+      "prompts": 2076,
+      "requests": 6228
+    },
+    "reason": {
+      "messages_sha256": "7573c235a7d6b2faaf43c89325ed302b5ee8e941664f8d0886964dff24f0a072",
+      "profiles": 1,
+      "prompts": 404,
+      "requests": 404
+    },
+    "repeat": {
+      "messages_sha256": "7573c235a7d6b2faaf43c89325ed302b5ee8e941664f8d0886964dff24f0a072",
+      "profiles": 3,
+      "prompts": 404,
+      "requests": 1212
+    },
+    "table": {
+      "messages_sha256": "286ac1a4c75454d885f91afdc5916e244894334cd2fcec53d08b0cf13390e069",
+      "profiles": 3,
+      "prompts": 2076,
+      "requests": 6228
+    },
+    "value": {
+      "messages_sha256": "c01bd5369ae301e84c2786cead8cbd75e360edb3d1ea2ec3b4575b3d2c9435df",
+      "profiles": 3,
+      "prompts": 154,
+      "requests": 462
+    }
+  },
+  "withheld": {
+    "classes": {
+      "both": {
+        "contribution_pp": 0.0,
+        "different": 0,
+        "exact": "0",
+        "inputs": 1,
+        "projects": 1
+      },
+      "input": {
+        "contribution_pp": -0.0069444444,
+        "different": 1,
+        "exact": "-1/14400",
+        "inputs": 3,
+        "projects": 3
+      },
+      "neither": {
+        "contribution_pp": -0.7152777778,
+        "different": 141,
+        "exact": "-103/14400",
+        "inputs": 211,
+        "projects": 30
+      },
+      "output": {
+        "contribution_pp": -0.0277777778,
+        "different": 22,
+        "exact": "-1/3600",
+        "inputs": 25,
+        "projects": 10
+      }
+    },
+    "exact_inputs": 3,
+    "individual_display_matches": 33,
+    "individual_type_matches": 33,
+    "inputs": 240,
+    "pairs_with_display_match": 26,
+    "projected_inputs": 4
+  }
+}
