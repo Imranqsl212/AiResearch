@@ -1,5 +1,7 @@
 # Can the selected assertion be identified at run time?
 
+The [revision-mix diagnostic](ALIGNMENT.md) uses the saved synthetic verdicts to separate a general shift toward merged files from changes concentrated where the file matters. It introduces no new study inputs or protocol requirements.
+
 **SYNTHETIC DATA ONLY.** Engineering rehearsal for the unfiled A-KG design, outside the OSF attachments. AI-assisted design, code and reporting. This exercise uses no real issues, library revisions, project tests or model answers. It confers no clearance or permission to obtain any of them.
 
 The [oracle specification](../v2/ORACLES.md#binding-a-later-execution) requires an exact node within **one** invocation. It also requires a return followed by a false assertion to be distinguished from an exception that escaped the target. The offline A reducer starts after those judgments. This check supplies deliberately small examples where a plausible shortcut would give a wrong answer.
