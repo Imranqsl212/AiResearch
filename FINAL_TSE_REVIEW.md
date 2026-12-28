@@ -56,6 +56,7 @@ python3.11 -ISB paper/xq6eu_tse/response_maps.py
 python3.11 -ISB paper/xq6eu_tse/test_response_maps.py -q
 python3.11 -ISB reproduction/xq6eu_grid.py --bounds
 python3.11 -ISB research_review/test_inventory_lab.py -q
+python3.11 -ISB research_review/test_token_lab.py -q
 python3.11 -ISB research_review/pytest_lab/test_lab.py -q
 python3.11 -ISB research_review/pytest_lab/test_mutable.py -q
 python3.11 -ISB research_review/stopping_width.py

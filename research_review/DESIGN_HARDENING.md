@@ -56,6 +56,23 @@ python3.11 -ISB research_review/inventory_lab.py
 python3.11 -ISB research_review/test_inventory_lab.py -q
 ~~~
 
+## Equal token counts need not mean equal inputs
+
+**SYNTHETIC DATA. No model, engine or real cases.** The [offline lock](v2/LOCKS.md) requires the exact token stream and framing to agree before acquisition, and all eight complete messages to fit at screening. The [draft length counter](../author_review/github/no_experts/tokens.py) returns counts and digests. It does not itself demonstrate agreement of token IDs with the intended host.
+
+In a [constructed vocabulary](token_lab.py), the character sequence `abc` compresses into two tokens under either of two rank orders. The results are `ab,c` (IDs 256 and 99) or `a,bc` (IDs 97 and 257). The input bytes, spelling, length and available context are identical. A checker that compared only counts and input digests would miss the discrepancy.
+
+The [synthetic checks](test_token_lab.py) use the original counter method with a local return observer. An independent scanner and exhaustive search over the remaining adjacent pairs at each step reconstruct the segment boundaries and IDs. The comparison includes all 22,620 nonempty strings of length at most four in a twelve-character alphabet for segmentation and 512 longer or mixed examples for streams. Both implementations share the stipulated toy metadata. Neither simulates the real model's vocabulary.
+
+In a second example, the final punctuation of one function can merge into the JSON separator only when that function appears first. After adding one character to the fictional issue, layouts 00 and 11 require 8,169 tokens, while 01 and 10 require 8,168. All four withheld messages fit. The correct fit decision rejects the whole case at the stipulated limit of 8,192 minus 24. These numbers illustrate a screening error and say nothing about its incidence.
+
+Before any future acquisition, independently export the ordered integer IDs and exact rendered UTF-8 bytes from **the approved installation** on the locked artificial challenges. Compare IDs including markers and any added boundary tokens, exact bytes, per-layout lengths and the all-eight fit decision. Record versions and hashes and stop on disagreement. The local exercise cannot satisfy that lock, validate the real tokenizer, establish permission or authorize staging.
+
+~~~sh
+python3.11 -ISB research_review/token_lab.py
+python3.11 -ISB research_review/test_token_lab.py -q
+~~~
+
 ## Which response can be scored?
 
 **SYNTHETIC DATA, outside the unfiled A-KG attachments.** The [response rehearsal](response_lab.py) uses two cases from the [draft exercise](v2/synthetic.py). It reconstructs the exact planned request bytes from fictional functions and verifies the hash at every scheduled position. It then fabricates a journal of intents, sends and terminal envelopes or explicit stops. No client, tokenization, lookup, inference or execution is involved. Simulated token counts and clocks are deliberately invented. The score uses the original synthetic test projections, including after the simulated response stops. This assumes permission and evidence for those verdicts. If an actual incident blocks the test stage, keep affected verdicts unknown.
