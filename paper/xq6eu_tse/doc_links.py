@@ -31,7 +31,7 @@ doi.org github.com gousios.org huggingface.co journals.ieeeauthorcenter.ieee.org
 link.springer.com ollama.com openreview.net osf.io pmc.ncbi.nlm.nih.gov proceedings.iclr.cc
 people.csail.mit.edu research.tudelft.nl proceedings.neurips.cc pubmed.ncbi.nlm.nih.gov pypi.org software-lab.org valerio-terragni.github.io
 www.computer.org www.cs.tufts.edu www.doc.ic.ac.uk www.eecs.yorku.ca www.microsoft.com
-www.nature.com mgnmtn.github.io orbilu.uni.lu jmlr.org proceedings.mlr.press
+www.nature.com mgnmtn.github.io orbilu.uni.lu jmlr.org proceedings.mlr.press neurips.cc
 """.split())
 LOCAL = re.compile(r"\]\(([^)\s]+)\)")
 WEB = re.compile(r"https://[^\s)\]<>{}]+")

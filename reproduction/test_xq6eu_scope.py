@@ -124,6 +124,24 @@ class CallerScope(unittest.TestCase):
                                      table[arm])
             self.assertEqual(average([r[arm] for r in cells.values()]),self.data["covered"][arm])
 
+    def test_journal_policy_table_against_full_finite_outcomes(self):
+        with (PAPER/"results/cap_policy.csv").open() as stream:
+            rows = list(csv.DictReader(stream))
+        self.assertEqual([r["arm"] for r in rows],["hidden","stated","posterior"])
+        cells = [run(p,self.calls[p],self.lanes["main",m],sites)
+                 for p,sites in self.sites.items() for m in ("olmo","rnj","gemma")]
+        for r in rows:
+            a = r["arm"]
+            expected = average([x[a] for x in cells])
+            replies = self.data["counts"]["covered"][a]
+            self.assertEqual([int(r[k]) for k in ("projects","sites","decisions","file1")],
+                             [len(self.sites),sum(map(len,self.sites.values())),sum(replies),replies[1]])
+            keys = {k[:-4] for k in r if k.endswith("_pct")}
+            self.assertEqual(len(keys),13)
+            for k in keys:
+                self.assertEqual(Q(r[k]),expected[k])
+                self.assertEqual(float(r[k+"_pct"]),round(float(100*expected[k]),10))
+
     def test_each_trace_joins_both_bases_and_saved_sequence(self):
         index = {}
         for (mode,model),lane in self.lanes.items():

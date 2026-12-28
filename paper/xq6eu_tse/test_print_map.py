@@ -45,8 +45,10 @@ class TestPrintMap(unittest.TestCase):
     def test_occurrence_order_and_table(self):
         records=m.ledger(self.rows,self.proof)
         self.assertEqual([r["occurrence"] for r in records],list(range(1,len(records)+1)))
-        self.assertEqual(Counter(r["pdf"] for r in records),{"manuscript.pdf":370,"appendix.pdf":1766})
-        before=[r for r in records if r["claim"]!="release_probe"]
+        self.assertEqual(Counter(r["pdf"] for r in records),{"manuscript.pdf":375,"appendix.pdf":1770})
+        prior_scope=[r for r in records if r["claim"]!="caller_scope"]
+        self.assertEqual(Counter(r["pdf"] for r in prior_scope),{"manuscript.pdf":370,"appendix.pdf":1766})
+        before=[r for r in prior_scope if r["claim"]!="release_probe"]
         self.assertEqual(Counter(r["pdf"] for r in before),{"manuscript.pdf":367,"appendix.pdf":1762})
         previous=[r for r in before if r["claim"]!="operation_stress"]
         self.assertEqual(Counter(r["pdf"] for r in previous),{"manuscript.pdf":364,"appendix.pdf":1757})

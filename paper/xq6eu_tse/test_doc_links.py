@@ -62,13 +62,25 @@ class PacketLinks(unittest.TestCase):
         self.assertEqual(len(before),158)
         self.assertEqual(sum(x["result"]=="2xx" for x in before),133)
         self.assertEqual(sum(x["result"]=="inconclusive" for x in before),25)
-        self.assertEqual({r["url"]:r["http"] for r in full if r["url"] not in previous},{
+        first162 = links.RECEIPT.read_bytes().splitlines(keepends=True)[:162]
+        self.assertEqual(sha(b"".join(first162)),
+                         "8c634e0174b2950587d9b3be761576748434ee9b3681873c1469f2e8042c5861")
+        earlier = {links.decode(x)["url"] for x in first162}
+        before = [r for r in full if r["url"] in earlier]
+        self.assertEqual({r["url"]:r["http"] for r in before if r["url"] not in previous},{
             "https://jmlr.org/papers/v24/21-0048.html":200,
             "https://proceedings.mlr.press/v306/jeong26a.html":200,
             "https://arxiv.org/abs/2605.19369":200,
             "https://doi.org/10.1145/3786582.3786845":403})
-        self.assertEqual(len(full),162)
-        self.assertEqual(sum(x["result"]=="2xx" for x in full),136)
+        self.assertEqual(len(before),162)
+        self.assertEqual(sum(x["result"]=="2xx" for x in before),136)
+        self.assertEqual(sum(x["result"]=="inconclusive" for x in before),26)
+        self.assertEqual({r["url"]:r["http"] for r in full if r["url"] not in earlier},{
+            "https://aclanthology.org/2026.emnlp-main.157/":200,
+            "https://doi.org/10.18653/2026.emnlp-main.157":200,
+            "https://neurips.cc/virtual/2026/poster/139459":200})
+        self.assertEqual(len(full),165)
+        self.assertEqual(sum(x["result"]=="2xx" for x in full),139)
         self.assertEqual(sum(x["result"]=="inconclusive" for x in full),26)
 
     def test_bounded_followup(self):

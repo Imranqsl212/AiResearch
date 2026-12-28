@@ -250,6 +250,8 @@ python3.11 -ISB paper/xq6eu_tse/references_check.py --measure --evidence "$osf/l
 python3.11 -ISB paper/xq6eu_tse/registry.py --collect "$osf/registry.jsonl"
 ```
 
+The registry command above repeats the original identifier queries. Two works now also have conference records. The offline check compares those separately with the [saved conference metadata](evidence/conferences.jsonl). The [link audit](LINK_AUDIT.md) records which fields came from the proceedings, the conference program and the authors' bylines.
+
 From the extracted package, add `--portable` to the provenance command. The local author-only check is `python3.11 -ISB paper/xq6eu_tse/verify.py --author-records .research-state/intent-20261222`. That path contains the original workspace, which is excluded from the portable ZIP. Public projections permit a narrower check of matching record identities and times. Raw local equipment markers, mutable file times and changing public metadata have different evidentiary weight.
 
 The [history of access](CHRONOLOGY.md) distinguishes concurrent projects, recorded availability and declared knowledge. In a full checkout with both historical protocol commits available, `python3.11 -ISB paper/xq6eu_tse/chronology.py --git` also reads the earlier Git objects and checks the original S5 time markers if still present. Without `--git` the program compares the saved GitHub projection against archived contents. It uses no network.

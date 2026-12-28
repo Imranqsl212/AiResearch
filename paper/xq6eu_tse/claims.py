@@ -37,7 +37,7 @@ KEYS = dict(
     upstream_profiles="group profile", upstream_projects="project", cases="project",
     assertion_modes="mode", assertion_projects="project",
     cap_profiles="series group profile", cap_projects="project", cap_ranges="metric",
-    cap_modes="series mode", cap_targets="project left", cap_probes="scope",
+    cap_modes="series mode", cap_targets="project left", cap_probes="scope", cap_policy="arm",
     leave_one_out="project", reader_cases="project input_index",
     sample_b="frame scope", sample_c="frame subset", sample_operations="frame subset api",
     sample_d="frame subset analysis",
@@ -89,6 +89,8 @@ def derivation(key):
         return "mechanism", MAIN[1] + " + projects.csv, sensitivity.csv, bounds.csv and leave_one_out.csv (exploratory)"
     if key in {"presentation_transitions","layout_consistency","check_visibility","false_pass_flows"}:
         return "transitions", MAIN[1] + " (exploratory)"
+    if key=="cap_policy":
+        return "cap", "evidence/{cap.jsonl,assertions.jsonl,upstream.jsonl,sdist.json,dispatch.jsonl} + " + MAIN[1]
     if key=="cap" or key.startswith("cap_"):
         return "cap", "evidence/{cap.jsonl,assertions.jsonl,upstream.jsonl,sdist.json} + " + MAIN[1]
     if key in {"sequence_summary","sequence_boundaries"}:

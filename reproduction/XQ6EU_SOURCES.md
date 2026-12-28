@@ -2,7 +2,7 @@
 
 The [saved HEAD checks](../paper/xq6eu_tse/results/doc_links.csv) and [bounded follow-up](../paper/xq6eu_tse/evidence/doc_get.jsonl) leave 24 paths unresolved, including several paths for the same work. Find a work by its first author below. All 24 paths remain in the [audit](../paper/xq6eu_tse/LINK_AUDIT.md) with their original outcomes.
 
-A saved 200 is the response for the **alternative**. A reading note means that the link was located separately on 27 December 2026. Neither guarantees continued access, identity of a preprint with the published version or the validity of a scientific claim. Use the [version and DOI records](../paper/xq6eu_tse/evidence/publications.json) for formal citation of the current paper's references.
+A saved 200 is the response for the **alternative**. A reading note means that the link was located separately on 27 December 2026. Neither guarantees continued access, identity of a preprint with the published version or the validity of a scientific claim. The [current bibliography](../paper/xq6eu_tse/references.bib) combines the [original records](../paper/xq6eu_tse/evidence/publications.json) and [subsequent conference evidence](../paper/xq6eu_tse/evidence/conferences.jsonl). The three additional conference addresses returned 200 and leave the same 24 paths unresolved.
 
 | Work or guidance | Unresolved path | Alternative | Evidence |
 |---|---|---|---|

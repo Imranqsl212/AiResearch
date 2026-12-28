@@ -1,4 +1,4 @@
-# Link audit, 26–27 December 2026
+# Link audit, 26–28 December 2026
 
 The [saved checks](evidence/links.jsonl) separate source reachability from bibliographic identity. [The verifier](references_check.py) reconciles all 47 cited keys and the two IEEE guidance links. For 43 works it also checked the normalized author, title, identifier and date or venue information against a new Crossref or DataCite response, using the same projection as [the bibliography builder](bibliography.py). An arXiv DOI identifies the version series. The version number is a separate field. Registry agreement does not verify a paper's conclusions. Forty-three of 49 HTTPS HEAD requests ended in HTTP 200. The remaining six were checked separately through web retrieval or indexing.
 
@@ -19,7 +19,7 @@ A second check covers the two TeX sources, the welcome note, the new Markdown an
 
 | HEAD outcome | Web targets | Interpretation |
 |---|---:|---|
-| 200 | 132 | Completed transport request |
+| 200 | 135 | Completed transport request |
 | 202 or 203 | 4 | Three accepted responses and one non-authoritative response |
 | 302 | 4 | A redirect stopped by the HTTPS restriction |
 | 403 | 16 | Access denied to this client |
@@ -27,7 +27,7 @@ A second check covers the two TeX sources, the welcome note, the new Markdown an
 | 503 | 3 | Service unavailable |
 | No HTTP status | 2 | Connection or transfer timed out |
 
-The table above includes all 162 addresses. Among the first 150 distinct addresses, 127 returned 2xx and 23 were inconclusive. The earlier papers, the new review materials and the bibliography source audit share addresses. These totals cannot be added. The 38 registry comparisons available at that stage stand independently. In particular, the [open full text of Qiu et al.](https://pmc.ncbi.nlm.nih.gov/articles/PMC12864730/) was accessible even though two publisher routes returned 503. The old OpenReview link presented a browser verification page. The current draft cites the [authors' Ambig-SWE record](https://arxiv.org/abs/2502.13069v3). Its author note supplies the conference status. We make no claim of a successful direct read of that OpenReview PDF.
+The table above includes all 165 addresses. Among the first 150 distinct addresses, 127 returned 2xx and 23 were inconclusive. The earlier papers, the new review materials and the bibliography source audit share addresses. These totals cannot be added. The 38 registry comparisons available at that stage stand independently. In particular, the [open full text of Qiu et al.](https://pmc.ncbi.nlm.nih.gov/articles/PMC12864730/) was accessible even though two publisher routes returned 503. The old OpenReview link presented a browser verification page. The current draft cites the [authors' Ambig-SWE record](https://arxiv.org/abs/2502.13069v3). Its author note supplies the conference status. We make no claim of a successful direct read of that OpenReview PDF.
 
 An additional search on noisy program synthesis and misleading premises added three works to both checks. We appended the six new URLs in chronological order, retaining every earlier observation. The three primary sources and the two arXiv DOI redirects returned 200. The ACM DOI redirect returned 403, although the conference paper was accessible from the authors’ site and its Crossref fields matched. The comparison table identifies the exact versions. A three-link check of the older byline returned 200 for both author-hosted sources and 403 for the TU Delft page. The latter comparison relies on the indexed bibliographic text.
 
@@ -37,7 +37,7 @@ The preceding extension retained the first 135 observations and added 15 distinc
 
 ## Checking the printed bibliography independently
 
-[registry.py](registry.py) reads the final single-line BibTeX fields without importing the bibliography generator. Its [46 saved records](evidence/registry.jsonl) retain selected fields from separate HTTP responses. The [results](results/registry.csv) contain record locators and normalized receipt digests. The 43 article-bibliography DOIs each resolve to the expected work, including the registration. Titles and author sequences agree. For Crossref entries the check includes issue year, journal or proceedings name, volume, issue and page range or article number where supplied. The book's edition was checked separately. Four conference citations give a preprint DOI. Their DataCite metadata identify the archive record. The proceedings venue and year have separate sources. Four works use primary URLs without a DOI assertion. A hash of a live response cannot authenticate an unretained byte stream.
+[registry.py](registry.py) reads the final single-line BibTeX fields without importing the bibliography generator. Its [46 saved records](evidence/registry.jsonl) retain selected fields from separate HTTP responses. The [results](results/registry.csv) contain record locators and normalized receipt digests. The initial 43 identifiers each resolve to the expected work, including the registration. Titles and author sequences agree. For Crossref entries the check includes issue year, journal or proceedings name, volume, issue and page range or article number where supplied. The book's edition was checked separately. Five conference citations give a preprint DOI, including the acceptance record below. Their DataCite metadata identify the archive record. The proceedings venue and year have separate sources. Four works use primary URLs without a DOI assertion. A hash of a live response cannot authenticate an unretained byte stream.
 
 The other three records concern the earlier article. A check of the DOI, title, year and printed surnames found a byline discrepancy for reference 38. The [2014 manuscript](https://gousios.org/pub/promises-perils-github.pdf), [author's BibTeX](https://gousios.org/bibliography/KGBSGD14.html) and Crossref give **Kalliamvakou, Gousios, Blincoe, Singer, German, Damian**. The [TU Delft record](https://research.tudelft.nl/en/publications/the-promises-and-perils-of-mining-github/) in the search index and the earlier AiResearch draft instead give Kalliamvakou, Singer, Gousios, German, Blincoe, Damian. Use the first sequence if citing the conference paper again. The earlier version remains frozen. This work is absent from the new article's bibliography. For the abbreviated duplicate-code citation we checked only the six printed surnames. For the Scikit Learn paper we checked all five family names.
 
@@ -61,4 +61,12 @@ The first 27 Crossref entries in the article were checked again for a separate s
 
 The journal record for Franc, Prusa and Voracek, the ICML proceedings for Jeong, Kim and Park, and the author version of Rathnasuriya and Yang each returned 200. The latter paper gives the ICSE NIER track and DOI in its manuscript. The DOI redirect to ACM returned 403. The separate Crossref record verified the two authors, full title, proceedings, year and pages 231–235. Its title check includes an empty subtitle. This brings the current Crossref title count to 28. All earlier receipt lines remain intact.
 
-Of 162 distinct packet addresses, 136 returned 2xx to HEAD. An additional two had affirmative limited retrievals in the earlier follow-up. The remaining 24 are unresolved by those transport checks. No statistical or content claim rests on an HTTP status.
+At this stage, of 162 distinct packet addresses, 136 returned 2xx to HEAD. An additional two had affirmative limited retrievals in the earlier follow-up. The remaining 24 were unresolved by those transport checks. No statistical or content claim rests on an HTTP status.
+
+## Subsequent publication checks on 28 December
+
+He et al.'s [EMNLP paper](https://aclanthology.org/2026.emnlp-main.157/) appears on pages 3613–3637. The [issued DOI](https://doi.org/10.18653/2026.emnlp-main.157) replaces the preprint DOI in BibTeX. The [additional Crossref response](evidence/conferences.jsonl) supplies the issued title, year, page range, venue and author order. The initial DOI panel still checks the archive identity. It covers 43 works with identifiers. The extra Crossref record is a second identifier for one of those works.
+
+The [NeurIPS program](https://neurips.cc/virtual/2026/poster/139459) lists the LibEvoBench poster and the [authors](https://arxiv.org/abs/2606.25402v2) report acceptance in the Evaluations and Datasets Track. The second record in the additional file retains only the relevant fields of the program's structured metadata. Its timestamp is the end of local receipt. The program shortens the last author's name to Arie v Deursen. We kept Arie van Deursen from the author manuscript and DataCite. The citation gives acceptance and a preprint identifier. We assert no proceedings DOI, volume or pages for that paper.
+
+The first 162 URL receipts remain byte-identical. All three additional addresses returned 200. Across 165 addresses, 139 returned 2xx to HEAD, 141 had an affirmative transport observation after follow-up and 24 remained inconclusive. The [regression checks](test_registry.py) also distinguish later metadata from the unchanged archive records.

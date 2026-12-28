@@ -24,7 +24,7 @@ if __name__ == "__main__":
 import pypdf
 import pypdfium2 as pdfium
 
-from bibliography import PRIMARY
+from bibliography import PRIMARY, current_record, read
 from claims import INDEX
 from inventory import EDITION_URL
 from records import DOI, HERE, LOCK, decode, file_hash, pretty, require, sha
@@ -107,7 +107,9 @@ def links_and_fonts(path):
     if path.stem == "manuscript":
         require({k[5:] for k in dest if k.startswith("cite.")} == set(PRIMARY), "bibliographic targets")
         require({k[5:] for _,k in links if k.startswith("cite.")} == set(PRIMARY), "citation targets")
-        require(urls == set(PRIMARY.values()) | MOTIVATION | {EDITION_URL+"article.md"}, "PDF source or draft URLs differ")
+        # The saved original URLs stay in PRIMARY for the historical network check.
+        sources = {current_record(k,v)["source"] for k,v in read().items()}
+        require(urls == sources | MOTIVATION | {EDITION_URL+"article.md"}, "PDF source or draft URLs differ")
     else:
         api = decode((HERE/"evidence/registration.json").read_bytes())["api"]
         require(urls == {PRIMARY["osf"],api,"https://doi.org/"+DOI}, "registration URLs")

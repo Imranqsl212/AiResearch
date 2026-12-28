@@ -17,7 +17,8 @@ if __name__=="__main__":
     sys.path.insert(0,str(Path(__file__).resolve().parent))
 
 import assertions
-from design import clients, grid, PROFILES
+import dispatch
+from design import ARMS, clients, grid, PROFILES
 from estimands import partition
 from records import (HERE, PIDS, SRC, Source, decode, file_hash, instant, pretty,
                      render, require, sha, tabulate, wire)
@@ -308,6 +309,71 @@ def compare_targets(sites,panel,bank):
                        request_pp=round(float(100*request),10),site_pp=round(float(100*release),10))
 
 
+def policy_block(client, sites, decisions):
+    """Integrate each selected file over both target requests in a single block."""
+    miss = caller_misses(sites)
+    n = len(decisions)
+    require(n and len(client.tests) == 8, "no decisions or missing test inputs")
+    flow = Counter()
+    for task, choice in decisions:
+        p = task.p0()
+        require(type(choice) is int and choice in (0, 1) and p in (1, 5, 9), "policy choice")
+        flow["file1"] += choice
+        flow["shared"] += miss[choice]
+        for truth, weight in enumerate((p, 10-p)):
+            changes = sum(pair[choice] != pair[truth] for pair in client.tests)
+            flow["loss"] += weight*changes
+            if client.checks[choice] == client.checks[truth]:
+                flow["check"] += weight
+                flow["fp"] += weight*bool(changes)
+                if miss[choice]:
+                    flow["catch" if changes else "refuse_true"] += weight
+    block = {k:F(flow[k], 10*n) for k in ("check", "fp", "catch", "refuse_true")}
+    refused = block["catch"] + block["refuse_true"]
+    block.update(shared=F(flow["shared"], n*len(sites)), local0=F(miss[0],len(sites)),
+                 local1=F(miss[1],len(sites)), loss=F(flow["loss"], 80*n),
+                 accepted=block["check"]-refused, remaining=block["fp"]-block["catch"],
+                 random_catch=refused*block["fp"]/block["check"] if block["check"] else F())
+    require(0 <= block["remaining"] <= block["accepted"] <= block["check"] <= 1,
+            "unbalanced veto")
+    return flow["file1"], block
+
+
+def policy_comparison(sites, panel, bank, replay):
+    """Use only projects with a literal site. Weight each project and profile equally."""
+    covered = {r["project"] for r in sites}
+    require(covered and covered <= panel.keys(), "missing site coverage")
+    by_key = {(r["project"],r["profile"],r["arm"]):r for r in replay}
+    require(len(by_key) == len(replay) == len(panel)*len(PROFILES)*len(ARMS), "dispatch blocks")
+    for arm in ARMS:
+        totals = []
+        choices = ones = 0
+        for pid in sorted(covered):
+            client = panel[pid]
+            linked = [r for r in sites if r["project"] == pid]
+            tasks = [t for t in grid(pid,client.ambiguous) if t.arm == arm]
+            for m in PROFILES:
+                lane = bank["main",m]
+                require(all(lane[t].state == "valid" for t in tasks), "incomplete choice")
+                count, block = policy_block(client, linked, [(t,lane[t].choice) for t in tasks])
+                record = by_key[pid,m,arm]
+                require((record["file_1"], record["decisions"]) == (count, len(tasks))
+                        and all(record[k] == round(float(100*block[v]), 10)
+                                for k,v in zip(dispatch.FIELDS, ("loss","check","fp"), strict=True)),
+                        "policy disagrees with keyword replay")
+                totals.append(block)
+                choices += len(tasks)
+                ones += count
+        means = {k:sum(r[k] for r in totals)/len(totals) for k in totals[0]}
+        for key,num,den in (("false_before","fp","check"),("false_after","remaining","accepted")):
+            means[key] = means[num]/means[den] if means[den] else None
+        row = dict(arm=arm, projects=len(covered), sites=len(sites), decisions=choices, file1=ones)
+        for k,v in means.items():
+            row[k] = str(v) if v is not None else ""
+            row[k+"_pct"] = round(float(100*v), 10) if v is not None else ""
+        yield row
+
+
 def return_sets(items, imported):
     """Select a potential question without seeing choices, requests or hidden results."""
     available, separate, seen = set(), set(), set()
@@ -380,6 +446,11 @@ def derive(data,path,write):
     sites,modes,pairs,links,all_sites=expectations(raw,panel,extras,bank)
     targets=list(compare_targets(all_sites,panel,bank))
     limits=list(probe_limits(old+added,panel,bank))
+    # Recheck the actual keyword results for both baselines before projecting legacy costs.
+    replay,summary,_=dispatch.verify(data)
+    require(summary["receipt_sha256"]=="8a6958efb10a40bb2d14e7f84b96d97abf1cb06a2bc4bb2492270a221c0092cf",
+            "unexpected scope comparison input")
+    policy=list(policy_comparison(all_sites,panel,bank,replay))
     report=dict(start=extras[0]["started"],finish=extras[-1]["finished"],prior=len(old),
                 additional=len(added),union=len(old)+len(added),
                 source_projects=sum(x["extra"]>0 for x in projects),
@@ -401,7 +472,7 @@ def derive(data,path,write):
     if path.resolve()==RECEIPT.resolve():
         for name,rows in (("projects",projects),("items",added),("profiles",metrics),("ranges",bounds),
                           ("subsets",counts),("sites",sites),("modes",modes),("pairs",pairs),("links",links),
-                          ("targets",targets),("probes",limits)):
+                          ("targets",targets),("probes",limits),("policy",policy)):
             render(OUT/("cap_"+name+".csv"),tabulate(rows),write)
         render(OUT/"cap.json",pretty(report),write)
     print(report)

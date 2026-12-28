@@ -4,6 +4,7 @@ import copy
 from fractions import Fraction as F
 import itertools
 from pathlib import Path
+from types import SimpleNamespace
 import sys
 import unittest
 
@@ -12,10 +13,45 @@ sys.path.insert(0,str(Path(__file__).resolve().parent))
 import cap
 from records import Source, decode
 from upstream import PACKETS
-from design import clients
+from design import clients, Task
 
 
 class TestRanges(unittest.TestCase):
+    def test_veto_tracks_truth_and_prior_argument_separately(self):
+        task = Task("P01","stated",0,0,0,9)
+        sites = [dict(mode="omitted",match="only0"),dict(mode="explicit1",match="only1")]
+        c = SimpleNamespace(checks=("ok","ok"), tests=[(0,1)]*2+[(0,0)]*6)
+        count,b = cap.policy_block(c, sites, [(task,1),(task,0)])
+        self.assertEqual(count,1)
+        self.assertEqual([b[k] for k in ("shared","local0","local1","loss")],
+                         [F(1,4),0,F(1,2),F(1,8)])
+        self.assertEqual([b[k] for k in ("catch","refuse_true","random_catch","accepted","remaining")],
+                         [F(9,20),F(1,20),F(1,4),F(1,2),F(1,20)])
+        c.checks = ("a","b")
+        _,b = cap.policy_block(c,sites,[(task,1)])
+        self.assertEqual([b[k] for k in ("check","fp","refuse_true","accepted","remaining")],
+                         [F(1,10),0,F(1,10),0,0])
+        for invalid in (None,True,2):
+            with self.assertRaises(ValueError):
+                cap.policy_block(c,sites,[(task,invalid)])
+
+    def test_same_target_outcome_does_not_establish_compatibility(self):
+        task = Task("P01","hidden",0,0,2)
+        c = SimpleNamespace(checks=(0,0),tests=[(1,1)]*8)
+        _,b = cap.policy_block(c,[dict(mode="omitted",match="neither")],[(task,0)])
+        self.assertEqual([b[k] for k in ("loss","fp","shared","local0","local1","refuse_true")],
+                         [0,0,1,1,1,1])
+
+    def test_posterior_scope_ratios_and_negative_control(self):
+        rows = cap.old_csv("cap_policy")
+        self.assertEqual([int(r["decisions"]) for r in rows],[96,192,384])
+        gaps = [F(r["catch"])-F(r["random_catch"]) for r in rows]
+        self.assertEqual(gaps,[0,F(1,4800),-F(1,2400)])
+        q = rows[-1]
+        self.assertEqual(F(q["refuse_true"])/F(q["catch"]),F(79,36))
+        self.assertGreater(F(q["false_after"]),F(q["false_before"]))
+        self.assertLess(F(q["remaining"]),F(q["fp"]))
+
     def test_only_different_returns_open_a_question(self):
         def pair(p,kind,match):
             return dict(project=p,result=kind,input_sha256=p,measured=1,imported=match)

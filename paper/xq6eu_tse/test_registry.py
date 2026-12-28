@@ -38,12 +38,54 @@ class RegistryTests(unittest.TestCase):
         self.assertIn("differs",before[1]["scope"])
 
     def test_prior_receipts_are_unchanged(self):
+        for original,pin in (
+            ("registry.jsonl","be9cb9a0ea6a8ed8304ac55ee5be7c0f850b4b062c9af0166a6aa0706d28bb52"),
+            ("subtitles.jsonl","3121baa85f100e06d335e548bff958890d01ba2df20c98187005ac9850510223"),
+            ("links.jsonl","dd08897971abd25336d2cb2ddfc2f3ead019d84998e129b362fd0ce14d48d73c"),
+            ("publications.json","9c3b7cc01b7d8576cb084f64d57861ae90df6eeaeda75aad73ba8fab419aff26")):
+            self.assertEqual(sha((HERE/"evidence"/original).read_bytes()),pin)
         for path,n,pin in ((reg.RECEIPT,41,"09442aba12e320658d66caf0b328254a58b93b2ae4d9569c8bce77e52f428647"),
                            (reg.RECEIPT,45,"dd309c88f3a99ada8304ff6402e1e1e7a7c8f407c0973a2886949ff62c983d17"),
                            (reg.TITLE_CHECK,27,"3b179f71a9b65fec7a059aa196d517965fe65791ed1096788f526453a87ccb46"),
                            (HERE/"evidence/links.jsonl",88,"f3b30288ac519ce75630ac509a1deef568ded39f6ab96a789b8b0715c807a7d8"),
                            (HERE/"evidence/links.jsonl",80,"8850292226418e04662e86def9c11ebc4f1bcc7279cd9e16b45fae1e1bf7a58d")):
             self.assertEqual(sha(b"".join(path.read_bytes().splitlines(keepends=True)[:n])),pin)
+
+    def test_separate_conference_evidence(self):
+        self.assertEqual(sha(reg.CONFERENCE.read_bytes()),
+                         "ad6ce2df18cf087519226ef640b50f136a78cda1d63457af304f0bc9b346f050")
+        self.assertEqual(self.entries["trap"]["doi"],"10.18653/2026.emnlp-main.157")
+        self.assertEqual(reg.identifiers(self.entries)["trap"],"10.48550/arXiv.2610.05170")
+        self.assertNotIn("doi",self.entries["libbench"])
+        self.assertEqual(reg.identifiers(self.entries)["libbench"],"10.48550/arXiv.2606.25402")
+        for key,change in (("trap",{"doi":"10.48550/arXiv.2610.05170"}),
+                           ("trap",{"pages":"3613--3636"}),
+                           ("trap",{"url":"https://arxiv.org/abs/2610.05170v1"}),
+                           ("libbench",{"volume":"39"}),
+                           ("libbench",{"howpublished":"arXiv"}),
+                           ("libbench",{"author":self.entries["libbench"]["author"].replace(
+                               "van Deursen","v Deursen")})):
+            with self.subTest(key=key,change=change),self.assertRaises(ValueError):
+                reg.evaluate(dict(self.entries,**{key:dict(self.entries[key],**change)}),reg.RECEIPT)
+
+    def test_mixed_publication_metadata(self):
+        with TemporaryDirectory() as td:
+            receipt=Path(td)/"update"
+            for which in ("creator","year","title","page","author"):
+                paper,listing=map(decode,reg.CONFERENCE.read_bytes().splitlines())
+                if which=="creator":
+                    listing["fields"]["authors"].reverse()
+                elif which=="year":
+                    listing["fields"]["creditText"]="NeurIPS 2025"
+                elif which=="title":
+                    listing["fields"]["name"]=paper["fields"]["title"][0]
+                elif which=="page":
+                    paper["fields"]["page"]="3613-3614"
+                else:
+                    paper["fields"]["author"].reverse()
+                receipt.write_bytes(wire(paper)+b"\n"+wire(listing)+b"\n")
+                with self.subTest(which=which),self.assertRaises(ValueError):
+                    reg.conference_fields(self.entries,receipt)
 
     def test_dropped_subtitle_and_swapped_id(self):
         s=self.entries["staats"]

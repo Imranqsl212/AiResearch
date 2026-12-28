@@ -14,15 +14,34 @@ class TraceValue(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
         cls.data = t.ledger()
-        cls.original = [r for r in cls.data if r["claim"] != "release_probe"]
+        cls.before_scope = [r for r in cls.data if r["claim"] != "caller_scope"]
+        cls.original = [r for r in cls.before_scope if r["claim"] != "release_probe"]
         cls.previous = [r for r in cls.original if r["claim"] != "operation_stress"]
 
     def test_announced_coverage(self):
-        self.assertEqual(len(self.data), 2136)
-        self.assertEqual(len(t.select(self.data, pdf="manuscript")), 370)
-        self.assertEqual(len(t.select(self.data, pdf="appendix")), 1766)
-        self.assertEqual(len({r["file"] for r in self.data}), 92)
-        self.assertEqual(len({r["key"] for r in self.data}), 1905)
+        self.assertEqual(len(self.data), 2145)
+        self.assertEqual(len(t.select(self.data, pdf="manuscript")), 375)
+        self.assertEqual(len(t.select(self.data, pdf="appendix")), 1770)
+        self.assertEqual(len({r["file"] for r in self.data}), 93)
+        self.assertEqual(len({r["key"] for r in self.data}), 1914)
+
+    def test_0369277c_and_caller_scope(self):
+        self.assertEqual(len(self.before_scope), 2136)
+        self.assertEqual(len(t.select(self.before_scope, pdf="manuscript")), 370)
+        self.assertEqual(len(t.select(self.before_scope, pdf="appendix")), 1766)
+        self.assertEqual(len({r["file"] for r in self.before_scope}), 92)
+        self.assertEqual(len({r["key"] for r in self.before_scope}), 1905)
+        fields=("source","line","key","file","location","value","sha256")
+        encoded=json.dumps([[r[k] for k in fields] for r in self.before_scope],
+                           separators=(",",":"),ensure_ascii=False).encode()
+        self.assertEqual(sha256(encoded).hexdigest(),
+                         "6358d0f0b5c292096f0abbb09e8c266c7e6de3d887ff888e919e16dda97aea0b")
+        scope=t.select(self.data,claim="caller_scope")
+        self.assertEqual({r["file"] for r in scope},{"results/cap_policy.csv"})
+        self.assertEqual([r["printed"] for r in t.select(scope,pdf="manuscript",page=10)],
+                         ["5","9.73","0","19.61","31.48"])
+        self.assertEqual([r["printed"] for r in t.select(scope,pdf="appendix",page=9)],
+                         ["65","9.875","4.50","4.54"])
 
     def test_original_78e195b7_and_release_questions(self):
         self.assertEqual(len(self.original), 2129)
@@ -50,7 +69,7 @@ class TraceValue(unittest.TestCase):
                          {"results/operation_stress.csv","results/sensitivity_results.csv"})
         self.assertEqual([r["printed"] for r in t.select(added,pdf="manuscript",page=11)],
                          ["5","-1.71","0.21"])
-        self.assertEqual([r["printed"] for r in t.select(added,pdf="appendix",page=15)],
+        self.assertEqual([r["printed"] for r in t.select(added,pdf="appendix",page=14)],
                          ["-0.435","5","3,125","483","1"])
         self.assertEqual(len(self.previous), 2121)
         self.assertEqual(len(t.select(self.previous, pdf="manuscript")), 364)
@@ -149,10 +168,12 @@ class TraceValue(unittest.TestCase):
 
     def test_duplicate_display_uses_context(self):
         matches = t.select(self.data,value="−0.75")
-        self.assertEqual([r["occurrence"] for r in matches],["5","79","611","773","1382"])
+        self.assertEqual([r["occurrence"] for r in matches],["5","79","616","778","1391"])
         # Recover the earlier occurrence numbers by removing only the new slots.
         indexes=[int(r["occurrence"]) for r in matches]
-        probes=[int(r["occurrence"]) for r in t.select(self.data,claim="release_probe")]
+        scope=[int(r["occurrence"]) for r in t.select(self.data,claim="caller_scope")]
+        self.assertEqual([x-sum(y<x for y in scope) for x in indexes],[5,79,611,773,1382])
+        probes=scope+[int(r["occurrence"]) for r in t.select(self.data,claim="release_probe")]
         self.assertEqual([x-sum(y<x for y in probes) for x in indexes],[5,79,608,770,1375])
         stress=probes+[int(r["occurrence"]) for r in t.select(self.data,claim="operation_stress")]
         self.assertEqual([x-sum(y<x for y in stress) for x in indexes],[5,79,605,767,1372])
@@ -182,6 +203,8 @@ class TraceValue(unittest.TestCase):
                          "sequence_summary/rate_distinct/panel/all/uncovered_1")
 
     def test_decimal_ties(self):
+        for raw, shown in (("0.0","0"),("-0.49999","0"),("0.5","1"),("-7.5","-8")):
+            self.assertEqual(t.display(raw,"0"),shown)
         for raw, shown in (("-0.0049999999999999999","0.00"),("0.005","0.01"),
                            ("-0.005","-0.01"),("1.245","1.25"),("99.999","100.00")):
             self.assertEqual(t.display(raw,"2"),shown)

@@ -19,6 +19,9 @@ if __name__ == "__main__":
 from records import HERE, decode, pretty, render, require
 
 METADATA = HERE / "evidence/publications.json"
+CONFERENCES = HERE / "evidence/conferences.jsonl"
+ACL = "https://aclanthology.org/2026.emnlp-main.157/"
+NEURIPS = "https://neurips.cc/virtual/2026/poster/139459"
 # Proceedings checked against the paper and/or the proceedings record.
 # These four DataCite DOIs identify arXiv versions, not conference proceedings.
 PROCEEDINGS = {
@@ -206,7 +209,35 @@ def read():
     return entries
 
 
+def current_record(key, r):
+    """Resolve subsequent venue evidence without changing any DataCite record."""
+    if key not in ("trap","libbench"):
+        return r
+    issued, poster = map(decode, CONFERENCES.read_bytes().splitlines())
+    require(r["registry"]=="DataCite" and r["publisher"]=="arXiv", "expected archive")
+    if key=="trap":
+        f = issued["fields"]
+        require(issued["key"]==key and issued["service"]=="Crossref" and
+                issued["doi"]==f["DOI"]=="10.18653/2026.emnlp-main.157" and
+                f["title"]==[r["title"]] and not f["subtitle"] and
+                f["type"]=="proceedings-article" and len(f["container-title"])==1 and
+                [[a["given"],a["family"]] for a in f["author"]]==r["authors"] and
+                f["issued"]["date-parts"][0][0]==r["year"], "EMNLP paper identity")
+        return dict(r,doi=issued["doi"],source=ACL,kind="inproceedings",registry="Crossref",
+                    pages=f["page"],venue=f["container-title"][0],publisher=f["publisher"])
+    f = poster["fields"]
+    names = [" ".join(a) for a in r["authors"]]
+    require(poster["key"]==key and poster["service"]=="NeurIPS" and poster["url"]==NEURIPS and
+            f["name"]==r["title"] and f["creditText"]=="NeurIPS "+str(r["year"]) and
+            names[-1]=="Arie van Deursen" and f["authors"]==names[:-1]+["Arie v Deursen"],
+            "NeurIPS listing or abbreviated last author")
+    # Acceptance is reported in arXiv v2 and the program lists a poster.
+    # Do not infer a volume, page range or proceedings DOI.
+    return dict(r,source=NEURIPS,venue="Accepted at NeurIPS, Evaluations and Datasets Track")
+
+
 def bibtex(key, r):
+    r = current_record(key,r)
     # Preserve capitalisation of software and benchmark names.
     title = r["title"] + (": "+r["subtitle"] if r.get("subtitle") else "")
     fields = dict(author=" and ".join(f"{family}, {given}" for given,family in r["authors"]),
@@ -230,8 +261,10 @@ def bibtex(key, r):
     if "archive_id" in r:
         fields["eprint"] = r["archive_id"]
         fields["archivePrefix"] = "arXiv"
-        if key in PROCEEDINGS:
+        if key in PROCEEDINGS or key=="libbench":
             fields["note"] = "Preprint DOI " + r["doi"]
+        elif key=="trap":
+            fields["doi"] = r["doi"]
         else:
             fields["doi"] = r["doi"]
             fields["note"] = "arXiv:" + r["archive_id"] + "v" + str(r["version"])
@@ -266,9 +299,9 @@ def mapping(refs):
         "field":"Uncertainty and dependence", "franc":"Withholding automatic decisions"}
     out = ["""# What the study adds
 
-This is a targeted comparison updated on 27 December 2026. It is a positioning exercise, with no claim of exhaustive retrieval or priority. Searches combined program selection, false premises, synthesis from noisy examples, differential testing, test correctness, API evolution, ambiguity, probabilistic inference, pragmatic examples, option order and resampling. Candidate papers came from the previous article, web searches, proceedings, publisher pages, arXiv and citations in relevant work. A comparison concerns the intervention and endpoint in the cited work. It does not rule out other research by those authors.
+This is a targeted comparison updated on 28 December 2026. It is a positioning exercise, with no claim of exhaustive retrieval or priority. Searches combined program selection, false premises, synthesis from noisy examples, differential testing, test correctness, API evolution, ambiguity, probabilistic inference, pragmatic examples, option order and resampling. Candidate papers came from the previous article, web searches, proceedings, publisher pages, arXiv and citations in relevant work. A comparison concerns the intervention and endpoint in the cited work. It does not rule out other research by those authors.
 
-[Liang et al.](https://arxiv.org/abs/2607.26244v2) already test whether programs follow opposite rules on unseen inputs. [Fan et al.](https://doi.org/10.1145/3650212.3680308) already combine distinguishing inputs, multiple choice and program selection. [Pu et al.](https://proceedings.neurips.cc/paper/2020/hash/99c83c904d0d64fbef50d919a5c66a80-Abstract.html) already make the choice of an example informative. [Handa and Rinard](https://arxiv.org/abs/2103.05030v4) formalize loss under an explicit noise process. [He et al.](https://arxiv.org/abs/2610.05170v1) study how a false premise affects selection even when a correct program was generated. A defensible contribution is to hold both executable files and the observed result constant, vary knowledge of the example channel, reconstruct the resulting decisions and test which effects a second check masks. This claim can be evaluated without inferring a reasoning process from a letter.
+[Liang et al.](https://arxiv.org/abs/2607.26244v2) already test whether programs follow opposite rules on unseen inputs. [Fan et al.](https://doi.org/10.1145/3650212.3680308) already combine distinguishing inputs, multiple choice and program selection. [Pu et al.](https://proceedings.neurips.cc/paper/2020/hash/99c83c904d0d64fbef50d919a5c66a80-Abstract.html) already make the choice of an example informative. [Handa and Rinard](https://arxiv.org/abs/2103.05030v4) formalize loss under an explicit noise process. [He et al.](https://aclanthology.org/2026.emnlp-main.157/) study how a false premise affects selection even when a correct program was generated. A defensible contribution is to hold both executable files and the observed result constant, vary knowledge of the example channel, reconstruct the resulting decisions and test which effects a second check masks. This claim can be evaluated without inferring a reasoning process from a letter.
 
 SpecPath shows that equivalent final specifications can lead to different executable solutions. Value-of-information analysis in requirements engineering already separates uncertainty from the cost of resolving it. Here the extra signal has a known law and no acquisition cost. Both optimal risks and the effect of applying the observed selections can be computed even when those contrasts have opposite signs.
 
@@ -282,7 +315,7 @@ Full author lists, titles, dates and available page ranges are in the [bibliogra
             out.extend(["", "## "+sections[key], "",
                         "| Work | Question | Method | Material | Boundary | Shared concern | What to check here |",
                         "|---|---|---|---|---|---|---|"])
-        r = refs[key]
+        r = current_record(key,refs[key])
         label = r["authors"][0][1]
         if len(r["authors"]) == 2:
             label += " and " + r["authors"][1][1]
@@ -290,7 +323,7 @@ Full author lists, titles, dates and available page ranges are in the [bibliogra
             label += " et al."
         citation = f"[{label} ({r['year']})]({r['source']})"
         if "doi" in r:
-            kind = "preprint DOI" if "archive_id" in r else "DOI"
+            kind = "preprint DOI" if r["doi"].startswith("10.48550/") else "DOI"
             url = "https://doi.org/" + r["doi"]
             if url != r["source"]:
                 citation += f" [{kind}]({url})"
@@ -303,7 +336,8 @@ Full author lists, titles, dates and available page ranges are in the [bibliogra
 
 * Titles and author order use published metadata where available. The author PDF for ClarifyGPT has a placeholder DOI. The [ACM record](https://doi.org/10.1145/3660810) supplies the assigned identifier. The [ACL record](https://aclanthology.org/2026.emnlp-main.37/) uses a different DOI path from earlier Anthology entries.
 * The [Ambig-SWE author record](https://arxiv.org/abs/2502.13069v3) reports acceptance at ICLR 2026. [Zheng et al.](https://proceedings.iclr.cc/paper_files/paper/2024/hash/54dd9e0cff6d9214e20d97eb2a3bae49-Abstract-Conference.html), [Pu et al.](https://proceedings.neurips.cc/paper/2020/hash/99c83c904d0d64fbef50d919a5c66a80-Abstract.html) and [Liu et al.](https://proceedings.neurips.cc/paper_files/paper/2023/file/43e9d647ccd3e4b7b5baab53f0368686-Paper-Conference.pdf) have separate proceedings records. Later proceedings dates do not change the first arXiv deposit date.
-* The formal study of noisy synthesis and the 2026 accounts of false premises, single-turn clarification, ClarifySDK, paired test interventions and BBCFixer are cited as preprints. No acceptance of a competition report is inferred from its mention of a future venue. For McKeeman and the ICLR paper on PraX we use primary links without asserting a DOI.
+* He et al. now use the [EMNLP paper](https://aclanthology.org/2026.emnlp-main.157/) and its proceedings DOI. The earlier [author version](https://arxiv.org/abs/2610.05170v1) has a [separate DOI](https://doi.org/10.48550/arXiv.2610.05170). The [LibEvoBench author version](https://arxiv.org/abs/2606.25402v2) reports acceptance at NeurIPS 2026. The program lists a poster. We retain the author spelling of van Deursen and identify the DOI as a preprint DOI. [Conference evidence](evidence/conferences.jsonl) is separate from the original registry responses.
+* The formal study of noisy synthesis and the 2026 accounts of single-turn clarification, ClarifySDK, paired test interventions and BBCFixer are cited as preprints. No acceptance of a competition report is inferred from its mention of a future venue. For McKeeman and the ICLR paper on PraX we use primary links without asserting a DOI.
 * The earlier AiResearch studies share data and concepts with this revision. The [history tables](results/history.json) and [deviation log](DEVIATIONS.md) delineate that reuse. The registered study predates this manuscript revision. Results known to the analysts constrain any claim about prediction, replication or novelty."""])
     return ("\n".join(out) + "\n").encode()
 

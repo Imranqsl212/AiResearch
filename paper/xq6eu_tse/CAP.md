@@ -85,6 +85,22 @@ The [coverage table](results/cap_probes.csv) identifies P11, P19, P27 and P29 in
 
 Assume one latent setting, both settings possible conditional on the visible evidence, a caller able to supply its exact intended return, and no evidence beyond the proposed return questions and the original display and check. A single differing pair then suffices. If both settings always give the same answers, even an adaptive procedure sees the same answers in both states. Rejecting a wrong selection in one would reject a correct one in the other. This bounds screens required to preserve every correct choice. It does not bound a procedure allowed to reject correct choices, ask directly about the setting or design other inputs. The calibration case in this panel belongs to that last category.
 
+## Who inherits the selected setting?
+
+This post hoc comparison separates the new caller from callers represented by release examples. The former gets the model's chosen setting. Under a shared change, other callers inherit the same setting unless they supply one. Under a local change, only the new caller supplies the chosen argument. All other callers keep their arguments or inherit a fixed baseline, file 0 or file 1. Neither baseline is inferred to be deployed. The [recorded keyword calls](evidence/dispatch.jsonl) reproduce the selected target results under either baseline. Reusing these results supplies no new executions.
+
+The [calculation](results/cap_policy.csv) covers P02, P05, P10, P28 and P29, with 65 linked sites. Each project and profile has equal weight. Choices are raw counts. Target is expected percent mismatch on the eight requested inputs per choice before screening. Shared and Local are the mean percentages of release sites missed per project, keeping explicit arguments. These projected comparisons cannot establish compatibility elsewhere or in a running application.
+
+| Arm | Choices | Target | Shared | Local 0 | Local 1 | True lost | False removed | Random | Before | After |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| Hidden | 96 | 33.750 | 8.722 | 0.000 | 19.610 | 7.083 | 4.583 | 4.583 | 37.500 | 37.195 |
+| Stated | 192 | 34.708 | 9.263 | 0.000 | 19.610 | 8.042 | 5.292 | 5.271 | 39.167 | 39.063 |
+| Posterior | 384 | 31.479 | 9.725 | 0.000 | 19.610 | 9.875 | 4.500 | 4.542 | 33.542 | 34.032 |
+
+For a shared change, consider rejecting an initial pass if any mapped release expectation disagrees. True lost and False removed are expected rejections per 100 starts, distinguished by agreement on all eight target inputs or a difference on at least one. Random is the false passes removed by rejecting the same mass independently among initial passes in each project and profile. With initial pass, false-pass and rejection masses $p,f,r$, this is $rf/p$ when $p>0$ and zero otherwise, averaged across blocks. Before and After are percentages false among accepted choices, each a ratio after aggregation.
+
+On P10 the initial check already detects every wrong choice. On P29 both files pass, and a target request can favor quotation even when past statements omit it. The veto can protect historical examples while rejecting choices that meet the new target. In the posterior arm fewer false passes survive per start, yet their share among accepted choices increases. The stated arm shows a small difference in the opposite direction against random rejection. These comparisons offer no estimate for the 25 projects without mapped sites.
+
 ## Verification
 
 The first two commands work in the extracted archive and read existing records only.

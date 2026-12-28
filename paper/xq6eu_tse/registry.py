@@ -21,6 +21,7 @@ from records import HERE, ROOT, SRC, decode, instant, render, require, sha, tabu
 
 RECEIPT = HERE/"evidence/registry.jsonl"
 TITLE_CHECK = HERE/"evidence/subtitles.jsonl"
+CONFERENCE = HERE/"evidence/conferences.jsonl"
 ADDITIONS = ("staats","maton","yin","liuorder","defer")
 PRIOR = {"earlier_scam":"10.1109/SCAM59687.2023.00030",
          "earlier_mining":"10.1145/2597073.2597074",
@@ -57,9 +58,14 @@ def parse_entries(source):
 
 
 def identifiers(entries):
+    """The initial DOI panel includes He et al.'s archive, checked alongside the issued record."""
     found = {}
     for key, record in entries.items():
-        if "doi" in record:
+        if key=="trap":
+            require(record.get("doi")=="10.18653/2026.emnlp-main.157" and
+                    record.get("eprint")=="2610.05170", "separate He identifiers")
+            found[key] = "10.48550/arXiv."+record["eprint"]
+        elif "doi" in record:
             found[key] = record["doi"]
         elif record.get("note","").startswith("Preprint DOI "):
             found[key] = record["note"].removeprefix("Preprint DOI ")
@@ -118,13 +124,14 @@ def collect(links, path):
             time.sleep(1)
 
 
-# Independent of the bibliography generator. Only these four entries use
-# conference metadata beside a repository DOI. Preserve both years.
+# Independent of the bibliography generator. Preserve both years.
 PROCEEDINGS = {
     "ambig": ("International Conference on Learning Representations", "2026", None),
     "zheng": ("International Conference on Learning Representations", "2024", None),
     "prag": ("Advances in Neural Information Processing Systems", "2020", "33"),
     "evalplus": ("Advances in Neural Information Processing Systems", "2023", "36"),
+    "trap": ("Proceedings of the 2026 Conference on Empirical Methods in Natural Language Processing",
+             "2026", None),
 }
 
 
@@ -167,6 +174,13 @@ def check_fields(k, bib, response):
             require((bib["booktitle"],bib["year"],bib.get("volume")) == (venue,year,volume)
                     and bib["kind"] == "inproceedings" and date <= int(year), "preprint vs proceedings")
             scope = "preprint DOI with separate conference citation"
+        elif k=="libbench":
+            require(bib["year"]==str(date)=="2026" and bib["kind"]=="misc" and
+                    bib["howpublished"]=="Accepted at NeurIPS, Evaluations and Datasets Track"
+                    and bib["note"]=="Preprint DOI "+response["doi"] and
+                    not {"pages","volume","doi","booktitle"}.intersection(bib),
+                    "preprint and acceptance")
+            scope = "preprint DOI with separate conference program"
         else:
             require(bib["howpublished"]==f["publisher"] and bib["year"]==str(date)
                     and bib["kind"]=="misc", "archive date or publisher")
@@ -175,8 +189,11 @@ def check_fields(k, bib, response):
             item = f["doi"].lower().removeprefix("10.48550/arxiv.")
             versioned = item+"v"+str(f["version"])
             require(f["publisher"] == "arXiv" and bib["eprint"] == item, "eprint "+k)
-            if k not in PROCEEDINGS:
+            if k not in PROCEEDINGS and k!="libbench":
                 require(bib["note"]=="arXiv:"+versioned, "preprint version "+k)
+            if k in ("trap","libbench"):
+                require(versioned=={"trap":"2610.05170v1","libbench":"2606.25402v2"}[k]
+                        and bib["archivePrefix"]=="arXiv", "cited preprint version")
             if bib["url"].startswith("https://arxiv.org/abs/"):
                 require(bib["url"].split("/")[-1] in (item,versioned), "linked version "+k)
     require(bib["author"].split(" and ") == authors, "author order "+k)
@@ -230,8 +247,33 @@ def title_fields(records, path=TITLE_CHECK):
     return {r["key"]:r["subtitle"] for r in check}
 
 
+def conference_fields(entries, path=CONFERENCE):
+    """Read only factual metadata about two later conference confirmations."""
+    issued, poster = map(decode,path.read_bytes().splitlines())
+    require(instant(issued["at"]) <= instant(poster["at"]) and
+            all(type(r["bytes"]) is int and 0<r["bytes"]<=1048576 and
+                re.fullmatch("[a-f0-9]{64}",r["sha256"]) for r in (issued,poster)), "conference receipts")
+    h = entries["trap"]
+    require((issued["key"], issued["service"]) == ("trap","Crossref") and
+            h["doi"]==issued["doi"]=="10.18653/2026.emnlp-main.157" and
+            h["url"]=="https://aclanthology.org/2026.emnlp-main.157/" and
+            issued["fields"]["subtitle"]==[] and h["pages"]=="3613--3637", "EMNLP record")
+    require(check_fields("trap",h,issued)==("issued record",5,2026), "EMNLP identity")
+    lib = entries["libbench"]
+    f = poster["fields"]
+    authors = [a.split(", ") for a in lib["author"].split(" and ")]
+    require((poster["key"],poster["service"])==("libbench","NeurIPS") and
+            poster["url"]==lib["url"]=="https://neurips.cc/virtual/2026/poster/139459" and
+            f["creditText"]=="NeurIPS "+lib["year"] and f["name"]==lib["title"] and
+            f["datePublished"].startswith(lib["year"]+"-") and
+            authors[-1]==["van Deursen","Arie"] and len(authors)==5 and
+            f["authors"]==[given+" "+family for family,given in authors[:-1]]+["Arie v Deursen"],
+            "NeurIPS poster metadata")
+
+
 def evaluate(entries, path):
     expected = identifiers(entries)
+    conference_fields(entries)
     old = (ROOT/SRC/"article.md").read_text(encoding="utf8")
     records = list(map(decode,path.read_bytes().splitlines()))
     # Append new receipts without rewriting the December 26 observations.
@@ -273,6 +315,7 @@ def main():
     if not args.collect:
         render(HERE/"results/registry.csv",tabulate(rows),args.write)
     print("DOI metadata checks",len(rows)-len(PRIOR),"journal entries and",len(PRIOR),"earlier references.")
+    print("Separate publication checks: EMNLP proceedings DOI and NeurIPS poster listing.")
     print("The 2014 mining paper has a different author order in the earlier draft.")
 
 

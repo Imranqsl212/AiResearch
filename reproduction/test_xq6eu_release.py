@@ -188,7 +188,16 @@ class ReaderSources(TestCase):
             listed.extend(paths)
             alternate.add(target)
         self.assertCountEqual(listed,unresolved)
-        self.assertEqual((len(head),len(listed),len(alternate)),(162,24,21))
+        earlier=(paper/"evidence/doc_links.jsonl").read_bytes().splitlines(keepends=True)[:162]
+        self.assertEqual(digest(b"".join(earlier)),
+                         "8c634e0174b2950587d9b3be761576748434ee9b3681873c1469f2e8042c5861")
+        old={row["url"] for row in map(json.loads,earlier)}
+        self.assertEqual((len(old),len(listed),len(alternate)),(162,24,21))
+        self.assertEqual({u:head[u]["http"] for u in set(head)-old},{
+            "https://neurips.cc/virtual/2026/poster/139459":"200",
+            "https://doi.org/10.18653/2026.emnlp-main.157":"200",
+            "https://aclanthology.org/2026.emnlp-main.157/":"200"})
+        self.assertEqual(len(head),165)
 
 
 if __name__=="__main__":

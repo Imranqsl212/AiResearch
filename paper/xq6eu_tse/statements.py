@@ -920,6 +920,48 @@ def release_probes():
              round(float(100*exposed/total),10)==float(row["share_pct"]))])
 
 
+def caller_scope(data):
+    """Reconstruct the two veto sources from S8 and average recorded block totals."""
+    policy, = [r for r in table("results/cap_policy") if r["arm"] == "posterior"]
+    sites = {r["project"]:r for r in table("results/cap_targets") if r["left"] == "stated"}
+    blocks = [r for r in table("results/dispatch") if r["project"] in sites and r["arm"]=="posterior"]
+    active = {p for p,r in sites.items() if int(r["miss1"])}
+    sql = [r for r in data.csv("Statistics/Prospective/main_ledger.csv")
+           if r["arm"]=="posterior" and r["pid"]=="P29" and r["physical"]=="1"]
+    def selected(r):
+        return F(int(r["file_1"]),int(r["decisions"]))
+    def share(p):
+        return F(int(sites[p]["miss1"]),int(sites[p]["sites"]))
+    def mean(field):
+        return sum(F(r[field]) for r in blocks)/(100*len(blocks))
+    # Both SQL options pass. The URL check accepts exactly the matching half.
+    removed = sum(int(r["rate"]) if r["obs"]=="0" else 10-int(r["rate"]) for r in sql)
+    caught = F(removed, 10*96*5)
+    veto = (F(21,2*48)+F(len(sql),96))/5
+    random = sum(selected(r)*F(r["missed_error_pct"]) for r in blocks if r["project"] in active)/1500
+    yield from parts("Post hoc caller scope", [
+        ("Only two of five covered projects can trigger the veto and only under option one",
+         len(sites)==int(policy["projects"])==5 and active=={"P10","P29"}
+         and all(r["miss0"]=="0" for r in sites.values())
+         and sum(int(r["sites"]) for r in sites.values())==int(policy["sites"])==65
+         and [share("P10"),share("P29")]==[F(3,47),F(11,12)]),
+        ("Actual keyword replay gives the same target loss and implies the site rates",
+         len(blocks)==15 and sum(int(r["decisions"]) for r in blocks)==int(policy["decisions"])==384
+         and F(policy["loss"])==mean("risk_pct") and F(policy["local0"])==0
+         and F(policy["local1"])==sum(map(share,sites))/5
+         and F(policy["shared"])==sum(selected(r)*share(r["project"]) for r in blocks)/15),
+        ("P10 only vetoes true passes. P29 contributes all vetoed false passes",
+         len(sql)==48 and [int(sites[p]["new_one"]) for p in ("P10","P29")]==[21,48]
+         and all(F(r["check_pass_pct"])==(50 if r["project"]=="P10" else 100)
+                 for r in blocks if r["project"] in active)
+         and F(policy["catch"])==caught and F(policy["refuse_true"])==veto-caught
+         and F(policy["random_catch"])==random and caught-random==-F(1,2400)),
+        ("The accepted share of false passes rises as unconditional mass falls",
+         F(policy["false_before"])==mean("missed_error_pct")/mean("check_pass_pct")
+         and F(policy["false_after"])==(mean("missed_error_pct")-caught)/(mean("check_pass_pct")-veto)
+         and F(policy["false_before"])<F(policy["false_after"]) and caught>0)])
+
+
 def main():
     p=argparse.ArgumentParser(description=__doc__)
     p.add_argument("--write",action="store_true")
@@ -928,7 +970,7 @@ def main():
         claims,literals=inspect_text(data)
         checked=[*design_checks(data),*calculations(),*secondary(data),*additional(),*extended(),
                  *caller_checks(),*referrals(),*response_rules(),*release_targets(),*family_resampling(),
-                 *release_probes()]
+                 *release_probes(),*caller_scope(data)]
     for label,rows in [("statements",claims),("literal_numbers",literals),("statement_checks",checked)]:
         render(HERE/"results"/(label+".csv"),tabulate(rows),a.write)
     print(len(claims),"claim groups,",len(literals),"literal tokens,",len(checked),"evidence checks")

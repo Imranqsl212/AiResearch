@@ -67,13 +67,15 @@ def display(raw, rule):
     if rule == "h":
         check(re.fullmatch("[0-9a-f]{64}", raw), "digest encoding")
         return raw[:12]
-    check(rule in ("1", "2", "3", "4", "6"), "unknown display rule")
+    check(rule in ("0", "1", "2", "3", "4", "6"), "unknown display rule")
     v = Fraction(raw)
     digits = int(rule)
     power = 10**digits
     q, r = divmod(abs(v.numerator)*power, v.denominator)
     units = q + int(2*r >= v.denominator)
     sign = "-" if v < 0 and units else ""
+    if not digits:
+        return sign + str(units)
     return sign + str(units//power) + "." + str(units%power).zfill(digits)
 
 

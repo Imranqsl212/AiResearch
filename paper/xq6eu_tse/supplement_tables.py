@@ -500,6 +500,14 @@ def release_probes():
                     pct(100*F(r["removed"])/F(r["original"]))])
     yield from ledger("CAP",5,"results/cap_probes.csv",out)
 
+    policy=[]
+    for r in data("cap_policy"):
+        policy.append([r["arm"].title(),r["decisions"],
+                       *(num(100*F(r[k]),3) for k in
+                         ("loss","shared","local0","local1","refuse_true","catch",
+                          "random_catch","false_before","false_after"))])
+    yield from ledger("CAP",6,"results/cap_policy.csv",policy)
+
 
 def validate(write):
     functions = (assertions,historical,sensitivity,behavior,models,protocol,release_cap,sequence,retrospective,
