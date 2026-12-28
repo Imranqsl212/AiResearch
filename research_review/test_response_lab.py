@@ -1,5 +1,6 @@
 """SYNTHETIC DATA. Never open external records, a model service or real code."""
 from dataclasses import replace
+from fractions import Fraction
 import json
 from pathlib import Path
 import sys
@@ -165,6 +166,44 @@ class ReceiptTest(unittest.TestCase):
             self.assertEqual(rows[key]["repositories"], n)
             self.assertEqual(rows[key]["replies"], 8*n)
             self.assertEqual(rows[key]["gain"], ["0", "0"])
+
+    def test_both_receipt_tables_against_replay(self):
+        doc = Path(__file__).with_name("DESIGN_HARDENING.md").read_text()
+        section = doc.split("## Which response can be scored?\n",1)[1].split("\n## ",1)[0]
+        tables = [b.splitlines()[2:] for b in section.split("\n\n") if b.startswith("| ")]
+        self.assertEqual(len(tables),2)
+
+        def gain(row):
+            a,b = [f"{float(Fraction(x)*100):g}".replace("-","−") for x in row["gain"]]
+            return a if a == b else f"{a} to {b}"
+
+        self.assertTrue(self.slots[-1].uid.endswith(".shown.10"))
+        expected = []
+        for cause,desc in ((None,'Complete, content is the JSON string `"A"`'),
+                           ("valid_limit","Same content at the 24-token output cap"),
+                           ("invalid","Complete at the cap, content is the bare letter `A`"),
+                           ("broken","Envelope itself lacks its closing byte"),
+                           ("mismatch","Prompt count differs by one"),
+                           ("ambiguous","Intent without a known send, with a recorded ambiguity"),
+                           ("interrupted","Recorded interruption after send"),
+                           ("budget","Explicit stop before intent")):
+            result = r.outcome(stop=15,cause=cause) if cause else r.outcome()
+            states = result["states"].copy()
+            self.assertEqual(states.pop("previous"),8)
+            states["merged"] -= 7
+            last, = (k for k,n in states.items() if n)
+            label = {"merged":"Selected merged", "invalid":"Invalid, unit loss"}.get(
+                last,last.capitalize())
+            if cause == "ambiguous":
+                label += ", no retry"
+            expected.append(f"| {desc} | {label} | {gain(result)} |")
+        self.assertEqual(tables[0],expected)
+        rows = r.order_check()["order_comparison"]
+        labels = {"selection":"Selection rank","roster":"Roster",
+                  "first_message":"First message per task","canonical_keys":"Sorted JSON keys"}
+        self.assertEqual(tables[1],[
+            f"| {labels[k]} | {row['repositories']} | {row['replies']} | {gain(row)} |"
+            for k,row in rows.items()])
 
 
 if __name__ == "__main__":
