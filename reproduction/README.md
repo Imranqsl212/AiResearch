@@ -55,6 +55,19 @@ The first two commands need neither the paper tables nor Python. The third compa
 
 This is a second-language computational check on the same records. It cannot attest to unlogged events, hidden model state, independent replication or equivalence of the two Rnj loaders. No new run is implied. The standalone checker is outside the sealed reviewer ZIP.
 
+## Can a reviewer replay the six A-KG attachments alone?
+
+These two **unfiled** editions concern a proposed GitHub study. The [saved KG draft](../research_review/kg/READINESS_RU.md) and [unsigned correction](../research_review/scope_proposal/README_RU.md) have different indexes. Keep their six-file sets separate. The instructions inside the historical KG author ZIP predate the recorded Review. Do not use them to repeat an upload.
+
+~~~sh
+python3.11 -ISB reproduction/test_kg_release.py -q
+python3.11 -ISB reproduction/verify_kg_release.py --full
+~~~
+
+The [second command](verify_kg_release.py) uses a committed local checkout, CPython 3.11.18, Git, macOS sandbox-exec, unzip, a local C++17 compiler and SDK. It reserves 1 GiB of temporary headroom. Omit `--full` to check both deliveries without rerunning the older author tests. Those tests need the objects for historical commit `c93cc05e`, including binary objects for the complete size inventory. The program transfers a single snapshot without checking out its files. A shallow checkout lacking these objects cannot do the full check. Lazy Git retrieval is disabled.
+
+The build runs with the network and original checkout denied. It reproduces both author ZIP hashes from committed sources, retains only six public ZIPs per edition in memory and removes the build before starting a fresh replay for each edition. Each replay independently checks the expected index, supplied programs, synthetic outcomes, planning tables, figures and numerical reference. No real model, GitHub lookup or project execution is involved. The check rejects altered, missing or mixed files, skipped public tests and changes left by the replay. It verifies the local bytes. For the limits of comparison to OSF see the [saved Review checker](../research_review/kg/check_saved_review.py).
+
 ## Earlier engineering studies
 
 The remaining instructions concern a completed **legacy exploratory** study and an unfinished prospective v1 design. No v1 main empirical result exists. Rechecking the 40-episode analysis requires the tracked historical trajectories, indexes and receipts. Do not substitute the derived tables for raw evidence. Git availability does not certify privacy review or journal supplementary release.
