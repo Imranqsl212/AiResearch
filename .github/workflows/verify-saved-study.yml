@@ -10,6 +10,24 @@ permissions:
   contents: read
 
 jobs:
+  xq6eu-overview:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v7
+        with:
+          python-version: '3.11'
+      - name: Recompute the registered contrast from saved replies
+        run: node reproduction/xq6eu_replay.mjs
+      - name: Verify the interactive guide, figure inputs and proposed study arithmetic
+        run: |
+          python3 -ISB site/build.py --check
+          python3 -ISB author_review/order_validation/test_design.py -q
+          git diff --exit-code
+
   finite-history-proof:
     runs-on: ubuntu-24.04
     timeout-minutes: 25
