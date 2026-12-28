@@ -176,7 +176,7 @@ def extracted_inventory(extracted, expected):
     return files
 
 
-EXTRA_TESTS = frozenset("brackets calibration costs dependence grid handoff messages mix probes release release_calls "
+EXTRA_TESTS = frozenset("brackets calibration costs dependence grid handoff holdout messages mix probes release release_calls "
                         "replay scope votes".split())
 
 
