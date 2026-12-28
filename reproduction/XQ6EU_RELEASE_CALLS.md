@@ -85,3 +85,47 @@ Assume a distinct target caller and legacy callers. Give the target the selected
 For each covered project, report whether the two files can simultaneously reproduce every mapped legacy result and the desired outcomes on the eight target inputs under a single shared default, once for each true setting. Compare with the local alternative. Also consider an additional gate after the target check that rejects the selection on **any** legacy mismatch, without replacement. Count distinct selections and distinguish rejected true and false passes, acceptance and outstanding loss per start. Compare with random rejection of the same mass in every project and profile, conditional on passing. Give the rejection cost per prevented false pass, undefined for zero gain. Separately report the share of projected sites that would disagree.
 
 Retain all three arms and profiles with equal project and profile weights. Compare the more probable setting as an analytic reference with a fixed choice of 0 for a tie. Use the original expected distribution of true settings within each display. Recompute the policy table by enumeration from a separate reader. Trace individual choices and keep all examples, including adverse results. No fresh project code, models or people are involved.
+
+### Apply the selection at the caller or at the shared default?
+
+**In the recorded clients the new caller could get the same result under either policy. The projected effects on other callers differed.** For instance, OLMo sequence 1355 selects file 1 for sqlglot. Its separate check passes, and its expected mismatch on the eight target calls is 7.5%. All eleven distinguishing SQL expectations favor file 0. If file 0 is shared, giving the new caller `identify=True` preserves all 12 existing expectations instead of disagreeing with eleven. It leaves the 7.5% risk exactly where it was. For w3lib sequence 1558, the corresponding option is `keep_fragments=True`. Inspect lines 115 and 31 of the [dispatch receipt](../paper/xq6eu_tse/evidence/dispatch.jsonl), respectively.
+
+The [calculation](xq6eu_scope.py) checks every one of the 4,788 choices, covering 43,092 target results. From a hypothetical file 0 baseline, 2,239 selections use a recorded keyword override. From file 1, 2,549 use one. For each baseline, all checks and all eight results per choice agree exactly with using the selected file directly. This joins the same previously measured keyword calls to multiple selections. It supplies no new independent executions.
+
+| Covered project | Sites | Misses with default 0 | Misses with default 1 | Either request feasible with a shared default? |
+|---|---:|---:|---:|---|
+| P02 | 3 | 0 | 0 | Yes |
+| P05 | 2 | 0 | 0 | Yes |
+| P10 | 47 | 0 | 3 | Only request 0 |
+| P28 | 1 | 0 | 0 | Yes |
+| P29 | 12 | 0 | 11 | Only request 0 |
+
+For P10 and P29, request 1 is incompatible with retaining every mapped legacy result under one default. Both projects have at least one target input distinguishing the options. A caller-local setting makes either request feasible **if the legacy default is 0**. With a legacy default of 1, local scoping leaves the baseline discrepancies in place. The earlier projection does not establish which default a particular deployment uses. No compatibility estimate is available for the remaining 25 projects.
+
+### Using agreement as a reason to reject
+
+Apply the target check, then veto any selection incompatible with one or more legacy literals under a shared default. A **true pass** here passes the check and agrees with the desired setting on all eight withheld calls. A **false pass** differs on at least one. All columns are expected numbers per 100 starts except the first numeric column, which is mean percent of legacy sites missed *before* screening. Give each of the five covered projects and each profile equal weight. The last column gives withheld-call loss times acceptance, so rejecting everything would give zero. The more probable rule uses file 0 on ties.
+
+| Decision | Sites missed (%) | Initial passes | False passes | True vetoed | False vetoed | Random false vetoed | Accepted | Surviving false | Surviving loss |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| Hidden | 8.7219 | 80.0000 | 30.0000 | 7.0833 | 4.5833 | 4.5833 | 68.3333 | 25.4167 | 17.8125 |
+| Stated | 9.2634 | 80.0000 | 31.3333 | 8.0417 | 5.2917 | 5.2708 | 66.6667 | 26.0417 | 18.2396 |
+| Posterior | 9.7252 | 80.0000 | 26.8333 | 9.8750 | 4.5000 | 4.5417 | 65.6250 | 22.3333 | 15.6042 |
+| More probable | 9.1667 | 80.0000 | 6.0000 | 9.0000 | 1.0000 | 1.0000 | 70.0000 | 5.0000 | 3.5000 |
+
+The 96 hidden, 192 stated and 384 posterior decisions are repeated applications to the same five projects. In the posterior arm, setting the option locally with baseline 0 changes projected site mismatch from 9.7252% to zero. Baseline 1 gives 19.6099%. In all three cases the same decisions incur 31.4792% target loss before screening. A local setting preserves mistakes along with correct choices.
+
+With the shared-default veto, each false pass removed in the posterior arm costs 79/36 true passes, about 2.19. The share of false passes **among accepted selections** rises from 33.54% to 34.03% even though fewer pass in total. The reason is visible by project. P10's first check already rules out every wrong choice. Of 48 posterior decisions, 21 choose file 1. The extra veto removes their passing half in expectation. On P29, both candidates pass the first check. Of 96 decisions, 48 choose file 1. The expected false-pass share among kept choices is 45%, the same as before the veto on that project.
+
+For a project and profile with initial pass mass $p$, false-pass mass $f$ and veto mass $r$, independent random rejection at the same volume removes $rf/p$ false passes, zero when $p=0$. Compute this *within* each block before averaging. An extra check after inspecting the results found that the posterior veto removes exactly as many as random in 13 of 15 blocks and slightly fewer in two. The differences are $-7/1280$ on P29 with OLMo and $-1/1280$ there with Gemma. No nonnegative reweighting of these blocks makes the veto detect more posterior false passes than this comparator. This algebra does not establish equivalence. The stated arm has the opposite small average difference.
+
+These two criteria protect different callers. Requiring exact legacy agreement is appropriate if it is a binding compatibility constraint, even when doing so blocks a valid new request. None of these site comparisons executes an upstream test suite. All 65 are projections onto stored client outcomes, including four explicit choices and two P02 overlaps with the target set. Neither actual deployment constraints nor the effort of making an explicit call are measured.
+
+~~~sh
+python3.11 -ISB reproduction/xq6eu_scope.py
+python3.11 -ISB reproduction/xq6eu_scope.py --json
+python3.11 -ISB reproduction/xq6eu_scope.py --trace
+python3.11 -ISB reproduction/test_xq6eu_scope.py -q
+~~~
+
+The CSV has one row per selection. Empty miss cells mean no legacy sites. The [second reader](test_xq6eu_scope.py) takes literal digests from the two site tables, decodes S8 and enumerates 320 weighted elementary outcomes per project and profile for each rule. It also checks every dispatch line link. Both implementations were AI-assisted.

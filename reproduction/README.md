@@ -11,10 +11,13 @@ python3.11 -ISB reproduction/xq6eu_votes.py
 python3.11 -ISB reproduction/xq6eu_mix.py
 python3.11 -ISB reproduction/xq6eu_handoff.py
 python3.11 -ISB reproduction/xq6eu_probes.py --arm all
+python3.11 -ISB reproduction/xq6eu_scope.py
 python3.11 -ISB -m unittest discover -s reproduction -p 'test_xq6eu_*.py' -q
 ~~~
 
 The [question about a release argument](XQ6EU_PROBES.md) has limited reach. Only four of 21 unresolved projects have an example that distinguishes the two files in this pool. The result is a ceiling under hypothetical trusted answers. The archived test argument alone does not supply one.
+
+The [caller-specific comparison](XQ6EU_RELEASE_CALLS.md#apply-the-selection-at-the-caller-or-at-the-shared-default) traces 4,788 decisions to both the selected client and a local argument. It measures the cost of using a compatibility requirement as a test of the new caller's request on five projects with matched legacy expectations.
 
 The [cost analysis](XQ6EU_COSTS.md) varies the cost of opposite mistakes. The [voting analysis](XQ6EU_VOTES.md) combines layouts within a fixed evidence cell. The [mixture analysis](XQ6EU_MIX.md) checks what depends on balancing requests and rates within every project. The [handoff analysis](XQ6EU_HANDOFF.md) tests when automatic acceptance differences carry over to final decisions under imperfect review. All four live outside the paper and reviewer ZIP. Add `--json` for exact fractions on standard output. H1 remains unchanged. The extra check against private author records and the isolated macOS release replay have separate [instructions and requirements](../README.md#reproduce-locally).
 
