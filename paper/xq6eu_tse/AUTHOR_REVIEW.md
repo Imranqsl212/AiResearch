@@ -1,6 +1,6 @@
 # Author review of the journal draft
 
-**READY FOR AUTHOR REVIEW · implemented configurations only · 27 December 2026.** The article, technical appendix and supporting records can now be assessed together. The [Transparent Changes disclosure](TRANSPARENT_CHANGES.md) records what was known when the clients and Rnj loader changed. The unmodified-runtime effect, actual maintainer intent and production harm remain unresolved. No new measurement is necessary to review this bounded negative result.
+**READY FOR AUTHOR REVIEW · implemented configurations only · 28 December 2026.** The article, technical appendix and supporting records can now be assessed together. The [Transparent Changes disclosure](TRANSPARENT_CHANGES.md) records what was known when the clients and Rnj loader changed. The unmodified-runtime effect, actual maintainer intent and production harm remain unresolved. No new measurement is necessary to review this bounded negative result.
 
 This is an **unapproved research draft**. No byline, affiliations, signed author attestations or human ratings were supplied for this revision. Keep any signed decisions, personal data and submission history outside the public package. The [internal critique](INTERNAL_REVIEW.md) is AI-generated. It is not a human evaluation or an IEEE decision.
 
@@ -40,5 +40,7 @@ For the same P10 menu, compare OLMo 1559 and 1571 in the [pair ledger](results/a
 For P11, compare OLMo 320 and 326 in the [coordinate example](figures/receiver.csv). Inspect the column with an unchanged decoder before inspecting the coordinated change. Record which interface a real reviewer would be authorized to change. A client update and a simultaneous consumer update are different interventions.
 
 ## Unresolved design question
+
+For the [post hoc sensitivity](LOADER.md), compare the mean and the upper endpoint separately. Verify the P15 construction with one fixed set of switches in every draw. Check that counts of hypothetical sets never read as probabilities of changing the loader, and that the primary result retains all three profiles. The 404 [paired Rnj replies](results/repeat_effects.csv) all used the adapted loader.
 
 A study of the unmodified Rnj runtime would need new evidence. A fresh comparison would require a supported configuration and a policy for loader failure, new dates and resource authorization, a fixed design and an analysis specified before any responses. Existing and new data should stay distinguishable. There is no outstanding main launch to resume, and this revision proposes no extension to the old collection.

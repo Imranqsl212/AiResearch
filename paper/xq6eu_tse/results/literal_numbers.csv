@@ -192,7 +192,7 @@ primary,primary result,manuscript.tex,423,110,five,results/contrasts.csv results
 accounting,exploratory,manuscript.tex,424,673,0.9,results/mechanism.json results/h1_decomposition.csv results/theoretical_headroom.csv results/sensitivity_results.csv results/counterfactual_results.csv results/layout_consistency.csv results/presentation_transitions.csv results/check_visibility.csv results/false_pass_flows.csv results/order.csv H1_MECHANISM_ANALYSIS.md PRESENTATION.md figures/contributions.csv figures/layout.csv figures/policies.csv
 accounting,exploratory,manuscript.tex,424,677,0.1,results/mechanism.json results/h1_decomposition.csv results/theoretical_headroom.csv results/sensitivity_results.csv results/counterfactual_results.csv results/layout_consistency.csv results/presentation_transitions.csv results/check_visibility.csv results/false_pass_flows.csv results/order.csv H1_MECHANISM_ANALYSIS.md PRESENTATION.md figures/contributions.csv figures/layout.csv figures/policies.csv
 loader,sensitivity,manuscript.tex,432,25,three,results/bounds.csv results/coverage.csv
-conditional_loader,sensitivity,manuscript.tex,435,123,1,LOADER.md results/loader.json results/loader_crossings.csv results/loader_witnesses.csv
+conditional_loader,sensitivity,manuscript.tex,436,122,zero,LOADER.md LOADER_ENDPOINT_PLAN.md results/loader.json results/loader_crossings.csv results/loader_witnesses.csv results/loader_endpoint.json
 dependence,sensitivity,manuscript.tex,445,43,zero,results/sensitivity_results.csv results/sensitivity.csv results/leave_one_out.csv results/exact_bootstrap.csv results/contrasts.csv results/summary.json
 mix,retrospective,manuscript.tex,450,36,one,INPUT_MIX.md results/mix_zero.csv results/mix_bounds.csv results/mix_calls.csv results/mix_witnesses.csv results/mix.json
 mix,retrospective,manuscript.tex,450,47,eight,INPUT_MIX.md results/mix_zero.csv results/mix_bounds.csv results/mix_calls.csv results/mix_witnesses.csv results/mix.json
@@ -502,12 +502,9 @@ loss,registered definition,appendix.tex,419,58,1,"S8/osf_answers.json#344-62,66,
 loss,registered definition,appendix.tex,421,40,1,"S8/osf_answers.json#344-62,66,79,81 results/bounds.csv results/denominators.csv results/summary.json"
 loss,registered definition,appendix.tex,421,42,1,"S8/osf_answers.json#344-62,66,79,81 results/bounds.csv results/denominators.csv results/summary.json"
 driver,sensitivity,appendix.tex,426,66,three,HARNESS_PLAN.md PROTOCOL_MATRIX.md results/harness_bounds.csv results/protocol_fields.csv
-conditional_loader,sensitivity,appendix.tex,430,59,zero,LOADER.md results/loader.json results/loader_crossings.csv results/loader_witnesses.csv
-conditional_loader,sensitivity,appendix.tex,430,68,one,LOADER.md results/loader.json results/loader_crossings.csv results/loader_witnesses.csv
-conditional_loader,sensitivity,appendix.tex,433,115,two,LOADER.md results/loader.json results/loader_crossings.csv results/loader_witnesses.csv
-conditional_loader,sensitivity,appendix.tex,440,25,first,LOADER.md results/loader.json results/loader_crossings.csv results/loader_witnesses.csv
-conditional_loader,sensitivity,appendix.tex,440,143,1,LOADER.md results/loader.json results/loader_crossings.csv results/loader_witnesses.csv
-conditional_loader,sensitivity,appendix.tex,441,20,five,LOADER.md results/loader.json results/loader_crossings.csv results/loader_witnesses.csv
+conditional_loader,sensitivity,appendix.tex,432,39,two,LOADER.md LOADER_ENDPOINT_PLAN.md results/loader.json results/loader_crossings.csv results/loader_witnesses.csv results/loader_endpoint.json
+conditional_loader,sensitivity,appendix.tex,440,115,1,LOADER.md LOADER_ENDPOINT_PLAN.md results/loader.json results/loader_crossings.csv results/loader_witnesses.csv results/loader_endpoint.json
+conditional_loader,sensitivity,appendix.tex,441,20,five,LOADER.md LOADER_ENDPOINT_PLAN.md results/loader.json results/loader_crossings.csv results/loader_witnesses.csv results/loader_endpoint.json
 interface,secondary result,appendix.tex,449,71,one,results/pairs.csv results/order.csv results/cases.csv results/layout_totals.csv results/redraw.csv
 interface,secondary result,appendix.tex,450,14,first,results/pairs.csv results/order.csv results/cases.csv results/layout_totals.csv results/redraw.csv
 interface,secondary result,appendix.tex,451,48,first,results/pairs.csv results/order.csv results/cases.csv results/layout_totals.csv results/redraw.csv

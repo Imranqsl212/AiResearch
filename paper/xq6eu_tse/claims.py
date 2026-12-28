@@ -57,7 +57,7 @@ KEYS = dict(
     body_funnel="frame scope stage", body_totals="frame scope",
 )
 JSON = {"summary","mechanism","casebook","context","history","applications","runtime","upstream","assertions","exposure",
-        "loader","length_summary","repeat_sensitivity","file_checks","dispatch","cap",
+        "loader","loader_endpoint","length_summary","repeat_sensitivity","file_checks","dispatch","cap",
         "registration","reexecution","collection","public_replay","application_replay","consumers","selection","mix"}
 EVIDENCE = {"registration","reexecution","collection","public_replay","application_replay"}
 ALIASES = {
@@ -103,6 +103,8 @@ def derivation(key):
         return "token_lengths", "evidence/{token_counts,gguf,ollama_source,marker}.json + "+MAIN[1]
     if key=="repeat_sensitivity":
         return "repeat_effects", MAIN[1]+" (main and repeat)"
+    if key=="loader_endpoint":
+        return "loader_endpoint", "LOADER_ENDPOINT_PLAN.md + "+MAIN[1]+" + results/loader_moves.csv (post hoc, fixed total)"
     if key.startswith("loader"):
         return "loader", "LOADER_PLAN.md + "+MAIN[1]
     if key.startswith("file_"):

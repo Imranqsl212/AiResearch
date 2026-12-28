@@ -14,16 +14,36 @@ class TraceValue(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
         cls.data = t.ledger()
-        cls.before_scope = [r for r in cls.data if r["claim"] != "caller_scope"]
+        cls.before_endpoint = [r for r in cls.data if r["file"] != "results/loader_endpoint.json"]
+        cls.before_scope = [r for r in cls.before_endpoint if r["claim"] != "caller_scope"]
         cls.original = [r for r in cls.before_scope if r["claim"] != "release_probe"]
         cls.previous = [r for r in cls.original if r["claim"] != "operation_stress"]
 
     def test_announced_coverage(self):
-        self.assertEqual(len(self.data), 2145)
-        self.assertEqual(len(t.select(self.data, pdf="manuscript")), 375)
-        self.assertEqual(len(t.select(self.data, pdf="appendix")), 1770)
-        self.assertEqual(len({r["file"] for r in self.data}), 93)
-        self.assertEqual(len({r["key"] for r in self.data}), 1914)
+        self.assertEqual(len(self.data), 2150)
+        self.assertEqual(len(t.select(self.data, pdf="manuscript")), 376)
+        self.assertEqual(len(t.select(self.data, pdf="appendix")), 1774)
+        self.assertEqual(len({r["file"] for r in self.data}), 94)
+        self.assertEqual(len({r["key"] for r in self.data}), 1919)
+
+    def test_before_endpoint_and_new_sources(self):
+        prior=self.before_endpoint
+        self.assertEqual(len(prior), 2145)
+        self.assertEqual(len(t.select(prior, pdf="manuscript")), 375)
+        self.assertEqual(len(t.select(prior, pdf="appendix")), 1770)
+        self.assertEqual(len({r["file"] for r in prior}), 93)
+        self.assertEqual(len({r["key"] for r in prior}), 1914)
+        fields=("source","line","key","file","location","value","sha256")
+        encoded=json.dumps([[r[k] for k in fields] for r in prior],
+                           separators=(",",":"),ensure_ascii=False).encode()
+        self.assertEqual(sha256(encoded).hexdigest(),
+                         "9a37a8db2d3ad5496d75dc05fd9cdbf090436e1693c58c4552513f6683ae9def")
+        new=[r for r in self.data if r["file"]=="results/loader_endpoint.json"]
+        self.assertEqual({(r["claim"],r["script"]) for r in new},
+                         {("conditional_loader","loader_endpoint.py")})
+        self.assertEqual([r["printed"] for r in t.select(new,pdf="manuscript",page=6)],["3"])
+        self.assertEqual([r["printed"] for r in t.select(new,pdf="appendix",page=5)],
+                         ["21,012","53,101,884","27,296","1"])
 
     def test_0369277c_and_caller_scope(self):
         self.assertEqual(len(self.before_scope), 2136)
@@ -168,10 +188,12 @@ class TraceValue(unittest.TestCase):
 
     def test_duplicate_display_uses_context(self):
         matches = t.select(self.data,value="−0.75")
-        self.assertEqual([r["occurrence"] for r in matches],["5","79","616","778","1391"])
+        self.assertEqual([r["occurrence"] for r in matches],["5","79","617","779","1396"])
         # Recover the earlier occurrence numbers by removing only the new slots.
         indexes=[int(r["occurrence"]) for r in matches]
-        scope=[int(r["occurrence"]) for r in t.select(self.data,claim="caller_scope")]
+        endpoint=[int(r["occurrence"]) for r in self.data if r["file"]=="results/loader_endpoint.json"]
+        self.assertEqual([x-sum(y<x for y in endpoint) for x in indexes],[5,79,616,778,1391])
+        scope=endpoint+[int(r["occurrence"]) for r in t.select(self.data,claim="caller_scope")]
         self.assertEqual([x-sum(y<x for y in scope) for x in indexes],[5,79,611,773,1382])
         probes=scope+[int(r["occurrence"]) for r in t.select(self.data,claim="release_probe")]
         self.assertEqual([x-sum(y<x for y in probes) for x in indexes],[5,79,608,770,1375])

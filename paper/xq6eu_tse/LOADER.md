@@ -15,7 +15,7 @@ Each of the 684 Rnj rows in the primary contrast counts once. There are 228 hidd
 
 These are total counts across the panel. For valid replies, the best mean after 13 changes is −0.02778 pp. At 14 it is +0.02778 pp. In one construction the stated responses change eight times in P07 and six times in P15. All 14 changes reduce the loss by 0.8 on a row with weight $1/(16\cdot3\cdot30)$. Hidden responses with equal request weights cannot move the mean by changing files.
 
-The four-change example works differently. Replacing all four P05 hidden replies by invalid ones raises that arm's loss from 5/16 to 1, taking the panel mean just above zero. This improves the signed comparison by **making the hidden interface fail**. It offers no evidence of better inference. There were no invalid main replies in the recorded run. None of these thresholds describes a bootstrap endpoint.
+The four-change example works differently. Replacing all four P05 hidden replies by invalid ones raises that arm's loss from 5/16 to 1, taking the panel mean just above zero. This improves the signed comparison by **making the hidden interface fail**. It offers no evidence of better inference. There were no invalid main replies in the recorded run. These thresholds concern the mean. The last table examines the upper bootstrap endpoint separately.
 
 For the second restriction give each project its own allowance of at most $k$ changed answers, using the same $k$ for all projects. The possible count per project is 24 for distinct calibration outputs and 12 for a shared output. This is an absolute cap. A change at one project does not consume another's allowance.
 
@@ -34,6 +34,30 @@ At a fixed count, changing one reply affects only its own weighted term. For eac
 
 Under the per-project cap, each project may independently take its optimum. All project multiplicities in each bootstrap draw are nonnegative. Thus the same allowed vector maximizes **every** draw, and hence every sorted order statistic. The minimizing vector works identically. We use the 10,000 CPython 3.11 draws and ranks 250 and 9,750 specified in the registration. An additional interval implementation checks the baseline, the unrestricted extrema, each first crossing and its predecessor. The same proof would not generally justify optimizing each draw independently with a single total budget.
 
+## A fixed set of changes across all draws
+
+**Post hoc question.** Could a small set of different Rnj decisions bring the **upper** endpoint up to zero? That would remove the descriptive separation from zero. It would leave the registered requirement on the **lower** endpoint unsatisfied. The [internal plan](LOADER_ENDPOINT_PLAN.md) followed inspection of the main results. Nothing here changes the main analysis or imputes original-loader replies.
+
+We keep every project in place. For each proposed change we add its signed contribution whenever its project appears, including multiple appearances. All 10,000 draws use the same altered panel. With ascending one-based rank 9,750, at least 251 draw totals must be nonnegative. Exactly 250 would put the first such total at rank 9,751. The implemented panel has 36. Even the best single valid switch reaches only 113, and the best pair reaches 231.
+
+The empirical-law check counts all $30^{30}$ equally weighted ordered resamples of 30 projects with replacement. The first value whose cumulative mass reaches 97.5% is nonnegative precisely when **more** than 2.5% of the mass is at or above zero. With a pair of valid switches the largest such mass is 2.47327%. This comparison isolates the effect of using a finite resampling grid. Neither calculation establishes population coverage.
+
+| Allowed changes | Changes at first crossing | All sets at that count | Seeded grid | Full empirical law | Both |
+|---|---:|---:|---:|---:|---:|
+| Switch files | 3 | 53,101,884 | 21,012 | 27,296 | 20,628 |
+| Switch files in distinct projects | 3 | 47,995,200 | 9,936 | 15,072 | 9,552 |
+| Switch files or invalidate a reply | 1 | 1,368 | 28 | 28 | 20 |
+
+Each valid set counts unordered prompt IDs, with the other file uniquely determined. The last row counts two possible operations per ID. The last three columns count sets whose upper endpoint reaches or exceeds zero. The distinct-project row is a subset of the first. These counts are **not probabilities of a runtime effect**. In particular, a real loader change could affect many related responses together. Even the two counts of 28 refer to different sets.
+
+As an example, three stated changes in P15 shift the sum from −864 to −672 in panel units of $1/115200$. The mean is then −0.5833 pp and the seeded interval is [−1.2431, +0.1042] pp. A separate construction uses P01, P15 and P28. A single invalid P05 hidden answer can instead raise the upper endpoint by worsening hidden loss alone. [Exact prompt IDs, both endpoints and counts](results/loader_endpoint.json) are recorded for each construction.
+
+**Why the search is exhaustive at the first crossing.** Removing a zero or negative step can only weakly increase every draw. A smallest qualifying set therefore contains strictly positive steps only. A valid hidden change contributes zero. A stated invalid terminal cannot lower stated loss. Hence each prompt has at most one strictly positive operation. Of the 684 prompts, 219 admit positive valid switches. Only those 219 can enter a minimum triple. Grouping by project, operation and gain preserves all draw totals. We weight each group of size $m$ used $j$ times by the binomial coefficient $\binom{m}{j}$ and multiply across groups. The denominator still includes all changes, including adverse and neutral ones. The reported frontier does not extrapolate this pruning rule to counts above the minimum.
+
+The [primary calculation](loader_endpoint.py) reconstructs the costs from S8, uses integer comparisons on the recorded index grid and computes the full-law upper tail by polynomial multiplication with exact integer coefficients. A [second implementation](check_endpoint.py) uses the published per-ID costs, enumerates improving ID subsets, adds ordinary integer totals on a separately generated grid and combines two independent 15-draw sum distributions. It checks the complete distributions for the examples. Synthetic tests also enumerate every draw directly on small panels.
+
+**Observed contrast with the same runtime.** On the six previously repeated projects all 404 Rnj request hashes matched across lanes. No file differed. Substituting the 44 hidden and 88 stated decisions into H1 therefore changes the contrast by zero. The [repeats](results/repeat_effects.csv) share the implemented loader and relative order. They provide no estimate of the missing unmodified-loader outcomes.
+
 ## Reproduce
 
 Run from a checkout or from the root of the extracted review package.
@@ -41,6 +65,9 @@ Run from a checkout or from the root of the extracted review package.
 ```sh
 python3.11 -ISB paper/xq6eu_tse/loader.py
 python3.11 -ISB paper/xq6eu_tse/test_loader.py
+python3.11 -ISB paper/xq6eu_tse/loader_endpoint.py
+python3.11 -ISB paper/xq6eu_tse/check_endpoint.py
+python3.11 -ISB paper/xq6eu_tse/test_loader_endpoint.py
 ```
 
 [Individual loss terms](results/loader_moves.csv) · [first crossings](results/loader_crossings.csv) · [attaining operations](results/loader_witnesses.csv) · [verification summary](results/loader.json)

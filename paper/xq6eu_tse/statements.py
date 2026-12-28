@@ -641,6 +641,26 @@ def extended():
          and int(seq[-2]["cumulative_units"])==-32 and int(seq[-1]["cumulative_units"])==32
          and all(F(r["predecessor_pp"])<=(5 if r["threshold"]=="benchmark_mean" else 0)
                  <=F(r["attained_pp"]) for r in x))])
+    ep=read("results/loader_endpoint.json")
+    valid,distinct,invalid,_=ep["comparisons"]
+    peak=valid["levels"][2]
+    example=valid["crossings"]["seeded"]["witness"]
+    bad=invalid["crossings"]["seeded"]["witness"]
+    yield from parts("post hoc upper endpoint",[
+        ("The first qualifying valid switches are triples in either resampling calculation",
+         [r["peak"]["seeded"] for r in valid["levels"]]==[113,231,488] and
+         [40*r["peak"]["empirical"]>30**30 for r in valid["levels"]]==[False,False,True] and
+         all(v["k"]==3 for s in (valid,distinct) for v in s["crossings"].values()) and
+         ep["original"]["sum"]+3*64==example["sum"]<0 and example["seeded"]==[-1432,120]),
+        ("Counts include all triples in the denominator and retain ties at zero",
+         peak["all_sets"]==comb(len(moves),3) and peak["positive_sets"]==comb(219,3)
+         and peak["seeded_sets"]==peak["hits"]["both"]+peak["hits"]["only_seeded"]==21012
+         and peak["empirical_sets"]==peak["hits"]["both"]+peak["hits"]["only_exact"]==27296
+         and peak["hits"]["both"]==20628),
+        ("One completed invalid hidden reply can move just the upper endpoint past zero",
+         len(bad["operations"])==1 and bad["operations"][0][0]=="invalidate" and
+         ".hidden." in bad["operations"][0][1] and bad["seeded"][0]<bad["sum"]<0<bad["seeded"][1]
+         and ep["repeat"]["h1"]==132 and ep["repeat"]["primary_delta_units"]==0)])
     scenarios=table("results/design_scenarios")
     cc=[r for r in scenarios if (r["n"],r["mean_pp"],r["method"])==("30","5","finite_draws")]
     yield from parts("hypothetical designs",[

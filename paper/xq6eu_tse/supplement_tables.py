@@ -509,9 +509,25 @@ def release_probes():
     yield from ledger("CAP",6,"results/cap_policy.csv",policy)
 
 
+def upper_endpoint():
+    records = data("loader_endpoint.json")["comparisons"]
+    require([(r["allow_invalid"], r["distinct_projects"]) for r in records] ==
+            [(False,False),(False,True),(True,False),(True,True)], "edit scope")
+    require(records[2]["levels"] == records[3]["levels"], "distinct restriction at one change")
+    out = []
+    for selection, mode in zip(records[:3], ("Switch files", "Switch files in distinct projects",
+                                             "Switch files or invalidate a reply"), strict=True):
+        k = selection["crossings"]["seeded"]["k"]
+        require(k == selection["crossings"]["empirical"]["k"], "law-specific minimum")
+        row = selection["levels"][k-1]
+        out.append([mode, k, *(f"{v:,}" for v in
+                             (row["all_sets"],row["seeded_sets"],row["empirical_sets"],row["hits"]["both"]))])
+    yield from ledger("LOADER", 3, "results/loader_endpoint.json", out)
+
+
 def validate(write):
     functions = (assertions,historical,sensitivity,behavior,models,protocol,release_cap,sequence,retrospective,
-                 review_capacity,response_rules,caller_targets,release_probes)
+                 review_capacity,response_rules,caller_targets,release_probes,upper_endpoint)
     checked_rows = [row for func in functions for row in func()]
     count, tables, files = 0, set(), set()
     for r in checked_rows:

@@ -427,22 +427,22 @@ As a separate sensitivity analysis, treating all results for the three projects 
 Requiring both the original driver and loader leaves \xval{harness_bounds/both/complete_blocks} blocks and gives \xval{harness_bounds/both/low_pp:2} to \xval{harness_bounds/both/high_pp:2} points.
 
 \subsection{Conditional ranges for Rnj}
-The registered missing-loss bounds allow any loss between zero and one.
-A retrospective analysis asks what would be possible if all missing original-loader responses were complete and valid.
-Hold the other profiles and all executions fixed.
-For each of \xval{loader/arms/stated} stated decisions we can choose either file, then compute the loss under the two registered request weights.
-Either file on a hidden prompt has the same expected loss.
-Taking row minima and maxima gives attainable panel means from \xval{loader/sets/valid/low_pp:2} to \xval{loader/sets/valid/high_pp:2} pp under unrestricted valid choices.
+In a post hoc analysis, suppose the original Rnj loader returned a valid choice for every prompt.
+Hold the other profiles and recorded execution outcomes fixed.
+On hidden prompts, averaging over the two rates gives both files equal expected loss.
+For each of \xval{loader/arms/stated} stated replies, score both files under the registered weights.
+Choosing the row extrema
+gives panel means from \xval{loader/sets/valid/low_pp:2} to \xval{loader/sets/valid/high_pp:2} pp.
 
-The change in the mean is additive across prompts.
-Sort the favorable changes by their contributions after all project and profile weights.
-The largest possible increase using any given number of changes is their prefix sum.
-For a positive mean the first crossing takes \xval{loader_crossings/valid/positive_mean/cap} changes among \xval{loader/rows} Rnj prompts in H1.
+Mean changes add across prompts.
+Rank favorable switches by weighted gain.
+Summing the largest gains gives the maximum increase at each budget.
+A positive mean takes at least \xval{loader_crossings/valid/positive_mean/cap} switches among \xval{loader/rows} H1 replies.
 Reaching a mean of five points takes \xval{loader_crossings/valid/benchmark_mean/cap}.
-Allowing invalid replies can increase hidden loss and moves the positive crossing to \xval{loader_crossings/including_invalid/positive_mean/cap}.
-Neither a favorable mean nor an adversarial construction establishes the registered lower-bound criterion.
-These are hypothetical response sets. The actual unmodified-loader responses remain missing.
-
+Allowing completed invalid replies lowers the positive-mean threshold to \xval{loader_crossings/including_invalid/positive_mean/cap}.
+\par Holding each set of switches fixed across draws, we found that \xval{loader_endpoint/comparisons/0/levels/2/seeded_sets:g} of \xval{loader_endpoint/comparisons/0/levels/2/all_sets:g} unordered triples of valid switches made the upper endpoint nonnegative. No pair sufficed.
+The full empirical resampling law gives the same minimum but \xval{loader_endpoint/comparisons/0/levels/2/empirical_sets:g} qualifying triples. Allowing invalid replies reduces the minimum to \xval{loader_endpoint/comparisons/2/crossings/seeded/k} by raising hidden loss.
+These scenarios neither predict the missing replies nor establish the registered lower-bound criterion.
 
 \section{What changes under a permutation?}
 \subsection{Matched contrasts}

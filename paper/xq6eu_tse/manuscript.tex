@@ -431,9 +431,9 @@ Both change the fixed panel.
 If the question requires an unmodified Rnj loader, only \xval{bounds/unadapted_loader/complete_blocks}/\xval{bounds/unadapted_loader/n_blocks} project--profile blocks are complete.
 No project then has all three required profiles.
 The conservative full-panel bounds are [\xval{bounds/unadapted_loader/low_pp:2}, \xval{bounds/unadapted_loader/high_pp:2}] pp.
-As a narrower sensitivity check, suppose every counterfactual Rnj reply selected a valid file.
-Changing \xval{loader_crossings/valid/positive_mean/cap} strategically chosen replies out of \xval{loader/rows} entering H1 could then turn the panel mean positive.
-This calculation concerns the sign of the mean alone. It predicts neither the replies nor the interval.
+In a post hoc check, we held the other profiles fixed and allowed Rnj to switch between valid files.
+It takes at least \xval{loader_crossings/valid/positive_mean/cap} targeted switches among \xval{loader/rows} replies to turn the mean positive.
+A fixed set of \xval{loader_endpoint/comparisons/0/crossings/seeded/k} switches can move the upper bootstrap endpoint to zero or above while the mean stays negative.
 Recoding invalid replies as missing has no effect here. Every main reply was valid.
 
 \emph{Project sensitivity.}

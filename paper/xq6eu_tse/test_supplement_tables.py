@@ -50,7 +50,16 @@ class SupplementTables(unittest.TestCase):
         scope=[r for r in items if r["document"]=="CAP.md" and r["table"]=="6"]
         self.assertEqual(len(scope),3)
         self.assertTrue(all(r["columns"]=="1 2 3 4 5 6 7 8 9 10 11" for r in scope))
-        earlier=[r for r in items if r not in probes and r not in scope]
+        extra=[r for r in items if r["document"]=="LOADER.md" and r["table"]=="3"]
+        self.assertEqual(len(extra),3)
+        self.assertTrue(all(r["columns"]=="1 2 3 4 5 6" and
+                            r["data"]=="results/loader_endpoint.json" for r in extra))
+        before=[r for r in items if r not in extra]
+        self.assertEqual((len(items),len(before)),(195,192))
+        self.assertEqual(sum(len(r["columns"].split()) for r in before),1150)
+        rows_before=(HERE/"results/supplement_tables.csv").read_bytes().splitlines(keepends=True)[:193]
+        self.assertEqual(sha(b"".join(rows_before)),"60e9223394742c8d0d4bbad4d2d1efeb6fdec335d8d6af9d9e1b7a1a11f11ccf")
+        earlier=[r for r in before if r not in probes and r not in scope]
         prior=[r for r in earlier if r["document"] not in added and r not in targets]
         self.assertEqual(len(set(docs)-set(added)),17)
         self.assertEqual(len(prior),118)
@@ -68,7 +77,7 @@ class SupplementTables(unittest.TestCase):
                              for r in earlier if r not in targets),149)
         self.assertEqual(len(docs),23)
         self.assertEqual(len(earlier),187)
-        self.assertEqual(len(items)-len(scope),189)
+        self.assertEqual(len(before)-len(scope),189)
         retained=(HERE/"results/supplement_tables.csv").read_bytes().splitlines(keepends=True)[:190]
         self.assertEqual(sha(b"".join(retained)),"ab351a8b57f25eb8e5d0ae5e5c879e8876aa15f210cbdcda775d8cf21198d46c")
         original=(HERE/"results/supplement_tables.csv").read_bytes().splitlines(keepends=True)[:188]
