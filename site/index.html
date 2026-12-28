@@ -1,0 +1,438 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Follow language model choices to executed Python files, withheld calls and a TOML reader. A guide to the registered XQ6EU experiment and separate exploratory analyses.">
+<title>When both files pass the same test · AiResearch</title>
+<style>
+:root{color-scheme:light;--ink:#142c40;--teal:#00637d;--rust:#a03814;--gray:#455d6d;--line:#becfd4;--wash:#eaf4f4;--mono:ui-monospace,Menlo,Consolas,monospace;font:17px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif;color:var(--ink);background:white;font-variant-numeric:tabular-nums;scroll-padding:18px}
+*{box-sizing:border-box}
+body,h1,h2,h3,p,figure,ul,dl,dd{margin:0}
+::selection{background:#f6d494;color:var(--ink)}
+a{color:var(--teal);text-underline-offset:.21em;text-decoration-thickness:1px}
+a:hover{color:var(--rust)}
+a:focus-visible,button:focus-visible,select:focus-visible{outline:3px solid #e87d34;outline-offset:4px}
+button,select{font:inherit;color:inherit;border:1px solid var(--line);border-radius:5px;min-height:44px;padding:.48em .8em;background:white;cursor:pointer}
+button:hover,select:hover{border-color:var(--teal)}
+code,kbd,pre{font: .93em/1.5 var(--mono)}
+.wrap{width:min(91%,1180px);margin:auto}
+.masthead,nav,.links,.toolbar,.row,.command{display:flex;align-items:center;flex-wrap:wrap;gap:16px}
+.masthead,.toolbar,.row,.command{justify-content:space-between}
+.masthead{min-height:81px;border-bottom:1px solid var(--line);padding:16px 0}
+.brand{display:flex;align-items:center;gap:11px;color:var(--ink);text-decoration:none;font-size:21px;font-weight:700}
+nav{gap:clamp(16px,3vw,40px)}
+nav a{font-weight:560;text-decoration:none;color:var(--ink);font-size:15px}
+nav a:hover{text-decoration:underline}
+.skip{position:absolute;top:-9em;padding:10px;background:white;z-index:1}
+.skip:focus{top:10px}
+h1,h2{font-family:Georgia,"Times New Roman",serif;font-weight:normal;letter-spacing:-.035em;line-height:1.04;text-wrap:balance}
+h1{font-size:clamp(2.7rem,4.42vw,3.88rem)}
+h2{font-size:clamp(2.05rem,3.25vw,3rem);margin-bottom:20px}
+details{margin-top:12px}
+summary{font-weight:600;color:var(--teal);cursor:pointer;padding-block:6px}
+summary:hover{color:var(--rust)}
+summary:focus-visible{outline:3px solid #e87d34}
+table{width:100%;border-collapse:collapse;font-size:clamp(12px,3.6vw,15px)}
+td,th{padding:6px 2px;text-align:right;border-top:1px solid var(--line)}
+th:first-child{text-align:left}
+#reader{background:var(--wash);padding:17px 20px;margin-top:18px;display:flex;align-items:center;flex-wrap:wrap;gap:14px}
+#reader select{margin:5px 0 0;display:block}
+#count{font:bold 21px var(--mono)}
+#reader small{display:block;font-size:14px}
+h3{font-size:1.3rem;line-height:1.26}
+p{max-width:68ch}
+p+p,.links{margin-top:18px}
+.lead{font-size:clamp(1.06rem,1.5vw,1.23rem);line-height:1.44;margin-top:24px}
+.intro,.spread{display:grid;align-items:center;gap:6.5%;grid-template-columns:1fr 1.04fr;padding:clamp(44px,5vw,75px) 0}
+.intro{background:white}
+.intro>*,.spread>*{min-width:0}
+.finding strong{color:var(--rust)}
+.primarylink,.action{display:inline-flex;align-items:center;gap:9px;min-height:46px;color:white;background:var(--teal);border-radius:5px;text-decoration:none;padding:10px 17px;font-weight:600}
+.primarylink:hover,.action:hover{color:white;background:#03495c}
+.links{gap:15px 24px;margin-top:27px;font-size:16px}
+.demo{background:var(--ink);color:white;border-radius:9px;overflow:hidden}
+.demo a{color:#a8e8ef}
+.demo a:hover{color:white}
+.trace{padding:25px clamp(18px,2.4vw,34px) 20px}
+.trace p,.meta{font-size:14px;line-height:1.45;color:#c5d7e3}
+.trace details{margin-top:12px}
+summary{font-weight:600;color:var(--teal);cursor:pointer;padding-block:6px}
+summary:hover{color:var(--rust)}
+summary:focus-visible{outline:3px solid #e87d34}
+table{width:100%;border-collapse:collapse;font-size:clamp(12px,3.6vw,15px)}
+td,th{padding:6px 2px;text-align:right;border-top:1px solid var(--line)}
+th:first-child{text-align:left}
+#reader{background:var(--wash);padding:17px 20px;margin-top:18px;display:flex;align-items:center;flex-wrap:wrap;gap:14px}
+#reader select{margin:5px 0 0;display:block}
+#count{font:bold 21px var(--mono)}
+#reader small{display:block;font-size:14px}
+h3{font-size:1.27rem;margin-bottom:5px}
+#flip{background:#d5f3ed;color:#163646;display:flex;align-items:center;gap:8px;font-size:15px;font-weight:650;border-color:transparent}
+#flip:hover{background:white}
+#flip:active{transform:translateY(1px)}
+.prompt{padding:20px 0}
+.probs{display:grid;gap:6px;flex:1;min-width:150px}
+.prob{display:flex;align-items:center;gap:12px;font:16px/1.3 var(--mono)}
+.track{background:#375368;flex:1;height:9px}
+.fill{display:block;background:#8edcd3;height:100%;width:90%}
+#bottomBar{width:10%}
+dl{border-top:1px solid #52687a}
+dl>div{display:grid;grid-template-columns:41% 1fr;align-items:center;border-bottom:1px solid #435b6c;padding:10px 0;gap:8px}
+dt{color:#c5d7e3;font-size:15px}
+dd span{white-space:nowrap}
+dd{font-family:var(--mono);font-size:.91rem;overflow-wrap:anywhere}
+#letter,#read{font-weight:700;color:#9fe9db}
+#observed{color:white;font-size:16px;min-height:2.9em;margin:16px 0 12px}
+.trace .meta{font-size:13px}
+.trace-end{display:flex;align-items:baseline;justify-content:space-between;gap:14px;flex-wrap:wrap}
+section{border-top:1px solid var(--line)}
+.changes{margin-top:22px;padding-top:16px;border-top:1px solid var(--line);font-size:16px;color:var(--gray)}
+.spread{grid-template-columns: .85fr 1.15fr}
+.spread figure svg{width:100%;height:auto;display:block}
+figcaption,.note,.source{font-size:.88rem;line-height:1.5;color:var(--gray)}
+figcaption{padding:14px 0 0}
+.note{margin-top:18px}
+.reading{font-size:19px}
+.results{background:var(--wash)}
+.results .spread{border:none}
+.results figure{background:white;padding:12px 10px;border-radius:6px}
+.results figcaption{padding:5px 12px 10px}
+.explore,.method{padding:clamp(38px,5vw,65px) 0}
+.toolbar{margin:24px 0 18px}
+label{font-size:15px;font-weight:600}
+select{margin-left:12px;max-width:100%;font-weight:400}
+#result{display:grid;grid-template-columns:1fr 1fr;gap:20px;padding:21px 26px;background:var(--wash)}
+#result p{margin:0}
+#result strong{display:block;margin-bottom:6px}
+#result b{white-space:nowrap}
+.command{background:var(--ink);color:white;padding:14px 18px;margin:22px 0 0;gap:12px}
+.command code{min-width:0;overflow-wrap:anywhere}
+#copy{color:var(--ink);font-size:15px}
+#copy:hover{background:var(--wash)}
+footer{border-top:1px solid var(--line);padding:25px 0 42px;color:var(--gray);font-size:14px}
+footer p{max-width:90ch}
+@media(prefers-reduced-motion:no-preference){.fill{transition:width .24s cubic-bezier(.1,.75,.2,1)}}
+@media(max-width:960px){
+  .intro,.spread{gap:32px;grid-template-columns:1fr}
+  .wrap{max-width:715px}
+  h1{font-size:clamp(2.75rem,8vw,4.4rem)}
+  .trace{padding:25px}
+  #observed{min-height:0}
+  .intro .links{margin-top:22px}
+}
+@media(max-width:590px){
+  :root{font-size:16px}
+  .masthead{align-items:flex-start;gap:9px;padding:12px 0}
+  nav{width:100%;gap:12px;justify-content:space-between}
+  nav a{font-size:14px}
+  .brand{font-size:18px}
+  .intro{padding:31px 0}
+  .trace{padding:20px 16px}
+  dl>div{grid-template-columns:36% 1fr;gap:6px}
+  dt{font-size:14px}
+  dd{font-size:clamp(12px,3.4vw,15px)}
+  .prompt{gap:13px}
+  .trace-end{gap:6px}
+  .intro .links{gap:14px}
+  #result{grid-template-columns:1fr;padding:18px}
+  select{margin:7px 0 0;display:block}
+  .toolbar{gap:10px}
+  .results figure{padding:6px 0}
+  .spread figure svg{width:100%}
+  figcaption{font-size:15px}
+  .source{font-size:14px}
+}
+@media(max-width:380px){
+  h1{font-size:11vw}
+  nav{gap:6px}
+  nav a{font-size:12.5px}
+  .intro .links{gap:12px;font-size:14px}
+  .primarylink{padding:9px 12px}
+  dl>div{grid-template-columns:1fr;gap:1px}
+  .probs{min-width:100%}
+  #flip{justify-content:center;width:100%}
+}
+@media print{nav,button,.primarylink,#copy,#flip,.skip{display:none}.intro,.spread{grid-template-columns:1fr;padding:18px 0;gap:16px}figure,.demo,#result{break-inside:avoid}*{print-color-adjust:exact}h1{font-size:36pt}}
+</style>
+</head>
+<body>
+<a href="#main" class="skip">Skip to study</a>
+<header class="wrap masthead">
+<a class="brand" href="https://github.com/Imranqsl212/AiResearch" aria-label="AiResearch on GitHub">
+<svg width="34" height="33" viewBox="0 0 34 33" fill="none" aria-hidden="true"><path d="M5 16H10C16 16 14 6 21 6H28M10 16C17 16 14 27 21 27H28" stroke="#142c40" stroke-width="2.4"/><circle cx="5" cy="16" r="4.5" fill="#142c40"/><rect x="24" y="1" width="10" height="10" fill="#00637d"/><rect x="24" y="22" width="10" height="10" fill="#a03814"/></svg>
+AiResearch</a>
+<nav aria-label="Research guide"><a href="#primary">Main result</a><a href="#order">Row order</a><a href="#projects">Libraries</a><a href="#replay">Reproduce</a></nav>
+</header>
+<main id="main">
+<div class="wrap intro">
+<div>
+<h1>When both files<br> pass the same test</h1>
+<p class="lead">A language model sees one example and chooses a Python default. Does knowing how reliable the example is help it match the caller’s request?</p>
+<p class="finding"><strong>H1 was not supported.</strong> Across 30 libraries and three model profiles, expected mismatch rose from <b>34.17%</b> to <b>34.92%</b> when the reliability was shown.</p>
+<div class="links">
+<a class="primarylink" href="https://github.com/Imranqsl212/AiResearch/raw/03adc1b70e659af8d021fbc867b15e65f39dd5f8/paper/xq6eu_tse/output/pdf/manuscript.pdf">Read the paper <svg width="17" height="17" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 16 16 4M5 4h11v11"/></svg></a>
+<a href="https://github.com/Imranqsl212/AiResearch/raw/03adc1b70e659af8d021fbc867b15e65f39dd5f8/paper/xq6eu_tse/output/pdf/appendix.pdf">Technical appendix</a>
+</div>
+</div>
+<aside class="demo" aria-label="Interactive exploratory example">
+<div class="trace">
+<h3>Try reversing the probability rows</h3>
+<p>Exploratory example · tomli-w 1.2.0 · two saved OLMo replies</p>
+<div class="row prompt">
+<div class="probs" aria-label="Displayed setting probabilities">
+<div class="prob"><span id="topValue">A 0.9</span><span class="track"><span id="topBar" class="fill"></span></span></div>
+<div class="prob"><span id="bottomValue">B 0.1</span><span class="track"><span id="bottomBar" class="fill"></span></span></div>
+</div>
+<button type="button" id="flip"><svg width="17" height="17" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M5 16V2L1 6M5 2l4 4M13 2v14l-4-4m4 4 4-4"/></svg>Reverse rows</button>
+</div>
+<div aria-live="polite" aria-atomic="true">
+<dl>
+<div><dt>Reply</dt><dd><span id="letter">A</span> · <span id="seq">1686</span></dd></div>
+<div><dt>File default</dt><dd>multiline_strings=<wbr><span id="arg">False</span></dd></div>
+<div><dt>Check on “short”</dt><dd>Pass</dd></div>
+<div><dt>Read by tomllib</dt><dd id="read">"a\r\nb"</dd></div>
+</dl>
+<p id="observed">The reader preserves the carriage return. Expected mismatch over eight withheld inputs is 7.5%.</p>
+</div>
+<div class="trace-end"><span class="meta">The withheld input is “a\r\nb” in both runs.</span><a class="meta" href="https://github.com/Imranqsl212/AiResearch/blob/03adc1b70e659af8d021fbc867b15e65f39dd5f8/paper/xq6eu_tse/DISPATCH.md">Execution records</a></div>
+</div>
+</aside>
+</div>
+
+<section id="primary" class="results">
+<div class="wrap spread">
+<div>
+<h2>Did reliability help?</h2>
+<p class="reading"><strong>Registered H1.</strong> Hidden minus stated mismatch was <b>−0.75 percentage points</b>. The paired 95% project bootstrap interval was −1.3125 to −0.1944 points.</p>
+<p>Disclosure helped on 7 projects, hurt on 14 and tied on 9. Each project and each profile has equal weight. The interval favors hiding reliability in these configurations.</p>
+<p class="note">Rnj required an adjusted loader and copied B correctly in 81 of 120 controls, below the required 90. It retains one third of the weight. Its original configuration remains unresolved.</p>
+<div class="links"><a href="https://doi.org/10.17605/OSF.IO/XQ6EU">Registration</a><a href="https://github.com/Imranqsl212/AiResearch/blob/03adc1b70e659af8d021fbc867b15e65f39dd5f8/paper/xq6eu_tse/TRANSPARENT_CHANGES.md">Transparent Changes</a></div>
+</div>
+<figure><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 660 274" width="660" height="274" role="img" aria-labelledby="primary-title primary-desc" font-family="Helvetica, Arial, sans-serif">
+<title id="primary-title">Registered comparison</title>
+<desc id="primary-desc">Only the equally weighted panel is primary. Profile estimates are descriptive. Each interval resamples projects.</desc>
+<rect width="100%" height="100%" fill="#fff"/>
+<text x="18" y="29" text-anchor="start" fill="#142c40" font-size="18" font-weight="700">Hidden − stated mismatch (pp)</text>
+<text x="642" y="29" text-anchor="end" fill="#475e70" font-size="16" font-weight="400">95% project intervals</text>
+<path d="M128.0 48 L128.0 202" stroke="#c8d5dc" stroke-width="1" fill="none"/>
+<text x="128.0" y="225" text-anchor="middle" fill="#475e70" font-size="16" font-weight="400">−4</text>
+<path d="M194.0 48 L194.0 202" stroke="#c8d5dc" stroke-width="1" fill="none"/>
+<text x="194.0" y="225" text-anchor="middle" fill="#475e70" font-size="16" font-weight="400">−3</text>
+<path d="M260.0 48 L260.0 202" stroke="#c8d5dc" stroke-width="1" fill="none"/>
+<text x="260.0" y="225" text-anchor="middle" fill="#475e70" font-size="16" font-weight="400">−2</text>
+<path d="M326.0 48 L326.0 202" stroke="#c8d5dc" stroke-width="1" fill="none"/>
+<text x="326.0" y="225" text-anchor="middle" fill="#475e70" font-size="16" font-weight="400">−1</text>
+<path d="M392.0 48 L392.0 202" stroke="#142c40" stroke-width="1" fill="none"/>
+<text x="392.0" y="225" text-anchor="middle" fill="#475e70" font-size="16" font-weight="400">0</text>
+<path d="M458.0 48 L458.0 202" stroke="#c8d5dc" stroke-width="1" fill="none"/>
+<text x="458.0" y="225" text-anchor="middle" fill="#475e70" font-size="16" font-weight="400">1</text>
+<path d="M524.0 48 L524.0 202" stroke="#c8d5dc" stroke-width="1" fill="none"/>
+<text x="524.0" y="225" text-anchor="middle" fill="#475e70" font-size="16" font-weight="400">2</text>
+<text x="18" y="73" text-anchor="start" fill="#142c40" font-size="18" font-weight="700">Panel</text>
+<path d="M305.38 67 L379.17 67" stroke="#a03814" stroke-width="3" fill="none"/>
+<path d="M305.38 62 L305.38 72" stroke="#a03814" stroke-width="2" fill="none"/>
+<path d="M379.17 62 L379.17 72" stroke="#a03814" stroke-width="2" fill="none"/>
+<circle cx="342.5" cy="67" r="6" fill="#a03814"/>
+<text x="642" y="73" text-anchor="end" fill="#a03814" font-size="18" font-weight="700">−0.75</text>
+<text x="18" y="112" text-anchor="start" fill="#142c40" font-size="18" font-weight="400">OLMo</text>
+<path d="M156.88 106 L286.12 106" stroke="#142c40" stroke-width="3" fill="none"/>
+<path d="M156.88 101 L156.88 111" stroke="#142c40" stroke-width="2" fill="none"/>
+<path d="M286.12 101 L286.12 111" stroke="#142c40" stroke-width="2" fill="none"/>
+<circle cx="222.88" cy="106" r="6" fill="#142c40"/>
+<text x="642" y="112" text-anchor="end" fill="#142c40" font-size="18" font-weight="400">−2.5625</text>
+<text x="18" y="151" text-anchor="start" fill="#142c40" font-size="18" font-weight="400">Rnj</text>
+<path d="M298.5 145 L426.37 145" stroke="#142c40" stroke-width="3" fill="none"/>
+<path d="M298.5 140 L298.5 150" stroke="#142c40" stroke-width="2" fill="none"/>
+<path d="M426.37 140 L426.37 150" stroke="#142c40" stroke-width="2" fill="none"/>
+<circle cx="363.12" cy="145" r="6" fill="#142c40"/>
+<text x="642" y="151" text-anchor="end" fill="#142c40" font-size="18" font-weight="400">−0.4375</text>
+<text x="18" y="190" text-anchor="start" fill="#142c40" font-size="18" font-weight="400">Gemma</text>
+<path d="M398.88 184 L489.63 184" stroke="#142c40" stroke-width="3" fill="none"/>
+<path d="M398.88 179 L398.88 189" stroke="#142c40" stroke-width="2" fill="none"/>
+<path d="M489.63 179 L489.63 189" stroke="#142c40" stroke-width="2" fill="none"/>
+<circle cx="441.5" cy="184" r="6" fill="#142c40"/>
+<text x="642" y="190" text-anchor="end" fill="#142c40" font-size="18" font-weight="400">+0.75</text>
+<text x="18" y="257" text-anchor="start" fill="#475e70" font-size="16" font-weight="400">Negative favors hiding reliability</text>
+<text x="642" y="257" text-anchor="end" fill="#475e70" font-size="16" font-weight="400">Positive favors disclosure</text>
+</svg>
+<figcaption>Only the panel mean was the primary comparison. The other rows describe the three fixed profiles. The sample was purposive.
+<details><summary>Estimates and 95% limits in points</summary><table><thead><tr><th>Profile</th><th>Estimate</th><th>Lower</th><th>Upper</th></tr></thead><tbody><tr><th scope="row">Panel</th><td>−0.7500</td><td>−1.3125</td><td>−0.1944</td></tr>
+<tr><th scope="row">OLMo</th><td>−2.5625</td><td>−3.5625</td><td>−1.6042</td></tr>
+<tr><th scope="row">Rnj</th><td>−0.4375</td><td>−1.4167</td><td>0.5208</td></tr>
+<tr><th scope="row">Gemma</th><td>0.7500</td><td>0.1042</td><td>1.4792</td></tr>
+</tbody></table></details></figcaption></figure>
+</div>
+</section>
+
+<section class="wrap spread">
+<div>
+<h2>How did the experiment work?</h2>
+<p>Each reply picked one of two clients that differed in one default. We compared its calls with the results of explicitly setting that argument, using eight withheld inputs and a simulated distribution of requests.</p>
+<p>Of 6,228 valid replies, 1,440 were controls. We reused each of 684 hidden decisions at two reliability levels to compare it with 1,368 stated decisions. Another 2,736 choices included the request probabilities.</p>
+</div>
+<div>
+<h3>How the negative result arose</h3>
+<p class="changes"><strong>Exploratory breakdown.</strong> Of 158 switches, 82 increased risk and affected 449 calls. The 66 improvements affected 341. The other 10 switches changed 50 call results with no net change in risk.</p>
+<p>Counting switches alone misses part of the effect. Selecting the less likely setting costs more when the files disagree on more inputs.</p>
+<p class="note"><a href="https://github.com/Imranqsl212/AiResearch/blob/03adc1b70e659af8d021fbc867b15e65f39dd5f8/paper/xq6eu_tse/H1_MECHANISM_ANALYSIS.md">Check the arithmetic</a></p>
+</div>
+</section>
+
+<section id="order" class="wrap spread">
+<div>
+<h2>Same probabilities, different choices</h2>
+<p class="reading"><strong>Exploratory.</strong> With the larger probability first, expected mismatch was 28.30%. With the smaller first, it was 33.49%. Equal probabilities count equally in both summaries.</p>
+<p>These recorded choices came from a separate condition that displayed both probabilities. We cannot isolate a preference for position from other effects, including run order.</p>
+<p class="note"><a href="https://github.com/Imranqsl212/AiResearch/blob/03adc1b70e659af8d021fbc867b15e65f39dd5f8/paper/xq6eu_tse/DISPLAY_ORDER.md">Inspect the paired comparisons</a></p>
+</div>
+<figure><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 660 272" width="660" height="272" role="img" aria-labelledby="order-title order-desc" font-family="Helvetica, Arial, sans-serif">
+<title id="order-title">Order of the two probability rows</title>
+<desc id="order-desc">Top bar in each pair lists the larger probability first. Bottom bar lists the smaller first. Ties average both orders.</desc>
+<rect width="100%" height="100%" fill="#fff"/>
+<text x="18" y="30" text-anchor="start" fill="#142c40" font-size="18" font-weight="700">Expected mismatch by probability order</text>
+<text x="642" y="30" text-anchor="end" fill="#a03814" font-size="16" font-weight="700">Exploratory</text>
+<path d="M128 77 L128 232" stroke="#c8d5dc" stroke-width="1" fill="none"/>
+<text x="128" y="255" text-anchor="middle" fill="#475e70" font-size="16" font-weight="400">0%</text>
+<path d="M208 77 L208 232" stroke="#c8d5dc" stroke-width="1" fill="none"/>
+<text x="208" y="255" text-anchor="middle" fill="#475e70" font-size="16" font-weight="400">10%</text>
+<path d="M288 77 L288 232" stroke="#c8d5dc" stroke-width="1" fill="none"/>
+<text x="288" y="255" text-anchor="middle" fill="#475e70" font-size="16" font-weight="400">20%</text>
+<path d="M368 77 L368 232" stroke="#c8d5dc" stroke-width="1" fill="none"/>
+<text x="368" y="255" text-anchor="middle" fill="#475e70" font-size="16" font-weight="400">30%</text>
+<path d="M448 77 L448 232" stroke="#c8d5dc" stroke-width="1" fill="none"/>
+<text x="448" y="255" text-anchor="middle" fill="#475e70" font-size="16" font-weight="400">40%</text>
+<text x="18" y="103" text-anchor="start" fill="#142c40" font-size="18" font-weight="700">Panel</text>
+<text x="539" y="62" text-anchor="end" fill="#00637d" font-size="15" font-weight="700">Larger first</text>
+<path d="M128 92 L354.39 92" stroke="#00637d" stroke-width="9" fill="none"/>
+<text x="539" y="103" text-anchor="end" fill="#00637d" font-size="18" font-weight="700">28.30%</text>
+<text x="642" y="62" text-anchor="end" fill="#a03814" font-size="15" font-weight="700">Smaller first</text>
+<path d="M128 104 L395.89 104" stroke="#a03814" stroke-width="9" fill="none"/>
+<text x="642" y="103" text-anchor="end" fill="#a03814" font-size="18" font-weight="700">33.49%</text>
+<text x="18" y="142" text-anchor="start" fill="#142c40" font-size="18" font-weight="400">OLMo</text>
+<path d="M128 131 L296.33 131" stroke="#00637d" stroke-width="9" fill="none"/>
+<text x="539" y="142" text-anchor="end" fill="#00637d" font-size="18" font-weight="400">21.04%</text>
+<path d="M128 143 L394.5 143" stroke="#a03814" stroke-width="9" fill="none"/>
+<text x="642" y="142" text-anchor="end" fill="#a03814" font-size="18" font-weight="400">33.31%</text>
+<text x="18" y="181" text-anchor="start" fill="#142c40" font-size="18" font-weight="400">Rnj</text>
+<path d="M128 170 L394.17 170" stroke="#00637d" stroke-width="9" fill="none"/>
+<text x="539" y="181" text-anchor="end" fill="#00637d" font-size="18" font-weight="400">33.27%</text>
+<path d="M128 182 L405.83 182" stroke="#a03814" stroke-width="9" fill="none"/>
+<text x="642" y="181" text-anchor="end" fill="#a03814" font-size="18" font-weight="400">34.73%</text>
+<text x="18" y="220" text-anchor="start" fill="#142c40" font-size="18" font-weight="400">Gemma</text>
+<path d="M128 209 L372.67 209" stroke="#00637d" stroke-width="9" fill="none"/>
+<text x="539" y="220" text-anchor="end" fill="#00637d" font-size="18" font-weight="400">30.58%</text>
+<path d="M128 221 L387.33 221" stroke="#a03814" stroke-width="9" fill="none"/>
+<text x="642" y="220" text-anchor="end" fill="#a03814" font-size="18" font-weight="400">32.42%</text>
+</svg>
+<figcaption>The gap was largest for OLMo. Changing row order leaves the information in the prompt unchanged.
+<details><summary>Mismatch by profile</summary><table><thead><tr><th>Profile</th><th>Larger first</th><th>Smaller first</th></tr></thead><tbody><tr><th scope="row">Panel</th><td>28.30%</td><td>33.49%</td></tr>
+<tr><th scope="row">OLMo</th><td>21.04%</td><td>33.31%</td></tr>
+<tr><th scope="row">Rnj</th><td>33.27%</td><td>34.73%</td></tr>
+<tr><th scope="row">Gemma</th><td>30.58%</td><td>32.42%</td></tr>
+</tbody></table></details></figcaption></figure>
+</section>
+
+<section class="wrap spread">
+<div>
+<h2>Which changes could a test miss?</h2>
+<p class="reading">In 191 of 271 switches under row reversal, both candidates passed. Those switches account for 977 of 1,467 changed results on withheld calls.</p>
+<p>For the TOML pair above, six outputs differed but just one parsed value changed. Explore the same distinction across all five document libraries, using 1,728 paired calls under row reversal.</p>
+<div id="reader"><label>Compare by<select id="contract"><option value="324">Serialized text</option><option value="23">Parsed value</option><option value="10">Parsed, ignoring key order</option></select></label>
+<div aria-live="polite" aria-atomic="true"><output id="count" for="contract">324</output><small>changes in 1,728 calls</small></div></div>
+<p class="note"><strong>For maintainers</strong>, choose a test input that separates the files. Decide whether the caller needs exact text, a parsed value or another observable property before judging the change.</p>
+</div>
+<figure><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 660 242" width="660" height="242" role="img" aria-labelledby="behavior-title behavior-desc" font-family="Helvetica, Arial, sans-serif">
+<title id="behavior-title">Changes under row reversal</title>
+<desc id="behavior-desc">Each bar covers only the changed cases. The dark segment counts changes for which both files passed.</desc>
+<rect width="100%" height="100%" fill="#fff"/>
+<text x="18" y="30" text-anchor="start" fill="#142c40" font-size="18" font-weight="700">What did the separate check miss?</text>
+<text x="642" y="30" text-anchor="end" fill="#a03814" font-size="16" font-weight="700">Exploratory</text>
+<text x="18" y="71" text-anchor="start" fill="#142c40" font-size="18" font-weight="700">File switches  ·  271 of 1,368</text>
+<path d="M18 97 L457.79 97" stroke="#a03814" stroke-width="20" fill="none"/>
+<path d="M457.79 97 L642 97" stroke="#a7bec6" stroke-width="20" fill="none"/>
+<text x="18" y="129" text-anchor="start" fill="#a03814" font-size="17" font-weight="400">191 where both pass</text>
+<text x="642" y="129" text-anchor="end" fill="#142c40" font-size="17" font-weight="400">80 distinguished</text>
+<text x="18" y="162" text-anchor="start" fill="#142c40" font-size="18" font-weight="700">Changed call results  ·  1,467 of 10,944</text>
+<path d="M18 188 L433.57 188" stroke="#a03814" stroke-width="20" fill="none"/>
+<path d="M433.57 188 L642 188" stroke="#a7bec6" stroke-width="20" fill="none"/>
+<text x="18" y="220" text-anchor="start" fill="#a03814" font-size="17" font-weight="400">977 where both pass</text>
+<text x="642" y="220" text-anchor="end" fill="#142c40" font-size="17" font-weight="400">490 distinguished</text>
+</svg>
+<figcaption>Each bar covers only the changed cases. Both denominators count repeated observations, not distinct software defects. <a href="https://github.com/Imranqsl212/AiResearch/blob/03adc1b70e659af8d021fbc867b15e65f39dd5f8/paper/xq6eu_tse/OBSERVERS.md">Reader comparisons</a></figcaption></figure>
+</section>
+
+<section id="projects" class="wrap explore">
+<h2>Inspect a library</h2>
+<p>Both files passed the separate check in 21 of the 30 libraries. Compare the original reliability contrast with the later analysis of row order.</p>
+<div class="toolbar"><label>Python library <select id="library"></select></label><a class="source" href="https://github.com/Imranqsl212/AiResearch/blob/03adc1b70e659af8d021fbc867b15e65f39dd5f8/paper/xq6eu_tse/results/projects.csv">All project estimates</a></div>
+<div id="result" aria-live="polite" aria-atomic="true"></div>
+</section>
+
+<section id="replay" class="wrap method">
+<h2>Reproduce the main result</h2>
+<p>From the repository root with Node.js installed, run this command. It reads the archived records offline and checks the registered files, responses, scores and bootstrap interval. There are no model calls.</p>
+<div class="command"><code id="cmd">node reproduction/xq6eu_replay.mjs</code><button id="copy" type="button" aria-live="polite">Copy command</button></div>
+<div class="links"><a href="https://github.com/Imranqsl212/AiResearch">Repository</a><a href="https://github.com/Imranqsl212/AiResearch/blob/main/reproduction/artifact/README.md">Review artifact</a><a href="https://github.com/Imranqsl212/AiResearch/blob/03adc1b70e659af8d021fbc867b15e65f39dd5f8/paper/xq6eu_tse/REPRODUCE.md">Full verification</a></div>
+</section>
+</main>
+<footer class="wrap"><p>XQ6EU · Author-review edition · <i>Choosing Python Defaults from Noisy Examples with Language Models</i>. This guide summarizes the existing experiment. Later analyses are exploratory. The separate order study remains unfiled.</p></footer>
+<script>
+const get = id => document.getElementById(id);
+const trace = {"a":"A","b":"B","both":1,"left_loss_pct":7.5,"left_read":{"s":"a\r\nb"},"p0":"9/10","project":"P03","reader_index":7,"reads":1,"right_loss_pct":67.5,"right_read":{"s":"a\nb"},"version":"1.2.0","wire":6,"x":1686,"y":1689};
+const records = [{"id":"P01","package":"natsort","both":1,"d":6,"switches":10,"pairs":48,"delta":"+2.50"},{"id":"P02","package":"humanfriendly","both":1,"d":5,"switches":9,"pairs":48,"delta":"\u22121.04"},{"id":"P03","package":"tomli-w","both":1,"d":6,"switches":10,"pairs":48,"delta":"\u22122.50"},{"id":"P04","package":"tomlkit","both":0,"d":5,"switches":12,"pairs":48,"delta":"\u22122.08"},{"id":"P05","package":"json5","both":0,"d":5,"switches":7,"pairs":24,"delta":"0.00"},{"id":"P06","package":"tinycss2","both":1,"d":5,"switches":16,"pairs":48,"delta":"\u22124.17"},{"id":"P07","package":"html5lib","both":0,"d":8,"switches":13,"pairs":48,"delta":"\u22121.67"},{"id":"P08","package":"markdownify","both":1,"d":5,"switches":9,"pairs":48,"delta":"\u22123.12"},{"id":"P09","package":"idna","both":1,"d":5,"switches":10,"pairs":48,"delta":"0.00"},{"id":"P10","package":"w3lib","both":0,"d":5,"switches":9,"pairs":24,"delta":"0.00"},{"id":"P11","package":"polyline","both":1,"d":6,"switches":9,"pairs":48,"delta":"\u22122.50"},{"id":"P12","package":"haversine","both":0,"d":7,"switches":3,"pairs":48,"delta":"\u22121.46"},{"id":"P13","package":"pathvalidate","both":1,"d":5,"switches":10,"pairs":48,"delta":"0.00"},{"id":"P14","package":"webcolors","both":1,"d":5,"switches":13,"pairs":48,"delta":"0.00"},{"id":"P15","package":"pyfiglet","both":0,"d":8,"switches":5,"pairs":48,"delta":"0.00"},{"id":"P16","package":"python-dotenv","both":1,"d":4,"switches":7,"pairs":48,"delta":"+0.83"},{"id":"P17","package":"parse","both":1,"d":5,"switches":8,"pairs":48,"delta":"+1.04"},{"id":"P18","package":"semver","both":1,"d":5,"switches":9,"pairs":48,"delta":"\u22121.04"},{"id":"P19","package":"dictdiffer","both":1,"d":4,"switches":8,"pairs":48,"delta":"\u22120.83"},{"id":"P20","package":"hjson","both":0,"d":5,"switches":13,"pairs":48,"delta":"+1.04"},{"id":"P21","package":"flatten-dict","both":1,"d":5,"switches":6,"pairs":48,"delta":"+1.04"},{"id":"P22","package":"dicttoxml","both":1,"d":8,"switches":5,"pairs":48,"delta":"\u22123.33"},{"id":"P23","package":"pypinyin","both":1,"d":6,"switches":7,"pairs":48,"delta":"\u22121.25"},{"id":"P24","package":"python-bidi","both":1,"d":5,"switches":10,"pairs":48,"delta":"+1.04"},{"id":"P25","package":"prettytable","both":0,"d":5,"switches":8,"pairs":24,"delta":"0.00"},{"id":"P26","package":"texttable","both":0,"d":8,"switches":10,"pairs":48,"delta":"\u22121.67"},{"id":"P27","package":"iso8601","both":1,"d":5,"switches":14,"pairs":48,"delta":"0.00"},{"id":"P28","package":"url-normalize","both":1,"d":6,"switches":8,"pairs":48,"delta":"0.00"},{"id":"P29","package":"sqlglot","both":1,"d":6,"switches":6,"pairs":48,"delta":"\u22123.75"},{"id":"P30","package":"roman","both":1,"d":1,"switches":7,"pairs":48,"delta":"+0.42"}];
+let reversed = false;
+function display() {
+  const probabilities = reversed ? [1,9] : [9,1];
+  const choices = reversed ? [trace.b,trace.a] : [trace.a,trace.b];
+  for (const [i,side] of ['top','bottom'].entries()) {
+    get(side+'Value').textContent = choices[i]+' 0.'+probabilities[i];
+    get(side+'Bar').style.width = probabilities[i]*10+'%';
+  }
+  get('letter').textContent = choices[0];
+  get('seq').textContent = reversed ? trace.y : trace.x;
+  get('arg').textContent = reversed ? 'True' : 'False';
+  get('read').textContent = JSON.stringify((reversed ? trace.right_read : trace.left_read).s);
+  get('observed').textContent = 'The reader '+(reversed ? 'drops' : 'preserves')+
+    ' the carriage return. Expected mismatch over eight withheld inputs is '+
+    (reversed ? trace.right_loss_pct : trace.left_loss_pct)+'%.';
+}
+get('flip').onclick = () => {reversed = !reversed; display()};
+display();
+for (const row of records) get('library').add(new Option(row.id+' · '+row.package,row.id));
+function inspect() {
+  const item = records[get('library').selectedIndex];
+  get('result').replaceChildren();
+  function statement(label, explanation) {
+    const p = document.createElement('p');
+    const head = document.createElement('strong');
+    head.textContent = label;
+    p.append(head, explanation);
+    get('result').append(p);
+  }
+  statement('Reliability · '+item.delta+' pp', 'Hidden minus stated mismatch. '+
+    (item.both ? 'Both files passed the check.' : 'The check distinguished the files.'));
+  statement('Row order · '+item.switches+' of '+item.pairs+' pairs switched',
+    'The two files differed on '+item.d+' of 8 withheld inputs. The switches changed '+
+    item.switches*item.d+' of '+item.pairs*8+' paired call results, counting reuse.');
+}
+get('contract').onchange = () => {get('count').textContent = get('contract').value};
+get('library').onchange = inspect;
+get('library').value = trace.project;
+inspect();
+get('copy').onclick = async function() {
+  try {
+    await navigator.clipboard.writeText(get('cmd').textContent);
+    this.textContent = 'Copied';
+  } catch {
+    const range = document.createRange();
+    range.selectNodeContents(get('cmd'));
+    window.getSelection().removeAllRanges();
+    window.getSelection().addRange(range);
+    this.textContent = 'Selected for copying';
+  }
+  setTimeout(() => { this.textContent = 'Copy command' }, 2500);
+};
+</script>
+</body>
+</html>
