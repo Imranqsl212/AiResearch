@@ -59,7 +59,7 @@ The optional exercise uses a Homebrew CPython 3.11.18 installation, macOS with s
 )
 ~~~
 
-[The driver](run.py) verifies a manifest digest of the 476 staged Python source and metadata files before any dependency import. It also checks the selector digest. The final two runs produced identical output with the optional `--json` flag, including one trailing line feed, SHA-256 `1307458c08c1c7bbc29dfed2d493d8bf28285960b4f3f8b43c1c26cd00725561`. The default report checks the digest of just the canonical JSON before adding the line feed. Only the source and digest are retained here.
+[The driver](run.py) verifies a manifest digest of the 476 staged Python source and metadata files before any dependency import. It also checks the selector digest. The two original runs and the later joined replay produced identical output with the optional `--json` flag, including one trailing line feed, SHA-256 `1307458c08c1c7bbc29dfed2d493d8bf28285960b4f3f8b43c1c26cd00725561`. The default report checks the digest of just the canonical JSON before adding the line feed. The [compressed synthetic receipt](SYNTHETIC.json.gz) is retained for the offline join below.
 
 The [collector hooks](https://docs.pytest.org/en/stable/reference/reference.html) access implementation-specific item and parameter metadata. The checks distinguish [parameter values](https://docs.pytest.org/en/stable/how-to/parametrize.html) from generated display labels. [Tracing events](https://docs.python.org/3.11/library/sys.html#sys.settrace) alone are ambiguous for a normal return of None versus an escaping exception. The observer additionally checks the specific [CPython instructions](https://docs.python.org/3.11/library/dis.html), source positions and the identity of the exception that reached pytest. This is intentionally narrow. Another interpreter, assertion rewriting, plugins or fixtures may change the observations.
 
@@ -73,3 +73,33 @@ Every worker starts with cleared environment settings, a fresh directory, no net
 2. Match each selected test to the previously fixed node and recheck the existing four-position synthetic pytest receipts. Keep pending verdicts unknown. No external tasks, model calls, reranking, substitution or additional project execution.
 3. Feed two stipulated response patterns through the request and evidence checks. A constant letter and selecting the previous file when withheld and the merged file when shown provide distinct tests. Compare the two ledger reducers with direct enumeration. Corrupt links individually to ensure that an apparent aggregate match cannot validate the join.
 4. Group identical requests within an arm. For each known test label count the failures of either consistent choice. Compare the best attainable total under a common response for identical bytes against separate choices per task and layout. Keep both-pass, both-fail and unknown verdicts distinct. A common answer is an assumption for a deterministic service. A result-dependent rule that minimizes error is only a bound. Also check the existing identical-definition clustering rule. Do not use this exercise to infer an incidence or to filter future tasks.
+
+### Opposite tests behind the same request
+
+**SYNTHETIC DATA, 28 December 2026 UTC.** This [join](joined.py) follows the local plan in `83841b4e`. The 12 examples in [cases.py](cases.py) survived the static screen. Their fictional histories use 12 roster positions for ordering, unrelated to any real history. Eighteen further positions have empty fictional inventories. No GitHub material was retrieved.
+
+Consider these two tests. The new implementation in one file ends in `return x+1`, the other in `return x + 1`. Both previously returned `x`. The file pairs are different after line-ending normalization. The displayed function pairs are identical after parsing and unparsing.
+
+| Fixture | Held-out expectation | Previous | Merged |
+|---|---|---|---|
+| plain | `step(2) == 3` | Fails | Passes |
+| duplicate | `step(7) == 7` on the selected parameter row | Passes | Fails |
+
+Both receive the same fictional issue. In every layout of either arm their full request bytes coincide. The hidden assertions differ. Each arm has 48 positions but just 44 distinct request bodies. Exact source deduplication retains both fixtures. The existing secondary grouping by normalized definitions joins them, taking 12 components to 11. Changing the averaging weight of the two tasks cannot give a model the missing distinction.
+
+For fixed verdicts let $L_{ia}$ be the loss for letter $a$ at position $i$, including its assignment to the files. For a class $C$ of byte-identical requests the minimum number of failures with one common answer is $\min_a \sum_{i\in C}L_{ia}$. The minimum with task identity available is $\sum_{i\in C}\min_a L_{ia}$. These minima allow knowledge of the verdicts when defining the policy. They measure feasibility, without estimating what a model could learn. The same lower bound applies to *expected* loss with a common distribution over letters per request body. A mixture cannot beat the better fixed letter.
+
+One fixture fails for both files. It costs four failures in either arm even with the target label known. Each of the four repeated requests adds one unavoidable failure when responses must agree. All 16 completions of the four unknown file outcomes give the same minima of **4/48 with task identity and 8/48 with only the request** in both arms. The extra four follow from the presentation and conflicting targets. Repeated calls to a real service can also differ because of other state.
+
+**Negative control added after seeing this result.** Replace the final full stop in one fictional issue with an exclamation mark. The changed byte makes the four shown requests distinct without changing any test, definition or setting. The minimum then drops to 4/48 for shown while remaining 8/48 for withheld. The lower bound can therefore improve without any useful new specification. The script compares the bytes and computes the bounds only. No responses are attributed to the edited issue.
+
+### Check the join separately from the mean
+
+The tests come from 48 previously specified isolated local pytest invocations. The two artificial answer rules reuse the same 48 observations. The first always returns A and yields zero gain even with the missing verdicts. The second always selects previous when withheld and merged when shown. This diagnostic uses the concealed assignment. It is unavailable to a model given only the request. It changes files in all 48 matched pairs. In 24 the two observed verdicts differ. Another eight have equal verdicts and different typed observations. In 16 the comparison is unresolved. Allowing the unknown verdicts to vary gives a gain from zero through one third, including the known negative cases.
+
+One [negative check](test_joined.py) swaps the two conflicting outcomes. The total gain on that pair stays zero but the receipt linkage fails. The two draft scorers and a direct enumeration agree on the intact projection. The exercise uses toy token counts checked by two implementations, fabricated response envelopes, hypothetical source histories and genuine local execution of *invented* programs. It cannot attest the host, tokenizer, service, source coverage or independence of any real evidence. The analysis and code were AI-assisted. Nothing changes the draft or its eligibility rules.
+
+~~~sh
+python3.11 -ISB research_review/pytest_lab/joined.py
+python3.11 -ISB research_review/pytest_lab/test_joined.py -q
+~~~

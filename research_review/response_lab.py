@@ -24,6 +24,9 @@ sys.path.pop(0)
 
 TAG = "SYNTHETIC DATA"
 SOURCE = "fabricated receipt exercise v1"
+# The meter cases use the same toy event checks but their own source and
+# verdict commitments. They never go through the two built-in generators.
+METER = ("meter-A", "meter-adopt")
 ZERO = "0"*64
 # Stipulated clocks, not timestamps of activity. No time validation against today.
 START = datetime(2027, 3, 8, 1, tzinfo=timezone.utc)
@@ -211,7 +214,7 @@ def receipt(source, events):
 
 def reconcile(source, slots, records, seal):
     """Reconcile a complete set of fixtures or a positively recorded stop."""
-    require(type(source) is tuple and len(source) == 3 and source[0] in ("label", "mixed")
+    require(type(source) is tuple and len(source) == 3 and source[0] in ("label", "mixed", *METER)
             and type(slots) is tuple and source == precommit(*source[:2], slots),
             "changed synthetic plan")
     require(type(records) is tuple and all(type(e) is Event and type(e.raw) is bytes
