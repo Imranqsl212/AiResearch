@@ -159,6 +159,21 @@ def inspect_text(data):
     return direct,literals
 
 
+def check_register():
+    """Catch a changed note before sealing a manifest or rebuilding every table."""
+    with Source() as data:
+        claims,literals=inspect_text(data)
+    previous=table("results/statements")
+    require([r["id"] for r in previous]==[r["id"] for r in claims],
+            "statement list changed, inspect before regenerating")
+    changed=[r["id"] for r,p in zip(claims,previous,strict=True)
+             if r["evidence_sha256"]!=p["evidence_sha256"]]
+    require(not changed, "evidence changed for "+", ".join(changed)+
+            ". Review the sources before regenerating statements.csv")
+    for label,rows in (("statements",claims),("literal_numbers",literals)):
+        render(HERE/"results"/(label+".csv"),tabulate(rows))
+
+
 def parts(scope, expressions):
     for label,success in expressions:
         require(success,"verification failed "+scope+" / "+label)
@@ -869,6 +884,42 @@ def family_resampling():
          and F(row["low_exact"])==F(-13,760) and F(row["high_exact"])==F(1,480))])
 
 
+def release_probes():
+    """Use the referral study's original ordinary masses and the complete argument tables."""
+    roster=table("results/roster")
+    ids={r["project"] for r in roster if r["check_both"]=="1"}
+    raw=table("results/review_strata")
+    strata=[r for r in raw if r["profile"]!="panel"]
+    grouped={r["project"]:F(r["base_silent"]) for r in raw if r["profile"]=="panel"}
+    items=table("results/upstream_items")+table("results/cap_items")
+    total=sum(F(r["base_silent"]) for r in strata)/len(strata)
+    require(len(roster)==30 and len(strata)==90 and len(raw)==120 and len(items)==195 and
+            all(int(r["different"]) for r in roster), "probe frame")
+    projects={r["project"] for r in roster}
+    require(len(projects)==30 and projects==set(grouped) and
+            {(r["project"],r["profile"]) for r in strata}==
+            {(pid,m) for pid in projects for m in ("olmo","rnj","gemma")} and
+            all(v==sum(F(x["base_silent"]) for x in strata if x["project"]==pid)/3
+                for pid,v in grouped.items()), "equal profile weights")
+    coverage=table("results/cap_probes")
+    require([r["scope"] for r in coverage]==["all","import"], "probe scopes")
+    for row in coverage:
+        paired=[r for r in items if r["project"] in ids and
+                all(r["file"+i].startswith("value ") for i in "01") and
+                (row["scope"]=="all" or r["imported"]=="1")]
+        present={r["project"] for r in paired}
+        hit={r["project"] for r in paired if r["different"]=="1"}
+        exposed=sum(F(r["base_silent"]) for r in strata if r["project"] in hit)/len(strata)
+        yield from parts("Post hoc questions "+row["scope"],[
+            ("Distinguishing returns split the unresolved projects into three classes",
+             row["projects"].split()==sorted(hit) and
+             [int(row[k]) for k in ("unresolved","empty","equal","informative")]==
+             [len(ids),len(ids-present),len(present-hit),len(hit)]),
+            ("Accessible false passes reproduce the sum across initial referral strata",
+             F(row["original"])==total and F(row["removed"])==exposed and
+             round(float(100*exposed/total),10)==float(row["share_pct"]))])
+
+
 def main():
     p=argparse.ArgumentParser(description=__doc__)
     p.add_argument("--write",action="store_true")
@@ -876,7 +927,8 @@ def main():
     with Source() as data:
         claims,literals=inspect_text(data)
         checked=[*design_checks(data),*calculations(),*secondary(data),*additional(),*extended(),
-                 *caller_checks(),*referrals(),*response_rules(),*release_targets(),*family_resampling()]
+                 *caller_checks(),*referrals(),*response_rules(),*release_targets(),*family_resampling(),
+                 *release_probes()]
     for label,rows in [("statements",claims),("literal_numbers",literals),("statement_checks",checked)]:
         render(HERE/"results"/(label+".csv"),tabulate(rows),a.write)
     print(len(claims),"claim groups,",len(literals),"literal tokens,",len(checked),"evidence checks")

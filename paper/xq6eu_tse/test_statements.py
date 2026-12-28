@@ -3,12 +3,21 @@ from copy import deepcopy
 from pathlib import Path
 import sys
 import unittest
+from unittest.mock import patch
 sys.path.insert(0,str(Path(__file__).resolve().parent))
 from records import Source
 from statements import inventory, scan, tokens, inspect_text, calculations, extended
 
 
 class TestStatements(unittest.TestCase):
+    def test_stale_note_is_identified_before_full_rebuild(self):
+        import statements as s
+        digest=s.file_hash
+        s.check_register()
+        with patch.object(s,"file_hash",lambda p:"0"*64 if p.name=="CAP.md" else digest(p)):
+            with self.assertRaisesRegex(ValueError,"expectations, uncapped, caller_target, release_probe"):
+                s.check_register()
+
     def test_typed_and_written_values(self):
         s = r"With \xval{summary/primary/delta_pp:2}, eight tests, 0.05 and 10,000 draws on P01."
         out = tokens(s)

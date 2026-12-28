@@ -149,6 +149,10 @@ def run(args):
     require(not (args.portable and args.author_records), "author evidence requires complete checkout")
     print("Verification on",sys.version.split()[0],"portable" if args.portable else "checkout",flush=True)
     check(portable=args.portable)
+    if args.rebuild:
+        from statements import check_register
+        check_register()
+        print("Statement sources and literal index agree before rebuild.",flush=True)
     opt=["--portable"] if args.portable else []
     if args.author_records:
         opt.extend(["--author-records",str(args.author_records.resolve())])

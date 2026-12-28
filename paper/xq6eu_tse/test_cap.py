@@ -16,6 +16,24 @@ from design import clients
 
 
 class TestRanges(unittest.TestCase):
+    def test_only_different_returns_open_a_question(self):
+        def pair(p,kind,match):
+            return dict(project=p,result=kind,input_sha256=p,measured=1,imported=match)
+        data=[pair("P01","distinct_returns",1),pair("P02","distinct_returns",0),
+              pair("P03","one_exception",1),pair("P04","same_return",1),
+              pair("P05","distinct_exceptions",1)]
+        self.assertEqual(cap.return_sets(data,False),({"P01","P02","P04"},{"P01","P02"}))
+        self.assertEqual(cap.return_sets(data,True),({"P01","P04"},{"P01"}))
+        for bad in (data+data[:1],[data[0]|dict(measured=0)],[pair("P02","missing",1)]):
+            with self.assertRaises(ValueError):
+                cap.return_sets(bad,True)
+
+    def test_probe_table_matches_both_detector_masses(self):
+        rows=cap.old_csv("cap_probes")
+        self.assertEqual([x["projects"] for x in rows],["P11 P19 P27 P29","P11 P19 P29"])
+        self.assertEqual([F(x["removed"])/F(x["original"]) for x in rows],
+                         [F(73,371),F(167,1113)])
+
     def test_explicit_keyword_is_not_replaced(self):
         for mode,expected in (("explicit0",[0,0]), ("explicit1",[1,1]), ("omitted",[0,1])):
             self.assertEqual(cap.caller_misses([dict(mode=mode,match="only0")]),expected)

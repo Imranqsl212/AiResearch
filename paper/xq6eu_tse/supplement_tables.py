@@ -492,9 +492,18 @@ def caller_targets():
     yield from ledger("CAP",4,"results/cap_targets.csv",out)
 
 
+def release_probes():
+    out=[]
+    for r in data("cap_probes"):
+        name={"all":"All","import":"Matching import"}[r["scope"]]
+        out.append([name,*fields(r,"unresolved empty equal informative original removed"),
+                    pct(100*F(r["removed"])/F(r["original"]))])
+    yield from ledger("CAP",5,"results/cap_probes.csv",out)
+
+
 def validate(write):
     functions = (assertions,historical,sensitivity,behavior,models,protocol,release_cap,sequence,retrospective,
-                 review_capacity,response_rules,caller_targets)
+                 review_capacity,response_rules,caller_targets,release_probes)
     checked_rows = [row for func in functions for row in func()]
     count, tables, files = 0, set(), set()
     for r in checked_rows:

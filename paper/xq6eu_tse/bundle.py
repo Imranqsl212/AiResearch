@@ -244,6 +244,8 @@ def main():
     require(not a.viewer or a.replay,"--viewer needs --replay")
     if a.manifest:
         require(not SUMS.is_symlink(),"linked checksum list")
+        from statements import check_register
+        check_register()
         SUMS.write_bytes(checksum_bytes(checkout_digests()))
         check()
     elif a.pack:

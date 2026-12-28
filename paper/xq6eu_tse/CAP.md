@@ -70,6 +70,21 @@ For example, OLMo 1317 and 1355 share the layout and a one-in-ten chance that th
 
 Overall, 20 of the 28 switches in P29 reduce simulated risk and eight raise it. Thus (20 − 8) × 0.6 / 96 = 0.075. Thirteen gain release matches and fifteen lose them. Thus (13 − 15) × 11 / (96 × 12) = −11/576. Equivalently, file 1's share rises from 23/48 to 48/96. These repeated site comparisons do not increase the number of distinct decisions.
 
+## Which release arguments could resolve a choice?
+
+This later, post hoc calculation uses the entire argument pool after seeing both series. It is separate from the comparison with literal source expectations. A projected argument supplies a possible question. The historical test does not supply the desired setting of the simulated caller. No new caller, model or library was queried.
+
+Seek a question when the initial check admits both files. Require two typed returns on the same argument, excluding pairs involving exceptions. Look for at least one differing pair without consulting the correctness of a selection, the withheld cases or the expected value in a source test. Use the union of the two receipts. The import restriction additionally requires a matching static import on at least one occurrence of that argument.
+
+| Pool | Unresolved | No paired returns | Equal only | Distinguishing | Initial false-pass mass | Detectable mass | Share |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| All | 21 | 11 | 6 | 4 | 371/1200 | 73/1200 | 19.68% |
+| Matching import | 21 | 12 | 6 | 3 | 371/1200 | 167/3600 | 15.00% |
+
+The [coverage table](results/cap_probes.csv) identifies P11, P19, P27 and P29 in the first row. The import restriction loses P27. All original projects and profiles retain their weight. The two masses use all starts under the posterior arm, averaging both probability orders. The share divides one mass by the other. In an unresolved project every wrong setting differs from the requested one on at least one of the eight withheld calls here. For each decision the probability of a wrong setting is the probability assigned to the other file. The [reconciliation](statements.py) separately sums the corresponding project and profile masses in the [referral analysis](results/review_strata.csv).
+
+Assume one latent setting, both settings possible conditional on the visible evidence, a caller able to supply its exact intended return, and no evidence beyond the proposed return questions and the original display and check. A single differing pair then suffices. If both settings always give the same answers, even an adaptive procedure sees the same answers in both states. Rejecting a wrong selection in one would reject a correct one in the other. This bounds screens required to preserve every correct choice. It does not bound a procedure allowed to reject correct choices, ask directly about the setting or design other inputs. The calibration case in this panel belongs to that last category.
+
 ## Verification
 
 The first two commands work in the extracted archive and read existing records only.

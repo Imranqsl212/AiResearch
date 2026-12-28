@@ -779,13 +779,13 @@ Reusing the \xval{upstream_profiles/measured/panel/pairs} pairs with \xval{upstr
 No response to a changed prompt is inferred.
 
 \subsection{External expectations for recorded calls}
-After the first measurement we specified a screen for literal expectations in Python assertions and two-argument \code{self.assertEqual} calls.
-We required unambiguous static imports of the same function, compatible literals and matching call shapes.
-We distinguished omitted settings from explicit ones and compared typed returns. No test module ran.
+After measurement we screened Python assertions and two-argument \code{self.assertEqual} calls for literal expectations.
+We required unique static imports of the function, compatible literals and matching calls.
+We compared typed returns by omission or explicit setting. No test module ran.
 
 Of \xval{upstream/projects} projects, \xval{assertions/status/unsupported_wrapper} had unsupported wrappers and \xval{assertions/status/no_parsed_test} others lacked parsed tests.
-In \xval{assertions/read_files} files at the remaining \xval{assertions/status/read} projects we found \xval{assertions/equalities:g} equality statements of the two forms, \xval{assertions/entry_point} matching entry points and \xval{assertions/sites} eligible sites.
-The initial join matched \xval{assertions/matched} sites on \xval{assertions/matched_inputs} distinct project-input pairs. These include two P02 hidden inputs on which the files agree.
+The \xval{assertions/read_files} files in the other \xval{assertions/status/read} projects yielded \xval{assertions/equalities:g} equalities, \xval{assertions/entry_point} matching entry points and \xval{assertions/sites} eligible sites.
+Initially \xval{assertions/matched} sites matched \xval{assertions/matched_inputs} project-input pairs, including two P02 hidden inputs with equal returns.
 For omissions, file 0 alone matched \xval{assertion_modes/omitted/only0} sites and both files matched \xval{assertion_modes/omitted/both}.
 Of \xval{assertion_modes/explicit1/sites} explicit cases, \xval{assertion_modes/explicit1/specified} matched only file 1 and \xval{assertion_modes/explicit1/unknown} remained unknown.
 No site specified option 0.
@@ -795,17 +795,17 @@ Reusing the \xval{assertions/paired/measured} initially measured pairs changed w
 OLMo positions \xval{cases/P10/x_seq} and \xval{cases/P10/y_seq} select files \xval{cases/P10/x_choice} and \xval{cases/P10/y_choice} with equal loss \xval{cases/P10/x_loss}.
 
 \subsection{Sensitivity to the cap}
-A separate plan on 27 December, after the two screens, retained every omitted argument.
-All \xval{cap/extra_calls} extra calls agreed across orders and with explicit settings. One P29 argument produced another unsupported \code{ParseError}.
-For P17 only the second argument is transferred. The client keeps its \code{ID-\{:d\}} pattern even if the test uses another one. Agreement includes failed matches.
-Across all \xval{cap/union} inputs the same choices now change \xval{cap_profiles/union/measured/panel/different_calls} of \xval{cap_profiles/union/measured/panel/calls:g} outcomes (project mean \xval{cap_profiles/union/measured/panel/equal_project_call_pct:2}\%).
+After both screens we retained every remaining argument under a separate 27 December plan.
+All \xval{cap/extra_calls} extra calls agreed across orders and with explicit settings, including one further unsupported P29 \code{ParseError}.
+P17 keeps its \code{ID-\{:d\}} pattern, transferring only the second argument. Failed matches count as agreement.
+On \xval{cap/union} inputs the same choices change \xval{cap_profiles/union/measured/panel/different_calls}/\xval{cap_profiles/union/measured/panel/calls:g} outcomes (project mean \xval{cap_profiles/union/measured/panel/equal_project_call_pct:2}\%).
 With $d$ differences among $n$ inputs, retaining $m=\min(32,n)$ allows $\max(0,m-n+d)$ to $\min(m,d)$ differences.
-Taking the lower or upper counts together across projects gives attainable mean disagreement from \xval{cap_ranges/equal_project_pct/low_pct:2}\% to \xval{cap_ranges/equal_project_pct/high_pct:2}\% at the original cap.
-
-The \xval{assertions/unknown} earlier unmatched sites on \xval{assertions/missing_inputs} inputs now have results.
+Taking all lower or all upper counts gives project means of \xval{cap_ranges/equal_project_pct/low_pct:2}\% and \xval{cap_ranges/equal_project_pct/high_pct:2}\%.
+\par\emph{Release questions (post hoc).} Of the unresolved projects, \xval{cap_probes/all/empty} lacked paired returns and \xval{cap_probes/all/equal} had only equal ones. Only distinct returns identify the setting given a truthful answer. We divide posterior false-pass mass in projects with such a pair by the total, retaining all eight withheld inputs. Requiring a matching import leaves \xval{cap_probes/import/informative} projects covering \xval{cap_probes/import/share_pct:2}\%. No caller was queried.\par
+The \xval{assertions/unknown} unresolved sites on \xval{assertions/missing_inputs} inputs now have results.
 Across both series, \xval{cap_modes/union/omitted/only0} omissions match file 0 alone and \xval{cap_modes/union/omitted/both} match both.
 All \xval{cap/explicit_agree} explicit settings match file 1 alone.
-Including the third URL gives \xval{cap/opposing_changes}/\xval{cap/paired_applications} changes in default agreement from the same \xval{assertions/paired/switched} switches. Explicit settings remain effective under either default.
+Adding the third URL yields \xval{cap/opposing_changes}/\xval{cap/paired_applications} changes in default agreement from the same \xval{assertions/paired/switched} switches. Explicit settings override either default.
 \par A later comparison retained each call's keywords. In P29 all \xval{cap_targets/P29/stated/sites} sites omit \code{identify}. File zero matches all, file one misses \xval{cap_targets/P29/stated/miss1}. Pair each of \xval{cap_targets/P29/stated/left_replies} stated choices with both posterior orders. Of the switches, \xval{cap_targets/P29/stated/request_gains} reduce simulated risk and \xval{cap_targets/P29/stated/request_losses} raise it. Only \xval{cap_targets/P29/stated/site_gains} gain literal matches and \xval{cap_targets/P29/stated/site_losses} lose them. No database query ran.\par
 \begin{table}[t]
 \caption{Additional correct groups in the anonymous archive. Pc and Pd denote identifier prefixes. Both profiles have zero losses under each grouping.}
@@ -826,18 +826,18 @@ All four layouts & \xval{history/check_7b/Pc3aa81f8f657a78d/all_presentations/n}
 
 \section{Earlier studies and samples}
 \subsection{Data boundaries}
-A normalized comparison against \xval{context/prior/earlier_packages} earlier package names and \xval{context/prior/earlier_repo_names} earlier repository names found \xval{context/prior/target_overlap} overlaps for the registered targets.
-Two support dependencies, \code{\xval{context/prior/support_overlap/0}} and \code{\xval{context/prior/support_overlap/1}}, appeared earlier.
-Names alone cannot rule out shared code.
-The following studies motivated the design and remain outside XQ6EU.
-Their interventions and units differ.
+After normalization, \xval{context/prior/earlier_packages} earlier package names and \xval{context/prior/earlier_repo_names} repository names gave \xval{context/prior/target_overlap} target matches.
+Two dependencies appeared earlier, \code{\xval{context/prior/support_overlap/0}} and \code{\xval{context/prior/support_overlap/1}}.
+Names cannot rule out shared code.
+We report these motivating studies separately
+because their units and interventions differ.
 
 \subsection{Original letter choices}
-The original schedule used the first 60 projects in the candidate order.
-Recounting the Qwen3 letter records gives \xval{history/prior_letter/Qwen3/direct/hits} correct explicit replies out of \xval{history/prior_letter/Qwen3/direct/replies}, with all explicit decisions correct at \xval{history/prior_letter/Qwen3/direct/pass} projects.
-The evidence trials give \xval{history/prior_letter/Qwen3/evidence/hits} correct out of \xval{history/prior_letter/Qwen3/evidence/replies}, with all optimal at \xval{history/prior_letter/Qwen3/evidence/pass} projects.
+On the first 60 projects in the candidate list,
+Qwen3 gave \xval{history/prior_letter/Qwen3/direct/hits}/\xval{history/prior_letter/Qwen3/direct/replies} correct explicit replies, with \xval{history/prior_letter/Qwen3/direct/pass} perfect projects.
+With evidence, \xval{history/prior_letter/Qwen3/evidence/hits}/\xval{history/prior_letter/Qwen3/evidence/replies} replies were optimal, with \xval{history/prior_letter/Qwen3/evidence/pass} perfect projects.
 Of \xval{history/prior_letter/Qwen3/evidence/pairs} pairs, \xval{history/prior_letter/Qwen3/evidence/same} repeated a choice, \xval{history/prior_letter/Qwen3/evidence/both} reversed correctly and \xval{history/prior_letter/Qwen3/evidence/opposite} reversed incorrectly.
-The unit for a perfect project is stricter than per-reply correctness.
+A perfect project requires every choice to be correct.
 
 \begin{table*}[t]
 \caption{Historical encoder comparison. Each row has its own frame and denominator. The last two rows partition E. The two error columns are percentages, reduction and interval limits are percentage points. Gains and losses count unique changed fixtures.}
@@ -858,8 +858,8 @@ E in continuation & \xval{fixtures/later/projects} & \xval{fixtures/later/unique
 \end{tabular*}
 \end{table*}
 
-The anonymous \code{check-7b} archive records two masked profiles for a common prompt set.
-Table~\ref{tab:anonymous} counts gains when supplied probabilities replace raw numerical information.
+Two anonymous \code{check-7b} profiles shared prompts.
+Table~\ref{tab:anonymous} counts gains from replacing raw numbers with probabilities.
 Each criterion requires every constituent choice to be correct. The archive's original four-item block has a different grouping from a four-layout test.
 No masked profile is attributed to a named model.
 The package provides no independent record of a human evaluator's blinding or prior access.
@@ -872,11 +872,11 @@ The corresponding prior counts were \xval{history/separate_display/0/changed} an
 We do not link these identities across studies.
 
 \subsection{JSON expectations in releases and repositories}
-The release extension S5 specifies 14 tagged projects.
-The separate repository sample S9 specifies three disjoint search frames. R searches by topic, E enriches for test assertions and T enriches for operation names.
-The A comparison tests the exact reproduction of a recorded JSON expectation from its parsed value.
-The legacy policy uses the default Python JSON writer. The compact policy uses UTF-8, compact separators, unescaped non-ASCII characters and rejects nonfinite numbers.
-Both are evaluated on a common finite input domain.
+S5 covers 14 tagged projects.
+The three disjoint S9 frames use topics (R), test assertions (E) and operation names (T).
+Comparison A tests whether encoding a parsed value reproduces its recorded JSON string exactly.
+Legacy uses Python's default writer. Compact uses UTF-8, compact separators and unescaped non-ASCII characters, rejecting nonfinite numbers.
+Both use the same finite domain.
 
 Within a project, collapse identical fixtures and group them by normalized payload, sorting mapping keys but keeping array order.
 Hold out all fixtures for one payload.

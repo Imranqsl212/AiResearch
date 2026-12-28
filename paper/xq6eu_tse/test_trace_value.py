@@ -14,14 +14,33 @@ class TraceValue(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
         cls.data = t.ledger()
-        cls.previous = [r for r in cls.data if r["claim"] != "operation_stress"]
+        cls.original = [r for r in cls.data if r["claim"] != "release_probe"]
+        cls.previous = [r for r in cls.original if r["claim"] != "operation_stress"]
 
     def test_announced_coverage(self):
-        self.assertEqual(len(self.data), 2129)
-        self.assertEqual(len(t.select(self.data, pdf="manuscript")), 367)
-        self.assertEqual(len(t.select(self.data, pdf="appendix")), 1762)
-        self.assertEqual(len({r["file"] for r in self.data}), 91)
-        self.assertEqual(len({r["key"] for r in self.data}), 1898)
+        self.assertEqual(len(self.data), 2136)
+        self.assertEqual(len(t.select(self.data, pdf="manuscript")), 370)
+        self.assertEqual(len(t.select(self.data, pdf="appendix")), 1766)
+        self.assertEqual(len({r["file"] for r in self.data}), 92)
+        self.assertEqual(len({r["key"] for r in self.data}), 1905)
+
+    def test_original_78e195b7_and_release_questions(self):
+        self.assertEqual(len(self.original), 2129)
+        self.assertEqual(len(t.select(self.original, pdf="manuscript")), 367)
+        self.assertEqual(len(t.select(self.original, pdf="appendix")), 1762)
+        self.assertEqual(len({r["file"] for r in self.original}), 91)
+        self.assertEqual(len({r["key"] for r in self.original}), 1898)
+        fields=("source","line","key","file","location","value","sha256")
+        encoded=json.dumps([[r[k] for k in fields] for r in self.original],
+                           separators=(",",":"),ensure_ascii=False).encode()
+        self.assertEqual(sha256(encoded).hexdigest(),
+                         "bd071bee122bbe364373bd8c66a0cda029ccaa40306a96715ad8fb6cfb149740")
+        added=t.select(self.data,claim="release_probe")
+        self.assertEqual([r["printed"] for r in t.select(added,pdf="manuscript",page=10)],
+                         ["4","21","19.68"])
+        self.assertEqual([r["printed"] for r in t.select(added,pdf="appendix",page=9)],
+                         ["11","6","3","15.00"])
+        self.assertEqual({r["file"] for r in added},{"results/cap_probes.csv"})
 
     def test_operation_resampling_and_2db4a0e7_anchors(self):
         added=t.select(self.data,claim="operation_stress")
@@ -130,10 +149,12 @@ class TraceValue(unittest.TestCase):
 
     def test_duplicate_display_uses_context(self):
         matches = t.select(self.data,value="−0.75")
-        self.assertEqual([r["occurrence"] for r in matches],["5","79","608","770","1375"])
+        self.assertEqual([r["occurrence"] for r in matches],["5","79","611","773","1382"])
         # Recover the earlier occurrence numbers by removing only the new slots.
-        stress=[int(r["occurrence"]) for r in t.select(self.data,claim="operation_stress")]
         indexes=[int(r["occurrence"]) for r in matches]
+        probes=[int(r["occurrence"]) for r in t.select(self.data,claim="release_probe")]
+        self.assertEqual([x-sum(y<x for y in probes) for x in indexes],[5,79,608,770,1375])
+        stress=probes+[int(r["occurrence"]) for r in t.select(self.data,claim="operation_stress")]
         self.assertEqual([x-sum(y<x for y in stress) for x in indexes],[5,79,605,767,1372])
         new=stress+[int(r["occurrence"]) for r in t.select(self.data,claim="caller_target")]
         self.assertEqual([x-sum(y<x for y in new) for x in indexes],[5,79,598,760,1358])
@@ -195,6 +216,7 @@ class TraceValue(unittest.TestCase):
         run("summary.json",b"{", b"{ ","source digest")
         run("response_maps.csv",b"-95/144", b"-94/144","source digest")
         run("operation_stress.csv",b"3125,483", b"3125,482","source digest")
+        run("cap_probes.csv",b"73/1200", b"74/1200","source digest")
         run("printed.csv",b"manuscript.tex,10,87",b"manuscript.tex,10,88","index mismatch")
 
 
