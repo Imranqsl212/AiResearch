@@ -12,6 +12,7 @@ python3.11 -ISB reproduction/xq6eu_mix.py
 python3.11 -ISB reproduction/xq6eu_handoff.py
 python3.11 -ISB reproduction/xq6eu_probes.py --arm all
 python3.11 -ISB reproduction/xq6eu_scope.py
+python3.11 -ISB reproduction/xq6eu_brackets.py --json | python3.11 -ISB reproduction/check_xq6eu_brackets.py
 python3.11 -ISB -m unittest discover -s reproduction -p 'test_xq6eu_*.py' -q
 ~~~
 
@@ -29,11 +30,13 @@ The [release call comparison](XQ6EU_RELEASE_CALLS.md) asks which apparent change
 
 The [dependence analysis](XQ6EU_DEPENDENCE.md) checks when merging recorded project groups can bring the upper percentile to zero. It gives a five-family example by hand and two offline algorithms to verify all partitions through three additional mergers. Counting groupings provides no estimate of the probability that these links exist.
 
+The [three-period comparison](XQ6EU_BRACKETS.md) checks the 1,212 items with the same prompt before and after a display without code. It shows how two common changes of state could reproduce every observed switch. The second program checks the finite sets and both printed tables. The optional author check only reads saved notebook bytes.
+
 ### Check the paper and the additional analyses in isolation
 
 On macOS with CPython 3.11 and Node.js, use the [clean Git command](../README.md) with the expected ZIP digest from the release you intend to check. Pin the Git revision for the repository analyses as well. The ZIP digest alone covers only the paper packet.
 
-The [verifier](verify_xq6eu_release.py) first reconstructs the ZIP, discards the build tree, unpacks it and removes the temporary archive. The replay cannot access the network or the original checkout. It checks all archived bytes again before reporting success. The optional `--extensions` step then adds only the separate XQ6EU scripts, notes and tests from the same Git commit. It runs all twelve test modules against the extracted data and fails on an empty module, a skip or a file change. No second copy of the study data is required. Temporary files are discarded on normal exit or a handled error.
+The [verifier](verify_xq6eu_release.py) first reconstructs the ZIP, discards the build tree, unpacks it and removes the temporary archive. The replay cannot access the network or the original checkout. It checks all archived bytes again before reporting success. The optional `--extensions` step then adds only the separate XQ6EU scripts, notes and tests from the same Git commit. It runs all thirteen test modules against the extracted data and fails on an empty module, a skip or a file change. No second copy of the study data is required. Temporary files are discarded on normal exit or a handled error.
 
 For the repository checks on other platforms use the discovery command above. The [two-file reader](xq6eu_replay.mjs) is the smallest option for a machine with limited free space. Its input stays compressed on disk.
 
