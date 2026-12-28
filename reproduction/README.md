@@ -10,6 +10,7 @@ python3.11 -ISB reproduction/xq6eu_costs.py
 python3.11 -ISB reproduction/xq6eu_votes.py
 python3.11 -ISB reproduction/xq6eu_mix.py
 python3.11 -ISB reproduction/xq6eu_handoff.py
+python3.11 -ISB reproduction/xq6eu_calibration.py
 python3.11 -ISB reproduction/xq6eu_probes.py --arm all
 python3.11 -ISB reproduction/xq6eu_scope.py
 python3.11 -ISB reproduction/xq6eu_brackets.py --json | python3.11 -ISB reproduction/check_xq6eu_brackets.py
@@ -21,6 +22,8 @@ The [question about a release argument](XQ6EU_PROBES.md) has limited reach. Only
 The [caller-specific comparison](XQ6EU_RELEASE_CALLS.md#apply-the-selection-at-the-caller-or-at-the-shared-default) traces 4,788 decisions to both the selected client and a local argument. It measures the cost of using a compatibility requirement as a test of the new caller's request on five projects with matched legacy expectations.
 
 The [cost analysis](XQ6EU_COSTS.md) varies the cost of opposite mistakes. The [voting analysis](XQ6EU_VOTES.md) combines layouts within a fixed evidence cell. The [mixture analysis](XQ6EU_MIX.md) checks what depends on balancing requests and rates within every project. The [handoff analysis](XQ6EU_HANDOFF.md) tests when automatic acceptance differences carry over to final decisions under imperfect review. All four live outside the paper and reviewer ZIP. Add `--json` for exact fractions on standard output. H1 remains unchanged. The extra check against private author records and the isolated macOS release replay have separate [instructions and requirements](../README.md#reproduce-locally).
+
+The [reliability analysis](XQ6EU_CALIBRATION.md) keeps the frequency of the two regimes fixed. It varies the probability of running the intended setting within each one. Even a tool with accurate average reliability could have the wrong sign for the primary contrast on the archived decisions. The original simulation has no reliability error. The extra analysis stays outside the reviewer packet.
 
 The [retrospective fixed response plan](XQ6EU_CONTROLS.md) records when the analysis was chosen. The [paper supplement](../paper/xq6eu_tse/RESPONSE_MAPS.md) includes the paired results and a second way to reconstruct them from the archive. The [four-prompt check](xq6eu_grid.py) is a follow-up outside the supplement. Use `python3.11 -ISB reproduction/xq6eu_grid.py --bounds` to see how strongly the two marginal reversal counts constrain joint success.
 
@@ -36,7 +39,7 @@ The [three-period comparison](XQ6EU_BRACKETS.md) checks the 1,212 items with the
 
 On macOS with CPython 3.11 and Node.js, use the [clean Git command](../README.md) with the expected ZIP digest from the release you intend to check. Pin the Git revision for the repository analyses as well. The ZIP digest alone covers only the paper packet.
 
-The [verifier](verify_xq6eu_release.py) first reconstructs the ZIP, discards the build tree, unpacks it and removes the temporary archive. The replay cannot access the network or the original checkout. It checks all archived bytes again before reporting success. The optional `--extensions` step then adds only the separate XQ6EU scripts, notes and tests from the same Git commit. It runs all thirteen test modules against the extracted data and fails on an empty module, a skip or a file change. No second copy of the study data is required. Temporary files are discarded on normal exit or a handled error.
+The [verifier](verify_xq6eu_release.py) first reconstructs the ZIP, discards the build tree, unpacks it and removes the temporary archive. The replay cannot access the network or the original checkout. It checks all archived bytes again before reporting success. The optional `--extensions` step then adds only the separate XQ6EU scripts, notes and tests from the same Git commit. It runs all fourteen test modules against the extracted data and fails on an empty module, a skip or a file change. No second copy of the study data is required. Temporary files are discarded on normal exit or a handled error.
 
 For the repository checks on other platforms use the discovery command above. The [two-file reader](xq6eu_replay.mjs) is the smallest option for a machine with limited free space. Its input stays compressed on disk.
 
