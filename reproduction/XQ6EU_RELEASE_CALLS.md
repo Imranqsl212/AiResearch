@@ -75,3 +75,13 @@ python3.11 -ISB reproduction/test_xq6eu_release_calls.py -q
 ~~~
 
 In the JSON, contrast keys are the left arm. The two values identify H−S and S−P respectively. Fractions are in units of one. The CSV emits 576 paired comparisons and labels the direction for simulated mismatch first, site mismatch second. A gain means a decrease in mismatch. The CSV and JSON go to standard output only.
+
+## Additional question about changing a shared default
+
+**Local post hoc plan, 28 December 2026 UTC.** The preceding site comparison, the [dispatch receipts](../paper/xq6eu_tse/DISPATCH.md), the [question study](XQ6EU_PROBES.md) and both targets are already known. This follow-up compares ways to apply one archived choice. It has no independent sample and changes no XQ6EU endpoint.
+
+Assume a distinct target caller and legacy callers. Give the target the selected setting. Keep legacy calls and their arguments fixed. Compare changing a shared default against keeping file 0 and explicitly supplying option 1 to the target only when selected. Also reverse the assumed starting default. Check the target check and eight outcomes using the linked, previously recorded keyword overrides in **all** projects. Compare with **all** 65 existing literal projections in the five covered projects, retaining explicit settings. Give no compatibility score to other projects. These projections are separate invocations. Do not infer the deployed default, the contents of other call sites, unrecorded execution, or whether a real caller can be changed.
+
+For each covered project, report whether the two files can simultaneously reproduce every mapped legacy result and the desired outcomes on the eight target inputs under a single shared default, once for each true setting. Compare with the local alternative. Also consider an additional gate after the target check that rejects the selection on **any** legacy mismatch, without replacement. Count distinct selections and distinguish rejected true and false passes, acceptance and outstanding loss per start. Compare with random rejection of the same mass in every project and profile, conditional on passing. Give the rejection cost per prevented false pass, undefined for zero gain. Separately report the share of projected sites that would disagree.
+
+Retain all three arms and profiles with equal project and profile weights. Compare the more probable setting as an analytic reference with a fixed choice of 0 for a tie. Use the original expected distribution of true settings within each display. Recompute the policy table by enumeration from a separate reader. Trace individual choices and keep all examples, including adverse results. No fresh project code, models or people are involved.
