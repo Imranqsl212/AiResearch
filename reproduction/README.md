@@ -29,6 +29,14 @@ The [release call comparison](XQ6EU_RELEASE_CALLS.md) asks which apparent change
 
 The [dependence analysis](XQ6EU_DEPENDENCE.md) checks when merging recorded project groups can bring the upper percentile to zero. It gives a five-family example by hand and two offline algorithms to verify all partitions through three additional mergers. Counting groupings provides no estimate of the probability that these links exist.
 
+### Check the paper and the additional analyses in isolation
+
+On macOS with CPython 3.11 and Node.js, use the [clean Git command](../README.md) with the expected ZIP digest from the release you intend to check. Pin the Git revision for the repository analyses as well. The ZIP digest alone covers only the paper packet.
+
+The [verifier](verify_xq6eu_release.py) first reconstructs the ZIP, discards the build tree, unpacks it and removes the temporary archive. The replay cannot access the network or the original checkout. It checks all archived bytes again before reporting success. The optional `--extensions` step then adds only the separate XQ6EU scripts, notes and tests from the same Git commit. It runs all twelve test modules against the extracted data and fails on an empty module, a skip or a file change. No second copy of the study data is required. Temporary files are discarded on normal exit or a handled error.
+
+For the repository checks on other platforms use the discovery command above. The [two-file reader](xq6eu_replay.mjs) is the smallest option for a machine with limited free space. Its input stays compressed on disk.
+
 ### Check the primary result with two files
 
 With Node.js already installed, use the [standalone replay](xq6eu_replay.mjs) and the [original S8 ZIP](../paper/caller_study/output/Intent/S8_File.zip). It reads the ZIP in memory. It writes only to standard output on success, never executes archived code and has no npm dependencies. Tested on Node.js 26.10.0. Run from the repository root or pass an explicit path if the files are elsewhere.

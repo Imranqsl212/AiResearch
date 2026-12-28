@@ -2,9 +2,10 @@
 
 This optional author check uses the local Git object database. It never pushes,
 downloads or records responses. Only the committed checksum list and the files
-named there enter the temporary tree. The build and replay cannot read the
+named there enter the build. The build and replay cannot read the
 checkout, use the network or write to any project directory. The unpacked
-packet is the sole study copy in the temporary folder at replay time.
+packet is the sole study copy at replay time. With --extensions the separate
+repository tests are added only AFTER verifying the independent packet.
 No administrator rights are needed. Run the portable commands in
 REPRODUCE.md on other systems.
 """
@@ -175,7 +176,75 @@ def extracted_inventory(extracted, expected):
     return files
 
 
-def check(work, revision, expected, viewer):
+EXTRA_TESTS = frozenset("costs dependence grid handoff messages mix probes release release_calls "
+                        "replay scope votes".split())
+
+
+def extension_files(revision):
+    """Limit the optional export to the reviewed XQ6EU tests, scripts and notes."""
+    targets={}
+    tree=git("ls-tree","-rlz",revision,"--","reproduction")
+    for line in tree.rstrip(b"\0").split(b"\0"):
+        attr, name=line.split(b"\t",1)
+        if not re.fullmatch(rb"reproduction/(?:XQ6EU_[A-Z_]+\.md|(?:(?:check|verify|test)_)?"
+                            rb"xq6eu_[a-z_]+\.py|xq6eu_replay\.mjs)",name):
+            continue
+        mode,kind,oid,size=attr.decode("ascii").split()
+        key=name.decode("ascii")
+        require(mode=="100644" and kind=="blob" and key not in targets
+                and re.fullmatch(r"[0-9a-f]{40}(?:[0-9a-f]{24})?",oid)
+                and size.isdecimal() and 0<int(size)<=1024*1024, "extension file "+key)
+        targets[key]=(oid,int(size))
+    tests={n for n in targets if n.startswith("reproduction/test_")}
+    require(tests=={"reproduction/test_xq6eu_"+t+".py" for t in EXTRA_TESTS}
+            and "reproduction/xq6eu_replay.mjs" in targets
+            and "reproduction/verify_xq6eu_release.py" in targets
+            and sum(size for _,size in targets.values())<=2*1024*1024,"extension inventory")
+    return targets
+
+
+def check_extensions(work, extracted, revision, pins):
+    """Add only committed sources. Keep the archive receipt and every result intact."""
+    tests=extension_files(revision)
+    before=extracted_inventory(extracted,pins)
+    folder=extracted/"reproduction"
+    folder.mkdir()
+    extra={}
+    for name,(oid,size) in tests.items():
+        raw=git("cat-file","blob",oid)
+        require(len(raw)==size,"wrong extension length")
+        with (extracted/name).open("xb") as f:
+            f.write(raw)
+        extra[name]=hashlib.sha256(raw).hexdigest()
+    expected={**pins, **extra, **{n:digest(extracted/n) for n in before-set(pins)}}
+    require(extracted_inventory(extracted,expected)==before|set(extra),"extension copy")
+    print("Separate repository checks on",len(extra),"extra committed files.",flush=True)
+    macos(work,extracted,[sys.executable,"-ISB","-c",
+          "import runpy; runpy.run_path('reproduction/verify_xq6eu_release.py')['run_tests']()"])
+    require(extracted_inventory(extracted,expected)==before|set(extra),"extension replay changed files")
+    print("Repository tests preserved all",len(before),"packet files and their own sources.",flush=True)
+
+
+def run_tests():
+    """Inside the temporary tree. Fail if even one test module is empty or skipped."""
+    import unittest
+    require(shutil.which("node") is not None,"Node.js is required for --extensions")
+    suite=unittest.defaultTestLoader.discover("reproduction",pattern="test_xq6eu_*.py")
+    def cases(group):
+        for t in group:
+            if isinstance(t,unittest.TestSuite):
+                yield from cases(t)
+            else:
+                yield t
+    tests=[t.id() for t in cases(suite)]
+    require({n.split(".")[0] for n in tests}=={"test_xq6eu_"+k for k in EXTRA_TESTS}
+            and len(tests)==len(set(tests)),"missing or duplicate test module or case")
+    result=unittest.TextTestRunner(verbosity=0).run(suite)
+    require(result.wasSuccessful() and not result.skipped and result.testsRun==len(tests),
+            "repository test failed or skipped")
+
+
+def check(work, revision, expected, viewer, extensions=False):
     destination=work/"Пакет рецензента"
     for d in (work/"home",work/"temporary",destination):
         d.mkdir()
@@ -204,12 +273,16 @@ def check(work, revision, expected, viewer):
     sums(work,extracted,"SHA256SUMS",len(files)-1)
     require(extracted_inventory(extracted,pins)==files, "extraction changed")
     print("Verified",len(files),"files in the extracted packet. SHA-256",expected,flush=True)
+    if extensions:
+        check_extensions(work,extracted,revision,pins)
 
 
 if __name__=="__main__":
     p=argparse.ArgumentParser(description=__doc__)
     p.add_argument("--expected",required=True,help="trusted lowercase SHA-256 of the reviewer ZIP")
     p.add_argument("--viewer",action="store_true",help="also check the offline reader with Node.js")
+    p.add_argument("--extensions",action="store_true",
+                   help="after packet verification, test repository analyses from the same commit (requires Node.js)")
     a=p.parse_args()
     require(sys.platform=="darwin" and Path("/usr/bin/sandbox-exec").is_file(),"macOS tool unavailable")
     require(sys.implementation.name=="cpython" and sys.version_info[:2]==(3,11)
@@ -222,6 +295,6 @@ if __name__=="__main__":
         temp=Path(name).resolve()
         require(shutil.disk_usage(temp).free>=2*2**30 and not temp.is_relative_to(ROOT),
                 "need 2 GiB of free space outside the checkout")
-        check(temp,revision,a.expected,a.viewer)
+        check(temp,revision,a.expected,a.viewer,a.extensions)
     require(not temp.exists(),"temporary directory retained")
     print("Temporary tree removed after",round(time.monotonic()-start,1),"seconds.")

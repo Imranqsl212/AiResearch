@@ -155,6 +155,75 @@ class Isolation(TestCase):
                 self.exercise(stage)
 
 
+class Extensions(TestCase):
+    def test_inventory_is_limited_and_rejects_missing_modules_or_links(self):
+        def record(name,mode="100644",size=4):
+            return f"{mode} blob {OID} {size}\treproduction/{name}\0".encode()
+        main=[record("test_xq6eu_"+n+".py") for n in sorted(release.EXTRA_TESTS)]
+        main.extend([record("verify_xq6eu_release.py"), record("xq6eu_replay.mjs")])
+        other=[record("misc.py"),record("internal/xq6eu_costs.py"),record("external.txt")]
+        with patch.object(release,"git",return_value=b"".join(main+other)):
+            self.assertEqual(len(release.extension_files("temporary")),len(main))
+        for extra in (main[1:],main+[main[-1]],main+[record("test_xq6eu_new.py")],
+                      main+[record("xq6eu_costs.py","120000")],
+                      main+[record("XQ6EU_COSTS.md",size=2**20+1)]):
+            with patch.object(release,"git",return_value=b"".join(extra)),self.assertRaises(ValueError):
+                release.extension_files("temporary")
+
+    def test_only_after_packet_replay_and_no_changes_allowed(self):
+        pins={"data":digest(b"data")}
+        filename="reproduction/xq6eu_fake.py"
+        for change in (None,"data","START_HERE.md","SHA256SUMS",filename,"added"):
+            with self.subTest(change=change),TemporaryDirectory() as name:
+                root=Path(name)
+                for n in ("data","START_HERE.md","SHA256SUMS"):
+                    (root/n).write_bytes(b"data")
+                def replay(work,cwd,cmd):
+                    self.assertEqual(cwd,root)
+                    self.assertEqual((cwd/filename).read_bytes(),b"test")
+                    self.assertEqual(cmd[1:3],["-ISB","-c"])
+                    if change:
+                        (cwd/change).write_bytes(b"changed")
+                with patch.object(release,"extension_files",return_value={filename:(OID,4)}), \
+                     patch.object(release,"git",return_value=b"test"), \
+                     patch.object(release,"macos",side_effect=replay) as runner, redirect_stdout(StringIO()):
+                    if not change:
+                        release.check_extensions(root,root,"draft",pins)
+                    else:
+                        with self.assertRaises(ValueError):
+                            release.check_extensions(root,root,"draft",pins)
+                    runner.assert_called_once()
+
+    def test_extension_discovery_must_not_skip_tests(self):
+        import unittest
+        def case(name):
+            item=unittest.FunctionTestCase(lambda:None)
+            item.id=lambda:"test_xq6eu_"+name+".fixture.run"
+            return item
+        def cases(names):
+            return unittest.TestSuite([unittest.TestSuite([case(k)]) for k in names])
+        with patch.object(release.shutil,"which",return_value=None), self.assertRaises(ValueError):
+            release.run_tests()
+        with patch.object(release.shutil,"which",return_value="/example/node"), \
+             patch.object(unittest.defaultTestLoader,"discover") as suite, \
+             patch.object(unittest,"TextTestRunner") as runner:
+            ids=sorted(release.EXTRA_TESTS)
+            for partial in (ids[:1],ids+[ids[-1]],ids+["new"]):
+                suite.return_value=cases(partial)
+                with self.assertRaisesRegex(ValueError,"missing or duplicate"):
+                    release.run_tests()
+            runner.assert_not_called()
+            suite.return_value=cases(ids)
+            result=runner.return_value.run.return_value
+            result.testsRun=len(ids)
+            result.wasSuccessful.return_value=True
+            result.skipped=[("id","prerequisite")]
+            with self.assertRaisesRegex(ValueError,"skipped"):
+                release.run_tests()
+            result.skipped=[]
+            release.run_tests()
+
+
 class ReaderSources(TestCase):
     def test_alt_routes_reconcile_with_saved_transport_evidence(self):
         here=Path(__file__).resolve().parent
